@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 0.9pre1
+%define       V_dist 0.9-preview-1
+
 #   package information
 Name:         gradle
 Summary:      Build Utility
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache
-Version:      0.8
-Release:      20090928
+Version:      %{V_opkg}
+Release:      20100330
 
 #   list of sources
-Source0:      http://dist.codehaus.org/gradle/gradle-%{version}-bin.zip
+Source0:      http://dist.codehaus.org/gradle/gradle-%{V_dist}-bin.zip
 Source1:      gradle.sh
 
 #   build information
@@ -55,15 +59,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %track
     prog gradle = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://dist.codehaus.org/gradle/
         regex     = gradle-(__VER__)-bin\.zip
     }
 
 %prep
-    %setup -q -T -c
-    cd ..
-    unzip -q -x %{SOURCE0}
+    %setup -q -n gradle-%{V_dist}
 
 %build
 
@@ -75,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE gradle.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/gradle
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+    %{l_shtool} install -c -m 644 \
         lib/*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/gradle
