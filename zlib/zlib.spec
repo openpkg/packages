@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Compression
 License:      MIT
 Version:      1.2.4
-Release:      20100315
+Release:      20100331
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz
@@ -67,7 +67,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --static
     %{l_make} %{l_mflags -O}
 
 %install
