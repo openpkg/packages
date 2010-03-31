@@ -31,19 +31,23 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.4.3
-Release:      20100304
+Version:      0.4.4
+Release:      20100331
 
 #   list of sources
 Source0:      http://code.entropywave.com/download/orc/orc-%{version}.tar.gz
-Patch0:       orc.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, config
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
-    The ...
+    Optimized Inner Loops (OIL) is a library and set of tools for
+    compiling and executing very simple programs that operate on
+    arrays of data. The "language" is a generic assembly language that
+    represents many of the features available in SIMD architectures,
+    including saturated addition and subtraction, and many arithmetic
+    operations.
 
 %track
     prog orc = {
@@ -54,15 +58,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-shared \
-        --disable-nls
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
