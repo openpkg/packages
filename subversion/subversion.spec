@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20100329
+Release:      20100331
 
 #   package options
 %option       with_fsl      yes
@@ -172,10 +172,10 @@ Provides:     subversion = %{version}-%{release}
     CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
 %if "%{with_sasl}" == "yes"
     LDFLAGS="%{l_ldflags} `pkg-config db sasl --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config db sasl --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config db sasl --libs-only-l` -lz %{l_fsl_libs} -lssl -lcrypto" \
 %else
     LDFLAGS="%{l_ldflags} `pkg-config db --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config db --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config db --libs-only-l` -lz %{l_fsl_libs} -lssl -lcrypto" \
 %endif
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
