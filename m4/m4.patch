@@ -1,0 +1,21 @@
+Fix for FreeBSD 8
+
+Index: lib/spawn.in.h
+--- lib/spawn.in.h.orig	2010-01-28 14:04:07.000000000 +0100
++++ lib/spawn.in.h	2010-03-31 11:50:16.000000000 +0200
+@@ -110,6 +110,7 @@
+ 
+ 
+ /* Flags to be set in the `posix_spawnattr_t'.  */
++#if !@HAVE_POSIX_SPAWN@
+ #if @REPLACE_POSIX_SPAWN@
+ /* Use the values from the system, for better compatibility.  */
+ /* But this implementation does not support AIX extensions.  */
+@@ -122,6 +123,7 @@
+ # define POSIX_SPAWN_SETSCHEDPARAM      0x10
+ # define POSIX_SPAWN_SETSCHEDULER       0x20
+ #endif
++#endif
+ /* A GNU extension.  Use the next free bit position.  */
+ #define POSIX_SPAWN_USEVFORK \
+   ((POSIX_SPAWN_RESETIDS | (POSIX_SPAWN_RESETIDS - 1)                   \
