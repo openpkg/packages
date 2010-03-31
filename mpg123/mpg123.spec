@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      GPL
-Version:      1.12.0
+Version:      1.12.1
 Release:      20100331
 
 #   list of sources
