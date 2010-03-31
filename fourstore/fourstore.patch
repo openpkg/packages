@@ -1,6 +1,6 @@
 Index: src/backend/Makefile
 --- src/backend/Makefile.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/backend/Makefile	2010-03-31 15:41:08.000000000 +0200
++++ src/backend/Makefile	2010-03-31 21:24:46.000000000 +0200
 @@ -28,30 +28,50 @@
  	@diff /tmp/tstest/qbtest.txt exemplar/qbtest.txt && echo "PASS" || echo "FAIL"
  
@@ -59,7 +59,7 @@ Index: src/backend/Makefile
  	ar rvu lib4storage.a $(LIB_OBJS)
 Index: src/backend/disk-space.c
 --- src/backend/disk-space.c.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/backend/disk-space.c	2010-03-31 15:40:46.000000000 +0200
++++ src/backend/disk-space.c	2010-03-31 21:24:46.000000000 +0200
 @@ -23,7 +23,7 @@
  #include <string.h>
  #include <errno.h>
@@ -71,7 +71,7 @@ Index: src/backend/disk-space.c
  
 Index: src/backend/mhash.c
 --- src/backend/mhash.c.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/backend/mhash.c	2010-03-31 15:40:46.000000000 +0200
++++ src/backend/mhash.c	2010-03-31 21:24:46.000000000 +0200
 @@ -14,7 +14,7 @@
      You should have received a copy of the GNU General Public License
      along with this program.  If not, see <http://www.gnu.org/licenses/>.
@@ -83,7 +83,7 @@ Index: src/backend/mhash.c
  #include <stdlib.h>
 Index: src/backend/ptree.c
 --- src/backend/ptree.c.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/backend/ptree.c	2010-03-31 15:40:46.000000000 +0200
++++ src/backend/ptree.c	2010-03-31 21:24:46.000000000 +0200
 @@ -14,7 +14,7 @@
      You should have received a copy of the GNU General Public License
      along with this program.  If not, see <http://www.gnu.org/licenses/>.
@@ -95,7 +95,7 @@ Index: src/backend/ptree.c
  #include <stdlib.h>
 Index: src/backend/rhash.c
 --- src/backend/rhash.c.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/backend/rhash.c	2010-03-31 15:40:46.000000000 +0200
++++ src/backend/rhash.c	2010-03-31 21:24:46.000000000 +0200
 @@ -15,7 +15,7 @@
      along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
@@ -105,9 +105,42 @@ Index: src/backend/rhash.c
  #define _XOPEN_SOURCE 600
  #endif
  #include <stdlib.h>
+@@ -154,6 +154,7 @@
+ fs_rhash *fs_rhash_open_filename(const char *filename, int flags)
+ {
+     struct rhash_header header;
++    void *vp;
+     if (sizeof(struct rhash_header) != 512) {
+         fs_error(LOG_CRIT, "incorrect rhash header size %zd, should be 512",
+                  sizeof(header));
+@@ -225,12 +226,12 @@
+     }
+     fs_rhash_ensure_size(rh);
+     const size_t len = sizeof(header) + ((size_t) rh->size) * ((size_t) rh->bucket_size) * sizeof(fs_rhash_entry);
+-    rh->entries = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, rh->fd, 0)
+-                + sizeof(header);
+-    if (rh->entries == MAP_FAILED) {
++    vp = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, rh->fd, 0);
++    if (vp == MAP_FAILED) {
+         fs_error(LOG_ERR, "failed to mmap rhash file “%s”: %s", rh->filename, strerror(errno));
+         return NULL;
+     }
++    rh->entries = (void *)((unsigned char *)vp + sizeof(header));
+     rh->lex_f = fopen(rh->lex_filename, mode);
+     if (!rh->lex_f) {
+         fs_error(LOG_ERR, "failed to open rhash lex file “%s”: %s",
+@@ -283,7 +284,7 @@
+     fs_list_close(rh->prefix_file);
+     if (rh->locked) flock(rh->fd, LOCK_UN);
+     const size_t len = sizeof(struct rhash_header) + ((size_t) rh->size) * ((size_t) rh->bucket_size) * sizeof(fs_rhash_entry);
+-    munmap(rh->entries - sizeof(struct rhash_header), len);
++    munmap((unsigned char *)rh->entries - sizeof(struct rhash_header), len);
+     close(rh->fd);
+     g_free(rh->filename);
+     free(rh);
 Index: src/common/4s-server.c
 --- src/common/4s-server.c.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/common/4s-server.c	2010-03-31 15:40:46.000000000 +0200
++++ src/common/4s-server.c	2010-03-31 21:24:46.000000000 +0200
 @@ -36,6 +36,7 @@
  #include <syslog.h>
  #include <netdb.h>
@@ -118,7 +151,7 @@ Index: src/common/4s-server.c
  static float global_disk_limit = 0.0f;
 Index: src/common/msort.c
 --- src/common/msort.c.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/common/msort.c	2010-03-31 15:40:46.000000000 +0200
++++ src/common/msort.c	2010-03-31 21:24:46.000000000 +0200
 @@ -18,7 +18,6 @@
     Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
     02111-1307 USA.  */
@@ -129,7 +162,7 @@ Index: src/common/msort.c
  #include <string.h>
 Index: src/common/qsort.c
 --- src/common/qsort.c.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/common/qsort.c	2010-03-31 15:40:46.000000000 +0200
++++ src/common/qsort.c	2010-03-31 21:24:46.000000000 +0200
 @@ -21,7 +21,6 @@
     Engineering a sort function; Jon Bentley and M. Douglas McIlroy;
     Software - Practice and Experience; Vol. 23 (11), 1249-1265, 1993.  */
@@ -140,7 +173,7 @@ Index: src/common/qsort.c
  #include <string.h>
 Index: src/frontend/Makefile
 --- src/frontend/Makefile.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/frontend/Makefile	2010-03-31 15:40:46.000000000 +0200
++++ src/frontend/Makefile	2010-03-31 21:24:46.000000000 +0200
 @@ -35,10 +35,10 @@
  	@./tests/run.pl
  
@@ -202,9 +235,26 @@ Index: src/frontend/Makefile
  
  decimal-test: decimal-test.o decimal.o
 +	$(CC) -o $@ $^ $(LDFLAGS) 
+Index: src/frontend/results.c
+--- src/frontend/results.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/frontend/results.c	2010-03-31 21:24:46.000000000 +0200
+@@ -382,6 +382,13 @@
+         }
+ #endif
+ 
++    case RASQAL_EXPR_SUM:
++    case RASQAL_EXPR_AVG:
++    case RASQAL_EXPR_MIN:
++    case RASQAL_EXPR_MAX:
++    case RASQAL_EXPR_COALESCE:
++        return fs_value_error(FS_ERROR_INVALID_TYPE, "unimplemented expression");
++        break;
+ 	case RASQAL_EXPR_UNKNOWN:
+ 	    return fs_value_error(FS_ERROR_INVALID_TYPE, "bad value in expression");
+ 	case RASQAL_EXPR_LITERAL:
 Index: src/frontend/size.c
 --- src/frontend/size.c.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/frontend/size.c	2010-03-31 15:40:46.000000000 +0200
++++ src/frontend/size.c	2010-03-31 21:24:46.000000000 +0200
 @@ -91,8 +91,6 @@
      printf("%5s%12lld%+12lld%12lld%12lld\n",
             "TOTAL", total.quads_s, (total.quads_sr - total.quads_s),
@@ -216,7 +266,7 @@ Index: src/frontend/size.c
  
 Index: src/http/Makefile
 --- src/http/Makefile.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/http/Makefile	2010-03-31 15:40:46.000000000 +0200
++++ src/http/Makefile	2010-03-31 21:24:46.000000000 +0200
 @@ -22,4 +22,4 @@
  	rm -rf *.dSYM
  
@@ -225,7 +275,7 @@ Index: src/http/Makefile
 +	$(CC) -o $@ $^ `pcre-config --libs` $(LDFLAGS) 
 Index: src/utilities/Makefile
 --- src/utilities/Makefile.orig	2010-02-15 14:58:54.000000000 +0100
-+++ src/utilities/Makefile	2010-03-31 15:40:46.000000000 +0200
++++ src/utilities/Makefile	2010-03-31 21:24:46.000000000 +0200
 @@ -26,20 +26,20 @@
  	rm -rf *.dSYM
  
