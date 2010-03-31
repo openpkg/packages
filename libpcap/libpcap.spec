@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Capturing
 License:      GPL
-Version:      1.0.0
-Release:      20090503
+Version:      1.1
+Release:      20100331
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
@@ -66,7 +66,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
