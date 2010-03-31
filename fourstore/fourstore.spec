@@ -79,6 +79,9 @@ PreReq:       readline, ncurses
         src/utilities/4s-file-backup \
         src/utilities/Makefile
     %{l_shtool} subst \
+        -e 's;/var/log/4store;%{l_prefix}/var/fourstore/log;' \
+        src/http/httpd.c
+    %{l_shtool} subst \
         -e 's;-Wall -g;;g' \
         -e 's;-O2;-O;g' \
         `find . -name Makefile -print`
@@ -102,6 +105,11 @@ PreReq:       readline, ncurses
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.fourstore} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   create run-time directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/fourstore/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/fourstore/run
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

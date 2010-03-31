@@ -14,13 +14,14 @@
     fourstore_log_complevel="9"
 
 %common
-    fourstore_pidfile="@l_prefix@/var/fourstore/run/fourstore.pid"
-    fourstore_logfile="@l_prefix@/var/fourstore/log/fourstore.log"
+    fourstore_pidfile_backend="@l_prefix@/var/fourstore/run/fourstore.backend.pid"
+    fourstore_pidfile_httpd="@l_prefix@/var/fourstore/run/fourstore.httpd.pid"
     fourstore_signal () {
-        [ -f $fourstore_pidfile ] && kill -$1 `cat $fourstore_pidfile`
+        [ -f $fourstore_pidfile_backend ] && kill -$1 `cat $fourstore_pidfile_backend`
+        [ -f $fourstore_pidfile_httpd ] && kill -$1 `cat $fourstore_pidfile_httpd`
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     fourstore_usable="unknown"
     fourstore_active="no"
     rcService fourstore enable yes && \
@@ -29,30 +30,38 @@
     echo "fourstore_usable=\"$fourstore_usable\""
     echo "fourstore_active=\"$fourstore_active\""
 
-%start -u @l_susr@
+%start -u @l_rusr@
     rcService fourstore enable yes || exit 0
     rcService fourstore active yes && exit 0
-    for database in $fourstore_databases; do
-    @l_prefix@/bin/4s-backend default
-    @l_prefix@/bin/4s-httpd -H "$fourstore_bind_addr" -p "$fourstore_bind_port" default
+    ( nohup @l_prefix@/bin/4s-backend -D \
+        default </dev/null >/dev/null 2>&1 &
+      echo $! >$fourstore_pidfile_backend
+    ) >/dev/null 2>&1
+    ( nohup @l_prefix@/bin/4s-httpd -D \
+        -H "$fourstore_bind_addr" \
+        -p "$fourstore_bind_port" \
+        default </dev/null >/dev/null 2>&1 &
+      echo $! >$fourstore_pidfile_httpd
+    ) >/dev/null 2>&1
 
-%stop -u @l_susr@
+%stop -u @l_rusr@
     rcService fourstore enable yes || exit 0
     rcService fourstore active no  && exit 0
     fourstore_signal TERM
     sleep 2
-    rm -f $fourstore_pidfile >/dev/null 2>&1 || true
+    rm -f $fourstore_pidfile_backend >/dev/null 2>&1 || true
+    rm -f $fourstore_pidfile_httpd   >/dev/null 2>&1 || true
 
-%restart -u @l_susr@
+%restart -u @l_rusr@
     rcService fourstore enable yes || exit 0
     rcService fourstore active no  && exit 0
     rc fourstore stop start
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     rcService fourstore enable yes || exit 0
     shtool rotate -f \
         -n ${fourstore_log_numfiles} -s ${fourstore_log_minsize} -d \
-        -z ${fourstore_log_complevel} -m 664 -o @l_susr@ -g @l_mgrp@ \
+        -z ${fourstore_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
         -P "${fourstore_log_prolog}" \
         -E "${fourstore_log_epilog}; rc fourstore restart" \
         $fourstore_logfile
