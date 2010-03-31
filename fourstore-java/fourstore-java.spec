@@ -27,14 +27,14 @@
 
 #   package information
 Name:         fourstore-java
-Summary:      SPARQL over HTTP Java API
+Summary:      SPARQL over HTTP Java API and CLI
 URL:          http://github.com/clarkparsia/4Store-API
-Vendor:       ?
+Vendor:       Michael Grove
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      GPL
+License:      Apache
 Version:      %{V_opkg}
 Release:      20100331
 
