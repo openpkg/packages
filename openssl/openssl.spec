@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_openssl 1.0.0
+%define       V_zlib    1.2.4
+
 #   package information
 Name:         openssl
 Summary:      Cryptography and SSL/TLS Toolkit
@@ -31,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        SSL
 License:      BSD-style
-Version:      1.0.0
-Release:      20100330
+Version:      %{V_openssl}
+Release:      20100331
 
 #   package options
 %option       with_zlib     no
@@ -40,13 +44,9 @@ Release:      20100330
 %option       with_threads  no
 %option       with_pic      no
 
-#   package options sanity check
-%if "%{with_zlib}" == "yes"
-    %{warn: WARNING: enabling ZLib compression causes packages depending on OpenSSL to fail building! }
-%endif
-
 #   list of sources
-Source0:      ftp://ftp.openssl.org/source/openssl-%{version}.tar.gz
+Source0:      ftp://ftp.openssl.org/source/openssl-%{V_openssl}.tar.gz
+Source1:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Patch0:       openssl.patch
 
 #   build information
@@ -67,20 +67,26 @@ PreReq:       zlib
     documentation.
 
 %track
-    prog openssl = {
-        version   = %{version}
+    prog openssl:openssl = {
+        version   = %{V_openssl}
         url       = ftp://ftp.openssl.org/source/
         regex     = openssl-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
+    }
+    prog openssl:zlib = {
+        version   = %{V_zlib}
+        url       = http://www.zlib.net/
+        regex     = zlib-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+%if "%{with_zlib}" == "yes"
+    %setup -q -D -T -a 1
+%endif
     %patch -p0
     %{l_shtool} subst \
         -e 's;-march=pentium;;g' \
         -e 's;-m486;-march=i486;g' \
-        -e 's;-DZLIB;%{l_cppflags} -DZLIB;' \
-        -e 's;-lz;%{l_ldflags} -lz;' \
         Configure
     %{l_shtool} subst \
         -e 's;BN_LLONG *;;' \
@@ -94,8 +100,26 @@ PreReq:       zlib
     %{l_shtool} subst \
         -e 's;^\(my $openssl\)\;;\1 = "%{l_prefix}/bin/openssl"\;;' \
         tools/c_rehash.in
+%if "%{with_zlib}" == "yes"
+    %{l_shtool} subst \
+        -e "s;\\(-DZLIB_SHARED\\);-I`pwd`/zlib-%{V_zlib} \\1;" \
+        Configure
+    %{l_shtool} subst \
+        -e 's;, "z",;, "%{l_prefix}/lib/openssl/zlib.so",;' \
+        crypto/comp/c_zlib.c
+%endif
 
 %build
+%if "%{with_zlib}" == "yes"
+    ( cd zlib-%{V_zlib}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+%endif
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
     options="no-shared no-dso"
 %if "%{with_pic}" == "yes"
@@ -112,7 +136,7 @@ PreReq:       zlib
     esac
 %endif
 %if "%{with_zlib}" == "yes"
-    options="$options zlib"
+    options="$options zlib-dynamic"
 %else
     options="$options no-zlib"
 %endif
@@ -149,6 +173,13 @@ PreReq:       zlib
           done
       done
     ) || exit $?
+%if "%{with_zlib}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openssl
+    %{l_shtool} install -c -m 644 \
+        zlib-%{V_zlib}/libz.so \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/openssl/zlib.so
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/openssl/openssl.cnf'
