@@ -1,0 +1,59 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.fourstore -- Run-Commands
+##
+
+%config
+    fourstore_enable="$openpkg_rc_def"
+    fourstore_bind_addr="127.0.0.1"
+    fourstore_bind_port="8081"
+    fourstore_log_prolog="true"
+    fourstore_log_epilog="true"
+    fourstore_log_numfiles="10"
+    fourstore_log_minsize="1M"
+    fourstore_log_complevel="9"
+
+%common
+    fourstore_pidfile="@l_prefix@/var/fourstore/run/fourstore.pid"
+    fourstore_logfile="@l_prefix@/var/fourstore/log/fourstore.log"
+    fourstore_signal () {
+        [ -f $fourstore_pidfile ] && kill -$1 `cat $fourstore_pidfile`
+    }
+
+%status -u @l_susr@ -o
+    fourstore_usable="unknown"
+    fourstore_active="no"
+    rcService fourstore enable yes && \
+        fourstore_signal 0 && fourstore_active="yes"
+    echo "fourstore_enable=\"$fourstore_enable\""
+    echo "fourstore_usable=\"$fourstore_usable\""
+    echo "fourstore_active=\"$fourstore_active\""
+
+%start -u @l_susr@
+    rcService fourstore enable yes || exit 0
+    rcService fourstore active yes && exit 0
+    for database in $fourstore_databases; do
+    @l_prefix@/bin/4s-backend default
+    @l_prefix@/bin/4s-httpd -H "$fourstore_bind_addr" -p "$fourstore_bind_port" default
+
+%stop -u @l_susr@
+    rcService fourstore enable yes || exit 0
+    rcService fourstore active no  && exit 0
+    fourstore_signal TERM
+    sleep 2
+    rm -f $fourstore_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_susr@
+    rcService fourstore enable yes || exit 0
+    rcService fourstore active no  && exit 0
+    rc fourstore stop start
+
+%daily -u @l_susr@
+    rcService fourstore enable yes || exit 0
+    shtool rotate -f \
+        -n ${fourstore_log_numfiles} -s ${fourstore_log_minsize} -d \
+        -z ${fourstore_log_complevel} -m 664 -o @l_susr@ -g @l_mgrp@ \
+        -P "${fourstore_log_prolog}" \
+        -E "${fourstore_log_epilog}; rc fourstore restart" \
+        $fourstore_logfile
+

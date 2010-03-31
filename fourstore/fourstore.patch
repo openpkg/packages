@@ -1,0 +1,255 @@
+Index: src/backend/Makefile
+--- src/backend/Makefile.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/backend/Makefile	2010-03-31 15:41:08.000000000 +0200
+@@ -28,30 +28,50 @@
+ 	@diff /tmp/tstest/qbtest.txt exemplar/qbtest.txt && echo "PASS" || echo "FAIL"
+ 
+ ibtest: ibtest.o backend.o import-backend.o query-backend.o ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ 
+ 4s-backend: server.o backend.o import-backend.o query-backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
+-	$(CC) $(LDFLAGS) -o 4s-backend $^
++	$(CC) -o 4s-backend $^ $(LDFLAGS) 
+ 
+-bctest: bctest.c ../common/timing.o lib4storage.a ../common/lib4store.a
+-treetest: treetest.c backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++bctest: bctest.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
++treetest: treetest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ revindextest: revindextest.o backend.o query-backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
+-rhashtest: rhashtest.c backend.o query-backend.o lib4storage.a ../common/lib4store.a
+-mhashtest: mhashtest.c backend.o query-backend.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
++rhashtest: rhashtest.o backend.o query-backend.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
++mhashtest: mhashtest.o backend.o query-backend.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ ptreetest: ptreetest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ ptabletest: ptabletest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ tbchaintest: tbchaintest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ listtest: listtest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ prefix-trie-test: prefix-trie.o prefix-trie-test.o ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ 
+ bcdump: bcdump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ treedump: treedump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ listdump: listdump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ resolvetest: resolvetest.o backend.o ../common/timing.o query-backend.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ rhashdump: rhashdump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ mhashdump: mhashdump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ ptreedump: ptreedump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ ptreebind: ptreebind.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ tbchaindump: tbchaindump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ 
+ lib4storage.a: $(LIB_OBJS) $(HEADERS)
+ 	ar rvu lib4storage.a $(LIB_OBJS)
+Index: src/backend/disk-space.c
+--- src/backend/disk-space.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/backend/disk-space.c	2010-03-31 15:40:46.000000000 +0200
+@@ -23,7 +23,7 @@
+ #include <string.h>
+ #include <errno.h>
+ #include <glib.h>
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__FreeBSD__)
+ #include <sys/vfs.h>
+ #endif
+ 
+Index: src/backend/mhash.c
+--- src/backend/mhash.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/backend/mhash.c	2010-03-31 15:40:46.000000000 +0200
+@@ -14,7 +14,7 @@
+     You should have received a copy of the GNU General Public License
+     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__FreeBSD__)
+ #define _XOPEN_SOURCE 500
+ #endif
+ #include <stdlib.h>
+Index: src/backend/ptree.c
+--- src/backend/ptree.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/backend/ptree.c	2010-03-31 15:40:46.000000000 +0200
+@@ -14,7 +14,7 @@
+     You should have received a copy of the GNU General Public License
+     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__FreeBSD__)
+ #define _XOPEN_SOURCE 500
+ #endif
+ #include <stdlib.h>
+Index: src/backend/rhash.c
+--- src/backend/rhash.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/backend/rhash.c	2010-03-31 15:40:46.000000000 +0200
+@@ -15,7 +15,7 @@
+     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__FreeBSD__)
+ #define _XOPEN_SOURCE 600
+ #endif
+ #include <stdlib.h>
+Index: src/common/4s-server.c
+--- src/common/4s-server.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/common/4s-server.c	2010-03-31 15:40:46.000000000 +0200
+@@ -36,6 +36,7 @@
+ #include <syslog.h>
+ #include <netdb.h>
+ #include <glib.h>
++#include <netinet/in.h>
+ 
+ static char *global_kb_name = NULL;
+ static float global_disk_limit = 0.0f;
+Index: src/common/msort.c
+--- src/common/msort.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/common/msort.c	2010-03-31 15:40:46.000000000 +0200
+@@ -18,7 +18,6 @@
+    Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+    02111-1307 USA.  */
+ 
+-#include <alloca.h>
+ #include <stdint.h>
+ #include <stdlib.h>
+ #include <string.h>
+Index: src/common/qsort.c
+--- src/common/qsort.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/common/qsort.c	2010-03-31 15:40:46.000000000 +0200
+@@ -21,7 +21,6 @@
+    Engineering a sort function; Jon Bentley and M. Douglas McIlroy;
+    Software - Practice and Experience; Vol. 23 (11), 1249-1265, 1993.  */
+ 
+-#include <alloca.h>
+ #include <limits.h>
+ #include <stdlib.h>
+ #include <string.h>
+Index: src/frontend/Makefile
+--- src/frontend/Makefile.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/frontend/Makefile	2010-03-31 15:40:46.000000000 +0200
+@@ -35,10 +35,10 @@
+ 	@./tests/run.pl
+ 
+ 4s-query: 4s-query.o query.o results.o query-data.o query-datatypes.o query-cache.o filter.o filter-datatypes.o order.o optimiser.o decimal.o import.o update.o ../common/lib4store.a ../common/libsort.a
+-	$(CC) $(LDFLAGS) $(readedit_ldflags) -o 4s-query $^
++	$(CC) -o 4s-query $^ $(LDFLAGS) $(readedit_ldflags) 
+ 
+ 4s-update: 4s-update.o update.o import.o ../common/lib4store.a
+-	$(CC) $(LDFLAGS) $(readedit_ldflags) -o 4s-update $^
++	$(CC) -o 4s-update $^ $(LDFLAGS) $(readedit_ldflags) 
+ 
+ decimal.o: decimal.h
+ 
+@@ -53,35 +53,40 @@
+ optimiser.o: debug.h
+ 
+ 4s-import: 4s-import.o import.o ../common/lib4store.a ../common/libsort.a
+-	$(CC) $(LDFLAGS) -o 4s-import $^
++	$(CC) -o 4s-import $^ $(LDFLAGS) 
+ 
+ 4s-delete-model: delete-model.o ../common/lib4store.a
+-	$(CC) $(LDFLAGS) -o 4s-delete-model $^
++	$(CC) -o 4s-delete-model $^ $(LDFLAGS) 
+ 
+ 4s-size: size.o ../common/lib4store.a
+-	$(CC) $(LDFLAGS) -o 4s-size $^
++	$(CC) -o 4s-size $^ $(LDFLAGS)
+ 
+ 4s-info: 4s-info.o query.o query-datatypes.o query-data.o query-cache.o order.o optimiser.o filter.o filter-datatypes.o results.o decimal.o import.o ../common/lib4store.a ../common/libsort.a
+-	$(CC) $(LDFLAGS) -o 4s-info $^
++	$(CC) -o 4s-info $^ $(LDFLAGS) 
+ 
+ 4s-restore: restore.o restore-trix.o ../common/lib4store.a ../common/libsort.a
+-	$(CC) $(LDFLAGS) -o 4s-restore $^
++	$(CC) -o 4s-restore $^ $(LDFLAGS) 
+ 
+ 4s-resolve: 4s-resolve.o ../common/lib4store.a ../common/libsort.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ 
+ 4s-bind: 4s-bind.o ../common/lib4store.a ../common/libsort.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ 
+ 4s-reverse-bind: 4s-reverse-bind.o ../common/lib4store.a ../common/libsort.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ 
+ 4s-dump: dump.o ../common/lib4store.a ../common/libsort.a
+-	$(CC) $(LDFLAGS) -o 4s-dump $^
++	$(CC) -o 4s-dump $^ $(LDFLAGS) 
+ 
+ 4s-indexes: 4s-indexes.o ../common/lib4store.a ../common/libsort.a
+-	$(CC) $(LDFLAGS) -o $@ $^
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ 
+ filter-test.o: filter-test.c
+ 	cc -c -std=gnu99 -Wall $(PROFILE) -g -I../ `pkg-config --cflags rasqal glib-2.0` `pcre-config --cflags` $^
+ 
+ filter-test: filter-test.o filter.o filter-datatypes.o query-data.o decimal.o ../common/lib4store.a ../common/libsort.a
++	$(CC) -o $@ $^ $(LDFLAGS) 
+ 
+ decimal-test: decimal-test.o decimal.o
++	$(CC) -o $@ $^ $(LDFLAGS) 
+Index: src/frontend/size.c
+--- src/frontend/size.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/frontend/size.c	2010-03-31 15:40:46.000000000 +0200
+@@ -91,8 +91,6 @@
+     printf("%5s%12lld%+12lld%12lld%12lld\n",
+            "TOTAL", total.quads_s, (total.quads_sr - total.quads_s),
+            total.models_s, total.resources);
+-    printf("\ncollision probability ≅ %.2Lf%%\n", 100.0 * (1.0 - expl(-(total.resources * (total.resources-1.0) / (2.0 * CONST_2to63)))));
+-
+     fsp_close_link(link);
+ }
+ 
+Index: src/http/Makefile
+--- src/http/Makefile.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/http/Makefile	2010-03-31 15:40:46.000000000 +0200
+@@ -22,4 +22,4 @@
+ 	rm -rf *.dSYM
+ 
+ 4s-httpd: httpd.o ../common/lib4store.a $(FRONTEND) ../common/libsort.a
+-	$(CC) $(LDFLAGS) -o $@ $^ `pcre-config --libs`
++	$(CC) -o $@ $^ `pcre-config --libs` $(LDFLAGS) 
+Index: src/utilities/Makefile
+--- src/utilities/Makefile.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/utilities/Makefile	2010-03-31 15:40:46.000000000 +0200
+@@ -26,20 +26,20 @@
+ 	rm -rf *.dSYM
+ 
+ 4s-backend-destroy: backend-destroy.o ../common/lib4store.a
+-	$(CC) $(LDFLAGS) -o 4s-backend-destroy $^
++	$(CC) -o 4s-backend-destroy $^ $(LDFLAGS) 
+ 
+ 4s-backend-copy: backend-copy.o ../common/lib4store.a ../backend/metadata.o ../common/datatypes.o 
+-	$(CC) $(LDFLAGS) -o 4s-backend-copy $^
++	$(CC) -o 4s-backend-copy $^ $(LDFLAGS) 
+ 
+ 4s-backend-setup: backend-setup.o ../backend/backend.o ../backend/lib4storage.a ../common/timing.o ../common/lib4store.a
+-	$(CC) $(LDFLAGS) -o 4s-backend-setup $^
++	$(CC) -o 4s-backend-setup $^ $(LDFLAGS) 
+ 
+ 4s-rid: 4s-rid.o ../common/lib4store.a
+-	$(CC) $(LDFLAGS) -o 4s-rid $^
++	$(CC) -o 4s-rid $^ $(LDFLAGS) 
+ 
+ 4s-backend-info: backend-info.o ../backend/backend.o ../backend/lib4storage.a ../common/timing.o ../common/lib4store.a
+-	$(CC) $(LDFLAGS) -o 4s-backend-info $^
++	$(CC) -o 4s-backend-info $^ $(LDFLAGS) 
+ 
+ 4s-backend-passwd: passwd.o ../backend/backend.o ../backend/lib4storage.a ../common/lib4store.a
+-	$(CC) $(LDFLAGS) -o 4s-backend-passwd $^
++	$(CC) -o 4s-backend-passwd $^ $(LDFLAGS) 
+ 
