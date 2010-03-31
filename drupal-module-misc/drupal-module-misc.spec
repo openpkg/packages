@@ -118,7 +118,7 @@
 %define       V_module_menu_breadcrumb     6.x-1.3
 %define       V_module_menutree            6.x-1.4
 %define       V_module_modr8               6.x-1.1
-%define       V_module_multisite_manager   6.x-1.0-alpha1
+%define       V_module_multisite_manager   6.x-1.0
 %define       V_module_multisite_search    6.x-1.1
 %define       V_module_nice_menus          6.x-1.3
 %define       V_module_node_clone          6.x-1.0
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100328
+Release:      20100331
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
