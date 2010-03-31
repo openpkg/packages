@@ -303,3 +303,15 @@ Index: src/utilities/Makefile
 -	$(CC) $(LDFLAGS) -o 4s-backend-passwd $^
 +	$(CC) -o 4s-backend-passwd $^ $(LDFLAGS) 
  
+Index: src/backend/backend.c
+--- src/backend/backend.c.orig	2010-02-15 14:58:54.000000000 +0100
++++ src/backend/backend.c	2010-03-31 21:32:00.000000000 +0200
+@@ -532,7 +532,7 @@
+     if (files & FS_OPEN_LEX && !be->res) {
+         be->res = fs_rhash_open(be, "res", flags);
+         if (!be->res) {
+-            fs_error(LOG_ERR, "failed to open resurce file");
++            fs_error(LOG_ERR, "failed to open resource file");
+ 
+             return 1;
+         }

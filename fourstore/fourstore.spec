@@ -130,7 +130,7 @@ PreReq:       readline, ncurses
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} fourstore stop 2>/dev/null
-        rm -f $RPM_INSTALL_PREFIX/var/fourstore/db/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/fourstore/db/* >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/fourstore/log/* >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/fourstore/run/* >/dev/null 2>&1 || true
     fi
