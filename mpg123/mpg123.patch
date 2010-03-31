@@ -1,6 +1,6 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2010-03-21 22:31:02.000000000 +0100
-+++ src/Makefile.in	2010-03-23 08:42:43.000000000 +0100
+--- src/Makefile.in.orig	2010-03-31 02:12:14.000000000 +0200
++++ src/Makefile.in	2010-03-31 09:56:11.000000000 +0200
 @@ -91,7 +91,7 @@
  tests_seek_whence_OBJECTS = $(am_tests_seek_whence_OBJECTS)
  am_tests_text_OBJECTS = text.$(OBJEXT) compat.$(OBJEXT)
@@ -10,18 +10,18 @@ Index: src/Makefile.in
  depcomp = $(SHELL) $(top_srcdir)/build/depcomp
  am__depfiles_maybe = depfiles
  am__mv = mv -f
-@@ -351,7 +351,7 @@
+@@ -352,7 +352,7 @@
  top_srcdir = @top_srcdir@
  AM_CPPFLAGS = -DPKGLIBDIR="\"$(pkglibdir)\""
- mpg123_LDADD = $(LIBLTDL) libmpg123/lib@LIBNAME@.la @MODULE_OBJ@ @OUTPUT_OBJ@ @OUTPUT_LIBS@
+ mpg123_LDADD = $(LIBLTDL) libmpg123/libmpg123.la @MODULE_OBJ@ @OUTPUT_OBJ@ @OUTPUT_LIBS@
 -mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ @OUTPUT_LDFLAGS@
 +mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ @OUTPUT_LDFLAGS@ -static
  # Just mpg123_INCLUDES has no effect on build! Trying that before reverting to AM_CPPFLAGS.
  INCLUDES = $(LTDLINCL) -I$(top_builddir)/src/libmpg123 -I$(top_srcdir)/src/libmpg123
  # libltdl is not mentioned here... it's not that trivial
 Index: src/output/Makefile.in
---- src/output/Makefile.in.orig	2010-03-21 22:31:02.000000000 +0100
-+++ src/output/Makefile.in	2010-03-23 08:14:08.000000000 +0100
+--- src/output/Makefile.in.orig	2010-03-31 02:12:14.000000000 +0200
++++ src/output/Makefile.in	2010-03-31 09:52:06.000000000 +0200
 @@ -316,7 +316,7 @@
  	$(CFLAGS) $(output_win32_la_LDFLAGS) $(LDFLAGS) -o $@
  @HAVE_MODULES_TRUE@@HAVE_WIN32_TRUE@am_output_win32_la_rpath = -rpath \
