@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Freely distributable via publicly accessible on-line media
-Version:      9.9.6
-Release:      20100227
+Version:      9.9.7
+Release:      20100401
 
 #   list of sources
 Source0:      http://www.delegate.org/anonftp/DeleGate/delegate%{version}.tar.gz
