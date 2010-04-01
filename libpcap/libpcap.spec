@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_tarball 1.1.0
+%define       V_subdir  1.1
+
 #   package information
 Name:         libpcap
 Summary:      Network Packet Capture Library
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Capturing
 License:      GPL
-Version:      1.1
-Release:      20100331
+Version:      %{V_tarball}
+Release:      20100401
 
 #   list of sources
-Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
+Source0:      http://www.tcpdump.org/release/libpcap-%{V_tarball}.tar.gz
 Patch0:       libpcap.patch
 
 #   build information
@@ -51,13 +55,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog libpcap = {
-        version   = %{version}
+        version   = %{V_tarball}
         url       = http://www.tcpdump.org/release/
         regex     = libpcap-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n libpcap-%{V_subdir}
     %patch -p0
 
 %build
