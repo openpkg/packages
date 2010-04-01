@@ -149,7 +149,7 @@
     Publisher: Coji Morishita
     Author:    Coji Morishita
 
-  o Font:      Junicode (Junius-Unicode)
+  o Font:      Junius & Junius-Unicode
     Homepage:  http://junicode.sourceforge.net/
     Publisher: Peter S. Baker et al.
     Author:    Peter S. Baker et al.
