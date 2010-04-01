@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_tarball 4.1.0
+%define       V_subdir  4.1
+
 #   package information
 Name:         tcpdump
 Summary:      Network Packet Dumping Tool
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Capturing
 License:      GPL
-Version:      4.1
-Release:      20100331
+Version:      %{V_tarball}
+Release:      20100401
 
 #   list of sources
-Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
+Source0:      http://www.tcpdump.org/release/tcpdump-%{V_tarball}.tar.gz
 Patch0:       tcpdump.patch
 
 #   build information
@@ -51,13 +55,13 @@ PreReq:       libpcap, openssl
 
 %track
     prog tcpdump = {
-        version   = %{version}
+        version   = %{V_tarball}
         url       = http://www.tcpdump.org/release/
         regex     = tcpdump-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n tcpdump-%{V_subdir}
     %patch -p0
 
 %build
