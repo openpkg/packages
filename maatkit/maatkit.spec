@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      5899
-Release:      20100302
+Version:      6070
+Release:      20100402
 
 #   list of sources
 Source0:      http://maatkit.googlecode.com/files/maatkit-%{version}.tar.gz
