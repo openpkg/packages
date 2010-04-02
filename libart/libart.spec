@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_major  2.3
-%define       V_minor  20
+%define       V_minor  21
 
 #   package information
 Name:         libart
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080130
+Release:      20100402
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2
@@ -77,9 +77,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
         -e 's;XXX;libart-2.0.pc;g' \
         configure \
         Makefile.in
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
 
 %build
     CC="%{l_cc}" \
