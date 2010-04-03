@@ -37,11 +37,12 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_snapshot}
-Release:      20100320
+Release:      20100403
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_snapshot}.tar.gz
 Source1:      http://download.savannah.gnu.org/releases/freetype/freetype-%{V_freetype}.tar.gz
+Source2:      fontconvert.sh
 Patch0:       fontforge.patch
 
 #   build information
@@ -120,6 +121,8 @@ PreReq:       jpeg, tiff, giflib, png12, zlib, libiconv, freetype
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share >/dev/null 2>&1 || true
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE fontconvert.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/fontconvert
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
