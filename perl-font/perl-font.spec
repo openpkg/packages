@@ -23,8 +23,8 @@
 
 #   versions of individual parts
 %define       V_perl                    5.10
-%define       V_font_ttf                0.45
-%define       V_font_ttf_scripts        0.13
+%define       V_font_ttf                20100403
+%define       V_font_ttf_scripts        20100403
 %define       V_font_afm                1.20
 %define       V_font_tfm                0.130
 %define       V_font_freetype           0.03
@@ -44,8 +44,8 @@ Version:      %{V_perl}
 Release:      20100403
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Font/Font-TTF-%{V_font_ttf}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Font/Font-TTF-Scripts-%{V_font_ttf_scripts}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/font-ttf/Font-TTF-%{V_font_ttf}.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/font-ttf/Font-TTF-scripts-%{V_font_ttf_scripts}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Font/Font-AFM-%{V_font_afm}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Font/Font-TFM-%{V_font_tfm}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Font/Font-FreeType-%{V_font_freetype}.tar.gz
@@ -70,13 +70,13 @@ PreReq:       freetype
 %track
     prog perl-font:Font-TTF = {
         version   = %{V_font_ttf}
-        url       = http://www.cpan.org/modules/by-module/Font/
+        url       = http://download.openpkg.org/components/versioned/font-ttf/
         regex     = Font-TTF-(__VER__)\.tar\.gz
     }
-    prog perl-font:Font-TTF-Script = {
+    prog perl-font:Font-TTF-Scripts = {
         version   = %{V_font_ttf_scripts}
-        url       = http://www.cpan.org/modules/by-module/Font/
-        regex     = Font-TTF-Script-(__VER__)\.tar\.gz
+        url       = http://download.openpkg.org/components/versioned/font-ttf/
+        regex     = Font-TTF-scripts-(__VER__)\.tar\.gz
     }
     prog perl-font:Font-AFM = {
         version   = %{V_font_afm}
@@ -113,7 +113,7 @@ PreReq:       freetype
         Font-FreeType-%{V_font_freetype}/Makefile.PL
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
-        Font-TTF-Scripts/scripts/*
+        Font-TTF-scripts/scripts/*
 
 %build
 
