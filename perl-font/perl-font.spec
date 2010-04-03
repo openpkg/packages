@@ -24,9 +24,11 @@
 #   versions of individual parts
 %define       V_perl                    5.10
 %define       V_font_ttf                0.45
+%define       V_font_ttf_scripts        0.13
 %define       V_font_afm                1.20
 %define       V_font_tfm                0.130
 %define       V_font_freetype           0.03
+%define       V_font_glyphnames         0.03a
 
 #   package information
 Name:         perl-font
@@ -39,13 +41,15 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090904
+Release:      20100403
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Font/Font-TTF-%{V_font_ttf}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Font/Font-AFM-%{V_font_afm}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Font/Font-TFM-%{V_font_tfm}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Font/Font-FreeType-%{V_font_freetype}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Font/Font-TTF-Scripts-%{V_font_ttf_scripts}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/Font/Font-AFM-%{V_font_afm}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/Font/Font-TFM-%{V_font_tfm}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/Font/Font-FreeType-%{V_font_freetype}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Font/Font-GlyphNames-%{V_font_glyphnames}.tar.gz
 Patch0:       perl-font.patch
 
 #   build information
@@ -57,15 +61,22 @@ PreReq:       freetype
 %description
     Perl modules for use with Fonts:
     - Font::TTF (%{V_font_ttf})
+    - Font::TTF::Scripts (%{V_font_ttf_scripts})
     - Font::AFM (%{V_font_afm})
     - Font::TFM (%{V_font_tfm})
     - Font::FreeType (%{V_font_freetype})
+    - Font::Glyphnames (%{V_font_glyphnames})
 
 %track
     prog perl-font:Font-TTF = {
         version   = %{V_font_ttf}
         url       = http://www.cpan.org/modules/by-module/Font/
         regex     = Font-TTF-(__VER__)\.tar\.gz
+    }
+    prog perl-font:Font-TTF-Script = {
+        version   = %{V_font_ttf_scripts}
+        url       = http://www.cpan.org/modules/by-module/Font/
+        regex     = Font-TTF-Script-(__VER__)\.tar\.gz
     }
     prog perl-font:Font-AFM = {
         version   = %{V_font_afm}
@@ -82,17 +93,27 @@ PreReq:       freetype
         url       = http://www.cpan.org/modules/by-module/Font/
         regex     = Font-FreeType-(__VER__)\.tar\.gz
     }
+    prog perl-font:Font-Glyphnames = {
+        version   = %{V_font_glyphnames}
+        url       = http://www.cpan.org/modules/by-module/Font/
+        regex     = Font-Glyphnames-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
     %patch -p0
     %{l_shtool} subst \
         -e 's;\(-lfreetype\);%{l_ldflags} \1;' \
         -e 's;-I/usr/include/freetype2;%{l_cppflags};' \
         Font-FreeType-%{V_font_freetype}/Makefile.PL
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
+        Font-TTF-Scripts/scripts/*
 
 %build
 
@@ -102,6 +123,8 @@ PreReq:       freetype
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE5} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
