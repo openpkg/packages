@@ -58,6 +58,7 @@
 %define       V_junius        20100331
 %define       V_aller         20090423
 %define       V_kaffeesatz    20100115
+%define       V_vollkorn      20090424
 
 #   package information
 Name:         fonts-free
@@ -111,8 +112,9 @@ Source34:     http://download.openpkg.org/components/versioned/fonts-free/junius
 Source35:     http://download.openpkg.org/components/versioned/fonts-free/juniusstandard-%{V_junius}.zip
 Source36:     http://download.openpkg.org/components/versioned/fonts-free/Aller-%{V_aller}.zip
 Source37:     http://download.openpkg.org/components/versioned/fonts-free/YanoneKaffeesatz-%{V_kaffeesatz}.zip
-Source38:     fonts-free.txt
-Source39:     fonts-free.conf
+Source38:     http://download.openpkg.org/components/versioned/fonts-free/vollkorn-%{V_vollkorn}.otf
+Source39:     fonts-free.txt
+Source40:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, cabextract, xz
@@ -125,7 +127,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     Gentium, Lido, Union, Delicious, Fontin, URW++ PS Fonts, FreeFont,
     ArkPandora, Microsoft CoreFonts, Libertine, Asana Math, UniFont,
     Tuffy, Komika Hands, Graublau Sans Web, M+ Outline, Junius &
-    Junius-Unicode, Aller, and Kaffesatz.
+    Junius-Unicode, Aller, Kaffesatz and Vollkorn.
 
 %track
     prog fonts-free:liberation = {
@@ -288,6 +290,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         version   = %{V_kaffeesatz}
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = YanoneKaffeesatz-(__VER__)\.zip
+    }
+    prog fonts-free:vollkorn = {
+        version   = %{V_vollkorn}
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
+        regex     = vollkorn-(__VER__)\.otf
     }
 
 %prep
@@ -544,6 +551,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/YanoneKaffeesatz
     cp YanoneKaffeesatz*.otf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/YanoneKaffeesatz/
+
+    #   install font: Vollkorn
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vollkorn
+    cp %{SOURCE vollkorn-%{V_vollkorn}.otf} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vollkorn/Vollkorn.otf
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \

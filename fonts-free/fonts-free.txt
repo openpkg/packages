@@ -164,3 +164,8 @@
     Publisher: Yanone
     Author:    Yanone
 
+  o Font:      Vollkorn
+    Homepage:  http://friedrichalthausen.de/2006/01/01/vollkorn/
+    Publisher: Friedrich Althausen
+    Author:    Friedrich Althausen
+
