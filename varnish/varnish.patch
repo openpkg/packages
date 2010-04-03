@@ -1,21 +1,23 @@
 Index: bin/varnishd/common.h
---- bin/varnishd/common.h.orig	2009-02-12 12:15:25 +0100
-+++ bin/varnishd/common.h	2009-03-27 13:09:35 +0100
-@@ -52,3 +52,8 @@
- 		fprintf(stderr, "Error: " __VA_ARGS__);		\
- 		exit(2);					\
- 	} while (0);
-+
+--- bin/varnishd/common.h.orig	2010-03-24 10:44:13.000000000 +0100
++++ bin/varnishd/common.h	2010-04-03 09:54:56.000000000 +0200
+@@ -52,6 +52,10 @@
+ 
+ #define TRUST_ME(ptr)	((void*)(uintptr_t)(ptr))
+ 
 +#ifndef NAN
 +#define NAN (__builtin_nanf(""))
 +#endif
 +
+ /* Really belongs in mgt.h, but storage_file chokes on both */
+ void mgt_child_inherit(int fd, const char *what);
+ 
 Index: bin/varnishd/mgt_child.c
---- bin/varnishd/mgt_child.c.orig	2009-02-12 12:15:25 +0100
-+++ bin/varnishd/mgt_child.c	2009-03-27 13:09:35 +0100
-@@ -238,6 +238,21 @@
+--- bin/varnishd/mgt_child.c.orig	2010-03-24 10:44:13.000000000 +0100
++++ bin/varnishd/mgt_child.c	2010-04-03 09:54:56.000000000 +0200
+@@ -272,6 +272,21 @@
  	struct vev *e;
- 	int i, cp[2];
+ 	int i, j, cp[2];
  
 +#ifdef OPKG_PIDFILE
 +	{
@@ -35,16 +37,87 @@ Index: bin/varnishd/mgt_child.c
  	if (child_state != CH_STOPPED && child_state != CH_DIED)
  		return;
  
-Index: configure
---- configure.orig	2009-02-12 12:15:43 +0100
-+++ configure	2009-03-27 13:10:04 +0100
-@@ -26417,9 +26417,6 @@
- 	VCC_CC="$ac_cv_env_VCC_CC_value"
- else
- 	case $target in
--	*-*-solaris*)
--		VCC_CC="cc -Kpic -G -o %o %s"
--		;;
- 	*-*-darwin*)
- 		VCC_CC="exec cc -dynamiclib -Wl,-undefined,dynamic_lookup -o %o %s"
- 		;;
+Index: bin/varnishhist/Makefile.in
+--- bin/varnishhist/Makefile.in.orig	2010-03-24 10:49:45.000000000 +0100
++++ bin/varnishhist/Makefile.in	2010-04-03 09:58:55.000000000 +0200
+@@ -238,9 +238,9 @@
+ dist_man_MANS = varnishhist.1
+ varnishhist_SOURCES = varnishhist.c
+ varnishhist_LDADD = \
++	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	$(top_builddir)/lib/libvarnish/libvarnish.la \
+ 	$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
+-	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	-lm \
+ 	${CURSES_LIBS} ${PTHREAD_LIBS}
+ 
+Index: bin/varnishncsa/Makefile.in
+--- bin/varnishncsa/Makefile.in.orig	2010-03-24 10:49:45.000000000 +0100
++++ bin/varnishncsa/Makefile.in	2010-04-03 09:58:13.000000000 +0200
+@@ -238,9 +238,9 @@
+ dist_man_MANS = varnishncsa.1
+ varnishncsa_SOURCES = varnishncsa.c
+ varnishncsa_LDADD = \
++	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	$(top_builddir)/lib/libvarnish/libvarnish.la \
+ 	$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
+-	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	${PTHREAD_LIBS}
+ 
+ all: all-am
+Index: bin/varnishreplay/Makefile.in
+--- bin/varnishreplay/Makefile.in.orig	2010-03-24 10:49:45.000000000 +0100
++++ bin/varnishreplay/Makefile.in	2010-04-03 09:58:01.000000000 +0200
+@@ -240,9 +240,9 @@
+ 	varnishreplay.c
+ 
+ varnishreplay_LDADD = \
++	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	$(top_builddir)/lib/libvarnish/libvarnish.la \
+ 	$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
+-	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	${PTHREAD_LIBS} ${NET_LIBS}
+ 
+ all: all-am
+Index: bin/varnishstat/Makefile.in
+--- bin/varnishstat/Makefile.in.orig	2010-03-24 10:49:45.000000000 +0100
++++ bin/varnishstat/Makefile.in	2010-04-03 09:59:10.000000000 +0200
+@@ -239,9 +239,9 @@
+ dist_man_MANS = varnishstat.1
+ varnishstat_SOURCES = varnishstat.c
+ varnishstat_LDADD = \
++	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	$(top_builddir)/lib/libvarnish/libvarnish.la \
+ 	$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
+-	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	${CURSES_LIBS} ${RT_LIBS} ${PTHREAD_LIBS}
+ 
+ all: all-am
+Index: bin/varnishtest/Makefile.in
+--- bin/varnishtest/Makefile.in.orig	2010-03-24 10:49:46.000000000 +0100
++++ bin/varnishtest/Makefile.in	2010-04-03 09:58:39.000000000 +0200
+@@ -254,9 +254,9 @@
+ 		vtc_varnish.c
+ 
+ varnishtest_LDADD = \
++		$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 		$(top_builddir)/lib/libvarnish/libvarnish.la \
+ 		$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
+-		$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 		${PTHREAD_LIBS}
+ 
+ EXTRA_DIST = $(top_srcdir)/bin/varnishtest/tests/*.vtc \
+Index: bin/varnishtop/Makefile.in
+--- bin/varnishtop/Makefile.in.orig	2010-03-24 10:49:46.000000000 +0100
++++ bin/varnishtop/Makefile.in	2010-04-03 09:59:23.000000000 +0200
+@@ -238,9 +238,9 @@
+ dist_man_MANS = varnishtop.1
+ varnishtop_SOURCES = varnishtop.c
+ varnishtop_LDADD = \
++	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	$(top_builddir)/lib/libvarnish/libvarnish.la \
+ 	$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
+-	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	${CURSES_LIBS} ${PTHREAD_LIBS}
+ 
+ all: all-am
