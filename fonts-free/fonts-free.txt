@@ -154,3 +154,8 @@
     Publisher: Peter S. Baker et al.
     Author:    Peter S. Baker et al.
 
+  o Font:      Aller
+    Homepage:  http://www.dmjx.dk/international/press/font.html
+    Publisher: Danish School of Media and Journalism (DSMJ)
+    Author:    Henrik Birkvig (from Dalton Maag)
+

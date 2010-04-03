@@ -56,6 +56,7 @@
 %define       V_mplusoutline  TESTFLIGHT-029
 %define       V_junicode      0-6-17
 %define       V_junius        20100331
+%define       V_aller         20090423
 
 #   package information
 Name:         fonts-free
@@ -68,7 +69,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20100401
+Release:      20100403
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -107,8 +108,9 @@ Source32:     http://iij.dl.sourceforge.jp/mplus-fonts/6650/mplus-%{V_mplusoutli
 Source33:     http://switch.dl.sourceforge.net/junicode/junicode-%{V_junicode}.zip
 Source34:     http://download.openpkg.org/components/versioned/fonts-free/juniusmodern-%{V_junius}.zip
 Source35:     http://download.openpkg.org/components/versioned/fonts-free/juniusstandard-%{V_junius}.zip
-Source36:     fonts-free.txt
-Source37:     fonts-free.conf
+Source36:     http://download.openpkg.org/components/versioned/fonts-free/Aller-%{V_aller}.zip
+Source37:     fonts-free.txt
+Source38:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, cabextract, xz
@@ -274,6 +276,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = juniusstandard-(__VER__)\.zip
     }
+    prog fonts-free:aller = {
+        version   = %{V_aller}
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
+        regex     = Aller-(__VER__)\.zip
+    }
 
 %prep
     (
@@ -311,6 +318,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %setup -q -T -D -a 33
     %setup -q -T -D -a 34
     %setup -q -T -D -a 35
+    %setup -q -T -D -a 36
 
 %build
 
@@ -515,6 +523,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Junius/
     cp junicode/fonts/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Junius/
+
+    #   install font: Aller
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Aller
+    cp Aller/*.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Aller/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
