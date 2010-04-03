@@ -117,7 +117,7 @@ Source39:     fonts-free.txt
 Source40:     fonts-free.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, cabextract, xz
+BuildPreReq:  OpenPKG, openpkg >= 20100101, cabextract, xz
 PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
 
 %description
@@ -303,13 +303,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     ) || true
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %{l_prefix}/bin/unzip -q -x %{SOURCE3}
-    %{l_prefix}/bin/unzip -q -x %{SOURCE4}
-    %{l_prefix}/bin/unzip -q -x %{SOURCE5}
+    %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
     %setup -q -T -D -a 6
-    %{l_prefix}/bin/unzip -q -x %{SOURCE7}
-    %{l_prefix}/bin/unzip -q -x %{SOURCE8}
-    %{l_prefix}/bin/unzip -q -x %{SOURCE9}
+    %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
@@ -319,15 +319,15 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %setup -q -T -D -a 18
     %setup -q -T -D -a 19
     xz -d -c %{SOURCE20} | %{l_tar} xf -
-    %{l_prefix}/bin/unzip -q -x %{SOURCE21}
-    %{l_prefix}/bin/unzip -q -x %{SOURCE23}
-    %{l_prefix}/bin/unzip -q -x %{SOURCE24}
-    %{l_prefix}/bin/unzip -q -o -x %{SOURCE25}
-    %{l_prefix}/bin/unzip -q -o -x %{SOURCE26}
-    %{l_prefix}/bin/unzip -q -o -x %{SOURCE27}
-    %{l_prefix}/bin/unzip -q -o -x %{SOURCE28}
-    %{l_prefix}/bin/unzip -q -o -x %{SOURCE29}
-    %{l_prefix}/bin/unzip -q -o -x %{SOURCE30}
+    %setup -q -T -D -a 21
+    %setup -q -T -D -a 23
+    %setup -q -T -D -a 24
+    %setup -q -T -D -a 25
+    %setup -q -T -D -a 26
+    %setup -q -T -D -a 27
+    %setup -q -T -D -a 28
+    %setup -q -T -D -a 29
+    %setup -q -T -D -a 30
     %setup -q -T -D -a 31
     %setup -q -T -D -a 32
     %setup -q -T -D -a 33
