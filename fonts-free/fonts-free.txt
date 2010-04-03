@@ -159,3 +159,8 @@
     Publisher: Danish School of Media and Journalism (DSMJ)
     Author:    Henrik Birkvig (from Dalton Maag)
 
+  o Font:      Kaffesatz
+    Homepage:  http://www.yanone.de/typedesign/kaffeesatz/
+    Publisher: Yanone
+    Author:    Yanone
+
