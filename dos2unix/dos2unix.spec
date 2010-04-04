@@ -23,7 +23,7 @@
 
 #   package information
 Name:         dos2unix
-Summary:      DOS/MAC to UNUIX Text File Format Converter
+Summary:      DOS/MAC to UNIX Text File Format Converter
 URL:          http://www.gnu.org/software/recode/
 Vendor:       Benjamin Lin, Erwin Waterlander
 Packager:     OpenPKG Foundation e.V.
@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Charset
 License:      GPL
-Version:      5.0
-Release:      20100306
+Version:      5.1
+Release:      20100404
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~waterlan/dos2unix/dos2unix-%{version}.tar.gz
@@ -68,11 +68,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -s -m 755 \
         dos2unix $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        dos2unix.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        man/man1/dos2unix.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -s -m 755 \
         unix2dos $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        unix2dos.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} mkln \
         $RPM_BUILD_ROOT%{l_prefix}/bin/dos2unix \
         $RPM_BUILD_ROOT%{l_prefix}/bin/mac2unix
@@ -81,9 +79,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/bin/unix2mac
     %{l_shtool} mkln \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/dos2unix.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/unix2dos.1
+    %{l_shtool} mkln \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/dos2unix.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/mac2unix.1
     %{l_shtool} mkln \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/unix2dos.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/dos2unix.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/unix2mac.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
