@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Fonts
 License:      MIT
 Version:      20100403
-Release:      20100403
+Release:      20100404
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/font-optimizer/font-optimizer-%{version}.tar.gz
@@ -48,7 +48,7 @@ PreReq:       perl, perl-font
     A small toolkit for font subsetting, optimizing and obfuscation.
 
 %track
-    font-optimizer = {
+    prog font-optimizer = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/font-optimizer/
         regex     = font-optimizer-(__VER__)\.tar\.gz
