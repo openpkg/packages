@@ -29,7 +29,7 @@ Vendor:       Philip Taylor
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Fonts
+Group:        Typesetting
 License:      MIT
 Version:      20100403
 Release:      20100405
