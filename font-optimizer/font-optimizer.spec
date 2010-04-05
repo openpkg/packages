@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Fonts
 License:      MIT
 Version:      20100403
-Release:      20100404
+Release:      20100405
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/font-optimizer/font-optimizer-%{version}.tar.gz
+Source1:      font-fixname.pl
 Patch0:       font-optimizer.patch
 
 #   build information
@@ -69,6 +70,8 @@ PreReq:       perl, perl-font
             $program.pl $RPM_BUILD_ROOT%{l_prefix}/bin/font-$program
     done
     cp -r Font $RPM_BUILD_ROOT%{l_prefix}/lib/font-optimizer/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE font-fixname.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/font-fixname
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
