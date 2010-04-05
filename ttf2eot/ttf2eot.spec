@@ -33,7 +33,7 @@ Vendor:       Taviso
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Fonts
+Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
 Release:      20100405
