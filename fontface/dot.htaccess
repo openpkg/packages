@@ -1,0 +1,29 @@
+##
+##  .htaccess -- Apache Per-Directory Configuration
+##
+
+#   do not generate auto-index of directory
+Options -Indexes
+
+#   attempt to prevent that fonts are loaded without our pages
+<IfModule rewrite_module>
+    # RewriteEngine on 
+    # RewriteCond   %{HTTP_REFERER} !^http?://([^.]+\.)*example\.com/.*$ [NC]
+    # RewriteRule   \.(eot|woff|otf|ttf|svg|cufon)$ - [NC,F,L] 
+</IfModule>
+
+#   provide reasonable MIME content-types
+<IfModule mime_module>
+    AddType application/vnd.ms-fontobject eot
+    AddType application/x-font-woff       woff
+    AddType application/x-font-otf        otf
+    AddType application/x-font-ttf        ttf
+    AddType image/svg+xml                 svg
+    AddType text/json                     cufon
+</IfModule>
+
+#   compress all fonts (except already compressed WOFF)
+<IfModule deflate_module>
+    AddOutputFilter DEFLATE eot otf ttf svg cufon
+</IfModule>
+

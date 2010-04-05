@@ -38,6 +38,7 @@ Release:      20100405
 Source0:      fontface.pl
 Source1:      fontface.pod
 Source2:      fontface.js
+Source3:      dot.htaccess
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -66,11 +67,15 @@ PreReq:       perl, perl-sys, fontforge, font-optimizer, ttf2eot, cufon
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fontface
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE fontface.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/fontface
+        %{SOURCE fontface.pl} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/fontface
     %{l_shtool} install -c -m 755 \
-        fontface.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        fontface.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE fontface.js} $RPM_BUILD_ROOT%{l_prefix}/share/fontface/
+        %{SOURCE fontface.js} \
+        %{SOURCE dot.htaccess} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fontface/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
