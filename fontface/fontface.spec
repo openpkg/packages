@@ -66,7 +66,7 @@ PreReq:       perl, perl-sys, fontforge, font-optimizer, ttf2eot, cufon
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fontface
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE fontface.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/
+        %{SOURCE fontface.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/fontface
     %{l_shtool} install -c -m 755 \
         fontface.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
