@@ -129,7 +129,7 @@
                         (function (el, font_family) {
                             setTimeout(function () {
                                 el.style.fontFamily = font_family;
-                            }, 2000);
+                            }, 10);
                         })(node, font_family);
                     }
                 }

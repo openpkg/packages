@@ -9,6 +9,7 @@
 #   external requirements
 use IO::All;
 use Getopt::Long;
+use POSIX;
 
 #   parse command line arguments
 my $opt = {
@@ -135,6 +136,17 @@ if ($xml =~ m/\s+font-style="(.+?)"/s)   { $font_style   = $1; }
 if ($xml =~ m/\s+font-stretch="(.+?)"/s) { $font_stretch = $1; }
 if ($xml =~ m/\s+font-variant="(.+?)"/s) { $font_variant = $1; }
 if ($xml =~ m/<font\s+id="(.+?)"/s)      { $font_svgid   = $1; }
+
+#   fix weight
+if ($font_weight =~ m/^\d+$/) {
+    #    While Firefox, Internet Explorer and Opera have no problem
+    #    with "font-weight" which is not a multiple of 100, OmniWeb,
+    #    Safari and Chrome dislike it and seem to treat the font then
+    #    incorrectly. So, always round down to the next multiple of 100.
+    if ((0+$font_weight) % 100 != 0) {
+        $font_weight = "" . POSIX::floor($font_weight);
+    }
+}
 
 #   determine font name and version via explicit query
 my $fontforge = {};
