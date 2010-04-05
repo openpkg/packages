@@ -29,10 +29,10 @@ Vendor:       Just van Rossum
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Graphics
+Group:        Typesetting
 License:      BSD
 Version:      2.3
-Release:      20100319
+Release:      20100405
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/fonttools/fonttools-%{version}.tar.gz
