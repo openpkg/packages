@@ -33,10 +33,10 @@ Vendor:       Taviso
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Graphics
+Group:        Fonts
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100314
+Release:      20100405
 
 #   list of sources
 Source0:      http://ttf2eot.googlecode.com/files/ttf2eot-%{V_dist}.tar.gz
