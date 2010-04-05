@@ -34,10 +34,10 @@ Vendor:       Francois Pinard
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Graphics
+Group:        Typesetting
 License:      GPL
 Version:      %{V_snapshot}
-Release:      20100403
+Release:      20100405
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_snapshot}.tar.gz
