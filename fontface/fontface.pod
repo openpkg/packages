@@ -1,0 +1,136 @@
+##
+##  fontface -- Font Preparation for Web usage via CSS @font-face
+##  Copyright (c) 2010 Ralf S. Engelschall <rse@engelschall.com>
+##  Licensed under GPL <http://www.gnu.org/licenses/gpl.txt>
+##  fontface.pod: Tool Manual Page (language: Perl/POD)
+##
+
+=pod
+
+=head1 NAME
+
+fontface - Font Preparation for Web usage via CSS @font-face
+
+=head1 SYNOPSIS
+
+B<fontface>
+[B<-t>, B<--trace>]
+[B<-v>, B<--verbose>]
+[B<-o>, B<--outputdir> I<directory>]
+[B<-u>, B<--unicode> I<unicode-range>]
+[B<-x>, B<--scale> I<em-units>]
+[B<-s>, B<--simplify> I<em-units>]
+[B<-k>, B<--nokerning>]
+[B<-l>, B<--nolocal>]
+[B<--fontforge> I<path-to-fontforge>]
+[B<--ttf2eot> I<path-to-ttf2eot>]
+[B<--cufon> I<path-to-cufon>]
+I<input-font>
+
+=head1 DESCRIPTION
+
+B<fontface> is a Unix command-line tool (and a small companion
+JavaScript library) for converting an OpenType Font (OTF) or TrueType
+Font (TTF) into appropriate formats for cross-browser use on the Web via
+the CSS C<@font-face> selector. B<fontface> requires the font conversion
+tools B<fontforge>(1), B<ttf2eot>(1) and optionally B<cufon>(1).
+
+=head1 OPTIONS
+
+=over 4
+
+=item B<-t>, B<--trace>
+
+Display the actually executed B<fontforge>(1), B<ttf2eot>(1) and
+B<cufon>(1) commands for performing the actual conversions.
+
+=item B<-v>, B<--verbose>
+
+Display verbose messages showing the processing steps.
+
+=item B<-o>, B<--outputdir> I<directory>
+
+Write all generated files to I<directory> instead of
+the current working directory.
+
+=item B<-u>, B<--unicode> I<unicode-range>
+
+Subset the I<input-font> by using only the glyphs corresponding the
+specified Unicode range. The argument I<unicode-range> has to use
+the syntax "C<U+>I<n>C<->I<n>". Example: "C<U+00-7F>" (ASCII only),
+"C<U+00-FF>" (ISO-Latin-1, the default) or "C<U+0000-FFFF>" (full
+Unicode range, not recommended).
+
+=item B<-x>, B<--scale> I<em-units>
+
+Scale the font to I<em-units> instead of using the scaling of the
+original I<input-font>. Example: "C<2048>".
+
+=item B<-s>, B<--simplify> I<em-units>
+
+Simplify I<input-font> by reducing the number of curves as long as the
+result is still within a treshold of I<em-units> maximum derivation to
+the original. Example: "C<2>".
+
+=item B<-k>, B<--nokerning>
+
+Remove all kerning information.
+
+=item B<-l>, B<--nolocal>
+
+Do not output any CSS C<local('...')> specifiers.
+
+=item B<--fontforge> I<path-to-fontforge>
+
+Use FontForge found under path I<path-to-fontforge>.
+
+=item B<--ttf2eot> I<path-to-ttf2eot>
+
+Use TTF2EOT found under path I<path-to-ttf2eot>.
+
+=item B<--cufon> I<path-to-cufon>
+
+Use Cufon found under path I<path-to-cufon>.
+
+=back
+
+=head1 EXAMPLE
+
+ $ fontface --nolocal --unicode=U+00-FF --simplify=2 --outputdir=fonts Vera-Regular.ttf
+ $ fontface --nolocal --unicode=U+00-FF --simplify=2 --outputdir=fonts Vera-Bold.ttf
+ $ fontface --nolocal --unicode=U+00-FF --simplify=2 --outputdir=fonts Vera-Italic.ttf
+ $ fontface --nolocal --unicode=U+00-FF --simplify=2 --outputdir=fonts Vera-BoldItalicttf
+
+ $ cat sample.html
+ <!DOCTYPE html PUBLIC "-//W2C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+ <html>
+   <head>
+     <link rel="stylesheet" type="text/css" href="fonts/Vera-Regular.css"/>
+     <link rel="stylesheet" type="text/css" href="fonts/Vera-Bold.css"/>
+     <link rel="stylesheet" type="text/css" href="fonts/Vera-Italic.css"/>
+     <link rel="stylesheet" type="text/css" href="fonts/Vera-BoldItalic.css"/>
+     <script type="text/javascript" src="fontface.js"></script>
+     <style type="text/css">
+     body {
+         font-family: "Bitstream Vera Sans";
+     }
+     </style>
+   </head>
+   <body>
+      <h1>Komika Text Kaps: VA Lorem Ipsum Dolor Sit Amet Quux</h1>
+   </body>
+ </head>
+
+=head1 SEE ALSO
+
+fontforge(1), ttf2eot(1), cufon(1).
+
+=head1 AUTHOR
+
+ Ralf S. Engelschall
+ rse@engelschall.com
+ www.engelschall.com
+
+=cut
+
