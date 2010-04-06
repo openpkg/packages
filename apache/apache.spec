@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.15
-Release:      20100306
+Release:      20100406
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -229,6 +229,9 @@ PreReq:       zlib
 %if "%{with_mod_authn_alias}" == "yes"
         --enable-authn-alias \
 %endif
+        --enable-filter \
+        --enable-reqtimeout \
+        --enable-usertrack \
         --enable-expires \
         --enable-so \
         --enable-speling \
