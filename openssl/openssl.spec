@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20100331
+Release:      20100406
 
 #   package options
 %option       with_zlib     no
@@ -151,6 +151,7 @@ PreReq:       zlib
     PERL=%{l_prefix}/bin/perl \
     ./config \
         --prefix=%{l_prefix} \
+        --libdir=%{l_prefix}/lib \
         --openssldir=%{l_prefix}/etc/openssl \
         $options
     %{l_make} %{l_mflags}
