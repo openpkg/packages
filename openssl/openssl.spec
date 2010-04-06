@@ -151,8 +151,8 @@ PreReq:       zlib
     PERL=%{l_prefix}/bin/perl \
     ./config \
         --prefix=%{l_prefix} \
-        --libdir=%{l_prefix}/lib \
         --openssldir=%{l_prefix}/etc/openssl \
+        --libdir=lib \
         $options
     %{l_make} %{l_mflags}
 
