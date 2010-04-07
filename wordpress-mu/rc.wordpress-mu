@@ -1,0 +1,69 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.wordpress-mu -- Run-Commands
+##
+
+%config
+    wordpress_mu_enable="$openpkg_rc_def"
+    wordpress_mu_cron="yes"
+    wordpress_mu_log_rotsteps="10"
+    wordpress_mu_log_rotminsize="10M"
+    wordpress_mu_log_rotcomplevel="9"
+    wordpress_mu_log_rotprolog="true"
+    wordpress_mu_log_rotepilog="true"
+
+%common
+    wordpress_mu_apache_cfgfile="@l_prefix@/etc/wordpress-mu/wordpress-mu-apache.conf"
+    wordpress_mu_apache_pidfile="@l_prefix@/var/wordpress-mu/run/wordpress-mu-apache.pid"
+    wordpress_mu_apache_logfile="@l_prefix@/var/wordpress-mu/log/wordpress-mu-access.log"
+
+%status -u @l_susr@ -o
+    wordpress_mu_usable="no"
+    wordpress_mu_active="no"
+    @l_prefix@/sbin/apache -t -f $wordpress_mu_apache_cfgfile 2>/dev/null && \
+        wordpress_mu_usable="yes"
+    [ -f $wordpress_mu_apache_pidfile ] && \
+        kill -0 `cat $wordpress_mu_apache_pidfile` && \
+        wordpress_mu_active="yes"
+    echo "wordpress_mu_enable=\"$wordpress_mu_enable\""
+    echo "wordpress_mu_usable=\"$wordpress_mu_usable\""
+    echo "wordpress_mu_active=\"$wordpress_mu_active\""
+
+%start -u @l_susr@
+    rcService wordpress-mu enable yes || exit 0
+    rcService wordpress-mu active yes && exit 0
+    @l_prefix@/sbin/apache -f $wordpress_mu_apache_cfgfile
+
+%stop -u @l_susr@
+    rcService wordpress-mu enable yes || exit 0
+    rcService wordpress-mu active no  && exit 0
+    [ -f $wordpress_mu_apache_pidfile ] && \
+        kill -TERM `cat $wordpress_mu_apache_pidfile`
+    sleep 2
+
+%restart -u @l_susr@
+    rcService wordpress-mu enable yes || exit 0
+    rcService wordpress-mu active no  && exit 0
+    rc wordpress-mu stop start
+
+%reload -u @l_susr@
+    rcService wordpress-mu enable yes || exit 0
+    rcService wordpress-mu active no  && exit 0
+    @l_prefix@/sbin/apache -f $wordpress_mu_apache_cfgfile -k graceful
+
+%quarterly -u @l_rusr@
+    rcService wordpress-mu enable yes || exit 0
+    rcService wordpress-mu active no  && exit 0
+    if [ ".$wordpress_mu_cron" = .yes ]; then
+        @l_prefix@/sbin/wordpress-cron
+    fi
+
+%daily -u @l_susr@
+    rcService wordpress-mu enable yes || exit 0
+    shtool rotate -f \
+        -n $wordpress_mu_log_rotsteps -s $wordpress_mu_log_rotminsize -d \
+        -z $wordpress_mu_log_rotcomplevel -o @l_susr@ -g @l_mgrp@ -m 644 \
+        -P "$wordpress_mu_log_rotprolog" \
+        -E "$wordpress_mu_log_rotepilog; rc wordpress-mu reload" \
+        $wordpress_mu_apache_logfile
+
