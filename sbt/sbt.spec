@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      0.7.2
-Release:      20100325
+Version:      0.7.3
+Release:      20100407
 
 #   list of sources
 Source0:      http://simple-build-tool.googlecode.com/files/sbt-launch-%{version}.jar
