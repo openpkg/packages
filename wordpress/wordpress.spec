@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20100331
+Release:      20100408
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -278,7 +278,7 @@ PreReq:       apache-extfwd
         ( echo "1. To complete this installation of Wordpress please start MySQL and"
           echo "   initialize the Wordpress database like this:"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
-          echo "     \$ $RPM_INSTALL_PREFIX/sbin/wordpress-setup"
+          echo "     \$ $RPM_INSTALL_PREFIX/sbin/wordpress-setup install"
           echo "   But remember to configure your MySQL installation first."
           echo "   At least set a MySQL administrator password in:"
           echo "     \$ $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
@@ -311,6 +311,11 @@ PreReq:       apache-extfwd
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} wordpress stop 2>/dev/null
+
+        #   remove database
+        $RPM_INSTALL_PREFIX/sbin/wordpress-setup uninstall >/dev/null 2>&1 || true
+
+        #   remove run-time files
         rm -f $RPM_INSTALL_PREFIX/var/wordpress/log/* >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/wordpress/run/* >/dev/null 2>&1 || true
     fi
