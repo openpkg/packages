@@ -92,7 +92,7 @@
 %define       V_module_helpers             6.x-1.1
 %define       V_module_htmlawed            6.x-2.7
 %define       V_module_httpauth            6.x-1.2
-%define       V_module_i18n                6.x-1.3
+%define       V_module_i18n                6.x-1.4
 %define       V_module_iconizer            6.x-1.1
 %define       V_module_image               6.x-1.0-beta3
 %define       V_module_image_caption       6.x-2.5
@@ -180,7 +180,7 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_upload_image        6.x-1.0
 %define       V_module_util                6.x-2.3
-%define       V_module_views               6.x-2.8
+%define       V_module_views               6.x-2.9
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-2.3
 %define       V_module_votingapi           6.x-2.3
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100406
+Release:      20100408
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
