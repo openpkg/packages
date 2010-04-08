@@ -1,6 +1,6 @@
 Index: wordpress-mu/wp-includes/canonical.php
 --- wordpress-mu/wp-includes/canonical.php.orig	2009-12-02 18:58:50.000000000 +0100
-+++ wordpress-mu/wp-includes/canonical.php	2010-04-07 18:12:29.000000000 +0200
++++ wordpress-mu/wp-includes/canonical.php	2010-04-07 23:35:22.000000000 +0200
 @@ -204,6 +204,12 @@
  	if ( empty($user_home['path']) )
  		$user_home['path'] = '/';
@@ -16,7 +16,7 @@ Index: wordpress-mu/wp-includes/canonical.php
  		$redirect['port'] = $user_home['port'];
 Index: wordpress-mu/wp-mail.php
 --- wordpress-mu/wp-mail.php.orig	2009-12-02 18:58:50.000000000 +0100
-+++ wordpress-mu/wp-mail.php	2010-04-07 18:12:29.000000000 +0200
++++ wordpress-mu/wp-mail.php	2010-04-07 23:35:22.000000000 +0200
 @@ -156,6 +156,7 @@
  		// Author not found in DB, set status to pending.  Author already set to admin.
  		$post_status = 'pending';
@@ -25,9 +25,22 @@ Index: wordpress-mu/wp-mail.php
  
  	$subject = trim($subject);
  
+Index: wordpress-mu/wpmu-settings.php
+--- wordpress-mu/wpmu-settings.php.orig	2009-11-30 18:31:21.000000000 +0100
++++ wordpress-mu/wpmu-settings.php	2010-04-07 23:36:38.000000000 +0200
+@@ -16,7 +16,8 @@
+ 		$domain = substr( $domain, 0, -4 );
+ 		$_SERVER['HTTP_HOST'] = substr( $_SERVER['HTTP_HOST'], 0, -4 );
+ 	} else {
+-		die( 'WPMU only works without the port number in the URL.' );
++        $domain = preg_replace(':\d+$', '', $_SERVER['HTTP_HOST']);
++        $_SERVER['HTTP_HOST'] = $domain;
+ 	}
+ }
+ $domain = preg_replace('/:.*$/', '', $domain); // Strip ports
 Index: wp-hashcash/wp-hashcash.php
 --- wp-hashcash/wp-hashcash.php.orig	2008-07-30 10:07:06.000000000 +0200
-+++ wp-hashcash/wp-hashcash.php	2010-04-07 18:12:29.000000000 +0200
++++ wp-hashcash/wp-hashcash.php	2010-04-07 23:35:22.000000000 +0200
 @@ -521,7 +521,6 @@
  	}
  	
