@@ -284,6 +284,9 @@ PreReq:       apache-extfwd
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc wordpress-mu start"
           echo "   and initialize the Wordpress database by connecting to:"
           echo "     http://127.0.0.1:8081/blog/"
+          echo ""
+          echo "5. Finally fixate the installtion by running"
+          echo "     \$ $RPM_INSTALL_PREFIX/sbin/wordpress-mu-setup fixate"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then

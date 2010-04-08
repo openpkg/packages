@@ -23,6 +23,11 @@ case "$cmd" in
         ( echo "GRANT ALL ON $db_name.* TO $db_user@localhost IDENTIFIED BY '$db_pass';"
           echo "FLUSH PRIVILEGES;"
         ) | @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" mysql
+        chmod 777 @l_prefix@/libexec/wordpress-mu @l_prefix@/libexec/wordpress-mu/wp-content
+        ;;
+    fixate )
+        #   fixate the final permissions
+        chmod 755 @l_prefix@/libexec/wordpress-mu @l_prefix@/libexec/wordpress-mu/wp-content
         ;;
     uninstall )
         #   remove the database
