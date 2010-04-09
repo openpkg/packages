@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Calendar
 License:      GPL
 Version:      3.5
-Release:      20100408
+Release:      20100409
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gcal/gcal-%{version}.tar.gz
@@ -72,14 +72,12 @@ PreReq:       ncurses
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        LN_S="ln"
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
