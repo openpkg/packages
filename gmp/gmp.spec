@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      5.0.1
-Release:      20100206
+Release:      20100409
 
 #   package options
 %option       with_cxx  no
@@ -85,6 +85,7 @@ BuildPreReq:  gcc::with_cxx = yes
     esac
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
 %if "%{with_cxx}" == "yes"
         --enable-cxx \
 %endif
