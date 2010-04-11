@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.8
-Release:      20100321
+Version:      0.8.1
+Release:      20100411
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/chilon/chilon-%{version}.tar.gz
