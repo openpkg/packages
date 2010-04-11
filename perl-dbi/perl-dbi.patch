@@ -72,9 +72,9 @@ Index: DBD-SQLite-1.29/Makefile.PL
  if ( $sqlite_inc ) {
  	push @CC_INC, "-I$sqlite_inc";
  }
-Index: DBD-Sybase-1.09/dbdimp.c
---- DBD-Sybase-1.09/dbdimp.c.orig	2008-08-31 14:08:17 +0200
-+++ DBD-Sybase-1.09/dbdimp.c	2009-10-12 08:29:04 +0200
+Index: DBD-Sybase-1.09_2/dbdimp.c
+--- DBD-Sybase-1.09_2/dbdimp.c.orig	2008-08-31 14:08:17 +0200
++++ DBD-Sybase-1.09_2/dbdimp.c	2009-10-12 08:29:04 +0200
 @@ -774,22 +774,22 @@
  
  #if defined(CS_VERSION_150)
