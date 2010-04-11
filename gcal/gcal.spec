@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Calendar
 License:      GPL
-Version:      3.5
-Release:      20100409
+Version:      3.5.1
+Release:      20100411
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gcal/gcal-%{version}.tar.gz
