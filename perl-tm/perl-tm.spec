@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                  5.10
+%define       V_perl                  5.12
 %define       V_mldbm                 2.01
 %define       V_mldbm_sync            0.30
 %define       V_log_log4perl          1.28
