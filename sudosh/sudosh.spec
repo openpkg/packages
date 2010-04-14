@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      Open Software License
-Version:      1.0.2
-Release:      20100124
+Version:      1.0.3
+Release:      20100414
 
 #   package options
 %option       with_fsl  yes
