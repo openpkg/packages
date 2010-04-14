@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl          5.10
+%define       V_perl          5.12
 %define       V_inline        0.45
 %define       V_inline_cpp    0.25
 %define       V_inline_struct 0.06
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090904
+Release:      20100414
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz
