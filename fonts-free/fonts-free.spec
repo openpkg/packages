@@ -59,6 +59,7 @@
 %define       V_aller         20090423
 %define       V_kaffeesatz    20100115
 %define       V_vollkorn      20090424
+%define       V_vegur         0601
 
 #   package information
 Name:         fonts-free
@@ -71,7 +72,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20100403
+Release:      20100414
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -113,8 +114,9 @@ Source35:     http://download.openpkg.org/components/versioned/fonts-free/junius
 Source36:     http://download.openpkg.org/components/versioned/fonts-free/Aller-%{V_aller}.zip
 Source37:     http://download.openpkg.org/components/versioned/fonts-free/YanoneKaffeesatz-%{V_kaffeesatz}.zip
 Source38:     http://download.openpkg.org/components/versioned/fonts-free/vollkorn-%{V_vollkorn}.otf
-Source39:     fonts-free.txt
-Source40:     fonts-free.conf
+Source39:     http://www.dotcolon.net/DL/font/vegur_L_R_M_B_%{V_vegur}.zip
+Source40:     fonts-free.txt
+Source41:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, cabextract, xz
@@ -296,6 +298,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = vollkorn-(__VER__)\.otf
     }
+    prog fonts-free:vegur = {
+        version   = %{V_vegur}
+        url       = http://www.dotcolon.net/DL/font/
+        regex     = vegur_L_R_M_B_(__VER__)\.zip
+    }
 
 %prep
     (
@@ -335,6 +342,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %setup -q -T -D -a 35
     %setup -q -T -D -a 36
     %setup -q -T -D -a 37
+    %setup -q -T -D -a 39
 
 %build
 
@@ -557,6 +565,14 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vollkorn
     cp %{SOURCE vollkorn-%{V_vollkorn}.otf} \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vollkorn/Vollkorn.otf
+
+    #   install font: Vegur
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vegur
+    cp Vegur-B*.otf $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vegur/Vegur-B.otf
+    cp Vegur-L*.otf $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vegur/Vegur-L.otf
+    cp Vegur-M*.otf $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vegur/Vegur-M.otf
+    cp Vegur-R*.otf $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Vegur/Vegur-R.otf
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \

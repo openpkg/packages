@@ -169,3 +169,8 @@
     Publisher: Friedrich Althausen
     Author:    Friedrich Althausen
 
+  o Font:      Vegur
+    Homepage:  http://www.dotcolon.net/font/font.php?id=1
+    Publisher: dotcolon
+    Author:    dotcolon
+
