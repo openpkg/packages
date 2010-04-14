@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl               5.10
+%define       V_perl               5.12
 %define       V_net_ssh2           0.28
 %define       V_net_ssh            0.09
 %define       V_net_ssh_expect     1.09
