@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl              5.10
+%define       V_perl              5.12
 %define       V_net_ssleay        1.35
 %define       V_crypt_ssleay      0.57
 %define       V_io_socket_ssl     1.31
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090927
+Release:      20100414
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-SSLeay-%{V_net_ssleay}.tar.gz
