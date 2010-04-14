@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.6
-%define       V_numpy         1.3.0
+%define       V_numpy         1.4.1rc2
 
 #   package information
 Name:         python-math
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100319
+Release:      20100414
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/numpy/numpy-%{V_numpy}.tar.gz
