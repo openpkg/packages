@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_real 943
-%define       V_here 9.4.3
+%define       V_real 950
+%define       V_here 9.5.0
 
 #   package information
 Name:         icon
@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20080101
+Release:      20100414
 
 #   list of sources
-Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
+Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon-v%{V_real}src.tgz
 Patch0:       icon.patch
 
 #   build information
@@ -57,11 +57,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog icon = {
         version   = %{V_real}
         url       = ftp://ftp.cs.arizona.edu/icon/packages/unix/
-        regex     = icon.v(__VER__)src.tgz
+        regex     = icon-v(__VER__)src.tgz
     }
 
 %prep
-    %setup -q -n icon.v%{V_real}src
+    %setup -q -n icon-v%{V_real}src
     %patch -p0
 
 %build
