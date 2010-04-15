@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl              5.12
-%define       V_net_ssleay        1.35
+%define       V_net_ssleay        1.36
 %define       V_crypt_ssleay      0.57
 %define       V_io_socket_ssl     1.31
 
@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20100415
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Net/Net-SSLeay-%{V_net_ssleay}.tar.gz
+Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/Net-SSLeay-%{V_net_ssleay}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-%{V_crypt_ssleay}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/IO/IO-Socket-SSL-%{V_io_socket_ssl}.tar.gz
 Patch0:       perl-ssl.patch
@@ -71,7 +71,7 @@ PreReq:       openssl, perl-ds, perl-mail
     }
     prog perl-ssl:Net-SSLeay = {
         version   = %{V_net_ssleay}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/F/FL/FLORA/
         regex     = Net-SSLeay-(__VER__)\.tar\.gz
     }
 
