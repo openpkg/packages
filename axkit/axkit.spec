@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                                  5.8.8
+%define       V_perl                                  5.12
 %define       V_axkit                                 1.7
 %define       V_apache_axkit_language_xsp_objectaglib 0.09000
 %define       V_apache_axkit_plugin_session           1
@@ -60,7 +60,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_axkit}
-Release:      20100110
+Release:      20100415
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/axkit/AxKit-%{V_axkit}.tar.gz
