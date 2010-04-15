@@ -215,7 +215,7 @@ if (not -x $CF->{prog_perl}) {
     $CF->{prog_perl} = &fullpath($CF->{prog_perl});
 }
 $V = `$CF->{prog_perl} --version 2>/dev/null`;
-$V =~ s|^.*This is perl, v?([\d+.]+) .*$|$1|s ||
+$V =~ s|^.*This is perl.+v?(5\.[\d+.]+).*$|$1|s ||
     die "program '$CF->{prog_perl}' seems to be not Perl";
 &verbose("determined Perl program: $CF->{prog_perl} ($V)");
 
