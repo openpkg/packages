@@ -53,7 +53,7 @@
 %define       V_crypt_openssl_dsa     0.13
 %define       V_crypt_openssl_rsa     0.26
 %define       V_crypt_openssl_random  0.04
-%define       V_crypt_openssl_x509    0.7
+%define       V_crypt_openssl_x509    1.0
 %define       V_crypt_rijndael        1.07
 %define       V_crypt_twofish2        1.01
 %define       V_crypt_ciphersaber     1.00
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20100415
 
 #   package options
 %option       with_pari  no
@@ -108,7 +108,7 @@ Source23:     http://www.cpan.org/modules/by-module/Crypt/Crypt-OpenSSL-Bignum-%
 Source24:     http://www.cpan.org/modules/by-module/Crypt/Crypt-OpenSSL-Random-%{V_crypt_openssl_random}.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/Crypt/Crypt-OpenSSL-DSA-%{V_crypt_openssl_dsa}.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/Crypt/Crypt-OpenSSL-RSA-%{V_crypt_openssl_rsa}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/Crypt/Crypt-OpenSSL-X509-%{V_crypt_openssl_x509}.tar.gz
+Source27:     http://www.cpan.org/authors/id/D/DA/DANIEL/Crypt-OpenSSL-X509-%{V_crypt_openssl_x509}.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/Data/Data-UUID-%{V_data_uuid}.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/String/String-CRC32-%{V_string_crc32}.tar.gz
 Source30:     http://www.cpan.org/modules/by-module/Crypt/Crypt-Rijndael-%{V_crypt_rijndael}.tar.gz
@@ -331,7 +331,7 @@ PreReq:       pari, pari::with_perl = yes
     }
     prog perl-crypto:Crypt-OpenSSL-X509 = {
         version   = %{V_crypt_openssl_x509}
-        url       = http://www.cpan.org/modules/by-module/Crypt/
+        url       = http://www.cpan.org/authors/id/D/DA/DANIEL/
         regex     = Crypt-OpenSSL-X509-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-Rijndael = {
@@ -456,7 +456,7 @@ PreReq:       pari, pari::with_perl = yes
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE24} -A "INC='%{l_cflags}'" -A "LIBS='%{l_ldflags} -lssl -lcrypto'" configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE25} -A "INC='%{l_cflags}'" -A "LIBS='%{l_ldflags} -lssl -lcrypto'" configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE26} -A "INC='%{l_cflags}'" -A "LIBS='%{l_ldflags} -lssl -lcrypto'" configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} -A "INC='%{l_cflags}'" -A "LIBS='%{l_ldflags} -lssl -lcrypto'" configure build install
+    #   FIXME: %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} -A "INC='%{l_cflags}'" -A "LIBS='%{l_ldflags} -lssl -lcrypto'" configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} configure build install
