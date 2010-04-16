@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2009-11-03 21:01:30 +0100
-+++ Makefile	2009-12-20 11:05:32 +0100
-@@ -126,42 +126,19 @@
+--- Makefile.orig	2010-02-18 05:21:31.000000000 +0100
++++ Makefile	2010-04-07 08:46:55.000000000 +0200
+@@ -127,42 +127,19 @@
  
  # Define standard directories for various platforms
  # These apply if they are not redefined in asterisk.conf 
@@ -48,7 +48,7 @@ Index: Makefile
  
  # Asterisk.conf is located in ASTETCDIR or by using the -C flag
  # when starting Asterisk
-@@ -261,12 +238,6 @@
+@@ -262,12 +239,6 @@
    _ASTCFLAGS+=-fsigned-char
  endif
  
@@ -61,7 +61,7 @@ Index: Makefile
  ifeq ($(OSARCH),NetBSD)
    _ASTCFLAGS+=-pthread -I/usr/pkg/include
  endif
-@@ -566,8 +537,7 @@
+@@ -573,8 +544,7 @@
  	fi
  	mkdir -p $(DESTDIR)$(ASTDATADIR)/documentation
  	mkdir -p $(DESTDIR)$(ASTDATADIR)/documentation/thirdparty
@@ -72,8 +72,8 @@ Index: Makefile
  	mkdir -p $(DESTDIR)$(ASTDATADIR)/firmware
  	mkdir -p $(DESTDIR)$(ASTDATADIR)/firmware/iax
 Index: apps/app_backticks.c
---- /dev/null	2009-12-20 11:05:01 +0100
-+++ apps/app_backticks.c	2009-12-20 11:01:03 +0100
+--- apps/app_backticks.c.orig	2010-04-07 08:46:55.000000000 +0200
++++ apps/app_backticks.c	2010-04-07 08:46:55.000000000 +0200
 @@ -0,0 +1,129 @@
 +
 +#include "asterisk.h"
@@ -205,8 +205,8 @@ Index: apps/app_backticks.c
 +AST_MODULE_INFO_STANDARD(ASTERISK_GPL_KEY, "BACKTICKS() dialplan function");
 +
 Index: apps/app_meetme.c
---- apps/app_meetme.c.orig	2009-11-05 23:13:45 +0100
-+++ apps/app_meetme.c	2009-12-20 11:01:03 +0100
+--- apps/app_meetme.c.orig	2010-01-06 21:40:34.000000000 +0100
++++ apps/app_meetme.c	2010-04-07 08:46:55.000000000 +0200
 @@ -522,6 +522,7 @@
  	CONFFLAG_DURATION_LIMIT = (1 << 30),
  	/*! Do not write any audio to this channel until the state is up. */
@@ -231,7 +231,7 @@ Index: apps/app_meetme.c
  END_OPTIONS );
  
  static const char *app = "MeetMe";
-@@ -2211,6 +2214,12 @@
+@@ -2243,6 +2246,12 @@
  	if (!(confflags & CONFFLAG_QUIET) && ((confflags & CONFFLAG_INTROUSER) || (confflags & CONFFLAG_INTROUSERNOREVIEW))) {
  		char destdir[PATH_MAX];
  
@@ -244,7 +244,7 @@ Index: apps/app_meetme.c
  		snprintf(destdir, sizeof(destdir), "%s/meetme", ast_config_AST_SPOOL_DIR);
  
  		if (ast_mkdir(destdir, 0777) != 0) {
-@@ -2227,6 +2236,7 @@
+@@ -2259,6 +2268,7 @@
  			res = ast_record_review(chan, "vm-rec-name", user->namerecloc, 10, "sln", &duration, NULL);
  		if (res == -1)
  			goto outrun;
@@ -253,8 +253,8 @@ Index: apps/app_meetme.c
  
  	ast_mutex_lock(&conf->playlock);
 Index: build_tools/make_defaults_h
---- build_tools/make_defaults_h.orig	2008-01-24 23:58:10 +0100
-+++ build_tools/make_defaults_h	2009-12-20 11:01:03 +0100
+--- build_tools/make_defaults_h.orig	2008-01-24 23:58:10.000000000 +0100
++++ build_tools/make_defaults_h	2010-04-07 08:46:55.000000000 +0200
 @@ -17,7 +17,7 @@
  #define DEFAULT_PID        "${INSTALL_PATH}${ASTVARRUNDIR}/asterisk.pid"
  
@@ -265,8 +265,8 @@ Index: build_tools/make_defaults_h
  #define DEFAULT_DATA_DIR   "${INSTALL_PATH}${ASTDATADIR}"
  #define DEFAULT_KEY_DIR    "${INSTALL_PATH}${ASTDATADIR}/keys"
 Index: cdr/cdr_custom.c
---- cdr/cdr_custom.c.orig	2008-11-20 18:48:58 +0100
-+++ cdr/cdr_custom.c	2009-12-20 11:01:03 +0100
+--- cdr/cdr_custom.c.orig	2008-11-20 18:48:58.000000000 +0100
++++ cdr/cdr_custom.c	2010-04-07 08:46:55.000000000 +0200
 @@ -83,7 +83,7 @@
  					ast_log(LOG_WARNING, "Format string too long, will be truncated, at line %d\n", var->lineno);
  				ast_copy_string(format, var->value, sizeof(format) - 1);
@@ -277,8 +277,8 @@ Index: cdr/cdr_custom.c
  					ast_log(LOG_NOTICE, "Sorry, only one mapping is supported at this time, mapping '%s' will be ignored at line %d.\n", var->next->name, var->next->lineno);
  					break;
 Index: cdr/cdr_sqlite3_custom.c
---- cdr/cdr_sqlite3_custom.c.orig	2009-10-09 19:27:48 +0200
-+++ cdr/cdr_sqlite3_custom.c	2009-12-20 11:01:03 +0100
+--- cdr/cdr_sqlite3_custom.c.orig	2009-10-09 19:27:48.000000000 +0200
++++ cdr/cdr_sqlite3_custom.c	2010-04-07 08:46:55.000000000 +0200
 @@ -296,7 +296,7 @@
  	}
  
@@ -288,22 +288,22 @@ Index: cdr/cdr_sqlite3_custom.c
  	res = sqlite3_open(filename, &db);
  	if (res != SQLITE_OK) {
  		ast_log(LOG_ERROR, "Could not open database %s.\n", filename);
-Index: chan_capi-1.1.4/Makefile
---- chan_capi-1.1.4/Makefile.orig	2009-07-23 16:11:08 +0200
-+++ chan_capi-1.1.4/Makefile	2009-12-20 11:01:03 +0100
-@@ -90,6 +90,9 @@
- CFLAGS+=-O6
+Index: chan_capi-1.1.5/Makefile
+--- chan_capi-1.1.5/Makefile.orig	2010-04-06 19:33:25.000000000 +0200
++++ chan_capi-1.1.5/Makefile	2010-04-07 08:47:17.000000000 +0200
+@@ -100,6 +100,9 @@
+ CFLAGS+=-O2
  CFLAGS+=$(shell if $(CC) -march=$(PROC) -S -o /dev/null -xc /dev/null >/dev/null 2>&1; then echo "-march=$(PROC)"; fi)
- CFLAGS+=$(shell if uname -m | grep -q ppc; then echo "-fsigned-char"; fi)
+ CFLAGS+=$(shell if uname -m | grep -q "ppc\|arm\|s390"; then echo "-fsigned-char"; fi)
 +ifeq (${USE_OWN_LIBCAPI},yes)
 +CFLAGS+=-DUSE_OWN_LIBCAPI
 +endif
  
  LIBS=-ldl -lpthread -lm
  CC=gcc
-Index: chan_capi-1.1.4/chan_capi20.h
---- chan_capi-1.1.4/chan_capi20.h.orig	2005-09-20 20:33:40 +0200
-+++ chan_capi-1.1.4/chan_capi20.h	2009-12-20 11:01:03 +0100
+Index: chan_capi-1.1.5/chan_capi20.h
+--- chan_capi-1.1.5/chan_capi20.h.orig	2005-09-20 20:33:40.000000000 +0200
++++ chan_capi-1.1.5/chan_capi20.h	2010-04-07 08:46:55.000000000 +0200
 @@ -8,6 +8,8 @@
  
  #undef CAPI_OS_HINT
@@ -322,9 +322,9 @@ Index: chan_capi-1.1.4/chan_capi20.h
  #ifndef HEADER_CID
  #define HEADER_CID(x) ((x)->adr.adrNCCI)
  #endif
-Index: chan_capi-1.1.4/chan_capi_utils.c
---- chan_capi-1.1.4/chan_capi_utils.c.orig	2009-07-23 16:11:08 +0200
-+++ chan_capi-1.1.4/chan_capi_utils.c	2009-12-20 11:01:03 +0100
+Index: chan_capi-1.1.5/chan_capi_utils.c
+--- chan_capi-1.1.5/chan_capi_utils.c.orig	2010-04-06 19:33:25.000000000 +0200
++++ chan_capi-1.1.5/chan_capi_utils.c	2010-04-07 08:46:55.000000000 +0200
 @@ -1087,6 +1087,9 @@
  {
  	MESSAGE_EXCHANGE_ERROR error;
@@ -335,9 +335,9 @@ Index: chan_capi-1.1.4/chan_capi_utils.c
  	unsigned char manbuf[CAPI_MANUFACTURER_LEN];
  	_cmsg CMSG;
  
-Index: chan_capi-1.1.4/libcapi20/capi20.c
---- chan_capi-1.1.4/libcapi20/capi20.c.orig	2009-07-23 16:11:08 +0200
-+++ chan_capi-1.1.4/libcapi20/capi20.c	2009-12-20 11:01:03 +0100
+Index: chan_capi-1.1.5/libcapi20/capi20.c
+--- chan_capi-1.1.5/libcapi20/capi20.c.orig	2010-04-06 19:33:25.000000000 +0200
++++ chan_capi-1.1.5/libcapi20/capi20.c	2010-04-07 08:48:10.000000000 +0200
 @@ -19,8 +19,10 @@
  #include <stdio.h>
  #include <ctype.h>
@@ -438,7 +438,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  
  static int socket_read(int fd, unsigned char *buf, int l)
  {
-@@ -326,6 +344,8 @@
+@@ -328,6 +346,8 @@
  	if (likely(capi_fd >= 0))
  		return CapiNoError;
  
@@ -447,7 +447,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	/*----- open managment link -----*/
  	if (read_config() && (remote_capi)) {
  		capi_fd = open_socket();
-@@ -345,6 +365,8 @@
+@@ -347,6 +367,8 @@
  	if (ioctl(capi_fd, CAPI_INSTALLED, 0) == 0)
  		return CapiNoError;
  
@@ -456,7 +456,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	return CapiRegNotInstalled;
  }
  
-@@ -419,6 +441,7 @@
+@@ -421,6 +443,7 @@
  	unsigned char *bufferstart;
  };
  
@@ -464,7 +464,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  static struct applinfo *alloc_buffers(
  	unsigned MaxB3Connection,
  	unsigned MaxB3Blks,
-@@ -457,6 +480,7 @@
+@@ -459,6 +482,7 @@
  	ap->lastfree->next = 0;
  	return ap;
  }
@@ -472,7 +472,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  
  static void free_buffers(struct applinfo *ap)
  {
-@@ -574,14 +598,17 @@
+@@ -576,14 +600,17 @@
  	unsigned MaxSizeB3,
  	unsigned *ApplID)
  {
@@ -490,7 +490,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	if ((!remote_capi) || ((remote_capi) && ((fd = open_socket()) < 0))) {
  	    if ((fd = open(capidevname, O_RDWR|O_NONBLOCK, 0666)) < 0 && 
  		     (errno == ENOENT)) {
-@@ -619,6 +646,8 @@
+@@ -621,6 +648,8 @@
  			close(fd);
  			return(errcode);
  		}
@@ -499,7 +499,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	} else if ((applid = ioctl(fd, CAPI_REGISTER, &ioctl_data)) < 0) {
  		if (errno == EIO) {
  			if (ioctl(fd, CAPI_GET_ERRCODE, &ioctl_data) < 0) {
-@@ -664,6 +693,7 @@
+@@ -666,6 +695,7 @@
  		    applid = alloc_applid(fd);
  		} // end old driver compatibility
  	}
@@ -507,7 +507,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	if (remember_applid(applid, fd) < 0) {
  		close(fd);
  		return CapiRegOSResourceErr;
-@@ -674,6 +704,7 @@
+@@ -676,6 +706,7 @@
  		return CapiRegOSResourceErr;
  	}
  	*ApplID = applid;
@@ -515,7 +515,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	return CapiNoError;
  }
  
-@@ -782,11 +813,15 @@
+@@ -784,11 +815,15 @@
  	                ret = CapiIllAppNr;
  	                break;
  	            case EIO:
@@ -531,7 +531,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	                break;
  	          default:
  	                ret = CapiMsgOSResourceErr;
-@@ -840,7 +875,7 @@
+@@ -842,7 +877,7 @@
  				rcvbuf[15] = (data >> 24) & 0xff;
  			} else {
  				u_int64_t data;
@@ -540,7 +540,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  				if (CAPIMSG_LEN(rcvbuf) < 30) {
  					/*
  					 * grr, 64bit arch, but no data64 included,
-@@ -897,6 +932,9 @@
+@@ -899,6 +934,9 @@
  {
  	if (capi20_isinstalled() != CapiNoError)
  		return 0;
@@ -550,7 +550,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  
  	if (remote_capi) {
  		unsigned char buf[100];
-@@ -909,15 +947,19 @@
+@@ -911,15 +949,19 @@
  		return Buf;
  	}
  
@@ -570,7 +570,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  }
  
  unsigned char *
-@@ -932,16 +974,20 @@
+@@ -934,16 +976,20 @@
  		set_rcapicmd_header(&p, 14, RCAPI_GET_VERSION_REQ, Ctrl);
  		if(!(remote_command(capi_fd, buf, 14, RCAPI_GET_VERSION_CONF)))
  			return 0;
@@ -592,7 +592,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  }
  
  unsigned char * 
-@@ -950,6 +996,10 @@
+@@ -952,6 +998,10 @@
  	if (capi20_isinstalled() != CapiNoError)
  		return 0;
  
@@ -603,7 +603,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	if (remote_capi) {
  		unsigned char buf[100];
  		unsigned char *p = buf;
-@@ -961,15 +1011,19 @@
+@@ -963,15 +1013,19 @@
  		return Buf;
  	}
  
@@ -623,14 +623,17 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  }
  
  unsigned
-@@ -985,11 +1039,14 @@
- 		if(!(remote_command(capi_fd, buf, 14, RCAPI_GET_PROFILE_CONF)))
- 			return CapiMsgOSResourceErr;
- 		if(*(unsigned short *)buf == CapiNoError) {
--			memcpy(Buf, buf + 2, (Ctrl) ? sizeof(struct capi_profile) : 2);
-+			memcpy(Buf, buf + 2, (Ctrl) ? 224 /* sizeof(struct capi_profile) */ : 2);
- 		}
- 		return (*(unsigned short *)buf); 
+@@ -993,7 +1047,7 @@
+ 			unsigned short* tmp = (unsigned short*)buf;
+ 
+ 			if(*tmp == CapiNoError) {
+-				memcpy(Buf, buf + 2, (Ctrl) ? sizeof(struct capi_profile) : 2);
++				memcpy(Buf, buf + 2, (Ctrl) ? 224 /* sizeof(struct capi_profile) */ : 2);
+ 			}
+ 
+ 			fret = *tmp; 
+@@ -1002,6 +1056,9 @@
+ 		return (fret);
  	}
  
 +#if 1
@@ -639,7 +642,7 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  	ioctl_data.contr = Ctrl;
  
  	if (ioctl(capi_fd, CAPI_GET_PROFILE, &ioctl_data) < 0) {
-@@ -1006,6 +1063,7 @@
+@@ -1018,6 +1075,7 @@
  			sizeof(ioctl_data.profile.ncontroller));
  	}
  	return CapiNoError;
@@ -647,9 +650,9 @@ Index: chan_capi-1.1.4/libcapi20/capi20.c
  }
  /*
   * functions added to the CAPI2.0 spec
-Index: chan_capi-1.1.4/libcapi20/convert.c
---- chan_capi-1.1.4/libcapi20/convert.c.orig	2009-07-23 16:11:08 +0200
-+++ chan_capi-1.1.4/libcapi20/convert.c	2009-12-20 11:01:03 +0100
+Index: chan_capi-1.1.5/libcapi20/convert.c
+--- chan_capi-1.1.5/libcapi20/convert.c.orig	2009-07-23 16:11:08.000000000 +0200
++++ chan_capi-1.1.5/libcapi20/convert.c	2010-04-07 08:46:55.000000000 +0200
 @@ -11,7 +11,14 @@
  #include <stddef.h>
  #include <time.h>
@@ -666,8 +669,8 @@ Index: chan_capi-1.1.4/libcapi20/convert.c
  #include "capi20.h"
  
 Index: channels/console_video.h
---- channels/console_video.h.orig	2008-06-30 17:45:15 +0200
-+++ channels/console_video.h	2009-12-20 11:01:03 +0100
+--- channels/console_video.h.orig	2008-06-30 17:45:15.000000000 +0200
++++ channels/console_video.h	2010-04-07 08:46:55.000000000 +0200
 @@ -28,10 +28,7 @@
  		"console {device}"
  #else
@@ -681,9 +684,9 @@ Index: channels/console_video.h
  #define CONSOLE_VIDEO_CMDS			\
  	"console {videodevice|videocodec"	\
 Index: configure
---- configure.orig	2009-10-27 01:16:39 +0100
-+++ configure	2009-12-20 11:02:57 +0100
-@@ -4105,11 +4105,6 @@
+--- configure.orig	2010-02-10 20:49:18.000000000 +0100
++++ configure	2010-04-07 08:46:55.000000000 +0200
+@@ -4109,11 +4109,6 @@
  	# note- does not work on FreeBSD
  
  case "${host_os}" in
@@ -696,8 +699,8 @@ Index: configure
       ac_default_prefix=/usr/local
       if test ${prefix} = '/usr/local' || test ${prefix} = 'NONE'; then
 Index: main/Makefile
---- main/Makefile.orig	2009-11-03 21:01:30 +0100
-+++ main/Makefile	2009-12-20 11:01:03 +0100
+--- main/Makefile.orig	2010-02-08 23:46:47.000000000 +0100
++++ main/Makefile	2010-04-07 08:46:55.000000000 +0200
 @@ -75,10 +75,7 @@
  endif
  
@@ -711,8 +714,8 @@ Index: main/Makefile
  
  ifneq ($(findstring $(OSARCH), mingw32 cygwin ),)
 Index: main/file.c
---- main/file.c.orig	2009-12-02 00:36:12 +0100
-+++ main/file.c	2009-12-20 11:01:03 +0100
+--- main/file.c.orig	2010-01-08 20:33:56.000000000 +0100
++++ main/file.c	2010-04-07 08:46:55.000000000 +0200
 @@ -254,7 +254,7 @@
  	char *fn = NULL;
  
@@ -723,9 +726,9 @@ Index: main/file.c
  	if (filename[0] == '/') {
  		if (asprintf(&fn, "%s.%s", filename, ext) < 0) {
 Index: main/tcptls.c
---- main/tcptls.c.orig	2009-10-22 23:55:48 +0200
-+++ main/tcptls.c	2009-12-20 11:01:03 +0100
-@@ -319,6 +319,7 @@
+--- main/tcptls.c.orig	2010-02-16 22:03:57.000000000 +0100
++++ main/tcptls.c	2010-04-07 08:46:55.000000000 +0200
+@@ -324,6 +324,7 @@
  	if (!ast_strlen_zero(cfg->cafile) || !ast_strlen_zero(cfg->capath)) {
  		if (SSL_CTX_load_verify_locations(cfg->ssl_ctx, S_OR(cfg->cafile, NULL), S_OR(cfg->capath,NULL)) == 0)
  			ast_verb(0, "SSL CA file(%s)/path(%s) error\n", cfg->cafile, cfg->capath);
@@ -734,8 +737,8 @@ Index: main/tcptls.c
  
  	ast_verb(0, "SSL certificate ok\n");
 Index: menuselect-tree
---- menuselect-tree.orig	2009-12-17 21:31:44 +0100
-+++ menuselect-tree	2009-12-20 11:01:03 +0100
+--- menuselect-tree.orig	2010-03-11 21:28:28.000000000 +0100
++++ menuselect-tree	2010-04-07 08:46:55.000000000 +0200
 @@ -153,6 +153,8 @@
  </member>
  <member name="app_system" displayname="Generic System() application" remove_on_change="apps/app_system.o apps/app_system.so">
@@ -745,7 +748,7 @@ Index: menuselect-tree
  <member name="app_talkdetect" displayname="Playback with Talk Detection" remove_on_change="apps/app_talkdetect.o apps/app_talkdetect.so">
  </member>
  <member name="app_test" displayname="Interface Test Application" remove_on_change="apps/app_test.o apps/app_test.so">
-@@ -684,9 +686,9 @@
+@@ -689,9 +691,9 @@
  		<member name="CORE-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
  		</member>
  		<member name="CORE-SOUNDS-EN-ALAW" displayname="English, a-Law format">
@@ -756,7 +759,7 @@ Index: menuselect-tree
  		</member>
  		<member name="CORE-SOUNDS-EN-G729" displayname="English, G.729 format">
  		</member>
-@@ -762,6 +764,7 @@
+@@ -767,6 +769,7 @@
  		<member name="EXTRA-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
  		</member>
  		<member name="EXTRA-SOUNDS-EN-ALAW" displayname="English, a-Law format">
@@ -765,8 +768,8 @@ Index: menuselect-tree
  		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
  		</member>
 Index: res/res_http_post.c
---- res/res_http_post.c.orig	2009-10-27 18:12:09 +0100
-+++ res/res_http_post.c	2009-12-20 11:01:03 +0100
+--- res/res_http_post.c.orig	2009-10-27 18:12:09.000000000 +0100
++++ res/res_http_post.c	2010-04-07 08:46:55.000000000 +0200
 @@ -122,14 +122,8 @@
  		ast_log(LOG_WARNING, "Got unexpected GMIME_IS_MESSAGE_PARTIAL\n");
  		return;
@@ -785,8 +788,8 @@ Index: res/res_http_post.c
  		const char *filename;
  
 Index: sounds/sounds.xml
---- sounds/sounds.xml.orig	2009-08-18 22:31:40 +0200
-+++ sounds/sounds.xml	2009-12-20 11:01:03 +0100
+--- sounds/sounds.xml.orig	2009-08-18 22:31:40.000000000 +0200
++++ sounds/sounds.xml	2010-04-07 08:46:55.000000000 +0200
 @@ -4,9 +4,9 @@
  		<member name="CORE-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
  		</member>
@@ -806,15 +809,3 @@ Index: sounds/sounds.xml
  		</member>
  		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
  		</member>
-Index: asterisk-addons-1.6.2.0/Makefile
---- asterisk-addons-1.6.2.0/Makefile.orig	2008-11-06 18:44:05 +0100
-+++ asterisk-addons-1.6.2.0/Makefile	2009-12-20 11:23:47 +0100
-@@ -185,7 +185,7 @@
- 
- install-xmldoc: doc/addons-en_US.xml
- 	@echo "Installing XML documentation"
--	@$(INSTALL) -m 644 doc/addons-*.xml $(ASTDATADIR)/documentation
-+	@$(INSTALL) -m 644 doc/addons-*.xml $(DESTDIR)$(ASTDATADIR)/documentation
- 
- cleantest:
- 
