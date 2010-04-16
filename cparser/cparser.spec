@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.9.9
-Release:      20090608
+Version:      0.9.10
+Release:      20100416
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cparser/cparser-%{version}.tar.bz2
@@ -66,7 +66,8 @@ PreReq:       libfirm >= 1.16
         CC="%{l_cc} -std=c99" \
         CFLAGS="%{l_cflags -O}" \
         CPPFLAGS="%{l_cppflags} -I`pwd`" \
-        LDFLAGS="%{l_ldflags}"
+        LDFLAGS="%{l_ldflags}" \
+        .depend all
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \

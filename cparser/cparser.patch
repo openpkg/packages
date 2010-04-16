@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2008-08-01 15:43:02 +0200
-+++ Makefile	2008-08-02 11:04:33 +0200
-@@ -65,10 +65,6 @@
+--- Makefile.orig	2010-04-15 16:53:34.000000000 +0200
++++ Makefile	2010-04-16 08:54:12.000000000 +0200
+@@ -72,10 +72,6 @@
  
  .PHONY: all clean dirs bootstrap bootstrap2
  
@@ -12,3 +12,12 @@ Index: Makefile
  config.h:
  	cp config.h.in $@
  
+@@ -92,8 +88,6 @@
+ 	      echo "===> UPDATING revision.h";                   \
+ 	      mv .revision.h revision.h;                         \
+ 	    fi
+-	@echo "===> DEPEND"
+-	@rm -f $@ && touch $@ && makedepend -p "$@ build/" -Y -f $@ -- $(CPPFLAGS) -- $(SOURCES) 2> /dev/null && rm $@.bak
+ 
+ DIRS = build build/adt build/driver build/wrappergen build/cpb build/cpb/adt build/cpb/driver build/cpb/wrappergen build/cpb2 build/cpb2/adt build/cpb2/driver build/cpb2/wrappergen build/cpbe build/cpbe/adt build/cpbe/driver build/cpbe2/wrappergen
+ UNUSED := $(shell mkdir -p $(DIRS))
