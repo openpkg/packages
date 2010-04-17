@@ -174,3 +174,8 @@
     Publisher: dotcolon
     Author:    dotcolon
 
+  o Font:      Tiresias
+    Homepage:  http://www.tiresias.org/fonts/index.htm
+    Publisher: RNIB Scientific Research Unit, London
+    Author:    RNIB Scientific Research Unit, London
+
