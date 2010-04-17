@@ -32,7 +32,7 @@ Class:        CORE
 Group:        MacroProcessor
 License:      GPL
 Version:      1.4.14
-Release:      20100331
+Release:      20100417
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
@@ -68,8 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/m4 \
-        --datarootdir=%{l_prefix} \
-        --disable-nls
+        --datarootdir=%{l_prefix}
 
     #   build package
     %{l_make} %{l_mflags}
