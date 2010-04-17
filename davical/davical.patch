@@ -1,24 +1,8 @@
-Index: davical-0.9.8.4/dba/appuser_permissions.txt
---- davical-0.9.8.4/dba/appuser_permissions.txt.orig	2009-12-24 09:50:16 +0100
-+++ davical-0.9.8.4/dba/appuser_permissions.txt	2010-02-06 08:43:22 +0100
-@@ -1,57 +1,44 @@
--#
--# This file is used by update-rscds-database to set the correct
--# permissions for the application user.  In newer installations
--# the application user will probably be called app_davical (and
--# the administrative user will be called dba_davical) but in
--# older installations the application user was called 'general'
--# and the administrative user was probably 'postgres'.
--#
--# See the wiki topic 'Database/Users' for more discussion.
--#
--# This file includes lines like:
--#   GRANT SELECT,...
--# which define what gets granted to the following lines like:
--#   ON table1, table2, sequence1, function 3, view4, ...
--# no user-serviceable parts inside, all whitespace is ignored,
--# your mileage should not vary :-)
--#
+Index: davical-0.9.9/dba/appuser_permissions.txt
+--- davical-0.9.9/dba/appuser_permissions.txt.orig	2010-03-22 00:12:51.000000000 +0100
++++ davical-0.9.9/dba/appuser_permissions.txt	2010-04-17 17:45:40.000000000 +0200
+@@ -17,49 +17,53 @@
+ #
  
  GRANT SELECT,INSERT,UPDATE,DELETE
 -  ON collection
@@ -41,6 +25,14 @@ Index: davical-0.9.8.4/dba/appuser_permissions.txt
 -  ON sync_changes
 -  ON grants
 -  ON dav_principal
+-  ON access_ticket
+-  ON dav_binding
+-  ON calendar_alarm
+-  ON calendar_attendee
+-  ON addressbook_resource
+-  ON addressbook_address_adr
+-  ON addressbook_address_tel
+-  ON addressbook_address_email
 +  ON collection,
 +     caldav_data,
 +     calendar_item,
@@ -60,7 +52,15 @@ Index: davical-0.9.8.4/dba/appuser_permissions.txt
 +     sync_tokens,
 +     sync_changes,
 +     grants,
-+     dav_principal
++     dav_principal,
++     access_ticket,
++     dav_binding,
++     calendar_alarm,
++     calendar_attendee,
++     addressbook_resource,
++     addressbook_address_adr,
++     addressbook_address_tel,
++     addressbook_address_email
 +  TO davical;
  
  GRANT SELECT,UPDATE
@@ -93,10 +93,10 @@ Index: davical-0.9.8.4/dba/appuser_permissions.txt
 +     principal_type
 +  TO davical;
  
-Index: davical-0.9.8.4/inc/always.php.in
---- davical-0.9.8.4/inc/always.php.in.orig	2010-02-05 17:37:56 +0100
-+++ davical-0.9.8.4/inc/always.php.in	2010-02-06 08:49:36 +0100
-@@ -88,20 +88,8 @@
+Index: davical-0.9.9/inc/always.php.in
+--- davical-0.9.9/inc/always.php.in.orig	2010-04-01 11:21:58.000000000 +0200
++++ davical-0.9.9/inc/always.php.in	2010-04-17 17:44:07.000000000 +0200
+@@ -115,20 +115,8 @@
  * access which could break DAViCal completely by causing output to start
  * too early.
  */
@@ -117,5 +117,5 @@ Index: davical-0.9.8.4/inc/always.php.in
 +if ( @file_exists("@l_prefix@/etc/davical/davical-config.php") ) {
 +  include_once("@l_prefix@/etc/davical/davical-config.php");
  }
- else {
-   include('davical_configuration_missing.php');
+ else if ( @file_exists('config/config.php') ) {
+   include('config/config.php');
