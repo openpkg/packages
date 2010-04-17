@@ -13,3 +13,18 @@ Index: contrib/monotone.bash_completion
  
      case $cur in
  	*/a:!(*/[[:alpha:]]:*) | *=a:!(*/[[:alpha:]]:*) | a:!(*/[[:alpha:]]:*) )
+Index: network/reactor.cc
+--- network/reactor.cc	a90cee5442d3c77d8082d7bb91d4d23170bf25fb
++++ network/reactor.cc	3c94489a6e1ce701dbdcac568cb30e5e9e764342
+@@ -87,9 +87,9 @@ void reactor::remove(shared_ptr<reactabl
+   if (i != items.end())
+     {
+       items.erase(i);
+-      have_pipe = false;
+-      if (readying)
++      if (readying && !have_pipe)
+         item->remove_from_probe(probe);
++      have_pipe = false;
+     }
+ }
+ 
