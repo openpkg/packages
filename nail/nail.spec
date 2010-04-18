@@ -32,10 +32,11 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      12.4
-Release:      20080729
+Release:      20100418
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/mailx-%{version}.tar.bz2
+Patch0:       nail.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA
@@ -60,6 +61,7 @@ PreReq:       openssl
 
 %prep
     %setup -q -n mailx-%{version}
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
