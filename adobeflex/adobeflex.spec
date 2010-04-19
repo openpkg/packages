@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Flash
 License:      MPL
 Version:      4.0.0.14159
-Release:      20100324
+Release:      20100419
 
 #   list of sources
 Source0:      http://fpdownload.adobe.com/pub/flex/sdk/builds/flex4/flex_sdk_%{version}_mpl.zip
@@ -61,14 +61,17 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     rm -f bin/*.exe bin/*.bat bin/*.config
     rm -f lib/*.txt
     perl -p -i.orig -e 's/\r\n/\n/sg;' bin/*
-    chmod a+x bin/*
+    rm -f bin/*.orig
+    chmod a+rx bin/*
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/adobeflex
-    cp -rp ant bin lib frameworks templates \
+    cp -r ant bin lib frameworks templates \
         $RPM_BUILD_ROOT%{l_prefix}/lib/adobeflex/
+    find $RPM_BUILD_ROOT%{l_prefix}/lib/adobeflex -type f -print | xargs chmod a+r
+    find $RPM_BUILD_ROOT%{l_prefix}/lib/adobeflex -type d -print | xargs chmod a+rx
     for prog in aasdoc acompc amxmlc asdoc compc copylocale digest fcsh fdb mxmlc optimizer; do
         ( echo "#!/bin/sh"
           echo "PATH=\"%{l_prefix}/bin:$PATH\"; export PATH"
