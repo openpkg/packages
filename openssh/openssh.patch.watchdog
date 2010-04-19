@@ -1,6 +1,6 @@
 Index: clientloop.c
---- clientloop.c.orig	2010-01-30 07:28:35.000000000 +0100
-+++ clientloop.c	2010-03-08 21:02:43.000000000 +0100
+--- clientloop.c.orig	2010-03-21 19:54:02.000000000 +0100
++++ clientloop.c	2010-04-19 09:03:28.000000000 +0200
 @@ -158,6 +158,7 @@
  static u_int buffer_high;/* Soft max buffer size. */
  static int connection_in;	/* Connection to server (input). */
@@ -92,7 +92,7 @@ Index: clientloop.c
  	escape_pending1 = 0;
 Index: readconf.c
 --- readconf.c.orig	2010-02-11 23:21:03.000000000 +0100
-+++ readconf.c	2010-03-08 21:02:43.000000000 +0100
++++ readconf.c	2010-04-19 09:03:28.000000000 +0200
 @@ -118,7 +118,7 @@
  	oUser, oHost, oEscapeChar, oRhostsRSAAuthentication, oProxyCommand,
  	oGlobalKnownHostsFile, oUserKnownHostsFile, oConnectionAttempts,
@@ -140,7 +140,7 @@ Index: readconf.c
  	if (options->port == -1)
 Index: readconf.h
 --- readconf.h.orig	2010-02-11 23:21:03.000000000 +0100
-+++ readconf.h	2010-03-08 21:02:43.000000000 +0100
++++ readconf.h	2010-04-19 09:03:28.000000000 +0200
 @@ -57,6 +57,9 @@
  	int     compression_level;	/* Compression level 1 (fast) to 9
  					 * (best). */
@@ -152,8 +152,8 @@ Index: readconf.h
  
  	int     port;		/* Port to connect. */
 Index: servconf.c
---- servconf.c.orig	2010-03-04 11:53:35.000000000 +0100
-+++ servconf.c	2010-03-08 21:02:43.000000000 +0100
+--- servconf.c.orig	2010-03-26 00:40:04.000000000 +0100
++++ servconf.c	2010-04-19 09:03:28.000000000 +0200
 @@ -81,6 +81,8 @@
  	options->xauth_location = NULL;
  	options->strict_modes = -1;
@@ -192,7 +192,7 @@ Index: servconf.c
  	{ "allowtcpforwarding", sAllowTcpForwarding, SSHCFG_ALL },
  	{ "allowagentforwarding", sAllowAgentForwarding, SSHCFG_ALL },
  	{ "allowusers", sAllowUsers, SSHCFG_GLOBAL },
-@@ -977,6 +985,14 @@
+@@ -976,6 +984,14 @@
  		intptr = &options->tcp_keep_alive;
  		goto parse_flag;
  
@@ -209,7 +209,7 @@ Index: servconf.c
  		goto parse_flag;
 Index: servconf.h
 --- servconf.h.orig	2010-03-04 11:53:35.000000000 +0100
-+++ servconf.h	2010-03-08 21:02:43.000000000 +0100
++++ servconf.h	2010-04-19 09:03:28.000000000 +0200
 @@ -70,6 +70,10 @@
  	char   *xauth_location;	/* Location of xauth program */
  	int     strict_modes;	/* If true, require string home dir modes. */
@@ -223,7 +223,7 @@ Index: servconf.h
  	int	protocol;	/* Supported protocol versions. */
 Index: serverloop.c
 --- serverloop.c.orig	2009-09-09 03:07:28.000000000 +0200
-+++ serverloop.c	2010-03-08 21:02:43.000000000 +0100
++++ serverloop.c	2010-04-19 09:03:28.000000000 +0200
 @@ -107,6 +107,8 @@
  static int connection_closed = 0;	/* Connection to client closed. */
  static u_int buffer_high;	/* "Soft" max buffer size. */
@@ -395,8 +395,8 @@ Index: serverloop.c
  		if (!rekeying) {
  			channel_after_select(readset, writeset);
 Index: ssh.1
---- ssh.1.orig	2010-03-05 11:31:12.000000000 +0100
-+++ ssh.1	2010-03-08 21:02:43.000000000 +0100
+--- ssh.1.orig	2010-03-26 01:28:35.000000000 +0100
++++ ssh.1	2010-04-19 09:03:28.000000000 +0200
 @@ -457,6 +457,7 @@
  .It GSSAPIAuthentication
  .It GSSAPIDelegateCredentials
@@ -406,8 +406,8 @@ Index: ssh.1
  .It HostbasedAuthentication
  .It HostKeyAlgorithms
 Index: ssh_config.5
---- ssh_config.5.orig	2010-03-05 11:31:12.000000000 +0100
-+++ ssh_config.5	2010-03-08 21:02:43.000000000 +0100
+--- ssh_config.5.orig	2010-03-26 02:09:13.000000000 +0100
++++ ssh_config.5	2010-04-19 09:03:28.000000000 +0200
 @@ -500,6 +500,23 @@
  will not be converted automatically,
  but may be manually hashed using
@@ -434,7 +434,7 @@ Index: ssh_config.5
  authentication.
 Index: sshd_config.5
 --- sshd_config.5.orig	2010-03-05 00:41:45.000000000 +0100
-+++ sshd_config.5	2010-03-08 21:02:43.000000000 +0100
++++ sshd_config.5	2010-04-19 09:03:28.000000000 +0200
 @@ -972,6 +972,30 @@
  escalation by containing any corruption within the unprivileged processes.
  The default is
