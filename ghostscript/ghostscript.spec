@@ -28,7 +28,7 @@
 %define       V_font_other 6.0
 %define       V_jpeg       8a
 %define       V_png        1.4.1
-%define       V_zlib       1.2.4
+%define       V_zlib       1.2.5
 
 #   package information
 Name:         ghostscript
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20100315
+Release:      20100420
 
 #   package options
 %option       with_x11     yes
