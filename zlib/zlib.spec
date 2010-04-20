@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      MIT
-Version:      1.2.4
-Release:      20100331
+Version:      1.2.5
+Release:      20100420
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz
+Patch0:       zlib.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -62,6 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
