@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.2.14p2
-%define       V_dist 2.2.14-p2
+%define       V_opkg 2.3.0
+%define       V_dist 2.3.0
 
 #   package information
 Name:         unixodbc
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100216
+Release:      20100420
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{V_dist}.tar.gz
