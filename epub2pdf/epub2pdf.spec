@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      GPL
-Version:      0.3
-Release:      20100215
+Version:      0.4
+Release:      20100421
 
 #   list of sources
 Source0:      http://epub2pdf.com/files/epub2pdf-%{version}.zip
