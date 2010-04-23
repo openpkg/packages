@@ -24,8 +24,8 @@
 #   FIXME: rse: package still does not link correctly
 
 #   package version
-%define       V_opkg  2010.03
-%define       V_dist  2010.03
+%define       V_opkg  2010.04
+%define       V_dist  2010.04
 
 #   package information
 Name:         rakudo
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20100329
+Release:      20100423
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/rakudo/rakudo/rakudo-%{V_dist}.tar.gz
