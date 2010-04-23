@@ -179,3 +179,8 @@
     Publisher: RNIB Scientific Research Unit, London
     Author:    RNIB Scientific Research Unit, London
 
+  o Font:      Amble
+    Homepage:  http://www.javafx.com/
+    Publisher: ORACLE/Sun via JavaFX SDK
+    Author:    Punchcut, Christian Robertson
+
