@@ -24,9 +24,9 @@
 #   FIXME: rse: run-command and configuration still missing
 
 #   package version
-%define       V_opkg   3.7.9.1
-%define       V_dist   3.7.9-1
-%define       V_subdir 3.7.9
+%define       V_opkg   3.8.1.1
+%define       V_dist   3.8.1-1
+%define       V_subdir 3.8.1
 
 #   package information
 Name:         ss5
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100111
+Release:      20100425
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ss5/ss5-%{V_dist}.tar.gz
@@ -92,7 +92,7 @@ PreReq:       openldap, openssl
     %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install dst_dir=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install dst_dir=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
