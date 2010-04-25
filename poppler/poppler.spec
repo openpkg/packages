@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.13.2
-Release:      20100328
+Version:      0.13.3
+Release:      20100425
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       poppler.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101, poppler-data
-BuildPreReq:  zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms
-PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms
+BuildPreReq:  zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
+PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
 
 %description
     Poppler is a fork of the PDF viewer XPDF code base, developed by
@@ -73,6 +73,7 @@ PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --enable-zlib \
+        --enable-libcurl \
         --enable-libpng \
         --enable-libjpeg \
         --enable-libopenjpeg \

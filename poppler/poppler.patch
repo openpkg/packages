@@ -1,6 +1,6 @@
 Index: poppler.pc.in
 --- poppler.pc.in.orig	2010-01-17 00:43:07.000000000 +0100
-+++ poppler.pc.in	2010-03-03 09:18:16.000000000 +0100
++++ poppler.pc.in	2010-04-25 11:22:06.000000000 +0200
 @@ -7,5 +7,6 @@
  Description: PDF rendering library
  Version: @VERSION@
@@ -9,3 +9,16 @@ Index: poppler.pc.in
 +Libs: -L${libdir} -lpoppler -lz -ljpeg -lopenjpeg
  Cflags: -I${includedir}/poppler
 +Requires: fontconfig freetype2
+Index: poppler/TextOutputDev.cc
+--- poppler/TextOutputDev.cc.orig	2010-04-22 20:37:58.000000000 +0200
++++ poppler/TextOutputDev.cc	2010-04-25 11:23:22.000000000 +0200
+@@ -39,7 +39,8 @@
+ #include <stdlib.h>
+ #include <stddef.h>
+ #include <math.h>
+-#include <values.h>
++#include <limits.h>
++#include <float.h>
+ #include <ctype.h>
+ #ifdef _WIN32
+ #include <fcntl.h> // for O_BINARY
