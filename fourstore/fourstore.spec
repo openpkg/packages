@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.0.3
-Release:      20100331
+Release:      20100425
 
 #   list of sources
 Source0:      http://4store.org/download/4store-v%{version}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       readline, ncurses
     prog fourstore = {
         version   = %{version}
         url       = http://4store.org/download/
-        regex     = 4store-(__VER__)\.tar\.gz
+        regex     = 4store-v(__VER__)\.tar\.gz
     }
 
 %prep
