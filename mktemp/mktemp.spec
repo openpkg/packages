@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
-Version:      1.6
-Release:      20081101
+Version:      1.7
+Release:      20100426
 
 #   list of sources
 Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz
