@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2
-%define       V_minor 6.1
+%define       V_minor 6.4
 
 #   package information
 Name:         mono
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20091220
+Release:      20100427
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.bz2
@@ -45,8 +45,8 @@ Patch0:       mono.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl, bison, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, glib2::with_threads = yes
-PreReq:       glib2, glib2::with_threads = yes
+BuildPreReq:  glib2, glib2::with_threads = yes, gc, gc::with_threads = yes
+PreReq:       glib2, glib2::with_threads = yes, gc, gc::with_threads = yes
 Conflicts:    pnet
 
 %description
@@ -79,6 +79,7 @@ Conflicts:    pnet
     ) >config.cache
     %{l_shtool} subst \
         -e 's/trunc;/notexisting;/' \
+        -e 's/-lgc/-lgcthread/g' \
         configure
 
     #   workaround Linux-specifics
@@ -102,14 +103,14 @@ Conflicts:    pnet
     #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags gc .}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --bindir=%{l_prefix}/libexec/mono \
-        --with-gc=included \
+        --with-gc=boehm \
         --with-jit=yes \
         --disable-shared
 
