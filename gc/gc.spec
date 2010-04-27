@@ -36,7 +36,10 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20100317
+Release:      20100427
+
+#   package version
+%option       with_threads no
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-%{V_dist}.tar.gz
@@ -63,6 +66,21 @@ PreReq:       OpenPKG, openpkg >= 20100101
     chmod a+x install-sh
 
 %build
+%if "%{with_threads}" == "yes"
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --enable-threads=posix \
+        --enable-cplusplus \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
+    mv .libs/libgc.a libgcthread.a
+    %{l_make} %{l_mflags} distclean
+%endif
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -83,7 +101,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/gc/gc.man \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3/gc.3
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/gc/README.*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gc
+%if "%{with_threads}" == "yes"
+    %{l_shtool} install -c -m 644 \
+        libgcthread.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%doc %{l_prefix}/share/gc/*'
