@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      3.04
-Release:      20100110
+Version:      3.05
+Release:      20100428
 
 #   list of sources
 Source0:      http://upx.sourceforge.net/download/upx-%{version}-src.tar.bz2
