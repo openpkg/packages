@@ -44,3 +44,45 @@ Index: fontforge/splinechar.c
  	    rsp = rsp->next->to;
  	}
      }
+Index: Makefile.dynamic.in
+--- Makefile.dynamic.in.orig	2008-11-12 05:41:46.000000000 +0100
++++ Makefile.dynamic.in	2010-04-30 21:19:57.000000000 +0200
+@@ -22,7 +22,7 @@
+ 
+ libs: libgunicode libgutils @GDRAW_LIB@
+ 
+-fontforge: libgunicode libgutils @GDRAW_LIB@ pos
++fontforge: libgunicode libgutils @GDRAW_LIB@
+ 	( cd fontforge ; $(MAKE) )
+ 
+ libgunicode:
+@@ -123,7 +123,7 @@
+ 	$(INSTALL_DATA) $(srcdir)/fontforge/fontimage.1 $(DESTDIR)$(mandir)/man1
+ 	$(INSTALL_DATA) $(srcdir)/fontforge/fontlint.1 $(DESTDIR)$(mandir)/man1
+ 
+-install: $(DESTDIR)$(sharedir) all install_libs install_incs install_po install_prog install_pycontrib
++install: $(DESTDIR)$(sharedir) all install_libs install_incs install_prog install_pycontrib
+ # You may need to be root to do the install
+ #explicit use of sh to make sure we don't invoke csh with different "if" syntax
+ 	sh -c "if test -d $(srcdir)/htdocs >/dev/null ; then $(MAKE) install_docs ; fi"
+Index: Makefile.static.in
+--- Makefile.static.in.orig	2008-07-29 02:48:21.000000000 +0200
++++ Makefile.static.in	2010-04-30 21:20:06.000000000 +0200
+@@ -20,7 +20,7 @@
+ 
+ libs: libgunicode @GDRAW_LIB@
+ 
+-fontforge: libgunicode libgutils @GDRAW_LIB@ pos
++fontforge: libgunicode libgutils @GDRAW_LIB@
+ 	( cd fontforge ; $(MAKE) )
+ 
+ libgunicode:
+@@ -66,7 +66,7 @@
+ 	mkdir -p $(DESTDIR)$(pythondir)
+ 	( cd pycontrib ; $(INSTALL_DATA) *.py $(DESTDIR)$(pythondir) )
+ 
+-install: $(sharedir) all install_libs install_po install_pycontrib
++install: $(sharedir) all install_libs install_pycontrib
+ # You may need to be root to do the install
+ 	mkdir -p $(DESTDIR)$(bindir)
+ 	mkdir -p $(DESTDIR)$(mandir)/man1
