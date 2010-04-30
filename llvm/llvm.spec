@@ -31,12 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      2.6
-Release:      20100123
+Version:      2.7
+Release:      20100430
 
 #   list of sources
-Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tar.gz
-Source1:      http://llvm.org/releases/%{version}/clang-%{version}.tar.gz
+Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tgz
+Source1:      http://llvm.org/releases/%{version}/clang-%{version}.tgz
 Patch0:       llvm.patch
 
 #   build information
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog llvm = {
         version   = %{version}
         url       = http://llvm.org/releases/download.html
-        regex     = llvm-(__VER__)\.tar\.gz
+        regex     = llvm-(__VER__)\.(?:tar\.gz|tgz)
     }
 
 %prep
