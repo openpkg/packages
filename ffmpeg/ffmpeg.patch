@@ -1,19 +1,43 @@
 Index: Makefile
---- Makefile.orig	2010-01-19 05:40:13 +0100
-+++ Makefile	2010-01-24 21:50:42 +0100
-@@ -91,7 +91,7 @@
- 	mv $(@F) $@
+--- Makefile.orig	2010-04-19 15:05:26.000000000 +0200
++++ Makefile	2010-05-01 18:55:46.000000000 +0200
+@@ -111,7 +111,7 @@
  
+ doc/%.pod: TAG = POD
  doc/%.pod: doc/%-doc.texi
--	doc/texi2pod.pl $< $@
-+	perl doc/texi2pod.pl $< $@
+-	$(M)doc/texi2pod.pl $< $@
++	perl $(M)doc/texi2pod.pl $< $@
  
+ doc/%.1: TAG = MAN
  doc/%.1: doc/%.pod
- 	pod2man --section=1 --center=" " --release=" " $< > $@
+Index: configure
+--- configure.orig	2010-04-26 22:30:02.000000000 +0200
++++ configure	2010-05-01 18:57:23.000000000 +0200
+@@ -2602,7 +2602,7 @@
+                       require  libdirac libdirac_encoder/dirac_encoder.h dirac_encoder_init $(pkg-config --libs dirac)
+ enabled libfaac    && require2 libfaac "stdint.h faac.h" faacEncGetVersion -lfaac
+ enabled libfaad    && require2 libfaad faad.h faacDecOpen -lfaad
+-enabled libgsm     && require  libgsm gsm/gsm.h gsm_create -lgsm
++enabled libgsm     && require  libgsm gsm.h gsm_create -lgsm
+ enabled libmp3lame && require  libmp3lame lame/lame.h lame_init -lmp3lame -lm
+ enabled libnut     && require  libnut libnut.h nut_demuxer_init -lnut
+ enabled libopencore_amrnb  && require libopencore_amrnb opencore-amrnb/interf_dec.h Decoder_Interface_init -lopencore-amrnb -lm
+Index: libavcodec/libgsm.c
+--- libavcodec/libgsm.c.orig	2010-04-20 16:45:34.000000000 +0200
++++ libavcodec/libgsm.c	2010-05-01 18:57:12.000000000 +0200
+@@ -28,7 +28,7 @@
+ // The idiosyncrasies of GSM-in-WAV are explained at http://kbs.cs.tu-berlin.de/~jutta/toast.html
+ 
+ #include "avcodec.h"
+-#include <gsm/gsm.h>
++#include "gsm.h"
+ 
+ // gsm.h misses some essential constants
+ #define GSM_BLOCK_SIZE 33
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2010-01-11 18:32:40 +0100
-+++ libavformat/tcp.c	2010-01-24 21:53:26 +0100
-@@ -26,6 +26,7 @@
+--- libavformat/tcp.c.orig	2010-03-26 17:04:38.000000000 +0100
++++ libavformat/tcp.c	2010-05-01 18:55:46.000000000 +0200
+@@ -27,6 +27,7 @@
  #include <sys/select.h>
  #endif
  #include <sys/time.h>
@@ -21,16 +45,3 @@ Index: libavformat/tcp.c
  
  typedef struct TCPContext {
      int fd;
-@@ -53,6 +54,12 @@
-         return AVERROR(EINVAL);
- 
-     memset(&hints, 0, sizeof(hints));
-+#if !defined(PF_UNSPEC) && defined(AF_UNSPEC)
-+#define PF_UNSPEC AF_UNSPEC
-+#endif
-+#if !defined(PF_UNSPEC)
-+#define PF_UNSPEC 0
-+#endif
-     hints.ai_family = PF_UNSPEC;
-     hints.ai_socktype = SOCK_STREAM;
-     snprintf(portstr, sizeof(portstr), "%d", port);

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 20100124
-%define       V_subdir  2010-01-24
+%define       V_tarball 20100501
+%define       V_subdir  2010-05-01
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20100124
+Release:      20100501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
@@ -92,7 +92,7 @@ PreReq:       x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, l
         --disable-protocol=udp \
         --disable-devices \
         --disable-shared
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags} M=""
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
