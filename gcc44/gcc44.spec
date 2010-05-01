@@ -24,7 +24,7 @@
 #   FIXME: rse: with_cxx=yes still broken because tries to partly unconditionally include <iconv.h>
 
 #   package version
-%define       V_full         4.4.3
+%define       V_full         4.4.4
 %define       V_comp         443
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20100123
+Release:      20100501
 
 #   package options
 %option       with_binutils  yes
