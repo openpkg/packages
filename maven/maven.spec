@@ -32,12 +32,13 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      2.2.1
-Release:      20090812
+Release:      20100501
 
 #   list of sources
 Source0:      http://www.apache.org/dist/maven/binaries/apache-maven-%{version}-bin.tar.bz2
 Source1:      maven.sh
 Source2:      maven.conf
+Source3:      settings.xml
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -74,7 +75,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     %{l_shtool} install -c -m 644 \
         lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/maven/
     %{l_shtool} install -c -m 644 \
-        conf/settings.xml $RPM_BUILD_ROOT%{l_prefix}/etc/maven/
+        %{SOURCE settings.xml} $RPM_BUILD_ROOT%{l_prefix}/etc/maven/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE maven.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/maven/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

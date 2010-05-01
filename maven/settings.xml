@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings 
+    xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <!--
+    <localRepository>~/.m2/repository</localRepository>
+    -->
+
+    <interactiveMode>true</interactiveMode>
+
+    <offline>false</offline>
+
+    <pluginGroups>
+        <!--
+        <pluginGroup>com.example.maven.plugins</pluginGroup>
+        -->
+    </pluginGroups>
+
+    <proxies>
+        <!--
+        <proxy>
+            <id>optional</id>
+            <active>true</active>
+            <protocol>http</protocol>
+            <username>proxyuser</username>
+            <password>proxypass</password>
+            <host>proxy.example.com</host>
+            <port>80</port>
+            <nonProxyHosts>localhost|example.com</nonProxyHosts>
+        </proxy>
+        -->
+    </proxies>
+
+    <servers>
+        <!--
+        <server>
+            <id>deploymentRepo1</id>
+            <username>repouser</username>
+            <password>repopass</password>
+        </server>
+        -->
+        <!--
+        <server>
+            <id>deploymentRepo2</id>
+            <privateKey>/path/to/private/key</privateKey>
+            <passphrase></passphrase>
+        </server>
+        -->
+    </servers>
+
+    <mirrors>
+        <!--
+        <mirror>
+            <id>mirrorId</id>
+            <mirrorOf>repositoryId</mirrorOf>
+            <name>Example Maven Repository Mirror</name>
+            <url>http://repo.example.com/maven/</url>
+        </mirror>
+        -->
+    </mirrors>
+
+    <profiles>
+        <!--
+        <profile>
+          <id>env-dev</id>
+          <activation>
+              <property>
+                  <name>target-env</name>
+                  <value>dev</value>
+              </property>
+          </activation>
+          <properties>
+              <tomcatPath>/path/to/tomcat/instance</tomcatPath>
+          </properties>
+        </profile>
+        -->
+    </profiles>
+
+    <!--
+    <activeProfiles>
+        <activeProfile>alwaysActiveProfile</activeProfile>
+        <activeProfile>anotherAlwaysActiveProfile</activeProfile>
+    </activeProfiles>
+     -->
+
+</settings>
