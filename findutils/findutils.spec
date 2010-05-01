@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      4.4.2
-Release:      20090607
+Version:      4.5.9
+Release:      20100501
 
 #   package options
 %option       with_largefile  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
+Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
 Source1:      rc.findutils
 Patch0:       findutils.patch
 
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, coreutils
 %track
     prog findutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/findutils/
+        url       = ftp://alpha.gnu.org/gnu/findutils/
         regex     = findutils-(__VER__)\.tar\.gz
     }
 
