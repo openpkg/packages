@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      0.13.3
-Release:      20100425
+Release:      20100501
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
@@ -85,6 +85,7 @@ PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
         --disable-poppler-qt \
         --disable-poppler-qt4 \
         --disable-abiword-output \
+        --enable-cms \
         --enable-utils \
         --enable-compile-warnings=no \
         --disable-shared
