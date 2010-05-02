@@ -1,0 +1,11 @@
+Index: cloc
+--- cloc.orig	2010-05-02 15:43:48.000000000 +0200
++++ cloc	2010-05-02 15:44:12.000000000 +0200
+@@ -1239,6 +1239,7 @@
+                    )?
+                    $}x) {
+                 if ($report_type eq "by language") {
++                    no warnings 'deprecated';
+                     next unless defined %{$rhaa_Filters_by_Language->{$1}};
+                     # above test necessary to avoid trying to sum reports
+                     # of reports (which have no language breakdown).

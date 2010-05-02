@@ -32,17 +32,19 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      1.50
-Release:      20100430
+Release:      20100502
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cloc/cloc-%{version}.pl
+Patch0:       cloc.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-crypto, perl-regex
 
 %description
-    cloc is the most badly packaged program in the OpenPKG world.
+    Count Lines Of Code (CLOC) is a comprehensive Lines of Code (LoC)
+    counter for various language files.
 
 %track
     prog cloc = {
@@ -53,6 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-crypto, perl-regex
 
 %prep
     %setup -q -T -c
+    cp %{SOURCE0} cloc
+    %patch -p0
 
 %build
 
@@ -61,8 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-crypto, perl-regex
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 \
         -e 's;#!/usr/bin/env perl;#!%{l_prefix}/bin/perl;' \
-        %{SOURCE cloc-%{version}.pl} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/cloc
+        cloc $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
