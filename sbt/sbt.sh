@@ -4,8 +4,8 @@
 ##
 
 exec @l_prefix@/bin/java \
-    -jar @l_prefix@/libexec/sbt/sbt.jar \
     -Vsun-jdk \
+    -jar @l_prefix@/libexec/sbt/sbt.jar \
     -Xms512m -Xmx1024m \
     ${1+"$@"}
 
