@@ -1,7 +1,7 @@
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2008-05-14 12:04:44 +0200
-+++ doc/Makefile.in	2008-05-15 13:29:33 +0200
-@@ -747,7 +747,7 @@
+--- doc/Makefile.in.orig	2010-04-21 12:03:14.000000000 +0200
++++ doc/Makefile.in	2010-05-02 20:25:42.000000000 +0200
+@@ -936,7 +936,7 @@
  
  install-data-local: install-man
  	rm -f $(DESTDIR)$(man1dir)/gst-reload.1
@@ -10,22 +10,10 @@ Index: doc/Makefile.in
  
  $(srcdir)/blox.texi: $(top_srcdir)/packages/blox/tk/stamp-classes
  	$(GST_PACKAGE) $(patsubst %, %/package.xml, $(^D)) \
-Index: lib-src/sincosl.c
---- lib-src/sincosl.c.orig	2008-01-09 18:20:46 +0100
-+++ lib-src/sincosl.c	2008-05-15 13:29:33 +0200
-@@ -228,7 +228,7 @@
-    Computed using gmp.
-  */
- 
--const long double sincosl_table[] = {
-+static const long double sincosl_table[] = {
- 
- /* x =  1.48437500000000000000000000000000000e-01L 3ffc3000000000000000000000000000 */
- /* cos(x) = 0.fd2f5320e1b790209b4dda2f98f79caaa7b873aff1014b0fbc5243766d03cb006bc837c4358 */
 Index: libgst/prims.def
---- libgst/prims.def.orig	2008-05-14 12:02:33 +0200
-+++ libgst/prims.def	2008-05-15 13:29:33 +0200
-@@ -1929,7 +1929,11 @@
+--- libgst/prims.def.orig	2010-04-21 11:25:01.000000000 +0200
++++ libgst/prims.def	2010-05-02 20:25:42.000000000 +0200
+@@ -1928,7 +1928,11 @@
        long double oopValue = FLOATQ_OOP_VALUE (oop1);
        if COMMON (oopValue >= MIN_ST_INT && oopValue <= MAX_ST_INT)
  	{
@@ -38,9 +26,9 @@ Index: libgst/prims.def
  	}
      }
 Index: snprintfv/snprintfv/format.c
---- snprintfv/snprintfv/format.c.orig	2008-01-09 18:20:48 +0100
-+++ snprintfv/snprintfv/format.c	2008-05-15 13:29:33 +0200
-@@ -54,7 +54,7 @@
+--- snprintfv/snprintfv/format.c.orig	2010-01-26 12:49:38.000000000 +0100
++++ snprintfv/snprintfv/format.c	2010-05-02 20:25:42.000000000 +0200
+@@ -55,7 +55,7 @@
  #   define isinfl(x) isnanl ((x) - (x))
  #  endif
  #  ifndef HAVE_MODFL
@@ -49,7 +37,7 @@ Index: snprintfv/snprintfv/format.c
  #  endif
  #  ifndef HAVE_COPYSIGNL
  static snv_long_double copysignl (long double x, long double y);
-@@ -1097,7 +1097,7 @@
+@@ -1098,7 +1098,7 @@
  
  #if !defined NO_FLOAT_PRINTING && defined HAVE_LONG_DOUBLE
  # ifndef HAVE_MODFL
