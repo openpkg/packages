@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      0.0.2
-Release:      20090508
+Release:      20100502
 
 #   list of sources
 Source0:      http://www.measurement-factory.com/tmp/ecap/libecap-%{version}.tar.gz
+Patch0:       libecap.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -62,6 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
