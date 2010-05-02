@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_snapshot  20100430
-%define       V_release   20100429
+%define       V_snapshot  20100502
+%define       V_release   20100501
 %define       V_freetype  2.3.12
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_snapshot}
-Release:      20100430
+Release:      20100502
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_snapshot}.tar.gz
