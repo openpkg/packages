@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 0.90rc1
+%define       V_dist 0.90-rc1
+
 #   package information
 Name:         nant
 Summary:      Ant-Style Build Tool for .NET
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      0.85
-Release:      20100110
+Version:      %{V_opkg}
+Release:      20100503
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nant/nant-%{version}-src.tar.gz
+Source0:      http://switch.dl.sourceforge.net/nant/nant-%{V_dist}-src.tar.gz
 Patch0:       nant.patch
 
 #   build information
@@ -48,13 +52,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, mono
 
 %track
     prog nant = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://nant.sourceforge.net/
         regex     = >(\d\.\d\d)<
     }
 
 %prep
-    %setup -q
+    %setup -q -n nant-%{V_dist}
     %patch -p0
 
 %build
