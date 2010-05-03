@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        LDAP
 License:      CAOSL/BSD-style
-Version:      3.2
-Release:      20080101
+Version:      3.2.1
+Release:      20100503
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/jxplorer/JXv%{version}deploy.tar.bz2
