@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      0.9.9
-Release:      20091222
+Version:      0.9.10
+Release:      20100503
 
 #   package options
 %option       with_ssl  no
