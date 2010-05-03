@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20100209
+Release:      20100503
 
 #   package options
 %option       with_docs  no
