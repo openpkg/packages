@@ -26,7 +26,7 @@
 #   package version
 %define       V_maj  3
 %define       V_min  1
-%define       V_rev  2
+%define       V_rev  3
 
 #   package information
 Name:         squid
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20100502
+Release:      20100503
 
 #   package options
 %option       with_fsl        yes
@@ -60,6 +60,8 @@ Patch0:       squid.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, perl
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  db, db::with_compat = yes
+PreReq:       db, db::with_compat = yes
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
