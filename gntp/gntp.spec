@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   20100325
-%define       V_dist   c749919
-%define       V_commit c74991961b29be5aa87eda282541ec6b6e637aca
+%define       V_opkg   20100505
+%define       V_dist   7e6c3b4
+%define       V_commit 7e6c3b4b21287e16154b77a34315831de30c4257
 
 #   package information
 Name:         gntp
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100325
+Release:      20100505
 
 #   list of sources
 Source0:      http://download.github.com/psinnott-gntp-send-%{V_dist}.tar.gz
