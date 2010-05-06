@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.18.0
-Release:      20100416
+Version:      1.18.1
+Release:      20100506
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libfirm/libfirm-%{version}.tar.bz2
