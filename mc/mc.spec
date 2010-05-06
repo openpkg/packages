@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.7.1
-Release:      20100226
+Version:      4.7.2
+Release:      20100506
 
 #   list of sources
 Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.gz
+Patch0:       mc.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -58,6 +59,7 @@ PreReq:       ncurses, glib2, pcre
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
