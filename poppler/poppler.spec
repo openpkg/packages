@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      0.13.3
-Release:      20100501
+Release:      20100506
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       poppler.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101, poppler-data
-BuildPreReq:  zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
-PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
+BuildPreReq:  zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib2
+PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib2
 
 %description
     Poppler is a fork of the PDF viewer XPDF code base, developed by
@@ -79,7 +79,7 @@ PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
         --enable-libopenjpeg \
         --enable-splash-output \
         --enable-cairo-output \
-        --disable-poppler-glib \
+        --enable-poppler-glib \
         --disable-gtk-doc \
         --disable-gdk \
         --disable-poppler-qt \
@@ -94,6 +94,7 @@ PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/poppler \
         $RPM_BUILD_ROOT%{l_prefix}/include/poppler/splash \
