@@ -58,7 +58,7 @@ PreReq:       poppler, glib2, cairo
     }
 
 %prep
-    %setup -q
+    %setup -q -T -c
 
 %build
     cp %{SOURCE pdf2svg.c} .
