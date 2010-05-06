@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_api}.%{V_date}
-Release:      20100426
+Release:      20100506
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/x264/x264-%{V_date}.tar.gz
@@ -71,6 +71,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CFLAGS="%{l_cflags -O}" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
+        --disable-avs-input \
+        --disable-ffms-input \
+        --disable-mp4-output \
         --disable-pthread
     %{l_make} %{l_mflags -O}
 
