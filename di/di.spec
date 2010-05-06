@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      MIT-style
-Version:      4.19
-Release:      20100202
+Version:      4.22
+Release:      20100506
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
@@ -62,13 +62,13 @@ PreReq:       gettext, libiconv
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="-lintl -liconv" \
-    prefix=%{l_prefix} \
-    ./Build
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags}" \
+        CPPFLAGS="%{l_cppflags}" \
+        LDFLAGS="%{l_ldflags}" \
+        LIBS="-lintl -liconv" \
+        prefix=%{l_prefix}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
