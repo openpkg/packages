@@ -25,7 +25,7 @@
 %define       V_imlib1_major 1.9
 %define       V_imlib1_minor 15
 %define       V_imlib2_major 1.4
-%define       V_imlib2_minor 3
+%define       V_imlib2_minor 4
 
 #   package information
 Name:         imlib
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_imlib2_major}.%{V_imlib2_minor}
-Release:      20100317
+Release:      20100506
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_imlib1_major}/imlib-%{V_imlib1_major}.%{V_imlib1_minor}.tar.gz
@@ -90,7 +90,6 @@ PreReq:       glib, gtk, tiff, jpeg, png, giflib, freetype
     %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        imlib2-%{V_imlib2_major}.%{V_imlib2_minor}/configure \
         imlib-%{V_imlib1_major}.%{V_imlib1_minor}/configure
 
 %build
