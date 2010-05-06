@@ -35,10 +35,9 @@ Version:      0.2.1
 Release:      20100506
 
 #   list of sources
-Source0:      http://www.cityinthesky.co.uk/files/pdf2svg-%{version}.tar.gz
-Source1:      pdf2svg.c
-Source2:      pdf2svg.mk
-Source3:      pdf2svg.1
+Source0:      pdf2svg.c
+Source1:      pdf2svg.mk
+Source2:      pdf2svg.1
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
