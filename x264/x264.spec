@@ -72,6 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --disable-avs-input \
+        --disable-lavf-input \
         --disable-ffms-input \
         --disable-mp4-output \
         --disable-pthread
