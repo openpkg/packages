@@ -1,6 +1,6 @@
 Index: boost/math/tools/config.hpp
---- boost/math/tools/config.hpp.orig	2009-05-22 19:49:00 +0200
-+++ boost/math/tools/config.hpp	2009-08-29 10:03:55 +0200
+--- boost/math/tools/config.hpp.orig	2010-03-16 12:37:39.000000000 +0100
++++ boost/math/tools/config.hpp	2010-05-07 12:51:47.000000000 +0200
 @@ -23,7 +23,7 @@
  #include <boost/math/tools/user.hpp>
  #include <boost/math/special_functions/detail/round_fwd.hpp>
@@ -11,9 +11,9 @@ Index: boost/math/tools/config.hpp
  #  define BOOST_MATH_NO_LONG_DOUBLE_MATH_FUNCTIONS
  #endif
 Index: boost/test/impl/execution_monitor.ipp
---- boost/test/impl/execution_monitor.ipp.orig	2009-07-04 08:36:59 +0200
-+++ boost/test/impl/execution_monitor.ipp	2009-08-29 10:05:26 +0200
-@@ -316,6 +316,7 @@
+--- boost/test/impl/execution_monitor.ipp.orig	2009-11-28 10:19:18.000000000 +0100
++++ boost/test/impl/execution_monitor.ipp	2010-05-07 12:51:47.000000000 +0200
+@@ -353,6 +353,7 @@
          break;
      }
  
@@ -21,7 +21,7 @@ Index: boost/test/impl/execution_monitor.ipp
      switch( m_sig_info->si_signo ) {
      case SIGILL:
          switch( m_sig_info->si_code ) {
-@@ -471,11 +472,13 @@
+@@ -508,11 +509,13 @@
      case SIGCHLD:
          switch( m_sig_info->si_code ) {
  #ifndef BOOST_TEST_LIMITED_SIGNAL_DETAILS
@@ -35,7 +35,7 @@ Index: boost/test/impl/execution_monitor.ipp
          case CLD_KILLED:
              report_error( execution_exception::system_error,
                            "child was killed; pid: %d; uid: %d; exit value: %d",
-@@ -571,6 +574,7 @@
+@@ -608,6 +611,7 @@
      default:
          report_error( execution_exception::system_error, "unrecognized signal" );
      }
@@ -43,7 +43,7 @@ Index: boost/test/impl/execution_monitor.ipp
  }
  
  //____________________________________________________________________________//
-@@ -773,8 +777,10 @@
+@@ -817,8 +821,10 @@
  {
      return info->si_signo == SIGCHLD
  #ifndef BOOST_TEST_LIMITED_SIGNAL_DETAILS
@@ -55,14 +55,14 @@ Index: boost/test/impl/execution_monitor.ipp
              ;
  #else
 Index: libs/math/src/tr1/hypotl.cpp
---- libs/math/src/tr1/hypotl.cpp.orig	2009-05-22 19:49:00 +0200
-+++ libs/math/src/tr1/hypotl.cpp	2009-08-29 10:03:55 +0200
+--- libs/math/src/tr1/hypotl.cpp.orig	2010-03-16 12:37:39.000000000 +0100
++++ libs/math/src/tr1/hypotl.cpp	2010-05-07 13:03:07.000000000 +0200
 @@ -13,10 +13,12 @@
  
  namespace boost{ namespace math{ namespace tr1{
  
 +#if 0
- extern "C" long double BOOST_MATH_TR1_DECL hypotl BOOST_PREVENT_MACRO_SUBSTITUTION(long double x, long double y)
+ extern "C" long double BOOST_MATH_TR1_DECL hypotl BOOST_PREVENT_MACRO_SUBSTITUTION(long double x, long double y) BOOST_MATH_C99_THROW_SPEC
  {
     return c_policies::hypot BOOST_PREVENT_MACRO_SUBSTITUTION(x, y);
  }
@@ -71,9 +71,9 @@ Index: libs/math/src/tr1/hypotl.cpp
  }}}
  
 Index: tools/jam/src/build.jam
---- tools/jam/src/build.jam.orig	2009-07-23 12:40:42 +0200
-+++ tools/jam/src/build.jam	2009-08-29 10:03:55 +0200
-@@ -190,7 +190,7 @@
+--- tools/jam/src/build.jam.orig	2010-04-20 13:51:08.000000000 +0200
++++ tools/jam/src/build.jam	2010-05-07 12:51:47.000000000 +0200
+@@ -204,7 +204,7 @@
  ## GCC 2.x, 3.x, 4.x
  toolset gcc gcc : "-o " : -D
      : -pedantic -fno-strict-aliasing
@@ -83,8 +83,8 @@ Index: tools/jam/src/build.jam
      -I$(--python-include) -I$(--extra-include) -Wno-long-long
      : -L$(--python-lib[1]) -l$(--python-lib[2]) ;
 Index: tools/jam/src/build.sh
---- tools/jam/src/build.sh.orig	2009-01-10 20:42:28 +0100
-+++ tools/jam/src/build.sh	2009-08-29 10:03:55 +0200
+--- tools/jam/src/build.sh.orig	2010-04-20 13:51:08.000000000 +0200
++++ tools/jam/src/build.sh	2010-05-07 12:51:47.000000000 +0200
 @@ -129,7 +129,7 @@
      ;;
  
