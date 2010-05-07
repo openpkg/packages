@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      3.50
-Release:      20090811
+Release:      20100507
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
@@ -67,6 +67,7 @@ PreReq:       png, zlib
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags}
 
