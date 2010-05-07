@@ -41,8 +41,8 @@ Patch0:       pstoedit.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, ghostscript, gcc
 PreReq:       OpenPKG, openpkg >= 20100101, ghostscript
-BuildPreReq:  png, zlib
-PreReq:       png, zlib
+BuildPreReq:  png, zlib, libemf, libming, plotutils
+PreReq:       png, zlib, libemf, libming, plotutils
 
 %description
     pstoedit translates PostScript and PDF graphics into other vector
@@ -68,6 +68,9 @@ PreReq:       png, zlib
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --with-swf \
+        --with-emf \
+        --with-libplot \
         --disable-shared
     %{l_make} %{l_mflags}
 
