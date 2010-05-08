@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      2.3
-Release:      20081114
+Version:      2.4
+Release:      20100508
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/jasmin/jasmin-%{version}.zip
