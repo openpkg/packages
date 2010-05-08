@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      1.0b6
-Release:      20091022
+Version:      1.0b7
+Release:      20100508
 
 #   list of sources
 Source0:      http://user.it.uu.se/~jan/html2ps-%{version}.tar.gz
