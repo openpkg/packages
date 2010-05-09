@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100507
+Release:      20100509
 
 #   list of sources
 Source0:      http://punbb.informer.com/download/punbb-%{V_dist}.tar.gz
@@ -55,6 +55,7 @@ PreReq:       apache-php::with_pgsql = yes
 PreReq:       apache-php::with_zlib = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_tokenizer = yes
+PreReq:       apache-php::with_ctype = yes
 PreReq:       pcre
 PreReq:       pcre::with_utf8 = yes
 PreReq:       postgresql >= 8.2.4-20070906
@@ -135,7 +136,6 @@ PreReq:       postgresql >= 8.2.4-20070906
 %post
     if [ $1 -eq 1 ]; then
         #   display final hints on initial installation
-        ln -s ../install $RPM_INSTALL_PREFIX/lib/punbb/runtime/install
         ( echo "To complete the PunBB installation:"
           echo "1. start the PostgreSQL RDBMS:"
           echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
