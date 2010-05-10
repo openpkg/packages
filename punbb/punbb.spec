@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100509
+Release:      20100510
 
 #   list of sources
 Source0:      http://punbb.informer.com/download/punbb-%{V_dist}.tar.gz
@@ -147,8 +147,6 @@ PreReq:       postgresql >= 8.2.4-20070906
           echo "4. install the PunBB database by accessing the"
           echo "   following URL and proceeding through its menus:"
           echo "   http://localhost:8080/punbb/admin/install.php"
-          echo "5. cleanup after installation to enable run-time:"
-          echo "   \$ rm -f $RPM_INSTALL_PREFIX/lib/punbb/admin/install.php"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
