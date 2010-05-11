@@ -28,7 +28,7 @@ db_suser=`grep "^superuser_username" @l_prefix@/var/postgresql/db/pg_superuser.c
 db_spass=`grep "^superuser_password" @l_prefix@/var/postgresql/db/pg_superuser.conf |\
           sed -e 's;^superuser_password="\(.*\)".*;\1;'`
 db_host=`grep "^listen_addresses" @l_prefix@/var/postgresql/db/postgresql.conf |\
-          sed -e 's;^listen_addresses *= *'\(.*\)'.*;\1;'`
+          sed -e "s;^listen_addresses *= *'\\(.*\\)'.*;\1;"`
 db_port=`grep "^port" @l_prefix@/var/postgresql/db/postgresql.conf |\
           sed -e 's;^port *= *\([0-9][0-9]*\).*;\1;'`
 if [ ".$db_host" = . ]; then db_host="localhost"; fi
