@@ -93,8 +93,8 @@ PreReq:       postgresql >= 8.2.4-20070906
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/punbb \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/runtime \
         $RPM_BUILD_ROOT%{l_prefix}/var/punbb/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/punbb/dump \
         $RPM_BUILD_ROOT%{l_prefix}/var/punbb/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/punbb/run
 
