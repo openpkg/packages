@@ -78,7 +78,8 @@ PreReq:       punbb
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/punbb/extensions' \
+        '%not %dir %{l_prefix}/lib/punbb' \
+        '%not %dir %{l_prefix}/lib/punbb/extensions' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/punbb/extensions/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/punbb/extensions/*/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/punbb/extensions/*/*/*'
