@@ -22,11 +22,17 @@ db_name="punbb"
 db_user="punbb"
 db_pass="punbb"
 db_sname=`grep "^superuser_database" @l_prefix@/var/postgresql/db/pg_superuser.conf |\
-          sed -e 's;^ *superuser_database="\(.*\)".*;\1;'`
+          sed -e 's;^superuser_database="\(.*\)".*;\1;'`
 db_suser=`grep "^superuser_username" @l_prefix@/var/postgresql/db/pg_superuser.conf |\
-          sed -e 's;^ *superuser_username="\(.*\)".*;\1;'`
+          sed -e 's;^superuser_username="\(.*\)".*;\1;'`
 db_spass=`grep "^superuser_password" @l_prefix@/var/postgresql/db/pg_superuser.conf |\
-          sed -e 's;^ *superuser_password="\(.*\)".*;\1;'`
+          sed -e 's;^superuser_password="\(.*\)".*;\1;'`
+db_host=`grep "^listen_addresses" @l_prefix@/var/postgresql/db/postgresql.conf |\
+          sed -e 's;^listen_addresses *= *'\(.*\)'.*;\1;'`
+db_port=`grep "^port" @l_prefix@/var/postgresql/db/postgresql.conf |\
+          sed -e 's;^port *= *\([0-9][0-9]*\).*;\1;'`
+if [ ".$db_host" = . ]; then db_host="localhost"; fi
+if [ ".$db_port" = . ]; then db_port="5432"; fi
 
 #   dispatch operation
 cmd="${1:-"install"}"
@@ -40,7 +46,8 @@ case "$cmd" in
         ( echo "CREATE ROLE $db_user LOGIN ENCRYPTED PASSWORD '$db_pass' NOCREATEDB NOCREATEUSER;"
           echo "CREATE TABLESPACE $db_name OWNER $db_user LOCATION '$db_dir';"
           echo "CREATE DATABASE $db_name OWNER $db_user TABLESPACE $db_name;"
-        ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql -U "$db_suser" -d "$db_sname" -f-
+        ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql \
+            -h "$db_host" -p "$db_port" -U "$db_suser" -d "$db_sname" -f-
         ;;
 
     uninstall )
@@ -51,7 +58,8 @@ case "$cmd" in
         ( echo "DROP DATABASE $db_name;"
           echo "DROP TABLESPACE $db_name;"
           echo "DROP ROLE $db_user;"
-        ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql -U "$db_suser" -d "$db_sname" -f-
+        ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql \
+            -h "$db_host" -p "$db_port" -U "$db_suser" -d "$db_sname" -f-
         rm -rf @l_prefix@/var/punbb/db/* >/dev/null 2>&1 || true
         ;;
 
@@ -79,7 +87,8 @@ case "$cmd" in
 
         #   dump database content to dumpfile (compressed plain SQL format)
         umask 007
-        PGPASSWORD="$db_spass" @l_prefix@/bin/pg_dump -U "$db_suser" -S "$db_suser" "$db_name" | \
+        PGPASSWORD="$db_spass" @l_prefix@/bin/pg_dump \
+            -h "$db_host" -p "$db_port" -U "$db_suser" -S "$db_suser" "$db_name" | \
         @l_prefix@/lib/openpkg/bzip2 -9 >$dumpfile
         chown @l_rusr@:@l_rgrp@ $dumpfile >/dev/null 2>&1 || true
         chmod 640 $dumpfile >/dev/null 2>&1 || true
@@ -116,7 +125,8 @@ case "$cmd" in
 
         #   restore database content from dumpfile (compressed plain SQL format)
         @l_prefix@/lib/openpkg/bzip2 -d -c $dumpfile | \
-        PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d "$db_name" -f- >/dev/null
+        PGPASSWORD="$db_spass" @l_prefix@/bin/psql \
+            -q -h "$db_host" -p "$db_port" -U "$db_suser" -d "$db_name" -f- >/dev/null
 
         #   optionally restart PunBB
         if [ ".$punbb_active" = .yes ]; then
@@ -129,7 +139,8 @@ case "$cmd" in
         ##  interactively edit the database
         ##
 
-        PGPASSWORD="$db_spass" @l_prefix@/bin/psql -U "$db_suser" -d "$db_name"
+        PGPASSWORD="$db_spass" @l_prefix@/bin/psql \
+            -h "$db_host" -p "$db_port" -U "$db_suser" -d "$db_name"
         ;;
 esac
 
