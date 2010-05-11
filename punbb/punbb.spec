@@ -176,8 +176,10 @@ PreReq:       postgresql >= 8.2.4-20070906
         rm -f $RPM_INSTALL_PREFIX/var/punbb/run/*  >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/punbb/log/*  >/dev/null 2>&1 || true
 
-        #   remove generated configuration file
-        rm -f $RPM_INSTALL_PREFIX/lib/punbb/config.php >/dev/null 2>&1 || true
+        #   remove generated files
+        rm -f $RPM_INSTALL_PREFIX/lib/punbb/config.php        >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/lib/punbb/cache/cache_*.php >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/lib/punbb/img/avatars/*     >/dev/null 2>&1 || true
     fi
     exit 0
 
