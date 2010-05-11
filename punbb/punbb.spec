@@ -103,7 +103,6 @@ PreReq:       postgresql >= 8.2.4-20070906
     find . -name ".svn" -type d -print | xargs rm -rf
     find . -name "*.orig" -type f -print | xargs rm -f
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/
-    cp -p .htaccess.dist $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/.htaccess
 
     #   install setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -127,7 +126,6 @@ PreReq:       postgresql >= 8.2.4-20070906
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/punbb/*' \
-        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/punbb/.htaccess' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/punbb' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/punbb/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/punbb/*/*' \
