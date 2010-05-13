@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      0.6.0
-Release:      20081220
+Version:      0.7.0
+Release:      20100513
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pstreams/pstreams-%{version}.tar.gz
