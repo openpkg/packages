@@ -1,12 +1,12 @@
 Index: Makefile.in
---- Makefile.in.orig	2008-03-21 19:26:39 +0100
-+++ Makefile.in	2008-06-07 09:59:11 +0200
-@@ -18,8 +18,7 @@
+--- Makefile.in.orig	2010-02-22 18:36:00.000000000 +0100
++++ Makefile.in	2010-05-14 20:32:29.000000000 +0200
+@@ -21,8 +21,7 @@
  
  TARGET_LIB=libserf-$(SERF_MAJOR_VERSION).la
  
 -TEST_OBJECTS = test/serf_get.lo test/serf_response.lo test/serf_request.lo \
--               test/serf_spider.lo
+-               test/serf_spider.lo test/serf_server.lo test/serf_bwtp.lo
 +TEST_OBJECTS = test/serf_get.lo test/serf_response.lo test/serf_request.lo
  
  TEST_SUITE_OBJECTS = test/CuTest.lo test/test_all.lo test/test_util.lo \
