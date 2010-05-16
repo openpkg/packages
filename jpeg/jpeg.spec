@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      8a
-Release:      20100301
+Version:      8b
+Release:      20100516
 
 #   list of sources
 Source0:      http://www.ijg.org/files/jpegsrc.v%{version}.tar.gz
