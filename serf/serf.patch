@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2010-02-22 18:36:00.000000000 +0100
-+++ Makefile.in	2010-05-14 20:32:29.000000000 +0200
++++ Makefile.in	2010-05-15 19:51:22.000000000 +0200
 @@ -21,8 +21,7 @@
  
  TARGET_LIB=libserf-$(SERF_MAJOR_VERSION).la
@@ -11,3 +11,15 @@ Index: Makefile.in
  
  TEST_SUITE_OBJECTS = test/CuTest.lo test/test_all.lo test/test_util.lo \
                       test/test_buckets.lo test/test_context.lo \
+Index: outgoing.c
+--- outgoing.c.orig	2010-05-14 15:19:36.000000000 +0200
++++ outgoing.c	2010-05-16 10:50:31.000000000 +0200
+@@ -470,7 +470,7 @@
+                             sizeof(struct iovec) * (conn->vec_len - i));
+                     conn->vec_len -= i;
+                 }
+-                ((char *) conn->vec[0].iov_base) += conn->vec[0].iov_len - (len - written);
++                conn->vec[0].iov_base = (char *)conn->vec[0].iov_base + conn->vec[0].iov_len - (len - written);
+                 conn->vec[0].iov_len = len - written;
+                 break;
+             }
