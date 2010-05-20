@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      BSD
-Version:      1.5.0
-Release:      20090527
+Version:      1.5.1
+Release:      20100520
 
 #   list of sources
 Source0:      http://mahon.cwx.net/sources/ee-%{version}.src.tgz
+Patch0:       ee.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -55,6 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n easyedit-%{version}
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags}
