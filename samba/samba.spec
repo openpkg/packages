@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.5.3
-Release:      20100519
+Release:      20100522
 
 #   package options
 %option       with_pam   no
@@ -55,7 +55,7 @@ Source3:      rc.samba
 Patch0:       samba.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, popt, perl
 PreReq:       openssl, popt, perl
