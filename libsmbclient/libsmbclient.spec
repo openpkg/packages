@@ -32,14 +32,14 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      3.5.3
-Release:      20100519
+Release:      20100522
 
 #   list of sources
 Source0:      http://us1.samba.org/samba/ftp/samba-%{version}.tar.gz
 Patch0:       libsmbclient.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  openssl, libiconv
 PreReq:       openssl, libiconv
