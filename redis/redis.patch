@@ -1,28 +1,28 @@
 Index: Makefile
---- Makefile.orig	2010-03-02 13:56:03.000000000 +0100
-+++ Makefile	2010-03-18 08:57:01.000000000 +0100
-@@ -4,14 +4,14 @@
- 
+--- Makefile.orig	2010-05-21 14:51:53.000000000 +0200
++++ Makefile	2010-05-22 09:51:16.000000000 +0200
+@@ -6,14 +6,14 @@
  uname_S := $(shell sh -c 'uname -s 2>/dev/null || echo not')
+ OPTIMIZATION?=-O2
  ifeq ($(uname_S),SunOS)
--  CFLAGS?= -std=c99 -pedantic -O2 -Wall -W -D__EXTENSIONS__ -D_XPG6
--  CCLINK?= -ldl -lnsl -lsocket -lm
-+  CFLAGS?= -std=c99 -D__EXTENSIONS__ -D_XPG6
-+  LIBS?= -ldl -lnsl -lsocket -lm
+-  CFLAGS?= -std=c99 -pedantic $(OPTIMIZATION) -Wall -W -D__EXTENSIONS__ -D_XPG6
+-  CCLINK?= -ldl -lnsl -lsocket -lm -lpthread
++  CFLAGS?= -std=c99 $(OPTIMIZATION) -D__EXTENSIONS__ -D_XPG6
++  LIBS?= -ldl -lnsl -lsocket -lm -lpthread
  else
--  CFLAGS?= -std=c99 -pedantic -O2 -Wall -W $(ARCH) $(PROF)
--  CCLINK?= -lm
-+  CFLAGS?= -std=c99 $(ARCH) $(PROF)
-+  LIBS?= -lm
+-  CFLAGS?= -std=c99 -pedantic $(OPTIMIZATION) -Wall -W $(ARCH) $(PROF)
+-  CCLINK?= -lm -pthread
++  CFLAGS?= -std=c99 $(OPTIMIZATION) $(ARCH) $(PROF)
++  LIBS?= -lm -pthread
  endif
 -CCOPT= $(CFLAGS) $(CCLINK) $(ARCH) $(PROF)
 -DEBUG?= -g -rdynamic -ggdb 
 +CCOPT= $(CFLAGS) $(ARCH) $(PROF)
 +DEBUG?=
  
- OBJ = adlist.o ae.o anet.o dict.o redis.o sds.o zmalloc.o lzf_c.o lzf_d.o pqsort.o
- BENCHOBJ = ae.o anet.o benchmark.o sds.o adlist.o zmalloc.o
-@@ -40,7 +40,7 @@
+ OBJ = adlist.o ae.o anet.o dict.o redis.o sds.o zmalloc.o lzf_c.o lzf_d.o pqsort.o zipmap.o sha1.o
+ BENCHOBJ = ae.o anet.o redis-benchmark.o sds.o adlist.o zmalloc.o
+@@ -56,7 +56,7 @@
  zmalloc.o: zmalloc.c config.h
  
  redis-server: $(OBJ)
@@ -31,7 +31,7 @@ Index: Makefile
  	@echo ""
  	@echo "Hint: To run the test-redis.tcl script is a good idea."
  	@echo "Launch the redis server with ./redis-server, then in another"
-@@ -48,10 +48,10 @@
+@@ -64,10 +64,10 @@
  	@echo ""
  
  redis-benchmark: $(BENCHOBJ)
@@ -42,5 +42,5 @@ Index: Makefile
 -	$(CC) -o $(CLIPRGNAME) $(CCOPT) $(DEBUG) $(CLIOBJ)
 +	$(CC) -o $(CLIPRGNAME) $(CCOPT) $(DEBUG) $(CLIOBJ) $(LIBS)
  
- .c.o:
- 	$(CC) -c $(CFLAGS) $(DEBUG) $(COMPILE_TIME) $<
+ redis-check-dump: $(CHECKDUMPOBJ)
+ 	$(CC) -o $(CHECKDUMPPRGNAME) $(CCOPT) $(DEBUG) $(CHECKDUMPOBJ)

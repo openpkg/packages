@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0.0rc1
+%define       V_dist 2.0.0-rc1
+
 #   package information
 Name:         redis
 Summary:      Persistent Key-Value Database
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.2.6
-Release:      20100327
+Version:      %{V_opkg}
+Release:      20100522
 
 #   list of sources
-Source0:      http://redis.googlecode.com/files/redis-%{version}.tar.gz
+Source0:      http://redis.googlecode.com/files/redis-%{V_dist}.tar.gz
 Source1:      rc.redis
 Source2:      redis.conf
 Patch0:       redis.patch
@@ -55,13 +59,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog redis = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://code.google.com/p/redis/downloads/list
         regex     = redis-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n redis-%{V_dist}
     %patch -p0
 
 %build
