@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.4.3
-%define       V_postgresql_dist 8.4.3
-%define       V_postgresql_dir  8.4.3
+%define       V_postgresql      8.4.4
+%define       V_postgresql_dist 8.4.4
+%define       V_postgresql_dir  8.4.4
 %define       V_libpqxx         3.1
 %define       V_perl            5.10.0
 %define       V_pgperl          2.0.2
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20100410
+Release:      20100522
 
 #   package options
 %option       with_server       yes
