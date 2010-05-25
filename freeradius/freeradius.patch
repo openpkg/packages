@@ -1,6 +1,6 @@
 Index: Make.inc.in
---- Make.inc.in.orig	2009-03-11 03:26:50 +0100
-+++ Make.inc.in	2009-03-11 20:42:51 +0100
+--- Make.inc.in.orig	2010-05-24 07:40:58.000000000 +0200
++++ Make.inc.in	2010-05-24 23:54:11.000000000 +0200
 @@ -15,7 +15,7 @@
  docdir		= @docdir@
  mandir		= @mandir@
@@ -10,7 +10,7 @@ Index: Make.inc.in
  logdir		= @logdir@
  includedir	= @includedir@
  raddbdir	= @raddbdir@
-@@ -48,7 +48,7 @@
+@@ -49,7 +49,7 @@
  
  LOGDIR		= ${logdir}
  RADDBDIR	= ${raddbdir}
@@ -20,8 +20,8 @@ Index: Make.inc.in
  RADIR		= ${radacctdir}
  LIBRADIUS	= $(top_builddir)/src/lib/$(LIBPREFIX)freeradius-radius.la
 Index: raddb/radiusd.conf.in
---- raddb/radiusd.conf.in.orig	2009-03-11 03:26:50 +0100
-+++ raddb/radiusd.conf.in	2009-03-11 20:42:51 +0100
+--- raddb/radiusd.conf.in.orig	2010-05-24 07:40:58.000000000 +0200
++++ raddb/radiusd.conf.in	2010-05-24 23:54:11.000000000 +0200
 @@ -66,7 +66,7 @@
  
  #  Location of config and logfiles.
@@ -32,28 +32,15 @@ Index: raddb/radiusd.conf.in
  # Should likely be ${localstatedir}/lib/radiusd
  db_dir = ${raddbdir}
 Index: src/main/event.c
---- src/main/event.c.orig	2009-03-11 03:26:50 +0100
-+++ src/main/event.c	2009-03-11 20:50:59 +0100
-@@ -1628,7 +1628,9 @@
- 	 */
- 	request->num_proxied_requests = 1;
- 	request->num_proxied_responses = 0;
+--- src/main/event.c.orig	2010-05-24 07:40:58.000000000 +0200
++++ src/main/event.c	2010-05-25 08:53:57.000000000 +0200
+@@ -74,7 +74,9 @@
+ #define PTHREAD_MUTEX_LOCK if (have_children) pthread_mutex_lock
+ #define PTHREAD_MUTEX_UNLOCK if (have_children) pthread_mutex_unlock
+ 
 +#if defined(HAVE_PTHREAD_H)
- 	request->child_pid = NO_SUCH_CHILD_PID;
+ static pthread_t NO_SUCH_CHILD_PID;
 +#endif
- 
- 	update_event_timestamp(request->proxy, request->proxy_when.tv_sec);
- 
-Index: src/modules/rlm_sql/drivers/Makefile.in
---- src/modules/rlm_sql/drivers/Makefile.in.orig	2009-03-11 03:26:50 +0100
-+++ src/modules/rlm_sql/drivers/Makefile.in	2009-03-11 20:42:51 +0100
-@@ -15,7 +15,7 @@
- 
- common:
- 	@[ -d lib/ ] || mkdir lib
--	@for mod in $(SQL_MODULES); do \
-+	@for mod in $(SQL_MODULES) NOOP; do \
- 		echo "Making $(WHAT_TO_MAKE) in $$mod..."; \
--		$(MAKE) $(MFLAGS) -C $$mod $(WHAT_TO_MAKE) || exit $$?; \
-+		[ -d $$mod ] || exit 0; $(MAKE) $(MFLAGS) -C $$mod $(WHAT_TO_MAKE) || exit $$?; \
- 	done
+ #else
+ /*
+  *	This is easier than ifdef's throughout the code.
