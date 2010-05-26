@@ -1,6 +1,6 @@
 Index: poppler-glib.pc.in
 --- poppler-glib.pc.in.orig	2010-02-16 23:11:06.000000000 +0100
-+++ poppler-glib.pc.in	2010-05-06 14:48:12.000000000 +0200
++++ poppler-glib.pc.in	2010-05-26 08:45:31.000000000 +0200
 @@ -9,5 +9,5 @@
  Requires: poppler-cairo = @VERSION@ @GLIB_REQ@ @GDK_REQ@
  @PC_REQUIRES_PRIVATE@
@@ -10,7 +10,7 @@ Index: poppler-glib.pc.in
  Cflags: -I${includedir}/poppler/glib
 Index: poppler.pc.in
 --- poppler.pc.in.orig	2010-01-17 00:43:07.000000000 +0100
-+++ poppler.pc.in	2010-05-06 14:48:00.000000000 +0200
++++ poppler.pc.in	2010-05-26 08:45:31.000000000 +0200
 @@ -7,5 +7,6 @@
  Description: PDF rendering library
  Version: @VERSION@
@@ -19,16 +19,3 @@ Index: poppler.pc.in
 +Libs: -L${libdir} -lpoppler -lz -ljpeg -lopenjpeg
  Cflags: -I${includedir}/poppler
 +Requires: fontconfig freetype2 lcms
-Index: poppler/TextOutputDev.cc
---- poppler/TextOutputDev.cc.orig	2010-04-22 20:37:58.000000000 +0200
-+++ poppler/TextOutputDev.cc	2010-05-06 14:48:00.000000000 +0200
-@@ -39,7 +39,8 @@
- #include <stdlib.h>
- #include <stddef.h>
- #include <math.h>
--#include <values.h>
-+#include <limits.h>
-+#include <float.h>
- #include <ctype.h>
- #ifdef _WIN32
- #include <fcntl.h> // for O_BINARY
