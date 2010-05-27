@@ -25,7 +25,7 @@
 %define       V_liberation    1.05.2.20091227
 %define       V_vera          1.10
 %define       V_dejavu        2.30
-%define       V_cardo         98
+%define       V_cardo         99
 %define       V_gentium       110
 %define       V_lido          20050821
 %define       V_union         20030604
@@ -74,7 +74,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20100423
+Release:      20100527
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -392,7 +392,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     #   install font: Cardo
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Cardo
-    cp  Cardo98s.ttf \
+    cp  Cardo99s.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Cardo/Cardo.ttf
 
     #   install font: Gentium
