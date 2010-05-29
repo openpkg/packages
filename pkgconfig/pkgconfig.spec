@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Building
 License:      GPL
-Version:      0.24
-Release:      20100524
+Version:      0.25
+Release:      20100529
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
