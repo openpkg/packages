@@ -1,7 +1,121 @@
+Index: include/crypto-headers.h
+--- include/crypto-headers.h.orig	2010-05-26 23:53:13.000000000 +0200
++++ include/crypto-headers.h	2010-05-30 18:52:29.000000000 +0200
+@@ -13,7 +13,6 @@
+ #include <openssl/des.h>
+ #include <openssl/rc4.h>
+ #include <openssl/rc2.h>
+-#include <openssl/md2.h>
+ #include <openssl/md4.h>
+ #include <openssl/md5.h>
+ #include <openssl/sha.h>
+Index: lib/hx509/crypto.c
+--- lib/hx509/crypto.c.orig	2010-05-26 23:53:13.000000000 +0200
++++ lib/hx509/crypto.c	2010-05-30 18:56:48.000000000 +0200
+@@ -148,10 +148,12 @@
+     { 6, rk_UNCONST(md5_oid_tree) }, rk_UNCONST(&null_entry_oid)
+ };
+ 
++#if 0
+ static const unsigned md2_oid_tree[] = { 1, 2, 840, 113549, 2, 2 };
+ const AlgorithmIdentifier _hx509_signature_md2_data = {
+     { 6, rk_UNCONST(md2_oid_tree) }, rk_UNCONST(&null_entry_oid)
+ };
++#endif
+ 
+ static const unsigned ecPublicKey[] ={ 1, 2, 840, 10045, 2, 1 };
+ const AlgorithmIdentifier _hx509_signature_ecPublicKey = {
+@@ -193,10 +195,12 @@
+     { 7, rk_UNCONST(rsa_with_md5_oid) }, NULL
+ };
+ 
++#if 0
+ static const unsigned rsa_with_md2_oid[] ={ 1, 2, 840, 113549, 1, 1, 2 };
+ const AlgorithmIdentifier _hx509_signature_rsa_with_md2_data = {
+     { 7, rk_UNCONST(rsa_with_md2_oid) }, NULL
+ };
++#endif
+ 
+ static const unsigned rsa_oid[] ={ 1, 2, 840, 113549, 1, 1, 1 };
+ const AlgorithmIdentifier _hx509_signature_rsa_data = {
+@@ -1289,6 +1293,7 @@
+     rsa_create_signature
+ };
+ 
++#if 0
+ static const struct signature_alg rsa_with_md2_alg = {
+     "rsa-with-md2",
+     &asn1_oid_id_pkcs1_md2WithRSAEncryption,
+@@ -1301,6 +1306,7 @@
+     rsa_verify_signature,
+     rsa_create_signature
+ };
++#endif
+ 
+ static const struct signature_alg dsa_sha1_alg = {
+     "dsa-with-sha1",
+@@ -1354,6 +1360,7 @@
+     NULL
+ };
+ 
++#if 0
+ static const struct signature_alg md2_alg = {
+     "rsa-md2",
+     &asn1_oid_id_rsa_digest_md2,
+@@ -1366,6 +1373,7 @@
+     evp_md_verify_signature,
+     NULL
+ };
++#endif
+ 
+ /*
+  * Order matter in this structure, "best" first for each "key
+@@ -1381,13 +1389,17 @@
+     &rsa_with_sha1_alg,
+     &pkcs1_rsa_sha1_alg,
+     &rsa_with_md5_alg,
++#if 0
+     &rsa_with_md2_alg,
++#endif
+     &heim_rsa_pkcs1_x509,
+     &dsa_sha1_alg,
+     &sha256_alg,
+     &sha1_alg,
+     &md5_alg,
++#if 0
+     &md2_alg,
++#endif
+     NULL
+ };
+ 
+@@ -1822,9 +1834,11 @@
+ hx509_signature_md5(void)
+ { return &_hx509_signature_md5_data; }
+ 
++#if 0
+ const AlgorithmIdentifier *
+ hx509_signature_md2(void)
+ { return &_hx509_signature_md2_data; }
++#endif
+ 
+ const AlgorithmIdentifier *
+ hx509_signature_ecPublicKey(void)
+@@ -1858,9 +1872,11 @@
+ hx509_signature_rsa_with_md5(void)
+ { return &_hx509_signature_rsa_with_md5_data; }
+ 
++#if 0
+ const AlgorithmIdentifier *
+ hx509_signature_rsa_with_md2(void)
+ { return &_hx509_signature_rsa_with_md2_data; }
++#endif
+ 
+ const AlgorithmIdentifier *
+ hx509_signature_rsa(void)
 Index: lib/sqlite/sqlite3.c
---- lib/sqlite/sqlite3.c.orig	2008-07-28 14:04:41 +0200
-+++ lib/sqlite/sqlite3.c	2008-07-28 17:26:31 +0200
-@@ -383,7 +383,7 @@
+--- lib/sqlite/sqlite3.c.orig	2010-05-26 23:53:13.000000000 +0200
++++ lib/sqlite/sqlite3.c	2010-05-30 18:52:30.000000000 +0200
+@@ -376,7 +376,7 @@
  #if defined(THREADSAFE)
  # define SQLITE_THREADSAFE THREADSAFE
  #else
