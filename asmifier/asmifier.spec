@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      MIT-style
-Version:      3.2
-Release:      20090614
+Version:      3.3
+Release:      20100531
 
 #   list of sources
 Source0:      http://download.forge.objectweb.org/asm/asm-%{version}-bin.zip
