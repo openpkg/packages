@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    0.9.6
-%define       V_subdir  0.9.6
-%define       V_tarball 0.9.6
+%define       V_opkg    0.9.6.1
+%define       V_subdir  0.9.6.1
+%define       V_tarball 0.9.6.1
 
 #   package information
 Name:         php-eaccelerator
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100205
+Release:      20100601
 
 #   package options
 %option       with_apache  yes
