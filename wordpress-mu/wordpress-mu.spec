@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_wordpress_mu         2.9.2
-%define       V_plugin_akismet       2.2.7
+%define       V_plugin_akismet       2.2.9
 %define       V_plugin_dbmanager     2.50
 %define       V_plugin_pagenavi      2.50
 %define       V_plugin_polls         2.50
@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress_mu}
-Release:      20100408
+Release:      20100602
 
 #   list of sources
 Source0:      http://mu.wordpress.org/wordpress-mu-%{V_wordpress_mu}.tar.gz
