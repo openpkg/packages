@@ -57,7 +57,7 @@
 %define       V_boulder             1.30
 %define       V_error               0.17015
 %define       V_file_fnmatch        0.02
-%define       V_user                1.8
+%define       V_user                1.9
 %define       V_file_rsync          0.43
 %define       V_storable_amf        0.66
 
@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20100604
 
 #   package options
 %option       with_pam   no
