@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      BSD
-Version:      1.5.1
-Release:      20100520
+Version:      1.5.2
+Release:      20100604
 
 #   list of sources
 Source0:      http://mahon.cwx.net/sources/ee-%{version}.src.tgz
