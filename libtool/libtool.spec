@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   2.2.6b
-%define       V_subdir 2.2.6b
+%define       V_dist   2.2.8
+%define       V_subdir 2.2.8
 
 #   package information
 Name:         libtool
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Building
 License:      GPL
 Version:      %{V_dist}
-Release:      20091116
+Release:      20100605
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{V_dist}.tar.gz
