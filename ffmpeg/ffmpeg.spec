@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 20100501
-%define       V_subdir  2010-05-01
+%define       V_tarball 20100604
+%define       V_subdir  2010-06-04
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,10 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20100501
+Release:      20100605
+
+#   package options
+%option       with_vp8   no
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
@@ -45,8 +48,12 @@ Patch0:       ffmpeg.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg
-PreReq:       x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg
+BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
+PreReq:       x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
+%if "%{with_vp8}" == "yes"
+BuildPreReq:  libvpx
+PreReq:       libvpx
+%endif
 
 %description
     FFmpeg is a toolkit of various audio and video codecs.
@@ -77,6 +84,9 @@ PreReq:       x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, l
         --enable-libspeex \
         --enable-libvorbis \
         --enable-libx264 \
+%if "%{with_vp8}" == "yes"
+        --enable-libvpx \
+%endif
         --enable-libschroedinger \
         --disable-libdirac \
         --enable-libfaac \
