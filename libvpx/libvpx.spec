@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      0.9.0
-Release:      20100604
+Release:      20100605
 
 #   list of sources
 Source0:      http://webm.googlecode.com/files/libvpx-%{version}.tar.bz2
@@ -68,15 +68,18 @@ PreReq:       OpenPKG, openpkg >= 20100101
     export CFLAGS="%{l_cflags -O}"
     ../configure \
         --enable-pic \
-        --disable-optimizations \
         --enable-vp8 \
-        --enable-postproc
+        --enable-postproc \
+        --disable-examples \
+        --disable-optimizations
     %{l_make} %{l_mflags}
 
 %install
     ( cd build
       %{l_make} %{l_mflags} install DIST_DIR=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/include/vpx
+    mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/vpx/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin   >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/src   >/dev/null 2>&1 || true
