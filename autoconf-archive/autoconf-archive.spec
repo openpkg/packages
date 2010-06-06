@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20100214
-%define       V_dist 2010.02.14
+%define       V_opkg 20100604
+%define       V_dist 2010.06.04
 
 #   package information
 Name:         autoconf-archive
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100306
+Release:      20100606
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/autoconf-archive/autoconf-archive-%{V_dist}.tar.bz2
