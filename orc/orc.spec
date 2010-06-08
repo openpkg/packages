@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.4.4
-Release:      20100331
+Version:      0.4.5
+Release:      20100608
 
 #   list of sources
 Source0:      http://code.entropywave.com/download/orc/orc-%{version}.tar.gz
