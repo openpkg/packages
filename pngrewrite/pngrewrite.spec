@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Unrestricted Use
-Version:      1.3.0
-Release:      20090124
+Version:      1.4.0
+Release:      20100609
 
 #   list of sources
 Source0:      http://entropymine.com/jason/pngrewrite/pngrewrite-%{version}.zip
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     %{l_cc} %{l_cflags -O} \
         %{l_cppflags} `pkg-config libpng --cflags` \
-        -o pngrewrite pngrewrite.c \
+        -o pngrewrite pngrewrite.c libpngrewrite.c \
         %{l_ldflags} `pkg-config libpng --libs`
 
 %install
