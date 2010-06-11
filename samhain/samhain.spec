@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
-Version:      2.7.0
-Release:      20100505
+Version:      2.7.1
+Release:      20100611
 
 #   package options
 %option       with_fsl  yes
