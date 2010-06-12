@@ -22,8 +22,10 @@
 ##
 
 #   package versions
-%define       V_dist  0.6.1-385
-%define       V_opkg  0.6.1
+%define       V_opkg   0.6.2
+%define       V_dist   0.6.2
+%define       V_area   60
+%define       V_subdir 0.6.2-512
 
 #   package information
 Name:         supose
@@ -36,10 +38,10 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090618
+Release:      20100612
 
 #   list of sources
-Source0:      http://redmine.soebes.de/attachments/download/48/supose-%{V_dist}-bin-unix.tar.gz
+Source0:      http://redmine.soebes.de/attachments/download/%{V_area}/supose-%{V_dist}-bin-unix.tar.gz
 Source1:      supose.sh
 
 #   build information
@@ -59,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     }
 
 %prep
-    %setup -q -n supose-%{V_dist}
+    %setup -q -n supose-%{V_subdir}
 
 %build
 
