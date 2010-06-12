@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      3.9.2
-Release:      20091105
+Version:      3.9.3
+Release:      20100612
 
 #   package options
 %option       with_cxx  no
