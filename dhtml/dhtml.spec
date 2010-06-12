@@ -29,7 +29,7 @@
 %define       V_mktree                   20051017
 %define       V_dol                      20050215
 %define       V_ie7                      0_9
-%define       V_tinymce                  3_3_2
+%define       V_tinymce                  3_3_7
 %define       V_os3grid                  0.6
 %define       V_toolman                  0.2
 %define       V_behaviour                1.1
@@ -57,16 +57,16 @@
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     p1-6-1_022508
-%define       V_dojo                     1.4.2
+%define       V_dojo                     1.4.3
 %define       V_mochikit                 1.4.2
 %define       V_ffjs                     1.11
 %define       V_jquery                   1.4.2
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
-%define       V_extjs                    3.2.0
+%define       V_extjs                    3.2.2
 %define       V_raphael                  1.4.3
-%define       V_svgweb                   2009-11-23-Gelatinous-Cube
+%define       V_svgweb                   2010-04-09-dracolisk
 
 #   package information
 Name:         dhtml
@@ -79,7 +79,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20100611
+Release:      20100612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
