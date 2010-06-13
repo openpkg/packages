@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      0.6.3
-Release:      20080101
+Version:      0.6.4
+Release:      20100613
 
 #   list of sources
 Source0:      http://libslack.org/daemon/download/daemon-%{version}.tar.gz
