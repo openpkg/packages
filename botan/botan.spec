@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 1.8
+%define       V_major 1.9
 %define       V_minor 8
 
 #   package information
@@ -36,15 +36,19 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20100110
+Release:      20100615
 
 #   list of sources
 Source0:      http://files.randombit.net/botan/v%{V_major}/Botan-%{version}.tgz
 Patch0:       botan.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, python
+PreReq:       OpenPKG, openpkg >= 20060823
+AutoReq:      no
+AutoReqProv:  no
 
 %description
     Botan is a C++ cryptography library, providing a wide variety of
@@ -53,8 +57,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog botan = {
         version   = %{version}
-        url       = http://botan.randombit.net/download.html
-        regex     = Botan-(\d+\.\d?[0248]\.\d+)\.tgz
+        url       = http://botan.randombit.net/download.php
+        regex     = Botan-(__VER__)\.tgz
     }
 
 %prep
@@ -70,13 +74,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
         -e 's;-mcpu=;-mtune=;g' \
         src/build-data/cc/gcc.txt
     CC="gcc" \
-    perl ./configure.pl \
+    python ./configure.py \
         --prefix=%{l_prefix} \
         --docdir=share/botan \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
+    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
         OWNER=`%{l_shtool} echo -e '%u'` \
@@ -91,4 +96,5 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %files -f files
 
 %clean
+    rm -rf $RPM_BUILD_ROOT
 
