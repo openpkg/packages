@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0.0
+%define       V_dist 2.0.0.final.0
+
 #   package information
 Name:         scons
 Summary:      Software Build Utility
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT-style
-Version:      1.3.0
-Release:      20100325
+Version:      %{V_opkg}
+Release:      20100615
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/scons/scons-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/scons/scons-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python
@@ -54,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
     }
 
 %prep
-    %setup -q
+    %setup -q -n scons-%{V_dist}
 
 %build
 
