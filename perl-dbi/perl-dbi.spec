@@ -34,14 +34,14 @@
 %define       V_dbd_anydata     0.09
 %define       V_dbd_csv         0.22
 %define       V_dbd_sprite      0.59
-%define       V_dbd_sqlite      1.29
+%define       V_dbd_sqlite      1.30_03
 %define       V_dbd_mysql       4.013
 %define       V_dbd_pgsql       2.15.1
 %define       V_dbd_oracle      1.23
 %define       V_dbd_sybase      1.10
 %define       V_dbd_odbc        1.23
 %define       V_dbd_pglite      0.11
-%define       V_dbd_cego        1.1.7
+%define       V_dbd_cego        1.1.8
 
 #   package information
 Name:         perl-dbi
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20100615
 
 #   package options
 %option       with_sqlite       yes
@@ -334,7 +334,7 @@ PreReq:       cego
       #   substitute paths in patched Makefile.PL
       %{l_shtool} subst %{l_value -s -a} Makefile.PL
       #   perform regular build and install
-      %{l_prefix}/bin/perl-openpkg configure build install
+      %{l_prefix}/bin/perl-openpkg configure -A SQLITE_LOCATION=%{l_prefix} build install
     ) || exit $?
 
     #   build DBD::PgLite
