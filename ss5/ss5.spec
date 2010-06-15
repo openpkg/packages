@@ -24,8 +24,8 @@
 #   FIXME: rse: run-command and configuration still missing
 
 #   package version
-%define       V_opkg   3.8.2.3
-%define       V_dist   3.8.2-3
+%define       V_opkg   3.8.2.4
+%define       V_dist   3.8.2-4
 %define       V_subdir 3.8.2
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100527
+Release:      20100615
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ss5/ss5-%{V_dist}.tar.gz
