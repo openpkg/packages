@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      4.2
-Release:      20080524
+Version:      4.5
+Release:      20100617
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/idutils/idutils-%{version}.tar.gz
