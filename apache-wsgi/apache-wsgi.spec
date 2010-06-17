@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      3.2
-Release:      20100616
+Release:      20100617
 
 #   list of sources
 Source0:      http://modwsgi.googlecode.com/files/mod_wsgi-%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       apache, python
     CGI.
 
 %track
-    prog apache-python = {
+    prog apache-wsgi = {
         version   = %{version}
         url       = http://code.google.com/p/modwsgi/downloads/list
         regex     = mod_wsgi-(__VER__)\.tgz
