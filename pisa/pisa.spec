@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      3.0.32
-Release:      20090509
+Version:      3.0.33
+Release:      20100617
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/pisa/pisa-%{version}.tar.gz
