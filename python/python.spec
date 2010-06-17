@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.6.5
-Release:      20100320
+Release:      20100617
 
 #   package options
 %option       with_readline      no
@@ -178,6 +178,7 @@ PreReq:       openssl
     CC="%{l_prefix}/bin/gcc" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    OPT="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
