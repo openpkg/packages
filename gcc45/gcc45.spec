@@ -24,9 +24,8 @@
 #   FIXME: rse: with_cxx=yes still broken because tries to partly unconditionally include <iconv.h>
 
 #   package version
-%define       V_full         4.5
-%define       V_comp         45
-%define       V_snap         20100610
+%define       V_full         4.5.0
+%define       V_comp         450
 
 #   package information
 Name:         gcc45
@@ -38,8 +37,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      %{V_full}s%{V_snap}
-Release:      20100611
+Version:      %{V_full}
+Release:      20100618
 
 #   package options
 %option       with_binutils  yes
@@ -54,7 +53,7 @@ Release:      20100611
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_full}-%{V_snap}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc45.patch
 
 #   build information
@@ -84,15 +83,15 @@ Provides:     gcc = %{version}-%{release}
 
 %track
     prog gcc45 = {
-        version   = %{V_full}-%{V_snap}
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (%{V_full}-\d{8})
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
-        regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
+        version   = %{V_full}
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        regex     = gcc-(4\.5\.\d+)
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
+        regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n gcc-%{V_full}-%{V_snap}
+    %setup -q -n gcc-%{V_full}
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
@@ -243,9 +242,11 @@ Provides:     gcc = %{version}-%{release}
         ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
         sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
     esac
-%if "%{with_cxx}" == "yes"
+%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
+    l_cflags="$l_cflags %{l_cppflags}"
     l_cxxflags="$l_cxxflags %{l_cppflags}"
-    l_libcxxflags="$l_libcxxflags %{l_ldflags}"
+    l_libcflags="$l_libcflags %{l_cppflags}"
+    l_libcxxflags="$l_libcxxflags %{l_cppflags}"
 %endif
 
     #   build the package
