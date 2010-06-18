@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.9.0
-Release:      20100605
+Version:      0.9.1
+Release:      20100618
 
 #   list of sources
 Source0:      http://webm.googlecode.com/files/libvpx-%{version}.tar.bz2
@@ -79,7 +79,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
       %{l_make} %{l_mflags} install DIST_DIR=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/include/vpx
-    mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/vpx/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin   >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/src   >/dev/null 2>&1 || true
