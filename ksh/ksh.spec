@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_pkg   20100617
+%define       V_pkg   20100618
 %define       V_ksh   2010-06-18
 %define       V_init  2010-06-18
 
