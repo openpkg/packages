@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg             2.8.0
-%define       V_dist             2_8_0
+%define       V_opkg   3.1.1
+%define       V_dist   3.1.1
 
 #   package information
 Name:         xerces-c
@@ -36,155 +36,50 @@ Class:        EVAL
 Group:        XML
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20081107
+Release:      20100620
 
 #   package options
-%option       with_pth           no
-%option       with_threads       no
-%option       with_cpp_namespace no
-
-#   package option dependencies
-%if "%{with_pth}" == "yes"
-%undefine     with_threads
-%define       with_threads       yes
-%endif
+%option       with_threads    no
 
 #   list of sources
-Source0:      http://xml.apache.org/dist/xerces-c/2/sources/xerces-c-src_%{V_dist}.tar.gz
-Patch0:       xerces-c.patch
-Patch1:       xerces-c.patch.pth
+Source0:      http://xml.apache.org/dist/xerces-c/3/sources/xerces-c-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, autoconf
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
 PreReq:       OpenPKG, openpkg >= 20100101
-%if "%{with_pth}" == "yes"
-BuildPreReq:  pth
-PreReq:       pth
-%endif
 
 %description
-    Xerces-C++ is a validating XML parser written in a portable subset of C++.
+    Xerces-C++ is a validating XML parser written in a portable subset
+    of C++.
 
 %track
     prog xerces-c = {
         version   = %{version}
         url       = http://xml.apache.org/dist/xerces-c/2/sources/
-        regex     = xerces-c-src_(__VER__)\.tar\.gz
+        regex     = xerces-c-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n xerces-c-src_%{V_dist}
-    %patch -p0
-%if "%{with_pth}" == "yes"
-    %patch -p0 -P 1
-%endif
+    %setup -q -n xerces-c-%{V_dist}
 
 %build
-    ( XERCESCROOT=`pwd`
-      export XERCESCROOT
-      cd $XERCESCROOT/src/xercesc
-%if "%{with_cpp_namespace}" == "no"
-      %{l_shtool} subst \
-          -e 's;#define\( XERCES_HAS_CPP_NAMESPACE\).*;#undef\1;' \
-          util/Compilers/GCCDefs.hpp
-%endif
-      %{l_prefix}/bin/autoconf
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
 %if "%{with_threads}" == "yes"
-      os="freebsd"
-      pt="pthread"
-%if "%{with_pth}" == "yes"
-      bsdpt=pth
+        --enable-threads \
 %else
-      bsdpt=pthread
+        --disable-threads \
 %endif
-      case "%{l_platform -t}" in
-          *-freebsd*)    os=freebsd; pt=$bsdpt  ;;
-          *-linux*)      os=linux;   pt=pthread ;;
-          *-sunos*)      os=solaris; pt=pthread ;;
-          *-irix*)       os=irix;    pt=sproc   ;;
-          *-hpux-10.*)   os=hp-10;   pt=none    ;;
-          *-hpux-11.*)   os=hp-11;   pt=none    ;;
-          *-aix*)        os=aix;     pt=pthread ;;
-      esac
-%else
-      os="freebsd"
-      pt="none"
-      case "%{l_platform -t}" in
-          *-freebsd*)    os=freebsd ;;
-          *-linux*)      os=linux   ;;
-          *-sunos*)      os=solaris ;;
-          *-irix*)       os=irix    ;;
-          *-hpux-10.*)   os=hp-10   ;;
-          *-hpux-11.*)   os=hp-11   ;;
-          *-aix*)        os=aix     ;;
-      esac
-%endif
-      arch=32
-      case "%{l_platform -t}" in
-          amd64* ) arch=64 ;;
-      esac
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXX="%{l_cxx}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./runConfigure \
-          -P%{l_prefix} \
-          -p$os \
-          -cgcc \
-          -xc++ \
-          -minmem \
-          -nsocket \
-          -tnative \
-          -s \
-          -b$arch \
-          -r$pt
-      %{l_make} %{l_mflags}
-
-      cd $XERCESCROOT/samples
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXX="%{l_cxx}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./runConfigure \
-          -p$os \
-          -cgcc \
-          -xc++ \
-          -b$arch \
-          -r$pt
-      %{l_make} %{l_mflags}
-
-      cd $XERCESCROOT/tests
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXX="%{l_cxx}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./runConfigure \
-          -p$os \
-          -cgcc \
-          -xc++ \
-          -b$arch \
-          -r$pt
-      %{l_make} %{l_mflags}
-    ) || exit $?
+        --disable-shared
+    %{l_make} %{l_mflags}
 
 %install
-    ( XERCESCROOT=`pwd`
-      export XERCESCROOT
-      cd $XERCESCROOT/src/xercesc
-      %{l_make} %{l_mflags} install "PREFIX=$RPM_BUILD_ROOT%{l_prefix}"
-      cd $XERCESCROOT/bin
-      %{l_shtool} mkdir -f -p -m 755 \
-          $i $RPM_BUILD_ROOT%{l_prefix}/libexec/xerces-c
-      for i in *; do
-          if [ -f $i ]; then
-              %{l_shtool} install -s -c -m 755 \
-                  $i $RPM_BUILD_ROOT%{l_prefix}/libexec/xerces-c/
-          fi
-      done
-    ) || exit $?
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
