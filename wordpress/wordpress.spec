@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20100618
+Release:      20100621
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -169,9 +169,9 @@ PreReq:       apache-extfwd
 %build
     #   create configuration file
     %{l_shtool} install -m 644 \
-        -e 's;putyourdbnamehere;wordpress;g' \
-        -e 's;usernamehere;wordpress;g' \
-        -e 's;yourpasswordhere;wordpress;g' \
+        -e 's;database_name_here;wordpress;g' \
+        -e 's;username_here;wordpress;g' \
+        -e 's;password_here;wordpress;g' \
         wordpress/wp-config-sample.php wordpress/wp-config.php
 
 %install
@@ -291,7 +291,7 @@ PreReq:       apache-extfwd
           echo "4. After this postinstallation, start Wordpress by running"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc wordpress start"
           echo "   and initialize the Wordpress database by connecting to:"
-          echo "     http://127.0.0.1:8081/wp-admin/wp-install.php"
+          echo "     http://127.0.0.1:8081/wp-admin/install.php"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
