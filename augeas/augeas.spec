@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      LGPL
-Version:      0.7.1
-Release:      20100422
+Version:      0.7.2
+Release:      20100623
 
 #   list of sources
 Source0:      http://augeas.net/download/augeas-%{version}.tar.gz
