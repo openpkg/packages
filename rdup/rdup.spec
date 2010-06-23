@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.1.5
-Release:      20100413
+Version:      1.1.7
+Release:      20100623
 
 #   list of sources
 Source0:      http://www.miek.nl/projects/rdup/rdup-%{version}.tar.bz2
