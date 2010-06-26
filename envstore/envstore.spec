@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      WTFPL
-Version:      2.0.4
-Release:      20100206
+Version:      2.1
+Release:      20100626
 
 #   list of sources
 Source0:      https://derf.homelinux.org/~derf/projects/envstore/envstore-%{version}.tar.bz2
