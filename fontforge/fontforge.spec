@@ -48,8 +48,8 @@ Patch0:       fontforge.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, config
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  jpeg, tiff, giflib, png12, zlib, libiconv, freetype
-PreReq:       jpeg, tiff, giflib, png12, zlib, libiconv, freetype
+BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype
+PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype
 
 %description
     An outline font editor that lets you create your own postscript,
@@ -88,13 +88,12 @@ PreReq:       jpeg, tiff, giflib, png12, zlib, libiconv, freetype
         -e 's;/usr/X11R6;%{l_prefix};g' \
         -e 's;-O2;;' \
         configure
-    ( echo "ac_cv_lib_png_png_create_read_struct=no"
-      echo "ac_cv_lib_pthread_pthread_create=no"
+    ( echo "ac_cv_lib_pthread_pthread_create=no"
       echo "ac_cv_header_pthread_h=no"
     ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng12 .}" \
-    CPPFLAGS="%{l_cppflags tiff libpng12 .}" \
+    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng14 .}" \
+    CPPFLAGS="%{l_cppflags tiff libpng14 .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-ljpeg -lz -lm -liconv" \
     ./configure \
