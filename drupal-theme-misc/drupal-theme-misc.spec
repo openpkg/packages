@@ -35,7 +35,7 @@
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-4.8
 %define       V_theme_sky                  6.x-3.10
-%define       V_theme_zen                  6.x-1.1
+%define       V_theme_zen                  6.x-2.0
 
 #   package information
 Name:         drupal-theme-misc
@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100625
+Release:      20100627
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
