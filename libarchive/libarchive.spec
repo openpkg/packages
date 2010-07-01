@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      2.8.3
-Release:      20100317
+Version:      2.8.4
+Release:      20100701
 
 #   list of sources
 Source0:      http://libarchive.googlecode.com/files/libarchive-%{version}.tar.gz
