@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.5
+%define       V_python        2.7
 %define       V_reportlab     2_4
 %define       V_pypdf         1.12
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100124
+Release:      20100705
 
 #   list of sources
 Source0:      http://www.reportlab.org/ftp/ReportLab_%{V_reportlab}.tar.gz
