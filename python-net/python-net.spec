@@ -27,6 +27,8 @@
 %define       V_dnspython     1.8.0
 %define       V_twisted_major 10.1
 %define       V_twisted_minor 0
+%define       V_celery_v      2.0.0
+%define       V_celery_c      d23e2ba
 
 #   package information
 Name:         python-net
@@ -45,6 +47,7 @@ Release:      20100705
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
 Source1:      http://www.dnspython.org/kits/%{V_dnspython}/dnspython-%{V_dnspython}.tar.gz
 Source2:      http://tmrc.mit.edu/mirror/twisted/Twisted/%{V_twisted_major}/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
+Source3:      http://download.github.com/ask-celery-v%{V_celery_v}-0-g%{V_celery_c}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
@@ -69,11 +72,18 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = http://twistedmatrix.com/trac/
         regex     = Twisted-(__VER__)\.tar\.bz2
     }
+    prog python-net:celery = {
+        version   = v%{V_celery_v}-0-g%{V_celery_c}
+        url       = http://github.com/ask/celery/downloads
+        regex     = <td>v(\d+\.\d+\.\d+)</td>.*?/ask/celery/commit/([0-9a-f]{7})
+        transform = "s/(v\\d+\\.\\d+\\.\\d+).*?commit\\/([0-9a-f]{7})/${1}-0-g${2}/; $_"
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
 
 %build
 
@@ -100,6 +110,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
       ) || exit $?
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd ask-celery-%{V_celery_c}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
