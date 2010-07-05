@@ -24,7 +24,7 @@
 #   FIXME: rse: Oracle module was blindly packaged
 
 #   package version
-%define       V_python         2.5
+%define       V_python         2.7
 %define       V_pysqlite_major 2.4
 %define       V_pysqlite       2.4.1
 %define       V_psycopg2       2.2.1
@@ -43,7 +43,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100518
+Release:      20100705
 
 #   package options
 %option       with_sqlite     yes
