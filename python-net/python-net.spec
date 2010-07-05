@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.5
+%define       V_python        2.7
 %define       V_pydns         2.3.4
 %define       V_dnspython     1.8.0
 %define       V_twisted_major 10.1
