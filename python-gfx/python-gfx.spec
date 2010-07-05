@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.5
+%define       V_python        2.7
 %define       V_pil           1.1.7
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100125
+Release:      20100705
 
 #   list of sources
 Source0:      http://effbot.org/media/downloads/Imaging-%{V_pil}.tar.gz
