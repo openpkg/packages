@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_python         2.5
+%define       V_python         2.7
 %define       V_setuptools     0.6c11
 
 #   package information
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
-Version:      %{V_setuptools}
-Release:      20091021
+Version:      %{V_python}
+Release:      20100705
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
