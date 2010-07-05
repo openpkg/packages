@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.6
+%define       V_python        2.7
 %define       V_numpy         1.4.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100423
+Release:      20100705
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/numpy/numpy-%{V_numpy}.tar.gz
