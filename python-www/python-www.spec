@@ -27,6 +27,8 @@
 %define       V_cheetah       2.2.1
 %define       V_genshi        0.5.1
 %define       V_html5lib      0.90
+%define       V_django_major  1.2
+%define       V_django        1.2.1
 
 #   package information
 Name:         python-www
@@ -46,6 +48,7 @@ Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/cheetahtemplate/Cheetah-%{V_cheetah}.tar.gz
 Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.bz2
 Source3:      http://html5lib.googlecode.com/files/html5lib-%{V_html5lib}.zip
+Source4:      http://media.djangoproject.com/releases/%{V_django_major}/Django-%{V_django}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, infozip
@@ -75,12 +78,18 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = http://code.google.com/p/html5lib/
         regex     = html5lib-(__VER__)\.zip
     }
+    prog python-www:django = {
+        version   = %{V_django}
+        url       = http://www.djangoproject.com/download/
+        regex     = Django-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     unzip -q -o -x %{SOURCE3}
+    %setup -q -T -D -a 4
 
 %build
 
@@ -107,6 +116,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd html5lib-%{V_html5lib}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd Django-%{V_django}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
