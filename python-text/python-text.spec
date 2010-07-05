@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.5
+%define       V_python        2.7
 %define       V_pygments      1.3.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100306
+Release:      20100705
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
