@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
-Version:      2.00
-Release:      20100626
+Version:      2.01
+Release:      20100705
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.src.tgz
