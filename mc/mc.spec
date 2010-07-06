@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.7.2
-Release:      20100506
+Version:      4.7.3
+Release:      20100706
 
 #   list of sources
 Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.gz
