@@ -1,7 +1,7 @@
-Index: DBD-SQLite-1.30_03/Makefile.PL
---- DBD-SQLite-1.30_03/Makefile.PL.orig	2010-05-31 05:04:42.000000000 +0200
-+++ DBD-SQLite-1.30_03/Makefile.PL	2010-05-31 19:25:15.000000000 +0200
-@@ -17,46 +17,7 @@
+Index: DBD-SQLite-1.29/Makefile.PL
+--- DBD-SQLite-1.29/Makefile.PL.orig	2010-01-08 10:08:29.000000000 +0100
++++ DBD-SQLite-1.29/Makefile.PL	2010-07-07 14:08:49.000000000 +0200
+@@ -17,46 +17,9 @@
  	return @_;
  }
  
@@ -35,20 +35,20 @@ Index: DBD-SQLite-1.30_03/Makefile.PL
 -	}
 -};
 -
--# Because DBI generates a postamble at configure-time, we need
--# the required version of DBI very early.
+ # Because DBI generates a postamble at configure-time, we need
+ # the required version of DBI very early.
  my $DBI_required = 1.57;
 -eval {
 -	require DBI;
 -};
 -if ( $@ or DBI->VERSION < $DBI_required ) {
--	print "DBI 1.57 is required to configure this module; please install it or upgrade your CPAN/CPANPLUS shell.\n";
+-	print "DBI 1.57 is required to configure this module, please install it or upgrade your CPAN/CPANPLUS shell\n";
 -	exit(0);
 -}
  
  # See if we have a C compiler
  # The following code is adapted from Module::Install::Can
-@@ -194,17 +155,17 @@
+@@ -198,17 +161,17 @@
  # Prepare Compiler Options
  
  my @CC_LIBS = ();
@@ -72,35 +72,9 @@ Index: DBD-SQLite-1.30_03/Makefile.PL
  if ( $sqlite_inc ) {
  	push @CC_INC, "-I$sqlite_inc";
  }
-@@ -317,25 +278,6 @@
- 
- use Config;
- 
--sub postamble {
--	require DBI;
--	require DBI::DBD;
--	my $postamble = eval {
--		DBI::DBD::dbd_postamble(@_)
--	};
--	my $S = $^O eq 'MSWin32' ? '\\' : '/';  # only Win32 (not cygwin)
--	my $share = "\$(INST_LIB)${S}auto${S}share${S}dist${S}\$(DISTNAME)";
--	my $perm_dir = $ExtUtils::MakeMaker::VERSION >= 6.52 ? '$(PERM_DIR)' : '755';
--	$postamble .= <<"SHARE";
--config ::
--\t\$(NOECHO) \$(MKPATH) "$share"
--\t\$(NOECHO) \$(CHMOD) $perm_dir "$share"
--\t\$(NOECHO) \$(CP) "sqlite3.c" "$share${S}sqlite3.c"
--\t\$(NOECHO) \$(CP) "sqlite3.h" "$share${S}sqlite3.h"
--SHARE
--	return $postamble;
--}
--
- sub libscan {
- 	my ($self, $path) = @_;
- 	return if $path =~ /\.pl$/;
 Index: DBD-Sybase-1.10/dbdimp.c
 --- DBD-Sybase-1.10/dbdimp.c.orig	2010-04-10 14:05:36.000000000 +0200
-+++ DBD-Sybase-1.10/dbdimp.c	2010-05-31 19:24:37.000000000 +0200
++++ DBD-Sybase-1.10/dbdimp.c	2010-07-07 14:08:21.000000000 +0200
 @@ -836,22 +836,22 @@
  #endif
  #if defined(CS_VERSION_150)
@@ -130,8 +104,8 @@ Index: DBD-Sybase-1.10/dbdimp.c
  #if USE_CSLIB_CB
  	if (cs_config(context, CS_SET, CS_MESSAGE_CB,
 Index: DBD-cego/Makefile.PL
---- DBD-cego/Makefile.PL.orig	2009-04-09 17:37:51.000000000 +0200
-+++ DBD-cego/Makefile.PL	2010-05-31 19:24:37.000000000 +0200
+--- DBD-cego/Makefile.PL.orig	2010-06-13 20:56:57.000000000 +0200
++++ DBD-cego/Makefile.PL	2010-07-07 14:08:21.000000000 +0200
 @@ -43,7 +43,7 @@
      'VERSION_FROM'  => 'Cego.pm',
      'PREREQ_PM'     => {DBI => 1.03},
@@ -143,7 +117,7 @@ Index: DBD-cego/Makefile.PL
  	      . $opt->{'prefix'} . "/lib/libBase.a",
 Index: DBD-mysql-4.013/dbdimp.h
 --- DBD-mysql-4.013/dbdimp.h.orig	2009-09-15 03:57:53.000000000 +0200
-+++ DBD-mysql-4.013/dbdimp.h	2010-05-31 19:24:37.000000000 +0200
++++ DBD-mysql-4.013/dbdimp.h	2010-07-07 14:08:21.000000000 +0200
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
@@ -154,7 +128,7 @@ Index: DBD-mysql-4.013/dbdimp.h
  
 Index: SQL-Statement-1.23/Makefile.PL
 --- SQL-Statement-1.23/Makefile.PL.orig	2009-11-20 21:31:06.000000000 +0100
-+++ SQL-Statement-1.23/Makefile.PL	2010-05-31 19:24:37.000000000 +0200
++++ SQL-Statement-1.23/Makefile.PL	2010-07-07 14:08:21.000000000 +0200
 @@ -3,52 +3,6 @@
  use strict;
  require ExtUtils::MakeMaker;
@@ -215,7 +189,7 @@ Index: SQL-Statement-1.23/Makefile.PL
 +
 Index: SQL-Translator-0.11002/Makefile.PL
 --- SQL-Translator-0.11002/Makefile.PL.orig	2009-08-28 14:08:09.000000000 +0200
-+++ SQL-Translator-0.11002/Makefile.PL	2010-05-31 19:24:37.000000000 +0200
++++ SQL-Translator-0.11002/Makefile.PL	2010-07-07 14:08:21.000000000 +0200
 @@ -14,7 +14,7 @@
      'Carp::Clan'               => 0,
      'IO::Dir'                  => 0,
