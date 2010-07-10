@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
-Version:      0.8.7e
-Release:      20090705
+Version:      0.8.7g
+Release:      20100710
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
@@ -120,13 +120,13 @@ PreReq:       php::with_xml = yes
     #   move variable data into separate locations
     mv $RPM_BUILD_ROOT%{l_prefix}/share/cacti/log \
        $RPM_BUILD_ROOT%{l_prefix}/var/cacti/log
-    %{l_shtool} mkln -s \
-       $RPM_BUILD_ROOT%{l_prefix}/var/cacti/log \
+    ln -s \
+       %{l_prefix}/var/cacti/log \
        $RPM_BUILD_ROOT%{l_prefix}/share/cacti/log
     mv $RPM_BUILD_ROOT%{l_prefix}/share/cacti/rra \
        $RPM_BUILD_ROOT%{l_prefix}/var/cacti/rra
-    %{l_shtool} mkln -s \
-       $RPM_BUILD_ROOT%{l_prefix}/var/cacti/rra \
+    ln -s \
+       %{l_prefix}/var/cacti/rra \
        $RPM_BUILD_ROOT%{l_prefix}/share/cacti/rra
 
     #   internally Cacti appends the webroot to its directory
