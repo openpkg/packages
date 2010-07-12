@@ -65,7 +65,7 @@
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
 %define       V_extjs                    3.2.2
-%define       V_raphael                  1.4.4
+%define       V_raphael                  1.4.7
 %define       V_svgweb                   2010-04-09-dracolisk
 
 #   package information
@@ -79,7 +79,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20100703
+Release:      20100712
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
