@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.8.0rc7
-%define       V_dist 2.8.0.RC7
+%define       V_opkg 2.8.0
+%define       V_dist 2.8.0.final
 
 #   package information
 Name:         scala
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20100630
+Release:      20100715
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{V_dist}.tgz
@@ -86,7 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -s -m 755 \
         scala $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        man/man1/* $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        man/man1/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     cp -rp bin lib meta \
         $RPM_BUILD_ROOT%{l_prefix}/lib/scala/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
