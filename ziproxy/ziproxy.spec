@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.1.2
-%define       V_dist 3.1.2
+%define       V_opkg 3.1.3
+%define       V_dist 3.1.3
 
 #   package information
 Name:         ziproxy
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100702
+Release:      20100718
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ziproxy/ziproxy-%{V_dist}.tar.bz2
