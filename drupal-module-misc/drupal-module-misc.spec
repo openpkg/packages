@@ -49,7 +49,7 @@
 %define       V_module_comment_subject     6.x-1.5
 %define       V_module_comment_subscribe   6.x-1.4
 %define       V_module_condition           6.x-2.5
-%define       V_module_contemplate         6.x-1.1
+%define       V_module_contemplate         6.x-1.2
 %define       V_module_countdowntimer      6.x-2.21
 %define       V_module_css_injector        6.x-1.4
 %define       V_module_custom_breadcrumbs  6.x-1.5
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100716
+Release:      20100722
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
