@@ -24,7 +24,7 @@
 #   package versions
 %define       V_engine      5.10
 %define       V_engine_comp 510
-%define       V_datfiles    5920
+%define       V_datfiles    6050
 
 #   package information
 Name:         uvscan
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20100315
+Release:      20100722
 
 #   list of sources
-Source0:      ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
+Source0:      ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/avvdat-%{V_datfiles}.tar
 Source1:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/bsd/v%{V_engine}/vbsd%{V_engine_comp}e.tar.Z
 Source2:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/linux/v%{V_engine}/vlp4%{V_engine_comp}e.tar.Z
 Source3:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/sun/v%{V_engine}/vsun%{V_engine_comp}e.tar.Z
@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, curl, tar
         comment   = "rse: updates occur partly bi-daily, so track only every tenths version"
         version   = %{V_datfiles}
         url       = ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/
-        regex     = dat-(\d\d\d0).tar
+        regex     = avvdat-(\d\d\d0).tar
     }
 
 %prep
