@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_git       1.7.1.1
+%define       V_git       1.7.2
 %define       V_cogito    0.18.2
 %define       V_stgit     0.14.3
 %define       V_guilt     0.33
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20100630
+Release:      20100722
 
 #   package options
 %option       with_doc     no
@@ -141,9 +141,10 @@ BuildPreReq:  gzip
           -e 's;struct option;struct git_option;g'
       ( echo "GITWEB_CONFIG         = %{l_prefix}/etc/git/gitweb.config.pl"
         echo "GITWEB_BASE_URL       = /openpkg-cgi/gitweb.d"
-        echo "GITWEB_CSS            = /openpkg-cgi/gitweb.d/gitweb.css"
-        echo "GITWEB_LOGO           = /openpkg-cgi/gitweb.d/git-logo.png"
-        echo "GITWEB_FAVICON        = /openpkg-cgi/gitweb.d/git-favicon.png"
+        echo "GITWEB_CSS            = /openpkg-cgi/gitweb.d/static/gitweb.css"
+        echo "GITWEB_JS             = /openpkg-cgi/gitweb.d/static/gitweb.js"
+        echo "GITWEB_LOGO           = /openpkg-cgi/gitweb.d/static/git-logo.png"
+        echo "GITWEB_FAVICON        = /openpkg-cgi/gitweb.d/static/git-favicon.png"
         echo "GITWEB_PROJECTROOT    = %{l_prefix}/var/git"
         echo "PYTHON_PATH           = %{l_prefix}/bin/python"
         echo "NEEDS_CRYPTO_WITH_SSL = YesPlease"
@@ -237,15 +238,13 @@ BuildPreReq:  gzip
 
     #   install GIT web interface
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi/gitweb.d \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/gitweb.d/static \
         $RPM_BUILD_ROOT%{l_prefix}/etc/git
     %{l_shtool} install -c -m 755 \
         git-%{V_git}/gitweb/gitweb.cgi $RPM_BUILD_ROOT%{l_prefix}/cgi/
-    %{l_shtool} install -c -m 755 \
-        git-%{V_git}/gitweb/gitweb.css \
-        git-%{V_git}/gitweb/git-favicon.png \
-        git-%{V_git}/gitweb/git-logo.png \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi/gitweb.d/
+    %{l_shtool} install -c -m 644 \
+        git-%{V_git}/gitweb/static/* \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/gitweb.d/static/
     (   echo "##"
         echo "##  gitweb.config.pl -- gitweb Perl configuration "
         echo "##"
