@@ -42,8 +42,8 @@ Source0:      http://ftp.edgewall.com/pub/trac/Trac-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  python, python-www, python-db, python-db::with_sqlite = yes
-PreReq:       python, python-www, python-db, python-db::with_sqlite = yes
+BuildPreReq:  python, python-setup, python-www, python-db, python-db::with_sqlite = yes
+PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlite = yes
 
 %description
     Trac is an enhanced wiki and issue tracking system for software
