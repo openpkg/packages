@@ -38,6 +38,7 @@
 %define       V_svnurlsplugin             20100724
 %define       V_tocmacro                  20100724
 %define       V_workfloweditorplugin      20100724
+%define       V_advancedticketworkflow    20100724
 
 #   package information
 Name:         trac-plugins
@@ -68,6 +69,7 @@ Source11:     http://download.openpkg.org/components/versioned/trac/noanonymousp
 Source12:     http://download.openpkg.org/components/versioned/trac/svnurlsplugin-%{V_svnurlsplugin}.tar.gz
 Source13:     http://download.openpkg.org/components/versioned/trac/tocmacro-%{V_tocmacro}.tar.gz
 Source14:     http://download.openpkg.org/components/versioned/trac/workfloweditorplugin-%{V_workfloweditorplugin}.tar.gz
+Source15:     http://download.openpkg.org/components/versioned/trac/advancedticketworkflow-%{V_advancedticketworkflow}.tar.gz
 Patch0:       trac-plugins.patch
 
 #   build information
@@ -155,6 +157,11 @@ PreReq:       python, python-setup, trac
         url       = http://download.openpkg.org/components/versioned/trac/
         regex     = workfloweditorplugin-(__VER__)\.tar\.gz
     }
+    prog trac-plugins:advancedticketworkflow = {
+        version   = %{V_advancedticketworkflow}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = advancedticketworkflow-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -172,6 +179,7 @@ PreReq:       python, python-setup, trac
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
+    %setup -q -T -D -a 15
     %patch -p0
 
 %build
@@ -219,6 +227,9 @@ PreReq:       python, python-setup, trac
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
     ( cd workfloweditorplugin
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd advancedticketworkflow
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
 
@@ -271,6 +282,9 @@ PreReq:       python, python-setup, trac
     %{l_shtool} install -c -m 644 \
         workfloweditorplugin/dist/*.egg \
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/workfloweditor.egg
+    %{l_shtool} install -c -m 644 \
+        advancedticketworkflow/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/advancedticketworkflow.egg
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
