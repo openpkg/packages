@@ -107,6 +107,14 @@ PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlit
             "$RPM_INSTALL_PREFIX/bin/trac-admin \
                 $RPM_INSTALL_PREFIX/var/trac/env/sample \
                 initenv 'Sample Project' 'sqlite:db/trac.db' >/dev/null"
+        su %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/trac-admin \
+                $RPM_INSTALL_PREFIX/var/trac/env/sample \
+                permission add admin TRAC_ADMIN >/dev/null"
+        su %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/trac-admin \
+                $RPM_INSTALL_PREFIX/var/trac/env/sample \
+                config set logging log_type file >/dev/null"
         echo "admin:sample:5b68da8ece77984ee46cd708ed032abf" \
             >$RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
         chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
