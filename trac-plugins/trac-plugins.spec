@@ -25,6 +25,7 @@
 %define       V_trac                   0.12
 %define       V_accountmanagerplugin   20100724
 %define       V_xmlrpc                 20100724
+%define       V_tracdownloaderplugin   20100724
 
 #   package information
 Name:         trac-plugins
@@ -42,6 +43,8 @@ Release:      20100724
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/trac/accountmanagerplugin-%{V_accountmanagerplugin}.tar.gz
 Source1:      http://download.openpkg.org/components/versioned/trac/xmlrpc-%{V_xmlrpc}.tar.gz
+Source2:      http://download.openpkg.org/components/versioned/trac/tracdownloaderplugin-%{V_tracdownloaderplugin}.tar.gz
+Patch0:       trac-plugins.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -63,10 +66,17 @@ PreReq:       python, python-setup, trac
         url       = http://download.openpkg.org/components/versioned/trac/
         regex     = xmlrpc-(__VER__)\.tar\.gz
     }
+    prog trac-plugins:tracdownloaderplugin = {
+        version   = %{V_tracdownloaderplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = tracdownloaderplugin-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %patch -p0
 
 %build
     #   build plugins
@@ -74,6 +84,9 @@ PreReq:       python, python-setup, trac
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
     ( cd xmlrpc
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd tracdownloaderplugin
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
 
@@ -87,6 +100,9 @@ PreReq:       python, python-setup, trac
     %{l_shtool} install -c -m 644 \
         xmlrpc/dist/*.egg \
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/xmlrpc.egg
+    %{l_shtool} install -c -m 644 \
+        tracdownloaderplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/tracdownloaderplugin.egg
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
