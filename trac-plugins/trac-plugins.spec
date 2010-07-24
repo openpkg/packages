@@ -33,6 +33,11 @@
 %define       V_mercurialplugin           20100724
 %define       V_timingandestimationplugin 20100724
 %define       V_scrumburndownplugin       20100724
+%define       V_authopenid                20100724
+%define       V_noanonymousplugin         20100724
+%define       V_svnurlsplugin             20100724
+%define       V_tocmacro                  20100724
+%define       V_workfloweditorplugin      20100724
 
 #   package information
 Name:         trac-plugins
@@ -58,6 +63,11 @@ Source6:      http://download.openpkg.org/components/versioned/trac/gitplugin-%{
 Source7:      http://download.openpkg.org/components/versioned/trac/mercurialplugin-%{V_mercurialplugin}.tar.gz
 Source8:      http://download.openpkg.org/components/versioned/trac/timingandestimationplugin-%{V_timingandestimationplugin}.tar.gz
 Source9:      http://download.openpkg.org/components/versioned/trac/scrumburndownplugin-%{V_scrumburndownplugin}.tar.gz
+Source10:     http://download.openpkg.org/components/versioned/trac/authopenid-%{V_authopenid}.tar.gz
+Source11:     http://download.openpkg.org/components/versioned/trac/noanonymousplugin-%{V_noanonymousplugin}.tar.gz
+Source12:     http://download.openpkg.org/components/versioned/trac/svnurlsplugin-%{V_svnurlsplugin}.tar.gz
+Source13:     http://download.openpkg.org/components/versioned/trac/tocmacro-%{V_tocmacro}.tar.gz
+Source14:     http://download.openpkg.org/components/versioned/trac/workfloweditorplugin-%{V_workfloweditorplugin}.tar.gz
 Patch0:       trac-plugins.patch
 
 #   build information
@@ -120,6 +130,31 @@ PreReq:       python, python-setup, trac
         url       = http://download.openpkg.org/components/versioned/trac/
         regex     = scrumburndownplugin-(__VER__)\.tar\.gz
     }
+    prog trac-plugins:authopenid = {
+        version   = %{V_authopenid}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = authopenid-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:noanonymousplugin = {
+        version   = %{V_noanonymousplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = noanonymousplugin-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:svnurlsplugin = {
+        version   = %{V_svnurlsplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = svnurlsplugin-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:tocmacro = {
+        version   = %{V_tocmacro}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = tocmacro-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:workfloweditorplugin = {
+        version   = %{V_workfloweditorplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = workfloweditorplugin-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -132,6 +167,11 @@ PreReq:       python, python-setup, trac
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
+    %setup -q -T -D -a 13
+    %setup -q -T -D -a 14
     %patch -p0
 
 %build
@@ -164,6 +204,21 @@ PreReq:       python, python-setup, trac
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
     ( cd scrumburndownplugin
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd authopenid
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd noanonymousplugin
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd svnurlsplugin
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd tocmacro
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd workfloweditorplugin
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
 
@@ -201,6 +256,21 @@ PreReq:       python, python-setup, trac
     %{l_shtool} install -c -m 644 \
         scrumburndownplugin/dist/*.egg \
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/scrumburndown.egg
+    %{l_shtool} install -c -m 644 \
+        authopenid/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/authopenid.egg
+    %{l_shtool} install -c -m 644 \
+        noanonymousplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/noanonymous.egg
+    %{l_shtool} install -c -m 644 \
+        svnurlsplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/svnurls.egg
+    %{l_shtool} install -c -m 644 \
+        tocmacro/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/tocmacro.egg
+    %{l_shtool} install -c -m 644 \
+        workfloweditorplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/workfloweditor.egg
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
