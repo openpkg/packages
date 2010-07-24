@@ -88,6 +88,7 @@ PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlit
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/trac/env \
         $RPM_BUILD_ROOT%{l_prefix}/var/trac/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/trac/cache \
         $RPM_BUILD_ROOT%{l_prefix}/var/trac/log
 
     #   determine installation files
@@ -148,8 +149,9 @@ PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlit
         #   before erase, stop service and remove created files
         %{l_rc} trac stop 2>/dev/null
         rm -rf $RPM_INSTALL_PREFIX/var/trac/env/sample >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/trac/log/* >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/trac/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/trac/log/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/trac/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/trac/cache/* >/dev/null 2>&1 || true
     fi
     exit 0
 

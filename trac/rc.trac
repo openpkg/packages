@@ -33,7 +33,8 @@
 %start -u @l_susr@
     rcService trac enable yes || exit 0
     rcService trac active yes && exit 0
-    cmd="@l_prefix@/bin/tracd"
+    cmd="PYTHON_EGG_CACHE=@l_prefix@/var/trac/cache; export PYTHON_EGG_CACHE;"
+    cmd="$cmd @l_prefix@/bin/tracd"
     cmd="$cmd --daemonize"
     cmd="$cmd --hostname=$trac_host"
     cmd="$cmd --port=$trac_port"
