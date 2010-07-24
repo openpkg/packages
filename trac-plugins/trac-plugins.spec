@@ -24,8 +24,9 @@
 #   package versions
 %define       V_trac                   0.12
 %define       V_accountmanagerplugin   20100724
-%define       V_xmlrpc                 20100724
 %define       V_tracdownloaderplugin   20100724
+%define       V_discussionplugin       20100724
+%define       V_xmlrpc                 20100724
 
 #   package information
 Name:         trac-plugins
@@ -42,8 +43,9 @@ Release:      20100724
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/trac/accountmanagerplugin-%{V_accountmanagerplugin}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/trac/xmlrpc-%{V_xmlrpc}.tar.gz
-Source2:      http://download.openpkg.org/components/versioned/trac/tracdownloaderplugin-%{V_tracdownloaderplugin}.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/trac/tracdownloaderplugin-%{V_tracdownloaderplugin}.tar.gz
+Source2:      http://download.openpkg.org/components/versioned/trac/discussionplugin-%{V_discussionplugin}.tar.gz
+Source3:      http://download.openpkg.org/components/versioned/trac/xmlrpc-%{V_xmlrpc}.tar.gz
 Patch0:       trac-plugins.patch
 
 #   build information
@@ -61,21 +63,27 @@ PreReq:       python, python-setup, trac
         url       = http://download.openpkg.org/components/versioned/trac/
         regex     = accountmanagerplugin-(__VER__)\.tar\.gz
     }
-    prog trac-plugins:xmlrpc = {
-        version   = %{V_xmlrpc}
-        url       = http://download.openpkg.org/components/versioned/trac/
-        regex     = xmlrpc-(__VER__)\.tar\.gz
-    }
     prog trac-plugins:tracdownloaderplugin = {
         version   = %{V_tracdownloaderplugin}
         url       = http://download.openpkg.org/components/versioned/trac/
         regex     = tracdownloaderplugin-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:discussionplugin = {
+        version   = %{V_discussionplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = discussionplugin-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:xmlrpc = {
+        version   = %{V_xmlrpc}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = xmlrpc-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
     %patch -p0
 
 %build
@@ -83,10 +91,13 @@ PreReq:       python, python-setup, trac
     ( cd accountmanagerplugin
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
-    ( cd xmlrpc
+    ( cd tracdownloaderplugin
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
-    ( cd tracdownloaderplugin
+    ( cd discussionplugin
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd xmlrpc
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
 
@@ -98,11 +109,14 @@ PreReq:       python, python-setup, trac
         accountmanagerplugin/dist/*.egg \
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/accountmanagerplugin.egg
     %{l_shtool} install -c -m 644 \
-        xmlrpc/dist/*.egg \
-        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/xmlrpc.egg
-    %{l_shtool} install -c -m 644 \
         tracdownloaderplugin/dist/*.egg \
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/tracdownloaderplugin.egg
+    %{l_shtool} install -c -m 644 \
+        discussionplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/discussionplugin.egg
+    %{l_shtool} install -c -m 644 \
+        xmlrpc/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/xmlrpc.egg
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
