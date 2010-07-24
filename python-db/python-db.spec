@@ -25,8 +25,7 @@
 
 #   package version
 %define       V_python         2.7
-%define       V_pysqlite_major 2.4
-%define       V_pysqlite       2.4.1
+%define       V_pysqlite       2.6.0
 %define       V_psycopg2       2.2.2
 %define       V_mysql_python   1.2.3c1
 %define       V_cx_oracle      5.0.4
@@ -43,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100722
+Release:      20100724
 
 #   package options
 %option       with_sqlite     yes
@@ -52,7 +51,7 @@ Release:      20100722
 %option       with_oracle     no
 
 #   list of sources
-Source0:      http://initd.org/pub/software/pysqlite/releases/%{V_pysqlite_major}/%{V_pysqlite}/pysqlite-%{V_pysqlite}.tar.gz
+Source0:      http://pysqlite.googlecode.com/files/pysqlite-%{V_pysqlite}.tar.gz
 Source1:      http://initd.org/pub/software/psycopg/psycopg2-%{V_psycopg2}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/mysql-python/MySQL-python-%{V_mysql_python}.tar.gz
 Source3:      http://switch.dl.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
@@ -88,12 +87,8 @@ PreReq:       oracle
 %track
     prog python-db:pysqlite = {
         version   = %{V_pysqlite}
-        url       = http://initd.org/pub/software/pysqlite/releases/
-        regex     = (\d+\.\d+)/
-        url       = http://initd.org/pub/software/pysqlite/releases/__NEWVER1__/
-        regex     = (\d+\.\d+\.\d+)/
-        url       = http://initd.org/pub/software/pysqlite/releases/__NEWVER1__/__NEWVER2__/
-        regex     = pysqlite-(__VER__)\.tar\.gz
+        url       = http://code.google.com/p/pysqlite/downloads/list
+        regex     = pysqlite-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog python-db:psycopg2 = {
         version   = %{V_psycopg2}
