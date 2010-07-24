@@ -28,6 +28,9 @@
 %define       V_discussionplugin       20100724
 %define       V_includemacro           20100724
 %define       V_xmlrpc                 20100724
+%define       V_tracmtn                20100724
+%define       V_gitplugin              20100724
+%define       V_mercurialplugin        20100724
 
 #   package information
 Name:         trac-plugins
@@ -48,6 +51,9 @@ Source1:      http://download.openpkg.org/components/versioned/trac/tracdownload
 Source2:      http://download.openpkg.org/components/versioned/trac/discussionplugin-%{V_discussionplugin}.tar.gz
 Source3:      http://download.openpkg.org/components/versioned/trac/includemacro-%{V_includemacro}.tar.gz
 Source4:      http://download.openpkg.org/components/versioned/trac/xmlrpc-%{V_xmlrpc}.tar.gz
+Source5:      http://download.openpkg.org/components/versioned/trac/tracmtn-%{V_tracmtn}.tar.gz
+Source6:      http://download.openpkg.org/components/versioned/trac/gitplugin-%{V_tracmtn}.tar.gz
+Source7:      http://download.openpkg.org/components/versioned/trac/mercurialplugin-%{V_mercurialplugin}.tar.gz
 Patch0:       trac-plugins.patch
 
 #   build information
@@ -85,6 +91,21 @@ PreReq:       python, python-setup, trac
         url       = http://download.openpkg.org/components/versioned/trac/
         regex     = xmlrpc-(__VER__)\.tar\.gz
     }
+    prog trac-plugins:tracmtn = {
+        version   = %{V_tracmtn}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = tracmtn-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:gitplugin = {
+        version   = %{V_gitplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = gitplugin-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:mercurialplugin = {
+        version   = %{V_mercurialplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = mercurialplugin-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -92,6 +113,9 @@ PreReq:       python, python-setup, trac
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
+    %setup -q -T -D -a 7
     %patch -p0
 
 %build
@@ -109,6 +133,15 @@ PreReq:       python, python-setup, trac
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
     ( cd xmlrpc
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd tracmtn
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd gitplugin
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd mercurialplugin
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
 
@@ -131,6 +164,15 @@ PreReq:       python, python-setup, trac
     %{l_shtool} install -c -m 644 \
         xmlrpc/dist/*.egg \
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/xmlrpc.egg
+    %{l_shtool} install -c -m 644 \
+        tracmtn/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/monotone.egg
+    %{l_shtool} install -c -m 644 \
+        gitplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/git.egg
+    %{l_shtool} install -c -m 644 \
+        mercurialplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/mercurial.egg
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
