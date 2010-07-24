@@ -21,8 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: no daemon support and inital setup support (see INSTALL document of Trac)
-
 #   package information
 Name:         trac
 Summary:      Issue and Version Control Tracking System
@@ -38,6 +36,7 @@ Release:      20100724
 
 #   list of sources
 Source0:      http://ftp.edgewall.com/pub/trac/Trac-%{version}.tar.gz
+Source1:      rc.trac
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -69,12 +68,63 @@ PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlit
 %build
 
 %install
+    #   install product
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.trac} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   create runtime directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/trac/env \
+        $RPM_BUILD_ROOT%{l_prefix}/var/trac/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/trac/log
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/trac' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/trac/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   create sample project environment
+        ( echo "Creating 'sample' Trac project environment with"
+          echo "authenticating username 'admin' and password 'admin':"
+          echo "    $RPM_INSTALL_PREFIX/var/trac/env/sample/"
+          echo "    http://127.0.0.1:8080/sample/"
+        ) | %{l_rpmtool} msg -b -t notice
+        su %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/trac-admin \
+                $RPM_INSTALL_PREFIX/var/trac/env/sample \
+                initenv 'Sample Project' 'sqlite:db/trac.db' >/dev/null"
+        echo "admin:sample:5b68da8ece77984ee46cd708ed032abf" \
+            >$RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
+        chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
+        chmod 600 $RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} trac status 2>/dev/null`
+        [ ".$trac_active" = .yes ] && %{l_rc} trac restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove created files
+        %{l_rc} trac stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/trac/env/sample >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/trac/log/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/trac/run/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 
