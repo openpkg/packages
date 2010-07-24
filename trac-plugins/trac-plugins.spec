@@ -22,15 +22,17 @@
 ##
 
 #   package versions
-%define       V_trac                   0.12
-%define       V_accountmanagerplugin   20100724
-%define       V_tracdownloaderplugin   20100724
-%define       V_discussionplugin       20100724
-%define       V_includemacro           20100724
-%define       V_xmlrpc                 20100724
-%define       V_tracmtn                20100724
-%define       V_gitplugin              20100724
-%define       V_mercurialplugin        20100724
+%define       V_trac                      0.12
+%define       V_accountmanagerplugin      20100724
+%define       V_tracdownloaderplugin      20100724
+%define       V_discussionplugin          20100724
+%define       V_includemacro              20100724
+%define       V_xmlrpc                    20100724
+%define       V_tracmtn                   20100724
+%define       V_gitplugin                 20100724
+%define       V_mercurialplugin           20100724
+%define       V_timingandestimationplugin 20100724
+%define       V_scrumburndownplugin       20100724
 
 #   package information
 Name:         trac-plugins
@@ -54,6 +56,8 @@ Source4:      http://download.openpkg.org/components/versioned/trac/xmlrpc-%{V_x
 Source5:      http://download.openpkg.org/components/versioned/trac/tracmtn-%{V_tracmtn}.tar.gz
 Source6:      http://download.openpkg.org/components/versioned/trac/gitplugin-%{V_tracmtn}.tar.gz
 Source7:      http://download.openpkg.org/components/versioned/trac/mercurialplugin-%{V_mercurialplugin}.tar.gz
+Source8:      http://download.openpkg.org/components/versioned/trac/timingandestimationplugin-%{V_timingandestimationplugin}.tar.gz
+Source9:      http://download.openpkg.org/components/versioned/trac/scrumburndownplugin-%{V_scrumburndownplugin}.tar.gz
 Patch0:       trac-plugins.patch
 
 #   build information
@@ -106,6 +110,16 @@ PreReq:       python, python-setup, trac
         url       = http://download.openpkg.org/components/versioned/trac/
         regex     = mercurialplugin-(__VER__)\.tar\.gz
     }
+    prog trac-plugins:timingandestimationplugin = {
+        version   = %{V_timingandestimationplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = timingandestimationplugin-(__VER__)\.tar\.gz
+    }
+    prog trac-plugins:scrumburndownplugin = {
+        version   = %{V_scrumburndownplugin}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = scrumburndownplugin-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -116,6 +130,8 @@ PreReq:       python, python-setup, trac
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
     %patch -p0
 
 %build
@@ -142,6 +158,12 @@ PreReq:       python, python-setup, trac
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
     ( cd mercurialplugin
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd timingandestimationplugin
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
+    ( cd scrumburndownplugin
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
 
@@ -173,6 +195,12 @@ PreReq:       python, python-setup, trac
     %{l_shtool} install -c -m 644 \
         mercurialplugin/dist/*.egg \
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/mercurial.egg
+    %{l_shtool} install -c -m 644 \
+        timingandestimationplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/timingandestimation.egg
+    %{l_shtool} install -c -m 644 \
+        scrumburndownplugin/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/scrumburndown.egg
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
