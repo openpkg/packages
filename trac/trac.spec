@@ -79,6 +79,11 @@ PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlit
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.trac} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   install global configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/templates
+
     #   create runtime directories
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/trac/env \
@@ -115,6 +120,18 @@ PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlit
             "$RPM_INSTALL_PREFIX/bin/trac-admin \
                 $RPM_INSTALL_PREFIX/var/trac/env/sample \
                 config set logging log_type file >/dev/null"
+        su %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/trac-admin \
+                $RPM_INSTALL_PREFIX/var/trac/env/sample \
+                config set header_logo alt 'OpenPKG Trac Sample Project' >/dev/null"
+        su %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/trac-admin \
+                $RPM_INSTALL_PREFIX/var/trac/env/sample \
+                config set inherit plugins_dir $RPM_INSTALL_PREFIX/share/trac/plugins >/dev/null"
+        su %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/trac-admin \
+                $RPM_INSTALL_PREFIX/var/trac/env/sample \
+                config set inherit templates_dir $RPM_INSTALL_PREFIX/share/trac/templates >/dev/null"
         echo "admin:sample:5b68da8ece77984ee46cd708ed032abf" \
             >$RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
         chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
