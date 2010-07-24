@@ -26,6 +26,7 @@
 %define       V_accountmanagerplugin   20100724
 %define       V_tracdownloaderplugin   20100724
 %define       V_discussionplugin       20100724
+%define       V_includemacro           20100724
 %define       V_xmlrpc                 20100724
 
 #   package information
@@ -45,7 +46,8 @@ Release:      20100724
 Source0:      http://download.openpkg.org/components/versioned/trac/accountmanagerplugin-%{V_accountmanagerplugin}.tar.gz
 Source1:      http://download.openpkg.org/components/versioned/trac/tracdownloaderplugin-%{V_tracdownloaderplugin}.tar.gz
 Source2:      http://download.openpkg.org/components/versioned/trac/discussionplugin-%{V_discussionplugin}.tar.gz
-Source3:      http://download.openpkg.org/components/versioned/trac/xmlrpc-%{V_xmlrpc}.tar.gz
+Source3:      http://download.openpkg.org/components/versioned/trac/includemacro-%{V_includemacro}.tar.gz
+Source4:      http://download.openpkg.org/components/versioned/trac/xmlrpc-%{V_xmlrpc}.tar.gz
 Patch0:       trac-plugins.patch
 
 #   build information
@@ -73,6 +75,11 @@ PreReq:       python, python-setup, trac
         url       = http://download.openpkg.org/components/versioned/trac/
         regex     = discussionplugin-(__VER__)\.tar\.gz
     }
+    prog trac-plugins:includemacro = {
+        version   = %{V_includemacro}
+        url       = http://download.openpkg.org/components/versioned/trac/
+        regex     = includemacro-(__VER__)\.tar\.gz
+    }
     prog trac-plugins:xmlrpc = {
         version   = %{V_xmlrpc}
         url       = http://download.openpkg.org/components/versioned/trac/
@@ -84,6 +91,7 @@ PreReq:       python, python-setup, trac
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
     %patch -p0
 
 %build
@@ -97,6 +105,9 @@ PreReq:       python, python-setup, trac
     ( cd discussionplugin
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
+    ( cd includemacro
+      %{l_prefix}/bin/python setup.py bdist_egg
+    ) || exit $?
     ( cd xmlrpc
       %{l_prefix}/bin/python setup.py bdist_egg
     ) || exit $?
@@ -107,13 +118,16 @@ PreReq:       python, python-setup, trac
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins
     %{l_shtool} install -c -m 644 \
         accountmanagerplugin/dist/*.egg \
-        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/accountmanagerplugin.egg
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/accountmanager.egg
     %{l_shtool} install -c -m 644 \
         tracdownloaderplugin/dist/*.egg \
-        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/tracdownloaderplugin.egg
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/downloader.egg
     %{l_shtool} install -c -m 644 \
         discussionplugin/dist/*.egg \
-        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/discussionplugin.egg
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/discussion.egg
+    %{l_shtool} install -c -m 644 \
+        includemacro/dist/*.egg \
+        $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/includemacro.egg
     %{l_shtool} install -c -m 644 \
         xmlrpc/dist/*.egg \
         $RPM_BUILD_ROOT%{l_prefix}/share/trac/plugins/xmlrpc.egg
