@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.11.4
-Release:      20090401
+Version:      0.12
+Release:      20100724
 
 #   list of sources
 Source0:      http://ftp.edgewall.com/pub/trac/Trac-%{version}.tar.gz
@@ -60,7 +60,7 @@ PreReq:       python, python-www, python-db, python-db::with_sqlite = yes
     prog trac = {
         version   = %{version}
         url       = http://trac.edgewall.org/wiki/TracDownload
-        regex     = trac-(__VER__)\.tar\.gz
+        regex     = Trac-(__VER__)\.tar\.gz
     }
 
 %prep
