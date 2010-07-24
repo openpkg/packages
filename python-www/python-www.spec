@@ -25,7 +25,7 @@
 %define       V_python        2.7
 %define       V_webpy         0.34
 %define       V_cheetah       2.2.1
-%define       V_genshi        0.5.1
+%define       V_genshi        0.6
 %define       V_html5lib      0.90
 %define       V_django_major  1.2
 %define       V_django        1.2.1
@@ -41,12 +41,12 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100705
+Release:      20100724
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/cheetahtemplate/Cheetah-%{V_cheetah}.tar.gz
-Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.bz2
+Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.gz
 Source3:      http://html5lib.googlecode.com/files/html5lib-%{V_html5lib}.zip
 Source4:      http://media.djangoproject.com/releases/%{V_django_major}/Django-%{V_django}.tar.gz
 
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
     prog python-www:genshi = {
         version   = %{V_genshi}
         url       = http://genshi.edgewall.org/wiki/Download
-        regex     = Genshi-(__VER__)\.tar\.bz2
+        regex     = Genshi-(__VER__)\.tar\.gz
     }
     prog python-www:html5lib = {
         version   = %{V_html5lib}
