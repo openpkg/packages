@@ -100,7 +100,6 @@ PreReq:       ruby
 BuildPreReq:  sasl
 PreReq:       sasl
 %endif
-Provides:     subversion = %{version}-%{release}
 
 %description
     Subversion is a modern Version Control System (VCS) providing most
