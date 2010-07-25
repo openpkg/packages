@@ -43,8 +43,6 @@ Release:      20100725
 #   package options
 %option       with_fsl      yes
 %option       with_apache   no
-%option       with_perl     no
-%option       with_ruby     no
 %option       with_sasl     no
 
 #   list of sources
@@ -71,17 +69,6 @@ PreReq:       fsl
 %if "%{with_apache}" == "yes"
 BuildPreReq:  apache
 PreReq:       apache, apache::with_mod_dav = yes
-%endif
-%if "%{with_perl}" == "yes"
-BuildPreReq:  swig
-%endif
-%if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg
-PreReq:       perl
-%endif
-%if "%{with_ruby}" == "yes"
-BuildPreReq:  ruby
-PreReq:       ruby
 %endif
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
@@ -169,15 +156,6 @@ PreReq:       sasl
 %else
         --without-apxs \
 %endif
-%if "%{with_perl}" == "yes" || "%{with_ruby}" == "yes"
-        --with-swig=%{l_prefix}/bin/swig \
-%endif
-%if "%{with_perl}" == "yes"
-        --with-perl=%{l_prefix}/bin/perl \
-%endif
-%if "%{with_ruby}" == "yes"
-        --with-ruby=%{l_prefix}/bin/ruby \
-%endif
         --disable-nls \
         --disable-threads \
         --disable-shared \
@@ -186,35 +164,10 @@ PreReq:       sasl
     #   build package
     %{l_make} %{l_mflags}
 
-    #   build Perl bindings
-%if "%{with_perl}" == "yes"
-    ( cd apr;      ln -s .libs/libapr-1.a .     ) || exit $?
-    ( cd apr-util; ln -s .libs/libaprutil-1.a . ) || exit $?
-    %{l_make} %{l_mflags} swig-pl
-%endif
-
-    #   build Ruby bindings
-%if "%{with_ruby}" == "yes"
-    %{l_make} %{l_mflags} swig-rb
-%endif
-
 %install
     #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-
-    #   install Perl bindings
-%if "%{with_perl}" == "yes"
-    %{l_make} %{l_mflags} install-swig-pl DESTDIR=$RPM_BUILD_ROOT
-    %{l_prefix}/bin/perl-openpkg -F- fixate >/dev/null
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_swig_perl*
-%endif
-
-    #   install Ruby bindings
-%if "%{with_ruby}" == "yes"
-    %{l_make} %{l_mflags} install-swig-rb DESTDIR=$RPM_BUILD_ROOT
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_swig_ruby*
-%endif
 
     #   adjust APR installation for SVN local namespace
     ( cd $RPM_BUILD_ROOT%{l_prefix}/include/apr-1
