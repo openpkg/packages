@@ -95,10 +95,6 @@ PreReq:       sasl
     %patch -p0
     rm -rf serf
 
-    #   substitute path from applied patch
-    %{l_shtool} subst %{l_value -s -a} \
-        subversion/bindings/swig/perl/native/Makefile.PL.in
-
     #   patch: correctly pass --disable-shared to sub-directories
     %{l_shtool} subst \
         -e 's;\($ac_abs_srcdir/configure $ac_configure_args\);\1 --disable-shared;' \
