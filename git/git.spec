@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20100722
+Release:      20100725
 
 #   package options
 %option       with_doc     no
@@ -49,6 +49,7 @@ Release:      20100722
 %option       with_guilt   no
 %option       with_tig     no
 %option       with_gcutils no
+%option       with_svn     no
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
@@ -79,6 +80,9 @@ PreReq:       ncurses
 %endif
 %if "%{with_gcutils}" == "yes"
 BuildPreReq:  gzip
+%endif
+%if "%{with_svn}" == "yes"
+PreReq:       subversion-perl
 %endif
 
 %description
@@ -233,6 +237,9 @@ BuildPreReq:  gzip
         %{l_shtool} install -c -m 644 \
             *.7 $RPM_BUILD_ROOT%{l_prefix}/man/man7/
       ) || exit $?
+%endif
+%if "%{with_svn}" != "yes"
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn
 %endif
     ) || exit $?
 
