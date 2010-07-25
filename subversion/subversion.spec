@@ -42,6 +42,7 @@ Release:      20100725
 
 #   package options
 %option       with_fsl      yes
+%option       with_db       no
 %option       with_apache   no
 %option       with_sasl     no
 
@@ -60,11 +61,15 @@ Patch0:       subversion.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  diffutils, db, openssl, zlib, libiconv, expat
-PreReq:       diffutils, db, openssl, zlib, libiconv, expat
+BuildPreReq:  diffutils, openssl, zlib, libiconv, expat
+PreReq:       diffutils, openssl, zlib, libiconv, expat
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
+%endif
+%if "%{with_db}" == "yes"
+BuildPreReq:  db
+PreReq:       db
 %endif
 %if "%{with_apache}" == "yes"
 BuildPreReq:  apache
@@ -122,19 +127,28 @@ PreReq:       sasl
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
-%if "%{with_sasl}" == "yes"
+%if "%{with_sasl}" == "yes" && "%{with_db}" == "yes"
     LDFLAGS="%{l_ldflags} `pkg-config db sasl --libs-only-L` %{l_fsl_ldflags}" \
     LIBS="`pkg-config db sasl --libs-only-l` -lz %{l_fsl_libs}" \
 %else
-    LDFLAGS="%{l_ldflags} `pkg-config db --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config db --libs-only-l` -lz %{l_fsl_libs}" \
+%if "%{with_sasl}" == "yes"
+    LDFLAGS="%{l_ldflags} `pkg-config sasl --libs-only-L` %{l_fsl_ldflags}" \
+    LIBS="`pkg-config sasl --libs-only-l` -lz %{l_fsl_libs}" \
+%else
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="-lz %{l_fsl_libs}" \
+%endif
 %endif
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+%if "%{with_db}" == "yes"
         --with-berkeley-db="db.h:%{l_prefix}/include:%{l_prefix}/lib:db" \
         --with-dbm=db45 \
+%else
+        --without-berkeley-db \
+%endif
         --with-sqlite="`pwd`/sqlite-amalgamation/sqlite3.c" \
         --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
