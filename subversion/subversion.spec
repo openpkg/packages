@@ -24,8 +24,6 @@
 #   package version
 %define       V_dist      1.6.12
 %define       V_opkg      1.6.12
-%define       V_cvs2svn   2.3.0
-%define       V_svn2cvs   20080504
 %define       V_book_html 20100107
 %define       V_book_pdf  20100107
 
@@ -44,8 +42,6 @@ Release:      20100725
 
 #   package options
 %option       with_fsl      yes
-%option       with_cvs2svn  no
-%option       with_svn2cvs  no
 %option       with_apache   no
 %option       with_perl     no
 %option       with_ruby     no
@@ -54,15 +50,13 @@ Release:      20100725
 #   list of sources
 Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.bz2
 Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.tar.bz2
-Source2:      http://download.openpkg.org/components/versioned/subversion/cvs2svn-%{V_cvs2svn}.tar.gz
-Source3:      http://download.openpkg.org/components/versioned/subversion/svn2cvs.pl-%{V_svn2cvs}
-Source4:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_html}.html
-Source5:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_pdf}.pdf
-Source6:      subversion.config
-Source7:      subversion.config.apache
-Source8:      subversion.servers
-Source9:      rc.subversion
-Source10:     fsl.subversion
+Source2:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_html}.html
+Source3:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_pdf}.pdf
+Source4:      subversion.config
+Source5:      subversion.config.apache
+Source6:      subversion.servers
+Source7:      rc.subversion
+Source8:      fsl.subversion
 Patch0:       subversion.patch
 
 #   build information
@@ -73,13 +67,6 @@ PreReq:       diffutils, db, openssl, zlib, libiconv, expat
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
-%endif
-%if "%{with_cvs2svn}" == "yes"
-PreReq:       rcs, python, python::with_dbm = yes
-%endif
-%if "%{with_svn2cvs}" == "yes"
-BuildPreReq:  perl
-PreReq:       perl, perl-xml, cvs, rcs
 %endif
 %if "%{with_apache}" == "yes"
 BuildPreReq:  apache
@@ -114,22 +101,10 @@ PreReq:       sasl
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
         regex     = subversion-(\d+\.\d+.\d+)\.tar\.bz2
     }
-    prog subversion:cvs2svn = {
-        version   = %{V_cvs2svn}
-        url       = http://download.openpkg.org/components/versioned/subversion/
-        regex     = cvs2svn-(__VER__)\.tar\.gz
-    }
-    prog subversion:svn2cvs = {
-        version   = %{V_svn2cvs}
-        url       = http://download.openpkg.org/components/versioned/subversion/
-        regex     = svn2cvs.pl-(__VER__)
-    }
 
 %prep
     %setup -q
     %setup -q -T -D -b 1
-    %setup -q -T -D -a 2
-    cp %{SOURCE svn2cvs.pl-%{V_svn2cvs}} svn2cvs.pl
     %patch -p0
     rm -rf serf
 
@@ -318,42 +293,6 @@ PreReq:       sasl
     %{l_shtool} install -c -m 644 \
         %{SOURCE svn-book-%{V_book_html}.html} \
         $RPM_BUILD_ROOT%{l_prefix}/share/subversion/svn-book.html
-
-%if "%{with_cvs2svn}" == "yes"
-    #   install cvs2svn(1) tool
-    ( cd cvs2svn-%{V_cvs2svn}
-      %{l_shtool} mkdir -f -p -m 755 \
-          $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/cvs2svn_rcsparse \
-          $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/cvs2svn_lib
-      ( echo "#!/bin/sh"
-        echo "PYTHONPATH=\"%{l_prefix}/libexec/subversion/cvs2svn\""
-        echo "export PYTHONPATH"
-        echo "%{l_prefix}/bin/python %{l_prefix}/libexec/subversion/cvs2svn/cvs2svn \${1+\"\$@\"}"
-      ) >cvs2svn.sh
-      %{l_shtool} install -c -m 755 \
-          cvs2svn.sh $RPM_BUILD_ROOT%{l_prefix}/bin/cvs2svn
-      %{l_shtool} install -c -m 644 \
-          cvs2svn.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-      %{l_shtool} install -c -m 644 \
-          cvs2svn $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/
-      %{l_shtool} install -c -m 644 \
-          cvs2svn_rcsparse/*.py \
-          $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/cvs2svn_rcsparse/
-      %{l_shtool} install -c -m 644 \
-          cvs2svn_lib/*.py \
-          $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/cvs2svn/cvs2svn_lib/
-    ) || exit $?
-%endif
-
-%if "%{with_svn2cvs}" == "yes"
-    #   install svn2cvs(1) tool
-    %{l_shtool} install -c -m 755 \
-        -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
-        svn2cvs.pl $RPM_BUILD_ROOT%{l_prefix}/bin/svn2cvs
-    %{l_prefix}/bin/pod2man svn2cvs.pl >svn2cvs.1
-    %{l_shtool} install -c -m 644 \
-        svn2cvs.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/svn2cvs.1
-%endif
 
 %if "%{with_apache}" == "yes"
     #   install Apache configuration file
