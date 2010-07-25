@@ -43,7 +43,6 @@ Release:      20100725
 #   package options
 %option       with_fsl      yes
 %option       with_db       no
-%option       with_apache   no
 %option       with_sasl     no
 
 #   list of sources
@@ -52,10 +51,9 @@ Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.t
 Source2:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_html}.html
 Source3:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_pdf}.pdf
 Source4:      subversion.config
-Source5:      subversion.config.apache
-Source6:      subversion.servers
-Source7:      rc.subversion
-Source8:      fsl.subversion
+Source5:      subversion.servers
+Source6:      rc.subversion
+Source7:      fsl.subversion
 Patch0:       subversion.patch
 
 #   build information
@@ -70,10 +68,6 @@ PreReq:       fsl
 %if "%{with_db}" == "yes"
 BuildPreReq:  db
 PreReq:       db
-%endif
-%if "%{with_apache}" == "yes"
-BuildPreReq:  apache
-PreReq:       apache, apache::with_mod_dav = yes
 %endif
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
@@ -160,12 +154,7 @@ PreReq:       sasl
 %endif
         --without-gssapi \
         --without-serf \
-%if "%{with_apache}" == "yes"
-        --with-apxs \
-        --disable-mod-activation \
-%else
         --without-apxs \
-%endif
         --disable-nls \
         --disable-threads \
         --disable-shared \
@@ -257,15 +246,6 @@ PreReq:       sasl
         %{SOURCE svn-book-%{V_book_html}.html} \
         $RPM_BUILD_ROOT%{l_prefix}/share/subversion/svn-book.html
 
-%if "%{with_apache}" == "yes"
-    #   install Apache configuration file
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE subversion.config.apache} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/subversion.conf
-%endif
-
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -308,10 +288,6 @@ PreReq:       sasl
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} subversion status 2>/dev/null`
     [ ".$subversion_active" = .yes ] && %{l_rc} subversion restart
-%if "%{with_apache}" == "yes"
-    eval `%{l_rc} apache status 2>/dev/null`
-    [ ".$apache_active" = .yes ] && %{l_rc} apache restart
-%endif
     exit 0
 
 %preun
