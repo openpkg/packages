@@ -44,11 +44,10 @@ Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.t
 Patch0:       subversion-python.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, swig
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libiconv, expat
 PreReq:       libiconv, expat
-BuildPreReq:  swig
 BuildPreReq:  python
 PreReq:       python
 
