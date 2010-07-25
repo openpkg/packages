@@ -55,7 +55,7 @@ PreReq:       perl
     This is the Subversion Perl language bindings.
 
 %track
-    prog subversion = {
+    prog subversion-perl = {
         version   = %{V_dist}
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
         regex     = subversion-(\d+\.\d+.\d+)\.tar\.bz2
