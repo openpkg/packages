@@ -29,7 +29,7 @@
 Name:         subversion-python
 Summary:      Subversion Source Revision Control System (Python Bindings)
 URL:          http://subversion.apache.org/
-Vendor:       Tigris
+Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
