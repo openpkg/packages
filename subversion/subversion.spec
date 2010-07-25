@@ -31,16 +31,16 @@
 
 #   package information
 Name:         subversion
-Summary:      Source Revision Control System
+Summary:      Subversion Source Revision Control System
 URL:          http://subversion.apache.org/
-Vendor:       Tigris
+Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20100622
+Release:      20100725
 
 #   package options
 %option       with_fsl      yes
@@ -48,7 +48,6 @@ Release:      20100622
 %option       with_svn2cvs  no
 %option       with_apache   no
 %option       with_perl     no
-%option       with_python   no
 %option       with_ruby     no
 %option       with_sasl     no
 
@@ -86,16 +85,12 @@ PreReq:       perl, perl-xml, cvs, rcs
 BuildPreReq:  apache
 PreReq:       apache, apache::with_mod_dav = yes
 %endif
-%if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
+%if "%{with_perl}" == "yes"
 BuildPreReq:  swig
 %endif
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
-%endif
-%if "%{with_python}" == "yes"
-BuildPreReq:  python, swig
-PreReq:       python
 %endif
 %if "%{with_ruby}" == "yes"
 BuildPreReq:  ruby
@@ -200,14 +195,11 @@ Provides:     subversion = %{version}-%{release}
 %else
         --without-apxs \
 %endif
-%if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
+%if "%{with_perl}" == "yes" || "%{with_ruby}" == "yes"
         --with-swig=%{l_prefix}/bin/swig \
 %endif
 %if "%{with_perl}" == "yes"
         --with-perl=%{l_prefix}/bin/perl \
-%endif
-%if "%{with_python}" == "yes"
-        --with-python=%{l_prefix}/bin/python \
 %endif
 %if "%{with_ruby}" == "yes"
         --with-ruby=%{l_prefix}/bin/ruby \
@@ -227,11 +219,6 @@ Provides:     subversion = %{version}-%{release}
     %{l_make} %{l_mflags} swig-pl
 %endif
 
-    #   build Python bindings
-%if "%{with_python}" == "yes"
-    %{l_make} %{l_mflags} swig-py
-%endif
-
     #   build Ruby bindings
 %if "%{with_ruby}" == "yes"
     %{l_make} %{l_mflags} swig-rb
@@ -247,16 +234,6 @@ Provides:     subversion = %{version}-%{release}
     %{l_make} %{l_mflags} install-swig-pl DESTDIR=$RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg -F- fixate >/dev/null
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_swig_perl*
-%endif
-
-    #   install Python bindings
-%if "%{with_python}" == "yes"
-    %{l_make} %{l_mflags} install-swig-py DESTDIR=$RPM_BUILD_ROOT
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_swig_py*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python/libsvn/_*.a
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python/libsvn/_*.la
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/python
 %endif
 
     #   install Ruby bindings
