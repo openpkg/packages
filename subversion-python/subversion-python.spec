@@ -55,7 +55,7 @@ PreReq:       python
     This is the Subversion Python language bindings.
 
 %track
-    prog subversion = {
+    prog subversion-python = {
         version   = %{V_dist}
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
         regex     = subversion-(\d+\.\d+.\d+)\.tar\.bz2
