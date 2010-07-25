@@ -83,7 +83,6 @@ PreReq:       perl
         --libdir=%{l_prefix}/lib/subversion-perl \
         --mandir=%{l_prefix}/man \
         --without-berkeley-db \
-        --with-dbm=db45 \
         --with-sqlite="`pwd`/sqlite-amalgamation/sqlite3.c" \
         --without-ssl \
         --without-libxml2 \
