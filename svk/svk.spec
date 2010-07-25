@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_svk}
-Release:      20100324
+Release:      20100725
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/C/CL/CLKAO/SVK-v%{V_svk}.tar.gz
@@ -70,8 +70,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl-crypto, perl-vcs, perl-parse, perl-util, perl-text, perl-www, perl-time, perl-xml
 PreReq:       perl-crypto, perl-vcs, perl-parse, perl-util, perl-text, perl-www, perl-time, perl-xml
-BuildPreReq:  subversion, subversion::with_perl = yes
-PreReq:       subversion, subversion::with_perl = yes
+BuildPreReq:  subversion-perl
+PreReq:       subversion-perl
 
 %description
     SVK is a decentralized Version Control System (VCS) written in Perl.
