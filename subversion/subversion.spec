@@ -206,6 +206,7 @@ PreReq:       sasl
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/apr-1.pc
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/apr-util-1.pc
     rmdir  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/apr-util-1
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libexpat.*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.exp
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/neon
