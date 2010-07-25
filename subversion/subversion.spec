@@ -147,6 +147,9 @@ PreReq:       sasl
         --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
         --without-libxml2 \
+        --without-odbc \
+        --without-pgsql \
+        --without-mysql \
 %if "%{with_sasl}" == "yes"
         --with-sasl \
 %else
@@ -202,7 +205,9 @@ PreReq:       sasl
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/apu-1-config
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/apr-1.pc
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/apr-util-1.pc
+    rmdir  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libexpat.*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.exp
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/neon
     rmdir  $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/apr-1
