@@ -59,57 +59,6 @@ Index: configure
      # The eval makes quoting arguments work.
      if eval $SHELL $ac_abs_srcdir/configure $ac_configure_args --cache-file=$ac_sub_cache_file --srcdir=$ac_abs_srcdir $args
      then :
-Index: subversion/bindings/swig/perl/native/Makefile.PL.in
---- subversion/bindings/swig/perl/native/Makefile.PL.in.orig	2009-02-16 17:10:48 +0100
-+++ subversion/bindings/swig/perl/native/Makefile.PL.in	2009-10-22 08:55:31 +0200
-@@ -25,18 +25,14 @@
-                                                                       fs_base
-                                                                       fs_util
-                                                                       fs_fs/));
--my @ldmodules = map {"-lsvn_$_-1"} (@modules, qw/diff subr/);
-+my @ldmodules = map {"-lsvn_$_-1"} (@modules, qw/diff subr delta client subr ra_local ra_neon ra_svn fs_base fs_fs fs_util wc/);
- 
- my $apr_shlib_path_var = '@SVN_APR_SHLIB_PATH_VAR@';
- my $cppflags = '@CPPFLAGS@';
- my $cflags = '@CFLAGS@';
- my $apr_cflags = '@SVN_APR_INCLUDES@';
- my $apu_cflags = '@SVN_APRUTIL_INCLUDES@';
--
--# According to the log of r7937, the flags guarded by the conditional break
--# the build on FreeBSD if not conditionalized.
--my $apr_ldflags = '@SVN_APR_EXPORT_LIBS@' 
--   if $^O eq 'darwin' or $^O eq 'cygwin';
-+my $apr_ldflags = '@SVN_APRUTIL_EXPORT_LIBS@ @SVN_APR_EXPORT_LIBS@ -lneon -lssl -lcrypto -lxml2 -liconv -lz -lm';
- 
- chomp $apr_shlib_path_var;
- 
-@@ -45,14 +41,16 @@
-     DEFINE => $cppflags,
-     CCFLAGS => $cflags,
-     INC  => join(' ',$apr_cflags, $apu_cflags, 
-+                 " -I$top_builddir/neon/src",
-                  " -I$swig_srcdir/perl/libsvn_swig_perl",
-                  " -I$svnlib_srcdir/include",
-                  " -I$svnlib_builddir",
-                  " -I$swig_srcdir -g"),
-     OBJECT => q/$(O_FILES)/,
--    LIBS => [join(' ', $apr_ldflags,
-+    LIBS => [join(' ', "-L@l_prefix@/lib",
-+                  "-L$top_builddir/neon/src/.libs",
-                   (map {$_ = abs_path($_); "-L$_"} @ldpaths),
--                  @ldmodules, '-lsvn_swig_perl-1',
-+                  '-lsvn_swig_perl-1', @ldmodules, @ldmodules, @ldmodules, @ldmodules, @ldmodules, @ldmodules, '-lsvn_swig_perl-1', $apr_ldflags,
-                   `$swig -perl -ldflags`)],
-     test => { TESTS => "$swig_srcdir/perl/native/t/*.t" }
- );
-@@ -81,6 +79,7 @@
-       MAKEFILE=> "Makefile.$_",
-       NAME    => "SVN::_".perlish($_),
-       C => ["svn_$_.c"],
-+      OBJECT => "svn_$_.o core.o"
-      );
- }
- 
 Index: subversion/libsvn_ra_svn/cyrus_auth.c
 --- subversion/libsvn_ra_svn/cyrus_auth.c.orig	2009-08-17 20:34:52 +0200
 +++ subversion/libsvn_ra_svn/cyrus_auth.c	2009-10-22 08:55:31 +0200
