@@ -34,9 +34,15 @@ License:      GPL
 Version:      0.12
 Release:      20100725
 
+#   package options
+%option       with_apache  no
+%option       with_wsgi    no
+
 #   list of sources
 Source0:      http://ftp.edgewall.com/pub/trac/Trac-%{version}.tar.gz
-Source1:      rc.trac
+Source1:      trac.wsgi
+Source2:      trac.conf
+Source3:      rc.trac
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -44,6 +50,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  python, python-setup, python-www, python-db, python-db::with_sqlite = yes
 PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlite = yes
 PreReq:       subversion-python
+%if "%{with_apache}" == "yes"
+PreReq:       apache
+%endif
+%if "%{with_wsgi}" == "yes"
+PreReq:       apache-wsgi
+%endif
 
 %description
     Trac is an enhanced wiki and issue tracking system for software
@@ -74,6 +86,20 @@ PreReq:       subversion-python
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
 
+    #   install Apache/WSGI configuration
+%if "%{with_apache}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/trac \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE trac.wsgi} $RPM_BUILD_ROOT%{l_prefix}/etc/trac/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE trac.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/trac/
+    echo "Include \"%{l_prefix}/etc/trac/trac.conf\"" >trac.conf
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        trac.conf $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
+%endif
+
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -95,6 +121,9 @@ PreReq:       subversion-python
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+%if "%{with_apache}" == "yes"
+        '%config %{l_prefix}/etc/trac/*' \
+%endif
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/trac' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/trac/*'
 
