@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      3.3.1
-Release:      20080119
+Release:      20100725
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/modpython/mod_python-%{version}.tgz
