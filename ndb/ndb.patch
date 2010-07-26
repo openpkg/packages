@@ -1,0 +1,13 @@
+Index: mysys/default.c
+--- mysys/default.c.orig	2009-01-19 17:29:59 +0100
++++ mysys/default.c	2009-02-07 18:38:28 +0100
+@@ -1086,8 +1086,7 @@
+ 
+ #else
+ 
+-  errors += add_directory(alloc, "/etc/", dirs);
+-  errors += add_directory(alloc, "/etc/mysql/", dirs);
++  errors += add_directory(alloc, "@l_prefix@/etc/ndb/", dirs);
+ 
+ #if defined(DEFAULT_SYSCONFDIR)
+   if (DEFAULT_SYSCONFDIR != "")
