@@ -21,6 +21,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: ndbd cannot be stopped with signal of parent process? Only the subprocess works?!
+
 #   package version
 %define       V_major   5.1
 %define       V_minor   48
