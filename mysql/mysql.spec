@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100626
+Release:      20100726
 
 #   package options
 %option       with_server      yes
@@ -246,6 +246,15 @@ PreReq:       java, JAVA-JDK, ant
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/comp_err
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
+%if "%{with_ndbcluster}" == "yes"
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/ndb*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/ndb*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man8/ndb*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/mysql/storage/ndb
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/mysql/libndb*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/ndb*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/ndb-config-2-node.ini
+%endif
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
