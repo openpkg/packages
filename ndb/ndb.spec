@@ -146,6 +146,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
     #   make sure the database directory exists
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/ndb/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/ndb/cache \
         $RPM_BUILD_ROOT%{l_prefix}/var/ndb/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/ndb/log
@@ -180,8 +181,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} ndb stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/ndb/db/*    >/dev/null 2>&1 || true
     rm -rf $RPM_INSTALL_PREFIX/var/ndb/cache/* >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/ndb/run/* >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/ndb/log/* >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/ndb/run/*   >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/ndb/log/*   >/dev/null 2>&1 || true
     exit 0
 
