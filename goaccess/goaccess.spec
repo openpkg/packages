@@ -24,7 +24,7 @@
 #   package information
 Name:         goaccess
 Summary:      Apache Access Log Real-Time Reporting
-URL:          https://sourceforge.net/projects/goaccess/files/0.2/goaccess-0.2.tar.gz/download
+URL:          http://goaccess.prosoftcorp.com/
 Vendor:       Gerardo Orellana
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
