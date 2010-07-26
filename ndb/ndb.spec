@@ -170,6 +170,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     exit 0
 
 %post
+    if [ $1 -eq 1 ]; then
+        ( echo "To access NDB configure your MySQL servers with:"
+          echo "    [mysqld]"
+          echo "    ndbcluster"
+          echo "    ndb-connectstring=127.0.0.1:1186"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
     if [ $1 -eq 2 ]; then
         #   after upgrade, restore status
         { eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}; true; } >/dev/null 2>&1
