@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20100725
+Release:      20100726
 
 #   package options
 %option       with_fsl      yes
@@ -168,7 +168,6 @@ PreReq:       sasl
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   adjust APR installation for SVN local namespace
