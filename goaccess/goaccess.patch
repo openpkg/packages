@@ -1,0 +1,32 @@
+Index: Makefile.in
+--- Makefile.in.orig	2010-07-26 14:57:45.000000000 +0200
++++ Makefile.in	2010-07-26 18:20:00.000000000 +0200
+@@ -131,7 +131,7 @@
+ INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+ LDFLAGS = @LDFLAGS@
+ LIBOBJS = @LIBOBJS@
+-LIBS = @GLIB2_LIBS@ -lrt
++LIBS = -lmenu -lcurses -lGeoIP @GLIB2_LIBS@ -lrt
+ LTLIBOBJS = @LTLIBOBJS@
+ MAKEINFO = @MAKEINFO@
+ MKDIR_P = @MKDIR_P@
+@@ -193,7 +193,7 @@
+ top_srcdir = @top_srcdir@
+ goaccess_SOURCES = error.c error.h alloc.h  commons.c  commons.h  goaccess.c  parser.c  parser.h  ui.c  ui.h  util.c  util.h 
+ AM_CFLAGS = -g @GLIB2_CFLAGS@
+-AM_LDFLAGS = -lmenu -lcurses -lGeoIP 
++AM_LDFLAGS =
+ dist_man_MANS = goaccess.1
+ all: config.h
+ 	$(MAKE) $(AM_MAKEFLAGS) all-am
+Index: util.c
+--- util.c.orig	2010-07-26 14:54:14.000000000 +0200
++++ util.c	2010-07-26 18:19:39.000000000 +0200
+@@ -26,6 +26,7 @@
+ #include <arpa/inet.h>
+ #include <stdlib.h>
+ #include <netdb.h>
++#include <sys/socket.h>
+ #include <sys/stat.h>
+ #include <errno.h>
+ #include <ctype.h>
