@@ -23,10 +23,10 @@
 
 #   package version
 %define       V_major   5.5
-%define       V_minor   2
-%define       V_mysql   %{V_major}.%{V_minor}-m2
+%define       V_minor   3
+%define       V_mysql   %{V_major}.%{V_minor}-m3
 %define       V_opkg    %{V_major}.%{V_minor}
-%define       V_jdbc    5.1.10
+%define       V_jdbc    5.1.13
 
 #   package information
 Name:         mysql55
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100228
+Release:      20100727
 
 #   package options
 %option       with_server      yes
@@ -253,6 +253,15 @@ Provides:     mysql = %{version}-%{release}
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/comp_err
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
+%if "%{with_ndbcluster}" == "yes"
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/ndb*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/ndb*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man8/ndb*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/mysql/storage/ndb
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/mysql/libndb*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/ndb*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/ndb-config-2-node.ini
+%endif
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
