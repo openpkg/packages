@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_mysql}
-Release:      20100726
+Release:      20100727
 
 #   list of sources
 Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -174,8 +174,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
         ( echo "To access NDB configure your MySQL servers with:"
           echo "    [mysqld]"
           echo "    ndbcluster"
-          echo "    ndb-connectstring=127.0.0.1:1186"
           echo "    ndb-nodeid=31"
+          echo "    ndb-connectstring=127.0.0.1:1186"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
