@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_ispell     3.3.02
-%define       V_igerman98  20091006
+%define       V_igerman98  20100727
 %define       V_hk_deutsch 20050408
 %define       V_words      20050408
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Writing
 License:      BSD
 Version:      %{V_ispell}
-Release:      20100105
+Release:      20100728
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -75,12 +75,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
     #   unpack Unix dictionary
-    %{l_gzip} -d -c %{SOURCE words.gz} >$RPM_BUILD_DIR/words
+    %{l_gzip} -d -c %{SOURCE words-%{V_words}.gz} >$RPM_BUILD_DIR/words
 
     #   unpack German dictionaries
     mkdir hk-deutsch
     ( cd hk-deutsch
-      %{l_gzip} -d -c %{SOURCE hk-deutsch.tar.gz} | %{l_tar} xf -
+      %{l_gzip} -d -c %{SOURCE hk-deutsch-%{V_hk_deutsch}.tar.gz} | %{l_tar} xf -
     ) || exit $?
     %{l_bzip2} -d -c %{SOURCE igerman98-%{V_igerman98}.tar.bz2} | %{l_tar} xf -
 
