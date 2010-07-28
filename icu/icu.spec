@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.3.3
-%define       V_dist  4_3_3
+%define       V_opkg  4.4
+%define       V_dist  4_4
 
 #   package information
 Name:         icu
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20100109
+Release:      20100728
 
 #   list of sources
 Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
@@ -56,9 +56,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog icu = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.icu-project.org/download/
-        regex     = >ICU\s+(__VER__)<
+        regex     = >ICU\s+(\d+\.\d+(?:\.\d+)?)<
     }
 
 %prep
@@ -69,8 +69,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ( cd source
       CC="%{l_cc}" \
       CXX="%{l_cxx}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
+      CFLAGS="%{l_cflags}" \
+      CXXFLAGS="%{l_cxxflags}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
