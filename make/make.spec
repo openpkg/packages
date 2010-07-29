@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Building
 License:      GPL
-Version:      3.81
-Release:      20080101
+Version:      3.82
+Release:      20100729
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
@@ -67,6 +67,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
         --without-libiconv-prefix \
         --without-libintl-prefix \
         --disable-nls
@@ -75,14 +77,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_make} %{l_mflags -O}
 
 %install
-
     #   install package
-    %{l_shtool} subst -v \
-        -e "s;^\\(prefix *= *\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
-        Makefile */Makefile
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       ln bin/make bin/gmake
       ln man/man1/make.1 man/man1/gmake.1
