@@ -1,7 +1,7 @@
 Index: bin/varnishd/common.h
---- bin/varnishd/common.h.orig	2010-03-24 10:44:13.000000000 +0100
-+++ bin/varnishd/common.h	2010-04-03 09:54:56.000000000 +0200
-@@ -52,6 +52,10 @@
+--- bin/varnishd/common.h.orig	2010-04-19 14:00:31.000000000 +0200
++++ bin/varnishd/common.h	2010-07-30 11:10:24.000000000 +0200
+@@ -53,6 +53,10 @@
  
  #define TRUST_ME(ptr)	((void*)(uintptr_t)(ptr))
  
@@ -13,11 +13,11 @@ Index: bin/varnishd/common.h
  void mgt_child_inherit(int fd, const char *what);
  
 Index: bin/varnishd/mgt_child.c
---- bin/varnishd/mgt_child.c.orig	2010-03-24 10:44:13.000000000 +0100
-+++ bin/varnishd/mgt_child.c	2010-04-03 09:54:56.000000000 +0200
-@@ -272,6 +272,21 @@
+--- bin/varnishd/mgt_child.c.orig	2010-04-21 12:36:14.000000000 +0200
++++ bin/varnishd/mgt_child.c	2010-07-30 11:10:24.000000000 +0200
+@@ -300,6 +300,21 @@
  	struct vev *e;
- 	int i, j, cp[2];
+ 	int i, cp[2];
  
 +#ifdef OPKG_PIDFILE
 +	{
@@ -38,9 +38,9 @@ Index: bin/varnishd/mgt_child.c
  		return;
  
 Index: bin/varnishhist/Makefile.in
---- bin/varnishhist/Makefile.in.orig	2010-03-24 10:49:45.000000000 +0100
-+++ bin/varnishhist/Makefile.in	2010-04-03 09:58:55.000000000 +0200
-@@ -238,9 +238,9 @@
+--- bin/varnishhist/Makefile.in.orig	2010-07-28 13:58:56.000000000 +0200
++++ bin/varnishhist/Makefile.in	2010-07-30 11:10:24.000000000 +0200
+@@ -240,9 +240,9 @@
  dist_man_MANS = varnishhist.1
  varnishhist_SOURCES = varnishhist.c
  varnishhist_LDADD = \
@@ -51,10 +51,24 @@ Index: bin/varnishhist/Makefile.in
  	-lm \
  	${CURSES_LIBS} ${PTHREAD_LIBS}
  
+Index: bin/varnishlog/Makefile.in
+--- bin/varnishlog/Makefile.in.orig	2010-07-28 13:58:56.000000000 +0200
++++ bin/varnishlog/Makefile.in	2010-07-30 11:14:12.000000000 +0200
+@@ -55,9 +55,9 @@
+ varnishlog_OBJECTS = $(am_varnishlog_OBJECTS)
+ am__DEPENDENCIES_1 =
+ varnishlog_DEPENDENCIES =  \
++	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	$(top_builddir)/lib/libvarnish/libvarnish.la \
+ 	$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
+-	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	$(am__DEPENDENCIES_1)
+ DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/depcomp
 Index: bin/varnishncsa/Makefile.in
---- bin/varnishncsa/Makefile.in.orig	2010-03-24 10:49:45.000000000 +0100
-+++ bin/varnishncsa/Makefile.in	2010-04-03 09:58:13.000000000 +0200
-@@ -238,9 +238,9 @@
+--- bin/varnishncsa/Makefile.in.orig	2010-07-28 13:58:56.000000000 +0200
++++ bin/varnishncsa/Makefile.in	2010-07-30 11:10:24.000000000 +0200
+@@ -240,9 +240,9 @@
  dist_man_MANS = varnishncsa.1
  varnishncsa_SOURCES = varnishncsa.c
  varnishncsa_LDADD = \
@@ -66,9 +80,9 @@ Index: bin/varnishncsa/Makefile.in
  
  all: all-am
 Index: bin/varnishreplay/Makefile.in
---- bin/varnishreplay/Makefile.in.orig	2010-03-24 10:49:45.000000000 +0100
-+++ bin/varnishreplay/Makefile.in	2010-04-03 09:58:01.000000000 +0200
-@@ -240,9 +240,9 @@
+--- bin/varnishreplay/Makefile.in.orig	2010-07-28 13:58:57.000000000 +0200
++++ bin/varnishreplay/Makefile.in	2010-07-30 11:10:24.000000000 +0200
+@@ -242,9 +242,9 @@
  	varnishreplay.c
  
  varnishreplay_LDADD = \
@@ -79,10 +93,24 @@ Index: bin/varnishreplay/Makefile.in
  	${PTHREAD_LIBS} ${NET_LIBS}
  
  all: all-am
+Index: bin/varnishsizes/Makefile.in
+--- bin/varnishsizes/Makefile.in.orig	2010-07-28 13:58:57.000000000 +0200
++++ bin/varnishsizes/Makefile.in	2010-07-30 11:13:20.000000000 +0200
+@@ -240,9 +240,9 @@
+ dist_man_MANS = varnishsizes.1
+ varnishsizes_SOURCES = varnishsizes.c
+ varnishsizes_LDADD = \
++	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	$(top_builddir)/lib/libvarnish/libvarnish.la \
+ 	$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
+-	$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
+ 	-lm \
+ 	${CURSES_LIBS} ${PTHREAD_LIBS}
+ 
 Index: bin/varnishstat/Makefile.in
---- bin/varnishstat/Makefile.in.orig	2010-03-24 10:49:45.000000000 +0100
-+++ bin/varnishstat/Makefile.in	2010-04-03 09:59:10.000000000 +0200
-@@ -239,9 +239,9 @@
+--- bin/varnishstat/Makefile.in.orig	2010-07-28 13:58:57.000000000 +0200
++++ bin/varnishstat/Makefile.in	2010-07-30 11:10:24.000000000 +0200
+@@ -241,9 +241,9 @@
  dist_man_MANS = varnishstat.1
  varnishstat_SOURCES = varnishstat.c
  varnishstat_LDADD = \
@@ -94,9 +122,9 @@ Index: bin/varnishstat/Makefile.in
  
  all: all-am
 Index: bin/varnishtest/Makefile.in
---- bin/varnishtest/Makefile.in.orig	2010-03-24 10:49:46.000000000 +0100
-+++ bin/varnishtest/Makefile.in	2010-04-03 09:58:39.000000000 +0200
-@@ -254,9 +254,9 @@
+--- bin/varnishtest/Makefile.in.orig	2010-07-28 13:58:57.000000000 +0200
++++ bin/varnishtest/Makefile.in	2010-07-30 11:10:24.000000000 +0200
+@@ -256,9 +256,9 @@
  		vtc_varnish.c
  
  varnishtest_LDADD = \
@@ -104,13 +132,13 @@ Index: bin/varnishtest/Makefile.in
  		$(top_builddir)/lib/libvarnish/libvarnish.la \
  		$(top_builddir)/lib/libvarnishcompat/libvarnishcompat.la \
 -		$(top_builddir)/lib/libvarnishapi/libvarnishapi.la \
- 		${PTHREAD_LIBS}
+ 		${LIBM} ${PTHREAD_LIBS}
  
  EXTRA_DIST = $(top_srcdir)/bin/varnishtest/tests/*.vtc \
 Index: bin/varnishtop/Makefile.in
---- bin/varnishtop/Makefile.in.orig	2010-03-24 10:49:46.000000000 +0100
-+++ bin/varnishtop/Makefile.in	2010-04-03 09:59:23.000000000 +0200
-@@ -238,9 +238,9 @@
+--- bin/varnishtop/Makefile.in.orig	2010-07-28 13:58:57.000000000 +0200
++++ bin/varnishtop/Makefile.in	2010-07-30 11:10:24.000000000 +0200
+@@ -240,9 +240,9 @@
  dist_man_MANS = varnishtop.1
  varnishtop_SOURCES = varnishtop.c
  varnishtop_LDADD = \
