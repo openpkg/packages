@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_memcached       1.4.0
+%define       V_memcached       1.4.5
 %define       V_libmemcache     1.4.0.rc2
 %define       V_libmemcached    0.43
 %define       V_cache_memcached 1.28
@@ -30,7 +30,7 @@
 #   package information
 Name:         memcached
 Summary:      Memory Caching Daemon
-URL:          http://www.danga.com/memcached/
+URL:          http://memcached.org/
 Vendor:       Brad Fitzpatrick
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -41,7 +41,7 @@ Version:      %{V_memcached}
 Release:      20100731
 
 #   list of sources
-Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
+Source0:      http://memcached.googlecode.com/files/memcached-%{V_memcached}.tar.gz
 Source1:      http://www.cpan.org/authors/id/B/BR/BRADFITZ/Cache-Memcached-%{V_cache_memcached}.tar.gz
 Source2:      http://people.freebsd.org/~seanc/libmemcache/libmemcache-%{V_libmemcache}.tar.bz2
 Source3:      http://download.tangent.org/libmemcached-%{V_libmemcached}.tar.gz
@@ -63,7 +63,7 @@ PreReq:       libevent
 %track
     prog memcached:memcached = {
         version   = %{V_memcached}
-        url       = http://www.danga.com/memcached/dist/
+        url       = http://code.google.com/p/memcached/downloads/list
         regex     = memcached-(\d+(\.\d+)+)\.tar\.gz
     }
     prog memcached:cache-memcached = {
