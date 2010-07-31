@@ -34,7 +34,7 @@
 %start -u @l_rusr@
     rcService couchdb enable yes || exit 0
     rcService couchdb active yes && exit 0
-    @l_prefix@/bin/couchdb -b -o $couchdb_logfile -e $couchdb_logfile -r 5 $couchdb_flags
+    @l_prefix@/bin/couchdb -b -o $couchdb_logfile -e $couchdb_logfile $couchdb_flags
 
 %stop -u @l_susr@
     rcService couchdb enable yes || exit 0
