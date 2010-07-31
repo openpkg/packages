@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_tarball 0.0.2a
-%define       V_subdir  0.0.2
+%define       V_phpcouchdb_tarball 0.0.2a
+%define       V_phpcouchdb_subdir  0.0.2
+%define       V_phpillow           0.5-alpha
 
 #   package information
 Name:         php-couchdb
@@ -35,14 +36,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      %{V_tarball}
+Version:      20100731
 Release:      20100731
 
 #   package options
-%option       with_apache  yes
+%option       with_apache  no
 
 #   list of sources
-Source0:      http://www.topdog-software.com/files/php-couchdb/couchdb-%{V_tarball}.tgz
+Source0:      http://www.topdog-software.com/files/php-couchdb/couchdb-%{V_phpcouchdb_tarball}.tgz
+Source1:      http://arbitracker.org/phpillow/downloads/phpillow-%{V_phpillow}.tar.bz2
 Patch0:       php-couchdb.patch
 
 #   build information
@@ -55,36 +57,46 @@ PreReq:       apache, apache-php
 %endif
 
 %description
-    This is a CouchDB client API for PHP.
+    These are CouchDB client APIs for PHP.
 
 %track
-    prog php-couchdb = {
-        version   = %{version}
+    prog php-couchdb:phpcouchdb = {
+        version   = %{V_phpcouchdb_tarball}
         url       = http://www.topdog.za.net/php_couchdb_extension
+        regex     = couchdb-(__VER__)\.tgz
+    }
+    prog php-couchdb:phpillow = {
+        version   = %{V_phpillow}
+        url       = http://arbitracker.org/phpillow/download.html
         regex     = couchdb-(__VER__)\.tgz
     }
 
 %prep
-    %setup -q -n couchdb-%{V_subdir}
+    %setup -q -c
+    %setup -q -T -D -a 1
     %patch -p0
 
 %build
-    #   configure module
-    %{l_prefix}/bin/phpize
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="-lssl -lcrypto" \
-    GREP="grep" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --with-php-config=%{l_prefix}/bin/php-config \
-        --enable-shared \
-        --disable-static
+    #   build PHP CouchDB API 1/2
+    ( cd couchdb-%{V_phpcouchdb_subdir}
+      %{l_prefix}/bin/phpize
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      LIBS="-lssl -lcrypto" \
+      GREP="grep" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --with-php-config=%{l_prefix}/bin/php-config \
+          --enable-shared \
+          --disable-static
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
-    #   build module
-    %{l_make} %{l_mflags -O}
+    #   build PHP CouchDB API 2/2
+    ( cd %{V_phpillow}
+    ) || exit $?
 
 %install
     #   create installation hierarchy
@@ -92,9 +104,19 @@ PreReq:       apache, apache-php
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/php-couchdb
 
-    #   install module
+    #   install PHP CouchDB API 1/2
     %{l_shtool} install -c -m 755 \
-        .libs/couchdb.so $RPM_BUILD_ROOT%{l_prefix}/libexec/php-couchdb/
+        couchdb-%{V_phpcouchdb_subdir}/.libs/couchdb.so \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/php-couchdb/
+
+    #   install PHP CouchDB API 2/2
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/php-couchdb
+    cp -rp %{V_phpillow}/classes/* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/php-couchdb/
+    %{l_shtool} subst \
+        -e 's;classes/;;' \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/php-couchdb/autoload.php
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
