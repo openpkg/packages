@@ -1,6 +1,18 @@
+Index: bin/couchdb.tpl.in
+--- bin/couchdb.tpl.in.orig	2010-06-25 20:50:03.000000000 +0200
++++ bin/couchdb.tpl.in	2010-07-31 11:10:51.000000000 +0200
+@@ -22,7 +22,7 @@
+ KILL=false
+ LOCAL_CONFIG_DIR=%localconfdir%/local.d
+ LOCAL_CONFIG_FILE=%localconfdir%/%localini%
+-PID_FILE=%localstatedir%/run/couchdb/couchdb.pid
++PID_FILE=%localstatedir%/run/couchdb.pid
+ RECURSED=false
+ RESET_CONFIG=true
+ RESPAWN_TIMEOUT=0
 Index: src/couchdb/priv/Makefile.in
 --- src/couchdb/priv/Makefile.in.orig	2010-07-09 18:05:24.000000000 +0200
-+++ src/couchdb/priv/Makefile.in	2010-07-28 22:28:13.000000000 +0200
++++ src/couchdb/priv/Makefile.in	2010-07-31 11:03:04.000000000 +0200
 @@ -290,8 +290,8 @@
  
  CLEANFILES = stat_descriptions.cfg
@@ -14,7 +26,7 @@ Index: src/couchdb/priv/Makefile.in
  couch_icu_driver_la_LDFLAGS = -module -avoid-version \
 Index: src/couchdb/priv/couch_js/main.c
 --- src/couchdb/priv/couch_js/main.c.orig	2009-11-27 23:43:59.000000000 +0100
-+++ src/couchdb/priv/couch_js/main.c	2010-07-30 20:55:51.000000000 +0200
++++ src/couchdb/priv/couch_js/main.c	2010-07-31 11:03:04.000000000 +0200
 @@ -257,6 +257,9 @@
      {0, 0, 0, 0, 0}
  };

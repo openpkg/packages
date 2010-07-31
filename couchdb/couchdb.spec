@@ -21,9 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: run-command script missing
-#   FIXME: rse: still wrong filesystem layout under var/
-
 #   package information
 Name:         couchdb
 Summary:      Schema-Less Web Database
@@ -35,10 +32,12 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      1.0.0
-Release:      20100730
+Release:      20100731
 
 #   list of sources
 Source0:      http://www.apache.org/dist/couchdb/%{version}/apache-couchdb-%{version}.tar.gz
+Source1:      couchdb.ini
+Source2:      rc.couchdb
 Patch0:       couchdb.patch
 
 #   build information
@@ -70,6 +69,7 @@ PreReq:       erlang, js, icu, curl
     %patch -p0
 
 %build
+    #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags js icu .} -I%{l_prefix}/lib/erlang/usr/include" \
@@ -77,19 +77,56 @@ PreReq:       erlang, js, icu, curl
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --localstatedir=%{l_prefix}/var/couchdb \
         --with-erlang=%{l_prefix} \
+        --with-js-include=%{l_prefix}/include/js \
+        --with-js-lib=%{l_prefix}/lib \
+        --with-openssl-bin-dir=%{l_prefix}/bin \
         --disable-init \
         --disable-launchd
+
+    #   build program
     %{l_make} %{l_mflags}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/logrotate.d
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   install default confguration
+    %{l_shtool} subst \
+        -e 's;^\(database_dir =\).*;\1 %{l_prefix}/var/couchdb/db;' \
+        -e 's;^\(view_index_dir =\).*;\1 %{l_prefix}/var/couchdb/db;' \
+        -e 's;^\(uri_file =\).*;\1 %{l_prefix}/var/couchdb/db/couch.uri;' \
+        -e 's;^\(file =\).*;\1 %{l_prefix}/var/couchdb/log/couchdb.log;' \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/couchdb/default.ini
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE couchdb.ini} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/couchdb/local.ini
+
+    #   create runtime directories
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/couchdb/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/couchdb/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/couchdb/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/couchdb/run
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.couchdb} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/couchdb/*.ini'
+        '%config %{l_prefix}/etc/couchdb/*.ini' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/couchdb/*'
 
 %files -f files
 
