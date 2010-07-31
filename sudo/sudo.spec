@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
-Version:      1.7.3
-Release:      20100630
+Version:      1.7.4
+Release:      20100731
 
 #   package options
 %option       with_fsl    yes
@@ -101,6 +101,7 @@ PreReq:       openldap
     esac
 
 %build
+    #   configure program
     libs=""
     case "%{l_platform -t}" in
         *-freebsd* ) libs="$libs -lutil" ;;
@@ -154,9 +155,12 @@ PreReq:       openldap
         --with-env-editor \
         --disable-path-info \
         --disable-nls
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sudo
     %{l_shtool} subst \
@@ -165,10 +169,8 @@ PreReq:       openldap
         -e "s;-[OG] [^ ]*;;g" \
         Makefile
     %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
-        noexecdir=$RPM_BUILD_ROOT%{l_prefix}/libexec/sudo \
-        sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/sudo
+        DESTDIR=$RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -177,7 +179,8 @@ PreReq:       openldap
         %{SOURCE rc.sudo} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.sudo} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
