@@ -132,3 +132,27 @@ PreReq:       erlang, js, icu, curl
 
 %clean
 
+%post
+    if [ $1 -eq 1 ]; then
+        #   initial jo upgrade, restart service
+        ( echo "Access CouchDB via URL http://127.0.0.1:5984/ and"
+          echo "interactively via its Futon Web User Interface unter"
+          echo "the URL http://127.0.0.1:5984/_utils/"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} couchdb status 2>/dev/null`
+        [ ".$couchdb_active" = .yes ] && %{l_rc} couchdb restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} couchdb stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/couchdb/log/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/couchdb/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/couchdb/db/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
+
