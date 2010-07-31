@@ -1,6 +1,6 @@
 Index: bin/couchdb.tpl.in
 --- bin/couchdb.tpl.in.orig	2010-06-25 20:50:03.000000000 +0200
-+++ bin/couchdb.tpl.in	2010-07-31 11:10:51.000000000 +0200
++++ bin/couchdb.tpl.in	2010-07-31 13:44:24.000000000 +0200
 @@ -22,7 +22,7 @@
  KILL=false
  LOCAL_CONFIG_DIR=%localconfdir%/local.d
@@ -12,21 +12,21 @@ Index: bin/couchdb.tpl.in
  RESPAWN_TIMEOUT=0
 Index: src/couchdb/priv/Makefile.in
 --- src/couchdb/priv/Makefile.in.orig	2010-07-09 18:05:24.000000000 +0200
-+++ src/couchdb/priv/Makefile.in	2010-07-31 11:03:04.000000000 +0200
++++ src/couchdb/priv/Makefile.in	2010-07-31 13:55:30.000000000 +0200
 @@ -290,8 +290,8 @@
  
  CLEANFILES = stat_descriptions.cfg
  ICU_LOCAL_FLAGS = $(ICU_LOCAL_CFLAGS) $(ICU_LOCAL_LDFLAGS)
 -@WINDOWS_FALSE@ICU_LOCAL_LIBS = -licuuc -licudata -licui18n
 -@WINDOWS_TRUE@ICU_LOCAL_LIBS = -licuuc -licudt -licuin
-+@WINDOWS_FALSE@ICU_LOCAL_LIBS = -lsicuuc -lsicudata -lsicui18n
-+@WINDOWS_TRUE@ICU_LOCAL_LIBS = -lsicuuc -lsicudt -lsicuin
++@WINDOWS_FALSE@ICU_LOCAL_LIBS = -lsicuuc -lsicudata -lsicui18n -lsicuuc -lsicudata -lstdc++
++@WINDOWS_TRUE@ICU_LOCAL_LIBS = -lsicuuc -lsicudt -lsicuin -lsicuuc -lstdc++
  couchprivlib_LTLIBRARIES = couch_icu_driver.la
  couch_icu_driver_la_SOURCES = icu_driver/couch_icu_driver.c
  couch_icu_driver_la_LDFLAGS = -module -avoid-version \
 Index: src/couchdb/priv/couch_js/main.c
 --- src/couchdb/priv/couch_js/main.c.orig	2009-11-27 23:43:59.000000000 +0100
-+++ src/couchdb/priv/couch_js/main.c	2010-07-31 11:03:04.000000000 +0200
++++ src/couchdb/priv/couch_js/main.c	2010-07-31 13:44:24.000000000 +0200
 @@ -257,6 +257,9 @@
      {0, 0, 0, 0, 0}
  };
