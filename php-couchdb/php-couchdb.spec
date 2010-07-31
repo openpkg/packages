@@ -40,12 +40,13 @@ Release:      20100731
 
 #   list of sources
 Source0:      http://www.topdog-software.com/files/php-couchdb/couchdb-%{V_tarball}.tgz
+Patch0:       php-couchdb.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  php, curl
-PreReq:       php, curl
+BuildPreReq:  php, curl, openssl
+PreReq:       php, curl, openssl
 
 %description
     This is a CouchDB client API for PHP.
@@ -59,6 +60,7 @@ PreReq:       php, curl
 
 %prep
     %setup -q -n couchdb-%{V_subdir}
+    %patch -p0
 
 %build
     #   configure module
@@ -67,6 +69,7 @@ PreReq:       php, curl
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lssl -lcrypto" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
