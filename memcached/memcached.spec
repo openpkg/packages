@@ -24,7 +24,7 @@
 #   package versions
 %define       V_memcached       1.4.0
 %define       V_libmemcache     1.4.0.rc2
-%define       V_libmemcached    0.35
+%define       V_libmemcached    0.43
 %define       V_cache_memcached 1.28
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20091118
+Release:      20100731
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
@@ -131,6 +131,7 @@ PreReq:       libevent
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
           --without-memcached \
+          --disable-libevent \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
