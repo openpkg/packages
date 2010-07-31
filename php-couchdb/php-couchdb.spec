@@ -38,6 +38,9 @@ License:      PHP
 Version:      %{V_tarball}
 Release:      20100731
 
+#   package options
+%option       with_apache  yes
+
 #   list of sources
 Source0:      http://www.topdog-software.com/files/php-couchdb/couchdb-%{V_tarball}.tgz
 Patch0:       php-couchdb.patch
@@ -47,6 +50,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  php, curl, openssl
 PreReq:       php, curl, openssl
+%if "%{with_apache}" == "yes"
+PreReq:       apache, apache-php
+%endif
 
 %description
     This is a CouchDB client API for PHP.
@@ -96,4 +102,42 @@ PreReq:       php, curl, openssl
 %files -f files
 
 %clean
+
+%post
+    if [ ".$1" = .1 ]; then
+        #   add hook to PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/php/php.ini"
+        if [ -f $phpini ]; then
+            echo "extension = $RPM_INSTALL_PREFIX/libexec/php-couchdb/couchdb.so" |\
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:php-couchdb" -p ";" $phpini
+        fi
+%if "%{with_apache}" == "yes"
+        #   add hook to Apache/PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/apache/php.ini"
+        if [ -f $phpini ]; then
+            echo "extension = $RPM_INSTALL_PREFIX/libexec/php-couchdb/couchdb.so" |\
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:php-couchdb" -p ";" $phpini
+        fi
+%endif
+    fi
+
+%postun
+    if [ ".$1" = .0 ]; then
+        #   remove hook from PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/php/php.ini"
+        if [ -f $phpini ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:php-couchdb" -p ";" $phpini
+        fi
+%if "%{with_apache}" == "yes"
+        #   remove hook from Apache/PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/apache/php.ini"
+        if [ -f $phpini ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:php-couchdb" -p ";" $phpini
+        fi
+%endif
+    fi
 
