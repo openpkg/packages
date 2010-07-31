@@ -25,7 +25,6 @@
 %define       V_php                     5.3.3
 %define       V_php_suhosin_p           5.3.3-0.9.10
 %define       V_php_suhosin_e           0.9.31
-%define       V_php_pecl_memcache       2.2.5
 
 #   package information
 Name:         apache-php
@@ -38,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20100724
+Release:      20100801
 
 #   package options
 %option       with_suhosin              no
@@ -88,10 +87,9 @@ Release:      20100724
 %option       with_xslt                 no
 %option       with_zlib                 no
 %option       with_zip                  no
-%option       with_pecl_memcache        no
 
 #   fixing implicit extension dependencies and correlations
-%if "%{with_mm}" == "yes" || "%{with_pecl_memcache}" == "yes"
+%if "%{with_mm}" == "yes"
 %undefine     with_session
 %define       with_session       yes
 %endif
@@ -103,7 +101,7 @@ Release:      20100724
 %undefine     with_gd
 %define       with_gd            yes
 %endif
-%if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_dom}" == "yes" || "%{with_zip}" == "yes" || "%{with_pecl_memcache}" == "yes"
+%if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_dom}" == "yes" || "%{with_zip}" == "yes"
 %undefine     with_zlib
 %define       with_zlib          yes
 %endif
@@ -129,7 +127,6 @@ Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.b
 Source1:      http://download.suhosin.org/suhosin-%{V_php_suhosin_e}.tgz
 Source2:      apache-php.ini
 Source3:      apache-php.conf
-Source4:      http://pecl.php.net/get/memcache-%{V_php_pecl_memcache}.tgz
 Patch0:       http://download.suhosin.org/suhosin-patch-%{V_php_suhosin_p}.patch.gz
 Patch1:       apache-php.patch
 
@@ -140,7 +137,7 @@ BuildPreReq:  apache
 PreReq:       apache
 BuildPreReq:  pcre
 PreReq:       pcre
-%if "%{with_suhosin}" == "yes" || "%{with_pecl_memcache}" == "yes"
+%if "%{with_suhosin}" == "yes"
 BuildPreReq:  autoconf
 %endif
 %if "%{with_sqlite}" == "yes"
@@ -258,10 +255,6 @@ PreReq:       libxml
 BuildPreReq:  tidy
 PreReq:       tidy
 %endif
-%if "%{with_pecl_memcache}" == "yes"
-BuildPreReq:  memcached
-PreReq:       memcached
-%endif
 
 %description
     PHP is an HTML-embedded scripting language. Much of its syntax is
@@ -289,11 +282,6 @@ PreReq:       memcached
         url       = http://www.hardened-php.net/suhosin/download.html
         regex     = suhosin-(\d+(\.\d+)+)\.tgz
     }
-    prog apache-php:pecl_memcache = {
-        version   = %{V_php_pecl_memcache}
-        url       = http://pecl.php.net/package/memcache/
-        regex     = memcache-(2(\.\d+)+)\.tgz
-    }
 
 %prep
     %setup -q -n php-%{V_php}
@@ -303,11 +291,7 @@ PreReq:       memcached
     mv suhosin-%{V_php_suhosin_e} ext/suhosin
     rm -f package.xml
 %endif
-%if "%{with_pecl_memcache}" == "yes"
-    %setup -q -n php-%{V_php} -T -D -a 4
-    mv memcache-%{V_php_pecl_memcache} ext/memcache
-%endif
-%if "%{with_suhosin}" == "yes" || "%{with_pecl_memcache}" == "yes"
+%if "%{with_suhosin}" == "yes"
     #   in case we add extensions the configure script needs to be newly
     #   generated
     export PHP_AUTOCONF="autoconf-213"
@@ -553,9 +537,6 @@ PreReq:       memcached
 %endif
 %if "%{with_zip}" == "yes"
         --enable-zip \
-%endif
-%if "%{with_pecl_memcache}" == "yes"
-        --enable-memcache \
 %endif
         --with-apxs2=%{l_prefix}/sbin/apxs \
         --disable-cli \
