@@ -50,6 +50,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  php, php::with_session = yes, php::with_zlib = yes
 PreReq:       php, php::with_session = yes, php::with_zlib = yes
+BuildPreReq:  memcached
+PreReq:       memcached
 %if "%{with_apache}" == "yes"
 PreReq:       apache, apache-php
 %endif
