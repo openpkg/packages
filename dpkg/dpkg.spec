@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball   1.15.7.2
-%define       V_subdir    1.15.7.2
+%define       V_tarball   1.15.8.2
+%define       V_subdir    1.15.8.2
 
 #   package information
 Name:         dpkg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_tarball}
-Release:      20100520
+Release:      20100801
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.bz2
@@ -71,12 +71,12 @@ PreReq:       gettext, libiconv, bzip2, zlib
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags} -I`pwd`" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lintl -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-libiconv-prefix=%{l_prefix} \
         --with-libintl-prefix=%{l_prefix} \
-        --without-included-gettext \
         --with-dselect \
         --without-start-stop-daemon \
         --with-admindir=%{l_prefix}/var/dpkg \
