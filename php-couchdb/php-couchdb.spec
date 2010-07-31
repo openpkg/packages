@@ -44,8 +44,8 @@ Source0:      http://www.topdog-software.com/files/php-couchdb/couchdb-%{V_tarba
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  php
-PreReq:       php
+BuildPreReq:  php, curl
+PreReq:       php, curl
 
 %description
     This is a CouchDB client API for PHP.
