@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_full         4.4.4
-%define       V_comp         444
+%define       V_comp         44
 
 #   package information
 Name:         gcc44
