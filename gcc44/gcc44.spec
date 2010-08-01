@@ -21,11 +21,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: with_cxx=yes still broken because tries to partly unconditionally include <iconv.h>
-
 #   package version
 %define       V_full         4.4.4
-%define       V_comp         443
+%define       V_comp         444
 
 #   package information
 Name:         gcc44
@@ -38,15 +36,15 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20100501
+Release:      20100801
 
 #   package options
 %option       with_binutils  yes
-%option       with_cxx       no
+%option       with_cxx       yes
 %option       with_objc      no
 %option       with_java      no
 %option       with_fortran   no
-%option       with_optimize  no
+%option       with_optimize  yes
 %option       with_profile   no
 %option       with_threads   yes
 %option       with_multilib  no
@@ -109,6 +107,9 @@ Provides:     gcc = %{version}-%{release}
                 libstdc++-v3/configure
             ;;
     esac
+    %{l_shtool} subst \
+        -e 's;<iconv\.h>;"%{l_prefix}/include/iconv.h";' \
+        libstdc++-v3/include/ext/codecvt_specializations.h
 
 %build
     #   create build sub-directory
@@ -168,6 +169,8 @@ Provides:     gcc = %{version}-%{release}
         --srcdir=`pwd`/.. \
         --prefix=%{l_prefix} \
         --exec-prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --includedir=%{l_prefix}/include/gcc%{V_comp} \
         --libexecdir=%{l_prefix}/libexec/gcc%{V_comp} \
         --with-gxx-include-dir=%{l_prefix}/include/g++%{V_comp} \
