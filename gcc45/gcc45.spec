@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_full         4.5.1
-%define       V_comp         451
+%define       V_comp         45
 
 #   package information
 Name:         gcc45
