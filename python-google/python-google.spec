@@ -23,7 +23,8 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_gdata         2.0.10
+%define       V_gdata         2.0.11.final
+%define       V_gdata_subdir  2.0.11
 
 #   package information
 Name:         python-google
@@ -36,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_python}
-Release:      20100705
+Release:      20100801
 
 #   list of sources
 Source0:      http://gdata-python-client.googlecode.com/files/gdata-%{V_gdata}.tar.gz
@@ -61,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 %build
 
 %install
-    ( cd gdata-%{V_gdata}
+    ( cd gdata-%{V_gdata_subdir}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
