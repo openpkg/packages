@@ -21,8 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: with_cxx=yes still broken because tries to partly unconditionally include <iconv.h>
-
 #   package version
 %define       V_full         4.6
 %define       V_comp         46
@@ -43,7 +41,7 @@ Release:      20100801
 
 #   package options
 %option       with_binutils  yes
-%option       with_cxx       no
+%option       with_cxx       yes
 %option       with_objc      no
 %option       with_java      no
 %option       with_fortran   no
@@ -110,6 +108,9 @@ Provides:     gcc = %{version}-%{release}
                 libstdc++-v3/configure
             ;;
     esac
+    %{l_shtool} subst \
+        -e 's;<iconv\.h>;"%{l_prefix}/include/iconv.h";' \
+        libstdc++-v3/include/ext/codecvt_specializations.h
 
 %build
     #   create build sub-directory
@@ -243,9 +244,11 @@ Provides:     gcc = %{version}-%{release}
         ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
         sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
     esac
-%if "%{with_cxx}" == "yes"
+%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
+    l_cflags="$l_cflags %{l_cppflags}"
     l_cxxflags="$l_cxxflags %{l_cppflags}"
-    l_libcxxflags="$l_libcxxflags %{l_ldflags}"
+    l_libcflags="$l_libcflags %{l_cppflags}"
+    l_libcxxflags="$l_libcxxflags %{l_cppflags}"
 %endif
 
     #   build the package
