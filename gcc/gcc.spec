@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         4.2.4
+%define       V_full         4.5.1
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20090805
+Release:      20100802
 
 #   package options
 %option       with_binutils  yes
@@ -50,7 +50,7 @@ Release:      20090805
 %option       with_multilib  no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc.patch
 
 #   build information
@@ -60,9 +60,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
 %endif
-%if "%{with_fortran}" == "yes"
-BuildPreReq:  mpfr, gmp
-PreReq:       mpfr, gmp
+BuildPreReq:  mpc, mpfr, gmp
+PreReq:       mpc, mpfr, gmp
+%if "%{with_cxx}" == "yes"
+BuildPreReq:  libiconv
+PreReq:       libiconv
 %endif
 %if "%{with_java}" == "yes"
 BuildPreReq:  zlib
@@ -77,9 +79,9 @@ PreReq:       zlib
     prog gcc = {
         version   = %{V_full}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = gcc-(4\.2(\.\d+)?)
+        regex     = gcc-(4\.5\.\d+)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
-        regex     = gcc-(__VER__)\.tar\.bz2
+        regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
@@ -88,10 +90,6 @@ PreReq:       zlib
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
         gcc/configure
-    %{l_shtool} subst -v -s \
-        -e 's;\(VERSUFFIX "\)\("\);\1 (%{l_openpkg_release -F "OpenPKG-%%t"})\2;' \
-        -e 's;\(bug_report_url\[\] = "\)[^"]*;\1<URL:http://www.openpkg.org/>;' \
-        gcc/version.c
     if [ ".%{V_comp}" != . ]; then
         %{l_shtool} subst -v -s \
             -e 's;(libdir)/gcc/;(libdir)/gcc%{V_comp}/;' \
@@ -105,6 +103,9 @@ PreReq:       zlib
                 libstdc++-v3/configure
             ;;
     esac
+    %{l_shtool} subst \
+        -e 's;<iconv\.h>;"%{l_prefix}/include/iconv.h";' \
+        libstdc++-v3/include/ext/codecvt_specializations.h
 
 %build
     #   create build sub-directory
@@ -152,16 +153,20 @@ PreReq:       zlib
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
-%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes"
+%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
 %endif
     CONFIG_SHELL="%{l_bash}" \
     ../configure \
+        --with-bugurl="http://openpkg.org/" \
+        --with-pkgversion="%{l_openpkg_release -F "OpenPKG-%%t"}" \
         --cache-file=./config.cache \
         --srcdir=`pwd`/.. \
         --prefix=%{l_prefix} \
         --exec-prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --includedir=%{l_prefix}/include/gcc%{V_comp} \
         --libexecdir=%{l_prefix}/libexec/gcc%{V_comp} \
         --with-gxx-include-dir=%{l_prefix}/include/g++%{V_comp} \
@@ -179,6 +184,12 @@ PreReq:       zlib
 %else
         --disable-multilib \
 %endif
+%if "%{with_cxx}" == "yes"
+        --with-libiconv-prefix=%{l_prefix} \
+%endif
+        --with-gmp=%{l_prefix} \
+        --with-mpfr=%{l_prefix} \
+        --with-mpc=%{l_prefix} \
         ${l_with_gnu_ld_as}
 
     #   determine build flags
@@ -228,6 +239,12 @@ PreReq:       zlib
         ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
         sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
     esac
+%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
+    l_cflags="$l_cflags %{l_cppflags}"
+    l_cxxflags="$l_cxxflags %{l_cppflags}"
+    l_libcflags="$l_libcflags %{l_cppflags}"
+    l_libcxxflags="$l_libcxxflags %{l_cppflags}"
+%endif
 
     #   build the package
     MAKE="%{l_make} %{l_mflags}" \
@@ -251,7 +268,7 @@ PreReq:       zlib
     ) || exit $?
 
     #   cleanup installation tree
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.a \
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/{lib*.a,*.spec} \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/ \
        >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/lib64/{lib*.a,*.spec} \
