@@ -26,7 +26,7 @@
 #   package version
 %define       V_maj  3
 %define       V_min  1
-%define       V_rev  5.1
+%define       V_rev  6
 
 #   package information
 Name:         squid
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20100729
+Release:      20100802
 
 #   package options
 %option       with_fsl        yes
@@ -155,7 +155,8 @@ BuildPreReq:  libecap
         --enable-useragent-log \
         --enable-delay-pools \
         --enable-x-accelerator-vary \
-        --enable-http-violations
+        --enable-http-violations \
+        --disable-strict-error-checking
 
     #   build package
     %{l_make} %{l_mflags}

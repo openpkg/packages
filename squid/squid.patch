@@ -68,3 +68,15 @@ Index: src/Makefile.in
  LIBSASL = @LIBSASL@
  LIBTOOL = @LIBTOOL@
  LIB_DB = @LIB_DB@
+Index: src/Debug.h
+--- src/Debug.h.orig	2010-08-01 16:01:38.000000000 +0200
++++ src/Debug.h	2010-08-02 20:03:29.000000000 +0200
+@@ -36,6 +36,8 @@
+ 
+ #include "config.h"
+ 
++#include <stdio.h>
++
+ #if HAVE_IOSTREAM
+ #include <iostream>
+ #endif
