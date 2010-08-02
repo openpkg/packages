@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      MLdonkey/GPL
-Version:      3.0.2
-Release:      20100521
+Version:      3.0.3
+Release:      20100802
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mldonkey/mldonkey-%{version}.tar.bz2
