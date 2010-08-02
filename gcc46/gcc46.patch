@@ -1,7 +1,7 @@
 Index: config.guess
---- config.guess.orig	2004-11-16 01:57:00 +0100
-+++ config.guess	2005-09-20 15:29:05 +0200
-@@ -189,7 +189,7 @@
+--- config.guess.orig	2010-05-25 15:22:07.000000000 +0200
++++ config.guess	2010-08-02 09:51:06.000000000 +0200
+@@ -194,7 +194,7 @@
  		release='-gnu'
  		;;
  	    *)
@@ -10,10 +10,31 @@ Index: config.guess
  		;;
  	esac
  	# Since CPU_TYPE-MANUFACTURER-KERNEL-OPERATING_SYSTEM:
+Index: gcc/config/i386/sol2-10.h
+--- gcc/config/i386/sol2-10.h.orig	2010-07-12 17:30:50.000000000 +0200
++++ gcc/config/i386/sol2-10.h	2010-08-02 10:04:43.000000000 +0200
+@@ -114,7 +114,7 @@
+              -R /usr/ucblib/64} \
+    %{!compat-bsd: \
+      %{!YP,*:%{p|pg:-Y P,/usr/lib/libp/64:/lib/64:/usr/lib/64} \
+-             %{!p:%{!pg:-Y P,/lib/64:/usr/lib/64}}}}"
++             %{!p:%{!pg:-Y P,/lib/64:/usr/lib/64}}} -rpath-link /lib/64:/usr/lib/64}"
+ 
+ #undef LINK_ARCH64_SPEC
+ #define LINK_ARCH64_SPEC LINK_ARCH64_SPEC_BASE
+@@ -131,7 +131,7 @@
+ #endif
+ 
+ #define TARGET_LD_EMULATION "%{m64:-m " X86_64_EMULATION "}" \
+-			    "%{!m64:-m " I386_EMULATION "} "
++			    "%{!m64:} "
+ #else
+ #define TARGET_LD_EMULATION ""
+ #endif
 Index: gcc/config/i386/sol2.h
---- gcc/config/i386/sol2.h.orig	2004-06-14 19:31:27 +0200
-+++ gcc/config/i386/sol2.h	2004-06-21 09:53:21 +0200
-@@ -78,6 +78,9 @@
+--- gcc/config/i386/sol2.h.orig	2010-07-12 17:30:50.000000000 +0200
++++ gcc/config/i386/sol2.h	2010-08-02 10:04:43.000000000 +0200
+@@ -76,6 +76,9 @@
  #undef ASM_QUAD
  #endif
  
@@ -24,11 +45,11 @@ Index: gcc/config/i386/sol2.h
  #define ASM_OUTPUT_DEF_FROM_DECLS(FILE, DECL, TARGET)	\
    do {							\
 Index: gcc/config/sol2.h
---- gcc/config/sol2.h.orig	2004-07-17 23:18:56 +0200
-+++ gcc/config/sol2.h	2005-09-19 22:01:15 +0200
-@@ -144,8 +144,8 @@
-   "%{h*} %{v:-V} \
-    %{b} %{Wl,*:%*} \
+--- gcc/config/sol2.h.orig	2010-07-23 19:58:57.000000000 +0200
++++ gcc/config/sol2.h	2010-08-02 10:04:43.000000000 +0200
+@@ -178,8 +178,8 @@
+    %{b} \
+    %{!shared:%{!static:%{rdynamic: " RDYNAMIC_SPEC "}}} \
     %{static:-dn -Bstatic} \
 -   %{shared:-G -dy %{!mimpure-text:-z text}} \
 -   %{symbolic:-Bsymbolic -G -dy -z text} \
@@ -38,9 +59,9 @@ Index: gcc/config/sol2.h
     %{Qy:} %{!Qn:-Qy}"
  
 Index: gcc/system.h
---- gcc/system.h.orig	2003-08-23 20:03:05.000000000 +0200
-+++ gcc/system.h	2003-09-03 20:02:11.000000000 +0200
-@@ -319,10 +319,6 @@
+--- gcc/system.h.orig	2010-07-27 16:43:31.000000000 +0200
++++ gcc/system.h	2010-08-02 10:04:43.000000000 +0200
+@@ -398,10 +398,6 @@
  extern char *strstr (const char *, const char *);
  #endif
  
@@ -51,20 +72,9 @@ Index: gcc/system.h
  #if defined (HAVE_DECL_MALLOC) && !HAVE_DECL_MALLOC
  extern void *malloc (size_t);
  #endif
-Index: libcpp/internal.h
---- libcpp/internal.h.orig	2004-09-09 21:16:55 +0200
-+++ libcpp/internal.h	2004-09-27 20:04:43 +0200
-@@ -33,6 +33,7 @@
- #if HAVE_ICONV
- #include <iconv.h>
- #else
-+#undef  HAVE_ICONV
- #define HAVE_ICONV 0
- typedef int iconv_t;  /* dummy */
- #endif
 Index: libcpp/charset.c
---- libcpp/charset.c.orig	2005-11-04 00:08:18 +0100
-+++ libcpp/charset.c	2006-02-01 19:59:53 +0100
+--- libcpp/charset.c.orig	2010-04-07 19:18:10.000000000 +0200
++++ libcpp/charset.c	2010-08-02 10:04:43.000000000 +0200
 @@ -75,6 +75,7 @@
  #define iconv_open(x, y) (errno = EINVAL, (iconv_t)-1)
  #define iconv(a,b,c,d,e) (errno = EINVAL, (size_t)-1)
@@ -73,3 +83,14 @@ Index: libcpp/charset.c
  #define ICONV_CONST
  #endif
  
+Index: libcpp/internal.h
+--- libcpp/internal.h.orig	2010-03-29 22:07:29.000000000 +0200
++++ libcpp/internal.h	2010-08-02 10:04:43.000000000 +0200
+@@ -29,6 +29,7 @@
+ #if HAVE_ICONV
+ #include <iconv.h>
+ #else
++#undef  HAVE_ICONV
+ #define HAVE_ICONV 0
+ typedef int iconv_t;  /* dummy */
+ #endif

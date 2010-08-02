@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20100801
+Release:      20100802
 
 #   package options
 %option       with_binutils  yes
@@ -74,6 +74,16 @@ PreReq:       zlib
 %endif
 %if "%{with_gcc}" == "yes"
 Provides:     gcc = %{version}-%{release}
+Provides:     gcc = %{version}-%{release}
+Provides:     gcc::with_binutils = %{with_binutils}
+Provides:     gcc::with_cxx = %{with_cxx}
+Provides:     gcc::with_objc = %{with_objc}
+Provides:     gcc::with_java = %{with_java}
+Provides:     gcc::with_fortran = %{with_fortran}
+Provides:     gcc::with_profile = %{with_profile}
+Provides:     gcc::with_threads = %{with_threads}
+Provides:     gcc::with_multilib = %{with_multilib}
+Provides:     gcc::with_gcc = %{with_gcc}
 %endif
 
 %description
