@@ -1,7 +1,19 @@
+Index: configure
+--- configure.orig	2010-07-09 14:38:46.000000000 +0200
++++ configure	2010-08-01 23:24:18.000000000 +0200
+@@ -19767,7 +19767,7 @@
+ 
+ # Enable the abi_check rule only if gcc is available
+ 
+-if test "$GCC" != "yes" || expr "$CC" : ".*icc.*"
++if true
+ then
+   ABI_CHECK=""
+ else
 Index: include/Makefile.in
---- include/Makefile.in.orig	2009-01-19 17:40:38 +0100
-+++ include/Makefile.in	2009-02-07 19:03:05 +0100
-@@ -387,15 +387,15 @@
+--- include/Makefile.in.orig	2010-07-09 14:38:11.000000000 +0200
++++ include/Makefile.in	2010-08-01 23:24:18.000000000 +0200
+@@ -402,15 +402,15 @@
  			decimal.h errmsg.h my_global.h my_net.h \
  			my_getopt.h sslopt-longopts.h my_dir.h \
  			sslopt-vars.h sslopt-case.h sql_common.h keycache.h \
@@ -21,9 +33,9 @@ Index: include/Makefile.in
  			my_handler.h my_time.h \
  			my_vle.h my_user.h my_atomic.h atomic/nolock.h \
 Index: mysys/default.c
---- mysys/default.c.orig	2009-01-19 17:29:59 +0100
-+++ mysys/default.c	2009-02-07 18:38:28 +0100
-@@ -1086,8 +1086,7 @@
+--- mysys/default.c.orig	2010-07-09 14:35:08.000000000 +0200
++++ mysys/default.c	2010-08-01 23:24:18.000000000 +0200
+@@ -1123,8 +1123,7 @@
  
  #else
  
@@ -32,10 +44,10 @@ Index: mysys/default.c
 +  errors += add_directory(alloc, "@l_prefix@/etc/mysql/", dirs);
  
  #if defined(DEFAULT_SYSCONFDIR)
-   if (DEFAULT_SYSCONFDIR != "")
+   if (DEFAULT_SYSCONFDIR[0])
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2009-01-19 17:30:55 +0100
-+++ scripts/mysql_config.sh	2009-02-07 19:05:12 +0100
+--- scripts/mysql_config.sh.orig	2010-07-09 14:35:12.000000000 +0200
++++ scripts/mysql_config.sh	2010-08-01 23:24:18.000000000 +0200
 @@ -104,9 +104,9 @@
  
  # Create options 
@@ -49,8 +61,8 @@ Index: scripts/mysql_config.sh
  
  if [ -r "$pkglibdir/libmygcc.a" ]; then
 Index: scripts/mysql_system_tables_data.sql
---- scripts/mysql_system_tables_data.sql.orig	2009-01-19 17:30:55 +0100
-+++ scripts/mysql_system_tables_data.sql	2009-02-07 18:38:28 +0100
+--- scripts/mysql_system_tables_data.sql.orig	2010-07-09 14:35:12.000000000 +0200
++++ scripts/mysql_system_tables_data.sql	2010-08-01 23:24:18.000000000 +0200
 @@ -11,8 +11,6 @@
  -- Fill "db" table with default grants for anyone to
  -- access database 'test' and 'test_%' if "db" table didn't exist
@@ -61,9 +73,9 @@ Index: scripts/mysql_system_tables_data.sql
  DROP TABLE tmp_db;
  
 Index: sql/Makefile.in
---- sql/Makefile.in.orig	2009-01-19 17:40:45 +0100
-+++ sql/Makefile.in	2009-02-07 18:38:28 +0100
-@@ -520,7 +520,7 @@
+--- sql/Makefile.in.orig	2010-07-09 14:38:18.000000000 +0200
++++ sql/Makefile.in	2010-08-01 23:24:18.000000000 +0200
+@@ -535,7 +535,7 @@
  			$(top_builddir)/strings/libmystrings.a
  
  mysqld_DEPENDENCIES = @mysql_plugin_libs@ $(SUPPORTING_LIBS) libndb.la
