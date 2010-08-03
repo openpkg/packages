@@ -32,14 +32,14 @@
 Name:         mysql55
 Summary:      Fast Relational Database Management System
 URL:          http://www.mysql.com/products/mysql/
-Vendor:       MySQL AB
+Vendor:       ORACLE
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100727
+Release:      20100803
 
 #   package options
 %option       with_server      yes
