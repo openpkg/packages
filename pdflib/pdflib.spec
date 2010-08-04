@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_long 7.0.4p4
-%define       V_comp 704
+%define       V_long 7.0.5
+%define       V_comp 705
 
 #   package information
 Name:         pdflib
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20100110
+Release:      20100804
 
 #   list of sources
 Source0:      http://www.pdflib.com/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz
