@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20100802
+Release:      20100804
 
 #   package options
 %option       with_perl   no
@@ -83,20 +83,20 @@ PreReq:       X11
 %prep
     %setup -q -n ImageMagick-%{V_dist}
     %patch -p0
+
+%build
     %{l_shtool} subst \
         -e 's/^\(MagickLibSubdir="\)[^"]*\("\)/\1imagemagick\2/' \
         -e 's/\(-lxml2\)/\1 -liconv/' \
         configure
 %if "%{with_x11}" == "yes"
     %{l_shtool} subst \
-        -e "s;\\(-lMagickWand\\);\\1 -L`%{l_rc} --query x11_libdir` -lX11 -lXext;" \
+        -e "s;\\(-lMagickCore\\);\\1 -L`%{l_rc} --query x11_libdir` -lX11 -lXext;" \
         PerlMagick/Makefile.PL.in
 %endif
     %{l_shtool} subst \
-        -e "s;\\(-lMagickWand\\);\\1 `pkg-config fontconfig --libs`;" \
+        -e "s;\\(-lMagickCore\\);\\1 `pkg-config fontconfig --libs`;" \
         PerlMagick/Makefile.PL.in
-
-%build
     cppflags=""
     case "%{l_platform -t}" in
         amd64-* ) cppflags="-DPNG_NO_ASSEMBLER_CODE" ;;

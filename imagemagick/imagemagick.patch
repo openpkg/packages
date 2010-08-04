@@ -1,6 +1,21 @@
+Index: Makefile.in
+--- Makefile.in.orig	2010-08-01 18:08:24.000000000 +0200
++++ Makefile.in	2010-08-04 08:32:49.000000000 +0200
+@@ -11192,11 +11192,6 @@
+ 
+ # drd: valgrind's newer thread error detector
+ drd:
+-  $(MAKE) MEMCHECK='valgrind --tool=drd --check-stack-var=yes --var-info=yes \
+-    --quiet $(VALGRIND_EXTRA_OPTS)' check
+-
+-# drd: valgrind's newer thread error detector
+-drd:
+ 	$(MAKE) MEMCHECK='valgrind --tool=drd --check-stack-var=yes --var-info=yes \
+ 	  --quiet $(VALGRIND_EXTRA_OPTS)' check
+ 
 Index: PerlMagick/Makefile.PL.in
---- PerlMagick/Makefile.PL.in.orig	2009-10-21 15:12:00 +0200
-+++ PerlMagick/Makefile.PL.in	2009-11-04 17:56:02 +0100
+--- PerlMagick/Makefile.PL.in.orig	2009-12-11 22:38:29.000000000 +0100
++++ PerlMagick/Makefile.PL.in	2010-08-04 08:32:22.000000000 +0200
 @@ -139,7 +139,7 @@
  
  # defaults for LIBS & INC & CCFLAGS params that we later pass to Writemakefile
@@ -11,9 +26,9 @@ Index: PerlMagick/Makefile.PL.in
  my $LDFLAGS_magick   = "-L../magick/.libs -lMagickCore $Config{'ldflags'} @LDFLAGS@";
  my $LDDLFLAGS_magick = "-L../magick/.libs -lMagickCore $Config{'lddlflags'} @LDFLAGS@";
 Index: configure
---- configure.orig	2009-11-03 15:55:45 +0100
-+++ configure	2009-11-04 17:53:50 +0100
-@@ -49536,7 +49536,7 @@
+--- configure.orig	2010-08-01 18:08:20.000000000 +0200
++++ configure	2010-08-04 08:32:22.000000000 +0200
+@@ -35308,7 +35308,7 @@
  # Append VALUE to the end of shell variable VAR.
  func_append ()
  {
