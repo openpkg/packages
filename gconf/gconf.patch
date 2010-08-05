@@ -1,7 +1,7 @@
 Index: backends/Makefile.in
---- backends/Makefile.in.orig	2007-09-19 16:19:59 +0200
-+++ backends/Makefile.in	2007-09-21 08:17:08 +0200
-@@ -318,25 +318,25 @@
+--- backends/Makefile.in.orig	2010-08-04 18:55:43.000000000 +0200
++++ backends/Makefile.in	2010-08-05 09:28:38.000000000 +0200
+@@ -357,25 +357,25 @@
  	xml-entry.c		\
  	xml-backend.c
  
@@ -35,32 +35,28 @@ Index: backends/Makefile.in
  @LDAP_SUPPORT_TRUE@libgconfbackend_evoldap_la_LIBADD = \
  @LDAP_SUPPORT_TRUE@	$(DEPENDENT_WITH_XML_LIBS) \
  @LDAP_SUPPORT_TRUE@	$(top_builddir)/gconf/libgconf-$(MAJOR_VERSION).la \
-@@ -455,10 +455,10 @@
- 	done
+@@ -516,10 +516,10 @@
+ 	rm -f $$list
  gconf-merge-tree$(EXEEXT): $(gconf_merge_tree_OBJECTS) $(gconf_merge_tree_DEPENDENCIES) 
  	@rm -f gconf-merge-tree$(EXEEXT)
--	$(LINK) $(gconf_merge_tree_OBJECTS) $(gconf_merge_tree_LDADD) $(LIBS)
-+	$(LINK) -static $(gconf_merge_tree_OBJECTS) $(gconf_merge_tree_LDADD) $(LIBS)
+-	$(AM_V_CCLD)$(LINK) $(gconf_merge_tree_OBJECTS) $(gconf_merge_tree_LDADD) $(LIBS)
++	$(AM_V_CCLD)$(LINK) -static $(gconf_merge_tree_OBJECTS) $(gconf_merge_tree_LDADD) $(LIBS)
  xml-test$(EXEEXT): $(xml_test_OBJECTS) $(xml_test_DEPENDENCIES) 
  	@rm -f xml-test$(EXEEXT)
--	$(LINK) $(xml_test_OBJECTS) $(xml_test_LDADD) $(LIBS)
-+	$(LINK) -static $(xml_test_OBJECTS) $(xml_test_LDADD) $(LIBS)
+-	$(AM_V_CCLD)$(LINK) $(xml_test_OBJECTS) $(xml_test_LDADD) $(LIBS)
++	$(AM_V_CCLD)$(LINK) -static $(xml_test_OBJECTS) $(xml_test_LDADD) $(LIBS)
  
  mostlyclean-compile:
  	-rm -f *.$(OBJEXT)
 Index: gconf/Makefile.in
---- gconf/Makefile.in.orig	2007-09-19 16:19:59 +0200
-+++ gconf/Makefile.in	2007-09-21 08:22:18 +0200
-@@ -345,7 +345,7 @@
- 	gconfd.h		\
+--- gconf/Makefile.in.orig	2010-08-04 18:55:44.000000000 +0200
++++ gconf/Makefile.in	2010-08-05 09:29:02.000000000 +0200
+@@ -393,15 +393,15 @@
  	gconfd.c
  
+ @OS_WIN32_TRUE@gconfd_2_LDFLAGS = -mwindows
 -gconfd_2_LDADD = $(EFENCE) $(INTLLIBS) $(DEPENDENT_LIBS) libgconf-$(MAJOR_VERSION).la
 +gconfd_2_LDADD = libgconf-$(MAJOR_VERSION).la $(EFENCE) $(INTLLIBS) $(DEPENDENT_LIBS)
- 
- # gconf_testclient_SOURCES = \
- # 	testclient.c
-@@ -354,11 +354,11 @@
  gconftool_2_SOURCES = \
  	gconftool.c
  
@@ -74,29 +70,29 @@ Index: gconf/Makefile.in
  @OS_WIN32_TRUE@WIN32_SOURCECODE = dllmain.c
  libgconf_2_la_SOURCES = \
  	gconf-internals.c	\
-@@ -379,7 +379,7 @@
+@@ -422,7 +422,7 @@
  	$(CORBA_SOURCECODE)	\
  	$(WIN32_SOURCECODE)
  
 -libgconf_2_la_LDFLAGS = -version-info $(GCONF_CURRENT):$(GCONF_REVISION):$(GCONF_AGE) -no-undefined
 +libgconf_2_la_LDFLAGS = -version-info $(GCONF_CURRENT):$(GCONF_REVISION):$(GCONF_AGE)
  libgconf_2_la_LIBADD = $(INTLLIBS) $(DEPENDENT_LIBS)
- EXTRA_DIST = GConfX.idl default.path.in gconfmarshal.list regenerate-enum-header.sh regenerate-enum-footer.sh
- all: $(BUILT_SOURCES)
-@@ -503,13 +503,13 @@
- 	done
+ INTROSPECTION_GIRS = $(am__append_1)
+ INTROSPECTION_SCANNER_ARGS = --add-include-path=$(srcdir)
+@@ -600,13 +600,13 @@
+ 	rm -f $$list
  gconf-sanity-check-2$(EXEEXT): $(gconf_sanity_check_2_OBJECTS) $(gconf_sanity_check_2_DEPENDENCIES) 
  	@rm -f gconf-sanity-check-2$(EXEEXT)
--	$(LINK) $(gconf_sanity_check_2_OBJECTS) $(gconf_sanity_check_2_LDADD) $(LIBS)
-+	$(LINK) -static $(gconf_sanity_check_2_OBJECTS) $(gconf_sanity_check_2_LDADD) $(LIBS)
+-	$(AM_V_CCLD)$(LINK) $(gconf_sanity_check_2_OBJECTS) $(gconf_sanity_check_2_LDADD) $(LIBS)
++	$(AM_V_CCLD)$(LINK) -static $(gconf_sanity_check_2_OBJECTS) $(gconf_sanity_check_2_LDADD) $(LIBS)
  gconfd-2$(EXEEXT): $(gconfd_2_OBJECTS) $(gconfd_2_DEPENDENCIES) 
  	@rm -f gconfd-2$(EXEEXT)
--	$(LINK) $(gconfd_2_OBJECTS) $(gconfd_2_LDADD) $(LIBS)
-+	$(LINK) -static $(gconfd_2_OBJECTS) $(gconfd_2_LDADD) $(LIBS)
+-	$(AM_V_CCLD)$(gconfd_2_LINK) $(gconfd_2_OBJECTS) $(gconfd_2_LDADD) $(LIBS)
++	$(AM_V_CCLD)$(gconfd_2_LINK) -static $(gconfd_2_OBJECTS) $(gconfd_2_LDADD) $(LIBS)
  gconftool-2$(EXEEXT): $(gconftool_2_OBJECTS) $(gconftool_2_DEPENDENCIES) 
  	@rm -f gconftool-2$(EXEEXT)
--	$(LINK) $(gconftool_2_OBJECTS) $(gconftool_2_LDADD) $(LIBS)
-+	$(LINK) -static $(gconftool_2_OBJECTS) $(gconftool_2_LDADD) $(LIBS)
+-	$(AM_V_CCLD)$(LINK) $(gconftool_2_OBJECTS) $(gconftool_2_LDADD) $(LIBS)
++	$(AM_V_CCLD)$(LINK) -static $(gconftool_2_OBJECTS) $(gconftool_2_LDADD) $(LIBS)
  
  mostlyclean-compile:
  	-rm -f *.$(OBJEXT)

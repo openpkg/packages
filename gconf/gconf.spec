@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 2.22
-%define       V_minor 0
+%define       V_major 2.31
+%define       V_minor 7
 
 #   package information
 Name:         gconf
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080310
+Release:      20100805
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{version}.tar.bz2
@@ -45,8 +45,8 @@ Patch0:       gconf.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig, gcc, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, orbit2, libxml, gettext
-PreReq:       glib2, orbit2, libxml, gettext
+BuildPreReq:  glib2, orbit2, libxml, gettext, dbus, dbus-glib
+PreReq:       glib2, orbit2, libxml, gettext, dbus, dbus-glib
 
 %description
     GConf is a system for storing application preferences. It is
