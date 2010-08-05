@@ -56,7 +56,7 @@
 %define       V_module_daily               6.x-1.1
 %define       V_module_date                6.x-2.4
 %define       V_module_dashplayer          6.x-1.8
-%define       V_module_devel               6.x-1.20
+%define       V_module_devel               6.x-1.21
 %define       V_module_dhtml_menu          6.x-3.5
 %define       V_module_diff                6.x-2.0
 %define       V_module_download_count      6.x-1.5
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100803
+Release:      20100805
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
