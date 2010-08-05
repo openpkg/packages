@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_glib2_major  2.24
-%define       V_glib2_minor  1
+%define       V_glib2_major  2.25
+%define       V_glib2_minor  12
 
 #   package information
 Name:         glib2
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20100503
+Release:      20100805
 
 #   package options
 %option       with_threads  yes
@@ -67,6 +67,9 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes
 %prep
     %setup -q -n glib-%{version}
     %patch -p0
+
+%build
+    #   configure package
     %{l_shtool} subst \
         -e 's;\$export_dynamic_flag_spec;;g' \
         -e 's;eval echo \\\\;eval echo ;' \
@@ -102,8 +105,6 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes
         -e 's;/gio-2\.0;/gio2;g' \
         -e 's;-l\(g[a-z]*\)-2\.0;-l\12;g' \
         *-2.0.pc.in
-
-%build
     libs=""
 %if "%{with_threads}" == "yes"
     case "%{l_platform -t}" in
@@ -126,24 +127,32 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes
         --disable-shared \
         --with-pcre=system \
 %if "%{with_threads}" == "yes"
-        --enable-threads
+        --enable-threads \
 %else
-        --disable-threads
+        --disable-threads \
 %endif
+        --disable-gtk-doc \
+        --disable-dtrace
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
+    #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/glib-2.0
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gdb
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
 
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
