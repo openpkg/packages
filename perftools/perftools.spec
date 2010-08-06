@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      BSD
-Version:      1.5
-Release:      20100121
+Version:      1.6
+Release:      20100806
 
 #   list of sources
 Source0:      http://google-perftools.googlecode.com/files/google-perftools-%{version}.tar.gz
@@ -56,6 +56,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q -n google-perftools-%{version}
 
 %build
+    ( echo "ac_cv_header_execinfo_h=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -63,6 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --disable-shared
