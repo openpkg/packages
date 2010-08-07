@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_glib2_major  2.25
-%define       V_glib2_minor  12
+%define       V_glib2_minor  13
 
 #   package information
 Name:         glib2
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20100805
+Release:      20100807
 
 #   package options
 %option       with_threads  yes
