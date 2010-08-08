@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_arc     5.21o
+%define       V_arc     5.21p
 %define       V_nomarch 1.4
 
 #   package information
@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      %{V_arc}
-Release:      20080101
+Release:      20100808
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/arc/arc-%{V_arc}.tgz
+Source0:      http://switch.dl.sourceforge.net/arc/arc-%{V_arc}.tar.gz
 Source1:      ftp://ftp.ibiblio.org/pub/Linux/utils/compress/nomarch-%{V_nomarch}.tar.gz
 
 #   build information
