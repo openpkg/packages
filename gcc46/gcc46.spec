@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         4.6
 %define       V_comp         46
-%define       V_snap         20100731
+%define       V_snap         20100807
 
 #   package information
 Name:         gcc46
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20100802
+Release:      20100808
 
 #   package options
 %option       with_binutils  yes
@@ -283,7 +283,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
     ) || exit $?
 
     #   cleanup installation tree
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.a \
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/{lib*.a,*.spec} \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/ \
        >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/lib64/{lib*.a,*.spec} \
@@ -313,7 +313,6 @@ Provides:     gcc::with_gcc = %{with_gcc}
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man7   >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.la   >/dev/null 2>&1 || true
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libgomp.spec >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib64/*.la >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-gcc* >/dev/null 2>&1 || true
 %if "%{with_cxx}" == "yes"
