@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Benchmark
 License:      GPL
-Version:      2.69
-Release:      20090513
+Version:      2.70
+Release:      20100809
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
