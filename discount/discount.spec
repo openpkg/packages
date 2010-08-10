@@ -22,9 +22,11 @@
 ##
 
 #   package version
-%define       V_discount  1.6.6
-%define       V_git       gecf0b01
-%define       V_subdir    9dabdb8
+%define       V_discount               1.6.6
+%define       V_git                    gecf0b01
+%define       V_subdir                 9dabdb8
+%define       V_text_markdown          1.000031
+%define       V_text_markdown_discount 0.01
 
 #   package information
 Name:         discount
@@ -39,13 +41,22 @@ License:      BSD
 Version:      %{V_discount}
 Release:      20100810
 
+#   package options
+%option       with_perl  no
+
 #   list of sources
 Source0:      http://download.github.com/Orc-discount-v%{V_discount}-0-%{V_git}.tar.gz
+Source1:      http://www.cpan.org/authors/id/B/BO/BOBTFISH/Text-Markdown-%{V_text_markdown}.tar.gz
+Source2:      http://www.cpan.org/authors/id/S/SE/SEKIMURA/Text-Markdown-Discount-%{V_text_markdown_discount}.tar.gz
 Patch0:       discount.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
+%endif
 
 %description
     Discount is a C library which provides formatting functions
@@ -57,9 +68,23 @@ PreReq:       OpenPKG, openpkg >= 20100101
         url       = http://github.com/Orc/discount/downloads
         regex     = tarball/v(\d+\.\d+\.\d+)
     }
+    prog discount:text-markdown = {
+        version   = %{V_text_markdown}
+        url       = http://www.cpan.org/authors/id/B/BO/BOBTFISH/
+        regex     = Text-Markdown-(__VER__)\.tar\.gz
+    }
+    prog discount:text-markdown-discount = {
+        version   = %{V_text_markdown_discount}
+        url       = http://www.cpan.org/authors/id/S/SE/SEKIMURA/
+        regex     = Text-Markdown-Discount-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n Orc-discount-%{V_subdir}
+%if "%{with_perl}" == "yes"
+    %setup -q -n Orc-discount-%{V_subdir} -T -D -a 1
+    %setup -q -n Orc-discount-%{V_subdir} -T -D -a 2
+%endif
     %patch -p0
 
 %build
@@ -71,6 +96,17 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --enable-alpha-list \
         --enable-superscript
     %{l_make} %{l_mflags -O}
+
+%if "%{with_perl}" == "yes"
+    ( cd Text-Markdown-%{V_text_markdown}
+      %{l_prefix}/bin/perl-openpkg prepare
+      %{l_prefix}/bin/perl-openpkg configure build
+    ) || exit $?
+    ( cd Text-Markdown-Discount-%{V_text_markdown_discount}
+      %{l_prefix}/bin/perl-openpkg prepare
+      %{l_prefix}/bin/perl-openpkg configure build
+    ) || exit $?
+%endif
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -86,7 +122,19 @@ PreReq:       OpenPKG, openpkg >= 20100101
         LIBDIR=%{l_prefix}/lib \
         INCDIR=%{l_prefix}/include
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+%if "%{with_perl}" == "yes"
+    ( cd Text-Markdown-%{V_text_markdown}
+      %{l_prefix}/bin/perl-openpkg install
+    ) || exit $?
+    ( cd Text-Markdown-Discount-%{V_text_markdown_discount}
+      %{l_prefix}/bin/perl-openpkg install
+    ) || exit $?
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
