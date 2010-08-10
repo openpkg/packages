@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_assuan2  2.0.0
+%define       V_assuan2  2.0.1
 %define       V_assuan1  1.0.5
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Libraries
 License:      GPL/LGPL
 Version:      %{V_assuan2}
-Release:      20100117
+Release:      20100810
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libassuan/libassuan-%{V_assuan1}.tar.bz2
