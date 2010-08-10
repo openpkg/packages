@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_discount  1.6.6
+%define       V_git       gecf0b01
+%define       V_subdir    9dabdb8
+
 #   package information
 Name:         discount
 Summary:      Markdown/SmartyPants To HTML Translation Library
@@ -31,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.6.4
+Version:      %{V_discount}
 Release:      20100810
 
 #   list of sources
-Source0:      http://www.pell.portland.or.us/~orc/Code/discount/discount-%{version}.tar.gz
+Source0:      http://download.github.com/Orc-discount-v%{V_discount}-0-%{V_git}.tar.gz
 Patch0:       discount.patch
 
 #   build information
@@ -48,13 +53,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog discount = {
-        version   = %{version}
-        url       = http://www.pell.portland.or.us/~orc/Code/discount/
-        regex     = discount-(\d+\.\d+\.\d+)\.tar\.gz
+        version   = %{V_discount}
+        url       = http://github.com/Orc/discount/downloads
+        regex     = tarball/v(\d+\.\d+\.\d+)
     }
 
 %prep
-    %setup -q
+    %setup -q -n Orc-discount-%{V_subdir}
     %patch -p0
 
 %build
@@ -73,11 +78,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/man \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include
-    %{l_make} %{l_mflags} install install.samples install.man \
-        BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
-        MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man \
-        LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/lib \
-        INCDIR=$RPM_BUILD_ROOT%{l_prefix}/include
+    %{l_make} %{l_mflags} \
+        install install.samples install.man \
+        DESTDIR=$RPM_BUILD_ROOT \
+        BINDIR=%{l_prefix}/bin \
+        MANDIR=%{l_prefix}/man \
+        LIBDIR=%{l_prefix}/lib \
+        INCDIR=%{l_prefix}/include
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
