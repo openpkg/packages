@@ -36,6 +36,7 @@ Release:      20100810
 
 #   list of sources
 Source0:      http://www.pell.portland.or.us/~orc/Code/discount/discount-%{version}.tar.gz
+Patch0:       discount.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -54,6 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
