@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.6.4
-Release:      20100329
+Release:      20100810
 
 #   list of sources
 Source0:      http://www.pell.portland.or.us/~orc/Code/discount/discount-%{version}.tar.gz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/man \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include
-    %{l_make} %{l_mflags} install install.man \
+    %{l_make} %{l_mflags} install install.samples install.man \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
         MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man \
         LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/lib \
