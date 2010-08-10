@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      0.14.2
-Release:      20100606
+Version:      0.15
+Release:      20100810
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +42,7 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/aide/aide-%{version}.
 Source1:      aide.conf
 Source2:      rc.aide
 Source3:      fsl.aide
+Patch0:       aide.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison, flex, gcc
@@ -66,6 +67,7 @@ PreReq:       fsl
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ( echo "ac_cv_func_ustat=no"

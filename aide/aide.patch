@@ -1,0 +1,12 @@
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2010-08-08 19:44:01.000000000 +0200
++++ src/Makefile.in	2010-08-10 19:13:21.000000000 +0200
+@@ -229,7 +229,7 @@
+ BUILT_SOURCES = conf_yacc.h
+ AM_YFLAGS = -d
+ LDADD = -lm @CRYPTLIB@ @ACLLIB@ @SELINUXLIB@ @AUDITLIB@ @ATTRLIB@ @E2FSATTRSLIB@ @ELFLIB@
+-AM_CFLAGS = @AIDE_DEFS@ -W -Wall -g
++AM_CFLAGS = @AIDE_DEFS@
+ CLEANFILES = conf_yacc.h conf_yacc.c conf_lex.c db_lex.c *~
+ INCLUDES = -I$(top_srcdir) -I$(top_srcdir)/include -I$(top_srcdir)/src \
+ 	-I$(top_builddir)/src
