@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      LGPL
-Version:      1.0.4
-Release:      20081011
+Version:      1.0.6
+Release:      20100810
 
 #   list of sources
 Source0:      http://www.stafford.uklinux.net/libesmtp/libesmtp-%{version}.tar.bz2
