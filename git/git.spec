@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20100729
+Release:      20100812
 
 #   package options
 %option       with_doc     no
@@ -157,6 +157,7 @@ PreReq:       subversion-perl
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
+      LIBS="-lssl -lcrypto -lz" \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
@@ -165,7 +166,7 @@ PreReq:       subversion-perl
           --with-expat=%{l_prefix} \
           --with-iconv=%{l_prefix} \
           --with-zlib=%{l_prefix} \
-          --with-bash=%{l_prefix}/bin/bash \
+          --with-shell=%{l_prefix}/bin/bash \
           --with-perl=%{l_prefix}/bin/perl \
           --without-tcltk \
           --disable-pthreads
