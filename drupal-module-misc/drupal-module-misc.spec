@@ -128,14 +128,14 @@
 %define       V_module_nodehierarchy       6.x-1.3
 %define       V_module_nodeupdates         6.x-1.1
 %define       V_module_pagestyle           6.x-1.9
-%define       V_module_pathauto            6.x-1.3
+%define       V_module_pathauto            6.x-1.4
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4
 %define       V_module_pingback            6.x-1.0
 %define       V_module_pngfix              6.x-1.0
 %define       V_module_popups              6.x-1.3
 %define       V_module_porterstemmer       6.x-2.5
-%define       V_module_print               6.x-1.10
+%define       V_module_print               6.x-1.11
 %define       V_module_protected_node      6.x-1.5
 %define       V_module_quotes              6.x-1.40
 %define       V_module_rdf                 6.x-1.0-alpha7
@@ -174,7 +174,7 @@
 %define       V_module_texy                6.x-1.3
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinytinymce         6.x-1.12
-%define       V_module_token               6.x-1.13
+%define       V_module_token               6.x-1.14
 %define       V_module_trackback           6.x-1.2
 %define       V_module_trash               6.x-1.1
 %define       V_module_twikifilter         6.x-1.x-dev
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100811
+Release:      20100812
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
