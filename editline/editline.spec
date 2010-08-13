@@ -24,19 +24,18 @@
 #   package information
 Name:         editline
 Summary:      Line Editing Library
-URL:          http://ftp.debian.org/debian/pool/main/e/editline/
-Vendor:       Rich Salz
+URL:          http://vmlinux.org/jocke/editline.shtml
+Vendor:       Simmule Turner, Rich Salz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      BSD
-Version:      1.12
-Release:      20090509
+Version:      1.14.0
+Release:      20100813
 
 #   list of sources
-Source0:      http://ftp.debian.org/debian/pool/main/e/editline/editline_%{version}.orig.tar.gz
-Patch0:       editline.patch
+Source0:      ftp://ftp.vmlinux.org/pub/People/jocke/editline/editline-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -44,34 +43,31 @@ PreReq:       OpenPKG, openpkg >= 20100101
 Conflicts:    libedit
 
 %description
-    Editline is a C library for convenient command line editing.
+    Editline is a C library from Minix 3 for convenient command line
+    editing. Editline is call-compatible with the FSF readline library,
+    but is a fraction of the size (and offers fewer features).
 
 %track
     prog editline = {
         version   = %{version}
-        url       = http://ftp.debian.org/debian/pool/main/e/editline/
-        regex     = editline_(__VER__)\.orig\.tar\.gz
+        url       = http://vmlinux.org/jocke/editline.shtml
+        regex     = editline-(__VER__)\.tar\.bz2
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    %{l_shtool} install -c -m 644 \
-        editline.h $RPM_BUILD_ROOT%{l_prefix}/include/
-    %{l_shtool} install -c -m 644 \
-        libedit.a $RPM_BUILD_ROOT%{l_prefix}/lib/libeditline.a
-    %{l_shtool} install -c -m 644 \
-        editline.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
