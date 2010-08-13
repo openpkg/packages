@@ -1,0 +1,29 @@
+Index: avahi-autoipd/main.c
+--- avahi-autoipd/main.c.orig	2010-07-10 16:42:45.328366000 +0200
++++ avahi-autoipd/main.c	2010-08-13 17:41:10.000000000 +0200
+@@ -59,12 +59,7 @@
+ #include <unistd.h>
+ 
+ #ifndef __linux__
+-#include <pcap.h>
+-
+-/* Old versions of PCAP defined it as D_IN */
+-#ifndef PCAP_D_IN
+-#define PCAP_D_IN D_IN
+-#endif
++#include "pcap.h"
+ 
+ #endif
+ 
+Index: configure
+--- configure.orig	2010-07-13 05:06:31.373505000 +0200
++++ configure	2010-08-13 17:40:50.000000000 +0200
+@@ -16802,7 +16802,7 @@
+ # If using GCC specify some additional parameters
+ if test "x$GCC" = "xyes" ; then
+ 
+-    DESIRED_FLAGS="-Wall -W -Wextra -pedantic -pipe -Wformat -Wold-style-definition -Wdeclaration-after-statement -Wfloat-equal -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wredundant-decls -Wmissing-noreturn -Wshadow -Wendif-labels -Wpointer-arith -Wbad-function-cast -Wcast-qual -Wcast-align -Wwrite-strings -fdiagnostics-show-option -Wno-cast-qual -fno-strict-aliasing"
++    DESIRED_FLAGS="-pipe -Wno-cast-qual -fno-strict-aliasing"
+ 
+     if test "x$HAVE_NETLINK" = "xyes" ; then
+         # Test whether rtnetlink.h can be included when compiled with -std=c99

@@ -1,0 +1,129 @@
+##
+##  avahi.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2010 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         avahi
+Summary:      Zeroconf/DNS-SD/mDNS Toolkit
+URL:          http://avahi.org/
+Vendor:       Lennart Poettering, Trent Lloyd, Sjoerd Simons
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        EVAL
+Group:        Networking
+License:      GPL
+Version:      0.6.27
+Release:      20100813
+
+#   package options
+%option       with_dbus  yes
+
+#   list of sources
+Source0:      http://avahi.org/download/avahi-%{version}.tar.gz
+Patch0:       avahi.patch
+
+#   build information
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libdaemon, expat, libpcap, getopt, gdbm
+PreReq:       libdaemon, expat, libpcap, getopt, gdbm
+%if "%{with_dbus}" == "yes"
+BuildPreReq:  dbus
+PreReq:       dbus
+%endif
+
+%description
+    Avahi is a system which facilitates service discovery on a local
+    network via the mDNS/DNS-SD protocol suite. This enables you to plug
+    your laptop or computer into a network and instantly be able to view
+    other people who you can chat with, find printers to print to or
+    find files being shared. Compatible technology is found in Apple
+    MacOS X (branded Bonjour and sometimes ZeroConf).
+
+%track
+    prog avahi = {
+        version   = %{version}
+        url       = http://avahi.org/download/
+        regex     = avahi-(__VER__)\.tar\.gz
+    }
+
+%prep
+    %setup -q
+    %patch -p0
+
+%build
+    #   configure program
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --with-xml=expat \
+        --with-avahi-user=%{l_nusr} \
+        --with-avahi-group=%{l_ngrp} \
+        --with-autoipd-user=%{l_nusr} \
+        --with-autoipd-group=%{l_ngrp} \
+        --with-avahi-priv-access-group=%{l_mgrp} \
+        --disable-glib \
+        --disable-gobject \
+%if "%{with_dbus}" == "yes"
+        --enable-dbus \
+%else
+        --disable-dbus \
+%endif
+        --disable-python \
+        --disable-qt3 \
+        --disable-qt4 \
+        --disable-gtk \
+        --disable-gtk3 \
+        --disable-mono \
+        --disable-monodoc \
+        --disable-shared \
+        --disable-nls
+
+    #   build program
+    %{l_make} %{l_mflags -O}
+
+%install
+    #   install program
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/avahi*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+%if "%{with_dbus}" != "yes"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/dbus-1
+%endif
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/avahi/*'
+
+%files -f files
+
+%clean
+
