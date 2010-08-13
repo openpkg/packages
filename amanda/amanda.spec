@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      BSD-style
-Version:      3.1.1
-Release:      20100630
+Version:      3.1.2
+Release:      20100813
 
 #   package options
 %option       with_server      no
