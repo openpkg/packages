@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_release  2.05
-%define       V_snapshot 20100110
-
 #   package information
 Name:         haxe
 Summary:      Haxe Programming Language
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL/BSD
-Version:      %{V_release}.%{V_snapshot}
-Release:      20100110
+Version:      2.06
+Release:      20100815
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/haxe/haxe-%{V_snapshot}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/haxe/haxe-%{version}.tar.bz2
 Source1:      haxe.sh
 Source2:      haxe.vim
 Patch0:       haxe.patch
@@ -54,13 +50,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog haxe = {
-        version   = %{V_release}
+        version   = %{version}
         url       = http://haxe.org/download
         regex     = haxe-(__VER__)-linux\.tar\.gz
     }
 
 %prep
-    %setup -q -n haxe
+    %setup -q
     %patch -p0
 
 %build
@@ -80,6 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -s -m 755 \
         bin/haxe $RPM_BUILD_ROOT%{l_prefix}/libexec/haxe/
     find haxe/std -name CVS -type d -print | xargs rm -rf
+    find haxe/std -name .svn -type d -print | xargs rm -rf
     cp -rp haxe/std/* $RPM_BUILD_ROOT%{l_prefix}/lib/haxe/
     %{l_shtool} install -c -m 644 \
         %{SOURCE haxe.vim} $RPM_BUILD_ROOT%{l_prefix}/share/vim/syntax/
