@@ -27,7 +27,7 @@
 #   package versions (extension modules)
 %define       V_module_acl                 6.x-1.2
 %define       V_module_activitystream      6.x-1.0
-%define       V_module_adminrole           6.x-1.2
+%define       V_module_adminrole           6.x-1.3
 %define       V_module_akismet             6.x-1.0-beta1
 %define       V_module_ajax                6.x-1.14
 %define       V_module_alt_login           6.x-1.1
@@ -53,10 +53,10 @@
 %define       V_module_countdowntimer      6.x-2.21
 %define       V_module_css_injector        6.x-1.4
 %define       V_module_custom_breadcrumbs  6.x-1.5
-%define       V_module_daily               6.x-1.1
-%define       V_module_date                6.x-2.4
+%define       V_module_daily               6.x-1.2
+%define       V_module_date                6.x-2.6
 %define       V_module_dashplayer          6.x-1.8
-%define       V_module_devel               6.x-1.21
+%define       V_module_devel               6.x-1.22
 %define       V_module_dhtml_menu          6.x-3.5
 %define       V_module_diff                6.x-2.1
 %define       V_module_download_count      6.x-1.5
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100813
+Release:      20100815
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
