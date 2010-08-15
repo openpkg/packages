@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
-Version:      1.4.26
-Release:      20100208
+Version:      1.4.27
+Release:      20100815
 
 #   package options
 %option       with_fsl    yes
@@ -46,7 +46,7 @@ Release:      20100208
 %option       with_lua    no
 
 #   list of sources
-Source0:      http://www.lighttpd.net/download/lighttpd-%{version}.tar.gz
+Source0:      http://download.lighttpd.net/lighttpd/releases-1.4.x/lighttpd-%{version}.tar.gz
 Source1:      lighttpd.conf
 Source2:      rc.lighttpd
 Source3:      fsl.lighttpd
