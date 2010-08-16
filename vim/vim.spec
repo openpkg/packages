@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_vl  7.2
-%define       V_vs  72
-%define       V_pl  446
+%define       V_vl  7.3
+%define       V_vs  73
+%define       V_pl  0
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20100810
+Release:      20100816
 
 #   package options
 %option       with_x11        no
@@ -53,56 +53,6 @@ Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}.tar.bz2
 Source2:      rc.vim
 Source3:      vimrc
 Patch0:       vim.patch
-Patch1:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.001-100.gz
-Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.101-200.gz
-Patch3:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.201-300.gz
-Patch4:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.301-400.gz
-Patch401:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.401
-Patch402:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.402
-Patch403:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.403
-Patch404:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.404
-Patch405:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.405
-Patch406:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.406
-Patch407:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.407
-Patch408:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.408
-Patch409:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.409
-Patch410:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.410
-Patch411:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.411
-Patch412:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.412
-Patch413:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.413
-Patch414:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.414
-Patch415:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.415
-Patch416:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.416
-Patch417:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.417
-Patch418:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.418
-Patch419:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.419
-Patch420:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.420
-Patch421:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.421
-Patch422:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.422
-Patch423:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.423
-Patch424:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.424
-Patch425:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.425
-Patch426:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.426
-Patch427:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.427
-Patch428:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.428
-Patch429:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.429
-Patch430:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.430
-Patch431:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.431
-Patch432:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.432
-Patch433:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.433
-Patch434:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.434
-Patch435:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.435
-Patch436:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.436
-Patch437:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.437
-Patch438:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.438
-Patch439:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.439
-Patch440:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.440
-Patch441:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.441
-Patch442:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.442
-Patch443:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.443
-Patch444:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.444
-Patch445:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.445
-Patch446:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.446
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
@@ -155,18 +105,18 @@ PreReq:       ruby
     %patch -p0
 
     #   apply bundle patchsets
-    for patchset in 001-100 101-200 201-300 301-400; do
-        %{l_gzip} -d -c $RPM_SOURCE_DIR/%{V_vl}.$patchset.gz |\
-        %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
-    done
+    #   for patchset in 001-100; do
+    #       %{l_gzip} -d -c $RPM_SOURCE_DIR/%{V_vl}.$patchset.gz |\
+    #       %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
+    #   done
 
     #   apply remaining single patches
-    i=401
-    while [ $i -le %{V_pl} ]; do
-        cat $RPM_SOURCE_DIR/%{V_vl}.`echo $i | awk '{ printf("%03d", $0); }'` |\
-        %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
-        i=`expr $i + 1`
-    done
+    #   i=0
+    #   while [ $i -le %{V_pl} ]; do
+    #       cat $RPM_SOURCE_DIR/%{V_vl}.`echo $i | awk '{ printf("%03d", $0); }'` |\
+    #       %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
+    #       i=`expr $i + 1`
+    #   done
 
     #   adjust introduction text for OpenPKG branding
     %{l_shtool} subst \
