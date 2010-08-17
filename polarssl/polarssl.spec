@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
 License:      GPL
-Version:      0.13.1
-Release:      20100324
+Version:      0.14.0
+Release:      20100817
 
 #   list of sources
 Source0:      http://polarssl.org/code/releases/polarssl-%{version}-gpl.tgz
