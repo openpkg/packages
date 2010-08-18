@@ -1,18 +1,6 @@
-Index: boost/math/tools/config.hpp
---- boost/math/tools/config.hpp.orig	2010-03-16 12:37:39.000000000 +0100
-+++ boost/math/tools/config.hpp	2010-05-07 12:51:47.000000000 +0200
-@@ -23,7 +23,7 @@
- #include <boost/math/tools/user.hpp>
- #include <boost/math/special_functions/detail/round_fwd.hpp>
- 
--#if defined(__CYGWIN__) || defined(__FreeBSD__) || defined(__NetBSD__) \
-+#if defined(__CYGWIN__) \
-    || defined(__hppa) || defined(__NO_LONG_DOUBLE_MATH)
- #  define BOOST_MATH_NO_LONG_DOUBLE_MATH_FUNCTIONS
- #endif
 Index: boost/test/impl/execution_monitor.ipp
 --- boost/test/impl/execution_monitor.ipp.orig	2009-11-28 10:19:18.000000000 +0100
-+++ boost/test/impl/execution_monitor.ipp	2010-05-07 12:51:47.000000000 +0200
++++ boost/test/impl/execution_monitor.ipp	2010-08-17 22:36:05.000000000 +0200
 @@ -353,6 +353,7 @@
          break;
      }
@@ -56,7 +44,7 @@ Index: boost/test/impl/execution_monitor.ipp
  #else
 Index: libs/math/src/tr1/hypotl.cpp
 --- libs/math/src/tr1/hypotl.cpp.orig	2010-03-16 12:37:39.000000000 +0100
-+++ libs/math/src/tr1/hypotl.cpp	2010-05-07 13:03:07.000000000 +0200
++++ libs/math/src/tr1/hypotl.cpp	2010-08-17 22:36:05.000000000 +0200
 @@ -13,10 +13,12 @@
  
  namespace boost{ namespace math{ namespace tr1{
@@ -72,7 +60,7 @@ Index: libs/math/src/tr1/hypotl.cpp
  
 Index: tools/jam/src/build.jam
 --- tools/jam/src/build.jam.orig	2010-04-20 13:51:08.000000000 +0200
-+++ tools/jam/src/build.jam	2010-05-07 12:51:47.000000000 +0200
++++ tools/jam/src/build.jam	2010-08-17 22:36:05.000000000 +0200
 @@ -204,7 +204,7 @@
  ## GCC 2.x, 3.x, 4.x
  toolset gcc gcc : "-o " : -D
@@ -84,7 +72,7 @@ Index: tools/jam/src/build.jam
      : -L$(--python-lib[1]) -l$(--python-lib[2]) ;
 Index: tools/jam/src/build.sh
 --- tools/jam/src/build.sh.orig	2010-04-20 13:51:08.000000000 +0200
-+++ tools/jam/src/build.sh	2010-05-07 12:51:47.000000000 +0200
++++ tools/jam/src/build.sh	2010-08-17 22:36:05.000000000 +0200
 @@ -129,7 +129,7 @@
      ;;
  
