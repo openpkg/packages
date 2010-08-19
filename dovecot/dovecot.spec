@@ -22,14 +22,9 @@
 ##
 
 #   package version
-%define       V_major             1.2
-%define       V_minor             13
-%define       V_sieve_base        1.2
-%define       V_sieve             0.1.17
-%define       V_managesieve_base  1.2.12
-%define       V_managesieve       0.11.11
-%define       V_managesieved_base 1.2
-%define       V_managesieved      0.11.11
+%define       V_major       2.0
+%define       V_minor       0
+%define       V_pigeonhole  20100818
 
 #   package information
 Name:         dovecot
@@ -42,12 +37,11 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100724
+Release:      20100819
 
 #   package options
 %option       with_fsl          yes
 %option       with_sieve        yes
-%option       with_managesieve  yes
 %option       with_pam          no
 %option       with_ldap         no
 %option       with_mysql        no
@@ -56,13 +50,11 @@ Release:      20100724
 
 #   list of sources
 Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
-Source1:      http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_sieve_base}-sieve-%{V_sieve}.tar.gz
-Source2:      http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_managesieved_base}-managesieve-%{V_managesieved}.tar.gz
-Source3:      fsl.dovecot
-Source4:      rc.dovecot
-Source5:      dovecot.conf
+Source1:      http://download.openpkg.org/components/versioned/dovecot/dovecot-%{V_major}-pigeonhole-%{V_pigeonhole}.tar.bz2
+Source2:      fsl.dovecot
+Source3:      rc.dovecot
+Source4:      dovecot.conf
 Patch0:       dovecot.patch
-Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_managesieve_base}-managesieve-%{V_managesieve}.diff.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -77,8 +69,8 @@ PreReq:       fsl
 BuildPreReq:  openldap
 PreReq:       openldap
 %endif
-%if "%{with_managesieve}" == "yes"
-BuildPreReq:  gettext
+%if "%{with_sieve}" == "yes"
+BuildPreReq:  gettext, autoconf
 PreReq:       gettext
 %endif
 %if "%{with_pam}" == "yes"
@@ -111,19 +103,9 @@ PreReq:       sqlite
         regex     = dovecot-(\d+\.\d+(?:\.\d+))\.tar\.gz
     }
     prog dovecot:sieve = {
-        version   = %{V_sieve}
+        version   = %{V_pigeonhole}
         url       = http://www.rename-it.nl/dovecot/%{V_major}/
-        regex     = dovecot-%{V_sieve_base}-sieve-(__VER__)\.tar\.gz
-    }
-    prog dovecot:managesieved = {
-        version   = %{V_managesieved}
-        url       = http://www.rename-it.nl/dovecot/%{V_major}/
-        regex     = dovecot-%{V_managesieved_base}-managesieve-(__VER__)\.tar\.gz
-    }
-    prog dovecot:managesieve = {
-        version   = %{V_managesieve}
-        url       = http://www.rename-it.nl/dovecot/%{V_major}/
-        regex     = dovecot-%{V_managesieve_base}-managesieve-(__VER__)\.diff\.gz
+        regex     = dovecot-%{V_major}-pigeonhole-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -131,13 +113,14 @@ PreReq:       sqlite
 %if "%{with_sieve}" == "yes"
     %setup -q -T -D -a 1
 %endif
-%if "%{with_managesieve}" == "yes"
-    %setup -q -T -D -a 2
-    %{l_gzip} -dc <%{PATCH1} | %{l_patch} -p1 -b
-%endif
     %{l_sed} <%{PATCH0} %{l_value -s -a} | %{l_patch} -p0 -b
 
 %build
+    #   build Dovecot
+    %{l_shtool} subst \
+        -e 's;/usr/sbin/sendmail;%{l_prefix}/sbin/sendmail;g' \
+        src/config/all-settings.c \
+        src/lib-lda/lda-settings.c
     cppflags="%{l_cppflags}"
     ldflags="%{l_ldflags} %{l_fsl_ldflags}"
     libs="%{l_fsl_libs}"
@@ -158,7 +141,6 @@ PreReq:       sqlite
     sql_drivers="$sql_drivers,sqlite"
 %endif
     sql_drivers=`echo "$sql_drivers" | sed 's;^,;;'`
-
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="$cppflags" \
@@ -167,7 +149,7 @@ PreReq:       sqlite
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --sysconfdir=%{l_prefix}/etc/dovecot \
+        --sysconfdir=%{l_prefix}/etc \
         --with-ssldir=%{l_prefix}/etc/dovecot/ssl \
         --datadir=%{l_prefix}/share/dovecot \
         --docdir=%{l_prefix}/share/dovecot/doc \
@@ -220,7 +202,8 @@ PreReq:       sqlite
 
 %if "%{with_sieve}" == "yes"
     #   build optional Dovecot LDA sieve plugin
-    ( cd dovecot-%{V_sieve_base}-sieve-%{V_sieve}
+    ( cd dovecot-*-pigeonhole-*
+      ./autogen.sh
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
@@ -228,38 +211,19 @@ PreReq:       sqlite
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
-          --with-dovecot=`pwd`/..
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-%endif
-%if "%{with_managesieve}" == "yes"
-    #   build optional Dovecot LDA managesieve daemon
-    ( cd dovecot-%{V_managesieved_base}-managesieve-%{V_managesieved}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --mandir=%{l_prefix}/man \
-          --with-dovecot-sieve=`pwd`/../dovecot-%{V_sieve_base}-sieve-%{V_sieve} \
-          --with-dovecot=`pwd`/..
+          --with-dovecot=`pwd`/.. \
+          --with-managesieve
       %{l_make} %{l_mflags -O}
     ) || exit $?
 %endif
 
 %install
+    #   install Dovecot
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
 %if "%{with_sieve}" == "yes"
     #   install optional Dovecot LDA sieve plugin
-    ( cd dovecot-%{V_sieve_base}-sieve-%{V_sieve}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
-%endif
-%if "%{with_managesieve}" == "yes"
-    #   install optional Dovecot LDA managesieve daemon
-    ( cd dovecot-%{V_managesieved_base}-managesieve-%{V_managesieved}
+    ( cd dovecot-*-pigeonhole-*
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
 %endif
@@ -278,10 +242,12 @@ PreReq:       sqlite
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   strip installation
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/dovecot
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/README
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/dovecot*example.conf
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/dovecot
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/dovecot*example.conf
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dovecot/{,*}/*.a  >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dovecot/{,*}/*.la >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/dovecot/{,*}/*.a  >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/dovecot/{,*}/*.la >/dev/null 2>&1 || true
     strip \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/dovecot/* \
