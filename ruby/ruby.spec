@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_dist   1.9.1-p378
-%define       V_subdir 1.9.1-p378
-%define       V_opkg   1.9.1p378
+%define       V_dist   1.9.2-p0
+%define       V_subdir 1.9.2-p0
+%define       V_opkg   1.9.2p0
 
 #   package information
 Name:         ruby
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100110
+Release:      20100819
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.gz
@@ -81,6 +81,8 @@ PreReq:       ncurses, openssl, readline, zlib
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ri/*/system/IRB/*MagicFile*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ri/*/system/Set/dig*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
