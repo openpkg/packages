@@ -1,6 +1,6 @@
 Index: scp.c
---- scp.c.orig	2010-01-08 08:53:43.000000000 +0100
-+++ scp.c	2010-04-19 09:02:03.000000000 +0200
+--- scp.c.orig	2010-07-02 05:37:33.000000000 +0200
++++ scp.c	2010-08-24 18:23:07.000000000 +0200
 @@ -140,6 +140,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
@@ -13,7 +13,7 @@ Index: scp.c
  /* This is used to store the pid of ssh_program */
  pid_t do_cmd_pid = -1;
  
-@@ -326,7 +331,11 @@
+@@ -344,7 +349,11 @@
  	addargs(&args, "-oClearAllForwardings yes");
  
  	fflag = tflag = 0;
@@ -25,7 +25,7 @@ Index: scp.c
  		switch (ch) {
  		/* User-visible flags. */
  		case '1':
-@@ -389,6 +398,11 @@
+@@ -407,6 +416,11 @@
  			setmode(0, O_BINARY);
  #endif
  			break;
@@ -37,7 +37,7 @@ Index: scp.c
  		default:
  			usage();
  		}
-@@ -404,6 +418,19 @@
+@@ -422,6 +436,19 @@
  	remin = STDIN_FILENO;
  	remout = STDOUT_FILENO;
  
@@ -58,9 +58,9 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2010-03-26 01:04:09.000000000 +0100
-+++ session.c	2010-04-19 09:02:03.000000000 +0200
-@@ -1565,6 +1565,25 @@
+--- session.c.orig	2010-06-26 02:00:15.000000000 +0200
++++ session.c	2010-08-24 18:23:07.000000000 +0200
+@@ -1566,6 +1566,25 @@
  			free(tmp);
  			free(chroot_path);
  		}
@@ -88,7 +88,7 @@ Index: session.c
  		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
 Index: sftp-server.c
 --- sftp-server.c.orig	2010-01-13 12:44:06.000000000 +0100
-+++ sftp-server.c	2010-04-19 09:02:03.000000000 +0200
++++ sftp-server.c	2010-08-24 18:23:07.000000000 +0200
 @@ -1442,6 +1442,38 @@
  	logit("session opened for local user %s from [%s]",
  	    pw->pw_name, client_addr);

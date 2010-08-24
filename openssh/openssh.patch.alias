@@ -1,6 +1,6 @@
 Index: auth1.c
---- auth1.c.orig	2009-03-08 01:40:28.000000000 +0100
-+++ auth1.c	2010-04-19 09:01:38.000000000 +0200
+--- auth1.c.orig	2010-06-26 02:01:33.000000000 +0200
++++ auth1.c	2010-08-24 18:21:54.000000000 +0200
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -50,7 +50,7 @@ Index: auth1.c
  
 Index: auth2.c
 --- auth2.c.orig	2009-06-22 08:11:07.000000000 +0200
-+++ auth2.c	2010-04-19 09:01:38.000000000 +0200
++++ auth2.c	2010-08-24 18:21:54.000000000 +0200
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -99,39 +99,39 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2010-03-26 00:40:04.000000000 +0100
-+++ servconf.c	2010-04-19 09:01:38.000000000 +0200
-@@ -131,6 +131,9 @@
- 	options->zero_knowledge_password_authentication = -1;
+--- servconf.c.orig	2010-06-26 01:38:45.000000000 +0200
++++ servconf.c	2010-08-24 18:22:34.000000000 +0200
+@@ -132,6 +132,9 @@
  	options->revoked_keys_file = NULL;
  	options->trusted_user_ca_keys = NULL;
+ 	options->authorized_principals_file = NULL;
 +#ifdef USE_ALIAS
 + 	options->num_alias = 0;
 +#endif
  }
  
  void
-@@ -311,6 +314,9 @@
+@@ -312,6 +315,9 @@
  	sUsePrivilegeSeparation, sAllowAgentForwarding,
  	sZeroKnowledgePasswordAuthentication, sHostCertificate,
- 	sRevokedKeys, sTrustedUserCAKeys,
+ 	sRevokedKeys, sTrustedUserCAKeys, sAuthorizedPrincipalsFile,
 +#ifdef USE_ALIAS
 +	sAlias,
 +#endif
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -432,6 +438,9 @@
- 	{ "hostcertificate", sHostCertificate, SSHCFG_GLOBAL },
+@@ -434,6 +440,9 @@
  	{ "revokedkeys", sRevokedKeys, SSHCFG_ALL },
  	{ "trustedusercakeys", sTrustedUserCAKeys, SSHCFG_ALL },
+ 	{ "authorizedprincipalsfile", sAuthorizedPrincipalsFile, SSHCFG_ALL },
 +#ifdef USE_ALIAS
 + 	{ "alias", sAlias },
 +#endif
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1352,6 +1361,26 @@
+@@ -1358,6 +1367,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,12 +159,12 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2010-03-04 11:53:35.000000000 +0100
-+++ servconf.h	2010-04-19 09:01:38.000000000 +0200
-@@ -156,6 +156,14 @@
- 	char   *chroot_directory;
+--- servconf.h.orig	2010-05-10 03:58:03.000000000 +0200
++++ servconf.h	2010-08-24 18:22:49.000000000 +0200
+@@ -157,6 +157,14 @@
  	char   *revoked_keys_file;
  	char   *trusted_user_ca_keys;
+ 	char   *authorized_principals_file;
 +#ifdef USE_ALIAS
 +#define MAX_ALIAS 256
 +	u_int num_alias;
@@ -177,8 +177,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
---- sshd_config.5.orig	2010-03-05 00:41:45.000000000 +0100
-+++ sshd_config.5	2010-04-19 09:01:38.000000000 +0200
+--- sshd_config.5.orig	2010-07-02 05:37:17.000000000 +0200
++++ sshd_config.5	2010-08-24 18:21:54.000000000 +0200
 @@ -104,6 +104,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
