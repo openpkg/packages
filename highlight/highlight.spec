@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.16
-%define       V_dist 2.16
+%define       V_opkg 3.1
+%define       V_dist 3.1
 
 #   package information
 Name:         highlight
@@ -36,15 +36,17 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100401
+Release:      20100825
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
-Source1:      rse.style
+Source1:      rse.theme
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  boost, lua
+PreReq:       boost, lua
 
 %description
     Highlight is a utility for applying syntax highlighting to a myriad
@@ -63,6 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %build
     %{l_make} %{l_mflags} \
+        CXX="%{l_cxx}" \
+        CFLAGS="%{l_cxxflags} %{l_cppflags lua .}" \
         data_dir=%{l_prefix}/share/highlight/ \
         conf_dir=%{l_prefix}/etc/highlight/
 
@@ -81,7 +85,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/highlight/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} install -c -m 644 \
-        %{SOURCE rse.style} $RPM_BUILD_ROOT%{l_prefix}/share/highlight/themes/
+        %{SOURCE rse.theme} $RPM_BUILD_ROOT%{l_prefix}/share/highlight/themes/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/highlight/*'
