@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      20100828
-Release:      20100828
+Release:      20100829
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jslint/jslint-%{version}.tar.gz
