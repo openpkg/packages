@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      1.10.9
-Release:      20080101
+Version:      1.11.0
+Release:      20100828
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clpbar/bar_%{version}.tar.gz
