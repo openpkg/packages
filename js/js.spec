@@ -43,7 +43,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20100327
+Release:      20100829
 
 #   package options
 %option       with_file        yes
@@ -238,6 +238,7 @@ BuildPreReq:  flex, bison
     ( cd js-%{V_js}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
       strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/jslint
     ) || exit $?
 
     #   install add-on tool "jsmin"
@@ -266,10 +267,9 @@ BuildPreReq:  flex, bison
       %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
     ( cd JavaScript-JSLint-%{V_javascript_jslint}
-      mv $RPM_BUILD_ROOT%{l_prefix}/bin/jslint $RPM_BUILD_ROOT%{l_prefix}/bin/jslint-orig
       %{l_prefix}/bin/perl-openpkg install
-      mv $RPM_BUILD_ROOT%{l_prefix}/bin/jslint $RPM_BUILD_ROOT%{l_prefix}/bin/jslint-perl
-      mv $RPM_BUILD_ROOT%{l_prefix}/bin/jslint-orig $RPM_BUILD_ROOT%{l_prefix}/bin/jslint
+      mv  $RPM_BUILD_ROOT%{l_prefix}/bin/jslint \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/jslint-perl
     ) || exit $?
     ( cd JE-%{V_javascript_engine}
       %{l_prefix}/bin/perl-openpkg install
