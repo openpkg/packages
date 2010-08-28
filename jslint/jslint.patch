@@ -1,6 +1,26 @@
+Index: fulljslint.js
+--- fulljslint.js.orig	2010-08-28 23:34:51.000000000 +0200
++++ fulljslint.js	2010-08-29 01:12:57.000000000 +0200
+@@ -331,7 +331,7 @@
+             rhino      : true, // if the Rhino environment globals should be predefined
+             undef      : true, // if variables should be declared before used
+             safe       : true, // if use of some browser features should be restricted
+-            windows    : true, // if MS Windows-specigic globals should be predefined
++            windows    : true, // if MS Windows-specific globals should be predefined
+             strict     : true, // require the "use strict"; pragma
+             sub        : true, // if all forms of subscript notation are tolerated
+             white      : true, // if strict whitespace rules apply
+@@ -342,6 +342,7 @@
+ // web browser environment.
+ 
+         browser = {
++            window          : false,
+             addEventListener: false,
+             blur            : false,
+             clearInterval   : false,
 Index: json2.js
 --- json2.js.orig	2010-08-28 23:35:13.000000000 +0200
-+++ json2.js	2010-08-29 00:13:07.000000000 +0200
++++ json2.js	2010-08-29 01:12:07.000000000 +0200
 @@ -1,4 +1,3 @@
 -alert('IMPORTANT: Remove this line from json2.js before deployment.');
  /*
@@ -8,7 +28,7 @@ Index: json2.js
      2010-08-25
 Index: rhino.js
 --- rhino.js.orig	2010-08-28 23:43:04.000000000 +0200
-+++ rhino.js	2010-08-29 00:13:29.000000000 +0200
++++ rhino.js	2010-08-29 01:12:19.000000000 +0200
 @@ -10,32 +10,79 @@
  /*jslint rhino: true, strict: false */
  
@@ -38,7 +58,7 @@ Index: rhino.js
 +        rhino      : false, // if the Rhino environment globals should be predefined
 +        undef      : true,  // if variables should be declared before used
 +        safe       : false, // if use of some browser features should be restricted
-+        windows    : false, // if MS Windows-specigic globals should be predefined
++        windows    : false, // if MS Windows-specific globals should be predefined
 +        strict     : false, // require the "use strict"; pragma
 +        sub        : false, // if all forms of subscript notation are tolerated
 +        white      : true,  // if strict whitespace rules apply
