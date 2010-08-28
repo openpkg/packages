@@ -25,7 +25,7 @@
 %define       V_base        5.6
 %define       V_portable    p1
 %define       V_connect     100
-%define       V_hpn         5.5p1-hpn13v9
+%define       V_hpn         5.6p1-hpn13v10
 
 #   package information
 Name:         openssh
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20100824
+Release:      20100828
 
 #   package options
 %option       with_fsl          yes
