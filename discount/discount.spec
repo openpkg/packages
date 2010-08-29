@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_discount               1.6.6
-%define       V_git                    gecf0b01
-%define       V_subdir                 9dabdb8
+%define       V_discount               1.6.7
+%define       V_git                    gd795b0f
+%define       V_subdir                 46cc845
 %define       V_text_markdown          1.000031
 %define       V_text_markdown_discount 0.01
 
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_discount}
-Release:      20100810
+Release:      20100829
 
 #   package options
 %option       with_perl  no
@@ -81,10 +81,8 @@ PreReq:       perl
 
 %prep
     %setup -q -n Orc-discount-%{V_subdir}
-%if "%{with_perl}" == "yes"
     %setup -q -n Orc-discount-%{V_subdir} -T -D -a 1
     %setup -q -n Orc-discount-%{V_subdir} -T -D -a 2
-%endif
     %patch -p0
 
 %build
