@@ -30,7 +30,7 @@
 #   package information
 Name:         compass
 Summary:      SASS Stylesheet Authoring Framework
-URL:          http://compass-style.com/
+URL:          http://compass-style.org/
 Vendor:       Chris Eppstein
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
