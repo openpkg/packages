@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      GPL
-Version:      2.13
-Release:      20080101
+Version:      2.14
+Release:      20100830
 
 #   list of sources
 Source0:      http://www.billposer.org/Software/Downloads/ascii2binary-%{version}.tar.gz
