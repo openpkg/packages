@@ -615,3 +615,15 @@ Index: xml/src/XMLSuite.cc
  
  XMLSuite::XMLSuite(char *pC) : XML()  
  {
+Index: cego/Makefile.in
+--- cego/Makefile.in.orig	2010-08-21 15:57:58.000000000 +0200
++++ cego/Makefile.in	2010-08-30 15:25:22.000000000 +0200
+@@ -35,8 +35,6 @@
+ 
+ all:
+ 	( cd src; make all )	
+-	( cd samples/cgwtest; make all )
+-	( cd samples/cgplustest; make all )
+ 
+ install:
+ 	( cd src; make install )
