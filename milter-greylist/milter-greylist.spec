@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      4.3.8
-Release:      20100712
+Release:      20100901
 
 #   package options
 %option       with_fsl  yes
@@ -97,6 +97,9 @@ PreReq:       libspf2
     LIBS="$LIBS `pkg-config libcurl --libs-only-l`"
 %endif
     LIBS="$LIBS -lpcreposix -lpcre"
+    case "%{l_platform -t}" in
+        *-linux* ) LIBS="$LIBS -lbind" ;;
+    esac
     sh ./configure \
         --prefix=%{l_prefix} \
         --with-conffile=%{l_prefix}/etc/milter-greylist/greylist.conf \
