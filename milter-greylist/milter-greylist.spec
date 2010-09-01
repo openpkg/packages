@@ -98,7 +98,7 @@ PreReq:       libspf2
 %endif
     LIBS="$LIBS -lpcreposix -lpcre"
     case "%{l_platform -t}" in
-        *-linux* ) LIBS="$LIBS -lbind" ;;
+        *-linux* ) LIBS="$LIBS -lbind9" ;;
     esac
     sh ./configure \
         --prefix=%{l_prefix} \
