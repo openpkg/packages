@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_drizzle 2010.08.1717
-%define       V_date    2010-08-16
+%define       V_drizzle 2010.08.1742
+%define       V_date    2010-08-30
 
 #   package information
 Name:         drizzle
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_drizzle}
-Release:      20100818
+Release:      20100901
 
 #   package options
 %option       with_ssl      yes
