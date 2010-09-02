@@ -24,7 +24,7 @@
 #   package version
 %define       V_major       2.0
 %define       V_minor       1
-%define       V_pigeonhole  20100818
+%define       V_pigeonhole  20100902
 
 #   package information
 Name:         dovecot
@@ -70,7 +70,7 @@ BuildPreReq:  openldap
 PreReq:       openldap
 %endif
 %if "%{with_sieve}" == "yes"
-BuildPreReq:  gettext, autoconf, automake
+BuildPreReq:  gettext, autoconf, automake, libtool
 PreReq:       gettext
 %endif
 %if "%{with_pam}" == "yes"
