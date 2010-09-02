@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT-style
 Version:      2.8.4
-Release:      20100701
+Release:      20100902
 
 #   list of sources
 Source0:      http://libarchive.googlecode.com/files/libarchive-%{version}.tar.gz
