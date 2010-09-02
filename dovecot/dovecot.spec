@@ -131,14 +131,9 @@ PreReq:       sqlite
 %if "%{with_mysql}" == "yes"
     cppflags="$cppflags %{l_cppflags mysql}"
     ldflags="$ldflags %{l_ldflags mysql}"
-    sql_drivers="$sql_drivers,mysql"
 %endif
 %if "%{with_pgsql}" == "yes"
     libs="$libs -lssl -lcrypto -lcrypt"
-    sql_drivers="$sql_drivers,pgsql"
-%endif
-%if "%{with_sqlite}" == "yes"
-    sql_drivers="$sql_drivers,sqlite"
 %endif
     sql_drivers=`echo "$sql_drivers" | sed 's;^,;;'`
     CC="%{l_cc}" \
@@ -164,7 +159,6 @@ PreReq:       sqlite
 %endif
 %if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_sqlite}" == "yes"
         --with-sql \
-        --with-sql-drivers="$sql_drivers" \
 %if "%{with_mysql}" == "yes"
         --with-mysql \
 %else
@@ -182,7 +176,6 @@ PreReq:       sqlite
 %endif
 %else
         --without-sql \
-        --without-sql-drivers \
         --without-mysql \
         --without-pgsql \
         --without-sqlite \

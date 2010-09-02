@@ -1,7 +1,7 @@
 Index: configure.in
---- configure.in.orig	2010-08-16 16:28:24.000000000 +0200
-+++ configure.in	2010-08-18 16:07:08.000000000 +0200
-@@ -2089,14 +2089,14 @@
+--- configure.in.orig	2010-08-24 19:08:03.000000000 +0200
++++ configure.in	2010-09-02 11:30:08.000000000 +0200
+@@ -2090,14 +2090,14 @@
    AC_CHECK_PROG(PG_CONFIG, pg_config, pg_config, NO)
    if test $PG_CONFIG = NO; then
      # based on code from PHP
@@ -21,9 +21,9 @@ Index: configure.in
  	    PGSQL_LIBDIR=$i/$j
  	  fi
 Index: configure
---- configure.orig	2010-08-16 16:28:43.000000000 +0200
-+++ configure	2010-08-18 16:07:09.000000000 +0200
-@@ -22084,14 +22084,14 @@
+--- configure.orig	2010-08-24 19:08:29.000000000 +0200
++++ configure	2010-09-02 11:30:08.000000000 +0200
+@@ -22085,14 +22085,14 @@
  
    if test $PG_CONFIG = NO; then
      # based on code from PHP
