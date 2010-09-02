@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100825
+Release:      20100902
 
 #   package options
 %option       with_fsl          yes
@@ -70,7 +70,7 @@ BuildPreReq:  openldap
 PreReq:       openldap
 %endif
 %if "%{with_sieve}" == "yes"
-BuildPreReq:  gettext, autoconf
+BuildPreReq:  gettext, autoconf, automake
 PreReq:       gettext
 %endif
 %if "%{with_pam}" == "yes"
