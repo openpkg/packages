@@ -1,0 +1,80 @@
+Index: Makefile.in
+--- Makefile.in.orig	2010-09-02 12:46:52.000000000 +0200
++++ Makefile.in	2010-09-03 11:04:25.000000000 +0200
+@@ -127,7 +127,7 @@
+ AWK = @AWK@
+ CC = @CC@
+ CCDEPMODE = @CCDEPMODE@
+-CFLAGS = -I/usr/local/include -Wall -g -c
++CFLAGS = @CFLAGS@ @CPPFLAGS@ -c
+ CPP = @CPP@
+ CPPFLAGS = @CPPFLAGS@
+ CYGPATH_W = @CYGPATH_W@
+@@ -145,7 +145,7 @@
+ INSTALL_PROGRAM = @INSTALL_PROGRAM@
+ INSTALL_SCRIPT = @INSTALL_SCRIPT@
+ INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+-LDFLAGS = -L/usr/local/lib -lldap 
++LDFLAGS = @LDFLAGS@
+ LIBOBJS = @LIBOBJS@
+ LIBS = @LIBS@
+ LTLIBOBJS = @LTLIBOBJS@
+@@ -734,29 +734,29 @@
+ all-debug: lacctparse_debug luseradd_debug 
+ 
+ lacctparse_debug: ${OBJS} lacctparse.o
+-	${CC} ${DEBUG} ${LDFLAGS} ${OBJS} lacctparse.o -o lacctparse
++	${CC} ${DEBUG} ${LDFLAGS} ${OBJS} lacctparse.o -o lacctparse ${LIBS}
+ 
+ lacctparse: ${OBJS} lacctparse.o
+-@GSSAPI_TRUE@	${CC} ${LDFLAGS} -lssl ${OBJS} lacctparse.o -o lacctparse
+-@GSSAPI_FALSE@	${CC} ${LDFLAGS} ${OBJS} lacctparse.o -o lacctparse
++@GSSAPI_TRUE@	${CC} ${LDFLAGS} -lssl ${OBJS} lacctparse.o -o lacctparse ${LIBS}
++@GSSAPI_FALSE@	${CC} ${LDFLAGS} ${OBJS} lacctparse.o -o lacctparse ${LIBS}
+ 
+ luseradd: ${OBJS} luseradd.o
+-	${CC} ${LDFLAGS} ${OBJS} luseradd.o -o luseradd
++	${CC} ${LDFLAGS} ${OBJS} luseradd.o -o luseradd ${LIBS}
+ 
+ lgroupadd: ${OBJS} lgroupadd.o
+-	${CC} ${LDFLAGS} ${OBJS} lgroupadd.o -o lgroupadd
++	${CC} ${LDFLAGS} ${OBJS} lgroupadd.o -o lgroupadd ${LIBS}
+ 
+ luserdel: ${OBJS} luserdel.o
+-	${CC} ${LDFLAGS} ${OBJS} luserdel.o -o luserdel
++	${CC} ${LDFLAGS} ${OBJS} luserdel.o -o luserdel ${LIBS}
+ 
+ lgroupdel: ${OBJS} lgroupdel.o
+-	${CC} ${LDFLAGS} ${OBJS} lgroupdel.o -o lgroupdel
++	${CC} ${LDFLAGS} ${OBJS} lgroupdel.o -o lgroupdel ${LIBS}
+ 
+ lusermod: ${OBJS} lusermod.o
+-	${CC} ${LDFLAGS} ${OBJS} lusermod.o -o lusermod
++	${CC} ${LDFLAGS} ${OBJS} lusermod.o -o lusermod ${LIBS}
+ 
+ lgroupmod: ${OBJS} lgroupmod.o
+-	${CC} ${LDFLAGS} ${OBJS} lgroupmod.o -o lgroupmod
++	${CC} ${LDFLAGS} ${OBJS} lgroupmod.o -o lgroupmod ${LIBS}
+ 
+ @SUDOON_TRUE@sudoldap.o: uxds.h  sudoldap.c
+ @SUDOON_TRUE@	${CC} ${DEBUG} ${CFLAGS} sudoldap.c
+@@ -780,7 +780,7 @@
+ @SUDOON_TRUE@	${CC} ${LDFLAGS} ${SUOBJS} lsudomod.o -o lsudomod
+ 
+ luseradd_debug: ${OBJS} luseradd.o
+-	${CC} ${DEBUG} ${LDFLAGS} ${OBJS} luseradd.o -o luseradd
++	${CC} ${DEBUG} ${LDFLAGS} ${OBJS} luseradd.o -o luseradd ${LIBS}
+ 
+ strings.o: uxds.h uxds_strings.h strings.c
+ 	${CC} ${DEBUG} ${CFLAGS} strings.c
+Index: uxds.h
+--- uxds.h.orig	2010-09-02 12:46:53.000000000 +0200
++++ uxds.h	2010-09-03 11:02:57.000000000 +0200
+@@ -24,7 +24,6 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/time.h>		/* struct timeval: OpenLDAP future use */
+-#include <parse_time.h>
+ #include <errno.h>		/* ENOMEM, etc. */
+ #include <ctype.h>
+ #include <err.h>
