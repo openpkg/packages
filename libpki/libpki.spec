@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      0.2.0
-Release:      20090122
+Version:      0.5.1
+Release:      20100904
 
 #   package options
 %option       with_ldap   no
@@ -40,7 +40,8 @@ Release:      20090122
 %option       with_mysql  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libpki/libpki-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/openca/libpki/libpki-%{version}.tar.gz
+Patch0:       libpki.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -81,12 +82,13 @@ PreReq:       mysql
 %track
     prog libpki = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/libpki/files/
+        url       = http://www.openca.org/projects/libpki/sources.shtml
         regex     = libpki-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

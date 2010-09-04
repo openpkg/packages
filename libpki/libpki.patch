@@ -1,0 +1,27 @@
+Index: configure
+--- configure.orig	2010-09-03 02:00:58.000000000 +0200
++++ configure	2010-09-04 10:25:45.000000000 +0200
+@@ -13796,6 +13796,11 @@
+ 	enablemysql=no
+    fi
+ 
++   if [ "${enablemysql}" = "no" ] ; then
++       mysql_cflags=""
++       mysql_ldflags=""
++       mysql_ldadd=""
++   fi
+    if ! [ "${enablemysql}" = "no" ] ; then
+ 
+ 
+@@ -13964,6 +13969,11 @@
+ 	enablepg=no
+    fi
+ 
++   if [ "${enablepg}" = "no" ] ; then
++       pg_cflags=""
++       pg_ldflags=""
++       pg_ldadd=""
++   fi
+    if ! [ "${enablepg}" = "no" ] ; then
+ 
+ # Check whether --with-pg-prefix was given.
