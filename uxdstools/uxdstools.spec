@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 0.6
-%define       V_dist 0.6-dev
+%define       V_opkg   0.6
+%define       V_dist   0.6
+%define       V_subdir 0.6.0
 
 #   package information
 Name:         uxdstools
@@ -36,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100903
+Release:      20100904
 
 #   list of sources
 Source0:      http://uxdstools.mikro-net.com/uxdstools-%{V_dist}.tar.gz
@@ -64,7 +65,7 @@ PreReq:       openldap, openssl
     }
 
 %prep
-    %setup -q -n uxdstools-%{V_dist}
+    %setup -q -n uxdstools-%{V_subdir}
     %patch -p0
 
 %build
