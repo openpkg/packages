@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100902
+Release:      20100904
 
 #   package options
 %option       with_fsl          yes
