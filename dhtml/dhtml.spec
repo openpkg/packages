@@ -72,6 +72,7 @@
 %define       V_mochaui                  0.9.7
 %define       V_pure                     bc00883
 %define       V_ddbelatedpng             0.0.8a
+%define       V_skywriter                0.9a1
 
 #   package information
 Name:         dhtml
@@ -84,7 +85,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20100831
+Release:      20100904
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -137,7 +138,8 @@ Source46:     http://mootools.net/download/get/mootools-%{V_mootools}-core-yc.js
 Source47:     http://github.com/downloads/mui/mochaui/mochaui-%{V_mochaui}.zip
 Source48:     http://download.github.com/pure-pure-%{V_pure}.zip
 Source49:     http://www.dillerdesign.com/experiment/DD_belatedPNG/DD_belatedPNG_%{V_ddbelatedpng}.js
-Source50:     dhtml.txt
+Source50:     http://ftp.mozilla.org/pub/mozilla.org/labs/bespin/Embedded/BespinEmbedded-%{V_skywriter}.tar.gz
+Source51:     dhtml.txt
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
@@ -399,6 +401,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
         url       = http://www.dillerdesign.com/experiment/DD_belatedPNG/
         regex     = DD_belartedPNG_(__VER__)\.js
     }
+    prog dhtml:skywriter = {
+        version   = %{V_skywriter}
+        url       = http://mozillalabs.com/skywriter/
+        regex     = BespinEmbedded-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c -T
@@ -444,6 +451,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_prefix}/bin/unzip -q -x %{SOURCE44}
     %{l_prefix}/bin/unzip -q -x %{SOURCE47}
     %{l_prefix}/bin/unzip -q -x %{SOURCE48}
+    %setup -q -T -D -a 50
 
 %build
 
@@ -487,7 +495,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/mootools \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/mochaui \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/pure \
-        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ddbelatedpng
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ddbelatedpng \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/skywriter
     ( echo "Alias /openpkg-dhtml/ %{l_prefix}/share/dhtml/"
       echo "<Directory %{l_prefix}/share/dhtml/>"
       echo "    Options       Indexes"
@@ -651,6 +660,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -m 644 \
         %{SOURCE DD_belatedPNG_%{V_ddbelatedpng}.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ddbelatedpng/ddbelatedpng.js
+    cp -rp BespinEmbedded-%{V_skywriter}/prebuilt/* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/skywriter/
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/skywriter/*uncompressed*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
