@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 0.3.1
+%define       V_dist 0.3-1
+
 #   package information
 Name:         goaccess
 Summary:      Apache Access Log Real-Time Reporting
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.2
-Release:      20100726
+Version:      %{V_opkg}
+Release:      20100904
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/goaccess/goaccess-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/goaccess/goaccess-%{V_dist}.tar.gz
 Patch0:       goaccess.patch
 
 #   build information
@@ -52,13 +56,13 @@ PreReq:       ncurses, glib2, geoip
 
 %track
     prog goaccess = {
-        version   = %{version}
-        url       = http://sourceforge.net/projects/goaccess/files/
+        version   = %{V_dist}
+        url       = http://goaccess.prosoftcorp.com/download
         regex     = goaccess-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n goaccess-%{V_dist}
     %patch -p0
 
 %build
