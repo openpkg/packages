@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.6.2
-Release:      20100902
+Release:      20100905
 
 #   list of sources
 Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{version}.tar.gz
@@ -58,8 +58,8 @@ PreReq:       boost, pcre, js
 %track
     prog mongodb = {
         version   = %{version}
-        url       = http://www.mongodb.org/display/DOCS/Downloads
-        regex     = mongodb-src-r(__VER__)\.tar\.gz
+        url       = http://www.mongodb.org/downloads
+        regex     = mongodb-src-r(\d+\.[02468]\.\d+)\.tar\.gz
     }
 
 %prep
