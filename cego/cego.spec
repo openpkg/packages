@@ -24,10 +24,10 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_cego  2.6.11
-%define       V_base  1.1.32
-%define       V_xml   1.0.20
-%define       V_jdbc  1.2.20
+%define       V_cego     2.6.12
+%define       V_lfc      1.1.33
+%define       V_lfcxml   1.0.21
+%define       V_jdbc     1.2.20
 
 #   package information
 Name:         cego
@@ -40,14 +40,14 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20100830
+Release:      20100906
 
 #   package options
 %option       with_jdbc   no
 
 #   list of sources
-Source0:      http://www.lemke-it.com/base-%{V_base}.tar.gz
-Source1:      http://www.lemke-it.com/xml-%{V_xml}.tar.gz
+Source0:      http://www.lemke-it.com/lfc-%{V_lfc}.tar.gz
+Source1:      http://www.lemke-it.com/lfcxml-%{V_lfcxml}.tar.gz
 Source2:      http://www.lemke-it.com/cego-%{V_cego}.tar.gz
 Source3:      http://www.lemke-it.com/cegojdbc-%{V_jdbc}.jar
 Patch0:       cego.patch
@@ -73,15 +73,15 @@ PreReq:       java, JAVA-JDK
     node and this node gets the active node for the tableset.
 
 %track
-    prog cego:base = {
-        version   = %{V_base}
+    prog cego:lfc = {
+        version   = %{V_lfc}
         url       = http://www.lemke-it.com/opensource.html
         regex     = base-(__VER__)\.tar\.gz
     }
-    prog cego:xml = {
-        version   = %{V_xml}
+    prog cego:lfcxml = {
+        version   = %{V_lfcxml}
         url       = http://www.lemke-it.com/opensource.html
-        regex     = xml-(__VER__)\.tar\.gz
+        regex     = lfcxml-(__VER__)\.tar\.gz
     }
     prog cego:cego = {
         version   = %{V_cego}
@@ -101,7 +101,7 @@ PreReq:       java, JAVA-JDK
     %patch -p0
 
 %build
-    ( cd base
+    ( cd lfc-%{V_lfc}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
@@ -112,24 +112,24 @@ PreReq:       java, JAVA-JDK
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
     ) || exit $?
-    ( cd xml
+    ( cd lfcxml-%{V_lfcxml}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
       export CXXFLAGS="%{l_cxxflags -O}"
-      export CPPFLAGS="%{l_cppflags} -I`pwd`/../base/src"
-      export LDFLAGS="%{l_ldflags} -L`pwd`/../base/src"
+      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfc-%{V_lfc}/src"
+      export LDFLAGS="%{l_ldflags} -L`pwd`/../lfc-%{V_lfc}/src"
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
     ) || exit $?
-    ( cd cego
+    ( cd cego-%{V_cego}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
       export CXXFLAGS="%{l_cxxflags -O}"
-      export CPPFLAGS="%{l_cppflags} -I`pwd`/../base/src -I`pwd`/../xml/src"
-      export LDFLAGS="%{l_ldflags} -L`pwd`/../base/src -L`pwd`/../xml/src"
+      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfc-%{V_lfc}/src -I`pwd`/../lfcxml-%{V_lfcxml}/src"
+      export LDFLAGS="%{l_ldflags} -L`pwd`/../lfc-%{V_lfc}/src -L`pwd`/../lfcxml-%{V_lfcxml}/src"
       export LIBS=""
       case "%{l_platform -t}" in
           *-linux*   ) LIBS="$LIBS -lcrypt" ;;
@@ -146,13 +146,13 @@ PreReq:       java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/cego
-    ( cd base
+    ( cd lfc-%{V_lfc}
       %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
-    ( cd xml
+    ( cd lfcxml-%{V_lfcxml}
       %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
-    ( cd cego
+    ( cd cego-%{V_cego}
       %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
 %if "%{with_jdbc}" == "yes"
@@ -162,8 +162,6 @@ PreReq:       java, JAVA-JDK
         %{SOURCE cegojdbc-%{V_jdbc}.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/lib/cego/cego.jar
 %endif
-    mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
-       $RPM_BUILD_ROOT%{l_prefix}/include/cego/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
