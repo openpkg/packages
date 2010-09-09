@@ -1,6 +1,6 @@
-Index: DBD-SQLite-1.29/Makefile.PL
---- DBD-SQLite-1.29/Makefile.PL.orig	2010-01-08 10:08:29.000000000 +0100
-+++ DBD-SQLite-1.29/Makefile.PL	2010-07-07 14:08:49.000000000 +0200
+Index: DBD-SQLite-1.30_06/Makefile.PL
+--- DBD-SQLite-1.30_06/Makefile.PL.orig	2010-09-09 03:44:01.000000000 +0200
++++ DBD-SQLite-1.30_06/Makefile.PL	2010-09-09 22:26:22.000000000 +0200
 @@ -17,46 +17,9 @@
  	return @_;
  }
@@ -42,13 +42,13 @@ Index: DBD-SQLite-1.29/Makefile.PL
 -	require DBI;
 -};
 -if ( $@ or DBI->VERSION < $DBI_required ) {
--	print "DBI 1.57 is required to configure this module, please install it or upgrade your CPAN/CPANPLUS shell\n";
+-	print "DBI 1.57 is required to configure this module; please install it or upgrade your CPAN/CPANPLUS shell.\n";
 -	exit(0);
 -}
  
  # See if we have a C compiler
  # The following code is adapted from Module::Install::Can
-@@ -198,17 +161,17 @@
+@@ -194,17 +157,17 @@
  # Prepare Compiler Options
  
  my @CC_LIBS = ();
@@ -72,9 +72,55 @@ Index: DBD-SQLite-1.29/Makefile.PL
  if ( $sqlite_inc ) {
  	push @CC_INC, "-I$sqlite_inc";
  }
+Index: DBD-SQLite-1.30_06/SQLiteXS.h
+--- DBD-SQLite-1.30_06/SQLiteXS.h.orig	2010-09-09 03:44:01.000000000 +0200
++++ DBD-SQLite-1.30_06/SQLiteXS.h	2010-09-09 22:26:23.000000000 +0200
+@@ -19,6 +19,5 @@
+ #include <dbd_xsh.h>
+ 
+ #include "sqlite3.h"
+-#include "fts3_tokenizer.h"
+ 
+ #endif
+Index: DBD-SQLite-1.30_06/dbdimp.c
+--- DBD-SQLite-1.30_06/dbdimp.c.orig	2010-09-09 03:44:01.000000000 +0200
++++ DBD-SQLite-1.30_06/dbdimp.c	2010-09-09 22:26:23.000000000 +0200
+@@ -501,6 +501,7 @@
+  * EXPERIMENTAL bindings for FTS3 TOKENIZERS
+  * ====================================================================== */
+ 
++#if 0
+ typedef struct perl_tokenizer {  
+   sqlite3_tokenizer base;
+   SV *coderef;                 /* the perl tokenizer is a coderef that takes
+@@ -759,6 +760,7 @@
+   perl_tokenizer_Close,
+   perl_tokenizer_Next
+ };
++#endif
+ 
+ 
+ /*
+@@ -766,6 +768,7 @@
+ */
+ int sqlite_db_register_fts3_perl_tokenizer(pTHX_ SV *dbh)
+ {
++#if 0
+   D_imp_dbh(dbh);
+ 
+   int rc;
+@@ -783,6 +786,8 @@
+   sqlite3_step(pStmt);
+ 
+   return sqlite3_finalize(pStmt);
++#endif
++  return 0;
+ }
+ 
+ 
 Index: DBD-Sybase-1.10/dbdimp.c
 --- DBD-Sybase-1.10/dbdimp.c.orig	2010-04-10 14:05:36.000000000 +0200
-+++ DBD-Sybase-1.10/dbdimp.c	2010-07-07 14:08:21.000000000 +0200
++++ DBD-Sybase-1.10/dbdimp.c	2010-09-09 22:26:22.000000000 +0200
 @@ -836,22 +836,22 @@
  #endif
  #if defined(CS_VERSION_150)
@@ -105,7 +151,7 @@ Index: DBD-Sybase-1.10/dbdimp.c
  	if (cs_config(context, CS_SET, CS_MESSAGE_CB,
 Index: DBD-mysql-4.013/dbdimp.h
 --- DBD-mysql-4.013/dbdimp.h.orig	2009-09-15 03:57:53.000000000 +0200
-+++ DBD-mysql-4.013/dbdimp.h	2010-07-07 14:08:21.000000000 +0200
++++ DBD-mysql-4.013/dbdimp.h	2010-09-09 22:26:22.000000000 +0200
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
@@ -116,7 +162,7 @@ Index: DBD-mysql-4.013/dbdimp.h
  
 Index: SQL-Statement-1.23/Makefile.PL
 --- SQL-Statement-1.23/Makefile.PL.orig	2009-11-20 21:31:06.000000000 +0100
-+++ SQL-Statement-1.23/Makefile.PL	2010-07-07 14:08:21.000000000 +0200
++++ SQL-Statement-1.23/Makefile.PL	2010-09-09 22:26:22.000000000 +0200
 @@ -3,52 +3,6 @@
  use strict;
  require ExtUtils::MakeMaker;
@@ -177,7 +223,7 @@ Index: SQL-Statement-1.23/Makefile.PL
 +
 Index: SQL-Translator-0.11002/Makefile.PL
 --- SQL-Translator-0.11002/Makefile.PL.orig	2009-08-28 14:08:09.000000000 +0200
-+++ SQL-Translator-0.11002/Makefile.PL	2010-07-07 14:08:21.000000000 +0200
++++ SQL-Translator-0.11002/Makefile.PL	2010-09-09 22:26:23.000000000 +0200
 @@ -14,7 +14,7 @@
      'Carp::Clan'               => 0,
      'IO::Dir'                  => 0,
