@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Auditing
 License:      BSD
-Version:      1.6.1
-Release:      20100305
+Version:      1.6.2
+Release:      20100909
 
 #   package options
 %option       with_fsl  yes
