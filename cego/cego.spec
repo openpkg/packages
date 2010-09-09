@@ -24,9 +24,9 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_cego     2.6.12
+%define       V_cego     2.6.13
 %define       V_lfc      1.1.33
-%define       V_lfcxml   1.0.21
+%define       V_lfcxml   1.0.22
 %define       V_jdbc     1.2.20
 
 #   package information
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20100906
+Release:      20100909
 
 #   package options
 %option       with_jdbc   no
@@ -111,24 +111,26 @@ PreReq:       java, JAVA-JDK
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
+      ln -s src lfc
     ) || exit $?
     ( cd lfcxml-%{V_lfcxml}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
       export CXXFLAGS="%{l_cxxflags -O}"
-      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfc-%{V_lfc}/src"
+      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfc-%{V_lfc} -I`pwd`/../lfc-%{V_lfc}/src"
       export LDFLAGS="%{l_ldflags} -L`pwd`/../lfc-%{V_lfc}/src"
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
+      ln -s src lfc
     ) || exit $?
     ( cd cego-%{V_cego}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
       export CXXFLAGS="%{l_cxxflags -O}"
-      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfc-%{V_lfc}/src -I`pwd`/../lfcxml-%{V_lfcxml}/src"
+      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfc-%{V_lfc} -I`pwd`/../lfc-%{V_lfc}/src -I`pwd`/../lfcxml-%{V_lfcxml} -I`pwd`/../lfcxml-%{V_lfcxml}/src"
       export LDFLAGS="%{l_ldflags} -L`pwd`/../lfc-%{V_lfc}/src -L`pwd`/../lfcxml-%{V_lfcxml}/src"
       export LIBS=""
       case "%{l_platform -t}" in
