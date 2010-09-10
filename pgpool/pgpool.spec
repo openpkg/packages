@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_openpkg      3.0rc1
-%define       V_pgpool       3.0-RC1
-%define       V_pgpool_dir   2792
+%define       V_openpkg      3.0
+%define       V_pgpool       3.0
+%define       V_pgpool_dir   2798
 
 #   package information
 Name:         pgpool
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20100908
+Release:      20100910
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-II-%{V_pgpool}.tar.gz
