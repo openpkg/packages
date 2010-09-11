@@ -28,7 +28,7 @@
 %define       V_genshi        0.6
 %define       V_html5lib      0.90
 %define       V_django_major  1.2
-%define       V_django        1.2.2
+%define       V_django        1.2.3
 
 #   package information
 Name:         python-www
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100909
+Release:      20100911
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
