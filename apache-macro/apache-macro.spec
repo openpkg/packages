@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      1.1.10
-Release:      20080819
+Version:      1.1.11
+Release:      20100911
 
 #   list of sources
 Source0:      http://www.coelho.net/mod_macro/mod_macro-%{version}.tar.gz
