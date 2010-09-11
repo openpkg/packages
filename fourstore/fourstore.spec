@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.0.3
-Release:      20100425
+Version:      1.0.4
+Release:      20100911
 
 #   list of sources
 Source0:      http://4store.org/download/4store-v%{version}.tar.gz
