@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
-Version:      5.097
-Release:      20090906
+Version:      5.098
+Release:      20100911
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz
