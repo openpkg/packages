@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Diagram
 License:      GPL
-Version:      4.4.0
-Release:      20100314
+Version:      4.4.1
+Release:      20100912
 
 #   package options
 %option       with_x11 no
