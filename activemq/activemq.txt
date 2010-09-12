@@ -38,9 +38,6 @@
                         <subscriptionRecoveryPolicy>
                             <timedSubscriptionRecoveryPolicy recoverDuration="60000"/>
                         </subscriptionRecoveryPolicy>
-                        <pendingMessageLimitStrategy>
-                            <constantPendingMessageLimitStrategy limit="10"/>
-                        </pendingMessageLimitStrategy>
                     </policyEntry>
                 </policyEntries>
             </policyMap>
@@ -116,17 +113,102 @@
         password="${activemq.password}"
     />
 
-    <jetty xmlns="http://mortbay.com/schemas/jetty/1.0">
-        <connectors>
-            <nioConnector host="localhost" port="8161"/>
-        </connectors>
-        <handlers>
-            <webAppContext contextPath="/openpkg-activemq/admin" resourceBase="@l_prefix@/share/activemq/admin" logUrlOnStart="true"/>
-            <webAppContext contextPath="/openpkg-activemq/service" resourceBase="@l_prefix@/share/activemq/service" logUrlOnStart="true"/>
-            <!-- <webAppContext contextPath="/openpkg-activemq/demo" resourceBase="@l_prefix@/share/activemq/demo" logUrlOnStart="true"/> -->
-            <!-- <webAppContext contextPath="/openpkg-activemq/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/> -->
-        </handlers>
-    </jetty>
+    <!-- Embedded Jetty for admin console, REST and AJAX APIs -->
+    <bean id="securityLoginService" class="org.eclipse.jetty.security.HashLoginService">
+        <property name="name" value="ActiveMQRealm"/>
+        <property name="config" value="file:///@l_prefix@/etc/activemq/jetty.properties"/>
+    </bean>
+    <bean id="securityConstraint" class="org.eclipse.jetty.http.security.Constraint">
+        <property name="name" value="BASIC"/>
+        <property name="roles" value="admin"/>
+        <property name="authenticate" value="false"/>
+    </bean>
+    <bean id="securityConstraintMapping" class="org.eclipse.jetty.security.ConstraintMapping">
+        <property name="constraint" ref="securityConstraint"/>
+        <property name="pathSpec" value="/*"/>
+    </bean>
+    <bean id="securityHandler" class="org.eclipse.jetty.security.ConstraintSecurityHandler">
+        <property name="loginService" ref="securityLoginService"/>
+        <property name="authenticator">
+            <bean class="org.eclipse.jetty.security.authentication.BasicAuthenticator"/>
+        </property>
+        <property name="constraintMappings">
+            <list>
+                <ref bean="securityConstraintMapping"/>
+            </list>
+        </property>
+        <property name="handler">
+            <bean id="sec" class="org.eclipse.jetty.server.handler.HandlerCollection">
+                <property name="handlers">
+                    <list>
+                        <bean class="org.eclipse.jetty.webapp.WebAppContext">
+                            <property name="contextPath" value="/openpkg-activemq/admin"/>
+                            <property name="resourceBase" value="@l_prefix@/share/activemq/admin"/>
+                            <property name="logUrlOnStart" value="true"/>
+                        </bean>
+                        <bean class="org.eclipse.jetty.webapp.WebAppContext">
+                            <property name="contextPath" value="/openpkg-activemq/camel"/>
+                            <property name="resourceBase" value="@l_prefix@/share/activemq/camel"/>
+                            <property name="logUrlOnStart" value="true"/>
+                        </bean>
+                        <bean class="org.eclipse.jetty.webapp.WebAppContext">
+                            <property name="contextPath" value="/openpkg-activemq/service"/>
+                            <property name="resourceBase" value="@l_prefix@/share/activemq/service"/>
+                            <property name="logUrlOnStart" value="true"/>
+                        </bean>
+                        <!--
+                        <bean class="org.eclipse.jetty.webapp.WebAppContext">
+                            <property name="contextPath" value="/openpkg-activemq/demo"/>
+                            <property name="resourceBase" value="@l_prefix@/share/activemq/demo"/>
+                            <property name="logUrlOnStart" value="true"/>
+                        </bean>
+                        <bean class="org.eclipse.jetty.webapp.WebAppContext">
+                            <property name="contextPath" value="/openpkg-activemq/fileserver"/>
+                            <property name="resourceBase" value="@l_prefix@/share/activemq/fileserver"/>
+                            <property name="logUrlOnStart" value="true"/>
+                            <property name="parentLoaderPriority" value="true"/>
+                        </bean>
+                        <bean class="org.eclipse.jetty.server.handler.ResourceHandler">
+                            <property name="directoriesListed" value="false"/>
+                            <property name="welcomeFiles">
+                                <list>
+                                    <value>index.html</value>
+                                </list>
+                            </property>
+                            <property name="resourceBase" value="@l_prefix@/share/activemq/"/>
+                        </bean>
+                        -->
+                        <bean id="defaultHandler" class="org.eclipse.jetty.server.handler.DefaultHandler">
+                            <property name="serveIcon" value="false"/>
+                        </bean>
+                    </list>
+                </property>
+            </bean>
+        </property>
+    </bean>
+    <bean id="contexts" class="org.eclipse.jetty.server.handler.ContextHandlerCollection">
+    </bean>
+    <bean id="Server" class="org.eclipse.jetty.server.Server" init-method="start" destroy-method="stop">
+        <property name="connectors">
+            <list>
+                <bean id="Connector" class="org.eclipse.jetty.server.nio.SelectChannelConnector">
+                    <property name="host" value="localhost" />
+                    <property name="port" value="8161" />
+                </bean>
+            </list>
+        </property>
+        <property name="handler">
+            <bean id="handlers" class="org.eclipse.jetty.server.handler.HandlerCollection">
+                <property name="handlers">
+                    <list>
+                        <ref bean="contexts" />
+                        <ref bean="securityHandler" />
+                    </list>
+                </property>
+            </bean>
+        </property>
+    </bean>
+
 </beans>
 </file>
 <file name="activemq.properties">
@@ -136,6 +218,15 @@
 
 activemq.username=system
 activemq.password=manager
+
+</file>
+<file name="jetty.properties">
+##
+##  jetty.properties: ActiveMQ configuration properties
+##
+
+# username: password[, rolename ...]
+admin: admin, admin
 
 </file>
 <file name="log4j.properties">

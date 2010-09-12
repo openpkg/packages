@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      5.4.0
-Release:      20100818
+Release:      20100912
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/activemq \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/endorsed \
         $RPM_BUILD_ROOT%{l_prefix}/share/activemq/service/WEB-INF \
         $RPM_BUILD_ROOT%{l_prefix}/var/activemq/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/activemq/log \
@@ -81,6 +81,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
         bin/run.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/
     cp -rp lib \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/
+    cp -rp lib/jaxb-api-*.jar \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/endorsed/
     cp -rp webapps/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/activemq/
 
