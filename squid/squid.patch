@@ -1,15 +1,3 @@
-Index: configure
---- configure.orig	2009-11-23 04:11:00 +0100
-+++ configure	2010-01-05 17:30:54 +0100
-@@ -24069,7 +24069,7 @@
- #define USE_ECAP 1
- _ACEOF
- 
--    ECAP_LIBS="ecap/libecap.la $ECAP_LIBS"
-+    ECAP_LIBS="adaptation/ecap/libecap.la $ECAP_LIBS"
-     use_adaptation=yes
- else
- 
 Index: errors/Makefile.in
 --- errors/Makefile.in.orig	2009-11-23 04:10:30 +0100
 +++ errors/Makefile.in	2010-01-05 17:32:19 +0100
@@ -56,18 +44,6 @@ Index: errors/alias-link.sh
 +		${LN} -s ${DIR}/${base} ${DESTDIR}${DIR}/${alia} || exit 1
  	done
  done
-Index: src/Makefile.in
---- src/Makefile.in.orig	2009-11-23 04:10:37 +0100
-+++ src/Makefile.in	2010-01-05 17:30:54 +0100
-@@ -1407,7 +1407,7 @@
- LIBADD_DL = @LIBADD_DL@
- LIBLTDL = @LIBLTDL@
- LIBOBJS = @LIBOBJS@
--LIBS = @LIBS@
-+LIBS = @ECAP_LIBS@ @LIBS@
- LIBSASL = @LIBSASL@
- LIBTOOL = @LIBTOOL@
- LIB_DB = @LIB_DB@
 Index: src/Debug.h
 --- src/Debug.h.orig	2010-08-01 16:01:38.000000000 +0200
 +++ src/Debug.h	2010-08-02 20:03:29.000000000 +0200

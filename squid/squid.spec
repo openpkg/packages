@@ -21,8 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: with_ecap=yes still does not build
-
 #   package version
 %define       V_maj  3
 %define       V_min  1
@@ -39,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20100904
+Release:      20100912
 
 #   package options
 %option       with_fsl        yes
@@ -111,7 +109,11 @@ BuildPreReq:  libecap
     CFLAGS="%{l_cflags -O} -pthread" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_fsl_ldflags} -pthread" \
+%if "%{with_ecap}" == "yes"
+    LIBS="-lecap %{l_fsl_libs}" \
+%else
     LIBS="%{l_fsl_libs}" \
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/squid \
