@@ -22,9 +22,9 @@ Index: libpwmd-6.0.2/src/pinentry.c
  static pwm_t *gpwm;
  static int gelapsed, gtimeout;
  static gpg_error_t grc;
-Index: pwmd-2.16/src/Makefile.am
---- pwmd-2.16/src/Makefile.am.orig	2010-03-20 00:12:23.000000000 +0100
-+++ pwmd-2.16/src/Makefile.am	2010-03-21 09:25:44.000000000 +0100
+Index: pwmd-2.17/src/Makefile.am
+--- pwmd-2.17/src/Makefile.am.orig	2010-03-20 00:12:23.000000000 +0100
++++ pwmd-2.17/src/Makefile.am	2010-03-21 09:25:44.000000000 +0100
 @@ -4,11 +4,12 @@
  pwmd_SOURCES = pwmd.c pwmd.h xml.c xml.h pwmd_error.c pwmd_error.h commands.c \
  	       commands.h common.h cache.c cache.h gettext.h misc.c misc.h \
