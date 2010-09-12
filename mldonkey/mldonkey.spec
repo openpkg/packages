@@ -86,7 +86,6 @@ PreReq:       ocaml, gd, png, jpeg
 
 %install
     #   install main program and addons
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \

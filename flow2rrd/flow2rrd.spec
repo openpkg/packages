@@ -84,7 +84,6 @@ PreReq:       rrdtool, rrdtool::with_perl = yes, apache
 
 %install
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   install storage wrapper

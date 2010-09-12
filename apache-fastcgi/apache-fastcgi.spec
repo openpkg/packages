@@ -80,7 +80,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, apache
 
 %install
     #   install module
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/apache

@@ -100,7 +100,6 @@ PreReq:       libnet, libxml, uuid, glib2, snmp, curl, openssl, gettext, libicon
 
 %install
     #   install package components
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   strip down installation

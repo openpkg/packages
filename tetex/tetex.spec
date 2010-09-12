@@ -92,7 +92,6 @@ PreReq:       X11, xaw3d
 
     #   teTeX requires the texmf stuff to be already in place
     #   for building and installing the source parts.
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/texmf
     %{l_gzip} -d -c %{SOURCE tetex-texmf-%{V_texmf}.tar.gz} |\
@@ -214,7 +213,6 @@ PreReq:       X11, xaw3d
 %install
     #   reinstall teTeX texmf stuff
     #   (because RPM 5 implicitly removes $RPM_BUILD_ROOT at begin of %install)
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/texmf
     %{l_gzip} -d -c %{SOURCE tetex-texmf-%{V_texmf}.tar.gz} |\

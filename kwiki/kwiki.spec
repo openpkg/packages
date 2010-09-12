@@ -718,7 +718,6 @@ PreReq:       perl-text, perl-mail, perl-vcs, perl-gd, perl-xml
 
 %install
     #   prepare installation
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 
     #   install Kwiki components

@@ -132,7 +132,6 @@ PreReq:       ODBC
 
 %install
     #   create installation hierarchy
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/radius/raddb \

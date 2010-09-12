@@ -122,7 +122,6 @@ PreReq:       db >= 4.2
 
 %install
     #   create installation area
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/drac \
         $RPM_BUILD_ROOT%{l_prefix}/var/drac \

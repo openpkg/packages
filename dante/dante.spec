@@ -81,7 +81,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     #   install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   strip down installation

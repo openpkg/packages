@@ -113,7 +113,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     #   install HUGS
-    rm -rf $RPM_BUILD_ROOT
     ( cd hugs%{V_base}-%{V_rel_month_name}%{V_rel_year}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?

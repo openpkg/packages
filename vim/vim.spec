@@ -203,7 +203,6 @@ PreReq:       ruby
 
 %install
     #   perform package installation procedure
-    rm -rf $RPM_BUILD_ROOT
     ( cd vim%{V_vs}/src
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \

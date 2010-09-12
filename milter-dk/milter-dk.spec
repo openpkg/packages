@@ -85,7 +85,6 @@ PreReq:       fsl
 
 %install
     #   create installation hierarchy
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \

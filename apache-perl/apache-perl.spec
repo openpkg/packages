@@ -102,7 +102,6 @@ PreReq:       apache, perl
 
 %install
     #   install toolkit
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup

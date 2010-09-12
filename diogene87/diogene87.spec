@@ -119,7 +119,6 @@ PreReq:       X11, gtk
 
 %install
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
 %if "%{with_x11}" == "yes"

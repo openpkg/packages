@@ -186,7 +186,6 @@ PreReq:       glib2 >= %{V_glib_major}, pango >= %{V_pango_major}, atk >= %{V_at
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/gtk2
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"

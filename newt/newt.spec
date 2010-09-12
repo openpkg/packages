@@ -103,7 +103,6 @@ PreReq:       slang, gettext, libiconv, popt
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     ( cd newt-%{V_major}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?

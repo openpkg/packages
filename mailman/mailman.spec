@@ -95,7 +95,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, python, MTA
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT DIRSETGID=true
 
     #   create additional directories

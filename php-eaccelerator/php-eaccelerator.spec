@@ -103,7 +103,6 @@ PreReq:       apache, apache-php
 
 %install
     #   create installation hierarchy
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/php-eaccelerator \

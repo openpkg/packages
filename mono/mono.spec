@@ -124,7 +124,6 @@ Conflicts:    pnet
         Makefile */Makefile */*/Makefile
 
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   activate executables

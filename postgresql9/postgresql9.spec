@@ -249,7 +249,6 @@ PreReq:       uuid
         src/pl/plpgsql/src/Makefile
 
 %build
-    rm -rf $RPM_BUILD_ROOT
 
     #   configure package
     echo "ac_cv_func_isinf=no" >config.cache

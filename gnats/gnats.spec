@@ -123,7 +123,6 @@ PreReq:       perl
 
 %install
     #   install toolkit
-    rm -rf $RPM_BUILD_ROOT
     ( cd gnats-%{V_gnats}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?

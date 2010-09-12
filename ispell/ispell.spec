@@ -141,7 +141,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man \

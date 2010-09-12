@@ -542,7 +542,6 @@ PreReq:       tidy
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
 
     #   move CGI executale

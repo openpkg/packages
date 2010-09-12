@@ -78,7 +78,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     #   install library
-    rm -rf $RPM_BUILD_ROOT
     ( cd src
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?

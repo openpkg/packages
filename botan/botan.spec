@@ -81,7 +81,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
         OWNER=`%{l_shtool} echo -e '%u'` \
@@ -96,5 +95,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

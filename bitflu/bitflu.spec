@@ -60,7 +60,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-crypto, perl-sys, perl-ut
 
 %install
     #   create installation hierarchy
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \

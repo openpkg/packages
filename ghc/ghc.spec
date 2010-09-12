@@ -155,7 +155,6 @@ PreReq:       gmp
 
 %install
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     if [ -f %{l_prefix}/bin/ghc ]; then
         #   install the stage 1
         m_target="install stage=1"

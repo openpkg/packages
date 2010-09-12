@@ -60,7 +60,6 @@ PreReq:       gcc >= 4.2, gcc::with_java = yes, ecj, fastjar, gjdoc
 
 %install
     #   create installation hierarchy
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/java-gcj/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/java-gcj/include \

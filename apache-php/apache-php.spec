@@ -547,7 +547,6 @@ PreReq:       tidy
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install-sapi INSTALL_ROOT=$RPM_BUILD_ROOT
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/libphp5.so \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/mod_php.so

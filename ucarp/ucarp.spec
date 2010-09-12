@@ -96,7 +96,6 @@ PreReq:       fsl
 
 %install
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install-strip AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   create directory structure

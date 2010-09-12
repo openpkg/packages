@@ -153,7 +153,6 @@ PreReq:       PAM
 
 %install
     #   create installation filesystem structure
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd \

@@ -96,7 +96,6 @@ PreReq:       db, openssl
 
 %install
     #   create installation hierarchy
-    rm -rf $RPM_BUILD_ROOT
     export SGE_ROOT=$RPM_BUILD_ROOT%{l_prefix}/libexec/sge
     %{l_shtool} mkdir -f -p -m 755 $SGE_ROOT
 

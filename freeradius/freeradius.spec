@@ -175,7 +175,6 @@ PreReq:       snmp
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/freeradius
     %{l_make} %{l_mflags} install \

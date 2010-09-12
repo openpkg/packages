@@ -111,7 +111,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     #   install library
-    rm -rf $RPM_BUILD_ROOT
     ( cd build_unix
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \

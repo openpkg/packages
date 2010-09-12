@@ -103,7 +103,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
          $RPM_BUILD_ROOT%{l_prefix}/lib/elm
     %{l_shtool} subst \

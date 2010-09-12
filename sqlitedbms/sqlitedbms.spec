@@ -84,7 +84,6 @@ PreReq:       sqlite >= 3.3, pcre, openssl
 
 %install
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}

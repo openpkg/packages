@@ -78,7 +78,6 @@ PreReq:       xerces-c::with_threads = no
     %patch -p0
 
 %build
-    rm -rf $RPM_BUILD_ROOT
     ( XALANCROOT=`pwd`
       XERCESCROOT=%{l_prefix}
       export XALANCROOT XERCESCROOT

@@ -372,7 +372,6 @@ PreReq:       unixodbc, sqlite, sqlite::with_odbc = yes
 
 %install
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
         INSTALL_PREFIX=%{l_prefix}

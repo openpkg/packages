@@ -82,7 +82,6 @@ PreReq:       vorbis-libs, speex, theora
 
 %install
     #   install library
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   strip down installation

@@ -97,7 +97,6 @@ PreReq:       zlib, png, tiff, jpeg, libiconv
 
 %install
     #   install package
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     for contrib in stc ogl; do
         ( cd contrib/src/$contrib

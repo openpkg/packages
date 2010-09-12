@@ -68,7 +68,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www, MTA
 %install
 
     #   create installation area
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/usemod \

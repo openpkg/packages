@@ -67,7 +67,6 @@ PreReq:       python, python-net, python-crypto
 
 %install
     #   install programs
-    rm -rf $RPM_BUILD_ROOT
     HOME=`pwd` %{l_prefix}/bin/python \
         setup.py install \
         --root=$RPM_BUILD_ROOT \

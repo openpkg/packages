@@ -81,7 +81,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
         *-linux*   ) os="6"  ;;
         * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
     esac
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/webmin \

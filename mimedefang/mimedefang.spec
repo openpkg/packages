@@ -112,7 +112,6 @@ PreReq:       clamav
 
 %install
     #   install program
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install RPM_INSTALL_ROOT=$RPM_BUILD_ROOT
 
     #   install run-command script
