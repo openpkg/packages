@@ -32,10 +32,11 @@ Class:        PLUS
 Group:        Writing
 License:      GPL
 Version:      3.8
-Release:      20080101
+Release:      20100912
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
+Patch0:       ascii.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -59,6 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O}
