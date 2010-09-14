@@ -28,7 +28,7 @@
     samba_usable="unknown"
     samba_active="no"
     rcService samba enable yes && \
-    samba_signal 0 && samba_active="yes"
+        samba_signal 0 && samba_active="yes"
     echo "samba_enable=\"$samba_enable\""
     echo "samba_usable=\"$samba_usable\""
     echo "samba_active=\"$samba_active\""
