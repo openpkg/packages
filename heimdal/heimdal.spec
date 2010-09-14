@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      1.3.3
-Release:      20100530
+Version:      1.4
+Release:      20100914
 
 #   package options
 %option       with_fsl     yes
@@ -146,7 +146,7 @@ Conflicts:    kerberos
         --disable-shared
 
     #   build toolkit
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     #   install toolkit
