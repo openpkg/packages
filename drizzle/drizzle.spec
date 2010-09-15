@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_drizzle 2010.08.1742
-%define       V_date    2010-08-30
+%define       V_drizzle 2010.09.1764
+%define       V_date    2010-09-13
 
 #   package information
 Name:         drizzle
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_drizzle}
-Release:      20100901
+Release:      20100915
 
 #   package options
 %option       with_ssl      yes
 
 #   list of sources
-Source0:      http://launchpad.net/drizzle/dexter/%{V_date}/+download/drizzle-%{V_drizzle}.tar.gz
+Source0:      http://launchpad.net/drizzle/elliott/%{V_date}/+download/drizzle-%{V_drizzle}.tar.gz
 Source1:      rc.drizzle
 Source2:      drizzle.cnf
 Patch0:       drizzle.patch
@@ -58,7 +58,10 @@ PreReq:       openssl
 %endif
 
 %description
-    Drizzle...
+    Drizzle is a database optimized for Cloud and Network applications.
+    It is being designed for massive concurrency on modern
+    multi-cpu/core architecture. The code is originally derived from
+    MySQL.
 
 %track
     prog drizzle = {
