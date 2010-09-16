@@ -68,7 +68,7 @@
 %define       V_raphael                  1.5.2
 %define       V_svgweb                   2010-08-10-Owlephant-1
 %define       V_canto                    0.13
-%define       V_mootools                 1.2.4
+%define       V_mootools                 1.2.5
 %define       V_mochaui                  0.9.7
 %define       V_pure                     bc00883
 %define       V_ddbelatedpng             0.0.8a
@@ -85,7 +85,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20100909
+Release:      20100916
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
