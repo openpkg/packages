@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.99.65
-Release:      20100609
+Version:      1.0.1
+Release:      20100917
 
 #   package options
 %option       with_kerberos   no
