@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major       2.0
-%define       V_minor       2
+%define       V_minor       3
 %define       V_pigeonhole  20100909
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100909
+Release:      20100918
 
 #   package options
 %option       with_fsl          yes
@@ -59,8 +59,8 @@ Patch0:       dovecot.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, MTA, x509
-BuildPreReq:  libiconv, openssl
-PreReq:       libiconv, openssl
+BuildPreReq:  libiconv, openssl, zlib, bzip2
+PreReq:       libiconv, openssl, zlib, bzip2
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
