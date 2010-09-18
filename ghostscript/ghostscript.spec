@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       8.70
-%define       V_comp       870
+%define       V_real       9.00
+%define       V_comp       900
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 %define       V_jpeg       8b
@@ -33,7 +33,7 @@
 #   package information
 Name:         ghostscript
 Summary:      Ghostscript, Postscript and PDF Rendering Engine
-URL:          http://www.ghostscript.com/
+URL:          http://ghostscript.com/
 Vendor:       Aladdin Enterprises
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -41,14 +41,14 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20100626
+Release:      20100918
 
 #   package options
 %option       with_x11     yes
 %option       with_a4      yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ghostscript/ghostscript-%{V_real}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/ghostscript/ghostscript-%{V_real}.tar.gz
 Source1:      http://www.ijg.org/files/jpegsrc.v%{V_jpeg}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/sourceforge/libpng/libpng-%{V_png}.tar.gz
 Source3:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
@@ -76,7 +76,7 @@ PreReq:       X11
     prog ghostscript = {
         version   = %{version}
         url       = http://sourceforge.net/projects/ghostscript/files/
-        regex     = ghostscript-(__VER__)\.tar\.bz2
+        regex     = ghostscript-(__VER__)\.tar\.gz
     }
     prog ghostscript:jpegsrc = {
         version   = v%{V_jpeg}
@@ -110,7 +110,7 @@ PreReq:       X11
     mtcflags=""
     mtldflags=""
     case "%{l_platform -t}" in
-        *-freebsd* ) mtcflags=""; mtldflags="-lc_r"     ;;
+        *-freebsd* ) mtcflags=""; mtldflags="-lpthread" ;;
         *-linux*   ) mtcflags=""; mtldflags="-lpthread" ;;
         *-sunos*   ) mtcflags=""; mtldflags="-lpthread" ;;
     esac
