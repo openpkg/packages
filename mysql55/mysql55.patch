@@ -1,29 +1,28 @@
 Index: include/Makefile.in
---- include/Makefile.in.orig	2010-03-24 21:30:12.000000000 +0100
-+++ include/Makefile.in	2010-07-27 11:04:45.000000000 +0200
-@@ -416,15 +416,15 @@
- 			decimal.h errmsg.h my_global.h my_net.h \
+--- include/Makefile.in.orig	2010-09-17 22:48:37.000000000 +0200
++++ include/Makefile.in	2010-09-20 14:24:46.000000000 +0200
+@@ -423,15 +423,14 @@
  			my_getopt.h sslopt-longopts.h my_dir.h \
  			sslopt-vars.h sslopt-case.h sql_common.h keycache.h \
--			m_ctype.h my_attribute.h $(HEADERS_GEN_CONFIGURE) \
-+			m_ctype.h my_attribute.h rijndael.h sha1.h my_aes.h $(HEADERS_GEN_CONFIGURE) \
- 			$(HEADERS_GEN_MAKE) probes_mysql.h probes_mysql_nodtrace.h
+ 			m_ctype.h my_attribute.h my_compiler.h \
+-			$(HEADERS_GEN_CONFIGURE) $(HEADERS_GEN_MAKE) \
++			$(HEADERS_GEN_CONFIGURE) $(HEADERS_GEN_MAKE) rijndael.h sha1.h sha2.h my_aes.h \
+ 			probes_mysql.h probes_mysql_nodtrace.h
  
- noinst_HEADERS = config-win.h config-netware.h lf.h my_bit.h \
- 			heap.h my_bitmap.h my_uctype.h \
+ noinst_HEADERS = lf.h my_bit.h \
+ 			heap.h my_bitmap.h my_uctype.h password.h \
  			myisam.h myisampack.h myisammrg.h ft_global.h\
- 			mysys_err.h my_base.h help_start.h help_end.h \
--			my_nosys.h my_alarm.h queues.h rijndael.h sha1.h \
--			my_aes.h my_tree.h my_trie.h hash.h thr_alarm.h \
-+			my_nosys.h my_alarm.h queues.h \
-+			my_tree.h my_trie.h hash.h thr_alarm.h \
+ 			mysys_err.h my_base.h \
+-			my_nosys.h my_alarm.h queues.h rijndael.h sha1.h sha2.h \
+-			my_aes.h my_tree.h hash.h thr_alarm.h \
++			my_nosys.h my_alarm.h queues.h my_tree.h hash.h thr_alarm.h \
  			thr_lock.h t_ctype.h violite.h my_md5.h base64.h \
  			my_handler.h my_time.h service_versions.h \
  			my_rdtsc.h mysql/psi/psi_abi_v1.h mysql/psi/psi_abi_v2.h \
 Index: mysys/default.c
---- mysys/default.c.orig	2010-03-24 21:22:01.000000000 +0100
-+++ mysys/default.c	2010-07-27 10:53:40.000000000 +0200
-@@ -1156,8 +1156,7 @@
+--- mysys/default.c.orig	2010-09-17 22:48:14.000000000 +0200
++++ mysys/default.c	2010-09-20 11:04:46.000000000 +0200
+@@ -1148,8 +1148,7 @@
  
  #else
  
@@ -34,23 +33,23 @@ Index: mysys/default.c
  #if defined(DEFAULT_SYSCONFDIR)
    if (DEFAULT_SYSCONFDIR[0])
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2010-03-24 21:22:04.000000000 +0100
-+++ scripts/mysql_config.sh	2010-07-27 10:53:40.000000000 +0200
-@@ -104,9 +104,9 @@
+--- scripts/mysql_config.sh.orig	2010-09-17 22:48:14.000000000 +0200
++++ scripts/mysql_config.sh	2010-09-20 14:25:12.000000000 +0200
+@@ -106,9 +106,9 @@
  
  # Create options 
  # We intentionally add a space to the beginning and end of lib strings, simplifies replace later
 -libs=" $ldflags -L$pkglibdir -lmysqlclient @ZLIB_DEPS@ @NON_THREADED_LIBS@"
 +libs=" $ldflags -L$pkglibdir -lmysqlclient -lmysys @ZLIB_DEPS@ @NON_THREADED_LIBS@"
  libs="$libs @openssl_libs@ @STATIC_NSS_FLAGS@ "
--libs_r=" $ldflags -L$pkglibdir -lmysqlclient_r @ZLIB_DEPS@ @LIBS@ @openssl_libs@ "
-+libs_r=" $ldflags -L$pkglibdir -lmysqlclient_r -lmysys @ZLIB_DEPS@ @LIBS@ @openssl_libs@ "
+-libs_r=" $ldflags -L$pkglibdir -lmysqlclient_r @ZLIB_DEPS@ @CLIENT_LIBS@ @openssl_libs@ "
++libs_r=" $ldflags -L$pkglibdir -lmysqlclient_r -lmysys @ZLIB_DEPS@ @CLIENT_LIBS@ @openssl_libs@ "
  embedded_libs=" $ldflags -L$pkglibdir -lmysqld @LIBDL@ @ZLIB_DEPS@ @LIBS@ @WRAPLIBS@ @openssl_libs@ "
  
  if [ -r "$pkglibdir/libmygcc.a" ]; then
 Index: scripts/mysql_system_tables_data.sql
---- scripts/mysql_system_tables_data.sql.orig	2010-03-24 21:22:05.000000000 +0100
-+++ scripts/mysql_system_tables_data.sql	2010-07-27 10:53:40.000000000 +0200
+--- scripts/mysql_system_tables_data.sql.orig	2010-09-17 22:48:14.000000000 +0200
++++ scripts/mysql_system_tables_data.sql	2010-09-20 11:04:46.000000000 +0200
 @@ -11,8 +11,6 @@
  -- Fill "db" table with default grants for anyone to
  -- access database 'test' and 'test_%' if "db" table didn't exist
@@ -61,9 +60,9 @@ Index: scripts/mysql_system_tables_data.sql
  DROP TABLE tmp_db;
  
 Index: sql/Makefile.in
---- sql/Makefile.in.orig	2010-03-24 21:30:19.000000000 +0100
-+++ sql/Makefile.in	2010-07-27 10:53:40.000000000 +0200
-@@ -583,7 +583,7 @@
+--- sql/Makefile.in.orig	2010-09-17 22:48:39.000000000 +0200
++++ sql/Makefile.in	2010-09-20 11:04:46.000000000 +0200
+@@ -593,7 +593,7 @@
  
  mysqld_DEPENDENCIES = @mysql_plugin_libs@ $(SUPPORTING_LIBS) libndb.la \
  	$(am__append_2)
