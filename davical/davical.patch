@@ -1,6 +1,6 @@
-Index: davical-0.9.9/dba/appuser_permissions.txt
---- davical-0.9.9/dba/appuser_permissions.txt.orig	2010-03-22 00:12:51.000000000 +0100
-+++ davical-0.9.9/dba/appuser_permissions.txt	2010-04-17 17:45:40.000000000 +0200
+Index: davical-0.9.9.2/dba/appuser_permissions.txt
+--- davical-0.9.9.2/dba/appuser_permissions.txt.orig	2010-04-19 02:32:58.000000000 +0200
++++ davical-0.9.9.2/dba/appuser_permissions.txt	2010-09-21 17:32:46.000000000 +0200
 @@ -17,49 +17,53 @@
  #
  
@@ -93,13 +93,13 @@ Index: davical-0.9.9/dba/appuser_permissions.txt
 +     principal_type
 +  TO davical;
  
-Index: davical-0.9.9/inc/always.php.in
---- davical-0.9.9/inc/always.php.in.orig	2010-04-01 11:21:58.000000000 +0200
-+++ davical-0.9.9/inc/always.php.in	2010-04-17 17:44:07.000000000 +0200
-@@ -115,20 +115,8 @@
- * access which could break DAViCal completely by causing output to start
+Index: davical-0.9.9.2/inc/always.php.in
+--- davical-0.9.9.2/inc/always.php.in.orig	2010-09-21 03:40:44.000000000 +0200
++++ davical-0.9.9.2/inc/always.php.in	2010-09-21 18:20:41.000000000 +0200
+@@ -117,20 +117,8 @@
  * too early.
  */
+ ob_start( );
 -if ( @file_exists('/etc/davical/'.$_SERVER['SERVER_NAME'].'-conf.php') ) {
 -  include('/etc/davical/'.$_SERVER['SERVER_NAME'].'-conf.php');
 -}
