@@ -1,7 +1,7 @@
 Index: src/Makefile.shlib
---- src/Makefile.shlib.orig	2009-01-05 10:27:19 +0100
-+++ src/Makefile.shlib	2009-07-12 11:40:16 +0200
-@@ -339,7 +339,7 @@
+--- src/Makefile.shlib.orig	2010-07-06 05:55:33.000000000 +0200
++++ src/Makefile.shlib	2010-09-21 08:58:56.000000000 +0200
+@@ -329,7 +329,7 @@
  
  .PHONY: all-lib all-static-lib all-shared-lib
  
@@ -11,9 +11,9 @@ Index: src/Makefile.shlib
  # no static library when building a dynamically loadable module
  all-lib: all-static-lib
 Index: src/backend/Makefile
---- src/backend/Makefile.orig	2009-01-01 18:23:34 +0100
-+++ src/backend/Makefile	2009-07-12 11:40:16 +0200
-@@ -32,7 +32,7 @@
+--- src/backend/Makefile.orig	2010-07-05 20:54:37.000000000 +0200
++++ src/backend/Makefile	2010-09-21 08:58:56.000000000 +0200
+@@ -41,7 +41,7 @@
  LIBS := $(filter-out -lpgport, $(LIBS)) $(LDAP_LIBS_BE)
  
  # The backend doesn't need everything that's in LIBS, however
@@ -23,9 +23,9 @@ Index: src/backend/Makefile
  ##########################################################################
  
 Index: src/include/port.h
---- src/include/port.h.orig	2009-06-11 16:49:08 +0200
-+++ src/include/port.h	2009-07-12 11:40:16 +0200
-@@ -360,7 +360,7 @@
+--- src/include/port.h.orig	2010-05-15 16:44:13.000000000 +0200
++++ src/include/port.h	2010-09-21 08:58:56.000000000 +0200
+@@ -374,7 +374,7 @@
  extern int	getopt(int nargc, char *const * nargv, const char *ostr);
  #endif
  
@@ -35,35 +35,38 @@ Index: src/include/port.h
  #endif
  
 Index: src/makefiles/Makefile.freebsd
---- src/makefiles/Makefile.freebsd.orig	2008-11-14 11:22:47 +0100
-+++ src/makefiles/Makefile.freebsd	2009-07-12 11:41:40 +0200
-@@ -16,7 +16,7 @@
- 
+--- src/makefiles/Makefile.freebsd.orig	2010-07-05 20:54:38.000000000 +0200
++++ src/makefiles/Makefile.freebsd	2010-09-21 09:00:42.000000000 +0200
+@@ -17,7 +17,7 @@
+ # Rule for building a shared library from a single .o file
  %.so: %.o
  ifdef ELF_SYSTEM
--	$(CC) $(CFLAGS) -shared -o $@ $<
-+	$(CC) $(CFLAGS) $(LDFLAGS) -shared -o $@ $< $(SHLIB_LINK)
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $<
++	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $< $(SHLIB_LINK)
  else
  	$(LD) $(LDREL) $(LDOUT) $<.obj -x $<
  	@echo building shared object $@
 Index: src/makefiles/Makefile.linux
---- src/makefiles/Makefile.linux.orig	2008-11-14 11:22:47 +0100
-+++ src/makefiles/Makefile.linux	2009-07-12 11:42:16 +0200
-@@ -11,4 +11,4 @@
- endif
+--- src/makefiles/Makefile.linux.orig	2010-07-05 20:54:38.000000000 +0200
++++ src/makefiles/Makefile.linux	2010-09-21 09:01:01.000000000 +0200
+@@ -14,4 +14,4 @@
  
+ # Rule for building a shared library from a single .o file
  %.so: %.o
--	$(CC) $(CFLAGS) -shared -o $@ $<
-+	$(CC) $(CFLAGS) $(LDFLAGS) -shared -o $@ $< $(SHLIB_LINK)
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $<
++	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $< $(SHLIB_LINK)
 Index: src/makefiles/Makefile.solaris
---- src/makefiles/Makefile.solaris.orig	2009-07-12 11:40:16 +0200
-+++ src/makefiles/Makefile.solaris	2009-07-12 11:42:07 +0200
-@@ -18,7 +18,7 @@
- 
+--- src/makefiles/Makefile.solaris.orig	2010-07-05 20:54:38.000000000 +0200
++++ src/makefiles/Makefile.solaris	2010-09-21 09:01:22.000000000 +0200
+@@ -19,9 +19,9 @@
+ # Rule for building a shared library from a single .o file
  %.so: %.o
  ifeq ($(GCC), yes)
--	$(CC) $(CFLAGS) -shared -o $@ $<
-+	$(CC) $(CFLAGS) $(LDFLAGS) -shared -o $@ $< $(SHLIB_LINK)
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $<
++	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $< $(SHLIB_LINK)
  else
- 	$(CC) $(CFLAGS) -G -o $@ $<
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -G -o $@ $<
++	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -G -o $@ $< $(SHLIB_LINK)
  endif
+ 
+ sqlmansect = 5sql

@@ -22,14 +22,14 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.4.4
-%define       V_postgresql_dist 8.4.4
-%define       V_postgresql_dir  8.4.4
+%define       V_postgresql      9.0.0
+%define       V_postgresql_dist 9.0.0
+%define       V_postgresql_dir  9.0.0
 %define       V_libpqxx         3.1
 %define       V_perl            5.10.0
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.04.0200
-%define       V_pgjdbc          8.4-702
+%define       V_pgjdbc          9.0-801
 %define       V_slony1_major    1.2
 %define       V_slony1_minor    21
 %define       V_pgcluster       1.9.0rc5
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20100909
+Release:      20100921
 
 #   package options
 %option       with_server       yes
@@ -436,7 +436,7 @@ PreReq:       uuid
 
     #   perform standard installation procedure
     cp /dev/null register.txt
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install install-docs DESTDIR=$RPM_BUILD_ROOT
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
