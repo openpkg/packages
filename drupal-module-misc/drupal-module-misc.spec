@@ -191,7 +191,7 @@
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-1.2
 %define       V_module_xstandard           6.x-1.1
-%define       V_module_yui                 6.x-1.2
+%define       V_module_yui                 6.x-1.3
 %define       V_module_yui_calendar        6.x-1.1-4
 %define       V_module_yui_editor          6.x-2.33
 %define       V_module_yuimenu             6.x-1.2
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100918
+Release:      20100921
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
