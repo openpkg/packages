@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      GPL
-Version:      2.6.3
-Release:      20100402
+Version:      2.7
+Release:      20100921
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
@@ -61,6 +61,7 @@ PreReq:       pcre
 %build
     ( echo "ac_cv_header_libintl_h=no"
       echo "gt_cv_func_gnugettext1_libintl=no"
+      echo "am_cv_func_iconv=no"
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -75,6 +76,8 @@ PreReq:       pcre
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-included-gettext \
+        --without-libintl-prefix \
+        --without-libiconv-prefix \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
