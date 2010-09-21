@@ -23,8 +23,8 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_gdata         2.0.11.final
-%define       V_gdata_subdir  2.0.11
+%define       V_gdata         2.0.12
+%define       V_gdata_subdir  2.0.12
 
 #   package information
 Name:         python-google
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_python}
-Release:      20100801
+Release:      20100921
 
 #   list of sources
 Source0:      http://gdata-python-client.googlecode.com/files/gdata-%{V_gdata}.tar.gz
