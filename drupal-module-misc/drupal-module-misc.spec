@@ -108,7 +108,7 @@
 %define       V_module_jtooltips           6.x-1.8
 %define       V_module_jq_maphilight       6.x-1.0
 %define       V_module_jump                6.x-1.0
-%define       V_module_lightbox2           6.x-1.9
+%define       V_module_lightbox2           6.x-1.10
 %define       V_module_link                6.x-2.9
 %define       V_module_local_menu          6.x-1.7
 %define       V_module_logging_alerts      6.x-1.4
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100921
+Release:      20100923
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
