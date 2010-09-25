@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.6
-%define       V_dist R-3.6-201006080911
+%define       V_opkg 3.6.1
+%define       V_dist R-3.6.1-201009090800
 
 #   package information
 Name:         jarprocessor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      EPL
 Version:      %{V_opkg}
-Release:      20100625
+Release:      20100925
 
 #   list of sources
 Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/jarprocessor.jar
