@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.48
-Release:      20100111
+Version:      0.49
+Release:      20100925
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
+Source0:      http://www-e.uni-magdeburg.de/jschulen/ocr/gocr-%{version}.tar.gz
 Patch0:       gocr.patch
 
 #   build information
@@ -78,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, X11, netpbm, transfig
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        bin/gocr \
+        src/gocr \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         man/man1/gocr.1 \
