@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL/GPL
-Version:      1.0.10
-Release:      20100111
+Version:      1.0.11
+Release:      20100926
 
 #   list of sources
 Source0:      http://download.librdf.org/source/redland-%{version}.tar.gz
