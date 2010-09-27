@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   4.2.2f
-%define       V_subdir 4.2.2
+%define       V_dist   4.2.3f
+%define       V_subdir 4.2.3
 
 #   package information
 Name:         gle
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Diagram
 License:      BSD
 Version:      %{V_dist}
-Release:      20100110
+Release:      20100927
 
 #   package options
 %option       with_x11  no
