@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 1.4
-%define       V_minor 05
+%define       V_major 2.0
+%define       V_minor 01
 
 #   package information
 Name:         maradns
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        DNS
 License:      MIT-style
 Version:      %{V_major}.%{V_minor}
-Release:      20100926
+Release:      20100929
 
 #   package options
 %option       with_authonly  no
 
 #   list of sources
-Source0:      http://www.maradns.org/download/%{V_major}/%{version}/maradns-%{version}.tar.gz
+Source0:      http://www.maradns.org/download/%{V_major}/%{version}/maradns-%{version}.tar.bz2
 Source1:      rc.maradns
 Source2:      mararc
 
@@ -68,9 +68,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     #   configure program
 %if "%{with_authonly}" == "yes"
-    ./configure --authonly
+    ./configure --authonly || true
 %else
-    ./configure
+    ./configure || true
 %endif
 
     #   build program
