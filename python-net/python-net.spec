@@ -31,7 +31,7 @@
 %define       V_celery_c      d23e2ba
 %define       V_carrot_v      0.10.4
 %define       V_carrot_c      308587f
-%define       V_ghettoq       0.4.4
+%define       V_ghettoq       0.4.5
 
 #   package information
 Name:         python-net
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100828
+Release:      20100929
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
