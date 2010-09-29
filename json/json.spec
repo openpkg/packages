@@ -27,7 +27,7 @@
 %define       V_api_c3  0.8
 %define       V_api_pl1 2.26
 %define       V_api_pl2 0.03
-%define       V_api_pl3 0.46
+%define       V_api_pl3 0.47
 %define       V_api_pl4 2.2311
 %define       V_api_pl5 0.011
 %define       V_api_js1 20091209
