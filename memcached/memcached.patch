@@ -1,6 +1,6 @@
 Index: libmemcached-0.43/Makefile.in
---- libmemcached-0.43/Makefile.in.orig	2010-07-31 17:35:06.000000000 +0200
-+++ libmemcached-0.43/Makefile.in	2010-07-31 17:35:09.000000000 +0200
+--- libmemcached-0.43/Makefile.in.orig	2010-07-29 00:34:16.000000000 +0200
++++ libmemcached-0.43/Makefile.in	2010-09-29 19:42:31.000000000 +0200
 @@ -79,10 +79,7 @@
  	clients/memerror$(EXEEXT) clients/memflush$(EXEEXT) \
  	clients/memrm$(EXEEXT) clients/memstat$(EXEEXT) \
@@ -31,9 +31,20 @@ Index: libmemcached-0.43/Makefile.in
  @HAVE_LIBGTEST_TRUE@am__EXEEXT_2 = unittests/unittests$(EXEEXT)
  @HAVE_LIBEVENT_TRUE@am__EXEEXT_3 = example/memcached_light$(EXEEXT)
  PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
+Index: memcached-1.4.5/configure
+--- memcached-1.4.5/configure.orig	2010-04-03 23:26:12.000000000 +0200
++++ memcached-1.4.5/configure	2010-09-29 19:43:23.000000000 +0200
+@@ -7914,7 +7914,6 @@
+ elif test "$GCC" = "yes"
+ then
+   GCC_VERSION=`$CC -dumpversion`
+-  CFLAGS="$CFLAGS -Wall -Werror -pedantic -Wmissing-prototypes -Wmissing-declarations -Wredundant-decls"
+   case $GCC_VERSION in
+     4.4.*)
+     CFLAGS="$CFLAGS -fno-strict-aliasing"
 Index: memcached-1.4.5/memcached.h
---- memcached-1.4.5/memcached.h.orig	2009-07-09 19:16:24.000000000 +0200
-+++ memcached-1.4.5/memcached.h	2010-07-31 17:34:55.000000000 +0200
+--- memcached-1.4.5/memcached.h.orig	2010-04-03 09:07:16.000000000 +0200
++++ memcached-1.4.5/memcached.h	2010-09-29 19:42:31.000000000 +0200
 @@ -12,6 +12,7 @@
  #include <sys/types.h>
  #include <sys/socket.h>
@@ -43,13 +54,13 @@ Index: memcached-1.4.5/memcached.h
  #include <event.h>
  #include <netdb.h>
 Index: memcached-1.4.5/thread.c
---- memcached-1.4.5/thread.c.orig	2009-07-09 19:16:24.000000000 +0200
-+++ memcached-1.4.5/thread.c	2010-07-31 17:34:55.000000000 +0200
-@@ -598,6 +598,7 @@
+--- memcached-1.4.5/thread.c.orig	2010-04-03 09:07:16.000000000 +0200
++++ memcached-1.4.5/thread.c	2010-09-29 19:42:31.000000000 +0200
+@@ -602,6 +602,7 @@
          perror("Can't allocate thread descriptors");
          exit(1);
      }
 +    memset(threads, 0, sizeof(LIBEVENT_THREAD) * nthreads);
  
-     threads[0].base = main_base;
-     threads[0].thread_id = pthread_self();
+     dispatcher_thread.base = main_base;
+     dispatcher_thread.thread_id = pthread_self();
