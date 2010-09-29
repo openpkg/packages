@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Security
 License:      Artistic
-Version:      2.8.16
-Release:      20100303
+Version:      2.8.17
+Release:      20100929
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cracklib/cracklib-%{version}.tar.gz
@@ -43,7 +43,6 @@ Source4:      http://www.freebsd.org/cgi/cvsweb.cgi/~checkout~/src/share/dict/we
 Source5:      http://www.freebsd.org/cgi/cvsweb.cgi/~checkout~/src/share/dict/web2a
 Source6:      http://www.freebsd.org/cgi/cvsweb.cgi/~checkout~/src/share/dict/propernames
 Source7:      Makefile
-Patch0:       cracklib.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -63,7 +62,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, make
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure library
