@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 2.8.1
-%define       V_dist 2.8.1.RC1
+%define       V_dist 2.8.1.RC2
 
 #   package information
 Name:         scala
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20100922
+Release:      20100930
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{V_dist}.tgz
