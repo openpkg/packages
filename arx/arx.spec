@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_arxtools 0.5.2
-%define       V_libarxx  0.7.9
+%define       V_libarxx  0.7.10
 
 #   package information
 Name:         arx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_arxtools}.%{V_libarxx}
-Release:      20090812
+Release:      20100930
 
 #   list of sources
 Source0:      http://arx.googlecode.com/files/arxtools-%{V_arxtools}.tar.bz2
