@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.03
-Release:      20080704
+Version:      1.07
+Release:      20101001
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/rvm/rvm_%{version}.tar.gz
