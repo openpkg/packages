@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Data
 License:      GPL
-Version:      0.71
-Release:      20100202
+Version:      0.80
+Release:      20101001
 
 #   list of sources
 Source0:      http://people.freedesktop.org/~hadess/shared-mime-info-%{version}.tar.bz2
