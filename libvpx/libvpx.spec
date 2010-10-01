@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.9.1
-Release:      20100618
+Version:      0.9.2
+Release:      20101001
 
 #   list of sources
-Source0:      http://webm.googlecode.com/files/libvpx-%{version}.tar.bz2
+Source0:      http://webm.googlecode.com/files/libvpx-v%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
