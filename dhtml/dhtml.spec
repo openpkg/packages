@@ -72,7 +72,7 @@
 %define       V_mochaui                  0.9.7
 %define       V_pure                     bc00883
 %define       V_ddbelatedpng             0.0.8a
-%define       V_skywriter                0.9a1
+%define       V_skywriter                0.9a2
 
 #   package information
 Name:         dhtml
@@ -85,7 +85,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20101001
+Release:      20101002
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
