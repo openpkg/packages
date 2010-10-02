@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.4
-%define       V_dist  4_4
+%define       V_opkg  4.4.2
+%define       V_dist  4_4_2
 
 #   package information
 Name:         icu
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20100728
+Release:      20101002
 
 #   list of sources
 Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
