@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      0.9.21
-Release:      20100730
+Version:      0.9.22
+Release:      20101003
 
 #   list of sources
-Source0:      http://orient.googlecode.com/files/orient-database-%{version}.zip
+Source0:      http://orient.googlecode.com/files/orientdb-%{version}.zip
 Source1:      orientdb-console.sh
 Source2:      orientdb-server.sh
 Source3:      rc.orientdb
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog orientdb = {
         version   = %{version}
         url       = http://code.google.com/p/orient/downloads/list?q=label:database
-        regex     = orient-database-(__VER__)\.zip
+        regex     = orientdb-(__VER__)\.zip
     }
 
 %prep
@@ -75,11 +75,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
     #   install default configuration
     %{l_shtool} install -c -m 644 \
-        config/orient-server-config.xml \
+        config/orientdb-server-config.xml \
         $RPM_BUILD_ROOT%{l_prefix}/etc/orientdb/
     %{l_shtool} install -c -m 644 \
         -e 's;\.\./log/orient-server\.log;%{l_prefix}/var/orientdb/log/orientdb.log;' \
-        config/orient-server-log.properties \
+        config/orientdb-server-log.properties \
         $RPM_BUILD_ROOT%{l_prefix}/etc/orientdb/
 
     #   install program components
