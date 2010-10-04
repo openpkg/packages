@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_lua    5.1
-%define       V_rexlib 2.4.0
-%define       V_subdir 3599
+%define       V_rexlib 2.5
+%define       V_subdir 4656
 
 #   package information
 Name:         lua-regex
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_rexlib}
-Release:      20080805
+Release:      20101004
 
 #   list of sources
 Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/lrexlib-%{V_rexlib}.zip
@@ -65,18 +65,17 @@ PreReq:       lua, pcre
     }
 
 %prep
-    %setup -q -T -c
-    unzip -q -x %{SOURCE0}
+    %setup -q -c
 
 %build
-    (   cd lrexlib-*/src/pcre
-        %{l_make} %{l_mflags} -f rex_pcre.mak \
+    (   cd src/pcre
+        %{l_make} %{l_mflags} \
             CC="%{l_cc} %{l_cflags -O}" \
             INC_LUA="%{l_cppflags lua .}" \
             LIB_LUA="%{l_ldflags} -llua"
     ) || exit $?
-    (   cd lrexlib-*/src/posix
-        %{l_make} %{l_mflags} -f rex_posix.mak \
+    (   cd src/posix
+        %{l_make} %{l_mflags} \
             CC="%{l_cc} %{l_cflags -O}" \
             INC_LUA="%{l_cppflags lua .}" \
             LIB_LUA="%{l_ldflags} -llua"
@@ -87,11 +86,11 @@ PreReq:       lua, pcre
         $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua} \
         $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/regex
     %{l_shtool} install -c -m 644 \
-        lrexlib-*/src/pcre/rex_pcre.so.* $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/rex_pcre.so
+        src/pcre/rex_pcre.so.* $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/rex_pcre.so
     %{l_shtool} install -c -m 644 \
-        lrexlib-*/src/posix/rex_posix.so.* $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/rex_posix.so
+        src/posix/rex_posix.so.* $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/rex_posix.so
     %{l_shtool} install -c -m 644 \
-        lrexlib-*/doc/* $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/regex/
+        doc/* $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/regex/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%doc %{l_prefix}/share/lua/doc/regex/*'
