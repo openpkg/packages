@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_nagios                   3.2.2
+%define       V_nagios                   3.2.3
 %define       V_nagios_plugins           1.4.15
 %define       V_perl_nagios_plugin       0.34
 %define       V_perl_nagios_object       0.20
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20100902
+Release:      20101004
 
 #   package options
 %option       with_perl   yes
