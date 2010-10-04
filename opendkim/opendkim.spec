@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      BSD
-Version:      2.1.3
-Release:      20100716
+Version:      2.2.0
+Release:      20101004
 
 #   package options
 %option       with_fsl  yes
@@ -97,8 +97,6 @@ PreReq:       fsl
     #   strip down and post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/opendkim
-    mv  $RPM_BUILD_ROOT%{l_prefix}/sbin/opendkim-genkey.sh \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/opendkim-genkey
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/opendkim
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/doc/opendkim/opendkim.conf.sample \
