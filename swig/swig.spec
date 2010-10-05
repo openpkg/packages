@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
-Version:      2.0.0
-Release:      20100603
+Version:      2.0.1
+Release:      20101005
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
@@ -41,6 +41,8 @@ Patch0:       swig.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, libtool
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  pcre
+PreReq:       pcre
 
 %description
     SWIG is an interface compiler that connects programs written in
@@ -65,7 +67,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lpcre" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
