@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20100918
-%define       V_dist  20100918155143
+%define       V_opkg  20101005
+%define       V_dist  20101005035549
 
 #   package information
 Name:         fossil
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100919
+Release:      20101006
 
 #   list of sources
 Source0:      http://www.fossil-scm.org/download/fossil-src-%{V_dist}.tar.gz
