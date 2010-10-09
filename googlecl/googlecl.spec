@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      0.9.10
-Release:      20100904
+Version:      0.9.11
+Release:      20101009
 
 #   list of sources
 Source0:      http://googlecl.googlecode.com/files/googlecl-%{version}.tar.gz
