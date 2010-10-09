@@ -1,18 +1,18 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-06-08 22:32:56 +0200
-+++ Makefile.in	2009-11-29 11:03:13 +0100
-@@ -16,7 +16,7 @@
- INSTALLHEADERS=version.h
+--- Makefile.in.orig	2010-09-10 06:23:07.000000000 +0200
++++ Makefile.in	2010-10-09 09:56:09.000000000 +0200
+@@ -18,7 +18,7 @@
  INCLUDESUBDIR=system
  INCLUDESUBDIRHEADERS= aix.h bsd.h bsdi3.h bsdi4.h bsdi.h cygwin.h \
--	darwin.h darwin7.h darwin8.h darwin9.h freebsd5.h freebsd6.h \
-+	darwin.h darwin7.h darwin8.h darwin9.h freebsd5.h freebsd6.h freebsd7.h freebsd8.h freebsd9.h \
- 	dynix.h freebsd2.h freebsd3.h freebsd4.h freebsd.h generic.h hpux.h \
- 	irix.h linux.h mingw32.h mips.h netbsd.h openbsd.h osf5.h \
+ 	darwin.h darwin7.h darwin8.h darwin9.h darwin10.h dragonfly.h dynix.h \
+-	freebsd2.h freebsd3.h freebsd4.h freebsd5.h freebsd6.h freebsd.h \
++	freebsd2.h freebsd3.h freebsd4.h freebsd5.h freebsd6.h freebsd7.h freebsd8.h freebsd9.h freebsd.h \
+ 	generic.h \
+ 	hpux.h irix.h linux.h mingw32.h mips.h netbsd.h openbsd.h osf5.h \
  	solaris2.3.h solaris2.4.h solaris2.5.h solaris2.6.h \
 Index: agent/auto_nlist.c
---- agent/auto_nlist.c.orig	2008-06-05 23:11:53 +0200
-+++ agent/auto_nlist.c	2009-11-29 11:02:56 +0100
+--- agent/auto_nlist.c.orig	2010-07-29 16:58:47.000000000 +0200
++++ agent/auto_nlist.c	2010-10-09 09:08:23.000000000 +0200
 @@ -53,6 +53,7 @@
      }
      if (*ptr == 0) {
@@ -22,9 +22,9 @@ Index: agent/auto_nlist.c
          it->left = 0;
          it->right = 0;
 Index: agent/mibgroup/mibII/tcp.c
---- agent/mibgroup/mibII/tcp.c.orig	2008-06-05 23:11:53 +0200
-+++ agent/mibgroup/mibII/tcp.c	2009-11-29 11:02:56 +0100
-@@ -84,7 +84,7 @@
+--- agent/mibgroup/mibII/tcp.c.orig	2010-08-13 17:04:33.000000000 +0200
++++ agent/mibgroup/mibII/tcp.c	2010-10-09 09:08:23.000000000 +0200
+@@ -87,7 +87,7 @@
                   * But only define it under FreeBSD, since it
                   *   breaks other systems (notable AIX)
                   */
@@ -34,9 +34,9 @@ Index: agent/mibgroup/mibII/tcp.c
  #endif
  
 Index: agent/mibgroup/mibII/tcpTable.c
---- agent/mibgroup/mibII/tcpTable.c.orig	2007-10-14 14:12:58 +0200
-+++ agent/mibgroup/mibII/tcpTable.c	2009-11-29 11:02:56 +0100
-@@ -100,6 +100,11 @@
+--- agent/mibgroup/mibII/tcpTable.c.orig	2010-06-16 15:13:25.000000000 +0200
++++ agent/mibgroup/mibII/tcpTable.c	2010-10-09 09:08:23.000000000 +0200
+@@ -104,6 +104,11 @@
  #define	TCPTABLE_REMOTEPORT	pcb.inp_fport
  #define	TCPTABLE_IS_LINKED_LIST
  
@@ -48,7 +48,7 @@ Index: agent/mibgroup/mibII/tcpTable.c
  #endif                          /* linux */
  #endif                          /* WIN32 cygwin */
  #endif                          /* solaris2 */
-@@ -748,12 +753,17 @@
+@@ -867,12 +872,17 @@
          nnew = SNMP_MALLOC_TYPEDEF(netsnmp_inpcb);
          if (!nnew)
              break;
@@ -67,9 +67,9 @@ Index: agent/mibgroup/mibII/tcpTable.c
  	nnew->inp_next = tcp_head;
  	tcp_head   = nnew;
 Index: agent/mibgroup/ucd-snmp/diskio.c
---- agent/mibgroup/ucd-snmp/diskio.c.orig	2008-06-05 23:11:53 +0200
-+++ agent/mibgroup/ucd-snmp/diskio.c	2009-11-29 11:02:56 +0100
-@@ -593,6 +593,20 @@
+--- agent/mibgroup/ucd-snmp/diskio.c.orig	2010-08-13 17:04:33.000000000 +0200
++++ agent/mibgroup/ucd-snmp/diskio.c	2010-10-09 09:08:23.000000000 +0200
+@@ -618,6 +618,20 @@
      case DISKIO_DEVICE:
          *var_len = strlen(stat->dinfo->devices[indx].device_name);
          return (u_char *) stat->dinfo->devices[indx].device_name;
@@ -90,7 +90,7 @@ Index: agent/mibgroup/ucd-snmp/diskio.c
      case DISKIO_NREAD:
  #if defined(freebsd5) && __FreeBSD_version >= 500107
          long_ret = (signed long) stat->dinfo->devices[indx].bytes[DEVSTAT_READ];
-@@ -650,6 +664,7 @@
+@@ -675,6 +689,7 @@
      case DISKIO_LA15:
          long_ret = devloads[indx].la15;
          return (u_char *) & long_ret;
@@ -99,16 +99,16 @@ Index: agent/mibgroup/ucd-snmp/diskio.c
      default:
          ERROR_MSG("diskio.c: don't know how to handle this request.");
 Index: agent/mibgroup/ucd-snmp/memory_solaris2.c
---- agent/mibgroup/ucd-snmp/memory_solaris2.c.orig	2006-09-15 02:48:50 +0200
-+++ agent/mibgroup/ucd-snmp/memory_solaris2.c	2009-11-29 11:02:56 +0100
+--- agent/mibgroup/ucd-snmp/memory_solaris2.c.orig	2008-10-21 23:10:43.000000000 +0200
++++ agent/mibgroup/ucd-snmp/memory_solaris2.c	2010-10-09 09:08:23.000000000 +0200
 @@ -1,3 +1,4 @@
 +#undef _FILE_OFFSET_BITS /* swapctl doesn't support 64bit off_t */
  #include <net-snmp/net-snmp-config.h>   /* local SNMP configuration details */
  #if HAVE_STRING_H
  #include <string.h>
 Index: agent/mibgroup/ucd-snmp/proc.c
---- agent/mibgroup/ucd-snmp/proc.c.orig	2008-06-05 23:11:53 +0200
-+++ agent/mibgroup/ucd-snmp/proc.c	2009-11-29 11:02:56 +0100
+--- agent/mibgroup/ucd-snmp/proc.c.orig	2010-07-29 16:58:47.000000000 +0200
++++ agent/mibgroup/ucd-snmp/proc.c	2010-10-09 09:08:23.000000000 +0200
 @@ -1,3 +1,6 @@
 +#ifdef solaris2
 +#undef _FILE_OFFSET_BITS /* solaris procfs doesn't support 64bit off_t */
@@ -117,9 +117,9 @@ Index: agent/mibgroup/ucd-snmp/proc.c
  
  #ifdef solaris2
 Index: agent/mibgroup/util_funcs.c
---- agent/mibgroup/util_funcs.c.orig	2007-08-16 16:12:47 +0200
-+++ agent/mibgroup/util_funcs.c	2009-11-29 11:02:56 +0100
-@@ -461,6 +461,9 @@
+--- agent/mibgroup/util_funcs.c.orig	2010-05-16 20:12:40.000000000 +0200
++++ agent/mibgroup/util_funcs.c	2010-10-09 09:08:23.000000000 +0200
+@@ -457,6 +457,9 @@
      int             fd[2][2], i, cnt;
      char            ctmp[STRMAX], *cptr1, *cptr2, argvs[STRMAX], **argv,
          **aptr;
@@ -130,9 +130,9 @@ Index: agent/mibgroup/util_funcs.c
       * Setup our pipes 
       */
 Index: agent/snmpd.c
---- agent/snmpd.c.orig	2008-08-17 22:50:55 +0200
-+++ agent/snmpd.c	2009-11-29 11:02:56 +0100
-@@ -424,7 +424,7 @@
+--- agent/snmpd.c.orig	2010-08-17 20:31:31.000000000 +0200
++++ agent/snmpd.c	2010-10-09 09:08:23.000000000 +0200
+@@ -429,7 +429,7 @@
      int             uid = 0, gid = 0;
      int             agent_mode = -1;
      char           *cptr, **argvptr;
@@ -142,9 +142,9 @@ Index: agent/snmpd.c
  #if HAVE_GETPID
      int fd;
 Index: apps/snmptrapd.c
---- apps/snmptrapd.c.orig	2007-08-16 11:35:12 +0200
-+++ apps/snmptrapd.c	2009-11-29 11:02:56 +0100
-@@ -748,6 +748,7 @@
+--- apps/snmptrapd.c.orig	2010-08-13 20:50:07.000000000 +0200
++++ apps/snmptrapd.c	2010-10-09 09:08:23.000000000 +0200
+@@ -652,6 +652,7 @@
       */
  #if HAVE_GETPID
      strcat(options, "p:");
@@ -153,36 +153,39 @@ Index: apps/snmptrapd.c
  
  #ifdef WIN32
 Index: include/net-snmp/library/system.h
---- include/net-snmp/library/system.h.orig	2007-01-11 23:13:56 +0100
-+++ include/net-snmp/library/system.h	2009-11-29 11:02:56 +0100
-@@ -114,7 +114,8 @@
-     char           *strdup(const char *);
+--- include/net-snmp/library/system.h.orig	2010-03-25 16:06:26.000000000 +0100
++++ include/net-snmp/library/system.h	2010-10-09 09:56:40.000000000 +0200
+@@ -141,7 +141,8 @@
  #endif
  #ifndef HAVE_SETENV
+     NETSNMP_IMPORT
 -    int             setenv(const char *, const char *, int);
 +    int             __netsnmp_setenv(const char *, const char *, int);
 +#   define          setenv(a,b,c) __netsnmp_setenv(a,b,c)
  #endif
  
-     int             calculate_time_diff(struct timeval *,
+     NETSNMP_IMPORT
 Index: include/net-snmp/system/freebsd8.h
---- include/net-snmp/system/freebsd8.h.orig	2009-11-29 11:04:44 +0100
-+++ include/net-snmp/system/freebsd8.h	2009-11-29 11:04:16 +0100
-@@ -0,0 +1,3 @@
+--- include/net-snmp/system/freebsd8.h.orig	2010-02-14 20:29:08.000000000 +0100
++++ include/net-snmp/system/freebsd8.h	2010-10-09 09:08:23.000000000 +0200
+@@ -1,3 +1,6 @@
 +/* freebsd8 is a superset of freebsd7 */
 +#include "freebsd7.h"
 +#define freebsd7 freebsd7
+ /* freebsd8 is a superset of freebsd4 */
+ #include "freebsd4.h"
+ #define freebsd4 freebsd4
 Index: include/net-snmp/system/freebsd9.h
---- include/net-snmp/system/freebsd9.h.orig	2009-11-29 11:04:48 +0100
-+++ include/net-snmp/system/freebsd9.h	2009-11-29 11:04:31 +0100
+--- include/net-snmp/system/freebsd9.h.orig	2010-10-09 09:08:23.000000000 +0200
++++ include/net-snmp/system/freebsd9.h	2010-10-09 09:08:23.000000000 +0200
 @@ -0,0 +1,3 @@
 +/* freebsd9 is a superset of freebsd8 */
 +#include "freebsd8.h"
 +#define freebsd8 freebsd8
 Index: snmplib/system.c
---- snmplib/system.c.orig	2008-06-05 23:11:53 +0200
-+++ snmplib/system.c	2009-11-29 11:02:56 +0100
-@@ -894,7 +894,7 @@
+--- snmplib/system.c.orig	2010-07-29 16:58:47.000000000 +0200
++++ snmplib/system.c	2010-10-09 09:08:23.000000000 +0200
+@@ -837,7 +837,7 @@
  
  #ifndef HAVE_SETENV
  int
