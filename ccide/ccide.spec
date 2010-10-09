@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major  0.3.0
+%define       V_major  0.4.0
 %define       V_minor  1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100715
+Release:      20101009
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
