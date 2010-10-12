@@ -68,7 +68,7 @@
 %define       V_raphael                  1.5.2
 %define       V_svgweb                   2010-08-10-Owlephant-1
 %define       V_canto                    0.14
-%define       V_mootools                 1.2.5
+%define       V_mootools                 1.3
 %define       V_mochaui                  0.9.7
 %define       V_pure                     bc00883
 %define       V_ddbelatedpng             0.0.8a
@@ -134,7 +134,7 @@ Source42:     http://extjs.com/deploy/ext-%{V_extjs}.zip
 Source43:     http://download.openpkg.org/components/versioned/dhtml/raphael-%{V_raphael}.js
 Source44:     http://svgweb.googlecode.com/files/svgweb-%{V_svgweb}.zip
 Source45:     http://canto-js.googlecode.com/files/canto-%{V_canto}.js
-Source46:     http://mootools.net/download/get/mootools-%{V_mootools}-core-yc.js
+Source46:     http://mootools.net/download/get/mootools-core-%{V_mootools}-full-nocompat-yc.js
 Source47:     http://github.com/downloads/mui/mochaui/mochaui-%{V_mochaui}.zip
 Source48:     http://download.github.com/pure-pure-%{V_pure}.zip
 Source49:     http://www.dillerdesign.com/experiment/DD_belatedPNG/DD_belatedPNG_%{V_ddbelatedpng}.js
@@ -384,7 +384,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog dhtml:mootools = {
         version   = %{V_mootools}
         url       = http://mootools.net/download
-        regex     = mootools-(__VER__)-core-yc\.js
+        regex     = mootools-core-(__VER__)-full-nocompat-yc\.js
     }
     prog dhtml:mochaui = {
         version   = %{V_mochaui}
@@ -650,7 +650,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         %{SOURCE canto-%{V_canto}.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/canto/canto.js
     %{l_shtool} install -c -m 644 \
-        %{SOURCE mootools-%{V_mootools}-core-yc.js} \
+        %{SOURCE mootools-core-%{V_mootools}-full-nocompat-yc.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/mootools/
     cp -rp mochaui-%{V_mochaui}/build/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/mochaui/
