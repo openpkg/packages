@@ -103,7 +103,7 @@
 %define       V_module_int_meta            6.x-1.0-beta7
 %define       V_module_jquery_plugin       6.x-1.10
 %define       V_module_jscrollpane         6.x-1.0
-%define       V_module_jsmath              6.x-1.1
+%define       V_module_jsmath              6.x-2.0
 %define       V_module_jstools             6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
 %define       V_module_jq_maphilight       6.x-1.0
@@ -119,7 +119,7 @@
 %define       V_module_menutree            6.x-1.4
 %define       V_module_modr8               6.x-1.3
 %define       V_module_multisite_manager   6.x-1.0
-%define       V_module_multisite_search    6.x-1.1
+%define       V_module_multisite_search    6.x-2.0
 %define       V_module_nice_menus          6.x-1.3
 %define       V_module_node_clone          6.x-1.2
 %define       V_module_node_privacy_byrole 6.x-1.5
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20101010
+Release:      20101012
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
