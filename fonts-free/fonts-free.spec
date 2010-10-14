@@ -62,6 +62,7 @@
 %define       V_vegur         0601
 %define       V_tiresias      20100417
 %define       V_amble         1.00000
+%define       V_ubuntu        0.69
 
 #   package information
 Name:         fonts-free
@@ -74,7 +75,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20101005
+Release:      20101014
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -119,8 +120,9 @@ Source38:     http://download.openpkg.org/components/versioned/fonts-free/vollko
 Source39:     http://www.dotcolon.net/DL/font/vegur_L_R_M_B_%{V_vegur}.zip
 Source40:     http://download.openpkg.org/components/versioned/fonts-free/tiresias-%{V_tiresias}.tar.gz
 Source41:     http://download.openpkg.org/components/versioned/fonts-free/Amble-%{V_amble}.tar.gz
-Source42:     fonts-free.txt
-Source43:     fonts-free.conf
+Source42:     http://font.ubuntu.com/download/ubuntu-font-family-%{V_ubuntu}+ufl.zip
+Source43:     fonts-free.txt
+Source44:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, cabextract, xz
@@ -317,6 +319,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = Amble-(__VER__)\.tar\.gz
     }
+    prog fonts-free:ubuntu = {
+        version   = %{V_ubuntu}
+        url       = http://font.ubuntu.com/
+        regex     = ubuntu-font-family-(__VER__)\+ufl\.zip
+    }
 
 %prep
     (
@@ -359,6 +366,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %setup -q -T -D -a 39
     %setup -q -T -D -a 40
     %setup -q -T -D -a 41
+    %setup -q -T -D -a 42
 
 %build
 
@@ -599,6 +607,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Amble
     cp Amble-*.ttf $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Amble/
+
+    #   install font: Ubuntu
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Ubuntu
+    cp ubuntu-font-family-%{V_ubuntu}+ufl/*.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Ubuntu/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \

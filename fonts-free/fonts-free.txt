@@ -183,4 +183,9 @@
     Homepage:  http://www.javafx.com/
     Publisher: ORACLE/Sun via JavaFX SDK
     Author:    Punchcut, Christian Robertson
+  
+  o Font:      Ubuntu
+    Homepage:  http://font.ubuntu.com/
+    Publisher: Canonical
+    Author:    Dalton Maag
 
