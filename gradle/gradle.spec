@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20100804
+Release:      20101017
 
 #   list of sources
 Source0:      http://dist.codehaus.org/gradle/gradle-%{V_dist}-bin.zip
@@ -72,14 +72,16 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle \
-        $RPM_BUILD_ROOT%{l_prefix}/share/gradle
+        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/plugins
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE gradle.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/gradle
     %{l_shtool} install -c -m 644 \
         lib/*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/
+    %{l_shtool} install -c -m 644 \
+        lib/plugins/*.jar \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/plugins/
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/gradle
       ln -s . lib
     ) || exit $?
