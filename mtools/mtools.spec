@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base  4.0.14
+%define       V_base  4.0.15
 
 #   package information
 Name:         mtools
@@ -35,7 +35,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      %{V_base}
-Release:      20101017
+Release:      20101018
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/mtools/mtools-%{V_base}.tar.gz
