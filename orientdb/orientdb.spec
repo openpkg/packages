@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      0.9.22
-Release:      20101003
+Version:      0.9.23
+Release:      20101019
 
 #   list of sources
 Source0:      http://orient.googlecode.com/files/orientdb-%{version}.zip
