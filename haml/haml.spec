@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      3.0.21
-Release:      20100930
+Version:      3.0.22
+Release:      20101020
 
 #   list of sources
 Source0:      http://files.rubyforge.vm.bytemark.co.uk/haml/haml-%{version}.tar.gz
