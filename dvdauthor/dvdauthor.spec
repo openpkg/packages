@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.6.18
-Release:      20100319
+Version:      0.7.0
+Release:      20101023
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dvdauthor/dvdauthor-%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       freetype, imagemagick, libxml, libiconv, libdvdread, libdvdcss, ge
     }
 
 %prep
-    %setup -q
+    %setup -q -n dvdauthor
 
 %build
     %{l_shtool} subst \
