@@ -1,14 +1,14 @@
 Index: Text-Markdown-1.000031/Makefile.PL
---- Text-Markdown-1.000031/Makefile.PL.orig	2010-08-10 14:04:09.000000000 +0200
-+++ Text-Markdown-1.000031/Makefile.PL	2010-08-10 14:04:09.000000000 +0200
+--- Text-Markdown-1.000031/Makefile.PL.orig	2010-03-21 00:05:43.000000000 +0100
++++ Text-Markdown-1.000031/Makefile.PL	2010-10-24 10:06:28.000000000 +0200
 @@ -35,3 +35,4 @@
  
  WriteAll;
  
 +
 Index: Text-Markdown-Discount-0.01/Makefile.PL
---- Text-Markdown-Discount-0.01/Makefile.PL.orig	2010-08-10 14:04:11.000000000 +0200
-+++ Text-Markdown-Discount-0.01/Makefile.PL	2010-08-10 14:05:52.000000000 +0200
+--- Text-Markdown-Discount-0.01/Makefile.PL.orig	2009-10-20 00:38:26.000000000 +0200
++++ Text-Markdown-Discount-0.01/Makefile.PL	2010-10-24 10:06:28.000000000 +0200
 @@ -4,44 +4,9 @@
  use ExtUtils::MakeMaker;
  use File::Spec;
@@ -62,26 +62,30 @@ Index: Text-Markdown-Discount-0.01/Makefile.PL
  );
 +
 Index: generate.c
---- generate.c.orig	2010-06-17 03:14:33.000000000 +0200
-+++ generate.c	2010-08-10 14:04:07.000000000 +0200
-@@ -1218,7 +1218,7 @@
+--- generate.c.orig	2010-10-24 01:03:28.000000000 +0200
++++ generate.c	2010-10-24 10:26:39.000000000 +0200
+@@ -1238,7 +1238,7 @@
      Qprintf(f, "<h%d", pp->hnumber);
-     if ( f->flags & TOC ) {
+     if ( f->flags & MKD_TOC ) {
  	Qprintf(f, " id=\"", pp->hnumber);
--	mkd_string_to_anchor(T(pp->text->text), S(pp->text->text), Qchar, f);
-+	mkd_string_to_anchor(T(pp->text->text), S(pp->text->text), (void (*)(int, void *))Qchar, f);
+-	mkd_string_to_anchor(T(pp->text->text), S(pp->text->text), Qchar, f, 1);
++	mkd_string_to_anchor(T(pp->text->text), S(pp->text->text), (void (*)(int, void *))Qchar, f, 1);
  	Qchar('"', f);
      }
      Qchar('>', f);
 Index: toc.c
---- toc.c.orig	2010-06-17 03:14:33.000000000 +0200
-+++ toc.c	2010-08-10 14:04:07.000000000 +0200
-@@ -50,7 +50,7 @@
- 			++last_hnumber;
+--- toc.c.orig	2010-10-24 01:03:28.000000000 +0200
++++ toc.c	2010-10-24 10:27:24.000000000 +0200
+@@ -50,10 +50,10 @@
  		    }
  		    Csprintf(&res, "%*s<li><a href=\"#", srcp->hnumber, "");
--		    mkd_string_to_anchor(T(srcp->text->text), S(srcp->text->text), Csputc, &res);
-+		    mkd_string_to_anchor(T(srcp->text->text), S(srcp->text->text), (void (*)(int, void *))Csputc, &res);
+ 		    mkd_string_to_anchor(T(srcp->text->text),
+-					 S(srcp->text->text), Csputc, &res,1);
++					 S(srcp->text->text), (void (*)(int, void *))Csputc, &res,1);
  		    Csprintf(&res, "\">");
- 		    Csreparse(&res, T(srcp->text->text), S(srcp->text->text), 0);
+ 		    mkd_string_to_anchor(T(srcp->text->text),
+-					 S(srcp->text->text), Csputc, &res,0);
++					 S(srcp->text->text), (void (*)(int, void *))Csputc, &res,0);
  		    Csprintf(&res, "</a>");
+ 		    Csprintf(&res, "</li>\n");
+ 		}

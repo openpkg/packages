@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_discount               1.6.8
-%define       V_git                    gc673eaa
-%define       V_subdir                 0abaf53
+%define       V_discount               2.0.1
+%define       V_git                    g5359da7
+%define       V_subdir                 0160679
 %define       V_text_markdown          1.000031
 %define       V_text_markdown_discount 0.01
 
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_discount}
-Release:      20100904
+Release:      20101024
 
 #   package options
 %option       with_perl  no
@@ -90,9 +90,7 @@ PreReq:       perl
     CFLAGS="%{l_cflags -O}" \
     sh configure.sh \
         --prefix=%{l_prefix} \
-        --enable-all-features \
-        --enable-alpha-list \
-        --enable-superscript
+        --enable-all-features
     %{l_make} %{l_mflags -O}
 
 %if "%{with_perl}" == "yes"
