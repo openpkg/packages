@@ -1,6 +1,6 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2010-09-04 08:25:48.000000000 +0200
-+++ src/Makefile.in	2010-09-04 10:44:20.000000000 +0200
+--- src/Makefile.in.orig	2010-10-23 06:22:14.000000000 +0200
++++ src/Makefile.in	2010-10-24 10:35:16.000000000 +0200
 @@ -110,7 +110,7 @@
  AWK = @AWK@
  CC = @CC@
@@ -19,12 +19,16 @@ Index: src/Makefile.in
  LIBOBJS = @LIBOBJS@
  LIBS = @LIBS@
  LTLIBOBJS = @LTLIBOBJS@
-@@ -562,25 +562,25 @@
+@@ -559,28 +559,28 @@
  all-debug: lacctparse_debug luseradd_debug
  
  lacctparse_debug: ${OBJS} lacctparse.o
 -	${CC} ${DEBUG} ${LDFLAGS} ${OBJS} lacctparse.o -o lacctparse
 +	${CC} ${DEBUG} ${LDFLAGS} ${OBJS} lacctparse.o -o lacctparse ${LIBS}
+ 
+ lacctparse: ${OBJS} lacctparse.o
+-	${CC} ${LDFLAGS} ${OBJS} lacctparse.o -o lacctparse
++	${CC} ${LDFLAGS} ${OBJS} lacctparse.o -o lacctparse ${LIBS}
  
  luseradd: ${OBJS} luseradd.o
 -	${CC} ${LDFLAGS} ${OBJS} luseradd.o -o luseradd
@@ -52,8 +56,12 @@ Index: src/Makefile.in
  
  @SUDOON_TRUE@sudoldap.o: uxds.h  sudoldap.c
  @SUDOON_TRUE@	${CC} ${DEBUG} ${CFLAGS} sudoldap.c
-@@ -604,7 +604,7 @@
- @SUDOON_TRUE@	${CC} ${LDFLAGS} ${SUOBJS} lsudomod.o -o lsudomod
+@@ -601,10 +601,10 @@
+ @SUDOON_TRUE@	${CC} ${LDFLAGS} ${SUOBJS} lsudodel.o -o lsudodel
+ 
+ @SUDOON_TRUE@lsudomod: ${SUOBJS} lsudomod.o
+-@SUDOON_TRUE@	${CC} ${LDFLAGS} ${SUOBJS} lsudomod.o -o lsudomod
++@SUDOON_TRUE@	${CC} ${LDFLAGS} ${SUOBJS} lsudomod.o -o lsudomod ${LIBS}
  
  luseradd_debug: ${OBJS} luseradd.o
 -	${CC} ${DEBUG} ${LDFLAGS} ${OBJS} luseradd.o -o luseradd
@@ -61,9 +69,38 @@ Index: src/Makefile.in
  
  strings.o: uxds.h uxds_strings.h strings.c
  	${CC} ${DEBUG} ${CFLAGS} strings.c
+Index: src/args.c
+--- src/args.c.orig	2010-10-23 06:19:13.000000000 +0200
++++ src/args.c	2010-10-24 10:35:57.000000000 +0200
+@@ -558,8 +558,10 @@
+ 		int g = 7;
+ 		if (auth->debug)
+ 		    g++;
++#if defined(HAVE_LDAP_SASL) && defined(HAVE_LDAP_SASL_GSSAPI)
+ 		if (auth->pkcert)
+ 		    g = g + 2;
++#endif
+ 		if ((atype != GROUP) && (atype != SUDOER) && (op != ADD)) {
+ 		    if ((op == MOD) && (argc > g)) {
+ 			fprintf(stderr,
+Index: src/lusermod.c
+--- src/lusermod.c.orig	2010-10-23 06:19:13.000000000 +0200
++++ src/lusermod.c	2010-10-24 10:35:28.000000000 +0200
+@@ -33,7 +33,11 @@
+     char *bin = argv[0];
+     sflag = parse_args(argc, argv, USER, MOD, 6, &auth, &mdata, bin);
+ 
++#if defined(HAVE_LDAP_SASL) && defined(HAVE_LDAP_SASL_GSSAPI)
+     if ((auth.pkcert) && (argc < 8)) {
++#else
++    if (argc < 8) {
++#endif
+ 	if ((!mdata.exp) || (!mdata.cpw)) {
+ 	    fprintf(stderr,
+ 		    "At least attribute must be selected to use lusermod.\n");
 Index: src/uxds.h
---- src/uxds.h.orig	2010-09-04 08:25:30.000000000 +0200
-+++ src/uxds.h	2010-09-04 10:43:17.000000000 +0200
+--- src/uxds.h.orig	2010-10-23 06:19:13.000000000 +0200
++++ src/uxds.h	2010-10-24 10:34:03.000000000 +0200
 @@ -24,7 +24,6 @@
  #include <stdlib.h>
  #include <string.h>
