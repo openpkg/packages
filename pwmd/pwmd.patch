@@ -1,6 +1,6 @@
 Index: libpwmd-6.0.2/src/libpwmd.c
 --- libpwmd-6.0.2/src/libpwmd.c.orig	2009-05-09 22:28:18.000000000 +0200
-+++ libpwmd-6.0.2/src/libpwmd.c	2010-03-21 09:25:14.000000000 +0100
++++ libpwmd-6.0.2/src/libpwmd.c	2010-10-25 08:37:40.000000000 +0200
 @@ -57,6 +57,8 @@
  #include "ssh.h"
  #endif
@@ -12,7 +12,7 @@ Index: libpwmd-6.0.2/src/libpwmd.c
  static gpg_error_t set_pinentry_retry(pwm_t *pwm);
 Index: libpwmd-6.0.2/src/pinentry.c
 --- libpwmd-6.0.2/src/pinentry.c.orig	2009-05-08 01:37:29.000000000 +0200
-+++ libpwmd-6.0.2/src/pinentry.c	2010-03-21 09:25:14.000000000 +0100
++++ libpwmd-6.0.2/src/pinentry.c	2010-10-25 08:37:40.000000000 +0200
 @@ -29,6 +29,8 @@
  #include <crack.h>
  #endif
@@ -22,15 +22,15 @@ Index: libpwmd-6.0.2/src/pinentry.c
  static pwm_t *gpwm;
  static int gelapsed, gtimeout;
  static gpg_error_t grc;
-Index: pwmd-2.17/src/Makefile.am
---- pwmd-2.17/src/Makefile.am.orig	2010-03-20 00:12:23.000000000 +0100
-+++ pwmd-2.17/src/Makefile.am	2010-03-21 09:25:44.000000000 +0100
+Index: pwmd-2.18/src/Makefile.am
+--- pwmd-2.18/src/Makefile.am.orig	2010-10-24 23:47:05.000000000 +0200
++++ pwmd-2.18/src/Makefile.am	2010-10-25 08:38:42.000000000 +0200
 @@ -4,11 +4,12 @@
  pwmd_SOURCES = pwmd.c pwmd.h xml.c xml.h pwmd_error.c pwmd_error.h commands.c \
  	       commands.h common.h cache.c cache.h gettext.h misc.c misc.h \
- 	       status.c status.h lock.h rcfile.c rcfile.h
+ 	       status.c status.h mutex.h rcfile.c rcfile.h
 -pwmd_LDFLAGS = @XML_LIBS@ @GLIB_LIBS@ @LIBGCRYPT_LIBS@ @GPG_ERROR_LIBS@ \
-+pwmd_LDFLAGS =
++pwmd_LDFLAGS = 
 +pwmd_LDADD = @XML_LIBS@ @GLIB_LIBS@ @LIBGCRYPT_LIBS@ @GPG_ERROR_LIBS@ \
  	       @PTH_LDFLAGS@ @PTH_LIBS@
  pwmd_CFLAGS = -DLOCALEDIR=\"${prefix}/share/locale\" @XML_CPPFLAGS@ \
