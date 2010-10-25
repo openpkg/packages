@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.999.9
-%define       V_dist 4.999.9beta-168-g8c7d
+%define       V_opkg 5.0.0
+%define       V_dist 5.0.0
 
 #   package information
 Name:         xz
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20100906
+Release:      20101025
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
