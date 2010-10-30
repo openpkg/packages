@@ -72,7 +72,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CC="gcc" \
     python ./configure.py \
         --prefix=%{l_prefix} \
-        --includedir=%{l_prefix}/include/botan18 \
         --docdir=share/botan18 \
         --disable-shared
     %{l_make} %{l_mflags -O}

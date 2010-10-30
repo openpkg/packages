@@ -1,6 +1,6 @@
 Index: src/build-data/cc/gcc.txt
 --- src/build-data/cc/gcc.txt.orig	2010-08-31 18:39:00.000000000 +0200
-+++ src/build-data/cc/gcc.txt	2010-10-30 11:41:02.000000000 +0200
++++ src/build-data/cc/gcc.txt	2010-10-30 12:58:21.000000000 +0200
 @@ -11,7 +11,7 @@
  add_lib_option "-l"
  
@@ -12,19 +12,21 @@ Index: src/build-data/cc/gcc.txt
  lib_opt_flags "-O2 -finline-functions"
 Index: src/build-data/makefile/unix.in
 --- src/build-data/makefile/unix.in.orig	2010-08-31 18:39:00.000000000 +0200
-+++ src/build-data/makefile/unix.in	2010-10-30 11:41:18.000000000 +0200
-@@ -22,7 +22,7 @@
++++ src/build-data/makefile/unix.in	2010-10-30 12:58:48.000000000 +0200
+@@ -21,8 +21,8 @@
+ 
  BINDIR        = $(DESTDIR)/bin
  LIBDIR        = $(DESTDIR)/%{libdir}
- HEADERDIR     = $(DESTDIR)/%{includedir}/botan
+-HEADERDIR     = $(DESTDIR)/%{includedir}/botan
 -DOCDIR        = $(DESTDIR)/%{docdir}/Botan-$(VERSION)
++HEADERDIR     = $(DESTDIR)/%{includedir}/botan18/botan
 +DOCDIR        = $(DESTDIR)/%{docdir}
  PKGCONF_DIR   = $(LIBDIR)/pkgconfig
  
  CONFIG_SCRIPT = %{botan_config}
 Index: src/utils/types.h
 --- src/utils/types.h.orig	2010-08-31 18:39:01.000000000 +0200
-+++ src/utils/types.h	2010-10-30 11:40:33.000000000 +0200
++++ src/utils/types.h	2010-10-30 12:58:21.000000000 +0200
 @@ -22,7 +22,7 @@
     typedef unsigned __int64 u64bit;
  #elif defined(__KCC)
