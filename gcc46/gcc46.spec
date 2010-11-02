@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         4.6
 %define       V_comp         46
-%define       V_snap         20101023
+%define       V_snap         20101030
 
 #   package information
 Name:         gcc46
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20101024
+Release:      20101102
 
 #   package options
 %option       with_binutils  yes
