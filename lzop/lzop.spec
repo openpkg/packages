@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compression
 License:      GPL
-Version:      1.02rc1
-Release:      20080101
+Version:      1.03
+Release:      20101102
 
 #   list of sources
 Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz
