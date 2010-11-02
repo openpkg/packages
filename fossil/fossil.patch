@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2010-05-21 18:41:53.000000000 +0200
-+++ Makefile	2010-05-22 09:52:42.000000000 +0200
+--- Makefile.orig	2010-11-01 18:16:44.000000000 +0100
++++ Makefile	2010-11-02 19:45:17.000000000 +0100
 @@ -16,7 +16,7 @@
  #    to compile code-generator programs as part of the build process.
  #    See TCC below for the C compiler for building the finished binary.
@@ -27,6 +27,6 @@ Index: Makefile
 -LIB = -lz $(LDFLAGS)
 +LIBS = -lz
 +LIB = $(LDFLAGS) $(LIBS)
- # If you're on OpenSolaris:
- # LIB += lsocket
- # Solaris 10 needs:
+ 
+ # If using HTTPS:
+ LIB += -lcrypto -lssl
