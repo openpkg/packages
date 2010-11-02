@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      1.2.30
-Release:      20100302
+Version:      1.2.31
+Release:      20101102
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-connectors/jk/source/jk-%{version}/tomcat-connectors-%{version}-src.tar.gz
