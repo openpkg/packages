@@ -1,6 +1,6 @@
 Index: DBD-SQLite-1.31/Makefile.PL
---- DBD-SQLite-1.31/Makefile.PL.orig	2010-09-09 03:44:01.000000000 +0200
-+++ DBD-SQLite-1.31/Makefile.PL	2010-09-09 22:26:22.000000000 +0200
+--- DBD-SQLite-1.31/Makefile.PL.orig	2010-09-15 09:16:42.000000000 +0200
++++ DBD-SQLite-1.31/Makefile.PL	2010-11-07 10:05:09.000000000 +0100
 @@ -17,46 +17,9 @@
  	return @_;
  }
@@ -73,8 +73,8 @@ Index: DBD-SQLite-1.31/Makefile.PL
  	push @CC_INC, "-I$sqlite_inc";
  }
 Index: DBD-SQLite-1.31/SQLiteXS.h
---- DBD-SQLite-1.31/SQLiteXS.h.orig	2010-09-09 03:44:01.000000000 +0200
-+++ DBD-SQLite-1.31/SQLiteXS.h	2010-09-09 22:26:23.000000000 +0200
+--- DBD-SQLite-1.31/SQLiteXS.h.orig	2010-09-15 09:16:42.000000000 +0200
++++ DBD-SQLite-1.31/SQLiteXS.h	2010-11-07 10:05:09.000000000 +0100
 @@ -19,6 +19,5 @@
  #include <dbd_xsh.h>
  
@@ -83,8 +83,8 @@ Index: DBD-SQLite-1.31/SQLiteXS.h
  
  #endif
 Index: DBD-SQLite-1.31/dbdimp.c
---- DBD-SQLite-1.31/dbdimp.c.orig	2010-09-09 03:44:01.000000000 +0200
-+++ DBD-SQLite-1.31/dbdimp.c	2010-09-09 22:26:23.000000000 +0200
+--- DBD-SQLite-1.31/dbdimp.c.orig	2010-09-15 09:16:42.000000000 +0200
++++ DBD-SQLite-1.31/dbdimp.c	2010-11-07 10:05:09.000000000 +0100
 @@ -501,6 +501,7 @@
   * EXPERIMENTAL bindings for FTS3 TOKENIZERS
   * ====================================================================== */
@@ -118,28 +118,28 @@ Index: DBD-SQLite-1.31/dbdimp.c
  }
  
  
-Index: DBD-Sybase-1.10/dbdimp.c
---- DBD-Sybase-1.10/dbdimp.c.orig	2010-04-10 14:05:36.000000000 +0200
-+++ DBD-Sybase-1.10/dbdimp.c	2010-09-09 22:26:22.000000000 +0200
-@@ -836,22 +836,22 @@
+Index: DBD-Sybase-1.11/dbdimp.c
+--- DBD-Sybase-1.11/dbdimp.c.orig	2010-11-06 14:48:24.000000000 +0100
++++ DBD-Sybase-1.11/dbdimp.c	2010-11-07 10:06:30.000000000 +0100
+@@ -818,22 +818,22 @@
  #endif
  #if defined(CS_VERSION_150)
- 	if(cs_ver == CS_VERSION_150)
+ 	if (cs_ver == CS_VERSION_150)
 -		BLK_VERSION = BLK_VERSION_150;
 +		BLK_VERSION = CS_VERSION_150;
  #endif
  #if defined(CS_VERSION_125)
- 	if(cs_ver == CS_VERSION_125)
+ 	if (cs_ver == CS_VERSION_125)
 -		BLK_VERSION = BLK_VERSION_125;
 +		BLK_VERSION = CS_VERSION_125;
  #endif
  #if defined(CS_VERSION_120)
- 	if(cs_ver == CS_VERSION_120)
+ 	if (cs_ver == CS_VERSION_120)
 -		BLK_VERSION = BLK_VERSION_120;
 +		BLK_VERSION = CS_VERSION_120;
  #endif
  #if defined(CS_VERSION_110)
- 	if(cs_ver == CS_VERSION_110)
+ 	if (cs_ver == CS_VERSION_110)
 -		BLK_VERSION = BLK_VERSION_110;
 +		BLK_VERSION = CS_VERSION_110;
  #endif
@@ -151,7 +151,7 @@ Index: DBD-Sybase-1.10/dbdimp.c
  	if (cs_config(context, CS_SET, CS_MESSAGE_CB,
 Index: DBD-mysql-4.013/dbdimp.h
 --- DBD-mysql-4.013/dbdimp.h.orig	2009-09-15 03:57:53.000000000 +0200
-+++ DBD-mysql-4.013/dbdimp.h	2010-09-09 22:26:22.000000000 +0200
++++ DBD-mysql-4.013/dbdimp.h	2010-11-07 10:05:10.000000000 +0100
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
@@ -162,7 +162,7 @@ Index: DBD-mysql-4.013/dbdimp.h
  
 Index: SQL-Statement-1.23/Makefile.PL
 --- SQL-Statement-1.23/Makefile.PL.orig	2009-11-20 21:31:06.000000000 +0100
-+++ SQL-Statement-1.23/Makefile.PL	2010-09-09 22:26:22.000000000 +0200
++++ SQL-Statement-1.23/Makefile.PL	2010-11-07 10:05:10.000000000 +0100
 @@ -3,52 +3,6 @@
  use strict;
  require ExtUtils::MakeMaker;
@@ -223,7 +223,7 @@ Index: SQL-Statement-1.23/Makefile.PL
 +
 Index: SQL-Translator-0.11002/Makefile.PL
 --- SQL-Translator-0.11002/Makefile.PL.orig	2009-08-28 14:08:09.000000000 +0200
-+++ SQL-Translator-0.11002/Makefile.PL	2010-09-09 22:26:23.000000000 +0200
++++ SQL-Translator-0.11002/Makefile.PL	2010-11-07 10:05:10.000000000 +0100
 @@ -14,7 +14,7 @@
      'Carp::Clan'               => 0,
      'IO::Dir'                  => 0,
