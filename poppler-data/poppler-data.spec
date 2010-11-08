@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      Open Source
-Version:      0.4.3
-Release:      20100716
+Version:      0.4.4
+Release:      20101108
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-data-%{version}.tar.gz
