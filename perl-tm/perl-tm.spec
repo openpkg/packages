@@ -26,7 +26,7 @@
 %define       V_mldbm                 2.01
 %define       V_mldbm_sync            0.30
 %define       V_log_log4perl          1.31
-%define       V_tm                    1.55
+%define       V_tm                    1.56
 
 #   package information
 Name:         perl-tm
