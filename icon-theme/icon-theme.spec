@@ -28,6 +28,7 @@
 %define       V_gnome_icon_theme_minor 91
 %define       V_tango_icon_theme       0.8.90
 %define       V_xfce_icon_theme        4.4.2
+%define       V_toolbaricons           20101107
 
 #   package information
 Name:         icon-theme
@@ -40,7 +41,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0
-Release:      20100113
+Release:      20101109
 
 #   list of sources
 Source0:      http://icon-theme.freedesktop.org/releases/hicolor-icon-theme-%{V_hicolor_icon_theme}.tar.gz
@@ -48,6 +49,7 @@ Source1:      http://tango.freedesktop.org/releases/icon-naming-utils-%{V_icon_n
 Source2:      http://tango.freedesktop.org/releases/tango-icon-theme-%{V_tango_icon_theme}.tar.gz
 Source3:      http://ftp.gnome.org/pub/gnome/sources/gnome-icon-theme/%{V_gnome_icon_theme_major}/gnome-icon-theme-%{V_gnome_icon_theme_major}.%{V_gnome_icon_theme_minor}.tar.gz
 Source4:      http://www.xfce.org/archive/xfce-%{V_xfce_icon_theme}/src/xfce4-icon-theme-%{V_xfce_icon_theme}.tar.bz2
+Source5:      http://switch.dl.sourceforge.net/toolbaricons/ToolbarIcons-png256-%{V_toolbaricons}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl, perl-xml, pkgconfig, imagemagick
@@ -87,6 +89,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
         url       = http://www.xfce.org/archive/xfce-__NEWVER__/src/
         regex     = xfce4-icon-theme-(__VER__).tar.bz2
     }
+    prog icon-theme:toolbaricons = {
+        version   = %{V_toolbaricons}
+        url       = http://sourceforge.net/projects/toolbaricons/files/
+        regex     = ToolbarIcons-png256-(__VER__).tar.gz
+    }
 
 %prep
     %setup -q -c
@@ -94,6 +101,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
 
 %build
 
@@ -179,6 +187,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
       %{l_make} %{l_mflags} install \
           AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
           ICONMAP="$RPM_BUILD_ROOT%{l_prefix}/libexec/icon-theme/icon-name-mapping"
+    ) || exit $?
+
+    #   install ToolbarIcons theme
+    ( cd png/256/Modern3D
+      %{l_shtool} mkdir -f -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/share/icon-theme/toolbaricons
+      cp -rp * \
+          $RPM_BUILD_ROOT%{l_prefix}share/icon-theme/toolbaricons/
     ) || exit $?
 
     #   strip down installation
