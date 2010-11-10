@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.1.3
-%define       V_opkg 2.1.3
+%define       V_dist 2.1.4
+%define       V_opkg 2.1.4
 
 #   package information
 Name:         openvpn
@@ -36,13 +36,13 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100828
+Release:      20101111
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://openvpn.net/release/openvpn-%{V_dist}.tar.gz
+Source0:      http://swupdate.openvpn.net/community/releases/openvpn-%{V_dist}.tar.gz
 Source1:      rc.openvpn
 Source2:      fsl.openvpn
 Source3:      openvpn.conf
