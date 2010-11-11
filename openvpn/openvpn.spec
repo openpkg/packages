@@ -67,7 +67,7 @@ PreReq:       fsl >= 1.3.0
     prog openvpn = {
         version   = %{V_dist}
         url       = http://openvpn.net/index.php/open-source/downloads.html
-        regex     = openvpn-(2\.[12](?:\.\d+|_rc\d+))\.tar\.gz
+        regex     = openvpn-(2\.[1234](?:\.\d+|_rc\d+))\.tar\.gz
     }
 
 %prep
