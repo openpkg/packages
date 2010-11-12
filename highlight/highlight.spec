@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.1
-%define       V_dist 3.1
+%define       V_opkg 3.2
+%define       V_dist 3.2
 
 #   package information
 Name:         highlight
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100825
+Release:      20101112
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
@@ -67,6 +67,7 @@ PreReq:       boost, lua
     %{l_make} %{l_mflags} \
         CXX="%{l_cxx}" \
         CFLAGS="%{l_cxxflags} %{l_cppflags lua .}" \
+        LDFLAGS="%{l_ldflags}" \
         data_dir=%{l_prefix}/share/highlight/ \
         conf_dir=%{l_prefix}/etc/highlight/
 
