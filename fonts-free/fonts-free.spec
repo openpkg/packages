@@ -40,7 +40,7 @@
 %define       V_asanamath     20071214
 %define       V_unifont       5.1.20080907
 %define       V_tuffy         20071106
-%define       V_luxi          1.0.2
+%define       V_luxi          1.0.3
 %define       V_droid         20100107
 %define       V_cm_unicode    0.7.0
 %define       V_envycoder     PR7
@@ -75,7 +75,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20101014
+Release:      20101112
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
