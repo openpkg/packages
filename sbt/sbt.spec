@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      0.7.4
-Release:      20100517
+Release:      20101115
 
 #   list of sources
 Source0:      http://simple-build-tool.googlecode.com/files/sbt-launch-%{version}.jar
@@ -50,7 +50,7 @@ PreReq:       java, JAVA-JDK
     prog sbt = {
         version   = %{version}
         url       = http://code.google.com/p/simple-build-tool/downloads/list
-        regex     = sbt-launch-(__VER__)\.jar
+        regex     = sbt-launch-(\d+\.\d+\.\d+)\.jar
     }
 
 %prep
