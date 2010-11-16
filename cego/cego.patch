@@ -1,6 +1,6 @@
-Index: cego-2.6.20/Makefile.in
---- cego-2.6.20/Makefile.in.orig	2010-08-21 15:57:58.000000000 +0200
-+++ cego-2.6.20/Makefile.in	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/Makefile.in
+--- cego-2.7.0/Makefile.in.orig	2010-08-21 15:57:58.000000000 +0200
++++ cego-2.7.0/Makefile.in	2010-09-09 09:48:17.000000000 +0200
 @@ -35,8 +35,6 @@
  
  all:
@@ -10,9 +10,9 @@ Index: cego-2.6.20/Makefile.in
  
  install:
  	( cd src; make install )
-Index: cego-2.6.20/src/CegoAdminThreadPool.cc
---- cego-2.6.20/src/CegoAdminThreadPool.cc.orig	2010-09-07 23:18:42.000000000 +0200
-+++ cego-2.6.20/src/CegoAdminThreadPool.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoAdminThreadPool.cc
+--- cego-2.7.0/src/CegoAdminThreadPool.cc.orig	2010-09-07 23:18:42.000000000 +0200
++++ cego-2.7.0/src/CegoAdminThreadPool.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -21,9 +21,9 @@ Index: cego-2.6.20/src/CegoAdminThreadPool.cc
  #include "CegoAdminThreadPool.h"
  
  #include <lfc/Sleeper.h>
-Index: cego-2.6.20/src/CegoAggregation.cc
---- cego-2.6.20/src/CegoAggregation.cc.orig	2010-07-02 14:28:35.000000000 +0200
-+++ cego-2.6.20/src/CegoAggregation.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoAggregation.cc
+--- cego-2.7.0/src/CegoAggregation.cc.orig	2010-07-02 14:28:35.000000000 +0200
++++ cego-2.7.0/src/CegoAggregation.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -34,6 +34,7 @@
  ///////////////////////////////////////////////////////////////////////////////
  
@@ -32,9 +32,9 @@ Index: cego-2.6.20/src/CegoAggregation.cc
  #include "CegoAggregation.h"
  #include "CegoFactor.h"
  #include "CegoXMLdef.h"
-Index: cego-2.6.20/src/CegoAttrDesc.cc
---- cego-2.6.20/src/CegoAttrDesc.cc.orig	2010-07-02 14:30:52.000000000 +0200
-+++ cego-2.6.20/src/CegoAttrDesc.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoAttrDesc.cc
+--- cego-2.7.0/src/CegoAttrDesc.cc.orig	2010-07-02 14:30:52.000000000 +0200
++++ cego-2.7.0/src/CegoAttrDesc.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -43,9 +43,9 @@ Index: cego-2.6.20/src/CegoAttrDesc.cc
  #include "CegoAttrDesc.h"
  #include "CegoXMLdef.h"
  
-Index: cego-2.6.20/src/CegoBlob.cc
---- cego-2.6.20/src/CegoBlob.cc.orig	2010-09-07 23:20:28.000000000 +0200
-+++ cego-2.6.20/src/CegoBlob.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoBlob.cc
+--- cego-2.7.0/src/CegoBlob.cc.orig	2010-09-07 23:20:28.000000000 +0200
++++ cego-2.7.0/src/CegoBlob.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,8 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -55,9 +55,9 @@ Index: cego-2.6.20/src/CegoBlob.cc
  #include "CegoBlob.h"
  
  #include <lfc/Exception.h>
-Index: cego-2.6.20/src/CegoBufferPage.cc
---- cego-2.6.20/src/CegoBufferPage.cc.orig	2010-09-07 23:20:45.000000000 +0200
-+++ cego-2.6.20/src/CegoBufferPage.cc	2010-09-09 12:00:11.000000000 +0200
+Index: cego-2.7.0/src/CegoBufferPage.cc
+--- cego-2.7.0/src/CegoBufferPage.cc.orig	2010-09-07 23:20:45.000000000 +0200
++++ cego-2.7.0/src/CegoBufferPage.cc	2010-09-09 12:00:11.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -66,9 +66,9 @@ Index: cego-2.6.20/src/CegoBufferPage.cc
  #include <lfc/Exception.h>
  
  #include "CegoDefs.h"
-Index: cego-2.6.20/src/CegoBufferPool.cc
---- cego-2.6.20/src/CegoBufferPool.cc.orig	2010-09-07 23:21:15.000000000 +0200
-+++ cego-2.6.20/src/CegoBufferPool.cc	2010-09-09 12:00:25.000000000 +0200
+Index: cego-2.7.0/src/CegoBufferPool.cc
+--- cego-2.7.0/src/CegoBufferPool.cc.orig	2010-09-07 23:21:15.000000000 +0200
++++ cego-2.7.0/src/CegoBufferPool.cc	2010-09-09 12:00:25.000000000 +0200
 @@ -33,6 +33,8 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -78,9 +78,9 @@ Index: cego-2.6.20/src/CegoBufferPool.cc
  #include <lfc/Exception.h>
  #include <lfc/CommandExecuter.h>
  #include <lfc/Datetime.h>
-Index: cego-2.6.20/src/CegoCheckObject.cc
---- cego-2.6.20/src/CegoCheckObject.cc.orig	2010-07-02 14:36:19.000000000 +0200
-+++ cego-2.6.20/src/CegoCheckObject.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoCheckObject.cc
+--- cego-2.7.0/src/CegoCheckObject.cc.orig	2010-07-02 14:36:19.000000000 +0200
++++ cego-2.7.0/src/CegoCheckObject.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -89,9 +89,9 @@ Index: cego-2.6.20/src/CegoCheckObject.cc
  #include "CegoCheckObject.h"
  #include "CegoXMLdef.h"
  #include "CegoXMLHelper.h"
-Index: cego-2.6.20/src/CegoClient.cc
---- cego-2.6.20/src/CegoClient.cc.orig	2010-09-07 23:48:43.000000000 +0200
-+++ cego-2.6.20/src/CegoClient.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoClient.cc
+--- cego-2.7.0/src/CegoClient.cc.orig	2010-09-07 23:48:43.000000000 +0200
++++ cego-2.7.0/src/CegoClient.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -100,9 +100,9 @@ Index: cego-2.6.20/src/CegoClient.cc
  #include <locale.h>
  #include <stdlib.h>
  #include <stdio.h>
-Index: cego-2.6.20/src/CegoCondDesc.cc
---- cego-2.6.20/src/CegoCondDesc.cc.orig	2010-07-02 14:37:41.000000000 +0200
-+++ cego-2.6.20/src/CegoCondDesc.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoCondDesc.cc
+--- cego-2.7.0/src/CegoCondDesc.cc.orig	2010-07-02 14:37:41.000000000 +0200
++++ cego-2.7.0/src/CegoCondDesc.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -111,9 +111,9 @@ Index: cego-2.6.20/src/CegoCondDesc.cc
  #include "CegoCondDesc.h"
  #include "CegoXMLdef.h"
  
-Index: cego-2.6.20/src/CegoContentObject.cc
---- cego-2.6.20/src/CegoContentObject.cc.orig	2010-07-02 14:42:29.000000000 +0200
-+++ cego-2.6.20/src/CegoContentObject.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoContentObject.cc
+--- cego-2.7.0/src/CegoContentObject.cc.orig	2010-07-02 14:42:29.000000000 +0200
++++ cego-2.7.0/src/CegoContentObject.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -34,6 +34,8 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -123,9 +123,9 @@ Index: cego-2.6.20/src/CegoContentObject.cc
  #include "CegoContentObject.h"
  #include "CegoTypeConverter.h"
  
-Index: cego-2.6.20/src/CegoDataPointer.cc
---- cego-2.6.20/src/CegoDataPointer.cc.orig	2010-07-02 14:43:06.000000000 +0200
-+++ cego-2.6.20/src/CegoDataPointer.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoDataPointer.cc
+--- cego-2.7.0/src/CegoDataPointer.cc.orig	2010-07-02 14:43:06.000000000 +0200
++++ cego-2.7.0/src/CegoDataPointer.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -134,9 +134,9 @@ Index: cego-2.6.20/src/CegoDataPointer.cc
  #include "CegoDataPointer.h"
  
  CegoDataPointer::CegoDataPointer()
-Index: cego-2.6.20/src/CegoDbHandler.cc
---- cego-2.6.20/src/CegoDbHandler.cc.orig	2010-09-07 23:24:45.000000000 +0200
-+++ cego-2.6.20/src/CegoDbHandler.cc	2010-09-09 12:00:45.000000000 +0200
+Index: cego-2.7.0/src/CegoDbHandler.cc
+--- cego-2.7.0/src/CegoDbHandler.cc.orig	2010-09-07 23:24:45.000000000 +0200
++++ cego-2.7.0/src/CegoDbHandler.cc	2010-09-09 12:00:45.000000000 +0200
 @@ -33,6 +33,8 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -146,9 +146,9 @@ Index: cego-2.6.20/src/CegoDbHandler.cc
  #include <lfc/AESCrypt.h>
  #include <lfc/Datetime.h>
  
-Index: cego-2.6.20/src/CegoDbThread.cc
---- cego-2.6.20/src/CegoDbThread.cc.orig	2010-09-07 23:24:11.000000000 +0200
-+++ cego-2.6.20/src/CegoDbThread.cc	2010-09-09 12:00:59.000000000 +0200
+Index: cego-2.7.0/src/CegoDbThread.cc
+--- cego-2.7.0/src/CegoDbThread.cc.orig	2010-09-07 23:24:11.000000000 +0200
++++ cego-2.7.0/src/CegoDbThread.cc	2010-09-09 12:00:59.000000000 +0200
 @@ -39,6 +39,7 @@
  ///////////////////////////////////////////////////////////////////////////////
  
@@ -157,9 +157,9 @@ Index: cego-2.6.20/src/CegoDbThread.cc
  #include <lfc/Exception.h>
  #include <lfc/Sleeper.h>
  
-Index: cego-2.6.20/src/CegoDbThreadPool.cc
---- cego-2.6.20/src/CegoDbThreadPool.cc.orig	2010-09-07 23:23:50.000000000 +0200
-+++ cego-2.6.20/src/CegoDbThreadPool.cc	2010-09-09 12:01:13.000000000 +0200
+Index: cego-2.7.0/src/CegoDbThreadPool.cc
+--- cego-2.7.0/src/CegoDbThreadPool.cc.orig	2010-09-07 23:23:50.000000000 +0200
++++ cego-2.7.0/src/CegoDbThreadPool.cc	2010-09-09 12:01:13.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -168,9 +168,9 @@ Index: cego-2.6.20/src/CegoDbThreadPool.cc
  #include <lfc/Exception.h>
  #include <lfc/Host.h>
  #include <lfc/NetHandler.h>
-Index: cego-2.6.20/src/CegoDefs.h
---- cego-2.6.20/src/CegoDefs.h.orig	2010-09-07 23:10:18.000000000 +0200
-+++ cego-2.6.20/src/CegoDefs.h	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoDefs.h
+--- cego-2.7.0/src/CegoDefs.h.orig	2010-09-07 23:10:18.000000000 +0200
++++ cego-2.7.0/src/CegoDefs.h	2010-09-09 09:48:17.000000000 +0200
 @@ -35,6 +35,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -181,9 +181,9 @@ Index: cego-2.6.20/src/CegoDefs.h
  #ifdef HAVE_MINGW32
  #include <windows.h>
  #endif
-Index: cego-2.6.20/src/CegoDistManager.cc
---- cego-2.6.20/src/CegoDistManager.cc.orig	2010-09-07 23:25:38.000000000 +0200
-+++ cego-2.6.20/src/CegoDistManager.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoDistManager.cc
+--- cego-2.7.0/src/CegoDistManager.cc.orig	2010-09-07 23:25:38.000000000 +0200
++++ cego-2.7.0/src/CegoDistManager.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -194,9 +194,9 @@ Index: cego-2.6.20/src/CegoDistManager.cc
  #include "CegoDistManager.h"
  
  #include <lfc/Exception.h>
-Index: cego-2.6.20/src/CegoExpOutStream.cc
---- cego-2.6.20/src/CegoExpOutStream.cc.orig	2010-09-07 23:27:23.000000000 +0200
-+++ cego-2.6.20/src/CegoExpOutStream.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoExpOutStream.cc
+--- cego-2.7.0/src/CegoExpOutStream.cc.orig	2010-09-07 23:27:23.000000000 +0200
++++ cego-2.7.0/src/CegoExpOutStream.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -207,9 +207,9 @@ Index: cego-2.6.20/src/CegoExpOutStream.cc
  // base includes
  #include <lfc/Base64Coder.h>
  
-Index: cego-2.6.20/src/CegoExpr.cc
---- cego-2.6.20/src/CegoExpr.cc.orig	2010-07-02 15:09:45.000000000 +0200
-+++ cego-2.6.20/src/CegoExpr.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoExpr.cc
+--- cego-2.7.0/src/CegoExpr.cc.orig	2010-07-02 15:09:45.000000000 +0200
++++ cego-2.7.0/src/CegoExpr.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -220,9 +220,9 @@ Index: cego-2.6.20/src/CegoExpr.cc
  #include "CegoExpr.h"
  
  #include "CegoXMLdef.h"
-Index: cego-2.6.20/src/CegoFactor.cc
---- cego-2.6.20/src/CegoFactor.cc.orig	2010-09-07 23:27:43.000000000 +0200
-+++ cego-2.6.20/src/CegoFactor.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoFactor.cc
+--- cego-2.7.0/src/CegoFactor.cc.orig	2010-09-07 23:27:43.000000000 +0200
++++ cego-2.7.0/src/CegoFactor.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  // 
  ///////////////////////////////////////////////////////////////////////////////
@@ -233,9 +233,9 @@ Index: cego-2.6.20/src/CegoFactor.cc
  // INCLUDES
  #include <lfc/Exception.h>
  
-Index: cego-2.6.20/src/CegoFieldValue.cc
---- cego-2.6.20/src/CegoFieldValue.cc.orig	2010-09-07 23:28:20.000000000 +0200
-+++ cego-2.6.20/src/CegoFieldValue.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoFieldValue.cc
+--- cego-2.7.0/src/CegoFieldValue.cc.orig	2010-09-07 23:28:20.000000000 +0200
++++ cego-2.7.0/src/CegoFieldValue.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -246,9 +246,9 @@ Index: cego-2.6.20/src/CegoFieldValue.cc
  #include "CegoFieldValue.h"
  
  #include <lfc/Exception.h>
-Index: cego-2.6.20/src/CegoFunction.cc
---- cego-2.6.20/src/CegoFunction.cc.orig	2010-09-07 23:29:03.000000000 +0200
-+++ cego-2.6.20/src/CegoFunction.cc	2010-09-09 12:01:29.000000000 +0200
+Index: cego-2.7.0/src/CegoFunction.cc
+--- cego-2.7.0/src/CegoFunction.cc.orig	2010-09-07 23:29:03.000000000 +0200
++++ cego-2.7.0/src/CegoFunction.cc	2010-09-09 12:01:29.000000000 +0200
 @@ -33,6 +33,8 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -258,9 +258,9 @@ Index: cego-2.6.20/src/CegoFunction.cc
  #include <lfc/Datetime.h>
  #include <lfc/Tokenizer.h>
  
-Index: cego-2.6.20/src/CegoGroupEntry.cc
---- cego-2.6.20/src/CegoGroupEntry.cc.orig	2010-09-07 23:29:22.000000000 +0200
-+++ cego-2.6.20/src/CegoGroupEntry.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoGroupEntry.cc
+--- cego-2.7.0/src/CegoGroupEntry.cc.orig	2010-09-07 23:29:22.000000000 +0200
++++ cego-2.7.0/src/CegoGroupEntry.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -271,9 +271,9 @@ Index: cego-2.6.20/src/CegoGroupEntry.cc
  // base includes
  #include <lfc/Exception.h>
  
-Index: cego-2.6.20/src/CegoGroupSpace.cc
---- cego-2.6.20/src/CegoGroupSpace.cc.orig	2010-09-07 23:29:39.000000000 +0200
-+++ cego-2.6.20/src/CegoGroupSpace.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoGroupSpace.cc
+--- cego-2.7.0/src/CegoGroupSpace.cc.orig	2010-09-07 23:29:39.000000000 +0200
++++ cego-2.7.0/src/CegoGroupSpace.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -284,9 +284,9 @@ Index: cego-2.6.20/src/CegoGroupSpace.cc
  // base includes
  #include <lfc/Exception.h>
  
-Index: cego-2.6.20/src/CegoImpInStream.cc
---- cego-2.6.20/src/CegoImpInStream.cc.orig	2010-09-07 23:29:55.000000000 +0200
-+++ cego-2.6.20/src/CegoImpInStream.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoImpInStream.cc
+--- cego-2.7.0/src/CegoImpInStream.cc.orig	2010-09-07 23:29:55.000000000 +0200
++++ cego-2.7.0/src/CegoImpInStream.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -297,9 +297,9 @@ Index: cego-2.6.20/src/CegoImpInStream.cc
  // base includes
  #include <lfc/Base64Coder.h>
  
-Index: cego-2.6.20/src/CegoIndexCursor.cc
---- cego-2.6.20/src/CegoIndexCursor.cc.orig	2010-07-02 15:33:44.000000000 +0200
-+++ cego-2.6.20/src/CegoIndexCursor.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoIndexCursor.cc
+--- cego-2.7.0/src/CegoIndexCursor.cc.orig	2010-07-02 15:33:44.000000000 +0200
++++ cego-2.7.0/src/CegoIndexCursor.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -34,6 +34,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -310,9 +310,9 @@ Index: cego-2.6.20/src/CegoIndexCursor.cc
  // cego includes
  #include "CegoIndexCursor.h"
  #include "CegoTupleState.h"
-Index: cego-2.6.20/src/CegoIndexEntry.cc
---- cego-2.6.20/src/CegoIndexEntry.cc.orig	2010-09-07 23:30:39.000000000 +0200
-+++ cego-2.6.20/src/CegoIndexEntry.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoIndexEntry.cc
+--- cego-2.7.0/src/CegoIndexEntry.cc.orig	2010-09-07 23:30:39.000000000 +0200
++++ cego-2.7.0/src/CegoIndexEntry.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -323,9 +323,9 @@ Index: cego-2.6.20/src/CegoIndexEntry.cc
  // base includes
  #include <lfc/Exception.h>
  
-Index: cego-2.6.20/src/CegoIndexManager.cc
---- cego-2.6.20/src/CegoIndexManager.cc.orig	2010-09-07 23:30:56.000000000 +0200
-+++ cego-2.6.20/src/CegoIndexManager.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoIndexManager.cc
+--- cego-2.7.0/src/CegoIndexManager.cc.orig	2010-09-07 23:30:56.000000000 +0200
++++ cego-2.7.0/src/CegoIndexManager.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -336,9 +336,9 @@ Index: cego-2.6.20/src/CegoIndexManager.cc
  // base includes
  #include <lfc/Exception.h>
  
-Index: cego-2.6.20/src/CegoJoinObject.cc
---- cego-2.6.20/src/CegoJoinObject.cc.orig	2010-09-07 23:31:17.000000000 +0200
-+++ cego-2.6.20/src/CegoJoinObject.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoJoinObject.cc
+--- cego-2.7.0/src/CegoJoinObject.cc.orig	2010-09-07 23:31:17.000000000 +0200
++++ cego-2.7.0/src/CegoJoinObject.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -349,9 +349,9 @@ Index: cego-2.6.20/src/CegoJoinObject.cc
  // base includes
  #include <lfc/Tokenizer.h>
  
-Index: cego-2.6.20/src/CegoKeyObject.cc
---- cego-2.6.20/src/CegoKeyObject.cc.orig	2010-07-02 15:46:30.000000000 +0200
-+++ cego-2.6.20/src/CegoKeyObject.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoKeyObject.cc
+--- cego-2.7.0/src/CegoKeyObject.cc.orig	2010-07-02 15:46:30.000000000 +0200
++++ cego-2.7.0/src/CegoKeyObject.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -362,9 +362,9 @@ Index: cego-2.6.20/src/CegoKeyObject.cc
  // cego includes
  #include "CegoKeyObject.h"
  #include "CegoXMLdef.h"
-Index: cego-2.6.20/src/CegoLockHandler.cc
---- cego-2.6.20/src/CegoLockHandler.cc.orig	2010-09-07 23:31:47.000000000 +0200
-+++ cego-2.6.20/src/CegoLockHandler.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoLockHandler.cc
+--- cego-2.7.0/src/CegoLockHandler.cc.orig	2010-09-07 23:31:47.000000000 +0200
++++ cego-2.7.0/src/CegoLockHandler.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -375,9 +375,9 @@ Index: cego-2.6.20/src/CegoLockHandler.cc
  #ifndef _REENTRANT
  #define _REENTRANT    /* basic 3-lines for threads */
  #endif
-Index: cego-2.6.20/src/CegoLogManager.cc
---- cego-2.6.20/src/CegoLogManager.cc.orig	2010-09-07 23:33:04.000000000 +0200
-+++ cego-2.6.20/src/CegoLogManager.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoLogManager.cc
+--- cego-2.7.0/src/CegoLogManager.cc.orig	2010-09-07 23:33:04.000000000 +0200
++++ cego-2.7.0/src/CegoLogManager.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -388,9 +388,9 @@ Index: cego-2.6.20/src/CegoLogManager.cc
  // base includes
  #include <lfc/Exception.h>
  #include <lfc/File.h>
-Index: cego-2.6.20/src/CegoLogRecord.cc
---- cego-2.6.20/src/CegoLogRecord.cc.orig	2010-07-02 16:33:41.000000000 +0200
-+++ cego-2.6.20/src/CegoLogRecord.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoLogRecord.cc
+--- cego-2.7.0/src/CegoLogRecord.cc.orig	2010-07-02 16:33:41.000000000 +0200
++++ cego-2.7.0/src/CegoLogRecord.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -401,9 +401,9 @@ Index: cego-2.6.20/src/CegoLogRecord.cc
  // cego includes
  #include "CegoLogRecord.h"
  
-Index: cego-2.6.20/src/CegoObject.cc
---- cego-2.6.20/src/CegoObject.cc.orig	2010-07-02 16:44:05.000000000 +0200
-+++ cego-2.6.20/src/CegoObject.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoObject.cc
+--- cego-2.7.0/src/CegoObject.cc.orig	2010-07-02 16:44:05.000000000 +0200
++++ cego-2.7.0/src/CegoObject.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -414,9 +414,9 @@ Index: cego-2.6.20/src/CegoObject.cc
  // cego includes
  #include "CegoObject.h"
  
-Index: cego-2.6.20/src/CegoOrderEntry.cc
---- cego-2.6.20/src/CegoOrderEntry.cc.orig	2010-09-07 23:35:59.000000000 +0200
-+++ cego-2.6.20/src/CegoOrderEntry.cc	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/CegoOrderEntry.cc
+--- cego-2.7.0/src/CegoOrderEntry.cc.orig	2010-09-07 23:35:59.000000000 +0200
++++ cego-2.7.0/src/CegoOrderEntry.cc	2010-09-09 09:48:17.000000000 +0200
 @@ -33,6 +33,9 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -427,9 +427,9 @@ Index: cego-2.6.20/src/CegoOrderEntry.cc
  // base includes
  #include <lfc/Exception.h>
  
-Index: cego-2.6.20/src/Makefile.in
---- cego-2.6.20/src/Makefile.in.orig	2010-09-07 22:29:50.000000000 +0200
-+++ cego-2.6.20/src/Makefile.in	2010-09-09 09:48:17.000000000 +0200
+Index: cego-2.7.0/src/Makefile.in
+--- cego-2.7.0/src/Makefile.in.orig	2010-09-07 22:29:50.000000000 +0200
++++ cego-2.7.0/src/Makefile.in	2010-09-09 09:48:17.000000000 +0200
 @@ -25,7 +25,7 @@
  # LDFLAGS = -static-libgcc
  LDFLAGS = -L$(LIBDIR) @LDFLAGS@
