@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_openssl 1.0.0a
+%define       V_openssl 1.0.0b
 %define       V_zlib    1.2.5
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20100602
+Release:      20101117
 
 #   package options
 %option       with_zlib     no
