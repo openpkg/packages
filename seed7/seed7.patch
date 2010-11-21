@@ -1,6 +1,6 @@
 Index: src/makefile
---- src/makefile.orig	2010-06-06 20:37:06.000000000 +0200
-+++ src/makefile	2010-06-07 12:04:11.000000000 +0200
+--- src/makefile.orig	2010-11-20 13:29:30.000000000 +0100
++++ src/makefile	2010-11-21 19:55:24.000000000 +0100
 @@ -4,12 +4,12 @@
  #   make
  # If you are under windows you should use MinGW with mk_mingw.mak, mk_nmake.mak or mk_msys.mak instead.
@@ -16,12 +16,12 @@ Index: src/makefile
  # CFLAGS = -O2 -g -Wall
  # CFLAGS = -O2 -g -pg -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -fomit-frame-pointer -funroll-loops -Wall
-@@ -206,7 +206,7 @@
+@@ -236,7 +236,7 @@
  	echo "#define SEED7_LIB \"`pwd`/$(SEED7_LIB)\"" >> version.h
  	echo "#define COMP_DATA_LIB \"`pwd`/$(COMP_DATA_LIB)\"" >> version.h
  	echo "#define COMPILER_LIB \"`pwd`/$(COMPILER_LIB)\"" >> version.h
--	cd ../lib; echo "#define SEED7_LIBRARY" \"`pwd`\" >> ../src/version.h; cd ../src
-+	cd ../lib; echo "#define SEED7_LIBRARY" \"$(SEED7_LIBRARY)\" >> ../src/version.h; cd ../src
+-	cd ../lib; echo "#define SEED7_LIBRARY \"`pwd`\"" >> ../src/version.h; cd ../src
++	cd ../lib; echo "#define SEED7_LIBRARY \"$(SEED7_LIBRARY)\"" >> ../src/version.h; cd ../src
  
  hi.o: hi.c
  	$(CC) $(CFLAGS) -c hi.c
