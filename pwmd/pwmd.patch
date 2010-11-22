@@ -1,6 +1,6 @@
-Index: libpwmd-6.0.2/src/libpwmd.c
---- libpwmd-6.0.2/src/libpwmd.c.orig	2009-05-09 22:28:18.000000000 +0200
-+++ libpwmd-6.0.2/src/libpwmd.c	2010-10-25 08:37:40.000000000 +0200
+Index: libpwmd-6.0.3/src/libpwmd.c
+--- libpwmd-6.0.3/src/libpwmd.c.orig	2009-05-09 22:28:18.000000000 +0200
++++ libpwmd-6.0.3/src/libpwmd.c	2010-10-25 08:37:40.000000000 +0200
 @@ -57,6 +57,8 @@
  #include "ssh.h"
  #endif
@@ -10,9 +10,9 @@ Index: libpwmd-6.0.2/src/libpwmd.c
  static gpg_error_t send_pinentry_options(pwm_t *pwm);
  static gpg_error_t _pwmd_process(pwm_t *pwm);
  static gpg_error_t set_pinentry_retry(pwm_t *pwm);
-Index: libpwmd-6.0.2/src/pinentry.c
---- libpwmd-6.0.2/src/pinentry.c.orig	2009-05-08 01:37:29.000000000 +0200
-+++ libpwmd-6.0.2/src/pinentry.c	2010-10-25 08:37:40.000000000 +0200
+Index: libpwmd-6.0.3/src/pinentry.c
+--- libpwmd-6.0.3/src/pinentry.c.orig	2009-05-08 01:37:29.000000000 +0200
++++ libpwmd-6.0.3/src/pinentry.c	2010-10-25 08:37:40.000000000 +0200
 @@ -29,6 +29,8 @@
  #include <crack.h>
  #endif
