@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_dist      1.6.13
-%define       V_opkg      1.6.13
-%define       V_book_html 20100107
-%define       V_book_pdf  20100107
+%define       V_dist      1.6.15
+%define       V_opkg      1.6.15
+%define       V_book_html 20101125
+%define       V_book_pdf  20101125
 
 #   package information
 Name:         subversion
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20101002
+Release:      20101125
 
 #   package options
 %option       with_fsl      yes
