@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.6.13
-%define       V_opkg      1.6.13
+%define       V_dist      1.6.15
+%define       V_opkg      1.6.15
 
 #   package information
 Name:         subversion-python
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20101002
+Release:      20101125
 
 #   list of sources
 Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.bz2
