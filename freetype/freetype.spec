@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.4.3
-Release:      20101004
+Release:      20101127
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
@@ -68,16 +68,15 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    %{l_make} %{l_mflags} setup \
-        CFG="--prefix=%{l_prefix} --disable-shared --without-zlib"
+    ./configure \
+        --prefix=%{l_prefix} \
+        --without-zlib \
+        --disable-shared
     %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*.orig
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
