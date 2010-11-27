@@ -27,6 +27,7 @@
             chown @l_susr@:@l_mgrp@ $dhcpd_leases
         fi
         local cmd="@l_prefix@/sbin/dhcpd"
+        cmd="$cmd -f"
         cmd="$cmd $dhcpd_flags"
         echo ".$dhcpd_flags" | grep -- -p >/dev/null 2>&1
         if [ $? -ne 0 -a ".$dhcpd_port" != . ]; then
@@ -35,8 +36,9 @@
         if [ $# -gt 0 ]; then
             cmd="$cmd $@"
         fi
-        cmd="$cmd >/dev/null 2>&1"
-        eval $cmd
+        ( eval "nohup $cmd </dev/null >/dev/null 2>&1 &"
+          echo $! >$dhcpd_pidfile
+        ) >/dev/null 2>&1
     }
 
 %status -u @l_susr@ -o
