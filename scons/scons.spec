@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20101126
+Release:      20101127
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/scons/scons-%{V_dist}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
 
 %track
     prog scons = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://sourceforge.net/projects/scons/files/
         regex     = scons-(__VER__)\.tar\.gz
     }
