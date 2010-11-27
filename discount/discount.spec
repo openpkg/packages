@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_discount               2.0.2
-%define       V_git                    g3b24127
-%define       V_subdir                 2eec3e1
+%define       V_discount               2.0.3
+%define       V_git                    g7d8f78d
+%define       V_subdir                 d86ba77
 %define       V_text_markdown          1.000031
 %define       V_text_markdown_discount 0.01
 
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_discount}
-Release:      20101117
+Release:      20101127
 
 #   package options
 %option       with_perl  no
