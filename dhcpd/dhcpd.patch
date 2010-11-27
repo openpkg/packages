@@ -1,0 +1,13 @@
+Index: common/bpf.c
+--- common/bpf.c.orig	2009-11-20 02:48:59.000000000 +0100
++++ common/bpf.c	2010-11-27 09:53:47.000000000 +0100
+@@ -580,6 +580,9 @@
+ 	 */
+         switch (sa->sdl_type) {
+                 case IFT_ETHER:
++#ifdef IFT_L2VLAN
++                case IFT_L2VLAN:
++#endif
+                         hw->hlen = sa->sdl_alen + 1;
+                         hw->hbuf[0] = HTYPE_ETHER;
+                         memcpy(&hw->hbuf[1], LLADDR(sa), sa->sdl_alen);

@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 4.2.0p1
+%define       V_dist 4.2.0-P1
+
 #   package information
 Name:         dhcpd
 Summary:      DHCP Daemon
@@ -31,17 +35,18 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
-Version:      4.2.0
-Release:      20100715
+Version:      %{V_opkg}
+Release:      20101127
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
+Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{V_dist}.tar.gz
 Source1:      dhcpd.conf
 Source2:      rc.dhcpd
 Source3:      fsl.dhcpd
+Patch0:       dhcpd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -56,13 +61,14 @@ PreReq:       fsl
 
 %track
     prog dhcpd = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = ftp://ftp.isc.org/isc/dhcp/
         regex     = dhcp-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n dhcp-%{version}
+    %setup -q -n dhcp-%{V_dist}
+    %patch -p0
 
 %build
     #   configure program
@@ -85,7 +91,8 @@ PreReq:       fsl
         --with-cli-lease-file=%{l_prefix}/var/dhcpd/db/dhclient.leases \
         --with-srv-pid-file=%{l_prefix}/var/dhcpd/run/dhcpd.pid \
         --with-cli-pid-file=%{l_prefix}/var/dhcpd/run/dhclient.pid \
-        --with-relay-pid-file=%{l_prefix}/var/dhcpd/run/dhrelay.pid
+        --with-relay-pid-file=%{l_prefix}/var/dhcpd/run/dhrelay.pid \
+        --disable-dhcpv6
 
     #   build program
     %{l_make} %{l_mflags}
