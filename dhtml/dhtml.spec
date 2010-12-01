@@ -64,7 +64,7 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
-%define       V_extjs                    3.3.0
+%define       V_extjs                    3.3.1
 %define       V_raphael                  1.5.2
 %define       V_svgweb                   2010-08-10-Owlephant-1
 %define       V_canto                    0.15
@@ -85,7 +85,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20101113
+Release:      20101201
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -130,7 +130,7 @@ Source38:     http://code.jquery.com/jquery-%{V_jquery}.min.js
 Source39:     http://interface.eyecon.ro/interface/interface_%{V_jquery_interface}.zip
 Source40:     http://download.openpkg.org/components/versioned/dhtml/excanvas-%{V_excanvas}.js
 Source41:     http://switch.dl.sourceforge.net/oat/oat-%{V_oat}.tar.gz
-Source42:     http://extjs.com/deploy/ext-%{V_extjs}.zip
+Source42:     http://extjs.cachefly.net/ext-%{V_extjs}.zip
 Source43:     http://download.openpkg.org/components/versioned/dhtml/raphael-%{V_raphael}.js
 Source44:     http://svgweb.googlecode.com/files/svgweb-%{V_svgweb}.zip
 Source45:     http://canto-js.googlecode.com/files/canto-%{V_canto}.js
@@ -363,7 +363,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
     prog dhtml:extjs = {
         version   = %{V_extjs}
-        url       = http://www.extjs.com/products/extjs/download.php
+        url       = http://www.sencha.com/products/js/download.php
         regex     = Ext\s+JS\s+(\d+\.\d+\.\d+)
     }
     prog dhtml:raphael = {
