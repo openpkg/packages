@@ -1,32 +1,23 @@
 Index: Makefile.in
---- Makefile.in.orig	2010-09-03 04:30:14.000000000 +0200
-+++ Makefile.in	2010-09-04 10:13:16.000000000 +0200
-@@ -131,7 +131,7 @@
+--- Makefile.in.orig	2010-11-30 02:04:09.000000000 +0100
++++ Makefile.in	2010-12-01 08:56:44.000000000 +0100
+@@ -107,7 +107,7 @@
  INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
  LDFLAGS = @LDFLAGS@
  LIBOBJS = @LIBOBJS@
 -LIBS = @GLIB2_LIBS@ -lrt
-+LIBS = @LIBS@ @GLIB2_LIBS@ -lmenu -lcurses -lGeoIP -lm
++LIBS = @LIBS@ @GLIB2_LIBS@
  LTLIBOBJS = @LTLIBOBJS@
  MAKEINFO = @MAKEINFO@
  MKDIR_P = @MKDIR_P@
-@@ -193,7 +193,7 @@
- top_srcdir = @top_srcdir@
- goaccess_SOURCES = settings.c settings.h error.c error.h alloc.h  commons.c  commons.h  goaccess.c  parser.c  parser.h  ui.c  ui.h  util.c  util.h
- AM_CFLAGS = -g @GLIB2_CFLAGS@
--AM_LDFLAGS = -lmenu -lcurses -lGeoIP -lm
-+AM_LDFLAGS =
- dist_man_MANS = goaccess.1
- all: config.h
- 	$(MAKE) $(AM_MAKEFLAGS) all-am
 Index: util.c
---- util.c.orig	2010-09-03 04:17:01.000000000 +0200
-+++ util.c	2010-09-04 10:12:15.000000000 +0200
-@@ -29,6 +29,7 @@
- #include <stdlib.h>
- #include <netdb.h>
+--- util.c.orig	2010-11-30 07:03:26.000000000 +0100
++++ util.c	2010-12-01 08:57:00.000000000 +0100
+@@ -34,6 +34,7 @@
+ #include <string.h>
+ #include <sys/stat.h>
  #include <sys/types.h>
 +#include <sys/socket.h>
+ #include <time.h>
  #include <unistd.h>
- #include <sys/stat.h>
- #include <errno.h>
+ 
