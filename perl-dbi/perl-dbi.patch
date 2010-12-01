@@ -221,9 +221,9 @@ Index: SQL-Statement-1.23/Makefile.PL
  }
  ExtUtils::MakeMaker::WriteMakefile(%opts);
 +
-Index: SQL-Translator-0.11002/Makefile.PL
---- SQL-Translator-0.11002/Makefile.PL.orig	2009-08-28 14:08:09.000000000 +0200
-+++ SQL-Translator-0.11002/Makefile.PL	2010-11-07 10:05:10.000000000 +0100
+Index: SQL-Translator-0.11007/Makefile.PL
+--- SQL-Translator-0.11007/Makefile.PL.orig	2009-08-28 14:08:09.000000000 +0200
++++ SQL-Translator-0.11007/Makefile.PL	2010-11-07 10:05:10.000000000 +0100
 @@ -14,7 +14,7 @@
      'Carp::Clan'               => 0,
      'IO::Dir'                  => 0,
