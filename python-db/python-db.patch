@@ -1,6 +1,6 @@
-Index: psycopg2-2.2.2/psycopg/config.h
---- psycopg2-2.2.2/psycopg/config.h.orig	2009-04-26 14:09:21 +0200
-+++ psycopg2-2.2.2/psycopg/config.h	2009-10-08 22:31:01 +0200
+Index: psycopg2-2.3.0/psycopg/config.h
+--- psycopg2-2.3.0/psycopg/config.h.orig	2009-04-26 14:09:21 +0200
++++ psycopg2-2.3.0/psycopg/config.h	2009-10-08 22:31:01 +0200
 @@ -140,10 +140,11 @@
  
  #if (defined(__FreeBSD__) && __FreeBSD_version < 503000) || (defined(_WIN32) && !defined(__GNUC__)) || defined(__sun__) || defined(sun)
@@ -14,9 +14,9 @@ Index: psycopg2-2.2.2/psycopg/config.h
  #endif
  
  /* postgresql < 7.4 does not have PQfreemem */
-Index: psycopg2-2.2.2/setup.py
---- psycopg2-2.2.2/setup.py.orig	2009-10-04 23:37:14 +0200
-+++ psycopg2-2.2.2/setup.py	2009-10-08 23:15:48 +0200
+Index: psycopg2-2.3.0/setup.py
+--- psycopg2-2.3.0/setup.py.orig	2009-10-04 23:37:14 +0200
++++ psycopg2-2.3.0/setup.py	2009-10-08 23:15:48 +0200
 @@ -203,6 +203,9 @@
                      os.path.join(self.get_pg_config("libdir"), "libpq.a"))
          else:
