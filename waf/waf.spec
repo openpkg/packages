@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tarball 1.6.2b1
+%define       V_tarball 1.6.2b2
 %define       V_subdir  1.6.2
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_tarball}
-Release:      20101125
+Release:      20101204
 
 #   list of sources
 Source0:      http://waf.googlecode.com/files/waf-%{V_tarball}.tar.bz2
