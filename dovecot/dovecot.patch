@@ -1,13 +1,13 @@
 Index: configure.in
---- configure.in.orig	2010-08-24 19:08:03.000000000 +0200
-+++ configure.in	2010-09-02 11:30:08.000000000 +0200
-@@ -2090,14 +2090,14 @@
+--- configure.in.orig	2010-12-03 19:25:33.000000000 +0100
++++ configure.in	2010-12-04 10:19:39.000000000 +0100
+@@ -2094,14 +2094,14 @@
    AC_CHECK_PROG(PG_CONFIG, pg_config, pg_config, NO)
    if test $PG_CONFIG = NO; then
      # based on code from PHP
 -    for i in /usr /usr/local /usr/local/pgsql; do
 -      for j in include include/pgsql include/postgres include/postgresql ""; do
-+    for i in /openpkg; do
++    for i in @l_prefix@; do
 +      for j in include/postgresql; do
  	if test -r "$i/$j/libpq-fe.h"; then
  	  PGSQL_INCLUDE=$i/$j
@@ -21,15 +21,15 @@ Index: configure.in
  	    PGSQL_LIBDIR=$i/$j
  	  fi
 Index: configure
---- configure.orig	2010-08-24 19:08:29.000000000 +0200
-+++ configure	2010-09-02 11:30:08.000000000 +0200
-@@ -22085,14 +22085,14 @@
+--- configure.orig	2010-12-03 19:42:03.000000000 +0100
++++ configure	2010-12-04 10:19:40.000000000 +0100
+@@ -22122,14 +22122,14 @@
  
    if test $PG_CONFIG = NO; then
      # based on code from PHP
 -    for i in /usr /usr/local /usr/local/pgsql; do
 -      for j in include include/pgsql include/postgres include/postgresql ""; do
-+    for i in /openpkg; do
++    for i in @l_prefix@; do
 +      for j in include/postgresql; do
  	if test -r "$i/$j/libpq-fe.h"; then
  	  PGSQL_INCLUDE=$i/$j
