@@ -19,11 +19,11 @@ fi
 #   execute Maven
 exec @l_prefix@/bin/java \
     $MAVEN_OPTS \
-    -classpath @l_prefix@/libexec/maven/classworlds-*.jar \
+    -classpath @l_prefix@/libexec/maven/plexus-classworlds-*.jar \
     -Dclassworlds.conf=@l_prefix@/etc/maven/maven.conf \
     -Dorg.apache.maven.global-settings=@l_prefix@/etc/maven/settings.xml \
     -Dmaven.home=@l_prefix@ \
     -Djava.awt.headless=true \
-    org.codehaus.classworlds.Launcher \
+    org.codehaus.plexus.classworlds.launcher.Launcher \
     ${1+"$@"}
 
