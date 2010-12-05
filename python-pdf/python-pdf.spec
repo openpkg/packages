@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_reportlab     2_4
-%define       V_pypdf         1.12
+%define       V_pypdf         1.13
 
 #   package information
 Name:         python-pdf
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100705
+Release:      20101205
 
 #   list of sources
 Source0:      http://www.reportlab.org/ftp/ReportLab_%{V_reportlab}.tar.gz
