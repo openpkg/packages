@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Data
 License:      GPL
-Version:      0.80
-Release:      20101001
+Version:      0.90
+Release:      20101205
 
 #   list of sources
 Source0:      http://people.freedesktop.org/~hadess/shared-mime-info-%{version}.tar.bz2
@@ -67,7 +67,7 @@ PreReq:       glib2, libxml
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
