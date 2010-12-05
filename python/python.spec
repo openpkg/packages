@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.7.1
-Release:      20101128
+Release:      20101205
 
 #   package options
 %option       with_readline      no
@@ -111,6 +111,10 @@ PreReq:       openssl
 %prep
     %setup -q -n Python-%{version}
     %patch -p0
+
+%build
+    %{l_shtool} subst %{l_value -s -a} \
+        setup.py
     %{l_shtool} subst \
         -e 's;altinstall bininstall maninstall;altinstall maninstall;' \
         -e 's;python$(VERSION);python;g' \
@@ -128,8 +132,6 @@ PreReq:       openssl
     %{l_shtool} subst \
         -e 's;python{py_version_short};python;g' \
         Lib/sysconfig.py
-
-%build
     echo "" >config.cache
 %if "%{with_readline}" == "yes"
     ( echo "readline readline.c %{l_cppflags} %{l_ldflags} -lreadline -ltermcap"
