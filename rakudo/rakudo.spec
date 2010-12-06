@@ -21,11 +21,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: package still does not link correctly
-
 #   package version
-%define       V_opkg  2010.04
-%define       V_dist  2010.04
+%define       V_opkg  2010.11
+%define       V_dist  2010.11
 
 #   package information
 Name:         rakudo
@@ -38,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20100423
+Release:      20101206
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/rakudo/rakudo/rakudo-%{V_dist}.tar.gz
@@ -48,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, bison
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot
-PreReq:       parrot
+BuildPreReq:  parrot >= 2.10.0
+PreReq:       parrot >= 2.10.0
 AutoReq:      no
 AutoReqProv:  no
 
@@ -74,6 +72,7 @@ AutoReqProv:  no
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
