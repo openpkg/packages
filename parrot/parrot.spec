@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      2.3.0
-Release:      20100423
+Version:      2.10.1
+Release:      20101206
 
 #   package options
 %option       with_gmp     yes
@@ -41,7 +41,7 @@ Release:      20100423
 %option       with_icu     no
 
 #   list of sources
-Source0:      ftp://ftp.parrot.org/pub/parrot/releases/stable/%{version}/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.parrot.org/pub/parrot/releases/devel/%{version}/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -75,6 +75,11 @@ PreReq:       icu
         url       = ftp://ftp.parrot.org/pub/parrot/releases/stable/
         regex     = (\d+\.\d+\.\d+)/
     }
+    prog parrot:devel = {
+        version   = %{version}
+        url       = ftp://ftp.parrot.org/pub/parrot/releases/devel/
+        regex     = (\d+\.\d+\.\d+)/
+    }
 
 %prep
     %setup -q
@@ -82,10 +87,6 @@ PreReq:       icu
 
 %build
     #   configure program
-    %{l_shtool} subst \
-        -e 's;has_dynamic_linking *=> *1;has_dynamic_linking => 0;g' \
-        -e 's;parrot_is_shared *=> *1;parrot_is_shared => 0;g' \
-        config/init/hints/*.pm
     %{l_prefix}/bin/perl Configure.pl \
         --prefix=%{l_prefix} \
         --debugging=0 \
