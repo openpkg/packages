@@ -1,0 +1,12 @@
+Index: helper.c
+--- helper.c.orig	2008-01-15 07:26:13.000000000 +0100
++++ helper.c	2010-12-09 15:59:11.000000000 +0100
+@@ -230,7 +230,7 @@
+ 						return 1;
+ 					}
+ 				}
+-#elif
++#else
+ 				/*
+ 				 * make sure that processing doesn't continue if we can't validate a rsync check
+ 				 * and if the getopt flag is set.
