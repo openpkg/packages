@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.0
-%define       V_minor 12
+%define       V_minor 13
 
 #   package information
 Name:         cherokee
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20101202
+Release:      20101209
 
 #   package options
 %option       with_ssl     no
@@ -47,6 +47,7 @@ Release:      20101202
 #   list of sources
 Source0:      http://www.cherokee-project.com/download/%{V_major}/%{version}/cherokee-%{version}.tar.gz
 Source1:      rc.cherokee
+Patch0:       cherokee.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -85,6 +86,7 @@ PreReq:       ffmpeg
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
