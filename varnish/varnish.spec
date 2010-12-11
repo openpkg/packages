@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.3
-%define       V_dist 2.1.3
+%define       V_opkg 2.1.4
+%define       V_dist 2.1.4
 
 #   package information
 Name:         varnish
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20100730
+Release:      20101211
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{V_dist}.tar.gz
+Source0:      http://www.varnish-software.com/sites/default/files/varnish-%{V_dist}.tar.gz
 Source1:      rc.varnish
 Source2:      varnish.vcl
 Patch0:       varnish.patch
@@ -65,8 +65,8 @@ PreReq:       ncurses
 %track
     prog varnish = {
         version   = %{V_dist}
-        url       = http://sourceforge.net/projects/varnish/files/
-        regex     = varnish-(__VER__)\.tar\.gz
+        url       = http://www.varnish-cache.org/releases
+        regex     = varnish-cache-(\d+\.\d+\.\d+)
     }
 
 %prep
