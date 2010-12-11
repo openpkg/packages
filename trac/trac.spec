@@ -52,7 +52,7 @@ BuildPreReq:  python, python-setup, python-www, python-db, python-db::with_sqlit
 PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlite = yes
 PreReq:       subversion-python
 %if "%{with_apache}" == "yes"
-PreReq:       apache
+PreReq:       apache, apache::with_mod_proxy = yes
 %endif
 %if "%{with_wsgi}" == "yes"
 PreReq:       apache-wsgi
