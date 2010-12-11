@@ -52,9 +52,11 @@ BuildPreReq:  python, python-setup, python-www, python-db, python-db::with_sqlit
 PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlite = yes
 PreReq:       subversion-python
 %if "%{with_apache}" == "yes"
-PreReq:       apache, apache::with_mod_proxy = yes
+PreReq:       apache
+PreReq:       apache::with_mod_proxy = yes
 %endif
 %if "%{with_wsgi}" == "yes"
+PreReq:       apache
 PreReq:       apache-wsgi
 %endif
 
@@ -88,7 +90,7 @@ PreReq:       apache-wsgi
         --prefix=%{l_prefix}
 
     #   install Apache/WSGI configuration
-%if "%{with_apache}" == "yes"
+%if "%{with_apache}" == "yes" || "%{with_wsgi}" == "yes"
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/trac \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
@@ -126,7 +128,7 @@ PreReq:       apache-wsgi
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-%if "%{with_apache}" == "yes"
+%if "%{with_apache}" == "yes" || "%{with_wsgi}" == "yes"
         '%config %{l_prefix}/etc/trac/*' \
 %endif
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/trac' \
