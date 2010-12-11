@@ -1,0 +1,60 @@
+Index: example/app-template/Makefile.in
+--- example/app-template/Makefile.in.orig	2010-11-09 23:58:57.000000000 +0100
++++ example/app-template/Makefile.in	2010-12-11 11:48:42.000000000 +0100
+@@ -812,16 +812,14 @@
+ 
+ 
+ install-data-local:
+-	$(INSTALL) -d -o $(pkgsysuser) -g $(pkgsysgroup) $(DESTDIR)$(pkglocalstatedir) $(DESTDIR)$(pkglogdir) $(DESTDIR)$(pkgsysconfdir) $(DESTDIR)$(pkgdatadir)
++	$(INSTALL) -d $(DESTDIR)$(pkglocalstatedir) $(DESTDIR)$(pkglogdir) $(DESTDIR)$(pkgsysconfdir) $(DESTDIR)$(pkgdatadir)
+ 
+ install-data-hook:
+-	-chown -R $(pkgsysuser):$(pkgsysgroup) $(DESTDIR)$(pkgsysconfdir) $(DESTDIR)$(pkgdatadir)
+ 
+ install-exec-local:
+-	$(INSTALL) -d -o $(pkgsysuser) -g $(pkgsysgroup) $(DESTDIR)$(pkglibexecdir)
++	$(INSTALL) -d $(DESTDIR)$(pkglibexecdir)
+ 
+ install-exec-hook:
+-	-chown -R $(pkgsysuser):$(pkgsysgroup) $(DESTDIR)$(pkglibexecdir)
+ 
+ uninstall-hook:
+ 	-rm -rf $(DESTDIR)$(pkglocalstatedir) $(DESTDIR)$(pkglogdir) $(DESTDIR)$(pkgsysconfdir) $(DESTDIR)$(pkglibexecdir)
+Index: libinktomi++/ink_string.cc
+--- libinktomi++/ink_string.cc.orig	2010-09-28 18:32:32.000000000 +0200
++++ libinktomi++/ink_string.cc	2010-12-11 11:27:09.000000000 +0100
+@@ -500,11 +500,7 @@
+ 
+   inbytesleft = inlen;
+   outbytesleft = *outlen;
+-#if defined(freebsd) || defined(solaris)
+-  if (iconv(ic, &in, &inbytesleft, &out, &outbytesleft) == (size_t) - 1)
+-#else
+   if (iconv(ic, (char **) &in, &inbytesleft, &out, &outbytesleft) == (size_t) - 1)
+-#endif
+     {
+       iconv_close(ic);
+       goto strip;
+Index: proxy/Makefile.in
+--- proxy/Makefile.in.orig	2010-11-09 23:58:59.000000000 +0100
++++ proxy/Makefile.in	2010-12-11 11:48:14.000000000 +0100
+@@ -1466,17 +1466,15 @@
+ 
+ 
+ install-data-local:
+-	$(INSTALL) -d -o $(pkgsysuser) -g $(pkgsysgroup) $(DESTDIR)$(pkglocalstatedir) $(DESTDIR)$(pkglogdir) $(DESTDIR)$(pkgruntimedir) $(DESTDIR)$(pkgsysconfdir) $(DESTDIR)$(pkgsysconfdir)/internal $(DESTDIR)$(pkgdatadir) $(DESTDIR)$(pkgcachedir)
++	$(INSTALL) -d $(DESTDIR)$(pkglocalstatedir) $(DESTDIR)$(pkglogdir) $(DESTDIR)$(pkgruntimedir) $(DESTDIR)$(pkgsysconfdir) $(DESTDIR)$(pkgsysconfdir)/internal $(DESTDIR)$(pkgdatadir) $(DESTDIR)$(pkgcachedir)
+ 
+ install-data-hook:
+-	-chown -R $(pkgsysuser):$(pkgsysgroup) $(DESTDIR)$(pkgsysconfdir) $(DESTDIR)$(pkgdatadir)
+ 	-echo "<TS_VERSION> $(PACKAGE_VERSION)" > $(DESTDIR)$(pkgsysconfdir)/trafficserver-release
+ 
+ install-exec-local:
+-	$(INSTALL) -d -o $(pkgsysuser) -g $(pkgsysgroup) $(DESTDIR)$(pkglibexecdir)
++	$(INSTALL) -d $(DESTDIR)$(pkglibexecdir)
+ 
+ install-exec-hook:
+-	-chown -R $(pkgsysuser):$(pkgsysgroup) $(DESTDIR)$(pkglibexecdir)
+ 
+ uninstall-hook:
+ 	-rm -rf $(DESTDIR)$(pkglocalstatedir) $(DESTDIR)$(pkglogdir) $(DESTDIR)$(pkgruntimedir) $(DESTDIR)$(pkgsysconfdir) $(DESTDIR)$(pkglibexecdir) $(DESTDIR)$(pkgcachedir)

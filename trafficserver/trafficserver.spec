@@ -21,8 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: still does not build under FreeBSD: wait for 2.1.0!
-
 #   package information
 Name:         trafficserver
 Summary:      Apache Traffic Server
@@ -33,44 +31,67 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      ASL
-Version:      2.0.0
-Release:      20100506
+Version:      2.1.4
+Release:      20101211
 
 #   list of sources
-Source0:      http://www.apache.org/dist/trafficserver/trafficserver-%{version}.tar.bz2
+Source0:      http://www.apache.org/dist/trafficserver/trafficserver-%{version}-unstable.tar.bz2
+Patch0:       trafficserver.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libiconv, libexecinfo
+PreReq:       libiconv, libexecinfo
 
 %description
     Apache Traffic Server is a fast, scalable and extensible HTTP/1.1
-    compliant caching proxy server originally developed at Yahoo!
+    compliant caching and reverse proxy server, originally developed at
+    Yahoo!
 
 %track
     prog trafficserver = {
         version   = %{version}
         url       = http://www.apache.org/dist/trafficserver/
-        regex     = trafficserver-(__VER__)\.tar\.bz2
+        regex     = trafficserver-(__VER__)-unstable\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n trafficserver-%{version}-unstable
+    %patch -p0
 
 %build
+    #   configure program
+    %{l_shtool} subst \
+        -e 's;-Wall;;' -e 's;-Werror;;' -e 's;-O3;;' \
+        configure
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+
+    #   build program
+    %{l_make} %{l_mflags}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/log >/dev/null 2>&1 || true
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/trafficserver/*.config' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/trafficserver'
 
 %files -f files
 
