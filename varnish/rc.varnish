@@ -6,7 +6,7 @@
 %config
     varnish_enable="$openpkg_rc_def"
     varnish_conf_vcl="@l_prefix@/etc/varnish/varnish.vcl"
-    varnish_conf_flags="-a 127.0.0.1:80 -T 127.0.0.1:81 -h critbit -s file,@l_prefix@/var/varnish/varnish.db,128M"
+    varnish_conf_flags="-a 127.0.0.1:8080 -T 127.0.0.1:8079 -h critbit -s file,@l_prefix@/var/varnish/varnish.db,128M"
 
 %common
     varnish_pidfile="@l_prefix@/var/varnish/varnish.pid"
@@ -21,7 +21,7 @@
             $varnish_conf_flags
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     varnish_usable="unknown"
     varnish_active="no"
     rcService varnish enable yes && \
@@ -30,19 +30,19 @@
     echo "varnish_usable=\"$varnish_usable\""
     echo "varnish_active=\"$varnish_active\""
 
-%start -u @l_susr@
+%start -u @l_rusr@
     rcService varnish enable yes || exit 0
     rcService varnish active yes && exit 0
     varnish_start
 
-%stop -u @l_susr@
+%stop -u @l_rusr@
     rcService varnish enable yes || exit 0
     rcService varnish active no  && exit 0
     varnish_signal TERM
     sleep 2
     rm -f $varnish_pidfile 2>/dev/null || true
 
-%restart -u @l_susr@
+%restart -u @l_rusr@
     rcService varnish enable yes || exit 0
     rcService varnish active no  && exit 0
     rc varnish stop start
