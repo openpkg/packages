@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.12.1
-Release:      20101010
+Release:      20101211
 
 #   package options
 %option       with_apache  no
@@ -43,6 +43,7 @@ Source0:      http://ftp.edgewall.com/pub/trac/Trac-%{version}.tar.gz
 Source1:      trac.wsgi
 Source2:      trac.conf
 Source3:      rc.trac
+Source4:      trac-setup.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -52,8 +53,10 @@ PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlit
 PreReq:       subversion-python
 %if "%{with_apache}" == "yes"
 PreReq:       apache
+PreReq:       apache::with_mod_proxy = yes
 %endif
 %if "%{with_wsgi}" == "yes"
+PreReq:       apache
 PreReq:       apache-wsgi
 %endif
 
@@ -87,7 +90,7 @@ PreReq:       apache-wsgi
         --prefix=%{l_prefix}
 
     #   install Apache/WSGI configuration
-%if "%{with_apache}" == "yes"
+%if "%{with_apache}" == "yes" || "%{with_wsgi}" == "yes"
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/trac \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
@@ -99,6 +102,10 @@ PreReq:       apache-wsgi
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         trac.conf $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 %endif
+
+    #   install setup utility
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE trac-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/trac-setup
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -121,7 +128,7 @@ PreReq:       apache-wsgi
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-%if "%{with_apache}" == "yes"
+%if "%{with_apache}" == "yes" || "%{with_wsgi}" == "yes"
         '%config %{l_prefix}/etc/trac/*' \
 %endif
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/trac' \
@@ -135,38 +142,16 @@ PreReq:       apache-wsgi
     if [ $1 -eq 1 ]; then
         #   create sample project environment
         ( echo "Creating 'sample' Trac project environment with"
-          echo "authenticating username 'admin' and password 'admin':"
+          echo "authenticating username 'admin' and password 'admin'"
+          echo "by running the following command under user %{l_rusr}:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/trac-setup \\ "
+          echo "      create sample \"OpenPKG Trac Sample Project\" admin admin"
+          echo "You can now find the project environment under:"
           echo "    $RPM_INSTALL_PREFIX/var/trac/env/sample/"
           echo "    http://127.0.0.1:8080/sample/"
         ) | %{l_rpmtool} msg -b -t notice
         su %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/trac-admin \
-                $RPM_INSTALL_PREFIX/var/trac/env/sample \
-                initenv 'Sample Project' 'sqlite:db/trac.db' >/dev/null"
-        su %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/trac-admin \
-                $RPM_INSTALL_PREFIX/var/trac/env/sample \
-                permission add admin TRAC_ADMIN >/dev/null"
-        su %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/trac-admin \
-                $RPM_INSTALL_PREFIX/var/trac/env/sample \
-                config set logging log_type file >/dev/null"
-        su %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/trac-admin \
-                $RPM_INSTALL_PREFIX/var/trac/env/sample \
-                config set header_logo alt 'OpenPKG Trac Sample Project' >/dev/null"
-        su %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/trac-admin \
-                $RPM_INSTALL_PREFIX/var/trac/env/sample \
-                config set inherit plugins_dir $RPM_INSTALL_PREFIX/share/trac/plugins >/dev/null"
-        su %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/trac-admin \
-                $RPM_INSTALL_PREFIX/var/trac/env/sample \
-                config set inherit templates_dir $RPM_INSTALL_PREFIX/share/trac/templates >/dev/null"
-        echo "admin:sample:5b68da8ece77984ee46cd708ed032abf" \
-            >$RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
-        chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
-        chmod 600 $RPM_INSTALL_PREFIX/var/trac/env/sample/.htdigest
+            "$RPM_INSTALL_PREFIX/bin/trac-setup create sample \"OpenPKG Trac Sample Project\" admin admin"
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} trac status 2>/dev/null`

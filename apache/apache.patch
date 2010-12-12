@@ -207,3 +207,111 @@ Index: support/apxs.in
  
  my $apr_includedir = `$apr_config --includes`;
  chomp($apr_includedir);
+Index: support/htdigest.c
+--- support/htdigest.c.orig	2010-09-22 03:35:42.000000000 +0200
++++ support/htdigest.c	2010-12-11 19:12:21.000000000 +0100
+@@ -119,7 +119,7 @@
+ }
+ 
+ 
+-static void add_password(const char *user, const char *realm, apr_file_t *f)
++static void add_password(const char *user, const char *realm, const char *pw0, apr_file_t *f)
+ {
+     char *pw;
+     apr_md5_ctx_t context;
+@@ -130,6 +130,9 @@
+     unsigned int i;
+     apr_size_t len = sizeof(pwin);
+ 
++    if (pw0 != NULL)
++        pw = pw0;
++    else {
+     if (apr_password_get("New password: ", pwin, &len) != APR_SUCCESS) {
+         apr_file_printf(errfile, "password too long");
+         cleanup_tempfile_and_exit(5);
+@@ -141,6 +144,7 @@
+         cleanup_tempfile_and_exit(1);
+     }
+     pw = pwin;
++    }
+     apr_file_printf(f, "%s:%s:", user, realm);
+ 
+     /* Do MD5 stuff */
+@@ -161,7 +165,7 @@
+ 
+ static void usage(void)
+ {
+-    apr_file_printf(errfile, "Usage: htdigest [-c] passwordfile realm username\n");
++    apr_file_printf(errfile, "Usage: htdigest [-c] passwordfile realm username [password]\n");
+     apr_file_printf(errfile, "The -c flag creates a new file.\n");
+     exit(1);
+ }
+@@ -188,6 +192,8 @@
+     char *dirname;
+     char user[MAX_STRING_LEN];
+     char realm[MAX_STRING_LEN];
++    char *password = NULL;
++    char passwordb[MAX_STRING_LEN];
+     char line[3 * MAX_STRING_LEN];
+     char l[3 * MAX_STRING_LEN];
+     char w[MAX_STRING_LEN];
+@@ -209,9 +215,7 @@
+ #endif
+ 
+     apr_signal(SIGINT, (void (*)(int)) interrupted);
+-    if (argc == 5) {
+-        if (strcmp(argv[1], "-c"))
+-            usage();
++    if ((argc == 5 || argc == 6) && strcmp(argv[1], "-c") == 0) {
+         rv = apr_file_open(&f, argv[2], APR_WRITE | APR_CREATE,
+                            APR_OS_DEFAULT, cntxt);
+         if (rv != APR_SUCCESS) {
+@@ -222,15 +226,19 @@
+                     apr_strerror(rv, errmsg, sizeof errmsg));
+             exit(1);
+         }
++        if (argc == 6) {
++            apr_cpystrn(passwordb, argv[5], sizeof(passwordb));
++            password = passwordb;
++        }
+         apr_cpystrn(user, argv[4], sizeof(user));
+         apr_cpystrn(realm, argv[3], sizeof(realm));
+         apr_file_printf(errfile, "Adding password for %s in realm %s.\n",
+                     user, realm);
+-        add_password(user, realm, f);
++        add_password(user, realm, password, f);
+         apr_file_close(f);
+         exit(0);
+     }
+-    else if (argc != 4)
++    else if (argc != 4 && argc != 5)
+         usage();
+ 
+     if (apr_temp_dir_get((const char**)&dirname, cntxt) != APR_SUCCESS) {
+@@ -253,6 +261,10 @@
+     }
+     apr_cpystrn(user, argv[3], sizeof(user));
+     apr_cpystrn(realm, argv[2], sizeof(realm));
++    if (argc == 5) {
++        apr_cpystrn(passwordb, argv[4], sizeof(passwordb));
++        password = passwordb;
++    }
+ 
+     found = 0;
+     while (!(get_line(line, sizeof(line), f))) {
+@@ -270,13 +282,13 @@
+         else {
+             apr_file_printf(errfile, "Changing password for user %s in realm %s\n",
+                     user, realm);
+-            add_password(user, realm, tfp);
++            add_password(user, realm, password, tfp);
+             found = 1;
+         }
+     }
+     if (!found) {
+         apr_file_printf(errfile, "Adding user %s in realm %s\n", user, realm);
+-        add_password(user, realm, tfp);
++        add_password(user, realm, password, tfp);
+     }
+     apr_file_close(f);
+ 

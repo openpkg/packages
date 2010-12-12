@@ -3,8 +3,8 @@
 ##
 
 backend default {
-    set backend.host = "127.0.0.1";
-    set backend.port = "8080";
+    .host = "127.0.0.1";
+    .port = "8081";
 }
 
 acl purge {
@@ -17,10 +17,10 @@ sub vcl_recv {
         if (!client.ip ~ purge) {
             error 405 "Not allowed.";
         }
-        lookup;
+        return(lookup);
     }
     if (req.request == "GET" && req.http.cookie) {
-        lookup;
+        return(lookup);
     }
 }
 

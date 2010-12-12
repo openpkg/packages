@@ -1,7 +1,7 @@
 Index: erts/emulator/Makefile.in
---- erts/emulator/Makefile.in.orig	2010-09-13 19:00:22.000000000 +0200
-+++ erts/emulator/Makefile.in	2010-09-16 12:31:19.000000000 +0200
-@@ -616,7 +616,7 @@
+--- erts/emulator/Makefile.in.orig	2010-12-07 16:07:22.000000000 +0100
++++ erts/emulator/Makefile.in	2010-12-09 17:06:47.000000000 +0100
+@@ -617,7 +617,7 @@
  
  
  $(OBJDIR)/%.o: beam/%.c
@@ -10,45 +10,9 @@ Index: erts/emulator/Makefile.in
  
  $(OBJDIR)/%.o: $(TARGET)/%.c
  	$(CC) $(CFLAGS) $(INCLUDES) -Idrivers/common -c $< -o $@
-Index: erts/emulator/drivers/common/inet_drv.c
---- erts/emulator/drivers/common/inet_drv.c.orig	2010-09-13 19:00:22.000000000 +0200
-+++ erts/emulator/drivers/common/inet_drv.c	2010-09-16 12:31:19.000000000 +0200
-@@ -5293,12 +5293,15 @@
- 	    if (pmtud_enable)			cflags |= SPP_PMTUD_ENABLE;
- 	    if (pmtud_disable)			cflags |= SPP_PMTUD_DISABLE;
- 
-+#	    ifdef HAVE_STRUCT_SCTP_PADDRPARAMS_SPP_SACKDELAY
-+	    /* The followings are missing in FreeBSD 7.1 */
- 	    sackdelay_enable =eflags& SCTP_FLAG_SACDELAY_ENABLE;
- 	    sackdelay_disable=eflags& SCTP_FLAG_SACDELAY_DISABLE;
- 	    if (sackdelay_enable && sackdelay_disable)
- 		return -1;
- 	    if (sackdelay_enable)		cflags |= SPP_SACKDELAY_ENABLE;
- 	    if (sackdelay_disable)		cflags |= SPP_SACKDELAY_DISABLE;
-+#           endif
- 
- 	    arg.pap.spp_flags  = cflags;
- #	    endif
-@@ -6199,13 +6202,15 @@
- 	    
- 	    if (ap.spp_flags & SPP_PMTUD_DISABLE)
- 		{ i = LOAD_ATOM (spec, i, am_pmtud_disable);         n++; }
--	    
-+#	    ifdef HAVE_STRUCT_SCTP_PADDRPARAMS_SPP_SACKDELAY
-+	    /* SPP_SACKDELAY_* not in FreeBSD 7.1 */
- 	    if (ap.spp_flags & SPP_SACKDELAY_ENABLE)
- 		{ i = LOAD_ATOM (spec, i, am_sackdelay_enable);      n++; }
- 	    
- 	    if (ap.spp_flags & SPP_SACKDELAY_DISABLE)
- 		{ i = LOAD_ATOM (spec, i, am_sackdelay_disable);     n++; }
- #	    endif
-+#	    endif
- 	    
- 	    PLACE_FOR(spec, i,
- 		      LOAD_NIL_CNT + LOAD_LIST_CNT + 2*LOAD_TUPLE_CNT);
 Index: erts/emulator/hipe/hipe_x86.c
---- erts/emulator/hipe/hipe_x86.c.orig	2010-09-13 19:00:22.000000000 +0200
-+++ erts/emulator/hipe/hipe_x86.c	2010-09-16 12:31:19.000000000 +0200
+--- erts/emulator/hipe/hipe_x86.c.orig	2010-12-07 16:07:22.000000000 +0100
++++ erts/emulator/hipe/hipe_x86.c	2010-12-09 17:23:16.000000000 +0100
 @@ -130,7 +130,7 @@
  	abort();
      map_start = mmap(map_hint, map_bytes,
@@ -59,8 +23,8 @@ Index: erts/emulator/hipe/hipe_x86.c
  		     |MAP_32BIT
  #endif
 Index: lib/erl_interface/src/connect/ei_resolve.c
---- lib/erl_interface/src/connect/ei_resolve.c.orig	2010-09-13 19:00:22.000000000 +0200
-+++ lib/erl_interface/src/connect/ei_resolve.c	2010-09-16 12:31:19.000000000 +0200
+--- lib/erl_interface/src/connect/ei_resolve.c.orig	2010-12-07 16:07:22.000000000 +0100
++++ lib/erl_interface/src/connect/ei_resolve.c	2010-12-09 17:23:16.000000000 +0100
 @@ -54,6 +54,10 @@
  #include "ei_resolve.h"
  #include "ei_locking.h"
@@ -73,8 +37,8 @@ Index: lib/erl_interface/src/connect/ei_resolve.c
  
  void ei_init_resolve(void)
 Index: lib/gs/src/tool_utils.erl
---- lib/gs/src/tool_utils.erl.orig	2010-09-13 19:00:22.000000000 +0200
-+++ lib/gs/src/tool_utils.erl	2010-09-16 12:31:19.000000000 +0200
+--- lib/gs/src/tool_utils.erl.orig	2010-12-07 16:07:22.000000000 +0100
++++ lib/gs/src/tool_utils.erl	2010-12-09 17:23:16.000000000 +0100
 @@ -40,6 +40,9 @@
  	       }).
  
@@ -158,8 +122,8 @@ Index: lib/gs/src/tool_utils.erl
 +	    end
 +    end.
 Index: lib/hipe/regalloc/Makefile
---- lib/hipe/regalloc/Makefile.orig	2010-09-13 19:00:22.000000000 +0200
-+++ lib/hipe/regalloc/Makefile	2010-09-16 12:31:19.000000000 +0200
+--- lib/hipe/regalloc/Makefile.orig	2010-12-07 16:07:22.000000000 +0100
++++ lib/hipe/regalloc/Makefile	2010-12-09 17:23:16.000000000 +0100
 @@ -46,7 +46,6 @@
  	  hipe_node_sets hipe_spillcost hipe_reg_worklists \
  	  hipe_adj_list \
@@ -169,8 +133,8 @@ Index: lib/hipe/regalloc/Makefile
  	  hipe_graph_coloring_regalloc \
  	  hipe_regalloc_loop \
 Index: lib/stdlib/src/calendar.erl
---- lib/stdlib/src/calendar.erl.orig	2010-09-13 19:00:22.000000000 +0200
-+++ lib/stdlib/src/calendar.erl	2010-09-16 12:31:19.000000000 +0200
+--- lib/stdlib/src/calendar.erl.orig	2010-12-07 16:07:22.000000000 +0100
++++ lib/stdlib/src/calendar.erl	2010-12-09 17:23:16.000000000 +0100
 @@ -216,11 +216,19 @@
  
  -spec local_time_to_universal_time_dst(t_datetime1970()) -> [t_datetime1970()].
@@ -197,9 +161,9 @@ Index: lib/stdlib/src/calendar.erl
  	{DateTime,DateTime} when UtDst =/= Ut ->
 Index: lib/tools/emacs/test.erl
 Index: lib/wx/configure
---- lib/wx/configure.orig	2010-09-13 19:00:22.000000000 +0200
-+++ lib/wx/configure	2010-09-16 12:31:20.000000000 +0200
-@@ -3906,7 +3906,7 @@
+--- lib/wx/configure.orig	2010-12-07 16:07:22.000000000 +0100
++++ lib/wx/configure	2010-12-09 17:23:16.000000000 +0100
+@@ -3910,7 +3910,7 @@
  	;;
      *)
  	DEBUG_CFLAGS="-g -Wall -fPIC -DDEBUG $CFLAGS"

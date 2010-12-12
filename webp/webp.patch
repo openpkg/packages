@@ -1,0 +1,14 @@
+Index: libwebp/src/Makefile.in
+--- libwebp/src/Makefile.in.orig	2010-11-22 07:04:05.000000000 +0100
++++ libwebp/src/Makefile.in	2010-12-11 10:32:10.000000000 +0100
+@@ -163,8 +163,8 @@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+ AM_CFLAGS = -Wall -O2
+-AM_LDFLAGS = -L/usr/X11R6/lib -L/usr/local/lib
+-LEPTONICA_LIBS = -llept -ljpeg -lpng -lz -lm
++AM_LDFLAGS = 
++LEPTONICA_LIBS = -llept -ljpeg -lpng -lgif -lz -lm
+ VPX_LIBS = -lvpx -lpthread
+ INCLUDES = -I${includedir}/liblept
+ AM_CPPFLAGS = $(INCLUDES)

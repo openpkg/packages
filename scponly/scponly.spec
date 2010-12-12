@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        SSH
 License:      MIT-style
 Version:      4.8
-Release:      20080130
+Release:      20101209
 
 #   package options
 %option       with_fsl     yes
@@ -42,6 +42,7 @@ Release:      20080130
 Source0:      http://switch.dl.sourceforge.net/scponly/scponly-%{version}.tgz
 Source1:      rc.scponly
 Source2:      fsl.scponly
+Patch0:       scponly.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -66,6 +67,7 @@ PreReq:       fsl
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst -e 's;${DEFS}\(.*\)$;${DEFS} @LDFLAGS@\1 @LIBS@;' Makefile.in
 
 %build

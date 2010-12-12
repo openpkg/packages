@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compiler
 License:      GPL
-Version:      2.20.1
-Release:      20100304
+Version:      2.21
+Release:      20101209
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2

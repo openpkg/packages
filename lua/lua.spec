@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      5.1.4
-Release:      20080823
+Release:      20101209
 
 #   package options
 %option       with_readline  no

@@ -1,6 +1,6 @@
 Index: src/Makefile
---- src/Makefile.orig	2008-01-19 20:37:58 +0100
-+++ src/Makefile	2008-01-25 17:33:43 +0100
+--- src/Makefile.orig	2008-01-19 20:37:58.000000000 +0100
++++ src/Makefile	2010-12-09 16:31:50.000000000 +0100
 @@ -14,9 +14,9 @@
  RM= rm -f
  LIBS= -lm $(MYLIBS)
@@ -14,7 +14,7 @@ Index: src/Makefile
  
  # == END OF USER SETTINGS. NO NEED TO CHANGE ANYTHING BELOW THIS LINE =========
  
-@@ -87,16 +87,16 @@
+@@ -87,19 +87,19 @@
  	$(MAKE) all MYCFLAGS=-DLUA_ANSI
  
  bsd:
@@ -23,17 +23,21 @@ Index: src/Makefile
  
  freebsd:
 -	$(MAKE) all MYCFLAGS="-DLUA_USE_LINUX" MYLIBS="-Wl,-E -lreadline"
-+	$(MAKE) all MYCFLAGS="$(MYCFLAGS) -DLUA_USE_LINUX" MYLIBS="$(MYLIBS) -Wl,-E -lreadline"
++	$(MAKE) all MYCFLAGS="$(MYCFLAGS) -DLUA_USE_LINUX" MYLIBS="$(MYLIBS) -Wl,-E"
  
  generic:
  	$(MAKE) all MYCFLAGS=
  
  linux:
 -	$(MAKE) all MYCFLAGS=-DLUA_USE_LINUX MYLIBS="-Wl,-E -ldl -lreadline -lhistory -lncurses"
-+	$(MAKE) all MYCFLAGS="$(MYCFLAGS) -DLUA_USE_LINUX" MYLIBS="$(MYLIBS) -Wl,-E -ldl -lreadline -lhistory -lncurses"
++	$(MAKE) all MYCFLAGS="$(MYCFLAGS) -DLUA_USE_LINUX" MYLIBS="$(MYLIBS) -Wl,-E -ldl"
  
  macosx:
- 	$(MAKE) all MYCFLAGS=-DLUA_USE_LINUX MYLIBS="-lreadline"
+-	$(MAKE) all MYCFLAGS=-DLUA_USE_LINUX MYLIBS="-lreadline"
++	$(MAKE) all MYCFLAGS=-DLUA_USE_LINUX MYLIBS="$(MYLIBS)"
+ # use this on Mac OS X 10.3-
+ #	$(MAKE) all MYCFLAGS=-DLUA_USE_MACOSX
+ 
 @@ -110,10 +110,10 @@
  	$(MAKE) "LUAC_T=luac.exe" luac.exe
  

@@ -21,8 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: still does not build under FreeBSD: wait for 2.1.0!
-
 #   package information
 Name:         trafficserver
 Summary:      Apache Traffic Server
@@ -33,46 +31,97 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      ASL
-Version:      2.0.0
-Release:      20100506
+Version:      2.1.4
+Release:      20101211
 
 #   list of sources
-Source0:      http://www.apache.org/dist/trafficserver/trafficserver-%{version}.tar.bz2
+Source0:      http://www.apache.org/dist/trafficserver/trafficserver-%{version}-unstable.tar.bz2
+Source1:      rc.trafficserver
+Patch0:       trafficserver.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libiconv, libexecinfo, openssl, zlib, expat, sqlite, pcre
+PreReq:       libiconv, libexecinfo, openssl, zlib, expat, sqlite, pcre
 
 %description
     Apache Traffic Server is a fast, scalable and extensible HTTP/1.1
-    compliant caching proxy server originally developed at Yahoo!
+    compliant caching and reverse proxy server, originally developed at
+    Yahoo!
 
 %track
     prog trafficserver = {
         version   = %{version}
         url       = http://www.apache.org/dist/trafficserver/
-        regex     = trafficserver-(__VER__)\.tar\.bz2
+        regex     = trafficserver-(__VER__)-unstable\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n trafficserver-%{version}-unstable
+    %patch -p0
 
 %build
+    #   configure program
+    %{l_shtool} subst \
+        -e 's;-Wall;;' -e 's;-Werror;;' -e 's;-O3;;' \
+        configure
+    ( echo "ac_cv_c_tclconfig="
+    ) >config.cache
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lm" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+        --with-openssl=%{l_prefix} \
+        --with-zlib=%{l_prefix} \
+        --with-expat=%{l_prefix} \
+        --with-sqlite3=%{l_prefix} \
+        --with-pcre=%{l_prefix}
+
+    #   build program
+    %{l_make} %{l_mflags}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/log >/dev/null 2>&1 || true
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.trafficserver} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/trafficserver/*.config' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/trafficserver'
 
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} trafficserver status 2>/dev/null`
+    [ ".$trafficserver_active" = .yes ] && %{l_rc} trafficserver restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} trafficserver stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/trafficserver/* >/dev/null 2>&1 || true
+    exit 0
 

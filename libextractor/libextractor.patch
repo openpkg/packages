@@ -1,0 +1,21 @@
+Index: src/main/Makefile.in
+--- src/main/Makefile.in.orig	2010-06-13 13:13:53.000000000 +0200
++++ src/main/Makefile.in	2010-12-12 16:25:43.000000000 +0100
+@@ -368,7 +368,7 @@
+   libextractor.la 
+ 
+ extract_LDADD = \
+-  $(top_builddir)/src/main/libextractor.la 
++  $(top_builddir)/src/main/libextractor.la -lltdl
+ 
+ @HAVE_ZLIB_TRUE@zlib = -lz
+ @HAVE_BZ2_TRUE@bz2lib = -lbz2
+@@ -529,7 +529,7 @@
+ 	rm -f $$list
+ extract$(EXEEXT): $(extract_OBJECTS) $(extract_DEPENDENCIES) 
+ 	@rm -f extract$(EXEEXT)
+-	$(LINK) $(extract_OBJECTS) $(extract_LDADD) $(LIBS)
++	$(LINK) -static $(extract_OBJECTS) $(extract_LDADD) $(LIBS)
+ test_plugin_load_multi$(EXEEXT): $(test_plugin_load_multi_OBJECTS) $(test_plugin_load_multi_DEPENDENCIES) 
+ 	@rm -f test_plugin_load_multi$(EXEEXT)
+ 	$(LINK) $(test_plugin_load_multi_OBJECTS) $(test_plugin_load_multi_LDADD) $(LIBS)
