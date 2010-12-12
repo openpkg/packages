@@ -21,7 +21,7 @@
             $varnish_conf_flags
     }
 
-%status -u @l_rusr@ -o
+%status -u @l_susr@ -o
     varnish_usable="unknown"
     varnish_active="no"
     rcService varnish enable yes && \
@@ -30,19 +30,19 @@
     echo "varnish_usable=\"$varnish_usable\""
     echo "varnish_active=\"$varnish_active\""
 
-%start -u @l_rusr@
+%start -u @l_susr@
     rcService varnish enable yes || exit 0
     rcService varnish active yes && exit 0
     varnish_start
 
-%stop -u @l_rusr@
+%stop -u @l_susr@
     rcService varnish enable yes || exit 0
     rcService varnish active no  && exit 0
     varnish_signal TERM
     sleep 2
     rm -f $varnish_pidfile 2>/dev/null || true
 
-%restart -u @l_rusr@
+%restart -u @l_susr@
     rcService varnish enable yes || exit 0
     rcService varnish active no  && exit 0
     rc varnish stop start
