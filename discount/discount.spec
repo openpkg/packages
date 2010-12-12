@@ -22,9 +22,10 @@
 ##
 
 #   package version
-%define       V_discount               2.0.3
-%define       V_git                    g7d8f78d
-%define       V_subdir                 d86ba77
+%define       V_opkg                   2.0.4b1
+%define       V_discount               2.0.4beta1
+%define       V_git                    gda64cc5
+%define       V_subdir                 dfe9af1
 %define       V_text_markdown          1.000031
 %define       V_text_markdown_discount 0.01
 
@@ -38,8 +39,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      %{V_discount}
-Release:      20101127
+Version:      %{V_opkg}
+Release:      20101212
 
 #   package options
 %option       with_perl  no
