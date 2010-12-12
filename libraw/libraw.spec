@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.11.3
-Release:      20101117
+Version:      0.12.0
+Release:      20101212
 
 #   list of sources
 Source0:      http://www.libraw.org/data/LibRaw-%{version}.tar.gz
@@ -60,8 +60,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q -n LibRaw-%{version}
 
 %build
-    %{l_make} %{l_mflags} \
-        CFLAGS="%{l_cflags} -I. -w"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-demosaic-pack-gpl2 \
+        --disable-demosaic-pack-gpl3
+    %{l_make} %{l_mflags}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
