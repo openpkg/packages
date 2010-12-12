@@ -6,18 +6,19 @@
 %config
     varnish_enable="$openpkg_rc_def"
     varnish_conf_vcl="@l_prefix@/etc/varnish/varnish.vcl"
-    varnish_conf_flags="-a 127.0.0.1:80"
+    varnish_conf_flags="-a 127.0.0.1:80 -T 127.0.0.1:81 -h critbit -s file,@l_prefix@/var/varnish/varnish.db,128M"
 
 %common
-    varnish_pidfile="@l_prefix@/var/varnish/varnishd.pid"
+    varnish_pidfile="@l_prefix@/var/varnish/varnish.pid"
     varnish_signal () {
         [ -f $varnish_pidfile ] && kill -$1 `cat $varnish_pidfile`
     }
     varnish_start () {
-        ( @l_prefix@/sbin/varnishd ${varnish_conf_vcl:+-f $varnish_conf_vcl} \
-              $varnish_conf_flags &
-          echo $! >$varnish_pidfile
-        ) >/dev/null 2>&1
+        @l_prefix@/sbin/varnishd \
+            -u @l_nusr@ -g @l_ngrp@ \
+            -P $varnish_pidfile \
+            -f $varnish_conf_vcl \
+            $varnish_conf_flags
     }
 
 %status -u @l_susr@ -o

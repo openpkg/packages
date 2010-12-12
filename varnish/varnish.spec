@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20101211
+Release:      20101212
 
 #   list of sources
 Source0:      http://www.varnish-software.com/sites/default/files/varnish-%{V_dist}.tar.gz
@@ -96,10 +96,9 @@ PreReq:       ncurses
     #   configure package
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags ncurses}"
+    export CPPFLAGS="%{l_cppflags ncurses .}"
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
-    CPPFLAGS="$CPPFLAGS -DOPKG_PIDFILE=\\\"%{l_prefix}/var/varnish/varnishd.pid\\\""
     case "%{l_platform -t}" in
         *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
     esac
@@ -141,7 +140,8 @@ PreReq:       ncurses
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/varnish/*'
+        '%config %{l_prefix}/etc/varnish/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/varnish'
 
 %files -f files
 
@@ -158,5 +158,6 @@ PreReq:       ncurses
     #   before erase, stop service
     [ $1 -eq 0 ] || exit 0
     %{l_rc} varnish stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/varnish/* >/dev/null 2>&1 || true
     exit 0
 
