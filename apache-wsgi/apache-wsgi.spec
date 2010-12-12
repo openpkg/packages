@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      3.2
-Release:      20100617
+Release:      20101212
 
 #   list of sources
 Source0:      http://modwsgi.googlecode.com/files/mod_wsgi-%{version}.tar.gz
@@ -63,10 +63,16 @@ PreReq:       apache, python
     %setup -q -n mod_wsgi-%{version}
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
+    case "%{l_platform -t}" in
+        *-freebsd* )
+            CFLAGS="$CFLAGS -pthread"
+            LDFLAGS="$LDFLAGS -pthread -lpthread"
+            ;;
+    esac
     ./configure \
         --prefix=%{l_prefix} \
         --with-apxs=%{l_prefix}/sbin/apxs \
