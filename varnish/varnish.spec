@@ -158,6 +158,6 @@ PreReq:       ncurses
     #   before erase, stop service
     [ $1 -eq 0 ] || exit 0
     %{l_rc} varnish stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/varnish/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/varnish/* >/dev/null 2>&1 || true
     exit 0
 
