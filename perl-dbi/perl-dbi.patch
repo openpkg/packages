@@ -1,6 +1,6 @@
-Index: DBD-SQLite-1.31/Makefile.PL
---- DBD-SQLite-1.31/Makefile.PL.orig	2010-09-15 09:16:42.000000000 +0200
-+++ DBD-SQLite-1.31/Makefile.PL	2010-11-07 10:05:09.000000000 +0100
+Index: DBD-SQLite-1.32_01/Makefile.PL
+--- DBD-SQLite-1.32_01/Makefile.PL.orig	2010-12-10 06:09:02.000000000 +0100
++++ DBD-SQLite-1.32_01/Makefile.PL	2010-12-13 11:15:45.000000000 +0100
 @@ -17,46 +17,9 @@
  	return @_;
  }
@@ -72,9 +72,9 @@ Index: DBD-SQLite-1.31/Makefile.PL
  if ( $sqlite_inc ) {
  	push @CC_INC, "-I$sqlite_inc";
  }
-Index: DBD-SQLite-1.31/SQLiteXS.h
---- DBD-SQLite-1.31/SQLiteXS.h.orig	2010-09-15 09:16:42.000000000 +0200
-+++ DBD-SQLite-1.31/SQLiteXS.h	2010-11-07 10:05:09.000000000 +0100
+Index: DBD-SQLite-1.32_01/SQLiteXS.h
+--- DBD-SQLite-1.32_01/SQLiteXS.h.orig	2010-12-10 06:09:02.000000000 +0100
++++ DBD-SQLite-1.32_01/SQLiteXS.h	2010-12-13 11:15:45.000000000 +0100
 @@ -19,6 +19,5 @@
  #include <dbd_xsh.h>
  
@@ -82,45 +82,44 @@ Index: DBD-SQLite-1.31/SQLiteXS.h
 -#include "fts3_tokenizer.h"
  
  #endif
-Index: DBD-SQLite-1.31/dbdimp.c
---- DBD-SQLite-1.31/dbdimp.c.orig	2010-09-15 09:16:42.000000000 +0200
-+++ DBD-SQLite-1.31/dbdimp.c	2010-11-07 10:05:09.000000000 +0100
-@@ -501,6 +501,7 @@
-  * EXPERIMENTAL bindings for FTS3 TOKENIZERS
-  * ====================================================================== */
+Index: DBD-SQLite-1.32_01/dbdimp.c
+--- DBD-SQLite-1.32_01/dbdimp.c.orig	2010-12-10 06:09:02.000000000 +0100
++++ DBD-SQLite-1.32_01/dbdimp.c	2010-12-13 12:21:42.000000000 +0100
+@@ -2019,6 +2019,7 @@
+ #endif
+ }
  
 +#if 0
- typedef struct perl_tokenizer {  
-   sqlite3_tokenizer base;
-   SV *coderef;                 /* the perl tokenizer is a coderef that takes
-@@ -759,6 +760,7 @@
-   perl_tokenizer_Close,
-   perl_tokenizer_Next
+ typedef struct perl_tokenizer {
+     sqlite3_tokenizer base;
+     SV *coderef;                 /* the perl tokenizer is a coderef that takes
+@@ -2273,12 +2274,14 @@
+     perl_tokenizer_Close,
+     perl_tokenizer_Next
  };
 +#endif
  
- 
  /*
-@@ -766,6 +768,7 @@
+ ** Register the perl tokenizer with FTS3
  */
  int sqlite_db_register_fts3_perl_tokenizer(pTHX_ SV *dbh)
  {
 +#if 0
-   D_imp_dbh(dbh);
+     D_imp_dbh(dbh);
  
-   int rc;
-@@ -783,6 +786,8 @@
-   sqlite3_step(pStmt);
+     int rc;
+@@ -2301,6 +2304,8 @@
+     sqlite3_step(pStmt);
  
-   return sqlite3_finalize(pStmt);
+     return sqlite3_finalize(pStmt);
 +#endif
 +  return 0;
  }
  
- 
+ /* end */
 Index: DBD-Sybase-1.11/dbdimp.c
 --- DBD-Sybase-1.11/dbdimp.c.orig	2010-11-06 14:48:24.000000000 +0100
-+++ DBD-Sybase-1.11/dbdimp.c	2010-11-07 10:06:30.000000000 +0100
++++ DBD-Sybase-1.11/dbdimp.c	2010-12-13 11:15:45.000000000 +0100
 @@ -818,22 +818,22 @@
  #endif
  #if defined(CS_VERSION_150)
@@ -151,7 +150,7 @@ Index: DBD-Sybase-1.11/dbdimp.c
  	if (cs_config(context, CS_SET, CS_MESSAGE_CB,
 Index: DBD-mysql-4.013/dbdimp.h
 --- DBD-mysql-4.013/dbdimp.h.orig	2009-09-15 03:57:53.000000000 +0200
-+++ DBD-mysql-4.013/dbdimp.h	2010-11-07 10:05:10.000000000 +0100
++++ DBD-mysql-4.013/dbdimp.h	2010-12-13 11:15:45.000000000 +0100
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
@@ -162,7 +161,7 @@ Index: DBD-mysql-4.013/dbdimp.h
  
 Index: SQL-Statement-1.23/Makefile.PL
 --- SQL-Statement-1.23/Makefile.PL.orig	2009-11-20 21:31:06.000000000 +0100
-+++ SQL-Statement-1.23/Makefile.PL	2010-11-07 10:05:10.000000000 +0100
++++ SQL-Statement-1.23/Makefile.PL	2010-12-13 11:15:45.000000000 +0100
 @@ -3,52 +3,6 @@
  use strict;
  require ExtUtils::MakeMaker;
@@ -222,8 +221,8 @@ Index: SQL-Statement-1.23/Makefile.PL
  ExtUtils::MakeMaker::WriteMakefile(%opts);
 +
 Index: SQL-Translator-0.11007/Makefile.PL
---- SQL-Translator-0.11007/Makefile.PL.orig	2009-08-28 14:08:09.000000000 +0200
-+++ SQL-Translator-0.11007/Makefile.PL	2010-11-07 10:05:10.000000000 +0100
+--- SQL-Translator-0.11007/Makefile.PL.orig	2010-11-30 18:26:37.000000000 +0100
++++ SQL-Translator-0.11007/Makefile.PL	2010-12-13 11:15:45.000000000 +0100
 @@ -14,7 +14,7 @@
      'Carp::Clan'               => 0,
      'IO::Dir'                  => 0,
@@ -233,7 +232,7 @@ Index: SQL-Translator-0.11007/Makefile.PL
      'Pod::Usage'               => 0,
      'Class::Accessor::Fast'    => 0,
      'DBI'                      => 0,
-@@ -32,13 +32,6 @@
+@@ -33,13 +33,6 @@
      'Text::RecordParser'       => 0.02,
      'XML::LibXML'              => 1.69,
    },
