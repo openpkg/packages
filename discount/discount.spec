@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20101212
+Release:      20101213
 
 #   package options
 %option       with_perl  no
@@ -67,7 +67,7 @@ PreReq:       perl
     prog discount = {
         version   = %{V_discount}
         url       = http://github.com/Orc/discount/downloads
-        regex     = tarball/v(\d+\.\d+\.\d+)
+        regex     = tarball/v(\d+\.\d+\.\d+(?:(?:beta|rc)\d+)?)
     }
     prog discount:text-markdown = {
         version   = %{V_text_markdown}
