@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.9
-%define       V_minor 9
+%define       V_minor 12
 
 #   package information
 Name:         botan
@@ -36,19 +36,15 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20100629
+Release:      20101214
 
 #   list of sources
 Source0:      http://files.randombit.net/botan/v%{V_major}/Botan-%{version}.tgz
 Patch0:       botan.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, python
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, python, perl
 PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Botan is a C++ cryptography library, providing a wide variety of
