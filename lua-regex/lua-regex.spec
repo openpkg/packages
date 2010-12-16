@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_lua    5.1
-%define       V_rexlib 2.5.2
-%define       V_subdir 4685
+%define       V_rexlib 2.5.3
+%define       V_subdir 4759
 
 #   package information
 Name:         lua-regex
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_rexlib}
-Release:      20101112
+Release:      20101216
 
 #   list of sources
 Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/lrexlib-%{V_rexlib}.zip
