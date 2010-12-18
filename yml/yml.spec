@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      2.2.4
-Release:      20101106
+Version:      2.3.8
+Release:      20101218
 
 #   list of sources
 Source0:      http://fdik.org/yml-%{version}.tar.bz2
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python, python-xml
         $RPM_BUILD_ROOT%{l_prefix}/lib/yml
     for prog in yml2c yml2proc; do
         ( echo "#!/bin/sh"
-          echo "PYTHONPATH=\"%{l_prefix}/lib/yml\""
+          echo "PYTHONPATH=\"%{l_prefix}/lib/yml:%{l_prefix}/lib/python:%{l_prefix}/lib/python/site-packages\""
           echo "export PYTHONPATH"
           echo "exec %{l_prefix}/bin/python %{l_prefix}/libexec/yml/$prog \${1+\"\$@\"}"
         ) >$prog.sh
@@ -77,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python, python-xml
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         yml2c yml2proc $RPM_BUILD_ROOT%{l_prefix}/libexec/yml/
     %{l_shtool} install -c -m 644 \
-        *.py *.yml2 *.ysl2 $RPM_BUILD_ROOT%{l_prefix}/lib/yml/
+        *.py *.yml2 *.yhtml2 $RPM_BUILD_ROOT%{l_prefix}/lib/yml/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
