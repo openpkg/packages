@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
 Version:      %{V_opkg}
-Release:      20101127
+Release:      20101218
 
 #   package options
 %option       with_fsl  yes
