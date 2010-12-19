@@ -1,17 +1,50 @@
-Index: Net-Packet-3.26/Makefile.PL
---- Net-Packet-3.26/Makefile.PL.orig	2008-04-19 18:41:49 +0200
-+++ Net-Packet-3.26/Makefile.PL	2010-01-06 10:53:06 +0100
-@@ -14,7 +14,6 @@
-       Net::Libdnet  => 0,
+Index: Net-IRC-0.79/Makefile.PL
+--- Net-IRC-0.79/Makefile.PL.orig	2009-12-23 18:05:52.000000000 +0100
++++ Net-IRC-0.79/Makefile.PL	2010-12-19 13:16:21.000000000 +0100
+@@ -4,29 +4,6 @@
+ # the contents of the Makefile that is written.
+ 
+ exit 0 if $ENV{AUTOMATED_TESTING};
+-my $ok = 'I acknowledge that Net::IRC is unsupported and I wish to proceed.';
+-my $warning = <<WILLROBINSON;
+---------------------------------------------------------------------------------
+-********************************************************************************
+-DANGER, WILL ROBINSON! DANGER!
+-
+-This module has been deprecated, abandoned, and is no longer supported. It has
+-not seen active development in five years, and its original author has moved on.
+-We *STRONGLY* recommend you port your code to either Bot::BasicBot or
+-POE::Component::IRC. Please feel free to stop by irc.freenode.net/#perl for help
+-making this transition. Or, if you insist on proceeding, please type the
+-following line exactly as is and then press Enter:
+-
+-$ok
+-********************************************************************************
+---------------------------------------------------------------------------------
+-WILLROBINSON
+-
+--t STDIN or die $warning;
+-warn $warning;
+-chomp(my $acceptance = <STDIN>);
+-die "Refusing to install due to lack of confirmation" unless $acceptance eq $ok;
+-
+ 
+ WriteMakefile(
+ 	      'NAME'  => 'Net::IRC',
+Index: Net-Packet-3.27/Makefile.PL
+--- Net-Packet-3.27/Makefile.PL.orig	2009-11-09 18:58:29.000000000 +0100
++++ Net-Packet-3.27/Makefile.PL	2010-12-19 13:15:40.000000000 +0100
+@@ -15,7 +15,6 @@
        Time::HiRes   => 0,
        Net::IPv6Addr => 0,
+       Net::IPv4Addr => 0,
 -      Socket6       => 0,
        Bit::Vector   => 0,
     },
     ABSTRACT_FROM => 'lib/Net/Packet.pm',
 Index: Net-Patricia-1.15/libpatricia/patricia.c
---- Net-Patricia-1.15/libpatricia/patricia.c.orig	2009-04-19 06:28:15 +0200
-+++ Net-Patricia-1.15/libpatricia/patricia.c	2010-01-06 10:53:06 +0100
+--- Net-Patricia-1.15/libpatricia/patricia.c.orig	2009-04-19 06:28:15.000000000 +0200
++++ Net-Patricia-1.15/libpatricia/patricia.c	2010-12-19 13:15:40.000000000 +0100
 @@ -38,24 +38,24 @@
  /* prefix_tochar
   * convert prefix information to bytes
@@ -120,8 +153,8 @@ Index: Net-Patricia-1.15/libpatricia/patricia.c
  
      assert (patricia);
 Index: Net-Patricia-1.15/libpatricia/patricia.h
---- Net-Patricia-1.15/libpatricia/patricia.h.orig	2009-04-19 06:28:15 +0200
-+++ Net-Patricia-1.15/libpatricia/patricia.h	2010-01-06 10:53:06 +0100
+--- Net-Patricia-1.15/libpatricia/patricia.h.orig	2009-04-19 06:28:15.000000000 +0200
++++ Net-Patricia-1.15/libpatricia/patricia.h	2010-12-19 13:15:40.000000000 +0100
 @@ -15,10 +15,10 @@
  #ifndef _PATRICIA_H
  #define _PATRICIA_H
@@ -174,8 +207,8 @@ Index: Net-Patricia-1.15/libpatricia/patricia.h
  } patricia_tree_t;
  
 Index: Net-Pcap-0.16/Makefile.PL
---- Net-Pcap-0.16/Makefile.PL.orig	2007-12-24 00:06:15 +0100
-+++ Net-Pcap-0.16/Makefile.PL	2010-01-06 10:53:06 +0100
+--- Net-Pcap-0.16/Makefile.PL.orig	2007-12-24 00:06:15.000000000 +0100
++++ Net-Pcap-0.16/Makefile.PL	2010-12-19 13:15:40.000000000 +0100
 @@ -23,7 +23,8 @@
  }
  else {
@@ -187,8 +220,8 @@ Index: Net-Pcap-0.16/Makefile.PL
  
  for my $arg (@ARGV) {
 Index: Net-Pcap-0.16/Pcap.xs
---- Net-Pcap-0.16/Pcap.xs.orig	2008-01-01 05:22:22 +0100
-+++ Net-Pcap-0.16/Pcap.xs	2010-01-06 10:53:06 +0100
+--- Net-Pcap-0.16/Pcap.xs.orig	2008-01-01 05:22:22.000000000 +0100
++++ Net-Pcap-0.16/Pcap.xs	2010-12-19 13:15:40.000000000 +0100
 @@ -33,7 +33,7 @@
  #define NEED_sv_2pv_nolen 1
  #include "ppport.h"
@@ -199,8 +232,8 @@ Index: Net-Pcap-0.16/Pcap.xs
  #ifdef _CYGWIN
  #include <Win32-Extensions.h>
 Index: Net-RabbitMQ-0.0.4/Makefile.PL
---- Net-RabbitMQ-0.0.4/Makefile.PL.orig	2009-11-12 21:15:45 +0100
-+++ Net-RabbitMQ-0.0.4/Makefile.PL	2010-01-06 10:53:23 +0100
+--- Net-RabbitMQ-0.0.4/Makefile.PL.orig	2009-11-12 21:15:45.000000000 +0100
++++ Net-RabbitMQ-0.0.4/Makefile.PL	2010-12-19 13:15:40.000000000 +0100
 @@ -2,12 +2,16 @@
  use ExtUtils::MakeMaker 5.16 ;
  use Config ;
@@ -223,8 +256,8 @@ Index: Net-RabbitMQ-0.0.4/Makefile.PL
 +';
 +}
 Index: Net-RabbitMQ-0.0.4/librabbitmq/Makefile.PL
---- Net-RabbitMQ-0.0.4/librabbitmq/Makefile.PL.orig	2010-01-06 10:53:06 +0100
-+++ Net-RabbitMQ-0.0.4/librabbitmq/Makefile.PL	2010-01-06 10:53:06 +0100
+--- Net-RabbitMQ-0.0.4/librabbitmq/Makefile.PL.orig	2010-12-19 13:15:40.000000000 +0100
++++ Net-RabbitMQ-0.0.4/librabbitmq/Makefile.PL	2010-12-19 13:15:40.000000000 +0100
 @@ -0,0 +1,22 @@
 +
 +use ExtUtils::MakeMaker;
@@ -249,8 +282,8 @@ Index: Net-RabbitMQ-0.0.4/librabbitmq/Makefile.PL
 +';
 +}
 Index: Net-RabbitMQ-0.0.4/librabbitmq/amqp.h
---- Net-RabbitMQ-0.0.4/librabbitmq/amqp.h.orig	2009-12-19 08:59:44 +0100
-+++ Net-RabbitMQ-0.0.4/librabbitmq/amqp.h	2010-01-06 10:53:06 +0100
+--- Net-RabbitMQ-0.0.4/librabbitmq/amqp.h.orig	2009-12-19 08:59:44.000000000 +0100
++++ Net-RabbitMQ-0.0.4/librabbitmq/amqp.h	2010-12-19 13:15:40.000000000 +0100
 @@ -5,6 +5,9 @@
  extern "C" {
  #endif
@@ -262,55 +295,9 @@ Index: Net-RabbitMQ-0.0.4/librabbitmq/amqp.h
  typedef uint32_t amqp_method_number_t;
  typedef uint32_t amqp_flags_t;
 Index: Net-RabbitMQ-0.0.4/librabbitmq/amqp_config.h
---- Net-RabbitMQ-0.0.4/librabbitmq/amqp_config.h.orig	2009-11-12 21:15:45 +0100
-+++ Net-RabbitMQ-0.0.4/librabbitmq/amqp_config.h	2010-01-06 10:53:06 +0100
+--- Net-RabbitMQ-0.0.4/librabbitmq/amqp_config.h.orig	2009-11-12 21:15:45.000000000 +0100
++++ Net-RabbitMQ-0.0.4/librabbitmq/amqp_config.h	2010-12-19 13:15:40.000000000 +0100
 @@ -1,2 +1,3 @@
 +#undef VERSION
  #define VERSION "0.0.1"
  
-Index: Net-Stomp-0.34/lib/Net/Stomp.pm
---- Net-Stomp-0.34/lib/Net/Stomp.pm.orig	2008-06-27 10:31:46 +0200
-+++ Net-Stomp-0.34/lib/Net/Stomp.pm	2010-01-06 10:53:06 +0100
-@@ -5,17 +5,27 @@
- use IO::Select;
- use Net::Stomp::Frame;
- use base 'Class::Accessor::Fast';
--__PACKAGE__->mk_accessors(qw(hostname port select socket));
-+__PACKAGE__->mk_accessors(qw(hostname port select socket ssl));
- our $VERSION = '0.34';
- 
- sub new {
-     my $class  = shift;
-     my $self   = $class->SUPER::new(@_);
--    my $socket = IO::Socket::INET->new(
-+    my $socket;
-+    my %sockopts = (
-         PeerAddr => $self->hostname,
-         PeerPort => $self->port,
-         Proto    => 'tcp'
-     );
-+    if (defined $self->ssl) {
-+        eval { use IO::Socket::SSL; };
-+        die "SSL transport required IO::Socket::SSL" if ($@);
-+        %sockopts = (%sockopts, %{$self->ssl});
-+        $socket = IO::Socket::SSL->new(%sockopts);
-+    }
-+    else {
-+        $socket = IO::Socket::INET->new(%sockopts);
-+    }
-     die "Error connecting to " . $self->hostname . ':' . $self->port . ": $!"
-         unless $socket;
-     binmode($socket);
-@@ -169,6 +179,12 @@
- 
-   my $stomp = Net::Stomp->new( { hostname => 'localhost', port => '61613' } );
- 
-+If you want to use SSL transport, pass in a hash named "ssl" with optional extra 
-+options for the IO::Socket::SSL constructor (see its documentation for all possible options).
-+
-+  my $stomp = Net::Stomp->new( { hostname => 'localhost', port => '61612',
-+                               ssl => { SSL_cipher_list => 'ALL:!EXPORT' } } );
-+
- =head2 connect
- 
- This connects to the Stomp server. You must pass in a login and
