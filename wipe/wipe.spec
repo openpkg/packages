@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.21
-Release:      20100110
+Version:      0.22
+Release:      20101219
 
 #   list of sources
-Source0:      http://lambda-diode.com/software/wipe/wipe-%{version}.tar.gz
+Source0:      http://lambda-diode.com/resources/wipe/wipe-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
