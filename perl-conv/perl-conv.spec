@@ -24,11 +24,11 @@
 #   versions of individual parts
 %define       V_perl                     5.12
 %define       V_convert_asn1             0.22
-%define       V_convert_ber              1.3101
+%define       V_convert_ber              1.32
 %define       V_convert_ebcdic           0.06
 %define       V_convert_scalar           1.04
 %define       V_convert_units            0.43
-%define       V_convert_uulib            1.33
+%define       V_convert_uulib            1.34
 %define       V_convert_tnef             0.17
 
 #   package information
@@ -42,16 +42,16 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Convert/Convert-BER-%{V_convert_ber}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Convert/Convert-EBCDIC-%{V_convert_ebcdic}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Convert/Convert-Scalar-%{V_convert_scalar}.tar.gz
+Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/Convert-ASN1-%{V_convert_asn1}.tar.gz
+Source1:      http://www.cpan.org/authors/id/G/GB/GBARR/Convert-BER-%{V_convert_ber}.tar.gz
+Source2:      http://www.cpan.org/authors/id/C/CX/CXL/Convert-EBCDIC-%{V_convert_ebcdic}.tar.gz
+Source3:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Convert-Scalar-%{V_convert_scalar}.tar.gz
 Source4:      http://download.openpkg.org/components/orphaned/Convert-Units-%{V_convert_units}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Convert/Convert-UUlib-%{V_convert_uulib}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Convert/Convert-TNEF-%{V_convert_tnef}.tar.gz
+Source5:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Convert-UUlib-%{V_convert_uulib}.tar.gz
+Source6:      http://www.cpan.org/authors/id/D/DO/DOUGW/Convert-TNEF-%{V_convert_tnef}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -70,22 +70,22 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 %track
     prog perl-conv:Convert-ASN1 = {
         version   = %{V_convert_asn1}
-        url       = http://www.cpan.org/modules/by-module/Convert/
+        url       = http://www.cpan.org/authors/id/G/GB/GBARR/
         regex     = Convert-ASN1-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-BER = {
         version   = %{V_convert_ber}
-        url       = http://www.cpan.org/modules/by-module/Convert/
+        url       = http://www.cpan.org/authors/id/G/GB/GBARR/
         regex     = Convert-BER-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-EBCDIC = {
         version   = %{V_convert_ebcdic}
-        url       = http://www.cpan.org/modules/by-module/Convert/
+        url       = http://www.cpan.org/authors/id/C/CX/CXL/
         regex     = Convert-EBCDIC-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-Scalar = {
         version   = %{V_convert_scalar}
-        url       = http://www.cpan.org/modules/by-module/Convert/
+        url       = http://www.cpan.org/authors/id/M/ML/MLEHMANN/
         regex     = Convert-Scalar-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-Units = {
@@ -97,12 +97,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     }
     prog perl-conv:Convert-UUlib = {
         version   = %{V_convert_uulib}
-        url       = http://www.cpan.org/modules/by-module/Convert/
+        url       = http://www.cpan.org/authors/id/M/ML/MLEHMANN/
         regex     = Convert-UUlib-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-TNEF = {
         version   = %{V_convert_tnef}
-        url       = http://www.cpan.org/modules/by-module/Convert/
+        url       = http://www.cpan.org/authors/id/D/DO/DOUGW/
         regex     = Convert-TNEF-(__VER__)\.tar\.gz
     }
 
