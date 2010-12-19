@@ -23,10 +23,10 @@
 
 #   versions of individual parts
 %define       V_perl                         5.12
-%define       V_statistics_basic             1.6601
+%define       V_statistics_basic             1.6602
 %define       V_statistics_lite              3.2
 %define       V_statistics_maxentropy        0.9
-%define       V_statistics_descriptive       3.0100
+%define       V_statistics_descriptive       3.0201
 %define       V_statistics_distributions     1.02
 %define       V_statistics_ttest             1.1.0
 %define       V_statistics_chisquare         0.5
@@ -45,19 +45,19 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100817
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Basic-%{V_statistics_basic}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Lite-%{V_statistics_lite}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Statistics/Statistics-MaxEntropy-%{V_statistics_maxentropy}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Descriptive-%{V_statistics_descriptive}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Distributions-%{V_statistics_distributions}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Statistics/Statistics-TTest-%{V_statistics_ttest}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Statistics/Statistics-ChiSquare-%{V_statistics_chisquare}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Regression-%{V_statistics_regression}.tar.gz
+Source0:      http://www.cpan.org/authors/id/J/JE/JETTERO/Statistics-Basic-%{V_statistics_basic}.tar.gz
+Source1:      http://www.cpan.org/authors/id/B/BR/BRIANL/Statistics-Lite-%{V_statistics_lite}.tar.gz
+Source2:      http://www.cpan.org/authors/id/T/TE/TERDOEST/Statistics-MaxEntropy-%{V_statistics_maxentropy}.tar.gz
+Source3:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Statistics-Descriptive-%{V_statistics_descriptive}.tar.gz
+Source4:      http://www.cpan.org/authors/id/M/MI/MIKEK/Statistics-Distributions-%{V_statistics_distributions}.tar.gz
+Source5:      http://www.cpan.org/authors/id/Y/YU/YUNFANG/Statistics-TTest-%{V_statistics_ttest}.tar.gz
+Source6:      http://www.cpan.org/authors/id/D/DC/DCANTRELL/Statistics-ChiSquare-%{V_statistics_chisquare}.tar.gz
+Source7:      http://www.cpan.org/authors/id/I/IA/IAWELCH/Statistics-Regression-%{V_statistics_regression}.tar.gz
 Source8:      http://www.cpan.org/authors/id/G/GE/GENE/Statistics-RankCorrelation-%{V_statistics_rankcorrelation}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Statistics/Statistics-SerialCorrelation-%{V_statistics_serialcorrelation}.tar.gz
+Source9:      http://www.cpan.org/authors/id/D/DC/DCANTRELL/Statistics-SerialCorrelation-%{V_statistics_serialcorrelation}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -79,42 +79,42 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 %track
     prog perl-stats:Statistics-Basic = {
         version   = %{V_statistics_basic}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/J/JE/JETTERO/
         regex     = Statistics-Basic-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-Lite = {
         version   = %{V_statistics_lite}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/B/BR/BRIANL/
         regex     = Statistics-Lite-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-MaxEntropy = {
         version   = %{V_statistics_maxentropy}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/T/TE/TERDOEST/
         regex     = Statistics-MaxEntropy-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-Descriptive = {
         version   = %{V_statistics_descriptive}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/S/SH/SHLOMIF/
         regex     = Statistics-Descriptive-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-Distributions = {
         version   = %{V_statistics_distributions}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/M/MI/MIKEK/
         regex     = Statistics-Distributions-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-TTest = {
         version   = %{V_statistics_ttest}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/Y/YU/YUNFANG/
         regex     = Statistics-TTest-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-ChiSquare = {
         version   = %{V_statistics_chisquare}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/D/DC/DCANTRELL/
         regex     = Statistics-ChiSquare-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-Regression = {
         version   = %{V_statistics_regression}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/I/IA/IAWELCH/
         regex     = Statistics-Regression-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-RankCorrelation = {
@@ -124,7 +124,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     }
     prog perl-stats:Statistics-SerialCorrelation = {
         version   = %{V_statistics_serialcorrelation}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/D/DC/DCANTRELL/
         regex     = Statistics-SerialCorrelation-(__VER__)\.tar\.gz
     }
 
