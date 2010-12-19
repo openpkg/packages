@@ -24,8 +24,8 @@
 #   versions of individual parts
 %define       V_perl                  5.12
 %define       V_par_dist              0.47
-%define       V_par                   0.994
-%define       V_par_packer            1.001
+%define       V_par                   1.002
+%define       V_par_packer            1.008
 
 #   package information
 Name:         perl-par
@@ -38,12 +38,12 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/PAR/PAR-Dist-%{V_par_dist}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/PAR/PAR-%{V_par}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/PAR/PAR-Packer-%{V_par_packer}.tar.gz
+Source0:      http://www.cpan.org/authors/id/S/SM/SMUELLER/PAR-Dist-%{V_par_dist}.tar.gz
+Source1:      http://www.cpan.org/authors/id/S/SM/SMUELLER/PAR-%{V_par}.tar.gz
+Source2:      http://www.cpan.org/authors/id/R/RS/RSCHUPP/PAR-Packer-%{V_par_packer}.tar.gz
 Patch0:       perl-par.patch
 
 #   build information
@@ -61,17 +61,17 @@ PreReq:       perl-comp, perl-sys, perl-crypto, perl-module, perl-parse
 %track
     prog perl-par:PAR-Dist = {
         version   = %{V_par_dist}
-        url       = http://www.cpan.org/modules/by-module/PAR/
+        url       = http://www.cpan.org/authors/id/S/SM/SMUELLER/
         regex     = PAR-Dist-(__VER__)\.tar\.gz
     }
     prog perl-par:PAR = {
         version   = %{V_par}
-        url       = http://www.cpan.org/modules/by-module/PAR/
+        url       = http://www.cpan.org/authors/id/S/SM/SMUELLER/
         regex     = PAR-(__VER__)\.tar\.gz
     }
     prog perl-par:PAR-Packer = {
         version   = %{V_par_packer}
-        url       = http://www.cpan.org/modules/by-module/PAR/
+        url       = http://www.cpan.org/authors/id/R/RS/RSCHUPP/
         regex     = PAR-Packer-(__VER__)\.tar\.gz
     }
 
