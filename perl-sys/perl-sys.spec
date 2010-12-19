@@ -24,8 +24,8 @@
 #   versions of individual parts
 %define       V_perl                5.12
 %define       V_unix_syslog         1.1
-%define       V_archive_tar         1.72
-%define       V_archive_zip         1.30
+%define       V_archive_tar         1.74
+%define       V_archive_zip         1.31_01
 %define       V_archive_cpio        0.07
 %define       V_expect              1.21
 %define       V_storable            2.25
