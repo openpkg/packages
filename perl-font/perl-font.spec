@@ -28,7 +28,7 @@
 %define       V_font_afm                1.20
 %define       V_font_tfm                0.130
 %define       V_font_freetype           0.03
-%define       V_font_glyphnames         0.03a
+%define       V_font_glyphnames         1.00000
 
 #   package information
 Name:         perl-font
@@ -41,15 +41,15 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/font-ttf/Font-TTF-%{V_font_ttf}.tar.gz
 Source1:      http://download.openpkg.org/components/versioned/font-ttf/Font-TTF-scripts-%{V_font_ttf_scripts}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Font/Font-AFM-%{V_font_afm}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Font/Font-TFM-%{V_font_tfm}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Font/Font-FreeType-%{V_font_freetype}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Font/Font-GlyphNames-%{V_font_glyphnames}.tar.gz
+Source2:      http://www.cpan.org/authors/id/G/GA/GAAS/Font-AFM-%{V_font_afm}.tar.gz
+Source3:      http://www.cpan.org/authors/id/J/JA/JANPAZ/Font-TFM-%{V_font_tfm}.tar.gz
+Source4:      http://www.cpan.org/authors/id/G/GE/GEOFFR/Font-FreeType-%{V_font_freetype}.tar.gz
+Source5:      http://www.cpan.org/authors/id/S/SP/SPROUT/Font-GlyphNames-%{V_font_glyphnames}.tar.gz
 Patch0:       perl-font.patch
 
 #   build information
@@ -80,17 +80,17 @@ PreReq:       freetype
     }
     prog perl-font:Font-AFM = {
         version   = %{V_font_afm}
-        url       = http://www.cpan.org/modules/by-module/Font/
+        url       = http://www.cpan.org/authors/id/G/GA/GAAS/
         regex     = Font-AFM-(__VER__)\.tar\.gz
     }
     prog perl-font:Font-TFM = {
         version   = %{V_font_tfm}
-        url       = http://www.cpan.org/modules/by-module/Font/
+        url       = http://www.cpan.org/authors/id/J/JA/JANPAZ/
         regex     = Font-TFM-(__VER__)\.tar\.gz
     }
     prog perl-font:Font-FreeType = {
         version   = %{V_font_freetype}
-        url       = http://www.cpan.org/modules/by-module/Font/
+        url       = http://www.cpan.org/authors/id/G/GE/GEOFFR/
         regex     = Font-FreeType-(__VER__)\.tar\.gz
     }
     prog perl-font:Font-Glyphnames = {
