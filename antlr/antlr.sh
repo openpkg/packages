@@ -5,7 +5,7 @@
 
 @l_prefix@/bin/java \
    -Vsun-jdk \
-   -cp @l_prefix@/libexec/antlr/antlr-3.*.jar \
+   -cp @l_prefix@/libexec/antlr/antlr-3.*-complete.jar \
    org.antlr.Tool \
    ${1+"$@"}
 

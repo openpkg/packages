@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_antlr          3.2
+%define       V_antlr          3.3
 %define       V_antlrworks     1.4.2
 
 #   package information
@@ -36,14 +36,13 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_antlr}
-Release:      20101214
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.antlr.org/download/antlr-%{V_antlr}.jar
-Source1:      http://www.antlr.org/download/antlr-runtime-%{V_antlr}.jar
-Source2:      http://www.antlr.org/download/antlrworks-%{V_antlrworks}.jar
-Source3:      antlr.sh
-Source4:      antlrworks.sh
+Source0:      http://www.antlr.org/download/antlr-%{V_antlr}-complete.jar
+Source1:      http://www.antlr.org/download/antlrworks-%{V_antlrworks}.jar
+Source2:      antlr.sh
+Source3:      antlrworks.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -63,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog antlr = {
         version   = %{V_antlr}
         url       = http://www.antlr.org/download.html
-        regex     = antlr-(__VER__)\.jar
+        regex     = antlr-(__VER__)-complete\.jar
     }
     prog antlr:antrlworks = {
         version   = %{V_antlrworks}
@@ -81,8 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/antlr
     %{l_shtool} install -c -m 644 \
-        %{SOURCE antlr-%{V_antlr}.jar} \
-        %{SOURCE antlr-runtime-%{V_antlr}.jar} \
+        %{SOURCE antlr-%{V_antlr}-complete.jar} \
         %{SOURCE antlrworks-%{V_antlrworks}.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/antlr/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
