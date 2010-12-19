@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2009-03-06 20:17:06 +0100
-+++ configure	2009-08-07 19:29:42 +0200
-@@ -19470,11 +19470,11 @@
+--- configure.orig	2010-11-25 20:19:01.000000000 +0100
++++ configure	2010-12-03 09:48:25.000000000 +0100
+@@ -20255,11 +20255,11 @@
                  if test ${APR_MAJOR_VERSION:="0"} -eq 0; then
                      apr_config=apr-config
                      apu_config=apu-config
@@ -15,7 +15,7 @@ Index: configure
                  fi
  
                  if test -z "$APR_CONFIG"; then
-@@ -19742,10 +19742,10 @@
+@@ -20513,10 +20513,10 @@
          APU_LA="`$APU_CONFIG --apu-la-file`"
  
    if test "x$APR_LTFLAGS" = "x"; then
@@ -29,7 +29,13 @@ Index: configure
      for i in $apr_addto_bugger; do
        apr_addto_duplicate="0"
        for j in $APR_LTFLAGS; do
-@@ -19761,12 +19761,11 @@
+@@ -20527,17 +20527,16 @@
+       done
+       if test $apr_addto_duplicate = "0"; then
+         echo "  adding \"$i\" to APR_LTFLAGS"
+-        APR_LTFLAGS="$APR_LTFLAGS $i"
++        APR_LTFLAGS="$i $APR_LTFLAGS"
+       fi
      done
    fi
  
@@ -45,7 +51,7 @@ Index: configure
      for i in $apr_addto_bugger; do
        apr_addto_duplicate="0"
        for j in $APR_LTFLAGS; do
-@@ -19777,34 +19776,13 @@
+@@ -20548,32 +20547,13 @@
        done
        if test $apr_addto_duplicate = "0"; then
          echo "  adding \"$i\" to APR_LTFLAGS"
@@ -76,14 +82,12 @@ Index: configure
 -      fi
 -    done
 -  fi
--
--
-                                                 if test "x$OS" = "xsolaris"; then
-             if $APU_CONFIG --avoid-ldap >/dev/null 2>&1; then
-                 APU_LIBS=`$APU_CONFIG --avoid-ldap --libs | $PERL -pe 's,-lexpat,,'`
-@@ -19880,6 +19858,25 @@
-             fi
-         fi
+ 
+ 
+         apu_avoid_libs=""
+@@ -20653,6 +20633,25 @@
+     done
+   fi
  
 +  if test "x$APR_LIBS" = "x"; then
 +    echo "  setting APR_LIBS to \""`$APR_CONFIG --libs`"\""
@@ -105,17 +109,17 @@ Index: configure
 +    done
 +  fi
  
-   if test "x$APR_LDFLAGS" = "x"; then
-     echo "  setting APR_LDFLAGS to \""`$APU_CONFIG --link-ld --ldflags`"\""
+         if test -n "$EXPAT_DIR"; then
+ 
 Index: library/Makefile.in
---- library/Makefile.in.orig	2009-03-06 20:17:07 +0100
-+++ library/Makefile.in	2009-08-07 19:27:02 +0200
-@@ -124,7 +124,7 @@
+--- library/Makefile.in.orig	2010-11-25 20:19:03.000000000 +0100
++++ library/Makefile.in	2010-12-03 09:49:05.000000000 +0100
+@@ -218,7 +218,7 @@
                         parser_urlencoded.c parser_header.c parser_multipart.c \
  	               module.c module_custom.c module_cgi.c error.c
  
 -libapreq2_la_LDFLAGS = -version-info @APREQ_LIBTOOL_VERSION@ @APR_LTFLAGS@ @APR_LIBS@
 +libapreq2_la_LDFLAGS = -static -version-info @APREQ_LIBTOOL_VERSION@ @APR_LTFLAGS@ @APR_LIBS@
- 
  @ENABLE_PROFILE_TRUE@AM_CFLAGS = -pg -fprofile-arcs -ftest-coverage
- subdir = library
+ all: $(BUILT_SOURCES)
+ 	$(MAKE) $(AM_MAKEFLAGS) all-am
