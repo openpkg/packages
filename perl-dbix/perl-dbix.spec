@@ -23,17 +23,17 @@
 
 #   versions of individual parts
 %define       V_perl                            5.12
-%define       V_dbix_dbschema                   0.36
+%define       V_dbix_dbschema                   0.39
 %define       V_dbix_datasource                 0.02
-%define       V_dbix_searchbuilder              1.56
+%define       V_dbix_searchbuilder              1.59
 %define       V_dbix_dwiw                       0.49
 %define       V_dbix_ha                         1.1
 %define       V_dbix_anydbd                     2.01
 %define       V_dbix_sqlengine                  0.93
-%define       V_dbix_simple                     1.32
-%define       V_dbix_wrapper                    0.25
+%define       V_dbix_simple                     1.34
+%define       V_dbix_wrapper                    0.28
 %define       V_dbix_contextualfetch            1.03
-%define       V_dbix_connector                  0.31
+%define       V_dbix_connector                  0.42
 %define       V_ima_dbi                         0.35
 %define       V_class_dbi                       3.0.17
 %define       V_class_dbi_plugin                0.03
@@ -54,28 +54,28 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DataSource-%{V_dbix_datasource}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/DBIx/DBIx-SearchBuilder-%{V_dbix_searchbuilder}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DWIW-%{V_dbix_dwiw}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/DBIx/DBIx-HA-%{V_dbix_ha}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/DBIx/DBIx-AnyDBD-%{V_dbix_anydbd}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/DBIx/DBIx-SQLEngine-%{V_dbix_sqlengine}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/DBIx/DBIx-Simple-%{V_dbix_simple}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/DBIx/DBIx-ContextualFetch-%{V_dbix_contextualfetch}.tar.gz
+Source0:      http://www.cpan.org/authors/id/I/IV/IVAN/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
+Source1:      http://www.cpan.org/authors/id/I/IV/IVAN/DBIx-DataSource-%{V_dbix_datasource}.tar.gz
+Source2:      http://www.cpan.org/authors/id/R/RU/RUZ/DBIx-SearchBuilder-%{V_dbix_searchbuilder}.tar.gz
+Source3:      http://www.cpan.org/authors/id/J/JZ/JZAWODNY/DBIx-DWIW-%{V_dbix_dwiw}.tar.gz
+Source4:      http://www.cpan.org/authors/id/M/MA/MARKSTOS/DBIx-HA-%{V_dbix_ha}.tar.gz
+Source5:      http://www.cpan.org/authors/id/M/MS/MSERGEANT/DBIx-AnyDBD-%{V_dbix_anydbd}.tar.gz
+Source6:      http://www.cpan.org/authors/id/E/EV/EVO/DBIx-SQLEngine-%{V_dbix_sqlengine}.tar.gz
+Source7:      http://www.cpan.org/authors/id/J/JU/JUERD/DBIx-Simple-%{V_dbix_simple}.tar.gz
+Source8:      http://www.cpan.org/authors/id/T/TM/TMTM/DBIx-ContextualFetch-%{V_dbix_contextualfetch}.tar.gz
 Source9:      http://www.cpan.org/modules/by-authors/id/P/PE/PERRIN/Ima-DBI-%{V_ima_dbi}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Class/Class-DBI-v%{V_class_dbi}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Class/Class-DBI-Plugin-%{V_class_dbi_plugin}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Class/Class-DBI-Plugin-Type-%{V_class_dbi_plugin_type}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Class/Class-DBI-Plugin-AbstractCount-%{V_class_dbi_plugin_abstractcount}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Class/Class-DBI-Plugin-RetrieveAll-%{V_class_dbi_plugin_retrieveall}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/Class/Class-DBI-AsForm-%{V_class_dbi_asform}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/Class/Class-DBI-View-%{V_class_dbi_view}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/DBIx/DBIx-Wrapper-%{V_dbix_wrapper}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/DBIx/DBIx-Connector-%{V_dbix_connector}.tar.gz
+Source11:     http://www.cpan.org/authors/id/J/JC/JCZEUS/Class-DBI-Plugin-%{V_class_dbi_plugin}.tar.gz
+Source12:     http://www.cpan.org/authors/id/S/SI/SIMON/Class-DBI-Plugin-Type-%{V_class_dbi_plugin_type}.tar.gz
+Source13:     http://www.cpan.org/authors/id/J/JC/JCZEUS/Class-DBI-Plugin-AbstractCount-%{V_class_dbi_plugin_abstractcount}.tar.gz
+Source14:     http://www.cpan.org/authors/id/T/TM/TMTM/Class-DBI-Plugin-RetrieveAll-%{V_class_dbi_plugin_retrieveall}.tar.gz
+Source15:     http://www.cpan.org/authors/id/T/TM/TMTM/Class-DBI-AsForm-%{V_class_dbi_asform}.tar.gz
+Source16:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/Class-DBI-View-%{V_class_dbi_view}.tar.gz
+Source17:     http://www.cpan.org/authors/id/D/DO/DOWENS/DBIx-Wrapper-%{V_dbix_wrapper}.tar.gz
+Source18:     http://www.cpan.org/authors/id/D/DW/DWHEELER/DBIx-Connector-%{V_dbix_connector}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -108,57 +108,57 @@ PreReq:       perl-module, perl-dbi, perl-dbi::with_sqlite = yes, perl-util, per
 %track
     prog perl-dbix:DBIx-DataSource = {
         version   = %{V_dbix_datasource}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/I/IV/IVAN/
         regex     = DBIx-DataSource-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-DBSchema = {
         version   = %{V_dbix_dbschema}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/I/IV/IVAN/
         regex     = DBIx-DBSchema-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-SearchBuilder = {
         version   = %{V_dbix_searchbuilder}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/R/RU/RUZ/
         regex     = DBIx-SearchBuilder-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-DWIW = {
         version   = %{V_dbix_dwiw}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/J/JZ/JZAWODNY/
         regex     = DBIx-DWIW-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-HA = {
         version   = %{V_dbix_ha}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/M/MA/MARKSTOS/
         regex     = DBIx-HA-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-AnyDBD = {
         version   = %{V_dbix_anydbd}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/M/MS/MSERGEANT/
         regex     = DBIx-AnyDBD-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-SQLEngine = {
         version   = %{V_dbix_sqlengine}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/E/EV/EVO/
         regex     = DBIx-SQLEngine-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-Simple = {
         version   = %{V_dbix_simple}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/J/JU/JUERD/
         regex     = DBIx-Simple-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-Wrapper = {
         version   = %{V_dbix_wrapper}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/D/DO/DOWENS/
         regex     = DBIx-Wrapper-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-ContextualFetch = {
         version   = %{V_dbix_contextualfetch}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = DBIx-ContextualFetch-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-Connector = {
         version   = %{V_dbix_connector}
-        url       = http://www.cpan.org/modules/by-module/DBIx/
+        url       = http://www.cpan.org/authors/id/D/DW/DWHEELER/
         regex     = DBIx-Connector-(__VER__)\.tar\.gz
     }
     prog perl-dbix:Ima-DBI = {
@@ -173,32 +173,32 @@ PreReq:       perl-module, perl-dbi, perl-dbi::with_sqlite = yes, perl-util, per
     }
     prog perl-dbix:Class-DBI-Plugin = {
         version   = %{V_class_dbi_plugin}
-        url       = http://www.cpan.org/modules/by-module/Class/
+        url       = http://www.cpan.org/authors/id/J/JC/JCZEUS/
         regex     = Class-DBI-Plugin-(__VER__)\.tar\.gz
     }
     prog perl-dbix:Class-DBI-Plugin-Type = {
         version   = %{V_class_dbi_plugin_type}
-        url       = http://www.cpan.org/modules/by-module/Class/
+        url       = http://www.cpan.org/authors/id/S/SI/SIMON/
         regex     = Class-DBI-Plugin-Type-(__VER__)\.tar\.gz
     }
     prog perl-dbix:Class-DBI-Plugin-AbstractCount = {
         version   = %{V_class_dbi_plugin_abstractcount}
-        url       = http://www.cpan.org/modules/by-module/Class/
+        url       = http://www.cpan.org/authors/id/J/JC/JCZEUS/
         regex     = Class-DBI-Plugin-AbstractCount-(__VER__)\.tar\.gz
     }
     prog perl-dbix:Class-DBI-Plugin-RetrieveAll = {
         version   = %{V_class_dbi_plugin_retrieveall}
-        url       = http://www.cpan.org/modules/by-module/Class/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = Class-DBI-Plugin-RetrieveAll-(__VER__)\.tar\.gz
     }
     prog perl-dbix:Class-DBI-AsForm = {
         version   = %{V_class_dbi_asform}
-        url       = http://www.cpan.org/modules/by-module/Class/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = Class-DBI-AsForm-(__VER__)\.tar\.gz
     }
     prog perl-dbix:Class-DBI-View = {
         version   = %{V_class_dbi_view}
-        url       = http://www.cpan.org/modules/by-module/Class/
+        url       = http://www.cpan.org/authors/id/M/MI/MIYAGAWA/
         regex     = Class-DBI-View-(__VER__)\.tar\.gz
     }
 
