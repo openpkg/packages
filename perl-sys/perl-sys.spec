@@ -24,42 +24,42 @@
 #   versions of individual parts
 %define       V_perl                5.12
 %define       V_unix_syslog         1.1
-%define       V_archive_tar         1.54
+%define       V_archive_tar         1.72
 %define       V_archive_zip         1.30
 %define       V_archive_cpio        0.07
 %define       V_expect              1.21
-%define       V_storable            2.21
+%define       V_storable            2.25
 %define       V_ipc_sharelite       0.17
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
-%define       V_ipc_run             0.84
-%define       V_ipc_run3            0.043
+%define       V_ipc_run             0.89
+%define       V_ipc_run3            0.044
 %define       V_ipc_signal          1.00
-%define       V_ipc_filter          0.002
+%define       V_ipc_filter          0.003
 %define       V_file_tail           0.99.3
 %define       V_file_temp           0.22
 %define       V_file_remove         1.42
 %define       V_file_rename         0.05
 %define       V_freezethaw          0.45
-%define       V_authen_sasl         2.12
+%define       V_authen_sasl         2.15
 %define       V_authen_pam          0.16
 %define       V_weakref             0.01
 %define       V_filehandle_deluxe   0.92
 %define       V_filehandle_rollback 1.06
 %define       V_filehandle_unget    0.1623
 %define       V_spiffy              0.30
-%define       V_io                  1.2301
-%define       V_io_all              0.39
+%define       V_io                  1.25
+%define       V_io_all              0.41
 %define       V_io_multiplex        1.10
 %define       V_io_interface        1.05
 %define       V_io_util             1.5
 %define       V_io_mux              0.08
 %define       V_boulder             1.30
-%define       V_error               0.17015
+%define       V_error               0.17016
 %define       V_file_fnmatch        0.02
 %define       V_user                1.9
 %define       V_file_rsync          0.43
-%define       V_storable_amf        0.66
+%define       V_storable_amf        0.88
 
 #   package information
 Name:         perl-sys
@@ -72,50 +72,49 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100604
+Release:      20101219
 
 #   package options
 %option       with_pam   no
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Archive/Archive-Tar-%{V_archive_tar}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Archive/Archive-Zip-%{V_archive_zip}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Expect/Expect-%{V_expect}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Storable/Storable-%{V_storable}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/IPC/IPC-Shareable-%{V_ipc_shareable}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/File/File-Tail-%{V_file_tail}.tar.gz
+Source0:      http://www.cpan.org/authors/id/M/MH/MHARNISCH/Unix-Syslog-%{V_unix_syslog}.tar.gz
+Source1:      http://www.cpan.org/authors/id/B/BI/BINGOS/Archive-Tar-%{V_archive_tar}.tar.gz
+Source2:      http://www.cpan.org/authors/id/A/AD/ADAMK/Archive-Zip-%{V_archive_zip}.tar.gz
+Source3:      http://www.cpan.org/authors/id/R/RG/RGIERSIG/Expect-%{V_expect}.tar.gz
+Source4:      http://www.cpan.org/authors/id/A/AM/AMS/Storable-%{V_storable}.tar.gz
+Source5:      http://www.cpan.org/authors/id/B/BS/BSUGARS/IPC-Shareable-%{V_ipc_shareable}.tar.gz
+Source6:      http://www.cpan.org/authors/id/M/MG/MGRABNAR/File-Tail-%{V_file_tail}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/FreezeThaw/FreezeThaw-%{V_freezethaw}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Authen/Authen-SASL-%{V_authen_sasl}.tar.gz
+Source8:      http://www.cpan.org/authors/id/G/GB/GBARR/Authen-SASL-%{V_authen_sasl}.tar.gz
 Source9:      http://www.cpan.org/authors/id/L/LU/LUKKA/WeakRef-%{V_weakref}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/FileHandle/FileHandle-Deluxe-%{V_filehandle_deluxe}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/FileHandle/FileHandle-Rollback-%{V_filehandle_rollback}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/FileHandle/FileHandle-Unget-%{V_filehandle_unget}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/IPC/IPC-ShareLite-%{V_ipc_sharelite}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/IPC/IPC-SharedCache-%{V_ipc_sharedcache}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/IPC/IPC-Run-%{V_ipc_run}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/IPC/IPC-Signal-%{V_ipc_signal}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/IPC/IPC-Filter-%{V_ipc_filter}.tar.gz
+Source12:     http://www.cpan.org/authors/id/D/DC/DCOPPIT/FileHandle-Unget-%{V_filehandle_unget}.tar.gz
+Source13:     http://www.cpan.org/authors/id/A/AN/ANDYA/IPC-ShareLite-%{V_ipc_sharelite}.tar.gz
+Source14:     http://www.cpan.org/authors/id/S/SA/SAMTREGAR/IPC-SharedCache-%{V_ipc_sharedcache}.tar.gz
+Source15:     http://www.cpan.org/authors/id/T/TO/TODDR/IPC-Run-%{V_ipc_run}.tar.gz
+Source16:     http://www.cpan.org/authors/id/R/RO/ROSCH/IPC-Signal-%{V_ipc_signal}.tar.gz
+Source17:     http://www.cpan.org/authors/id/Z/ZE/ZEFRAM/IPC-Filter-%{V_ipc_filter}.tar.gz
 Source18:     http://www.cpan.org/authors/id/I/IN/INGY/Spiffy-%{V_spiffy}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/IO/IO-%{V_io}.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/IO/IO-All-%{V_io_all}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/IO/IO-Multiplex-%{V_io_multiplex}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/IO/IO-Interface-%{V_io_interface}.tar.gz
-Source23:     http://www.cpan.org/modules/by-module/IO/IO-Util-%{V_io_util}.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/Boulder/Boulder-%{V_boulder}.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/Error/Error-%{V_error}.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/IPC/IPC-Run3-%{V_ipc_run3}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/IO/IO-Mux-%{V_io_mux}.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/File/File-FnMatch-%{V_file_fnmatch}.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/Authen/Authen-PAM-%{V_authen_pam}.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/Archive/Archive-Cpio-%{V_archive_cpio}.tar.gz
+Source19:     http://www.cpan.org/authors/id/G/GB/GBARR/IO-%{V_io}.tar.gz
+Source20:     http://www.cpan.org/authors/id/I/IN/INGY/IO-All-%{V_io_all}.tar.gz
+Source21:     http://www.cpan.org/authors/id/B/BB/BBB/IO-Multiplex-%{V_io_multiplex}.tar.gz
+Source22:     http://www.cpan.org/authors/id/L/LD/LDS/IO-Interface-%{V_io_interface}.tar.gz
+Source23:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/IO-Util-%{V_io_util}.tar.gz
+Source24:     http://www.cpan.org/authors/id/L/LD/LDS/Boulder-%{V_boulder}.tar.gz
+Source25:     http://www.cpan.org/authors/id/S/SH/SHLOMIF/Error-%{V_error}.tar.gz
+Source26:     http://www.cpan.org/authors/id/R/RJ/RJBS/IPC-Run3-%{V_ipc_run3}.tar.gz
+Source27:     http://www.cpan.org/authors/id/P/PA/PATL/IO-Mux-%{V_io_mux}.tar.gz
+Source28:     http://www.cpan.org/authors/id/M/MJ/MJP/File-FnMatch-%{V_file_fnmatch}.tar.gz
+Source29:     http://www.cpan.org/authors/id/N/NI/NIKIP/Authen-PAM-%{V_authen_pam}.tar.gz
+Source30:     http://www.cpan.org/authors/id/P/PI/PIXEL/Archive-Cpio-%{V_archive_cpio}.tar.gz
 Source31:     http://www.cpan.org/authors/id/T/TB/TBONE/User-%{V_user}.tar.gz
-Source32:     http://www.cpan.org/modules/by-module/File/File-Temp-%{V_file_temp}.tar.gz
-Source33:     http://www.cpan.org/modules/by-module/File/File-Remove-%{V_file_remove}.tar.gz
-Source34:     http://www.cpan.org/modules/by-module/File/File-Rename-%{V_file_rename}.tar.gz
-Source35:     http://www.cpan.org/modules/by-module/File/File-Rsync-%{V_file_rsync}.tar.gz
-Source36:     http://www.cpan.org/modules/by-module/Storable/Storable-AMF-%{V_storable_amf}.tar.gz
-Patch0:       perl-sys.patch
+Source32:     http://www.cpan.org/authors/id/T/TJ/TJENNESS/File-Temp-%{V_file_temp}.tar.gz
+Source33:     http://www.cpan.org/authors/id/A/AD/ADAMK/File-Remove-%{V_file_remove}.tar.gz
+Source34:     http://www.cpan.org/authors/id/R/RM/RMBARKER/File-Rename-%{V_file_rename}.tar.gz
+Source35:     http://www.cpan.org/authors/id/L/LE/LEAKIN/File-Rsync-%{V_file_rsync}.tar.gz
+Source36:     http://www.cpan.org/authors/id/G/GR/GRIAN/Storable-AMF-%{V_storable_amf}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -170,27 +169,27 @@ PreReq:       PAM
 %track
     prog perl-sys:Archive-Tar = {
         version   = %{V_archive_tar}
-        url       = http://www.cpan.org/modules/by-module/Archive/
+        url       = http://www.cpan.org/authors/id/B/BI/BINGOS/
         regex     = Archive-Tar-(__VER__)\.tar\.gz
     }
     prog perl-sys:Archive-Zip = {
         version   = %{V_archive_zip}
-        url       = http://www.cpan.org/modules/by-module/Archive/
+        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = Archive-Zip-(__VER__)\.tar\.gz
     }
     prog perl-sys:Authen-SASL = {
         version   = %{V_authen_sasl}
-        url       = http://www.cpan.org/modules/by-module/Authen/
+        url       = http://www.cpan.org/authors/id/G/GB/GBARR/
         regex     = Authen-SASL-(__VER__)\.tar\.gz
     }
     prog perl-sys:Expect = {
         version   = %{V_expect}
-        url       = http://www.cpan.org/modules/by-module/Expect/
+        url       = http://www.cpan.org/authors/id/R/RG/RGIERSIG/
         regex     = Expect-(__VER__)\.tar\.gz
     }
     prog perl-sys:File-Tail = {
         version   = %{V_file_tail}
-        url       = http://www.cpan.org/modules/by-module/File/
+        url       = http://www.cpan.org/authors/id/M/MG/MGRABNAR/
         regex     = File-Tail-(__VER__)\.tar\.gz
     }
     prog perl-sys:FileHandle-Deluxe = {
@@ -205,7 +204,7 @@ PreReq:       PAM
     }
     prog perl-sys:FileHandle-Unget = {
         version   = %{V_filehandle_unget}
-        url       = http://www.cpan.org/modules/by-module/FileHandle/
+        url       = http://www.cpan.org/authors/id/D/DC/DCOPPIT/
         regex     = FileHandle-Unget-(__VER__)\.tar\.gz
     }
     prog perl-sys:FreezeThaw = {
@@ -215,47 +214,47 @@ PreReq:       PAM
     }
     prog perl-sys:IPC-Shareable = {
         version   = %{V_ipc_shareable}
-        url       = http://www.cpan.org/modules/by-module/IPC/
+        url       = http://www.cpan.org/authors/id/B/BS/BSUGARS/
         regex     = IPC-Shareable-(__VER__)\.tar\.gz
     }
     prog perl-sys:IPC-ShareLite = {
         version   = %{V_ipc_sharelite}
-        url       = http://www.cpan.org/modules/by-module/IPC/
+        url       = http://www.cpan.org/authors/id/A/AN/ANDYA/
         regex     = IPC-ShareLite-(__VER__)\.tar\.gz
     }
     prog perl-sys:IPC-SharedCache = {
         version   = %{V_ipc_sharedcache}
-        url       = http://www.cpan.org/modules/by-module/IPC/
+        url       = http://www.cpan.org/authors/id/S/SA/SAMTREGAR/
         regex     = IPC-SharedCache-(__VER__)\.tar\.gz
     }
     prog perl-sys:IPC-Run = {
         version   = %{V_ipc_run}
-        url       = http://www.cpan.org/modules/by-module/IPC/
+        url       = http://www.cpan.org/authors/id/T/TO/TODDR/
         regex     = IPC-Run-(__VER__)\.tar\.gz
     }
     prog perl-sys:IPC-Run3 = {
         version   = %{V_ipc_run3}
-        url       = http://www.cpan.org/modules/by-module/IPC/
+        url       = http://www.cpan.org/authors/id/R/RJ/RJBS/
         regex     = IPC-Run3-(__VER__)\.tar\.gz
     }
     prog perl-sys:IPC-Signal = {
         version   = %{V_ipc_signal}
-        url       = http://www.cpan.org/modules/by-module/IPC/
+        url       = http://www.cpan.org/authors/id/R/RO/ROSCH/
         regex     = IPC-Signal-(__VER__)\.tar\.gz
     }
     prog perl-sys:IPC-Filter = {
         version   = %{V_ipc_filter}
-        url       = http://www.cpan.org/modules/by-module/IPC/
+        url       = http://www.cpan.org/authors/id/Z/ZE/ZEFRAM/
         regex     = IPC-Filter-(__VER__)\.tar\.gz
     }
     prog perl-sys:Storable = {
         version   = %{V_storable}
-        url       = http://www.cpan.org/modules/by-module/Storable/
+        url       = http://www.cpan.org/authors/id/A/AM/AMS/
         regex     = Storable-(__VER__)\.tar\.gz
     }
     prog perl-sys:Unix-Syslog = {
         version   = %{V_unix_syslog}
-        url       = http://www.cpan.org/modules/by-module/Unix/
+        url       = http://www.cpan.org/authors/id/M/MH/MHARNISCH/
         regex     = Unix-Syslog-(__VER__)\.tar\.gz
     }
     prog perl-sys:WeakRef = {
@@ -275,52 +274,52 @@ PreReq:       PAM
     }
     prog perl-sys:IO-All = {
         version   = %{V_io_all}
-        url       = http://www.cpan.org/modules/by-module/IO/
+        url       = http://www.cpan.org/authors/id/G/GB/GBARR/
         regex     = IO-All-(__VER__)\.tar\.gz
     }
     prog perl-sys:IO-Multiplex = {
         version   = %{V_io_multiplex}
-        url       = http://www.cpan.org/modules/by-module/IO/
+        url       = http://www.cpan.org/authors/id/B/BB/BBB/
         regex     = IO-Multiplex-(__VER__)\.tar\.gz
     }
     prog perl-sys:IO-Interface = {
         version   = %{V_io_interface}
-        url       = http://www.cpan.org/modules/by-module/IO/
+        url       = http://www.cpan.org/authors/id/L/LD/LDS/
         regex     = IO-Interface-(__VER__)\.tar\.gz
     }
     prog perl-sys:IO-Util = {
         version   = %{V_io_util}
-        url       = http://www.cpan.org/modules/by-module/IO/
+        url       = http://www.cpan.org/authors/id/D/DO/DOMIZIO/
         regex     = IO-Util-(__VER__)\.tar\.gz
     }
     prog perl-sys:IO-Mux = {
         version   = %{V_io_mux}
-        url       = http://www.cpan.org/modules/by-module/IO/
+        url       = http://www.cpan.org/authors/id/P/PA/PATL/
         regex     = IO-Mux-(__VER__)\.tar\.gz
     }
     prog perl-sys:Boulder = {
         version   = %{V_boulder}
-        url       = http://www.cpan.org/modules/by-module/Boulder/
+        url       = http://www.cpan.org/authors/id/L/LD/LDS/
         regex     = Boulder-(__VER__)\.tar\.gz
     }
     prog perl-sys:Error = {
         version   = %{V_error}
-        url       = http://www.cpan.org/modules/by-module/Error/
+        url       = http://www.cpan.org/authors/id/S/SH/SHLOMIF/
         regex     = Error-(__VER__)\.tar\.gz
     }
     prog perl-sys:File-FnMatch = {
         version   = %{V_file_fnmatch}
-        url       = http://www.cpan.org/modules/by-module/File/
+        url       = http://www.cpan.org/authors/id/M/MJ/MJP/
         regex     = File-FnMatch-(__VER__)\.tar\.gz
     }
     prog perl-sys:Authen-PAM = {
         version   = %{V_authen_pam}
-        url       = http://www.cpan.org/modules/by-module/Authen/
+        url       = http://www.cpan.org/authors/id/N/NI/NIKIP/
         regex     = Authen-PAM-(__VER__)\.tar\.gz
     }
     prog perl-sys:Archive-Cpio = {
         version   = %{V_archive_cpio}
-        url       = http://www.cpan.org/modules/by-module/Archive/
+        url       = http://www.cpan.org/authors/id/P/PI/PIXEL/
         regex     = Archive-Cpio-(__VER__)\.tar\.gz
     }
     prog perl-sys:User = {
@@ -330,27 +329,27 @@ PreReq:       PAM
     }
     prog perl-sys:File-Temp = {
         version   = %{V_file_temp}
-        url       = http://www.cpan.org/modules/by-module/File/
+        url       = http://www.cpan.org/authors/id/T/TJ/TJENNESS/
         regex     = File-Temp-(__VER__)\.tar\.gz
     }
     prog perl-sys:File-Remove = {
         version   = %{V_file_remove}
-        url       = http://www.cpan.org/modules/by-module/File/
+        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = File-Remove-(__VER__)\.tar\.gz
     }
     prog perl-sys:File-Rename = {
         version   = %{V_file_rename}
-        url       = http://www.cpan.org/modules/by-module/File/
+        url       = http://www.cpan.org/authors/id/R/RM/RMBARKER/
         regex     = File-Rename-(__VER__)\.tar\.gz
     }
     prog perl-sys:File-Rsync = {
         version   = %{V_file_rsync}
-        url       = http://www.cpan.org/modules/by-module/File/
+        url       = http://www.cpan.org/authors/id/L/LE/LEAKIN/
         regex     = File-Rsync-(__VER__)\.tar\.gz
     }
     prog perl-sys:Storable-AMF = {
         version   = %{V_storable_amf}
-        url       = http://www.cpan.org/modules/by-module/Storable/
+        url       = http://www.cpan.org/authors/id/G/GR/GRIAN/
         regex     = Storable-AMF-(__VER__)\.tar\.gz
     }
 
@@ -392,7 +391,6 @@ PreReq:       PAM
     %setup -q -T -D -a 34
     %setup -q -T -D -a 35
     %setup -q -T -D -a 36
-    %patch -p0
 
 %build
     %{l_shtool} subst \
