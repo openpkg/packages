@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_mkisofs  2.0.3
-%define       V_cdrtools 2.01
+%define       V_cdrtools 3.00
 
 #   package information
 Name:         mkisofs
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20080101
+Release:      20101219
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz
