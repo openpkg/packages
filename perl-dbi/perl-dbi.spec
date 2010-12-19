@@ -39,7 +39,7 @@
 %define       V_dbd_pgsql       2.17.2
 %define       V_dbd_oracle      1.26
 %define       V_dbd_sybase      1.11
-%define       V_dbd_odbc        1.25
+%define       V_dbd_odbc        1.26_4
 %define       V_dbd_pglite      0.11
 %define       V_dbd_cego        1.1.14
 
