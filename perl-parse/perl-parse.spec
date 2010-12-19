@@ -23,21 +23,21 @@
 
 #   versions of individual parts
 %define       V_perl                      5.12
-%define       V_config_inifiles           2.54
-%define       V_config_general            2.44
+%define       V_config_inifiles           2.65
+%define       V_config_general            2.50
 %define       V_config_simple             4.58
 %define       V_config_context            0.10
 %define       V_config_scoped             0.13
 %define       V_string_tokenizer          0.05
 %define       V_parse_recdescent          1.962.2
-%define       V_parse_recdescent_faq      6.0.i
+%define       V_parse_recdescent_faq      7.5
 %define       V_parse_recdescent_deparse  1.00
 %define       V_parse_recdescent_consumer 1.03
 %define       V_parse_recdescent_topiary  0.05
 %define       V_parse_yapp                1.05
-%define       V_parse_eyapp               1.147
+%define       V_parse_eyapp               1.174
 %define       V_parse_earley              0.15
-%define       V_parse_lex                 2.15
+%define       V_parse_lex                 2.20
 %define       V_parse_flex                0.12
 %define       V_c_scan                    0.74
 %define       V_appconfig                 1.66
@@ -47,11 +47,11 @@
 %define       V_text_csv_xs               0.69
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.38
-%define       V_getopt_attribute          1.46
+%define       V_getopt_attribute          2.101700
 %define       V_getopt_argvfile           1.11
 %define       V_getopt_fancy              0.06
 %define       V_getopt_ll                 1.0.0
-%define       V_getopt_flex               0.63
+%define       V_getopt_flex               1.03
 
 #   package information
 Name:         perl-parse
@@ -64,38 +64,38 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Config/Config-General-%{V_config_general}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Config/Config-Simple-%{V_config_simple}.tar.gz
+Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
+Source1:      http://www.cpan.org/authors/id/T/TL/TLINDEN/Config-General-%{V_config_general}.tar.gz
+Source2:      http://www.cpan.org/authors/id/S/SH/SHERZODR/Config-Simple-%{V_config_simple}.tar.gz
 Source3:      http://www.cpan.org/authors/id/D/DC/DCONWAY/Parse-RecDescent-%{V_parse_recdescent}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-FAQ-%{V_parse_recdescent_faq}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-Deparse-%{V_parse_recdescent_deparse}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-Consumer-%{V_parse_recdescent_consumer}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Parse/Parse-Yapp-%{V_parse_yapp}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Parse/Parse-Earley-%{V_parse_earley}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Parse/ParseLex-%{V_parse_lex}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/C/C-Scan-%{V_c_scan}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/AppConfig/AppConfig-%{V_appconfig}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/AppConfig/AppConfig-Std-%{V_appconfig_std}.tar.gz
+Source4:      http://www.cpan.org/authors/id/T/TB/TBONE/Parse-RecDescent-FAQ-%{V_parse_recdescent_faq}.tar.gz
+Source5:      http://www.cpan.org/authors/id/S/SI/SIMON/Parse-RecDescent-Deparse-%{V_parse_recdescent_deparse}.tar.gz
+Source6:      http://www.cpan.org/authors/id/T/TB/TBONE/Parse-RecDescent-Consumer-%{V_parse_recdescent_consumer}.tar.gz
+Source7:      http://www.cpan.org/authors/id/F/FD/FDESAR/Parse-Yapp-%{V_parse_yapp}.tar.gz
+Source8:      http://www.cpan.org/authors/id/L/LP/LPALMER/Parse-Earley-%{V_parse_earley}.tar.gz
+Source9:      http://www.cpan.org/authors/id/P/PS/PSCUST/ParseLex-%{V_parse_lex}.tar.gz
+Source10:     http://www.cpan.org/authors/id/H/HV/HVDS/C-Scan-%{V_c_scan}.tar.gz
+Source11:     http://www.cpan.org/authors/id/A/AB/ABW/AppConfig-%{V_appconfig}.tar.gz
+Source12:     http://www.cpan.org/authors/id/N/NE/NEILB/AppConfig-Std-%{V_appconfig_std}.tar.gz
 Source13:     http://switch.dl.sourceforge.net/ogdl/ogdlutils-%{V_ogdl}.tgz
-Source14:     http://www.cpan.org/modules/by-module/String/String-Tokenizer-%{V_string_tokenizer}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/Config/Config-Context-%{V_config_context}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/Config/Config-Scoped-%{V_config_scoped}.tar.gz
+Source14:     http://www.cpan.org/authors/id/S/ST/STEVAN/String-Tokenizer-%{V_string_tokenizer}.tar.gz
+Source15:     http://www.cpan.org/authors/id/M/MG/MGRAHAM/Config-Context-%{V_config_context}.tar.gz
+Source16:     http://www.cpan.org/authors/id/G/GA/GAISSMAI/Config-Scoped-%{V_config_scoped}.tar.gz
 Source17:     http://www.cpan.org/modules/by-module/Text/Text-CSV_PP-%{V_text_csv_pp}.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-%{V_text_csv_xs}.tgz
-Source19:     http://www.cpan.org/modules/by-module/Text/Text-CSV-Simple-%{V_text_csv_simple}.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/Getopt/Getopt-Long-%{V_getopt_long}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/Getopt/Getopt-Attribute-%{V_getopt_attribute}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/Getopt/Getopt-ArgvFile-%{V_getopt_argvfile}.tar.gz
-Source23:     http://www.cpan.org/modules/by-module/Getopt/Getopt-Fancy-%{V_getopt_fancy}.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/Getopt/Getopt-LL-%{V_getopt_ll}.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/Parse/Parse-RecDescent-Topiary-%{V_parse_recdescent_topiary}.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/Parse/Parse-Flex-%{V_parse_flex}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/Parse/Parse-Eyapp-%{V_parse_eyapp}.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/Getopt/Getopt-Flex-%{V_getopt_flex}.tar.gz
+Source19:     http://www.cpan.org/authors/id/T/TM/TMTM/Text-CSV-Simple-%{V_text_csv_simple}.tar.gz
+Source20:     http://www.cpan.org/authors/id/J/JV/JV/Getopt-Long-%{V_getopt_long}.tar.gz
+Source21:     http://www.cpan.org/authors/id/M/MA/MARCEL/Getopt-Attribute-%{V_getopt_attribute}.tar.gz
+Source22:     http://www.cpan.org/authors/id/J/JS/JSTENZEL/Getopt-ArgvFile-%{V_getopt_argvfile}.tar.gz
+Source23:     http://www.cpan.org/authors/id/B/BA/BATMAN/Getopt-Fancy-%{V_getopt_fancy}.tar.gz
+Source24:     http://www.cpan.org/authors/id/A/AS/ASKSH/Getopt-LL-%{V_getopt_ll}.tar.gz
+Source25:     http://www.cpan.org/authors/id/I/IV/IVORW/Parse-RecDescent-Topiary-%{V_parse_recdescent_topiary}.tar.gz
+Source26:     http://www.cpan.org/authors/id/I/IO/IOANNIS/Parse-Flex-%{V_parse_flex}.tar.gz
+Source27:     http://www.cpan.org/authors/id/C/CA/CASIANO/Parse-Eyapp-%{V_parse_eyapp}.tar.gz
+Source28:     http://www.cpan.org/authors/id/R/RP/RPKELLY/Getopt-Flex-%{V_getopt_flex}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
@@ -138,17 +138,17 @@ PreReq:       perl-util, perl-module, flex
 %track
     prog perl-parse:Config-General = {
         version   = %{V_config_general}
-        url       = http://www.cpan.org/modules/by-module/Config/
+        url       = http://www.cpan.org/authors/id/T/TL/TLINDEN/
         regex     = Config-General-(__VER__)\.tar\.gz
     }
     prog perl-parse:Config-IniFiles = {
         version   = %{V_config_inifiles}
-        url       = http://www.cpan.org/modules/by-module/Config/
+        url       = http://www.cpan.org/authors/id/S/SH/SHLOMIF/
         regex     = Config-IniFiles-(__VER__)\.tar\.gz
     }
     prog perl-parse:Config-Simple = {
         version   = %{V_config_simple}
-        url       = http://www.cpan.org/modules/by-module/Config/
+        url       = http://www.cpan.org/authors/id/S/SH/SHERZODR/
         regex     = Config-Simple-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-RecDescent = {
@@ -158,62 +158,62 @@ PreReq:       perl-util, perl-module, flex
     }
     prog perl-parse:Parse-RecDescent-Consumer = {
         version   = %{V_parse_recdescent_consumer}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/T/TB/TBONE/
         regex     = Parse-RecDescent-Consumer-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-RecDescent-Deparse = {
         version   = %{V_parse_recdescent_deparse}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/S/SI/SIMON/
         regex     = Parse-RecDescent-Deparse-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-RecDescent-FAQ = {
         version   = %{V_parse_recdescent_faq}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/T/TB/TBONE/
         regex     = Parse-RecDescent-FAQ-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-RecDescent-Topiary = {
         version   = %{V_parse_recdescent_topiary}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/I/IV/IVORW/
         regex     = Parse-RecDescent-Topiary-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-Yapp = {
         version   = %{V_parse_yapp}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/F/FD/FDESAR/
         regex     = Parse-Yapp-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-Eyapp = {
         version   = %{V_parse_eyapp}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/C/CA/CASIANO/
         regex     = Parse-Eyapp-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-Earley = {
         version   = %{V_parse_earley}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/L/LP/LPALMER/
         regex     = Parse-Earley-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-Lex = {
         version   = %{V_parse_lex}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/P/PS/PSCUST/
         regex     = ParseLex-(__VER__)\.tar\.gz
     }
     prog perl-parse:Parse-Flex = {
         version   = %{V_parse_flex}
-        url       = http://www.cpan.org/modules/by-module/Parse/
+        url       = http://www.cpan.org/authors/id/I/IO/IOANNIS/
         regex     = Parse-Flex-(__VER__)\.tar\.gz
     }
     prog perl-parse:C-Scan = {
         version   = %{V_c_scan}
-        url       = http://www.cpan.org/modules/by-module/C/
+        url       = http://www.cpan.org/authors/id/H/HV/HVDS/
         regex     = C-Scan-(__VER__)\.tar\.gz
     }
     prog perl-parse:AppConfig = {
         version   = %{V_appconfig}
-        url       = http://www.cpan.org/modules/by-module/AppConfig/
+        url       = http://www.cpan.org/authors/id/A/AB/ABW/
         regex     = AppConfig-(__VER__)\.tar\.gz
     }
     prog perl-parse:AppConfig-Std = {
         version   = %{V_appconfig_std}
-        url       = http://www.cpan.org/modules/by-module/AppConfig/
+        url       = http://www.cpan.org/authors/id/N/NE/NEILB/
         regex     = AppConfig-Std-(__VER__)\.tar\.gz
     }
     prog perl-parse:OGDL = {
@@ -223,17 +223,17 @@ PreReq:       perl-util, perl-module, flex
     }
     prog perl-parse:String-Tokenizer = {
         version   = %{V_string_tokenizer}
-        url       = http://www.cpan.org/modules/by-module/String/
+        url       = http://www.cpan.org/authors/id/S/ST/STEVAN/
         regex     = String-Tokenizer-(__VER__)\.tar\.gz
     }
     prog perl-parse:Config-Context = {
         version   = %{V_config_context}
-        url       = http://www.cpan.org/modules/by-module/Config/
+        url       = http://www.cpan.org/authors/id/M/MG/MGRAHAM/
         regex     = Config-Context-(__VER__)\.tar\.gz
     }
     prog perl-parse:Config-Scoped = {
         version   = %{V_config_scoped}
-        url       = http://www.cpan.org/modules/by-module/Config/
+        url       = http://www.cpan.org/authors/id/G/GA/GAISSMAI/
         regex     = Config-Scoped-(__VER__)\.tar\.gz
     }
     prog perl-parse:Text-CSV_PP = {
@@ -248,37 +248,37 @@ PreReq:       perl-util, perl-module, flex
     }
     prog perl-parse:Text-CSV-Simple = {
         version   = %{V_text_csv_simple}
-        url       = http://www.cpan.org/modules/by-module/Text/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = Text-CSV-Simple-(__VER__)\.tar\.gz
     }
     prog perl-parse:Getopt-Long = {
         version   = %{V_getopt_long}
-        url       = http://www.cpan.org/modules/by-module/Getopt/
+        url       = http://www.cpan.org/authors/id/J/JV/JV/
         regex     = Getopt-Long-(__VER__)\.tar\.gz
     }
     prog perl-parse:Getopt-Attribute = {
         version   = %{V_getopt_attribute}
-        url       = http://www.cpan.org/modules/by-module/Getopt/
+        url       = http://www.cpan.org/authors/id/M/MA/MARCEL/
         regex     = Getopt-Attribute-(__VER__)\.tar\.gz
     }
     prog perl-parse:Getopt-ArgvFile = {
         version   = %{V_getopt_argvfile}
-        url       = http://www.cpan.org/modules/by-module/Getopt/
+        url       = http://www.cpan.org/authors/id/J/JS/JSTENZEL/
         regex     = Getopt-ArgvFile-(__VER__)\.tar\.gz
     }
     prog perl-parse:Getopt-Fancy = {
         version   = %{V_getopt_fancy}
-        url       = http://www.cpan.org/modules/by-module/Getopt/
+        url       = http://www.cpan.org/authors/id/B/BA/BATMAN/
         regex     = Getopt-Fancy-(__VER__)\.tar\.gz
     }
     prog perl-parse:Getopt-LL = {
         version   = %{V_getopt_ll}
-        url       = http://www.cpan.org/modules/by-module/Getopt/
+        url       = http://www.cpan.org/authors/id/A/AS/ASKSH/
         regex     = Getopt-LL-(__VER__)\.tar\.gz
     }
     prog perl-parse:Getopt-Flex = {
         version   = %{V_getopt_flex}
-        url       = http://www.cpan.org/modules/by-module/Getopt/
+        url       = http://www.cpan.org/authors/id/R/RP/RPKELLY/
         regex     = Getopt-Flex-(__VER__)\.tar\.gz
     }
 
