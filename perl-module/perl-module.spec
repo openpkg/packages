@@ -28,20 +28,20 @@
 
 #   versions of individual parts
 %define       V_perl                     5.12
-%define       V_extutils_depends         0.302
+%define       V_extutils_depends         0.303
 %define       V_extutils_pkgconfig       1.12
 %define       V_extutils_modulemaker     0.51
-%define       V_extutils_makemaker       6.42
+%define       V_extutils_makemaker       6.56
 %define       V_extutils_xsbuilder       0.28
-%define       V_module_scandeps          0.96
-%define       V_module_build             0.340201
-%define       V_module_corelist          2.23
+%define       V_module_scandeps          0.98
+%define       V_module_build             0.3607
+%define       V_module_corelist          2.41
 %define       V_module_info              0.32
 %define       V_module_locate            1.7
 %define       V_module_pluggable         3.9
 %define       V_module_pluggable_ordered 1.5
 %define       V_class_inspector          1.24
-%define       V_file_sharedir            1.01
+%define       V_file_sharedir            1.02
 %define       V_cpan                     1.9402
 %define       V_cpan_wait                0.27-2
 %define       V_version                  0.7702
@@ -57,26 +57,26 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100909
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-PkgConfig-%{V_extutils_pkgconfig}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-ModuleMaker-%{V_extutils_modulemaker}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-MakeMaker-%{V_extutils_makemaker}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Module/Module-ScanDeps-%{V_module_scandeps}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Module/Module-Build-%{V_module_build}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Module/Module-CoreList-%{V_module_corelist}.tar.gz
+Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
+Source1:      http://www.cpan.org/authors/id/T/TS/TSCH/ExtUtils-PkgConfig-%{V_extutils_pkgconfig}.tar.gz
+Source2:      http://www.cpan.org/authors/id/J/JK/JKEENAN/ExtUtils-ModuleMaker-%{V_extutils_modulemaker}.tar.gz
+Source3:      http://www.cpan.org/authors/id/M/MS/MSCHWERN/ExtUtils-MakeMaker-%{V_extutils_makemaker}.tar.gz
+Source4:      http://www.cpan.org/authors/id/R/RS/RSCHUPP/Module-ScanDeps-%{V_module_scandeps}.tar.gz
+Source5:      http://www.cpan.org/authors/id/D/DA/DAGOLDEN/Module-Build-%{V_module_build}.tar.gz
+Source6:      http://www.cpan.org/authors/id/B/BI/BINGOS/Module-CoreList-%{V_module_corelist}.tar.gz
 Source7:      http://www.cpan.org/authors/id/M/MB/MBARBON/Module-Info-%{V_module_info}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Module/Module-Locate-%{V_module_locate}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Class/Class-Inspector-%{V_class_inspector}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Module/Module-Pluggable-%{V_module_pluggable}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Module/Module-Pluggable-Ordered-%{V_module_pluggable_ordered}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/CPAN/CPAN-%{V_cpan}.tar.gz
+Source8:      http://www.cpan.org/authors/id/B/BR/BROQ/Module-Locate-%{V_module_locate}.tar.gz
+Source9:      http://www.cpan.org/authors/id/A/AD/ADAMK/Class-Inspector-%{V_class_inspector}.tar.gz
+Source10:     http://www.cpan.org/authors/id/S/SI/SIMONW/Module-Pluggable-%{V_module_pluggable}.tar.gz
+Source11:     http://www.cpan.org/authors/id/A/AP/APEIRON/Module-Pluggable-Ordered-%{V_module_pluggable_ordered}.tar.gz
+Source12:     http://www.cpan.org/authors/id/A/AN/ANDK/CPAN-%{V_cpan}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/CPAN/CPAN-WAIT-%{V_cpan_wait}.tar.gz
 Source14:     http://www.cpan.org/authors/id/J/JP/JPEACOCK/version-%{V_version}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-XSBuilder-%{V_extutils_xsbuilder}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/File/File-ShareDir-%{V_file_sharedir}.tar.gz
+Source15:     http://www.cpan.org/authors/id/G/GR/GRICHTER/ExtUtils-XSBuilder-%{V_extutils_xsbuilder}.tar.gz
+Source16:     http://www.cpan.org/authors/id/A/AD/ADAMK/File-ShareDir-%{V_file_sharedir}.tar.gz
 Patch0:       perl-module.patch
 
 #   build information
@@ -106,37 +106,37 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 %track
     prog perl-module:ExtUtils-Depends = {
         version   = %{V_extutils_depends}
-        url       = http://www.cpan.org/modules/by-module/ExtUtils/
+        url       = http://www.cpan.org/authors/id/F/FL/FLORA/
         regex     = ExtUtils-Depends-(__VER__)\.tar\.gz
     }
     prog perl-module:ExtUtils-PkgConfig = {
         version   = %{V_extutils_pkgconfig}
-        url       = http://www.cpan.org/modules/by-module/ExtUtils/
+        url       = http://www.cpan.org/authors/id/T/TS/TSCH/
         regex     = ExtUtils-PkgConfig-(__VER__)\.tar\.gz
     }
     prog perl-module:ExtUtils-ModuleMaker = {
         version   = %{V_extutils_modulemaker}
-        url       = http://www.cpan.org/modules/by-module/ExtUtils/
+        url       = http://www.cpan.org/authors/id/J/JK/JKEENAN/
         regex     = ExtUtils-ModuleMaker-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-module:ExtUtils-XSBuilder = {
         version   = %{V_extutils_xsbuilder}
-        url       = http://www.cpan.org/modules/by-module/ExtUtils/
+        url       = http://www.cpan.org/authors/id/G/GR/GRICHTER/
         regex     = ExtUtils-XSBuilder-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-ScanDeps = {
         version   = %{V_module_scandeps}
-        url       = http://www.cpan.org/modules/by-module/Module/
+        url       = http://www.cpan.org/authors/id/R/RS/RSCHUPP/
         regex     = Module-ScanDeps-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-Build = {
         version   = %{V_module_build}
-        url       = http://www.cpan.org/modules/by-module/Module/
+        url       = http://www.cpan.org/authors/id/D/DA/DAGOLDEN/
         regex     = Module-Build-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-CoreList = {
         version   = %{V_module_corelist}
-        url       = http://www.cpan.org/modules/by-module/Module/
+        url       = http://www.cpan.org/authors/id/B/BI/BINGOS/
         regex     = Module-CoreList-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-Info = {
@@ -146,32 +146,32 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     }
     prog perl-module:Module-Locate = {
         version   = %{V_module_locate}
-        url       = http://www.cpan.org/modules/by-module/Module/
+        url       = http://www.cpan.org/authors/id/B/BR/BROQ/
         regex     = Module-Locate-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-Pluggable = {
         version   = %{V_module_pluggable}
-        url       = http://www.cpan.org/modules/by-module/Module/
+        url       = http://www.cpan.org/authors/id/S/SI/SIMONW/
         regex     = Module-Pluggable-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-Pluggable-Ordered = {
         version   = %{V_module_pluggable_ordered}
-        url       = http://www.cpan.org/modules/by-module/Module/
+        url       = http://www.cpan.org/authors/id/A/AP/APEIRON/
         regex     = Module-Pluggable-Ordered-(__VER__)\.tar\.gz
     }
     prog perl-module:Class-Inspector = {
         version   = %{V_class_inspector}
-        url       = http://www.cpan.org/modules/by-module/Class/
+        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = Class-Inspector-(__VER__)\.tar\.gz
     }
     prog perl-module:File-ShareDir = {
         version   = %{V_file_sharedir}
-        url       = http://www.cpan.org/modules/by-module/File/
+        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = File-ShareDir-(__VER__)\.tar\.gz
     }
     prog perl-module:CPAN = {
         version   = %{V_cpan}
-        url       = http://www.cpan.org/modules/by-module/CPAN/
+        url       = http://www.cpan.org/authors/id/A/AN/ANDK/
         regex     = CPAN-(__VER__)\.tar\.gz
     }
     prog perl-module:CPAN-WAIT = {
