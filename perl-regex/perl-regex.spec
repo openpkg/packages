@@ -31,7 +31,7 @@
 %define       V_re_engine_lua            0.06
 %define       V_re_engine_onig           0.04
 %define       V_regexp_bind              0.05
-%define       V_regexp_common            2.122
+%define       V_regexp_common            2010010201
 %define       V_regexp_copy              0.06
 %define       V_regexp_extended          0.01
 %define       V_regexp_keep              0.02
@@ -39,7 +39,7 @@
 %define       V_regexp_shellish          0.93
 %define       V_regexp_assemble          0.34
 %define       V_regexp_wildcards         1.03
-%define       V_regexp_compare           0.10
+%define       V_regexp_compare           0.12
 %define       V_regexp_english           1.00
 %define       V_regexp_grammars          1.012
 
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20101105
+Release:      20101219
 
 #   package options
 %option       with_posix  no
@@ -71,17 +71,17 @@ Source2:      http://www.cpan.org/authors/id/A/AV/AVAR/re-engine-TRE-%{V_re_engi
 Source3:      http://www.cpan.org/authors/id/A/AV/AVAR/re-engine-Plan9-%{V_re_engine_plan9}.tar.gz
 Source4:      http://www.cpan.org/authors/id/P/PE/PERRAD/re-engine-Lua-%{V_re_engine_lua}.tar.gz
 Source5:      http://www.cpan.org/authors/id/A/AN/ANDYA/re-engine-Oniguruma-%{V_re_engine_onig}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Regexp/Regexp-Bind-%{V_regexp_bind}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Regexp/Regexp-Common-%{V_regexp_common}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Regexp/Regexp-Copy-%{V_regexp_copy}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Regexp/Regexp-Extended-%{V_regexp_extended}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Keep-%{V_regexp_keep}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Parser-%{V_regexp_parser}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Shellish-%{V_regexp_shellish}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Assemble-%{V_regexp_assemble}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Wildcards-%{V_regexp_wildcards}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Compare-%{V_regexp_compare}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/Regexp/Regexp-English-%{V_regexp_english}.tar.gz
+Source6:      http://www.cpan.org/authors/id/X/XE/XERN/Regexp-Bind-%{V_regexp_bind}.tar.gz
+Source7:      http://www.cpan.org/authors/id/A/AB/ABIGAIL/Regexp-Common-%{V_regexp_common}.tar.gz
+Source8:      http://www.cpan.org/authors/id/J/JD/JDUNCAN/Regexp-Copy-%{V_regexp_copy}.tar.gz
+Source9:      http://www.cpan.org/authors/id/C/CR/CRUNCHIE/Regexp-Extended-%{V_regexp_extended}.tar.gz
+Source10:     http://www.cpan.org/authors/id/P/PI/PINYAN/Regexp-Keep-%{V_regexp_keep}.tar.gz
+Source11:     http://www.cpan.org/authors/id/P/PI/PINYAN/Regexp-Parser-%{V_regexp_parser}.tar.gz
+Source12:     http://www.cpan.org/authors/id/R/RB/RBS/Regexp-Shellish-%{V_regexp_shellish}.tar.gz
+Source13:     http://www.cpan.org/authors/id/D/DL/DLAND/Regexp-Assemble-%{V_regexp_assemble}.tar.gz
+Source14:     http://www.cpan.org/authors/id/V/VP/VPIT/Regexp-Wildcards-%{V_regexp_wildcards}.tar.gz
+Source15:     http://www.cpan.org/authors/id/V/VB/VBAR/Regexp-Compare-%{V_regexp_compare}.tar.gz
+Source16:     http://www.cpan.org/authors/id/C/CH/CHROMATIC/Regexp-English-%{V_regexp_english}.tar.gz
 Source17:     http://www.cpan.org/authors/id/D/DC/DCONWAY/Regexp-Grammars-%{V_regexp_grammars}.tar.gz
 Patch0:       perl-regex.patch
 
@@ -153,57 +153,57 @@ PreReq:       tre, pkgconfig
     }
     prog perl-regex:Regexp-Bind = {
         version   = %{V_regexp_bind}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/X/XE/XERN/
         regex     = Regexp-Bind-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Common = {
         version   = %{V_regexp_common}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/A/AB/ABIGAIL/
         regex     = Regexp-Common-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Copy = {
         version   = %{V_regexp_copy}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/J/JD/JDUNCAN/
         regex     = Regexp-Copy-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Extended = {
         version   = %{V_regexp_extended}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/C/CR/CRUNCHIE/
         regex     = Regexp-Extended-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Keep = {
         version   = %{V_regexp_keep}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/P/PI/PINYAN/
         regex     = Regexp-Keep-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Parser = {
         version   = %{V_regexp_parser}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/P/PI/PINYAN/
         regex     = Regexp-Parser-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Shellish = {
         version   = %{V_regexp_shellish}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/R/RB/RBS/
         regex     = Regexp-Shellish-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Assemble = {
         version   = %{V_regexp_assemble}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/D/DL/DLAND/
         regex     = Regexp-Assemble-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Wildcards = {
         version   = %{V_regexp_wildcards}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/V/VP/VPIT/
         regex     = Regexp-Wildcards-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Compare = {
         version   = %{V_regexp_compare}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/V/VB/VBAR/
         regex     = Regexp-Compare-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-English = {
         version   = %{V_regexp_english}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
+        url       = http://www.cpan.org/authors/id/C/CH/CHROMATIC/
         regex     = Regexp-English-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Grammars = {
