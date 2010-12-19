@@ -39,14 +39,14 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   package options
 %option       with_gtk1          yes
 %option       with_gtk2          yes
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Gtk/Gtk-Perl-%{V_gtk_perl}.tar.gz
+Source0:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Gtk-Perl-%{V_gtk_perl}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/sourceforge/gtk2-perl/Cairo-%{V_cairo}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/sourceforge/gtk2-perl/Glib-%{V_glib}.tar.gz
 Source3:      http://switch.dl.sourceforge.net/sourceforge/gtk2-perl/Gtk2-%{V_gtk2}.tar.gz
@@ -78,7 +78,7 @@ PreReq:       perl-module, perl-xml >= %{V_perl}-20030920, gtk2, pango, atk, cai
 %track
     prog perl-gtk:Gtk-Perl = {
         version   = %{V_gtk_perl}
-        url       = http://www.cpan.org/modules/by-module/Gtk/
+        url       = http://www.cpan.org/authors/id/M/ML/MLEHMANN/
         regex     = Gtk-Perl-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:Glib = {
