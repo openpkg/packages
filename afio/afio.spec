@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Archiver
 License:      LGPL
 Version:      2.5
-Release:      20080101
+Release:      20101219
 
 #   list of sources
-Source0:      http://members.brabant.chello.nl/~k.holtman/afio-%{version}.tgz
+Source0:      http://www.ibiblio.org/pub/Linux/system/backup/afio-%{version}.tgz
 Patch0:       afio.patch
 
 #   build information
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog afio = {
         version   = %{version}
-        url       = http://freshmeat.net/projects/afio/
+        url       = http://www.ibiblio.org/pub/Linux/system/backup/
         regex     = afio-(__VER__)\.tgz
     }
 
