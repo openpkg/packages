@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Database
 License:      LGPL
 Version:      3.52.7
-Release:      20090911
+Release:      20101219
 
 #   list of sources
 Source0:      http://www.iodbc.org/downloads/iODBC/libiodbc-%{version}.tar.gz
@@ -58,8 +58,8 @@ Conflicts:    unixodbc
 %track
     prog iodbc = {
         version   = %{version}
-        url       = http://www.iodbc.org/downloads/iODBC/
-        regex     = iodbc-(__VER__)\.tar\.gz
+        url       = http://www.iodbc.org/dataspace/iodbc/wiki/iODBC/Downloads
+        regex     = libiodbc-(__VER__)\.tar\.gz
     }
 
 %prep
