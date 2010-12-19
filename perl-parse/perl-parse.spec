@@ -25,7 +25,7 @@
 %define       V_perl                      5.12
 %define       V_config_inifiles           2.65
 %define       V_config_general            2.50
-%define       V_config_simple             4.58
+%define       V_config_simple             4.59
 %define       V_config_context            0.10
 %define       V_config_scoped             0.13
 %define       V_string_tokenizer          0.05
@@ -46,7 +46,7 @@
 %define       V_text_csv_pp               1.06
 %define       V_text_csv_xs               0.69
 %define       V_text_csv_simple           1.00
-%define       V_getopt_long               2.38
+%define       V_getopt_long               2.38_02
 %define       V_getopt_attribute          2.101700
 %define       V_getopt_argvfile           1.11
 %define       V_getopt_fancy              0.06
