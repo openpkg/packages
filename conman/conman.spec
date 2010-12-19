@@ -24,18 +24,18 @@
 #   package information
 Name:         conman
 Summary:      Console Manager
-URL:          http://home.gna.org/conman/
+URL:          http://code.google.com/p/conman/
 Vendor:       Chris Dunlap
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.2.5
-Release:      20090520
+Version:      0.2.6
+Release:      20101219
 
 #   list of sources
-Source0:      http://download.gna.org/conman/%{version}/conman-%{version}.tar.bz2
+Source0:      http://conman.googlecode.com/files/conman-%{version}.tar.bz2
 Source1:      rc.conman
 Source2:      conman.conf
 
@@ -58,8 +58,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog conman = {
         version   = %{version}
-        url       = http://download.gna.org/conman/
-        regex     = >(\d+\.\d+\.\d+(\.d\d+)?)/
+        url       = http://code.google.com/p/conman/downloads/list
+        regex     = conman-(\d+\.\d+\.\d+(\.d\d+)?)\.tar\.bz2
     }
 
 %prep
