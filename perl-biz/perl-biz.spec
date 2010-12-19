@@ -29,12 +29,12 @@
 %define       V_business_iban                            0.06
 %define       V_business_creditcard                      0.31
 %define       V_business_creditcard_object               1.00
-%define       V_business_paypal                          0.03
-%define       V_business_paypal_ewp                      1.01
+%define       V_business_paypal                          0.04
+%define       V_business_paypal_ewp                      1.02
 %define       V_business_paypal_ipn                      1.94
-%define       V_business_paypal_api                      0.62
+%define       V_business_paypal_api                      0.69
 %define       V_google_checkout                          1.1.1
-%define       V_business_onlinepayment                   3.00
+%define       V_business_onlinepayment                   3.01
 %define       V_business_onlinepayment_storedtransaction 0.01
 %define       V_business_onlinepayment_paypal            0.11
 
@@ -49,23 +49,23 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Business/Business-Hours-%{V_business_hours}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Business/Business-ISBN-%{V_business_isbn}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Business/Business-ISBN-Data-%{V_business_isbn_data}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Business/Business-IBAN-%{V_business_iban}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Business/Business-CreditCard-%{V_business_creditcard}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Business/Business-CreditCard-Object-%{V_business_creditcard_object}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Business/Business-PayPal-%{V_business_paypal}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Business/Business-PayPal-EWP-%{V_business_paypal_ewp}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Business/Business-PayPal-IPN-%{V_business_paypal_ipn}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Business/Business-PayPal-API-%{V_business_paypal_api}.tar.gz
+Source0:      http://www.cpan.org/authors/id/R/RU/RUZ/Business-Hours-%{V_business_hours}.tar.gz
+Source1:      http://www.cpan.org/authors/id/B/BD/BDFOY/Business-ISBN-%{V_business_isbn}.tar.gz
+Source2:      http://www.cpan.org/authors/id/B/BD/BDFOY/Business-ISBN-Data-%{V_business_isbn_data}.tar.gz
+Source3:      http://www.cpan.org/authors/id/T/TI/TINITA/Business-IBAN-%{V_business_iban}.tar.gz
+Source4:      http://www.cpan.org/authors/id/I/IV/IVAN/Business-CreditCard-%{V_business_creditcard}.tar.gz
+Source5:      http://www.cpan.org/authors/id/T/TM/TMTM/Business-CreditCard-Object-%{V_business_creditcard_object}.tar.gz
+Source6:      http://www.cpan.org/authors/id/P/PH/PHRED/Business-PayPal-%{V_business_paypal}.tar.gz
+Source7:      http://www.cpan.org/authors/id/T/TB/TBUSCH/Business-PayPal-EWP-%{V_business_paypal_ewp}.tar.gz
+Source8:      http://www.cpan.org/authors/id/S/SH/SHERZODR/Business-PayPal-IPN-%{V_business_paypal_ipn}.tar.gz
+Source9:      http://www.cpan.org/authors/id/H/HE/HEMBREED/Business-PayPal-API-%{V_business_paypal_api}.tar.gz
 Source10:     http://google-checkout-perl-sample-code.googlecode.com/files/Google-Checkout-%{V_google_checkout}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Business/Business-OnlinePayment-%{V_business_onlinepayment}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Business/Business-OnlinePayment-StoredTransaction-%{V_business_onlinepayment_storedtransaction}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Business/Business-OnlinePayment-PayPal-%{V_business_onlinepayment_paypal}.tar.gz
+Source11:     http://www.cpan.org/authors/id/I/IV/IVAN/Business-OnlinePayment-%{V_business_onlinepayment}.tar.gz
+Source12:     http://www.cpan.org/authors/id/M/MO/MOCK/Business-OnlinePayment-StoredTransaction-%{V_business_onlinepayment_storedtransaction}.tar.gz
+Source13:     http://www.cpan.org/authors/id/P/PL/PLOBBES/Business-OnlinePayment-PayPal-%{V_business_onlinepayment_paypal}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -93,52 +93,52 @@ PreReq:       perl-ssl, perl-crypto, perl-www, perl-ds >= %{V_perl}-20050430
 %track
     prog perl-biz:Business-Hours = {
         version   = %{V_business_hours}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/R/RU/RUZ/
         regex     = Business-Hours-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-ISBN = {
         version   = %{V_business_isbn}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/B/BD/BDFOY/
         regex     = Business-ISBN-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-ISBN-Data = {
         version   = %{V_business_isbn_data}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/B/BD/BDFOY/
         regex     = Business-ISBN-Data-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-IBAN = {
         version   = %{V_business_iban}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/T/TI/TINITA/
         regex     = Business-IBAN-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-CreditCard = {
         version   = %{V_business_creditcard}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/I/IV/IVAN/
         regex     = Business-CreditCard-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-CreditCard-Object = {
         version   = %{V_business_creditcard_object}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = Business-CreditCard-Object-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-PayPal = {
         version   = %{V_business_paypal}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/P/PH/PHRED/
         regex     = Business-PayPal-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-PayPal-EWP = {
         version   = %{V_business_paypal_ewp}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/T/TB/TBUSCH/
         regex     = Business-PayPal-EWP-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-PayPal-IPN = {
         version   = %{V_business_paypal_ipn}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/S/SH/SHERZODR/
         regex     = Business-PayPal-IPN-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-PayPal-API = {
         version   = %{V_business_paypal_api}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/H/HE/HEMBREED/
         regex     = Business-PayPal-API-(__VER__)\.tar\.gz
     }
     prog perl-biz:Google-Checkout = {
@@ -148,17 +148,17 @@ PreReq:       perl-ssl, perl-crypto, perl-www, perl-ds >= %{V_perl}-20050430
     }
     prog perl-biz:Business-OnlinePayment = {
         version   = %{V_business_onlinepayment}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/I/IV/IVAN/
         regex     = Business-OnlinePayment-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-OnlinePayment-StoredTransaction = {
         version   = %{V_business_onlinepayment_storedtransaction}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/M/MO/MOCK/
         regex     = Business-OnlinePayment-StoredTransaction-(__VER__)\.tar\.gz
     }
     prog perl-biz:Business-OnlinePayment-PayPal = {
         version   = %{V_business_onlinepayment_paypal}
-        url       = http://www.cpan.org/modules/by-module/Business/
+        url       = http://www.cpan.org/authors/id/P/PL/PLOBBES/
         regex     = Business-OnlinePayment-PayPal-(__VER__)\.tar\.gz
     }
 
