@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.5
-Release:      20101111
+Version:      51
+Release:      20101219
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/anchor/anchor-%{version}.zip
+Source0:      http://anch.googlecode.com/files/anchor-r%{version}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, gcc
@@ -48,8 +48,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, indent
 %track
     prog anchor = {
         version   = %{version}
-        url       = http://anch.org/anchor.html
-        regex     = Version:\s+(__VER__)
+        url       = http://code.google.com/p/anch/downloads/list
+        regex     = anchor-r(__VER__)\.zip
     }
 
 %prep
