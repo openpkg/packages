@@ -66,7 +66,7 @@
 %define       V_oat                      2.8
 %define       V_extjs                    3.3.1
 %define       V_raphael                  1.5.2
-%define       V_svgweb                   2010-08-10-Owlephant-1
+%define       V_svgweb                   20101219
 %define       V_canto                    0.15
 %define       V_mootools                 1.3
 %define       V_mochaui                  0.9.7
@@ -85,7 +85,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20101201
+Release:      20101219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -132,7 +132,7 @@ Source40:     http://download.openpkg.org/components/versioned/dhtml/excanvas-%{
 Source41:     http://switch.dl.sourceforge.net/oat/oat-%{V_oat}.tar.gz
 Source42:     http://extjs.cachefly.net/ext-%{V_extjs}.zip
 Source43:     http://download.openpkg.org/components/versioned/dhtml/raphael-%{V_raphael}.js
-Source44:     http://svgweb.googlecode.com/files/svgweb-%{V_svgweb}.zip
+Source44:     http://download.openpkg.org/components/versioned/dhtml/svgweb-%{V_svgweb}.tar.gz
 Source45:     http://canto-js.googlecode.com/files/canto-%{V_canto}.js
 Source46:     http://mootools.net/download/get/mootools-core-%{V_mootools}-full-nocompat-yc.js
 Source47:     http://github.com/downloads/mui/mochaui/mochaui-%{V_mochaui}.zip
@@ -373,8 +373,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
     prog dhtml:svgweb = {
         version   = %{V_svgweb}
-        url       = http://code.google.com/p/svgweb/downloads/list
-        regex     = svgweb-(.*?)\.zip
+        url       = http://download.openpkg.org/components/versioned/dhtml/
+        regex     = svgweb-(\d+)\.tar\.gz
     }
     prog dhtml:canto = {
         version   = %{V_canto}
@@ -448,7 +448,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     mkdir ext-%{V_extjs}
     %{l_prefix}/bin/unzip -q -x %{SOURCE42}
     chmod -R a+r MochiKit-%{V_mochikit}
-    %{l_prefix}/bin/unzip -q -x %{SOURCE44}
+    %setup -q -T -D -a 44
     %{l_prefix}/bin/unzip -q -x %{SOURCE47}
     %{l_prefix}/bin/unzip -q -x %{SOURCE48}
     %setup -q -T -D -a 50
@@ -641,7 +641,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     find ext-%{V_extjs} -name "*Copy.gif" -type f -exec rm -f {} \;
     cp -rp ext-%{V_extjs}/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext/
-    cp -rp svgweb/src/svg* \
+    cp -rp svgweb/svg* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/svgweb/
     %{l_shtool} install -c -m 644 \
         %{SOURCE raphael-%{V_raphael}.js} \
