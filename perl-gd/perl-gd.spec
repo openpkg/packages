@@ -23,13 +23,13 @@
 
 #   versions of individual parts
 %define       V_perl           5.12
-%define       V_gd             2.44
+%define       V_gd             2.45
 %define       V_gdtextutil     0.86
 %define       V_gdbarcode      1.15
-%define       V_gdgraph        1.4308
+%define       V_gdgraph        1.44
 %define       V_gdgraph3d      0.56
 %define       V_gdgraphmap     1.05
-%define       V_chart          2.4.1
+%define       V_chart          2.4.2
 %define       V_chartthreed    0.01
 %define       V_chartplot      0.11
 %define       V_imagetimeline  0.11
@@ -45,19 +45,19 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/GD/GDTextUtil-%{V_gdtextutil}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/GD/GD-Barcode-%{V_gdbarcode}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/GD/GDGraph-%{V_gdgraph}.tar.gz
+Source0:      http://www.cpan.org/authors/id/L/LD/LDS/GD-%{V_gd}.tar.gz
+Source1:      http://www.cpan.org/authors/id/M/MV/MVERB/GDTextUtil-%{V_gdtextutil}.tar.gz
+Source2:      http://www.cpan.org/authors/id/K/KW/KWITKNR/GD-Barcode-%{V_gdbarcode}.tar.gz
+Source3:      http://www.cpan.org/authors/id/B/BW/BWARFIELD/GDGraph-%{V_gdgraph}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/GD/GDGraph3d-%{V_gdgraph3d}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/GD/GDGraph-Map-%{V_gdgraphmap}.tgz
-Source6:      http://www.cpan.org/modules/by-module/Chart/Chart-%{V_chart}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Chart/Chart-ThreeD-%{V_chartthreed}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Chart/Chart-Plot-%{V_chartplot}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Image/Image-Timeline-%{V_imagetimeline}.tar.gz
+Source6:      http://www.cpan.org/authors/id/C/CH/CHARTGRP/Chart-%{V_chart}.tar.gz
+Source7:      http://www.cpan.org/authors/id/F/FT/FTASSIN/Chart-ThreeD-%{V_chartthreed}.tar.gz
+Source8:      http://www.cpan.org/authors/id/S/SM/SMORTON/Chart-Plot-%{V_chartplot}.tar.gz
+Source9:      http://www.cpan.org/authors/id/K/KW/KWILLIAMS/Image-Timeline-%{V_imagetimeline}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -83,32 +83,32 @@ PreReq:       gd >= 2.0.33
 %track
     prog perl-gd:Chart = {
         version   = %{V_chart}
-        url       = http://www.cpan.org/modules/by-module/Chart/
+        url       = http://www.cpan.org/authors/id/C/CH/CHARTGRP/
         regex     = Chart-(__VER__)\.tar\.gz
     }
     prog perl-gd:Chart-Plot = {
         version   = %{V_chartplot}
-        url       = http://www.cpan.org/modules/by-module/Chart/
+        url       = http://www.cpan.org/authors/id/S/SM/SMORTON/
         regex     = Chart-Plot-(__VER__)\.tar\.gz
     }
     prog perl-gd:Chart-ThreeD = {
         version   = %{V_chartthreed}
-        url       = http://www.cpan.org/modules/by-module/Chart/
+        url       = http://www.cpan.org/authors/id/F/FT/FTASSIN/
         regex     = Chart-ThreeD-(__VER__)\.tar\.gz
     }
     prog perl-gd:GD = {
         version   = %{V_gd}
-        url       = http://www.cpan.org/modules/by-module/GD/
+        url       = http://www.cpan.org/authors/id/L/LD/LDS/
         regex     = GD-(__VER__)\.tar\.gz
     }
     prog perl-gd:GD-Barcode = {
         version   = %{V_gdbarcode}
-        url       = http://www.cpan.org/modules/by-module/GD/
+        url       = http://www.cpan.org/authors/id/K/KW/KWITKNR/
         regex     = GD-Barcode-(__VER__)\.tar\.gz
     }
     prog perl-gd:GDGraph = {
         version   = %{V_gdgraph}
-        url       = http://www.cpan.org/modules/by-module/GD/
+        url       = http://www.cpan.org/authors/id/B/BW/BWARFIELD/
         regex     = GDGraph-(__VER__)\.tar\.gz
     }
     prog perl-gd:GDGraph-Map = {
@@ -123,12 +123,12 @@ PreReq:       gd >= 2.0.33
     }
     prog perl-gd:GDTextUtil = {
         version   = %{V_gdtextutil}
-        url       = http://www.cpan.org/modules/by-module/GD/
+        url       = http://www.cpan.org/authors/id/M/MV/MVERB/
         regex     = GDTextUtil-(__VER__)\.tar\.gz
     }
     prog perl-gd:Image-Timeline = {
         version   = %{V_imagetimeline}
-        url       = http://www.cpan.org/modules/by-module/Image/
+        url       = http://www.cpan.org/authors/id/K/KW/KWILLIAMS/
         regex     = Image-Timeline-(__VER__)\.tar\.gz
     }
 
