@@ -39,7 +39,6 @@
 %define       V_term_menus         1.32
 %define       V_io_tty             1.10
 %define       V_io_stty            0.03
-%define       V_io_stty            .02
 
 #   package information
 Name:         perl-term
