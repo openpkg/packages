@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      0.31.1
-Release:      20080101
+Release:      20101219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       imagemagick, zlib, png
 %track
     prog autotrace = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/autotrace/files/
+        url       = http://sourceforge.net/projects/autotrace/files/AutoTrace/
         regex     = autotrace-(__VER__)\.tar\.gz
     }
 
