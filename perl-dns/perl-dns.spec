@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                  5.12
-%define       V_net_dns               0.65
+%define       V_net_dns               0.66
 %define       V_net_dns_async         1.07
 
 #   package information
@@ -37,11 +37,11 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Net/Net-DNS-%{V_net_dns}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Net/Net-DNS-Async-%{V_net_dns_async}.tar.gz
+Source0:      http://www.cpan.org/authors/id/O/OL/OLAF/Net-DNS-%{V_net_dns}.tar.gz
+Source1:      http://www.cpan.org/authors/id/S/SH/SHEVEK/Net-DNS-Async-%{V_net_dns_async}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -56,12 +56,12 @@ PreReq:       perl-mail, perl-crypto, perl-net
 %track
     prog perl-dns:Net-DNS = {
         version   = %{V_net_dns}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/O/OL/OLAF/
         regex     = Net-DNS-(__VER__)\.tar\.gz
     }
     prog perl-dns:Net-DNS-Async = {
         version   = %{V_net_dns_async}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/S/SH/SHEVEK/
         regex     = Net-DNS-Async-(__VER__)\.tar\.gz
     }
 
