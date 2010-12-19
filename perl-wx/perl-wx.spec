@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_perl                5.12
-%define       V_wx                  0.53
+%define       V_wx                  0.98
 %define       V_wx_perl_treechecker 1.13
 
 #   package information
@@ -37,11 +37,11 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Wx/Wx-%{V_wx}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Wx/Wx-Perl-TreeChecker-%{V_wx_perl_treechecker}.tar.gz
+Source0:      http://www.cpan.org/authors/id/M/MB/MBARBON/Wx-%{V_wx}.tar.gz
+Source1:      http://www.cpan.org/authors/id/S/SI/SIMONFLK/Wx-Perl-TreeChecker-%{V_wx_perl_treechecker}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -57,12 +57,12 @@ PreReq:       wx
 %track
     prog perl-wx:Wx = {
         version   = %{V_wx}
-        url       = http://www.cpan.org/modules/by-module/Wx/
+        url       = http://www.cpan.org/authors/id/M/MB/MBARBON/
         regex     = Wx-(__VER__)\.tar\.gz
     }
     prog perl-wx:Wx-Perl-TreeChecker = {
         version   = %{V_wx_perl_treechecker}
-        url       = http://www.cpan.org/modules/by-module/Wx/
+        url       = http://www.cpan.org/authors/id/S/SI/SIMONFLK/
         regex     = Wx-Perl-TreeChecker-(__VER__)\.tar\.gz
     }
 
