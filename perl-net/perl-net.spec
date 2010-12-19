@@ -29,7 +29,7 @@
 %define       V_net_daemon            0.43
 %define       V_net_server            0.99
 %define       V_net_ext               1.011
-%define       V_libnet                1.22
+%define       V_libnet                1.22_01
 %define       V_net_netmask           1.9015
 %define       V_net_ftp_common        7.0.d
 %define       V_net_snmp              5.2.0
@@ -51,9 +51,9 @@
 %define       V_ip_country            2.27
 %define       V_io_socket_multicast   1.12
 %define       V_net_growlclient       0.02
-%define       V_net_dhcp              0.67
+%define       V_net_dhcp              0.67_1
 %define       V_net_proxy             0.12
-%define       V_net_stomp             0.38
+%define       V_net_stomp             0.38_99
 %define       V_net_stomp_receipt     0.36
 %define       V_net_rabbitmq          0.0.4
 %define       V_netaddr_ip            4.038
