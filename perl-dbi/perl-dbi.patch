@@ -1,6 +1,6 @@
 Index: DBD-SQLite-1.32_01/Makefile.PL
 --- DBD-SQLite-1.32_01/Makefile.PL.orig	2010-12-10 06:09:02.000000000 +0100
-+++ DBD-SQLite-1.32_01/Makefile.PL	2010-12-13 11:15:45.000000000 +0100
++++ DBD-SQLite-1.32_01/Makefile.PL	2010-12-19 11:19:59.000000000 +0100
 @@ -17,46 +17,9 @@
  	return @_;
  }
@@ -74,7 +74,7 @@ Index: DBD-SQLite-1.32_01/Makefile.PL
  }
 Index: DBD-SQLite-1.32_01/SQLiteXS.h
 --- DBD-SQLite-1.32_01/SQLiteXS.h.orig	2010-12-10 06:09:02.000000000 +0100
-+++ DBD-SQLite-1.32_01/SQLiteXS.h	2010-12-13 11:15:45.000000000 +0100
++++ DBD-SQLite-1.32_01/SQLiteXS.h	2010-12-19 11:19:59.000000000 +0100
 @@ -19,6 +19,5 @@
  #include <dbd_xsh.h>
  
@@ -84,7 +84,7 @@ Index: DBD-SQLite-1.32_01/SQLiteXS.h
  #endif
 Index: DBD-SQLite-1.32_01/dbdimp.c
 --- DBD-SQLite-1.32_01/dbdimp.c.orig	2010-12-10 06:09:02.000000000 +0100
-+++ DBD-SQLite-1.32_01/dbdimp.c	2010-12-13 12:21:42.000000000 +0100
++++ DBD-SQLite-1.32_01/dbdimp.c	2010-12-19 11:19:59.000000000 +0100
 @@ -2019,6 +2019,7 @@
  #endif
  }
@@ -119,7 +119,7 @@ Index: DBD-SQLite-1.32_01/dbdimp.c
  /* end */
 Index: DBD-Sybase-1.11/dbdimp.c
 --- DBD-Sybase-1.11/dbdimp.c.orig	2010-11-06 14:48:24.000000000 +0100
-+++ DBD-Sybase-1.11/dbdimp.c	2010-12-13 11:15:45.000000000 +0100
++++ DBD-Sybase-1.11/dbdimp.c	2010-12-19 11:19:59.000000000 +0100
 @@ -818,22 +818,22 @@
  #endif
  #if defined(CS_VERSION_150)
@@ -148,9 +148,9 @@ Index: DBD-Sybase-1.11/dbdimp.c
  
  #if USE_CSLIB_CB
  	if (cs_config(context, CS_SET, CS_MESSAGE_CB,
-Index: DBD-mysql-4.013/dbdimp.h
---- DBD-mysql-4.013/dbdimp.h.orig	2009-09-15 03:57:53.000000000 +0200
-+++ DBD-mysql-4.013/dbdimp.h	2010-12-13 11:15:45.000000000 +0100
+Index: DBD-mysql-4.018/dbdimp.h
+--- DBD-mysql-4.018/dbdimp.h.orig	2010-07-10 16:53:52.000000000 +0200
++++ DBD-mysql-4.018/dbdimp.h	2010-12-19 11:19:59.000000000 +0100
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
@@ -159,70 +159,9 @@ Index: DBD-mysql-4.013/dbdimp.h
  #include <mysql.h>  /* Comes with MySQL-devel */
  #include <mysqld_error.h>  /* Comes MySQL */
  
-Index: SQL-Statement-1.23/Makefile.PL
---- SQL-Statement-1.23/Makefile.PL.orig	2009-11-20 21:31:06.000000000 +0100
-+++ SQL-Statement-1.23/Makefile.PL	2010-12-13 11:15:45.000000000 +0100
-@@ -3,52 +3,6 @@
- use strict;
- require ExtUtils::MakeMaker;
- 
--eval { require SQL::Statement; };
--
--unless ($@)
--{
--    my $sqlstmtver = $SQL::Statement::VERSION;
--    $sqlstmtver =~ s/_[0-9]+$//;
--    if ( $sqlstmtver <= 1.20 )
--    {
--        my $warning = sprintf( <<'END_OF_WARNING', $SQL::Statement::VERSION );
--
--WARNING! You seem to have an older version of SQL::Statement already installed (%s <= 1.20).
--This new version introduces a number of features that will impact operation of SQL::Statement and of DBD drivers for CSV, AnyData, and Excel.
--
--Changes include (1.003):
--  * There are *many* new SQL features including table joins
--  * BLOBS, Empty strings, and NULLs behave differently
--  * Some applications may run a bit slower than previously
--
--Changes include (1.22):
--  * behavior for unquoted identifiers modified to lower case them
--  * IN and BETWEEN operators are supported native
--
--See the Changes for details.
--
--END_OF_WARNING
--
--        my $cpan_smoker = grep { $_ =~ m/(?:CR_SMOKER|CPAN_REPORTER|AUTOMATED_TESTING)/ } keys %ENV;
--        if ( $cpan_smoker || defined( $ENV{SQL_STATEMENT_WARN_UPDATE} ) )
--        {
--            warn $warning;
--        }
--        else
--        {
--            $warning .= <<'END_OF_WORKAROUND';
--Use
--
--$ env SQL_STATEMENT_WARN_UPDATE=sure perl Makefile.PL
--
--to build and install anyway.
--
--END_OF_WORKAROUND
--            Carp::croak($warning);
--        }
--    }
--}
--
- my %opts = (
- 	    'NAME'         => 'SQL::Statement',
- 	    'VERSION_FROM' => 'lib/SQL/Statement.pm',
-@@ -76,3 +30,4 @@
-     $opts{'AUTHOR'} = 'Jeff Zucker <jeff@vpservices.com>, Jens Rehsack <rehsack@cpan.org>';
- }
- ExtUtils::MakeMaker::WriteMakefile(%opts);
-+
 Index: SQL-Translator-0.11007/Makefile.PL
 --- SQL-Translator-0.11007/Makefile.PL.orig	2010-11-30 18:26:37.000000000 +0100
-+++ SQL-Translator-0.11007/Makefile.PL	2010-12-13 11:15:45.000000000 +0100
++++ SQL-Translator-0.11007/Makefile.PL	2010-12-19 11:19:59.000000000 +0100
 @@ -14,7 +14,7 @@
      'Carp::Clan'               => 0,
      'IO::Dir'                  => 0,

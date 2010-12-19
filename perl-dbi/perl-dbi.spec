@@ -23,23 +23,23 @@
 
 #   versions of individual parts
 %define       V_perl            5.12
-%define       V_dbi             1.609
-%define       V_sql_statement   1.23
-%define       V_sql_abstract    1.60
+%define       V_dbi             1.615
+%define       V_sql_statement   1.31
+%define       V_sql_abstract    1.71
 %define       V_sql_routine     0.70.3
 %define       V_sql_builder     0.033
 %define       V_sql_interpolate 0.41
 %define       V_sql_translator  0.11007
 %define       V_dbd_mock        1.39
-%define       V_dbd_anydata     0.09
+%define       V_dbd_anydata     0.110
 %define       V_dbd_csv         0.22
 %define       V_dbd_sprite      0.59
 %define       V_dbd_sqlite      1.32_01
-%define       V_dbd_mysql       4.013
-%define       V_dbd_pgsql       2.15.1
-%define       V_dbd_oracle      1.23
+%define       V_dbd_mysql       4.018
+%define       V_dbd_pgsql       2.17.2
+%define       V_dbd_oracle      1.26
 %define       V_dbd_sybase      1.11
-%define       V_dbd_odbc        1.23
+%define       V_dbd_odbc        1.25
 %define       V_dbd_pglite      0.11
 %define       V_dbd_cego        1.1.14
 
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20101213
+Release:      20101219
 
 #   package options
 %option       with_sqlite       yes
@@ -103,24 +103,24 @@ Release:      20101213
 %endif
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/SQL/SQL-Statement-%{V_sql_statement}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/SQL/SQL-Abstract-%{V_sql_abstract}.tar.gz
+Source0:      http://www.cpan.org/authors/id/T/TI/TIMB/DBI-%{V_dbi}.tar.gz
+Source1:      http://www.cpan.org/authors/id/R/RE/REHSACK/SQL-Statement-%{V_sql_statement}.tar.gz
+Source2:      http://www.cpan.org/authors/id/R/RI/RIBASUSHI/SQL-Abstract-%{V_sql_abstract}.tar.gz
 Source3:      http://www.darrenduncan.net/d/perl/archives/SQL-Routine-v%{V_sql_routine}.tar.gz
 Source4:      http://download.openpkg.org/components/orphaned/SQL-Builder-%{V_sql_builder}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/SQL/SQL-Interpolate-%{V_sql_interpolate}.tar.gz
+Source5:      http://www.cpan.org/authors/id/M/MA/MARKSTOS/SQL-Interpolate-%{V_sql_interpolate}.tar.gz
 Source6:      http://www.cpan.org/authors/id/J/JR/JROBINSON/SQL-Translator-%{V_sql_translator}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Mock-%{V_dbd_mock}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-AnyData-%{V_dbd_anydata}.tar.gz
+Source7:      http://www.cpan.org/authors/id/D/DR/DROLSKY/DBD-Mock-%{V_dbd_mock}.tar.gz
+Source8:      http://www.cpan.org/authors/id/R/RE/REHSACK/DBD-AnyData-%{V_dbd_anydata}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/DBD/DBD-CSV-%{V_dbd_csv}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/DBD/DBD-Sprite-%{V_dbd_sprite}.tar.gz
+Source10:     http://www.cpan.org/authors/id/T/TU/TURNERJW/DBD-Sprite-%{V_dbd_sprite}.tar.gz
 Source11:     http://www.cpan.org/authors/id/A/AD/ADAMK/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pgsql}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.tar.gz
+Source12:     http://www.cpan.org/authors/id/C/CA/CAPTTOFU/DBD-mysql-%{V_dbd_mysql}.tar.gz
+Source13:     http://www.cpan.org/authors/id/T/TU/TURNSTEP/DBD-Pg-%{V_dbd_pgsql}.tar.gz
+Source14:     http://www.cpan.org/authors/id/T/TI/TIMB/DBD-Oracle-%{V_dbd_oracle}.tar.gz
+Source15:     http://www.cpan.org/authors/id/M/MJ/MJEVANS/DBD-ODBC-%{V_dbd_odbc}.tar.gz
 Source16:     http://www.peppler.org/downloads/DBD-Sybase-%{V_dbd_sybase}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/DBD/DBD-PgLite-%{V_dbd_pglite}.tar.gz
+Source17:     http://www.cpan.org/authors/id/G/GR/GRUBER/DBD-PgLite-%{V_dbd_pglite}.tar.gz
 Source18:     http://www.lemke-it.com/DBD-cego-%{V_dbd_cego}.tar.gz
 Patch0:       perl-dbi.patch
 
@@ -183,17 +183,17 @@ PreReq:       cego
 %track
     prog perl-dbi:DBI = {
         version   = %{V_dbi}
-        url       = http://www.cpan.org/modules/by-module/DBI/
+        url       = http://www.cpan.org/authors/id/T/TI/TIMB/
         regex     = DBI-(\d+\.\d+)\.tar\.gz
     }
     prog perl-dbi:SQL-Statement = {
         version   = %{V_sql_statement}
-        url       = http://www.cpan.org/modules/by-module/SQL/
+        url       = http://www.cpan.org/authors/id/R/RE/REHSACK/
         regex     = SQL-Statement-(__VER__)\.tar\.gz
     }
     prog perl-dbi:SQL-Abstract = {
         version   = %{V_sql_abstract}
-        url       = http://www.cpan.org/modules/by-module/SQL/
+        url       = http://www.cpan.org/authors/id/R/RI/RIBASUSHI/
         regex     = SQL-Abstract-(__VER__)\.tar\.gz
     }
     prog perl-dbi:SQL-Routine = {
@@ -210,7 +210,7 @@ PreReq:       cego
     }
     prog perl-dbi:SQL-Interpolate = {
         version   = %{V_sql_interpolate}
-        url       = http://www.cpan.org/modules/by-module/SQL/
+        url       = http://www.cpan.org/authors/id/M/MA/MARKSTOS/
         regex     = SQL-Interpolate-(__VER__)\.tar\.gz
     }
     prog perl-dbi:SQL-Translator = {
@@ -220,12 +220,12 @@ PreReq:       cego
     }
     prog perl-dbi:DBD-Mock = {
         version   = %{V_dbd_mock}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/D/DR/DROLSKY/
         regex     = DBD-Mock-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-AnyData = {
         version   = %{V_dbd_anydata}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/R/RE/REHSACK/
         regex     = DBD-AnyData-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-CSV = {
@@ -235,27 +235,27 @@ PreReq:       cego
     }
     prog perl-dbi:DBD-mysql = {
         version   = %{V_dbd_mysql}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/C/CA/CAPTTOFU/
         regex     = DBD-mysql-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-ODBC = {
         version   = %{V_dbd_odbc}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/M/MJ/MJEVANS/
         regex     = DBD-ODBC-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-Oracle = {
         version   = %{V_dbd_oracle}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/T/TI/TIMB/
         regex     = DBD-Oracle-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-Pg = {
         version   = %{V_dbd_pgsql}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/T/TU/TURNSTEP/
         regex     = DBD-Pg-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-Sprite = {
         version   = %{V_dbd_sprite}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/T/TU/TURNERJW/
         regex     = DBD-Sprite-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-SQLite = {
@@ -265,7 +265,7 @@ PreReq:       cego
     }
     prog perl-dbi:DBD-PgLite = {
         version   = %{V_dbd_pglite}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/G/GR/GRUBER/
         regex     = DBD-PgLite-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-Sybase = {
