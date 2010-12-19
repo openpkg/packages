@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.4.0
-Release:      20100614
+Version:      1.5.1
+Release:      20101219
 
 #   list of sources
 Source0:      http://verplant.org/liboping/files/liboping-%{version}.tar.bz2
+Patch0:       liboping.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -56,6 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
