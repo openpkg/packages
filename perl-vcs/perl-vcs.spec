@@ -25,7 +25,7 @@
 %define       V_perl            5.12
 %define       V_algorithm_diff  1.1902
 %define       V_algorithm_merge 0.08
-%define       V_vcs             0.14
+%define       V_vcs             0.16
 %define       V_vcs_lite        0.09
 %define       V_vcs_rcs_parser  0.07
 %define       V_vcs_libcvs      1.0002
@@ -33,7 +33,7 @@
 %define       V_rcs_agent       1.05
 %define       V_rcs_parser      0.03
 %define       V_text_diff       1.37
-%define       V_text_patch      1.4
+%define       V_text_patch      1.8
 %define       V_svn_look        0.15
 %define       V_mtn_automate    0.10
 
@@ -48,20 +48,20 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20101128
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Merge-%{V_algorithm_merge}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/VCS/VCS-%{V_vcs}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/VCS/VCS-Lite-%{V_vcs_lite}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/VCS/VCS-Rcs-Parser-%{V_vcs_rcs_parser}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/VCS/VCS-LibCVS-%{V_vcs_libcvs}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Rcs/Rcs-%{V_rcs}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Rcs/Rcs-Agent-%{V_rcs_agent}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Rcs/Rcs-Parser-%{V_rcs_parser}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Text/Text-Diff-%{V_text_diff}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Text/Text-Patch-%{V_text_patch}.tar.gz
+Source0:      http://www.cpan.org/authors/id/T/TY/TYEMQ/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
+Source1:      http://www.cpan.org/authors/id/J/JS/JSMITH/Algorithm-Merge-%{V_algorithm_merge}.tar.gz
+Source2:      http://www.cpan.org/authors/id/M/MK/MKANAT/VCS-%{V_vcs}.tar.gz
+Source3:      http://www.cpan.org/authors/id/B/BA/BARBIE/VCS-Lite-%{V_vcs_lite}.tar.gz
+Source4:      http://www.cpan.org/authors/id/Z/ZI/ZIYA/VCS-Rcs-Parser-%{V_vcs_rcs_parser}.tar.gz
+Source5:      http://www.cpan.org/authors/id/D/DI/DISSENT/VCS-LibCVS-%{V_vcs_libcvs}.tar.gz
+Source6:      http://www.cpan.org/authors/id/C/CF/CFRETER/Rcs-%{V_rcs}.tar.gz
+Source7:      http://www.cpan.org/authors/id/N/NI/NICKH/Rcs-Agent-%{V_rcs_agent}.tar.gz
+Source8:      http://www.cpan.org/authors/id/B/BE/BENNIE/Rcs-Parser-%{V_rcs_parser}.tar.gz
+Source9:      http://www.cpan.org/authors/id/A/AD/ADAMK/Text-Diff-%{V_text_diff}.tar.gz
+Source10:     http://www.cpan.org/authors/id/C/CA/CADE/Text-Patch-%{V_text_patch}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/SVN/SVN-Look-%{V_svn_look}.tar.gz
 Source12:     http://www.cpan.org/authors/id/A/AE/AECOOPER/monotone/Monotone-AutomateStdio-%{V_mtn_automate}.tar.gz
 Patch0:       perl-vcs.patch
@@ -91,42 +91,42 @@ PreReq:       perl-net
 %track
     prog perl-vcs:Algorithm-Diff = {
         version   = %{V_algorithm_diff}
-        url       = http://www.cpan.org/modules/by-module/Algorithm/
+        url       = http://www.cpan.org/authors/id/T/TY/TYEMQ/
         regex     = Algorithm-Diff-(__VER__)\.tar\.gz
     }
     prog perl-vcs:Algorithm-Merge = {
         version   = %{V_algorithm_merge}
-        url       = http://www.cpan.org/modules/by-module/Algorithm/
+        url       = http://www.cpan.org/authors/id/J/JS/JSMITH/
         regex     = Algorithm-Merge-(__VER__)\.tar\.gz
     }
     prog perl-vcs:VCS = {
         version   = %{V_vcs}
-        url       = http://www.cpan.org/modules/by-module/VCS/
+        url       = http://www.cpan.org/authors/id/M/MK/MKANAT/
         regex     = VCS-(__VER__)\.tar\.gz
     }
     prog perl-vcs:VCS-Lite = {
         version   = %{V_vcs_lite}
-        url       = http://www.cpan.org/modules/by-module/VCS/
+        url       = http://www.cpan.org/authors/id/B/BA/BARBIE/
         regex     = VCS-Lite-(__VER__)\.tar\.gz
     }
     prog perl-vcs:VCS-Rcs-Parser = {
         version   = %{V_vcs_rcs_parser}
-        url       = http://www.cpan.org/modules/by-module/VCS/
+        url       = http://www.cpan.org/authors/id/Z/ZI/ZIYA/
         regex     = VCS-Rcs-Parser-(__VER__)\.tar\.gz
     }
     prog perl-vcs:VCS-LibCVS = {
         version   = %{V_vcs_libcvs}
-        url       = http://www.cpan.org/modules/by-module/VCS/
+        url       = http://www.cpan.org/authors/id/D/DI/DISSENT/
         regex     = VCS-LibCVS-(__VER__)\.tar\.gz
     }
     prog perl-vcs:Rcs = {
         version   = %{V_rcs}
-        url       = http://www.cpan.org/modules/by-module/Rcs/
+        url       = http://www.cpan.org/authors/id/C/CF/CFRETER/
         regex     = Rcs-(__VER__)\.tar\.gz
     }
     prog perl-vcs:Rcs-Agent = {
         version   = %{V_rcs_agent}
-        url       = http://www.cpan.org/modules/by-module/Rcs/
+        url       = http://www.cpan.org/authors/id/N/NI/NICKH/
         regex     = Rcs-Agent-(__VER__)\.tar\.gz
     }
     prog perl-vcs:Rcs-Parser = {
@@ -136,12 +136,12 @@ PreReq:       perl-net
     }
     prog perl-vcs:Text-Diff = {
         version   = %{V_text_diff}
-        url       = http://www.cpan.org/modules/by-module/Text/
+        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = Text-Diff-(__VER__)\.tar\.gz
     }
     prog perl-vcs:Text-Patch = {
         version   = %{V_text_patch}
-        url       = http://www.cpan.org/modules/by-module/Text/
+        url       = http://www.cpan.org/authors/id/C/CA/CADE/
         regex     = Text-Patch-(__VER__)\.tar\.gz
     }
     prog perl-vcs:SVN-Look = {
