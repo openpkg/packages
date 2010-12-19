@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl          5.12
-%define       V_inline        0.45
+%define       V_inline        0.46
 %define       V_inline_cpp    0.25
 %define       V_inline_struct 0.06
 
@@ -38,12 +38,12 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Inline/Inline-CPP-%{V_inline_cpp}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Inline/Inline-Struct-%{V_inline_struct}.tar.gz
+Source0:      http://www.cpan.org/authors/id/S/SI/SISYPHUS/Inline-%{V_inline}.tar.gz
+Source1:      http://www.cpan.org/authors/id/N/NE/NEILW/Inline-CPP-%{V_inline_cpp}.tar.gz
+Source2:      http://www.cpan.org/authors/id/N/NE/NEILW/Inline-Struct-%{V_inline_struct}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -60,17 +60,17 @@ PreReq:       perl-crypto, perl-parse
 %track
     prog perl-inline:Inline = {
         version   = %{V_inline}
-        url       = http://www.cpan.org/modules/by-module/Inline/
+        url       = http://www.cpan.org/authors/id/S/SI/SISYPHUS/
         regex     = Inline-(__VER__)\.tar\.gz
     }
     prog perl-inline:Inline-CPP = {
         version   = %{V_inline_cpp}
-        url       = http://www.cpan.org/modules/by-module/Inline/
+        url       = http://www.cpan.org/authors/id/N/NE/NEILW/
         regex     = Inline-CPP-(__VER__)\.tar\.gz
     }
     prog perl-inline:Inline-Struct = {
         version   = %{V_inline_struct}
-        url       = http://www.cpan.org/modules/by-module/Inline/
+        url       = http://www.cpan.org/authors/id/N/NE/NEILW/
         regex     = Inline-Struct-(__VER__)\.tar\.gz
     }
 
