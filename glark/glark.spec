@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Searching
 License:      GPL
-Version:      1.8.0
-Release:      20080101
+Version:      1.9.0
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.incava.org/pub/glark/glark-%{version}.tar.gz
+Source0:      http://www.incava.org/files/glark-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -69,14 +69,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/glark \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/glark \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 755 \
         bin/glark $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 \
-        share/glark/glark.rb $RPM_BUILD_ROOT%{l_prefix}/libexec/glark/
-    %{l_shtool} install -c -m 644 \
-        glark.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/glark/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
