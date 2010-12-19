@@ -34,7 +34,7 @@
 %define       V_class_methodmaker        2.15
 %define       V_class_returnvalue        0.55
 %define       V_class_xpath              1.4
-%define       V_class_autouse            1.29
+%define       V_class_autouse            1.99_02
 %define       V_class_accessor           0.34
 %define       V_class_accessor_assert    1.41
 %define       V_class_accessor_chained   0.01
@@ -66,7 +66,7 @@
 %define       V_test                     1.25
 %define       V_test_harness             3.22
 %define       V_test_manifest            1.23
-%define       V_test_simple              0.96
+%define       V_test_simple              2.00_01
 %define       V_universal_moniker        0.08
 %define       V_universal_require        0.13
 %define       V_fields_aliased           1.05
