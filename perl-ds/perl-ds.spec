@@ -32,7 +32,7 @@
 %define       V_io_stringy                 2.110
 %define       V_tie_ixhash                 1.22
 %define       V_tie_persistent             1.00
-%define       V_sort_key                   1.28
+%define       V_sort_key                   1.30_01
 %define       V_sort_key_radix             0.13
 %define       V_sort_naturally             1.02
 %define       V_sort_tree                  1.09
@@ -50,7 +50,7 @@
 %define       V_array_window               1.02
 %define       V_array_each                 0.02
 %define       V_array_compare              2.01
-%define       V_scalar_list_utils          1.23
+%define       V_scalar_list_utils          1.23_03
 %define       V_list_moreutils             0.30
 %define       V_heap                       0.80
 %define       V_graph                      0.94
