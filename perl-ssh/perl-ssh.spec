@@ -23,12 +23,12 @@
 
 #   versions of individual parts
 %define       V_perl               5.12
-%define       V_net_ssh2           0.28
+%define       V_net_ssh2           0.33
 %define       V_net_ssh            0.09
 %define       V_net_ssh_expect     1.09
 %define       V_net_scp            0.08
 %define       V_net_scp_expect     0.16
-%define       V_net_sftp_foreign   1.55
+%define       V_net_sftp_foreign   1.62
 %define       V_net_openssh        0.50
 
 #   package information
@@ -42,15 +42,15 @@ Class:        PLUS
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20101122
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Net/Net-SSH2-%{V_net_ssh2}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Net/Net-SSH-%{V_net_ssh}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Net/Net-SSH-Expect-%{V_net_ssh_expect}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Net/Net-SCP-%{V_net_scp}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Net/Net-SCP-Expect-%{V_net_scp_expect}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Net/Net-SFTP-Foreign-%{V_net_sftp_foreign}.tar.gz
+Source0:      http://www.cpan.org/authors/id/R/RK/RKITOVER/Net-SSH2-%{V_net_ssh2}.tar.gz
+Source1:      http://www.cpan.org/authors/id/I/IV/IVAN/Net-SSH-%{V_net_ssh}.tar.gz
+Source2:      http://www.cpan.org/authors/id/B/BN/BNEGRAO/Net-SSH-Expect-%{V_net_ssh_expect}.tar.gz
+Source3:      http://www.cpan.org/authors/id/I/IV/IVAN/Net-SCP-%{V_net_scp}.tar.gz
+Source4:      http://www.cpan.org/authors/id/R/RY/RYBSKEJ/Net-SCP-Expect-%{V_net_scp_expect}.tar.gz
+Source5:      http://www.cpan.org/authors/id/S/SA/SALVA/Net-SFTP-Foreign-%{V_net_sftp_foreign}.tar.gz
 Source6:      http://www.cpan.org/authors/id/S/SA/SALVA/Net-OpenSSH-%{V_net_openssh}.tar.gz
 Patch0:       perl-ssh.patch
 
@@ -73,32 +73,32 @@ PreReq:       perl-sys, perl-term, libssh2, openssh
 %track
     prog perl-ssh:Net-SSH2 = {
         version   = %{V_net_ssh2}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/R/RK/RKITOVER/
         regex     = Net-SSH2-(__VER__)\.tar\.gz
     }
     prog perl-ssh:Net-SSH = {
         version   = %{V_net_ssh}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/I/IV/IVAN/
         regex     = Net-SSH-(__VER__)\.tar\.gz
     }
     prog perl-ssh:Net-SSH-Expect = {
         version   = %{V_net_ssh_expect}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/B/BN/BNEGRAO/
         regex     = Net-SSH-Expect-(__VER__)\.tar\.gz
     }
     prog perl-ssh:Net-SCP = {
         version   = %{V_net_scp}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/I/IV/IVAN/
         regex     = Net-SCP-(__VER__)\.tar\.gz
     }
     prog perl-ssh:Net-SCP-Expect = {
         version   = %{V_net_scp_expect}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/R/RY/RYBSKEJ/
         regex     = Net-SCP-Expect-(__VER__)\.tar\.gz
     }
     prog perl-ssh:Net-SFTP-Foreign = {
         version   = %{V_net_sftp_foreign}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/S/SA/SALVA/
         regex     = Net-SFTP-Foreign-(__VER__)\.tar\.gz
     }
     prog perl-ssh:Net-OpenSSH = {

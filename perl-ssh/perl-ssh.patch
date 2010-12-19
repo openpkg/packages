@@ -1,12 +1,12 @@
-Index: Net-SSH2-0.28/SSH2.xs
---- Net-SSH2-0.28/SSH2.xs.orig	2009-10-24 09:25:00.000000000 +0200
-+++ Net-SSH2-0.28/SSH2.xs	2010-05-09 13:59:51.000000000 +0200
+Index: Net-SSH2-0.33/SSH2.xs
+--- Net-SSH2-0.33/SSH2.xs.orig	2010-07-13 09:58:31.000000000 +0200
++++ Net-SSH2-0.33/SSH2.xs	2010-12-19 13:22:51.000000000 +0100
 @@ -25,7 +25,7 @@
  #endif  /* LIBSSH2_ERROR_NONE */
  
  /* LIBSSH2_ERROR_* values; from 0 continuing negative */
--const char* libssh2_error[] = {
-+static const char* libssh2_error[] = {
+-const char* xs_libssh2_error[] = {
++static const char* xs_libssh2_error[] = {
      "NONE",
      "SOCKET_NONE",
      "BANNER_NONE",
