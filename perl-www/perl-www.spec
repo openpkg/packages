@@ -23,12 +23,12 @@
 
 #   versions of individual parts
 %define       V_perl                                  5.12
-%define       V_libwww_perl                           5.834
+%define       V_libwww_perl                           5.837
 %define       V_uri                                   1.56
 %define       V_uri_fetch                             0.08
-%define       V_uri_find                              20090319
-%define       V_uri_find_simple                       1.01
-%define       V_cgi                                   3.48
+%define       V_uri_find                              20100505
+%define       V_uri_find_simple                       1.03
+%define       V_cgi                                   3.50
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
 %define       V_cgi_simple                            1.112
@@ -36,7 +36,7 @@
 %define       V_cgi_lite                              2.02
 %define       V_cgi_panel                             0.97
 %define       V_cgi_application                       4.31
-%define       V_cgi_application_plugin_autorunmode    0.16
+%define       V_cgi_application_plugin_autorunmode    0.17
 %define       V_cgi_application_plugin_forward        1.06
 %define       V_cgi_application_plugin_anytemplate    0.18
 %define       V_cgi_application_plugin_config_context 0.18
@@ -47,7 +47,7 @@
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
-%define       V_cgi_session                           4.42
+%define       V_cgi_session                           4.43
 %define       V_cgi_session_id_uuid                   0.03
 %define       V_cgi_session_submitted                 1.07
 %define       V_cgi_paramcomposite                    0.02
@@ -58,24 +58,24 @@
 %define       V_cgi_builder_tt2                       0.03
 %define       V_cgi_ajax                              0.707
 %define       V_cgi_pathrequest                       1.19
-%define       V_fcgi                                  0.67
-%define       V_rpc_xml                               0.69
-%define       V_soap_lite                             0.710.10
+%define       V_fcgi                                  0.71
+%define       V_rpc_xml                               0.73
+%define       V_soap_lite                             0.712
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
-%define       V_www_curl                              4.09
-%define       V_www_mechanize                         1.60
-%define       V_www_mechanize_cached                  1.35
+%define       V_www_curl                              4.15
+%define       V_www_mechanize                         1.66
+%define       V_www_mechanize_cached                  1.40
 %define       V_www_mechanize_formfi                  0.10
-%define       V_www_mechanize_shell                   0.48
-%define       V_www_mechanize_sleepy                  0.6
+%define       V_www_mechanize_shell                   0.50
+%define       V_www_mechanize_sleepy                  0.7
 %define       V_www_mechanize_timed                   0.44
-%define       V_www_search                            2.507
+%define       V_www_search                            2.508
 %define       V_www_search_google                     0.23
 %define       V_www_search_yahoo                      2.415
-%define       V_www_search_lycos                      2.221
+%define       V_www_search_lycos                      2.223
 %define       V_www_search_alltheweb                  1.5
-%define       V_www_wikipedia                         1.96
+%define       V_www_wikipedia                         1.98
 %define       V_http_daemon_ssl                       1.04
 %define       V_http_proxy                            0.24
 %define       V_http_request_params                   1.01
@@ -86,9 +86,9 @@
 %define       V_net_openid_consumer                   1.03
 %define       V_net_openid_server                     1.02
 %define       V_www_scraper                           3.05
-%define       V_web_scraper                           0.31
-%define       V_net_oauth                             0.20
-%define       V_net_oauth_simple                      1.2
+%define       V_web_scraper                           0.32
+%define       V_net_oauth                             0.27
+%define       V_net_oauth_simple                      1.5
 
 #   package information
 Name:         perl-www
@@ -101,78 +101,78 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20101007
+Release:      20101219
 
 #   package options
 %option       with_curl  no
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/G/GA/GAAS/URI-%{V_uri}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/WWW/libwww-perl-%{V_libwww_perl}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/CGI/CGI.pm-%{V_cgi}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/CGI/CGI-Untaint-%{V_cgi_untaint}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/CGI/CGI-Auth-%{V_cgi_auth}.tar.gz
+Source1:      http://www.cpan.org/authors/id/G/GA/GAAS/libwww-perl-%{V_libwww_perl}.tar.gz
+Source2:      http://www.cpan.org/authors/id/L/LD/LDS/CGI.pm-%{V_cgi}.tar.gz
+Source3:      http://www.cpan.org/authors/id/T/TM/TMTM/CGI-Untaint-%{V_cgi_untaint}.tar.gz
+Source4:      http://www.cpan.org/authors/id/C/CC/CCWALLACE/CGI-Auth-%{V_cgi_auth}.tar.gz
 Source5:      http://www.cpan.org/authors/id/A/AN/ANDYA/CGI-Simple-%{V_cgi_simple}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Echo-%{V_cgi_echo}.tgz
-Source7:      http://www.cpan.org/modules/by-module/CGI/CGI-Lite-%{V_cgi_lite}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Panel-%{V_cgi_panel}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/CGI/CGI-Application-%{V_cgi_application}.tar.gz
+Source7:      http://www.cpan.org/authors/id/S/SM/SMYLERS/CGI-Lite-%{V_cgi_lite}.tar.gz
+Source8:      http://www.cpan.org/authors/id/R/RS/RSYMES/CGI-Panel-%{V_cgi_panel}.tar.gz
+Source9:      http://www.cpan.org/authors/id/M/MA/MARKSTOS/CGI-Application-%{V_cgi_application}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/CGI/CGI-FormBuilder-%{V_cgi_formbuilder}.tgz
-Source11:     http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_formmagick}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-ID-uuid-%{V_cgi_session_id_uuid}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/CGI/CGI-ParamComposite-%{V_cgi_paramcomposite}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/CGI/CGI-GuruMeditation-%{V_cgi_gurumeditation}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-%{V_cgi_builder}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-Session-%{V_cgi_builder_session}.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-TT2-%{V_cgi_builder_tt2}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-HTMLtmpl-%{V_cgi_builder_htmltmpl}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
-Source23:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-%{V_www_mechanize}.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
-Source31:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
-Source32:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
-Source33:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-%{V_www_search}.tar.gz
-Source34:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_www_search_google}.tar.gz
-Source35:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
-Source36:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
-Source37:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
-Source38:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Daemon-SSL-%{V_http_daemon_ssl}.tar.gz
-Source39:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Proxy-%{V_http_proxy}.tar.gz
-Source40:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Recorder-%{V_http_recorder}.tar.gz
-Source41:     http://www.cpan.org/modules/by-module/WDDX/WDDX-%{V_wddx}.tar.gz
-Source42:     http://www.cpan.org/modules/by-module/WWW/WWW-Wikipedia-%{V_www_wikipedia}.tar.gz
+Source11:     http://www.cpan.org/authors/id/M/MI/MITEL/CGI-FormMagick-%{V_cgi_formmagick}.tar.gz
+Source12:     http://www.cpan.org/authors/id/S/SN/SNOWHARE/CGI-Minimal-%{V_cgi_minimal}.tar.gz
+Source13:     http://www.cpan.org/authors/id/O/OV/OVID/CGI-Safe-%{V_cgi_safe}.tar.gz
+Source14:     http://www.cpan.org/authors/id/M/MA/MARKSTOS/CGI-Session-%{V_cgi_session}.tar.gz
+Source15:     http://www.cpan.org/authors/id/R/RS/RSE/CGI-Session-ID-uuid-%{V_cgi_session_id_uuid}.tar.gz
+Source16:     http://www.cpan.org/authors/id/A/AL/ALLENDAY/CGI-ParamComposite-%{V_cgi_paramcomposite}.tar.gz
+Source17:     http://www.cpan.org/authors/id/R/RS/RSE/CGI-GuruMeditation-%{V_cgi_gurumeditation}.tar.gz
+Source18:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/CGI-Builder-%{V_cgi_builder}.tar.gz
+Source19:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/CGI-Builder-Session-%{V_cgi_builder_session}.tar.gz
+Source20:     http://www.cpan.org/authors/id/L/LA/LARSEN/CGI-Builder-TT2-%{V_cgi_builder_tt2}.tar.gz
+Source21:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/CGI-Builder-HTMLtmpl-%{V_cgi_builder_htmltmpl}.tar.gz
+Source22:     http://www.cpan.org/authors/id/F/FL/FLORA/FCGI-%{V_fcgi}.tar.gz
+Source23:     http://www.cpan.org/authors/id/R/RJ/RJRAY/RPC-XML-%{V_rpc_xml}.tar.gz
+Source24:     http://www.cpan.org/authors/id/M/MK/MKUTTER/SOAP-Lite-%{V_soap_lite}.tar.gz
+Source25:     http://www.cpan.org/authors/id/D/DY/DYACOB/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
+Source26:     http://www.cpan.org/authors/id/U/UN/UNIXTOWN/SOAP-payload-%{V_soap_payload}.tar.gz
+Source27:     http://www.cpan.org/authors/id/P/PE/PETDANCE/WWW-Mechanize-%{V_www_mechanize}.tar.gz
+Source28:     http://www.cpan.org/authors/id/O/OA/OALDERS/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
+Source29:     http://www.cpan.org/authors/id/C/CO/CORION/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
+Source30:     http://www.cpan.org/authors/id/C/CO/CORION/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
+Source31:     http://www.cpan.org/authors/id/K/KN/KNTONAS/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
+Source32:     http://www.cpan.org/authors/id/L/LB/LBROCARD/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
+Source33:     http://www.cpan.org/authors/id/M/MT/MTHURN/WWW-Search-%{V_www_search}.tar.gz
+Source34:     http://www.cpan.org/authors/id/L/LB/LBROCARD/WWW-Search-Google-%{V_www_search_google}.tar.gz
+Source35:     http://www.cpan.org/authors/id/M/MT/MTHURN/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
+Source36:     http://www.cpan.org/authors/id/M/MT/MTHURN/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
+Source37:     http://www.cpan.org/authors/id/J/JS/JSMYSER/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
+Source38:     http://www.cpan.org/authors/id/A/AU/AUFFLICK/HTTP-Daemon-SSL-%{V_http_daemon_ssl}.tar.gz
+Source39:     http://www.cpan.org/authors/id/B/BO/BOOK/HTTP-Proxy-%{V_http_proxy}.tar.gz
+Source40:     http://www.cpan.org/authors/id/L/LE/LEIRA/HTTP-Recorder-%{V_http_recorder}.tar.gz
+Source41:     http://www.cpan.org/authors/id/P/PE/PETDANCE/WDDX-%{V_wddx}.tar.gz
+Source42:     http://www.cpan.org/authors/id/B/BR/BRICAS/WWW-Wikipedia-%{V_www_wikipedia}.tar.gz
 Source43:     ftp://ftp.dev.ecos.de/pub/perl/embperl/Embperl-%{V_embperl}.tar.gz
-Source44:     http://www.cpan.org/modules/by-module/CGI/CGI-Ajax-%{V_cgi_ajax}.tar.gz
-Source45:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-AutoRunmode-%{V_cgi_application_plugin_autorunmode}.tar.gz
-Source46:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-Forward-%{V_cgi_application_plugin_forward}.tar.gz
-Source47:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-AnyTemplate-%{V_cgi_application_plugin_anytemplate}.tar.gz
-Source48:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-Config-Context-%{V_cgi_application_plugin_config_context}.tar.gz
-Source49:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-DBH-%{V_cgi_application_plugin_dbh}.tar.gz
-Source50:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-Session-%{V_cgi_application_plugin_session}.tar.gz
-Source51:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-Stream-%{V_cgi_application_plugin_stream}.tar.gz
-Source52:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Request-Params-%{V_http_request_params}.tar.gz
-Source53:     http://www.cpan.org/modules/by-module/URI/URI-Fetch-%{V_uri_fetch}.tar.gz
-Source54:     http://www.cpan.org/modules/by-module/Net/Net-OpenID-Consumer-%{V_net_openid_consumer}.tar.gz
-Source55:     http://www.cpan.org/modules/by-module/Net/Net-OpenID-Server-%{V_net_openid_server}.tar.gz
-Source56:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-Submitted-%{V_cgi_session_submitted}.tar.gz
-Source57:     http://www.cpan.org/modules/by-module/CGI/CGI-PathRequest-%{V_cgi_pathrequest}.tar.gz
-Source58:     http://www.cpan.org/modules/by-module/WWW/WWW-Curl-%{V_www_curl}.tar.gz
-Source59:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Response-Encoding-%{V_http_response_encoding}.tar.gz
-Source60:     http://www.cpan.org/modules/by-module/WWW/Scraper-%{V_www_scraper}.tar.gz
-Source61:     http://www.cpan.org/modules/by-module/Web/Web-Scraper-%{V_web_scraper}.tar.gz
-Source62:     http://www.cpan.org/modules/by-module/URI/URI-Find-%{V_uri_find}.tar.gz
-Source63:     http://www.cpan.org/modules/by-module/URI/URI-Find-Simple-%{V_uri_find_simple}.tar.gz
-Source64:     http://www.cpan.org/modules/by-module/Net/Net-OAuth-%{V_net_oauth}.tar.gz
-Source65:     http://www.cpan.org/modules/by-module/Net/Net-OAuth-Simple-%{V_net_oauth_simple}.tar.gz
+Source44:     http://www.cpan.org/authors/id/B/BP/BPEDERSE/CGI-Ajax-%{V_cgi_ajax}.tar.gz
+Source45:     http://www.cpan.org/authors/id/T/TH/THILO/CGI-Application-Plugin-AutoRunmode-%{V_cgi_application_plugin_autorunmode}.tar.gz
+Source46:     http://www.cpan.org/authors/id/M/MG/MGRAHAM/CGI-Application-Plugin-Forward-%{V_cgi_application_plugin_forward}.tar.gz
+Source47:     http://www.cpan.org/authors/id/M/MG/MGRAHAM/CGI-Application-Plugin-AnyTemplate-%{V_cgi_application_plugin_anytemplate}.tar.gz
+Source48:     http://www.cpan.org/authors/id/M/MG/MGRAHAM/CGI-Application-Plugin-Config-Context-%{V_cgi_application_plugin_config_context}.tar.gz
+Source49:     http://www.cpan.org/authors/id/M/MA/MARKSTOS/CGI-Application-Plugin-DBH-%{V_cgi_application_plugin_dbh}.tar.gz
+Source50:     http://www.cpan.org/authors/id/C/CE/CEESHEK/CGI-Application-Plugin-Session-%{V_cgi_application_plugin_session}.tar.gz
+Source51:     http://www.cpan.org/authors/id/P/PU/PURDY/CGI-Application-Plugin-Stream-%{V_cgi_application_plugin_stream}.tar.gz
+Source52:     http://www.cpan.org/authors/id/C/CW/CWEST/HTTP-Request-Params-%{V_http_request_params}.tar.gz
+Source53:     http://www.cpan.org/authors/id/B/BT/BTROTT/URI-Fetch-%{V_uri_fetch}.tar.gz
+Source54:     http://www.cpan.org/authors/id/M/MA/MART/Net-OpenID-Consumer-%{V_net_openid_consumer}.tar.gz
+Source55:     http://www.cpan.org/authors/id/M/MA/MART/Net-OpenID-Server-%{V_net_openid_server}.tar.gz
+Source56:     http://www.cpan.org/authors/id/L/LE/LEOCHARRE/CGI-Session-Submitted-%{V_cgi_session_submitted}.tar.gz
+Source57:     http://www.cpan.org/authors/id/L/LE/LEOCHARRE/CGI-PathRequest-%{V_cgi_pathrequest}.tar.gz
+Source58:     http://www.cpan.org/authors/id/S/SZ/SZBALINT/WWW-Curl-%{V_www_curl}.tar.gz
+Source59:     http://www.cpan.org/authors/id/D/DA/DANKOGAI/HTTP-Response-Encoding-%{V_http_response_encoding}.tar.gz
+Source60:     http://www.cpan.org/authors/id/G/GL/GLENNWOOD/Scraper-%{V_www_scraper}.tar.gz
+Source61:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/Web-Scraper-%{V_web_scraper}.tar.gz
+Source62:     http://www.cpan.org/authors/id/M/MS/MSCHWERN/URI-Find-%{V_uri_find}.tar.gz
+Source63:     http://www.cpan.org/authors/id/T/TO/TOMI/URI-Find-Simple-%{V_uri_find_simple}.tar.gz
+Source64:     http://www.cpan.org/authors/id/K/KG/KGRENNAN/Net-OAuth-%{V_net_oauth}.tar.gz
+Source65:     http://www.cpan.org/authors/id/S/SI/SIMONW/Net-OAuth-Simple-%{V_net_oauth_simple}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -251,47 +251,47 @@ PreReq:       curl
 %track
     prog perl-www:CGI-Application = {
         version   = %{V_cgi_application}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/M/MA/MARKSTOS/
         regex     = CGI-Application-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Application-Plugin-AutoRunmode = {
         version   = %{V_cgi_application_plugin_autorunmode}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/T/TH/THILO/
         regex     = CGI-Application-Plugin-AutoRunmode-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Application-Plugin-Forward = {
         version   = %{V_cgi_application_plugin_forward}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/M/MG/MGRAHAM/
         regex     = CGI-Application-Plugin-Forward-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Application-Plugin-AnyTemplate = {
         version   = %{V_cgi_application_plugin_anytemplate}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/M/MG/MGRAHAM/
         regex     = CGI-Application-Plugin-AnyTemplate-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Application-Plugin-Config-Context = {
         version   = %{V_cgi_application_plugin_config_context}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/M/MG/MGRAHAM/
         regex     = CGI-Application-Plugin-Config-Context-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Application-Plugin-DBH = {
         version   = %{V_cgi_application_plugin_dbh}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/M/MA/MARKSTOS/
         regex     = CGI-Application-Plugin-DBH-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Application-Plugin-Session = {
         version   = %{V_cgi_application_plugin_session}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/C/CE/CEESHEK/
         regex     = CGI-Application-Plugin-Session-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Application-Plugin-Stream = {
         version   = %{V_cgi_application_plugin_stream}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/P/PU/PURDY/
         regex     = CGI-Application-Plugin-Stream-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Auth = {
         version   = %{V_cgi_auth}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/C/CC/CCWALLACE/
         regex     = CGI-Auth-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Echo = {
@@ -306,42 +306,42 @@ PreReq:       curl
     }
     prog perl-www:CGI-FormMagick = {
         version   = %{V_cgi_formmagick}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/M/MI/MITEL/
         regex     = CGI-FormMagick-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Lite = {
         version   = %{V_cgi_lite}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/S/SM/SMYLERS/
         regex     = CGI-Lite-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Minimal = {
         version   = %{V_cgi_minimal}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/S/SN/SNOWHARE/
         regex     = CGI-Minimal-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Panel = {
         version   = %{V_cgi_panel}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/R/RS/RSYMES/
         regex     = CGI-Panel-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Safe = {
         version   = %{V_cgi_safe}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/O/OV/OVID/
         regex     = CGI-Safe-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Session = {
         version   = %{V_cgi_session}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/M/MA/MARKSTOS/
         regex     = CGI-Session-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Session-ID-uuid = {
         version   = %{V_cgi_session_id_uuid}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/R/RS/RSE/
         regex     = CGI-Session-ID-uuid-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Session-Submitted = {
         version   = %{V_cgi_session_submitted}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/L/LE/LEOCHARRE/
         regex     = CGI-Session-Submitted-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Simple = {
@@ -351,82 +351,82 @@ PreReq:       curl
     }
     prog perl-www:CGI-Untaint = {
         version   = %{V_cgi_untaint}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = CGI-Untaint-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-ParamComposite = {
         version   = %{V_cgi_paramcomposite}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/A/AL/ALLENDAY/
         regex     = CGI-ParamComposite-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-GuruMeditation = {
         version   = %{V_cgi_gurumeditation}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/R/RS/RSE/
         regex     = CGI-GuruMeditation-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Builder = {
         version   = %{V_cgi_builder}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/D/DO/DOMIZIO/
         regex     = CGI-Builder-(__VER__)\+?\.tar\.gz
     }
     prog perl-www:CGI-Builder-Session = {
         version   = %{V_cgi_builder_session}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/D/DO/DOMIZIO/
         regex     = CGI-Builder-Session-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Builder-TT2 = {
         version   = %{V_cgi_builder_tt2}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/L/LA/LARSEN/
         regex     = CGI-Builder-TT2-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Builder-HTMLtmpl = {
         version   = %{V_cgi_builder_htmltmpl}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/D/DO/DOMIZIO/
         regex     = CGI-Builder-HTMLtmpl-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Ajax = {
         version   = %{V_cgi_ajax}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/B/BP/BPEDERSE/
         regex     = CGI-Ajax-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-PathRequest = {
         version   = %{V_cgi_pathrequest}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/L/LE/LEOCHARRE/
         regex     = CGI-PathRequest-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI.pm = {
         version   = %{V_cgi}
-        url       = http://www.cpan.org/modules/by-module/CGI/
+        url       = http://www.cpan.org/authors/id/L/LD/LDS/
         regex     = CGI.pm-(3\.\d\d)\.tar\.gz
     }
     prog perl-www:FCGI = {
         version   = %{V_fcgi}
-        url       = http://www.cpan.org/modules/by-module/FCGI/
+        url       = http://www.cpan.org/authors/id/F/FL/FLORA/
         regex     = FCGI-(__VER__)\.tar\.gz
     }
     prog perl-www:libwww-perl = {
         version   = %{V_libwww_perl}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/G/GA/GAAS/
         regex     = libwww-perl-(__VER__)\.tar\.gz
     }
     prog perl-www:RPC-XML = {
         version   = %{V_rpc_xml}
-        url       = http://www.cpan.org/modules/by-module/RPC/
+        url       = http://www.cpan.org/authors/id/R/RJ/RJRAY/
         regex     = RPC-XML-(__VER__)\.tar\.gz
     }
     prog perl-www:SOAP-Lite = {
         version   = %{V_soap_lite}
-        url       = http://www.cpan.org/modules/by-module/SOAP/
+        url       = http://www.cpan.org/authors/id/M/MK/MKUTTER/
         regex     = SOAP-Lite-(__VER__)\.tar\.gz
     }
     prog perl-www:SOAP-Lite-SmartProxy = {
         version   = %{V_soap_lite_smartproxy}
-        url       = http://www.cpan.org/modules/by-module/SOAP/
+        url       = http://www.cpan.org/authors/id/D/DY/DYACOB/
         regex     = SOAP-Lite-SmartProxy-(__VER__)\.tar\.gz
     }
     prog perl-www:SOAP-payload = {
         version   = %{V_soap_payload}
-        url       = http://www.cpan.org/modules/by-module/SOAP/
+        url       = http://www.cpan.org/authors/id/U/UN/UNIXTOWN/
         regex     = SOAP-payload-(__VER__)\.tar\.gz
     }
     prog perl-www:URI = {
@@ -436,114 +436,114 @@ PreReq:       curl
     }
     prog perl-www:URI-Fetch = {
         version   = %{V_uri_fetch}
-        url       = http://www.cpan.org/modules/by-module/URI/
+        url       = http://www.cpan.org/authors/id/B/BT/BTROTT/
         regex     = URI-Fetch-(__VER__)\.tar\.gz
     }
     prog perl-www:URI-Find = {
         version   = %{V_uri_find}
-        url       = http://www.cpan.org/modules/by-module/URI/
+        url       = http://www.cpan.org/authors/id/M/MS/MSCHWERN/
         regex     = URI-Find-(__VER__)\.tar\.gz
     }
     prog perl-www:URI-Find-Simple = {
         version   = %{V_uri_find_simple}
-        url       = http://www.cpan.org/modules/by-module/URI/
+        url       = http://www.cpan.org/authors/id/T/TO/TOMI/
         regex     = URI-Find-Simple-(__VER__)\.tar\.gz
     }
     prog perl-www:Curl = {
         version   = %{V_www_curl}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/S/SZ/SZBALINT/
         regex     = WWW-Curl-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Mechanize = {
         version   = %{V_www_mechanize}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/P/PE/PETDANCE/
         regex     = WWW-Mechanize-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Mechanize-Cached = {
         version   = %{V_www_mechanize_cached}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/O/OA/OALDERS/
         regex     = WWW-Mechanize-Cached-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Mechanize-FormFiller = {
         version   = %{V_www_mechanize_formfi}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/C/CO/CORION/
         regex     = WWW-Mechanize-FormFiller-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Mechanize-Shell = {
         version   = %{V_www_mechanize_shell}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/C/CO/CORION/
         regex     = WWW-Mechanize-Shell-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Mechanize-Sleepy = {
         version   = %{V_www_mechanize_sleepy}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/K/KN/KNTONAS/
         regex     = WWW-Mechanize-Sleepy-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Mechanize-Timed = {
         version   = %{V_www_mechanize_timed}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/L/LB/LBROCARD/
         regex     = WWW-Mechanize-Timed-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Search = {
         version   = %{V_www_search}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/M/MT/MTHURN/
         regex     = WWW-Search-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Search-Google = {
         version   = %{V_www_search_google}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/L/LB/LBROCARD/
         regex     = WWW-Search-Google-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Search-Yahoo = {
         version   = %{V_www_search_yahoo}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/M/MT/MTHURN/
         regex     = WWW-Search-Yahoo-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Search-Lycos = {
         disabled
         comment   = "rse: removed from CPAN (successor is WWWW::Scraper::Lycos?)"
         version   = %{V_www_search_lycos}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/M/MT/MTHURN/
         regex     = WWW-Search-Lycos-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Search-AlltheWeb = {
         version   = %{V_www_search_alltheweb}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/J/JS/JSMYSER/
         regex     = WWW-Search-AlltheWeb-(__VER__)\.tar\.gz
     }
     prog perl-www:HTTP-Daemon-SSL = {
         version   = %{V_http_daemon_ssl}
-        url       = http://www.cpan.org/modules/by-module/HTTP/
+        url       = http://www.cpan.org/authors/id/A/AU/AUFFLICK/
         regex     = HTTP-Daemon-SSL-(__VER__)\.tar\.gz
     }
     prog perl-www:HTTP-Proxy = {
         version   = %{V_http_proxy}
-        url       = http://www.cpan.org/modules/by-module/HTTP/
+        url       = http://www.cpan.org/authors/id/B/BO/BOOK/
         regex     = HTTP-Proxy-(__VER__)\.tar\.gz
     }
     prog perl-www:HTTP-Recorder = {
         version   = %{V_http_recorder}
-        url       = http://www.cpan.org/modules/by-module/HTTP/
+        url       = http://www.cpan.org/authors/id/L/LE/LEIRA/
         regex     = HTTP-Recorder-(__VER__)\.tar\.gz
     }
     prog perl-www:HTTP-Request-Parmas = {
         version   = %{V_http_request_params}
-        url       = http://www.cpan.org/modules/by-module/HTTP/
+        url       = http://www.cpan.org/authors/id/C/CW/CWEST/
         regex     = HTTP-Request-Params-(__VER__)\.tar\.gz
     }
     prog perl-www:HTTP-Response-Encoding = {
         version   = %{V_http_response_encoding}
-        url       = http://www.cpan.org/modules/by-module/HTTP/
+        url       = http://www.cpan.org/authors/id/D/DA/DANKOGAI/
         regex     = HTTP-Response-Encoding-(__VER__)\.tar\.gz
     }
     prog perl-www:WDDX = {
         version   = %{V_wddx}
-        url       = http://www.cpan.org/modules/by-module/WDDX/
+        url       = http://www.cpan.org/authors/id/P/PE/PETDANCE/
         regex     = WDDX-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Wikipedia = {
         version   = %{V_www_wikipedia}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/B/BR/BRICAS/
         regex     = WWW-Wikipedia-(__VER__)\.tar\.gz
     }
     prog perl-www:Embperl = {
@@ -553,32 +553,32 @@ PreReq:       curl
     }
     prog perl-www:Net-OpenID-Consumer = {
         version   = %{V_net_openid_consumer}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/M/MA/MART/
         regex     = Net-OpenID-Consumer-(__VER__)\.tar\.gz
     }
     prog perl-www:Net-OpenID-Server = {
         version   = %{V_net_openid_server}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/M/MA/MART/
         regex     = Net-OpenID-Server-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Scraper = {
         version   = %{V_www_scraper}
-        url       = http://www.cpan.org/modules/by-module/WWW/
+        url       = http://www.cpan.org/authors/id/G/GL/GLENNWOOD/
         regex     = Scraper-(__VER__)\.tar\.gz
     }
     prog perl-www:Web-Scraper = {
         version   = %{V_web_scraper}
-        url       = http://www.cpan.org/modules/by-module/Web/
+        url       = http://www.cpan.org/authors/id/M/MI/MIYAGAWA/
         regex     = Web-Scraper-(__VER__)\.tar\.gz
     }
     prog perl-www:Net-OAuth = {
         version   = %{V_net_oauth}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/K/KG/KGRENNAN/
         regex     = Net-OAuth-(__VER__)\.tar\.gz
     }
     prog perl-www:Net-OAuth-Simple = {
         version   = %{V_net_oauth_simple}
-        url       = http://www.cpan.org/modules/by-module/Net/
+        url       = http://www.cpan.org/authors/id/S/SI/SIMONW/
         regex     = Net-OAuth-Simple-(__VER__)\.tar\.gz
     }
 
