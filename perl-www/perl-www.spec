@@ -42,7 +42,7 @@
 %define       V_cgi_application_plugin_config_context 0.18
 %define       V_cgi_application_plugin_dbh            4.00
 %define       V_cgi_application_plugin_session        1.03
-%define       V_cgi_application_plugin_stream         2.10
+%define       V_cgi_application_plugin_stream         3.00_1
 %define       V_cgi_formbuilder                       3.0501
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
@@ -76,7 +76,7 @@
 %define       V_www_search_lycos                      2.223
 %define       V_www_search_alltheweb                  1.5
 %define       V_www_wikipedia                         1.98
-%define       V_http_daemon_ssl                       1.04
+%define       V_http_daemon_ssl                       1.05_01
 %define       V_http_proxy                            0.24
 %define       V_http_request_params                   1.01
 %define       V_http_recorder                         0.05
