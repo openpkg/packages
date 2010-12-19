@@ -23,8 +23,8 @@
 
 #   versions of individual parts
 %define       V_perl                            5.12
-%define       V_poe_test_loops                  1.030
-%define       V_poe                             1.280
+%define       V_poe_test_loops                  1.036
+%define       V_poe                             1.294
 %define       V_poe_component_child             1.39
 %define       V_poe_component_server_http       0.09
 %define       V_poe_component_server_preforktcp 0.11
@@ -42,16 +42,16 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/POE/POE-Test-Loops-%{V_poe_test_loops}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/POE/POE-%{V_poe}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/POE/POE-Component-Child-%{V_poe_component_child}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/POE/POE-Component-Server-HTTP-%{V_poe_component_server_http}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/POE/POE-Component-Server-PreforkTCP-%{V_poe_component_server_preforktcp}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/POE/POE-Component-Server-SOAP-%{V_poe_component_server_soap}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/POE/POE-Session-MultiDispatch-%{V_poe_session_multidispatch}.tar.gz
+Source0:      http://www.cpan.org/authors/id/R/RC/RCAPUTO/POE-Test-Loops-%{V_poe_test_loops}.tar.gz
+Source1:      http://www.cpan.org/authors/id/R/RC/RCAPUTO/POE-%{V_poe}.tar.gz
+Source2:      http://www.cpan.org/authors/id/E/EC/ECALDER/POE-Component-Child-%{V_poe_component_child}.tar.gz
+Source3:      http://www.cpan.org/authors/id/R/RC/RCLAMP/POE-Component-Server-HTTP-%{V_poe_component_server_http}.tar.gz
+Source4:      http://www.cpan.org/authors/id/W/WA/WANG/POE-Component-Server-PreforkTCP-%{V_poe_component_server_preforktcp}.tar.gz
+Source5:      http://www.cpan.org/authors/id/A/AP/APOCAL/POE-Component-Server-SOAP-%{V_poe_component_server_soap}.tar.gz
+Source6:      http://www.cpan.org/authors/id/C/CW/CWEST/POE-Session-MultiDispatch-%{V_poe_session_multidispatch}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -72,37 +72,37 @@ PreReq:       perl-time, perl-sys, perl-comp, perl-www, perl-term
 %track
     prog perl-poe:POE-Test-Loops = {
         version   = %{V_poe_test_loops}
-        url       = http://www.cpan.org/modules/by-module/POE/
+        url       = http://www.cpan.org/authors/id/R/RC/RCAPUTO/
         regex     = POE-Test-Loops-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE = {
         version   = %{V_poe}
-        url       = http://www.cpan.org/modules/by-module/POE/
+        url       = http://www.cpan.org/authors/id/R/RC/RCAPUTO/
         regex     = POE-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Component-Child = {
         version   = %{V_poe_component_child}
-        url       = http://www.cpan.org/modules/by-module/POE/
+        url       = http://www.cpan.org/authors/id/E/EC/ECALDER/
         regex     = POE-Component-Child-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Component-Server-HTTP = {
         version   = %{V_poe_component_server_http}
-        url       = http://www.cpan.org/modules/by-module/POE/
+        url       = http://www.cpan.org/authors/id/R/RC/RCLAMP/
         regex     = POE-Component-Server-HTTP-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Component-Server-PreforkTCP = {
         version   = %{V_poe_component_server_preforktcp}
-        url       = http://www.cpan.org/modules/by-module/POE/
+        url       = http://www.cpan.org/authors/id/W/WA/WANG/
         regex     = POE-Component-Server-PreforkTCP-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Component-Server-SOAP = {
         version   = %{V_poe_component_server_soap}
-        url       = http://www.cpan.org/modules/by-module/POE/
+        url       = http://www.cpan.org/authors/id/A/AP/APOCAL/
         regex     = POE-Component-Server-SOAP-(__VER__)\.tar\.gz
     }
     prog perl-poe:POE-Session-MultiDispatch = {
         version   = %{V_poe_session_multidispatch}
-        url       = http://www.cpan.org/modules/by-module/POE/
+        url       = http://www.cpan.org/authors/id/C/CW/CWEST/
         regex     = POE-Session-MultiDispatch-(__VER__)\.tar\.gz
     }
 
