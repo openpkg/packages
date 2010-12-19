@@ -39,13 +39,13 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Template/Template-Toolkit-%{V_template_toolkit}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Template/Template-Plugin-Clickable-%{V_template_plugin_clickable}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Template/Template-Plugin-Clickable-Email-%{V_template_plugin_clickable_email}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Template/Template-Plugin-Number-Format-%{V_template_plugin_number_format}.tar.gz
+Source0:      http://www.cpan.org/authors/id/A/AB/ABW/Template-Toolkit-%{V_template_toolkit}.tar.gz
+Source1:      http://www.cpan.org/authors/id/M/MI/MIYAGAWA/Template-Plugin-Clickable-%{V_template_plugin_clickable}.tar.gz
+Source2:      http://www.cpan.org/authors/id/N/NI/NIKC/Template-Plugin-Clickable-Email-%{V_template_plugin_clickable_email}.tar.gz
+Source3:      http://www.cpan.org/authors/id/D/DA/DARREN/Template-Plugin-Number-Format-%{V_template_plugin_number_format}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
@@ -63,22 +63,22 @@ PreReq:       perl-util, perl-module
 %track
     prog perl-template:Template-Toolkit = {
         version   = %{V_template_toolkit}
-        url       = http://www.cpan.org/modules/by-module/Template/
+        url       = http://www.cpan.org/authors/id/A/AB/ABW/
         regex     = Template-Toolkit-(__VER__)\.tar\.gz
     }
     prog perl-template:Template-Plugin-Clickable = {
         version   = %{V_template_plugin_clickable}
-        url       = http://www.cpan.org/modules/by-module/Template/
+        url       = http://www.cpan.org/authors/id/M/MI/MIYAGAWA/
         regex     = Template-Plugin-Clickable-(__VER__)\.tar\.gz
     }
     prog perl-template:Template-Plugin-Clickable-Email = {
         version   = %{V_template_plugin_clickable_email}
-        url       = http://www.cpan.org/modules/by-module/Template/
+        url       = http://www.cpan.org/authors/id/N/NI/NIKC/
         regex     = Template-Plugin-Clickable-Email-(__VER__)\.tar\.gz
     }
     prog perl-template:Template-Plugin-Number-Format = {
         version   = %{V_template_plugin_number_format}
-        url       = http://www.cpan.org/modules/by-module/Template/
+        url       = http://www.cpan.org/authors/id/D/DA/DARREN/
         regex     = Template-Plugin-Number-Format-(__VER__)\.tar\.gz
     }
 
