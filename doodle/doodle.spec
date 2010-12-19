@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
-Version:      0.6.7
-Release:      20100110
+Version:      0.7.0
+Release:      20101219
 
 #   list of sources
 Source0:      http://grothoff.org/christian/doodle/download/doodle-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       doodle.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libextractor >= 0.5, getopt, gettext, libiconv
-PreReq:       libextractor >= 0.5, getopt, gettext, libiconv
+BuildPreReq:  libextractor, getopt, gettext, libiconv, libtool
+PreReq:       libextractor, getopt, gettext, libiconv, libtool
 
 %description
     Doodle is a tool to quickly search the documents on a computer.
@@ -68,7 +68,7 @@ PreReq:       libextractor >= 0.5, getopt, gettext, libiconv
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="`pkg-config --libs libextractor` -lgetopt -liconv" \
+    LIBS="`pkg-config --libs libextractor` -lgetopt -liconv -lltdl" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
