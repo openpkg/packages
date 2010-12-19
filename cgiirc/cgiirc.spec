@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        InstantMessaging
 License:      Open Source
 Version:      0.5.9
-Release:      20080101
+Release:      20101219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, apache
 %track
     prog cgiirc = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/cgiirc/files/
+        url       = http://sourceforge.net/projects/cgiirc/files/cgi-irc/
         regex     = cgiirc-(__VER__)\.tar\.gz
     }
 
