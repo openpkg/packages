@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      3.0.4
-Release:      20100306
+Version:      3.1.2
+Release:      20101219
 
 #   package options
 %option       with_fsl  yes
@@ -65,7 +65,7 @@ PreReq:       fsl
 %track
     prog cfengine = {
         version   = %{version}
-        url       = http://www.cfengine.org/pages/downloads
+        url       = http://www.cfengine.org/pages/source_code
         regex     = \bcfengine-(\d+.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
