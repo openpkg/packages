@@ -25,15 +25,15 @@
 %define       V_perl                           5.12
 %define       V_ole_storage                    0.386
 %define       V_ole_storage_lite               0.19
-%define       V_spreadsheet_writeexcel         2.30
+%define       V_spreadsheet_writeexcel         2.37
 %define       V_spreadsheet_writeexcel_simple  1.04
 %define       V_spreadsheet_writeexcel_fromxml 1.1
-%define       V_spreadsheet_writeexcelxml      0.10
-%define       V_spreadsheet_parseexcel         0.49
+%define       V_spreadsheet_writeexcelxml      0.11
+%define       V_spreadsheet_parseexcel         0.58
 %define       V_spreadsheet_parseexcel_simple  1.04
 %define       V_spreadsheet_basicread          1.10
-%define       V_spreadsheet_convertaa          0.05
-%define       V_spreadsheet_perl               0.08
+%define       V_spreadsheet_convertaa          0.06
+%define       V_spreadsheet_perl               0.09
 %define       V_spreadsheet_engine             0.14
 
 #   package information
@@ -47,21 +47,21 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage_Lite-%{V_ole_storage_lite}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-WriteExcel-%{V_spreadsheet_writeexcel}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-WriteExcel-Simple-%{V_spreadsheet_writeexcel_simple}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-WriteExcel-FromXML-%{V_spreadsheet_writeexcel_fromxml}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-WriteExcelXML-%{V_spreadsheet_writeexcelxml}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-ParseExcel-%{V_spreadsheet_parseexcel}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-ParseExcel-Simple-%{V_spreadsheet_parseexcel_simple}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-BasicRead-%{V_spreadsheet_basicread}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-ConvertAA-%{V_spreadsheet_convertaa}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Perl-%{V_spreadsheet_perl}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Engine-%{V_spreadsheet_engine}.tar.gz
+Source0:      http://www.cpan.org/authors/id/M/MS/MSCHWARTZ/OLE-Storage-%{V_ole_storage}.tar.gz
+Source1:      http://www.cpan.org/authors/id/J/JM/JMCNAMARA/OLE-Storage_Lite-%{V_ole_storage_lite}.tar.gz
+Source2:      http://www.cpan.org/authors/id/J/JM/JMCNAMARA/Spreadsheet-WriteExcel-%{V_spreadsheet_writeexcel}.tar.gz
+Source3:      http://www.cpan.org/authors/id/T/TM/TMTM/Spreadsheet-WriteExcel-Simple-%{V_spreadsheet_writeexcel_simple}.tar.gz
+Source4:      http://www.cpan.org/authors/id/B/BW/BWMCADAMS/Spreadsheet-WriteExcel-FromXML-%{V_spreadsheet_writeexcel_fromxml}.tar.gz
+Source5:      http://www.cpan.org/authors/id/J/JM/JMCNAMARA/Spreadsheet-WriteExcelXML-%{V_spreadsheet_writeexcelxml}.tar.gz
+Source6:      http://www.cpan.org/authors/id/J/JM/JMCNAMARA/Spreadsheet-ParseExcel-%{V_spreadsheet_parseexcel}.tar.gz
+Source7:      http://www.cpan.org/authors/id/T/TM/TMTM/Spreadsheet-ParseExcel-Simple-%{V_spreadsheet_parseexcel_simple}.tar.gz
+Source8:      http://www.cpan.org/authors/id/G/GN/GNG/Spreadsheet-BasicRead-%{V_spreadsheet_basicread}.tar.gz
+Source9:      http://www.cpan.org/authors/id/N/NK/NKH/Spreadsheet-ConvertAA-%{V_spreadsheet_convertaa}.tar.gz
+Source10:     http://www.cpan.org/authors/id/N/NK/NKH/Spreadsheet-Perl-%{V_spreadsheet_perl}.tar.gz
+Source11:     http://www.cpan.org/authors/id/T/TM/TMTM/Spreadsheet-Engine-%{V_spreadsheet_engine}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -87,62 +87,62 @@ PreReq:       perl-parse, perl-util, perl-term, perl-devel, perl-text
 %track
     prog perl-ole:OLE-Storage = {
         version   = %{V_ole_storage}
-        url       = http://www.cpan.org/modules/by-module/OLE/
+        url       = http://www.cpan.org/authors/id/M/MS/MSCHWARTZ/
         regex     = OLE-Storage-(__VER__)\.tar\.gz
     }
     prog perl-ole:OLE-Storage-Lite = {
         version   = %{V_ole_storage_lite}
-        url       = http://www.cpan.org/modules/by-module/OLE/
+        url       = http://www.cpan.org/authors/id/J/JM/JMCNAMARA/
         regex     = OLE-Storage_Lite-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-WriteExcel = {
         version   = %{V_spreadsheet_writeexcel}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/J/JM/JMCNAMARA/
         regex     = Spreadsheet-WriteExcel-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-WriteExcel-Simple = {
         version   = %{V_spreadsheet_writeexcel_simple}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = Spreadsheet-WriteExcel-Simple-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-WriteExcel-FromXML = {
         version   = %{V_spreadsheet_writeexcel_fromxml}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/B/BW/BWMCADAMS/
         regex     = Spreadsheet-WriteExcel-FromXML-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-WriteExcelXML = {
         version   = %{V_spreadsheet_writeexcelxml}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/J/JM/JMCNAMARA/
         regex     = Spreadsheet-WriteExcelXML-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-ParseExcel = {
         version   = %{V_spreadsheet_parseexcel}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/J/JM/JMCNAMARA/
         regex     = Spreadsheet-ParseExcel-(\d+.\d\d)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-ParseExcel-Simple = {
         version   = %{V_spreadsheet_parseexcel_simple}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = Spreadsheet-ParseExcel-Simple-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-BasicRead = {
         version   = %{V_spreadsheet_basicread}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/G/GN/GNG/
         regex     = Spreadsheet-BasicRead-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-ConvertAA = {
         version   = %{V_spreadsheet_convertaa}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/N/NK/NKH/
         regex     = Spreadsheet-ConvertAA-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-Perl = {
         version   = %{V_spreadsheet_perl}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/N/NK/NKH/
         regex     = Spreadsheet-Perl-(__VER__)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-Engine = {
         version   = %{V_spreadsheet_engine}
-        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        url       = http://www.cpan.org/authors/id/T/TM/TMTM/
         regex     = Spreadsheet-Engine-(__VER__)\.tar\.gz
     }
 
