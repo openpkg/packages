@@ -36,7 +36,7 @@
 %define       V_datetime                0.66
 %define       V_datetime_timezone       1.26
 %define       V_datetime_businesshours  1.01a
-%define       V_datetime_format_natural 0.91
+%define       V_datetime_format_natural 0.91_02
 %define       V_datetime_format_mail    0.3001
 %define       V_datetime_format_http    0.40
 %define       V_datetime_format_w3cdtf  0.05
