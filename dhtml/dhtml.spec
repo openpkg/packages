@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_prototype                1.6.1
+%define       V_prototype                1.7.0.0
 %define       V_rico                     1.1.2
 %define       V_rico_prototype           1.4
 %define       V_scriptaculous            1.8.3
@@ -53,7 +53,7 @@
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
 %define       V_jsolait                  2006-07-12
-%define       V_yui                      3.2.0
+%define       V_yui                      3.3.0pr3
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     p1-6-1_022508
