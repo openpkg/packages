@@ -24,8 +24,8 @@
 #   versions of individual parts
 %define       V_perl              5.12
 %define       V_net_ssleay        1.36
-%define       V_crypt_ssleay      0.57
-%define       V_io_socket_ssl     1.31
+%define       V_crypt_ssleay      0.58
+%define       V_io_socket_ssl     1.37
 
 #   package information
 Name:         perl-ssl
@@ -38,12 +38,12 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100415
+Release:      20101219
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/Net-SSLeay-%{V_net_ssleay}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-%{V_crypt_ssleay}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/IO/IO-Socket-SSL-%{V_io_socket_ssl}.tar.gz
+Source1:      http://www.cpan.org/authors/id/N/NA/NANIS/Crypt-SSLeay-%{V_crypt_ssleay}.tar.gz
+Source2:      http://www.cpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-%{V_io_socket_ssl}.tar.gz
 Patch0:       perl-ssl.patch
 
 #   build information
@@ -61,12 +61,12 @@ PreReq:       openssl, perl-ds, perl-mail
 %track
     prog perl-ssl:Crypt-SSLeay = {
         version   = %{V_crypt_ssleay}
-        url       = http://www.cpan.org/modules/by-module/Crypt/
+        url       = http://www.cpan.org/authors/id/N/NA/NANIS/
         regex     = Crypt-SSLeay-(__VER__)\.tar\.gz
     }
     prog perl-ssl:IO-Socket-SSL = {
         version   = %{V_io_socket_ssl}
-        url       = http://www.cpan.org/modules/by-module/IO/
+        url       = http://www.cpan.org/authors/id/S/SU/SULLR/
         regex     = IO-Socket-SSL-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-ssl:Net-SSLeay = {
@@ -96,7 +96,7 @@ PreReq:       openssl, perl-ds, perl-mail
 
     ( cd Crypt-SSLeay-%{V_crypt_ssleay}
       %{l_shtool} subst \
-          -e 's;\(@POSSIBLE_SSL_DIRS = qw(\)[^)]*\().*\)$;\1%{l_prefix}\2;' \
+          -e 's;qw(/usr);qw(%{l_prefix});' \
           Makefile.PL
     ) || exit $?
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
