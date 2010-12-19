@@ -61,7 +61,7 @@
 %define       V_xml_rss                 1.48
 %define       V_xml_sablotron           1.01
 %define       V_xml_sax                 0.96
-%define       V_xml_sax_base            1.02
+%define       V_xml_sax_base            1.04
 %define       V_xml_sax_expat           0.40
 %define       V_xml_sax_writer          0.53
 %define       V_xml_simple              2.18
@@ -73,12 +73,12 @@
 %define       V_xml_xpath_simple        0.05
 %define       V_xml_xpathengine         0.12
 %define       V_xml_xsh2                2.1.1
-%define       V_xml_xslt                0.48
+%define       V_xml_xslt                0.50_2
 %define       V_xml_xupdate_libxml      0.6.0
 %define       V_xml_dumper              0.81
 %define       V_xml_mini                1.38
 %define       V_xml_smart               1.6.9
-%define       V_xml_stream              1.23
+%define       V_xml_stream              1.23_04
 %define       V_xml_dt                  0.53
 %define       V_svg                     2.50
 %define       V_xml_elemental           2.11
