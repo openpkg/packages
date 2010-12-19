@@ -42,13 +42,3 @@ Index: HTML-Prototype-Useful-0.05/Makefile.PL
 +    NAME => 'HTML::Prototype::Useful',
 +);
 +
-Index: XML-Atom-0.19/Makefile.PL
---- XML-Atom-0.19/Makefile.PL.orig	2006-03-18 15:11:19 +0100
-+++ XML-Atom-0.19/Makefile.PL	2006-09-23 09:33:57 +0200
-@@ -39,6 +39,5 @@
- );
- 
- auto_include();
--auto_install();
- 
- &WriteAll;

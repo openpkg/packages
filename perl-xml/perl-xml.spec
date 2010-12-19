@@ -23,24 +23,24 @@
 
 #   versions of individual parts
 %define       V_perl                    5.12
-%define       V_html_parser             3.64
+%define       V_html_parser             3.68
 %define       V_html_simpleparse        0.12
 %define       V_html_table              2.08
 %define       V_html_tagreader          1.10
 %define       V_html_tagset             3.20
-%define       V_html_tree               3.23
-%define       V_html_treebuilder_xpath  0.11
+%define       V_html_tree               4.1
+%define       V_html_treebuilder_xpath  0.12
 %define       V_html_treebuilder_select 0.111
 %define       V_html_template           2.9
 %define       V_html_template_extension 0.26
 %define       V_html_email_obfuscate    1.00
 %define       V_html_prototype          1.48
 %define       V_html_prototype_useful   0.05
-%define       V_html_selector_xpath     0.03
-%define       V_html_element_extended   1.17
+%define       V_html_selector_xpath     0.04
+%define       V_html_element_extended   1.18
 %define       V_html_tableextract       2.10
 %define       V_css                     1.08
-%define       V_css_tiny                1.15
+%define       V_css_tiny                1.19
 %define       V_xml_dom                 1.44
 %define       V_xml_dom_lite            0.15
 %define       V_xml_dtdparser           2.01
@@ -53,21 +53,21 @@
 %define       V_xml_libxml_perl         0.08
 %define       V_xml_libxml_xpathcontext 0.07
 %define       V_xml_libxslt             1.70
-%define       V_xml_namespacesupport    1.09
+%define       V_xml_namespacesupport    1.11
 %define       V_xml_nodefilter          0.01
-%define       V_xml_parser              2.36
+%define       V_xml_parser              2.40
 %define       V_xml_quote               1.02
 %define       V_xml_regexp              0.03
-%define       V_xml_rss                 1.46
+%define       V_xml_rss                 1.48
 %define       V_xml_sablotron           1.01
 %define       V_xml_sax                 0.96
 %define       V_xml_sax_base            1.02
 %define       V_xml_sax_expat           0.40
-%define       V_xml_sax_writer          0.52
+%define       V_xml_sax_writer          0.53
 %define       V_xml_simple              2.18
 %define       V_xml_simpleobject_libxml 0.60
-%define       V_xml_twig                3.32
-%define       V_xml_writer              0.606
+%define       V_xml_twig                3.37
+%define       V_xml_writer              0.612
 %define       V_xml_writer_string       0.1
 %define       V_xml_xpath               1.13
 %define       V_xml_xpath_simple        0.05
@@ -78,15 +78,15 @@
 %define       V_xml_dumper              0.81
 %define       V_xml_mini                1.38
 %define       V_xml_smart               1.6.9
-%define       V_xml_stream              1.22
+%define       V_xml_stream              1.23
 %define       V_xml_dt                  0.53
-%define       V_svg                     2.49
-%define       V_xml_elemental           2.0
+%define       V_svg                     2.50
+%define       V_xml_elemental           2.11
 %define       V_xml_rss_parser          4.0
 %define       V_xml_rai                 1.301
-%define       V_xml_atom                0.19
-%define       V_xml_atom_filter         0.06
-%define       V_xml_atom_syndication    0.901
+%define       V_xml_atom                0.37
+%define       V_xml_atom_filter         0.07
+%define       V_xml_atom_syndication    0.942
 %define       V_xml_rss_fromatom        0.02
 
 #   package information
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   package options
 %option       with_libxml            no
@@ -119,71 +119,71 @@ Release:      20100414
 %endif
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/XML/XML-Parser-%{V_xml_parser}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/XML/XML-RegExp-%{V_xml_regexp}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/XML/XML-Simple-%{V_xml_simple}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/XML/XML-NamespaceSupport-%{V_xml_namespacesupport}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/XML/XML-SAX-%{V_xml_sax}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/XML/XML-SAX-Base-%{V_xml_sax_base}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/XML/XML-SAX-Expat-%{V_xml_sax_expat}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/XML/libxml-perl-%{V_xml_libxml_perl}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/XML/XML-DOM-%{V_xml_dom}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/XML/XML-XSLT-%{V_xml_xslt}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/XML/XML-Twig-%{V_xml_twig}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/XML/XML-XPath-%{V_xml_xpath}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/XML/XML-XPath-Simple-%{V_xml_xpath_simple}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/XML/XML-EasyOBJ-%{V_xml_easyobj}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/XML/XML-RSS-%{V_xml_rss}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/XML/XML-DTDParser-%{V_xml_dtdparser}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/XML/XML-Quote-%{V_xml_quote}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/XML/XML-Writer-%{V_xml_writer}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/XML/XML-Writer-String-%{V_xml_writer_string}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/XML/XML-NodeFilter-%{V_xml_nodefilter}.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/HTML/HTML-Tagset-%{V_html_tagset}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/HTML/HTML-Parser-%{V_html_parser}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/HTML/HTML-Tree-%{V_html_tree}.tar.gz
+Source0:      http://www.cpan.org/authors/id/C/CH/CHORNY/XML-Parser-%{V_xml_parser}.tar.gz
+Source1:      http://www.cpan.org/authors/id/T/TJ/TJMATHER/XML-RegExp-%{V_xml_regexp}.tar.gz
+Source2:      http://www.cpan.org/authors/id/G/GR/GRANTM/XML-Simple-%{V_xml_simple}.tar.gz
+Source3:      http://www.cpan.org/authors/id/P/PE/PERIGRIN/XML-NamespaceSupport-%{V_xml_namespacesupport}.tar.gz
+Source4:      http://www.cpan.org/authors/id/G/GR/GRANTM/XML-SAX-%{V_xml_sax}.tar.gz
+Source5:      http://www.cpan.org/authors/id/K/KH/KHAMPTON/XML-SAX-Base-%{V_xml_sax_base}.tar.gz
+Source6:      http://www.cpan.org/authors/id/B/BJ/BJOERN/XML-SAX-Expat-%{V_xml_sax_expat}.tar.gz
+Source7:      http://www.cpan.org/authors/id/K/KM/KMACLEOD/libxml-perl-%{V_xml_libxml_perl}.tar.gz
+Source8:      http://www.cpan.org/authors/id/T/TJ/TJMATHER/XML-DOM-%{V_xml_dom}.tar.gz
+Source9:      http://www.cpan.org/authors/id/J/JS/JSTOWE/XML-XSLT-%{V_xml_xslt}.tar.gz
+Source10:     http://www.cpan.org/authors/id/M/MI/MIROD/XML-Twig-%{V_xml_twig}.tar.gz
+Source11:     http://www.cpan.org/authors/id/M/MS/MSERGEANT/XML-XPath-%{V_xml_xpath}.tar.gz
+Source12:     http://www.cpan.org/authors/id/W/WH/WHYTEWOLF/XML-XPath-Simple-%{V_xml_xpath_simple}.tar.gz
+Source13:     http://www.cpan.org/authors/id/R/RH/RHANSON/XML-EasyOBJ-%{V_xml_easyobj}.tar.gz
+Source14:     http://www.cpan.org/authors/id/S/SH/SHLOMIF/XML-RSS-%{V_xml_rss}.tar.gz
+Source15:     http://www.cpan.org/authors/id/J/JE/JENDA/XML-DTDParser-%{V_xml_dtdparser}.tar.gz
+Source16:     http://www.cpan.org/authors/id/G/GD/GDSL/XML-Quote-%{V_xml_quote}.tar.gz
+Source17:     http://www.cpan.org/authors/id/J/JO/JOSEPHW/XML-Writer-%{V_xml_writer}.tar.gz
+Source18:     http://www.cpan.org/authors/id/S/SO/SOLIVER/XML-Writer-String-%{V_xml_writer_string}.tar.gz
+Source19:     http://www.cpan.org/authors/id/P/PH/PHISH/XML-NodeFilter-%{V_xml_nodefilter}.tar.gz
+Source20:     http://www.cpan.org/authors/id/P/PE/PETDANCE/HTML-Tagset-%{V_html_tagset}.tar.gz
+Source21:     http://www.cpan.org/authors/id/G/GA/GAAS/HTML-Parser-%{V_html_parser}.tar.gz
+Source22:     http://www.cpan.org/authors/id/J/JF/JFEARN/HTML-Tree-%{V_html_tree}.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/HTML/HTML-Table-%{V_html_table}.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/HTML/HTML-TagReader-%{V_html_tagreader}.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/HTML/HTML-SimpleParse-%{V_html_simpleparse}.tar.gz
+Source24:     http://www.cpan.org/authors/id/G/GU/GUS/HTML-TagReader-%{V_html_tagreader}.tar.gz
+Source25:     http://www.cpan.org/authors/id/K/KW/KWILLIAMS/HTML-SimpleParse-%{V_html_simpleparse}.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Common-%{V_xml_libxml_common}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Iterator-%{V_xml_libxml_iterator}.tar.gz
+Source27:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-LibXML-%{V_xml_libxml}.tar.gz
+Source28:     http://www.cpan.org/authors/id/P/PH/PHISH/XML-LibXML-Iterator-%{V_xml_libxml_iterator}.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-XPathContext-%{V_xml_libxml_xpathcontext}.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/XML/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
-Source31:     http://www.cpan.org/modules/by-module/XML/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
-Source32:     http://www.cpan.org/modules/by-module/XML/XML-XSH2-%{V_xml_xsh2}.tar.gz
-Source33:     http://www.cpan.org/modules/by-module/XML/XML-GDOME-%{V_xml_gdome}.tar.gz
-Source34:     http://www.cpan.org/modules/by-module/XML/XML-Dumper-%{V_xml_dumper}.tar.gz
-Source35:     http://www.cpan.org/modules/by-module/XML/XML-Mini-%{V_xml_mini}.tar.gz
-Source36:     http://www.cpan.org/modules/by-module/XML/XML-Smart-%{V_xml_smart}.tar.gz
-Source37:     http://www.cpan.org/modules/by-module/CSS/CSS-%{V_css}.tar.gz
-Source38:     http://www.cpan.org/modules/by-module/CSS/CSS-Tiny-%{V_css_tiny}.tar.gz
-Source39:     http://www.cpan.org/modules/by-module/HTML/HTML-Template-%{V_html_template}.tar.gz
-Source40:     http://www.cpan.org/modules/by-module/HTML/HTML-Template-Extension-%{V_html_template_extension}.tar.gz
-Source41:     http://www.cpan.org/modules/by-module/HTML/HTML-Email-Obfuscate-%{V_html_email_obfuscate}.tar.gz
-Source42:     http://www.cpan.org/modules/by-module/XML/XML-Stream-%{V_xml_stream}.tar.gz
+Source30:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
+Source31:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
+Source32:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-XSH2-%{V_xml_xsh2}.tar.gz
+Source33:     http://www.cpan.org/authors/id/T/TJ/TJMATHER/XML-GDOME-%{V_xml_gdome}.tar.gz
+Source34:     http://www.cpan.org/authors/id/M/MI/MIKEWONG/XML-Dumper-%{V_xml_dumper}.tar.gz
+Source35:     http://www.cpan.org/authors/id/P/PD/PDEEGAN/XML-Mini-%{V_xml_mini}.tar.gz
+Source36:     http://www.cpan.org/authors/id/G/GM/GMPASSOS/XML-Smart-%{V_xml_smart}.tar.gz
+Source37:     http://www.cpan.org/authors/id/I/IA/IAMCAL/CSS-%{V_css}.tar.gz
+Source38:     http://www.cpan.org/authors/id/A/AD/ADAMK/CSS-Tiny-%{V_css_tiny}.tar.gz
+Source39:     http://www.cpan.org/authors/id/S/SA/SAMTREGAR/HTML-Template-%{V_html_template}.tar.gz
+Source40:     http://www.cpan.org/authors/id/E/EB/EBRUNI/HTML-Template-Extension-%{V_html_template_extension}.tar.gz
+Source41:     http://www.cpan.org/authors/id/A/AD/ADAMK/HTML-Email-Obfuscate-%{V_html_email_obfuscate}.tar.gz
+Source42:     http://www.cpan.org/authors/id/D/DA/DAPATRICK/XML-Stream-%{V_xml_stream}.tar.gz
 Source43:     http://www.cpan.org/modules/by-module/XML/XML-DT-%{V_xml_dt}.tar.gz
-Source44:     http://www.cpan.org/modules/by-module/SVG/SVG-%{V_svg}.tar.gz
-Source45:     http://www.cpan.org/modules/by-module/HTML/HTML-Prototype-%{V_html_prototype}.tar.gz
-Source46:     http://www.cpan.org/modules/by-module/HTML/HTML-Prototype-Useful-%{V_html_prototype_useful}.tar.gz
-Source47:     http://www.cpan.org/modules/by-module/XML/XML-DOM-Lite-%{V_xml_dom_lite}.tar.gz
-Source48:     http://www.cpan.org/modules/by-module/XML/XML-XPathEngine-%{V_xml_xpathengine}.tar.gz
-Source49:     http://www.cpan.org/modules/by-module/XML/XML-Elemental-%{V_xml_elemental}.tar.gz
-Source50:     http://www.cpan.org/modules/by-module/XML/XML-RSS-Parser-%{V_xml_rss_parser}.tar.gz
-Source51:     http://www.cpan.org/modules/by-module/XML/XML-RAI-%{V_xml_rai}.tar.gz
-Source52:     http://www.cpan.org/modules/by-module/XML/XML-Atom-%{V_xml_atom}.tar.gz
-Source53:     http://www.cpan.org/modules/by-module/XML/XML-Atom-Filter-%{V_xml_atom_filter}.tar.gz
-Source54:     http://www.cpan.org/modules/by-module/XML/XML-Atom-Syndication-%{V_xml_atom_syndication}.tar.gz
-Source55:     http://www.cpan.org/modules/by-module/XML/XML-RSS-FromAtom-%{V_xml_rss_fromatom}.tar.gz
-Source56:     http://www.cpan.org/modules/by-module/XML/XML-SimpleObject-LibXML-%{V_xml_simpleobject_libxml}.tar.gz
-Source57:     http://www.cpan.org/modules/by-module/XML/XML-Sablotron-%{V_xml_sablotron}.tar.gz
-Source58:     http://www.cpan.org/modules/by-module/HTML/HTML-Selector-XPath-%{V_html_selector_xpath}.tar.gz
-Source59:     http://www.cpan.org/modules/by-module/HTML/HTML-TreeBuilder-XPath-%{V_html_treebuilder_xpath}.tar.gz
-Source60:     http://www.cpan.org/modules/by-module/HTML/HTML-TreeBuilder-Select-%{V_html_treebuilder_select}.tar.gz
-Source61:     http://www.cpan.org/modules/by-module/HTML/HTML-Element-Extended-%{V_html_element_extended}.tar.gz
-Source62:     http://www.cpan.org/modules/by-module/HTML/HTML-TableExtract-%{V_html_tableextract}.tar.gz
-Source63:     http://www.cpan.org/modules/by-module/XML/XML-SAX-Writer-%{V_xml_sax_writer}.tar.gz
-Source64:     http://www.cpan.org/modules/by-module/XML/XML-Filter-BufferText-%{V_xml_filter_buffertext}.tar.gz
+Source44:     http://www.cpan.org/authors/id/R/RO/RONAN/SVG-%{V_svg}.tar.gz
+Source45:     http://www.cpan.org/authors/id/E/ES/ESSKAR/HTML-Prototype-%{V_html_prototype}.tar.gz
+Source46:     http://www.cpan.org/authors/id/M/MR/MRAMBERG/HTML-Prototype-Useful-%{V_html_prototype_useful}.tar.gz
+Source47:     http://www.cpan.org/authors/id/R/RH/RHUNDT/XML-DOM-Lite-%{V_xml_dom_lite}.tar.gz
+Source48:     http://www.cpan.org/authors/id/M/MI/MIROD/XML-XPathEngine-%{V_xml_xpathengine}.tar.gz
+Source49:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-Elemental-%{V_xml_elemental}.tar.gz
+Source50:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-RSS-Parser-%{V_xml_rss_parser}.tar.gz
+Source51:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-RAI-%{V_xml_rai}.tar.gz
+Source52:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/XML-Atom-%{V_xml_atom}.tar.gz
+Source53:     http://www.cpan.org/authors/id/M/MA/MARKPASC/XML-Atom-Filter-%{V_xml_atom_filter}.tar.gz
+Source54:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-Atom-Syndication-%{V_xml_atom_syndication}.tar.gz
+Source55:     http://www.cpan.org/authors/id/M/MA/MARCUS/XML-RSS-FromAtom-%{V_xml_rss_fromatom}.tar.gz
+Source56:     http://www.cpan.org/authors/id/D/DB/DBRIAN/XML-SimpleObject-LibXML-%{V_xml_simpleobject_libxml}.tar.gz
+Source57:     http://www.cpan.org/authors/id/P/PA/PAVELH/XML-Sablotron-%{V_xml_sablotron}.tar.gz
+Source58:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/HTML-Selector-XPath-%{V_html_selector_xpath}.tar.gz
+Source59:     http://www.cpan.org/authors/id/M/MI/MIROD/HTML-TreeBuilder-XPath-%{V_html_treebuilder_xpath}.tar.gz
+Source60:     http://www.cpan.org/authors/id/R/RK/RKRIMEN/HTML-TreeBuilder-Select-%{V_html_treebuilder_select}.tar.gz
+Source61:     http://www.cpan.org/authors/id/M/MS/MSISK/HTML-Element-Extended-%{V_html_element_extended}.tar.gz
+Source62:     http://www.cpan.org/authors/id/M/MS/MSISK/HTML-TableExtract-%{V_html_tableextract}.tar.gz
+Source63:     http://www.cpan.org/authors/id/P/PE/PERIGRIN/XML-SAX-Writer-%{V_xml_sax_writer}.tar.gz
+Source64:     http://www.cpan.org/authors/id/R/RB/RBERJON/XML-Filter-BufferText-%{V_xml_filter_buffertext}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -282,12 +282,12 @@ PreReq:       sablotron
 %track
     prog perl-xml:HTML-Parser = {
         version   = %{V_html_parser}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/G/GA/GAAS/
         regex     = HTML-Parser-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-SimpleParse = {
         version   = %{V_html_simpleparse}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/K/KW/KWILLIAMS/
         regex     = HTML-SimpleParse-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Table = {
@@ -297,67 +297,67 @@ PreReq:       sablotron
     }
     prog perl-xml:HTML-TagReader = {
         version   = %{V_html_tagreader}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/G/GU/GUS/
         regex     = HTML-TagReader-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Tagset = {
         version   = %{V_html_tagset}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/P/PE/PETDANCE/
         regex     = HTML-Tagset-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Tree = {
         version   = %{V_html_tree}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/J/JF/JFEARN/
         regex     = HTML-Tree-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Template = {
         version   = %{V_html_template}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/S/SA/SAMTREGAR/
         regex     = HTML-Template-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Template-Extension = {
         version   = %{V_html_template_extension}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/E/EB/EBRUNI/
         regex     = HTML-Template-Extension-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Email-Obfuscate = {
         version   = %{V_html_email_obfuscate}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = HTML-Email-Obfuscate-(__VER__)\.tar\.gz
     }
     prog perl-xml:libxml-perl = {
         version   = %{V_xml_libxml_perl}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/K/KM/KMACLEOD/
         regex     = libxml-perl-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-DOM = {
         version   = %{V_xml_dom}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/T/TJ/TJMATHER/
         regex     = XML-DOM-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-DOM-Lite = {
         version   = %{V_xml_dom_lite}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/R/RH/RHUNDT/
         regex     = XML-DOM-Lite-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-DTDParser = {
         version   = %{V_xml_dtdparser}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/J/JE/JENDA/
         regex     = XML-DTDParser-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-EasyOBJ = {
         version   = %{V_xml_easyobj}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/R/RH/RHANSON/
         regex     = XML-EasyOBJ-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-GDOME = {
         version   = %{V_xml_gdome}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/T/TJ/TJMATHER/
         regex     = XML-GDOME-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXML = {
         version   = %{V_xml_libxml}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PA/PAJAS/
         regex     = XML-LibXML-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-xml:XML-LibXML-Common = {
@@ -367,7 +367,7 @@ PreReq:       sablotron
     }
     prog perl-xml:XML-LibXML-Iterator = {
         version   = %{V_xml_libxml_iterator}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PH/PHISH/
         regex     = XML-LibXML-Iterator-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXML-XPathContext = {
@@ -377,132 +377,132 @@ PreReq:       sablotron
     }
     prog perl-xml:XML-LibXSLT = {
         version   = %{V_xml_libxslt}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PA/PAJAS/
         regex     = XML-LibXSLT-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-NamespaceSupport = {
         version   = %{V_xml_namespacesupport}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PE/PERIGRIN/
         regex     = XML-NamespaceSupport-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-NodeFilter = {
         version   = %{V_xml_nodefilter}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PH/PHISH/
         regex     = XML-NodeFilter-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Parser = {
         version   = %{V_xml_parser}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/C/CH/CHORNY/
         regex     = XML-Parser-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Quote = {
         version   = %{V_xml_quote}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/G/GD/GDSL/
         regex     = XML-Quote-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-RegExp = {
         version   = %{V_xml_regexp}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/T/TJ/TJMATHER/
         regex     = XML-RegExp-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-RSS = {
         version   = %{V_xml_rss}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/S/SH/SHLOMIF/
         regex     = XML-RSS-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Sablotron = {
         version   = %{V_xml_sablotron}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PA/PAVELH/
         regex     = XML-Sablotron-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SAX = {
         version   = %{V_xml_sax}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/G/GR/GRANTM/
         regex     = XML-SAX-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SAX-Base = {
         version   = %{V_xml_sax_base}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/K/KH/KHAMPTON/
         regex     = XML-SAX-Base-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SAX-Expat = {
         version   = %{V_xml_sax_expat}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/B/BJ/BJOERN/
         regex     = XML-SAX-Expat-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SAX-Writer = {
         version   = %{V_xml_sax_writer}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PE/PERIGRIN/
         regex     = XML-SAX-Writer-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Simple = {
         version   = %{V_xml_simple}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/G/GR/GRANTM/
         regex     = XML-Simple-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Twig = {
         version   = %{V_xml_twig}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/M/MI/MIROD/
         regex     = XML-Twig-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Writer = {
         version   = %{V_xml_writer}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/J/JO/JOSEPHW/
         regex     = XML-Writer-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Writer-String = {
         version   = %{V_xml_writer_string}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/S/SO/SOLIVER/
         regex     = XML-Writer-String-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XPath = {
         version   = %{V_xml_xpath}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/M/MS/MSERGEANT/
         regex     = XML-XPath-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XPath-Simple = {
         version   = %{V_xml_xpath_simple}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/W/WH/WHYTEWOLF/
         regex     = XML-XPath-Simple-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XPathEngine = {
         version   = %{V_xml_xpathengine}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/M/MI/MIROD/
         regex     = XML-XPathEngine-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XSH2 = {
         version   = %{V_xml_xsh2}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PA/PAJAS/
         regex     = XML-XSH2-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XSLT = {
         version   = %{V_xml_xslt}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/J/JS/JSTOWE/
         regex     = XML-XSLT-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XUpdate-LibXML = {
         version   = %{V_xml_xupdate_libxml}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PA/PAJAS/
         regex     = XML-XUpdate-LibXML-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Dumper = {
         version   = %{V_xml_dumper}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/M/MI/MIKEWONG/
         regex     = XML-Dumper-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Mini = {
         version   = %{V_xml_mini}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/P/PD/PDEEGAN/
         regex     = XML-Mini-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Smart = {
         version   = %{V_xml_smart}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/G/GM/GMPASSOS/
         regex     = XML-Smart-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Stream = {
         version   = %{V_xml_stream}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/D/DA/DAPATRICK/
         regex     = XML-Stream-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-DT = {
@@ -512,62 +512,62 @@ PreReq:       sablotron
     }
     prog perl-xml:CSS = {
         version   = %{V_css}
-        url       = http://www.cpan.org/modules/by-module/CSS/
+        url       = http://www.cpan.org/authors/id/I/IA/IAMCAL/
         regex     = CSS-(__VER__)\.tar\.gz
     }
     prog perl-xml:CSS-Tiny = {
         version   = %{V_css_tiny}
-        url       = http://www.cpan.org/modules/by-module/CSS/
+        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = CSS-Tiny-(__VER__)\.tar\.gz
     }
     prog perl-xml:SVG = {
         version   = %{V_svg}
-        url       = http://www.cpan.org/modules/by-module/SVG/
+        url       = http://www.cpan.org/authors/id/R/RO/RONAN/
         regex     = SVG-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Prototype = {
         version   = %{V_html_prototype}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/E/ES/ESSKAR/
         regex     = HTML-Prototype-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Prototype-Useful = {
         version   = %{V_html_prototype_useful}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/M/MR/MRAMBERG/
         regex     = HTML-Prototype-Useful-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SimpleObject-LibXML = {
         version   = %{V_xml_simpleobject_libxml}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/D/DB/DBRIAN/
         regex     = XML-SimpleObject-LibXML-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Selector-XPath = {
         version   = %{V_html_selector_xpath}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/M/MI/MIYAGAWA/
         regex     = HTML-Selector-XPath-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-TreeBuilder-XPath = {
         version   = %{V_html_treebuilder_xpath}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/M/MI/MIROD/
         regex     = HTML-TreeBuilder-XPath-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-TreeBuilder-Select = {
         version   = %{V_html_treebuilder_select}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/R/RK/RKRIMEN/
         regex     = HTML-TreeBuilder-Select-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-Element-Extended = {
         version   = %{V_html_element_extended}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/M/MS/MSISK/
         regex     = HTML-Element-Extended-(__VER__)\.tar\.gz
     }
     prog perl-xml:HTML-TableExtract = {
         version   = %{V_html_tableextract}
-        url       = http://www.cpan.org/modules/by-module/HTML/
+        url       = http://www.cpan.org/authors/id/M/MS/MSISK/
         regex     = HTML-TableExtract-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Filter-BufferText = {
         version   = %{V_xml_filter_buffertext}
-        url       = http://www.cpan.org/modules/by-module/XML/
+        url       = http://www.cpan.org/authors/id/R/RB/RBERJON/
         regex     = XML-Filter-BufferText-(__VER__)\.tar\.gz
     }
 
