@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      LGPL
-Version:      2.2
-Release:      20090520
+Version:      2.9
+Release:      20101219
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gnutls/libtasn1-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/libtasn1/libtasn1-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libtasn1 = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gnutls/
+        url       = ftp://ftp.gnu.org/gnu/libtasn1/
         regex     = libtasn1-(__VER__)\.tar\.gz
     }
 
