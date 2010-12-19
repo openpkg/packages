@@ -24,12 +24,12 @@
 #   versions of individual parts
 %define       V_perl                         5.12
 %define       V_math_gmp                     2.06
-%define       V_math_mpfr                    2.03
-%define       V_math_bigint                  1.89
-%define       V_math_bigint_gmp              1.24
+%define       V_math_mpfr                    3.0
+%define       V_math_bigint                  1.99
+%define       V_math_bigint_gmp              1.32
 %define       V_math_bigint_constant         1.08
-%define       V_math_bigint_fastcalc         0.19
-%define       V_math_symbolic                0.603
+%define       V_math_bigint_fastcalc         0.24
+%define       V_math_symbolic                0.604
 %define       V_math_algebra_symbols         1.21
 %define       V_math_combinatorics           0.09
 %define       V_math_calc_units              1.07
@@ -50,28 +50,28 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   package options
 %option       with_gmp    no
 %option       with_mpfr   no
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Math/Math-GMP-%{V_math_gmp}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Math/Math-MPFR-%{V_math_mpfr}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Math/Math-BigInt-%{V_math_bigint}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Math/Math-BigInt-GMP-%{V_math_bigint_gmp}.tar.gz
+Source0:      http://www.cpan.org/authors/id/T/TU/TURNSTEP/Math-GMP-%{V_math_gmp}.tar.gz
+Source1:      http://www.cpan.org/authors/id/S/SI/SISYPHUS/Math-MPFR-%{V_math_mpfr}.tar.gz
+Source2:      http://www.cpan.org/authors/id/F/FL/FLORA/Math-BigInt-%{V_math_bigint}.tar.gz
+Source3:      http://www.cpan.org/authors/id/F/FL/FLORA/Math-BigInt-GMP-%{V_math_bigint_gmp}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Math/Math-BigInt-Constant-%{V_math_bigint_constant}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Math/Math-BigInt-FastCalc-%{V_math_bigint_fastcalc}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Math/Math-Symbolic-%{V_math_symbolic}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Math/Math-Algebra-Symbols-%{V_math_algebra_symbols}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Math/Math-Combinatorics-%{V_math_combinatorics}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Math/Math-Calc-Units-%{V_math_calc_units}.tar.gz
+Source5:      http://www.cpan.org/authors/id/F/FL/FLORA/Math-BigInt-FastCalc-%{V_math_bigint_fastcalc}.tar.gz
+Source6:      http://www.cpan.org/authors/id/S/SM/SMUELLER/Math-Symbolic-%{V_math_symbolic}.tar.gz
+Source7:      http://www.cpan.org/authors/id/P/PR/PRBRENAN/Math-Algebra-Symbols-%{V_math_algebra_symbols}.tar.gz
+Source8:      http://www.cpan.org/authors/id/A/AL/ALLENDAY/Math-Combinatorics-%{V_math_combinatorics}.tar.gz
+Source9:      http://www.cpan.org/authors/id/S/SF/SFINK/Math-Calc-Units-%{V_math_calc_units}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Math/Math-BaseCnv-%{V_math_basecnv}.tgz
-Source11:     http://www.cpan.org/modules/by-module/Math/Math-Interpolate-%{V_math_interpolate}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Math/Math-Derivative-%{V_math_derivative}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Math/Math-Spline-%{V_math_spline}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Math/Math-Round-%{V_math_round}.tar.gz
+Source11:     http://www.cpan.org/authors/id/B/BZ/BZAJAC/Math-Interpolate-%{V_math_interpolate}.tar.gz
+Source12:     http://www.cpan.org/authors/id/J/JA/JARW/Math-Derivative-%{V_math_derivative}.tar.gz
+Source13:     http://www.cpan.org/authors/id/J/JA/JARW/Math-Spline-%{V_math_spline}.tar.gz
+Source14:     http://www.cpan.org/authors/id/G/GR/GROMMEL/Math-Round-%{V_math_round}.tar.gz
 Patch0:       perl-math.patch
 
 #   build information
@@ -109,22 +109,22 @@ PreReq:       gmp, mpfr
 %track
     prog perl-math:Math-GMP = {
         version   = %{V_math_gmp}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/T/TU/TURNSTEP/
         regex     = Math-GMP-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-MPFR = {
         version   = %{V_math_mpfr}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/S/SI/SISYPHUS/
         regex     = Math-MPFR-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-BigInt = {
         version   = %{V_math_bigint}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/F/FL/FLORA/
         regex     = Math-BigInt-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-BigInt-GMP = {
         version   = %{V_math_bigint_gmp}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/F/FL/FLORA/
         regex     = Math-BigInt-GMP-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-BigInt-Constant = {
@@ -134,27 +134,27 @@ PreReq:       gmp, mpfr
     }
     prog perl-math:Math-BigInt-FastCalc = {
         version   = %{V_math_bigint_fastcalc}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/F/FL/FLORA/
         regex     = Math-BigInt-FastCalc-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-Symbolic = {
         version   = %{V_math_symbolic}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/S/SM/SMUELLER/
         regex     = Math-Symbolic-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-Algebra-Symbols = {
         version   = %{V_math_algebra_symbols}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/P/PR/PRBRENAN/
         regex     = Math-Algebra-Symbols-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-Combinatorics = {
         version   = %{V_math_combinatorics}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/A/AL/ALLENDAY/
         regex     = Math-Combinatorics-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-Calc-Units = {
         version   = %{V_math_calc_units}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/S/SF/SFINK/
         regex     = Math-Calc-Units-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-BaseCnv = {
@@ -164,22 +164,22 @@ PreReq:       gmp, mpfr
     }
     prog perl-math:Math-Interpolate = {
         version   = %{V_math_interpolate}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/B/BZ/BZAJAC/
         regex     = Math-Interpolate-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-Derivative = {
         version   = %{V_math_derivative}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/J/JA/JARW/
         regex     = Math-Derivative-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-Spline = {
         version   = %{V_math_spline}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/J/JA/JARW/
         regex     = Math-Spline-(__VER__)\.tar\.gz
     }
     prog perl-math:Math-Round = {
         version   = %{V_math_round}
-        url       = http://www.cpan.org/modules/by-module/Math/
+        url       = http://www.cpan.org/authors/id/G/GR/GROMMEL/
         regex     = Math-Round-(__VER__)\.tar\.gz
     }
 
