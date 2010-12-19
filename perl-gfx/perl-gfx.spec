@@ -23,18 +23,18 @@
 
 #   versions of individual parts
 %define       V_perl                    5.12
-%define       V_image_info              1.30
-%define       V_image_size              3.220
+%define       V_image_info              1.31
+%define       V_image_size              3.230
 %define       V_postscript              0.06
 %define       V_postscript_simple       0.07
 %define       V_postscript_simple_table 1.02
-%define       V_graph_easy              0.64
+%define       V_graph_easy              0.70
 %define       V_graph_easy_as_svg       0.23
 %define       V_pdf_api3                3.001
 %define       V_pdf_api2                0.73
 %define       V_pdf_api2_simple         1.1.4u
 %define       V_pdf_extract             3.04b
-%define       V_pdf_create              1.04
+%define       V_pdf_create              1.06
 %define       V_pdf_reuse               0.35
 %define       V_pdf_table               0.9.3
 
@@ -49,23 +49,23 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Image/Image-Size-%{V_image_size}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/PostScript/PostScript-%{V_postscript}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/PostScript/PostScript-Simple-%{V_postscript_simple}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/PostScript/PostScript-Simple-Table-%{V_postscript_simple_table}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Graph/Graph-Easy-%{V_graph_easy}.tar.gz
+Source0:      http://www.cpan.org/authors/id/S/SR/SREZIC/Image-Info-%{V_image_info}.tar.gz
+Source1:      http://www.cpan.org/authors/id/R/RJ/RJRAY/Image-Size-%{V_image_size}.tar.gz
+Source2:      http://www.cpan.org/authors/id/S/SH/SHAWNPW/PostScript-%{V_postscript}.tar.gz
+Source3:      http://www.cpan.org/authors/id/M/MC/MCNEWTON/PostScript-Simple-%{V_postscript_simple}.tar.gz
+Source4:      http://www.cpan.org/authors/id/M/MI/MITTI/PostScript-Simple-Table-%{V_postscript_simple_table}.tar.gz
+Source5:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Graph-Easy-%{V_graph_easy}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Graph/Graph-Easy-As_svg-%{V_graph_easy_as_svg}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/PDF/PDF-API2-%{V_pdf_api2}.tar.gz
+Source7:      http://www.cpan.org/authors/id/A/AR/AREIBENS/PDF-API2-%{V_pdf_api2}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/PDF/PDF-API2-Simple-%{V_pdf_api2_simple}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/PDF/PDF-Extract-%{V_pdf_extract}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/PDF/PDF-Create-%{V_pdf_create}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/PDF/PDF-Reuse-%{V_pdf_reuse}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/PDF/PDF-Table-%{V_pdf_table}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/PDF/PDF-API3-%{V_pdf_api3}.tar.gz
+Source10:     http://www.cpan.org/authors/id/M/MA/MARKUSB/PDF-Create-%{V_pdf_create}.tar.gz
+Source11:     http://www.cpan.org/authors/id/L/LA/LARSLUND/PDF-Reuse-%{V_pdf_reuse}.tar.gz
+Source12:     http://www.cpan.org/authors/id/O/OM/OMEGA/PDF-Table-%{V_pdf_table}.tar.gz
+Source13:     http://www.cpan.org/authors/id/O/OT/OTTO/PDF-API3-%{V_pdf_api3}.tar.gz
 Patch0:       perl-gfx.patch
 
 #   build information
@@ -94,32 +94,32 @@ PreReq:       perl-ds, perl-comp, perl-crypto
 %track
     prog perl-gfx:Image-Info = {
         version   = %{V_image_info}
-        url       = http://www.cpan.org/modules/by-module/Image/
+        url       = http://www.cpan.org/authors/id/S/SR/SREZIC/
         regex     = Image-Info-(__VER__)\.tar\.gz
     }
     prog perl-gfx:Image-Size = {
         version   = %{V_image_size}
-        url       = http://www.cpan.org/modules/by-module/Image/
+        url       = http://www.cpan.org/authors/id/R/RJ/RJRAY/
         regex     = Image-Size-(__VER__)\.tar\.gz
     }
     prog perl-gfx:Postscript = {
         version   = %{V_postscript}
-        url       = http://www.cpan.org/modules/by-module/PostScript/
+        url       = http://www.cpan.org/authors/id/S/SH/SHAWNPW/
         regex     = PostScript-(\d+\.\d+)\.tar\.gz
     }
     prog perl-gfx:Postscript-Simple = {
         version   = %{V_postscript_simple}
-        url       = http://www.cpan.org/modules/by-module/PostScript/
+        url       = http://www.cpan.org/authors/id/M/MC/MCNEWTON/
         regex     = PostScript-Simple-(\d+\.\d+)\.tar\.gz
     }
     prog perl-gfx:Postscript-Simple-Table = {
         version   = %{V_postscript_simple_table}
-        url       = http://www.cpan.org/modules/by-module/PostScript/
+        url       = http://www.cpan.org/authors/id/M/MI/MITTI/
         regex     = PostScript-Simple-Table-(\d+\.\d+)\.tar\.gz
     }
     prog perl-gfx:Graph-Easy = {
         version   = %{V_graph_easy}
-        url       = http://www.cpan.org/modules/by-module/Graph/
+        url       = http://www.cpan.org/authors/id/S/SH/SHLOMIF/
         regex     = Graph-Easy-(__VER__)\.tar\.gz
     }
     prog perl-gfx:Graph-Easy-As-SVG = {
@@ -129,12 +129,12 @@ PreReq:       perl-ds, perl-comp, perl-crypto
     }
     prog perl-gfx:PDF-API3 = {
         version   = %{V_pdf_api3}
-        url       = http://www.cpan.org/modules/by-module/PDF/
+        url       = http://www.cpan.org/authors/id/O/OT/OTTO/
         regex     = PDF-API3-(__VER__)\.tar\.gz
     }
     prog perl-gfx:PDF-API2 = {
         version   = %{V_pdf_api2}
-        url       = http://www.cpan.org/modules/by-module/PDF/
+        url       = http://www.cpan.org/authors/id/A/AR/AREIBENS/
         regex     = PDF-API2-(__VER__)\.tar\.gz
     }
     prog perl-gfx:PDF-API2-Simple = {
@@ -149,17 +149,17 @@ PreReq:       perl-ds, perl-comp, perl-crypto
     }
     prog perl-gfx:PDF-Create = {
         version   = %{V_pdf_create}
-        url       = http://www.cpan.org/modules/by-module/PDF/
+        url       = http://www.cpan.org/authors/id/M/MA/MARKUSB/
         regex     = PDF-Create-(__VER__)\.tar\.gz
     }
     prog perl-gfx:PDF-Reuse = {
         version   = %{V_pdf_reuse}
-        url       = http://www.cpan.org/modules/by-module/PDF/
+        url       = http://www.cpan.org/authors/id/L/LA/LARSLUND/
         regex     = PDF-Reuse-(__VER__)\.tar\.gz
     }
     prog perl-gfx:PDF-Table = {
         version   = %{V_pdf_table}
-        url       = http://www.cpan.org/modules/by-module/PDF/
+        url       = http://www.cpan.org/authors/id/O/OM/OMEGA/
         regex     = PDF-Table-(__VER__)\.tar\.gz
     }
 
