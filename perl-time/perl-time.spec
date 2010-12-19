@@ -23,26 +23,26 @@
 
 #   versions of individual parts
 %define       V_perl                    5.12
-%define       V_time_date               1.18
-%define       V_time_hires              1.9719
+%define       V_time_date               1.20
+%define       V_time_hires              1.9721
 %define       V_time_local              1.1901
-%define       V_date_manip              6.04
+%define       V_date_manip              6.20
 %define       V_date_calc               6.3
-%define       V_class_date              1.1.9
+%define       V_class_date              1.1.10
 %define       V_benchmark_timer         0.7102
 %define       V_time_modules            2006.0814
 %define       V_time_tai64              2.11
-%define       V_datetime_locale         0.44
-%define       V_datetime                0.4501
-%define       V_datetime_timezone       1.05
+%define       V_datetime_locale         0.45
+%define       V_datetime                0.66
+%define       V_datetime_timezone       1.26
 %define       V_datetime_businesshours  1.01a
-%define       V_datetime_format_natural 0.81
+%define       V_datetime_format_natural 0.91
 %define       V_datetime_format_mail    0.3001
-%define       V_datetime_format_http    0.38
+%define       V_datetime_format_http    0.40
 %define       V_datetime_format_w3cdtf  0.05
-%define       V_time_piece              1.15
+%define       V_time_piece              1.20
 %define       V_time_duration           1.06
-%define       V_time_progress           1.5
+%define       V_time_progress           1.7
 
 #   package information
 Name:         perl-time
@@ -55,29 +55,29 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Time/Time-HiRes-%{V_time_hires}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Time/Time-Local-%{V_time_local}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Date/Date-Manip-%{V_date_manip}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Date/Date-Calc-%{V_date_calc}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Class/Class-Date-%{V_class_date}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Benchmark/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
+Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/TimeDate-%{V_time_date}.tar.gz
+Source1:      http://www.cpan.org/authors/id/J/JH/JHI/Time-HiRes-%{V_time_hires}.tar.gz
+Source2:      http://www.cpan.org/authors/id/D/DR/DROLSKY/Time-Local-%{V_time_local}.tar.gz
+Source3:      http://www.cpan.org/authors/id/S/SB/SBECK/Date-Manip-%{V_date_manip}.tar.gz
+Source4:      http://www.cpan.org/authors/id/S/ST/STBEY/Date-Calc-%{V_date_calc}.tar.gz
+Source5:      http://www.cpan.org/authors/id/D/DL/DLUX/Class-Date-%{V_class_date}.tar.gz
+Source6:      http://www.cpan.org/authors/id/D/DC/DCOPPIT/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Time/Time-modules-%{V_time_modules}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Time/Time-TAI64-%{V_time_tai64}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/DateTime/DateTime-Locale-%{V_datetime_locale}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/DateTime/DateTime-%{V_datetime}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/DateTime/DateTime-TimeZone-%{V_datetime_timezone}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Time/Time-Piece-%{V_time_piece}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Time/Time-Duration-%{V_time_duration}.tar.gz
+Source8:      http://www.cpan.org/authors/id/J/JO/JOVAL/Time-TAI64-%{V_time_tai64}.tar.gz
+Source9:      http://www.cpan.org/authors/id/D/DR/DROLSKY/DateTime-Locale-%{V_datetime_locale}.tar.gz
+Source10:     http://www.cpan.org/authors/id/D/DR/DROLSKY/DateTime-%{V_datetime}.tar.gz
+Source11:     http://www.cpan.org/authors/id/D/DR/DROLSKY/DateTime-TimeZone-%{V_datetime_timezone}.tar.gz
+Source12:     http://www.cpan.org/authors/id/M/MS/MSERGEANT/Time-Piece-%{V_time_piece}.tar.gz
+Source13:     http://www.cpan.org/authors/id/A/AV/AVIF/Time-Duration-%{V_time_duration}.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/DateTime/DateTime-BusinessHours-%{V_datetime_businesshours}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/DateTime/DateTime-Format-Natural-%{V_datetime_format_natural}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/DateTime/DateTime-Format-Mail-%{V_datetime_format_mail}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/DateTime/DateTime-Format-HTTP-%{V_datetime_format_http}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/DateTime/DateTime-Format-W3CDTF-%{V_datetime_format_w3cdtf}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/Time/Time-Progress-%{V_time_progress}.tar.gz
+Source15:     http://www.cpan.org/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-%{V_datetime_format_natural}.tar.gz
+Source16:     http://www.cpan.org/authors/id/D/DR/DROLSKY/DateTime-Format-Mail-%{V_datetime_format_mail}.tar.gz
+Source17:     http://www.cpan.org/authors/id/C/CK/CKRAS/DateTime-Format-HTTP-%{V_datetime_format_http}.tar.gz
+Source18:     http://www.cpan.org/authors/id/D/DR/DROLSKY/DateTime-Format-W3CDTF-%{V_datetime_format_w3cdtf}.tar.gz
+Source19:     http://www.cpan.org/authors/id/C/CA/CADE/Time-Progress-%{V_time_progress}.tar.gz
 Patch0:       perl-time.patch
 
 #   build information
@@ -112,22 +112,22 @@ PreReq:       perl-util, perl-ds, perl-stats, perl-module
 %track
     prog perl-time:Benchmark-Timer = {
         version   = %{V_benchmark_timer}
-        url       = http://www.cpan.org/modules/by-module/Benchmark/
+        url       = http://www.cpan.org/authors/id/D/DC/DCOPPIT/
         regex     = Benchmark-Timer-(__VER__)\.tar\.gz
     }
     prog perl-time:Class-Date = {
         version   = %{V_class_date}
-        url       = http://www.cpan.org/modules/by-module/Class/
+        url       = http://www.cpan.org/authors/id/D/DL/DLUX/
         regex     = Class-Date-(__VER__)\.tar\.gz
     }
     prog perl-time:Date-Calc = {
         version   = %{V_date_calc}
-        url       = http://www.cpan.org/modules/by-module/Date/
+        url       = http://www.cpan.org/authors/id/S/ST/STBEY/
         regex     = Date-Calc-(__VER__)\.tar\.gz
     }
     prog perl-time:DateManip = {
         version   = %{V_date_manip}
-        url       = http://www.cpan.org/modules/by-module/Date/
+        url       = http://www.cpan.org/authors/id/S/SB/SBECK/
         regex     = Date-Manip-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-modules = {
@@ -137,37 +137,37 @@ PreReq:       perl-util, perl-ds, perl-stats, perl-module
     }
     prog perl-time:Time-HiRes = {
         version   = %{V_time_hires}
-        url       = http://www.cpan.org/modules/by-module/Time/
+        url       = http://www.cpan.org/authors/id/J/JH/JHI/
         regex     = Time-HiRes-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-Local = {
         version   = %{V_time_local}
-        url       = http://www.cpan.org/modules/by-module/Time/
+        url       = http://www.cpan.org/authors/id/D/DR/DROLSKY/
         regex     = Time-Local-(__VER__)\.tar\.gz
     }
     prog perl-time:TimeDate = {
         version   = %{V_time_date}
-        url       = http://www.cpan.org/modules/by-module/Time/
+        url       = http://www.cpan.org/authors/id/G/GB/GBARR/
         regex     = TimeDate-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-TAI64 = {
         version   = %{V_time_tai64}
-        url       = http://www.cpan.org/modules/by-module/Time/
+        url       = http://www.cpan.org/authors/id/J/JO/JOVAL/
         regex     = Time-TAI64-(__VER__)\.tar\.gz
     }
     prog perl-time:DateTime = {
         version   = %{V_datetime}
-        url       = http://www.cpan.org/modules/by-module/DateTime/
+        url       = http://www.cpan.org/authors/id/D/DR/DROLSKY/
         regex     = DateTime-(\d+\.\d\d\d\d)\.tar\.gz
     }
     prog perl-time:DateTime-Locale = {
         version   = %{V_datetime_locale}
-        url       = http://www.cpan.org/modules/by-module/DateTime/
+        url       = http://www.cpan.org/authors/id/D/DR/DROLSKY/
         regex     = DateTime-Locale-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-time:DateTime-TimeZone = {
         version   = %{V_datetime_timezone}
-        url       = http://www.cpan.org/modules/by-module/DateTime/
+        url       = http://www.cpan.org/authors/id/D/DR/DROLSKY/
         regex     = DateTime-TimeZone-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-time:DateTime-BusinessHours = {
@@ -177,37 +177,37 @@ PreReq:       perl-util, perl-ds, perl-stats, perl-module
     }
     prog perl-time:DateTime-Format-Natural = {
         version   = %{V_datetime_format_natural}
-        url       = http://www.cpan.org/modules/by-module/DateTime/
+        url       = http://www.cpan.org/authors/id/S/SC/SCHUBIGER/
         regex     = DateTime-Format-Natural-(__VER__)\.tar\.gz
     }
     prog perl-time:DateTime-Format-Mail = {
         version   = %{V_datetime_format_mail}
-        url       = http://www.cpan.org/modules/by-module/DateTime/
+        url       = http://www.cpan.org/authors/id/D/DR/DROLSKY/
         regex     = DateTime-Format-Mail-(__VER__)\.tar\.gz
     }
     prog perl-time:DateTime-Format-HTTP = {
         version   = %{V_datetime_format_http}
-        url       = http://www.cpan.org/modules/by-module/DateTime/
+        url       = http://www.cpan.org/authors/id/C/CK/CKRAS/
         regex     = DateTime-Format-HTTP-(__VER__)\.tar\.gz
     }
     prog perl-time:DateTime-Format-W3CDTF = {
         version   = %{V_datetime_format_w3cdtf}
-        url       = http://www.cpan.org/modules/by-module/DateTime/
+        url       = http://www.cpan.org/authors/id/D/DR/DROLSKY/
         regex     = DateTime-Format-W3CDTF-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-Piece = {
         version   = %{V_time_piece}
-        url       = http://www.cpan.org/modules/by-module/Time/
+        url       = http://www.cpan.org/authors/id/M/MS/MSERGEANT/
         regex     = Time-Piece-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-Duration = {
         version   = %{V_time_duration}
-        url       = http://www.cpan.org/modules/by-module/Time/
+        url       = http://www.cpan.org/authors/id/A/AV/AVIF/
         regex     = Time-Duration-(__VER__)\.tar\.gz
     }
     prog perl-time:Time-Progress = {
         version   = %{V_time_progress}
-        url       = http://www.cpan.org/modules/by-module/Time/
+        url       = http://www.cpan.org/authors/id/C/CA/CADE/
         regex     = Time-Progress-(__VER__)\.tar\.gz
     }
 
