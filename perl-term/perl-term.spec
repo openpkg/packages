@@ -30,15 +30,15 @@
 %define       V_term_vt102         0.91
 %define       V_term_ansiscreen    1.42
 %define       V_term_ansicolor     3.00
-%define       V_term_readline_gnu  1.19
+%define       V_term_readline_gnu  1.20
 %define       V_term_readline_perl 1.0303
 %define       V_term_progressbar   2.09
 %define       V_term_statusbar     1.18
 %define       V_term_prompt        1.04
 %define       V_term_readpassword  0.11
 %define       V_term_menus         1.32
-%define       V_io_tty             1.08
-%define       V_io_stty            .02
+%define       V_io_tty             1.10
+%define       V_io_stty            0.03
 %define       V_io_stty            .02
 
 #   package information
@@ -52,24 +52,24 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Term/Term-InKey-%{V_term_inkey}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Term/Term-Size-%{V_term_size}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Term/Term-Query-%{V_term_query}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Term/Term-ANSIScreen-%{V_term_ansiscreen}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Term/Term-VT102-%{V_term_vt102}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/IO/IO-Tty-%{V_io_tty}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/IO/IO-Stty-%{V_io_stty}.tar.gz
+Source0:      http://www.cpan.org/authors/id/J/JS/JSTOWE/TermReadKey-%{V_term_readkey}.tar.gz
+Source1:      http://www.cpan.org/authors/id/R/RA/RAZINF/Term-InKey-%{V_term_inkey}.tar.gz
+Source2:      http://www.cpan.org/authors/id/F/FE/FERREIRA/Term-Size-%{V_term_size}.tar.gz
+Source3:      http://www.cpan.org/authors/id/A/AK/AKSTE/Term-Query-%{V_term_query}.tar.gz
+Source5:      http://www.cpan.org/authors/id/A/AU/AUTRIJUS/Term-ANSIScreen-%{V_term_ansiscreen}.tar.gz
+Source4:      http://www.cpan.org/authors/id/A/AJ/AJWOOD/Term-VT102-%{V_term_vt102}.tar.gz
+Source6:      http://www.cpan.org/authors/id/T/TO/TODDR/IO-Tty-%{V_io_tty}.tar.gz
+Source7:      http://www.cpan.org/authors/id/T/TO/TODDR/IO-Stty-%{V_io_stty}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Perl-%{V_term_readline_perl}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Gnu-%{V_term_readline_gnu}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Term/Term-ProgressBar-%{V_term_progressbar}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Term/Term-StatusBar-%{V_term_statusbar}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Term/Term-Prompt-%{V_term_prompt}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Term/Term-ReadPassword-%{V_term_readpassword}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Term/Term-Menus-%{V_term_menus}.tar.gz
+Source9:      http://www.cpan.org/authors/id/H/HA/HAYASHI/Term-ReadLine-Gnu-%{V_term_readline_gnu}.tar.gz
+Source10:     http://www.cpan.org/authors/id/F/FL/FLUFFY/Term-ProgressBar-%{V_term_progressbar}.tar.gz
+Source11:     http://www.cpan.org/authors/id/S/SH/SHAYH/Term-StatusBar-%{V_term_statusbar}.tar.gz
+Source12:     http://www.cpan.org/authors/id/P/PE/PERSICOM/Term-Prompt-%{V_term_prompt}.tar.gz
+Source13:     http://www.cpan.org/authors/id/P/PH/PHOENIX/Term-ReadPassword-%{V_term_readpassword}.tar.gz
+Source14:     http://www.cpan.org/authors/id/R/RE/REEDFISH/Term-Menus-%{V_term_menus}.tar.gz
 Source15:     http://www.cpan.org/authors/id/R/RR/RRA/ANSIColor-%{V_term_ansicolor}.tar.gz
 Patch0:       perl-term.patch
 
@@ -102,17 +102,17 @@ PreReq:       readline, ncurses, perl-module
 %track
     prog perl-term:IO-Stty = {
         version   = %{V_io_stty}
-        url       = http://www.cpan.org/modules/by-module/IO/
+        url       = http://www.cpan.org/authors/id/T/TO/TODDR/
         regex     = IO-Stty-(__VER__)\.tar\.gz
     }
     prog perl-term:IO-Tty = {
         version   = %{V_io_tty}
-        url       = http://www.cpan.org/modules/by-module/IO/
+        url       = http://www.cpan.org/authors/id/T/TO/TODDR/
         regex     = IO-Tty-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ANSIScreen = {
         version   = %{V_term_ansiscreen}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/A/AU/AUTRIJUS/
         regex     = Term-ANSIScreen-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ANSIColor = {
@@ -122,17 +122,17 @@ PreReq:       readline, ncurses, perl-module
     }
     prog perl-term:Term-InKey = {
         version   = %{V_term_inkey}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/R/RA/RAZINF/
         regex     = Term-InKey-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-Query = {
         version   = %{V_term_query}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/A/AK/AKSTE/
         regex     = Term-Query-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ReadLine-Gnu = {
         version   = %{V_term_readline_gnu}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/H/HA/HAYASHI/
         regex     = Term-ReadLine-Gnu-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ReadLine-Perl = {
@@ -142,42 +142,42 @@ PreReq:       readline, ncurses, perl-module
     }
     prog perl-term:Term-Size = {
         version   = %{V_term_size}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/F/FE/FERREIRA/
         regex     = Term-Size-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-VT102 = {
         version   = %{V_term_vt102}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/A/AJ/AJWOOD/
         regex     = Term-VT102-(__VER__)\.tar\.gz
     }
     prog perl-term:TermReadKey = {
         version   = %{V_term_readkey}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/J/JS/JSTOWE/
         regex     = TermReadKey-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ProgressBar = {
         version   = %{V_term_progressbar}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/F/FL/FLUFFY/
         regex     = Term-ProgressBar-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-StatusBar = {
         version   = %{V_term_statusbar}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/S/SH/SHAYH/
         regex     = Term-StatusBar-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-Prompt = {
         version   = %{V_term_prompt}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/P/PE/PERSICOM/
         regex     = Term-Prompt-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-ReadPassword = {
         version   = %{V_term_readpassword}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/P/PH/PHOENIX/
         regex     = Term-ReadPassword-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-Menus = {
         version   = %{V_term_menus}
-        url       = http://www.cpan.org/modules/by-module/Term/
+        url       = http://www.cpan.org/authors/id/R/RE/REEDFISH/
         regex     = Term-Menus-(__VER__)\.tar\.gz
     }
 
