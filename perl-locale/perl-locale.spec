@@ -24,17 +24,17 @@
 #   versions of individual parts
 %define       V_perl                         5.12
 %define       V_i18n_langtags                0.35
-%define       V_encode                       2.39
+%define       V_encode                       2.40
 %define       V_encode_newlines              0.04
 %define       V_encode_registry              0.13
 %define       V_libintl_perl                 1.20
 %define       V_gettext                      1.05
 %define       V_locale_po                    0.21
-%define       V_locale_maketext              1.13
+%define       V_locale_maketext              1.17
 %define       V_locale_maketext_fuzzy        0.10
-%define       V_locale_maketext_lexicon      0.77
+%define       V_locale_maketext_lexicon      0.83
 %define       V_locale_maketext_simple       0.21
-%define       V_locale_codes                 2.07
+%define       V_locale_codes                 3.15
 %define       V_locale_subcountry            1.41
 %define       V_locale_keyedtext             1.73.0
 %define       V_text_iconv                   1.7
@@ -50,24 +50,24 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20100414
+Release:      20101219
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/I18N/I18N-LangTags-%{V_i18n_langtags}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Encode/Encode-%{V_encode}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Encode/Encode-Newlines-%{V_encode_newlines}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Encode/Encode-Registry-%{V_encode_registry}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Locale/libintl-perl-%{V_libintl_perl}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Locale/gettext-%{V_gettext}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Locale/Locale-PO-%{V_locale_po}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Locale/Locale-Maketext-%{V_locale_maketext}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Locale/Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Locale/Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Locale/Locale-Maketext-Simple-%{V_locale_maketext_simple}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Locale/Locale-Codes-%{V_locale_codes}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Locale/Locale-SubCountry-%{V_locale_subcountry}.tar.gz
+Source1:      http://www.cpan.org/authors/id/D/DA/DANKOGAI/Encode-%{V_encode}.tar.gz
+Source2:      http://www.cpan.org/authors/id/A/AU/AUDREYT/Encode-Newlines-%{V_encode_newlines}.tar.gz
+Source3:      http://www.cpan.org/authors/id/M/MH/MHOSKEN/Encode-Registry-%{V_encode_registry}.tar.gz
+Source4:      http://www.cpan.org/authors/id/G/GU/GUIDO/libintl-perl-%{V_libintl_perl}.tar.gz
+Source5:      http://www.cpan.org/authors/id/P/PV/PVANDRY/gettext-%{V_gettext}.tar.gz
+Source6:      http://www.cpan.org/authors/id/K/KE/KEN/Locale-PO-%{V_locale_po}.tar.gz
+Source7:      http://www.cpan.org/authors/id/T/TO/TODDR/Locale-Maketext-%{V_locale_maketext}.tar.gz
+Source8:      http://www.cpan.org/authors/id/A/AU/AUDREYT/Locale-Maketext-Fuzzy-%{V_locale_maketext_fuzzy}.tar.gz
+Source9:      http://www.cpan.org/authors/id/D/DR/DRTECH/Locale-Maketext-Lexicon-%{V_locale_maketext_lexicon}.tar.gz
+Source10:     http://www.cpan.org/authors/id/J/JE/JESSE/Locale-Maketext-Simple-%{V_locale_maketext_simple}.tar.gz
+Source11:     http://www.cpan.org/authors/id/S/SB/SBECK/Locale-Codes-%{V_locale_codes}.tar.gz
+Source12:     http://www.cpan.org/authors/id/K/KI/KIMRYAN/Locale-SubCountry-%{V_locale_subcountry}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Locale/DUNCAND/Locale-KeyedText-v%{V_locale_keyedtext}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Text/Text-Iconv-%{V_text_iconv}.tar.gz
+Source14:     http://www.cpan.org/authors/id/M/MP/MPIOTR/Text-Iconv-%{V_text_iconv}.tar.gz
 Patch0:       perl-locale.patch
 
 #   build information
@@ -102,62 +102,62 @@ PreReq:       perl-util, gettext, libiconv
     }
     prog perl-locale:Encode = {
         version   = %{V_encode}
-        url       = http://www.cpan.org/modules/by-module/Encode/
+        url       = http://www.cpan.org/authors/id/D/DA/DANKOGAI/
         regex     = Encode-(__VER__)\.tar\.gz
     }
     prog perl-locale:Encode-Newlines = {
         version   = %{V_encode_newlines}
-        url       = http://www.cpan.org/modules/by-module/Encode/
+        url       = http://www.cpan.org/authors/id/A/AU/AUDREYT/
         regex     = Encode-Newlines-(__VER__)\.tar\.gz
     }
     prog perl-locale:Encode-Registry = {
         version   = %{V_encode_registry}
-        url       = http://www.cpan.org/modules/by-module/Encode/
+        url       = http://www.cpan.org/authors/id/M/MH/MHOSKEN/
         regex     = Encode-Registry-(__VER__)\.tar\.gz
     }
     prog perl-locale:libintl-perl = {
         version   = %{V_libintl_perl}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/G/GU/GUIDO/
         regex     = libintl-perl-(__VER__)\.tar\.gz
     }
     prog perl-locale:gettext = {
         version   = %{V_gettext}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/P/PV/PVANDRY/
         regex     = gettext-(__VER__)\.tar\.gz
     }
     prog perl-locale:Locale-PO = {
         version   = %{V_locale_po}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/K/KE/KEN/
         regex     = Locale-PO-(__VER__)\.tar\.gz
     }
     prog perl-locale:Locale-Maketext = {
         version   = %{V_locale_maketext}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/T/TO/TODDR/
         regex     = Locale-Maketext-(__VER__)\.tar\.gz
     }
     prog perl-locale:Locale-Maketext-Fuzzy = {
         version   = %{V_locale_maketext_fuzzy}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/A/AU/AUDREYT/
         regex     = Locale-Maketext-Fuzzy-(__VER__)\.tar\.gz
     }
     prog perl-locale:Locale-Maketext-Lexicon = {
         version   = %{V_locale_maketext_lexicon}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/D/DR/DRTECH/
         regex     = Locale-Maketext-Lexicon-(__VER__)\.tar\.gz
     }
     prog perl-locale:Locale-Maketext-Simple = {
         version   = %{V_locale_maketext_simple}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/J/JE/JESSE/
         regex     = Locale-Maketext-Simple-(__VER__)\.tar\.gz
     }
     prog perl-locale:Locale-Codes = {
         version   = %{V_locale_codes}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/S/SB/SBECK/
         regex     = Locale-Codes-(__VER__)\.tar\.gz
     }
     prog perl-locale:Locale-SubCountry = {
         version   = %{V_locale_subcountry}
-        url       = http://www.cpan.org/modules/by-module/Locale/
+        url       = http://www.cpan.org/authors/id/K/KI/KIMRYAN/
         regex     = Locale-SubCountry-(__VER__)\.tar\.gz
     }
     prog perl-locale:Locale-KeyedText = {
@@ -167,7 +167,7 @@ PreReq:       perl-util, gettext, libiconv
     }
     prog perl-locale:Text-Iconv = {
         version   = %{V_text_iconv}
-        url       = http://www.cpan.org/modules/by-module/Text/
+        url       = http://www.cpan.org/authors/id/M/MP/MPIOTR/
         regex     = Text-Iconv-(__VER__)\.tar\.gz
     }
 
