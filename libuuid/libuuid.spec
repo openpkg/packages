@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.41
-%define       V_minor 9
+%define       V_minor 13
 
 #   package information
 Name:         libuuid
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090930
+Release:      20101219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}.%{V_minor}.tar.gz
@@ -71,6 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
       GREP="grep" \
       ./configure \
           --prefix=%{l_prefix}
+      %{l_make} %{l_mflags} uuid.h
       %{l_make} %{l_mflags} libuuid.a
     ) || exit $?
     ( cd misc
