@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_cego     2.7.5
-%define       V_lfc      1.1.33
+%define       V_lfc      1.1.36
 %define       V_lfcxml   1.0.24
 %define       V_jdbc     1.3.0
 
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20101212
+Release:      20101219
 
 #   package options
 %option       with_jdbc   no
@@ -76,7 +76,7 @@ PreReq:       java, JAVA-JDK
     prog cego:lfc = {
         version   = %{V_lfc}
         url       = http://www.lemke-it.com/opensource.html
-        regex     = base-(__VER__)\.tar\.gz
+        regex     = lfc-(__VER__)\.tar\.gz
     }
     prog cego:lfcxml = {
         version   = %{V_lfcxml}

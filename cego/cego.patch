@@ -457,9 +457,9 @@ Index: cego-2.7.5/src/Makefile.in
 -cgwrap.o: cgwrap.cc
 \ No newline at end of file
 +cgwrap.o: cgwrap.cc
-Index: lfc-1.1.33/src/Bitmap.cc
---- lfc-1.1.33/src/Bitmap.cc.orig	2010-08-15 13:48:09.000000000 +0200
-+++ lfc-1.1.33/src/Bitmap.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/Bitmap.cc
+--- lfc-1.1.36/src/Bitmap.cc.orig	2010-08-15 13:48:09.000000000 +0200
++++ lfc-1.1.36/src/Bitmap.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -35,6 +35,7 @@
  #include <stdlib.h>
  
@@ -468,9 +468,9 @@ Index: lfc-1.1.33/src/Bitmap.cc
  #include "Bitmap.h"
  #include "Exception.h"
  
-Index: lfc-1.1.33/src/CommandExecuter.cc
---- lfc-1.1.33/src/CommandExecuter.cc.orig	2010-08-15 13:53:13.000000000 +0200
-+++ lfc-1.1.33/src/CommandExecuter.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/CommandExecuter.cc
+--- lfc-1.1.36/src/CommandExecuter.cc.orig	2010-08-15 13:53:13.000000000 +0200
++++ lfc-1.1.36/src/CommandExecuter.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -41,6 +41,7 @@
  #include <fcntl.h>
  #include <signal.h>
@@ -479,9 +479,9 @@ Index: lfc-1.1.33/src/CommandExecuter.cc
  
  
  // BASE INCLUDES
-Index: lfc-1.1.33/src/Datetime.cc
---- lfc-1.1.33/src/Datetime.cc.orig	2010-08-15 13:48:19.000000000 +0200
-+++ lfc-1.1.33/src/Datetime.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/Datetime.cc
+--- lfc-1.1.36/src/Datetime.cc.orig	2010-08-15 13:48:19.000000000 +0200
++++ lfc-1.1.36/src/Datetime.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -34,6 +34,8 @@
  
  #include <stdlib.h>
@@ -491,9 +491,9 @@ Index: lfc-1.1.33/src/Datetime.cc
  #include "Exception.h"
  #include "Datetime.h"
  
-Index: lfc-1.1.33/src/File.cc
---- lfc-1.1.33/src/File.cc.orig	2010-08-15 12:59:34.000000000 +0200
-+++ lfc-1.1.33/src/File.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/File.cc
+--- lfc-1.1.36/src/File.cc.orig	2010-08-15 12:59:34.000000000 +0200
++++ lfc-1.1.36/src/File.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -48,6 +48,7 @@
  #include <fcntl.h>
  #include <unistd.h>
@@ -502,9 +502,9 @@ Index: lfc-1.1.33/src/File.cc
  
  // BASE INCLUDES
  #include "Exception.h"
-Index: lfc-1.1.33/src/Makefile.in
---- lfc-1.1.33/src/Makefile.in.orig	2010-09-05 12:08:54.000000000 +0200
-+++ lfc-1.1.33/src/Makefile.in	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/Makefile.in
+--- lfc-1.1.36/src/Makefile.in.orig	2010-09-05 12:08:54.000000000 +0200
++++ lfc-1.1.36/src/Makefile.in	2010-09-09 09:48:18.000000000 +0200
 @@ -85,7 +85,6 @@
  	$(INSTALL_DATA) Base64Coder.h $(DESTDIR)$(INCLUDEPREFIX)
  	if [ -f regex.o ]; then $(INSTALL_DATA) regex.h $(DESTDIR)$(INCLUDEPREFIX); fi
@@ -528,9 +528,9 @@ Index: lfc-1.1.33/src/Makefile.in
 -Base64Coder.o: Base64Coder.cc Base64Coder.h base64.c
 \ No newline at end of file
 +Base64Coder.o: Base64Coder.cc Base64Coder.h base64.c
-Index: lfc-1.1.33/src/Net.cc
---- lfc-1.1.33/src/Net.cc.orig	2010-08-15 13:45:10.000000000 +0200
-+++ lfc-1.1.33/src/Net.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/Net.cc
+--- lfc-1.1.36/src/Net.cc.orig	2010-08-15 13:45:10.000000000 +0200
++++ lfc-1.1.36/src/Net.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -52,6 +52,7 @@
  #include <netdb.h>
  #endif
@@ -539,9 +539,9 @@ Index: lfc-1.1.33/src/Net.cc
  
  #include "Exception.h"
  #include "Net.h"
-Index: lfc-1.1.33/src/NetHandler.cc
---- lfc-1.1.33/src/NetHandler.cc.orig	2010-08-15 13:45:47.000000000 +0200
-+++ lfc-1.1.33/src/NetHandler.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/NetHandler.cc
+--- lfc-1.1.36/src/NetHandler.cc.orig	2010-08-15 13:45:47.000000000 +0200
++++ lfc-1.1.36/src/NetHandler.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -38,6 +38,7 @@
  #define _REENTRANT    /* basic 3-lines for threads */
  #endif
@@ -550,9 +550,9 @@ Index: lfc-1.1.33/src/NetHandler.cc
  #include <unistd.h>
  #include <string.h>
  #include <sys/types.h>
-Index: lfc-1.1.33/src/Process.cc
---- lfc-1.1.33/src/Process.cc.orig	2010-08-15 13:51:29.000000000 +0200
-+++ lfc-1.1.33/src/Process.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/Process.cc
+--- lfc-1.1.36/src/Process.cc.orig	2010-08-15 13:51:29.000000000 +0200
++++ lfc-1.1.36/src/Process.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -43,6 +43,7 @@
  #include <unistd.h>
  #include <string.h>
@@ -561,9 +561,9 @@ Index: lfc-1.1.33/src/Process.cc
  
  #include "Exception.h"
  #include "Chain.h"
-Index: lfc-1.1.33/src/Sleeper.cc
---- lfc-1.1.33/src/Sleeper.cc.orig	2010-08-15 13:50:23.000000000 +0200
-+++ lfc-1.1.33/src/Sleeper.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/Sleeper.cc
+--- lfc-1.1.36/src/Sleeper.cc.orig	2010-08-15 13:50:23.000000000 +0200
++++ lfc-1.1.36/src/Sleeper.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -48,6 +48,7 @@
  #include <unistd.h>
  #include <string.h>
@@ -572,9 +572,9 @@ Index: lfc-1.1.33/src/Sleeper.cc
  
  #include "Exception.h"
  #include "Chain.h"
-Index: lfc-1.1.33/src/ThreadLock.cc
---- lfc-1.1.33/src/ThreadLock.cc.orig	2010-08-15 13:46:39.000000000 +0200
-+++ lfc-1.1.33/src/ThreadLock.cc	2010-09-09 09:48:18.000000000 +0200
+Index: lfc-1.1.36/src/ThreadLock.cc
+--- lfc-1.1.36/src/ThreadLock.cc.orig	2010-08-15 13:46:39.000000000 +0200
++++ lfc-1.1.36/src/ThreadLock.cc	2010-09-09 09:48:18.000000000 +0200
 @@ -43,6 +43,7 @@
  #include <errno.h>
  #include <string.h>
