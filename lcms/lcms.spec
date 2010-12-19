@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   1.19
-%define       V_subdir 1.19
+%define       V_lcms2  2.1
+%define       V_lcms1  1.19
 
 #   package information
 Name:         lcms
@@ -35,11 +35,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      %{V_dist}
-Release:      20091118
+Version:      %{V_lcms2}
+Release:      20101219
 
 #   list of sources
-Source0:      http://www.littlecms.com/lcms-%{V_dist}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/lcms/lcms-%{V_lcms1}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/lcms/lcms2-%{V_lcms2}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -52,29 +53,54 @@ PreReq:       jpeg, tiff, zlib
    system library.
 
 %track
-    prog lcms = {
-        version   = %{V_dist}
-        url       = http://www.littlecms.com/downloads.htm
+    prog lcms:lcms2 = {
+        version   = %{V_lcms2}
+        url       = http://sourceforge.net/projects/lcms/files/lcms/
+        regex     = lcms2-(\d+(\.\d+)+[a-z]?)\.tar\.gz
+    }
+    prog lcms:lcms1 = {
+        version   = %{V_lcms1}
+        url       = http://sourceforge.net/projects/lcms/files/lcms/
         regex     = lcms-(\d+(\.\d+)+[a-z]?)\.tar\.gz
     }
 
 %prep
-    %setup -q -n lcms-%{V_subdir}
+    %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags tiff .}" \
-    LDFLAGS="%{l_ldflags}" \
-    GREP="grep" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    ( cd lcms-%{V_lcms1}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags tiff .}" \
+      LDFLAGS="%{l_ldflags}" \
+      GREP="grep" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+    ( cd lcms2-%{V_lcms2}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags tiff .}" \
+      LDFLAGS="%{l_ldflags}" \
+      GREP="grep" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ( cd lcms-%{V_lcms1}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
+    ( cd lcms2-%{V_lcms2}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
