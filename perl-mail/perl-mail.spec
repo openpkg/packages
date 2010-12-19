@@ -28,7 +28,7 @@
 %define       V_mail_mbox_messageparser 1.5002
 %define       V_mail_mboxparser         0.55
 %define       V_mail_sender             0.8.16
-%define       V_mail_sendmail           0.79
+%define       V_mail_sendmail           0.79_16
 %define       V_mailtools               2.07
 %define       V_mime_base64             3.13
 %define       V_mime_explode            0.38
