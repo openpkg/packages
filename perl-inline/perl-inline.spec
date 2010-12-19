@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl          5.12
-%define       V_inline        0.46
+%define       V_inline        0.46_01
 %define       V_inline_cpp    0.25
 %define       V_inline_struct 0.06
 
