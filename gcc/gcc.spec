@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20101217
+Release:      20101221
 
 #   package options
 %option       with_binutils  yes
@@ -50,7 +50,11 @@ Release:      20101217
 %option       with_multilib  no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-core-%{V_full}.tar.bz2
+Source1:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-g++-%{V_full}.tar.bz2
+Source2:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-objc-%{V_full}.tar.bz2
+Source3:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-java-%{V_full}.tar.bz2
+Source4:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-fortran-%{V_full}.tar.bz2
 Patch0:       gcc.patch
 
 #   build information
@@ -72,20 +76,33 @@ PreReq:       zlib
 %endif
 
 %description
-    The GNU Compiler Collection (GCC) provides a standard conforming and
-    highly portable ISO C and ISO C++ compiler.
+    The GNU Compiler Collection (GCC) provides standard conforming and
+    highly portable compilers for the ISO C, ISO C++, Objective-C,
+    Fortran and Java languages.
 
 %track
     prog gcc = {
         version   = %{V_full}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = gcc-(4\.5\.\d+)
+        regex     = gcc-(4\.\d+\.\d+)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
-        regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
+        regex     = gcc-core-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
     %setup -q
+%if "%{with_cxx}" == "yes"
+    %setup -q -T -D -b 1
+%endif
+%if "%{with_objc}" == "yes"
+    %setup -q -T -D -b 2
+%endif
+%if "%{with_java}" == "yes"
+    %setup -q -T -D -b 3
+%endif
+%if "%{with_fortran}" == "yes"
+    %setup -q -T -D -b 4
+%endif
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
