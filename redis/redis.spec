@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.4
-%define       V_dist 2.0.4
+%define       V_opkg 2.2.0rc2
+%define       V_dist 2.2.0-rc2
 
 #   package information
 Name:         redis
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20101106
+Release:      20101221
 
 #   list of sources
 Source0:      http://redis.googlecode.com/files/redis-%{V_dist}.tar.gz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     %{l_shtool} subst \
         -e 's;/var/run/redis\.pid;%{l_prefix}/var/redis/run/redis.pid;' \
-        redis.c
+        src/redis.c
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc} %{l_cflags -O}"
 
@@ -84,7 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/var/redis/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/redis/db
     %{l_shtool} install -c -s -m 755 \
-        redis-server redis-cli redis-benchmark \
+        src/redis-server src/redis-cli src/redis-benchmark \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.redis} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
