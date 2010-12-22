@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      20101202
-Release:      20101203
+Version:      20101222
+Release:      20101222
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
 Patch0:       parallel.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -61,6 +61,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        src/sem
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -69,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
-    %{l_make} %{l_mflags -O}
+    HOME="%{l_tmpdir}" %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
