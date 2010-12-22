@@ -22,7 +22,8 @@
 ##
 
 #   package version
-%define       V_sqlite   3.7.3
+%define       V_sqlite   3.7.4
+%define       V_dist     3070400
 %define       V_odbc     0.87
 %define       V_jdbc     20100727
 
@@ -37,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20101009
+Release:      20101223
 
 #   package options
 %option       with_debug           no
@@ -50,7 +51,7 @@ Release:      20101009
 %option       with_regexp          yes
 
 #   list of sources
-Source0:      http://www.sqlite.org/sqlite-%{V_sqlite}.tar.gz
+Source0:      http://www.sqlite.org/sqlite-src-%{V_dist}.zip
 Source1:      http://www.ch-werner.de/sqliteodbc/sqliteodbc-%{V_odbc}.tar.gz
 Source2:      http://www.ch-werner.de/javasqlite/javasqlite-%{V_jdbc}.tar.gz
 Patch0:       sqlite.patch
@@ -85,9 +86,9 @@ PreReq:       java, JAVA-JDK
 
 %track
     prog sqlite = {
-        version   = %{V_sqlite}
+        version   = %{V_dist}
         url       = http://www.sqlite.org/download.html
-        regex     = sqlite-(\d+\.\d+\.\d+(?:\.\d+)?)\.tar\.gz
+        regex     = sqlite-src-(\d+)\.zip
     }
     prog sqlite:odbc = {
         version   = %{V_odbc}
@@ -101,14 +102,14 @@ PreReq:       java, JAVA-JDK
     }
 
 %prep
-    %setup -q
+    %setup -q -n sqlite-src-%{V_dist}
     %patch -p0 -P 0
 %if "%{with_odbc}" == "yes"
-    %setup -q -D -T -a 1
+    %setup -q -n sqlite-src-%{V_dist} -D -T -a 1
     %patch -p0 -d sqliteodbc-%{V_odbc} -P 1
 %endif
 %if "%{with_jdbc}" == "yes"
-    %setup -q -D -T -a 2
+    %setup -q -n sqlite-src-%{V_dist} -D -T -a 2
 %endif
 
 %build
