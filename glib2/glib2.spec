@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_glib2_major  2.25
-%define       V_glib2_minor  15
+%define       V_glib2_major  2.26
+%define       V_glib2_minor  1
 
 #   package information
 Name:         glib2
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20100831
+Release:      20101222
 
 #   package options
 %option       with_threads  yes
@@ -123,8 +123,6 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-libiconv=gnu \
-        --disable-debug \
-        --disable-shared \
         --with-pcre=system \
 %if "%{with_threads}" == "yes"
         --enable-threads \
@@ -132,7 +130,10 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes
         --disable-threads \
 %endif
         --disable-gtk-doc \
-        --disable-dtrace
+        --disable-dtrace \
+        --disable-fam \
+        --disable-debug \
+        --disable-shared
 
     #   build package
     %{l_make} %{l_mflags}
