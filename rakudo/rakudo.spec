@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2010.11
-%define       V_dist  2010.11
+%define       V_opkg  2010.12
+%define       V_dist  2010.12
 
 #   package information
 Name:         rakudo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20101206
+Release:      20101224
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/rakudo/rakudo/rakudo-%{V_dist}.tar.gz
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, bison
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot >= 2.10.0
-PreReq:       parrot >= 2.10.0
+BuildPreReq:  parrot >= 2.11.0
+PreReq:       parrot >= 2.11.0
 AutoReq:      no
 AutoReqProv:  no
 
