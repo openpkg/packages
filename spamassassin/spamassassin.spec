@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20101219
+Release:      20101225
 
 #   package options
 %option       with_fsl  yes
@@ -47,6 +47,7 @@ Source0:      http://www.apache.org/dist/spamassassin/source/Mail-SpamAssassin-%
 Source1:      rc.spamassassin
 Source2:      local.cf
 Source3:      fsl.spamassassin
+Patch0:       spamassassin.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg >= 5.8.4, make
@@ -76,6 +77,7 @@ PreReq:       fsl
 
 %prep
     %setup -q -n Mail-SpamAssassin-%{V_sdir}
+    %patch -p0
 
 %build
     #   configure package

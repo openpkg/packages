@@ -1,0 +1,12 @@
+Index: lib/Mail/SpamAssassin/Dns.pm
+--- lib/Mail/SpamAssassin/Dns.pm.orig	2010-03-16 15:49:21.000000000 +0100
++++ lib/Mail/SpamAssassin/Dns.pm	2010-12-25 12:38:07.000000000 +0100
+@@ -754,7 +754,7 @@
+   dbg("dns: entering helper-app run mode");
+   $self->{old_slash} = $/;              # Razor pollutes this
+   %{$self->{old_env}} = ();
+-  if ( defined %ENV ) {
++  if (%ENV) {
+     # undefined values in %ENV can result due to autovivification elsewhere,
+     # this prevents later possible warnings when we restore %ENV
+     while (my ($key, $value) = each %ENV) {
