@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_dist   1.9.2-p0
-%define       V_subdir 1.9.2-p0
-%define       V_opkg   1.9.2p0
+%define       V_dist   1.9.2-p136
+%define       V_subdir 1.9.2-p136
+%define       V_opkg   1.9.2p136
 
 #   package information
 Name:         ruby
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100819
+Release:      20101225
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.gz
