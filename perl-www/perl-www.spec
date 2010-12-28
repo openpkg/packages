@@ -31,7 +31,7 @@
 %define       V_cgi                                   3.50
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
-%define       V_cgi_simple                            1.112
+%define       V_cgi_simple                            1.113
 %define       V_cgi_echo                              1.05
 %define       V_cgi_lite                              2.02
 %define       V_cgi_panel                             0.97
@@ -101,7 +101,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20101219
+Release:      20101228
 
 #   package options
 %option       with_curl  no
