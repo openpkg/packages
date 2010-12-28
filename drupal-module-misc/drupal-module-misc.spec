@@ -96,7 +96,7 @@
 %define       V_module_iconizer            6.x-1.2
 %define       V_module_image               6.x-1.1
 %define       V_module_image_caption       6.x-2.5
-%define       V_module_imce                6.x-2.0
+%define       V_module_imce                6.x-2.1
 %define       V_module_imceimage           6.x-1.0-beta2
 %define       V_module_img_assist          6.x-2.0-alpha4
 %define       V_module_img_filter          6.x-2.2
@@ -142,7 +142,7 @@
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_rest_server         6.x-1.0
 %define       V_module_revisiontags        6.x-1.1
-%define       V_module_scheduler           6.x-1.7
+%define       V_module_scheduler           6.x-1.8
 %define       V_module_schema              6.x-1.7
 %define       V_module_search404           6.x-1.10
 %define       V_module_sections            6.x-1.4
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20101227
+Release:      20101228
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
