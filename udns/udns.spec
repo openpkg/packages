@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      LGPL
-Version:      0.0.9
-Release:      20080523
+Version:      0.1
+Release:      20101228
 
 #   list of sources
-Source0:      http://www.corpit.ru/mjt/udns/udns_%{version}.tar.gz
+Source0:      http://www.corpit.ru/mjt/udns/udns-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
