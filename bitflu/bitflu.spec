@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      Artistic
-Version:      1.30
-Release:      20101128
+Version:      1.31
+Release:      20101229
 
 #   list of sources
 Source0:      http://bitflu.workaround.ch/bitflu/bitflu-%{version}.tgz
