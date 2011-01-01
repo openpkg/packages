@@ -32,7 +32,7 @@ Class:        BASE
 Group:        RegExp
 License:      BSD
 Version:      8.11
-Release:      20101211
+Release:      20110101
 
 #   package options
 %option       with_utf8  yes
