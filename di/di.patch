@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2010-04-12 18:31:50.000000000 +0200
-+++ Makefile	2010-04-20 11:26:15.000000000 +0200
-@@ -59,7 +59,7 @@
+--- Makefile.orig	2011-01-01 21:25:04.000000000 +0100
++++ Makefile	2011-01-02 14:19:49.000000000 +0100
+@@ -55,7 +55,7 @@
  #
  # simple man page installation
  #
@@ -10,12 +10,12 @@ Index: Makefile
  DI_MANDIR = $(DI_MANINSTDIR)/man1
  MAN_TARGET = $(PROG).1
  MANPERM = 644
-@@ -230,7 +230,7 @@
- 	-$(TEST) -f $(TARGET) && $(MV) -f $(TARGET) $(TARGET).old
- 	-$(TEST) -f $(MTARGET) && $(MV) -f $(MTARGET) $(MTARGET).old
- 	$(CP) -f $(PROG)$(EXE_EXT) $(TARGET)
+@@ -113,7 +113,7 @@
+ 	$(TEST) ! -f $(TARGET) || $(MV) -f $(TARGET) $(TARGET).old
+ 	$(CP) -f ./C/$(PROG)$(EXE_EXT) $(TARGET)
+ 	-$(RM) -f $(MTARGET) > /dev/null 2>&1
 -	-$(LN) -s $(PROG)$(EXE_EXT) $(MTARGET)
 +	-$(LN) $(PROG)$(EXE_EXT) $(MTARGET)
- 	-$(RM) -f $(TARGET).old $(MTARGET).old > /dev/null 2>&1
- 	@-./hasnls$(EXE_EXT) && echo "# NLS enabled"
- 	@-./hasnls$(EXE_EXT) || echo "# NLS not enabled"
+ 	-$(RM) -f $(TARGET).old > /dev/null 2>&1
+ 	-grep '^#define _enable_nls 1' C/config.h >/dev/null 2>&1 && \
+ 		(. ./C/di.env; $(MAKE) -e INST_LOCALEDIR="$(INST_LOCALEDIR)" \
