@@ -1,16 +1,16 @@
 Index: Makefile
---- Makefile.orig	2010-11-01 18:16:44.000000000 +0100
-+++ Makefile	2010-11-02 19:45:17.000000000 +0100
-@@ -16,7 +16,7 @@
+--- Makefile.orig	2011-01-01 13:56:07.000000000 +0100
++++ Makefile	2011-01-02 14:24:01.000000000 +0100
+@@ -20,7 +20,7 @@
  #    to compile code-generator programs as part of the build process.
  #    See TCC below for the C compiler for building the finished binary.
  #
--BCC = gcc -g -O2
+-BCC = gcc
 +BCC = $(CC)
  
- #### The suffix to add to executable files.  ".exe" for windows.
- #    Nothing for unix.
-@@ -31,7 +31,8 @@
+ #### The suffix to add to final executable file.  When cross-compiling
+ #    to windows, make this ".exe".  Otherwise leave it blank.
+@@ -35,7 +35,8 @@
  #
  #TCC = gcc -O6
  #TCC = gcc -g -O0 -Wall -fprofile-arcs -ftest-coverage
@@ -20,7 +20,7 @@ Index: Makefile
  
  # To add support for HTTPS
  TCC += -DFOSSIL_ENABLE_SSL
-@@ -42,7 +43,8 @@
+@@ -46,7 +47,8 @@
  #    so that we can build a static executable that will run in a
  #    chroot jail.
  #
