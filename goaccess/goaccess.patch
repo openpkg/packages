@@ -1,18 +1,18 @@
 Index: Makefile.in
---- Makefile.in.orig	2010-11-30 02:04:09.000000000 +0100
-+++ Makefile.in	2010-12-01 08:56:44.000000000 +0100
+--- Makefile.in.orig	2010-12-17 01:08:42.000000000 +0100
++++ Makefile.in	2011-01-03 18:01:23.000000000 +0100
 @@ -107,7 +107,7 @@
  INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
  LDFLAGS = @LDFLAGS@
  LIBOBJS = @LIBOBJS@
--LIBS = @GLIB2_LIBS@ -lrt
+-LIBS = @LIBS@
 +LIBS = @LIBS@ @GLIB2_LIBS@
  LTLIBOBJS = @LTLIBOBJS@
  MAKEINFO = @MAKEINFO@
  MKDIR_P = @MKDIR_P@
 Index: util.c
---- util.c.orig	2010-11-30 07:03:26.000000000 +0100
-+++ util.c	2010-12-01 08:57:00.000000000 +0100
+--- util.c.orig	2011-01-03 02:47:48.000000000 +0100
++++ util.c	2011-01-03 18:00:42.000000000 +0100
 @@ -34,6 +34,7 @@
  #include <string.h>
  #include <sys/stat.h>
