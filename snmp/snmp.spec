@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      5.6
-Release:      20101009
+Version:      5.6.1
+Release:      20110104
 
 #   package options
 %option       with_fsl          yes
