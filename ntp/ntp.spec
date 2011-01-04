@@ -24,7 +24,7 @@
 #   package version
 %define       V_major 4
 %define       V_minor 2
-%define       V_micro 6p2
+%define       V_micro 6p3
 
 #   package information
 Name:         ntp
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20100709
+Release:      20110104
 
 #   package options
 %option       with_fsl     yes
@@ -51,7 +51,6 @@ Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
 Source4:      fsl.ntp
-Patch0:       ntp.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -88,7 +87,6 @@ PreReq:       openssl
 %prep
     %setup -q
     %setup -q -T -D -a 1
-    %patch -p0
 
 %build
     #   configure program
