@@ -34,6 +34,7 @@ case "$cmd" in
         @l_prefix@/sbin/htdigest -c \
             @l_prefix@/var/trac/env/$name_short/.htdigest \
             $name_short "$admin_user" "$admin_pass"
+        chown -R @l_rusr@:@l_rgrp@ @l_prefix@/var/trac/env/$name_short >/dev/null 2>&1 || true
         ;;
     destroy )
         #   destroy existing project environment
