@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  x509-util.sh -- X.509 Certificate Generation Utility
-##  Copyright (c) 2007-2009 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2007-2011 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This program is free software; you can redistribute it and/or modify
 ##  it under the terms of the GNU General Public License as published by
@@ -38,6 +38,10 @@ if [ ! -x "$prefix/bin/shtool" ]; then
 fi
 if [ ! -x "$prefix/bin/csp" ]; then
     echo "ERROR: $prefix/bin/csp (OpenPKG \"csp\" package) required" 1>&2
+    exit 1
+fi
+if [ ! -x "$prefix/bin/perl" ]; then
+    echo "ERROR: $prefix/bin/perl (OpenPKG \"perl\" package) required" 1>&2
     exit 1
 fi
 
@@ -99,7 +103,7 @@ for type in server client object; do
 
         # generate private key and certificate request
         echo "-- $tag-$name.key.pem"
-        department=`perl -e 'printf("%s%s", uc(substr($ARGV[0], 0, 1)), substr($ARGV[0], 1));' $type`
+        department=`$prefix/bin/perl -e 'printf("%s%s", uc(substr($ARGV[0], 0, 1)), substr($ARGV[0], 1));' $type`
         keysize=1024; if [ ".$type" = .server ]; then keysize=2048; fi
         $prefix/bin/csp $tag request \
             --csrfile=$outdir/$tag-$name.csr.pem \

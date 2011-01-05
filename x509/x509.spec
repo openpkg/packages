@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL/MPL
 Version:      0
-Release:      20090125
+Release:      20110105
 
 #   list of sources
 Source0:      x509-ca.sh
@@ -47,7 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
-    This packages provides X.509 Certificates.
+    This packages provides both example X.509 certificates and a small
+    utility for easy generating X.509 certificates.
 
 %track
 
