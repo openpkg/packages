@@ -55,6 +55,10 @@
     rcService trac enable yes || exit 0
     rcService trac active no  && exit 0
     trac_signal TERM
+    sleep 1
+    trac_signal USR1
+    sleep 1
+    trac_signal KILL
     sleep 2
     rm -f $trac_pidfile >/dev/null 2>&1 || true
 
