@@ -8,6 +8,7 @@
     trac_host="127.0.0.1"
     trac_port="8080"
     trac_envdir="@l_prefix@/var/trac/env"
+    trac_basepath=""
     trac_log_prolog="true"
     trac_log_epilog="true"
     trac_log_numfiles="10"
@@ -36,10 +37,11 @@
     cmd="PYTHON_EGG_CACHE=@l_prefix@/var/trac/cache; export PYTHON_EGG_CACHE;"
     cmd="$cmd @l_prefix@/bin/tracd"
     cmd="$cmd --daemonize"
-    cmd="$cmd --hostname=$trac_host"
-    cmd="$cmd --port=$trac_port"
-    cmd="$cmd --pidfile=$trac_pidfile"
-    cmd="$cmd --env-parent-dir=$trac_envdir"
+    cmd="$cmd --hostname='$trac_host'"
+    cmd="$cmd --port='$trac_port'"
+    cmd="$cmd --pidfile='$trac_pidfile'"
+    cmd="$cmd --env-parent-dir='$trac_envdir'"
+    cmd="$cmd --base-path='$trac_basepath'"
     for env in $trac_envdir/*; do
         if [ -f $env/.htpasswd ]; then
             name=`echo $env | sed -e 's;^.*/;;'`
