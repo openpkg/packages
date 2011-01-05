@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20101125
+Release:      20110105
 
 #   package options
 %option       with_sasl     no
