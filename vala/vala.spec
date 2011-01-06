@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 0.8
-%define       V_minor 0
+%define       V_major 0.11
+%define       V_minor 3
 
 #   package information
 Name:         vala
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100401
+Release:      20110106
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/vala/%{V_major}/vala-%{version}.tar.bz2
-Patch0:       vala.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison
@@ -80,7 +79,6 @@ PreReq:       glib2
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
