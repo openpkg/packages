@@ -148,7 +148,7 @@
 %define       V_module_sections            6.x-1.4
 %define       V_module_services            6.x-2.4
 %define       V_module_shadowbox           6.x-4.2
-%define       V_module_shoutbox            6.x-2.3
+%define       V_module_shoutbox            6.x-2.4
 %define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_slideshow_creator   6.x-1.35
 %define       V_module_splash              6.x-2.6
@@ -170,7 +170,7 @@
 %define       V_module_taxonomy_vtn        6.x-1.9
 %define       V_module_taxotouch           6.x-1.1
 %define       V_module_teleport            6.x-1.3
-%define       V_module_textsize            6.x-1.8
+%define       V_module_textsize            6.x-1.9
 %define       V_module_texy                6.x-1.3
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinytinymce         6.x-1.12
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110104
+Release:      20110106
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
