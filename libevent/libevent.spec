@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_libevent}
-Release:      20110103
+Release:      20110107
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{V_libevent}-stable.tar.gz
@@ -79,18 +79,17 @@ PreReq:       OpenPKG, openpkg >= 20100101
         -e 's;\(AMTAR\)=.*;\1=true;' \
         configure
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags} -g" \
+    CFLAGS="%{l_cflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --disable-shared
-    %{l_make} %{l_mflags -O} SUBDIRS=.
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -p $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT SUBDIRS=.
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} install -c -m 644 eventxx-*/eventxx $RPM_BUILD_ROOT%{l_prefix}/include/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/event_rpcgen.py
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
