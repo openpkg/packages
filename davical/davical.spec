@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20101230
+Release:      20110107
 
 #   package options
 %define       with_ssl  no
@@ -160,9 +160,15 @@ PreReq:       postgresql
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/davical-setup install"
           echo ""
+%if "%{with_ssl}" == "yes"
           echo "2. By default, DAViCal runs its own SSL/TLS based Apache server"
           echo "   under 127.0.0.1, TCP port 8443. Please change this by editing"
           echo "   the \"Listen 127.0.0.1:8443\" directive in:"
+%else
+          echo "2. By default, DAViCal runs its own Apache server"
+          echo "   under 127.0.0.1, TCP port 8080. Please change this by editing"
+          echo "   the \"Listen 127.0.0.1:8080\" directive in:"
+%endif
           echo "     $RPM_INSTALL_PREFIX/etc/davical/davical-apache.conf"
           echo ""
           echo "3. Now start DAViCal by running the command"
