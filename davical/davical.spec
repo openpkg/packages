@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg    0.9.9.4
 %define       V_davical 0.9.9.4
-%define       V_awl     0.37
+%define       V_awl     0.46
 
 #   package information
 Name:         davical
@@ -44,7 +44,7 @@ Release:      20110108
 
 #   list of sources
 Source0:      http://debian.mcmillan.net.nz/packages/davical/davical-%{V_davical}.tar.gz
-Source1:      http://debian.mcmillan.net.nz/packages/awl/awl_%{V_awl}.tar.gz
+Source1:      http://debian.mcmillan.net.nz/packages/awl/awl-%{V_awl}.tar.gz
 Source2:      davical-config.php
 Source3:      davical-apache.conf
 Source4:      davical-setup.sh
@@ -78,7 +78,7 @@ PreReq:       postgresql
     prog davical:awl = {
         version   = %{V_awl}
         url       = http://debian.mcmillan.net.nz/packages/awl/
-        regex     = awl_(__VER__)\.tar\.gz
+        regex     = awl-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -150,7 +150,12 @@ PreReq:       postgresql
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/davical/*' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/davical/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/davical/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/davical/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/davical/*/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/davical/*/*/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/davical/*/*/*/*/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/davical' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/davical/*'
 
