@@ -87,6 +87,11 @@ PreReq:       postgresql
     %patch -p0
 
 %build
+    ln -s awl-%{V_awl} awl
+    ( cd davical-%{V_davical}
+      %{l_shtool} subst %{l_value -s -a} inc/always.php.in
+      %{l_make} %{l_mflags} htdocs/always.php
+    ) || exit $?
 
 %install
     #   create installation hierarchy
@@ -106,9 +111,6 @@ PreReq:       postgresql
         awl-%{V_awl}/dba \
         awl-%{V_awl}/inc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/davical/awl/
-    rm -f davical-%{V_davical}/inc/always.php.in
-    %{l_shtool} subst %{l_value -s -a} \
-        davical-%{V_davical}/inc/always.php
     cp -r \
         davical-%{V_davical}/dba \
         davical-%{V_davical}/inc \
@@ -121,7 +123,11 @@ PreReq:       postgresql
         $RPM_BUILD_ROOT%{l_prefix}/etc/davical/
 
     #   install DAViCal Apache configuration file
+    l_hostname=`%{l_shtool} echo -e %h`
+    l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@l_hostname@;$l_hostname;g" \
+        -e "s;@l_domainname@;$l_domainname;g" \
         %{SOURCE davical-apache.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/davical/
 
