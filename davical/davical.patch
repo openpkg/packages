@@ -1,8 +1,41 @@
 Index: davical-0.9.9.4/dba/appuser_permissions.txt
 --- davical-0.9.9.4/dba/appuser_permissions.txt.orig	2010-04-19 02:32:58.000000000 +0200
-+++ davical-0.9.9.4/dba/appuser_permissions.txt	2010-09-21 17:32:46.000000000 +0200
-@@ -17,49 +17,53 @@
- #
++++ davical-0.9.9.4/dba/appuser_permissions.txt	2011-01-08 17:59:31.000000000 +0100
+@@ -1,65 +1,69 @@
+-#
+-# This file is used by update-rscds-database to set the correct
+-# permissions for the application user.  In newer installations
+-# the application user will probably be called app_davical (and
+-# the administrative user will be called dba_davical) but in
+-# older installations the application user was called 'general'
+-# and the administrative user was probably 'postgres'.
+-#
+-# See the wiki topic 'Database/Users' for more discussion.
+-#
+-# This file includes lines like:
+-#   GRANT SELECT,...
+-# which define what gets granted to the following lines like:
+-#   ON table1, table2, sequence1, function 3, view4, ...
+-# no user-serviceable parts inside, all whitespace is ignored,
+-# your mileage should not vary :-)
+-#
++--
++-- This file is used by update-rscds-database to set the correct
++-- permissions for the application user.  In newer installations
++-- the application user will probably be called app_davical (and
++-- the administrative user will be called dba_davical) but in
++-- older installations the application user was called 'general'
++-- and the administrative user was probably 'postgres'.
++--
++-- See the wiki topic 'Database/Users' for more discussion.
++--
++-- This file includes lines like:
++--   GRANT SELECT,...
++-- which define what gets granted to the following lines like:
++--   ON table1, table2, sequence1, function 3, view4, ...
++-- no user-serviceable parts inside, all whitespace is ignored,
++-- your mileage should not vary :-)
++--
  
  GRANT SELECT,INSERT,UPDATE,DELETE
 -  ON collection
@@ -94,9 +127,9 @@ Index: davical-0.9.9.4/dba/appuser_permissions.txt
 +  TO davical;
  
 Index: davical-0.9.9.4/inc/always.php.in
---- davical-0.9.9.4/inc/always.php.in.orig	2010-09-21 03:40:44.000000000 +0200
-+++ davical-0.9.9.4/inc/always.php.in	2010-09-21 18:20:41.000000000 +0200
-@@ -117,20 +117,8 @@
+--- davical-0.9.9.4/inc/always.php.in.orig	2010-12-24 09:52:35.000000000 +0100
++++ davical-0.9.9.4/inc/always.php.in	2011-01-08 17:59:10.000000000 +0100
+@@ -119,20 +119,8 @@
  * too early.
  */
  ob_start( );
