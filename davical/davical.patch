@@ -1,6 +1,6 @@
 Index: davical-0.9.9.4/dba/appuser_permissions.txt
 --- davical-0.9.9.4/dba/appuser_permissions.txt.orig	2010-04-19 02:32:58.000000000 +0200
-+++ davical-0.9.9.4/dba/appuser_permissions.txt	2011-01-08 17:59:31.000000000 +0100
++++ davical-0.9.9.4/dba/appuser_permissions.txt	2011-01-08 19:36:07.000000000 +0100
 @@ -1,65 +1,69 @@
 -#
 -# This file is used by update-rscds-database to set the correct
@@ -126,9 +126,20 @@ Index: davical-0.9.9.4/dba/appuser_permissions.txt
 +     principal_type
 +  TO davical;
  
+Index: davical-0.9.9.4/dba/views/dav_principal.sql
+--- davical-0.9.9.4/dba/views/dav_principal.sql.orig	2010-02-23 11:29:07.000000000 +0100
++++ davical-0.9.9.4/dba/views/dav_principal.sql	2011-01-08 19:36:31.000000000 +0100
+@@ -2,7 +2,6 @@
+ -- record 1:1 with the principal table
+ 
+ 
+-DROP VIEW dav_principal CASCADE;
+ CREATE OR REPLACE VIEW dav_principal AS
+   SELECT user_no, usr.active AS user_active, joined AS created, updated AS modified,
+          username, password, fullname, email,
 Index: davical-0.9.9.4/inc/always.php.in
 --- davical-0.9.9.4/inc/always.php.in.orig	2010-12-24 09:52:35.000000000 +0100
-+++ davical-0.9.9.4/inc/always.php.in	2011-01-08 17:59:10.000000000 +0100
++++ davical-0.9.9.4/inc/always.php.in	2011-01-08 19:36:07.000000000 +0100
 @@ -119,20 +119,8 @@
  * too early.
  */

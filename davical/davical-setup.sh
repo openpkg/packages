@@ -42,6 +42,8 @@ case "$cmd" in
           echo "CREATE TABLESPACE $db_name OWNER $db_user LOCATION '$db_dir';"
           echo "CREATE DATABASE $db_name OWNER $db_user TABLESPACE $db_name TEMPLATE template0 ENCODING 'UTF8';"
         ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d "$db_sname" -f-
+
+        #   ensure PL/PgSQL language is available
         PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" \
             -c "CREATE LANGUAGE plpgsql;"
 
@@ -55,7 +57,11 @@ case "$cmd" in
         PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" -A -t \
             -f "@l_prefix@/lib/davical/davical/dba/base-data.sql" 2>&1 | grep -v NOTICE
 
-        #   create schema 2/2 (from original "update-davical-database" script)
+        #   create schema 2/3 (from nowhere, but required by appuser_permissions.txt below)
+        PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" -A -t \
+            -f "@l_prefix@/lib/davical/davical/dba/views/dav_principal.sql" 2>&1 | grep -v NOTICE
+
+        #   create schema 3/3 (from original "update-davical-database" script)
         PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" -A -t \
             -f "@l_prefix@/lib/davical/davical/dba/supported_locales.sql" 2>&1 | grep -v NOTICE
         PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" -A -t \
@@ -71,8 +77,11 @@ case "$cmd" in
         ;;
 
     uninstall )
+        #   destroy PL/PgSQL language
         PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" \
             -c "DROP LANGUAGE plpgsql CASCADE;" 2>&1 | grep -v NOTICE
+
+        #   destroy database
         ( echo "DROP DATABASE $db_name;"
           echo "DROP TABLESPACE $db_name;"
           echo "DROP ROLE $db_user;"
@@ -80,6 +89,7 @@ case "$cmd" in
         ;;
 
     edit )
+        #   edit database
         PGPASSWORD="$db_spass" @l_prefix@/bin/psql -U "$db_suser" -d "$db_name"
         ;;
 esac
