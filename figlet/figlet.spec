@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_orig 222
-%define       V_here 2.2.2
-
 #   package information
 Name:         figlet
 Summary:      ASCII Figure Fonts
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      BSD
-Version:      %{V_here}
-Release:      20080806
+Version:      2.2.3
+Release:      20110114
 
 #   list of sources
-Source0:      ftp://ftp.figlet.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz
+Source0:      ftp://ftp.figlet.org/pub/figlet/program/unix/figlet-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -51,13 +47,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog figlet = {
-        version   = %{V_orig}
+        version   = %{version}
         url       = ftp://ftp.plig.org/pub/figlet/program/unix/
-        regex     = figlet(__VER__)\.tar\.gz
+        regex     = figlet-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n figlet%{V_orig}
+    %setup -q
 
 %build
     %{l_make} %{l_mflags} \
