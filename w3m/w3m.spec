@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      BSD
-Version:      0.5.2
-Release:      20091225
+Version:      0.5.3
+Release:      20110115
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -99,7 +99,6 @@ PreReq:       ncurses, openssl, zlib, gc >= 7.2
         --disable-ansi-color \
         --disable-bgcolor \
         --disable-japanese \
-        --disable-kanjisymbols \
         --disable-unicode \
         --disable-m17n \
         --disable-nls
