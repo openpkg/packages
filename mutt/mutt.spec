@@ -221,8 +221,7 @@ PreReq:       slang
 %endif
         --enable-pgp \
         --enable-smime \
-        --enable-buffy-size \
-        --with-iconv \
+        --enable-iconv \
         --disable-warnings \
         --disable-nls \
         $options
