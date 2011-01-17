@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
-Version:      1.0.3
-Release:      20101120
+Version:      1.0.4
+Release:      20110117
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
@@ -73,18 +73,21 @@ PreReq:       libxml, libxslt, libiconv, gcrypt, gpg-error
         --prefix=%{l_prefix} \
         --with-libxml-prefix=%{l_prefix} \
         --with-libxslt-prefix=%{l_prefix} \
-        --with-libiconv-dir=%{l_prefix}
+        --with-libiconv-libs-prefix=%{l_prefix}
     %{l_shtool} subst -e 's;-lpthread;;g' -e 's;-ldl;;g' src/Makefile
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat5
     %{l_shtool} install -c -s -m 755 \
-        src/xml $RPM_BUILD_ROOT%{l_prefix}/bin/
+        xml $RPM_BUILD_ROOT%{l_prefix}/bin/xmlstarlet
     %{l_shtool} install -c -m 644 \
-        doc/xmlstarlet.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat1/xml.1
+        doc/xmlstarlet.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/xmlstarlet.1
+    %{l_shtool} install -c -m 644 \
+        doc/xmlstarlet.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat5/xmlstarlet.5
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
