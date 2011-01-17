@@ -1,11 +1,22 @@
 Index: Makefile
---- Makefile.orig	2008-01-18 16:46:16 +0100
-+++ Makefile	2008-01-19 09:53:00 +0100
-@@ -330,7 +330,6 @@
+--- Makefile.orig	2010-10-08 17:44:59.000000000 +0200
++++ Makefile	2011-01-17 11:29:27.000000000 +0100
+@@ -60,7 +60,7 @@
+ # NAME, VERSION, and MAJORVERSION, automatically generated
+ -include Makefile.ProjectInfo
+ 
+-Makefile.ProjectInfo: mkProjectInfo.ml $(wildcard ../.bzr/branch/last-revision)
++Makefile.ProjectInfo: mkProjectInfo.ml
+ 	./mkProjectInfo > $@
+ 
+ mkProjectInfo: mkProjectInfo.ml
+@@ -344,9 +344,6 @@
  .PHONY: tags
  
  tags:
--	-$(ETAGS) *.mli */*.mli *.ml */*.ml */*.m *.c */*.c *.txt
+-	-if [ -f `which $(ETAGS)` ]; then \
+-	    $(ETAGS) *.mli */*.mli *.ml */*.ml */*.m *.c */*.c *.txt \
+-          ; fi 
  
  all:: TAGS
  

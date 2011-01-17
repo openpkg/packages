@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      2.32.52
-Release:      20090927
+Version:      2.40.61
+Release:      20110117
 
 #   list of sources
 Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/unison-%{version}/unison-%{version}.tar.gz
@@ -62,6 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    ocamlc -o mkProjectInfo unix.cma str.cma mkProjectInfo.ml
     %{l_make} %{l_mflags} \
         UISTYLE=text NATIVE=true THREADS=false DEBUGGING=false
 
