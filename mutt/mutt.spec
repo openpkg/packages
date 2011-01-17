@@ -169,21 +169,25 @@ PreReq:       slang
 %build
     #   configure for particular platform
     options=''
-    libs=''
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+%if "%{with_ncurses}" == "yes"
+    export CPPFLAGS="%{l_cppflags ncurses libidn .}"
+%else
+    export CPPFLAGS="%{l_cppflags libidn .}"
+%endif
+    export LDFLAGS="-Limap %{l_ldflags}"
+    export LIBS=""
+    export INSTALL="%{l_shtool} install%{l_nil} -c"
     case "%{l_platform -t}" in
         *-freebsd* ) options="--enable-flock --disable-fcntl" ;;
-        *-linux*   ) libs="-ldl" ;;
+        *-linux*   ) LIBS="$LIBS -ldl" ;;
     esac
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-%if "%{with_ncurses}" == "yes"
-    CPPFLAGS="%{l_cppflags ncurses libidn .}" \
-%else
-    CPPFLAGS="%{l_cppflags libidn .}" \
+%if "%{with_sasl}" == "yes"
+    CFLAGS="$CFLAGS `pkg-config sasl --cflags`"
+    LDFLAGS="$LDFLAGS `pkg-config sasl --libs-only-L`"
+    LIBS="$LIBS `pkg-config sasl --libs-only-l`"
 %endif
-    LDFLAGS="-Limap %{l_ldflags}" \
-    LIBS="$libs" \
-    INSTALL="%{l_shtool} install%{l_nil} -c" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
