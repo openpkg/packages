@@ -24,7 +24,6 @@
 #   package version
 %define       V_mutt                  1.5.21
 %define       V_mutt_patches          1.5.21
-%define       V_mutt_patches_sidebar  1.5.20.sidebar.20090619
 
 #   package information
 Name:         mutt
@@ -37,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20100917
+Release:      20110117
 
 #   build options
 %option       with_pop       yes
@@ -61,9 +60,8 @@ Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mu
 Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.gz
 Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
 Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
-Patch4:       http://lunar-linux.org/~tchan/mutt/patch-%{V_mutt_patches_sidebar}.txt
-Patch5:       mutt.patch.sidebar
-Patch6:       mutt.patch
+Patch4:       mutt.patch.sidebar
+Patch5:       mutt.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl
@@ -129,11 +127,6 @@ PreReq:       slang
         url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.quote\.gz
     }
-    prog mutt:patch_sidebar = {
-        version   = %{V_mutt_patches_sidebar}
-        url       = http://www.lunar-linux.org/index.php?option=com_content&task=view&id=44
-        regex     = patch-(__VER__\.sidebar\.__VER__)\.txt
-    }
 
 %prep
     %setup -q -n mutt-%{V_mutt}
@@ -166,10 +159,9 @@ PreReq:       slang
     %patch -p1 -P 3
 %endif
 %if "%{with_sidebar}" == "yes"
-    %patch -p1 -P 4
-    %patch -p0 -P 5
+    %patch -p0 -P 4
 %endif
-    %patch -p0 -P 6
+    %patch -p0 -P 5
     %{l_shtool} subst \
         -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%t"};' \
         sendlib.c
