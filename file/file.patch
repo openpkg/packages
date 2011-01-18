@@ -1,7 +1,7 @@
 Index: src/apprentice.c
---- src/apprentice.c.orig	2009-09-02 14:35:59 +0200
-+++ src/apprentice.c	2009-09-02 14:37:30 +0200
-@@ -791,7 +791,7 @@
+--- src/apprentice.c.orig	2011-01-17 17:39:19.000000000 +0100
++++ src/apprentice.c	2011-01-18 08:31:57.000000000 +0100
+@@ -876,7 +876,7 @@
  	for (i = 0; i < marraycount; i++)
  		mentrycount += marray[i].cont_count;
  
@@ -11,18 +11,18 @@ Index: src/apprentice.c
  		file_oomem(ms, slen);
  		errs++;
 Index: src/compress.c
---- src/compress.c.orig	2009-03-23 15:21:51 +0100
-+++ src/compress.c	2009-09-02 14:35:59 +0200
-@@ -167,7 +167,7 @@
+--- src/compress.c.orig	2010-07-21 18:47:17.000000000 +0200
++++ src/compress.c	2011-01-18 08:36:23.000000000 +0100
+@@ -168,7 +168,7 @@
   * `safe' read for sockets and pipes.
   */
  protected ssize_t
--sread(int fd, void *buf, size_t n, int canbepipe)
-+file_sread(int fd, void *buf, size_t n, int canbepipe)
+-sread(int fd, void *buf, size_t n, int canbepipe __attribute__ ((unused)))
++file_sread(int fd, void *buf, size_t n, int canbepipe __attribute__ ((unused)))
  {
- 	int rv, cnt;
- #ifdef FIONREAD
-@@ -261,7 +261,7 @@
+ 	ssize_t rv;
+ #ifdef FD_ZERO
+@@ -269,7 +269,7 @@
  	if (swrite(tfd, startbuf, nbytes) != (ssize_t)nbytes)
  		r = 1;
  	else {
@@ -31,7 +31,7 @@ Index: src/compress.c
  			if (swrite(tfd, buf, (size_t)r) != r)
  				break;
  	}
-@@ -463,7 +463,7 @@
+@@ -472,7 +472,7 @@
  			n = 0;
  			goto err;
  		}
@@ -41,9 +41,9 @@ Index: src/compress.c
  			(void)fprintf(stderr, "Read failed (%s)\n",
  			    strerror(errno));
 Index: src/file.h
---- src/file.h.orig	2009-03-17 22:52:35 +0100
-+++ src/file.h	2009-09-02 14:35:59 +0200
-@@ -385,7 +385,7 @@
+--- src/file.h.orig	2011-01-05 00:41:47.000000000 +0100
++++ src/file.h	2011-01-18 08:31:57.000000000 +0100
+@@ -423,7 +423,7 @@
  protected void file_showstr(FILE *, const char *, size_t);
  protected size_t file_mbswidth(const char *);
  protected const char *file_getbuffer(struct magic_set *);
@@ -52,7 +52,7 @@ Index: src/file.h
  protected int file_check_mem(struct magic_set *, unsigned int);
  protected int file_looks_utf8(const unsigned char *, size_t, unichar *,
      size_t *);
-@@ -412,9 +412,11 @@
+@@ -452,9 +452,11 @@
  #endif
  
  #ifndef HAVE_VASPRINTF
@@ -65,8 +65,8 @@ Index: src/file.h
  #endif
  
 Index: src/funcs.c
---- src/funcs.c.orig	2009-04-07 13:07:00 +0200
-+++ src/funcs.c	2009-09-02 14:35:59 +0200
+--- src/funcs.c.orig	2010-07-21 18:47:17.000000000 +0200
++++ src/funcs.c	2011-01-18 08:31:57.000000000 +0100
 @@ -34,6 +34,7 @@
  #include <stdarg.h>
  #include <stdlib.h>
@@ -75,7 +75,7 @@ Index: src/funcs.c
  #include <ctype.h>
  #if defined(HAVE_WCHAR_H)
  #include <wchar.h>
-@@ -424,3 +425,108 @@
+@@ -425,3 +426,108 @@
  #endif /* ENABLE_CONDITIONALS */
  	return 0;
  }
@@ -185,8 +185,8 @@ Index: src/funcs.c
 +#endif
 +
 Index: src/getopt_long.h
---- /dev/null	2009-09-02 14:37:02 +0200
-+++ src/getopt_long.h	2009-09-02 14:35:59 +0200
+--- src/getopt_long.h.orig	2011-01-18 08:31:57.000000000 +0100
++++ src/getopt_long.h	2011-01-18 08:31:57.000000000 +0100
 @@ -0,0 +1,14 @@
 +#ifndef __GETOPT_LONG_H
 +#define __GETOPT_LONG_H 1
@@ -203,9 +203,9 @@ Index: src/getopt_long.h
 +
 +#endif
 Index: src/magic.c
---- src/magic.c.orig	2009-03-20 22:25:41 +0100
-+++ src/magic.c	2009-09-02 14:35:59 +0200
-@@ -306,7 +306,7 @@
+--- src/magic.c.orig	2010-09-20 16:14:49.000000000 +0200
++++ src/magic.c	2011-01-18 08:31:57.000000000 +0100
+@@ -428,7 +428,7 @@
  	if (ispipe) {
  		ssize_t r = 0;
  
@@ -215,8 +215,8 @@ Index: src/magic.c
  			nbytes += r;
  			if (r < PIPE_BUF) break;
 Index: src/softmagic.c
---- src/softmagic.c.orig	2009-09-02 14:35:59 +0200
-+++ src/softmagic.c	2009-09-02 14:37:59 +0200
+--- src/softmagic.c.orig	2011-01-17 17:39:19.000000000 +0100
++++ src/softmagic.c	2011-01-18 08:31:57.000000000 +0100
 @@ -191,8 +191,7 @@
  		if (file_check_mem(ms, ++cont_level) == -1)
  			return -1;
