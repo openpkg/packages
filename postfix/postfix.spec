@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_postfix      2.7.2
+%define       V_postfix      2.8.0
 %define       V_pflogsumm    1.1.3
 %define       V_whoson       2.4.0
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20101124
+Release:      20110121
 
 #   package options
 %option       with_fsl       yes
@@ -58,8 +58,7 @@ Source3:      fsl.postfix
 Source4:      rc.postfix
 Patch0:       postfix.patch
 Patch1:       postfix.patch.pfls
-Patch2:       postfix.patch.sqlite
-Patch3:       http://download.openpkg.org/components/versioned/postfix/postfix-%{V_whoson}-whoson.patch
+Patch2:       http://download.openpkg.org/components/versioned/postfix/postfix-%{V_whoson}-whoson.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc
@@ -145,14 +144,9 @@ Conflicts:    exim, sendmail, ssmtp
     %patch -p0
     ( cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 -b <%{PATCH1} ) || exit $?
 
-    #   apply vendor SQLite patch
-%if "%{with_sqlite}" == "yes"
-    %patch -p0 -P 2
-%endif
-
     #   apply vendor WHOSON patch
 %if "%{with_whoson}" == "yes"
-    %patch -p0 -P 3
+    %patch -p0 -P 2
 %endif
 
 %build
