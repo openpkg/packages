@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      2.11.0
-Release:      20101224
+Version:      3.0.0
+Release:      20110121
 
 #   package options
 %option       with_gmp     yes
@@ -41,7 +41,7 @@ Release:      20101224
 %option       with_icu     no
 
 #   list of sources
-Source0:      ftp://ftp.parrot.org/pub/parrot/releases/devel/%{version}/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.parrot.org/pub/parrot/releases/supported/%{version}/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -72,7 +72,7 @@ PreReq:       icu
 %track
     prog parrot = {
         version   = %{version}
-        url       = ftp://ftp.parrot.org/pub/parrot/releases/stable/
+        url       = ftp://ftp.parrot.org/pub/parrot/releases/supported/
         regex     = (\d+\.\d+\.\d+)/
     }
     prog parrot:devel = {
@@ -102,8 +102,6 @@ PreReq:       icu
         --yacc="%{l_prefix}/bin/bison -y" \
         --make="%{l_make}" \
         --libs="" \
-        --jitcapable \
-        --execcapable \
 %if "%{with_gmp}" != "yes"
         --without-gmp \
 %endif
