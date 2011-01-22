@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20100305
+Release:      20110122
 
 #   package options
 %option       with_perl   no
@@ -88,7 +88,7 @@ BuildPreReq:  perl, perl-openpkg, perl-module
 PreReq:       perl
 %endif
 %if "%{with_php}" == "yes"
-BuildPreReq:  php
+BuildPreReq:  php, autoconf
 PreReq:       php
 %endif
 %if "%{with_ruby}" == "yes"
