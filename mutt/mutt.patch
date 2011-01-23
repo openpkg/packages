@@ -19,3 +19,15 @@
        {
  	dprint (2, (debugfile, "imap_read_headers: message %d is not new\n",
  		    h.sid));
+Index: configure
+--- configure.orig	2010-08-25 18:31:47.000000000 +0200
++++ configure	2011-01-23 12:26:36.000000000 +0100
+@@ -9723,7 +9723,7 @@
+           fi
+ 
+           saved_LIBS="$LIBS"
+-          LIBS=
++          #LIBS=
+ 
+           # OpenSolaris provides a SASL2 interface in libsasl
+           sasl_libs="sasl2 sasl"
