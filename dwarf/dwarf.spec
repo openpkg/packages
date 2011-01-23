@@ -31,17 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      20090422
-Release:      20090422
+Version:      0.3.0
+Release:      20110123
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/dwarf/dwarf-%{version}.tar.gz
+Source0:      http://dwarf-ng.googlecode.com/files/dwarf-%{version}.tar.gz
+Patch0:       dwarf.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf, automake, bison, flex, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  readline
-PreReq:       readline
+BuildPreReq:  readline, ncurses
+PreReq:       readline, ncurses
 
 %description
     dwarf(1) is a powerful object file manipulation tools in the spirit
@@ -56,15 +57,15 @@ PreReq:       readline
 %track
     prog dwarf = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/dwarf/
+        url       = http://code.google.com/p/dwarf-ng/downloads/list
         regex     = dwarf-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n dwarf
+    %setup -q
+    %patch -p0
 
 %build
-    sh autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
