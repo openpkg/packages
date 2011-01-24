@@ -1,7 +1,7 @@
 Index: scp.c
---- scp.c.orig	2010-07-02 05:37:33.000000000 +0200
-+++ scp.c	2010-08-24 18:23:07.000000000 +0200
-@@ -140,6 +140,11 @@
+--- scp.c.orig	2011-01-06 12:41:21.000000000 +0100
++++ scp.c	2011-01-24 09:17:43.000000000 +0100
+@@ -147,6 +147,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
  
@@ -13,19 +13,19 @@ Index: scp.c
  /* This is used to store the pid of ssh_program */
  pid_t do_cmd_pid = -1;
  
-@@ -344,7 +349,11 @@
- 	addargs(&args, "-oClearAllForwardings yes");
+@@ -395,7 +400,11 @@
+ 	addargs(&args, "-oClearAllForwardings=yes");
  
  	fflag = tflag = 0;
 +#ifdef USE_CHROOT
-+	while ((ch = getopt(argc, argv, "dfl:prtvBCc:i:P:q1246S:o:F:R:")) != -1)
++	while ((ch = getopt(argc, argv, "dfl:prtvBCc:i:P:q12346S:o:F:R:")) != -1)
 +#else
- 	while ((ch = getopt(argc, argv, "dfl:prtvBCc:i:P:q1246S:o:F:")) != -1)
+ 	while ((ch = getopt(argc, argv, "dfl:prtvBCc:i:P:q12346S:o:F:")) != -1)
 +#endif
  		switch (ch) {
  		/* User-visible flags. */
  		case '1':
-@@ -407,6 +416,11 @@
+@@ -471,6 +480,11 @@
  			setmode(0, O_BINARY);
  #endif
  			break;
@@ -37,7 +37,7 @@ Index: scp.c
  		default:
  			usage();
  		}
-@@ -422,6 +436,19 @@
+@@ -486,6 +500,19 @@
  	remin = STDIN_FILENO;
  	remout = STDOUT_FILENO;
  
@@ -58,9 +58,9 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2010-06-26 02:00:15.000000000 +0200
-+++ session.c	2010-08-24 18:23:07.000000000 +0200
-@@ -1566,6 +1566,25 @@
+--- session.c.orig	2010-12-01 02:02:59.000000000 +0100
++++ session.c	2011-01-24 09:16:59.000000000 +0100
+@@ -1507,6 +1507,25 @@
  			free(tmp);
  			free(chroot_path);
  		}
@@ -87,9 +87,9 @@ Index: session.c
  #ifdef HAVE_LOGIN_CAP
  		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
 Index: sftp-server.c
---- sftp-server.c.orig	2010-01-13 12:44:06.000000000 +0100
-+++ sftp-server.c	2010-08-24 18:23:07.000000000 +0200
-@@ -1442,6 +1442,38 @@
+--- sftp-server.c.orig	2010-12-04 23:02:48.000000000 +0100
++++ sftp-server.c	2011-01-24 09:16:59.000000000 +0100
+@@ -1468,6 +1468,38 @@
  	logit("session opened for local user %s from [%s]",
  	    pw->pw_name, client_addr);
  
