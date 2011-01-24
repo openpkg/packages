@@ -87,7 +87,7 @@
 %define       V_module_geshifilter         6.x-1.3
 %define       V_module_globalredirect      6.x-1.2
 %define       V_module_glossary            6.x-1.7
-%define       V_module_gotwo               6.x-1.2
+%define       V_module_gotwo               6.x-1.3
 %define       V_module_headerimage         6.x-1.x-dev
 %define       V_module_helpers             6.x-1.1
 %define       V_module_htmlawed            6.x-2.7
@@ -185,7 +185,7 @@
 %define       V_module_vocabindex          6.x-2.3
 %define       V_module_votingapi           6.x-2.3
 %define       V_module_weather             6.x-5.18
-%define       V_module_wishlist            6.x-2.3
+%define       V_module_wishlist            6.x-2.4
 %define       V_module_wysiwyg             6.x-2.2
 %define       V_module_wysiwyg_filter      6.x-1.5
 %define       V_module_xmlcontent          6.x-1.x-dev
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110114
+Release:      20110124
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
