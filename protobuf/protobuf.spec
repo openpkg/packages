@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD
-Version:      2.3.0
-Release:      20100322
+Version:      2.4.0
+Release:      20110125
 
 #   package options
 %option       with_java  no
