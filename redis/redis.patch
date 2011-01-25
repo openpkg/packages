@@ -79,15 +79,3 @@ Index: src/mkreleasehdr.sh
  test -f release.h || touch release.h
  (cat release.h | grep SHA1 | grep $GIT_SHA1) && \
  (cat release.h | grep DIRTY | grep $GIT_DIRTY) && exit 0 # Already uptodate
-Index: src/zmalloc.c
---- src/zmalloc.c.orig	2011-01-17 12:21:59.000000000 +0100
-+++ src/zmalloc.c	2011-01-18 09:22:47.000000000 +0100
-@@ -262,7 +262,7 @@
-     return t_info.resident_size;
- }
- #else
--float zmalloc_get_rss(void) {
-+size_t zmalloc_get_rss(void) {
-     /* If we can't get the RSS in an OS-specific way for this system just
-      * return the memory usage we estimated in zmalloc()..
-      *
