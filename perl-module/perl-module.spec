@@ -28,7 +28,7 @@
 
 #   versions of individual parts
 %define       V_perl                     5.12
-%define       V_extutils_depends         0.303
+%define       V_extutils_depends         0.304
 %define       V_extutils_pkgconfig       1.12
 %define       V_extutils_modulemaker     0.51
 %define       V_extutils_makemaker       6.56
@@ -40,7 +40,7 @@
 %define       V_module_locate            1.7
 %define       V_module_pluggable         3.9
 %define       V_module_pluggable_ordered 1.5
-%define       V_class_inspector          1.24
+%define       V_class_inspector          1.25
 %define       V_file_sharedir            1.02
 %define       V_cpan                     1.9402
 %define       V_cpan_wait                0.27-2
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110123
+Release:      20110127
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
