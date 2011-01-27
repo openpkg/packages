@@ -22,10 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg                   2.0.4
-%define       V_discount               2.0.4
-%define       V_git                    g566ee12
-%define       V_subdir                 bbc6f15
+%define       V_discount               2.0.5
 %define       V_text_markdown          1.000031
 %define       V_text_markdown_discount 0.01
 
@@ -39,14 +36,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      %{V_opkg}
-Release:      20110115
+Version:      %{V_discount}
+Release:      20110127
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://download.github.com/Orc-discount-v%{V_discount}-0-%{V_git}.tar.gz
+Source0:      http://www.pell.portland.or.us/~orc/Code/discount/discount-%{V_discount}.tar.bz2
 Source1:      http://www.cpan.org/authors/id/B/BO/BOBTFISH/Text-Markdown-%{V_text_markdown}.tar.gz
 Source2:      http://www.cpan.org/authors/id/S/SE/SEKIMURA/Text-Markdown-Discount-%{V_text_markdown_discount}.tar.gz
 Patch0:       discount.patch
@@ -66,8 +63,8 @@ PreReq:       perl
 %track
     prog discount = {
         version   = %{V_discount}
-        url       = http://github.com/Orc/discount/downloads
-        regex     = tarball/v(\d+\.\d+\.\d+(?:(?:beta|rc)\d+)?)
+        url       = http://www.pell.portland.or.us/~orc/Code/discount/
+        regex     = discount-(\d+\.\d+\.\d+(?:(?:beta|rc)\d+)?)\.tar\.bz2
     }
     prog discount:text-markdown = {
         version   = %{V_text_markdown}
@@ -81,9 +78,9 @@ PreReq:       perl
     }
 
 %prep
-    %setup -q -n Orc-discount-%{V_subdir}
-    %setup -q -n Orc-discount-%{V_subdir} -T -D -a 1
-    %setup -q -n Orc-discount-%{V_subdir} -T -D -a 2
+    %setup -q
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     %patch -p0
 
 %build
