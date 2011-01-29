@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_external 0.6.3
-%define       V_internal b4475.g4476
+%define       V_external 0.6.4
+%define       V_internal b4604.g4608
 
 #   package information
 Name:         axl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XML
 License:      LGPL
 Version:      %{V_external}
-Release:      20100911
+Release:      20110129
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/vortexlibrary/axl-%{V_external}.%{V_internal}.tar.gz
