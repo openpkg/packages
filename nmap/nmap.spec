@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      5.21
-Release:      20100127
+Version:      5.50
+Release:      20110129
 
 #   list of sources
 Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
