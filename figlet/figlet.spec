@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      BSD
-Version:      2.2.3
-Release:      20110114
+Version:      2.2.4
+Release:      20110129
 
 #   list of sources
 Source0:      ftp://ftp.figlet.org/pub/figlet/program/unix/figlet-%{version}.tar.gz
