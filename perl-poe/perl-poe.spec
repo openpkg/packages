@@ -23,8 +23,8 @@
 
 #   versions of individual parts
 %define       V_perl                            5.12
-%define       V_poe_test_loops                  1.036_272
-%define       V_poe                             1.294_272
+%define       V_poe_test_loops                  1.036_314
+%define       V_poe                             1.294_314
 %define       V_poe_component_child             1.39
 %define       V_poe_component_server_http       0.09
 %define       V_poe_component_server_preforktcp 0.11
