@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.12.3
-Release:      20110122
+Release:      20110130
 
 #   list of sources
 Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
@@ -180,12 +180,17 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
     #   resolve file conflicts (with perl-locale)
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/enc2xs \
-          $RPM_BUILD_ROOT%{l_prefix}/bin/piconv
+          $RPM_BUILD_ROOT%{l_prefix}/bin/piconv \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/enc2xs.1 \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/piconv.1
 
     #   resolve file conflicts (with perl-module)
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/corelist \
           $RPM_BUILD_ROOT%{l_prefix}/bin/config_data \
-          $RPM_BUILD_ROOT%{l_prefix}/man/man1/config_data.1
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/config_data.1 \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/corelist.1 \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/cpan.1 \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/instmodsh.1
 
     #   resolve file conflicts (with perl-sys)
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ptar \
