@@ -18,9 +18,9 @@ Index: re-engine-Lua-0.06/Makefile.PL
 -            'Test::Warn'        => 0,
      },
  );
-Index: re-engine-PCRE-0.16/Makefile.PL
---- re-engine-PCRE-0.16/Makefile.PL.orig	2010-04-09 16:56:11.000000000 +0200
-+++ re-engine-PCRE-0.16/Makefile.PL	2010-12-19 13:20:37.000000000 +0100
+Index: re-engine-PCRE-0.17/Makefile.PL
+--- re-engine-PCRE-0.17/Makefile.PL.orig	2010-04-09 16:56:11.000000000 +0200
++++ re-engine-PCRE-0.17/Makefile.PL	2010-12-19 13:20:37.000000000 +0100
 @@ -18,9 +18,8 @@
    },
    'DISTNAME' => 're-engine-PCRE',

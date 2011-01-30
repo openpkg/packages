@@ -25,7 +25,7 @@
 %define       V_perl                     5.12
 %define       V_re_engine_plugin         0.05
 %define       V_re_engine_posix          0.05
-%define       V_re_engine_pcre           0.16
+%define       V_re_engine_pcre           0.17
 %define       V_re_engine_tre            0.04
 %define       V_re_engine_plan9          0.16
 %define       V_re_engine_lua            0.06
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110117
+Release:      20110130
 
 #   package options
 %option       with_posix  no
