@@ -1,19 +1,40 @@
-Index: src/Makefile.in
---- src/Makefile.in.orig	2006-07-30 13:45:20 +0200
-+++ src/Makefile.in	2006-08-27 11:48:53 +0200
-@@ -209,7 +209,7 @@
- minicom_keyserv_SOURCES = keyserv.c wkeys.c sysdep2.c
- MINICOM_LIBPORT = $(top_builddir)/lib/libport.a
- LDADD = $(MINICOM_LIBPORT)
--AM_CFLAGS = @CFLAGS@ -Wall -W
-+AM_CFLAGS = @CFLAGS@ 
- confdir = @MINICOM_CONFDIR@
- AM_CPPFLAGS = @CPPFLAGS@ -I$(top_srcdir)/lib -DCONFDIR=\"$(confdir)\" \
-               -DLOCALEDIR=\"$(datadir)/locale\"
+Index: configure
+--- configure.orig	2011-01-29 12:45:06.000000000 +0100
++++ configure	2011-01-30 11:06:43.000000000 +0100
+@@ -7820,7 +7820,7 @@
+ 
+ if test "x$ac_cv_c_compiler_gnu" = xyes
+ then
+-	CFLAGS="$CFLAGS -W -Wall -Wextra -std=gnu99"
++	CFLAGS="$CFLAGS -std=gnu99"
+ fi
+ 
+ # this is a hack, if we need getopt_long we also need getopt
+Index: lib/Makefile.in
+--- lib/Makefile.in.orig	2011-01-29 12:45:05.000000000 +0100
++++ lib/Makefile.in	2011-01-30 11:06:24.000000000 +0100
+@@ -188,7 +188,7 @@
+ noinst_LIBRARIES = libport.a
+ noinst_HEADERS = libport.h getopt.h
+ libport_a_SOURCES = 
+-libport_a_LIBADD = @LIBOBJS@ @LIBPORT_GETOPT_LONG_DEP@
++libport_a_LIBADD = @LIBOBJS@ $(LIBPORT_GETOPT_LONG_DEP)
+ all: all-am
+ 
+ .SUFFIXES:
+@@ -243,6 +243,8 @@
+ @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/snprintf.Po@am__quote@
+ @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/usleep.Po@am__quote@
+ 
++getopt_long.o: $(LIBPORT_GETOPT_LONG_DEP)
++
+ .c.o:
+ @am__fastdepCC_TRUE@	$(COMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ $<
+ @am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/$*.Tpo $(DEPDIR)/$*.Po
 Index: src/minicom.h
---- src/minicom.h.orig	2005-10-31 12:10:57 +0100
-+++ src/minicom.h	2006-08-27 11:49:07 +0200
-@@ -34,6 +34,8 @@
+--- src/minicom.h.orig	2010-07-16 10:43:32.000000000 +0200
++++ src/minicom.h	2011-01-30 11:06:24.000000000 +0100
+@@ -40,6 +40,8 @@
  #include <sys/un.h>
  #endif
  
@@ -23,10 +44,10 @@ Index: src/minicom.h
   * kubota@debian.or.jp 08/08/98
   * COLS must be equal to or less than MAXCOLS.
 Index: src/port.h
---- src/port.h.orig	2005-10-31 11:31:38 +0100
-+++ src/port.h	2006-08-27 11:48:53 +0200
-@@ -105,4 +105,7 @@
- #  endif
+--- src/port.h.orig	2009-12-12 16:47:47.000000000 +0100
++++ src/port.h	2011-01-30 11:06:24.000000000 +0100
+@@ -76,4 +76,7 @@
+ # define VC_MUSIC 1
  #endif
  
 +#include <limits.h>
@@ -34,9 +55,9 @@ Index: src/port.h
 +
  extern char **environ;
 Index: src/updown.c
---- src/updown.c.orig	2005-08-14 22:39:30 +0200
-+++ src/updown.c	2006-08-27 11:48:53 +0200
-@@ -351,6 +351,22 @@
+--- src/updown.c.orig	2010-05-30 22:34:00.000000000 +0200
++++ src/updown.c	2011-01-30 11:06:24.000000000 +0100
+@@ -419,6 +419,22 @@
    mcd("");
    timer_update();
  
@@ -59,22 +80,10 @@ Index: src/updown.c
    /* If we got interrupted, status != 0 */
    if (win && (status & 0xFF00) == 0) {
  #if VC_MUSIC
-Index: src/util.c
---- src/util.c.orig	2005-11-09 00:34:25 +0100
-+++ src/util.c	2006-08-27 11:48:53 +0200
-@@ -116,7 +116,7 @@
- 
-   /* Delete escape-characters ment for the shell */
-   p = cmd;
--  while ((p = strchr(p, '\\')))
-+  while ((p = strchr(p, '\\')) && *(p+1) != ' ')
-     memmove(p, p + 1, strlen(p+1));
- 
-   /* Split line into words */
 Index: src/window.c
---- src/window.c.orig	2005-11-06 20:20:57 +0100
-+++ src/window.c	2006-08-27 11:48:53 +0200
-@@ -58,6 +58,7 @@
+--- src/window.c.orig	2010-12-12 14:56:25.000000000 +0100
++++ src/window.c	2011-01-30 11:06:24.000000000 +0100
+@@ -59,6 +59,7 @@
  #define swap(x, y) { int d = (x); (x) = (y); (y) = d; }
  
  /* Terminal capabilities */
@@ -82,7 +91,7 @@ Index: src/window.c
  static const char *CM, *IS, *RS, *AC, *EA;
  static const char *ME, *SE, *UE, *AE;
  static const char *AS, *MB, *MD, *MR, *SO, *US;
-@@ -337,8 +338,8 @@
+@@ -335,8 +336,8 @@
    else if (NL != NULL && x == 0 && x == curx && y == cury + 1)
      outstr(NL);
  #endif
@@ -93,7 +102,7 @@ Index: src/window.c
    else
      outstr(tgoto(CM, x, y));
    curx = x;
-@@ -2002,7 +2003,7 @@
+@@ -2000,7 +2001,7 @@
    CL = tgetstr("cl", &_tptr);
    IC = tgetstr("ic", &_tptr);
    DC = tgetstr("dc", &_tptr);
@@ -102,7 +111,7 @@ Index: src/window.c
    CR = tgetstr("cr", &_tptr);
    NL = tgetstr("nl", &_tptr);
    AC = tgetstr("ac", &_tptr);
-@@ -2061,11 +2062,11 @@
+@@ -2059,11 +2060,11 @@
    _has_am = tgetflag("am");
    _mv_standout = tgetflag("ms");
    if (tgetflag("bs")) {
@@ -117,24 +126,3 @@ Index: src/window.c
  
    /* Special IBM box-drawing characters */
    D_UL  = 201;
-Index: lib/Makefile.in
---- lib/Makefile.in.orig	2006-07-30 13:45:19.000000000 +0200
-+++ lib/Makefile.in	2006-10-12 20:57:25.294695588 +0200
-@@ -172,7 +172,7 @@
- noinst_LIBRARIES = libport.a
- noinst_HEADERS = libport.h getopt.h
- libport_a_SOURCES = 
--libport_a_LIBADD = @LIBOBJS@ @LIBPORT_GETOPT_LONG_DEP@
-+libport_a_LIBADD = @LIBOBJS@ $(LIBPORT_GETOPT_LONG_DEP)
- all: all-am
- 
- .SUFFIXES:
-@@ -226,6 +226,8 @@
- @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/snprintf.Po@am__quote@
- @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/usleep.Po@am__quote@
- 
-+getopt_long.o: $(LIBPORT_GETOPT_LONG_DEP)
-+
- .c.o:
- @am__fastdepCC_TRUE@	if $(COMPILE) -MT $@ -MD -MP -MF "$(DEPDIR)/$*.Tpo" -c -o $@ $<; \
- @am__fastdepCC_TRUE@	then mv -f "$(DEPDIR)/$*.Tpo" "$(DEPDIR)/$*.Po"; else rm -f "$(DEPDIR)/$*.Tpo"; exit 1; fi
