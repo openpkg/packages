@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      2.7
-Release:      20100921
+Release:      20110130
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
@@ -84,6 +84,7 @@ PreReq:       pcre
 %install
     %{l_make} %{l_mflags} AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" install
     rm  -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm  -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
