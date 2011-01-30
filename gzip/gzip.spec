@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      1.4
-Release:      20100121
+Release:      20110130
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
@@ -84,6 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
     #   determine installation files
