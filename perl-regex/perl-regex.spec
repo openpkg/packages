@@ -64,7 +64,7 @@ Release:      20110131
 %option       with_plan9  no
 %option       with_lua    no
 %option       with_onig   no
-%option       with_re2    yes
+%option       with_re2    no
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/A/AV/AVAR/re-engine-POSIX-%{V_re_engine_posix}.tar.gz
