@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      MIT
-Version:      20100627
-Release:      20100627
+Version:      20110131
+Release:      20110131
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/re2/re2-%{version}.tar.gz
