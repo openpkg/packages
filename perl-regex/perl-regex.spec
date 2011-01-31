@@ -30,6 +30,7 @@
 %define       V_re_engine_plan9          0.16
 %define       V_re_engine_lua            0.06
 %define       V_re_engine_onig           0.04
+%define       V_re_engine_re2            0.04
 %define       V_regexp_bind              0.05
 %define       V_regexp_common            2010010201
 %define       V_regexp_copy              0.06
@@ -54,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110130
+Release:      20110131
 
 #   package options
 %option       with_posix  no
@@ -63,6 +64,7 @@ Release:      20110130
 %option       with_plan9  no
 %option       with_lua    no
 %option       with_onig   no
+%option       with_re2    yes
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/A/AV/AVAR/re-engine-POSIX-%{V_re_engine_posix}.tar.gz
@@ -71,18 +73,19 @@ Source2:      http://www.cpan.org/authors/id/A/AV/AVAR/re-engine-TRE-%{V_re_engi
 Source3:      http://www.cpan.org/authors/id/A/AV/AVAR/re-engine-Plan9-%{V_re_engine_plan9}.tar.gz
 Source4:      http://www.cpan.org/authors/id/P/PE/PERRAD/re-engine-Lua-%{V_re_engine_lua}.tar.gz
 Source5:      http://www.cpan.org/authors/id/A/AN/ANDYA/re-engine-Oniguruma-%{V_re_engine_onig}.tar.gz
-Source6:      http://www.cpan.org/authors/id/X/XE/XERN/Regexp-Bind-%{V_regexp_bind}.tar.gz
-Source7:      http://www.cpan.org/authors/id/A/AB/ABIGAIL/Regexp-Common-%{V_regexp_common}.tar.gz
-Source8:      http://www.cpan.org/authors/id/J/JD/JDUNCAN/Regexp-Copy-%{V_regexp_copy}.tar.gz
-Source9:      http://www.cpan.org/authors/id/C/CR/CRUNCHIE/Regexp-Extended-%{V_regexp_extended}.tar.gz
-Source10:     http://www.cpan.org/authors/id/P/PI/PINYAN/Regexp-Keep-%{V_regexp_keep}.tar.gz
-Source11:     http://www.cpan.org/authors/id/P/PI/PINYAN/Regexp-Parser-%{V_regexp_parser}.tar.gz
-Source12:     http://www.cpan.org/authors/id/R/RB/RBS/Regexp-Shellish-%{V_regexp_shellish}.tar.gz
-Source13:     http://www.cpan.org/authors/id/D/DL/DLAND/Regexp-Assemble-%{V_regexp_assemble}.tar.gz
-Source14:     http://www.cpan.org/authors/id/V/VP/VPIT/Regexp-Wildcards-%{V_regexp_wildcards}.tar.gz
-Source15:     http://www.cpan.org/authors/id/V/VB/VBAR/Regexp-Compare-%{V_regexp_compare}.tar.gz
-Source16:     http://www.cpan.org/authors/id/C/CH/CHROMATIC/Regexp-English-%{V_regexp_english}.tar.gz
-Source17:     http://www.cpan.org/authors/id/D/DC/DCONWAY/Regexp-Grammars-%{V_regexp_grammars}.tar.gz
+Source6:      http://www.cpan.org/authors/id/D/DG/DGL/re-engine-RE2-%{V_re_engine_re2}.tar.gz
+Source7:      http://www.cpan.org/authors/id/X/XE/XERN/Regexp-Bind-%{V_regexp_bind}.tar.gz
+Source8:      http://www.cpan.org/authors/id/A/AB/ABIGAIL/Regexp-Common-%{V_regexp_common}.tar.gz
+Source9:      http://www.cpan.org/authors/id/J/JD/JDUNCAN/Regexp-Copy-%{V_regexp_copy}.tar.gz
+Source10:     http://www.cpan.org/authors/id/C/CR/CRUNCHIE/Regexp-Extended-%{V_regexp_extended}.tar.gz
+Source11:     http://www.cpan.org/authors/id/P/PI/PINYAN/Regexp-Keep-%{V_regexp_keep}.tar.gz
+Source12:     http://www.cpan.org/authors/id/P/PI/PINYAN/Regexp-Parser-%{V_regexp_parser}.tar.gz
+Source13:     http://www.cpan.org/authors/id/R/RB/RBS/Regexp-Shellish-%{V_regexp_shellish}.tar.gz
+Source14:     http://www.cpan.org/authors/id/D/DL/DLAND/Regexp-Assemble-%{V_regexp_assemble}.tar.gz
+Source15:     http://www.cpan.org/authors/id/V/VP/VPIT/Regexp-Wildcards-%{V_regexp_wildcards}.tar.gz
+Source16:     http://www.cpan.org/authors/id/V/VB/VBAR/Regexp-Compare-%{V_regexp_compare}.tar.gz
+Source17:     http://www.cpan.org/authors/id/C/CH/CHROMATIC/Regexp-English-%{V_regexp_english}.tar.gz
+Source18:     http://www.cpan.org/authors/id/D/DC/DCONWAY/Regexp-Grammars-%{V_regexp_grammars}.tar.gz
 Patch0:       perl-regex.patch
 
 #   build information
@@ -107,6 +110,7 @@ PreReq:       tre, pkgconfig
     - re::engine::Plan9 (%{V_re_engine_plan9}) [with_plan9=yes]
     - re::engine::Lua (%{V_re_engine_lua}) [with_lua=yes]
     - re::engine::Oniguruma (%{V_re_engine_onig}) [with_onig=yes]
+    - re::engine::RE2 (%{V_re_engine_re2}) [with_re2=yes]
     - Regexp::Bind (%{V_regexp_bind})
     - Regexp::Common (%{V_regexp_common})
     - Regexp::Copy (%{V_regexp_copy})
@@ -150,6 +154,11 @@ PreReq:       tre, pkgconfig
         version   = %{V_re_engine_onig}
         url       = http://www.cpan.org/authors/id/A/AN/ANDYA/
         regex     = re-engine-Oniguruma-(__VER__)\.tar\.gz
+    }
+    prog perl-regex:re-engine-RE2 = {
+        version   = %{V_re_engine_re2}
+        url       = http://www.cpan.org/authors/id/D/DG/DGL/
+        regex     = re-engine-RE2-(__VER__)\.tar\.gz
     }
     prog perl-regex:Regexp-Bind = {
         version   = %{V_regexp_bind}
@@ -255,7 +264,9 @@ PreReq:       tre, pkgconfig
 %if "%{with_onig}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE5}  configure build install
 %endif
+%if "%{with_re2}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE6}  configure build install
+%endif
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
@@ -267,6 +278,7 @@ PreReq:       tre, pkgconfig
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 

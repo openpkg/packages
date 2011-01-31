@@ -1,6 +1,6 @@
 Index: Regexp-Keep-0.02/Keep.xs
 --- Regexp-Keep-0.02/Keep.xs.orig	2004-05-07 19:23:36.000000000 +0200
-+++ Regexp-Keep-0.02/Keep.xs	2010-12-19 13:20:37.000000000 +0100
++++ Regexp-Keep-0.02/Keep.xs	2011-01-31 10:02:29.000000000 +0100
 @@ -11,4 +11,4 @@
  KEEP()
      PROTOTYPE:
@@ -9,7 +9,7 @@ Index: Regexp-Keep-0.02/Keep.xs
 +	PL_reg_state.re_state_regoffs[0].start = PL_reginput - PL_bostr;
 Index: re-engine-Lua-0.06/Makefile.PL
 --- re-engine-Lua-0.06/Makefile.PL.orig	2008-12-07 12:29:50.000000000 +0100
-+++ re-engine-Lua-0.06/Makefile.PL	2010-12-19 13:20:37.000000000 +0100
++++ re-engine-Lua-0.06/Makefile.PL	2011-01-31 10:02:29.000000000 +0100
 @@ -8,7 +8,5 @@
      ABSTRACT_FROM => 'Lua.pm',
      LICENSE       => 'MIT',
@@ -19,8 +19,8 @@ Index: re-engine-Lua-0.06/Makefile.PL
      },
  );
 Index: re-engine-PCRE-0.17/Makefile.PL
---- re-engine-PCRE-0.17/Makefile.PL.orig	2010-04-09 16:56:11.000000000 +0200
-+++ re-engine-PCRE-0.17/Makefile.PL	2010-12-19 13:20:37.000000000 +0100
+--- re-engine-PCRE-0.17/Makefile.PL.orig	2011-01-29 13:12:53.000000000 +0100
++++ re-engine-PCRE-0.17/Makefile.PL	2011-01-31 10:02:29.000000000 +0100
 @@ -18,9 +18,8 @@
    },
    'DISTNAME' => 're-engine-PCRE',
@@ -33,9 +33,35 @@ Index: re-engine-PCRE-0.17/Makefile.PL
    'LICENSE' => 'perl',
    'NAME' => 're::engine::PCRE',
    'PREREQ_PM' => {
+Index: re-engine-RE2-0.04/Makefile.PL
+--- re-engine-RE2-0.04/Makefile.PL.orig	2011-01-29 14:07:30.000000000 +0100
++++ re-engine-RE2-0.04/Makefile.PL	2011-01-31 10:02:38.000000000 +0100
+@@ -4,14 +4,11 @@
+ 
+ use Config;
+ use ExtUtils::MakeMaker;
+-use ExtUtils::CppGuess;
+ 
+ # TODO: Optionally use system libre2, via ExtUtils::Liblist?
+ 
+ my @objects = qw(RE2.o re2_xs.o re2/obj/libre2.a);
+ 
+-my $guess = ExtUtils::CppGuess->new;
+-
+ my %opt = (
+   NAME               => 're::engine::RE2',
+   AUTHOR             => 'David Leadbeater <dgl@dgl.cx>',
+@@ -26,7 +23,6 @@
+     "ExtUtils::CppGuess" => 0,
+     "Test::More"         => 0.88,
+   },
+-  $guess->makemaker_options
+ );
+ 
+ if($Config{usethreads} eq 'define') {
 Index: re-engine-TRE-0.04/Makefile.PL
 --- re-engine-TRE-0.04/Makefile.PL.orig	2008-02-18 12:11:31.000000000 +0100
-+++ re-engine-TRE-0.04/Makefile.PL	2010-12-19 13:20:37.000000000 +0100
++++ re-engine-TRE-0.04/Makefile.PL	2011-01-31 10:02:29.000000000 +0100
 @@ -8,6 +8,6 @@
      ABSTRACT_FROM => 'TRE.pm',
      LICENSE       => 'perl',
