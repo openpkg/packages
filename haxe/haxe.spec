@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL/BSD
-Version:      2.06
-Release:      20100815
+Version:      2.07
+Release:      20110131
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/haxe/haxe-%{version}.tar.bz2
