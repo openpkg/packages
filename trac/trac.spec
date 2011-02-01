@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.12.2rc1
-Release:      20110124
+Version:      0.12.2
+Release:      20110201
 
 #   package options
 %option       with_apache  no
