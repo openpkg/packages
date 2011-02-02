@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL/GPL
-Version:      1.4.21
-Release:      20100131
+Version:      2.0.0
+Release:      20110202
 
 #   list of sources
-Source0:      http://download.librdf.org/source/raptor-%{version}.tar.gz
+Source0:      http://download.librdf.org/source/raptor2-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
@@ -52,11 +52,11 @@ PreReq:       libxml, libxslt, pcre, curl
     prog redland-raptor = {
         version   = %{version}
         url       = http://librdf.org/
-        regex     = raptor-(__VER__)\.tar\.gz
+        regex     = raptor2-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n raptor-%{version}
+    %setup -q -n raptor2-%{version}
 
 %build
     CC="%{l_cc}" \
