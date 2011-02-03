@@ -25,7 +25,7 @@
 %define       V_wordpress            3.0.4
 %define       V_plugin_akismet       2.5.2
 %define       V_plugin_dbmanager     2.50
-%define       V_plugin_pagenavi      2.50
+%define       V_plugin_pagenavi      2.60
 %define       V_plugin_polls         2.50
 %define       V_plugin_postviews     1.50
 %define       V_plugin_print         2.50
@@ -34,7 +34,7 @@
 %define       V_plugin_ela           0.20alpha3
 %define       V_plugin_stats         1.8.1
 %define       V_plugin_peterantispam 3.1.3
-%define       V_plugin_hashcash      4.3
+%define       V_plugin_hashcash      4.5.1
 
 #   package information
 Name:         wordpress
@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20110121
+Release:      20110203
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
