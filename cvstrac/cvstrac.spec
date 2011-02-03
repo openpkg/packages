@@ -32,7 +32,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      2.0.1
-Release:      20080101
+Release:      20110203
 
 #   package options
 %option       with_cvs  yes

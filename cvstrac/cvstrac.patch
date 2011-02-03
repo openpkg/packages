@@ -1,6 +1,6 @@
 Index: common.c
---- common.c.orig	2006-12-14 01:29:24 +0100
-+++ common.c	2007-03-04 11:35:11 +0100
+--- common.c.orig	2006-12-14 01:29:24.000000000 +0100
++++ common.c	2011-02-03 11:42:25.000000000 +0100
 @@ -397,7 +397,7 @@
      /* We don't want to be redirected back to captcha page, but ratehr to 
      ** one from which we were redirected to captcha in the first place.
@@ -10,9 +10,19 @@ Index: common.c
      @ <a href="honeypot"><small><notatag arg="meaningless"></small></a>
      @ <small><a href="login?nxp=%T(zUri)" title="Log in">Not logged in</a></small>
    }
+Index: config.h
+--- config.h.orig	2007-01-28 00:29:40.000000000 +0100
++++ config.h	2011-02-03 11:42:46.000000000 +0100
+@@ -93,3 +93,6 @@
+ # undef CVSTRAC_I18N
+ # define CVSTRAC_I18N 0
+ #endif
++
++#define sqlite3StrNICmp sqlite3_strnicmp
++
 Index: db.c
---- db.c.orig	2007-01-28 19:40:07 +0100
-+++ db.c	2007-03-04 11:35:11 +0100
+--- db.c.orig	2007-01-28 19:40:07.000000000 +0100
++++ db.c	2011-02-03 11:42:25.000000000 +0100
 @@ -154,13 +154,13 @@
      }else if( (!g.okWrite || g.isAnon) && sqlite3StrICmp(zArg1,"ticket")==0
          && sqlite3StrICmp(zArg2,"contact")==0){
@@ -39,8 +49,8 @@ Index: db.c
      if( zIn && zIn[0] && nBytes>0 ){
        char *zOut = calloc(nBytes,1);
 Index: format.c
---- format.c.orig	2007-01-28 23:50:24 +0100
-+++ format.c	2007-03-04 11:35:11 +0100
+--- format.c.orig	2007-01-28 23:50:24.000000000 +0100
++++ format.c	2011-02-03 11:42:25.000000000 +0100
 @@ -778,7 +778,7 @@
        if( az && az[0] && az[1] ){
          cgi_printf("<a href=\"%z\" title=\"%h\">",zLink,az[0]);
@@ -51,8 +61,8 @@ Index: format.c
          }else{
            cgi_printf("<strike>#%d</strike>",tn);
 Index: makeheaders.c
---- makeheaders.c.orig	2006-12-14 01:35:46 +0100
-+++ makeheaders.c	2007-03-04 11:35:11 +0100
+--- makeheaders.c.orig	2006-12-14 01:35:46.000000000 +0100
++++ makeheaders.c	2011-02-03 11:42:25.000000000 +0100
 @@ -2136,7 +2136,7 @@
        zArg++;
      }
@@ -104,8 +114,8 @@ Index: makeheaders.c
         pDecl->tokenCode.nText ? pDecl->tokenCode.nText+1 : 0
      );
 Index: svn.c
---- svn.c.orig	2006-12-14 01:27:25 +0100
-+++ svn.c	2007-03-04 11:35:11 +0100
+--- svn.c.orig	2006-12-14 01:27:25.000000000 +0100
++++ svn.c	2011-02-03 11:42:25.000000000 +0100
 @@ -205,7 +205,10 @@
     * If there's no repository defined, bail and wait until the admin sets one.
    */
@@ -119,8 +129,8 @@ Index: svn.c
  
    if( nBaseRevision
 Index: throttle.c
---- throttle.c.orig	2006-05-25 10:20:24 +0200
-+++ throttle.c	2007-03-04 11:35:11 +0100
+--- throttle.c.orig	2006-05-25 10:20:24.000000000 +0200
++++ throttle.c	2011-02-03 11:42:25.000000000 +0100
 @@ -165,7 +165,7 @@
      }
  
@@ -131,8 +141,8 @@ Index: throttle.c
      /* Just block the client */
      lockout();
 Index: ticket.c
---- ticket.c.orig	2006-12-14 01:33:31 +0100
-+++ ticket.c	2007-03-04 11:35:11 +0100
+--- ticket.c.orig	2006-12-14 01:33:31.000000000 +0100
++++ ticket.c	2011-02-03 11:42:25.000000000 +0100
 @@ -392,7 +392,7 @@
      @ <tr>
      @   <td align="right"><nobr>
