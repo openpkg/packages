@@ -32,20 +32,27 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.7
-Release:      20100105
+Release:      20110204
 
 #   package options
-%option       with_iconv  no
+%option       with_iconv     no
+%option       with_fileflags no
+%option       with_atimes    no
+%option       with_acls      no
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
-Source1:      rsync.conf
-Source2:      rc.rsync
+Source1:      http://rsync.samba.org/ftp/rsync/rsync-patches-%{version}.tar.gz
+Source2:      rsync.conf
+Source3:      rc.rsync
 Patch0:       rsync.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+%if "%{with_fileflags}" == "yes" || "%{with_atimes}" == "yes" || "%{with_acls}" == "yes"
+BuildPreReq:  autoconf
+%endif
 %if "%{with_iconv}" == "yes"
 BuildPreReq:  libiconv
 PreReq:       libiconv
@@ -71,10 +78,23 @@ PreReq:       libiconv
 %prep
     #   unpack vendor sources
     %setup -q
+    %setup -q -T -D -b 1
     %patch -p0
+%if "%{with_fileflags}" == "yes"
+    %{l_patch} -p1 -b <patches/fileflags.diff
+%endif
+%if "%{with_atimes}" == "yes"
+    %{l_patch} -p1 -b <patches/atimes.diff
+%endif
+%if "%{with_acls}" == "yes"
+    %{l_patch} -p1 -b <patches/acls.diff
+%endif
 
 %build
     #   configure vendor sources
+%if "%{with_fileflags}" == "yes" || "%{with_atimes}" == "yes" || "%{with_acls}" == "yes"
+    ./prepare-source build
+%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
