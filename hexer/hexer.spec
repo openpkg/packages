@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      BSD
-Version:      0.1.4c
-Release:      20080101
+Version:      0.1.5
+Release:      20110205
 
 #   list of sources
-Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
-Patch0:       hexer.patch
+Source0:      http://ftp.de.debian.org/debian/pool/main/h/hexer/hexer_%{version}.orig.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -48,13 +47,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog hexer = {
         version   = %{version}
-        url       = ftp://ftp.netsw.org/system/tools/fileutils/edit/
-        regex     = hexer-(__VER__)\.tar\.gz
+        url       = http://ftp.de.debian.org/debian/pool/main/h/hexer/
+        regex     = hexer_(__VER__)\.orig\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   choose platform specific configuration file
