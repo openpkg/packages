@@ -32,7 +32,7 @@ Class:        BASE
 Group:        MacroProcessor
 License:      GPL
 Version:      2.0.11
-Release:      20080102
+Release:      20110205
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -93,6 +93,7 @@ PreReq:       png, zlib, ncurses
 
 %install
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/wml/perl/man
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

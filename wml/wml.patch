@@ -89,3 +89,19 @@ Index: wml_common/gd/Makefile.PL.in
      # Uncomment the line below if you're using a perl compiled
      # for fastCGI (http://www.fastcgi.com/).
      # 'DEFINE'	=> '-DFCGI'
+Index: wml_common/Makefile.in
+--- wml_common/Makefile.in.orig	2005-12-01 18:50:13.000000000 +0100
++++ wml_common/Makefile.in	2011-02-05 19:24:07.000000000 +0100
+@@ -27,11 +27,7 @@
+ PATH_PERL       = @PATH_PERL@
+ MM_INSTALL_OPTS = PREFIX=$(libdir)/perl \
+                   INSTALLPRIVLIB=@INSTALLPRIVLIB@ \
+-                  INSTALLARCHLIB=@INSTALLARCHLIB@ \
+-                  INST_MAN1DIR= \
+-                  INSTALLMAN1DIR= \
+-                  INST_MAN3DIR= \
+-                  INSTALLMAN3DIR=
++                  INSTALLARCHLIB=@INSTALLARCHLIB@
+ PERL_OPTS       = @PERL_OPTS@
+ 
+ INITVARS = \
