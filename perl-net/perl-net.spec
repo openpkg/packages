@@ -53,7 +53,7 @@
 %define       V_net_growlclient       0.02
 %define       V_net_dhcp              0.67_1
 %define       V_net_proxy             0.12
-%define       V_net_stomp             0.39
+%define       V_net_stomp             0.40
 %define       V_net_stomp_receipt     0.36
 %define       V_net_rabbitmq          0.0.4
 %define       V_netaddr_ip            4.038
@@ -69,7 +69,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110115
+Release:      20110205
 
 #   package options
 %option       with_pcap   no
