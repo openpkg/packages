@@ -22,8 +22,8 @@
 ##
 
 #   version variables
-%define       V_vl  2.2.0
-%define       V_vs  220
+%define       V_vl  2.2.2
+%define       V_vs  222
 
 #   package information
 Name:         heise
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Searching
 License:      GPL
 Version:      %{V_vl}
-Release:      20091019
+Release:      20110205
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip
