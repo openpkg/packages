@@ -33,3 +33,24 @@ Index: bin/named/xfrout.c
  		inc_stats(xfr->zone, dns_nsstatscounter_xfrdone);
  		xfrout_log(xfr, ISC_LOG_INFO, "%s ended", xfr->mnemonic);
  		ns_client_next(xfr->client, ISC_R_SUCCESS);
+
+-----------------------------------------------------------------------------
+
+OpenPKG intentionally uses a reused "rdnc.key" and a "rdnc.conf"
+and hence we don't want to see those warning messages.
+
+Index: bin/rndc/rndc.c
+--- bin/rndc/rndc.c.orig	2010-07-11 02:12:18.000000000 +0200
++++ bin/rndc/rndc.c	2011-02-06 17:08:38.000000000 +0100
+@@ -468,9 +468,11 @@
+ 			      admin_conffile, admin_keyfile);
+ 		key_only = ISC_TRUE;
+ 	} else if (! c_flag && isc_file_exists(admin_keyfile)) {
++		/*
+ 		fprintf(stderr, "WARNING: key file (%s) exists, but using "
+ 			"default configuration file (%s)\n",
+ 			admin_keyfile, admin_conffile);
++		*/
+ 	}
+ 
+ 	DO("create parser", cfg_parser_create(mctx, log, pctxp));

@@ -116,7 +116,7 @@ include "@l_prefix@/etc/bind/rndc.key";
 <file name="named.db/db.root">
 ;;
 ;;  db.root -- Internet Root Nameservers
-;;  DO NOT EDIT, IT WAS AUTOMATICALLY CREATED ON 2010-06-26 BY db.root.sh!
+;;  DO NOT EDIT, IT WAS AUTOMATICALLY CREATED ON 2011-02-06 BY db.root.sh!
 ;;
 
 .                    99999999  IN  NS   A.ROOT-SERVERS.NET.
