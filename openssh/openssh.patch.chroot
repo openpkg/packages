@@ -1,6 +1,6 @@
 Index: scp.c
 --- scp.c.orig	2011-01-06 12:41:21.000000000 +0100
-+++ scp.c	2011-01-24 09:17:43.000000000 +0100
++++ scp.c	2011-02-06 16:05:11.000000000 +0100
 @@ -147,6 +147,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
@@ -59,7 +59,7 @@ Index: scp.c
  		(void) response();
 Index: session.c
 --- session.c.orig	2010-12-01 02:02:59.000000000 +0100
-+++ session.c	2011-01-24 09:16:59.000000000 +0100
++++ session.c	2011-02-06 16:05:11.000000000 +0100
 @@ -1507,6 +1507,25 @@
  			free(tmp);
  			free(chroot_path);
@@ -88,7 +88,7 @@ Index: session.c
  		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
 Index: sftp-server.c
 --- sftp-server.c.orig	2010-12-04 23:02:48.000000000 +0100
-+++ sftp-server.c	2011-01-24 09:16:59.000000000 +0100
++++ sftp-server.c	2011-02-06 16:05:11.000000000 +0100
 @@ -1468,6 +1468,38 @@
  	logit("session opened for local user %s from [%s]",
  	    pw->pw_name, client_addr);

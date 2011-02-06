@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2010-08-31 14:36:39.000000000 +0200
-+++ auth1.c	2011-01-24 09:16:05.000000000 +0100
++++ auth1.c	2011-02-06 16:04:52.000000000 +0100
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -50,7 +50,7 @@ Index: auth1.c
  
 Index: auth2.c
 --- auth2.c.orig	2010-08-31 14:36:39.000000000 +0200
-+++ auth2.c	2011-01-24 09:16:05.000000000 +0100
++++ auth2.c	2011-02-06 16:04:52.000000000 +0100
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -100,7 +100,7 @@ Index: auth2.c
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
 --- servconf.c.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.c	2011-01-24 09:16:38.000000000 +0100
++++ servconf.c	2011-02-06 16:04:52.000000000 +0100
 @@ -139,6 +139,9 @@
  	options->authorized_principals_file = NULL;
  	options->ip_qos_interactive = -1;
@@ -160,7 +160,7 @@ Index: servconf.c
  		    filename, linenum, arg);
 Index: servconf.h
 --- servconf.h.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.h	2011-01-24 09:16:05.000000000 +0100
++++ servconf.h	2011-02-06 16:04:52.000000000 +0100
 @@ -160,6 +160,14 @@
  	char   *revoked_keys_file;
  	char   *trusted_user_ca_keys;
@@ -178,7 +178,7 @@ Index: servconf.h
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
 --- sshd_config.5.orig	2010-12-26 04:26:48.000000000 +0100
-+++ sshd_config.5	2011-01-24 09:16:05.000000000 +0100
++++ sshd_config.5	2011-02-06 16:04:52.000000000 +0100
 @@ -103,6 +103,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
