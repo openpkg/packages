@@ -34,6 +34,10 @@ License:      MIT-style
 Version:      2.8.4
 Release:      20110206
 
+#   package options
+%option       with_xz   yes
+%option       with_xar  yes
+
 #   list of sources
 Source0:      http://libarchive.googlecode.com/files/libarchive-%{version}.tar.gz
 Patch0:       libarchive.patch
@@ -43,6 +47,14 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, bzip2
 PreReq:       zlib, bzip2
+%if "%{with_xz}" == "yes"
+BuildPreReq:  xz
+PreReq:       xz
+%endif
+%if "%{with_xar}" == "yes"
+BuildPreReq:  libxml, openssl
+PreReq:       libxml, openssl
+%endif
 
 %description
     Libarchive is a programming library that can create and read several
@@ -74,9 +86,18 @@ PreReq:       zlib, bzip2
         --with-zlib \
         --with-bz2lib \
         --without-lzmadec \
+%if "%{with_xz}" == "yes"
+        --with-lzma \
+%else
         --without-lzma \
+%endif
+%if "%{with_xar}" == "yes"
+        --with-openssl \
+        --with-xml2 \
+%else
         --without-openssl \
         --without-xml2 \
+%endif
         --without-expat \
         --disable-shared
     %{l_make} %{l_mflags -O}
