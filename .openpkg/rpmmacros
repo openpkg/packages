@@ -20,6 +20,7 @@
 %__openpkg_layout_parent_rpmdir()       %{__openpkg_basedir}/../pkg/bin
 %__openpkg_layout_parent_srcrpmdir()    %{__openpkg_basedir}/../pkg/src
 
+#   support for custom "openpkg dev release" command
 %__openpkg_basedir_local                %{lua: print(openpkg.canonicalize(rpm.realpath(util.rsubst(rpm.realpath("%{macrosfile}"), "/[^/]+$", "/..")))) }
 %openpkg_dev_release                    %{__openpkg_basedir_local}/.openpkg/openpkg-dev-release
 
