@@ -1,6 +1,5 @@
 #!/bin/sh
 sed \
-    -e "s;^\(PIDFILE=\).*;\1@l_prefix@/var/rt/run/apache.pid;" \
-    -e "s;^\(HTTPD=\)\(.*\);\1\"\2 -f @l_prefix@/etc/rt/rtapache.conf\";" \
+    -e "s;^\(HTTPD=\)'\([^']*\)';\1'\2 -f /v/openssl/sw/etc/rt/rtapache.conf';" \
     @l_prefix@/sbin/apachectl \
 | sh -s "$@"
