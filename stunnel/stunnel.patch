@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2010-09-14 14:19:43.000000000 +0200
-+++ configure	2010-09-21 08:59:10.000000000 +0200
-@@ -11690,6 +11690,7 @@
+--- configure.orig	2011-01-24 22:47:29.000000000 +0100
++++ configure	2011-02-07 09:26:23.000000000 +0100
+@@ -11773,6 +11773,7 @@
  $as_echo_n "checking for getaddrinfo... " >&6; }
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
@@ -9,21 +9,9 @@ Index: configure
  #include <stdio.h>
  #include <sys/types.h>
  #include <sys/socket.h>
-Index: src/options.c
---- src/options.c.orig	2010-09-14 17:09:36.000000000 +0200
-+++ src/options.c	2010-09-21 09:17:11.000000000 +0200
-@@ -1704,7 +1704,7 @@
-     } else { /* standalone mode checks */
-         if((unsigned int)section->option.accept +
-                 (unsigned int)section->option.program +
--                (unsigned int)section->option.remote != 2) {
-+                (unsigned int)section->option.remote != (section->option.client ? 1 : 2)) {
-             section_error(prev_line, "Each service must define two endpoints");
-             return 0;
-         }
 Index: tools/Makefile.in
---- tools/Makefile.in.orig	2010-09-14 14:19:43.000000000 +0200
-+++ tools/Makefile.in	2010-09-21 08:59:10.000000000 +0200
+--- tools/Makefile.in.orig	2011-01-24 22:47:28.000000000 +0100
++++ tools/Makefile.in	2011-02-07 09:26:23.000000000 +0100
 @@ -449,7 +449,7 @@
  		${INSTALL} -m 600 stunnel.pem $(DESTDIR)$(confdir)/stunnel.pem; \
  		rm stunnel.pem; \

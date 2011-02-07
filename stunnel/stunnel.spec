@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SSL
 License:      GPL
-Version:      4.34
-Release:      20100921
+Version:      4.35
+Release:      20110207
 
 #   package options
 %option       with_fsl  yes
 %option       with_wrap no
 
 #   list of sources
-Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar.gz
+Source0:      ftp://ftp.stunnel.org/stunnel/stunnel-%{version}.tar.gz
 Source1:      stunnel.pem
 Source2:      rc.stunnel
 Source3:      fsl.stunnel
@@ -72,7 +72,7 @@ PreReq:       tcpwrappers
 %track
     prog stunnel = {
         version   = %{version}
-        url       = http://www.stunnel.org/download/source.html
+        url       = ftp://ftp.stunnel.org/stunnel/
         regex     = stunnel-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
 
