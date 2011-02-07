@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20101130
+Release:      20110207
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
@@ -57,6 +57,8 @@ Source5:      http://pypi.python.org/packages/source/g/ghettoq/ghettoq-%{V_ghett
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  python-setup
+PreReq:       python-setup
 
 %description
     This is a set of Python extension modules for networking.
