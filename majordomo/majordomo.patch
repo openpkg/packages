@@ -1,6 +1,15 @@
 Index: approve
 --- approve.orig	1997-04-05 21:18:36.000000000 +0200
-+++ approve	2011-02-08 13:40:13.000000000 +0100
++++ approve	2011-02-08 17:54:34.000000000 +0100
+@@ -144,7 +144,7 @@
+ 		exit(1);
+ 	    }
+ 	    s/^\t//;
+-	    split;
++	    @_ = split(/[ \t]+/, $_);
+ 	    $list = $_[1];
+ 	    $list =~ tr/A-Z/a-z/;
+ 	    $passwd = $passwd{"$list\@$reply_to"};
 @@ -214,6 +214,11 @@
  	    $from_skipped = 1;
  	    next;
@@ -13,9 +22,23 @@ Index: approve
  	s/^~/~~/;
  	print MAIL $_;
      }
+@@ -231,11 +236,11 @@
+ 	s/\n$//;
+ 	s/#.*//;
+ 	if (/^$/) { next; }
+-	split;
++	@_ = split(/[ \t]+/, $_);
+ 	$l = $_[0];	$l =~ tr/A-Z/a-z/;	# list
+ 	$p = $_[1];				# password
+ 	$m = $_[2];	$m =~ tr/A-Z/a-z/;	# majordomo@site
+-	split(/\@/, $m);
++	@_ = split(/\@/, $m);
+ 	$s = $_[1];	$s =~ tr/A-Z/a-z/;	# site
+ 
+ 	$passwd{$l} = $p;
 Index: majordomo
 --- majordomo.orig	2000-01-13 18:29:31.000000000 +0100
-+++ majordomo	2011-02-08 13:40:13.000000000 +0100
++++ majordomo	2011-02-08 17:51:10.000000000 +0100
 @@ -624,6 +624,11 @@
  
  sub do_which {
@@ -30,7 +53,7 @@ Index: majordomo
      # the lists, comparing their address to each address from each list
 Index: majordomo.pl
 --- majordomo.pl.orig	2000-01-07 13:32:04.000000000 +0100
-+++ majordomo.pl	2011-02-08 13:47:40.000000000 +0100
++++ majordomo.pl	2011-02-08 17:51:10.000000000 +0100
 @@ -44,7 +44,7 @@
  
  sub main'ParseMailHeader  ## Public
