@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20080101
+Release:      20110208
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz

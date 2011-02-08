@@ -1,5 +1,6 @@
+Index: approve
 --- approve.orig	1997-04-05 21:18:36.000000000 +0200
-+++ approve	2002-12-19 11:56:05.000000000 +0100
++++ approve	2011-02-08 13:40:13.000000000 +0100
 @@ -214,6 +214,11 @@
  	    $from_skipped = 1;
  	    next;
@@ -12,8 +13,9 @@
  	s/^~/~~/;
  	print MAIL $_;
      }
---- majordomo.orig      Mon Feb  3 13:23:45 2003
-+++ majordomo   Mon Feb  3 13:23:23 2003
+Index: majordomo
+--- majordomo.orig	2000-01-13 18:29:31.000000000 +0100
++++ majordomo	2011-02-08 13:40:13.000000000 +0100
 @@ -624,6 +624,11 @@
  
  sub do_which {
@@ -26,3 +28,59 @@
      local($count, $per_list_hits) = 0;
      # Tell the requestor which lists they are on by reading through all
      # the lists, comparing their address to each address from each list
+Index: majordomo.pl
+--- majordomo.pl.orig	2000-01-07 13:32:04.000000000 +0100
++++ majordomo.pl	2011-02-08 13:47:40.000000000 +0100
+@@ -44,7 +44,7 @@
+ 
+ sub main'ParseMailHeader  ## Public
+ {
+-    local($save1, $save2) = ($*, $/);
++    local($save2) = $/;
+     local($FH, *array) =  @_;
+     local ($keyw, $val);
+ 
+@@ -54,14 +54,14 @@
+     local($package) = caller;
+     $FH =~ s/^[^':]+$/$package'$&/;
+ 
+-    ($*, $/) = (1, '');
++    $/ = '';
+     $array = $_ = <$FH>;
+     s/\n\s+/ /g;
+        
+     @array = split('\n');
+     foreach $_ (@array)
+     {
+-	($keyw, $val) = m/^([^:]+):\s*(.*\S)\s*$/g;
++	($keyw, $val) = m/^([^:]+):\s*(.*\S)\s*$/mg;
+ 	$keyw =~ y/A-Z/a-z/;
+ 	if (defined($array{$keyw})) {
+ 	    $array{$keyw} .= ", $val";
+@@ -69,7 +69,7 @@
+ 	    $array{$keyw} = $val;
+ 	}
+     }
+-    ($*, $/) = ($save1, $save2); 
++    $/ = $save2;
+ }
+ 
+ 
+@@ -95,14 +95,14 @@
+     local($_) = shift;
+     1 while s/\([^\(\)]*\)//g; 		# strip comments
+     1 while s/"[^"]*"\s//g;		# strip comments"
+-    split(/,/);				# split into parts
+-    foreach (@_) {
++    my @x = split(/,/);                 # split into parts
++    foreach (@x) {
+ 	1 while s/.*<(.*)>.*/$1/;
+ 	s/^\s+//;
+ 	s/\s+$//;
+     }
+ 
+-    @_;
++    @x;
+ }
+ 
+ # Check to see if a list is valid.  If it is, return the validated list
