@@ -1,6 +1,6 @@
 Index: lib/Mail/SpamAssassin/Dns.pm
 --- lib/Mail/SpamAssassin/Dns.pm.orig	2010-03-16 15:49:21.000000000 +0100
-+++ lib/Mail/SpamAssassin/Dns.pm	2011-02-08 15:40:32.000000000 +0100
++++ lib/Mail/SpamAssassin/Dns.pm	2011-02-08 16:03:06.000000000 +0100
 @@ -754,7 +754,7 @@
    dbg("dns: entering helper-app run mode");
    $self->{old_slash} = $/;              # Razor pollutes this
@@ -12,7 +12,7 @@ Index: lib/Mail/SpamAssassin/Dns.pm
      while (my ($key, $value) = each %ENV) {
 Index: lib/Mail/SpamAssassin/HTML.pm
 --- lib/Mail/SpamAssassin/HTML.pm.orig	2010-03-16 15:49:21.000000000 +0100
-+++ lib/Mail/SpamAssassin/HTML.pm	2011-02-08 15:40:58.000000000 +0100
++++ lib/Mail/SpamAssassin/HTML.pm	2011-02-08 16:03:06.000000000 +0100
 @@ -191,7 +191,7 @@
    my $self = shift;
    my %options = @_;
@@ -22,9 +22,24 @@ Index: lib/Mail/SpamAssassin/HTML.pm
  
    my $mask;
    while (my ($k, $v) = each %options) {
+Index: lib/Mail/SpamAssassin/Plugin/AntiVirus.pm
+--- lib/Mail/SpamAssassin/Plugin/AntiVirus.pm.orig	2010-03-16 15:49:21.000000000 +0100
++++ lib/Mail/SpamAssassin/Plugin/AntiVirus.pm	2011-02-08 16:04:30.000000000 +0100
+@@ -98,9 +98,9 @@
+     my ($ctype, $boundary, $charset, $name) =
+       Mail::SpamAssassin::Util::parse_content_type($p->get_header('content-type'));
+ 
+-    $name = lc $name || '';
++    $name = lc($name || '');
+ 
+-    my $cte = lc $p->get_header('content-transfer-encoding') || '';
++    my $cte = lc($p->get_header('content-transfer-encoding') || '');
+     $ctype = lc $ctype;
+ 
+     if ($name && $name =~ /\.(?:ade|adp|asx|bas|bat|chm|cmd|com|cpl|crt|dll|exe|hlp|hta|inf|ins|isp|js|jse|lnk|mda|mdb|mde|mdt|mdw|mdz|msc|msi|msp|mst|nws|ops|pcd|pif|prf|reg|scf|scr\??|sct|shb|shs|shm|swf|url|vb|vbe|vbs|vbx|vxd|wsc|wsf|wsh)$/)
 Index: lib/Mail/SpamAssassin/Plugin/BodyEval.pm
 --- lib/Mail/SpamAssassin/Plugin/BodyEval.pm.orig	2010-03-16 15:49:21.000000000 +0100
-+++ lib/Mail/SpamAssassin/Plugin/BodyEval.pm	2011-02-08 15:41:19.000000000 +0100
++++ lib/Mail/SpamAssassin/Plugin/BodyEval.pm	2011-02-08 16:03:06.000000000 +0100
 @@ -119,7 +119,7 @@
          }
  
@@ -36,7 +51,7 @@ Index: lib/Mail/SpamAssassin/Plugin/BodyEval.pm
  	}
 Index: lib/Mail/SpamAssassin/Plugin/Check.pm
 --- lib/Mail/SpamAssassin/Plugin/Check.pm.orig	2010-03-16 15:49:21.000000000 +0100
-+++ lib/Mail/SpamAssassin/Plugin/Check.pm	2011-02-08 15:43:15.000000000 +0100
++++ lib/Mail/SpamAssassin/Plugin/Check.pm	2011-02-08 16:03:06.000000000 +0100
 @@ -307,64 +307,51 @@
    my $package_name = __PACKAGE__;
    my $methodname = $package_name."::_".$ruletype."_tests_".$clean_priority;
@@ -221,3 +236,15 @@ Index: lib/Mail/SpamAssassin/Plugin/Check.pm
    }
  }
  
+Index: lib/Mail/SpamAssassin/Plugin/MIMEEval.pm
+--- lib/Mail/SpamAssassin/Plugin/MIMEEval.pm.orig	2010-03-16 15:49:21.000000000 +0100
++++ lib/Mail/SpamAssassin/Plugin/MIMEEval.pm	2011-02-08 16:03:32.000000000 +0100
+@@ -498,7 +498,7 @@
+     # perhaps just limit to test, and image?
+     next if ($ctype eq 'application/ics');
+ 
+-    my $cte = lc $p->get_header('content-transfer-encoding') || '';
++    my $cte = lc($p->get_header('content-transfer-encoding') || '');
+     next if ($cte !~ /^base64$/);
+     foreach my $l ( @{$p->raw()} ) {
+       my $len = length $l;
