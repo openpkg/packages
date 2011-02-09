@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_here  20100621
-%define       V_init  2010-06-21
-%define       V_base  2010-06-21
+%define       V_here  20110208
+%define       V_init  2011-02-08
+%define       V_base  2011-02-08
 
 #   package information
 Name:         tw
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      CPL
 Version:      %{V_here}
-Release:      20100626
+Release:      20110209
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
