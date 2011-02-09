@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.13.0
-Release:      20110206
+Version:      0.13.1
+Release:      20110209
 
 #   list of sources
 Source0:      http://www.libraw.org/data/LibRaw-%{version}.tar.gz
