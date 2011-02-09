@@ -37,14 +37,3 @@ Index: wordpress/wp-mail.php
  
  	$subject = trim($subject);
  
-Index: wp-hashcash/wp-hashcash.php
---- wp-hashcash/wp-hashcash.php.orig	2008-07-30 10:07:06.000000000 +0200
-+++ wp-hashcash/wp-hashcash.php	2010-06-18 08:45:53.000000000 +0200
-@@ -521,7 +521,6 @@
- 	}
- 	
- 	echo '<div><input type="hidden" id="wphc_value" name="wphc_value" value=""/></div>';
--	echo '<p>' . __('Powered by', 'wp-hashcash') . ' <a href="http://wordpress-plugins.feifei.us/hashcash/">WP Hashcash</a></p>';
- 	echo '<noscript><div><small>Wordpress Hashcash needs javascript to work, but your browser has javascript disabled. Your comment will be '.$verb.'!</small></div></noscript>';
- }
- 
