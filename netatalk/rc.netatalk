@@ -1,0 +1,109 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.netatalk -- Run-Commands
+##
+
+%config
+    netatalk_enable="$openpkg_rc_def"
+    netatalk_daemons="afpd" # atalkd cnid_dbd cnid_metad papd
+    netatalk_log_prolog="true"
+    netatalk_log_epilog="true"
+    netatalk_log_numfiles="10"
+    netatalk_log_minsize="1M"
+    netatalk_log_complevel="9"
+
+%common
+    netatalk_etcdir="@l_prefix@/etc/netatalk"
+    netatalk_vardir="@l_prefix@/var/netatalk"
+    netatalk_signal () {
+        local retcode=0
+        local daemons=
+        for daemon in $netatalk_daemons; do
+            [ -f $netatalk_vardir/run/$daemon.pid ] \
+            && kill -$1 `cat $netatalk_vardir/run/$daemon.pid`
+            retcode=$(($retcode+$?))
+        done
+        return $retcode
+    }
+
+%status -u @l_susr@ -o
+    netatalk_usable="unknown"
+    netatalk_active="no"
+    rcService netatalk enable yes && \
+        netatalk_signal 0 && netatalk_active="yes"
+    echo "netatalk_enable=\"$netatalk_enable\""
+    echo "netatalk_usable=\"$netatalk_usable\""
+    echo "netatalk_active=\"$netatalk_active\""
+
+%start -u @l_rusr@
+    rcService netatalk enable yes || exit 0
+    rcService netatalk active yes && exit 0
+    for daemon in $netatalk_daemons; do
+        cmd=""; pid=""; log=""
+        case $daemon in
+            afpd )
+                cmd="@l_prefix@/sbin/$daemon -P $netatalk_vardir/run/$daemon.pid"
+                pid=""
+                log="$netatalk_vardir/log/$daemon.log"
+                ;;
+            atalkd )
+                cmd="@l_prefix@/sbin/$daemon"
+                pid="$netatalk_vardir/run/$daemon.pid"
+                log="$netatalk_vardir/log/$daemon.log"
+                ;;
+            cnid_dbd )
+                cmd="@l_prefix@/sbin/$daemon"
+                pid="$netatalk_vardir/run/$daemon.pid"
+                log="$netatalk_vardir/log/$daemon.log"
+                ;;
+            cnid_metad )
+                cmd="@l_prefix@/sbin/$daemon"
+                pid="$netatalk_vardir/run/$daemon.pid"
+                log="$netatalk_vardir/log/$daemon.log"
+                ;;
+            cnid_papd )
+                cmd="@l_prefix@/sbin/$daemon"
+                pid="$netatalk_vardir/run/$daemon.pid"
+                log="$netatalk_vardir/log/$daemon.log"
+                ;;
+        esac
+        ( nohup $cmd </dev/null >$log 2>&1 &
+          if [ ".$pid" != . ]; then
+              echo $! >$pid
+          fi
+        ) >/dev/null 2>&1
+    done
+
+%stop -u @l_susr@
+    rcService netatalk enable yes || exit 0
+    rcService netatalk active no  && exit 0
+    netatalk_signal TERM
+    sleep 2
+    for daemon in $netatalk_daemons; do
+        rm -f $netatalk_vardir/run/$daemon.pid
+    done
+
+%restart -u @l_susr@
+    rcService netatalk enable yes || exit 0
+    rcService netatalk active no  && exit 0
+    rc netatalk stop start
+
+%daily -u @l_susr@
+    rcService netatalk enable yes || exit 0
+    rcTmp -i
+    hintfile=`rcTmp -f -n hint`
+    for daemon in $netatalk_daemons; do
+        if [ -f $netatalk_vardir/log/$daemon.log ]; then
+            shtool rotate -f \
+                -n $netatalk_log_numfiles -s $netatalk_log_minsize -d \
+                -z $netatalk_log_complevel -m 664 -o @l_rusr@ -g @l_rgrp@ \
+                -P "$netatalk_log_prolog" \
+                -E "$netatalk_log_epilog; echo 1 >$hintfile" \
+                $netatalk_vardir/log/$daemon.log
+        fi
+    done
+    if [ -s $hintfile ]; then
+        rc netatalk restart
+    fi
+    rcTmp -k
+

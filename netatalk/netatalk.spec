@@ -40,13 +40,14 @@ Release:      20110210
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netatalk/netatalk-%{V_dist}.tar.bz2
+Source1:      rc.netatalk
 Patch0:       netatalk.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl, gcrypt, db
-PreReq:       openssl, gcrypt, db
+BuildPreReq:  openssl, gcrypt, db, libiconv
+PreReq:       openssl, gcrypt, db, libiconv
 
 %description
     Netatalk is Open Source Apple Filetransfer Protocol (AFP)
@@ -67,6 +68,7 @@ PreReq:       openssl, gcrypt, db
     %patch -p0
 
 %build
+    #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -75,24 +77,79 @@ PreReq:       openssl, gcrypt, db
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/netatalk \
         --mandir=%{l_prefix}/man \
+        --with-uams-path=%{l_prefix}/lib/netatalk \
         --with-ssl-dir=%{l_prefix} \
         --with-bdb=%{l_prefix} \
-        --without-ldap
+        --with-libiconv=%{l_prefix} \
+        --without-ldap \
+        --disable-pgp-uam \
+        --disable-krb4-uam \
+        --disable-krbV-uam \
+        --disable-tcp-wrappers
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/asip-status.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/asip-status
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/afpd-mtab.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/afpd-mtab
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/lp2pap.sh \
         $RPM_BUILD_ROOT%{l_prefix}/bin/lp2pap
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/netatalk/*.a
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.netatalk} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   create run-time directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/netatalk/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/netatalk/log
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/netatalk/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/netatalk' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/netatalk/*'
 
 %files -f files
 
 %clean
+
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} netatalk status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} netatalk stop 2>/dev/null
+    exit 0
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        { eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}; true; } >/dev/null 2>&1
+        [ ".$netatalk_active" = .yes ] && %{l_rc} netatalk start
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    if [ $1 -eq 0 ]; then
+        %{l_rc} netatalk stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/netatalk/run/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/netatalk/log/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 

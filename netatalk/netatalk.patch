@@ -1,6 +1,35 @@
+Index: configure
+--- configure.orig	2010-10-15 12:10:14.000000000 +0200
++++ configure	2011-02-10 09:08:45.000000000 +0100
+@@ -27241,6 +27241,7 @@
+ 
+         savedcflags="$CFLAGS"
+         savedldflags="$LDFLAGS"
++        savedlibs="$LIBS"
+ 	ICONV_CFLAGS=""
+ 	ICONV_LIBS=""
+ 
+@@ -27264,7 +27265,8 @@
+ 
+ 
+ 	CFLAGS="$ICONV_CFLAGS $CFLAGS"
+-        LDFLAGS="$LDFLAGS $ICONV_LIBS -liconv"
++        LDFLAGS="$LDFLAGS $ICONV_LIBS"
++        LIBS="$LIBS -liconv"
+ 
+ 	{ echo "$as_me:$LINENO: checking for libiconv" >&5
+ echo $ECHO_N "checking for libiconv... $ECHO_C" >&6; }
+@@ -27331,6 +27333,7 @@
+         else
+ 	    CFLAGS="$savedcflags"
+ 	    LDFLAGS="$savedldflags"
++	    LIBS="$savedlibs"
+ 	    ICONV_LIBS=""
+ 	    ICONV_CFLAGS=""
+ 	    if test x"$withval" != x"no"; then
 Index: include/atalk/dsi.h
 --- include/atalk/dsi.h.orig	2010-09-20 10:32:27.000000000 +0200
-+++ include/atalk/dsi.h	2011-02-10 08:48:22.000000000 +0100
++++ include/atalk/dsi.h	2011-02-10 09:03:42.000000000 +0100
 @@ -11,6 +11,7 @@
  #include <sys/time.h>
  #include <signal.h>
@@ -11,7 +40,7 @@ Index: include/atalk/dsi.h
  #include <atalk/server_child.h>
 Index: include/atalk/util.h
 --- include/atalk/util.h.orig	2010-11-15 10:10:15.000000000 +0100
-+++ include/atalk/util.h	2011-02-10 08:48:22.000000000 +0100
++++ include/atalk/util.h	2011-02-10 09:03:42.000000000 +0100
 @@ -17,6 +17,7 @@
  
  #include <sys/cdefs.h>
