@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110209
+Release:      20110210
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netatalk/netatalk-%{V_dist}.tar.bz2
+Patch0:       netatalk.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -63,6 +64,7 @@ PreReq:       openssl, gcrypt, db
 
 %prep
     %setup -q -n netatalk-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

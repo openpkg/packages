@@ -1,0 +1,22 @@
+Index: include/atalk/dsi.h
+--- include/atalk/dsi.h.orig	2010-09-20 10:32:27.000000000 +0200
++++ include/atalk/dsi.h	2011-02-10 08:48:22.000000000 +0100
+@@ -11,6 +11,7 @@
+ #include <sys/time.h>
+ #include <signal.h>
+ 
++#include <sys/socket.h>
+ #include <netinet/in.h>
+ #include <atalk/afp.h>
+ #include <atalk/server_child.h>
+Index: include/atalk/util.h
+--- include/atalk/util.h.orig	2010-11-15 10:10:15.000000000 +0100
++++ include/atalk/util.h	2011-02-10 08:48:22.000000000 +0100
+@@ -17,6 +17,7 @@
+ 
+ #include <sys/cdefs.h>
+ #include <sys/types.h>
++#include <sys/socket.h>
+ #ifdef HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif /* HAVE_UNISTD_H */
