@@ -6,6 +6,11 @@
 %config
     netatalk_enable="$openpkg_rc_def"
     netatalk_daemons="afpd" # atalkd cnid_dbd cnid_metad papd
+    netatalk_flags_aftpd="-c 50"
+    netatalk_flags_atalkd=""
+    netatalk_flags_cnid_dbd=""
+    netatalk_flags_cnid_metad=""
+    netatalk_flags_papd=""
     netatalk_log_prolog="true"
     netatalk_log_epilog="true"
     netatalk_log_numfiles="10"
@@ -42,27 +47,27 @@
         cmd=""; pid=""; log=""
         case $daemon in
             afpd )
-                cmd="@l_prefix@/sbin/$daemon -P $netatalk_vardir/run/$daemon.pid"
+                eval "cmd=\"@l_prefix@/sbin/$daemon -P $netatalk_vardir/run/$daemon.pid \$netatalk_flags_$daemon\""
                 pid=""
                 log="$netatalk_vardir/log/$daemon.log"
                 ;;
             atalkd )
-                cmd="@l_prefix@/sbin/$daemon"
+                eval "cmd=\"@l_prefix@/sbin/$daemon \$netatalk_flags_$daemon\""
                 pid="$netatalk_vardir/run/$daemon.pid"
                 log="$netatalk_vardir/log/$daemon.log"
                 ;;
             cnid_dbd )
-                cmd="@l_prefix@/sbin/$daemon"
+                eval "cmd=\"@l_prefix@/sbin/$daemon \$netatalk_flags_$daemon\""
                 pid="$netatalk_vardir/run/$daemon.pid"
                 log="$netatalk_vardir/log/$daemon.log"
                 ;;
             cnid_metad )
-                cmd="@l_prefix@/sbin/$daemon"
+                eval "cmd=\"@l_prefix@/sbin/$daemon \$netatalk_flags_$daemon\""
                 pid="$netatalk_vardir/run/$daemon.pid"
                 log="$netatalk_vardir/log/$daemon.log"
                 ;;
             cnid_papd )
-                cmd="@l_prefix@/sbin/$daemon"
+                eval "cmd=\"@l_prefix@/sbin/$daemon \$netatalk_flags_$daemon\""
                 pid="$netatalk_vardir/run/$daemon.pid"
                 log="$netatalk_vardir/log/$daemon.log"
                 ;;
