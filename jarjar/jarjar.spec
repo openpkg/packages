@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      Apache
-Version:      1.0
-Release:      20100328
+Version:      1.1
+Release:      20110211
 
 #   list of sources
 Source0:      http://jarjar.googlecode.com/files/jarjar-%{version}.jar
