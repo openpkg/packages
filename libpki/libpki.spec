@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      0.6.1
-Release:      20101121
+Version:      0.6.3
+Release:      20110211
 
 #   package options
 %option       with_ldap   no
@@ -97,6 +97,7 @@ PreReq:       mysql
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --enable-openssl \
         --with-openssl-prefix=%{l_prefix} \
         --enable-openssl-engine \
@@ -129,6 +130,7 @@ PreReq:       mysql
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libpki
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/man
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
