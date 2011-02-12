@@ -249,7 +249,7 @@ BuildPreReq:  autoconf
         -e 's;Modified by;Packaged by;' \
         vim%{V_vs}/src/version.c
 
-    #   adjust paths to global configuraton files
+    #   adjust paths to global configuration files
     %{l_shtool} subst \
         -e 's;^/\* \(#define SYS_VIMRC_FILE\).*$;\1 "%{l_prefix}/etc/vim/vimrc";' \
         -e 's;^/\* \(#define SYS_GVIMRC_FILE\).*$;\1 "%{l_prefix}/etc/vim/gvimrc";' \
@@ -276,7 +276,8 @@ BuildPreReq:  autoconf
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-global-runtime=%{l_prefix}/etc/vim \
+        --with-local-dir=%{l_prefix} \
+        --with-global-runtime=%{l_prefix}/lib/vim \
         --with-modified-by='%{l_openpkg_release}' \
         --with-tlib=ncurses \
 %if "%{with_x11}" == "yes"
@@ -353,9 +354,9 @@ BuildPreReq:  autoconf
            $RPM_BUILD_ROOT%{l_prefix}/man/man1/$link.1
     done
 
-    #   documentation index is generated/updated under install-time
-    #   to allow vim-plugin-* packages to add additional documentation
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/vim/doc/tags
+    #   create installation area for addon packages
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/vim
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -378,13 +379,9 @@ BuildPreReq:  autoconf
 
 %clean
 
-%post
-    $RPM_INSTALL_PREFIX/bin/vim -u NONE -esX \
-        -c "helptags $RPM_INSTALL_PREFIX/share/vim/doc" \
-        -c "quit"
-
 %preun
     if [ $1 -eq 0 ]; then
-        rm -f $RPM_INSTALL_PREFIX/share/vim/doc/tags
+        #   remove a (usually empty) "helptags" file of addon packages
+        rm -f $RPM_INSTALL_PREFIX/lib/vim/doc/tags >/dev/null 2>&1 || true
     fi
 
