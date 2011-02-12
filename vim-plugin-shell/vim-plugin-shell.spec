@@ -44,6 +44,7 @@ Source0:      http://download.openpkg.org/components/versioned/vim/vimproc-%{V_v
 Source1:      http://download.openpkg.org/components/versioned/vim/vimshell-%{V_vimshell}.tar.gz
 Source2:      http://conque.googlecode.com/files/conque_%{V_conque}.tar.gz
 Patch0:       vim-plugin-shell.patch
+Patch1:       vim-plugin-shell.patch.vendor
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
@@ -74,7 +75,8 @@ PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %patch -p0
+    %patch -p0 -P 0
+    %patch -p0 -P 1
 
 %build
     #   cleanup
