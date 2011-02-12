@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.7.1
-Release:      20101205
+Release:      20110212
 
 #   package options
 %option       with_readline      no
@@ -132,7 +132,6 @@ PreReq:       openssl
     %{l_shtool} subst \
         -e 's;python{py_version_short};python;g' \
         Lib/sysconfig.py
-    echo "" >config.cache
 %if "%{with_readline}" == "yes"
     ( echo "readline readline.c %{l_cppflags} %{l_ldflags} -lreadline -ltermcap"
     ) >>Modules/Setup.local
@@ -174,12 +173,6 @@ PreReq:       openssl
     ) >>Modules/Setup.local
 %endif
 
-    #   getaddrinfo bug
-    disableipv6=""
-    case "%{l_platform -t}" in
-        *-aix* ) disableipv6="--disable-ipv6" ;;
-    esac
-
     CC="%{l_prefix}/bin/gcc" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -187,11 +180,10 @@ PreReq:       openssl
     CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --cache-file=./config.cache \
-        --with-gcc \
-        $disableipv6 \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --with-dbmliborder=ndbm \
+        --with-gcc
     %{l_make} %{l_mflags}
 
 %install
