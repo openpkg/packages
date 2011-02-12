@@ -30,9 +30,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
-License:      ?
-Version:      2.0.0
-Release:      20101121
+License:      Apache-style
+Version:      2.1.0
+Release:      20110212
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/openca/openca-ocspd-%{version}.tar.gz
@@ -87,6 +87,9 @@ PreReq:       openssl, libpki, zlib, libxml
     #   adjust and strip down installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/ocspd-genreq.sh \
         $RPM_BUILD_ROOT%{l_prefix}/bin/ocspd-genreq
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
+        $RPM_BUILD_ROOT%{l_prefix}/man
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/share
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/init.d
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/run
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
