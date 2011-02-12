@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Editor
 License:      Sharityware
 Version:      0
-Release:      20110127
+Release:      20110212
 
 #   list of sources
 Source0:      https://download.github.com/scrooloose-nerdtree-%{V_nerdtree}.tar.gz
@@ -126,4 +126,10 @@ PreReq:       vim
 %files -f files
 
 %clean
+
+%post
+    #   update Vim "helptags"
+    $RPM_INSTALL_PREFIX/bin/vim -u NONE -esX \
+        -c "helptags $RPM_INSTALL_PREFIX/share/vim/doc" \
+        -c "quit"
 
