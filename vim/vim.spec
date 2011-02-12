@@ -353,6 +353,10 @@ BuildPreReq:  autoconf
            $RPM_BUILD_ROOT%{l_prefix}/man/man1/$link.1
     done
 
+    #   documentation index is generated/updated under install-time
+    #   to allow vim-plugin-* packages to add additional documentation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/vim/doc/tags
+
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -373,4 +377,14 @@ BuildPreReq:  autoconf
 %files -f files
 
 %clean
+
+%post
+    $RPM_INSTALL_PREFIX/bin/vim -u NONE -esX \
+        -c "helptags $RPM_INSTALL_PREFIX/share/vim/doc" \
+        -c "quit"
+
+%preun
+    if [ $1 -eq 0 ]; then
+        rm -f $RPM_INSTALL_PREFIX/share/vim/doc/tags
+    fi
 
