@@ -95,25 +95,25 @@ PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
 %install
     #   create installation area
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/vim
+        $RPM_BUILD_ROOT%{l_prefix}/lib/vim
 
     #   install VimProc plugin
     ( cd vimproc
       cp -rp doc plugin \
-          $RPM_BUILD_ROOT%{l_prefix}/share/vim/
+          $RPM_BUILD_ROOT%{l_prefix}/lib/vim/
       %{l_shtool} mkdir -f -p -m 755 \
-          $RPM_BUILD_ROOT%{l_prefix}/share/vim/autoload
+          $RPM_BUILD_ROOT%{l_prefix}/lib/vim/autoload
       cp -rp autoload/proc.so autoload/vimproc* \
-          $RPM_BUILD_ROOT%{l_prefix}/share/vim/autoload/
+          $RPM_BUILD_ROOT%{l_prefix}/lib/vim/autoload/
     ) || exit $?
 
     #   install VimShell plugin
     ( cd vimshell && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   install Conque plugin
     ( cd conque* && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -125,6 +125,6 @@ PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
 %post
     #   update Vim "helptags"
     $RPM_INSTALL_PREFIX/bin/vim -u NONE -esX \
-        -c "helptags $RPM_INSTALL_PREFIX/share/vim/doc" \
+        -c "helptags $RPM_INSTALL_PREFIX/lib/vim/doc" \
         -c "quit"
 
