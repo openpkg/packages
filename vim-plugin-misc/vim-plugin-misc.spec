@@ -85,6 +85,7 @@ PreReq:       vim
 
 %build
     find . -name "*.orig" -print | xargs rm -f
+    find . -name ".gitignore" -print | xargs rm -f
     find . -type f -print | xargs chmod 644
 
 %install
