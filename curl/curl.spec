@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.21.3
-Release:      20101216
+Release:      20110212
 
 #   package options
 %option       with_ssl       yes
@@ -55,7 +55,7 @@ Patch0:       curl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, x509
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl >= 0.9.7
 PreReq:       openssl >= 0.9.7
@@ -128,7 +128,7 @@ PreReq:       openldap, openssl
         --datarootdir=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
         --with-ssl=%{l_prefix} \
-        --with-ca-bundle=%{l_prefix}/etc/curl/ca-bundle.crt \
+        --with-ca-bundle=%{l_prefix}/etc/x509/public-ca.crt.pem \
 %else
         --without-ssl \
 %endif
