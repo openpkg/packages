@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Auditing
 License:      BSD
-Version:      1.6.2
-Release:      20100909
+Version:      1.6.3
+Release:      20110212
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nfdump/nfdump-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/nfdump/nfdump-%{version}.tgz
 Source1:      fsl.nfdump
 Source2:      rc.nfdump
 Patch0:       nfdump.patch
@@ -59,7 +59,7 @@ PreReq:       fsl
     prog nfdump = {
         version   = %{version}
         url       = http://sourceforge.net/projects/nfdump/files/
-        regex     = nfdump-(__VER__)\.tar\.gz
+        regex     = nfdump-(__VER__)\.(tgz|tar\.gz)
     }
 
 %prep
