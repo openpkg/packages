@@ -91,35 +91,35 @@ PreReq:       vim
 %install
     #   create installation area
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/vim
+        $RPM_BUILD_ROOT%{l_prefix}/lib/vim
 
     #   install NERDtree plugin
     ( cd scrooloose-nerdtree-* && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   install SnipMate plugin
     ( cd snipmate && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   install NeoComplCache plugin
     ( cd Shougo-neocomplcache-* && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   install SuperTab plugin
-    #   ( cd ervandew-supertab-* && %{l_tar} cf - . ) |\
-    #   ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd ervandew-supertab-* && %{l_tar} cf - . ) |\
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   install Project plugin
     ( cd project && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   install TagList plugin
     ( cd taglist && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   install Surround plugin
     ( cd tpope-vim-surround-* && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -131,6 +131,6 @@ PreReq:       vim
 %post
     #   update Vim "helptags"
     $RPM_INSTALL_PREFIX/bin/vim -u NONE -esX \
-        -c "helptags $RPM_INSTALL_PREFIX/share/vim/doc" \
+        -c "helptags $RPM_INSTALL_PREFIX/lib/vim/doc" \
         -c "quit"
 
