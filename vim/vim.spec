@@ -197,7 +197,7 @@ PreReq:       tcl
 BuildPreReq:  ruby
 PreReq:       ruby
 %endif
-%if "%{with_shell}"
+%if "%{with_shell}" == "yes"
 BuildPreReq:  autoconf
 %endif
 
@@ -226,7 +226,7 @@ BuildPreReq:  autoconf
     #   unpack base distribution parts
     %setup -q -c
     %patch -p0
-%if "%{with_shell}"
+%if "%{with_shell}" == "yes"
     %patch -p0 -d vim73 -P 1
 %endif
 
@@ -265,7 +265,7 @@ BuildPreReq:  autoconf
 %build
     #   configure package
     cd vim%{V_vs}/src
-%if "%{with_shell}"
+%if "%{with_shell}" == "yes"
     %{l_make} %{l_mflags} autoconf
 %endif
     CC="%{l_cc}" \
