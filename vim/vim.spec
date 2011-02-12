@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20110210
+Release:      20110212
 
 #   package options
 %option       with_x11        no
@@ -47,12 +47,14 @@ Release:      20110210
 %option       with_python     no
 %option       with_tcl        no
 %option       with_ruby       no
+%option       with_shell      no
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}.tar.bz2
 Source2:      rc.vim
 Source3:      vimrc
 Patch0:       vim.patch
+Patch1:       vim.patch.shell
 Patch101:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.001
 Patch102:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.002
 Patch103:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.003
@@ -195,6 +197,9 @@ PreReq:       tcl
 BuildPreReq:  ruby
 PreReq:       ruby
 %endif
+%if "%{with_shell}"
+BuildPreReq:  autoconf
+%endif
 
 %description
     Vim (Vi Improved) is a text editor that is upwards compatible
@@ -221,6 +226,9 @@ PreReq:       ruby
     #   unpack base distribution parts
     %setup -q -c
     %patch -p0
+%if "%{with_shell}"
+    %patch -p0 -d vim73 -P 1
+%endif
 
     #   apply bundle patchsets
     #   for patchset in 001-100; do
@@ -257,6 +265,9 @@ PreReq:       ruby
 %build
     #   configure package
     cd vim%{V_vs}/src
+%if "%{with_shell}"
+    %{l_make} %{l_mflags} autoconf
+%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
