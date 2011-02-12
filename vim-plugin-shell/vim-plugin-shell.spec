@@ -48,10 +48,10 @@ Patch0:       vim-plugin-shell.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
-PreReq:       vim, vim::with_python = yes
+PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
 
 %description
-    This is a set of plugins for the Vim editor.
+    This is a set of embedded shell plugins for the Vim editor.
 
 %track
     prog vim-plugin-shell:vimproc = {
