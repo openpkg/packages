@@ -42,7 +42,7 @@ Release:      20110212
 #   package options
 %option       with_x11        no
 %option       with_features   normal
-%option       with_multibyte  no
+%option       with_multibyte  yes
 %option       with_perl       no
 %option       with_python     no
 %option       with_tcl        no
