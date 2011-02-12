@@ -106,8 +106,8 @@ PreReq:       vim
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
 
     #   install SuperTab plugin
-    ( cd ervandew-supertab-* && %{l_tar} cf - . ) |\
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+    #   ( cd ervandew-supertab-* && %{l_tar} cf - . ) |\
+    #   ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
 
     #   install Project plugin
     ( cd project && %{l_tar} cf - . ) |\
