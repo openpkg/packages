@@ -24,6 +24,7 @@
 #   package version
 %define       V_vimproc         20110212
 %define       V_vimshell        20110212
+%define       V_conque          2.0
 
 #   package information
 Name:         vim-plugin-shell
@@ -41,11 +42,12 @@ Release:      20110212
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vim/vimproc-%{V_vimproc}.tar.gz
 Source1:      http://download.openpkg.org/components/versioned/vim/vimshell-%{V_vimshell}.tar.gz
+Source2:      http://conque.googlecode.com/files/conque_%{V_conque}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
-PreReq:       vim
+PreReq:       vim, vim::with_python = yes
 
 %description
     This is a set of plugins for the Vim editor.
@@ -61,10 +63,16 @@ PreReq:       vim
         url       = http://download.openpkg.org/components/versioned/vim/
         regex     = vimproc-(__VER__)\.tar\.gz
     }
+    prog vim-plugin-shell:conque = {
+        version   = %{V_conque}
+        url       = http://conque.googlecode.com/files/conque_2.0.tar.gz
+        regex     = conque-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
     #   cleanup
@@ -77,9 +85,6 @@ PreReq:       vim
           *-macosx* ) type="mac" ;;
       esac
       %{l_make} %{l_mflags} -f make_${type}.mak
-    ) || exit $?
-
-    ( cd vimshell
     ) || exit $?
 
 %install
@@ -97,8 +102,12 @@ PreReq:       vim
           $RPM_BUILD_ROOT%{l_prefix}/share/vim/autoload/
     ) || exit $?
 
-    #   install Surround plugin
+    #   install VimShell plugin
     ( cd vimshell && %{l_tar} cf - . ) |\
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
+
+    #   install Conque plugin
+    ( cd conque* && %{l_tar} cf - . ) |\
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/vim && %{l_tar} xf - ) || exit $?
 
     #   determine installation files
