@@ -122,3 +122,9 @@ PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
 
 %clean
 
+%post
+    #   update Vim "helptags"
+    $RPM_INSTALL_PREFIX/bin/vim -u NONE -esX \
+        -c "helptags $RPM_INSTALL_PREFIX/share/vim/doc" \
+        -c "quit"
+
