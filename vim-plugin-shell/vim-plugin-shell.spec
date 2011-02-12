@@ -80,7 +80,8 @@ PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
 
 %build
     #   cleanup
-    find . -name ".git" -type d -print | xargs rm -rf
+    find . -name ".git"  -type d -print | xargs rm -rf
+    find . -name ".orig" -type f -print | xargs rm -f
 
     #   build VimProc plugin
     ( cd vimproc
