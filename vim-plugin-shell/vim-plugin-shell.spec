@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Editor
 License:      Sharityware
 Version:      0
-Release:      20110212
+Release:      20110213
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vim/vimproc-%{V_vimproc}.tar.gz
@@ -80,8 +80,8 @@ PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
 
 %build
     #   cleanup
-    find . -name ".git"  -type d -print | xargs rm -rf
-    find . -name ".orig" -type f -print | xargs rm -f
+    find . -name ".git" -type d -print | xargs rm -rf
+    find . -name "*.orig" -type f -print | xargs rm -f
     rm -rf conque*/tests
 
     #   build VimProc plugin
