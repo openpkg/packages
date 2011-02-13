@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache Software License
-Version:      3.0.1
-Release:      20101205
+Version:      3.0.2
+Release:      20110213
 
 #   list of sources
 Source0:      http://www.apache.org/dist/maven/binaries/apache-maven-%{version}-bin.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog maven = {
         version   = %{version}
         url       = http://www.apache.org/dist/maven/binaries/
-        regex     = apache-maven-(\d+\.\d+\.\d+)-bin\.tar\.bz2
+        regex     = apache-maven-(\d+\.\d+\.\d+)-bin\.tar\.gz
     }
 
 %prep
