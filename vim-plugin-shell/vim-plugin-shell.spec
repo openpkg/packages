@@ -67,7 +67,7 @@ PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
     }
     prog vim-plugin-shell:conque = {
         version   = %{V_conque}
-        url       = http://conque.googlecode.com/files/conque_2.0.tar.gz
+        url       = http://code.google.com/p/conque/downloads/list
         regex     = conque-(__VER__)\.tar\.gz
     }
 
