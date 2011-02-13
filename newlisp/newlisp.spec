@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      10.2.18
-Release:      20110107
+Version:      10.3.0
+Release:      20110213
 
 #   list of sources
-Source0:      http://newlisp.nfshost.com/downloads/development/newlisp-%{version}.tgz
+Source0:      http://newlisp.nfshost.com/downloads/newlisp-%{version}.tgz
 Patch0:       newlisp.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog newlisp = {
         version   = %{version}
-        url       = http://newlisp.nfshost.com/downloads/development/
+        url       = http://newlisp.nfshost.com/downloads/
         regex     = newlisp-(__VER__)\.tgz
     }
 
