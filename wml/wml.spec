@@ -32,10 +32,10 @@ Class:        BASE
 Group:        MacroProcessor
 License:      GPL
 Version:      2.0.11
-Release:      20110205
+Release:      20110213
 
 #   list of sources
-Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
+Source0:      http://thewml.org/distrib/wml-%{version}.tar.gz
 Source1:      configure.eperl
 Source2:      configure.gm4
 Source3:      configure.iselect
@@ -65,7 +65,7 @@ PreReq:       png, zlib, ncurses
 %track
     prog wml = {
         version   = %{version}
-        url       = ftp://thewml.org/distrib/
+        url       = http://thewml.org/distrib/
         regex     = wml-(__VER__)\.tar\.gz
     }
 
