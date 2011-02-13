@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      %{V_tarball}
-Release:      20101219
+Release:      20110213
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{V_tarball}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libpcap = {
         version   = %{V_tarball}
-        url       = http://www.tcpdump.org/release/
+        url       = http://www.tcpdump.org/
         regex     = libpcap-(__VER__)\.tar\.gz
     }
 
