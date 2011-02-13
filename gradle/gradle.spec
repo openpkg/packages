@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.9rc3
-%define       V_dist 0.9-rc-3
+%define       V_opkg 0.9.2
+%define       V_dist 0.9.2
 
 #   package information
 Name:         gradle
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20101115
+Release:      20110213
 
 #   list of sources
-Source0:      http://dist.codehaus.org/gradle/gradle-%{V_dist}-bin.zip
+Source0:      http://gradle.artifactoryonline.com/gradle/distributions/gradle-%{V_dist}-bin.zip
 Source1:      gradle.sh
 
 #   build information
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog gradle = {
         version   = %{V_dist}
-        url       = http://dist.codehaus.org/gradle/
+        url       = http://www.gradle.org/downloads.html
         regex     = gradle-(__VER__)-bin\.zip
     }
 
