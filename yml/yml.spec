@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      2.3.8
-Release:      20101218
+Version:      2.3.9
+Release:      20110213
 
 #   list of sources
 Source0:      http://fdik.org/yml-%{version}.tar.bz2
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python, python-xml
     prog yml = {
         version   = %{version}
         url       = http://fdik.org/yml/
-        regex     = yml-(__VER__)\.tar\.bz2
+        regex     = YML\s+(\d+\.\d+\.\d+)
     }
 
 %prep
