@@ -72,19 +72,16 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/plugins
+        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/lib/plugins
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE gradle.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/gradle
     %{l_shtool} install -c -m 644 \
         lib/*.jar \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/lib/
     %{l_shtool} install -c -m 644 \
         lib/plugins/*.jar \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/plugins/
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/gradle
-      ln -s . lib
-    ) || exit $?
+        $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/lib/plugins/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

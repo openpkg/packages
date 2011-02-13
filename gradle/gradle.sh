@@ -4,11 +4,12 @@
 ##
 
 eval `@l_prefix@/bin/java-toolkit -e`
+GRADLE_HOME="@l_prefix@/lib/gradle"
+export GRADLE_HOME
 exec @l_prefix@/bin/java \
     -Xmx512 \
-    -cp @l_prefix@/lib/gradle/gradle-launcher-*.jar \
-    -Dgradle.home="@l_prefix@/lib/gradle" \
-    -Dtools.jar="$JAVA_HOME/lib/tools.jar" \
+    -cp $GRADLE_HOME/lib/gradle-launcher-*.jar \
+    -Dorg.gradle.appname="gradle" \
     org.gradle.launcher.GradleMain \
     ${1+"$@"}
 
