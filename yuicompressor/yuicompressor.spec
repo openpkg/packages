@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      2.4.2
-Release:      20081111
+Release:      20110213
 
 #   list of sources
-Source0:      http://www.julienlecomte.net/yuicompressor/yuicompressor-%{version}.zip
+Source0:      http://yuilibrary.com/downloads/yuicompressor/yuicompressor-%{version}.zip
 Source1:      yuicompressor.sh
 Patch0:       yuicompressor.patch
 
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog yuicompressor = {
         version   = %{version}
-        url       = http://www.julienlecomte.net/yuicompressor/
+        url       = http://yuilibrary.com/downloads/
         regex     = yuicompressor-(__VER__)\.zip
     }
 
