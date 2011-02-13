@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      0.29
-Release:      20080813
+Version:      0.30
+Release:      20110213
 
 #   list of sources
-Source0:      http://pegtl.googlecode.com/files/pegtl-%{version}.tar.gz
+Source0:      http://pegtl.googlecode.com/files/pegtl-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
     prog pegtl = {
         version   = %{version}
         url       = http://code.google.com/p/pegtl/
-        regex     = pegtl-(__VER__)\.tar\.gz
+        regex     = pegtl-(__VER__)\.tgz
     }
 
 %prep
