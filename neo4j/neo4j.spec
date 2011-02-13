@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Datbase
 License:      AGPL
-Version:      1.3.M01
-Release:      20110129
+Version:      1.3.M02
+Release:      20110213
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-%{version}-unix.tar.gz
@@ -68,7 +68,7 @@ PreReq:       java, JAVA-JDK
     prog neo4j = {
         version   = %{version}
         url       = http://neo4j.org/download
-        regex     = V(\d+\.\d+(?:\.\d+)?)
+        regex     = V(\d+\.\d+(?:\.\d+)?(?:\.M\d+)?)
     }
 
 %prep
