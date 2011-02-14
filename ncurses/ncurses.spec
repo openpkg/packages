@@ -27,9 +27,10 @@
 %define       V_patch2  20110115
 %define       V_patch3  20110122
 %define       V_patch4  20110205
+%define       V_patch5  20110212
 %define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch4}
-%define       V_patches 4
+%define       V_patchL  %{V_patch5}
+%define       V_patches 5
 
 #   package information
 Name:         ncurses
@@ -42,7 +43,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20110206
+Release:      20110214
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -50,6 +51,7 @@ Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch2:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
 Patch3:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
 Patch4:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
+Patch5:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch5}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
@@ -96,12 +98,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
         %{expand:%(i=1; while [ $i -le %{V_patches} ]; do %{l_shtool} echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
     do
         case "$patchfile" in
-            *-patch.sh.bz2 ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 || true ;;
-            *-patch.sh.gz  ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 || true ;;
-            *.sh.bz2       ) %{l_bzip2} -d -c $patchfile | sed -e 's;gzip -dc;%{l_gzip} -dc;' -e 's;patch -p1;%{l_patch} -p1;' | sh - || true ;;
-            *.sh.gz        ) %{l_gzip}  -d -c $patchfile | sed -e 's;gzip -dc;%{l_gzip} -dc;' -e 's;patch -p1;%{l_patch} -p1;' | sh - || true ;;
-            *.patch.bz2    ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 || true ;;
-            *.patch.gz     ) %{l_gzip}  -d -c $patchfile | %{l_patch} -p1 || true ;;
+            *-patch.sh.bz2 ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
+            *-patch.sh.gz  ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
+            *.sh.bz2       ) %{l_bzip2} -d -c $patchfile | sed -e 's;gzip -dc;%{l_gzip} -dc;' -e 's;patch -p1;%{l_patch} -p1 -f;' | sh - || true ;;
+            *.sh.gz        ) %{l_gzip}  -d -c $patchfile | sed -e 's;gzip -dc;%{l_gzip} -dc;' -e 's;patch -p1;%{l_patch} -p1 -f;' | sh - || true ;;
+            *.patch.bz2    ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
+            *.patch.gz     ) %{l_gzip}  -d -c $patchfile | %{l_patch} -p1 -f || true ;;
             * )
                 echo "Unknown patch format" | %{l_rpmtool} msg -b -t error 1>&2
                 exit 1
