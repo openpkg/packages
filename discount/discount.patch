@@ -1,11 +1,3 @@
-Index: Text-Markdown-1.000031/Makefile.PL
---- Text-Markdown-1.000031/Makefile.PL.orig	2010-03-21 00:05:43.000000000 +0100
-+++ Text-Markdown-1.000031/Makefile.PL	2011-01-27 10:54:56.000000000 +0100
-@@ -35,3 +35,4 @@
- 
- WriteAll;
- 
-+
 Index: Text-Markdown-Discount-0.01/Makefile.PL
 --- Text-Markdown-Discount-0.01/Makefile.PL.orig	2009-10-20 00:38:26.000000000 +0200
 +++ Text-Markdown-Discount-0.01/Makefile.PL	2011-01-27 10:54:56.000000000 +0100
@@ -56,36 +48,3 @@ Index: Text-Markdown-Discount-0.01/Makefile.PL
  
  WriteMakefile(
      NAME              => 'Text::Markdown::Discount',
-@@ -55,3 +20,4 @@
-     MYEXTLIB          => $myextlib,
-     clean             => { FILES => $clean_files },
- );
-+
-Index: generate.c
---- generate.c.orig	2011-01-25 02:05:44.000000000 +0100
-+++ generate.c	2011-01-27 10:55:29.000000000 +0100
-@@ -1314,7 +1314,7 @@
- {
-     if ( f->flags & MKD_TOC ) {
- 	Qstring("<a name=\"", f);
--	mkd_string_to_anchor(T(pp->text->text), S(pp->text->text), Qchar, f, 1);
-+	mkd_string_to_anchor(T(pp->text->text), S(pp->text->text), (void (*)(int, void *))Qchar, f, 1);
- 	Qstring("\"></a>\n", f);
-     }
-     Qprintf(f, "<h%d>", pp->hnumber);
-Index: toc.c
---- toc.c.orig	2011-01-25 02:05:44.000000000 +0100
-+++ toc.c	2011-01-27 10:54:56.000000000 +0100
-@@ -52,10 +52,10 @@
- 		    }
- 		    Csprintf(&res, "%*s<li><a href=\"#", srcp->hnumber, "");
- 		    mkd_string_to_anchor(T(srcp->text->text),
--					 S(srcp->text->text), Csputc, &res,1);
-+					 S(srcp->text->text), (void (*)(int, void *))Csputc, &res,1);
- 		    Csprintf(&res, "\">");
- 		    mkd_string_to_anchor(T(srcp->text->text),
--					 S(srcp->text->text), Csputc, &res,0);
-+					 S(srcp->text->text), (void (*)(int, void *))Csputc, &res,0);
- 		    Csprintf(&res, "</a>");
- 		    Csprintf(&res, "</li>\n");
- 		}
