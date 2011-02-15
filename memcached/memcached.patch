@@ -1,6 +1,6 @@
-Index: libmemcached-0.43/Makefile.in
---- libmemcached-0.43/Makefile.in.orig	2010-07-29 00:34:16.000000000 +0200
-+++ libmemcached-0.43/Makefile.in	2010-09-29 19:42:31.000000000 +0200
+Index: libmemcached-0.46/Makefile.in
+--- libmemcached-0.46/Makefile.in.orig	2011-02-14 19:28:25.000000000 +0100
++++ libmemcached-0.46/Makefile.in	2011-02-15 09:44:25.000000000 +0100
 @@ -79,10 +79,7 @@
  	clients/memerror$(EXEEXT) clients/memflush$(EXEEXT) \
  	clients/memrm$(EXEEXT) clients/memstat$(EXEEXT) \
@@ -13,16 +13,16 @@ Index: libmemcached-0.43/Makefile.in
  check_PROGRAMS = $(am__EXEEXT_2)
  @BUILD_DOCS_TRUE@am__append_1 = test-docs
  DIST_COMMON = README $(am__configure_deps) \
-@@ -121,7 +118,7 @@
- @DTRACE_NEEDS_OBJECTS_TRUE@am__append_12 = libmemcached/libmemcached_probes.o
+@@ -122,7 +119,7 @@
  @DTRACE_NEEDS_OBJECTS_TRUE@am__append_13 = libmemcached/libmemcached_probes.o
- @HAVE_SASL_TRUE@am__append_14 = $(LIBSASL)
--@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__append_15 = clients/memslap
-+@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__append_15 =
- @BUILD_BYTEORDER_TRUE@am__append_16 = libmemcached/libbyteorder.la
- @INCLUDE_HSIEH_SRC_TRUE@am__append_17 = libhashkit/hsieh.c
- @HAVE_LIBGTEST_TRUE@am__append_18 = unittests/unittests
-@@ -389,7 +386,7 @@
+ @DTRACE_NEEDS_OBJECTS_TRUE@am__append_14 = libmemcached/libmemcached_probes.o
+ @HAVE_SASL_TRUE@am__append_15 = $(LIBSASL)
+-@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__append_16 = clients/memslap
++@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__append_16 =
+ @BUILD_BYTEORDER_TRUE@am__append_17 = libmemcached/libbyteorder.la
+ @INCLUDE_HSIEH_SRC_TRUE@am__append_18 = libhashkit/hsieh.c
+ @HAVE_LIBGTEST_TRUE@am__append_19 = unittests/unittests
+@@ -390,7 +387,7 @@
  tests_libtest_la_LIBADD =
  am_tests_libtest_la_OBJECTS = tests/test.lo
  tests_libtest_la_OBJECTS = $(am_tests_libtest_la_OBJECTS)
@@ -33,7 +33,7 @@ Index: libmemcached-0.43/Makefile.in
  PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
 Index: memcached-1.4.5/configure
 --- memcached-1.4.5/configure.orig	2010-04-03 23:26:12.000000000 +0200
-+++ memcached-1.4.5/configure	2010-09-29 19:43:23.000000000 +0200
++++ memcached-1.4.5/configure	2011-02-15 09:43:58.000000000 +0100
 @@ -7914,7 +7914,6 @@
  elif test "$GCC" = "yes"
  then
@@ -44,7 +44,7 @@ Index: memcached-1.4.5/configure
      CFLAGS="$CFLAGS -fno-strict-aliasing"
 Index: memcached-1.4.5/memcached.h
 --- memcached-1.4.5/memcached.h.orig	2010-04-03 09:07:16.000000000 +0200
-+++ memcached-1.4.5/memcached.h	2010-09-29 19:42:31.000000000 +0200
++++ memcached-1.4.5/memcached.h	2011-02-15 09:43:58.000000000 +0100
 @@ -12,6 +12,7 @@
  #include <sys/types.h>
  #include <sys/socket.h>
@@ -55,7 +55,7 @@ Index: memcached-1.4.5/memcached.h
  #include <netdb.h>
 Index: memcached-1.4.5/thread.c
 --- memcached-1.4.5/thread.c.orig	2010-04-03 09:07:16.000000000 +0200
-+++ memcached-1.4.5/thread.c	2010-09-29 19:42:31.000000000 +0200
++++ memcached-1.4.5/thread.c	2011-02-15 09:43:58.000000000 +0100
 @@ -602,6 +602,7 @@
          perror("Can't allocate thread descriptors");
          exit(1);
