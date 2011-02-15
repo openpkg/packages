@@ -29,6 +29,7 @@
 %define       V_project         1.4.1
 %define       V_taglist         45
 %define       V_surround        v1.90-5-gd9e6bfd
+%define       V_vcscommand      1.99.42
 
 #   package information
 Name:         vim-plugin-misc
@@ -41,7 +42,7 @@ Class:        EVAL
 Group:        Editor
 License:      Sharityware
 Version:      0
-Release:      20110212
+Release:      20110215
 
 #   list of sources
 Source0:      https://download.github.com/scrooloose-nerdtree-%{V_nerdtree}.tar.gz
@@ -50,7 +51,8 @@ Source2:      https://download.github.com/Shougo-neocomplcache-ver.%{V_neocomplc
 Source3:      https://download.github.com/ervandew-supertab-%{V_supertab}.tar.gz
 Source4:      http://download.openpkg.org/components/versioned/vim/project-%{V_project}.tar.gz
 Source5:      http://switch.dl.sourceforge.net/vim-taglist/taglist_%{V_taglist}.zip
-Source6:      https://download.github.com/tpope-vim-surround-%{V_surround}.tar.gz
+Source6:      http://vcscommand.googlecode.com/files/vcscommand-%{V_vcscommand}.zip
+Source7:      https://download.github.com/tpope-vim-surround-%{V_surround}.tar.gz
 Patch0:       vim-plugin-misc.patch
 
 #   build information
@@ -72,6 +74,11 @@ PreReq:       vim
         url       = http://download.openpkg.org/components/versioned/vim/
         regex     = project-(__VER__)\.tar\.gz
     }
+    prog vim-plugin-misc:vcscommand = {
+        version   = %{V_vcscommand}
+        url       = http://code.google.com/p/vcscommand/downloads/list
+        regex     = vcscommand-(__VER__)\.zip
+    }
 
 %prep
     %setup -q -c
@@ -80,7 +87,8 @@ PreReq:       vim
     %setup -q -T -D -a 3
     %setup -q -T -D -c -n vim-plugin-misc-%{version}/project -T -D -a 4
     %setup -q -T -D -c -n vim-plugin-misc-%{version}/taglist -T -D -a 5
-    %setup -q -T -D -a 6
+    %setup -q -T -D -c -n vim-plugin-misc-%{version}/vcscommand -a 6
+    %setup -q -T -D -a 7
     %patch -p0
 
 %build
@@ -119,6 +127,10 @@ PreReq:       vim
 
     #   install Surround plugin
     ( cd tpope-vim-surround-* && %{l_tar} cf - . ) |\
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
+
+    #   install VCSCommand plugin
+    ( cd vcscommand && %{l_tar} cf - . ) |\
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/vim && %{l_tar} xf - ) || exit $?
 
     #   determine installation files
