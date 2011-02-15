@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20110212
+Release:      20110215
 
 #   package options
 %option       with_doc     no
@@ -59,6 +59,7 @@ Source3:      http://www.kernel.org/pub/linux/kernel/people/jsipek/guilt/guilt-%
 Source4:      http://jonas.nitro.dk/tig/releases/tig-%{V_tig}.tar.gz
 Source5:      http://switch.dl.sourceforge.net/gcutils/gcutils-v%{V_gcutils}.tar.gz
 Source6:      rc.git
+Source7:      git-notify
 Patch0:       git.patch
 
 #   build information
@@ -243,6 +244,12 @@ PreReq:       subversion-perl
       rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn
 %endif
     ) || exit $?
+
+    #   install git-notify(1) addon utility
+    %{l_shtool} install -c -m 755 \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        %{SOURCE git-notify} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install GIT web interface
     %{l_shtool} mkdir -f -p -m 755 \
