@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      0.6.3
-Release:      20110211
+Version:      0.6.4
+Release:      20110216
 
 #   package options
 %option       with_ldap   no
