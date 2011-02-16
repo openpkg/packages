@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_valgrind      3.6.0
+%define       V_valgrind      3.6.1
 %define       V_valgrind_bsd  3.5.0-4
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Debugging
 License:      Development
 Version:      %{V_valgrind}
-Release:      20101126
+Release:      20110216
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{V_valgrind}.tar.bz2
