@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libev 4.03
+%define       V_libev 4.04
 %define       V_perl  4.00
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      %{V_libev}
-Release:      20110112
+Release:      20110216
 
 #   package options
 %option       with_perl  yes
