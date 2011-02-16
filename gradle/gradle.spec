@@ -36,26 +36,26 @@ Class:        EVAL
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20110213
+Release:      20110216
 
 #   list of sources
 Source0:      http://gradle.artifactoryonline.com/gradle/distributions/gradle-%{V_dist}-bin.zip
 Source1:      gradle.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
-    Gradle is a build system which provides: A very flexible general
-    purpose build tool like Ant; Switchable, build-by-convention
-    frameworks a la Maven (for Java and Groovy projects); Powerful
-    support for multi-project builds; Powerful dependency management
-    (based on Apache Ivy); Full support for your existing Maven or
-    Ivy repository infrastructure; Support for transitive dependency
-    management without the need for remote repositories and pom.xml or
-    ivy.xml files (optional); Ant tasks as first class citizens; Groovy
-    build scripts.
+    Gradle is a modern build system which provides: a very flexible
+    general purpose build tool like Ant; switchable, build-by-convention
+    frameworks a la Maven (for Java and Groovy projects); powerful
+    support for multi-project builds; powerful dependency management
+    (based on Apache Ivy); full support for your existing Maven or
+    Ivy repository infrastructure; support for transitive dependency
+    management without the need for remote repositories and "pom.xml"
+    or "ivy.xml" files; Ant tasks as first-class citizens; Groovy build
+    scripts, etc.
 
 %track
     prog gradle = {
