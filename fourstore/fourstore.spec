@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.0.4
-Release:      20100911
+Version:      1.1.2
+Release:      20110217
 
 #   list of sources
 Source0:      http://4store.org/download/4store-v%{version}.tar.gz
@@ -75,16 +75,19 @@ PreReq:       readline, ncurses
         src/utilities/4s-cluster-cache \
         src/utilities/4s-cluster-file-backup \
         src/utilities/4s-cluster-info \
-        src/utilities/4s-cluster-replication-disable \
         src/utilities/4s-file-backup \
-        src/utilities/Makefile
+        src/utilities/Makefile.in
     %{l_shtool} subst \
         -e 's;/var/log/4store;%{l_prefix}/var/fourstore/log;' \
         src/http/httpd.c
-    %{l_shtool} subst \
-        -e 's;-Wall -g;;g' \
-        -e 's;-O2;-O;g' \
-        `find . -name Makefile -print`
+
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags redland .}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix}
+
     %{l_make} %{l_mflags} \
         CC="%{l_cc} %{l_cflags} %{l_cppflags} %{l_ldflags}"
 

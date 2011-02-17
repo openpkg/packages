@@ -1,65 +1,18 @@
-Index: src/backend/Makefile
---- src/backend/Makefile.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/backend/Makefile	2010-09-11 10:40:44.000000000 +0200
-@@ -28,30 +28,50 @@
- 	@diff /tmp/tstest/qbtest.txt exemplar/qbtest.txt && echo "PASS" || echo "FAIL"
- 
- ibtest: ibtest.o backend.o import-backend.o query-backend.o ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- 
- 4s-backend: server.o backend.o import-backend.o query-backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
--	$(CC) $(LDFLAGS) -o 4s-backend $^
-+	$(CC) -o 4s-backend $^ $(LDFLAGS) 
- 
--bctest: bctest.c ../common/timing.o lib4storage.a ../common/lib4store.a
--treetest: treetest.c backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+bctest: bctest.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
-+treetest: treetest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- revindextest: revindextest.o backend.o query-backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
--rhashtest: rhashtest.c backend.o query-backend.o lib4storage.a ../common/lib4store.a
--mhashtest: mhashtest.c backend.o query-backend.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
-+rhashtest: rhashtest.o backend.o query-backend.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
-+mhashtest: mhashtest.o backend.o query-backend.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- ptreetest: ptreetest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- ptabletest: ptabletest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- tbchaintest: tbchaintest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- listtest: listtest.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- prefix-trie-test: prefix-trie.o prefix-trie-test.o ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- 
- bcdump: bcdump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- treedump: treedump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- listdump: listdump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- resolvetest: resolvetest.o backend.o ../common/timing.o query-backend.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- rhashdump: rhashdump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- mhashdump: mhashdump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- ptreedump: ptreedump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- ptreebind: ptreebind.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- tbchaindump: tbchaindump.o backend.o ../common/timing.o lib4storage.a ../common/lib4store.a
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- 
- lib4storage.a: $(LIB_OBJS) $(HEADERS)
- 	ar rvu lib4storage.a $(LIB_OBJS)
+Index: src/backend/Makefile.in
+--- src/backend/Makefile.in.orig	2011-02-16 11:57:03.000000000 +0100
++++ src/backend/Makefile.in	2011-02-17 17:13:35.000000000 +0100
+@@ -205,7 +205,7 @@
+ INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+ LDFLAGS = @LDFLAGS@
+ LIBOBJS = @LIBOBJS@
+-LIBS = @LIBS@
++LIBS = -lz @RAPTOR_LIBS@ @GLIB_LIBS@ @MDNS_LIBS@ @LIBS@ 
+ LIBXML_CFLAGS = @LIBXML_CFLAGS@
+ LIBXML_LIBS = @LIBXML_LIBS@
+ LN_S = @LN_S@
 Index: src/backend/backend.c
---- src/backend/backend.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/backend/backend.c	2010-09-11 10:40:44.000000000 +0200
+--- src/backend/backend.c.orig	2010-11-02 17:47:47.000000000 +0100
++++ src/backend/backend.c	2011-02-17 17:13:35.000000000 +0100
 @@ -532,7 +532,7 @@
      if (files & FS_OPEN_LEX && !be->res) {
          be->res = fs_rhash_open(be, "res", flags);
@@ -70,8 +23,8 @@ Index: src/backend/backend.c
              return 1;
          }
 Index: src/backend/disk-space.c
---- src/backend/disk-space.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/backend/disk-space.c	2010-09-11 10:40:44.000000000 +0200
+--- src/backend/disk-space.c.orig	2010-11-02 17:48:07.000000000 +0100
++++ src/backend/disk-space.c	2011-02-17 17:13:35.000000000 +0100
 @@ -23,7 +23,7 @@
  #include <string.h>
  #include <errno.h>
@@ -82,8 +35,8 @@ Index: src/backend/disk-space.c
  #endif
  
 Index: src/backend/mhash.c
---- src/backend/mhash.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/backend/mhash.c	2010-09-11 10:40:44.000000000 +0200
+--- src/backend/mhash.c.orig	2010-11-02 14:55:02.000000000 +0100
++++ src/backend/mhash.c	2011-02-17 17:13:35.000000000 +0100
 @@ -14,7 +14,7 @@
      You should have received a copy of the GNU General Public License
      along with this program.  If not, see <http://www.gnu.org/licenses/>.
@@ -94,8 +47,8 @@ Index: src/backend/mhash.c
  #endif
  #include <stdlib.h>
 Index: src/backend/ptree.c
---- src/backend/ptree.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/backend/ptree.c	2010-09-11 10:40:44.000000000 +0200
+--- src/backend/ptree.c.orig	2011-01-27 21:51:16.000000000 +0100
++++ src/backend/ptree.c	2011-02-17 17:13:35.000000000 +0100
 @@ -14,7 +14,7 @@
      You should have received a copy of the GNU General Public License
      along with this program.  If not, see <http://www.gnu.org/licenses/>.
@@ -106,8 +59,8 @@ Index: src/backend/ptree.c
  #endif
  #include <stdlib.h>
 Index: src/backend/rhash.c
---- src/backend/rhash.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/backend/rhash.c	2010-09-11 10:40:44.000000000 +0200
+--- src/backend/rhash.c.orig	2011-01-27 18:48:08.000000000 +0100
++++ src/backend/rhash.c	2011-02-17 17:13:35.000000000 +0100
 @@ -15,7 +15,7 @@
      along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
@@ -125,7 +78,7 @@ Index: src/backend/rhash.c
      if (sizeof(struct rhash_header) != 512) {
          fs_error(LOG_CRIT, "incorrect rhash header size %zd, should be 512",
                   sizeof(header));
-@@ -225,12 +226,12 @@
+@@ -227,12 +228,12 @@
      }
      fs_rhash_ensure_size(rh);
      const size_t len = sizeof(header) + ((size_t) rh->size) * ((size_t) rh->bucket_size) * sizeof(fs_rhash_entry);
@@ -141,8 +94,8 @@ Index: src/backend/rhash.c
      rh->lex_f = fopen(rh->lex_filename, mode);
      if (!rh->lex_f) {
          fs_error(LOG_ERR, "failed to open rhash lex file “%s”: %s",
-@@ -283,7 +284,7 @@
-     fs_list_close(rh->prefix_file);
+@@ -287,7 +288,7 @@
+     }
      if (rh->locked) flock(rh->fd, LOCK_UN);
      const size_t len = sizeof(struct rhash_header) + ((size_t) rh->size) * ((size_t) rh->bucket_size) * sizeof(fs_rhash_entry);
 -    munmap(rh->entries - sizeof(struct rhash_header), len);
@@ -151,8 +104,8 @@ Index: src/backend/rhash.c
      g_free(rh->filename);
      free(rh);
 Index: src/common/4s-server.c
---- src/common/4s-server.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/common/4s-server.c	2010-09-11 10:40:44.000000000 +0200
+--- src/common/4s-server.c.orig	2010-06-01 13:22:33.000000000 +0200
++++ src/common/4s-server.c	2011-02-17 17:13:35.000000000 +0100
 @@ -36,6 +36,7 @@
  #include <syslog.h>
  #include <netdb.h>
@@ -162,8 +115,8 @@ Index: src/common/4s-server.c
  static char *global_kb_name = NULL;
  static float global_disk_limit = 0.0f;
 Index: src/common/msort.c
---- src/common/msort.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/common/msort.c	2010-09-11 10:40:44.000000000 +0200
+--- src/common/msort.c.orig	2011-01-19 00:28:33.000000000 +0100
++++ src/common/msort.c	2011-02-17 17:13:35.000000000 +0100
 @@ -18,7 +18,6 @@
     Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
     02111-1307 USA.  */
@@ -173,8 +126,8 @@ Index: src/common/msort.c
  #include <stdlib.h>
  #include <string.h>
 Index: src/common/qsort.c
---- src/common/qsort.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/common/qsort.c	2010-09-11 10:40:44.000000000 +0200
+--- src/common/qsort.c.orig	2010-06-01 13:22:33.000000000 +0200
++++ src/common/qsort.c	2011-02-17 17:13:35.000000000 +0100
 @@ -21,7 +21,6 @@
     Engineering a sort function; Jon Bentley and M. Douglas McIlroy;
     Software - Practice and Experience; Vol. 23 (11), 1249-1265, 1993.  */
@@ -183,68 +136,22 @@ Index: src/common/qsort.c
  #include <limits.h>
  #include <stdlib.h>
  #include <string.h>
-Index: src/frontend/Makefile
---- src/frontend/Makefile.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/frontend/Makefile	2010-09-11 10:42:25.000000000 +0200
-@@ -53,19 +53,19 @@
- optimiser.o: debug.h
- 
- 4s-import: 4s-import.o import.o ../common/lib4store.a ../libs/stemmer/libstemmer.o ../libs/double-metaphone/double_metaphone.o ../common/libsort.a
--	$(CC) $(LDFLAGS) -o 4s-import $^
-+	$(CC) -o 4s-import $^ $(LDFLAGS) 
- 
- 4s-delete-model: delete-model.o ../common/lib4store.a
--	$(CC) $(LDFLAGS) -o 4s-delete-model $^
-+	$(CC) -o 4s-delete-model $^ $(LDFLAGS) 
- 
- 4s-size: size.o ../common/lib4store.a
--	$(CC) $(LDFLAGS) -o 4s-size $^
-+	$(CC) -o 4s-size $^ $(LDFLAGS) 
- 
- 4s-info: 4s-info.o query.o query-datatypes.o query-data.o query-cache.o order.o optimiser.o filter.o filter-datatypes.o results.o decimal.o ../common/lib4store.a ../common/libsort.a
--	$(CC) $(LDFLAGS) -o 4s-info $^
-+	$(CC) -o 4s-info $^ $(LDFLAGS) 
- 
- 4s-restore: restore.o restore-trix.o ../common/lib4store.a ../common/libsort.a
--	$(CC) $(LDFLAGS) -o 4s-restore $^
-+	$(CC) -o 4s-restore $^ $(LDFLAGS) 
- 
- 4s-resolve: 4s-resolve.o ../common/lib4store.a ../common/libsort.a
- 
-@@ -74,10 +74,10 @@
- 4s-reverse-bind: 4s-reverse-bind.o ../common/lib4store.a ../common/libsort.a
- 
- 4s-dump: dump.o ../common/lib4store.a ../common/libsort.a
--	$(CC) $(LDFLAGS) -o 4s-dump $^
-+	$(CC) -o 4s-dump $^ $(LDFLAGS) 
- 
- 4s-indexes: 4s-indexes.o ../common/lib4store.a ../common/libsort.a
--	$(CC) $(LDFLAGS) -o $@ $^
-+	$(CC) -o $@ $^ $(LDFLAGS) 
- 
- filter-test.o: filter-test.c
- 	cc -c -std=gnu99 -Wall $(PROFILE) -g -I../ `pkg-config --cflags rasqal glib-2.0` `pcre-config --cflags` $^
-Index: src/frontend/results.c
---- src/frontend/results.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/frontend/results.c	2010-09-11 10:40:44.000000000 +0200
-@@ -483,6 +483,13 @@
-         }
- #endif
- 
-+    case RASQAL_EXPR_SUM:
-+    case RASQAL_EXPR_AVG:
-+    case RASQAL_EXPR_MIN:
-+    case RASQAL_EXPR_MAX:
-+    case RASQAL_EXPR_COALESCE:
-+        return fs_value_error(FS_ERROR_INVALID_TYPE, "unimplemented expression");
-+        break;
- 	case RASQAL_EXPR_UNKNOWN:
- 	    return fs_value_error(FS_ERROR_INVALID_TYPE, "bad value in expression");
- 	case RASQAL_EXPR_LITERAL:
+Index: src/frontend/Makefile.in
+--- src/frontend/Makefile.in.orig	2011-02-16 11:57:04.000000000 +0100
++++ src/frontend/Makefile.in	2011-02-17 17:13:35.000000000 +0100
+@@ -180,7 +180,7 @@
+ INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+ LDFLAGS = @LDFLAGS@
+ LIBOBJS = @LIBOBJS@
+-LIBS = @LIBS@
++LIBS = @GLIB_LIBS@ `pcre-config --libs` @LIBS@
+ LIBXML_CFLAGS = @LIBXML_CFLAGS@
+ LIBXML_LIBS = @LIBXML_LIBS@
+ LN_S = @LN_S@
 Index: src/frontend/size.c
---- src/frontend/size.c.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/frontend/size.c	2010-09-11 10:40:44.000000000 +0200
-@@ -91,8 +91,6 @@
+--- src/frontend/size.c.orig	2010-11-02 19:52:26.000000000 +0100
++++ src/frontend/size.c	2011-02-17 17:13:35.000000000 +0100
+@@ -94,8 +94,6 @@
      printf("%5s%12lld%+12lld%12lld%12lld\n",
             "TOTAL", total.quads_s, (total.quads_sr - total.quads_s),
             total.models_s, total.resources);
@@ -253,42 +160,35 @@ Index: src/frontend/size.c
      fsp_close_link(link);
  }
  
-Index: src/http/Makefile
---- src/http/Makefile.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/http/Makefile	2010-09-11 10:42:46.000000000 +0200
-@@ -22,4 +22,4 @@
- 	rm -rf *.dSYM
+Index: src/http/Makefile.in
+--- src/http/Makefile.in.orig	2011-02-16 11:57:04.000000000 +0100
++++ src/http/Makefile.in	2011-02-17 17:13:35.000000000 +0100
+@@ -106,7 +106,7 @@
+ INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+ LDFLAGS = @LDFLAGS@
+ LIBOBJS = @LIBOBJS@
+-LIBS = @LIBS@
++LIBS = @RASQAL_LIBS@ @RAPTOR_LIBS@ @GLIB_LIBS@ @LIBXML_LIBS@ @GTHREAD_LIBS@ @MDNS_LIBS@ `pcre-config --libs` @LIBS@
+ LIBXML_CFLAGS = @LIBXML_CFLAGS@
+ LIBXML_LIBS = @LIBXML_LIBS@
+ LN_S = @LN_S@
+Index: src/utilities/Makefile.in
+--- src/utilities/Makefile.in.orig	2011-02-17 17:13:35.000000000 +0100
++++ src/utilities/Makefile.in	2011-02-17 17:15:20.000000000 +0100
+@@ -157,7 +157,7 @@
+ INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+ LDFLAGS = @LDFLAGS@
+ LIBOBJS = @LIBOBJS@
+-LIBS = @LIBS@
++LIBS = -lz @GLIB_LIBS@ @RAPTOR_LIBS@ @LIBS@
+ LIBXML_CFLAGS = @LIBXML_CFLAGS@
+ LIBXML_LIBS = @LIBXML_LIBS@
+ LN_S = @LN_S@
+Index: version.sh.in
+--- version.sh.in.orig	2010-11-03 10:37:47.000000000 +0100
++++ version.sh.in	2011-02-17 17:13:35.000000000 +0100
+@@ -1,3 +1,3 @@
+ #!/bin/sh
  
- 4s-httpd: httpd.o ../common/lib4store.a $(FRONTEND) ../common/libsort.a ../libs/stemmer/libstemmer.o ../libs/double-metaphone/double_metaphone.o
--	$(CC) $(LDFLAGS) -o $@ $^ `pcre-config --libs` ../libs/stemmer/libstemmer.o
-+	$(CC) -o $@ $^ `pcre-config --libs` ../libs/stemmer/libstemmer.o $(LDFLAGS) 
-Index: src/utilities/Makefile
---- src/utilities/Makefile.orig	2010-09-10 14:03:31.000000000 +0200
-+++ src/utilities/Makefile	2010-09-11 10:40:44.000000000 +0200
-@@ -26,20 +26,20 @@
- 	rm -rf *.dSYM
- 
- 4s-backend-destroy: backend-destroy.o ../common/lib4store.a
--	$(CC) $(LDFLAGS) -o 4s-backend-destroy $^
-+	$(CC) -o 4s-backend-destroy $^ $(LDFLAGS) 
- 
- 4s-backend-copy: backend-copy.o ../common/lib4store.a ../backend/metadata.o ../common/datatypes.o 
--	$(CC) $(LDFLAGS) -o 4s-backend-copy $^
-+	$(CC) -o 4s-backend-copy $^ $(LDFLAGS) 
- 
- 4s-backend-setup: backend-setup.o ../backend/backend.o ../backend/lib4storage.a ../common/timing.o ../common/lib4store.a
--	$(CC) $(LDFLAGS) -o 4s-backend-setup $^
-+	$(CC) -o 4s-backend-setup $^ $(LDFLAGS) 
- 
- 4s-rid: 4s-rid.o ../common/lib4store.a
--	$(CC) $(LDFLAGS) -o 4s-rid $^
-+	$(CC) -o 4s-rid $^ $(LDFLAGS) 
- 
- 4s-backend-info: backend-info.o ../backend/backend.o ../backend/lib4storage.a ../common/timing.o ../common/lib4store.a
--	$(CC) $(LDFLAGS) -o 4s-backend-info $^
-+	$(CC) -o 4s-backend-info $^ $(LDFLAGS) 
- 
- 4s-backend-passwd: passwd.o ../backend/backend.o ../backend/lib4storage.a ../common/lib4store.a
--	$(CC) $(LDFLAGS) -o 4s-backend-passwd $^
-+	$(CC) -o 4s-backend-passwd $^ $(LDFLAGS) 
- 
+-(git describe --tags --always 2>/dev/null || git describe --tags || echo '@PACKAGE_VERSION@') | tr -d '\n'
++echo '@PACKAGE_VERSION@' | tr -d '\n'
