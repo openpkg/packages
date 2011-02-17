@@ -75,7 +75,7 @@
 %define       V_www_search_yahoo                      2.415
 %define       V_www_search_lycos                      2.223
 %define       V_www_search_alltheweb                  1.5
-%define       V_www_wikipedia                         1.98
+%define       V_www_wikipedia                         1.99
 %define       V_http_daemon_ssl                       1.05_01
 %define       V_http_proxy                            0.24
 %define       V_http_request_params                   1.01
@@ -101,7 +101,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110129
+Release:      20110217
 
 #   package options
 %option       with_curl  no
