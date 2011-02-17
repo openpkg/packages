@@ -1,0 +1,13 @@
+Index: src/H5FDdirect.c
+--- src/H5FDdirect.c.orig	2011-02-14 17:23:19.000000000 +0100
++++ src/H5FDdirect.c	2011-02-17 08:13:03.000000000 +0100
+@@ -522,7 +522,9 @@
+     if (H5F_ACC_EXCL & flags) o_flags |= O_EXCL;
+ 
+     /* Flag for Direct I/O */
++#ifdef O_DIRECT
+     o_flags |= O_DIRECT;
++#endif
+ 
+     /* Open the file */
+     if ((fd=HDopen(name, o_flags, 0666))<0)

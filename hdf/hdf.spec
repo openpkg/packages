@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 5
-%define       V_minor 1.8.2
+%define       V_minor 1.8.6
 
 #   package information
 Name:         hdf
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20081113
+Release:      20110217
 
 #   list of sources
 Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}.tar.gz
+Patch0:       hdf.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -66,6 +67,7 @@ PreReq:       zlib
 
 %prep
     %setup -q -n hdf%{V_major}-%{V_minor}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
