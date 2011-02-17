@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Terminal
 License:      GPL
 Version:      4.0.3
-Release:      20100227
+Release:      20110217
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
