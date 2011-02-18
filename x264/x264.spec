@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_api    0.98
+%define       V_api    0.114
 %define       V_date   20110218
 %define       V_subdir HEAD-60ef1f8
 
