@@ -1,6 +1,6 @@
 Index: configure
 --- configure.orig	2010-10-15 12:10:14.000000000 +0200
-+++ configure	2011-02-10 09:08:45.000000000 +0100
++++ configure	2011-02-18 23:56:06.000000000 +0100
 @@ -27241,6 +27241,7 @@
  
          savedcflags="$CFLAGS"
@@ -29,7 +29,7 @@ Index: configure
  	    if test x"$withval" != x"no"; then
 Index: include/atalk/dsi.h
 --- include/atalk/dsi.h.orig	2010-09-20 10:32:27.000000000 +0200
-+++ include/atalk/dsi.h	2011-02-10 09:03:42.000000000 +0100
++++ include/atalk/dsi.h	2011-02-18 23:56:06.000000000 +0100
 @@ -11,6 +11,7 @@
  #include <sys/time.h>
  #include <signal.h>
@@ -38,26 +38,16 @@ Index: include/atalk/dsi.h
  #include <netinet/in.h>
  #include <atalk/afp.h>
  #include <atalk/server_child.h>
-Index: include/atalk/util.h
---- include/atalk/util.h.orig	2010-11-15 10:10:15.000000000 +0100
-+++ include/atalk/util.h	2011-02-10 09:03:42.000000000 +0100
-@@ -17,6 +17,7 @@
- 
- #include <sys/cdefs.h>
- #include <sys/types.h>
-+#include <sys/socket.h>
- #ifdef HAVE_UNISTD_H
- #include <unistd.h>
- #endif /* HAVE_UNISTD_H */
 Index: include/atalk/paths.h
 --- include/atalk/paths.h.orig	2010-09-20 10:32:14.000000000 +0200
-+++ include/atalk/paths.h	2011-02-18 23:49:08.000000000 +0100
-@@ -16,19 +16,7 @@
++++ include/atalk/paths.h	2011-02-18 23:56:26.000000000 +0100
+@@ -15,21 +15,8 @@
+ 
  
  /* lock file path. this should be re-organized a bit. */
- #if ! defined (_PATH_LOCKDIR)
+-#if ! defined (_PATH_LOCKDIR)
 -#  if defined (FHS_COMPATIBILITY) || defined (__NetBSD__)
- #    define _PATH_LOCKDIR	"/var/run/"
+-#    define _PATH_LOCKDIR	"/var/run/"
 -#  elif defined (BSD4_4)
 -#    ifdef MACOSX_SERVER
 -#      define _PATH_LOCKDIR	"/var/run/"
@@ -69,10 +59,13 @@ Index: include/atalk/paths.h
 -#  else
 -#    define _PATH_LOCKDIR	"/var/spool/locks/"
 -#  endif
- #endif
+-#endif
++#undef _PATH_LOCKDIR
++#define _PATH_LOCKDIR	"/var/run/"
  
  /*
-@@ -51,7 +39,7 @@
+  * papd paths
+@@ -51,7 +38,7 @@
   */
  #define _PATH_ATALKDEBUG	"/tmp/atalkd.debug"
  #define _PATH_ATALKDTMP		"atalkd.tmp"
@@ -81,7 +74,7 @@ Index: include/atalk/paths.h
  #  define _PATH_ATALKDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"atalkd.pid")
  #else
  #  define _PATH_ATALKDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"atalkd")
-@@ -61,7 +49,7 @@
+@@ -61,7 +48,7 @@
   * psorder paths
   */
  #define _PATH_TMPPAGEORDER	"/tmp/psorderXXXXXX"
@@ -90,7 +83,7 @@ Index: include/atalk/paths.h
  #  define _PATH_PAPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"papd.pid")
  #else
  #  define _PATH_PAPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"papd")
-@@ -71,7 +59,7 @@
+@@ -71,7 +58,7 @@
   * afpd paths
   */
  #define _PATH_AFPTKT		"/tmp/AFPtktXXXXXX"
@@ -99,7 +92,7 @@ Index: include/atalk/paths.h
  #  define _PATH_AFPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"afpd.pid")
  #else
  #  define _PATH_AFPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"afpd")
-@@ -80,7 +68,7 @@
+@@ -80,7 +67,7 @@
  /*
   * cnid_metad paths
   */
@@ -108,3 +101,14 @@ Index: include/atalk/paths.h
  #  define _PATH_CNID_METAD_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"cnid_metad.pid")
  #else
  #  define _PATH_CNID_METAD_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"cnid_metad")
+Index: include/atalk/util.h
+--- include/atalk/util.h.orig	2010-11-15 10:10:15.000000000 +0100
++++ include/atalk/util.h	2011-02-18 23:56:06.000000000 +0100
+@@ -17,6 +17,7 @@
+ 
+ #include <sys/cdefs.h>
+ #include <sys/types.h>
++#include <sys/socket.h>
+ #ifdef HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif /* HAVE_UNISTD_H */

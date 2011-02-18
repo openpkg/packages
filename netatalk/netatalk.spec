@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110218
+Release:      20110219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netatalk/netatalk-%{V_dist}.tar.bz2
@@ -70,7 +70,7 @@ PreReq:       openssl, gcrypt, db, libiconv
 %build
     #   configure program
     %{l_shtool} subst \
-        -e 's;/var/run;%{l_prefix}/var/netatalk/run;' \
+        -e 's;/var/run/;%{l_prefix}/var/netatalk/run/;' \
         include/atalk/paths.h
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
