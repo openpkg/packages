@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Security
 License:      OpenSource
-Version:      20091028
-Release:      20091126
+Version:      20110218
+Release:      20110218
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dumpasn1/dumpasn1-%{version}.tar.gz
