@@ -86,7 +86,7 @@
 %define       V_net_openid_consumer                   1.03
 %define       V_net_openid_server                     1.02
 %define       V_www_scraper                           3.05
-%define       V_web_scraper                           0.32
+%define       V_web_scraper                           0.33
 %define       V_net_oauth                             0.27
 %define       V_net_oauth_simple                      1.5
 
@@ -101,7 +101,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110217
+Release:      20110218
 
 #   package options
 %option       with_curl  no
