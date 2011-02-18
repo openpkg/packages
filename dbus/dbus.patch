@@ -50,12 +50,3 @@ Index: dbus/dbus-sysdeps-util-unix.c
  #include <stdlib.h>
  #include <string.h>
  #include <signal.h>
-@@ -574,6 +575,8 @@
- #   else
- #       if defined(NAME_MAX)
- 	 name_max = NAME_MAX;
-+#       elif defined(MAXPATHLEN)
-+	 name_max = MAXPATHLEN;
- #       else
- #           error "buffer size for readdir_r cannot be determined"
- #       endif
