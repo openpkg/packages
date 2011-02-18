@@ -41,7 +41,7 @@
 %define       V_unifont       5.1.20080907
 %define       V_tuffy         20071106
 %define       V_luxi          1.0.3
-%define       V_droid         20100107
+%define       V_droid         20110218
 %define       V_cm_unicode    0.7.0
 %define       V_envycoder     PR7
 %define       V_inconsolata   20090207
@@ -57,7 +57,7 @@
 %define       V_junicode      0-6-17
 %define       V_junius        20100331
 %define       V_aller         20090423
-%define       V_kaffeesatz    20100115
+%define       V_kaffeesatz    20100526
 %define       V_vollkorn      20090424
 %define       V_vegur         0601
 %define       V_tiresias      20100417
@@ -75,7 +75,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20101112
+Release:      20110218
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -501,7 +501,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     #   install font: Droid
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Droid
-    cp  base/Droid*.ttf \
+    cp  base-*/Droid*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Droid/
 
     #   install font: Computer Modern (Unicode)
