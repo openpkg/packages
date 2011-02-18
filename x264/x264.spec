@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_api   0.98
-%define       V_date  20100605
+%define       V_api    0.98
+%define       V_date   20110218
+%define       V_subdir HEAD-60ef1f8
 
 #   package information
 Name:         x264
@@ -36,7 +37,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_api}.%{V_date}
-Release:      20100605
+Release:      20110218
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/x264/x264-%{V_date}.tar.gz
@@ -59,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q -n x264
+    %setup -q -n x264-%{V_subdir}
     %patch -p0
 
 %build
@@ -71,11 +72,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CFLAGS="%{l_cflags -O}" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
-        --disable-avs-input \
-        --disable-lavf-input \
-        --disable-ffms-input \
-        --disable-mp4-output \
-        --disable-pthread
+        --disable-avs \
+        --disable-lavf \
+        --disable-ffms \
+        --disable-thread
     %{l_make} %{l_mflags -O}
 
 %install

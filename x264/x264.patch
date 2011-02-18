@@ -1,16 +1,16 @@
 Index: configure
---- configure.orig	2010-01-21 05:56:48 +0100
-+++ configure	2010-01-24 21:44:17 +0100
-@@ -267,7 +267,7 @@
-       ASFLAGS="$ASFLAGS -f elf"
-     fi
-     ;;
--  x86_64)
-+  x86_64 | amd64 )
-     ARCH="X86_64"
-     AS="yasm"
-     if [ "$SYS" = MACOSX ];then
-@@ -489,8 +489,8 @@
+--- configure.orig	2011-02-07 08:12:09.000000000 +0100
++++ configure	2011-02-18 08:53:37.000000000 +0100
+@@ -370,7 +370,7 @@
+             ASFLAGS="$ASFLAGS -f elf"
+         fi
+         ;;
+-    x86_64)
++    x86_64 | amd64 )
+         ARCH="X86_64"
+         AS="yasm"
+         if [ "$SYS" = MACOSX ]; then
+@@ -720,8 +720,8 @@
  fi
  
  if [ "$debug" != "yes" -a "$gprof" != "yes" ]; then
@@ -22,13 +22,13 @@ Index: configure
  
  if [ "$debug" = "yes" ]; then
 Index: encoder/analyse.c
---- encoder/analyse.c.orig	2010-01-21 05:56:48 +0100
-+++ encoder/analyse.c	2010-01-24 21:44:17 +0100
-@@ -34,6 +34,10 @@
+--- encoder/analyse.c.orig	2011-02-07 08:12:09.000000000 +0100
++++ encoder/analyse.c	2011-02-18 08:53:09.000000000 +0100
+@@ -36,6 +36,10 @@
  #include "analyse.h"
  #include "rdo.c"
  
-+#if defined(__FreeBSD__)
++#if defined(__FreeBSD__) && !defined(log2f)
 +#define log2f(x) (logf((x)) / logf(2))
 +#endif
 +
