@@ -67,7 +67,7 @@ PreReq:       PAM
 %build
     #   build program
     %{l_shtool} subst \
-        -e 's;72;%{l_suid},%{l_muid},%{l_ruid},%{l_nuid};' \
+        -e 's;72;%{l_muid},%{l_ruid},%{l_nuid};' \
         -e 's;/var/run/pwauth\.lock;%{l_prefix}/var/pwauth/pwauth.lock;' \
         config.h
     DEF=""; LIB=""
