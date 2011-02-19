@@ -31,7 +31,7 @@
 %define       V_theme_barron               6.x-1.0
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.1
-%define       V_theme_framework            6.x-2.6
+%define       V_theme_framework            6.x-3.0
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-4.8
 %define       V_theme_sky                  6.x-3.11
@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110207
+Release:      20110219
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
