@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.5.10
-Release:      20090712
+Version:      0.7.6
+Release:      20110219
 
 #   list of sources
 Source0:      http://pdf2djvu.googlecode.com/files/pdf2djvu_%{version}.tar.gz
@@ -52,8 +52,8 @@ PreReq:       poppler, djvulibre, pstreams
 %track
     prog pdf2djvu = {
         version   = %{version}
-        url       = http://code.google.com/p/pdf2djvu/
-        regex     = pdf2djvu-(__VER__)\.tar\.gz
+        url       = http://code.google.com/p/pdf2djvu/downloads/list
+        regex     = pdf2djvu_(__VER__)\.tar\.gz
     }
 
 %prep
@@ -67,6 +67,7 @@ PreReq:       poppler, djvulibre, pstreams
     CXXFLAGS="%{l_cxxflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lpng" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-nls

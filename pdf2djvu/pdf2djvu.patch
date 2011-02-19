@@ -1,24 +1,25 @@
 Index: Makefile.common.in
---- Makefile.common.in.orig	2009-07-12 12:59:21 +0200
-+++ Makefile.common.in	2009-07-12 20:06:40 +0200
+--- Makefile.common.in.orig	2011-02-18 13:05:59.000000000 +0100
++++ Makefile.common.in	2011-02-19 09:46:58.000000000 +0100
 @@ -16,7 +16,7 @@
  CXX = @CXX@
- CXXFLAGS = @CXXFLAGS@ @DJVULIBRE_CFLAGS@ @POPPLER_CFLAGS@ @GRAPHICSMAGICK_CFLAGS@
+ CXXFLAGS = @OPENMP_CXXFLAGS@ @CXXFLAGS@ @DJVULIBRE_CFLAGS@ @POPPLER_CFLAGS@ @GRAPHICSMAGICK_CFLAGS@ @XSLT_CFLAGS@
  LDFLAGS = @LDFLAGS@
--LDLIBS = @LIBS@ @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @LIBINTL@
-+LDLIBS = @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @LIBINTL@ @LIBS@ 
+-LDLIBS = @LIBS@ @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @LIBINTL@ @XSLT_LIBS@
++LDLIBS = @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @LIBINTL@ @XSLT_LIBS@ @LIBS@
  
  # Utilitiles:
  INSTALL = @INSTALL@
 Index: configure
---- configure.orig	2009-07-12 12:59:30 +0200
-+++ configure	2009-07-12 20:06:02 +0200
-@@ -2996,7 +2996,7 @@
- $as_echo "buggy" >&6; }
-   { { $as_echo "$as_me:$LINENO: error: See $result for details." >&5
- $as_echo "$as_me: error: See $result for details." >&2;}
--   { (exit 1); exit 1; }; }
-+   }
+--- configure.orig	2011-02-18 13:06:12.000000000 +0100
++++ configure	2011-02-19 09:47:39.000000000 +0100
+@@ -3074,9 +3074,6 @@
+     fi
+     result="${result}<http://bugs.debian.org/$bug>"
+   done
+-  { $as_echo "$as_me:${as_lineno-$LINENO}: result: buggy" >&5
+-$as_echo "buggy" >&6; }
+-  as_fn_error $? "See $result for details." "$LINENO" 5
  else
-   { $as_echo "$as_me:$LINENO: result: ok" >&5
+   { $as_echo "$as_me:${as_lineno-$LINENO}: result: ok" >&5
  $as_echo "ok" >&6; }
