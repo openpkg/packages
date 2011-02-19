@@ -66,6 +66,10 @@ PreReq:       PAM
 
 %build
     #   build program
+    %{l_shtool} subst \
+        -e 's;72;%{l_suid},%{l_muid},%{l_ruid},%{l_nuid};' \
+        -e 's;/var/run/pwauth\.lock;%{l_prefix}/var/pwauth/pwauth.lock;' \
+        config.h
     DEF=""; LIB=""
     case "%{l_platform -p}" in
         *-freebsd* ) DEF="-DPAM";         LIB="-lpam"      ;;
@@ -82,14 +86,16 @@ PreReq:       PAM
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/var/pwauth
     %{l_shtool} install -c -s -m 755 \
         pwauth $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/pwauth'
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/pwauth' \
+        '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/var/pwauth'
 
 %files -f files
 
