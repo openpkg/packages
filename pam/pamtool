@@ -118,7 +118,8 @@ if [ ".$add" = .yes ]; then
     #   determine platform specific PAM entries
     ( case "$l_platform" in
           *-freebsd* ) 
-              echo "auth     sufficient ${pam_modpfx}pam_skey.so"
+              echo "auth     sufficient ${pam_modpfx}pam_opie.so no_warn no_fake_prompts"
+              echo "auth     requisite  ${pam_modpfx}pam_opieaccess.so no_warn allow_local"
               echo "auth     required   ${pam_modpfx}pam_unix.so try_first_pass"
               echo "account  required   ${pam_modpfx}pam_unix.so"
               echo "password required   ${pam_modpfx}pam_permit.so"
