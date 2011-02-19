@@ -25,7 +25,7 @@
 Name:         apache-authext
 Summary:      Apache Extension: External Authentication
 URL:          http://code.google.com/p/mod-auth-external/
-Vendor:       ?
+Vendor:       Jan Wolter et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
