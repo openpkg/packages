@@ -14,7 +14,7 @@ Index: CGI-GuruMeditation-1.10/GuruMeditation.pm
              $r->print($html);
              if ($mod_perl >= 2) {
 -                ModPerl::Util::exit(0);
-+                return Apache2::Const::OK;
++                # return Apache2::Const::OK;
              }
              else {
                  $r->exit();
