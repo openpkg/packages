@@ -90,7 +90,7 @@
 %define       V_module_gotwo               6.x-1.3
 %define       V_module_headerimage         6.x-1.x-dev
 %define       V_module_helpers             6.x-1.1
-%define       V_module_htmlawed            6.x-2.9
+%define       V_module_htmlawed            6.x-2.10
 %define       V_module_httpauth            6.x-1.2
 %define       V_module_i18n                6.x-1.8
 %define       V_module_iconizer            6.x-1.3
