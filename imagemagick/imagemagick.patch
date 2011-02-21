@@ -1,7 +1,7 @@
 Index: PerlMagick/Makefile.PL.in
---- PerlMagick/Makefile.PL.in.orig	2009-12-11 22:38:29.000000000 +0100
-+++ PerlMagick/Makefile.PL.in	2010-08-04 08:32:22.000000000 +0200
-@@ -139,7 +139,7 @@
+--- PerlMagick/Makefile.PL.in.orig	2010-12-05 00:12:08.000000000 +0100
++++ PerlMagick/Makefile.PL.in	2011-02-21 08:11:25.000000000 +0100
+@@ -157,7 +157,7 @@
  
  # defaults for LIBS & INC & CCFLAGS params that we later pass to Writemakefile
  my $INC_magick = '-I../ -I@top_srcdir@ @CPPFLAGS@ -I"' . $Config{'usrinc'} . '/ImageMagick"';
@@ -11,14 +11,14 @@ Index: PerlMagick/Makefile.PL.in
  my $LDFLAGS_magick   = "-L../magick/.libs -lMagickCore $Config{'ldflags'} @LDFLAGS@";
  my $LDDLFLAGS_magick = "-L../magick/.libs -lMagickCore $Config{'lddlflags'} @LDFLAGS@";
 Index: configure
---- configure.orig	2010-08-01 18:08:20.000000000 +0200
-+++ configure	2010-08-04 08:32:22.000000000 +0200
-@@ -35308,7 +35308,7 @@
- # Append VALUE to the end of shell variable VAR.
- func_append ()
- {
--  eval "$1+=\$2"
-+  eval "$1=\"\$$1\$2\""
- }
- _LT_EOF
-     ;;
+--- configure.orig	2011-02-20 17:53:13.000000000 +0100
++++ configure	2011-02-21 08:13:20.000000000 +0100
+@@ -36247,7 +36247,7 @@
+   sed -e '/^func_append ()$/,/^} # func_append /c\
+ func_append ()\
+ {\
+-    eval "${1}+=\\${2}"\
++    eval "${1}=\\\\"\\$${1}\\${2}\\\\""\
+ } # Extended-shell func_append implementation' "$cfgfile" > $cfgfile.tmp \
+   && mv -f "$cfgfile.tmp" "$cfgfile" \
+     || (rm -f "$cfgfile" && cp "$cfgfile.tmp" "$cfgfile" && rm -f "$cfgfile.tmp")
