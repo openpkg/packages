@@ -2,9 +2,9 @@ This patch documents two implemented and classical command
 line options "-v" and "-x". It is derived from Debian GNU/Linux.
 
 Index: doc/bash.1
---- doc/bash.1.orig	2009-12-30 19:01:31 +0100
-+++ doc/bash.1	2010-01-01 10:43:41 +0100
-@@ -115,6 +115,12 @@
+--- doc/bash.1.orig	2011-01-16 21:31:39.000000000 +0100
++++ doc/bash.1	2011-02-21 18:56:01.000000000 +0100
+@@ -117,6 +117,12 @@
  This option allows the positional parameters to be set
  when invoking an interactive shell.
  .TP
@@ -23,9 +23,9 @@ Index: doc/bash.1
 Port to HP-UX 11i and similar less smart platforms.
 
 Index: configure
---- configure.orig	2009-12-29 14:34:51 +0100
-+++ configure	2010-01-01 10:43:41 +0100
-@@ -2204,6 +2204,7 @@
+--- configure.orig	2011-02-07 23:03:22.000000000 +0100
++++ configure	2011-02-21 18:56:01.000000000 +0100
+@@ -2202,6 +2202,7 @@
  *-beos*)	opt_bash_malloc=no ;;	# they say it's suitable
  *-cygwin*)	opt_bash_malloc=no ;;	# Cygnus's CYGWIN environment
  *-opennt*|*-interix*)	opt_bash_malloc=no ;;	# Interix, now owned by Microsoft
@@ -33,7 +33,7 @@ Index: configure
  esac
  
  # memory scrambling on free()
-@@ -2351,7 +2352,7 @@
+@@ -2270,7 +2271,7 @@
  
  else
  	MALLOC_LIB=
@@ -43,8 +43,8 @@ Index: configure
  	MALLOC_DEP=
  fi
 Index: syntax.h
---- syntax.h.orig	2009-01-04 20:32:42 +0100
-+++ syntax.h	2010-01-01 10:43:41 +0100
+--- syntax.h.orig	2009-01-04 20:32:42.000000000 +0100
++++ syntax.h	2011-02-21 18:56:01.000000000 +0100
 @@ -21,6 +21,8 @@
  #ifndef _SYNTAX_H_
  #define _SYNTAX_H_
@@ -60,8 +60,8 @@ Index: syntax.h
 This adds the OpenPKG packaging brand.
 
 Index: version.c
---- version.c.orig	2009-01-04 20:32:46 +0100
-+++ version.c	2010-01-01 10:43:41 +0100
+--- version.c.orig	2011-01-28 17:32:36.000000000 +0100
++++ version.c	2011-02-21 18:56:01.000000000 +0100
 @@ -83,7 +83,7 @@
  show_shell_version (extended)
       int extended;
@@ -77,9 +77,9 @@ Index: version.c
 Ensure that Autoconf and friends are not run.
 
 Index: Makefile.in
---- Makefile.in.orig	2009-12-30 19:05:40 +0100
-+++ Makefile.in	2010-01-01 10:43:41 +0100
-@@ -708,7 +708,6 @@
+--- Makefile.in.orig	2010-12-01 01:22:42.000000000 +0100
++++ Makefile.in	2011-02-21 18:56:01.000000000 +0100
+@@ -711,7 +711,6 @@
  
  # comment out for distribution
  $(srcdir)/configure:	$(srcdir)/configure.in $(srcdir)/aclocal.m4 $(srcdir)/config.h.in
@@ -94,8 +94,8 @@ Fix Bash getcwd(3) run-time issue seen on Solaris where size argument
 of 0 does not malloc buffer as expected by Bash code.
 
 Index: builtins/common.c
---- builtins/common.c.orig	2009-04-24 19:52:22 +0200
-+++ builtins/common.c	2010-01-01 10:43:41 +0100
+--- builtins/common.c.orig	2011-01-05 23:51:26.000000000 +0100
++++ builtins/common.c	2011-02-21 18:56:01.000000000 +0100
 @@ -553,10 +553,11 @@
  
    if (the_current_working_directory == 0)
@@ -116,8 +116,8 @@ Index: builtins/common.c
 Fix building under Linux.
 
 Index: externs.h
---- externs.h.orig	2009-12-22 21:56:47 +0100
-+++ externs.h	2010-01-01 10:43:41 +0100
+--- externs.h.orig	2010-11-30 02:59:20.000000000 +0100
++++ externs.h	2011-02-21 18:56:01.000000000 +0100
 @@ -25,6 +25,7 @@
  #  define _EXTERNS_H_
  
