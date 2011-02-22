@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Algorithm
 License:      LGPL
-Version:      0.8.2
-Release:      20100514
+Version:      0.9
+Release:      20110222
 
 #   list of sources
 Source0:      http://www.multiprecision.org/mpc/download/mpc-%{version}.tar.gz
