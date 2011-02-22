@@ -24,16 +24,16 @@
 #   package versions
 %define       V_wordpress            3.0.5
 %define       V_plugin_akismet       2.5.3
-%define       V_plugin_dbmanager     2.50
-%define       V_plugin_pagenavi      2.60
-%define       V_plugin_polls         2.50
-%define       V_plugin_postviews     1.50
+%define       V_plugin_dbmanager     2.60
+%define       V_plugin_pagenavi      2.74
+%define       V_plugin_polls         2.61
+%define       V_plugin_postviews     1.60
 %define       V_plugin_print         2.50
 %define       V_plugin_relativedate  1.50
 %define       V_plugin_ban           1.50
 %define       V_plugin_ela           0.20alpha3
 %define       V_plugin_stats         1.8.1
-%define       V_plugin_peterantispam 3.1.3
+%define       V_plugin_peterantispam 3.1.4
 %define       V_plugin_hashcash      4.6
 
 #   package information
@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20110209
+Release:      20110222
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -206,7 +206,7 @@ PreReq:       apache-extfwd
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/ban \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/af-extended-live-archive \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/stats \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/custom-anti-spam \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/peters-custom-anti-spam-image \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/hashcash
     cp -rp wp-dbmanager/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/dbmanager/
@@ -226,8 +226,8 @@ PreReq:       apache-extfwd
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/af-extended-live-archive/
     cp -rp stats/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/stats/
-    cp -rp custom-anti-spam/* \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/custom-anti-spam/
+    cp -rp peters-custom-anti-spam-image/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/peters-custom-anti-spam-image/
     cp -rp wp-hashcash/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/hashcash/
 
