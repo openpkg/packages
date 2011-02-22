@@ -22,19 +22,20 @@
 ##
 
 #   package versions
-%define       V_wordpress            3.0.5
-%define       V_plugin_akismet       2.5.3
-%define       V_plugin_dbmanager     2.60
-%define       V_plugin_pagenavi      2.74
-%define       V_plugin_polls         2.61
-%define       V_plugin_postviews     1.60
-%define       V_plugin_print         2.50
-%define       V_plugin_relativedate  1.50
-%define       V_plugin_ban           1.50
-%define       V_plugin_ela           0.20alpha3
-%define       V_plugin_stats         1.8.1
-%define       V_plugin_peterantispam 3.1.4
-%define       V_plugin_hashcash      4.6
+%define       V_wordpress             3.0.5
+%define       V_plugin_akismet        2.5.3
+%define       V_plugin_dbmanager      2.60
+%define       V_plugin_pagenavi       2.74
+%define       V_plugin_polls          2.61
+%define       V_plugin_postviews      1.60
+%define       V_plugin_print          2.50
+%define       V_plugin_relativedate   1.50
+%define       V_plugin_ban            1.50
+%define       V_plugin_ela            0.20alpha3
+%define       V_plugin_stats          1.8.1
+%define       V_plugin_peterantispam  3.1.4
+%define       V_plugin_hashcash       4.6
+%define       V_plugin_twittergoodies 6.5.5
 
 #   package information
 Name:         wordpress
@@ -67,6 +68,7 @@ Source18:     http://extended-live-archive.googlecode.com/files/af-extended-live
 Source19:     http://downloads.wordpress.org/plugin/stats.%{V_plugin_stats}.zip
 Source20:     http://downloads.wordpress.org/plugin/peters-custom-anti-spam-image.%{V_plugin_peterantispam}.zip
 Source21:     http://downloads.wordpress.org/plugin/wp-hashcash.%{V_plugin_hashcash}.zip
+Source22:     http://downloads.wordpress.org/plugin/twitter-goodies.%{V_plugin_twittergoodies}.zip
 Patch0:       wordpress.patch
 
 #   build information
@@ -149,6 +151,11 @@ PreReq:       apache-extfwd
         url       = http://wordpress.org/extend/plugins/wp-hashcash/
         regex     = wp-hashcash\.(__VER__)\.zip
     }
+    prog wordpress:plugin-twittergoodies = {
+        version   = %{V_plugin_twittergoodies}
+        url       = http://wordpress.org/extend/plugins/wp-hashcash/
+        regex     = wp-hashcash\.(__VER__)\.zip
+    }
 
 %prep
     %setup -q -c
@@ -164,6 +171,7 @@ PreReq:       apache-extfwd
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE19}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE20}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE21}
+    %{l_prefix}/bin/unzip -q -o -x %{SOURCE22}
     %patch -p0
 
 %build
@@ -207,7 +215,8 @@ PreReq:       apache-extfwd
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/af-extended-live-archive \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/stats \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/peters-custom-anti-spam-image \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/hashcash
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/hashcash \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-goodies
     cp -rp wp-dbmanager/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/dbmanager/
     cp -rp wp-pagenavi/* \
@@ -230,6 +239,8 @@ PreReq:       apache-extfwd
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/peters-custom-anti-spam-image/
     cp -rp wp-hashcash/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/hashcash/
+    cp -rp twitter-goodies/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-goodies/
 
     #   create additional uploads directory
     %{l_shtool} mkdir -f -p -m 755 \
