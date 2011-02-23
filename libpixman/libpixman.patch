@@ -1,11 +1,11 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-08-28 13:17:40 +0200
-+++ Makefile.in	2009-08-29 10:03:45 +0200
-@@ -210,7 +210,7 @@
+--- Makefile.in.orig	2011-02-22 21:41:58.000000000 +0100
++++ Makefile.in	2011-02-23 09:45:34.000000000 +0100
+@@ -269,7 +269,7 @@
  top_build_prefix = @top_build_prefix@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
--SUBDIRS = pixman test
+-SUBDIRS = pixman demos test
 +SUBDIRS = pixman
  pkgconfigdir = $(libdir)/pkgconfig
  pkgconfig_DATA = pixman-1.pc
