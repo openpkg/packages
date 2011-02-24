@@ -31,15 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.2.2
-Release:      20090529
+Version:      1.3.0
+Release:      20110224
 
 #   package options
 %option       with_asm  no
 
 #   list of sources
 Source0:      http://downloads.xvid.org/downloads/xvidcore-%{version}.tar.bz2
-Patch0:       xvid.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -61,7 +60,6 @@ BuildPreReq:  nasm
 
 %prep
     %setup -q -n xvidcore
-    %patch -p0
 
 %build
     ( cd build/generic
