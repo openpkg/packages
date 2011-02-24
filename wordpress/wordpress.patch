@@ -1,7 +1,7 @@
 Index: wordpress/wp-includes/canonical.php
---- wordpress/wp-includes/canonical.php.orig	2010-05-26 21:56:26.000000000 +0200
-+++ wordpress/wp-includes/canonical.php	2010-06-18 08:45:53.000000000 +0200
-@@ -256,6 +256,12 @@
+--- wordpress/wp-includes/canonical.php.orig	2010-12-17 21:57:03.000000000 +0100
++++ wordpress/wp-includes/canonical.php	2011-02-24 11:27:17.000000000 +0100
+@@ -257,6 +257,12 @@
  	if ( empty($user_home['path']) )
  		$user_home['path'] = '/';
  
@@ -15,20 +15,20 @@ Index: wordpress/wp-includes/canonical.php
  	if ( !empty($user_home['port']) )
  		$redirect['port'] = $user_home['port'];
 Index: wordpress/wp-login.php
---- wordpress/wp-login.php.orig	2010-06-01 17:54:00.000000000 +0200
-+++ wordpress/wp-login.php	2010-06-18 08:47:30.000000000 +0200
-@@ -187,7 +187,7 @@
+--- wordpress/wp-login.php.orig	2011-02-18 06:10:58.000000000 +0100
++++ wordpress/wp-login.php	2011-02-24 11:28:30.000000000 +0100
+@@ -213,7 +213,7 @@
  		$wpdb->update($wpdb->users, array('user_activation_key' => $key), array('user_login' => $user_login));
  	}
- 	$message = __('Someone has asked to reset the password for the following site and username.') . "\r\n\r\n";
+ 	$message = __('Someone requested that the password be reset for the following account:') . "\r\n\r\n";
 -	$message .= network_site_url() . "\r\n\r\n";
 +	$message .= sprintf(__('Website:  %s'), network_site_url()) . "\r\n";
  	$message .= sprintf(__('Username: %s'), $user_login) . "\r\n\r\n";
- 	$message .= __('To reset your password visit the following address, otherwise just ignore this email and nothing will happen.') . "\r\n\r\n";
- 	$message .= network_site_url("wp-login.php?action=rp&key=$key&login=" . rawurlencode($user_login), 'login') . "\r\n";
+ 	$message .= __('If this was a mistake, just ignore this email and nothing will happen.') . "\r\n\r\n";
+ 	$message .= __('To reset your password, visit the following address:') . "\r\n\r\n";
 Index: wordpress/wp-mail.php
 --- wordpress/wp-mail.php.orig	2010-05-26 04:42:15.000000000 +0200
-+++ wordpress/wp-mail.php	2010-06-18 08:45:53.000000000 +0200
++++ wordpress/wp-mail.php	2011-02-24 11:27:17.000000000 +0100
 @@ -164,6 +164,7 @@
  		// Author not found in DB, set status to pending.  Author already set to admin.
  		$post_status = 'pending';
