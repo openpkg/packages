@@ -28,7 +28,7 @@
 #   package information
 Name:         redis
 Summary:      Persistent Key-Value Database
-URL:          http://code.google.com/p/redis/
+URL:          http://redis.io/
 Vendor:       Salvatore Sanfilippo
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20110224
+Release:      20110225
 
 #   list of sources
 Source0:      http://redis.googlecode.com/files/redis-%{V_dist}.tar.gz
