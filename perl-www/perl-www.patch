@@ -51,9 +51,9 @@ Index: Embperl-2.3.0/driver/epxalan.MAKEPL
  
      if (!$path || $path eq '.')
          {
-Index: Web-Scraper-0.33/Makefile.PL
---- Web-Scraper-0.33/Makefile.PL.orig	2011-02-17 18:14:26.000000000 +0100
-+++ Web-Scraper-0.33/Makefile.PL	2011-02-18 18:23:45.000000000 +0100
+Index: Web-Scraper-0.34/Makefile.PL
+--- Web-Scraper-0.34/Makefile.PL.orig	2011-02-17 18:14:26.000000000 +0100
++++ Web-Scraper-0.34/Makefile.PL	2011-02-18 18:23:45.000000000 +0100
 @@ -12,9 +12,9 @@
  requires 'HTML::Tagset';
  requires 'UNIVERSAL::require';
