@@ -41,6 +41,7 @@ Release:      20110227
 
 #   list of sources
 Source0:      http://bitbucket.org/vstakhov/rspamd/downloads/rspamd-%{V_dist}.tar.gz
+Patch0:       rspamd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cmake, perl
@@ -69,6 +70,7 @@ PreReq:       lua, pcre, glib2, gmime, libevent, libjudy
 
 %prep
     %setup -q -n rspamd-%{V_subdir}
+    %patch -p0
 
 %build
     %{l_shtool} subst \
