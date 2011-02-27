@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      1.7
-Release:      20101227
+Version:      1.8
+Release:      20110227
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/yamdi/yamdi-%{version}.tar.gz
