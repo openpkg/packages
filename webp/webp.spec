@@ -24,25 +24,24 @@
 #   package information
 Name:         webp
 Summary:      WebP Image Format
-URL:          http://code.google.com/p/webp/
-Vendor:       Google
+URL:          http://www.webmproject.org/
+Vendor:       Pascal Massimino
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.0.5
-Release:      20101211
+Version:      0.1
+Release:      20110227
 
 #   list of sources
-Source0:      http://webp.googlecode.com/files/webp-leptonica-%{version}.tar.gz
-Patch0:       webp.patch
+Source0:      http://webp.googlecode.com/files/libwebp-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  giflib, png, libvpx
-PreReq:       giflib, png, libvpx
+BuildPreReq:  png, jpeg, libvpx
+PreReq:       png, jpeg, libvpx
 
 %description
     This is the Google WebP image format library and conversion tool.
@@ -56,40 +55,24 @@ PreReq:       giflib, png, libvpx
     prog webp = {
         version   = %{version}
         url       = http://code.google.com/p/webp/downloads/list
-        regex     = webp-leptonica-(__VER__)\.tar\.gz
+        regex     = libwebp-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n webp
-    %patch -p0
+    %setup -q -n libwebp
 
 %build
-    ( cd leptonlib-*
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix}
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-    ( cd libwebp
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags} -I`cd ../leptonlib-*/src && pwd`" \
-      LDFLAGS="%{l_ldflags} -L`cd ../leptonlib-*/src && pwd`" \
-      ./configure \
-          --prefix=%{l_prefix}
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
-    ( cd leptonlib-*
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
-    ( cd libwebp
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
