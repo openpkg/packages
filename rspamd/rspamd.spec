@@ -43,8 +43,10 @@ Release:      20110227
 Source0:      http://bitbucket.org/vstakhov/rspamd/downloads/rspamd-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cmake
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cmake, perl
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  lua, pcre, glib2, gmime, libevent, libjudy
+PreReq:       lua, pcre, glib2, gmime, libevent, libjudy
 
 %description
     Rspamd is an anti-spam system designed to work faster than
@@ -78,6 +80,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
         -DCMAKE_C_COMPILER="%{l_cc}" \
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags} -pthread" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags} -pthread" \
+        -DENABLE_STATIC="ON" \
+        -DUSE_GMIME24="ON" \
+        -DRSPAMD_USER="%{l_rusr}" \
+        -DRSPAMD_GROUP="%{l_rgrp}" \
         .
     %{l_make} %{l_mflags}
 
