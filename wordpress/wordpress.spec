@@ -36,6 +36,7 @@
 %define       V_plugin_peterantispam  3.1.4
 %define       V_plugin_hashcash       4.6
 %define       V_plugin_twittergoodies 6.5.5
+%define       V_plugin_cumulus        1.23
 
 #   package information
 Name:         wordpress
@@ -48,7 +49,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20110224
+Release:      20110228
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -69,6 +70,7 @@ Source19:     http://downloads.wordpress.org/plugin/stats.%{V_plugin_stats}.zip
 Source20:     http://downloads.wordpress.org/plugin/peters-custom-anti-spam-image.%{V_plugin_peterantispam}.zip
 Source21:     http://downloads.wordpress.org/plugin/wp-hashcash.%{V_plugin_hashcash}.zip
 Source22:     http://downloads.wordpress.org/plugin/twitter-goodies.%{V_plugin_twittergoodies}.zip
+Source23:     http://downloads.wordpress.org/plugin/wp-cumulus.%{V_plugin_cumulus}.zip
 Patch0:       wordpress.patch
 
 #   build information
@@ -153,8 +155,13 @@ PreReq:       apache-extfwd
     }
     prog wordpress:plugin-twittergoodies = {
         version   = %{V_plugin_twittergoodies}
-        url       = http://wordpress.org/extend/plugins/wp-hashcash/
-        regex     = wp-hashcash\.(__VER__)\.zip
+        url       = http://wordpress.org/extend/plugins/twitter-goodies/
+        regex     = twitter-goodies\.(__VER__)\.zip
+    }
+    prog wordpress:plugin-cumulus = {
+        version   = %{V_plugin_cumulus}
+        url       = http://wordpress.org/extend/plugins/wp-cumulus/
+        regex     = wp-cumulus\.(__VER__)\.zip
     }
 
 %prep
@@ -172,6 +179,7 @@ PreReq:       apache-extfwd
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE20}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE21}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE22}
+    %{l_prefix}/bin/unzip -q -o -x %{SOURCE23}
     %patch -p0
 
 %build
@@ -216,7 +224,8 @@ PreReq:       apache-extfwd
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/stats \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/peters-custom-anti-spam-image \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/hashcash \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-goodies
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-goodies \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wp-cumulus
     cp -rp wp-dbmanager/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/dbmanager/
     cp -rp wp-pagenavi/* \
@@ -241,6 +250,8 @@ PreReq:       apache-extfwd
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/hashcash/
     cp -rp twitter-goodies/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-goodies/
+    cp -rp wp-cumulus/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wp-cumulus/
 
     #   create additional uploads directory
     %{l_shtool} mkdir -f -p -m 755 \
