@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      LGPL
-Version:      1.19
-Release:      20100523
+Version:      1.20
+Release:      20110301
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libidn/libidn-%{version}.tar.gz
@@ -78,9 +78,6 @@ PreReq:       libiconv
     %{l_shtool} subst \
         -e 's;^\(Libs: -L${libdir} -lidn\)$;\1 @LTLIBICONV@;' \
         libidn.pc.in
-    %{l_shtool} subst \
-        -e 's;string.h $(WCHAR_H);string.h stdint.h $(WCHAR_H);' \
-        lib/gl/Makefile.in
 
 %build
     CC="%{l_cc}" \
