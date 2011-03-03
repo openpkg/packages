@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_validator     1.2.2
+%define       V_validator     1.2.3
 %define       V_lq_sp         1.3.4.14
-%define       V_wdg_sgml_lib  1.1.4
+%define       V_wdg_sgml_lib  1.1.5
 
 #   package information
 Name:         wdg-validator
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        HTML
 License:      Artistic
 Version:      %{V_validator}
-Release:      20080926
+Release:      20110303
 
 #   list of sources
 Source0:      http://www.htmlhelp.com/tools/validator/offline/validate-%{V_validator}
