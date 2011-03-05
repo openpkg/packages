@@ -49,8 +49,8 @@ Patch0:       memcached.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, perl, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libevent
-PreReq:       libevent
+BuildPreReq:  libevent, sasl
+PreReq:       libevent, sasl
 
 %description
     Memcached is a high-performance, distributed memory object caching
@@ -95,13 +95,11 @@ PreReq:       libevent
       LIBS="$libs" \
       ./configure \
           --prefix=%{l_prefix} \
-          --with-libevent=%{l_prefix}
+          --with-libevent=%{l_prefix} \
+          --enable-sasl \
+          --enable-sasl-pwdb
       %{l_make} %{l_mflags -O}
     ) || exit $?
-
-    #   build Perl client API
-    %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d Cache-Memcached-%{V_cache_memcached} configure build
 
     #   build C client API
     ( cd libmemcached-%{V_libmemcached}
@@ -113,10 +111,18 @@ PreReq:       libevent
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
           --without-memcached \
-          --disable-libevent \
+          --enable-libevent \
+          --with-libevent-prefix=%{l_prefix} \
+          --enable-sasl \
+          --with-libsasl2-prefix=%{l_prefix} \
+          --without-libinnodb-prefix \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
+
+    #   build Perl client API
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d Cache-Memcached-%{V_cache_memcached} configure build
 
 %install
 
@@ -131,14 +137,14 @@ PreReq:       libevent
           doc/memcached.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     ) || exit $?
 
-    #   install Perl client API
-    %{l_prefix}/bin/perl-openpkg -d Cache-Memcached-%{V_cache_memcached} install
-    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
-
     #   install C client API
     ( cd libmemcached-%{V_libmemcached}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
+
+    #   install Perl client API
+    %{l_prefix}/bin/perl-openpkg -d Cache-Memcached-%{V_cache_memcached} install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 
     #   install daemon run-command script
     %{l_shtool} mkdir -f -p -m 755 \

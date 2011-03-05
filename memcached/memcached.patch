@@ -1,6 +1,6 @@
 Index: libmemcached-0.46/Makefile.in
 --- libmemcached-0.46/Makefile.in.orig	2011-02-14 19:28:25.000000000 +0100
-+++ libmemcached-0.46/Makefile.in	2011-02-15 09:44:25.000000000 +0100
++++ libmemcached-0.46/Makefile.in	2011-03-05 22:20:48.000000000 +0100
 @@ -79,10 +79,7 @@
  	clients/memerror$(EXEEXT) clients/memflush$(EXEEXT) \
  	clients/memrm$(EXEEXT) clients/memstat$(EXEEXT) \
@@ -31,9 +31,31 @@ Index: libmemcached-0.46/Makefile.in
  @HAVE_LIBGTEST_TRUE@am__EXEEXT_2 = unittests/unittests$(EXEEXT)
  @HAVE_LIBEVENT_TRUE@am__EXEEXT_3 = example/memcached_light$(EXEEXT)
  PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
+Index: libmemcached-0.46/configure
+--- libmemcached-0.46/configure.orig	2011-02-14 19:28:26.000000000 +0100
++++ libmemcached-0.46/configure	2011-03-05 22:21:43.000000000 +0100
+@@ -17716,8 +17716,8 @@
+ 
+ fi
+ 
+-      CC_WARNINGS="${BASE_WARNINGS} -Wstrict-prototypes -Wmissing-prototypes -Wredundant-decls -Wmissing-declarations -Wcast-align ${CC_WARNINGS_FULL}"
+-      CXX_WARNINGS="${BASE_WARNINGS} -Woverloaded-virtual -Wnon-virtual-dtor -Wctor-dtor-privacy -Wno-long-long ${CXX_WARNINGS_FULL}"
++      CC_WARNINGS="${BASE_WARNINGS} ${CC_WARNINGS_FULL}"
++      CXX_WARNINGS="${BASE_WARNINGS} -Wnon-virtual-dtor -Wno-long-long ${CXX_WARNINGS_FULL}"
+ 
+       { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether it is safe to use -Wmissing-declarations from C++" >&5
+ $as_echo_n "checking whether it is safe to use -Wmissing-declarations from C++... " >&6; }
+Index: libmemcached-0.46/support/libmemcached.pc.in
+--- libmemcached-0.46/support/libmemcached.pc.in.orig	2010-06-28 19:15:34.000000000 +0200
++++ libmemcached-0.46/support/libmemcached.pc.in	2011-03-05 22:20:48.000000000 +0100
+@@ -8,3 +8,4 @@
+ Version: @VERSION@
+ Libs: -L${libdir} -lmemcached
+ Cflags: -I${includedir}
++Requires: libevent sasl
 Index: memcached-1.4.5/configure
 --- memcached-1.4.5/configure.orig	2010-04-03 23:26:12.000000000 +0200
-+++ memcached-1.4.5/configure	2011-02-15 09:43:58.000000000 +0100
++++ memcached-1.4.5/configure	2011-03-05 22:20:48.000000000 +0100
 @@ -7914,7 +7914,6 @@
  elif test "$GCC" = "yes"
  then
@@ -42,20 +64,9 @@ Index: memcached-1.4.5/configure
    case $GCC_VERSION in
      4.4.*)
      CFLAGS="$CFLAGS -fno-strict-aliasing"
-Index: memcached-1.4.5/memcached.h
---- memcached-1.4.5/memcached.h.orig	2010-04-03 09:07:16.000000000 +0200
-+++ memcached-1.4.5/memcached.h	2011-02-15 09:43:58.000000000 +0100
-@@ -12,6 +12,7 @@
- #include <sys/types.h>
- #include <sys/socket.h>
- #include <sys/time.h>
-+#include <sys/socket.h>
- #include <netinet/in.h>
- #include <event.h>
- #include <netdb.h>
 Index: memcached-1.4.5/thread.c
 --- memcached-1.4.5/thread.c.orig	2010-04-03 09:07:16.000000000 +0200
-+++ memcached-1.4.5/thread.c	2011-02-15 09:43:58.000000000 +0100
++++ memcached-1.4.5/thread.c	2011-03-05 22:20:48.000000000 +0100
 @@ -602,6 +602,7 @@
          perror("Can't allocate thread descriptors");
          exit(1);
