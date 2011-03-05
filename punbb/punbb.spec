@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     1.3s20100511
-%define       V_snapshot 20100511
+%define       V_opkg     1.3s20110305
+%define       V_snapshot 20110305
 %define       V_release  1.3.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100511
+Release:      20110305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/punbb/punbb-%{V_snapshot}.tar.gz
