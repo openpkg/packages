@@ -1,16 +1,7 @@
 Index: pun_poll/manifest.xml
---- pun_poll/manifest.xml.orig	2010-05-11 16:51:25.000000000 +0200
-+++ pun_poll/manifest.xml	2010-05-11 17:10:04.000000000 +0200
-@@ -688,7 +688,7 @@
- 						'SELECT'	=>	'id, answer',
- 						'FROM'		=>	'answers',
- 						'WHERE'		=>	'topic_id = '.$id,
--						'GROUP BY'	=>	'id',
-+						'GROUP BY'	=>	'id, answer',
- 						'ORDER BY'	=>	'id ASC'
- 					);
- 					$result_pun_poll = $forum_db->query_build($query_pun_poll) or error(__FILE__, __LINE__);
-@@ -745,7 +745,7 @@
+--- pun_poll/manifest.xml.orig	2011-03-05 15:22:36.000000000 +0100
++++ pun_poll/manifest.xml	2011-03-05 15:24:41.000000000 +0100
+@@ -744,7 +744,7 @@
  								)
  							),
  							'WHERE'		=>	'a.topic_id='.$id,
@@ -21,7 +12,7 @@ Index: pun_poll/manifest.xml
  						$result_pun_poll = $forum_db->query_build($query_pun_poll) or error(__FILE__, __LINE__);
 Index: pun_tags/functions.php
 --- pun_tags/functions.php.orig	2010-05-11 16:51:22.000000000 +0200
-+++ pun_tags/functions.php	2010-05-11 17:10:04.000000000 +0200
++++ pun_tags/functions.php	2011-03-05 15:24:41.000000000 +0100
 @@ -128,10 +128,10 @@
  		'JOINS'		=> array(
  			array(
@@ -37,7 +28,7 @@ Index: pun_tags/functions.php
  
 Index: pun_tags/manifest.xml
 --- pun_tags/manifest.xml.orig	2010-05-11 16:51:22.000000000 +0200
-+++ pun_tags/manifest.xml	2010-05-11 17:10:04.000000000 +0200
++++ pun_tags/manifest.xml	2011-03-05 15:24:41.000000000 +0100
 @@ -66,7 +66,7 @@
  		$query_pun_tags = array(
  			'SELECT'	=>	'1',
