@@ -1,0 +1,27 @@
+Index: src/daemon/daemon.c
+--- src/daemon/daemon.c.orig	2011-03-04 10:23:45.000000000 +0100
++++ src/daemon/daemon.c	2011-03-05 13:02:33.000000000 +0100
+@@ -650,7 +650,11 @@
+ 
+ 	  fd = con->daemon->socket_fd;
+ 	  p[1].fd = fd;
++#ifdef POLLRDHUP
+ 	  p[1].events |= POLLIN | POLLRDHUP;
++#else
++	  p[1].events |= POLLIN;
++#endif
+ 	  
+ 	  if (poll (p, 
+ 		    (fd != -1) ? 2 : 1, 
+@@ -1370,7 +1374,11 @@
+     
+     memset (p, 0, sizeof (p));
+     p[0].fd = daemon->socket_fd;
++#ifdef POLLRDHUP
+     p[0].events = POLLIN | POLLRDHUP;
++#else
++    p[0].events = POLLIN;
++#endif
+     p[0].revents = 0;
+     if (may_block == MHD_NO)
+       timeout = 0;
