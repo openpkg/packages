@@ -23,7 +23,6 @@
 
 #   package versions
 %define       V_memcached       1.4.5
-%define       V_libmemcache     1.4.0.rc2
 %define       V_libmemcached    0.46
 %define       V_cache_memcached 1.28
 
@@ -42,10 +41,9 @@ Release:      20110305
 
 #   list of sources
 Source0:      http://memcached.googlecode.com/files/memcached-%{V_memcached}.tar.gz
-Source1:      http://www.cpan.org/authors/id/B/BR/BRADFITZ/Cache-Memcached-%{V_cache_memcached}.tar.gz
-Source2:      http://people.freebsd.org/~seanc/libmemcache/libmemcache-%{V_libmemcache}.tar.bz2
-Source3:      http://download.tangent.org/libmemcached-%{V_libmemcached}.tar.gz
-Source4:      rc.memcached
+Source1:      http://download.tangent.org/libmemcached-%{V_libmemcached}.tar.gz
+Source2:      http://www.cpan.org/authors/id/B/BR/BRADFITZ/Cache-Memcached-%{V_cache_memcached}.tar.gz
+Source3:      rc.memcached
 Patch0:       memcached.patch
 
 #   build information
@@ -71,11 +69,6 @@ PreReq:       libevent
         url       = http://www.cpan.org/authors/id/B/BR/BRADFITZ/
         regex     = Cache-Memcached-(__VER__)\.tar\.gz
     }
-    prog memcached:libmemcache = {
-        version   = %{V_libmemcache}
-        url       = http://people.freebsd.org/~seanc/libmemcache/
-        regex     = libmemcache-(\d+\.\d+(\.\d+)*(\.rc\d+)?)\.tar\.bz2
-    }
     prog memcached:libmemcached = {
         version   = %{V_libmemcached}
         url       = http://tangent.org/552/libmemcached.html
@@ -86,7 +79,6 @@ PreReq:       libevent
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %setup -q -T -D -a 3
     %patch -p0
 
 %build
@@ -111,17 +103,7 @@ PreReq:       libevent
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d Cache-Memcached-%{V_cache_memcached} configure build
 
-    #   build C client APIs
-    ( cd libmemcache-%{V_libmemcache}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --disable-shared
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
+    #   build C client API
     ( cd libmemcached-%{V_libmemcached}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -153,10 +135,7 @@ PreReq:       libevent
     %{l_prefix}/bin/perl-openpkg -d Cache-Memcached-%{V_cache_memcached} install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 
-    #   install C client APIs
-    ( cd libmemcache-%{V_libmemcache}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
+    #   install C client API
     ( cd libmemcached-%{V_libmemcached}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
