@@ -26,7 +26,7 @@
 %define       V_hiredis_dir        bf544ce
 %define       V_jedis              1.5.2
 %define       V_scala_redis        bdf2d79
-%define       V_perl_redis         1.903
+%define       V_perl_redis         1.904
 %define       V_perl_redis_hiredis 0.9.2.6
 %define       V_predis_tgz         v0.6.5-0-gf76d616
 %define       V_predis_dir         8806da7
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20110303
+Release:      20110306
 
 #   package options
 %option       with_perl  yes
