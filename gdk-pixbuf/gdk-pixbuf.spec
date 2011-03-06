@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_major 0.22
-%define       V_minor 0
+%define       V_major 2.23
+%define       V_minor 1
 
 #   package information
 Name:         gdk-pixbuf
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20110306
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
-Patch0:       gdk-pixbuf.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff, make, gcc
@@ -60,7 +59,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
