@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.9.2
-Release:      20101001
+Version:      0.9.6
+Release:      20110309
 
 #   list of sources
 Source0:      http://webm.googlecode.com/files/libvpx-v%{version}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q -n libvpx-%{version}
+    %setup -q -n libvpx-v%{version}
 
 %build
     %{l_shtool} subst \
