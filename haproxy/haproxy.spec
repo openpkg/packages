@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.4
-%define       V_minor 11
+%define       V_minor 13
 
 #   package information
 Name:         haproxy
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110211
+Release:      20110309
 
 #   package options
 %option       with_fsl  yes
