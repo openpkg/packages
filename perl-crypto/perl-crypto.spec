@@ -25,7 +25,7 @@
 %define       V_perl                  5.12
 %define       V_digest                1.16
 %define       V_digest_sha1           2.13
-%define       V_digest_sha            5.60
+%define       V_digest_sha            5.61
 %define       V_digest_md2            2.03
 %define       V_digest_md4            1.5
 %define       V_digest_md5            2.51
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110305
+Release:      20110310
 
 #   package options
 %option       with_pari  no
