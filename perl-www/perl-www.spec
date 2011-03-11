@@ -91,6 +91,7 @@
 %define       V_net_oauth_simple                      1.5
 %define       V_http_message                          6.01
 %define       V_http_negotiate                        6.00
+%define       V_http_date                             6.00
 %define       V_lwp_mediatypes                        6.01
 
 #   package information
@@ -178,7 +179,8 @@ Source64:     http://www.cpan.org/authors/id/K/KG/KGRENNAN/Net-OAuth-%{V_net_oau
 Source65:     http://www.cpan.org/authors/id/S/SI/SIMONW/Net-OAuth-Simple-%{V_net_oauth_simple}.tar.gz
 Source66:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Message-%{V_http_message}.tar.gz
 Source67:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Negotiate-%{V_http_negotiate}.tar.gz
-Source68:     http://www.cpan.org/authors/id/G/GA/GAAS/LWP-MediaTypes-%{V_lwp_mediatypes}.tar.gz
+Source68:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Date-%{V_http_date}.tar.gz
+Source69:     http://www.cpan.org/authors/id/G/GA/GAAS/LWP-MediaTypes-%{V_lwp_mediatypes}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -539,6 +541,11 @@ PreReq:       curl
         url       = http://www.cpan.org/authors/id/G/GA/GAAS/
         regex     = HTTP-Message-(__VER__)\.tar\.gz
     }
+    prog perl-www:HTTP-Date = {
+        version   = %{V_http_date}
+        url       = http://www.cpan.org/authors/id/G/GA/GAAS/
+        regex     = HTTP-Date-(__VER__)\.tar\.gz
+    }
     prog perl-www:HTTP-Negotiate = {
         version   = %{V_http_negotiate}
         url       = http://www.cpan.org/authors/id/G/GA/GAAS/
@@ -681,6 +688,7 @@ PreReq:       curl
     %setup -q -T -D -a 66
     %setup -q -T -D -a 67
     %setup -q -T -D -a 68
+    %setup -q -T -D -a 69
     %patch -p0
 
 %build
@@ -758,6 +766,7 @@ PreReq:       curl
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE66} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE67} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE68} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE69} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
