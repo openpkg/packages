@@ -1,7 +1,45 @@
 Index: vcheck
 --- vcheck.orig	2002-03-01 10:14:08.000000000 +0100
-+++ vcheck	2010-04-15 13:07:26.000000000 +0200
-@@ -1434,7 +1434,9 @@
++++ vcheck	2011-03-11 23:54:48.000000000 +0100
+@@ -837,7 +837,7 @@
+         type => 'string',
+         multiple => 1,
+         trim => 1,
+-        validate => sub { m#^(ftp|http)://.*?[^/]$#i ? 0 : 'Not an FTP or HTTP file URL' },
++        validate => sub { m#^(ftp|https?)://.*?[^/]$#i ? 0 : 'Not an FTP or HTTP/HTTPS file URL' },
+         help => 'explicit file URL to download from'
+       },
+       dlintermediate => {
+@@ -901,7 +901,7 @@
+         required => 1,
+         multiple => 1,
+         trim => 1,
+-        validate => sub { m#^(ftp|http)://#i ? 0 : 'Not an FTP or HTTP URL' },
++        validate => sub { m#^(ftp|https?)://#i ? 0 : 'Not an FTP or HTTP/HTTPS URL' },
+         help => 'URL of an HTML/FTP document or directory§B/§N'
+       },
+       version => {
+@@ -1082,6 +1082,7 @@
+ my $ua = new LWP::UserAgent;
+ $ua->agent("vcheck/$VERSION");
+ $ua->proxy('http', $opts{httpproxy}) if $opts{httpproxy};
++$ua->proxy('https', $opts{httpproxy}) if $opts{httpproxy};
+ $ua->proxy('ftp', $opts{ftpproxy}) if $opts{ftpproxy};
+ $ua->timeout($config{timeout} || $opts{timeout});
+ 
+@@ -1245,9 +1246,9 @@
+       while (s#(?<!$fchar)$fchar*?($vre)$fchar*(?!$fchar)##) {
+         my($s, $file, $url) = ($`, $&);
+         next unless $file =~ /$re/;  # make sure latest regex also matches
+-        next if $dlurl =~ m#^http://#i && $s !~ /\bHREF\s*=\s*"?$/is;
++        next if $dlurl =~ m#^https?://#i && $s !~ /\bHREF\s*=\s*"?$/is;
+         if ($file =~ m#^([a-z]+)://#i) {  # complete URL
+-          $url = $file if $+ =~ /ftp|http/i
++          $url = $file if $+ =~ /ftp|https?/i
+         } elsif ($file =~ m#^/#) {  # absolute path
+           $dlurl =~ m#^\w+://[^/]+#;
+           $url = "$&$file"
+@@ -1434,7 +1435,9 @@
  
  sub read_url($;$$)  # &read_url $url [$outfile [$referrer]]
  {
@@ -11,7 +49,7 @@ Index: vcheck
  
    sub meter($$$)
    {
-@@ -1460,7 +1462,9 @@
+@@ -1460,7 +1463,9 @@
      $xfersum += length $_;
      $_
    } else {
