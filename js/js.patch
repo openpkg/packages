@@ -1,6 +1,6 @@
 Index: JavaScript-1.16/Makefile.PL
---- JavaScript-1.16/Makefile.PL.orig	2009-08-31 21:18:33 +0200
-+++ JavaScript-1.16/Makefile.PL	2009-12-02 17:03:09 +0100
+--- JavaScript-1.16/Makefile.PL.orig	2010-02-20 22:27:39.000000000 +0100
++++ JavaScript-1.16/Makefile.PL	2011-03-12 10:03:06.000000000 +0100
 @@ -93,7 +93,7 @@
  if (exists $ENV{JS_LIB}) {
      @libs = get_paths($ENV{JS_LIB});
@@ -37,7 +37,7 @@ Index: JavaScript-1.16/Makefile.PL
      if ($enable_e4x eq "y") {
          push @extra_headers, "jsxml";
          push @defines, "JS_ENABLE_E4X";     
-@@ -175,7 +175,7 @@
+@@ -177,7 +177,7 @@
      close $test_script;
  
      my $exe = tmpnam();;
@@ -46,7 +46,7 @@ Index: JavaScript-1.16/Makefile.PL
      qx($cc);
      if ($?) {
          print "Failed compiling test_js.c. ABORTING\n\n$cc\n";
-@@ -186,11 +186,6 @@
+@@ -188,11 +188,6 @@
      # Get js version and require 1.7 or later
      my ($engine, $version, $date) = split/\s+/, qx($exe);
      my ($v2) = $version =~ /^(\d+\.\d+)/;
@@ -59,8 +59,8 @@ Index: JavaScript-1.16/Makefile.PL
      # Dispose temp stuff
      unlink($exe);
 Index: JavaScript-1.16/PJS_Context.c
---- JavaScript-1.16/PJS_Context.c.orig	2009-08-24 22:59:18 +0200
-+++ JavaScript-1.16/PJS_Context.c	2009-12-02 17:00:20 +0100
+--- JavaScript-1.16/PJS_Context.c.orig	2010-02-17 23:34:16.000000000 +0100
++++ JavaScript-1.16/PJS_Context.c	2011-03-12 10:03:06.000000000 +0100
 @@ -96,7 +96,9 @@
          croak("Failed to create JSContext");
      }
@@ -71,9 +71,9 @@ Index: JavaScript-1.16/PJS_Context.c
  
      obj = JS_NewObject(pcx->cx, &global_class, NULL, NULL);
      if (JS_InitStandardClasses(pcx->cx, obj) == JS_FALSE) {
-Index: JavaScript-SpiderMonkey-0.19/Makefile.PL
---- JavaScript-SpiderMonkey-0.19/Makefile.PL.orig	2007-06-08 21:03:08 +0200
-+++ JavaScript-SpiderMonkey-0.19/Makefile.PL	2009-12-02 17:00:20 +0100
+Index: JavaScript-SpiderMonkey-0.20/Makefile.PL
+--- JavaScript-SpiderMonkey-0.20/Makefile.PL.orig	2010-05-29 08:43:06.000000000 +0200
++++ JavaScript-SpiderMonkey-0.20/Makefile.PL	2011-03-12 10:03:06.000000000 +0100
 @@ -31,6 +31,7 @@
  );
  
@@ -82,17 +82,9 @@ Index: JavaScript-SpiderMonkey-0.19/Makefile.PL
    "../js/src/*"      => "../js/src",
    "/usr/lib"         => "/usr/include",
    "/usr/local/lib"   => "/usr/local/include",
-@@ -142,7 +143,6 @@
-     'NAME'		=> 'JavaScript::SpiderMonkey',
-     'VERSION_FROM'	=> 'SpiderMonkey.pm', # finds $VERSION
-     'PREREQ_PM'		=> {
--        'Log::Log4perl' => 0,
-         'Data::Dumper'  => 0,
-                            }, # e.g., Module::Name => 1.1
-     ($] >= 5.005 ?    ## Add these new keywords supported since 5.005
-Index: JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm
---- JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm.orig	2007-09-05 14:00:17 +0200
-+++ JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm	2009-12-02 17:00:20 +0100
+Index: JavaScript-SpiderMonkey-0.20/SpiderMonkey.pm
+--- JavaScript-SpiderMonkey-0.20/SpiderMonkey.pm.orig	2010-05-29 08:49:31.000000000 +0200
++++ JavaScript-SpiderMonkey-0.20/SpiderMonkey.pm	2011-03-12 10:03:06.000000000 +0100
 @@ -75,7 +75,6 @@
  use strict;
  use warnings;
@@ -101,7 +93,7 @@ Index: JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm
  
  require Exporter;
  require DynaLoader;
-@@ -577,14 +576,7 @@
+@@ -583,14 +582,7 @@
  ##################################################
  sub debug_enabled {
  ##################################################
@@ -118,8 +110,8 @@ Index: JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm
  
  1;
 Index: js-1.6.20070208/jslint.js
---- js-1.6.20070208/jslint.js.orig	2007-02-08 10:28:02 +0100
-+++ js-1.6.20070208/jslint.js	2009-12-02 17:00:20 +0100
+--- js-1.6.20070208/jslint.js.orig	2007-02-08 10:28:02.000000000 +0100
++++ js-1.6.20070208/jslint.js	2011-03-12 10:03:06.000000000 +0100
 @@ -2567,7 +2567,7 @@
  var script = file.readAll();
  file.close();
@@ -130,8 +122,8 @@ Index: js-1.6.20070208/jslint.js
      print('jslint: line ' + (e.line + 1) + ' character ' + (e.character + 1) + ': ' + e.reason);
      print((e.evidence || ''). replace(/^\s*(\S*(\s+\S+)*)\s*$/, "$1"));
 Index: js-1.6.20070208/src/perlconnect/Makefile.PL.in
---- js-1.6.20070208/src/perlconnect/Makefile.PL.in.orig	2006-07-24 21:53:02 +0200
-+++ js-1.6.20070208/src/perlconnect/Makefile.PL.in	2009-12-02 17:00:20 +0100
+--- js-1.6.20070208/src/perlconnect/Makefile.PL.in.orig	2006-07-24 21:53:02.000000000 +0200
++++ js-1.6.20070208/src/perlconnect/Makefile.PL.in	2011-03-12 10:03:06.000000000 +0100
 @@ -7,5 +7,6 @@
  	INC          => "-I..",
  	LIBS         => "-L../../.libs -ljs @LIBS@",
