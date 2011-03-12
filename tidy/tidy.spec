@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tidy 20070202
-%define       V_perl 1.08
+%define       V_perl 1.54
 
 #   package information
 Name:         tidy
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      %{V_tidy}
-Release:      20080312
+Release:      20110312
 
 #   package options
 %option       with_perl  no
