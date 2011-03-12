@@ -1,6 +1,6 @@
-Index: SVK-v2.2.1/Makefile.PL
---- SVK-v2.2.1/Makefile.PL.orig	2008-10-26 20:35:55 +0100
-+++ SVK-v2.2.1/Makefile.PL	2008-10-26 22:53:13 +0100
+Index: SVK-v2.2.3/Makefile.PL
+--- SVK-v2.2.3/Makefile.PL.orig	2008-10-26 20:35:55 +0100
++++ SVK-v2.2.3/Makefile.PL	2008-10-26 22:53:13 +0100
 @@ -97,32 +97,6 @@
  requires(
      'Date::Format'             => '',
