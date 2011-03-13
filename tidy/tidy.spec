@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      %{V_tidy}
-Release:      20110312
+Release:      20110313
 
 #   package options
 %option       with_perl  no
@@ -88,9 +88,13 @@ PreReq:       perl
     ) || exit $?
 %if "%{with_perl}" == "yes"
     %{l_shtool} subst \
-        -e "s;-L/sw/lib;-L`pwd`/../tidy/lib;" \
-        -e "s;-I/usr/include/tidy;-I`pwd`/../tidy/include;" \
+        -e "s;-ltidyp;-L`pwd`/../tidy/lib -ltidy;" \
+        -e "s;-I/usr/local/include/tidyp;-I`pwd`/../tidy/include;" \
+        -e "s;-I/usr/include/tidyp;-I`pwd`/../tidy/include;" \
         HTML-Tidy-%{V_perl}/Makefile.PL
+    %{l_shtool} subst \
+        -e 's;tidyp.h;tidy.h;g' \
+        HTML-Tidy-%{V_perl}/Tidy.xs
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d HTML-Tidy-%{V_perl} configure build
 %endif
