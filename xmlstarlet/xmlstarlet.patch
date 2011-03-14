@@ -1,0 +1,23 @@
+Index: src/xml_C14N.c
+--- src/xml_C14N.c.orig	2011-03-06 20:52:01.000000000 +0100
++++ src/xml_C14N.c	2011-03-14 20:14:16.000000000 +0100
+@@ -23,7 +23,9 @@
+ #if !HAVE_SETMODE
+ # define setmode(fd, mode)
+ #else
++#ifdef __linux__
+ # include <io.h>
++#endif
+ # include <fcntl.h>
+ #endif
+ 
+@@ -136,7 +138,9 @@
+     /*
+      * Canonical form
+      */
++#ifdef __linux__
+     setmode(1, O_BINARY);       /* avoid line ending conversion */
++#endif
+     ret = xmlC14NDocSave(doc,
+         (xpath) ? xpath->nodesetval : NULL,
+         exclusive, inclusive_namespaces,

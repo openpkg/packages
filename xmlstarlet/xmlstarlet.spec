@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
-Version:      1.0.5
-Release:      20110212
+Version:      1.0.6
+Release:      20110314
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
+Patch0:       xmlstarlet.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -59,6 +60,7 @@ PreReq:       libxml, libxslt, libiconv, gcrypt, gpg-error
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     export CC="%{l_cc} %{l_cppflags}"
