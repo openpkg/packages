@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_memcache           3.0.5
-%define       V_memcached          1.0.2
+%define       V_memcached          2.0.0b1
 
 #   package information
 Name:         php-memcached
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      20101004
-Release:      20101004
+Release:      20110314
 
 #   package options
 %option       with_apache  no
