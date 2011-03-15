@@ -92,7 +92,7 @@
 %define       V_module_helpers             6.x-1.1
 %define       V_module_htmlawed            6.x-2.10
 %define       V_module_httpauth            6.x-1.2
-%define       V_module_i18n                6.x-1.8
+%define       V_module_i18n                6.x-1.9
 %define       V_module_iconizer            6.x-1.3
 %define       V_module_image               6.x-1.1
 %define       V_module_image_caption       6.x-2.5
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110221
+Release:      20110315
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
