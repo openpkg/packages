@@ -125,7 +125,7 @@
 %define       V_module_node_privacy_byrole 6.x-1.6
 %define       V_module_node_type_filter    6.x-1.2
 %define       V_module_nodeauthor          6.x-1.8
-%define       V_module_nodehierarchy       6.x-1.3
+%define       V_module_nodehierarchy       6.x-2.0
 %define       V_module_nodeupdates         6.x-1.1
 %define       V_module_pagestyle           6.x-1.9
 %define       V_module_pathauto            6.x-1.5
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110315
+Release:      20110316
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
