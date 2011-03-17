@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
-Version:      1.5.5
-Release:      20080101
+Version:      1.5.6
+Release:      20110317
 
 #   list of sources
 Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
