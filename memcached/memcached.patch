@@ -1,7 +1,7 @@
-Index: libmemcached-0.46/Makefile.in
---- libmemcached-0.46/Makefile.in.orig	2011-02-14 19:28:25.000000000 +0100
-+++ libmemcached-0.46/Makefile.in	2011-03-05 22:20:48.000000000 +0100
-@@ -79,10 +79,7 @@
+Index: libmemcached-0.48/Makefile.in
+--- libmemcached-0.48/Makefile.in.orig	2011-03-16 04:40:31.000000000 +0100
++++ libmemcached-0.48/Makefile.in	2011-03-18 18:43:52.000000000 +0100
+@@ -95,10 +95,7 @@
  	clients/memerror$(EXEEXT) clients/memflush$(EXEEXT) \
  	clients/memrm$(EXEEXT) clients/memstat$(EXEEXT) \
  	$(am__EXEEXT_1)
@@ -13,7 +13,7 @@ Index: libmemcached-0.46/Makefile.in
  check_PROGRAMS = $(am__EXEEXT_2)
  @BUILD_DOCS_TRUE@am__append_1 = test-docs
  DIST_COMMON = README $(am__configure_deps) \
-@@ -122,7 +119,7 @@
+@@ -138,7 +135,7 @@
  @DTRACE_NEEDS_OBJECTS_TRUE@am__append_13 = libmemcached/libmemcached_probes.o
  @DTRACE_NEEDS_OBJECTS_TRUE@am__append_14 = libmemcached/libmemcached_probes.o
  @HAVE_SASL_TRUE@am__append_15 = $(LIBSASL)
@@ -21,20 +21,20 @@ Index: libmemcached-0.46/Makefile.in
 +@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__append_16 =
  @BUILD_BYTEORDER_TRUE@am__append_17 = libmemcached/libbyteorder.la
  @INCLUDE_HSIEH_SRC_TRUE@am__append_18 = libhashkit/hsieh.c
- @HAVE_LIBGTEST_TRUE@am__append_19 = unittests/unittests
-@@ -390,7 +387,7 @@
- tests_libtest_la_LIBADD =
- am_tests_libtest_la_OBJECTS = tests/test.lo
- tests_libtest_la_OBJECTS = $(am_tests_libtest_la_OBJECTS)
+ @INCLUDE_MURMUR_SRC_TRUE@am__append_19 = libhashkit/murmur.c
+@@ -409,7 +406,7 @@
+ libtest_libtest_la_LIBADD =
+ am_libtest_libtest_la_OBJECTS = libtest/test.lo
+ libtest_libtest_la_OBJECTS = $(am_libtest_libtest_la_OBJECTS)
 -@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__EXEEXT_1 = clients/memslap$(EXEEXT)
 +@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__EXEEXT_1 =
  @HAVE_LIBGTEST_TRUE@am__EXEEXT_2 = unittests/unittests$(EXEEXT)
  @HAVE_LIBEVENT_TRUE@am__EXEEXT_3 = example/memcached_light$(EXEEXT)
  PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
-Index: libmemcached-0.46/configure
---- libmemcached-0.46/configure.orig	2011-02-14 19:28:26.000000000 +0100
-+++ libmemcached-0.46/configure	2011-03-05 22:21:43.000000000 +0100
-@@ -17716,8 +17716,8 @@
+Index: libmemcached-0.48/configure
+--- libmemcached-0.48/configure.orig	2011-03-16 04:40:33.000000000 +0100
++++ libmemcached-0.48/configure	2011-03-18 18:43:13.000000000 +0100
+@@ -17719,8 +17719,8 @@
  
  fi
  
@@ -45,17 +45,17 @@ Index: libmemcached-0.46/configure
  
        { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether it is safe to use -Wmissing-declarations from C++" >&5
  $as_echo_n "checking whether it is safe to use -Wmissing-declarations from C++... " >&6; }
-Index: libmemcached-0.46/support/libmemcached.pc.in
---- libmemcached-0.46/support/libmemcached.pc.in.orig	2010-06-28 19:15:34.000000000 +0200
-+++ libmemcached-0.46/support/libmemcached.pc.in	2011-03-05 22:20:48.000000000 +0100
+Index: libmemcached-0.48/support/libmemcached.pc.in
+--- libmemcached-0.48/support/libmemcached.pc.in.orig	2011-02-22 05:06:22.000000000 +0100
++++ libmemcached-0.48/support/libmemcached.pc.in	2011-03-18 18:43:13.000000000 +0100
 @@ -8,3 +8,4 @@
  Version: @VERSION@
- Libs: -L${libdir} -lmemcached
+ Libs: @LTLIBSASL@ @LTLIBSASL2@ -L${libdir} -lmemcached
  Cflags: -I${includedir}
 +Requires: libevent sasl
 Index: memcached-1.4.5/configure
 --- memcached-1.4.5/configure.orig	2010-04-03 23:26:12.000000000 +0200
-+++ memcached-1.4.5/configure	2011-03-05 22:20:48.000000000 +0100
++++ memcached-1.4.5/configure	2011-03-18 18:43:13.000000000 +0100
 @@ -7914,7 +7914,6 @@
  elif test "$GCC" = "yes"
  then
@@ -66,7 +66,7 @@ Index: memcached-1.4.5/configure
      CFLAGS="$CFLAGS -fno-strict-aliasing"
 Index: memcached-1.4.5/thread.c
 --- memcached-1.4.5/thread.c.orig	2010-04-03 09:07:16.000000000 +0200
-+++ memcached-1.4.5/thread.c	2011-03-05 22:20:48.000000000 +0100
++++ memcached-1.4.5/thread.c	2011-03-18 18:43:13.000000000 +0100
 @@ -602,6 +602,7 @@
          perror("Can't allocate thread descriptors");
          exit(1);
