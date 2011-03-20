@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl            5.12
 %define       V_b_c             1.30
-%define       V_b_utils         0.13
+%define       V_b_utils         0.14
 %define       V_b_recdeparse    0.05
 %define       V_b_generate      1.34
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110307
+Release:      20110320
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RU/RURBAN/B-C-%{V_b_c}.tar.gz
