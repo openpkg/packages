@@ -1,17 +1,11 @@
 Index: build.sh
---- build.sh.orig	2011-02-18 13:06:28.000000000 +0100
-+++ build.sh	2011-02-19 09:54:03.000000000 +0100
-@@ -1,28 +1,3 @@
- SRC="src/main.cpp src/tmake.cpp src/toolkit.cpp src/utils/filesystem.cpp src/utils/lua.cpp src/utils/output.cpp src/utils/strings.cpp src/project.cpp src/functions/require.cpp src/functions/project.cpp src/functions/exists.cpp src/functions/compiler.cpp src/functions/finds.cpp src/functions/os.cpp src/functions/filesystem.cpp src/functions/strings.cpp src/compiler.cpp"
--OS=`uname -o`
--
--if [ "$OS" == "Haiku" ]; then
--    echo "Make sure you have lua installed via HaikuPorts."
--
--    setgcc gcc4
--    g++ $SRC src/os/haiku.cpp -o tmake -Iinclude/ -llua -L/boot/common/lib/gcc4/
--    
--elif [ "$OS" == "GNU/Linux" ]; then
+--- build.sh.orig	2011-03-19 14:12:53.000000000 +0100
++++ build.sh	2011-03-20 16:14:37.000000000 +0100
+@@ -2,42 +2,12 @@
+ ARCH=`uname -m`
+ OS=`uname -o`
+ 
+-if [ "$OS" = "GNU/Linux" ]; then
 -    LUAPKG="lua"
 -
 -    pkg-config --exists lua         # Arch Linux
@@ -22,13 +16,38 @@ Index: build.sh
 -        fi
 -    fi
 -
--    g++ $SRC src/os/linux.cpp -o tmake -Iinclude/ `pkg-config --libs --cflags $LUAPKG`
+-    if [ "$ARCH" = "x86_64" ]; then
+-        g++ -m64 -rdynamic $SRC src/arch/x86_64.cpp src/os/linux.cpp -o tmake -Iinclude -DARCH=x86_64 -DLINUX -static `pkg-config --libs --cflags $LUAPKG` -std=c++0x -Wall -ldl
+-    else
+-        g++ -m32 -rdynamic $SRC src/arch/x86_32.cpp src/os/linux.cpp -o tmake -Iinclude -DARCH=x86_32 -DLINUX -static `pkg-config --libs --cflags $LUAPKG` -std=c++0x -Wall -ldl
+-    fi
+-elif [ "$OS" = "Haiku" ]; then
+-    setgcc gcc4
 -
--    echo "Now run install.sh, and then re-build and install tmake with /usr/bin/tmake"
--
--else
--    echo "Operating System not supported."
--fi
--
+-    if [ "$ARCH" = "x86_64" ]; then
+-        g++ -m64 $SRC src/arch/x86_64.cpp src/os/haiku.cpp -o tmake -Iinclude -DARCH=x86_64 -DHAIKU /boot/common/lib/gcc4/liblua.a -std=c++0x -Wall
+-    else
+-        g++ -m32 $SRC src/arch/x86_32.cpp src/os/haiku.cpp -o tmake -Iinclude -DARCH=x86_32 -DHAIKU /boot/common/lib/gcc4/liblua.a -std=c++0x -Wall
+-    fi
+-elif [ "$OS" = "FreeBSD" ]; then
+-    if [ "$ARCH" = "x86_64" ]; then
+-        g++ -m64 $SRC src/arch/x86_64.cpp src/os/freebsd.cpp -o tmake -Iinclude -DARCH=x86_64 -DFREEBSD -llua -std=c++0x -Wall
+-    else
+-        g++ -m32 $SRC src/arch/x86_32.cpp src/os/freebsd.cpp -o tmake -Iinclude -DARCH=x86_32 -DFREEBSD -llua -std=c++0x -Wall
+-    fi
+-elif [ "$OS" = "NetBSD" ]; then
+-    if [ "$ARCH" = "x86_64" ]; then
+-        g++ -m64 $SRC src/arch/x86_64.cpp src/os/netbsd.cpp -o tmake -Iinclude -DARCH=x86_64 -DNETBSD -llua -std=c++0x -Wall
+-    else
+-        g++ -m32 $SRC src/arch/x86_32.cpp src/os/netbsd.cpp -o tmake -Iinclude -DARCH=x86_32 -DNETBSD -llua -std=c++0x -Wall
+-    fi
++if [ "$ARCH" = "x86_64" ]; then
++   XXX="-DARCH=x86_64 -DLINUX src/arch/x86_64.cpp src/os/linux.cpp"
+ else
+-    echo Your operating system is not supported at the moment.
++   XXX="-DARCH=x86_32 -DLINUX src/arch/x86_32.cpp src/os/linux.cpp"
+ fi
++
 +LUAPKG="lua"
-+$CXX $SRC src/os/linux.cpp -o tmake -Iinclude/ `pkg-config --libs --cflags $LUAPKG`
++$CXX $SRC $XXX -std=c++0x -o tmake -Iinclude/ `pkg-config --libs --cflags $LUAPKG`
++

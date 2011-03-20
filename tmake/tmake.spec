@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      0.8
-Release:      20110219
+Version:      1.1
+Release:      20110320
 
 #   list of sources
 Source0:      http://tmake.googlecode.com/files/tmake-%{version}-src.tar.gz
