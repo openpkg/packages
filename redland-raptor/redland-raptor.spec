@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL/GPL
-Version:      2.0.0
-Release:      20110202
+Version:      2.0.2
+Release:      20110321
 
 #   list of sources
 Source0:      http://download.librdf.org/source/raptor2-%{version}.tar.gz
