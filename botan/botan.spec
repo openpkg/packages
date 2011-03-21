@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.9
-%define       V_minor 14
+%define       V_minor 15
 
 #   package information
 Name:         botan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20110302
+Release:      20110321
 
 #   list of sources
 Source0:      http://files.randombit.net/botan/v%{V_major}/Botan-%{version}.tgz
