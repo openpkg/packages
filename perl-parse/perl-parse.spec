@@ -44,14 +44,14 @@
 %define       V_appconfig_std             1.07
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.06
-%define       V_text_csv_xs               0.80
+%define       V_text_csv_xs               0.81
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.38_02
 %define       V_getopt_attribute          2.101700
 %define       V_getopt_argvfile           1.11
 %define       V_getopt_fancy              0.06
 %define       V_getopt_ll                 1.0.0
-%define       V_getopt_flex               1.06
+%define       V_getopt_flex               1.07
 
 #   package information
 Name:         perl-parse
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110312
+Release:      20110323
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
