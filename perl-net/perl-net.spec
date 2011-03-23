@@ -30,7 +30,7 @@
 %define       V_net_server            0.99
 %define       V_net_ext               1.011
 %define       V_libnet                1.22_01
-%define       V_net_netmask           1.9015
+%define       V_net_netmask           1.9016
 %define       V_net_ftp_common        7.0.d
 %define       V_net_snmp              5.2.0
 %define       V_net_tftp              0.19
@@ -56,7 +56,7 @@
 %define       V_net_stomp             0.40
 %define       V_net_stomp_receipt     0.36
 %define       V_net_rabbitmq          0.0.4
-%define       V_netaddr_ip            4.041
+%define       V_netaddr_ip            4.042
 %define       V_net_http              6.00
 
 #   package information
@@ -70,7 +70,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110313
+Release:      20110323
 
 #   package options
 %option       with_pcap   no
