@@ -39,7 +39,7 @@
 %define       V_html_selector_xpath     0.07
 %define       V_html_element_extended   1.18
 %define       V_html_tableextract       2.10
-%define       V_css                     1.08
+%define       V_css                     1.09
 %define       V_css_tiny                1.19
 %define       V_xml_dom                 1.44
 %define       V_xml_dom_lite            0.15
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110312
+Release:      20110323
 
 #   package options
 %option       with_libxml            no
