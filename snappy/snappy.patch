@@ -1,0 +1,14 @@
+Index: Makefile.in
+--- Makefile.in.orig	2011-03-18 18:15:18.000000000 +0100
++++ Makefile.in	2011-03-23 19:37:27.000000000 +0100
+@@ -37,8 +37,8 @@
+ POST_UNINSTALL = :
+ build_triplet = @build@
+ host_triplet = @host@
+-TESTS = snappy_unittest$(EXEEXT)
+-noinst_PROGRAMS = $(am__EXEEXT_1)
++TESTS =
++noinst_PROGRAMS =
+ subdir = .
+ DIST_COMMON = README $(am__configure_deps) $(dist_doc_DATA) \
+ 	$(include_HEADERS) $(noinst_HEADERS) $(srcdir)/Makefile.am \
