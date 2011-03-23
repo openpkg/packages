@@ -32,11 +32,12 @@ Class:        PLUS
 Group:        PGP
 License:      GPL
 Version:      2.0.17
-Release:      20110114
+Release:      20110323
 
 #   package options
-%option       with_curl  yes
-%option       with_ldap  no
+%option       with_setuid yes
+%option       with_curl   yes
+%option       with_ldap   no
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.bz2
@@ -173,8 +174,13 @@ PreReq:       openldap, openssl
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+%if "%{with_setuid}" == "yes"
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg' \
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg2'
+%else
+        '%attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg' \
+        '%attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg2'
+%endif
 
 %files -f files
 
