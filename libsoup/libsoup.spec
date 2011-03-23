@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 2.32
-%define       V_minor 2
+%define       V_major 2.33
+%define       V_minor 92
 
 #   package information
 Name:         libsoup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20101130
+Release:      20110323
 
 #   package options
 %option       with_ssl  no
@@ -93,6 +93,7 @@ PreReq:       openssl
 %endif
         --without-gnome \
         --disable-gtk-doc \
+        --disable-tls-check \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
