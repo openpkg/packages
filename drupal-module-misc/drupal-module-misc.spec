@@ -61,7 +61,7 @@
 %define       V_module_diff                6.x-2.1
 %define       V_module_download_count      6.x-1.5
 %define       V_module_email_registration  6.x-1.3
-%define       V_module_epublish            6.x-1.6
+%define       V_module_epublish            6.x-1.9
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_exhibit             6.x-1.0-beta1
 %define       V_module_extlink             6.x-1.11
@@ -137,7 +137,7 @@
 %define       V_module_porterstemmer       6.x-2.6
 %define       V_module_print               6.x-1.12
 %define       V_module_protected_node      6.x-1.5
-%define       V_module_quotes              6.x-1.41
+%define       V_module_quotes              6.x-1.42
 %define       V_module_rdf                 6.x-1.0-alpha7
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_rest_server         6.x-1.0
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110319
+Release:      20110324
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
