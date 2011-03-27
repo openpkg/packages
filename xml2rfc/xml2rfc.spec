@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tool    1.35
+%define       V_tool    1.36
 %define       V_library 20091123
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        XML
 License:      Open Source
 Version:      %{V_tool}
-Release:      20100402
+Release:      20110327
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{V_tool}.tgz
