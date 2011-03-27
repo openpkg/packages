@@ -26,6 +26,7 @@
 %define       V_vera          1.10
 %define       V_dejavu        2.33
 %define       V_cardo         99
+%define       V_cardoita      99
 %define       V_gentium       110
 %define       V_lido          20050821
 %define       V_union         20030604
@@ -59,7 +60,7 @@
 %define       V_aller         20090423
 %define       V_kaffeesatz    20100526
 %define       V_vollkorn      20090424
-%define       V_vegur         0601
+%define       V_vegur         0602
 %define       V_tiresias      20100417
 %define       V_amble         1.00000
 %define       V_ubuntu        0.69
@@ -75,7 +76,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20110228
+Release:      20110327
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -121,8 +122,9 @@ Source39:     http://www.dotcolon.net/DL/font/vegur_L_R_M_B_%{V_vegur}.zip
 Source40:     http://download.openpkg.org/components/versioned/fonts-free/tiresias-%{V_tiresias}.tar.gz
 Source41:     http://download.openpkg.org/components/versioned/fonts-free/Amble-%{V_amble}.tar.gz
 Source42:     http://font.ubuntu.com/download/ubuntu-font-family-%{V_ubuntu}+ufl.zip
-Source43:     fonts-free.txt
-Source44:     fonts-free.conf
+Source43:     http://scholarsfonts.net/cardoita%{V_cardoita}.zip
+Source44:     fonts-free.txt
+Source45:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, cabextract, xz
@@ -157,6 +159,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         version   = %{V_cardo}
         url       = http://scholarsfonts.net/cardofnt.html
         regex     = cardo(\d+)\.zip
+    }
+    prog fonts-free:cardoita = {
+        version   = %{V_cardoita}
+        url       = http://scholarsfonts.net/cardofnt.html
+        regex     = cardoita(\d+)\.zip
     }
     prog fonts-free:gentium = {
         version   = %{V_gentium}
@@ -367,6 +374,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %setup -q -T -D -a 40
     %setup -q -T -D -a 41
     %setup -q -T -D -a 42
+    %setup -q -T -D -a 43
 
 %build
 
@@ -402,6 +410,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Cardo
     cp  Cardo99s.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Cardo/Cardo.ttf
+    cp  Cardoi99.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Cardo/CardoI.ttf
 
     #   install font: Gentium
     %{l_shtool} mkdir -f -p -m 755 \
