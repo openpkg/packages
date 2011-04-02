@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_major 2.23
-%define       V_minor 1
+%define       V_minor 3
 
 #   package information
 Name:         gdk-pixbuf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110306
+Release:      20110402
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
