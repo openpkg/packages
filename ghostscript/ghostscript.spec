@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       9.01
-%define       V_comp       901
+%define       V_real       9.02
+%define       V_comp       902
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 %define       V_jpeg       8c
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20110211
+Release:      20110402
 
 #   package options
 %option       with_x11     yes
@@ -157,6 +157,7 @@ PreReq:       X11
     %{l_shtool} install -c fonts/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/%{V_real}/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/%{V_real}/examples
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/de
     for prg in eps2eps gsbj gsdj gslj gsdj500 ps2pdf12 ps2pdf13; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$prg
