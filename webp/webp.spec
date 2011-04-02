@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.1
-Release:      20110227
+Version:      0.1.2
+Release:      20110402
 
 #   list of sources
 Source0:      http://webp.googlecode.com/files/libwebp-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  png, jpeg, libvpx
 PreReq:       png, jpeg, libvpx
@@ -59,15 +59,17 @@ PreReq:       png, jpeg, libvpx
     }
 
 %prep
-    %setup -q -n libwebp
+    %setup -q -n libwebp-%{version}
 
 %build
+    ./autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
