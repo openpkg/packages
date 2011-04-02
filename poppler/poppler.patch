@@ -16,6 +16,6 @@ Index: poppler.pc.in
  Version: @VERSION@
  
 -Libs: -L${libdir} -lpoppler
-+Libs: -L${libdir} -lpoppler -lz -ljpeg -lopenjpeg
++Libs: -L${libdir} -lpoppler -ltiff -ljpeg -lopenjpeg -lz
  Cflags: -I${includedir}/poppler
 +Requires: fontconfig freetype2 lcms
