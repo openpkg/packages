@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      1.5
-Release:      20101112
+Version:      1.6
+Release:      20110402
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.bz2
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q
+    %setup -q -n ansifilter
 
 %build
     %{l_make} %{l_mflags}
