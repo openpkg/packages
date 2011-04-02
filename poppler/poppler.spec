@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      0.17.0
-Release:      20110330
+Release:      20110402
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       poppler.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101, poppler-data
-BuildPreReq:  zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib2
-PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib2
+BuildPreReq:  zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib2
+PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib2
 
 %description
     Poppler is a fork of the PDF viewer XPDF code base, developed by
@@ -66,9 +66,9 @@ PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} -Wno-write-strings" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-write-strings" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags tiff .}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lm" \
+    LIBS="-ljpeg -lz -lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
@@ -77,14 +77,12 @@ PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms, curl
         --enable-libpng \
         --enable-libjpeg \
         --enable-libopenjpeg \
+        --enable-libtiff \
         --enable-splash-output \
         --enable-cairo-output \
         --enable-poppler-glib \
         --disable-gtk-doc \
-        --disable-gdk \
-        --disable-poppler-qt \
         --disable-poppler-qt4 \
-        --disable-abiword-output \
         --enable-cms \
         --enable-utils \
         --enable-compile-warnings=no \
