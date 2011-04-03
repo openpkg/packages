@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_tarball 20100604
-%define       V_subdir  2010-06-04
+%define       V_tarball 0.6.2
+%define       V_subdir  0.6.2
 
 #   package information
 Name:         ffmpeg
 Summary:      Audio/Video Codec Toolkit
-URL:          http://ffmpeg.org/
+URL:          http://libav.org/
 Vendor:       Various
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,20 +36,20 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20100605
+Release:      20110403
 
 #   package options
 %option       with_vp8   no
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
+Source0:      http://libav.org/releases/libav-%{V_tarball}.tar.bz2
 Patch0:       ffmpeg.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
-PreReq:       x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
+BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
+PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
 %if "%{with_vp8}" == "yes"
 BuildPreReq:  libvpx
 PreReq:       libvpx
@@ -61,12 +61,12 @@ PreReq:       libvpx
 %track
     prog ffmpeg = {
         version   = %{V_tarball}
-        url       = http://download.openpkg.org/components/versioned/ffmpeg/
-        regex     = ffmpeg-export-snapshot-(__VER__)\.tar\.bz2
+        url       = http://libav.org/download.html
+        regex     = libav-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n ffmpeg-export-%{V_subdir}
+    %setup -q -n libav-%{V_subdir}
     %patch -p0
 
 %build
@@ -90,7 +90,6 @@ PreReq:       libvpx
         --enable-libschroedinger \
         --disable-libdirac \
         --enable-libfaac \
-        --enable-libfaad \
         --enable-libmp3lame \
         --enable-libxvid \
         --enable-libtheora \

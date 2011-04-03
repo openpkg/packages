@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2010-05-24 22:38:50.000000000 +0200
-+++ Makefile	2010-06-05 10:50:30.000000000 +0200
+--- Makefile.orig	2011-03-23 22:34:48.000000000 +0100
++++ Makefile	2011-04-03 19:49:42.000000000 +0200
 @@ -111,7 +111,7 @@
  
  doc/%.pod: TAG = POD
@@ -11,8 +11,8 @@ Index: Makefile
  doc/%.1: TAG = MAN
  doc/%.1: doc/%.pod
 Index: configure
---- configure.orig	2010-06-03 22:47:59.000000000 +0200
-+++ configure	2010-06-05 10:52:44.000000000 +0200
+--- configure.orig	2011-03-23 22:37:30.000000000 +0100
++++ configure	2011-04-03 19:49:04.000000000 +0200
 @@ -2612,7 +2612,7 @@
                        require  libdirac libdirac_encoder/dirac_encoder.h dirac_encoder_init $(pkg-config --libs dirac)
  enabled libfaac    && require2 libfaac "stdint.h faac.h" faacEncGetVersion -lfaac
@@ -28,14 +28,14 @@ Index: configure
  enabled libvorbis  && require  libvorbis vorbis/vorbisenc.h vorbis_info_init -lvorbisenc -lvorbis -logg
 -enabled libvpx     && require2 libvpx "vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_dec_init_ver" -lvpx &&
 -                      require2 libvpx "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver" -lvpx
-+enabled libvpx     && require2 libvpx "sys/types.h vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_dec_init_ver" -lvpx &&
-+                      require2 libvpx "sys/types.h vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver" -lvpx
++enabled libvpx     && require2 libvpx "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_dec_init_ver" -lvpx &&
++                      require2 libvpx "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver" -lvpx
  enabled libx264    && require  libx264 x264.h x264_encoder_encode -lx264 -lm &&
-                       { check_cpp_condition x264.h "X264_BUILD >= 98" ||
-                         die "ERROR: libx264 version must be >= 0.98."; }
+                       { check_cpp_condition x264.h "X264_BUILD >= 83" ||
+                         die "ERROR: libx264 version must be >= 0.83."; }
 Index: libavcodec/libgsm.c
---- libavcodec/libgsm.c.orig	2010-04-20 16:45:34.000000000 +0200
-+++ libavcodec/libgsm.c	2010-06-05 10:50:30.000000000 +0200
+--- libavcodec/libgsm.c.orig	2011-03-23 22:34:48.000000000 +0100
++++ libavcodec/libgsm.c	2011-04-03 19:47:16.000000000 +0200
 @@ -28,7 +28,7 @@
  // The idiosyncrasies of GSM-in-WAV are explained at http://kbs.cs.tu-berlin.de/~jutta/toast.html
  
@@ -46,8 +46,8 @@ Index: libavcodec/libgsm.c
  // gsm.h misses some essential constants
  #define GSM_BLOCK_SIZE 33
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2010-06-01 09:46:23.000000000 +0200
-+++ libavformat/tcp.c	2010-06-05 10:50:30.000000000 +0200
+--- libavformat/tcp.c.orig	2011-03-23 22:34:49.000000000 +0100
++++ libavformat/tcp.c	2011-04-03 19:47:16.000000000 +0200
 @@ -27,6 +27,7 @@
  #include <sys/select.h>
  #endif
@@ -56,3 +56,17 @@ Index: libavformat/tcp.c
  
  typedef struct TCPContext {
      int fd;
+Index: libavutil/common.h
+--- libavutil/common.h.orig	2011-03-23 22:34:49.000000000 +0100
++++ libavutil/common.h	2011-04-03 19:49:20.000000000 +0200
+@@ -52,6 +52,10 @@
+ #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
+ #define FFALIGN(x, a) (((x)+(a)-1)&~((a)-1))
+ 
++#ifdef __FreeBSD__
++#undef isnan
++#endif
++
+ /* misc math functions */
+ extern const uint8_t ff_log2_tab[256];
+ 
