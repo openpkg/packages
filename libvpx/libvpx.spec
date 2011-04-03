@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      0.9.6
-Release:      20110309
+Release:      20110403
 
 #   list of sources
 Source0:      http://webm.googlecode.com/files/libvpx-v%{version}.tar.bz2
@@ -82,6 +82,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin   >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/src   >/dev/null 2>&1 || true
+    chmod 644 $RPM_BUILD_ROOT%{l_prefix}/include/vpx/*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
