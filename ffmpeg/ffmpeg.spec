@@ -38,9 +38,6 @@ License:      GPL/LGPL
 Version:      %{V_tarball}
 Release:      20110403
 
-#   package options
-%option       with_vp8   no
-
 #   list of sources
 Source0:      http://libav.org/releases/libav-%{V_tarball}.tar.bz2
 Patch0:       ffmpeg.patch
@@ -50,10 +47,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
 PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
-%if "%{with_vp8}" == "yes"
-BuildPreReq:  libvpx
-PreReq:       libvpx
-%endif
 
 %description
     FFmpeg is a toolkit of various audio and video codecs.
@@ -84,9 +77,7 @@ PreReq:       libvpx
         --enable-libspeex \
         --enable-libvorbis \
         --enable-libx264 \
-%if "%{with_vp8}" == "yes"
         --enable-libvpx \
-%endif
         --enable-libschroedinger \
         --disable-libdirac \
         --enable-libfaac \
