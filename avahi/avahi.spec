@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      0.6.29
-Release:      20110309
+Version:      0.6.30
+Release:      20110404
 
 #   package options
 %option       with_dbus  yes
