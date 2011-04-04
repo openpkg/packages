@@ -1,16 +1,16 @@
 Index: src/xml_C14N.c
---- src/xml_C14N.c.orig	2011-03-06 20:52:01.000000000 +0100
-+++ src/xml_C14N.c	2011-03-14 20:14:16.000000000 +0100
-@@ -23,7 +23,9 @@
- #if !HAVE_SETMODE
- # define setmode(fd, mode)
- #else
+--- src/xml_C14N.c.orig	2011-04-01 23:58:13.000000000 +0200
++++ src/xml_C14N.c	2011-04-04 20:58:29.000000000 +0200
+@@ -21,7 +21,9 @@
+ #endif
+ 
+ #if HAVE_SETMODE && HAVE_DECL_O_BINARY
 +#ifdef __linux__
  # include <io.h>
 +#endif
  # include <fcntl.h>
- #endif
- 
+ #else
+ # define setmode(fd, mode)
 @@ -136,7 +138,9 @@
      /*
       * Canonical form
