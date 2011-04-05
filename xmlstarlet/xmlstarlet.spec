@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
-Version:      1.0.6
-Release:      20110314
+Version:      1.1.0
+Release:      20110404
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       libxml, libxslt, libiconv, gcrypt, gpg-error
     export CFLAGS="%{l_cflags -O} %{l_cppflags}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
-    export LIBS="-liconv -lgcrypt -lgpg-error"
+    export LIBS="-liconv -lgcrypt -lgpg-error -lz -lm"
     case "%{l_platform -t}" in
         *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
     esac
