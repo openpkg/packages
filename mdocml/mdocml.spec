@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      1.10.9
-Release:      20110108
+Version:      1.11.1
+Release:      20110406
 
 #   list of sources
 Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{version}.tar.gz
+Patch0:       mdocml.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -57,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
