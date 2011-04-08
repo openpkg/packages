@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      5.2.1
-Release:      20110305
+Release:      20110406
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~waterlan/dos2unix/dos2unix-%{version}.tar.gz
@@ -40,6 +40,8 @@ Source0:      http://www.xs4all.nl/~waterlan/dos2unix/dos2unix-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libiconv, gettext
+PreReq:       libiconv, gettext
 
 %description
     These are the dos2unix, unix2dos, mac2unix and unix2mac text file
@@ -57,7 +59,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %build
     %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O}"
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+        LDFLAGS="%{l_ldflags} -lintl -liconv"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \

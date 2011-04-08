@@ -28,7 +28,7 @@
 %define       V_html_table              2.08
 %define       V_html_tagreader          1.10
 %define       V_html_tagset             3.20
-%define       V_html_tree               4.1
+%define       V_html_tree               4.2
 %define       V_html_treebuilder_xpath  0.12
 %define       V_html_treebuilder_select 0.111
 %define       V_html_template           2.9
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110323
+Release:      20110406
 
 #   package options
 %option       with_libxml            no

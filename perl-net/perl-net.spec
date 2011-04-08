@@ -56,7 +56,7 @@
 %define       V_net_stomp             0.40
 %define       V_net_stomp_receipt     0.36
 %define       V_net_rabbitmq          0.0.4
-%define       V_netaddr_ip            4.042
+%define       V_netaddr_ip            4.043
 %define       V_net_http              6.00
 
 #   package information
@@ -70,7 +70,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110323
+Release:      20110407
 
 #   package options
 %option       with_pcap   no
