@@ -38,7 +38,7 @@
 %define       V_regexp_keep              0.02
 %define       V_regexp_parser            0.20
 %define       V_regexp_shellish          0.93
-%define       V_regexp_assemble          0.34
+%define       V_regexp_assemble          0.35
 %define       V_regexp_wildcards         1.03
 %define       V_regexp_compare           0.14
 %define       V_regexp_english           1.01
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110406
+Release:      20110408
 
 #   package options
 %option       with_posix  no
