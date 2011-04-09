@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MPL
-Version:      2.3.1
-Release:      20110204
+Version:      2.4.1
+Release:      20110409
 
 #   list of sources
 Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.gz
@@ -89,24 +89,23 @@ PreReq:       OpenPKG, openpkg >= 20100101, erlang
         -e 's;exec erl;exec %{l_prefix}/bin/erl;' \
         sbin/rabbitmq-server
     %{l_shtool} subst \
-        -e 's;^\(NODE_IP_ADDRESS\)=.*;\1=127.0.0.1;' \
-        -e 's;/var/lib/rabbitmq/pids;%{l_prefix}/var/rabbitmq/pids;' \
-        -e 's;/etc/rabbitmq/rabbitmq\.conf;%{l_prefix}/etc/rabbitmq/rabbitmq.conf;g' \
-        -e 's;exec erl;exec %{l_prefix}/bin/erl;' \
-        sbin/rabbitmq-multi
+        -e 's;/etc/rabbitmq;%{l_prefix}/etc/rabbitmq;g' \
+        sbin/rabbitmq-env
 
     #   install programs and manpages
-    for prg in rabbitmqctl rabbitmq-server rabbitmq-multi; do
+    for prg in rabbitmqctl rabbitmq-server rabbitmq-env; do
         ( echo "#!/bin/sh"
           echo "exec %{l_prefix}/libexec/rabbitmq/sbin/$prg \${1+\"\$@\"}"
         ) >$prg
         %{l_shtool} install -c -m 755 \
             $prg $RPM_BUILD_ROOT%{l_prefix}/bin/$prg
-        %{l_gzip} -d -c share/man/man1/$prg.1.gz \
-            >$RPM_BUILD_ROOT%{l_prefix}/man/man1/$prg.1
+        if [ -f "share/man/man1/$prg.1.gz" ]; then
+            %{l_gzip} -d -c share/man/man1/$prg.1.gz \
+                >$RPM_BUILD_ROOT%{l_prefix}/man/man1/$prg.1
+        fi
     done
-    %{l_gzip} -d -c share/man/man5/rabbitmq.conf.5.gz \
-        >$RPM_BUILD_ROOT%{l_prefix}/man/man5/rabbitmq.conf.5
+    %{l_gzip} -d -c share/man/man5/rabbitmq-env.conf.5.gz \
+        >$RPM_BUILD_ROOT%{l_prefix}/man/man5/rabbitmq-env.conf.5
 
     #   install program components
     cp -r ebin sbin include \
