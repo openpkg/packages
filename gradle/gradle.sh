@@ -9,7 +9,7 @@ GRADLE_HOME="@l_prefix@/lib/gradle"
 export GRADLE_HOME
 
 exec @l_prefix@/bin/java \
-    -Xmx512 \
+    -Xmx512m \
     -cp $GRADLE_HOME/lib/gradle-launcher-*.jar \
     -Dorg.gradle.appname="gradle" \
     org.gradle.launcher.GradleMain \
