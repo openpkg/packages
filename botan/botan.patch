@@ -1,6 +1,6 @@
 Index: src/build-data/makefile/unix.in
---- src/build-data/makefile/unix.in.orig	2010-12-13 22:47:38.000000000 +0100
-+++ src/build-data/makefile/unix.in	2010-12-14 09:30:48.000000000 +0100
+--- src/build-data/makefile/unix.in.orig	2011-04-11 22:46:36.000000000 +0200
++++ src/build-data/makefile/unix.in	2011-04-12 11:03:09.000000000 +0200
 @@ -16,7 +16,7 @@
  BINDIR        = $(DESTDIR)/bin
  LIBDIR        = $(DESTDIR)/%{libdir}
@@ -11,8 +11,8 @@ Index: src/build-data/makefile/unix.in
  
  CONFIG_SCRIPT = %{botan_config}
 Index: src/utils/cpuid.cpp
---- src/utils/cpuid.cpp.orig	2010-12-13 22:47:39.000000000 +0100
-+++ src/utils/cpuid.cpp	2010-12-14 09:38:08.000000000 +0100
+--- src/utils/cpuid.cpp.orig	2011-04-11 22:46:36.000000000 +0200
++++ src/utils/cpuid.cpp	2011-04-12 11:03:09.000000000 +0200
 @@ -14,7 +14,7 @@
    #include <sys/sysctl.h>
  #endif
@@ -22,18 +22,9 @@ Index: src/utils/cpuid.cpp
  
  #if defined(BOTAN_BUILD_COMPILER_IS_MSVC)
  
-@@ -29,7 +29,7 @@
- #elif (BOTAN_GCC_VERSION >= 430) || defined(BOTAN_BUILD_COMPILER_IS_CLANG)
- 
-   // Only available starting in GCC 4.3
--  #include <cpuid.h>
-+  #include <botan/cpuid.h>
-   #define CALL_CPUID(type, out) \
-     do { __get_cpuid(type, out, out+1, out+2, out+3); } while(0);
- 
 Index: src/utils/types.h
---- src/utils/types.h.orig	2010-12-13 22:47:39.000000000 +0100
-+++ src/utils/types.h	2010-12-14 09:30:48.000000000 +0100
+--- src/utils/types.h.orig	2011-04-11 22:46:36.000000000 +0200
++++ src/utils/types.h	2011-04-12 11:03:09.000000000 +0200
 @@ -43,7 +43,7 @@
     typedef unsigned __int64 u64bit;
  #elif defined(__KCC)
