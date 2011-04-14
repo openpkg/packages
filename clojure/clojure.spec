@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_clojure 1.0.0
-%define       V_jline   0.9.94
+%define       V_jline   1.0
 
 #   package information
 Name:         clojure
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_clojure}
-Release:      20090825
+Release:      20110414
 
 #   list of sources
 Source0:      http://clojure.googlecode.com/files/clojure_%{V_clojure}.zip
