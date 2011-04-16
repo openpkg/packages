@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_api_c   1.4.6
+%define       V_api_c   1.4.7
 %define       V_api_pl  1.38
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20090518
+Release:      20110416
 
 #   package options
 %option       with_perl   no
@@ -50,6 +50,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
+%endif
 
 %description
     Geo-IP enables you to easily lookup countries by IP addresses, even
