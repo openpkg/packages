@@ -24,18 +24,18 @@
 #   package information
 Name:         libee
 Summary:      Event Expression Library
-URL:          http://libee.sourceforge.net/
+URL:          http://www.libee.org/
 Vendor:       Rainer Gerhards
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libaries
 License:      LGPL
-Version:      0.1.0
-Release:      20101217
+Version:      0.3.0
+Release:      20110416
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libee/libee-%{version}.tar.gz
+Source0:      http://www.libee.org/files/download/libee-%{version}.tar.gz
 Patch0:       libee.patch
 
 #   build information
@@ -53,7 +53,7 @@ PreReq:       libxml
 %track
     prog libee = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/libee/files/
+        url       = http://www.libee.org/download/
         regex     = libee-(__VER__)\.tar\.gz
     }
 
@@ -64,6 +64,8 @@ PreReq:       libxml
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
