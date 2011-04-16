@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      0.8a
-Release:      20100517
+Version:      0.8.1
+Release:      20110416
 
 #   list of sources
 Source0:      http://www.lbreyer.com/gpl/xml-coreutils-%{version}.tar.gz
