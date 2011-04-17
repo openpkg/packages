@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20110326
+Release:      20110417
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{V_dist}.tgz
@@ -68,6 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     cp %{SOURCE scala.c} .
     %{l_shtool} subst %{l_value -s -a} scala.c
     %{l_cc} %{l_cflags} %{l_ldflags} -o scala scala.c
+    %{l_shtool} subst -e 's;/bin/bash;%{l_bash};g' bin/*
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
