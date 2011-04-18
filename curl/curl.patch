@@ -1,19 +1,19 @@
 Index: configure
---- configure.orig	2011-01-30 19:07:52.000000000 +0100
-+++ configure	2011-02-21 18:53:18.000000000 +0100
-@@ -4976,10 +4976,7 @@
+--- configure.orig	2011-04-14 17:31:49.000000000 +0200
++++ configure	2011-04-18 19:35:05.000000000 +0200
+@@ -4994,10 +4994,7 @@
  if $ac_preproc_ok; then :
  
  else
 -  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
 -$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
 -as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details" "$LINENO" 5 ; }
-+    :
+-See \`config.log' for more details" "$LINENO" 5; }
++  :
  fi
  
  ac_ext=c
-@@ -18288,7 +18285,7 @@
+@@ -18306,7 +18303,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -22,30 +22,12 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -18321,7 +18318,7 @@
+@@ -18339,7 +18336,7 @@
  #define `$as_echo "HAVE_LIB"$LDAPLIBNAME"" | $as_tr_cpp` 1
  _ACEOF
  
 -  LIBS="-l"$LDAPLIBNAME" $LIBS"
 +  LIBS="-l$LDAPLIBNAME $LIBS"
- 
- else
- 
-@@ -18469,7 +18466,7 @@
-   $as_echo_n "(cached) " >&6
- else
-   ac_check_lib_save_LIBS=$LIBS
--LIBS="-l"$LBERLIBNAME"  $LIBS"
-+LIBS="-l$LBERLIBNAME $LIBS"
- cat confdefs.h - <<_ACEOF >conftest.$ac_ext
- /* end confdefs.h.  */
- 
-@@ -18502,7 +18499,7 @@
- #define `$as_echo "HAVE_LIB"$LBERLIBNAME"" | $as_tr_cpp` 1
- _ACEOF
- 
--  LIBS="-l"$LBERLIBNAME" $LIBS"
-+  LIBS="-l$LBERLIBNAME $LIBS"
  
  else
  
