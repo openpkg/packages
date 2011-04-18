@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.6.0
-Release:      20080511
+Version:      1.7.0
+Release:      20110418
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
