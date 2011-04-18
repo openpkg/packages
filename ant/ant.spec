@@ -25,7 +25,7 @@
 %define       V_opkg  1.8.2
 %define       V_ant   1.8.2
 %define       V_ivy   2.2.0
-%define       V_maven 2.1.2
+%define       V_maven 2.1.3
 %define       V_junit 4.8.1
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20110404
+Release:      20110418
 
 #   package options
 %option       with_docs  no
