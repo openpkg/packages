@@ -21,21 +21,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 4.0rc1
+%define       V_dist 4.0_RC1
+
 #   package information
 Name:         asmifier
 Summary:      Java Bytecode Disassembler
-URL:          http://download.forge.objectweb.org/asm/asm-3.2-bin.zip
+URL:          http://forge.ow2.org/projects/asm/
 Vendor:       INRIA, France Telecom
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      MIT-style
-Version:      3.3.1
-Release:      20101221
+Version:      %{V_dist}
+Release:      20110418
 
 #   list of sources
-Source0:      http://download.forge.objectweb.org/asm/asm-%{version}-bin.zip
+Source0:      http://download.forge.objectweb.org/asm/asm-%{V_dist}-bin.zip
 Source1:      asmifier.sh
 
 #   build information
