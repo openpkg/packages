@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      2.40.61
-Release:      20110117
+Version:      2.40.63
+Release:      20110418
 
 #   list of sources
 Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/unison-%{version}/unison-%{version}.tar.gz
