@@ -60,7 +60,7 @@
 %define       V_object_realize_later     0.18
 %define       V_object_multitype         0.05
 %define       V_object_lexical           0.02
-%define       V_params_validate          0.96
+%define       V_params_validate          0.97
 %define       V_startup                  0.103
 %define       V_string_divert            0.96
 %define       V_test                     1.25
@@ -84,7 +84,7 @@
 %define       V_class_trait              0.31
 %define       V_hash_merge               0.12
 %define       V_readonly                 1.03
-%define       V_params_util              1.03
+%define       V_params_util              1.04
 %define       V_data_optlist             0.106
 %define       V_sub_uplevel              0.22
 %define       V_sub_install              0.925
