@@ -23,8 +23,8 @@
 
 #   versions of individual parts
 %define       V_perl                            5.12
-%define       V_poe_test_loops                  1.040
-%define       V_poe                             1.299
+%define       V_poe_test_loops                  1.050
+%define       V_poe                             1.310
 %define       V_poe_component_child             1.39
 %define       V_poe_component_server_http       0.09
 %define       V_poe_component_server_preforktcp 0.11
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110203
+Release:      20110420
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RC/RCAPUTO/POE-Test-Loops-%{V_poe_test_loops}.tar.gz
