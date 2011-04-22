@@ -1,14 +1,24 @@
 Index: src/compile
---- src/compile.orig	2010-03-23 14:33:55.000000000 +0100
-+++ src/compile	2010-03-27 19:50:11.000000000 +0100
-@@ -10,18 +10,9 @@
+--- src/compile.orig	2011-03-27 17:31:49.000000000 +0200
++++ src/compile	2011-04-22 10:16:31.000000000 +0200
+@@ -2,25 +2,17 @@
+ 
+ . ../compiler
+ 
+-rm a.out config.h
++rm -f a.out config.h
+ eval $CC $CFLAGS mkconf/mkconf.c
+ ./a.out > config.h
+-rm a.out
++rm -f a.out
+ 
+ # We compile twice, once for static link, once for dynamic.
  # I don't like -fpic much except in dynamic libraries.
  
  # static link
 -rm *.o gjrand.a
 +rm -f *.o gjrand.a
- eval $CC $CFLAGS -c $SRC1
- eval $CC $C2FLAGS -c $SRC2
+ eval $CC $CFLAGS -c *.c
  
 -ar rcs gjrand.a *.o
 +ar rc libgjrand.a *.o
@@ -16,9 +26,8 @@ Index: src/compile
 -# dynamic link
 -rm *.o gjrand.so
 -
--eval $CC -combine $CFLAGS -fPIC -c $SRC1 -o obj1.o
--eval $CC -combine $C2FLAGS -fPIC -c $SRC2 -o obj2.o
+-eval $CC -combine $CFLAGS -fPIC -c *.c -o obj1.o
 -
--$CC -shared -fPIC obj1.o obj2.o -o gjrand.so
+-$CC -shared $CFLAGS -fPIC obj1.o -o gjrand.so
 -
 -rm *.o
