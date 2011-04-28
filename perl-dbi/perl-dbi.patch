@@ -117,9 +117,9 @@ Index: DBD-SQLite-1.32_02/dbdimp.c
  }
  
  /* end */
-Index: DBD-Sybase-1.11/dbdimp.c
---- DBD-Sybase-1.11/dbdimp.c.orig	2010-11-06 14:48:24.000000000 +0100
-+++ DBD-Sybase-1.11/dbdimp.c	2010-12-19 11:19:59.000000000 +0100
+Index: DBD-Sybase-1.12/dbdimp.c
+--- DBD-Sybase-1.12/dbdimp.c.orig	2010-11-06 14:48:24.000000000 +0100
++++ DBD-Sybase-1.12/dbdimp.c	2010-12-19 11:19:59.000000000 +0100
 @@ -818,22 +818,22 @@
  #endif
  #if defined(CS_VERSION_150)
