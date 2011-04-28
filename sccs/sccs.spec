@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD/CDDL & GPL
 Version:      %{V_sccs}
-Release:      20080101
+Release:      20110428
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-devtools-%{V_sccs}.tar.bz2
@@ -97,7 +97,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ) || exit $?
 
 %install
-
     #   install GNU CSSC
     (   cd CSSC-%{V_cssc}
         %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
