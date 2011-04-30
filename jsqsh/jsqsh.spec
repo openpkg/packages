@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_jsqsh         1.4
-%define       V_jdbc_mysql    5.1.15
+%define       V_jdbc_mysql    5.1.16
 %define       V_jdbc_pgsql    9.0-801
 %define       V_jdbc_h2       2011-04-04
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        RDBMS
 License:      GPL
 Version:      %{V_jsqsh}
-Release:      20110406
+Release:      20110430
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/jsqsh/jsqsh-%{V_jsqsh}-bin.zip
