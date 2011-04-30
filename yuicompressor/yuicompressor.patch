@@ -1,7 +1,7 @@
 Index: src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java
---- src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java.orig	2008-10-21 17:09:08 +0200
-+++ src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java	2008-10-22 08:50:32 +0200
-@@ -901,10 +901,6 @@
+--- src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java.orig	2011-04-15 15:34:30.000000000 +0200
++++ src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java	2011-04-30 09:40:29.000000000 +0200
+@@ -910,10 +910,6 @@
  
                  case Token.VAR:
  
@@ -13,37 +13,37 @@ Index: src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java
  
                  case Token.CONST:
 Index: src/com/yahoo/platform/yui/compressor/YUICompressor.java
---- src/com/yahoo/platform/yui/compressor/YUICompressor.java.orig	2008-10-21 17:09:08 +0200
-+++ src/com/yahoo/platform/yui/compressor/YUICompressor.java	2008-10-22 08:50:32 +0200
-@@ -52,7 +52,7 @@
-                     charset = "UTF-8";
-                 }
+--- src/com/yahoo/platform/yui/compressor/YUICompressor.java.orig	2011-04-15 15:34:30.000000000 +0200
++++ src/com/yahoo/platform/yui/compressor/YUICompressor.java	2011-04-30 09:48:45.000000000 +0200
+@@ -57,7 +57,7 @@
+ 
+ 
                  if (verbose) {
 -                    System.err.println("\n[INFO] Using charset " + charset);
 +                    System.err.println("[INFO] Using charset " + charset);
                  }
              }
  
-@@ -114,18 +114,18 @@
-                         public void warning(String message, String sourceName,
-                                 int line, String lineSource, int lineOffset) {
-                             if (line < 0) {
--                                System.err.println("\n[WARNING] " + message);
-+                                System.err.println("[WARNING] " + message);
-                             } else {
--                                System.err.println("\n[WARNING] " + line + ':' + lineOffset + ':' + message);
-+                                System.err.println("[WARNING] " + line + ':' + lineOffset + ':' + message);
-                             }
-                         }
+@@ -133,18 +133,18 @@
+                                 public void warning(String message, String sourceName,
+                                         int line, String lineSource, int lineOffset) {
+                                     if (line < 0) {
+-                                        System.err.println("\n[WARNING] " + message);
++                                        System.err.println("[WARNING] " + message);
+                                     } else {
+-                                        System.err.println("\n[WARNING] " + line + ':' + lineOffset + ':' + message);
++                                        System.err.println("[WARNING] " + line + ':' + lineOffset + ':' + message);
+                                     }
+                                 }
  
-                         public void error(String message, String sourceName,
-                                 int line, String lineSource, int lineOffset) {
-                             if (line < 0) {
--                                System.err.println("\n[ERROR] " + message);
-+                                System.err.println("[ERROR] " + message);
-                             } else {
--                                System.err.println("\n[ERROR] " + line + ':' + lineOffset + ':' + message);
-+                                System.err.println("[ERROR] " + line + ':' + lineOffset + ':' + message);
-                             }
-                         }
+                                 public void error(String message, String sourceName,
+                                         int line, String lineSource, int lineOffset) {
+                                     if (line < 0) {
+-                                        System.err.println("\n[ERROR] " + message);
++                                        System.err.println("[ERROR] " + message);
+                                     } else {
+-                                        System.err.println("\n[ERROR] " + line + ':' + lineOffset + ':' + message);
++                                        System.err.println("[ERROR] " + line + ':' + lineOffset + ':' + message);
+                                     }
+                                 }
  
