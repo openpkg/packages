@@ -24,18 +24,18 @@
 #   package information
 Name:         neo4j
 Summary:      Graph Database
-URL:          http://www.gnu.org/software/neo4j/
+URL:          http://neo4j.org/
 Vendor:       Neo Technology
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Datbase
 License:      AGPL
-Version:      1.3.M05
-Release:      20110325
+Version:      1.4.M01
+Release:      20110430
 
 #   list of sources
-Source0:      http://dist.neo4j.org/neo4j-%{version}-unix.tar.gz
+Source0:      http://dist.neo4j.org/neo4j-community-%{version}-unix.tar.gz
 Source1:      neo4j-server.sh
 Source2:      neo4j-shell.sh
 Source3:      neo4j-graph.properties
@@ -67,12 +67,12 @@ PreReq:       java, JAVA-JDK
 %track
     prog neo4j = {
         version   = %{version}
-        url       = http://neo4j.org/download
-        regex     = V(\d+\.\d+(?:\.\d+)?(?:\.M\d+)?)
+        url       = http://neo4j.org/download/
+        regex     = neo4j-community-(\d+\.\d+(?:\.\d+)?(?:\.M\d+)?)-unix\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n neo4j-community-%{version}
 
 %build
 

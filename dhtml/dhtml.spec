@@ -64,11 +64,11 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
-%define       V_extjs                    3.3.1
+%define       V_extjs                    4.0.0
 %define       V_raphael                  1.5.2
 %define       V_svgweb                   20101219
 %define       V_canto                    0.15
-%define       V_mootools                 1.3.1
+%define       V_mootools                 1.3.2
 %define       V_mochaui                  0.9.7
 %define       V_pure                     bc00883
 %define       V_ddbelatedpng             0.0.8a
@@ -86,7 +86,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20110402
+Release:      20110430
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -131,7 +131,7 @@ Source38:     http://code.jquery.com/jquery-%{V_jquery}.min.js
 Source39:     http://interface.eyecon.ro/interface/interface_%{V_jquery_interface}.zip
 Source40:     http://download.openpkg.org/components/versioned/dhtml/excanvas-%{V_excanvas}.js
 Source41:     http://switch.dl.sourceforge.net/oat/oat-%{V_oat}.tar.gz
-Source42:     http://extjs.cachefly.net/ext-%{V_extjs}.zip
+Source42:     http://extjs.cachefly.net/ext-%{V_extjs}-gpl.zip
 Source43:     http://download.openpkg.org/components/versioned/dhtml/raphael-%{V_raphael}.js
 Source44:     http://download.openpkg.org/components/versioned/dhtml/svgweb-%{V_svgweb}.tar.gz
 Source45:     http://canto-js.googlecode.com/files/canto-%{V_canto}.js
