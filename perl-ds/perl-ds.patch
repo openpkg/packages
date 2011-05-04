@@ -1,6 +1,6 @@
-Index: Tree-Trie-1.7/Makefile.PL
---- Tree-Trie-1.7/Makefile.PL.orig	2007-08-24 21:01:35 +0200
-+++ Tree-Trie-1.7/Makefile.PL	2007-08-24 21:06:01 +0200
+Index: Tree-Trie-1.8/Makefile.PL
+--- Tree-Trie-1.8/Makefile.PL.orig	2007-08-24 21:01:35 +0200
++++ Tree-Trie-1.8/Makefile.PL	2007-08-24 21:06:01 +0200
 @@ -3,9 +3,9 @@
  name 'Tree-Trie';
  all_from 'Trie.pm';
