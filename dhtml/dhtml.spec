@@ -57,10 +57,10 @@
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     p1-6-1_022508
-%define       V_dojo                     1.6.0
+%define       V_dojo                     1.6.1
 %define       V_mochikit                 1.4.2
 %define       V_ffjs                     1.11
-%define       V_jquery                   1.5.2
+%define       V_jquery                   1.6
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
@@ -86,7 +86,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20110430
+Release:      20110504
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
