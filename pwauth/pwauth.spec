@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      BSD
-Version:      2.3.8
-Release:      20110219
+Version:      2.3.9
+Release:      20110504
 
 #   list of sources
 Source0:      http://pwauth.googlecode.com/files/pwauth-%{version}.tar.gz
