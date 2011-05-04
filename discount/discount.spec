@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_discount               2.0.8
+%define       V_discount               2.0.9
 %define       V_text_markdown          1.000031
 %define       V_text_markdown_discount 0.01
 
@@ -34,10 +34,10 @@ Vendor:       David Loren Parsons
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Web
+Group:        Print
 License:      BSD
 Version:      %{V_discount}
-Release:      20110302
+Release:      20110504
 
 #   package options
 %option       with_perl  no
