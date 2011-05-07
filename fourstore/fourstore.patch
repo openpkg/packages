@@ -1,18 +1,18 @@
 Index: src/backend/Makefile.in
---- src/backend/Makefile.in.orig	2011-02-16 11:57:03.000000000 +0100
-+++ src/backend/Makefile.in	2011-02-17 17:13:35.000000000 +0100
-@@ -205,7 +205,7 @@
- INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+--- src/backend/Makefile.in.orig	2011-05-06 15:08:37.000000000 +0200
++++ src/backend/Makefile.in	2011-05-07 18:23:00.000000000 +0200
+@@ -217,7 +217,7 @@
+ LD = @LD@
  LDFLAGS = @LDFLAGS@
  LIBOBJS = @LIBOBJS@
 -LIBS = @LIBS@
 +LIBS = -lz @RAPTOR_LIBS@ @GLIB_LIBS@ @MDNS_LIBS@ @LIBS@ 
+ LIBTOOL = @LIBTOOL@
  LIBXML_CFLAGS = @LIBXML_CFLAGS@
  LIBXML_LIBS = @LIBXML_LIBS@
- LN_S = @LN_S@
 Index: src/backend/backend.c
 --- src/backend/backend.c.orig	2010-11-02 17:47:47.000000000 +0100
-+++ src/backend/backend.c	2011-02-17 17:13:35.000000000 +0100
++++ src/backend/backend.c	2011-05-07 18:22:34.000000000 +0200
 @@ -532,7 +532,7 @@
      if (files & FS_OPEN_LEX && !be->res) {
          be->res = fs_rhash_open(be, "res", flags);
@@ -22,136 +22,35 @@ Index: src/backend/backend.c
  
              return 1;
          }
-Index: src/backend/disk-space.c
---- src/backend/disk-space.c.orig	2010-11-02 17:48:07.000000000 +0100
-+++ src/backend/disk-space.c	2011-02-17 17:13:35.000000000 +0100
-@@ -23,7 +23,7 @@
- #include <string.h>
- #include <errno.h>
- #include <glib.h>
--#ifndef __APPLE__
-+#if !defined(__APPLE__) && !defined(__FreeBSD__)
- #include <sys/vfs.h>
- #endif
- 
-Index: src/backend/mhash.c
---- src/backend/mhash.c.orig	2010-11-02 14:55:02.000000000 +0100
-+++ src/backend/mhash.c	2011-02-17 17:13:35.000000000 +0100
-@@ -14,7 +14,7 @@
-     You should have received a copy of the GNU General Public License
-     along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
--#ifndef __APPLE__
-+#if !defined(__APPLE__) && !defined(__FreeBSD__)
- #define _XOPEN_SOURCE 500
- #endif
- #include <stdlib.h>
-Index: src/backend/ptree.c
---- src/backend/ptree.c.orig	2011-01-27 21:51:16.000000000 +0100
-+++ src/backend/ptree.c	2011-02-17 17:13:35.000000000 +0100
-@@ -14,7 +14,7 @@
-     You should have received a copy of the GNU General Public License
-     along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
--#ifndef __APPLE__
-+#if !defined(__APPLE__) && !defined(__FreeBSD__)
- #define _XOPEN_SOURCE 500
- #endif
- #include <stdlib.h>
-Index: src/backend/rhash.c
---- src/backend/rhash.c.orig	2011-01-27 18:48:08.000000000 +0100
-+++ src/backend/rhash.c	2011-02-17 17:13:35.000000000 +0100
-@@ -15,7 +15,7 @@
-     along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
- 
--#ifndef __APPLE__
-+#if !defined(__APPLE__) && !defined(__FreeBSD__)
- #define _XOPEN_SOURCE 600
- #endif
- #include <stdlib.h>
-@@ -154,6 +154,7 @@
- fs_rhash *fs_rhash_open_filename(const char *filename, int flags)
- {
-     struct rhash_header header;
-+    void *vp;
-     if (sizeof(struct rhash_header) != 512) {
-         fs_error(LOG_CRIT, "incorrect rhash header size %zd, should be 512",
-                  sizeof(header));
-@@ -227,12 +228,12 @@
-     }
-     fs_rhash_ensure_size(rh);
-     const size_t len = sizeof(header) + ((size_t) rh->size) * ((size_t) rh->bucket_size) * sizeof(fs_rhash_entry);
--    rh->entries = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, rh->fd, 0)
--                + sizeof(header);
--    if (rh->entries == MAP_FAILED) {
-+    vp = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, rh->fd, 0);
-+    if (vp == MAP_FAILED) {
-         fs_error(LOG_ERR, "failed to mmap rhash file “%s”: %s", rh->filename, strerror(errno));
-         return NULL;
-     }
-+    rh->entries = (void *)((unsigned char *)vp + sizeof(header));
-     rh->lex_f = fopen(rh->lex_filename, mode);
-     if (!rh->lex_f) {
-         fs_error(LOG_ERR, "failed to open rhash lex file “%s”: %s",
-@@ -287,7 +288,7 @@
-     }
-     if (rh->locked) flock(rh->fd, LOCK_UN);
-     const size_t len = sizeof(struct rhash_header) + ((size_t) rh->size) * ((size_t) rh->bucket_size) * sizeof(fs_rhash_entry);
--    munmap(rh->entries - sizeof(struct rhash_header), len);
-+    munmap((unsigned char *)rh->entries - sizeof(struct rhash_header), len);
-     close(rh->fd);
-     g_free(rh->filename);
-     free(rh);
-Index: src/common/4s-server.c
---- src/common/4s-server.c.orig	2010-06-01 13:22:33.000000000 +0200
-+++ src/common/4s-server.c	2011-02-17 17:13:35.000000000 +0100
-@@ -36,6 +36,7 @@
- #include <syslog.h>
- #include <netdb.h>
- #include <glib.h>
-+#include <netinet/in.h>
- 
- static char *global_kb_name = NULL;
- static float global_disk_limit = 0.0f;
-Index: src/common/msort.c
---- src/common/msort.c.orig	2011-01-19 00:28:33.000000000 +0100
-+++ src/common/msort.c	2011-02-17 17:13:35.000000000 +0100
-@@ -18,7 +18,6 @@
-    Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
-    02111-1307 USA.  */
- 
--#include <alloca.h>
- #include <stdint.h>
- #include <stdlib.h>
- #include <string.h>
 Index: src/common/qsort.c
---- src/common/qsort.c.orig	2010-06-01 13:22:33.000000000 +0200
-+++ src/common/qsort.c	2011-02-17 17:13:35.000000000 +0100
-@@ -21,7 +21,6 @@
-    Engineering a sort function; Jon Bentley and M. Douglas McIlroy;
+--- src/common/qsort.c.orig	2011-04-04 11:34:13.000000000 +0200
++++ src/common/qsort.c	2011-05-07 18:24:20.000000000 +0200
+@@ -22,9 +22,6 @@
     Software - Practice and Experience; Vol. 23 (11), 1249-1265, 1993.  */
  
+ #include <4store-config.h>
+-#ifdef HAVE_ALLOCA_H
 -#include <alloca.h>
+-#endif
  #include <limits.h>
  #include <stdlib.h>
  #include <string.h>
 Index: src/frontend/Makefile.in
---- src/frontend/Makefile.in.orig	2011-02-16 11:57:04.000000000 +0100
-+++ src/frontend/Makefile.in	2011-02-17 17:13:35.000000000 +0100
-@@ -180,7 +180,7 @@
- INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+--- src/frontend/Makefile.in.orig	2011-05-06 15:08:38.000000000 +0200
++++ src/frontend/Makefile.in	2011-05-07 18:23:33.000000000 +0200
+@@ -193,7 +193,7 @@
+ LD = @LD@
  LDFLAGS = @LDFLAGS@
  LIBOBJS = @LIBOBJS@
 -LIBS = @LIBS@
 +LIBS = @GLIB_LIBS@ `pcre-config --libs` @LIBS@
+ LIBTOOL = @LIBTOOL@
  LIBXML_CFLAGS = @LIBXML_CFLAGS@
  LIBXML_LIBS = @LIBXML_LIBS@
- LN_S = @LN_S@
 Index: src/frontend/size.c
---- src/frontend/size.c.orig	2010-11-02 19:52:26.000000000 +0100
-+++ src/frontend/size.c	2011-02-17 17:13:35.000000000 +0100
-@@ -94,8 +94,6 @@
+--- src/frontend/size.c.orig	2011-04-05 15:28:17.000000000 +0200
++++ src/frontend/size.c	2011-05-07 18:22:35.000000000 +0200
+@@ -92,8 +92,6 @@
      printf("%5s%12lld%+12lld%12lld%12lld\n",
             "TOTAL", total.quads_s, (total.quads_sr - total.quads_s),
             total.models_s, total.resources);
@@ -161,32 +60,32 @@ Index: src/frontend/size.c
  }
  
 Index: src/http/Makefile.in
---- src/http/Makefile.in.orig	2011-02-16 11:57:04.000000000 +0100
-+++ src/http/Makefile.in	2011-02-17 17:13:35.000000000 +0100
-@@ -106,7 +106,7 @@
- INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+--- src/http/Makefile.in.orig	2011-05-06 15:08:38.000000000 +0200
++++ src/http/Makefile.in	2011-05-07 18:24:05.000000000 +0200
+@@ -119,7 +119,7 @@
+ LD = @LD@
  LDFLAGS = @LDFLAGS@
  LIBOBJS = @LIBOBJS@
 -LIBS = @LIBS@
 +LIBS = @RASQAL_LIBS@ @RAPTOR_LIBS@ @GLIB_LIBS@ @LIBXML_LIBS@ @GTHREAD_LIBS@ @MDNS_LIBS@ `pcre-config --libs` @LIBS@
+ LIBTOOL = @LIBTOOL@
  LIBXML_CFLAGS = @LIBXML_CFLAGS@
  LIBXML_LIBS = @LIBXML_LIBS@
- LN_S = @LN_S@
 Index: src/utilities/Makefile.in
---- src/utilities/Makefile.in.orig	2011-02-17 17:13:35.000000000 +0100
-+++ src/utilities/Makefile.in	2011-02-17 17:15:20.000000000 +0100
-@@ -157,7 +157,7 @@
- INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+--- src/utilities/Makefile.in.orig	2011-05-06 15:08:38.000000000 +0200
++++ src/utilities/Makefile.in	2011-05-07 18:23:50.000000000 +0200
+@@ -170,7 +170,7 @@
+ LD = @LD@
  LDFLAGS = @LDFLAGS@
  LIBOBJS = @LIBOBJS@
 -LIBS = @LIBS@
 +LIBS = -lz @GLIB_LIBS@ @RAPTOR_LIBS@ @LIBS@
+ LIBTOOL = @LIBTOOL@
  LIBXML_CFLAGS = @LIBXML_CFLAGS@
  LIBXML_LIBS = @LIBXML_LIBS@
- LN_S = @LN_S@
 Index: version.sh.in
 --- version.sh.in.orig	2010-11-03 10:37:47.000000000 +0100
-+++ version.sh.in	2011-02-17 17:13:35.000000000 +0100
++++ version.sh.in	2011-05-07 18:22:35.000000000 +0200
 @@ -1,3 +1,3 @@
  #!/bin/sh
  
