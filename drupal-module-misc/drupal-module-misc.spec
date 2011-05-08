@@ -88,7 +88,7 @@
 %define       V_module_globalredirect      6.x-1.2
 %define       V_module_glossary            6.x-1.7
 %define       V_module_gotwo               6.x-1.3
-%define       V_module_headerimage         6.x-1.x-dev
+%define       V_module_headerimage         6.x-1.0
 %define       V_module_helpers             6.x-1.1
 %define       V_module_htmlawed            6.x-2.10
 %define       V_module_httpauth            6.x-1.2
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110430
+Release:      20110508
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
