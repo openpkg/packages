@@ -25,7 +25,7 @@
 %define       V_perl              5.12
 %define       V_net_ssleay        1.36
 %define       V_crypt_ssleay      0.58_01
-%define       V_io_socket_ssl     1.42
+%define       V_io_socket_ssl     1.43
 
 #   package information
 Name:         perl-ssl
