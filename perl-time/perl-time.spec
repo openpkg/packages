@@ -30,7 +30,7 @@
 %define       V_date_calc               6.3
 %define       V_class_date              1.1.10
 %define       V_benchmark_timer         0.7102
-%define       V_time_modules            2006.0814
+%define       V_time_modules            2011.0505
 %define       V_time_tai64              2.11
 %define       V_datetime_locale         0.45
 %define       V_datetime                0.66
