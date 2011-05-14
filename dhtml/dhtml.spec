@@ -60,7 +60,7 @@
 %define       V_dojo                     1.6.1
 %define       V_mochikit                 1.4.2
 %define       V_ffjs                     1.11
-%define       V_jquery                   1.6
+%define       V_jquery                   1.6.1
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
@@ -73,7 +73,7 @@
 %define       V_pure                     bc00883
 %define       V_ddbelatedpng             0.0.8a
 %define       V_skywriter                0.9a2
-%define       V_philogl                  1.1.0
+%define       V_philogl                  1.1.1
 
 #   package information
 Name:         dhtml
@@ -86,7 +86,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20110504
+Release:      20110514
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
