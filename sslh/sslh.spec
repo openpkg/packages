@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.8rc4
+%define       V_dist 1.8-rc4
+
 #   package information
 Name:         sslh
 Summary:      SSL/SSH Server Multiplexer
@@ -31,14 +35,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.7a
-Release:      20100201
+Version:      %{V_opkg}
+Release:      20110515
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.rutschle.net/tech/sslh-%{version}.tar.gz
+Source0:      http://www.rutschle.net/tech/sslh-%{V_dist}.tar.gz
 Source1:      rc.sslh
 Source2:      fsl.sslh
 Patch0:       sslh.patch
@@ -66,7 +70,7 @@ PreReq:       fsl
     }
 
 %prep
-    %setup -q
+    %setup -q -n sslh-%{V_dist}
     %patch -p0
 
 %build
@@ -84,7 +88,7 @@ PreReq:       fsl
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sslh
     %{l_shtool} install -c -s -m 755 \
-        sslh $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        sslh-fork $RPM_BUILD_ROOT%{l_prefix}/sbin/sslh
     %{l_shtool} install -c -m 644 \
         sslh.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
