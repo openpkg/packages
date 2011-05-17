@@ -1,0 +1,11 @@
+Index: configure
+--- configure.orig	2011-05-15 17:34:45.000000000 +0200
++++ configure	2011-05-17 19:51:04.000000000 +0200
+@@ -14588,7 +14588,6 @@
+ 
+ 
+ LDFLAGS="$LIBM $LDFLAGS"
+-CFLAGS="-Wall -Werror"
+ 
+ 
+ 

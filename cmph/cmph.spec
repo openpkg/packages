@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MPL
-Version:      1.0
-Release:      20100910
+Version:      1.1
+Release:      20110517
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cmph/cmph-%{version}.tar.gz
+Patch0:       cmph.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -56,6 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
