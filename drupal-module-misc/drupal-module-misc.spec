@@ -174,7 +174,7 @@
 %define       V_module_texy                6.x-1.3
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinytinymce         6.x-1.12
-%define       V_module_token               6.x-1.15
+%define       V_module_token               6.x-1.16
 %define       V_module_trackback           6.x-1.2
 %define       V_module_trash               6.x-1.1
 %define       V_module_twikifilter         6.x-1.x-dev
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110514
+Release:      20110519
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
