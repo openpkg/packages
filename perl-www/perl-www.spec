@@ -58,7 +58,7 @@
 %define       V_cgi_builder_tt2                       0.03
 %define       V_cgi_ajax                              0.707
 %define       V_cgi_pathrequest                       1.19
-%define       V_fcgi                                  0.71
+%define       V_fcgi                                  0.72
 %define       V_rpc_xml                               0.74
 %define       V_soap_lite                             0.712
 %define       V_soap_lite_smartproxy                  0.11
@@ -105,7 +105,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110406
+Release:      20110519
 
 #   package options
 %option       with_curl  no
