@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      8.6.4
-Release:      20110220
+Version:      8.6.5
+Release:      20110520
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asciidoc/asciidoc-%{version}.tar.gz
