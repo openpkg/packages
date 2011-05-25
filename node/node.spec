@@ -1,0 +1,87 @@
+##
+##  node.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2011 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         node
+Summary:      Node JavaScript Server
+URL:          http://nodejs.org/
+Vendor:       Joyent, Inc.
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        EVAL
+Group:        Web
+License:      MIT/BSD
+Version:      0.4.8
+Release:      20110525
+
+#   list of sources
+Source0:      http://nodejs.org/dist/node-v%{version}.tar.gz
+
+#   build information
+BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake, make, gcc, python
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  openssl, libexecinfo
+PreReq:       openssl, libexecinfo
+
+%description
+    Node.js provides an easy way to build scalable network servers in
+    JavaScript. It is an event-driven I/O environment based on Google V8
+    JavaScript virtual machine.
+
+%track
+    prog node = {
+        version   = %{version}
+        url       = http://nodejs.org/
+        regex     = node-v(__VER__)\.tar\.gz
+    }
+
+%prep
+    %setup -q -n node-v%{version}
+
+%build
+    %{l_shtool} subst \
+        -e 's;/usr/include;%{l_prefix}/include;g' \
+        -e 's;/usr/lib;%{l_prefix}/lib;g' \
+        -e 's;/usr/local/include;%{l_prefix}/include;g' \
+        -e 's;/usr/local/lib;%{l_prefix}/lib;g' \
+        -e 's;share/man/;man/;g' \
+        wscript deps/v8/SConstruct
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --openssl-includes=%{l_prefix}/include \
+        --openssl-libpath=%{l_prefix}/lib
+    %{l_make} %{l_mflags -O}
+
+%install
+    python tools/waf-light install --destdir="$RPM_BUILD_ROOT"
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+
