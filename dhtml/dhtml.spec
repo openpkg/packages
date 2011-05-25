@@ -74,6 +74,7 @@
 %define       V_ddbelatedpng             0.0.8a
 %define       V_skywriter                0.9a2
 %define       V_philogl                  1.1.1
+%define       V_mathjax                  1.1-0-g5a7e4d7
 
 #   package information
 Name:         dhtml
@@ -86,7 +87,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20110519
+Release:      20110525
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -141,7 +142,8 @@ Source48:     http://download.github.com/pure-pure-%{V_pure}.zip
 Source49:     http://www.dillerdesign.com/experiment/DD_belatedPNG/DD_belatedPNG_%{V_ddbelatedpng}.js
 Source50:     http://ftp.mozilla.org/pub/mozilla.org/labs/bespin/Embedded/BespinEmbedded-%{V_skywriter}.tar.gz
 Source51:     http://senchalabs.github.com/philogl/downloads/PhiloGL-%{V_philogl}.zip
-Source52:     dhtml.txt
+Source52:     https://download.github.com/mathjax-MathJax-v%{V_mathjax}.zip
+Source53:     dhtml.txt
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
@@ -411,7 +413,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog dhtml:philogl = {
         version   = %{V_philogl}
         url       = http://senchalabs.github.com/philogl/
-        regex     = PhiloGL-(__VER__).zip
+        regex     = PhiloGL-(__VER__)\.zip
+    }
+    prog dhtml:mathjax = {
+        version   = %{V_mathjax}
+        url       = https://github.com/mathjax/MathJax/archives/master
+        regex     = mathjax-Mathjax-(__VER__)\.zip
     }
 
 %prep
@@ -461,6 +468,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q -T -D -a 50
     mkdir philogl-%{V_philogl}
     ( cd philogl-%{V_philogl}; %{l_prefix}/bin/unzip -q -x %{SOURCE51} ) || exit $?
+    %setup -q -T -D -a 52
 
 %build
 
@@ -506,7 +514,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/pure \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ddbelatedpng \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/skywriter \
-        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/philogl
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/philogl \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/mathjax
     ( echo "Alias /openpkg-dhtml/ %{l_prefix}/share/dhtml/"
       echo "<Directory %{l_prefix}/share/dhtml/>"
       echo "    Options       Indexes"
@@ -675,6 +684,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -m 644 \
         philogl-%{V_philogl}/build/PhiloGL.js \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/philogl/
+    ( cd mathjax-MathJax-*
+      rm -rf jax docs test unpacked README* LICENSE fonts/HTML-CSS/TeX/png
+      cp -rp * $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/mathjax/
+    ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/skywriter/*uncompressed*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
