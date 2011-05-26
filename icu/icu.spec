@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.6
-%define       V_dist  4_6
+%define       V_opkg  4.8
+%define       V_dist  4_8
 
 #   package information
 Name:         icu
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20101205
+Release:      20110526
 
 #   list of sources
 Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog icu = {
         version   = %{V_dist}
-        url       = http://www.icu-project.org/download/
+        url       = http://site.icu-project.org/download
         regex     = >ICU\s+(\d+\.\d+(?:\.\d+)?)<
     }
 
