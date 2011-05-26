@@ -31,7 +31,7 @@
 %define       V_libintl_perl                 1.20
 %define       V_gettext                      1.05
 %define       V_locale_po                    0.21
-%define       V_locale_maketext              1.17
+%define       V_locale_maketext              1.18_01
 %define       V_locale_maketext_fuzzy        0.10
 %define       V_locale_maketext_lexicon      0.86
 %define       V_locale_maketext_simple       0.21
