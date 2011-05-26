@@ -27,6 +27,7 @@
 %define       V_encode                       2.43
 %define       V_encode_newlines              0.04
 %define       V_encode_registry              0.13
+%define       V_encode_locale                1.02
 %define       V_libintl_perl                 1.20
 %define       V_gettext                      1.05
 %define       V_locale_po                    0.21
@@ -50,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110522
+Release:      20110526
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/I18N/I18N-LangTags-%{V_i18n_langtags}.tar.gz
@@ -68,6 +69,7 @@ Source11:     http://www.cpan.org/authors/id/S/SB/SBECK/Locale-Codes-%{V_locale_
 Source12:     http://www.cpan.org/authors/id/K/KI/KIMRYAN/Locale-SubCountry-%{V_locale_subcountry}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Locale/DUNCAND/Locale-KeyedText-v%{V_locale_keyedtext}.tar.gz
 Source14:     http://www.cpan.org/authors/id/M/MP/MPIOTR/Text-Iconv-%{V_text_iconv}.tar.gz
+Source15:     http://www.cpan.org/authors/id/G/GA/GAAS/Encode-Locale-%{V_encode_locale}.tar.gz
 Patch0:       perl-locale.patch
 
 #   build information
@@ -82,6 +84,7 @@ PreReq:       perl-util, gettext, libiconv
     - Encode (%{V_encode})
     - Encode::Newlines (%{V_encode_newlines})
     - Encode::Registry (%{V_encode_registry})
+    - Encode::Locale (%{V_encode_locale})
     - libintl-perl (%{V_libintl_perl})
     - Locale::gettext (%{V_gettext})
     - Locale::PO (%{V_locale_po})
@@ -114,6 +117,11 @@ PreReq:       perl-util, gettext, libiconv
         version   = %{V_encode_registry}
         url       = http://www.cpan.org/authors/id/M/MH/MHOSKEN/
         regex     = Encode-Registry-(__VER__)\.tar\.gz
+    }
+    prog perl-locale:Encode-Locale = {
+        version   = %{V_encode_locale}
+        url       = http://www.cpan.org/authors/id/G/GA/GAAS/
+        regex     = Encode-Locale-(__VER__)\.tar\.gz
     }
     prog perl-locale:libintl-perl = {
         version   = %{V_libintl_perl}
@@ -187,6 +195,7 @@ PreReq:       perl-util, gettext, libiconv
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
+    %setup -q -T -D -a 15
     %patch -p0
 
 %build
@@ -231,6 +240,7 @@ PreReq:       perl-util, gettext, libiconv
           configure build install
     ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/xgettext.pl
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
