@@ -60,6 +60,7 @@
 %define       V_user                1.9
 %define       V_file_rsync          0.43
 %define       V_storable_amf        0.97
+%define       V_file_next           1.06
 
 #   package information
 Name:         perl-sys
@@ -72,7 +73,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110507
+Release:      20110527
 
 #   package options
 %option       with_pam   no
@@ -115,6 +116,7 @@ Source33:     http://www.cpan.org/authors/id/A/AD/ADAMK/File-Remove-%{V_file_rem
 Source34:     http://www.cpan.org/authors/id/R/RM/RMBARKER/File-Rename-%{V_file_rename}.tar.gz
 Source35:     http://www.cpan.org/authors/id/L/LE/LEAKIN/File-Rsync-%{V_file_rsync}.tar.gz
 Source36:     http://www.cpan.org/authors/id/G/GR/GRIAN/Storable-AMF-%{V_storable_amf}.tar.gz
+Source37:     http://www.cpan.org/authors/id/P/PE/PETDANCE/File-Next-%{V_file_next}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -165,6 +167,7 @@ PreReq:       PAM
     - File::Rename (%{V_file_rename})
     - File::Rsync (%{V_file_rsync})
     - Storable::AMF (%{V_storable_amf})
+    - File::Next (%{V_file_next})
 
 %track
     prog perl-sys:Archive-Tar = {
@@ -352,6 +355,11 @@ PreReq:       PAM
         url       = http://www.cpan.org/authors/id/G/GR/GRIAN/
         regex     = Storable-AMF-(__VER__)\.tar\.gz
     }
+    prog perl-sys:File-Next = {
+        version   = %{V_file_next}
+        url       = http://www.cpan.org/authors/id/P/PE/PETDANCE/
+        regex     = File-Next-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -391,6 +399,7 @@ PreReq:       PAM
     %setup -q -T -D -a 34
     %setup -q -T -D -a 35
     %setup -q -T -D -a 36
+    %setup -q -T -D -a 37
 
 %build
     %{l_shtool} subst \
@@ -443,6 +452,7 @@ PreReq:       PAM
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE34} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE36} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE37} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
