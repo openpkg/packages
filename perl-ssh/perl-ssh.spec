@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl               5.12
-%define       V_net_ssh2           0.35
+%define       V_net_ssh2           0.36
 %define       V_net_ssh            0.09
 %define       V_net_ssh_expect     1.09
 %define       V_net_scp            0.08
@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110518
+Release:      20110528
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RK/RKITOVER/Net-SSH2-%{V_net_ssh2}.tar.gz
@@ -121,8 +121,8 @@ PreReq:       perl-sys, perl-term, libssh2, openssh
 
 %install
     %{l_shtool} subst \
-        -e 's:inc = \(.\)\(.;\):inc = \1%{l_prefix}/include\2:' \
-        -e 's:lib = \(.\)\(.;\):lib = \1%{l_prefix}/lib\2:' \
+        -e 's:inc = \([^$]\)\(.;\):inc = \1%{l_prefix}/include\2:' \
+        -e 's:lib = \([^$]\)\(.;\):lib = \1%{l_prefix}/lib\2:' \
         -e 's:-lssh2:-lssh2 -lcrypto -lz -lm:' \
         Net-SSH2-%{V_net_ssh2}/Makefile.PL
     %{l_prefix}/bin/perl-openpkg prepare
