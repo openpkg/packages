@@ -1,6 +1,6 @@
 Index: main.c
---- main.c.orig	2011-05-15 11:06:06.000000000 +0200
-+++ main.c	2011-05-26 12:55:07.000000000 +0200
+--- main.c.orig	2010-05-10 19:58:57.000000000 +0200
++++ main.c	2010-05-24 23:53:14.000000000 +0200
 @@ -184,7 +184,8 @@
    static int want_I_cflags = 0;
    static int want_other_cflags = 0;
@@ -11,7 +11,7 @@ Index: main.c
    static int want_short_errors = 0;
    static int want_uninstalled = 0;
    static char *variable_name = NULL;
-@@ -220,7 +221,9 @@
+@@ -224,7 +225,9 @@
      { "libs", 0, POPT_ARG_NONE, &want_libs, 0,
        "output all linker flags" },
      { "static", 0, POPT_ARG_NONE, &want_static_lib_list, 0,
@@ -22,7 +22,7 @@ Index: main.c
      { "short-errors", 0, POPT_ARG_NONE, &want_short_errors, 0,
        "print short errors" },
      { "libs-only-l", 0, POPT_ARG_NONE, &want_l_libs, 0,
-@@ -387,6 +390,17 @@
+@@ -391,6 +394,17 @@
    else
      debug_spew ("Error printing disabled\n");
  
@@ -40,7 +40,7 @@ Index: main.c
    if (want_static_lib_list)
      enable_private_libs();
    else
-@@ -719,7 +733,7 @@
+@@ -724,7 +738,7 @@
  
    if (want_l_libs)
      {
@@ -49,7 +49,7 @@ Index: main.c
        printf ("%s ", str);
        g_free (str);
        need_newline = TRUE;
-@@ -733,14 +747,14 @@
+@@ -738,14 +752,14 @@
      }
    else if (want_other_libs)
      {
@@ -66,10 +66,33 @@ Index: main.c
        printf ("%s ", str);
        g_free (str);
        need_newline = TRUE;
+Index: parse.c
+--- parse.c.orig	2010-05-23 22:51:16.000000000 +0200
++++ parse.c	2010-05-24 09:22:31.000000000 +0200
+@@ -1447,7 +1447,7 @@
+ 
+       return pkg;
+     }
+-  else
++  else if (strncmp (name, "gnome", strlen("gnome")) == 0)
+     {
+       /* Check for the module in gnome-config */
+       char *output;
+@@ -1546,5 +1546,10 @@
+ 
+       return pkg;
+     }
++  else
++    {
++      g_free (pkg);
++      return NULL;
++    }
+ #endif
+ }
 Index: pkg.c
---- pkg.c.orig	2011-05-15 14:04:08.000000000 +0200
-+++ pkg.c	2011-05-26 12:55:07.000000000 +0200
-@@ -447,6 +447,58 @@
+--- pkg.c.orig	2010-05-08 22:14:17.000000000 +0200
++++ pkg.c	2010-05-24 09:22:31.000000000 +0200
+@@ -471,6 +471,58 @@
    return nodups;
  }
  
@@ -128,7 +151,7 @@ Index: pkg.c
  static char *
  string_list_to_string (GSList *list)
  {
-@@ -982,6 +1034,28 @@
+@@ -1013,6 +1065,28 @@
  }
  
  static char*
@@ -157,7 +180,7 @@ Index: pkg.c
  get_multi_merged (GSList *pkgs, GetListFunc func, gboolean in_path_order,
  		  gboolean include_private)
  {
-@@ -1023,13 +1097,39 @@
+@@ -1056,13 +1130,39 @@
    return retval;
  }
  
@@ -198,7 +221,7 @@ Index: pkg.c
      pkg->l_libs_merged = get_merged_from_back (pkg, get_l_libs, FALSE,
  					       !ignore_private_libs);
  
-@@ -1037,8 +1137,12 @@
+@@ -1070,8 +1170,12 @@
  }
  
  char *
@@ -212,7 +235,7 @@ Index: pkg.c
    return get_multi_merged_from_back (pkgs, get_l_libs, FALSE,
  				     !ignore_private_libs);
  }
-@@ -1061,9 +1165,13 @@
+@@ -1094,9 +1198,13 @@
  }
  
  char *
@@ -227,7 +250,7 @@ Index: pkg.c
      pkg->other_libs_merged = get_merged (pkg, get_other_libs, TRUE,
  					 !ignore_private_libs);
  
-@@ -1071,13 +1179,16 @@
+@@ -1104,13 +1212,16 @@
  }
  
  char *
@@ -246,7 +269,7 @@ Index: pkg.c
  {
    char *l_libs;
    char *L_libs;
-@@ -1087,9 +1198,9 @@
+@@ -1120,9 +1231,9 @@
    
    str = g_string_new ("");  
  
@@ -259,9 +282,9 @@ Index: pkg.c
    if (other_libs)
      g_string_append (str, other_libs);
 Index: pkg.h
---- pkg.h.orig	2011-04-13 20:16:23.000000000 +0200
-+++ pkg.h	2011-05-26 12:55:07.000000000 +0200
-@@ -86,13 +86,13 @@
+--- pkg.h.orig	2009-08-15 21:44:19.000000000 +0200
++++ pkg.h	2010-05-24 09:22:31.000000000 +0200
+@@ -90,13 +90,13 @@
  
  Package *get_package               (const char *name);
  Package *get_package_quiet         (const char *name);
