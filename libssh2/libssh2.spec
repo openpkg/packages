@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_libssh2    1.2.8
-%define       V_libssh_dir 0.4
-%define       V_libssh     0.4.8
+%define       V_libssh_dir 0.5
+%define       V_libssh     0.5.0
 
 #   package information
 Name:         libssh2
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20110406
+Release:      20110602
 
 #   package options
 %option       with_perl  no
@@ -100,7 +100,7 @@ PreReq:       openssl, zlib
           -DWITH_STATIC_LIB=ON \
           -DWITH_LIBZ=OFF \
           -DWITH_SFTP=OFF \
-          -DWITH_SERVER=OFF \
+          -DWITH_SERVER=ON \
           ..
       %{l_make} %{l_mflags}
     ) || exit $?
