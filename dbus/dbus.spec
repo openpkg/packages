@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      AFL/GPL
-Version:      1.4.8
-Release:      20110409
+Version:      1.4.10
+Release:      20110602
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
