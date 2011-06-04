@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2011-03-13 18:01:46.000000000 +0100
-+++ Makefile	2011-05-15 20:09:32.000000000 +0200
+--- Makefile.orig	2011-06-04 00:08:34.000000000 +0200
++++ Makefile	2011-06-04 11:05:33.000000000 +0200
 @@ -4,7 +4,7 @@
  USELIBWRAP=	# Use libwrap?
  PREFIX=/usr/local
@@ -20,20 +20,26 @@ Index: Makefile
  LIBS=
  OBJS=common.o
  
-@@ -24,16 +25,16 @@
+@@ -24,22 +25,21 @@
  all: sslh $(MAN)
  
  .c.o: *.h
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -c $<
+-
 +	$(CC) $(CFLAGS) $(CPPFLAGS) -c $<
  
+ sslh: $(OBJS) sslh-fork sslh-select
  
- sslh: $(OBJS) sslh-fork.o sslh-select.o Makefile
+ sslh-fork: $(OBJS) sslh-fork.o Makefile
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -o sslh-fork sslh-fork.o $(OBJS) $(LIBS)
++	$(CC) $(CFLAGS) $(LDFLAGS) -o sslh-fork sslh-fork.o $(OBJS) $(LIBS)
+ 	strip sslh-fork
+ 
+ sslh-select: $(OBJS) sslh-select.o Makefile
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -o sslh-select sslh-select.o $(OBJS) $(LIBS)
-+	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' $(LDFLAGS) -o sslh-fork sslh-fork.o $(OBJS) $(LIBS)
-+	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' $(LDFLAGS) -o sslh-select sslh-select.o $(OBJS) $(LIBS)
- 	#strip sslh-fork sslh-select
++	$(CC) $(CFLAGS) $(LDFLAGS) -o sslh-select sslh-select.o $(OBJS) $(LIBS)
+ 	strip sslh-select
+ 
  
  $(MAN): sslh.pod Makefile
 -	pod2man --section=8 --release=$(VERSION) --center=" " sslh.pod | gzip -9 - > $(MAN)
