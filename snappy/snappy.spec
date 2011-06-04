@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      MIT-style
-Version:      1.0.2
-Release:      20110430
+Version:      1.0.3
+Release:      20110604
 
 #   list of sources
 Source0:      http://snappy.googlecode.com/files/snappy-%{version}.tar.gz
