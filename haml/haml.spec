@@ -23,7 +23,7 @@
 
 #   package information
 Name:         haml
-Summary:      HAML/SASS Languages for HTML/CSS
+Summary:      HAML Languages for HTML
 URL:          http://haml-lang.com/
 Vendor:       Hampton Catlin, Nathan Weizenbaum, Chris Eppstein
 Packager:     OpenPKG Foundation e.V.
@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      3.0.25
-Release:      20101218
+Version:      3.1.2
+Release:      20110609
 
 #   list of sources
 Source0:      http://files.rubyforge.vm.bytemark.co.uk/haml/haml-%{version}.tar.gz
@@ -44,10 +44,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
 %description
     HAML is a markup language that is used to cleanly and simply
     describe the HTML of any web document without the use of inline
-    code. SASS makes CSS fun again. It is an extension of CSS3, adding
-    nested rules, variables, mixins, selector inheritance, and more.
-    It's translated to well-formatted, standard CSS using the command
-    line tool or a web-framework plugin.
+    code.
 
 %track
     prog haml = {
@@ -65,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
     %{l_shtool} mkdir -f -p -m 755 \
        $RPM_BUILD_ROOT%{l_prefix}/bin \
        $RPM_BUILD_ROOT%{l_prefix}/lib/haml
-    for prg in css2sass haml html2haml sass sass-convert; do
+    for prg in haml html2haml; do
         %{l_shtool} install -c -m 755 \
             -e 's;/usr/bin/env ruby;%{l_prefix}/bin/ruby;g' \
             -e 's;/lib;/lib/haml;g' \
@@ -73,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
     done
     %{l_shtool} subst \
         -e 's;\(VERSION_NAME\);haml/\1;g' \
-        -e 's;\(VERSION[^_]\);haml/\1;g' \
+        -e 's;\([^ ]\)\(VERSION[^_]\);\1sass/\2;g' \
         lib/haml/version.rb
     cp -r VERSION* lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/haml/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
