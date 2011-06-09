@@ -73,7 +73,7 @@
 %define       V_pure                     bc00883
 %define       V_ddbelatedpng             0.0.8a
 %define       V_skywriter                0.9a2
-%define       V_philogl                  1.1.1
+%define       V_philogl                  1.2.1
 %define       V_mathjax                  1.1-0-g5a7e4d7
 
 #   package information
@@ -87,7 +87,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20110525
+Release:      20110609
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
