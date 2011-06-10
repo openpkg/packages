@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.44.0
-%define       V_dist       1_44_0
+%define       V_openpkg    1.46.1
+%define       V_dist       1_46_1
 
 #   package information
 Name:         boost
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20100818
+Release:      20110610
 
 #   package options
 %option       with_debug     yes
@@ -91,12 +91,12 @@ PreReq:       bzip2
 
 %build
     #   bootstrap bjam(1), the boost build system
-    ( cd tools/jam/src
+    ( cd tools/build/v2/engine/src
       ./build.sh gcc
     ) || exit $?
 
     #   create build subdirectory, prepare to build
-    ln -sf tools/jam/src/bin.*/bjam bjam
+    ln -sf tools/build/v2/engine/src/bin.*/bjam bjam
     %{l_shtool} mkdir -p obj
 
     #   configure build options for bjam(1) -sBUILD parameter
@@ -148,8 +148,7 @@ PreReq:       bzip2
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 \
-        tools/jam/src/bin.*/bjam \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        bjam $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

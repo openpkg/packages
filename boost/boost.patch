@@ -1,6 +1,6 @@
 Index: boost/test/impl/execution_monitor.ipp
 --- boost/test/impl/execution_monitor.ipp.orig	2009-11-28 10:19:18.000000000 +0100
-+++ boost/test/impl/execution_monitor.ipp	2010-08-17 22:36:05.000000000 +0200
++++ boost/test/impl/execution_monitor.ipp	2011-06-08 21:40:48.000000000 +0200
 @@ -353,6 +353,7 @@
          break;
      }
@@ -42,26 +42,10 @@ Index: boost/test/impl/execution_monitor.ipp
  #ifdef BOOST_TEST_IGNORE_NON_ZERO_CHILD_CODE
              ;
  #else
-Index: libs/math/src/tr1/hypotl.cpp
---- libs/math/src/tr1/hypotl.cpp.orig	2010-03-16 12:37:39.000000000 +0100
-+++ libs/math/src/tr1/hypotl.cpp	2010-08-17 22:36:05.000000000 +0200
-@@ -13,10 +13,12 @@
- 
- namespace boost{ namespace math{ namespace tr1{
- 
-+#if 0
- extern "C" long double BOOST_MATH_TR1_DECL hypotl BOOST_PREVENT_MACRO_SUBSTITUTION(long double x, long double y) BOOST_MATH_C99_THROW_SPEC
- {
-    return c_policies::hypot BOOST_PREVENT_MACRO_SUBSTITUTION(x, y);
- }
-+#endif
- 
- }}}
- 
-Index: tools/jam/src/build.jam
---- tools/jam/src/build.jam.orig	2010-04-20 13:51:08.000000000 +0200
-+++ tools/jam/src/build.jam	2010-08-17 22:36:05.000000000 +0200
-@@ -204,7 +204,7 @@
+Index: tools/build/v2/engine/src/build.jam
+--- tools/build/v2/engine/src/build.jam.orig	2011-01-25 19:06:12.000000000 +0100
++++ tools/build/v2/engine/src/build.jam	2011-06-08 21:40:48.000000000 +0200
+@@ -212,7 +212,7 @@
  ## GCC 2.x, 3.x, 4.x
  toolset gcc gcc : "-o " : -D
      : -pedantic -fno-strict-aliasing
@@ -70,9 +54,9 @@ Index: tools/jam/src/build.jam
      [ opt --debug : -g -O0 -fno-inline ]
      -I$(--python-include) -I$(--extra-include) -Wno-long-long
      : -L$(--python-lib[1]) -l$(--python-lib[2]) ;
-Index: tools/jam/src/build.sh
---- tools/jam/src/build.sh.orig	2010-04-20 13:51:08.000000000 +0200
-+++ tools/jam/src/build.sh	2010-08-17 22:36:05.000000000 +0200
+Index: tools/build/v2/engine/src/build.sh
+--- tools/build/v2/engine/src/build.sh.orig	2011-01-25 19:06:12.000000000 +0100
++++ tools/build/v2/engine/src/build.sh	2011-06-08 21:40:48.000000000 +0200
 @@ -129,7 +129,7 @@
      ;;
  
