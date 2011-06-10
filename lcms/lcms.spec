@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_lcms2  2.1
+%define       V_lcms2  2.2
 %define       V_lcms1  1.19
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      %{V_lcms2}
-Release:      20101219
+Release:      20110610
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lcms/lcms-%{V_lcms1}.tar.gz
