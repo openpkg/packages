@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-03-26 10:22:43 +0100
-+++ Makefile.in	2009-04-14 21:48:04 +0200
-@@ -6,7 +6,7 @@
+--- Makefile.in.orig	2011-06-09 11:53:34.000000000 +0200
++++ Makefile.in	2011-06-10 20:26:21.000000000 +0200
+@@ -7,7 +7,7 @@
  CC =		@CC@
  INSTALL =	@INSTALL@
  LIBTOOL =	./libtool
@@ -10,20 +10,20 @@ Index: Makefile.in
  SQLITE_INC =	@SQLITE_INC@
  SQLITE_LIB =	@SQLITE_LIB@
  SQLITE_FLAGS =	-DHAVE_LIBVERSION=@SQLITE_LIBVERSION@ \
-@@ -93,12 +93,10 @@
+@@ -95,12 +95,12 @@
  install-3:	libsqlite3odbc.la @EXT_BLOBTOXY@ @EXT_IMPEXP@
  		$(LIBTOOL) --mode=install $(INSTALL) \
- 		    libsqlite3odbc.la $(DESTDIR)$(libdir)
+ 		    libsqlite3odbc.la $(DESTDIR)$(drvdir)
 -		test -z "@EXT_BLOBTOXY@" || \
--		    $(LIBTOOL) --mode=install $(INSTALL) \
--		    @EXT_BLOBTOXY@ $(DESTDIR)$(libdir)
--		test -z "@EXT_IMPEXP@" || \
--		    $(LIBTOOL) --mode=install $(INSTALL) \
--		    @EXT_IMPEXP@ $(DESTDIR)$(libdir)
 +		if [ ".@EXT_BLOBTOXY@" != . ]; then \
-+ 		    $(LIBTOOL) $(INSTALL) @EXT_BLOBTOXY@ $(DESTDIR)$(libdir); fi
+ 		    $(LIBTOOL) --mode=install $(INSTALL) \
+-		    @EXT_BLOBTOXY@ $(DESTDIR)$(drvdir)
+-		test -z "@EXT_IMPEXP@" || \
++		    @EXT_BLOBTOXY@ $(DESTDIR)$(drvdir); fi
 +		if [ ".@EXT_IMPEXP@" != . ]; then \
-+ 		    $(LIBTOOL) $(INSTALL) @EXT_IMPEXP@ $(DESTDIR)$(libdir); fi
+ 		    $(LIBTOOL) --mode=install $(INSTALL) \
+-		    @EXT_IMPEXP@ $(DESTDIR)$(drvdir)
++		    @EXT_IMPEXP@ $(DESTDIR)$(drvdir); fi
  
  uninstall-3:
  		$(LIBTOOL) --mode=uninstall \
