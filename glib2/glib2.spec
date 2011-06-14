@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_glib2_major  2.28
-%define       V_glib2_minor  2
+%define       V_glib2_minor  8
 
 #   package information
 Name:         glib2
@@ -36,13 +36,13 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20110308
+Release:      20110614
 
 #   package options
 %option       with_threads  yes
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/glib-%{version}.tar.gz
+Source0:      ftp://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/glib-%{version}.tar.bz2
 Patch0:       glib2.patch
 
 #   build information
