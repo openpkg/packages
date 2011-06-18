@@ -4,8 +4,8 @@ the "vendor" area, so make sure it is created the same way the "site"
 area is.
 
 Index: installperl
---- installperl.orig	2010-01-18 19:52:49.000000000 +0100
-+++ installperl	2010-04-14 12:06:45.000000000 +0200
+--- installperl.orig	2011-06-09 22:04:29.000000000 +0200
++++ installperl	2011-06-17 15:20:48.000000000 +0200
 @@ -200,6 +200,8 @@
  my $installarchlib = "$opts{destdir}$Config{installarchlib}";
  my $installsitelib = "$opts{destdir}$Config{installsitelib}";
@@ -41,19 +41,9 @@ Port to [Open]Darwin 6.6.2:
    related to the non-standard "__private_extern__" attribute.
 
 Index: hints/darwin.sh
---- hints/darwin.sh.orig	2010-01-18 19:43:45.000000000 +0100
-+++ hints/darwin.sh	2010-04-14 12:06:45.000000000 +0200
-@@ -120,9 +120,6 @@
-   *-2147483648) ccflags="${ccflags} -DINT32_MIN_BROKEN -DINT64_MIN_BROKEN" ;;
- esac
- 
--# Avoid Apple's cpp precompiler, better for extensions
--cppflags="${cppflags} -no-cpp-precomp"
--
- # This is necessary because perl's build system doesn't
- # apply cppflags to cc compile lines as it should.
- ccflags="${ccflags} ${cppflags}"
-@@ -182,8 +179,7 @@
+--- hints/darwin.sh.orig	2011-06-09 22:04:29.000000000 +0200
++++ hints/darwin.sh	2011-06-17 15:20:48.000000000 +0200
+@@ -189,8 +189,7 @@
  esac
  ldlibpthname='DYLD_LIBRARY_PATH';
  
@@ -64,8 +54,8 @@ Index: hints/darwin.sh
  cat > UU/archname.cbu <<'EOCBU'
  # This script UU/archname.cbu will get 'called-back' by Configure 
 Index: ext/DynaLoader/dl_dyld.xs
---- ext/DynaLoader/dl_dyld.xs.orig	2010-01-18 19:43:45.000000000 +0100
-+++ ext/DynaLoader/dl_dyld.xs	2010-04-14 12:06:45.000000000 +0200
+--- ext/DynaLoader/dl_dyld.xs.orig	2011-04-13 13:36:34.000000000 +0200
++++ ext/DynaLoader/dl_dyld.xs	2011-06-17 15:20:48.000000000 +0200
 @@ -47,7 +47,13 @@
  
  #undef environ
@@ -81,10 +71,9 @@ Index: ext/DynaLoader/dl_dyld.xs
  static char *dlerror()
  {
 Index: perlio.c
-Index: perlio.c
---- perlio.c.orig	2010-01-18 19:52:49.000000000 +0100
-+++ perlio.c	2010-04-14 12:06:45.000000000 +0200
-@@ -474,7 +474,14 @@
+--- perlio.c.orig	2011-06-09 22:04:29.000000000 +0200
++++ perlio.c	2011-06-17 15:20:48.000000000 +0200
+@@ -476,7 +476,14 @@
  #include <unistd.h>
  #endif
  #ifdef HAS_MMAP
@@ -111,8 +100,8 @@ really don't need any more optimization because we are already happy if
 it works at all.
 
 Index: hints/dec_osf.sh
---- hints/dec_osf.sh.orig	2010-01-18 19:43:45.000000000 +0100
-+++ hints/dec_osf.sh	2010-04-14 12:06:45.000000000 +0200
+--- hints/dec_osf.sh.orig	2011-06-17 02:06:09.000000000 +0200
++++ hints/dec_osf.sh	2011-06-17 15:20:48.000000000 +0200
 @@ -73,15 +73,6 @@
  *)            if $test "X$optimize" = "X$undef"; then
                        lddlflags="$lddlflags -msym"
@@ -135,8 +124,8 @@ Index: hints/dec_osf.sh
 Linker flag change for Solaris.
 
 Index: Configure
---- Configure.orig	2009-08-18 21:03:53 +0200
-+++ Configure	2009-08-24 09:36:28 +0200
+--- Configure.orig	2011-06-09 22:04:29.000000000 +0200
++++ Configure	2011-06-17 15:20:48.000000000 +0200
 @@ -8078,9 +8058,9 @@
  			      ;;
  			linux|irix*|gnu*)  dflt="-shared $optimize" ;;
@@ -155,9 +144,9 @@ Index: Configure
 Security Fix (CVE-2005-3962, OpenPKG-SA-2005.025-perl)
 
 Index: sv.c
---- sv.c.orig	2010-02-28 21:15:19.000000000 +0100
-+++ sv.c	2010-04-14 12:06:46.000000000 +0200
-@@ -9568,7 +9568,10 @@
+--- sv.c.orig	2011-06-17 02:06:09.000000000 +0200
++++ sv.c	2011-06-17 15:20:48.000000000 +0200
+@@ -10198,7 +10198,10 @@
  	if ( (width = expect_number(&q)) ) {
  	    if (*q == '$') {
  		++q;
@@ -175,8 +164,8 @@ Index: sv.c
 Do not use -fstack-protector as it causes too much portability issues.
 
 Index: Configure
---- Configure.orig	2010-02-18 19:53:53.000000000 +0100
-+++ Configure	2010-04-14 13:24:57.000000000 +0200
+--- Configure.orig	2011-06-09 22:04:29.000000000 +0200
++++ Configure	2011-06-17 15:20:48.000000000 +0200
 @@ -5158,17 +5158,6 @@
  		;;
  	esac
@@ -234,7 +223,7 @@ Make sure we install into <prefix>/lib/perl/ and not <prefix>/lib/perl5/
 Index: Configure
 --- Configure.orig	2009-08-24 18:33:49 +0200
 +++ Configure	2009-08-24 18:44:39 +0200
-@@ -1765,7 +1765,7 @@
+@@ -1769,7 +1769,7 @@
  touch posthint.sh
  
  : set package name
@@ -252,21 +241,21 @@ http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0976
     users to overwrite files via a symlink attack on temporary files.
 
 Index: cpan/CGI/lib/CGI/Cookie.pm
---- cpan/CGI/lib/CGI/Cookie.pm.orig	2010-01-18 19:52:49.000000000 +0100
-+++ cpan/CGI/lib/CGI/Cookie.pm	2010-04-14 12:06:46.000000000 +0200
-@@ -475,7 +475,7 @@
+--- cpan/CGI/lib/CGI/Cookie.pm.orig	2011-06-09 22:04:29.000000000 +0200
++++ cpan/CGI/lib/CGI/Cookie.pm	2011-06-17 15:22:59.000000000 +0200
+@@ -464,7 +464,7 @@
  You may also retrieve cookies that were stored in some external
  form using the parse() class method:
  
 -       $COOKIES = `cat /usr/tmp/Cookie_stash`;
 +       $COOKIES = `cat /var/run/www/Cookie_stash`;
-        %cookies = parse CGI::Cookie($COOKIES);
+        %cookies = CGI::Cookie->parse($COOKIES);
  
  If you are in a mod_perl environment, you can save some overhead by
 Index: cpan/Shell/Shell.pm
---- cpan/Shell/Shell.pm.orig	2010-01-18 19:52:49.000000000 +0100
-+++ cpan/Shell/Shell.pm	2010-04-14 12:06:46.000000000 +0200
-@@ -151,7 +151,7 @@
+--- cpan/Shell/Shell.pm.orig	2011-06-17 02:06:09.000000000 +0200
++++ cpan/Shell/Shell.pm	2011-06-17 15:20:48.000000000 +0200
+@@ -153,7 +153,7 @@
     use Shell qw(cat ps cp);
     $passwd = cat('</etc/passwd');
     @pslines = ps('-ww'),
@@ -282,8 +271,8 @@ Linking against just libgdbm_compat under at least SUSE fails
 because it also needs libgdbm (which Perl doesn't pick up, too)
 
 Index: hints/linux.sh
---- hints/linux.sh.orig	2010-01-18 19:52:49.000000000 +0100
-+++ hints/linux.sh	2010-04-14 12:06:46.000000000 +0200
+--- hints/linux.sh.orig	2011-06-09 22:04:29.000000000 +0200
++++ hints/linux.sh	2011-06-17 15:20:48.000000000 +0200
 @@ -55,7 +55,9 @@
  libswanted="$*"
  
