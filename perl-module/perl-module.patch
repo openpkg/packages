@@ -33,3 +33,44 @@ Index: ExtUtils-PkgConfig-1.12/Makefile.PL
  WriteMakefile(
      # FIXME this doesn't work very well with native win32 perl
      'dist' => {
+Index: version-0.7702/Build.PL
+--- version-0.7702/Build.PL.orig	2011-06-18 21:57:30.000000000 +0200
++++ version-0.7702/Build.PL	2011-06-18 21:57:30.000000000 +0200
+@@ -70,3 +70,4 @@
+ my $m = $class->new(%build_arguments);
+ 
+ $m->create_build_script;
++
+Index: version-0.7702/vutil/vutil.c
+--- version-0.7702/vutil/vutil.c.orig	2009-09-08 01:25:38.000000000 +0200
++++ version-0.7702/vutil/vutil.c	2011-06-18 22:00:51.000000000 +0200
+@@ -451,7 +451,7 @@
+ */
+ 
+ bool
+-Perl_vverify(pTHX_ SV *vs)
++my_Perl_vverify(pTHX_ SV *vs)
+ {
+     SV *sv;
+ 
+Index: version-0.7702/vutil/vutil.h
+--- version-0.7702/vutil/vutil.h.orig	2009-09-08 01:25:38.000000000 +0200
++++ version-0.7702/vutil/vutil.h	2011-06-18 22:00:59.000000000 +0200
+@@ -16,7 +16,7 @@
+ const char * Perl_scan_version(pTHX_ const char *s, SV *rv, bool qv);
+ SV * Perl_new_version(pTHX_ SV *ver);
+ SV * Perl_upg_version(pTHX_ SV *sv, bool qv);
+-bool Perl_vverify(pTHX_ SV *vs);
++bool my_Perl_vverify(pTHX_ SV *vs);
+ SV * Perl_vnumify(pTHX_ SV *vs);
+ SV * Perl_vnormal(pTHX_ SV *vs);
+ SV * Perl_vstringify(pTHX_ SV *vs);
+@@ -25,7 +25,7 @@
+ #define NEW_VERSION(a)		Perl_new_version(aTHX_ a)
+ #define UPG_VERSION(a,b)	Perl_upg_version(aTHX_ a, b)
+ #define VSTRINGIFY(a)		Perl_vstringify(aTHX_ a)
+-#define vverify(a)		Perl_vverify(aTHX_ a)
++#define vverify(a)		my_Perl_vverify(aTHX_ a)
+ #define vnumify(a)		Perl_vnumify(aTHX_ a)
+ #define vnormal(a)		Perl_vnormal(aTHX_ a)
+ #define voriginal(a)		Perl_voriginal(aTHX_ a)
