@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                  5.12
+%define       V_perl                  5.14
 %define       V_math_base85           0.2
 %define       V_net_ipv4addr          0.10
 %define       V_net_ipv6addr          0.2
@@ -70,7 +70,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110526
+Release:      20110619
 
 #   package options
 %option       with_pcap   no
