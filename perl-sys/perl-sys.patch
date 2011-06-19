@@ -1,0 +1,16 @@
+Index: IPC-ShareLite-0.17/Makefile.PL
+--- IPC-ShareLite-0.17/Makefile.PL.orig	2011-06-19 23:39:44.000000000 +0200
++++ IPC-ShareLite-0.17/Makefile.PL	2011-06-19 23:52:49.000000000 +0200
+@@ -55,11 +55,10 @@
+ 
+   my @exclude = qw( Devel::CheckLib IO::CaptureOutput );
+   my $pad     = ' ' x 4;
+-  die "Can't parse Makefile fragment"
+-   unless $lines[-2] =~ /^([^"']*(["'])).*?(\2[^"']*)$/;
+   splice @lines, -1, 0, map { "$1$_$3" } (
+     'no_index:', "${pad}package:", map { "${pad}${pad}- $_" } @exclude
+   );
+ 
+   return join "\n", @lines;
+ }
++

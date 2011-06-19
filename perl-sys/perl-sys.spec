@@ -117,6 +117,7 @@ Source34:     http://www.cpan.org/authors/id/R/RM/RMBARKER/File-Rename-%{V_file_
 Source35:     http://www.cpan.org/authors/id/L/LE/LEAKIN/File-Rsync-%{V_file_rsync}.tar.gz
 Source36:     http://www.cpan.org/authors/id/G/GR/GRIAN/Storable-AMF-%{V_storable_amf}.tar.gz
 Source37:     http://www.cpan.org/authors/id/P/PE/PETDANCE/File-Next-%{V_file_next}.tar.gz
+Patch0:       perl-sys.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -400,6 +401,7 @@ PreReq:       PAM
     %setup -q -T -D -a 35
     %setup -q -T -D -a 36
     %setup -q -T -D -a 37
+    %patch -p0
 
 %build
     %{l_shtool} subst \
