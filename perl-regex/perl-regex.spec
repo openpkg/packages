@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                     5.12
+%define       V_perl                     5.14
 %define       V_re_engine_plugin         0.05
 %define       V_re_engine_posix          0.05
 %define       V_re_engine_pcre           0.17
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110423
+Release:      20110619
 
 #   package options
 %option       with_posix  no
