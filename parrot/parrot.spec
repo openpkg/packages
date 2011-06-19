@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      3.1.0
-Release:      20110218
+Version:      3.4.0
+Release:      20110619
 
 #   package options
 %option       with_gmp     yes
@@ -131,9 +131,6 @@ PreReq:       icu
     #   strip down and adjust installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/blib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot/*/parrot.pc \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot.pc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
