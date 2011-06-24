@@ -29,7 +29,7 @@
 %define       V_html_tagreader          1.10
 %define       V_html_tagset             3.20
 %define       V_html_tree               4.2
-%define       V_html_treebuilder_xpath  0.12
+%define       V_html_treebuilder_xpath  0.13
 %define       V_html_treebuilder_select 0.111
 %define       V_html_template           2.9
 %define       V_html_template_extension 0.26
@@ -72,13 +72,13 @@
 %define       V_xml_xpath               1.13
 %define       V_xml_xpath_simple        0.05
 %define       V_xml_xpathengine         0.12
-%define       V_xml_xsh2                2.1.1
+%define       V_xml_xsh2                2.1.2
 %define       V_xml_xslt                0.50_2
 %define       V_xml_xupdate_libxml      0.6.0
 %define       V_xml_dumper              0.81
 %define       V_xml_mini                1.38
 %define       V_xml_smart               1.6.9
-%define       V_xml_stream              1.23_04
+%define       V_xml_stream              1.23_05
 %define       V_xml_dt                  0.56
 %define       V_svg                     2.50
 %define       V_xml_elemental           2.11
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110619
+Release:      20110625
 
 #   package options
 %option       with_libxml            no
