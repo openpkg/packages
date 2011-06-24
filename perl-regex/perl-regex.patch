@@ -71,3 +71,32 @@ Index: re-engine-TRE-0.04/Makefile.PL
 +    INC           => `pkg-config tre --cflags`,
 +    LDDLFLAGS     => [ `pkg-config tre --libs` ]
  );
+Index: Regexp-Compare-0.14/Makefile.PL
+--- Regexp-Compare-0.14/Makefile.PL.orig	2011-06-24 19:03:34.000000000 +0200
++++ Regexp-Compare-0.14/Makefile.PL	2011-06-24 19:03:34.000000000 +0200
+@@ -18,3 +18,4 @@
+ 			  'engine.o' => 'engine.c engine.h',
+ 			 },
+ );
++
+Index: Regexp-Compare-0.14/engine.h
+--- Regexp-Compare-0.14/engine.h.orig	2010-12-29 14:02:01.000000000 +0100
++++ Regexp-Compare-0.14/engine.h	2011-06-24 20:21:46.000000000 +0200
+@@ -20,10 +20,17 @@
+ #define RC_FIST_CLASS_REGEXP
+ typedef REGEXP RCRegexp;
+ #else
++#if PERL_API_VERSION == 14
++#define ANYOF_UNICODE ANYOF_NONBITMAP_NON_UTF8
++#define RC_PLUGGABLE_REGEXP_ENGINE
++#define RC_FIST_CLASS_REGEXP
++typedef REGEXP RCRegexp;
++#else
+ #error Unsupported PERL_API_VERSION
+ #endif
+ #endif
+ #endif
++#endif
+ #endif
+ 
+ /* Set on error (i.e. failed memory allocation, unexpected regexp
