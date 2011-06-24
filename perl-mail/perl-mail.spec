@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110619
+Release:      20110624
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MA/MARKOV/MailTools-%{V_mailtools}.tar.gz
@@ -84,6 +84,7 @@ Source19:     http://www.cpan.org/authors/id/R/RJ/RJBS/Email-MIME-%{V_email_mime
 Source20:     http://www.cpan.org/modules/by-module/Email/Email-MIME-Modifier-%{V_email_mime_modifier}.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Email/Email-MIME-Creator-%{V_email_mime_creator}.tar.gz
 Source22:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/Email-Find-%{V_email_find}.tar.gz
+Patch0:       perl-mail.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -258,6 +259,7 @@ PreReq:       perl-ds, perl-util, perl-sys, perl-time, grep, diffutils, gzip, bz
     %setup -q -T -D -a 20
     %setup -q -T -D -a 21
     %setup -q -T -D -a 22
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
         MIME-Lite-*/lib/MIME/Lite.pm
