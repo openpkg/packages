@@ -39,7 +39,7 @@
 %define       V_dbd_pgsql       2.18.1
 %define       V_dbd_oracle      1.26
 %define       V_dbd_sybase      1.12
-%define       V_dbd_odbc        1.30_7
+%define       V_dbd_odbc        1.31
 %define       V_dbd_pglite      0.11
 %define       V_dbd_cego        1.1.14
 
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110619
+Release:      20110625
 
 #   package options
 %option       with_sqlite       yes
@@ -127,8 +127,8 @@ Patch0:       perl-dbi.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
-BuildPreReq:  perl-module, perl-util, perl-net, perl-locale, perl-text, perl-parse
-PreReq:       perl-module, perl-util, perl-net, perl-locale, perl-text, perl-parse
+BuildPreReq:  perl-module, perl-util, perl-net, perl-locale, perl-text, perl-parse, perl-crypto
+PreReq:       perl-module, perl-util, perl-net, perl-locale, perl-text, perl-parse, perl-crypto
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite, perl-locale >= %{V_perl}-20060921
 PreReq:       sqlite, perl-locale >= %{V_perl}-20060921
