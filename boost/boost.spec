@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20110610
+Release:      20110625
 
 #   package options
 %option       with_debug     yes
