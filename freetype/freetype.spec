@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.4.4
-Release:      20101202
+Version:      2.4.5
+Release:      20110625
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
