@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_api_c   1.4.7
+%define       V_api_c   1.4.8
 %define       V_api_pl  1.39
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20110509
+Release:      20110625
 
 #   package options
 %option       with_perl   no
@@ -90,6 +90,10 @@ PreReq:       perl
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lz" \
+    AUTOCONF="true" \
+    AUTOMAKE="true" \
+    AUTOHEADER="true" \
+    ACLOCAL="true" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
