@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.8
-%define       V_minor 11
+%define       V_minor 12
 
 #   package information
 Name:         botan18
