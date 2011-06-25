@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20101103
+Release:      20110625
 
 #   list of sources
 Source0:      http://files.randombit.net/botan/v%{V_major}/Botan-%{version}.tgz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog botan18 = {
         version   = %{version}
         url       = http://botan.randombit.net/download.html
-        regex     = Botan-(\d+\.\d?[0248]\.\d+)\.tgz
+        regex     = Botan-(1\.8\.\d+)\.tgz
     }
 
 %prep
