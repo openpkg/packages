@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         4.6.0
+%define       V_full         4.6.1
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20110402
+Release:      20110629
 
 #   package options
 %option       with_binutils  yes
