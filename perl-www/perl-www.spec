@@ -47,7 +47,7 @@
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
-%define       V_cgi_session                           4.43
+%define       V_cgi_session                           4.45
 %define       V_cgi_session_id_uuid                   0.03
 %define       V_cgi_session_submitted                 1.07
 %define       V_cgi_paramcomposite                    0.02
@@ -77,7 +77,7 @@
 %define       V_www_search_alltheweb                  1.5
 %define       V_www_wikipedia                         2.00
 %define       V_http_daemon_ssl                       1.05_01
-%define       V_http_proxy                            0.24
+%define       V_http_proxy                            0.25
 %define       V_http_request_params                   1.01
 %define       V_http_recorder                         0.05
 %define       V_http_response_encoding                0.06
@@ -105,7 +105,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110619
+Release:      20110703
 
 #   package options
 %option       with_curl  no
