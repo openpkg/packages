@@ -29,7 +29,7 @@
 %define       V_project         1.4.1
 %define       V_taglist         45
 %define       V_surround        v1.90-5-gd9e6bfd
-%define       V_vcscommand      1.99.42
+%define       V_vcscommand      1.99.43
 
 #   package information
 Name:         vim-plugin-misc
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Editor
 License:      Sharityware
 Version:      0
-Release:      20110215
+Release:      20110708
 
 #   list of sources
 Source0:      https://download.github.com/scrooloose-nerdtree-%{V_nerdtree}.tar.gz
