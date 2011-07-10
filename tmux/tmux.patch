@@ -1,26 +1,28 @@
-Index: GNUmakefile
---- GNUmakefile.orig	2009-09-20 20:12:05 +0200
-+++ GNUmakefile	2009-09-25 13:10:22 +0200
-@@ -8,7 +8,8 @@
+Index: Makefile.in
+--- Makefile.in.orig	2011-07-09 18:12:32.000000000 +0200
++++ Makefile.in	2011-07-10 08:42:17.000000000 +0200
+@@ -54,9 +54,9 @@
+ @IS_DEBUG_TRUE@@IS_GCC_TRUE@	-Wundef -Wbad-function-cast \
+ @IS_DEBUG_TRUE@@IS_GCC_TRUE@	-Winline -Wcast-align
+ @IS_DEBUG_TRUE@@IS_GCC_TRUE@am__append_4 = -DDEBUG
+-@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_5 = -iquote. -I/usr/local/include
++@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_5 = -iquote.
+ @IS_DEBUG_TRUE@@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_6 = -Wno-pointer-sign
+-@IS_GCC4_FALSE@@IS_GCC_TRUE@am__append_7 = -I. -I- -I/usr/local/include
++@IS_GCC4_FALSE@@IS_GCC_TRUE@am__append_7 = -I. -I-
  
- CC?= gcc
- CFLAGS+= -DBUILD="\"$(VERSION)\""
--LDFLAGS+= -L/usr/local/lib
-+CPPFLAGS+= -I$(PREFIX)/include
-+LDFLAGS+= -L$(PREFIX)/lib
- LIBS+=
+ # Set flags for static.
+ @IS_STATIC_TRUE@am__append_8 = -static
+Index: arguments.c
+--- arguments.c.orig	2011-07-09 11:42:37.000000000 +0200
++++ arguments.c	2011-07-10 08:52:24.000000000 +0200
+@@ -61,7 +61,9 @@
+ 	if ((args->flags = bit_alloc(SCHAR_MAX)) == NULL)
+ 		fatal("bit_alloc failed");
  
- ifdef FDEBUG
-Index: Makefile
---- Makefile.orig	2009-09-20 20:12:06 +0200
-+++ Makefile	2009-09-25 13:09:37 +0200
-@@ -9,7 +9,8 @@
++#ifdef __Linux__
+ 	optreset = 1;
++#endif
+ 	optind = 1;
  
- CC?= cc
- CFLAGS+= -DBUILD="\"$(VERSION)\""
--LDFLAGS+= -L/usr/local/lib
-+CPPFLAGS+= -I$(PREFIX)/include
-+LDFLAGS+= -L$(PREFIX)/lib
- LIBS+=
- 
- .ifdef FDEBUG
+ 	while ((opt = getopt(argc, argv, template)) != -1) {
