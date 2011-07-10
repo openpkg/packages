@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2011-02-27 00:09:09.000000000 +0100
-+++ configure	2011-02-27 09:29:52.000000000 +0100
-@@ -3065,11 +3065,7 @@
+--- configure.orig	2011-07-09 08:43:11.000000000 +0200
++++ configure	2011-07-10 08:53:30.000000000 +0200
+@@ -2936,11 +2936,7 @@
  if $ac_preproc_ok; then
    :
  else
@@ -15,20 +15,20 @@ Index: configure
  
  ac_ext=c
 Index: src/unvis.c
---- src/unvis.c.orig	2011-02-27 00:17:33.000000000 +0100
-+++ src/unvis.c	2011-02-27 09:29:19.000000000 +0100
-@@ -46,7 +46,7 @@
- #include <stdio.h>
+--- src/unvis.c.orig	2011-07-09 08:39:42.000000000 +0200
++++ src/unvis.c	2011-07-10 08:55:08.000000000 +0200
+@@ -48,7 +48,7 @@
+ #include <errno.h>
  #include <vis.h>
  
 -#ifdef __weak_alias
 +#if defined(__linux) && defined(__weak_alias)
- __weak_alias(strunvis,_strunvis)
+ __weak_alias(strnunvisx,_strnunvisx)
  #endif
  
 Index: src/vi.c
 --- src/vi.c.orig	2011-02-26 23:42:59.000000000 +0100
-+++ src/vi.c	2011-02-27 09:30:25.000000000 +0100
++++ src/vi.c	2011-07-10 08:53:30.000000000 +0200
 @@ -918,7 +918,7 @@
   * NB: posix implies that we should enter insert mode, however
   * this is against historical precedent...
