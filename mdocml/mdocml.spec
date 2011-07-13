@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      1.11.3
-Release:      20110527
+Version:      1.11.4
+Release:      20110713
 
 #   list of sources
 Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{version}.tar.gz
