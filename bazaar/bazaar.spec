@@ -24,8 +24,8 @@
 #   package version
 %define       V_bzr_major      2.3
 %define       V_bzr_full       2.3.1
-%define       V_bzrtools_major 2.3.0
-%define       V_bzrtools_full  2.3.0
+%define       V_bzrtools_major 2.4.0
+%define       V_bzrtools_full  2.4.0
 
 #   package information
 Name:         bazaar
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr_full}
-Release:      20110318
+Release:      20110715
 
 #   list of sources
 Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_full}/+download/bzr-%{V_bzr_full}.tar.gz
