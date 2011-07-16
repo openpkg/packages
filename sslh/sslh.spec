@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.8rc5
-%define       V_dist 1.8-rc5
+%define       V_opkg 1.8
+%define       V_dist 1.8
 
 #   package information
 Name:         sslh
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110604
+Release:      20110716
 
 #   package options
 %option       with_fsl  yes
