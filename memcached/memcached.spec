@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_memcached       1.4.5
+%define       V_memcached       1.4.6
 %define       V_libmemcached    0.48
 %define       V_cache_memcached 1.28
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20110318
+Release:      20110716
 
 #   list of sources
 Source0:      http://memcached.googlecode.com/files/memcached-%{V_memcached}.tar.gz
