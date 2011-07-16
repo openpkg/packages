@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.13.6
-Release:      20110704
+Version:      0.13.7
+Release:      20110716
 
 #   list of sources
 Source0:      http://www.libraw.org/data/LibRaw-%{version}.tar.gz
@@ -65,17 +65,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --prefix=%{l_prefix} \
         --disable-demosaic-pack-gpl2 \
-        --disable-demosaic-pack-gpl3
+        --disable-demosaic-pack-gpl3 \
+        --disable-shared
     %{l_make} %{l_mflags}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
-    %{l_shtool} install -c -m 644 \
-        lib/libraw.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_shtool} install -c -m 644 \
-        libraw/*.h $RPM_BUILD_ROOT%{l_prefix}/include/
+    %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
