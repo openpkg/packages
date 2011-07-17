@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Flash
 License:      MPL
-Version:      4.1.0.16076
-Release:      20101205
+Version:      4.5.1.21328
+Release:      20110717
 
 #   list of sources
-Source0:      http://fpdownload.adobe.com/pub/flex/sdk/builds/flex4/flex_sdk_%{version}_mpl.zip
+Source0:      http://fpdownload.adobe.com/pub/flex/sdk/builds/flex4.5/flex_sdk_%{version}_mpl.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
@@ -49,8 +49,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog adobeflex = {
         version   = %{version}
-        url       = http://opensource.adobe.com/wiki/display/flexsdk/Download+Flex+4
-        regex     = build=(4\.1\.0\.\d\d\d\d\d)\&
+        url       = http://opensource.adobe.com/wiki/display/flexsdk/Download+Flex+4.5
+        regex     = build=(4\.5\.1\.\d\d\d\d\d)\&
     }
 
 %prep
