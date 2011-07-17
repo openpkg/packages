@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         4.7
 %define       V_comp         47
-%define       V_snap         20110326
+%define       V_snap         20110716
 
 #   package information
 Name:         gcc47
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20110402
+Release:      20110717
 
 #   package options
 %option       with_binutils  yes
