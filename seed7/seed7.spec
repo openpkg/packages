@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 05.20101205
-%define       V_dist 05_20101205
+%define       V_opkg 05.20110717
+%define       V_dist 05_20110717
 
 #   package information
 Name:         seed7
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20101209
+Release:      20110718
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/seed7/seed7_%{V_dist}.tgz
@@ -80,7 +80,7 @@ PreReq:       X11, ncurses
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/seed7
     %{l_shtool} install -c -s -m 755 \
-        src/hi $RPM_BUILD_ROOT%{l_prefix}/bin/hi
+        bin/hi $RPM_BUILD_ROOT%{l_prefix}/bin/hi
     %{l_shtool} install -c -m 644 \
         lib/*.s7i $RPM_BUILD_ROOT%{l_prefix}/lib/seed7/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
