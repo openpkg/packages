@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.0.1
-Release:      20100917
+Version:      1.1.0
+Release:      20110720
 
 #   package options
 %option       with_kerberos   no
@@ -45,6 +45,8 @@ Source0:      http://switch.dl.sourceforge.net/nfs-ganesha/nfs-ganesha-%{version
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libnfsidmap
+PreReq:       libnfsidmap
 %if "%{with_kerberos}" == "yes"
 BuildPreReq:  kerberos
 PreReq:       kerberos
