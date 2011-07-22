@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.15.0
-Release:      20100616
+Version:      2.0.0
+Release:      20110722
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rats/xtc-%{version}.jar
