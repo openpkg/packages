@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      6.0.32
-Release:      20110204
+Version:      7.0.19
+Release:      20110723
 
 #   list of sources
-Source0:      http://www.apache.org/dist/tomcat/tomcat-6/v%{version}/bin/apache-tomcat-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/tomcat/tomcat-7/v%{version}/bin/apache-tomcat-%{version}.tar.gz
 Source1:      rc.tomcat
 
 #   build information
@@ -44,14 +44,14 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     Apache Jakarta Tomcat is the reference implementation of both a Java
-    Servlet API 2.5 and JSP Specification 2.1 compliant container.
+    Servlet API 3.0 and JSP Specification 2.5 compliant container.
 
 %track
     prog tomcat = {
         version   = %{version}
-        url       = http://www.apache.org/dist/tomcat/tomcat-6/
+        url       = http://www.apache.org/dist/tomcat/tomcat-7/
         regex     = (v\d+\.\d+\.\d+)
-        url       = http://www.apache.org/dist/tomcat/tomcat-6/__NEWVER__/bin/
+        url       = http://www.apache.org/dist/tomcat/tomcat-7/__NEWVER__/bin/
         regex     = apache-tomcat-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
