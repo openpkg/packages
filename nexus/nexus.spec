@@ -32,13 +32,13 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      1.9.2
-Release:      20110717
+Release:      20110723
 
 #   list of sources
 Source0:      http://nexus.sonatype.org/downloads/nexus-oss-webapp-%{version}-bundle.tar.gz
 Source1:      nexus.sh
-Source3:      nexus.txt
 Source2:      rc.nexus
+Source3:      nexus.txt
 Patch0:       nexus.patch
 
 #   build information
