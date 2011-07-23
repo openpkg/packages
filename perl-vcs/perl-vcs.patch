@@ -1,37 +1,16 @@
-Index: SVN-Look-0.20/Makefile.PL
---- SVN-Look-0.20/Makefile.PL.orig	2009-10-25 02:06:37 +0100
-+++ SVN-Look-0.20/Makefile.PL	2009-10-25 18:50:55 +0100
-@@ -14,22 +14,6 @@
-     'author-tests' => \$author_tests,
- ) or die $usage;
+Index: SVN-Look-0.22/lib/SVN/Look.pm
+--- SVN-Look-0.22/lib/SVN/Look.pm.orig	2011-07-23 00:24:56.000000000 +0200
++++ SVN-Look-0.22/lib/SVN/Look.pm	2011-07-23 18:44:08.000000000 +0200
+@@ -44,11 +44,7 @@
+ =cut
  
--my $svnlook;
--for my $d (
--    path(),
--    catfile('usr', 'local', 'bin'),
--    catfile('usr', 'bin'),
--    catfile('bin'),
--) {
--    my $f = catfile($d, 'svnlook');
--    next unless -x $f;
--    next unless system("$f help >/dev/null 2>/dev/null") == 0;
--    $svnlook = $f;
--    last;
--}
--die "Aborting because I couldn't find the 'svnlook' executable.\n"
--    unless $svnlook;
--
- if ($author_tests) {
-     open(ENABLED, ">t/author.enabled") or die "Can't touch ./t/author.enabled: $!";
-     close(ENABLED)                     or die "Can't touch ./t/author.enabled: $!";
-Index: SVN-Look-0.20/lib/SVN/Look.pm
---- SVN-Look-0.20/lib/SVN/Look.pm.orig	2009-10-25 02:16:36 +0100
-+++ SVN-Look-0.20/lib/SVN/Look.pm	2009-10-25 18:49:26 +0100
-@@ -45,6 +45,7 @@
- our $SVNLOOK;
- my $root = rootdir();
- for my $d (
-+    "@l_prefix@/bin",
-     path(),
-     catfile($root, 'usr', 'local', 'bin'),
-     catfile($root, 'usr', 'bin'),
+ BEGIN {
+-    if ($^O eq 'MSWin32') {
+-	$ENV{PATH} .= ';C:\Program Files (x86)\VisualSVN Server\bin';
+-    } else {
+-	$ENV{PATH} .= ':/usr/local/bin:/usr/bin:/bin';
+-    }
++    $ENV{"PATH"} = "@l_prefix@/bin:" . $ENV{"PATH"};
+     eval {
+ 	open my $pipe, '-|', "svnlook --version" or die;
+ 	local $/ = undef;		# slurp mode
