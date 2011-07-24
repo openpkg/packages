@@ -128,6 +128,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
           echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin deploy hello.war"
           echo "Connect to the deployed application by visiting URL:"
           echo "    http://127.0.0.1:8080/hello"
+          echo "Usually you want to set an admin password and enable encryption"
+          echo "for the communication to the admin service:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin change-admin-password"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin enable-secure-admin"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc glassfish stop start"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
