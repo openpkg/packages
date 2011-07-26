@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT
-Version:      1.422
+Version:      1.423
 Release:      20110726
 
 #   list of sources
