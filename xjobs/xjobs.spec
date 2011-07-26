@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      20100915
-Release:      20100916
+Version:      20110724
+Release:      20110726
 
 #   list of sources
 Source0:      http://www.maier-komor.de/xjobs/xjobs-%{version}.tgz
@@ -78,7 +78,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man/man1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

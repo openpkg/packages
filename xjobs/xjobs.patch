@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-10-12 23:45:13 +0200
-+++ Makefile.in	2009-10-14 10:42:30 +0200
+--- Makefile.in.orig	2011-07-25 00:02:59.000000000 +0200
++++ Makefile.in	2011-07-26 08:33:50.000000000 +0200
 @@ -25,7 +25,7 @@
  $(OBJECTS): config.h Makefile
  
@@ -11,23 +11,22 @@ Index: Makefile.in
  %.o: %.c
  	$(CC) $(CFLAGS) -c $< -o $@
 Index: tokenizer.l
---- tokenizer.l.orig	2009-10-12 23:45:13 +0200
-+++ tokenizer.l	2009-10-14 10:42:30 +0200
-@@ -1,11 +1,4 @@
+--- tokenizer.l.orig	2011-07-25 00:02:59.000000000 +0200
++++ tokenizer.l	2011-07-26 08:34:01.000000000 +0200
+@@ -1,10 +1,4 @@
  %pointer
 -%e 150
--%p 300
--%n 40
+-%p 400
+-%n 80
 -%k 80
--%a 150
--%o 400
--
+-%a 250
+-%o 500
+ 
  
  %{
- /*
 Index: xjobs.c
---- xjobs.c.orig	2009-10-12 23:45:13 +0200
-+++ xjobs.c	2009-10-14 10:42:30 +0200
+--- xjobs.c.orig	2011-07-25 00:02:59.000000000 +0200
++++ xjobs.c	2011-07-26 08:33:50.000000000 +0200
 @@ -7,9 +7,6 @@
  #include "config.h"
  #endif
@@ -38,7 +37,7 @@ Index: xjobs.c
  #include <assert.h>
  #include <errno.h>
  #include <fcntl.h>
-@@ -100,11 +97,13 @@
+@@ -108,11 +105,13 @@
  static RETSIGTYPE processSignal(int sig)
  {
  	switch (sig) {
@@ -52,7 +51,7 @@ Index: xjobs.c
  	case SIGTERM:
  		if (Verbose == Debug)
  			(void) write(STDERR_FILENO,"SIGTERM\n",8);
-@@ -1012,10 +1011,14 @@
+@@ -1137,10 +1136,14 @@
  					dbug("input script is a named pipe\n");
  					sig.sa_handler = processSignal;
  					sigemptyset(&sig.sa_mask);
@@ -67,7 +66,7 @@ Index: xjobs.c
  #ifndef __CYGWIN__
  					(void) open(optarg,O_WRONLY);
  #endif
-@@ -1257,10 +1260,14 @@
+@@ -1405,10 +1408,14 @@
  				dbug("wait blocking - listening for new pipe connection\n");
  				sig.sa_handler = processSignal;
  				sigemptyset(&sig.sa_mask);
@@ -82,7 +81,7 @@ Index: xjobs.c
  				restore = 1;
  			}
  #ifdef HAVE_WAIT4
-@@ -1280,8 +1287,10 @@
+@@ -1428,8 +1435,10 @@
  			}
  #endif
  			if (restore) {
