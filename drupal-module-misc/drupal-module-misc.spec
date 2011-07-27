@@ -25,7 +25,7 @@
 %define       V_drupal                     6.x
 
 #   package versions (extension modules)
-%define       V_module_acl                 6.x-1.3
+%define       V_module_acl                 6.x-1.4
 %define       V_module_activitystream      6.x-1.0
 %define       V_module_adminrole           6.x-1.3
 %define       V_module_akismet             6.x-1.0-beta1
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110723
+Release:      20110727
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
