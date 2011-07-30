@@ -1,0 +1,63 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.solr -- Run-Commands
+##
+
+%config
+    solr_enable="$openpkg_rc_def"
+    solr_log_prolog="true"
+    solr_log_epilog="true"
+    solr_log_numfiles="10"
+    solr_log_minsize="1M"
+    solr_log_complevel="9"
+
+%common
+    solr_pidfile="@l_prefix@/var/solr/run/solr.pid"
+    solr_logfile="@l_prefix@/var/solr/log/solr.log"
+    solr_signal () {
+        [ -f $solr_pidfile ] && kill -$1 `cat $solr_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    solr_usable="unknown"
+    solr_active="no"
+    rcService solr enable yes && \
+        solr_signal 0 && solr_active="yes"
+    echo "solr_enable=\"$solr_enable\""
+    echo "solr_usable=\"$solr_usable\""
+    echo "solr_active=\"$solr_active\""
+
+%start -u @l_rusr@
+    rcService solr enable yes || exit 0
+    rcService solr active yes && exit 0
+    cmd="cd @l_prefix@/lib/solr/server &&"
+    cmd="$cmd nohup @l_prefix@/bin/java"
+    cmd="$cmd -Dsolr.solr.home=@l_prefix@/lib/solr/server/solr"
+    cmd="$cmd -Dsolr.data.dir=@l_prefix@/var/solr/dat"
+    cmd="$cmd -Djavax.servlet.context.tempdir=@l_prefix@/var/solr/app"
+    cmd="$cmd -jar start.jar"
+    ( eval "$cmd </dev/null >>$solr_logfile 2>&1 &"
+      echo $! >$solr_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService solr enable yes || exit 0
+    rcService solr active no  && exit 0
+    solr_signal TERM
+    sleep 2
+    rm -f $solr_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService solr enable yes || exit 0
+    rcService solr active no  && exit 0
+    rc solr stop start
+
+%daily -u @l_susr@
+    rcService solr enable yes || exit 0
+    shtool rotate -f \
+        -n ${solr_log_numfiles} -s ${solr_log_minsize} -d \
+        -z ${solr_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${solr_log_prolog}" \
+        -E "${solr_log_epilog}; rc solr restart" \
+        $solr_logfile
+
