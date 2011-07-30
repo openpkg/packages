@@ -1,0 +1,21 @@
+Index: src/Console.java
+--- src/Console.java.orig	2011-07-30 20:28:04.000000000 +0200
++++ src/Console.java	2011-07-30 20:47:24.000000000 +0200
+@@ -36,7 +36,7 @@
+         StringBuilder builder = new StringBuilder();
+         CharSequenceReader reader = new CharSequenceReader(builder);
+         
+-        final String NORMAL_PROMPT = "SQL>";
++        final String NORMAL_PROMPT = "SQL> ";
+         final String CONTD_PROMPT = "... ";
+ 
+         String prompt = NORMAL_PROMPT;
+@@ -110,7 +110,7 @@
+     private static void evaluate(CommonTree t, EvalContext ctx)
+     throws EvalException, SyntaxException
+     {
+-        printTree(t, 0);
++        // printTree(t, 0);
+         
+         List<Statement> statements = new StatementListBuilder().build(t);
+         
