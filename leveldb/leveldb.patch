@@ -1,0 +1,110 @@
+Index: Makefile
+--- Makefile.orig	2011-07-30 00:16:37.000000000 +0200
++++ Makefile	2011-07-30 10:33:29.000000000 +0200
+@@ -36,7 +36,7 @@
+ GOOGLE_PERFTOOLS_LDFLAGS=
+ endif
+ 
+-CFLAGS = -c -I. -I./include $(PORT_CFLAGS) $(PLATFORM_CFLAGS) $(OPT) $(SNAPPY_CFLAGS)
++CFLAGS = -c $(CPPFLAGS) -I. -I./include $(PORT_CFLAGS) $(PLATFORM_CFLAGS) $(OPT) $(SNAPPY_CFLAGS)
+ 
+ LDFLAGS=$(PLATFORM_LDFLAGS) $(SNAPPY_LDFLAGS) $(GOOGLE_PERFTOOLS_LDFLAGS)
+ 
+@@ -116,58 +116,58 @@
+ 	$(AR) -rs $@ $(LIBOBJECTS)
+ 
+ db_bench: db/db_bench.o $(LIBOBJECTS) $(TESTUTIL)
+-	$(CC) $(LDFLAGS) db/db_bench.o $(LIBOBJECTS) $(TESTUTIL) -o $@
++	$(CC) $(LDFLAGS) db/db_bench.o $(LIBOBJECTS) $(TESTUTIL) -o $@ $(LIBS)
+ 
+ db_bench_sqlite3: doc/bench/db_bench_sqlite3.o $(LIBOBJECTS) $(TESTUTIL)
+-	$(CC) $(LDFLAGS) -lsqlite3 doc/bench/db_bench_sqlite3.o $(LIBOBJECTS) $(TESTUTIL) -o $@
++	$(CC) $(LDFLAGS) -lsqlite3 doc/bench/db_bench_sqlite3.o $(LIBOBJECTS) $(TESTUTIL) -o $@ $(LIBS)
+ 
+ db_bench_tree_db: doc/bench/db_bench_tree_db.o $(LIBOBJECTS) $(TESTUTIL)
+-	$(CC) $(LDFLAGS) -lkyotocabinet doc/bench/db_bench_tree_db.o $(LIBOBJECTS) $(TESTUTIL) -o $@
++	$(CC) $(LDFLAGS) -lkyotocabinet doc/bench/db_bench_tree_db.o $(LIBOBJECTS) $(TESTUTIL) -o $@ $(LIBS)
+ 
+ arena_test: util/arena_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) util/arena_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) util/arena_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ cache_test: util/cache_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) util/cache_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) util/cache_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ coding_test: util/coding_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) util/coding_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) util/coding_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ corruption_test: db/corruption_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/corruption_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/corruption_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ crc32c_test: util/crc32c_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) util/crc32c_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) util/crc32c_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ db_test: db/db_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/db_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/db_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ dbformat_test: db/dbformat_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/dbformat_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/dbformat_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ env_test: util/env_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) util/env_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) util/env_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ filename_test: db/filename_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/filename_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/filename_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ log_test: db/log_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/log_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/log_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ table_test: table/table_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) table/table_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) table/table_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ skiplist_test: db/skiplist_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/skiplist_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/skiplist_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ version_edit_test: db/version_edit_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/version_edit_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/version_edit_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ version_set_test: db/version_set_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/version_set_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/version_set_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ write_batch_test: db/write_batch_test.o $(LIBOBJECTS) $(TESTHARNESS)
+-	$(CC) $(LDFLAGS) db/write_batch_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@
++	$(CC) $(LDFLAGS) db/write_batch_test.o $(LIBOBJECTS) $(TESTHARNESS) -o $@ $(LIBS)
+ 
+ ifeq ($(PLATFORM), IOS)
+ # For iOS, create universal object files to be used on both the simulator and
+Index: build_detect_platform
+--- build_detect_platform.orig	2011-07-30 00:16:37.000000000 +0200
++++ build_detect_platform	2011-07-30 10:34:31.000000000 +0200
+@@ -49,7 +49,7 @@
+ # or port_posix.h by:
+ # 1. Rrying to compile with -std=c++0x and including <cstdatomic>.
+ # 2. If g++ returns error code, we know to use port_posix.h
+-g++ $CFLAGS -std=c++0x -x c++ - -o /dev/null 2>/dev/null  <<EOF
++g++ $CPPFLAGS $CFLAGS -std=c++0x -x c++ - -o /dev/null 2>/dev/null  <<EOF
+   #include <cstdatomic>
+   int main() {}
+ EOF
+@@ -61,7 +61,7 @@
+ 
+ # Test whether Snappy library is installed
+ # http://code.google.com/p/snappy/
+-g++ $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
++g++ $CPPFLAGS $CFLAGS -x c++ - -o /dev/null 2>/dev/null <<EOF
+   #include <snappy.h>
+   int main() {}
+ EOF
