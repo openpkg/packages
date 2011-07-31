@@ -1,6 +1,6 @@
-Index: conque_2.0/autoload/conque_term.vim
---- conque_2.0/autoload/conque_term.vim.orig	2010-11-16 06:31:20.000000000 +0100
-+++ conque_2.0/autoload/conque_term.vim	2011-02-12 15:56:51.000000000 +0100
+Index: conque_2.1/autoload/conque_term.vim
+--- conque_2.1/autoload/conque_term.vim.orig	2010-11-16 06:31:20.000000000 +0100
++++ conque_2.1/autoload/conque_term.vim	2011-02-12 15:56:51.000000000 +0100
 @@ -603,6 +612,10 @@
          inoremap <silent> <buffer> <C-w>h <Esc><C-w>h
          inoremap <silent> <buffer> <C-w>l <Esc><C-w>l
