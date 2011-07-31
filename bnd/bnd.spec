@@ -24,15 +24,15 @@
 #   package information
 Name:         bnd
 Summary:      OSGi R4 Bundle Management Tool
-URL:          http://www.aqute.biz/Code/Bnd
+URL:          http://www.aqute.biz/Bnd/Bnd
 Vendor:       Peter Kriens
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      Open Source
-Version:      0.0.384
-Release:      20091212
+Version:      1.44
+Release:      20110731
 
 #   list of sources
 Source0:      http://www.aqute.biz/repo/biz/aQute/bnd/%{version}/bnd-%{version}.jar
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog bnd = {
         version   = %{version}
-        url       = http://www.aqute.biz/Code/Download
+        url       = http://www.aqute.biz/Bnd/Download
         regex     = bnd-(__VER__)\.jar
     }
 
