@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_spring_framework  3.0.0
+%define       V_spring_framework  3.0.5
 
 #   package information
 Name:         spring
@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        Library
 License:      ASF
 Version:      %{V_spring_framework}
-Release:      20100110
+Release:      20110731
 
 #   list of sources
 Source0:      http://s3.amazonaws.com/dist.springframework.org/release/SPR/spring-framework-%{V_spring_framework}.RELEASE.zip
