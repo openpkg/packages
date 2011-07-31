@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SSL
 License:      GPL
-Version:      4.40
-Release:      20110724
+Version:      4.41
+Release:      20110731
 
 #   package options
 %option       with_fsl  yes
