@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_pegdown_cli    0.1.3
-%define       V_pegdown        0.9.2
+%define       V_pegdown        1.0.2
 %define       V_parboiled_core 0.11.1
 %define       V_parboiled_java 0.11.1
 %define       V_asm            3.3.1
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Print
 License:      Apache
 Version:      %{V_pegdown}
-Release:      20110423
+Release:      20110731
 
 #   list of sources
 Source0:      http://cdn.bitbucket.org/ur6lad/pegdown-cli/downloads/pegdown-cli-%{V_pegdown_cli}.jar
