@@ -27,7 +27,7 @@
 #   package information
 Name:         cloudvpn
 Summary:      Cloud Virtual Private Networking
-URL:          http://www.e-x-a.org/?view=index
+URL:          http://dev.e-x-a.org/projects/cloudvpn/wiki
 Vendor:       EXA
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      1.99.8
-Release:      20090913
+Release:      20110731
 
 #   list of sources
 Source0:      http://www.e-x-a.org/releases/cloudvpn-%{version}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       gcrypt, gnutls
 %track
     prog cloudvpn = {
         version   = %{version}
-        url       = http://www.e-x-a.org/?view=releases
+        url       = http://dev.e-x-a.org/projects/cloudvpn/files
         regex     = cloudvpn-(__VER__)\.tar\.bz2
     }
 
