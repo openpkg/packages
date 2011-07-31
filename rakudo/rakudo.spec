@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2011.05
-%define       V_dist  2011.05
+%define       V_opkg  2011.07
+%define       V_dist  2011.07
 
 #   package information
 Name:         rakudo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20110619
+Release:      20110731
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/rakudo/rakudo/rakudo-%{V_dist}.tar.gz
