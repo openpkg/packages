@@ -1,6 +1,6 @@
 Index: clientloop.c
 --- clientloop.c.orig	2011-01-16 13:18:35.000000000 +0100
-+++ clientloop.c	2011-02-06 16:06:01.000000000 +0100
++++ clientloop.c	2011-07-31 17:38:07.000000000 +0200
 @@ -161,6 +161,7 @@
  static u_int buffer_high;	/* Soft max buffer size. */
  static int connection_in;	/* Connection to server (input). */
@@ -79,7 +79,7 @@ Index: clientloop.c
  	escape_pending1 = 0;
 Index: readconf.c
 --- readconf.c.orig	2010-11-20 05:19:38.000000000 +0100
-+++ readconf.c	2011-02-06 16:06:01.000000000 +0100
++++ readconf.c	2011-07-31 17:38:07.000000000 +0200
 @@ -120,7 +120,7 @@
  	oUser, oHost, oEscapeChar, oRhostsRSAAuthentication, oProxyCommand,
  	oGlobalKnownHostsFile, oUserKnownHostsFile, oConnectionAttempts,
@@ -127,7 +127,7 @@ Index: readconf.c
  	if (options->port == -1)
 Index: readconf.h
 --- readconf.h.orig	2010-11-20 05:19:38.000000000 +0100
-+++ readconf.h	2011-02-06 16:06:01.000000000 +0100
++++ readconf.h	2011-07-31 17:38:07.000000000 +0200
 @@ -61,6 +61,9 @@
  	int     tcp_keep_alive;	/* Set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
@@ -140,7 +140,7 @@ Index: readconf.h
  	int     port;		/* Port to connect. */
 Index: servconf.c
 --- servconf.c.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.c	2011-02-06 16:06:01.000000000 +0100
++++ servconf.c	2011-07-31 17:38:07.000000000 +0200
 @@ -85,6 +85,8 @@
  	options->xauth_location = NULL;
  	options->strict_modes = -1;
@@ -196,7 +196,7 @@ Index: servconf.c
  		goto parse_flag;
 Index: servconf.h
 --- servconf.h.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.h	2011-02-06 16:06:01.000000000 +0100
++++ servconf.h	2011-07-31 17:38:07.000000000 +0200
 @@ -72,6 +72,10 @@
  	int     tcp_keep_alive;	/* If true, set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
@@ -210,7 +210,7 @@ Index: servconf.h
  	char   *kex_algorithms;	/* SSH2 kex methods in order of preference. */
 Index: serverloop.c
 --- serverloop.c.orig	2009-09-09 03:07:28.000000000 +0200
-+++ serverloop.c	2011-02-06 16:06:01.000000000 +0100
++++ serverloop.c	2011-07-31 17:38:07.000000000 +0200
 @@ -107,6 +107,8 @@
  static int connection_closed = 0;	/* Connection to client closed. */
  static u_int buffer_high;	/* "Soft" max buffer size. */
@@ -383,7 +383,7 @@ Index: serverloop.c
  			channel_after_select(readset, writeset);
 Index: ssh.1
 --- ssh.1.orig	2010-11-20 05:21:03.000000000 +0100
-+++ ssh.1	2011-02-06 16:06:01.000000000 +0100
++++ ssh.1	2011-07-31 17:38:07.000000000 +0200
 @@ -428,6 +428,7 @@
  .It GSSAPIAuthentication
  .It GSSAPIDelegateCredentials
@@ -394,7 +394,7 @@ Index: ssh.1
  .It HostKeyAlgorithms
 Index: ssh_config.5
 --- ssh_config.5.orig	2010-12-26 04:26:48.000000000 +0100
-+++ ssh_config.5	2011-02-06 16:06:01.000000000 +0100
++++ ssh_config.5	2011-07-31 17:38:07.000000000 +0200
 @@ -530,6 +530,23 @@
  will not be converted automatically,
  but may be manually hashed using
@@ -421,7 +421,7 @@ Index: ssh_config.5
  authentication.
 Index: sshd_config.5
 --- sshd_config.5.orig	2010-12-26 04:26:48.000000000 +0100
-+++ sshd_config.5	2011-02-06 16:06:01.000000000 +0100
++++ sshd_config.5	2011-07-31 17:38:07.000000000 +0200
 @@ -1070,6 +1070,30 @@
  escalation by containing any corruption within the unprivileged processes.
  The default is

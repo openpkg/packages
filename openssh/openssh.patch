@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2011-02-04 01:42:13.000000000 +0100
-+++ Makefile.in	2011-02-06 16:01:27.000000000 +0100
++++ Makefile.in	2011-07-31 17:36:48.000000000 +0200
 @@ -242,7 +242,7 @@
  	$(AUTORECONF)
  	-rm -rf autom4te.cache
@@ -12,7 +12,7 @@ Index: Makefile.in
  
 Index: auth-pam.h
 --- auth-pam.h.orig	2004-09-11 14:17:26.000000000 +0200
-+++ auth-pam.h	2011-02-06 16:01:27.000000000 +0100
++++ auth-pam.h	2011-07-31 17:36:48.000000000 +0200
 @@ -28,7 +28,7 @@
  #ifdef USE_PAM
  
@@ -23,11 +23,11 @@ Index: auth-pam.h
  
  void start_pam(Authctxt *);
 Index: version.h
---- version.h.orig	2011-02-04 01:48:57.000000000 +0100
-+++ version.h	2011-02-06 16:01:27.000000000 +0100
+--- version.h.orig	2011-05-05 03:56:54.000000000 +0200
++++ version.h	2011-07-31 17:36:48.000000000 +0200
 @@ -3,4 +3,4 @@
  #define SSH_VERSION	"OpenSSH_5.8"
  
- #define SSH_PORTABLE	"p1"
+ #define SSH_PORTABLE	"p2"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
 +#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE " @l_openpkg_release@"

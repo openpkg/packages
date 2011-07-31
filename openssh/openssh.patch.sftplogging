@@ -1,6 +1,6 @@
 Index: servconf.c
 --- servconf.c.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.c	2011-02-06 16:05:51.000000000 +0100
++++ servconf.c	2011-07-31 17:37:50.000000000 +0200
 @@ -139,6 +139,12 @@
  	options->authorized_principals_file = NULL;
  	options->ip_qos_interactive = -1;
@@ -132,7 +132,7 @@ Index: servconf.c
  	 * connect time, so that you can specify paths like:
 Index: servconf.h
 --- servconf.h.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.h	2011-02-06 16:05:51.000000000 +0100
++++ servconf.h	2011-07-31 17:37:50.000000000 +0200
 @@ -35,6 +35,19 @@
  #define	PERMIT_NO_PASSWD	2
  #define	PERMIT_YES		3
@@ -168,7 +168,7 @@ Index: servconf.h
  void	 initialize_server_options(ServerOptions *);
 Index: session.c
 --- session.c.orig	2010-12-01 02:02:59.000000000 +0100
-+++ session.c	2011-02-06 16:05:51.000000000 +0100
++++ session.c	2011-07-31 17:37:50.000000000 +0200
 @@ -154,6 +154,15 @@
  
  static int is_child = 0;
@@ -255,7 +255,7 @@ Index: session.c
  		snprintf(buf, sizeof buf, "%.200s/.ssh/environment",
 Index: sftp-server.8
 --- sftp-server.8.orig	2010-01-09 12:25:46.000000000 +0100
-+++ sftp-server.8	2011-02-06 16:05:51.000000000 +0100
++++ sftp-server.8	2011-07-31 17:37:50.000000000 +0200
 @@ -51,6 +51,20 @@
  .Cm Subsystem
  declaration.
@@ -279,7 +279,7 @@ Index: sftp-server.8
  .Pp
 Index: sftp-server.c
 --- sftp-server.c.orig	2010-12-04 23:02:48.000000000 +0100
-+++ sftp-server.c	2011-02-06 16:05:51.000000000 +0100
++++ sftp-server.c	2011-07-31 17:37:50.000000000 +0200
 @@ -59,6 +59,12 @@
  /* Our verbosity */
  LogLevel log_level = SYSLOG_LEVEL_ERROR;
@@ -570,7 +570,7 @@ Index: sftp-server.c
  	setmode(out, O_BINARY);
 Index: sshd_config.5
 --- sshd_config.5.orig	2010-12-26 04:26:48.000000000 +0100
-+++ sshd_config.5	2011-02-06 16:05:51.000000000 +0100
++++ sshd_config.5	2011-07-31 17:37:50.000000000 +0200
 @@ -646,6 +646,10 @@
  DEBUG and DEBUG1 are equivalent.
  DEBUG2 and DEBUG3 each specify higher levels of debugging output.
@@ -622,7 +622,7 @@ Index: sshd_config.5
  .Xr sshd 8
 Index: sshd_config
 --- sshd_config.orig	2010-09-10 03:20:12.000000000 +0200
-+++ sshd_config	2011-02-06 16:05:51.000000000 +0100
++++ sshd_config	2011-07-31 17:37:50.000000000 +0200
 @@ -111,6 +111,17 @@
  # override default of no subsystems
  Subsystem	sftp	/usr/libexec/sftp-server
