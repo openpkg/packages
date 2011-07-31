@@ -24,7 +24,7 @@
 #   package information
 Name:         recode
 Summary:      Character Set Conversion Tool
-URL:          http://www.gnu.org/software/recode/
+URL:          http://recode.progiciels-bpi.ca/
 Vendor:       Francois Pinard
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      3.6
-Release:      20080101
+Release:      20110731
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/recode/recode-%{version}.tar.gz
