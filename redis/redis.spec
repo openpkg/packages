@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20110723
+Release:      20110731
 
 #   list of sources
 Source0:      http://redis.googlecode.com/files/redis-%{V_dist}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog redis = {
         version   = %{V_dist}
         url       = http://code.google.com/p/redis/downloads/list
-        regex     = redis-(__VER__)\.tar\.gz
+        regex     = redis-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
