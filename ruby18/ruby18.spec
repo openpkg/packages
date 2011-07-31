@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_dst   1.8.7-p72
-%define       V_opkg  1.8.7p72
+%define       V_dst   1.8.7-p352
+%define       V_opkg  1.8.7p352
 
 #   package information
 Name:         ruby18
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090307
+Release:      20110731
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dst}.tar.gz
