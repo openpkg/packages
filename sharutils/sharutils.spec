@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      4.6.3
-Release:      20080101
+Version:      4.9
+Release:      20110731
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/sharutils/REL-%{version}/sharutils-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
