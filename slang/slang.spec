@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 2.1
+%define       V_major 2.2
 %define       V_minor 4
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20080908
+Release:      20110731
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v%{V_major}/slang-%{version}.tar.bz2
