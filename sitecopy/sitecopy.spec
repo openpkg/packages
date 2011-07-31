@@ -24,18 +24,18 @@
 #   package information
 Name:         sitecopy
 Summary:      Interactive Client for HTTP and DAV protocol
-URL:          http://www.lyra.org/sitecopy/
+URL:          http://www.manyfish.co.uk/sitecopy/
 Vendor:       Joe Orton
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      0.16.3
-Release:      20080101
+Version:      0.16.6
+Release:      20110731
 
 #   list of sources
-Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
+Source0:      http://www.manyfish.co.uk/sitecopy/sitecopy-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -49,7 +49,7 @@ PreReq:       openssl, neon, libxml, expat, getopt
 %track
     prog sitecopy = {
         version   = %{version}
-        url       = http://www.lyra.org/sitecopy/
+        url       = http://www.manyfish.co.uk/sitecopy/
         regex     = sitecopy-(__VER__)\.tar\.gz
     }
 
