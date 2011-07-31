@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      LGPL
-Version:      2.10.5
-Release:      20110303
+Version:      3.0.0
+Release:      20110731
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/pub/gnu/gnutls/gnutls-%{version}.tar.bz2
+Source0:      ftp://ftp.gnu.org/pub/gnu/gnutls/gnutls-%{version}.tar.xz
 Patch0:       gnutls.patch
 
 #   build information
@@ -48,8 +48,8 @@ BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
-BuildPreReq:  gcrypt >= 1.2.4, opencdk >= 0.6.4, libtasn1 >= 1.1, lzo, zlib, getopt
-PreReq:       gcrypt >= 1.2.4, opencdk >= 0.6.4, libtasn1 >= 1.1, lzo, zlib, getopt
+BuildPreReq:  gcrypt, opencdk, libtasn1, lzo, zlib, getopt, nettle, p11kit
+PreReq:       gcrypt, opencdk, libtasn1, lzo, zlib, getopt, nettle, p11kit
 
 %description
     GnuTLS is a project that aims to develop a library which provides a
