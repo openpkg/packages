@@ -37,18 +37,6 @@ Index: libraries/libldap_r/tpool.c
 +	return ctx != NULL ? ctx->ltu_id : 0;
  }
  #endif /* LDAP_THREAD_HAVE_TPOOL */
-Index: libraries/liblutil/detach.c
---- libraries/liblutil/detach.c.orig	2011-01-05 00:50:10.000000000 +0100
-+++ libraries/liblutil/detach.c	2011-02-12 10:35:49.000000000 +0100
-@@ -128,7 +128,7 @@
- 
- #ifdef HAVE_SETSID
- 		(void) setsid();
--#elif TIOCNOTTY
-+#elif defined(TIOCNOTTY)
- 		if ( (sd = open( "/dev/tty", O_RDWR )) != -1 ) {
- 			(void) ioctl( sd, TIOCNOTTY, NULL );
- 			(void) close( sd );
 Index: servers/slapd/back-perl/config.c
 --- servers/slapd/back-perl/config.c.orig	2011-01-05 00:50:41.000000000 +0100
 +++ servers/slapd/back-perl/config.c	2011-02-12 10:17:43.000000000 +0100
