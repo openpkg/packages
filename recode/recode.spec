@@ -36,6 +36,7 @@ Release:      20110731
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/recode/recode-%{version}.tar.gz
+Patch0:       recode.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, config
@@ -53,6 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
     %{l_prefix}/bin/config install
 
 %build
