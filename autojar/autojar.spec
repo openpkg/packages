@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      2.0.1
-Release:      20100611
+Version:      2.1
+Release:      20110731
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/autojar/autojar-%{version}.tar.gz
