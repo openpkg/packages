@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  2.21.1
+%define       V_base  2.21
+%define       V_patch 2.21.1
+
 #   package information
 Name:         binutils
 Summary:      GNU Binary Utilities
@@ -31,12 +36,13 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compiler
 License:      GPL
-Version:      2.21
-Release:      20101209
+Version:      %{V_opkg}
+Release:      20110731
 
 #   list of sources
-Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
+Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{V_base}.tar.bz2
 Patch0:       binutils.patch
+Patch1:       ftp://sources.redhat.com/pub/binutils/releases/binutils-%{V_base}-%{V_patch}-patch.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -57,14 +63,15 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog binutils = {
-        version   = %{version}
+        version   = %{V_base}
         url       = ftp://sources.redhat.com/pub/binutils/releases/
         regex     = binutils-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n binutils-%{V_base}
     %patch -p0
+    %patch -p1 -P 1
 
 %build
     #   configure package
