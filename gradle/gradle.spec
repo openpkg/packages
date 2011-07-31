@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.0m3
-%define       V_dist 1.0-milestone-3
+%define       V_opkg 1.0m4
+%define       V_dist 1.0-milestone-4
 
 #   package information
 Name:         gradle
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20110717
+Release:      20110731
 
 #   list of sources
 Source0:      http://gradle.artifactoryonline.com/gradle/distributions/gradle-%{V_dist}-bin.zip
