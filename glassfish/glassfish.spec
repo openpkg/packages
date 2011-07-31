@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      CDDL/GPL
-Version:      3.1
-Release:      20110724
+Version:      3.1.1
+Release:      20110731
 
 #   list of sources
 Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
