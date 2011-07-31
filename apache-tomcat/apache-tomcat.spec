@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      1.2.31
-Release:      20101102
+Version:      1.2.32
+Release:      20110731
 
 #   list of sources
-Source0:      http://www.apache.org/dist/tomcat/tomcat-connectors/jk/source/jk-%{version}/tomcat-connectors-%{version}-src.tar.gz
+Source0:      http://www.apache.org/dist/tomcat/tomcat-connectors/jk/tomcat-connectors-%{version}-src.tar.gz
 Source1:      apache-tomcat.conf
 Source2:      apache-tomcat.workers
 
@@ -53,9 +53,7 @@ PreReq:       apache, apr
 %track
     prog apache-tomcat = {
         version   = %{version}
-        url       = http://www.apache.org/dist/tomcat/tomcat-connectors/jk/source/
-        regex     = jk-(\d+\.\d+\.\d+)/
-        url       = http://www.apache.org/dist/tomcat/tomcat-connectors/jk/source/jk-__NEWVER__/
+        url       = http://www.apache.org/dist/tomcat/tomcat-connectors/jk/
         regex     = tomcat-connectors-(__VER__)-src\.tar\.gz
     }
 
