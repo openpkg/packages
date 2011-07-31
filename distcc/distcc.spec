@@ -24,21 +24,21 @@
 #   package information
 Name:         distcc
 Summary:      Distributing C Compiler Framework
-URL:          http://distcc.samba.org/
+URL:          http://code.google.com/p/distcc/
 Vendor:       Martin Pool
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      2.18.3
-Release:      20080101
+Version:      3.1
+Release:      20110731
 
 #   package option
 %option       with_x11 no
 
 #   list of sources
-Source0:      http://distcc.samba.org/ftp/distcc/distcc-%{version}.tar.bz2
+Source0:      http://distcc.googlecode.com/files/distcc-%{version}.tar.bz2
 Source1:      rc.distcc
 Patch0:       distcc.patch
 
@@ -63,7 +63,7 @@ PreReq:       X11, gtk2
 %track
     prog distcc = {
         version   = %{version}
-        url       = http://distcc.samba.org/download.html
+        url       = http://code.google.com/p/distcc/downloads/list
         regex     = distcc-(__VER__)\.tar\.bz2
     }
 
@@ -82,7 +82,8 @@ PreReq:       X11, gtk2
 %if "%{with_x11}" == "yes"
         --with-gtk \
 %endif
-        --with-included-popt
+        --with-included-popt \
+        --disable-Werror
 
     #   build program
     %{l_make} %{l_mflags -O}

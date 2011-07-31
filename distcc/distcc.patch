@@ -1,14 +1,28 @@
-Index: Makefile.in
---- Makefile.in.orig	2003-11-28 01:28:29.000000000 +0100
-+++ Makefile.in	2003-12-19 12:02:16.000000000 +0100
-@@ -378,8 +378,8 @@
+Index: src/compile.c
+--- src/compile.c.orig	2008-12-02 22:50:25.000000000 +0100
++++ src/compile.c	2011-07-31 18:34:00.000000000 +0200
+@@ -778,7 +778,7 @@
  
- distccmon-gnome@EXEEXT@: $(mon_obj) $(gnome_obj)
- 	$(CC) -o $@ $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $(LIBS)	\
--		$(GNOME_CFLAGS) $(GNOME_LIBS)			\
--		$(mon_obj) $(gnome_obj)
-+		$(GNOME_CFLAGS) \
-+		$(mon_obj) $(gnome_obj) $(GNOME_LIBS)
+         rs_log(RS_LOG_INFO|RS_LOG_NONAME,
+                "elapsed compilation time %ld.%06lds",
+-               delta.tv_sec, (long) delta.tv_usec);
++               (long int) delta.tv_sec, (long int) delta.tv_usec);
+     }
  
+     return ret;
+Index: src/exec.c
+--- src/exec.c.orig	2008-12-02 22:50:24.000000000 +0100
++++ src/exec.c	2011-07-31 18:34:38.000000000 +0200
+@@ -491,9 +491,9 @@
+         rs_log_info("%s times: user %ld.%06lds, system %ld.%06lds, "
+                     "%ld minflt, %ld majflt",
+                     what,
+-                    ru.ru_utime.tv_sec, (long) ru.ru_utime.tv_usec,
+-                    ru.ru_stime.tv_sec, (long) ru.ru_stime.tv_usec,
+-                    ru.ru_minflt, ru.ru_majflt);
++                    (long int) ru.ru_utime.tv_sec, (long int) ru.ru_utime.tv_usec,
++                    (long int) ru.ru_stime.tv_sec, (long int) ru.ru_stime.tv_usec,
++                    (long int) ru.ru_minflt, (long int) ru.ru_majflt);
  
- ## Dist targets
+         return 0;
+     }
