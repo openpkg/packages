@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20110513
+Release:      20110731
 
 #   list of sources
 Source0:      http://download.zeromq.org/zeromq-%{V_dist}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog zmq = {
         version   = %{V_dist}
         url       = http://www.zeromq.org/area:download
-        regex     = zeromq-(__VER__)\.tar\.gz
+        regex     = zeromq-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
