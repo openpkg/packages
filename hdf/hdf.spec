@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 5
-%define       V_minor 1.8.6
+%define       V_minor 1.8.7
 
 #   package information
 Name:         hdf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20110217
+Release:      20110731
 
 #   list of sources
 Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}.tar.gz
