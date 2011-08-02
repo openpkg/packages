@@ -1,6 +1,6 @@
 Index: src/makefile
---- src/makefile.orig	2011-07-03 21:33:30.000000000 +0200
-+++ src/makefile	2011-07-04 19:19:43.000000000 +0200
+--- src/makefile.orig	2011-07-30 10:22:49.000000000 +0200
++++ src/makefile	2011-08-02 23:15:07.000000000 +0200
 @@ -4,7 +4,7 @@
  #   make
  # If you are under windows you should use MinGW with mk_mingw.mak, mk_nmake.mak or mk_msys.mak instead.
@@ -16,9 +16,9 @@ Index: src/makefile
  # CFLAGS = -O2 -g -x c++ -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
 -CFLAGS = -O2 -g -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
 +# CFLAGS = -O2 -g -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
+ # CFLAGS = -O2 -g -std=c99 -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -Wall
- # CFLAGS = -O2 -g -pg -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
 @@ -181,7 +181,7 @@
  	echo "#define COMP_DATA_LIB \"$(COMP_DATA_LIB)\"" >> version.h
  	echo "#define COMPILER_LIB \"$(COMPILER_LIB)\"" >> version.h
