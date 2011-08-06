@@ -31,12 +31,13 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      1.7.6
-Release:      20100614
+Version:      1.7.8
+Release:      20110806
 
 #   list of sources
 Source0:      http://www.openwall.com/john/g/john-%{version}.tar.gz
-Patch0:       john.patch
+Patch0:       http://www.openwall.com/john/g/john-%{version}-jumbo-5.diff.gz
+Patch1:       john.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -57,10 +58,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p0
-    %{l_shtool} subst %{l_value -s -a} src/params.h
+    %patch -p1
+    %patch -p0 -P 1
 
 %build
+    %{l_shtool} subst %{l_value -s -a} src/params.h
+    %{l_shtool} subst -e 's;-lcrypto -lssl;-lssl -lcrypto;' src/Makefile
+    %{l_shtool} subst -e 's;/usr/local;%{l_prefix};g' src/Makefile
     ( cd src
       platform="generic"
       case "%{l_platform -t}" in
