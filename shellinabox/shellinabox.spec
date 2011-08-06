@@ -36,6 +36,7 @@ Release:      20110806
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/shellinabox/shellinabox-%{version}.tar.gz
+Source1:      rc.shellinabox
 Patch0:       shellinabox.patch
 
 #   build information
@@ -62,6 +63,7 @@ PreReq:       openssl
     %patch -p0
 
 %build
+    #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -70,19 +72,52 @@ PreReq:       openssl
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --enable-ssl
+
+    #   build program
     %{l_make} %{l_mflags}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/shellinabox
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/doc/shellinabox/*.css \
         $RPM_BUILD_ROOT%{l_prefix}/share/shellinabox
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.shellinabox} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   create run-time directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/shellinabox
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/shellinabox'
 
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} shellinabox status 2>/dev/null`
+    [ ".$shellinabox_active" = .yes ] && %{l_rc} shellinabox restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} shellinabox stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/shellinabox/* >/dev/null 2>&1 || true
+    exit 0
 
