@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      2.10
-Release:      20091122
+Release:      20110806
 
 #   list of sources
 Source0:      http://shellinabox.googlecode.com/files/shellinabox-%{version}.tar.gz
@@ -68,7 +68,8 @@ PreReq:       openssl
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --enable-ssl
     %{l_make} %{l_mflags}
 
 %install
