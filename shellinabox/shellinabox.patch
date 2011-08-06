@@ -1,14 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2009-11-21 23:47:39.000000000 +0100
 +++ Makefile.in	2011-08-06 10:16:29.000000000 +0200
-@@ -372,6 +372,7 @@
-                          i[0-9]86) echo '-O elf32-i386 -B i386';;             \
-                          x86_64)   echo '-O elf64-x86-64 -B i386:x86-64';;    \
-                          arm*)     echo '-O elf32-littlearm -B arm';;         \
-+                          sparc64)  echo '-O elf64-sparc -B sparc';;         \
-                        esac
- 
- renamesymbols = \
 @@ -1218,8 +1219,6 @@
  	  sed -e '/^#ifdef  *DPKGBUILD$$/,/^#endif$$/d';                      \
  	fi |                                                                  \
@@ -40,16 +32,3 @@ Index: libhttp/server.c
  #include <fcntl.h>
  #include <netinet/in.h>
  #include <stdlib.h>
-Index: libhttp/ssl.c
---- libhttp/ssl.c.orig	2009-11-18 17:55:51.000000000 +0100
-+++ libhttp/ssl.c	2011-08-06 10:16:29.000000000 +0200
-@@ -626,6 +626,9 @@
-     return -1;
-   }
-   struct hostent *he = gethostbyname(name);
-+  if (!he) {
-+    return -1;
-+  }
-   *ret               = *he;
-   if (result) {
-     *result          = ret;

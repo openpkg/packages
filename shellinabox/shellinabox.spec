@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      2.10
+Version:      20110806
 Release:      20110806
 
 #   list of sources
-Source0:      http://shellinabox.googlecode.com/files/shellinabox-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/shellinabox/shellinabox-%{version}.tar.gz
 Patch0:       shellinabox.patch
 
 #   build information
@@ -58,7 +58,7 @@ PreReq:       openssl
     }
 
 %prep
-    %setup -q
+    %setup -q -n shellinabox
     %patch -p0
 
 %build
@@ -75,6 +75,10 @@ PreReq:       openssl
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/shellinabox
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/doc/shellinabox/*.css \
+        $RPM_BUILD_ROOT%{l_prefix}/share/shellinabox
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
