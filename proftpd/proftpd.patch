@@ -11,18 +11,6 @@ Index: contrib/Makefile.in
 +	$(INSTALL) -m 0755 ftpasswd $(DESTDIR)$(bindir)/ftpasswd
 +	$(INSTALL) -m 0755 ftpmail $(DESTDIR)$(bindir)/ftpmail
 +	$(INSTALL) -m 0755 ftpquota $(DESTDIR)$(bindir)/ftpquota
-Index: mod_exec/mod_exec.c
---- mod_exec/mod_exec.c.orig	2008-11-14 16:32:42.000000000 +0100
-+++ mod_exec/mod_exec.c	2011-07-31 18:09:02.000000000 +0200
-@@ -212,7 +212,7 @@
- 
-   pr_signals_block();
-   PRIVS_ROOT
--  res = log_openfile(exec_logname, &exec_logfd, 0640);
-+  res = pr_log_openfile(exec_logname, &exec_logfd, 0640);
-   PRIVS_RELINQUISH
-   pr_signals_unblock();
- 
 Index: mod_otp/mod_otp.c
 --- mod_otp/mod_otp.c.orig	2006-12-06 17:13:06.000000000 +0100
 +++ mod_otp/mod_otp.c	2011-07-31 18:09:02.000000000 +0200

@@ -23,7 +23,6 @@
 
 #   package version
 %define       V_proftpd         1.3.4rc2
-%define       V_mod_exec        0.9.6
 %define       V_mod_otp         0.9.1
 %define       V_mod_shaper      0.6.5
 %define       V_mod_sql_sqlite  0.2
@@ -75,25 +74,24 @@ Release:      20110807
 
 #   list of sources
 Source0:      ftp://ftp.proftpd.org/distrib/source/proftpd-%{V_proftpd}.tar.bz2
-Source1:      http://www.castaglia.net/proftpd/modules/proftpd-mod-exec-%{V_mod_exec}.tar.gz
-Source2:      http://www.castaglia.net/proftpd/modules/proftpd-mod-otp-%{V_mod_otp}.tar.gz
-Source3:      http://www.castaglia.net/proftpd/modules/proftpd-mod-shaper-%{V_mod_shaper}.tar.gz
-Source4:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-sqlite-%{V_mod_sql_sqlite}.tar.gz
-Source5:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-odbc-%{V_mod_sql_odbc}.tar.gz
-Source6:      http://www.castaglia.net/proftpd/modules/proftpd-mod-time-%{V_mod_time}.tar.gz
-Source7:      http://www.castaglia.net/proftpd/modules/proftpd-mod-vroot-%{V_mod_vroot}.tar.gz
-Source8:      http://switch.dl.sourceforge.net/gssmod/mod_gss-%{V_mod_gss}.tar.gz
-Source9:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sftp-%{V_mod_sftp}.tar.gz
-Source10:     http://www.castaglia.net/proftpd/modules/proftpd-mod-sftp-sql-%{V_mod_sftp_sql}.tar.gz
-Source11:     http://www.castaglia.net/proftpd/modules/proftpd-mod-md5-%{V_mod_md5}.tar.gz
-Source12:     proftpd.conf
-Source13:     proftpd.msg.goaway
-Source14:     proftpd.msg.login
-Source15:     rc.proftpd
+Source1:      http://www.castaglia.net/proftpd/modules/proftpd-mod-otp-%{V_mod_otp}.tar.gz
+Source2:      http://www.castaglia.net/proftpd/modules/proftpd-mod-shaper-%{V_mod_shaper}.tar.gz
+Source3:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-sqlite-%{V_mod_sql_sqlite}.tar.gz
+Source4:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-odbc-%{V_mod_sql_odbc}.tar.gz
+Source5:      http://www.castaglia.net/proftpd/modules/proftpd-mod-time-%{V_mod_time}.tar.gz
+Source6:      http://www.castaglia.net/proftpd/modules/proftpd-mod-vroot-%{V_mod_vroot}.tar.gz
+Source7:      http://switch.dl.sourceforge.net/gssmod/mod_gss-%{V_mod_gss}.tar.gz
+Source8:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sftp-%{V_mod_sftp}.tar.gz
+Source9:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sftp-sql-%{V_mod_sftp_sql}.tar.gz
+Source10:     http://www.castaglia.net/proftpd/modules/proftpd-mod-md5-%{V_mod_md5}.tar.gz
+Source11:     proftpd.conf
+Source12:     proftpd.msg.goaway
+Source13:     proftpd.msg.login
+Source14:     rc.proftpd
 Patch0:       proftpd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, getopt
 PreReq:       ncurses, getopt
@@ -161,11 +159,6 @@ PreReq:       openssl
         url       = ftp://ftp.proftpd.org/distrib/source/
         regex     = proftpd-(\d+\.\d+\.\d+(?:rc\d+|[a-z]?))\.tar\.bz2
     }
-    prog proftpd:mod_exec = {
-        version   = %{V_mod_exec}
-        url       = http://www.castaglia.net/proftpd/
-        regex     = proftpd-mod-exec-(__VER__)\.tar\.gz
-    }
     prog proftpd:mod_shaper = {
         version   = %{V_mod_shaper}
         url       = http://www.castaglia.net/proftpd/
@@ -224,7 +217,6 @@ PreReq:       openssl
     %setup -q -D -T -a 8
     %setup -q -D -T -a 9
     %setup -q -D -T -a 10
-    %setup -q -D -T -a 11
     %patch -p0
 
     %{l_shtool} subst \
@@ -289,9 +281,6 @@ PreReq:       openssl
 %endif
 
     #   prepare optional add-on modules
-%if "%{with_exec}" == "yes"
-    cp mod_exec/mod_exec.c contrib/
-%endif
 %if "%{with_time}" == "yes"
     cp mod_time/mod_time.c contrib/
 %endif
@@ -404,7 +393,7 @@ PreReq:       openssl
     MOD="$MOD:mod_md5"
 %endif
     export CC="%{l_cc}"
-    export CFLAGS="%{l_cflags -O}"
+    export CFLAGS="%{l_cflags -O} -Wno-unused-but-set-variable"
     export CPPFLAGS="%{l_cppflags ncurses}"
     export LDFLAGS="%{l_ldflags}"
     export LIBS="-lgetopt"
