@@ -1,42 +1,36 @@
 Index: configure
---- configure.orig	2009-06-30 22:51:53 +0200
-+++ configure	2009-07-01 10:46:05 +0200
-@@ -4306,13 +4306,7 @@
- if $ac_preproc_ok; then
-   :
+--- configure.orig	2011-08-07 19:49:02.000000000 +0200
++++ configure	2011-08-07 23:17:50.000000000 +0200
+@@ -4682,10 +4682,7 @@
+ if $ac_preproc_ok; then :
+ 
  else
--  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
 -$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
--{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&5
--$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&2;}
--   { (exit 1); exit 1; }; }; }
-+  :
+-as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details" "$LINENO" 5; }
++    :
  fi
  
  ac_ext=c
 Index: libcharset/configure
---- libcharset/configure.orig	2009-06-30 22:52:12 +0200
-+++ libcharset/configure	2009-07-01 10:46:05 +0200
-@@ -3199,13 +3199,7 @@
- if $ac_preproc_ok; then
-   :
+--- libcharset/configure.orig	2011-08-07 19:49:19.000000000 +0200
++++ libcharset/configure	2011-08-07 23:18:04.000000000 +0200
+@@ -3120,10 +3120,7 @@
+ if $ac_preproc_ok; then :
+ 
  else
--  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
 -$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
--{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&5
--$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&2;}
--   { (exit 1); exit 1; }; }; }
-+  :
+-as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details" "$LINENO" 5; }
++    :
  fi
  
  ac_ext=c
 Index: src/Makefile.in
---- src/Makefile.in.orig	2009-06-21 13:17:33 +0200
-+++ src/Makefile.in	2009-07-01 10:51:16 +0200
+--- src/Makefile.in.orig	2011-06-04 19:05:58.000000000 +0200
++++ src/Makefile.in	2011-08-07 23:11:21.000000000 +0200
 @@ -111,11 +111,7 @@
  # ../lib/libiconv.la entirely.
  install : all force
