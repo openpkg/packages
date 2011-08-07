@@ -46,9 +46,12 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20110731
+Release:      20110807
 
 #   package options
+%option       with_exec       no
+%option       with_time       no
+%option       with_vroot      no
 %option       with_ifsession  no
 %option       with_ctrls      no
 %option       with_radius     no
@@ -286,11 +289,21 @@ PreReq:       openssl
 %endif
 
     #   prepare optional add-on modules
+%if "%{with_exec}" == "yes"
     cp mod_exec/mod_exec.c contrib/
-    cp mod_sql_sqlite/mod_sql_sqlite.c contrib/
-    cp mod_sql_odbc/mod_sql_odbc.[ch] contrib/
+%endif
+%if "%{with_time}" == "yes"
     cp mod_time/mod_time.c contrib/
+%endif
+%if "%{with_vroot}" == "yes"
     cp mod_vroot/mod_vroot.c contrib/
+%endif
+%if "%{with_sqlite}" == "yes"
+    cp mod_sql_sqlite/mod_sql_sqlite.c contrib/
+%endif
+%if "%{with_odbc}" == "yes"
+    cp mod_sql_odbc/mod_sql_odbc.[ch] contrib/
+%endif
 %if "%{with_ctrls}" == "yes"
     cp mod_shaper/mod_shaper.c contrib/
 %endif
@@ -324,23 +337,24 @@ PreReq:       openssl
 %endif
 
 %build
-    #   make non-standard "rundir" the same as standard "sysconfdir"
-    %{l_shtool} subst \
-        -e 's;^\(rundir=@localstatedir@\)/proftpd;\1;' \
-        Make.rules.in
-    %{l_shtool} subst \
-        -e 's;^\(#define PR_RUN_DIR "`eval echo "${localstatedir}\)/proftpd;\1;' \
-        configure
-
     #   write shutdown message file to OpenPKG instance, not outside
     %{l_shtool} subst \
         -e 's;\(#define PR_SHUTMSG_PATH.*"\)\(/etc/\)\(shutmsg\)";\1%{l_prefix}\2proftpd/\3";' \
         include/default_paths.h
 
     #   configure the ProFTPd source tree
-    MOD="mod_ratio:mod_readme:mod_exec:mod_time:mod_vroot"
+    MOD="mod_ratio:mod_readme"
     MOD_INC="%{l_prefix}/include"
     MOD_LIB="%{l_prefix}/lib"
+%if "%{with_exec}" == "yes"
+    MOD="$MOD:mod_exec"
+%endif
+%if "%{with_time}" == "yes"
+    MOD="$MOD:mod_time"
+%endif
+%if "%{with_vroot}" == "yes"
+    MOD="$MOD:mod_vroot"
+%endif
 %if "%{with_ifsession}" == "yes"
     MOD="$MOD:mod_ifsession"
 %endif
