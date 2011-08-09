@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20110808
+Release:      20110809
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/python-ldap/python-ldap-%{V_python_ldap}.tar.gz
@@ -44,8 +44,8 @@ Source0:      http://pypi.python.org/packages/source/p/python-ldap/python-ldap-%
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, python-setup
 PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
-BuildPreReq:  openldap
-PreReq:       openldap
+BuildPreReq:  openldap, sasl
+PreReq:       openldap, sasl
 
 %description
     This is a set of Python extension modules for LDAP.
