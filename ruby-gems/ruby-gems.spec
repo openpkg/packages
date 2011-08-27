@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_rubygem          1.8.9
+%define       V_rubygem          1.8.10
 %define       V_rubygem_area_id  126
-%define       V_rubygem_file_id  75296
+%define       V_rubygem_file_id  75309
 
 #   package information
 Name:         ruby-gems
