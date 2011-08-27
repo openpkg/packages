@@ -148,7 +148,7 @@
 %define       V_module_sections            6.x-1.4
 %define       V_module_services            6.x-2.4
 %define       V_module_shadowbox           6.x-4.2
-%define       V_module_shoutbox            6.x-2.6
+%define       V_module_shoutbox            6.x-2.7
 %define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_slideshow_creator   6.x-1.38
 %define       V_module_splash              6.x-2.6
