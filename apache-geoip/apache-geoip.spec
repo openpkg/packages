@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      1.2.5
-Release:      20080815
+Version:      1.2.7
+Release:      20110827
 
 #   list of sources
 Source0:      http://www.maxmind.com/download/geoip/api/mod_geoip2/mod_geoip2_%{version}.tar.gz
@@ -41,8 +41,8 @@ Source1:      apache-geoip.conf
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
 PreReq:       OpenPKG, openpkg >= 20100101, apache
-BuildPreReq:  geoip >= 1.4.3
-PreReq:       geoip >= 1.4.3
+BuildPreReq:  geoip >= 1.4.8
+PreReq:       geoip >= 1.4.8
 
 %description
     This is the GeoIP extension module for the Apache HTTP webserver.
