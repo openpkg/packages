@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base       3.02
-%define       V_patchlevel 5
+%define       V_base       3.03
+%define       V_patchlevel 0
 
 #   package information
 Name:         xpdf
@@ -36,18 +36,13 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20101022
+Release:      20110827
 
 #   package options
-%option       with_x11  yes
+%option       with_x11  no
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
-Patch0:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl1.patch
-Patch1:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl2.patch
-Patch2:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl3.patch
-Patch3:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl4.patch
-Patch4:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl5.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -79,11 +74,6 @@ PreReq:       X11, xpm, openmotif
 
 %prep
     %setup -q -n xpdf-%{V_base}
-    %patch -p1 -P 0
-    %patch -p1 -P 1
-    %patch -p1 -P 2
-    %patch -p1 -P 3
-    %patch -p1 -P 4
 
 %build
     CC="%{l_cc}" \
