@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      3.1.4
-Release:      20110201
+Version:      3.2.0
+Release:      20110827
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.cfengine.org/tarballs/cfengine-%{version}.tar.gz
+Source0:      http://cfengine.com/source_code/download?file=cfengine-%{version}.tar.gz
 Source1:      rc.cfengine
 Source2:      fsl.cfengine
 
