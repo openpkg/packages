@@ -34,7 +34,7 @@
 %define       V_rcs_parser      0.03
 %define       V_text_diff       1.37
 %define       V_text_patch      1.8
-%define       V_svn_look        0.24
+%define       V_svn_look        0.25
 %define       V_mtn_automate    1.01
 
 #   package information
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110731
+Release:      20110827
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/T/TY/TYEMQ/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
@@ -64,7 +64,6 @@ Source9:      http://www.cpan.org/authors/id/A/AD/ADAMK/Text-Diff-%{V_text_diff}
 Source10:     http://www.cpan.org/authors/id/C/CA/CADE/Text-Patch-%{V_text_patch}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/SVN/SVN-Look-%{V_svn_look}.tar.gz
 Source12:     http://www.cpan.org/authors/id/A/AE/AECOOPER/monotone/Monotone-AutomateStdio-%{V_mtn_automate}.tar.gz
-Patch0:       perl-vcs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -169,7 +168,6 @@ PreReq:       perl-net
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
-    %patch -p0
 
 %build
 
