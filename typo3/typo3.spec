@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      4.5.4
-Release:      20110728
+Version:      4.5.5
+Release:      20110827
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/typo3/typo3_src-%{version}.tar.gz
