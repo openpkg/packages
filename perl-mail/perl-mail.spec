@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                    5.14
 %define       V_mail_box                2.101
-%define       V_mail_imapclient         3.28
+%define       V_mail_imapclient         3.29
 %define       V_mail_mbox_messageparser 1.5002
 %define       V_mail_mboxparser         0.55
 %define       V_mail_sender             0.8.16
