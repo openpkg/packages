@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      0.4.10
-Release:      20110723
+Version:      0.5.4
+Release:      20110827
 
 #   list of sources
-Source0:      http://nodejs.org/dist/node-v%{version}.tar.gz
+Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
+Patch0:       node.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake, make, gcc, python
@@ -57,6 +58,7 @@ PreReq:       openssl, libexecinfo
 
 %prep
     %setup -q -n node-v%{version}
+    %patch -p0
 
 %build
     %{l_shtool} subst \
