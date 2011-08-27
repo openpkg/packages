@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2011-06-04 00:08:34.000000000 +0200
-+++ Makefile	2011-06-04 11:05:33.000000000 +0200
+--- Makefile.orig	2011-08-18 22:11:48.000000000 +0200
++++ Makefile	2011-08-27 10:22:21.000000000 +0200
 @@ -4,7 +4,7 @@
  USELIBWRAP=	# Use libwrap?
  PREFIX=/usr/local
@@ -20,22 +20,22 @@ Index: Makefile
  LIBS=
  OBJS=common.o
  
-@@ -24,22 +25,21 @@
+@@ -24,22 +25,22 @@
  all: sslh $(MAN)
  
  .c.o: *.h
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -c $<
--
 +	$(CC) $(CFLAGS) $(CPPFLAGS) -c $<
+ 
  
  sslh: $(OBJS) sslh-fork sslh-select
  
- sslh-fork: $(OBJS) sslh-fork.o Makefile
+ sslh-fork: $(OBJS) sslh-fork.o Makefile common.h
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -o sslh-fork sslh-fork.o $(OBJS) $(LIBS)
 +	$(CC) $(CFLAGS) $(LDFLAGS) -o sslh-fork sslh-fork.o $(OBJS) $(LIBS)
  	strip sslh-fork
  
- sslh-select: $(OBJS) sslh-select.o Makefile
+ sslh-select: $(OBJS) sslh-select.o Makefile common.h 
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -o sslh-select sslh-select.o $(OBJS) $(LIBS)
 +	$(CC) $(CFLAGS) $(LDFLAGS) -o sslh-select sslh-select.o $(OBJS) $(LIBS)
  	strip sslh-select
