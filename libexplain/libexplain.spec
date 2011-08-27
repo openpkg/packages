@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      0.45.D001
-Release:      20110731
+Version:      0.46.D001
+Release:      20110827
 
 #   list of sources
 Source0:      http://libexplain.sourceforge.net/libexplain-%{version}.tar.gz
