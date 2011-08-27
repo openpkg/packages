@@ -148,9 +148,9 @@ Index: DBD-Sybase-1.12/dbdimp.c
  
  #if USE_CSLIB_CB
  	if (cs_config(context, CS_SET, CS_MESSAGE_CB,
-Index: DBD-mysql-4.019/dbdimp.h
---- DBD-mysql-4.019/dbdimp.h.orig	2010-07-10 16:53:52.000000000 +0200
-+++ DBD-mysql-4.019/dbdimp.h	2010-12-19 11:19:59.000000000 +0100
+Index: DBD-mysql-4.020/dbdimp.h
+--- DBD-mysql-4.020/dbdimp.h.orig	2010-07-10 16:53:52.000000000 +0200
++++ DBD-mysql-4.020/dbdimp.h	2010-12-19 11:19:59.000000000 +0100
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
