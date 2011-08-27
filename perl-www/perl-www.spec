@@ -60,7 +60,7 @@
 %define       V_cgi_pathrequest                       1.19
 %define       V_fcgi                                  0.73
 %define       V_rpc_xml                               0.76
-%define       V_soap_lite                             0.712
+%define       V_soap_lite                             0.714
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_www_curl                              4.15
