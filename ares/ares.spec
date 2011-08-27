@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT
-Version:      1.7.4
-Release:      20101209
+Version:      1.7.5
+Release:      20110827
 
 #   list of sources
-Source0:      http://c-ares.haxx.se/c-ares-%{version}.tar.gz
+Source0:      http://c-ares.haxx.se/download/c-ares-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
