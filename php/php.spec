@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_php                     5.3.6
+%define       V_php                     5.3.8
 %define       V_php_suhosin_p           5.3.4-0.9.10
 %define       V_php_suhosin_e           0.9.32.1
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20110318
+Release:      20110827
 
 #   package options
 %option       with_suhosin              no
