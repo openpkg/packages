@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      1.7.0
-Release:      20101023
+Release:      20110828
 
 #   package options
 %option       with_kerberos  no
@@ -40,6 +40,7 @@ Release:      20101023
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gsasl/libgsasl-%{version}.tar.gz
+Patch0:       libgsasl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -70,6 +71,7 @@ PreReq:       libntlm
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
