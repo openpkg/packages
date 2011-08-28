@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_external 0.6.4
-%define       V_internal b4604.g4608
+%define       V_external 0.6.6
+%define       V_internal b4741.g4745
 
 #   package information
 Name:         axl
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        XML
 License:      LGPL
 Version:      %{V_external}
-Release:      20110129
+Release:      20110828
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/vortexlibrary/axl-%{V_external}.%{V_internal}.tar.gz
+Source0:      http://vortexlibrary.googlecode.com/files/axl-%{V_external}.%{V_internal}.tar.gz
 Patch0:       axl.patch
 
 #   build information
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog axl = {
         version   = %{V_external}.%{V_internal}
-        url       = http://sourceforge.net/projects/vortexlibrary/files/
+        url       = http://code.google.com/p/vortexlibrary/downloads/list
         regex     = axl-(__VER__)\.tar\.gz
     }
 
@@ -66,6 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-py-axl \
         --disable-axl-doc \
         --disable-axl-test \
         --disable-shared

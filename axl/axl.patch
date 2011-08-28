@@ -1,12 +1,12 @@
 Index: configure
---- configure.orig	2009-09-03 15:36:48 +0200
-+++ configure	2009-09-13 10:29:56 +0200
-@@ -21396,7 +21396,7 @@
- 
- 
- 
--if test "x$python_devel_found" = "xyes"; then
-+if false; then
+--- configure.orig	2011-08-23 10:19:03.000000000 +0200
++++ configure	2011-08-28 08:02:32.000000000 +0200
+@@ -11028,7 +11028,7 @@
+    fi
+    echo "Python install dir OK: $python_dir_temp"
+ fi
+- if test "x$python_devel_found" = "xyes"; then
++ if false; then
    ENABLE_PY_AXL_TRUE=
    ENABLE_PY_AXL_FALSE='#'
  else
