@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      3.50
-Release:      20100507
+Version:      3.60
+Release:      20110828
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
