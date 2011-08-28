@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_external 1.1.8
-%define       V_internal b4662.g4666
+%define       V_external 1.1.9
+%define       V_internal b4736.g4736
 
 #   package information
 Name:         vortex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20110625
+Release:      20110828
 
 #   package options
 %option       with_ssl     yes
@@ -44,7 +44,7 @@ Release:      20110625
 %option       with_xmlrpc  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/vortexlibrary/vortex-%{V_external}.%{V_internal}.tar.gz
+Source0:      http://vortexlibrary.googlecode.com/files/vortex-%{V_external}.%{V_internal}.tar.gz
 Patch0:       vortex.patch
 
 #   build information
@@ -70,7 +70,7 @@ PreReq:       libgsasl
 %track
     prog vortex = {
         version   = %{V_external}.%{V_internal}
-        url       = http://sourceforge.net/projects/vortexlibrary/files/
+        url       = http://code.google.com/p/vortexlibrary/downloads/list
         regex     = vortex-(__VER__)\.tar\.gz
     }
 
