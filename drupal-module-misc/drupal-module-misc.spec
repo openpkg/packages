@@ -144,7 +144,7 @@
 %define       V_module_revisiontags        6.x-1.1
 %define       V_module_scheduler           6.x-1.8
 %define       V_module_schema              6.x-1.7
-%define       V_module_search404           6.x-1.10
+%define       V_module_search404           6.x-1.11
 %define       V_module_sections            6.x-1.4
 %define       V_module_services            6.x-2.4
 %define       V_module_shadowbox           6.x-4.2
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20110827
+Release:      20110829
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
