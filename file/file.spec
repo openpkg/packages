@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      %{V_api_c}
-Release:      20110613
+Release:      20110831
 
 #   package options
 %option       with_perl  no

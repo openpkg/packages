@@ -1,7 +1,19 @@
+Index: configure
+--- configure.orig	2011-05-11 03:20:16.000000000 +0200
++++ configure	2011-08-31 11:46:06.000000000 +0200
+@@ -2601,7 +2601,7 @@
+ fi
+ 
+ 
+-pkgdatadir='$(datadir)/misc'
++pkgdatadir='$(datadir)/file'
+ 
+ 
+  if test x$fsect = x5; then
 Index: src/apprentice.c
---- src/apprentice.c.orig	2011-01-17 17:39:19.000000000 +0100
-+++ src/apprentice.c	2011-01-18 08:31:57.000000000 +0100
-@@ -876,7 +876,7 @@
+--- src/apprentice.c.orig	2011-05-10 19:08:13.000000000 +0200
++++ src/apprentice.c	2011-08-31 11:45:51.000000000 +0200
+@@ -881,7 +881,7 @@
  	for (i = 0; i < marraycount; i++)
  		mentrycount += marray[i].cont_count;
  
@@ -11,9 +23,9 @@ Index: src/apprentice.c
  		file_oomem(ms, slen);
  		errs++;
 Index: src/compress.c
---- src/compress.c.orig	2010-07-21 18:47:17.000000000 +0200
-+++ src/compress.c	2011-01-18 08:36:23.000000000 +0100
-@@ -168,7 +168,7 @@
+--- src/compress.c.orig	2011-04-07 21:20:30.000000000 +0200
++++ src/compress.c	2011-08-31 11:45:51.000000000 +0200
+@@ -169,7 +169,7 @@
   * `safe' read for sockets and pipes.
   */
  protected ssize_t
@@ -22,7 +34,7 @@ Index: src/compress.c
  {
  	ssize_t rv;
  #ifdef FD_ZERO
-@@ -269,7 +269,7 @@
+@@ -270,7 +270,7 @@
  	if (swrite(tfd, startbuf, nbytes) != (ssize_t)nbytes)
  		r = 1;
  	else {
@@ -31,7 +43,7 @@ Index: src/compress.c
  			if (swrite(tfd, buf, (size_t)r) != r)
  				break;
  	}
-@@ -472,7 +472,7 @@
+@@ -473,7 +473,7 @@
  			n = 0;
  			goto err;
  		}
@@ -41,9 +53,9 @@ Index: src/compress.c
  			(void)fprintf(stderr, "Read failed (%s)\n",
  			    strerror(errno));
 Index: src/file.h
---- src/file.h.orig	2011-01-05 00:41:47.000000000 +0100
-+++ src/file.h	2011-01-18 08:31:57.000000000 +0100
-@@ -423,7 +423,7 @@
+--- src/file.h.orig	2011-04-07 21:20:30.000000000 +0200
++++ src/file.h	2011-08-31 11:45:51.000000000 +0200
+@@ -425,7 +425,7 @@
  protected void file_showstr(FILE *, const char *, size_t);
  protected size_t file_mbswidth(const char *);
  protected const char *file_getbuffer(struct magic_set *);
@@ -52,7 +64,7 @@ Index: src/file.h
  protected int file_check_mem(struct magic_set *, unsigned int);
  protected int file_looks_utf8(const unsigned char *, size_t, unichar *,
      size_t *);
-@@ -452,9 +452,11 @@
+@@ -454,9 +454,11 @@
  #endif
  
  #ifndef HAVE_VASPRINTF
@@ -65,8 +77,8 @@ Index: src/file.h
  #endif
  
 Index: src/funcs.c
---- src/funcs.c.orig	2010-07-21 18:47:17.000000000 +0200
-+++ src/funcs.c	2011-01-18 08:31:57.000000000 +0100
+--- src/funcs.c.orig	2011-05-11 03:02:41.000000000 +0200
++++ src/funcs.c	2011-08-31 11:45:51.000000000 +0200
 @@ -34,6 +34,7 @@
  #include <stdarg.h>
  #include <stdlib.h>
@@ -75,9 +87,9 @@ Index: src/funcs.c
  #include <ctype.h>
  #if defined(HAVE_WCHAR_H)
  #include <wchar.h>
-@@ -425,3 +426,108 @@
- #endif /* ENABLE_CONDITIONALS */
- 	return 0;
+@@ -458,3 +459,108 @@
+ 		return nm;
+ 	}
  }
 +
 +/*
@@ -185,8 +197,8 @@ Index: src/funcs.c
 +#endif
 +
 Index: src/getopt_long.h
---- src/getopt_long.h.orig	2011-01-18 08:31:57.000000000 +0100
-+++ src/getopt_long.h	2011-01-18 08:31:57.000000000 +0100
+--- src/getopt_long.h.orig	2011-08-31 11:45:51.000000000 +0200
++++ src/getopt_long.h	2011-08-31 11:45:51.000000000 +0200
 @@ -0,0 +1,14 @@
 +#ifndef __GETOPT_LONG_H
 +#define __GETOPT_LONG_H 1
@@ -203,9 +215,23 @@ Index: src/getopt_long.h
 +
 +#endif
 Index: src/magic.c
---- src/magic.c.orig	2010-09-20 16:14:49.000000000 +0200
-+++ src/magic.c	2011-01-18 08:31:57.000000000 +0100
-@@ -428,7 +428,7 @@
+--- src/magic.c.orig	2011-05-10 19:08:14.000000000 +0200
++++ src/magic.c	2011-08-31 11:47:02.000000000 +0200
+@@ -190,11 +190,11 @@
+ 		if (strlen(dllpath) > 3 &&
+ 		    stricmp(&dllpath[strlen(dllpath) - 3], "bin") == 0) {
+ 			if (asprintf(&tmppath,
+-			    "%s/../share/misc/magic.mgc", dllpath) >= 0)
++			    "%s/../share/file/magic.mgc", dllpath) >= 0)
+ 				APPENDPATH();
+ 		} else {
+ 			if (asprintf(&tmppath,
+-			    "%s/share/misc/magic.mgc", dllpath) >= 0)
++			    "%s/share/file/magic.mgc", dllpath) >= 0)
+ 				APPENDPATH();
+ 			else if (asprintf(&tmppath,
+ 			    "%s/magic.mgc", dllpath) >= 0)
+@@ -456,7 +456,7 @@
  	if (ispipe) {
  		ssize_t r = 0;
  
@@ -215,8 +241,8 @@ Index: src/magic.c
  			nbytes += r;
  			if (r < PIPE_BUF) break;
 Index: src/softmagic.c
---- src/softmagic.c.orig	2011-01-17 17:39:19.000000000 +0100
-+++ src/softmagic.c	2011-01-18 08:31:57.000000000 +0100
+--- src/softmagic.c.orig	2011-03-15 22:08:28.000000000 +0100
++++ src/softmagic.c	2011-08-31 11:45:51.000000000 +0200
 @@ -191,8 +191,7 @@
  		if (file_check_mem(ms, ++cont_level) == -1)
  			return -1;
