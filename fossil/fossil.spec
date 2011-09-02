@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.18
-%define       V_dist  20110713230341
+%define       V_opkg  1.19
+%define       V_dist  20110901182519
 
 #   package information
 Name:         fossil
@@ -36,12 +36,11 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110717
+Release:      20110902
 
 #   list of sources
 Source0:      http://www.fossil-scm.org/download/fossil-src-%{V_dist}.tar.gz
 Source1:      fossil.cgi
-Patch0:       fossil.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -64,18 +63,20 @@ PreReq:       openssl
 
 %prep
     %setup -q -n fossil-src-%{V_dist}
-    %patch -p0
 
 %build
     libs="-lz -lssl -lcrypto"
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lrt -lsocket -lnsl" ;;
     esac
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-        LDFLAGS="%{l_ldflags}" \
-        LIBS="$libs"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="$libs" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
