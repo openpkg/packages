@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.04
-Release:      20110902
+Version:      1.05
+Release:      20110907
 
 #   list of sources
 Source0:      http://hoopajoo.net/static/projects/xautomation-%{version}.tar.gz
