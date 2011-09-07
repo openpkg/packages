@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2010-10-15 12:10:14.000000000 +0200
-+++ configure	2011-02-18 23:56:06.000000000 +0100
-@@ -27241,6 +27241,7 @@
+--- configure.orig	2011-09-06 13:41:25.000000000 +0200
++++ configure	2011-09-07 17:44:26.000000000 +0200
+@@ -27040,6 +27040,7 @@
  
          savedcflags="$CFLAGS"
          savedldflags="$LDFLAGS"
@@ -9,7 +9,7 @@ Index: configure
  	ICONV_CFLAGS=""
  	ICONV_LIBS=""
  
-@@ -27264,7 +27265,8 @@
+@@ -27063,7 +27064,8 @@
  
  
  	CFLAGS="$ICONV_CFLAGS $CFLAGS"
@@ -19,7 +19,7 @@ Index: configure
  
  	{ echo "$as_me:$LINENO: checking for libiconv" >&5
  echo $ECHO_N "checking for libiconv... $ECHO_C" >&6; }
-@@ -27331,6 +27333,7 @@
+@@ -27130,6 +27132,7 @@
          else
  	    CFLAGS="$savedcflags"
  	    LDFLAGS="$savedldflags"
@@ -27,20 +27,9 @@ Index: configure
  	    ICONV_LIBS=""
  	    ICONV_CFLAGS=""
  	    if test x"$withval" != x"no"; then
-Index: include/atalk/dsi.h
---- include/atalk/dsi.h.orig	2010-09-20 10:32:27.000000000 +0200
-+++ include/atalk/dsi.h	2011-02-18 23:56:06.000000000 +0100
-@@ -11,6 +11,7 @@
- #include <sys/time.h>
- #include <signal.h>
- 
-+#include <sys/socket.h>
- #include <netinet/in.h>
- #include <atalk/afp.h>
- #include <atalk/server_child.h>
 Index: include/atalk/paths.h
---- include/atalk/paths.h.orig	2010-09-20 10:32:14.000000000 +0200
-+++ include/atalk/paths.h	2011-02-18 23:56:26.000000000 +0100
+--- include/atalk/paths.h.orig	2011-07-28 11:55:22.000000000 +0200
++++ include/atalk/paths.h	2011-09-07 17:55:31.000000000 +0200
 @@ -15,21 +15,8 @@
  
  
@@ -83,16 +72,16 @@ Index: include/atalk/paths.h
  #  define _PATH_PAPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"papd.pid")
  #else
  #  define _PATH_PAPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"papd")
-@@ -71,7 +58,7 @@
-  * afpd paths
+@@ -72,7 +59,7 @@
   */
  #define _PATH_AFPTKT		"/tmp/AFPtktXXXXXX"
+ #define _PATH_AFP_IPC       ATALKPATHCAT(_PATH_LOCKDIR,"afpd_ipc")
 -#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__)
 +#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || 1
  #  define _PATH_AFPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"afpd.pid")
  #else
  #  define _PATH_AFPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"afpd")
-@@ -80,7 +67,7 @@
+@@ -81,7 +68,7 @@
  /*
   * cnid_metad paths
   */
@@ -102,9 +91,9 @@ Index: include/atalk/paths.h
  #else
  #  define _PATH_CNID_METAD_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"cnid_metad")
 Index: include/atalk/util.h
---- include/atalk/util.h.orig	2010-11-15 10:10:15.000000000 +0100
-+++ include/atalk/util.h	2011-02-18 23:56:06.000000000 +0100
-@@ -17,6 +17,7 @@
+--- include/atalk/util.h.orig	2011-09-06 10:25:47.000000000 +0200
++++ include/atalk/util.h	2011-09-07 17:44:26.000000000 +0200
+@@ -13,6 +13,7 @@
  
  #include <sys/cdefs.h>
  #include <sys/types.h>

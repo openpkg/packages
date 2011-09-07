@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.5
-%define       V_dist 2.1.5
+%define       V_opkg 2.2.1
+%define       V_dist 2.2.1
 
 #   package information
 Name:         netatalk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110219
+Release:      20110907
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netatalk/netatalk-%{V_dist}.tar.bz2
@@ -100,8 +100,6 @@ PreReq:       openssl, gcrypt, db, libiconv
     #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/asip-status.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/asip-status
-    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/afpd-mtab.pl \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/afpd-mtab
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/lp2pap.sh \
         $RPM_BUILD_ROOT%{l_prefix}/bin/lp2pap
 
