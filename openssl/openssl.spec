@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_openssl 1.0.0d
+%define       V_openssl 1.0.0e
 %define       V_zlib    1.2.5
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20110208
+Release:      20110907
 
 #   package options
 %option       with_zlib     no
@@ -84,6 +84,8 @@ PreReq:       zlib
     %setup -q -D -T -a 1
 %endif
     %patch -p0
+
+%build
     %{l_shtool} subst \
         -e 's;-march=pentium;;g' \
         -e 's;-m486;-march=i486;g' \
@@ -109,7 +111,6 @@ PreReq:       zlib
         crypto/comp/c_zlib.c
 %endif
 
-%build
 %if "%{with_zlib}" == "yes"
     ( cd zlib-%{V_zlib}
       CC="%{l_cc}" \
