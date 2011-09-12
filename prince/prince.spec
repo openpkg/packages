@@ -21,6 +21,13 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_openpkg  8.0
+%define       V_freebsd  7.1
+%define       V_linux    8.0
+%define       V_solaris  8.0
+%define       V_macosx   8.0
+
 #   package information
 Name:         prince
 Summary:      Professional XML to PDF Renderer
@@ -31,14 +38,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      Commercial
-Version:      7.1
-Release:      20100505
+Version:      %{V_openpkg}
+Release:      20110912
 
 #   list of sources
-Source0:      http://www.princexml.com/download/prince-%{version}-freebsd63.tar.gz
-Source1:      http://www.princexml.com/download/prince-%{version}-linux.tar.gz
-Source2:      http://www.princexml.com/download/prince-%{version}-sol10x86.tar.gz
-Source3:      http://www.princexml.com/download/prince-%{version}-macosx.tar.gz
+Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd63.tar.gz
+Source1:      http://www.princexml.com/download/prince-%{V_linux}-linux.tar.gz
+Source2:      http://www.princexml.com/download/prince-%{V_solaris}-sol10x86.tar.gz
+Source3:      http://www.princexml.com/download/prince-%{V_macosx}-macosx.tar.gz
 Source4:      prince.sh
 Source5:      prince.txt
 
