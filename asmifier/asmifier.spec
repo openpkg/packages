@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.0rc1
-%define       V_dist 4.0_RC1
+%define       V_opkg 4.0rc2
+%define       V_dist 4.0_RC2
 
 #   package information
 Name:         asmifier
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      MIT-style
 Version:      %{V_dist}
-Release:      20110418
+Release:      20110912
 
 #   list of sources
 Source0:      http://download.forge.objectweb.org/asm/asm-%{V_dist}-bin.zip
