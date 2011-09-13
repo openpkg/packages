@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_openpkg  8.0
-%define       V_freebsd  7.1
+%define       V_freebsd  8.1-pre1
 %define       V_linux    8.0
 %define       V_solaris  8.0
 %define       V_macosx   8.0
@@ -39,10 +39,10 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20110912
+Release:      20110913
 
 #   list of sources
-Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd63.tar.gz
+Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd82.tar.gz
 Source1:      http://www.princexml.com/download/prince-%{V_linux}-linux.tar.gz
 Source2:      http://www.princexml.com/download/prince-%{V_solaris}-sol10x86.tar.gz
 Source3:      http://www.princexml.com/download/prince-%{V_macosx}-macosx.tar.gz
