@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg    0.9.9.4
-%define       V_davical 0.9.9.4
+%define       V_opkg    0.9.9.5
+%define       V_davical 0.9.9.5
 %define       V_awl     0.47
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110912
+Release:      20110914
 
 #   package options
 %define       with_ssl  no
