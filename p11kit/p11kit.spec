@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      0.5
-Release:      20110831
+Version:      0.6
+Release:      20110916
 
 #   list of sources
 Source0:      http://p11-glue.freedesktop.org/releases/p11-kit-%{version}.tar.gz
+Patch0:       p11kit.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
@@ -55,6 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n p11-kit-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
