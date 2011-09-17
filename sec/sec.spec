@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.5.3
-%define       V_opkg 2.5.3
+%define       V_dist 2.6.1
+%define       V_opkg 2.6.1
 
 #   package information
 Name:         sec
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20091212
+Release:      20110917
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/simple-evcorr/sec-%{V_dist}.tar.gz
@@ -86,9 +86,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
     #   install program and manual page
     %{l_shtool} install -c -m 755 \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
-        sec.pl $RPM_BUILD_ROOT%{l_prefix}/bin/sec
+        sec $RPM_BUILD_ROOT%{l_prefix}/bin/sec
     %{l_shtool} install -c -m 644 \
-        sec.pl.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/sec.1
+        sec.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/sec.1
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
