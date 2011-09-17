@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      GPL
-Version:      0.6.5
-Release:      20100105
+Version:      0.6.6
+Release:      20110917
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
