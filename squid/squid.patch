@@ -56,3 +56,15 @@ Index: src/Debug.h
  #if HAVE_IOSTREAM
  #include <iostream>
  #endif
+Index: src/cf.data.pre
+--- src/cf.data.pre.orig	2011-08-28 09:53:14.000000000 +0200
++++ src/cf.data.pre	2011-09-17 11:52:55.000000000 +0200
+@@ -1242,7 +1242,7 @@
+ NOCOMMENT_START
+ 
+ # Squid normally listens to port 3128
+-http_port @DEFAULT_HTTP_PORT@
++http_port 127.0.0.1:@DEFAULT_HTTP_PORT@
+ NOCOMMENT_END
+ DOC_END
+ 

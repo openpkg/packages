@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20110829
+Release:      20110917
 
 #   package options
 %option       with_fsl        yes
@@ -121,6 +121,7 @@ BuildPreReq:  libecap
         --mandir=%{l_prefix}/man \
         --localstatedir=%{l_prefix}/var/squid \
         --datadir=%{l_prefix}/share/squid \
+        --with-default-user=%{l_rusr} \
 %if "%{with_ssl}" == "yes"
         --enable-ssl \
         --with-openssl=%{l_prefix} \
@@ -186,14 +187,6 @@ BuildPreReq:  libecap
     #   move cache manager CGI to correct location
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/squid/cachemgr.cgi \
         $RPM_BUILD_ROOT%{l_prefix}/cgi/cachemgr.cgi
-
-    #   post-adjust default configuration
-    %{l_shtool} subst \
-        -e 's;^# \(cache_mgr\).*;\1 %{l_musr};' \
-        -e 's;^# \(cache_effective_user\).*;\1 %{l_rusr};' \
-        -e 's;^# \(cache_effective_group\).*;\1 %{l_rgrp};' \
-        -e 's;^# \(http_port\).*;\1 127.0.0.1:3128;' \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/squid/squid.conf
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
