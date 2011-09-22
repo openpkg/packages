@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  0.1.3rc1
+%define       V_dist  0.1.3-rc1
+
 #   package information
 Name:         webp
 Summary:      WebP Image Format
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.1.2
-Release:      20110402
+Version:      %{V_opkg}
+Release:      20110922
 
 #   list of sources
-Source0:      http://webp.googlecode.com/files/libwebp-%{version}.tar.gz
+Source0:      http://webp.googlecode.com/files/libwebp-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, autoconf, automake
@@ -59,7 +63,7 @@ PreReq:       png, jpeg, libvpx
     }
 
 %prep
-    %setup -q -n libwebp-%{version}
+    %setup -q -n libwebp-%{V_dist}
 
 %build
     ./autogen.sh
