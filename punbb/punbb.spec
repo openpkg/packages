@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg     1.3s20110322
-%define       V_snapshot 20110322
-%define       V_release  1.3.5
+%define       V_opkg     1.3s20110922
+%define       V_snapshot 20110922
+%define       V_release  1.3.6
 
 #   package information
 Name:         punbb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110322
+Release:      20110922
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/punbb/punbb-%{V_snapshot}.tar.gz
