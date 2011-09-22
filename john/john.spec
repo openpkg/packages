@@ -32,11 +32,11 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      1.7.8
-Release:      20110806
+Release:      20110922
 
 #   list of sources
 Source0:      http://www.openwall.com/john/g/john-%{version}.tar.gz
-Patch0:       http://www.openwall.com/john/g/john-%{version}-jumbo-5.diff.gz
+Patch0:       http://www.openwall.com/john/g/john-%{version}-jumbo-7.diff.gz
 Patch1:       john.patch
 
 #   build information
