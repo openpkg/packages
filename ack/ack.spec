@@ -25,14 +25,14 @@
 Name:         ack
 Summary:      Regular Expression Based Line Matching
 URL:          http://betterthangrep.com/
-Vendor:       ?
+Vendor:       Andy Lester
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      Artistic
-Version:      1.94
-Release:      20110527
+Version:      1.96
+Release:      20110922
 
 #   list of sources
 Source0:      http://ftp.hosteurope.de/pub/CPAN/authors/id/P/PE/PETDANCE/ack-%{version}.tar.gz
