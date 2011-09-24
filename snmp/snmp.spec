@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.7
-Release:      20110702
+Release:      20110924
 
 #   package options
 %option       with_fsl          yes
@@ -146,6 +146,7 @@ PreReq:       perl
         --with-ldflags="%{l_ldflags} %{l_fsl_ldflags}" \
         --with-libs="%{l_fsl_libs} $loclibs" \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-logfile=/dev/null \
         --with-persistent-directory=%{l_prefix}/var/snmp \
         --with-openssl=%{l_prefix} \
@@ -178,6 +179,7 @@ PreReq:       perl
     %{l_shtool} subst -v \
         -e "s;^\\(prefix.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};g" \
         -e "s;^\\(exec_prefix.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};g" \
+        -e "s;^\\(mandir.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/man;g" \
         -e "s;^\\(persistentdir.*=\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix}/var/snmp;g" \
         `find . -type f -name Makefile -print`
     %{l_make} %{l_mflags} install
