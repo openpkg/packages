@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      1.4
-Release:      20110512
+Release:      20110924
 
 #   list of sources
 Source0:      http://www.cabextract.org.uk/cabextract-%{version}.tar.gz
@@ -61,7 +61,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, getopt
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lgetopt" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
