@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      3.0.8
-Release:      20110327
+Version:      3.0.9
+Release:      20110924
 
 #   package options
 %option       with_iconv     no
