@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Compression
 License:      GPL
 Version:      1.03
-Release:      20101102
+Release:      20110924
 
 #   list of sources
 Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz
@@ -63,7 +63,8 @@ PreReq:       lzo >= 1.08-20021122
     CPPFLAGS="%{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
