@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      4.9
-Release:      20110731
+Release:      20110924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
@@ -72,13 +72,17 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install install-man \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        infodir=$RPM_BUILD_ROOT%{l_prefix}/info \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
