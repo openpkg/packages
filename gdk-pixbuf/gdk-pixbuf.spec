@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110827
+Release:      20110924
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
@@ -67,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
@@ -86,6 +87,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gnome*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnome
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std}
 
