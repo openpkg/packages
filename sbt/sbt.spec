@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_sbt  0.10.0
+%define       V_sbt  0.11.0
 %define       V_git  f38f599
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_sbt}
-Release:      20110604
+Release:      20110925
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sbt/sbt-launch-%{V_sbt}.jar
@@ -52,7 +52,7 @@ PreReq:       java, JAVA-JDK
 
 %track
     prog sbt = {
-        version   = %{version}
+        version   = %{V_sbt}
         url       = https://github.com/harrah/xsbt/downloads
         regex     = /zipball/v(\d+\.\d+\.\d+)
     }
