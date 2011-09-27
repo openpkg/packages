@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
-Version:      0.99.17
-Release:      20100819
+Version:      0.99.19
+Release:      20110927
 
 #   package options
-%option       with_ipv6  no
+%option       with_ipv6  yes
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
