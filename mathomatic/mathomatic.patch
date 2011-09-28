@@ -1,15 +1,15 @@
 Index: am.h
---- am.h.orig	2008-02-01 14:35:55 +0100
-+++ am.h	2008-02-02 10:56:36 +0100
-@@ -18,6 +18,11 @@
- #define min(a, b)    (((a) < (b)) ? (a) : (b))		/* return the minimum of two values */
- #endif
+--- am.h.orig	2011-09-19 19:24:46.000000000 +0200
++++ am.h	2011-09-28 12:20:13.000000000 +0200
+@@ -22,6 +22,11 @@
+  
+  */
  
 +#if defined(__STDC__) && __STDC__+0 < 199901L
 +#undef isinf
 +#define isinf(x) 0
 +#endif
 +
- #ifndef	INFINITY
- #define INFINITY	HUGE_VAL			/* the floating point, positive infinity constant */
- #endif
+ #if	sun
+ #define	INFINITY_NAME	"Infinity"	/* set this to the name of the infinity constant as displayed by printf(3) */
+ #define NAN_NAME	"NaN"		/* set this to the name of the NaN constant as displayed by printf(3) */
