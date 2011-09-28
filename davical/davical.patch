@@ -1,7 +1,7 @@
-Index: davical-0.9.9.5/dba/appuser_permissions.txt
---- davical-0.9.9.5/dba/appuser_permissions.txt.orig	2010-04-19 02:32:58.000000000 +0200
-+++ davical-0.9.9.5/dba/appuser_permissions.txt	2011-01-08 20:31:06.000000000 +0100
-@@ -1,65 +1,69 @@
+Index: davical-0.9.9.6/dba/appuser_permissions.txt
+--- davical-0.9.9.6/dba/appuser_permissions.txt.orig	2011-09-17 10:18:48.000000000 +0200
++++ davical-0.9.9.6/dba/appuser_permissions.txt	2011-09-28 12:25:24.000000000 +0200
+@@ -1,69 +1,73 @@
 -#
 -# This file is used by update-rscds-database to set the correct
 -# permissions for the application user.  In newer installations
@@ -66,6 +66,9 @@ Index: davical-0.9.9.5/dba/appuser_permissions.txt
 -  ON addressbook_address_adr
 -  ON addressbook_address_tel
 -  ON addressbook_address_email
+-  ON timezones
+-  ON tz_aliases
+-  ON tz_localnames
 +  ON collection,
 +     caldav_data,
 +     calendar_item,
@@ -93,24 +96,28 @@ Index: davical-0.9.9.5/dba/appuser_permissions.txt
 +     addressbook_resource,
 +     addressbook_address_adr,
 +     addressbook_address_tel,
-+     addressbook_address_email
++     addressbook_address_email,
++     timezones,
++     tz_aliases,
++     tz_localnames
 +  TO davical;
  
  GRANT SELECT,UPDATE
--  ON relationship_type_rt_id_seq
+   ON relationship_type_rt_id_seq
 -  ON dav_id_seq
 -  ON usr_user_no_seq
 -  ON roles_role_no_seq
 -  ON session_session_id_seq
 -  ON principal_type_principal_type_id_seq
 -  ON sync_tokens_sync_token_seq
-+  ON relationship_type_rt_id_seq,
+-  ON timezones_our_tzno_seq
 +     dav_id_seq,
 +     usr_user_no_seq,
 +     roles_role_no_seq,
 +     session_session_id_seq,
 +     principal_type_principal_type_id_seq,
-+     sync_tokens_sync_token_seq
++     sync_tokens_sync_token_seq,
++     timezones_our_tzno_seq
 +  TO davical;
  
  GRANT SELECT,INSERT
@@ -126,9 +133,9 @@ Index: davical-0.9.9.5/dba/appuser_permissions.txt
 +     principal_type
 +  TO davical;
  
-Index: davical-0.9.9.5/dba/views/dav_principal.sql
---- davical-0.9.9.5/dba/views/dav_principal.sql.orig	2010-02-23 11:29:07.000000000 +0100
-+++ davical-0.9.9.5/dba/views/dav_principal.sql	2011-01-08 20:31:06.000000000 +0100
+Index: davical-0.9.9.6/dba/views/dav_principal.sql
+--- davical-0.9.9.6/dba/views/dav_principal.sql.orig	2010-02-23 11:29:07.000000000 +0100
++++ davical-0.9.9.6/dba/views/dav_principal.sql	2011-09-28 12:23:01.000000000 +0200
 @@ -2,7 +2,6 @@
  -- record 1:1 with the principal table
  
@@ -137,10 +144,10 @@ Index: davical-0.9.9.5/dba/views/dav_principal.sql
  CREATE OR REPLACE VIEW dav_principal AS
    SELECT user_no, usr.active AS user_active, joined AS created, updated AS modified,
           username, password, fullname, email,
-Index: davical-0.9.9.5/inc/always.php.in
---- davical-0.9.9.5/inc/always.php.in.orig	2010-12-24 09:52:35.000000000 +0100
-+++ davical-0.9.9.5/inc/always.php.in	2011-01-08 20:31:18.000000000 +0100
-@@ -55,6 +55,7 @@
+Index: davical-0.9.9.6/inc/always.php.in
+--- davical-0.9.9.6/inc/always.php.in.orig	2011-09-25 11:04:29.000000000 +0200
++++ davical-0.9.9.6/inc/always.php.in	2011-09-28 12:23:01.000000000 +0200
+@@ -58,6 +58,7 @@
  $c->images      = $c->base_url . '/images';
  
  // Add a default for newly created users
@@ -148,7 +155,7 @@ Index: davical-0.9.9.5/inc/always.php.in
  $c->template_usr = array( 'active' => true,
                            'locale' => 'en_GB',
                            'date_format_type' => 'E',
-@@ -119,20 +120,8 @@
+@@ -125,20 +126,8 @@
  * too early.
  */
  ob_start( );
