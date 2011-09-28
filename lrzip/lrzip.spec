@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      0.607
-Release:      20110917
+Version:      0.608
+Release:      20110928
 
 #   list of sources
 Source0:      http://ck.kolivas.org/apps/lrzip/lrzip-%{version}.tar.bz2
-Patch0:       lrzip.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, nasm
@@ -60,7 +59,6 @@ PreReq:       zlib, bzip2, lzo
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
