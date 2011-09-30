@@ -46,7 +46,6 @@ Source5:      prince.txt
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, fonts-free
 Provides:     prince
-Conflicts:    prince
 
 %description
     Prince is a commercial program that converts XML and HTML into PDF
