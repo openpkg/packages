@@ -1,41 +1,42 @@
 Index: Makefile
---- Makefile.orig	2011-03-23 22:34:48.000000000 +0100
-+++ Makefile	2011-04-03 19:49:42.000000000 +0200
-@@ -111,7 +111,7 @@
- 
+--- Makefile.orig	2011-09-07 15:34:40.000000000 +0200
++++ Makefile	2011-09-30 01:02:55.000000000 +0200
+@@ -128,7 +128,7 @@
  doc/%.pod: TAG = POD
- doc/%.pod: doc/%-doc.texi
+ doc/%.pod: doc/%.texi
+ 	$(Q)$(TEXIDEP)
 -	$(M)doc/texi2pod.pl $< $@
 +	perl $(M)doc/texi2pod.pl $< $@
  
  doc/%.1: TAG = MAN
  doc/%.1: doc/%.pod
 Index: configure
---- configure.orig	2011-03-23 22:37:30.000000000 +0100
-+++ configure	2011-04-03 19:49:04.000000000 +0200
-@@ -2612,7 +2612,7 @@
-                       require  libdirac libdirac_encoder/dirac_encoder.h dirac_encoder_init $(pkg-config --libs dirac)
+--- configure.orig	2011-09-22 02:34:29.000000000 +0200
++++ configure	2011-09-30 01:03:57.000000000 +0200
+@@ -2922,7 +2922,7 @@
+     "dirac_decoder_init dirac_encoder_init"
  enabled libfaac    && require2 libfaac "stdint.h faac.h" faacEncGetVersion -lfaac
- enabled libfaad    && require2 libfaad faad.h faacDecOpen -lfaad
+ enabled libfreetype && require_pkg_config freetype2 "ft2build.h freetype/freetype.h" FT_Init_FreeType
 -enabled libgsm     && require  libgsm gsm/gsm.h gsm_create -lgsm
 +enabled libgsm     && require  libgsm gsm.h gsm_create -lgsm
- enabled libmp3lame && require  libmp3lame lame/lame.h lame_init -lmp3lame -lm
+ enabled libmp3lame && require  "libmp3lame >= 3.98.3" lame/lame.h lame_set_VBR_quality -lmp3lame
  enabled libnut     && require  libnut libnut.h nut_demuxer_init -lnut
- enabled libopencore_amrnb  && require libopencore_amrnb opencore-amrnb/interf_dec.h Decoder_Interface_init -lopencore-amrnb -lm
-@@ -2624,8 +2624,8 @@
- enabled libspeex   && require  libspeex speex/speex.h speex_decoder_init -lspeex
- enabled libtheora  && require  libtheora theora/theoraenc.h th_info_init -ltheoraenc -ltheoradec -logg
+ enabled libopencore_amrnb  && require libopencore_amrnb opencore-amrnb/interf_dec.h Decoder_Interface_init -lopencore-amrnb
+@@ -2937,9 +2937,9 @@
+ enabled libvo_amrwbenc && require libvo_amrwbenc vo-amrwbenc/enc_if.h E_IF_init -lvo-amrwbenc
  enabled libvorbis  && require  libvorbis vorbis/vorbisenc.h vorbis_info_init -lvorbisenc -lvorbis -logg
--enabled libvpx     && require2 libvpx "vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_dec_init_ver" -lvpx &&
--                      require2 libvpx "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver" -lvpx
-+enabled libvpx     && require2 libvpx "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_dec_init_ver" -lvpx &&
-+                      require2 libvpx "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver" -lvpx
- enabled libx264    && require  libx264 x264.h x264_encoder_encode -lx264 -lm &&
-                       { check_cpp_condition x264.h "X264_BUILD >= 83" ||
-                         die "ERROR: libx264 version must be >= 0.83."; }
+ enabled libvpx     && {
+-    enabled libvpx_decoder && { check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
++    enabled libvpx_decoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
+                                 die "ERROR: libvpx decoder version must be >=0.9.1"; }
+-    enabled libvpx_encoder && { check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VPX_CQ" -lvpx ||
++    enabled libvpx_encoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VPX_CQ" -lvpx ||
+                                 die "ERROR: libvpx encoder version must be >=0.9.6"; } }
+ enabled libx264    && require  libx264 x264.h x264_encoder_encode -lx264 &&
+                       { check_cpp_condition x264.h "X264_BUILD >= 115" ||
 Index: libavcodec/libgsm.c
---- libavcodec/libgsm.c.orig	2011-03-23 22:34:48.000000000 +0100
-+++ libavcodec/libgsm.c	2011-04-03 19:47:16.000000000 +0200
+--- libavcodec/libgsm.c.orig	2011-09-07 15:34:40.000000000 +0200
++++ libavcodec/libgsm.c	2011-09-30 01:02:55.000000000 +0200
 @@ -28,7 +28,7 @@
  // The idiosyncrasies of GSM-in-WAV are explained at http://kbs.cs.tu-berlin.de/~jutta/toast.html
  
@@ -46,10 +47,10 @@ Index: libavcodec/libgsm.c
  // gsm.h misses some essential constants
  #define GSM_BLOCK_SIZE 33
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2011-03-23 22:34:49.000000000 +0100
-+++ libavformat/tcp.c	2011-04-03 19:47:16.000000000 +0200
-@@ -27,6 +27,7 @@
- #include <sys/select.h>
+--- libavformat/tcp.c.orig	2011-09-07 17:01:29.000000000 +0200
++++ libavformat/tcp.c	2011-09-30 01:02:55.000000000 +0200
+@@ -29,6 +29,7 @@
+ #include <poll.h>
  #endif
  #include <sys/time.h>
 +#include <sys/socket.h>
@@ -57,9 +58,9 @@ Index: libavformat/tcp.c
  typedef struct TCPContext {
      int fd;
 Index: libavutil/common.h
---- libavutil/common.h.orig	2011-03-23 22:34:49.000000000 +0100
-+++ libavutil/common.h	2011-04-03 19:49:20.000000000 +0200
-@@ -52,6 +52,10 @@
+--- libavutil/common.h.orig	2011-09-07 15:34:40.000000000 +0200
++++ libavutil/common.h	2011-09-30 01:02:55.000000000 +0200
+@@ -61,6 +61,10 @@
  #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
  #define FFALIGN(x, a) (((x)+(a)-1)&~((a)-1))
  

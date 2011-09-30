@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_tarball 0.6.2
-%define       V_subdir  0.6.2
+%define       V_tarball 0.8.4
+%define       V_subdir  0.8.4
 
 #   package information
 Name:         ffmpeg
 Summary:      Audio/Video Codec Toolkit
-URL:          http://libav.org/
+URL:          http://ffmpeg.org/
 Vendor:       Various
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20110403
+Release:      20110930
 
 #   list of sources
-Source0:      http://libav.org/releases/libav-%{V_tarball}.tar.bz2
+Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
 Patch0:       ffmpeg.patch
 
 #   build information
@@ -54,12 +54,12 @@ PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut,
 %track
     prog ffmpeg = {
         version   = %{V_tarball}
-        url       = http://libav.org/download.html
-        regex     = libav-(__VER__)\.tar\.bz2
+        url       = http://ffmpeg.org/download.html
+        regex     = ffmpeg-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n libav-%{V_subdir}
+    %setup -q -n ffmpeg-%{V_subdir}
     %patch -p0
 
 %build
