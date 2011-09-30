@@ -24,11 +24,11 @@
 #   package version
 %define       V_libsyck             0.70
 %define       V_libyaml             0.1.4
-%define       V_perl_yaml           0.76
+%define       V_perl_yaml           0.77
 %define       V_perl_yaml_syck      1.17
 %define       V_perl_yaml_tiny      1.50
 %define       V_perl_yaml_appconfig 0.16
-%define       V_perl_yaml_libyaml   0.35
+%define       V_perl_yaml_libyaml   0.37
 %define       V_perl_yaml_active    1.100810
 %define       V_perl_yaml_object    0.04
 %define       V_perl_io_yaml        0.08
