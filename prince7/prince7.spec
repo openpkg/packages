@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      7.1
-Release:      20110930
+Release:      20111001
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{version}-freebsd63.tar.gz
@@ -54,7 +54,7 @@ Provides:     prince
     CSS.
 
 %track
-    prog prince = {
+    prog prince7 = {
         disabled
         version   = %{version}
         url       = http://www.princexml.com/download/
