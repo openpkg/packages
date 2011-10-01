@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.4.0
-Release:      20110914
+Release:      20111001
 
 #   list of sources
 Source0:      http://www.apache.org/dist//lucene/solr/%{version}/apache-solr-%{version}.tgz
@@ -41,7 +41,7 @@ Patch0:       solr.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
 
 %description
     Solr is the popular, blazing fast open source enterprise search
