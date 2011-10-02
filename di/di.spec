@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      MIT-style
-Version:      4.28
-Release:      20110912
+Version:      4.29
+Release:      20111002
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
