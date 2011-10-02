@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      1.9.2
-Release:      20110827
+Version:      1.9.3
+Release:      20111002
 
 #   list of sources
 Source0:      http://mercurial.selenic.com/release/mercurial-%{version}.tar.gz
