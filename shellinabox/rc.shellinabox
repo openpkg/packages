@@ -31,7 +31,7 @@
 %start -u @l_susr@
     rcService shellinabox enable yes || exit 0
     rcService shellinabox active yes && exit 0
-    @l_prefix@/bin/shellinabox \
+    @l_prefix@/bin/shellinaboxd \
         --verbose \
         --user=@l_nusr@ --group=@l_ngrp@ \
         --background --pidfile=$shellinabox_pidfile \
