@@ -31,7 +31,7 @@
 %start -u @l_susr@
     rcService klish enable yes || exit 0
     rcService klish active yes && exit 0
-    @l_prefix@/sbin/konfd -s $klish_socket -p $klish_pidfile -u @l_rusr@ -g @l_rgrp@
+    @l_prefix@/bin/konfd -s $klish_socket -p $klish_pidfile -u @l_rusr@ -g @l_rgrp@
 
 %stop -u @l_susr@
     rcService klish enable yes || exit 0
