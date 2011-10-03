@@ -43,6 +43,8 @@ Patch0:       klish.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  pcre
+PreReq:       pcre
 
 %description
     Klish is a framework for implementing a CISCO-like Command-Line
