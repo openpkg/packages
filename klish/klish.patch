@@ -1,0 +1,60 @@
+Index: clish/nspace.h
+--- clish/nspace.h.orig	2011-04-07 13:14:19.000000000 +0200
++++ clish/nspace.h	2011-10-03 21:58:53.000000000 +0200
+@@ -24,7 +24,7 @@
+ 	CLISH_NSPACE_CHELP
+ } clish_nspace_visibility_t;
+ 
+-#include <regex.h>
++#include "pcreposix.h"
+ 
+ #include "clish/view.h"
+ 
+Index: clish/nspace/nspace.c
+--- clish/nspace/nspace.c.orig	2011-08-12 15:25:43.000000000 +0200
++++ clish/nspace/nspace.c	2011-10-03 21:59:48.000000000 +0200
+@@ -11,7 +11,7 @@
+ #include <string.h>
+ #include <stdio.h>
+ #include <sys/types.h>
+-#include <regex.h>
++#include "pcreposix.h"
+ #include <ctype.h>
+ 
+ /*---------------------------------------------------------
+Index: clish/nspace/private.h
+--- clish/nspace/private.h.orig	2011-04-07 13:14:19.000000000 +0200
++++ clish/nspace/private.h	2011-10-03 21:59:36.000000000 +0200
+@@ -1,7 +1,7 @@
+ /*
+  * nspace.h
+  */
+-#include <regex.h>
++#include "pcreposix.h"
+ 
+ #include "clish/nspace.h"
+ 
+Index: clish/ptype/private.h
+--- clish/ptype/private.h.orig	2010-08-10 19:08:52.000000000 +0200
++++ clish/ptype/private.h	2011-10-03 21:59:21.000000000 +0200
+@@ -6,7 +6,7 @@
+ #include "lub/argv.h"
+ 
+ #include <sys/types.h>
+-#include <regex.h>
++#include "pcreposix.h"
+ 
+ typedef struct clish_ptype_integer_s clish_ptype_integer_t;
+ struct clish_ptype_integer_s {
+Index: konf/tree/tree.c
+--- konf/tree/tree.c.orig	2011-06-08 11:53:44.000000000 +0200
++++ konf/tree/tree.c	2011-10-03 21:58:40.000000000 +0200
+@@ -14,7 +14,7 @@
+ #include <string.h>
+ #include <stdio.h>
+ #include <sys/types.h>
+-#include <regex.h>
++#include "pcreposix.h"
+ 
+ /*---------------------------------------------------------
+  * PRIVATE META FUNCTIONS

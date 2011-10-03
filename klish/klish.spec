@@ -38,6 +38,7 @@ Release:      20111003
 Source0:      http://klish.googlecode.com/files/klish-%{version}.tar.bz2
 Source1:      rc.klish
 Source2:      klish.xml
+Patch0:       klish.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -57,11 +58,15 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lpcreposix -lpcre" \
     ./configure \
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/klish \
