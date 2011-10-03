@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      1.7.0
-Release:      20110828
+Release:      20111003
 
 #   package options
 %option       with_kerberos  no
@@ -86,9 +86,13 @@ PreReq:       libntlm
         --with-stringprep \
 %if "%{with_kerberos}" == "yes"
         --enable-gssapi \
+        --enable-gs2 \
+        --enable-kerberos_v5 \
         --with-libgss-prefix=%{l_prefix} \
 %else
         --disable-gssapi \
+        --disable-gs2 \
+        --disable-kerberos_v5 \
         --without-libgss-prefix \
 %endif
 %if "%{with_ntlm}" == "yes"
