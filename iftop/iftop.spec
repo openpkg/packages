@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      GPL
-Version:      0.17
-Release:      20080101
+Version:      1.0pre2
+Release:      20111005
 
 #   list of sources
 Source0:      http://www.ex-parrot.com/~pdw/iftop/download/iftop-%{version}.tar.gz
