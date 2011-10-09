@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT-style
-Version:      1.1.4
-Release:      20110922
+Version:      1.1.5
+Release:      20111009
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{version}.tar.gz
