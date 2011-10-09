@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.2
-%define       V_minor 2
+%define       V_minor 100
 
 #   package information
 Name:         cherokee
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110322
+Release:      20111009
 
 #   package options
 %option       with_ssl     no
@@ -52,6 +52,8 @@ Patch0:       cherokee.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  pcre
+PreReq:       pcre
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -96,6 +98,7 @@ PreReq:       ffmpeg
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lpcre" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
