@@ -28,7 +28,7 @@
 %define       V_net_ssh_expect     1.09
 %define       V_net_scp            0.08
 %define       V_net_scp_expect     0.16
-%define       V_net_sftp_foreign   1.68_06
+%define       V_net_sftp_foreign   1.68_07
 %define       V_net_openssh        0.53_04
 
 #   package information
