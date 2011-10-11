@@ -64,7 +64,7 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
-%define       V_extjs                    4.0.2
+%define       V_extjs                    4.0.2a
 %define       V_raphael                  2.0.0
 %define       V_svgweb                   20101219
 %define       V_canto                    0.15
@@ -73,7 +73,7 @@
 %define       V_pure                     bc00883
 %define       V_ddbelatedpng             0.0.8a
 %define       V_skywriter                0.9a2
-%define       V_philogl                  1.3.1
+%define       V_philogl                  1.3.2
 %define       V_mathjax                  1.1-0-g5a7e4d7
 
 #   package information
@@ -87,7 +87,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20111009
+Release:      20111011
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
