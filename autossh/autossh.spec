@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSH
 License:      MIT-style
-Version:      1.4b
-Release:      20080412
+Version:      1.4c
+Release:      20111013
 
 #   list of sources
 Source0:      http://www.harding.motd.ca/autossh/autossh-%{version}.tgz
