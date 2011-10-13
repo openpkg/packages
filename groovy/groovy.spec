@@ -22,7 +22,7 @@
 ##
 
 #   packaqge version
-%define       V_groovy 1.8.2
+%define       V_groovy 1.8.3
 %define       V_gant   1.8.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD-style
 Version:      %{V_groovy}
-Release:      20110907
+Release:      20111013
 
 #   list of sources
 Source0:      http://dist.codehaus.org/groovy/distributions/groovy-binary-%{V_groovy}.zip
