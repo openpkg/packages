@@ -1,6 +1,6 @@
-Index: SVN-Look-0.28/lib/SVN/Look.pm
---- SVN-Look-0.28/lib/SVN/Look.pm.orig	2011-09-18 19:11:19.000000000 +0200
-+++ SVN-Look-0.28/lib/SVN/Look.pm	2011-09-18 19:12:42.000000000 +0200
+Index: SVN-Look-0.29/lib/SVN/Look.pm
+--- SVN-Look-0.29/lib/SVN/Look.pm.orig	2011-09-18 19:11:19.000000000 +0200
++++ SVN-Look-0.29/lib/SVN/Look.pm	2011-09-18 19:12:42.000000000 +0200
 @@ -44,6 +44,7 @@
  =cut
  
