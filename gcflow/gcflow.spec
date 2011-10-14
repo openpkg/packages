@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      1.3
-Release:      20090712
+Version:      1.4
+Release:      20111014
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/cflow/cflow-%{version}.tar.bz2
