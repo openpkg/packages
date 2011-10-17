@@ -1,6 +1,6 @@
 Index: cogito-0.18.2/Makefile
 --- cogito-0.18.2/Makefile.orig	2006-11-17 01:37:24.000000000 +0100
-+++ cogito-0.18.2/Makefile	2011-08-10 22:21:34.000000000 +0200
++++ cogito-0.18.2/Makefile	2011-10-17 10:35:51.000000000 +0200
 @@ -2,8 +2,8 @@
  prefix="$(HOME)"
  
@@ -14,7 +14,7 @@ Index: cogito-0.18.2/Makefile
  
 Index: gc-utils/doc/Makefile
 --- gc-utils/doc/Makefile.orig	2008-08-01 17:39:15.000000000 +0200
-+++ gc-utils/doc/Makefile	2011-08-10 22:21:34.000000000 +0200
++++ gc-utils/doc/Makefile	2011-10-17 10:35:51.000000000 +0200
 @@ -29,17 +29,17 @@
  
  .PHONY: gen install clean uninstall
@@ -37,9 +37,9 @@ Index: gc-utils/doc/Makefile
  endif
  
  uninstall:
-Index: git-1.7.6.1/Documentation/Makefile
---- git-1.7.6.1/Documentation/Makefile.orig	2011-06-27 00:26:13.000000000 +0200
-+++ git-1.7.6.1/Documentation/Makefile	2011-08-10 22:21:34.000000000 +0200
+Index: git-1.7.7/Documentation/Makefile
+--- git-1.7.7/Documentation/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.7/Documentation/Makefile	2011-10-17 10:35:51.000000000 +0200
 @@ -52,10 +52,10 @@
  infodir?=$(prefix)/share/info
  MAKEINFO=makeinfo
@@ -53,15 +53,16 @@ Index: git-1.7.6.1/Documentation/Makefile
  endif
  
  -include ../config.mak.autogen
-Index: git-1.7.6.1/Makefile
---- git-1.7.6.1/Makefile.orig	2011-06-27 00:26:13.000000000 +0200
-+++ git-1.7.6.1/Makefile	2011-08-10 22:23:17.000000000 +0200
-@@ -294,10 +294,10 @@
+Index: git-1.7.7/Makefile
+--- git-1.7.7/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.7/Makefile	2011-10-17 10:36:38.000000000 +0200
+@@ -301,11 +301,11 @@
  bindir = $(prefix)/$(bindir_relative)
  mandir = share/man
  infodir = share/info
 -gitexecdir = libexec/git-core
 +gitexecdir = libexec/git
+ mergetoolsdir = $(gitexecdir)/mergetools
  sharedir = $(prefix)/share
  gitwebdir = $(sharedir)/gitweb
 -template_dir = share/git-core/templates
@@ -69,7 +70,7 @@ Index: git-1.7.6.1/Makefile
  htmldir = share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -1281,10 +1281,10 @@
+@@ -1312,10 +1312,10 @@
  else
  	ifdef CURLDIR
  		# Try "-Wl,-rpath=$(CURLDIR)/$(lib)" in such a case.
@@ -81,18 +82,9 @@ Index: git-1.7.6.1/Makefile
 -		CURL_LIBCURL = -lcurl
 +		CURL_LIBCURL = -lcurl -lssl -lcrypto
  	endif
- 	REMOTE_CURL_PRIMARY = git-remote-http$X
- 	REMOTE_CURL_ALIASES = git-remote-https$X git-remote-ftp$X git-remote-ftps$X
-@@ -1322,7 +1322,7 @@
- 		OPENSSL_LINK =
- 	endif
- 	ifdef NEEDS_CRYPTO_WITH_SSL
--		OPENSSL_LINK += -lcrypto
-+		OPENSSL_LIBSSL += -lcrypto
- 	endif
- else
- 	BASIC_CFLAGS += -DNO_OPENSSL
-@@ -2218,6 +2218,12 @@
+ 	ifdef NEEDS_SSL_WITH_CURL
+ 		CURL_LIBCURL +=	-lssl
+@@ -2278,6 +2278,12 @@
  	$(INSTALL) $(ALL_PROGRAMS) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(install_bindir_programs) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -103,11 +95,11 @@ Index: git-1.7.6.1/Makefile
 +	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(prefix)/include/git'
 +	for h in $(LIB_H); do b=`echo $$h | sed -e 's;/*[^/][^/]*$$;;'`; $(INSTALL) -d -m 755 $(DESTDIR_SQ)$(prefix)/include/git/$$b; $(INSTALL) -m 644 $$h $(DESTDIR_SQ)$(prefix)/include/git/$$h; done
  	$(MAKE) -C templates DESTDIR='$(DESTDIR_SQ)' install
- ifndef NO_PERL
- 	$(MAKE) -C perl prefix='$(prefix_SQ)' DESTDIR='$(DESTDIR_SQ)' install
-Index: git-1.7.6.1/config.mak.in
---- git-1.7.6.1/config.mak.in.orig	2011-06-27 00:26:13.000000000 +0200
-+++ git-1.7.6.1/config.mak.in	2011-08-10 22:21:34.000000000 +0200
+ 	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
+ 	(cd mergetools && $(TAR) cf - .) | \
+Index: git-1.7.7/config.mak.in
+--- git-1.7.7/config.mak.in.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.7/config.mak.in	2011-10-17 10:35:51.000000000 +0200
 @@ -15,9 +15,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -120,9 +112,9 @@ Index: git-1.7.6.1/config.mak.in
  sysconfdir = @sysconfdir@
  
  mandir=@mandir@
-Index: git-1.7.6.1/perl/Makefile.PL
---- git-1.7.6.1/perl/Makefile.PL.orig	2011-06-27 00:26:13.000000000 +0200
-+++ git-1.7.6.1/perl/Makefile.PL	2011-08-10 22:21:34.000000000 +0200
+Index: git-1.7.7/perl/Makefile.PL
+--- git-1.7.7/perl/Makefile.PL.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.7/perl/Makefile.PL	2011-10-17 10:35:51.000000000 +0200
 @@ -34,5 +34,6 @@
  	VERSION_FROM    => 'Git.pm',
  	PM		=> \%pm,
@@ -131,9 +123,9 @@ Index: git-1.7.6.1/perl/Makefile.PL
 +	INSTALLDIRS	=> 'vendor',
 +	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3'
  );
-Index: git-1.7.6.1/sha1_file.c
---- git-1.7.6.1/sha1_file.c.orig	2011-06-27 00:26:13.000000000 +0200
-+++ git-1.7.6.1/sha1_file.c	2011-08-10 22:21:34.000000000 +0200
+Index: git-1.7.7/sha1_file.c
+--- git-1.7.7/sha1_file.c.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.7/sha1_file.c	2011-10-17 10:35:51.000000000 +0200
 @@ -18,6 +18,7 @@
  #include "refs.h"
  #include "pack-revindex.h"
@@ -142,9 +134,9 @@ Index: git-1.7.6.1/sha1_file.c
  
  #ifndef O_NOATIME
  #if defined(__linux__) && (defined(__i386__) || defined(__PPC__))
-Index: git-1.7.6.1/templates/Makefile
---- git-1.7.6.1/templates/Makefile.orig	2011-06-27 00:26:13.000000000 +0200
-+++ git-1.7.6.1/templates/Makefile	2011-08-10 22:21:34.000000000 +0200
+Index: git-1.7.7/templates/Makefile
+--- git-1.7.7/templates/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.7/templates/Makefile	2011-10-17 10:35:51.000000000 +0200
 @@ -8,7 +8,7 @@
  TAR ?= tar
  RM ?= rm -f
@@ -156,7 +148,7 @@ Index: git-1.7.6.1/templates/Makefile
  ifndef SHELL_PATH
 Index: stgit-0.14.3/setup.py
 --- stgit-0.14.3/setup.py.orig	2008-06-09 00:26:03.000000000 +0200
-+++ stgit-0.14.3/setup.py	2011-08-10 22:21:34.000000000 +0200
++++ stgit-0.14.3/setup.py	2011-10-17 10:35:51.000000000 +0200
 @@ -61,10 +61,10 @@
        long_description = 'Push/pop utility on top of GIT',
        scripts = ['stg'],
@@ -174,7 +166,7 @@ Index: stgit-0.14.3/setup.py
                      ('share/doc/stgit', glob.glob('doc/*.txt'))]
 Index: stgit-0.14.3/stg
 --- stgit-0.14.3/stg.orig	2006-04-07 23:38:54.000000000 +0200
-+++ stgit-0.14.3/stg	2011-08-10 22:21:34.000000000 +0200
++++ stgit-0.14.3/stg	2011-10-17 10:35:51.000000000 +0200
 @@ -26,12 +26,13 @@
  # It is assumed that the user installed StGIT using the --prefix= option
  prefix, bin = os.path.split(sys.path[0])

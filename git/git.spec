@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_git       1.7.6.1
+%define       V_git       1.7.7
 %define       V_cogito    0.18.2
 %define       V_stgit     0.14.3
 %define       V_guilt     0.35
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20110829
+Release:      20111017
 
 #   package options
 %option       with_doc     no
@@ -52,7 +52,7 @@ Release:      20110829
 %option       with_svn     no
 
 #   list of sources
-Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
+Source0:      http://git-core.googlecode.com/files/git-%{V_git}.tar.gz
 Source1:      http://www.kernel.org/pub/software/scm/cogito/cogito-%{V_cogito}.tar.gz
 Source2:      http://homepage.ntlworld.com/cmarinas/stgit/stgit-%{V_stgit}.tar.gz
 Source3:      http://www.kernel.org/pub/linux/kernel/people/jsipek/guilt/guilt-%{V_guilt}.tar.gz
@@ -100,7 +100,7 @@ PreReq:       subversion-perl
 %track
     prog git:git = {
         version   = %{V_git}
-        url       = http://www.kernel.org/pub/software/scm/git/
+        url       = http://code.google.com/p/git-core/downloads/list
         regex     = git-(\d+(\.\d+)+)\.tar\.gz
     }
     prog git:cogito = {
