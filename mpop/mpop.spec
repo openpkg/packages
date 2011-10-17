@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.0.23
-Release:      20110118
+Version:      1.0.25
+Release:      20111017
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mpop/mpop-%{version}.tar.bz2
@@ -69,6 +69,7 @@ PreReq:       openssl, libiconv, libidn, libgsasl
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="`libgcrypt-config --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
