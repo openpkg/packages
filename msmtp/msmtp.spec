@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.4.23
-Release:      20110118
+Version:      1.4.25
+Release:      20111017
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/msmtp/msmtp-%{version}.tar.bz2
@@ -40,8 +40,8 @@ Source0:      http://switch.dl.sourceforge.net/msmtp/msmtp-%{version}.tar.bz2
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl, libiconv, libidn, libgsasl
-PreReq:       openssl, libiconv, libidn, libgsasl
+BuildPreReq:  openssl, libiconv, libidn, libgsasl, gcrypt
+PreReq:       openssl, libiconv, libidn, libgsasl, gcrypt
 
 %description
     msmtp(1) is a command-line mail client to an SMTP server. Its
@@ -69,6 +69,7 @@ PreReq:       openssl, libiconv, libidn, libgsasl
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="`libgcrypt-config --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
