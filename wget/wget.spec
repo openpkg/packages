@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      1.12
-Release:      20091019
+Version:      1.13.4
+Release:      20111018
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
@@ -76,7 +76,7 @@ PreReq:       openssl
         --infodir=%{l_prefix}/info \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/wget \
-        --with-ssl=%{l_prefix} \
+        --with-ssl=openssl \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
