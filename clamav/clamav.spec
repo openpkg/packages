@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      GPL
-Version:      0.97.2
-Release:      20110803
+Version:      0.97.3
+Release:      20111019
 
 #   package options
 %option       with_milter  no
