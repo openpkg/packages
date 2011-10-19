@@ -1,7 +1,7 @@
 Index: gio/glib-compile-schemas.c
---- gio/glib-compile-schemas.c.orig	2010-11-14 06:49:49.000000000 +0100
-+++ gio/glib-compile-schemas.c	2010-12-31 11:40:08.000000000 +0100
-@@ -1458,7 +1458,7 @@
+--- gio/glib-compile-schemas.c.orig	2011-10-14 05:47:57.000000000 +0200
++++ gio/glib-compile-schemas.c	2011-10-18 22:36:10.000000000 +0200
+@@ -1491,7 +1491,7 @@
  }
  /* Text {{{2 */
  static void
@@ -10,7 +10,7 @@ Index: gio/glib-compile-schemas.c
        const gchar          *text,
        gsize                 text_len,
        gpointer              user_data,
-@@ -1590,7 +1590,7 @@
+@@ -1639,7 +1639,7 @@
  parse_gschema_files (gchar    **files,
                       gboolean   strict)
  {
@@ -20,8 +20,8 @@ Index: gio/glib-compile-schemas.c
    const gchar *filename;
    GError *error = NULL;
 Index: gio/libasyncns/asyncns.c
---- gio/libasyncns/asyncns.c.orig	2010-04-13 15:33:16.000000000 +0200
-+++ gio/libasyncns/asyncns.c	2010-12-31 11:40:08.000000000 +0100
+--- gio/libasyncns/asyncns.c.orig	2011-10-14 05:47:57.000000000 +0200
++++ gio/libasyncns/asyncns.c	2011-10-18 22:36:10.000000000 +0200
 @@ -39,6 +39,8 @@
  #include <errno.h>
  #include <sys/wait.h>
@@ -32,9 +32,9 @@ Index: gio/libasyncns/asyncns.c
  #include <netinet/in.h>
  #include <arpa/nameser.h>
 Index: gio/tests/gdbus-peer.c
---- gio/tests/gdbus-peer.c.orig	2010-11-12 14:52:52.000000000 +0100
-+++ gio/tests/gdbus-peer.c	2010-12-31 11:40:08.000000000 +0100
-@@ -37,6 +37,8 @@
+--- gio/tests/gdbus-peer.c.orig	2011-10-14 05:47:57.000000000 +0200
++++ gio/tests/gdbus-peer.c	2011-10-18 22:36:10.000000000 +0200
+@@ -39,6 +39,8 @@
  #include <gio/gunixsocketaddress.h>
  #include <gio/gunixfdlist.h>
  
@@ -44,8 +44,8 @@ Index: gio/tests/gdbus-peer.c
  #ifdef G_OS_UNIX
  #include <gio/gunixconnection.h>
 Index: gio/xdgmime/xdgmimecache.h
---- gio/xdgmime/xdgmimecache.h.orig	2010-08-16 20:43:54.000000000 +0200
-+++ gio/xdgmime/xdgmimecache.h	2010-12-31 11:40:08.000000000 +0100
+--- gio/xdgmime/xdgmimecache.h.orig	2011-08-16 02:51:30.000000000 +0200
++++ gio/xdgmime/xdgmimecache.h	2011-10-18 22:36:10.000000000 +0200
 @@ -46,6 +46,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -57,31 +57,31 @@ Index: gio/xdgmime/xdgmimecache.h
  
  extern XdgMimeCache **_caches;
 Index: glib-2.0.pc.in
---- glib-2.0.pc.in.orig	2009-04-01 01:04:20.000000000 +0200
-+++ glib-2.0.pc.in	2010-12-31 11:56:41.000000000 +0100
+--- glib-2.0.pc.in.orig	2011-08-16 02:51:30.000000000 +0200
++++ glib-2.0.pc.in	2011-10-18 22:37:29.000000000 +0200
 @@ -10,6 +10,6 @@
  Name: GLib
  Description: C Utility Library
  Version: @VERSION@
 -Libs: -L${libdir} -lglib-2.0 @INTLLIBS@
 +Libs: -L${libdir} -lglib-2.0 @INTLLIBS@ -lpcre
- Libs.private: @ICONV_LIBS@
+ Libs.private: @ICONV_LIBS@ @GLIB_RT_LIBS@
  Cflags: -I${includedir}/glib-2.0 -I${libdir}/glib-2.0/include @GLIB_EXTRA_CFLAGS@
 Index: glib/gatomic.c
---- glib/gatomic.c.orig	2010-09-05 06:20:56.000000000 +0200
-+++ glib/gatomic.c	2010-12-31 11:40:08.000000000 +0100
-@@ -27,6 +27,7 @@
- #include <sched.h>
- #endif
+--- glib/gatomic.c.orig	2011-10-14 05:47:57.000000000 +0200
++++ glib/gatomic.c	2011-10-18 22:36:10.000000000 +0200
+@@ -21,6 +21,7 @@
+ 
+ #include "config.h"
  
 +#include "gthread.h"
  #include "gatomic.h"
- #include "gthreadprivate.h"
  
+ /**
 Index: glib/gregex.c
---- glib/gregex.c.orig	2010-09-18 22:17:22.000000000 +0200
-+++ glib/gregex.c	2010-12-31 11:40:08.000000000 +0100
-@@ -226,8 +226,10 @@
+--- glib/gregex.c.orig	2011-10-14 05:47:57.000000000 +0200
++++ glib/gregex.c	2011-10-18 22:36:10.000000000 +0200
+@@ -227,8 +227,10 @@
      case PCRE_ERROR_DFA_RECURSE:
      case PCRE_ERROR_RECURSIONLIMIT:
        return _("recursion limit reached");
@@ -91,10 +91,10 @@ Index: glib/gregex.c
 +#endif
      case PCRE_ERROR_BADNEWLINE:
        return _("invalid combination of newline flags");
-     default:
+     case PCRE_ERROR_BADOFFSET:
 Index: gmodule/gmodule-dl.c
---- gmodule/gmodule-dl.c.orig	2009-04-01 01:04:20.000000000 +0200
-+++ gmodule/gmodule-dl.c	2010-12-31 11:40:08.000000000 +0100
+--- gmodule/gmodule-dl.c.orig	2011-08-16 02:51:30.000000000 +0200
++++ gmodule/gmodule-dl.c	2011-10-18 22:36:10.000000000 +0200
 @@ -107,6 +107,7 @@
  static gpointer
  _g_module_self (void)
@@ -114,8 +114,8 @@ Index: gmodule/gmodule-dl.c
  
  static void
 Index: gthread/gthread-posix.c
---- gthread/gthread-posix.c.orig	2009-04-01 01:04:20.000000000 +0200
-+++ gthread/gthread-posix.c	2010-12-31 11:40:08.000000000 +0100
+--- gthread/gthread-posix.c.orig	2011-10-14 05:50:36.000000000 +0200
++++ gthread/gthread-posix.c	2011-10-18 22:36:10.000000000 +0200
 @@ -130,7 +130,8 @@
  g_thread_impl_init(void)
  {
@@ -136,8 +136,8 @@ Index: gthread/gthread-posix.c
  #else /* G_THREADS_IMPL_DCE */
    if (result == 0)
 Index: tests/errorcheck-mutex-test.c
---- tests/errorcheck-mutex-test.c.orig	2009-04-01 01:04:20.000000000 +0200
-+++ tests/errorcheck-mutex-test.c	2010-12-31 11:40:08.000000000 +0100
+--- tests/errorcheck-mutex-test.c.orig	2011-10-14 05:47:57.000000000 +0200
++++ tests/errorcheck-mutex-test.c	2011-10-18 22:36:10.000000000 +0200
 @@ -1,3 +1,5 @@
 +#ifdef G_THREADS_ENABLED
 +
