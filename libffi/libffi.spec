@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
-Version:      3.0.10rc3
-Release:      20110210
+Version:      3.0.10
+Release:      20111020
 
 #   list of sources
 Source0:      ftp://sourceware.org/pub/libffi/libffi-%{version}.tar.gz
@@ -90,10 +90,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --infodir=%{l_prefix}/info \
         --includedir=%{l_prefix}/include \
         --disable-shared
+    cd *-*-*
     %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ( cd *-*-*
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
