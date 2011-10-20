@@ -1,6 +1,18 @@
+Index: Makefile.in
+--- Makefile.in.orig	2011-10-14 15:31:10.000000000 +0200
++++ Makefile.in	2011-10-20 15:30:04.000000000 +0200
+@@ -431,7 +431,7 @@
+ 	gio-2.0-uninstalled.pc.in gio-unix-2.0-uninstalled.pc.in
+ TEST_PROGS = 
+ ACLOCAL_AMFLAGS = -I m4macros ${ACLOCAL_FLAGS}
+-SUBDIRS = . m4macros glib gmodule gthread gobject gio tests po docs
++SUBDIRS = . m4macros glib gmodule gthread gobject gio po
+ DIST_SUBDIRS = $(SUBDIRS) build
+ bin_SCRIPTS = glib-gettextize
+ AM_CPPFLAGS = \
 Index: gio/glib-compile-schemas.c
 --- gio/glib-compile-schemas.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ gio/glib-compile-schemas.c	2011-10-18 22:36:10.000000000 +0200
++++ gio/glib-compile-schemas.c	2011-10-20 15:30:04.000000000 +0200
 @@ -1491,7 +1491,7 @@
  }
  /* Text {{{2 */
@@ -21,7 +33,7 @@ Index: gio/glib-compile-schemas.c
    GError *error = NULL;
 Index: gio/libasyncns/asyncns.c
 --- gio/libasyncns/asyncns.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ gio/libasyncns/asyncns.c	2011-10-18 22:36:10.000000000 +0200
++++ gio/libasyncns/asyncns.c	2011-10-20 15:30:04.000000000 +0200
 @@ -39,6 +39,8 @@
  #include <errno.h>
  #include <sys/wait.h>
@@ -33,7 +45,7 @@ Index: gio/libasyncns/asyncns.c
  #include <arpa/nameser.h>
 Index: gio/tests/gdbus-peer.c
 --- gio/tests/gdbus-peer.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ gio/tests/gdbus-peer.c	2011-10-18 22:36:10.000000000 +0200
++++ gio/tests/gdbus-peer.c	2011-10-20 15:30:04.000000000 +0200
 @@ -39,6 +39,8 @@
  #include <gio/gunixsocketaddress.h>
  #include <gio/gunixfdlist.h>
@@ -45,7 +57,7 @@ Index: gio/tests/gdbus-peer.c
  #include <gio/gunixconnection.h>
 Index: gio/xdgmime/xdgmimecache.h
 --- gio/xdgmime/xdgmimecache.h.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gio/xdgmime/xdgmimecache.h	2011-10-18 22:36:10.000000000 +0200
++++ gio/xdgmime/xdgmimecache.h	2011-10-20 15:30:04.000000000 +0200
 @@ -46,6 +46,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -58,7 +70,7 @@ Index: gio/xdgmime/xdgmimecache.h
  extern XdgMimeCache **_caches;
 Index: glib-2.0.pc.in
 --- glib-2.0.pc.in.orig	2011-08-16 02:51:30.000000000 +0200
-+++ glib-2.0.pc.in	2011-10-18 22:37:29.000000000 +0200
++++ glib-2.0.pc.in	2011-10-20 15:30:04.000000000 +0200
 @@ -10,6 +10,6 @@
  Name: GLib
  Description: C Utility Library
@@ -69,7 +81,7 @@ Index: glib-2.0.pc.in
  Cflags: -I${includedir}/glib-2.0 -I${libdir}/glib-2.0/include @GLIB_EXTRA_CFLAGS@
 Index: glib/gatomic.c
 --- glib/gatomic.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ glib/gatomic.c	2011-10-18 22:36:10.000000000 +0200
++++ glib/gatomic.c	2011-10-20 15:30:04.000000000 +0200
 @@ -21,6 +21,7 @@
  
  #include "config.h"
@@ -80,7 +92,7 @@ Index: glib/gatomic.c
  /**
 Index: glib/gregex.c
 --- glib/gregex.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ glib/gregex.c	2011-10-18 22:36:10.000000000 +0200
++++ glib/gregex.c	2011-10-20 15:30:04.000000000 +0200
 @@ -227,8 +227,10 @@
      case PCRE_ERROR_DFA_RECURSE:
      case PCRE_ERROR_RECURSIONLIMIT:
@@ -94,7 +106,7 @@ Index: glib/gregex.c
      case PCRE_ERROR_BADOFFSET:
 Index: gmodule/gmodule-dl.c
 --- gmodule/gmodule-dl.c.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gmodule/gmodule-dl.c	2011-10-18 22:36:10.000000000 +0200
++++ gmodule/gmodule-dl.c	2011-10-20 15:30:04.000000000 +0200
 @@ -107,6 +107,7 @@
  static gpointer
  _g_module_self (void)
@@ -115,7 +127,7 @@ Index: gmodule/gmodule-dl.c
  static void
 Index: gthread/gthread-posix.c
 --- gthread/gthread-posix.c.orig	2011-10-14 05:50:36.000000000 +0200
-+++ gthread/gthread-posix.c	2011-10-18 22:36:10.000000000 +0200
++++ gthread/gthread-posix.c	2011-10-20 15:30:04.000000000 +0200
 @@ -130,7 +130,8 @@
  g_thread_impl_init(void)
  {
@@ -137,7 +149,7 @@ Index: gthread/gthread-posix.c
    if (result == 0)
 Index: tests/errorcheck-mutex-test.c
 --- tests/errorcheck-mutex-test.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ tests/errorcheck-mutex-test.c	2011-10-18 22:36:10.000000000 +0200
++++ tests/errorcheck-mutex-test.c	2011-10-20 15:30:04.000000000 +0200
 @@ -1,3 +1,5 @@
 +#ifdef G_THREADS_ENABLED
 +
