@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20111019
+Release:      20111020
 
 #   package options
 %option       with_threads  yes
@@ -48,8 +48,8 @@ Patch0:       glib2.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101, perl
-BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes
-PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes
+BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
+PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
 
 %description
     GLib is the low-level core library that originally was split out
