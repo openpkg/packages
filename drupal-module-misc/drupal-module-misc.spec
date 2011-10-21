@@ -96,7 +96,7 @@
 %define       V_module_iconizer            6.x-1.3
 %define       V_module_image               6.x-1.1
 %define       V_module_image_caption       6.x-2.5
-%define       V_module_imce                6.x-2.2
+%define       V_module_imce                6.x-2.3
 %define       V_module_imceimage           6.x-1.0-beta2
 %define       V_module_img_assist          6.x-2.0-alpha4
 %define       V_module_img_filter          6.x-2.2
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20111014
+Release:      20111021
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
