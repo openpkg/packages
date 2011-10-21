@@ -26,7 +26,7 @@
 %define       V_libwww_perl                           6.03
 %define       V_uri                                   1.59
 %define       V_uri_fetch                             0.09
-%define       V_uri_find                              20100505
+%define       V_uri_find                              20111020
 %define       V_uri_find_simple                       1.03
 %define       V_cgi                                   3.50
 %define       V_cgi_untaint                           1.26
@@ -105,7 +105,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20111016
+Release:      20111021
 
 #   package options
 %option       with_curl  no
