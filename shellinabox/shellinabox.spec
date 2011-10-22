@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      20110806
-Release:      20111003
+Release:      20111022
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/shellinabox/shellinabox-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       shellinabox.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, zlib
+PreReq:       openssl, zlib
 
 %description
     Shell In A Box implements a small web server that can export

@@ -31,12 +31,13 @@
 %start -u @l_susr@
     rcService shellinabox enable yes || exit 0
     rcService shellinabox active yes && exit 0
-    @l_prefix@/bin/shellinaboxd \
-        --verbose \
-        --user=@l_nusr@ --group=@l_ngrp@ \
-        --background --pidfile=$shellinabox_pidfile \
-        ${shellinabox_flags} \
-        >$shellinabox_logfile 2>&1 </dev/null
+    cmd="@l_prefix@/bin/shellinaboxd"
+    cmd="$cmd --verbose"
+    cmd="$cmd --user=@l_nusr@ --group=@l_ngrp@"
+    cmd="$cmd --background --pidfile=$shellinabox_pidfile"
+    cmd="$cmd ${shellinabox_flags}"
+    cmd="$cmd >$shellinabox_logfile 2>&1 </dev/null"
+    eval "$cmd"
 
 %stop -u @l_susr@
     rcService shellinabox enable yes || exit 0
