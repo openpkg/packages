@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      2.0.0.rc2
-Release:      20111014
+Version:      1.1.14
+Release:      20111022
 
 #   list of sources
 Source0:      http://hamsterdb.com/public/dl/hamsterdb-%{version}.tar.gz
