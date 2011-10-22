@@ -64,7 +64,7 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
-%define       V_extjs                    4.0.2a
+%define       V_extjs                    4.0.7
 %define       V_raphael                  2.0.0
 %define       V_svgweb                   20101219
 %define       V_canto                    0.15
@@ -87,7 +87,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20111020
+Release:      20111022
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -459,7 +459,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_prefix}/bin/unzip -q -x %{SOURCE37}
     %{l_prefix}/bin/unzip -q -x %{SOURCE39}
     %setup -q -T -D -a 41
-    mkdir ext-%{V_extjs}
     %{l_prefix}/bin/unzip -q -x %{SOURCE42}
     chmod -R a+r MochiKit-%{V_mochikit}
     %setup -q -T -D -a 44
@@ -651,14 +650,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
     cp -rp oat-%{V_oat}/oat/*.js \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/oat/
     rm -rf \
-        ext-%{V_extjs}/docs \
-        ext-%{V_extjs}/src \
-        ext-%{V_extjs}/pkgs \
-        ext-%{V_extjs}/examples \
-        ext-%{V_extjs}/build \
-        ext-%{V_extjs}/[A-Z]*
-    find ext-%{V_extjs} -name "*Copy.gif" -type f -exec rm -f {} \;
-    cp -rp ext-%{V_extjs}/* \
+        ext-%{V_extjs}*/docs \
+        ext-%{V_extjs}*/src \
+        ext-%{V_extjs}*/pkgs \
+        ext-%{V_extjs}*/examples \
+        ext-%{V_extjs}*/build \
+        ext-%{V_extjs}*/[A-Z]*
+    find ext-%{V_extjs}* -name "*Copy.gif" -type f -exec rm -f {} \;
+    cp -rp ext-%{V_extjs}*/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext/
     cp -rp svgweb/svg* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/svgweb/
