@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      CDDL/GPL
 Version:      3.1.1
-Release:      20110731
+Release:      20111024
 
 #   list of sources
 Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
@@ -92,7 +92,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
     #   install startup wrapper script
     ( echo "#!/bin/sh"
-      echo "PATH=@l_prefix@/bin:\$PATH"
+      echo "PATH=%{l_prefix}/bin:\$PATH"
       echo "exec %{l_prefix}/lib/glassfish/glassfish/bin/asadmin \${1+\"\$@\"}"
     ) >asadmin.sh
     %{l_shtool} install -c -m 755 \
@@ -128,8 +128,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
           echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin deploy hello.war"
           echo "Connect to the deployed application by visiting URL:"
           echo "    http://127.0.0.1:8080/hello"
-          echo "Usually you want to set an admin password and enable encryption"
-          echo "for the communication to the admin service:"
+          echo "Usually you want to set an admin password (by defailt it is empty)"
+          echo "and enable encryption for the communication to the admin service:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin change-admin-password"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin enable-secure-admin"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc glassfish stop start"
