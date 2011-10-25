@@ -71,9 +71,9 @@ Index: JavaScript-1.16/PJS_Context.c
  
      obj = JS_NewObject(pcx->cx, &global_class, NULL, NULL);
      if (JS_InitStandardClasses(pcx->cx, obj) == JS_FALSE) {
-Index: JavaScript-SpiderMonkey-0.20/Makefile.PL
---- JavaScript-SpiderMonkey-0.20/Makefile.PL.orig	2010-05-29 08:43:06.000000000 +0200
-+++ JavaScript-SpiderMonkey-0.20/Makefile.PL	2011-03-12 10:03:06.000000000 +0100
+Index: JavaScript-SpiderMonkey-0.21/Makefile.PL
+--- JavaScript-SpiderMonkey-0.21/Makefile.PL.orig	2010-05-29 08:43:06.000000000 +0200
++++ JavaScript-SpiderMonkey-0.21/Makefile.PL	2011-03-12 10:03:06.000000000 +0100
 @@ -31,6 +31,7 @@
  );
  
@@ -82,9 +82,9 @@ Index: JavaScript-SpiderMonkey-0.20/Makefile.PL
    "../js/src/*"      => "../js/src",
    "/usr/lib"         => "/usr/include",
    "/usr/local/lib"   => "/usr/local/include",
-Index: JavaScript-SpiderMonkey-0.20/SpiderMonkey.pm
---- JavaScript-SpiderMonkey-0.20/SpiderMonkey.pm.orig	2010-05-29 08:49:31.000000000 +0200
-+++ JavaScript-SpiderMonkey-0.20/SpiderMonkey.pm	2011-03-12 10:03:06.000000000 +0100
+Index: JavaScript-SpiderMonkey-0.21/SpiderMonkey.pm
+--- JavaScript-SpiderMonkey-0.21/SpiderMonkey.pm.orig	2010-05-29 08:49:31.000000000 +0200
++++ JavaScript-SpiderMonkey-0.21/SpiderMonkey.pm	2011-03-12 10:03:06.000000000 +0100
 @@ -75,7 +75,6 @@
  use strict;
  use warnings;
