@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20110521
+Release:      20111025
 
 #   package options
 %option       with_threads  no

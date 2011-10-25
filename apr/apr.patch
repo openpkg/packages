@@ -1,6 +1,6 @@
 Index: apr-util-1.3.12/apu-config.in
---- apr-util-1.3.12/apu-config.in.orig	2008-05-23 23:27:59 +0200
-+++ apr-util-1.3.12/apu-config.in	2009-06-06 22:33:47 +0200
+--- apr-util-1.3.12/apu-config.in.orig	2010-09-29 16:22:45.000000000 +0200
++++ apr-util-1.3.12/apu-config.in	2011-10-25 20:21:29.000000000 +0200
 @@ -27,7 +27,7 @@
  libdir="@libdir@"
  includedir="@includedir@"
@@ -11,8 +11,8 @@ Index: apr-util-1.3.12/apu-config.in
  LDFLAGS="@APRUTIL_LDFLAGS@"
  LDAP_LIBS="@LDADD_ldap@"
 Index: apr-util-1.3.12/include/private/apu_select_dbm.h.in
---- apr-util-1.3.12/include/private/apu_select_dbm.h.in.orig	2007-01-15 20:00:58 +0100
-+++ apr-util-1.3.12/include/private/apu_select_dbm.h.in	2009-06-06 22:33:47 +0200
+--- apr-util-1.3.12/include/private/apu_select_dbm.h.in.orig	2007-01-15 20:00:58.000000000 +0100
++++ apr-util-1.3.12/include/private/apu_select_dbm.h.in	2011-10-25 20:21:29.000000000 +0200
 @@ -25,4 +25,9 @@
  #define APU_USE_GDBM    @apu_use_gdbm@
  #define APU_USE_DB      @apu_use_db@
@@ -23,3 +23,18 @@ Index: apr-util-1.3.12/include/private/apu_select_dbm.h.in
 +#define APU_HAVE_DB      @apu_have_db@
 +
  #endif	/* !APU_SELECT_DBM_H */
+Index: apr-util-1.3.12/ldap/apr_ldap_rebind.c
+--- apr-util-1.3.12/ldap/apr_ldap_rebind.c.orig	2011-05-10 23:34:43.000000000 +0200
++++ apr-util-1.3.12/ldap/apr_ldap_rebind.c	2011-10-25 20:23:44.000000000 +0200
+@@ -82,10 +82,10 @@
+ #endif
+ 
+     /* run after apr_thread_mutex_create cleanup */
++#if APR_HAS_THREADS
+     apr_pool_cleanup_register(pool, &apr_ldap_xref_lock, apr_ldap_pool_cleanup_set_null,
+                               apr_pool_cleanup_null);
+ 
+-#if APR_HAS_THREADS
+     if (apr_ldap_xref_lock == NULL) {
+         retcode = apr_thread_mutex_create(&apr_ldap_xref_lock, APR_THREAD_MUTEX_DEFAULT, pool);
+     }
