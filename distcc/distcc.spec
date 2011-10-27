@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      3.1
-Release:      20110731
+Version:      3.2rc1
+Release:      20111027
 
 #   package option
 %option       with_x11 no
