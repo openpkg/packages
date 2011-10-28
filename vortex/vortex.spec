@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20111026
+Release:      20111028
 
 #   package options
 %option       with_ssl     yes
@@ -106,10 +106,8 @@ PreReq:       libgsasl
 %endif
 %if "%{with_xmlrpc}" == "yes"
         --enable-xml-rpc-support \
-        --enable-xml-rpc-gen-tool \
 %else
         --disable-xml-rpc-support \
-        --disable-xml-rpc-gen-tool \
 %endif
         --disable-vortex-log \
         --disable-vortex-doc \
