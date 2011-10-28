@@ -155,8 +155,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove runtime files
         %{l_rc} glassfish stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/glassfish/run/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/glassfish/tmp/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/glassfish/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/glassfish/tmp/* >/dev/null 2>&1 || true
     fi
     exit 0
 
