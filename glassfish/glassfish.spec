@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      CDDL/GPL
 Version:      3.1.1
-Release:      20111024
+Release:      20111028
 
 #   list of sources
 Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
@@ -44,12 +44,12 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
-    GlassFish is an application server to support the Java Platform,
+    GlassFish is an application server supporting the Java Platform,
     Enterprise Edition 6 (Java EE 6) standard with production-ready
     features such as clustering and centralized administration. Its
     overall flexibility and ease of use reduce cost by providing
     improved developer productivity, simplified application
-    architecture, and dynamic upgrade support. GlassFish is the
+    architecture, and dynamic upgrade support. GlassFish is ORACLE's
     official reference implementation of Java EE 6.
 
 %track
@@ -79,13 +79,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/glassfish \
         $RPM_BUILD_ROOT%{l_prefix}/lib/glassfish \
+        $RPM_BUILD_ROOT%{l_prefix}/var/glassfish/domains \
         $RPM_BUILD_ROOT%{l_prefix}/var/glassfish/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/glassfish/log
 
     #   install components
     cp glassfish/config/* $RPM_BUILD_ROOT%{l_prefix}/etc/glassfish/
     rm -rf glassfish/config
-    cp -r glassfish/domains $RPM_BUILD_ROOT%{l_prefix}/var/glassfish/
     rm -rf glassfish/domains
     cp -r * $RPM_BUILD_ROOT%{l_prefix}/lib/glassfish/
     ln -s ../../../etc/glassfish $RPM_BUILD_ROOT%{l_prefix}/lib/glassfish/glassfish/config
@@ -108,8 +108,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         '%config %{l_prefix}/etc/glassfish/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/glassfish' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/glassfish/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/glassfish/*/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/glassfish/*/*/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/glassfish/*/*'
 
 %files -f files
 
@@ -117,9 +116,19 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %post
     if [ $1 -eq 1 ]; then
+        #   create initial domain "domain1"
+        su - %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/asadmin create-domain --nopassword domain1 2>&1" | \
+        $RPM_INSTALL_PREFIX/lib/openpkg/shtool prop \
+            -p "Creating initial GlassFish domain \"domain1\""
+        if [ ! -d $RPM_INSTALL_PREFIX/var/glassfish/domains/domain1 ]; then
+            echo "ERROR: failed to create initial GlassFish domain \"domain1\"" 1>&2
+            exit 1
+        fi
+
         #   display final hints on initial installation
-        ( echo "By default, GlassFish runs its server process on IPv4 address"
-          echo "127.0.0.1, TCP port 4848 (admin) and 8080 (applications)."
+        ( echo "By default, GlassFish runs its initial domain \"domain1\" on IPv4"
+          echo "address 127.0.0.1, TCP port 4848 (admin) and 8080 (applications)."
           echo "Start the GlassFish server by running:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc glassfish start"
           echo "Connect to the GlassFish admin console by visiting URL:"
@@ -128,7 +137,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
           echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin deploy hello.war"
           echo "Connect to the deployed application by visiting URL:"
           echo "    http://127.0.0.1:8080/hello"
-          echo "Usually you want to set an admin password (by defailt it is empty)"
+          echo "Usually you want to set an admin password (by default it is empty)"
           echo "and enable encryption for the communication to the admin service:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin change-admin-password"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/asadmin enable-secure-admin"

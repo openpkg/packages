@@ -5,6 +5,7 @@
 
 %config
     glassfish_enable="$openpkg_rc_def"
+    glassfish_domains="domain1"
     glassfish_log_prolog="true"
     glassfish_log_epilog="true"
     glassfish_log_numfiles="10"
@@ -12,10 +13,9 @@
     glassfish_log_complevel="9"
 
 %common
-    glassfish_pidfile="@l_prefix@/var/glassfish/run/glassfish.pid"
     glassfish_logfile="@l_prefix@/var/glassfish/log/glassfish.log"
     glassfish_signal () {
-        [ -f $glassfish_pidfile ] && kill -$1 `cat $glassfish_pidfile`
+        test ".`@l_prefix@/bin/asadmin list-domains 2>&1 | grep 'domain1 running'`" != .
     }
 
 %status -u @l_rusr@ -o
@@ -30,19 +30,18 @@
 %start -u @l_rusr@
     rcService glassfish enable yes || exit 0
     rcService glassfish active yes && exit 0
-    ( eval "nohup @l_prefix@/bin/asadmin start-domain </dev/null >>$glassfish_logfile 2>&1 &"
-      echo $! >$glassfish_pidfile
-    ) >/dev/null 2>&1
+    for domain in $glassfish_domains; do
+        ( eval "nohup @l_prefix@/bin/asadmin start-domain $domain </dev/null >>$glassfish_logfile 2>&1 &"
+        ) >/dev/null 2>&1 || true
+    done
 
 %stop -u @l_rusr@
     rcService glassfish enable yes || exit 0
     rcService glassfish active no  && exit 0
-    ( eval "nohup @l_prefix@/bin/asadmin stop-domain </dev/null >>$glassfish_logfile 2>&1 &"
-    ) >/dev/null 2>&1
-    sleep 4
-    glassfish_signal TERM
-    sleep 2
-    rm -f $glassfish_pidfile >/dev/null 2>&1 || true
+    for domain in $glassfish_domains; do
+        ( eval "nohup @l_prefix@/bin/asadmin stop-domain $domain </dev/null >>$glassfish_logfile 2>&1 &"
+        ) >/dev/null 2>&1 || true
+    done
 
 %restart -u @l_rusr@
     rcService glassfish enable yes || exit 0
