@@ -73,8 +73,7 @@ PreReq:       glib2, pcre, libarchive, nettle
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --disable-nls
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
