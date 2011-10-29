@@ -1,6 +1,6 @@
 Index: GNUmakefile.in
 --- GNUmakefile.in.orig	2011-02-19 23:30:07.000000000 +0100
-+++ GNUmakefile.in	2011-10-29 18:42:20.000000000 +0200
++++ GNUmakefile.in	2011-10-29 20:18:21.000000000 +0200
 @@ -28,7 +28,7 @@
  GLIB_LIBS=@GLIB_LIBS@
  LIBS=@LIBS@
@@ -27,3 +27,17 @@ Index: GNUmakefile.in
  
  strip:	
  	strip ${CMD}
+Index: doc/rdup.1.in
+--- doc/rdup.1.in.orig	2011-02-19 23:30:07.000000000 +0100
++++ doc/rdup.1.in	2011-10-29 20:28:26.000000000 +0200
+@@ -192,6 +192,10 @@
+ .B \-x
+ Stay on the local filesystem.
+ .TP
++.B \-c
++Enable writing result file list to a TTY -- which is a bad idea 
++unless you use a format string (see option -F) which does not contain `%C'.
++.TP
+ .B \-V
+ Print rdup's version.
+ .TP
