@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20111025
+Release:      20111029
 
 #   package options
 %option       with_doc     no
@@ -221,7 +221,6 @@ PreReq:       subversion-perl
 %endif
 
 %install
-
     #   install GIT core
     ( cd git-%{V_git}
       %{l_make} %{l_mflags} install \
@@ -268,6 +267,10 @@ PreReq:       subversion-perl
     ) >gitweb.config.pl
     %{l_shtool} install -c -m 755 \
         gitweb.config.pl $RPM_BUILD_ROOT%{l_prefix}/etc/git/
+
+    #   provide HTTP backend CGI under canonical path for Apache
+    ln  $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-http-backend \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/git-http-backend
 
     #   install GIT bash programmable completion
     %{l_shtool} install -c -m 644 \
