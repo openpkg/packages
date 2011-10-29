@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_vers 1.3.160
-%define       V_date 2011-09-11
+%define       V_vers 1.3.161
+%define       V_date 2011-10-28
 
 #   package information
 Name:         h2
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        RDBMS
 License:      MPL/EPL
 Version:      %{V_vers}
-Release:      20110911
+Release:      20111029
 
 #   list of sources
 Source0:      http://www.h2database.com/h2-%{V_date}.zip
