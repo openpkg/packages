@@ -32,10 +32,12 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.9.3
-Release:      20111002
+Release:      20111030
 
 #   list of sources
 Source0:      http://mercurial.selenic.com/release/mercurial-%{version}.tar.gz
+Source1:      hgweb.cgi
+Source2:      hgweb.cfg
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python
@@ -60,7 +62,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mercurial \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/mercurial \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mercurial \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
@@ -80,11 +84,17 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
         echo "%{l_prefix}/bin/python %{l_prefix}/libexec/mercurial/hg \${1+\"\$@\"}"
     ) >$RPM_BUILD_ROOT%{l_prefix}/bin/hg
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/hg
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE hgweb.cgi} $RPM_BUILD_ROOT%{l_prefix}/cgi/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE hgweb.cfg} $RPM_BUILD_ROOT%{l_prefix}/etc/mercurial/
     %{l_shtool} install -c -m 644 \
-       doc/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
-       doc/*.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+        doc/*.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/mercurial/*'
 
 %files -f files
 
