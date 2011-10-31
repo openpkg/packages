@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      20110806
-Release:      20111022
+Release:      20111101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/shellinabox/shellinabox-%{version}.tar.gz

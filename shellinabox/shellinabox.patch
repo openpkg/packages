@@ -50,7 +50,7 @@ Index: shellinabox/launcher.c
 +  if ((header = getFromHashMap(httpGetHeaders(session->http), "x-shellinabox-preauthuser")) != NULL)
 +      strncat(request->preAuthUser, header, sizeof(request->preAuthUser) - 1);
 +  else
-+      strncat(request->preAuthUser, "HAHA", sizeof(request->preAuthUser) - 1);
++      strncat(request->preAuthUser, "unknown", sizeof(request->preAuthUser) - 1);
    strncat(request->peerName, httpGetPeerName(session->http),
            sizeof(request->peerName) - 1);
    request->urlLength   = strlen(u);
