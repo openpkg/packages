@@ -167,7 +167,7 @@
 %define       V_module_taxonomy_lite       6.x-1.3
 %define       V_module_taxonomy_manager    6.x-2.2
 %define       V_module_taxonomy_menu       6.x-2.9
-%define       V_module_taxonomy_vtn        6.x-1.10
+%define       V_module_taxonomy_vtn        6.x-1.11
 %define       V_module_taxotouch           6.x-1.1
 %define       V_module_teleport            6.x-1.3
 %define       V_module_textsize            6.x-1.9
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20111025
+Release:      20111031
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
