@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      1.1.0
-Release:      20110607
+Version:      1.1.1
+Release:      20111101
 
 #   list of sources
 Source0:      http://www.apache.org/dist/couchdb/%{version}/apache-couchdb-%{version}.tar.gz
@@ -82,6 +82,7 @@ PreReq:       erlang, js, icu, curl
         --with-js-include=%{l_prefix}/include/js \
         --with-js-lib=%{l_prefix}/lib \
         --with-openssl-bin-dir=%{l_prefix}/bin \
+        --enable-js-trunk \
         --disable-init \
         --disable-launchd
 

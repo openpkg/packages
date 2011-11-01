@@ -1,6 +1,6 @@
 Index: bin/couchdb.tpl.in
---- bin/couchdb.tpl.in.orig	2010-06-25 20:50:03.000000000 +0200
-+++ bin/couchdb.tpl.in	2010-07-31 13:44:24.000000000 +0200
+--- bin/couchdb.tpl.in.orig	2011-10-23 19:38:54.000000000 +0200
++++ bin/couchdb.tpl.in	2011-11-01 19:01:17.000000000 +0100
 @@ -22,7 +22,7 @@
  KILL=false
  LOCAL_CONFIG_DIR=%localconfdir%/local.d
@@ -11,11 +11,11 @@ Index: bin/couchdb.tpl.in
  RESET_CONFIG=true
  RESPAWN_TIMEOUT=0
 Index: src/couchdb/priv/Makefile.in
---- src/couchdb/priv/Makefile.in.orig	2010-07-09 18:05:24.000000000 +0200
-+++ src/couchdb/priv/Makefile.in	2010-07-31 13:55:30.000000000 +0200
-@@ -290,8 +290,8 @@
+--- src/couchdb/priv/Makefile.in.orig	2011-10-24 11:38:34.000000000 +0200
++++ src/couchdb/priv/Makefile.in	2011-11-01 19:01:17.000000000 +0100
+@@ -280,8 +280,8 @@
  
- CLEANFILES = stat_descriptions.cfg
+ CLEANFILES = $(dist_man1_MANS) stat_descriptions.cfg
  ICU_LOCAL_FLAGS = $(ICU_LOCAL_CFLAGS) $(ICU_LOCAL_LDFLAGS)
 -@WINDOWS_FALSE@ICU_LOCAL_LIBS = -licuuc -licudata -licui18n
 -@WINDOWS_TRUE@ICU_LOCAL_LIBS = -licuuc -licudt -licuin
@@ -25,15 +25,16 @@ Index: src/couchdb/priv/Makefile.in
  couch_icu_driver_la_SOURCES = icu_driver/couch_icu_driver.c
  couch_icu_driver_la_LDFLAGS = -module -avoid-version \
 Index: src/couchdb/priv/couch_js/main.c
---- src/couchdb/priv/couch_js/main.c.orig	2009-11-27 23:43:59.000000000 +0100
-+++ src/couchdb/priv/couch_js/main.c	2010-07-31 13:44:24.000000000 +0200
-@@ -257,6 +257,9 @@
-     {0, 0, 0, 0, 0}
- };
+--- src/couchdb/priv/couch_js/main.c.orig	2011-10-23 19:38:54.000000000 +0200
++++ src/couchdb/priv/couch_js/main.c	2011-11-01 19:02:30.000000000 +0100
+@@ -12,6 +12,10 @@
+ 
+ #include "config.h"
  
 +#ifndef JSCLASS_GLOBAL_FLAGS
 +#define JSCLASS_GLOBAL_FLAGS 0
 +#endif
- static JSClass global_class = {
-     "GlobalClass",
-     JSCLASS_GLOBAL_FLAGS,
++
+ #if defined(SM185)
+ #include "sm185.c"
+ #elif defined(SM180)
