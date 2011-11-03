@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Shell
 License:      GPL
 Version:      1.5.1
-Release:      20111003
+Release:      20111103
 
 #   list of sources
 Source0:      http://klish.googlecode.com/files/klish-%{version}.tar.bz2

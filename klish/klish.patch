@@ -1,6 +1,6 @@
 Index: clish/nspace.h
 --- clish/nspace.h.orig	2011-04-07 13:14:19.000000000 +0200
-+++ clish/nspace.h	2011-10-03 22:14:23.000000000 +0200
++++ clish/nspace.h	2011-11-03 22:36:11.000000000 +0100
 @@ -24,7 +24,7 @@
  	CLISH_NSPACE_CHELP
  } clish_nspace_visibility_t;
@@ -12,7 +12,7 @@ Index: clish/nspace.h
  
 Index: clish/nspace/nspace.c
 --- clish/nspace/nspace.c.orig	2011-08-12 15:25:43.000000000 +0200
-+++ clish/nspace/nspace.c	2011-10-03 22:14:23.000000000 +0200
++++ clish/nspace/nspace.c	2011-11-03 22:36:11.000000000 +0100
 @@ -11,7 +11,7 @@
  #include <string.h>
  #include <stdio.h>
@@ -24,7 +24,7 @@ Index: clish/nspace/nspace.c
  /*---------------------------------------------------------
 Index: clish/nspace/private.h
 --- clish/nspace/private.h.orig	2011-04-07 13:14:19.000000000 +0200
-+++ clish/nspace/private.h	2011-10-03 22:14:23.000000000 +0200
++++ clish/nspace/private.h	2011-11-03 22:36:11.000000000 +0100
 @@ -1,7 +1,7 @@
  /*
   * nspace.h
@@ -36,7 +36,7 @@ Index: clish/nspace/private.h
  
 Index: clish/ptype/private.h
 --- clish/ptype/private.h.orig	2010-08-10 19:08:52.000000000 +0200
-+++ clish/ptype/private.h	2011-10-03 22:14:23.000000000 +0200
++++ clish/ptype/private.h	2011-11-03 22:36:11.000000000 +0100
 @@ -6,7 +6,7 @@
  #include "lub/argv.h"
  
@@ -48,7 +48,7 @@ Index: clish/ptype/private.h
  struct clish_ptype_integer_s {
 Index: clish/shell/shell_new.c
 --- clish/shell/shell_new.c.orig	2011-07-05 16:44:20.000000000 +0200
-+++ clish/shell/shell_new.c	2011-10-03 22:15:04.000000000 +0200
++++ clish/shell/shell_new.c	2011-11-03 22:36:11.000000000 +0100
 @@ -78,7 +78,7 @@
  	/* Args */
  	tmp_ptype = clish_shell_find_create_ptype(this,
@@ -60,7 +60,7 @@ Index: clish/shell/shell_new.c
  	assert(tmp_ptype);
 Index: clish/shell/shell_tinyxml.cpp
 --- clish/shell/shell_tinyxml.cpp.orig	2011-07-05 16:44:20.000000000 +0200
-+++ clish/shell/shell_tinyxml.cpp	2011-10-03 22:15:12.000000000 +0200
++++ clish/shell/shell_tinyxml.cpp	2011-11-03 22:36:11.000000000 +0100
 @@ -409,7 +409,7 @@
  				&shell->ptype_tree, ptype_name);
  			if (!tmp)
@@ -72,7 +72,7 @@ Index: clish/shell/shell_tinyxml.cpp
  			opt_param = clish_param_new(prefix, help, tmp);
 Index: konf/tree/tree.c
 --- konf/tree/tree.c.orig	2011-06-08 11:53:44.000000000 +0200
-+++ konf/tree/tree.c	2011-10-03 22:14:23.000000000 +0200
++++ konf/tree/tree.c	2011-11-03 22:36:11.000000000 +0100
 @@ -14,7 +14,7 @@
  #include <string.h>
  #include <stdio.h>
@@ -82,3 +82,41 @@ Index: konf/tree/tree.c
  
  /*---------------------------------------------------------
   * PRIVATE META FUNCTIONS
+Index: tinyrl/tinyrl.c
+--- tinyrl/tinyrl.c.orig	2011-07-05 16:44:20.000000000 +0200
++++ tinyrl/tinyrl.c	2011-11-03 22:54:13.000000000 +0100
+@@ -298,6 +298,26 @@
+ }
+ 
+ /*-------------------------------------------------------- */
++static bool_t tinyrl_key_backword(tinyrl_t *this, int key)
++{
++	bool_t result = BOOL_FALSE;
++
++    /* remove current whitespace before cursor */
++	while (this->point > 0 && isspace(this->line[this->point - 1]))
++        tinyrl_key_backspace(this, KEY_BS);
++
++    /* delete word before cusor */
++	while (this->point > 0 && !isspace(this->line[this->point - 1]))
++        tinyrl_key_backspace(this, KEY_BS);
++
++	result = BOOL_TRUE;
++
++	/* keep the compiler happy */
++	key = key;
++	return result;
++}
++
++/*-------------------------------------------------------- */
+ static bool_t tinyrl_key_delete(tinyrl_t * this, int key)
+ {
+ 	bool_t result = BOOL_FALSE;
+@@ -440,6 +460,7 @@
+ 	this->handlers[KEY_VT] = tinyrl_key_kill;
+ 	this->handlers[KEY_EM] = tinyrl_key_yank;
+ 	this->handlers[KEY_HT] = tinyrl_key_tab;
++	this->handlers[KEY_ETB] = tinyrl_key_backword;
+ 
+ 	this->line = NULL;
+ 	this->max_line_length = 0;
