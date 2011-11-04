@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_qrencode      3.1.1
+%define       V_qrencode_php  2010100721_1.1.4
+
 #   package information
 Name:         qrencode
 Summary:      QR Code Encoding
@@ -31,47 +35,63 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      LGPL
-Version:      3.1.1
+Version:      %{V_qrencode}
 Release:      20111104
 
 #   list of sources
-Source0:      http://fukuchi.org/works/qrencode/qrencode-%{version}.tar.gz
+Source0:      http://fukuchi.org/works/qrencode/qrencode-%{V_qrencode}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/phpqrcode/phpqrcode-%{V_qrencode_php}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
-    Recode converts files between various character sets and surfaces.
+    QREncode is a C library and tool for genrating QR codes.
+    Additionally, a port to PHP is provided, too.
 
 %track
-    prog qrencode = {
-        version   = %{version}
+    prog qrencode:qrencode = {
+        version   = %{V_qrencode}
         url       = http://fukuchi.org/works/qrencode/index.en.html
         regex     = qrencode-(__VER__)\.tar\.gz
     }
+    prog qrencode:qrencode-php = {
+        version   = %{V_qrencode_php}
+        url       = http://sourceforge.net/projects/phpqrcode/files/releases/
+        regex     = phpqrcode-zip/download
+    }
 
 %prep
-    %setup -q
+    %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
-    %{l_shtool} subst \
-        -e 's;libpng12;libpng14;g' \
-        configure
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    ( cd qrencode-%{V_qrencode}
+      %{l_shtool} subst \
+          -e 's;libpng12;libpng14;g' \
+          configure
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
+    ( cd qrencode-%{V_qrencode}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
+    ( cd phpqrcode
+      %{l_shtool} mkdir -f -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/php/qrencode
+      cp -rp *.php cache \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/php/qrencode/
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
