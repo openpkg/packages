@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  3.1.0
-%define       V_patch 02
+%define       V_patch 03
 
 #   package information
 Name:         mpfr
@@ -36,12 +36,13 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20111016
+Release:      20111104
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
 Patch0:       http://www.mpfr.org/mpfr-current/patch01
 Patch1:       http://www.mpfr.org/mpfr-current/patch02
+Patch2:       http://www.mpfr.org/mpfr-current/patch03
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -74,7 +75,7 @@ PreReq:       gmp
 %prep
     %setup -q -n mpfr-%{V_base}
     %patch -p1
-    %patch -p1 -P 1
+    %patch -p1 -P 1 2
 
 %build
     CC="%{l_cc}" \
