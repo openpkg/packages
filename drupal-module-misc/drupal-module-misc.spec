@@ -157,7 +157,7 @@
 %define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.1
 %define       V_module_table_altrow        6.x-1.2
-%define       V_module_tableofcontents     6.x-3.6
+%define       V_module_tableofcontents     6.x-3.7
 %define       V_module_tabs                6.x-1.3
 %define       V_module_tagadelic           6.x-1.3
 %define       V_module_tagtool             6.x-1.0
@@ -174,7 +174,7 @@
 %define       V_module_texy                6.x-1.3
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinytinymce         6.x-1.12
-%define       V_module_token               6.x-1.17
+%define       V_module_token               6.x-1.18
 %define       V_module_trackback           6.x-1.2
 %define       V_module_trash               6.x-1.1
 %define       V_module_twikifilter         6.x-1.x-dev
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20111103
+Release:      20111104
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
