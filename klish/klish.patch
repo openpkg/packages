@@ -120,3 +120,936 @@ Index: tinyrl/tinyrl.c
  
  	this->line = NULL;
  	this->max_line_length = 0;
+
+=============================================================================
+
+Vendor changes r513:533
+
+Index: tinyrl/tinyrl.c
+===================================================================
+--- tinyrl/tinyrl.c	(revision 513)
++++ tinyrl/tinyrl.c	(revision 533)
+@@ -136,6 +136,7 @@
+ /*-------------------------------------------------------- */
+ static bool_t tinyrl_key_interrupt(tinyrl_t * this, int key)
+ {
++	tinyrl_crlf(this);
+ 	tinyrl_delete_text(this, 0, this->end);
+ 	this->done = BOOL_TRUE;
+ 	/* keep the compiler happy */
+@@ -622,11 +623,10 @@
+ 	char *s = buffer;
+ 
+ 	/* strip any spurious '\r' or '\n' */
+-	p = strchr(buffer, '\r');
+-	if (!p)
+-		p = strchr(buffer, '\n');
+-	if (p)
++	if ((p = strchr(buffer, '\r')))
+ 		*p = '\0';
++	if ((p = strchr(buffer, '\n')))
++		*p = '\0';
+ 	/* skip any whitespace at the beginning of the line */
+ 	if (0 == this->point) {
+ 		while (*s && isspace(*s))
+@@ -635,9 +635,9 @@
+ 	if (*s) {
+ 		/* append this string to the input buffer */
+ 		(void)tinyrl_insert_text(this, s);
+-		/* echo the command to the output stream */
+-		tinyrl_redisplay(this);
+ 	}
++	/* echo the command to the output stream */
++	tinyrl_redisplay(this);
+ 
+ 	return s;
+ }
+@@ -647,7 +647,6 @@
+ 	const char *prompt, void *context, const char *str)
+ {
+ 	FILE *istream = tinyrl_vt100__get_istream(this->term);
+-	int crlf = 1; /* Enable crlf if result is NULL */
+ 	char *result = NULL;
+ 	int lerrno = 0;
+ 
+@@ -726,9 +725,8 @@
+ 				s = internal_insertline(this, buffer);
+ 				len = strlen(buffer) + 1; /* account for the '\0' */
+ 			}
+-			if (!s || (this->line[0] == '\0' && feof(istream))) {
++			if (!s || ((this->line[0] == '\0') && feof(istream))) {
+ 				/* time to finish the session */
+-				crlf = 0;
+ 				this->line = NULL;
+ 				lerrno = ENOENT;
+ 			}
+@@ -739,15 +737,10 @@
+ 		 * This is a measure to stop potential task spin on encountering an
+ 		 * error from fgets.
+ 		 */
+-		if (this->line) {
+-			if (this->line[0] == '\0') {
+-				tinyrl_reset_line_state(this);
+-			} else if (!this->handlers[KEY_LF](this, KEY_LF)) {
+-				/* an issue has occured */
+-				tinyrl_ding(this);
+-				this->line = NULL;
+-				lerrno = EBADMSG;
+-			}
++		if (this->line && !this->handlers[KEY_LF](this, KEY_LF)) {
++			/* an issue has occured */
++			this->line = NULL;
++			lerrno = EBADMSG;
+ 		}
+ 		if (str)
+ 			lub_string_free(tmp);
+@@ -763,10 +756,6 @@
+ 	free(this->buffer);
+ 	this->buffer = NULL;
+ 
+-	/* make sure we're not left on a prompt line */
+-	if (crlf && (!result || ('\0' == *result)))
+-		tinyrl_crlf(this);
+-
+ 	if (!result)
+ 		errno = lerrno; /* get saved errno */
+ 	return result;
+@@ -1339,6 +1328,13 @@
+ 	/* count the quotes upto the current insertion point */
+ 	unsigned i = 0;
+ 	while (i < this->point) {
++		if (result && (this->line[i] == '\\')) {
++			i++;
++			if (i >= this->point)
++				break;
++			i++;
++			continue;
++		}
+ 		if (this->line[i++] == '"') {
+ 			result = result ? BOOL_FALSE : BOOL_TRUE;
+ 		}
+Index: lub/argv/private.h
+===================================================================
+--- lub/argv/private.h	(revision 513)
++++ lub/argv/private.h	(revision 533)
+@@ -21,4 +21,4 @@
+  * PRIVATE META FUNCTIONS
+  *------------------------------------- */
+ const char *lub_argv_nextword(const char *string,
+-	size_t * len, size_t * offset, bool_t * quoted);
++	size_t * len, size_t * offset, size_t * quoted);
+Index: lub/argv/argv_new.c
+===================================================================
+--- lub/argv/argv_new.c	(revision 513)
++++ lub/argv/argv_new.c	(revision 533)
+@@ -14,7 +14,7 @@
+ 	size_t len;
+ 	const char *word;
+ 	lub_arg_t *arg;
+-	bool_t quoted;
++	size_t quoted;
+ 
+ 	this->argv = NULL;
+ 	this->argc = 0;
+@@ -30,17 +30,17 @@
+ 
+ 	/* then fill out the array with the words */
+ 	for (word = lub_argv_nextword(line, &len, &offset, &quoted);
+-		*word;
++		*word || quoted;
+ 		word = lub_argv_nextword(word + len, &len, &offset, &quoted)) {
+ 		(*arg).arg = lub_string_ndecode(word, len);
+ 		(*arg).offset = offset;
+-		(*arg).quoted = quoted;
++		(*arg).quoted = quoted ? BOOL_TRUE : BOOL_FALSE;
+ 
+ 		offset += len;
+ 
+ 		if (quoted) {
+-			len += 1; /* account for terminating quotation mark */
+-			offset += 2; /* account for quotation marks */
++			len += quoted - 1; /* account for terminating quotation mark */
++			offset += quoted; /* account for quotation marks */
+ 		}
+ 		arg++;
+ 	}
+Index: lub/argv/argv_nextword.c
+===================================================================
+--- lub/argv/argv_nextword.c	(revision 513)
++++ lub/argv/argv_nextword.c	(revision 533)
+@@ -9,12 +9,11 @@
+ 
+ /*--------------------------------------------------------- */
+ const char *lub_argv_nextword(const char *string,
+-	size_t * len, size_t * offset, bool_t * quoted)
++	size_t * len, size_t * offset, size_t * quoted)
+ {
+ 	const char *word;
+-	bool_t quote = BOOL_FALSE;
+ 
+-	*quoted = BOOL_FALSE;
++	*quoted = 0;
+ 
+ 	/* find the start of a word (not including an opening quote) */
+ 	while (*string && isspace(*string)) {
+@@ -28,7 +27,7 @@
+ 	}
+ 	/* is this the start of a quoted string ? */
+ 	if (*string == '"') {
+-		quote = BOOL_TRUE;
++		*quoted = 1;
+ 		string++;
+ 	}
+ 	word = string;
+@@ -45,18 +44,18 @@
+ 			}
+ 			continue;
+ 		}
+-		if ((BOOL_FALSE == quote) && isspace(*string)) {
+-			/* end of word */
++		/* end of word */
++		if (!*quoted && isspace(*string))
+ 			break;
+-		}
+ 		if (*string == '"') {
+ 			/* end of a quoted string */
+-			*quoted = BOOL_TRUE;
++			*quoted = 2;
+ 			break;
+ 		}
+ 		(*len)++;
+ 		string++;
+ 	}
++
+ 	return word;
+ }
+ 
+@@ -66,13 +65,13 @@
+ 	const char *word;
+ 	unsigned result = 0;
+ 	size_t len = 0, offset = 0;
+-	bool_t quoted;
++	size_t quoted;
+ 
+ 	for (word = lub_argv_nextword(line, &len, &offset, &quoted);
+-		*word;
++		*word || quoted;
+ 		word = lub_argv_nextword(word + len, &len, &offset, &quoted)) {
+ 		/* account for the terminating quotation mark */
+-		len += (BOOL_TRUE == quoted) ? 1 : 0;
++		len += quoted ? quoted - 1 : 0;
+ 		result++;
+ 	}
+ 
+Index: clish.xsd
+===================================================================
+--- clish.xsd	(revision 513)
++++ clish.xsd	(revision 533)
+@@ -102,6 +102,7 @@
+         <xs:restriction base="xs:string">
+             <xs:enumeration value="regexp"/>
+             <xs:enumeration value="integer"/>
++            <xs:enumeration value="unsignedInteger"/>
+             <xs:enumeration value="select"/>
+             <xs:enumeration value="choice"/>
+             <xs:enumeration value="subcommand"/>
+@@ -273,8 +274,13 @@
+ *           value of this parameter.
+ *
+ * [optional]- Specify whether parameter is optional. The allowed values
+-*           is "true" or "false". It false by default.
++*           is "true" or "false". It's false by default.
+ *
++* [order]   - Used only together with "optional=true" field.
++*           If order="true" then user can't enter previously declared
++*           optional parameters after current validated parameter.
++*           The allowed values is "true" or "false". It's false by default.
++*
+ * [default] - defines a default value for a parameter. Any parameters
+ *           at the end of command line which have default values need 
+ *           not explicitly be entered.
+@@ -313,6 +319,7 @@
+         <xs:attribute name="prefix" type="xs:string" use="optional"/>
+         <xs:attribute name="mode" type="param_mode_t" use="optional" default="common"/>
+         <xs:attribute name="optional" type="bool_t" use="optional" default="false"/>
++        <xs:attribute name="order" type="bool_t" use="optional" default="false"/>
+         <xs:attribute name="value" type="xs:string" use="optional"/>
+         <xs:attribute name="hidden" type="bool_t" use="optional" default="false"/>
+         <xs:attribute name="test" type="xs:string" use="optional"/>
+Index: clish/param.h
+===================================================================
+--- clish/param.h	(revision 513)
++++ clish/param.h	(revision 533)
+@@ -78,6 +78,8 @@
+ clish_paramv_t *clish_param__get_paramv(clish_param_t * instance);
+ void clish_param__set_optional(clish_param_t * instance, bool_t optional);
+ bool_t clish_param__get_optional(const clish_param_t * instance);
++void clish_param__set_order(clish_param_t * instance, bool_t order);
++bool_t clish_param__get_order(const clish_param_t * instance);
+ void clish_param__set_value(clish_param_t * instance, const char * value);
+ char *clish_param__get_value(const clish_param_t * instance);
+ void clish_param__set_hidden(clish_param_t * instance, bool_t hidden);
+Index: clish/shell.h
+===================================================================
+--- clish/shell.h	(revision 513)
++++ clish/shell.h	(revision 533)
+@@ -38,14 +38,16 @@
+ typedef struct clish_context_s clish_context_t;
+ 
+ typedef enum {
+-	SHELL_STATE_INITIALISING,
+-	SHELL_STATE_OK,
+-	SHELL_STATE_HELPING,
+-	SHELL_STATE_SCRIPT_ERROR,/* Script execution error */
+-	SHELL_STATE_EOF, /* EOF of input stream */
+-	SHELL_STATE_SYNTAX_ERROR, /* Illegal line entered */
+-	SHELL_STATE_SYSTEM_ERROR, /* Some internal system error */
+-	SHELL_STATE_CLOSING
++	SHELL_STATE_OK = 0,
++	SHELL_STATE_UNKNOWN = 1,
++	SHELL_STATE_IO_ERROR = 2,
++	SHELL_STATE_SCRIPT_ERROR = 3,/* Script execution error */
++	SHELL_STATE_SYNTAX_ERROR = 4, /* Illegal line entered */
++	SHELL_STATE_SYSTEM_ERROR = 5, /* Some internal system error */
++	SHELL_STATE_INITIALISING = 6,
++	SHELL_STATE_HELPING = 7,
++	SHELL_STATE_EOF = 8, /* EOF of input stream */
++	SHELL_STATE_CLOSING = 9
+ } clish_shell_state_t;
+ 
+ typedef enum {
+@@ -150,6 +152,7 @@
+   */
+ typedef int clish_shell_script_fn_t(
+ 	clish_context_t *context,
++	clish_action_t *action,
+ 	const char *script,
+ 	char **out);
+ 
+Index: clish/param/private.h
+===================================================================
+--- clish/param/private.h	(revision 513)
++++ clish/param/private.h	(revision 533)
+@@ -21,6 +21,7 @@
+ 	clish_paramv_t *paramv;
+ 	clish_param_mode_e mode;
+ 	bool_t optional;
++	bool_t order;
+ 	bool_t hidden;
+ 	char *test; /* The condition to enable param */
+ 	char *completion; /* Possible completions */
+Index: clish/param/param.c
+===================================================================
+--- clish/param/param.c	(revision 513)
++++ clish/param/param.c	(revision 533)
+@@ -27,6 +27,7 @@
+ 	this->defval = NULL;
+ 	this->mode = CLISH_PARAM_COMMON;
+ 	this->optional = BOOL_FALSE;
++	this->order = BOOL_FALSE;
+ 	this->value = NULL;
+ 	this->hidden = BOOL_FALSE;
+ 	this->test = NULL;
+@@ -218,7 +219,19 @@
+ }
+ 
+ /*--------------------------------------------------------- */
++void clish_param__set_order(clish_param_t * this, bool_t order)
++{
++	this->order = order;
++}
+ 
++/*--------------------------------------------------------- */
++bool_t clish_param__get_order(const clish_param_t * this)
++{
++	return this->order;
++}
++
++/*--------------------------------------------------------- */
++
+ /* paramv methods */
+ 
+ /*--------------------------------------------------------- */
+Index: clish/callback_script.c
+===================================================================
+--- clish/callback_script.c	(revision 513)
++++ clish/callback_script.c	(revision 533)
+@@ -21,12 +21,11 @@
+ 
+ /*--------------------------------------------------------- */
+ int clish_script_callback(clish_context_t *context,
+-	const char *script, char **out)
++	clish_action_t *action, const char *script, char **out)
+ {
+ 	clish_shell_t *this = context->shell;
+-	const clish_command_t *cmd = context->cmd;
+ 	const char * shebang = NULL;
+-	pid_t cpid;
++	pid_t cpid = -1;
+ 	int res;
+ 	const char *fifo_name;
+ 	FILE *rpipe, *wpipe;
+@@ -44,8 +43,8 @@
+ 		return BOOL_TRUE;
+ 
+ 	/* Find out shebang */
+-	if (cmd)
+-		shebang = clish_action__get_shebang(clish_command__get_action(cmd));
++	if (action)
++		shebang = clish_action__get_shebang(action);
+ 	if (!shebang)
+ 		shebang = clish_shell__get_default_shebang(this);
+ 	assert(shebang);
+@@ -114,9 +113,10 @@
+ 			fprintf(stderr, "System error. Can't fork the script.\n"
+ 				"The ACTION will be not executed.\n");
+ 			lub_string_free(command);
+-			kill(cpid, SIGTERM);
+-			if (!is_sh)
++			if (!is_sh) {
++				kill(cpid, SIGTERM);
+ 				waitpid(cpid, NULL, 0);
++			}
+ 
+ 			/* Restore SIGINT and SIGQUIT */
+ 			sigaction(SIGINT, &sig_old_int, NULL);
+@@ -130,8 +130,10 @@
+ 		*out = konf_buf__dup_line(buf);
+ 		konf_buf_delete(buf);
+ 		/* Wait for the writing process */
+-		if (!is_sh)
++		if (!is_sh) {
++			kill(cpid, SIGTERM);
+ 			waitpid(cpid, NULL, 0);
++		}
+ 		/* Wait for script */
+ 		res = pclose(rpipe);
+ 
+@@ -140,6 +142,11 @@
+ 		sigaction(SIGQUIT, &sig_old_quit, NULL);
+ 	} else {
+ 		res = system(command);
++		/* Wait for the writing process */
++		if (!is_sh) {
++			kill(cpid, SIGTERM);
++			waitpid(cpid, NULL, 0);
++		}
+ 	}
+ 	lub_string_free(command);
+ 
+@@ -151,7 +158,7 @@
+ 
+ /*--------------------------------------------------------- */
+ int clish_dryrun_callback(clish_context_t *context,
+-	const char *script, char ** out)
++	clish_action_t *action, const char *script, char ** out)
+ {
+ #ifdef DEBUG
+ 	fprintf(stderr, "DRY-RUN: %s\n", script);
+Index: clish/shell/shell_parse.c
+===================================================================
+--- clish/shell/shell_parse.c	(revision 513)
++++ clish/shell/shell_parse.c	(revision 533)
+@@ -174,13 +174,13 @@
+ 			 * to restore index if the optional parameters
+ 			 * will be used.
+ 			 */
+-			if (BOOL_TRUE != clish_param__get_optional(param)) {
++			if (!clish_param__get_optional(param)) {
+ 				nopt_param = param;
+ 				nopt_index = index;
+ 			}
+ 
+ 			/* Validate the current parameter. */
+-			if (NULL != clish_pargv_find_arg(pargv, clish_param__get_name(param))) {
++			if (clish_pargv_find_arg(pargv, clish_param__get_name(param))) {
+ 				/* Duplicated parameter */
+ 				validated = NULL;
+ 			} else if (is_switch) {
+@@ -198,9 +198,8 @@
+ 					}
+ 				}
+ 			} else {
+-				validated =
+-				    arg ? clish_param_validate(param,
+-							       arg) : NULL;
++				validated = arg ?
++					clish_param_validate(param, arg) : NULL;
+ 			}
+ 
+ 			if (validated) {
+@@ -235,12 +234,17 @@
+ 				}
+ 
+ 				/* Choose the next parameter */
+-				if (BOOL_TRUE == clish_param__get_optional(param)) {
++				if (clish_param__get_optional(param) &&
++					!clish_param__get_order(param)) {
+ 					if (nopt_param)
+ 						index = nopt_index + 1;
+ 					else
+ 						index = 0;
+ 				} else {
++					/* Save non-option position in
++					   case of ordered optional param */
++					nopt_param = param;
++					nopt_index = index;
+ 					index++;
+ 				}
+ 
+@@ -248,8 +252,7 @@
+ 				/* Choose the next parameter if current
+ 				 * is not validated.
+ 				 */
+-				if (BOOL_TRUE ==
+-					clish_param__get_optional(param))
++				if (clish_param__get_optional(param))
+ 					index++;
+ 				else {
+ 					if (!arg)
+Index: clish/shell/shell_file.c
+===================================================================
+--- clish/shell/shell_file.c	(revision 513)
++++ clish/shell/shell_file.c	(revision 533)
+@@ -1,9 +1,39 @@
+ #include <stdlib.h>
+ #include <assert.h>
+ 
++#include "lub/string.h"
+ #include "private.h"
+ 
+ /*----------------------------------------------------------- */
++static int clish_shell_push(clish_shell_t * this, FILE * file,
++	const char *fname, bool_t stop_on_error)
++{
++	/* Allocate a control node */
++	clish_shell_file_t *node = malloc(sizeof(clish_shell_file_t));
++
++	assert(this);
++	assert(node);
++
++	/* intialise the node */
++	node->file = file;
++	if (fname)
++		node->fname = lub_string_dup(fname);
++	else
++		node->fname = NULL;
++	node->line = 0;
++	node->stop_on_error = stop_on_error;
++	node->next = this->current_file;
++
++	/* put the node at the top of the file stack */
++	this->current_file = node;
++
++	/* now switch the terminal's input stream */
++	tinyrl__set_istream(this->tinyrl, file);
++
++	return 0;
++}
++
++/*----------------------------------------------------------- */
+ int clish_shell_push_file(clish_shell_t * this, const char * fname,
+ 	bool_t stop_on_error)
+ {
+@@ -16,7 +46,7 @@
+ 	file = fopen(fname, "r");
+ 	if (!file)
+ 		return -1;
+-	res = clish_shell_push_fd(this, file, stop_on_error);
++	res = clish_shell_push(this, file, fname, stop_on_error);
+ 	if (res)
+ 		fclose(file);
+ 
+@@ -24,27 +54,10 @@
+ }
+ 
+ /*----------------------------------------------------------- */
+-int clish_shell_push_fd(clish_shell_t * this, FILE * file,
++int clish_shell_push_fd(clish_shell_t *this, FILE *file,
+ 	bool_t stop_on_error)
+ {
+-	/* Allocate a control node */
+-	clish_shell_file_t *node = malloc(sizeof(clish_shell_file_t));
+-
+-	assert(this);
+-	assert(node);
+-
+-	/* intialise the node */
+-	node->file = file;
+-	node->stop_on_error = stop_on_error;
+-	node->next = this->current_file;
+-
+-	/* put the node at the top of the file stack */
+-	this->current_file = node;
+-
+-	/* now switch the terminal's input stream */
+-	tinyrl__set_istream(this->tinyrl, file);
+-
+-	return 0;
++	return clish_shell_push(this, file, NULL, stop_on_error);
+ }
+ 
+ /*----------------------------------------------------------- */
+@@ -66,6 +79,8 @@
+ 		result = 0;
+ 	}
+ 	/* and free up the memory */
++	if (node->fname)
++		lub_string_free(node->fname);
+ 	free(node);
+ 
+ 	return result;
+Index: clish/shell/shell_tinyrl.c
+===================================================================
+--- clish/shell/shell_tinyrl.c	(revision 513)
++++ clish/shell/shell_tinyrl.c	(revision 533)
+@@ -22,13 +22,18 @@
+ static void clish_shell_renew_prompt(tinyrl_t *this)
+ {
+ 	clish_context_t *context = tinyrl__get_context(this);
++	clish_context_t prompt_context;
+ 	char *prompt = NULL;
+ 	const clish_view_t *view;
+ 
++	/* Create appropriate context */
++	memset(&prompt_context, 0, sizeof(prompt_context));
++	prompt_context.shell = context->shell;
++
+ 	/* Obtain the prompt */
+ 	view = clish_shell__get_view(context->shell);
+ 	assert(view);
+-	prompt = clish_shell_expand(clish_view__get_prompt(view), SHELL_VAR_ACTION, context);
++	prompt = clish_shell_expand(clish_view__get_prompt(view), SHELL_VAR_ACTION, &prompt_context);
+ 	assert(prompt);
+ 	tinyrl__set_prompt(this, prompt);
+ 	lub_string_free(prompt);
+@@ -211,14 +216,19 @@
+ 	const clish_command_t *cmd = NULL;
+ 	const char *line = tinyrl__get_line(this);
+ 	bool_t result = BOOL_FALSE;
++	char *errmsg = NULL;
+ 
++	/* Inc line counter */
++	if (context->shell->current_file)
++		context->shell->current_file->line++;
++
+ 	/* Renew prompt */
+ 	clish_shell_renew_prompt(this);
+ 
+ 	/* nothing to pass simply move down the screen */
+ 	if (!*line) {
+ 		tinyrl_crlf(this);
+-		tinyrl_reset_line_state(this);
++		tinyrl_done(this);
+ 		return BOOL_TRUE;
+ 	}
+ 
+@@ -245,6 +255,11 @@
+ 			break;
+ 		default:
+ 			/* failed to get a unique match... */
++			if (!tinyrl__get_isatty(this)) {
++				/* batch mode */
++				tinyrl_crlf(this);
++				errmsg = "Unknown command";
++			}
+ 			break;
+ 		}
+ 	}
+@@ -260,20 +275,36 @@
+ 			result = BOOL_TRUE;
+ 			break;
+ 		case CLISH_BAD_HISTORY:
+-			fprintf(stderr, "Error: Bad history entry.\n");
++			errmsg = "Bad history entry";
+ 			break;
+ 		case CLISH_BAD_CMD:
+-			fprintf(stderr, "Error: Illegal command line.\n");
++			errmsg = "Illegal command line";
+ 			break;
+ 		case CLISH_BAD_PARAM:
+-			fprintf(stderr, "Error: Illegal parameter.\n");
++			errmsg = "Illegal parameter";
+ 			break;
+ 		case CLISH_LINE_PARTIAL:
+-			fprintf(stderr, "Error: The command is not completed.\n");
++			errmsg = "The command is not completed";
+ 			break;
++		default:
++			errmsg = "Unknown problem";
++			break;
+ 		}
+-		if (CLISH_LINE_OK != arg_status)
++	}
++	/* If error then print message */
++	if (errmsg) {
++		if (tinyrl__get_isatty(this) ||
++			!context->shell->current_file) {
++			fprintf(stderr, "Syntax error: %s\n", errmsg);
+ 			tinyrl_reset_line_state(this);
++		} else {
++			char *fname = "stdin";
++			if (context->shell->current_file->fname)
++				fname = context->shell->current_file->fname;
++			fprintf(stderr, "Syntax error on line %s:%u \"%s\": "
++			"%s\n", fname, context->shell->current_file->line,
++			line, errmsg);
++		}
+ 	}
+ 	/* keep the compiler happy */
+ 	key = key;
+@@ -287,14 +318,20 @@
+ char **clish_shell_tinyrl_completion(tinyrl_t * tinyrl,
+ 	const char *line, unsigned start, unsigned end)
+ {
+-	lub_argv_t *matches = lub_argv_new(NULL, 0);
++	lub_argv_t *matches;
+ 	clish_context_t *context = tinyrl__get_context(tinyrl);
+ 	clish_shell_t *this = context->shell;
+ 	clish_shell_iterator_t iter;
+ 	const clish_command_t *cmd = NULL;
+-	char *text = lub_string_dupn(line, end);
++	char *text;
+ 	char **result = NULL;
+ 
++	if (tinyrl_is_quoting(tinyrl))
++		return result;
++
++	matches = lub_argv_new(NULL, 0);
++	text = lub_string_dupn(line, end);
++
+ 	/* Don't bother to resort to filename completion */
+ 	tinyrl_completion_over(tinyrl);
+ 
+Index: clish/shell/shell_spawn.c
+===================================================================
+--- clish/shell/shell_spawn.c	(revision 513)
++++ clish/shell/shell_spawn.c	(revision 533)
+@@ -101,18 +101,20 @@
+ static int _loop(clish_shell_t * this, bool_t is_thread)
+ {
+ 	int running = 0;
++	int retval = SHELL_STATE_OK;
+ 
+ 	assert(this);
+ 	if (!tinyrl__get_istream(this->tinyrl))
+-		return -1;
++		return SHELL_STATE_IO_ERROR;
+ 	/* Check the shell isn't closing down */
+ 	if (this && (SHELL_STATE_CLOSING == this->state))
+-		return 0;
++		return retval;
+ 
+ 	if (is_thread)
+ 		pthread_testcancel();
+ 	/* Loop reading and executing lines until the user quits */
+ 	while (!running) {
++		retval = SHELL_STATE_OK;
+ 		/* Get input from the stream */
+ 		running = clish_shell_readline(this, NULL);
+ 		if (running) {
+@@ -121,9 +123,10 @@
+ 			case SHELL_STATE_SYNTAX_ERROR:
+ 				/* Interactive session doesn't exit on error */
+ 				if (tinyrl__get_isatty(this->tinyrl) ||
+-					!this->current_file->stop_on_error)
++					(this->current_file &&
++					!this->current_file->stop_on_error))
+ 					running = 0;
+-				break;
++				retval = this->state;
+ 			default:
+ 				break;
+ 			}
+@@ -137,7 +140,7 @@
+ 			pthread_testcancel();
+ 	}
+ 
+-	return 0;
++	return retval;
+ }
+ 
+ /*-------------------------------------------------------- */
+@@ -167,22 +170,22 @@
+ {
+ 	clish_shell_t *this = arg;
+ 	int last_type;
+-	int res = 0;
+-	void *retval = 0;
++	int *res = NULL;
+ 
++	res = malloc(sizeof(*res));
++	*res = 0;
+ 	/* make sure we can only be cancelled at controlled points */
+ 	pthread_setcanceltype(PTHREAD_CANCEL_DEFERRED, &last_type);
+ 	/* register a cancellation handler */
+ 	pthread_cleanup_push((void (*)(void *))clish_shell_thread_cleanup, this);
+ 
+ 	if (this)
+-		res = _loop(this, BOOL_TRUE);
++		*res = _loop(this, BOOL_TRUE);
+ 
+ 	/* be a good pthread citizen */
+ 	pthread_cleanup_pop(1);
+ 
+-	retval = res ? (void *)-1 : NULL;
+-	return retval;
++	return res;
+ }
+ 
+ /*-------------------------------------------------------- */
+@@ -199,13 +202,18 @@
+ /*-------------------------------------------------------- */
+ int clish_shell_wait(clish_shell_t *this)
+ {
+-	void *result = NULL;
++	void *res = NULL;
++	int retval = 0;
+ 
+ 	if (!this)
+ 		return -1;
+-	(void)pthread_join(this->pthread, &result);
++	(void)pthread_join(this->pthread, &res);
++	if (res) {
++		retval = *(int *)res;
++		free(res);
++	}
+ 
+-	return result ? -1 : 0;
++	return retval;
+ }
+ 
+ /*-------------------------------------------------------- */
+Index: clish/shell/shell_var.c
+===================================================================
+--- clish/shell/shell_var.c	(revision 513)
++++ clish/shell/shell_var.c	(revision 533)
+@@ -112,9 +112,7 @@
+ static char *find_var(const char *name, lub_bintree_t *tree, clish_context_t *context)
+ {
+ 	clish_var_t *var = lub_bintree_find(tree, name);
+-	clish_action_t *action;
+ 	char *value;
+-	char *script;
+ 	bool_t dynamic;
+ 	char *res = NULL;
+ 
+@@ -136,16 +134,13 @@
+ 
+ 	/* Try to execute ACTION */
+ 	if (!res) {
+-		action = clish_var__get_action(var);
+-		script = clish_action__get_script(action);
+-		if (script) {
+-			char *out = NULL;
+-			if (clish_shell_exec_action(action, context, &out)) {
+-				lub_string_free(out);
+-				return NULL;
+-			}
+-			res = out;
++		char *out = NULL;
++		clish_action_t *action = clish_var__get_action(var);
++		if (clish_shell_exec_action(action, context, &out)) {
++			lub_string_free(out);
++			return NULL;
+ 		}
++		res = out;
+ 	}
+ 
+ 	/* Save value for static var */
+Index: clish/shell/private.h
+===================================================================
+--- clish/shell/private.h	(revision 513)
++++ clish/shell/private.h	(revision 533)
+@@ -27,7 +27,9 @@
+ struct clish_shell_file_s {
+ 	clish_shell_file_t *next;
+ 	FILE *file;
+-	bool_t stop_on_error;	/* stop on error for file input  */
++	char *fname;
++	unsigned int line;
++	bool_t stop_on_error; /* stop on error for file input  */
+ };
+ 
+ typedef struct {
+Index: clish/shell/shell_execute.c
+===================================================================
+--- clish/shell/shell_execute.c	(revision 513)
++++ clish/shell/shell_execute.c	(revision 533)
+@@ -346,7 +346,7 @@
+ 			lub_argv_delete(argv);
+ 	} else if (script) {
+ 		/* now get the client to interpret the resulting script */
+-		result = this->client_hooks->script_fn(context, script, out);
++		result = this->client_hooks->script_fn(context, action, script, out);
+ 	}
+ 	lub_string_free(script);
+ 
+Index: clish/shell/shell_tinyxml.cpp
+===================================================================
+--- clish/shell/shell_tinyxml.cpp	(revision 513)
++++ clish/shell/shell_tinyxml.cpp	(revision 533)
+@@ -372,6 +372,7 @@
+ 		const char *defval = element->Attribute("default");
+ 		const char *mode = element->Attribute("mode");
+ 		const char *optional = element->Attribute("optional");
++		const char *order = element->Attribute("order");
+ 		const char *value = element->Attribute("value");
+ 		const char *hidden = element->Attribute("hidden");
+ 		const char *test = element->Attribute("test");
+@@ -458,6 +459,11 @@
+ 		else
+ 			clish_param__set_optional(param, BOOL_FALSE);
+ 
++		if (order && (lub_string_nocasecmp(order, "true") == 0))
++			clish_param__set_order(param, BOOL_TRUE);
++		else
++			clish_param__set_order(param, BOOL_FALSE);
++
+ 		if (value) {
+ 			clish_param__set_value(param, value);
+ 			/* Force mode to subcommand */
+Index: bin/clish.cpp
+===================================================================
+--- bin/clish.cpp	(revision 513)
++++ bin/clish.cpp	(revision 533)
+@@ -72,7 +72,7 @@
+ 	struct sigaction sigpipe_act;
+ 	sigset_t sigpipe_set;
+ 
+-	static const char *shortopts = "hvs:ledx:w:i:bqu8o";
++	static const char *shortopts = "hvs:ledx:w:i:bqu8ok";
+ #ifdef HAVE_GETOPT_H
+ 	static const struct option longopts[] = {
+ 		{"help",	0, NULL, 'h'},
+@@ -89,6 +89,7 @@
+ 		{"utf8",	0, NULL, 'u'},
+ 		{"8bit",	0, NULL, '8'},
+ 		{"log",		0, NULL, 'o'},
++		{"check",	0, NULL, 'k'},
+ 		{NULL,		0, NULL, 0}
+ 	};
+ #endif
+@@ -154,6 +155,11 @@
+ 		case 'i':
+ 			viewid = optarg;
+ 			break;
++		case 'k':
++			lockless = BOOL_TRUE;
++			my_hooks.script_fn = clish_dryrun_callback;
++			my_hooks.config_fn = NULL;
++			break;
+ 		case 'h':
+ 			help(0, argv[0]);
+ 			exit(0);
+@@ -282,6 +288,7 @@
+ 		printf("\t-u, --utf8\tForce UTF-8 encoding.\n");
+ 		printf("\t-8, --8bit\tForce 8-bit encoding.\n");
+ 		printf("\t-o, --log\tEnable command logging to syslog's local0.\n");
++		printf("\t-k, --check\tCheck input files for syntax errors only.\n");
+ 	}
+ }
+ 
+
+
+
