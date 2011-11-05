@@ -33,11 +33,12 @@ DELETION KEYS
 [CTRL-C]    - Delete and abort the current line
 [CTRL-D]    - Delete the character to the right on the insertion point.
 [CTRL-K]    - Delete all the characters to the right of the insertion point.
+[CTRL-W]    - Delete the word before the insertion point.
 [CTRL-U]    - Delete the whole line.
 [backspace] - Delete the character to the left of the insertion point.
 
 ESCAPE SEQUENCES
-!!  - Subsitute the the last command line.
+!!  - Substitute the the last command line.
 !N  - Substitute the Nth command line (absolute as per 'history' command)
 !-N - Substitute the command line entered N lines before (relative)
     </OVERVIEW>
@@ -60,8 +61,15 @@ WARNING: Authorised Access Only
         </COMMAND>
 
         <COMMAND name="!"
-                 help="Comments">
+                 help="Comments"
+                 args="comment"
+                 args_help="ignored comment text">
             <ACTION builtin="clish_nop"/>
+        </COMMAND>
+
+        <COMMAND name="help"
+                 help="Show help overview">
+            <ACTION builtin="clish_overview"/>
         </COMMAND>
 
         <PTYPE name="TIME_HHMMSS"
