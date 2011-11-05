@@ -1,0 +1,65 @@
+Index: phpqrcode/qrimage.php
+--- phpqrcode/qrimage.php.orig	2010-08-18 07:06:24.000000000 +0200
++++ phpqrcode/qrimage.php	2011-11-05 10:28:32.000000000 +0100
+@@ -27,9 +27,9 @@
+     class QRimage {
+     
+         //----------------------------------------------------------------------
+-        public static function png($frame, $filename = false, $pixelPerPoint = 4, $outerFrame = 4,$saveandprint=FALSE) 
++        public static function png($frame, $filename = false, $pixelPerPoint = 4, $outerFrame = 4,$saveandprint=FALSE, $fgcolor = "000000", $bgcolor = "FFFFFF") 
+         {
+-            $image = self::image($frame, $pixelPerPoint, $outerFrame);
++            $image = self::image($frame, $pixelPerPoint, $outerFrame, $fgcolor, $bgcolor);
+             
+             if ($filename === false) {
+                 Header("Content-type: image/png");
+@@ -48,9 +48,9 @@
+         }
+     
+         //----------------------------------------------------------------------
+-        public static function jpg($frame, $filename = false, $pixelPerPoint = 8, $outerFrame = 4, $q = 85) 
++        public static function jpg($frame, $filename = false, $pixelPerPoint = 8, $outerFrame = 4, $q = 85, $fgcolor = "000000", $bgcolor = "FFFFFF") 
+         {
+-            $image = self::image($frame, $pixelPerPoint, $outerFrame);
++            $image = self::image($frame, $pixelPerPoint, $outerFrame, $fgcolor, $bgcolor);
+             
+             if ($filename === false) {
+                 Header("Content-type: image/jpeg");
+@@ -63,7 +63,14 @@
+         }
+     
+         //----------------------------------------------------------------------
+-        private static function image($frame, $pixelPerPoint = 4, $outerFrame = 4) 
++        private static function _rgb2array($rgb) {
++            return array(
++                base_convert(substr($rgb, 0, 2), 16, 10),
++                base_convert(substr($rgb, 2, 2), 16, 10),
++                base_convert(substr($rgb, 4, 2), 16, 10),
++            );
++        }
++        private static function image($frame, $pixelPerPoint = 4, $outerFrame = 4, $fgcolor = "000000", $bgcolor = "FFFFFF") 
+         {
+             $h = count($frame);
+             $w = strlen($frame[0]);
+@@ -72,9 +79,12 @@
+             $imgH = $h + 2*$outerFrame;
+             
+             $base_image =ImageCreate($imgW, $imgH);
++
++            $fg = _rgb2array($fgcolor);
++            $bg = _rgb2array($bgcolor);
+             
+-            $col[0] = ImageColorAllocate($base_image,255,255,255);
+-            $col[1] = ImageColorAllocate($base_image,0,0,0);
++            $col[0] = ImageColorAllocate($base_image, $bg[0], $bg[1], $bg[2]);
++            $col[1] = ImageColorAllocate($base_image, $fg[0], $fg[1], $fg[2]);
+ 
+             imagefill($base_image, 0, 0, $col[0]);
+ 
+@@ -92,4 +102,4 @@
+             
+             return $target_image;
+         }
+-    }
+\ No newline at end of file
++    }

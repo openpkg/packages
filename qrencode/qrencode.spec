@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_qrencode}
-Release:      20111104
+Release:      20111105
 
 #   list of sources
 Source0:      http://fukuchi.org/works/qrencode/qrencode-%{V_qrencode}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/phpqrcode/phpqrcode-%{V_qrencode_php}.zip
+Patch0:       qrencode.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
@@ -65,6 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     ( cd qrencode-%{V_qrencode}
