@@ -46,8 +46,8 @@ Index: phpqrcode/qrimage.php
              
              $base_image =ImageCreate($imgW, $imgH);
 +
-+            $fg = _rgb2array($fgcolor);
-+            $bg = _rgb2array($bgcolor);
++            $fg = self::_rgb2array($fgcolor);
++            $bg = self::_rgb2array($bgcolor);
              
 -            $col[0] = ImageColorAllocate($base_image,255,255,255);
 -            $col[1] = ImageColorAllocate($base_image,0,0,0);
