@@ -1,6 +1,40 @@
+Index: phpqrcode/qrencode.php
+--- phpqrcode/qrencode.php.orig	2010-08-18 07:06:24.000000000 +0200
++++ phpqrcode/qrencode.php	2011-11-05 10:45:20.000000000 +0100
+@@ -280,10 +280,10 @@
+         }
+         
+         //----------------------------------------------------------------------
+-        public static function png($text, $outfile = false, $level = QR_ECLEVEL_L, $size = 3, $margin = 4, $saveandprint=false) 
++        public static function png($text, $outfile = false, $level = QR_ECLEVEL_L, $size = 3, $margin = 4, $saveandprint=false, $fgcolor = "000000", $bgcolor = "ffffff") 
+         {
+             $enc = QRencode::factory($level, $size, $margin);
+-            return $enc->encodePNG($text, $outfile, $saveandprint=false);
++            return $enc->encodePNG($text, $outfile, $saveandprint=false, $fgcolor, $bgcolor);
+         }
+ 
+         //----------------------------------------------------------------------
+@@ -477,7 +477,7 @@
+         }
+         
+         //----------------------------------------------------------------------
+-        public function encodePNG($intext, $outfile = false,$saveandprint=false) 
++        public function encodePNG($intext, $outfile = false,$saveandprint=false, $fgcolor = "000000", $bgcolor = "FFFFFF") 
+         {
+             try {
+             
+@@ -491,7 +491,7 @@
+                 
+                 $maxSize = (int)(QR_PNG_MAXIMUM_SIZE / (count($tab)+2*$this->margin));
+                 
+-                QRimage::png($tab, $outfile, min(max(1, $this->size), $maxSize), $this->margin,$saveandprint);
++                QRimage::png($tab, $outfile, min(max(1, $this->size), $maxSize), $this->margin,$saveandprint, $fgcolor, $bgcolor);
+             
+             } catch (Exception $e) {
+             
 Index: phpqrcode/qrimage.php
 --- phpqrcode/qrimage.php.orig	2010-08-18 07:06:24.000000000 +0200
-+++ phpqrcode/qrimage.php	2011-11-05 10:28:32.000000000 +0100
++++ phpqrcode/qrimage.php	2011-11-05 10:41:13.000000000 +0100
 @@ -27,9 +27,9 @@
      class QRimage {
      
