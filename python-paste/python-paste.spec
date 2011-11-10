@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_paste_core    1.7.5.1
-%define       V_paste_script  1.7.4.2
+%define       V_paste_script  1.7.5
 %define       V_paste_deploy  1.5.0
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20110827
+Release:      20111110
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/Paste/Paste-%{V_paste_core}.tar.gz
