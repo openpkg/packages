@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      0.9.8.1
-Release:      20111013
+Version:      0.9.8.2
+Release:      20111110
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
