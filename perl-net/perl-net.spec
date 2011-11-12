@@ -56,7 +56,7 @@
 %define       V_net_stomp             0.42
 %define       V_net_stomp_receipt     0.36
 %define       V_net_rabbitmq          0.0.4
-%define       V_netaddr_ip            4.057
+%define       V_netaddr_ip            4.058
 %define       V_net_http              6.01
 
 #   package information
