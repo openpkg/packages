@@ -5,6 +5,7 @@
 
 %config
     apache_enable="$openpkg_rc_def"
+    apache_flags=""
     apache_log_files="@l_prefix@/var/apache/log/access.log"
     apache_log_rotsteps="10"
     apache_log_rotminsize="10M"
@@ -48,7 +49,7 @@
     ( cd @l_prefix@/var/apache/run
       [ -e @l_prefix@/etc/apache/apache.sh ] &&
           . @l_prefix@/etc/apache/apache.sh
-      @l_prefix@/sbin/apache
+      @l_prefix@/sbin/apache ${apache_flags}
     ) || exit $?
 
 %stop -u @l_susr@
