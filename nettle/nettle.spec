@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL/GPL
 Version:      2.4
-Release:      20110904
+Release:      20111114
 
 #   list of sources
 Source0:      http://www.lysator.liu.se/~nisse/archive/nettle-%{version}.tar.gz
+Patch0:       nettle.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
@@ -57,6 +58,7 @@ PreReq:       openssl, gmp
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
