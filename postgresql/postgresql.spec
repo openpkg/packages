@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      9.1.0
-%define       V_postgresql_dist 9.1.0
-%define       V_postgresql_dir  9.1.0
+%define       V_postgresql      9.1.1
+%define       V_postgresql_dist 9.1.1
+%define       V_postgresql_dir  9.1.1
 %define       V_libpqxx         3.1
 %define       V_perl            5.10.0
 %define       V_pgperl          2.0.2
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20110912
+Release:      20111114
 
 #   package options
 %option       with_server       yes
@@ -738,6 +738,7 @@ PreReq:       uuid
           echo "                LOCATION '/u/<user>/rdbms';"
           echo "    template1=> CREATE DATABASE <user> OWNER <user>"
           echo "                TABLESPACE <user>;"
+          echo "    template1=> \\q"
           echo "    \$ echo 'localhost:*:<user>:<user>:<password>' >>/u/<user>/.pgpass"
           echo "    \$ chmod 600 <user> /u/<user>/.pgpass"
           echo "    \$ chown <user> /u/<user>/.pgpass"
