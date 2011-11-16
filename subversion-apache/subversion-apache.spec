@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.6.17
-%define       V_opkg      1.6.17
+%define       V_dist      1.7.1
+%define       V_opkg      1.7.1
 
 #   package information
 Name:         subversion-apache
@@ -36,22 +36,21 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20110602
+Release:      20111116
 
 #   package options
 %option       with_sasl     no
 
 #   list of sources
-Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.bz2
-Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.tar.bz2
-Source2:      subversion-apache.conf
+Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
+Source1:      subversion-apache.conf
 Patch0:       subversion-apache.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libiconv, expat
-PreReq:       libiconv, expat
+BuildPreReq:  openssl, zlib, libiconv, expat, serf, neon, apr
+PreReq:       openssl, zlib, libiconv, expat, serf, neon, apr
 BuildPreReq:  apache
 PreReq:       apache, apache::with_mod_dav = yes
 %if "%{with_sasl}" == "yes"
@@ -65,26 +64,19 @@ PreReq:       sasl
 %track
     prog subversion-apache = {
         version   = %{V_dist}
-        url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
+        url       = http://subversion.apache.org/download/
         regex     = subversion-(\d+\.\d+.\d+)\.tar\.bz2
     }
 
 %prep
     %setup -q -n subversion-%{V_dist}
-    %setup -q -n subversion-%{V_dist} -T -D -b 1
     %patch -p0
-    rm -rf serf
 
     #   patch: adjust path to configuration directory
     %{l_shtool} subst \
         -e 's;/etc/subversion;%{l_prefix}/etc/subversion;g' \
         subversion/libsvn_subr/config_impl.h \
         subversion/libsvn_subr/config_file.c
-
-    #   patch: force APR to use own UUID generator to avoid conflicts between OS and OSSP uuid
-    %{l_shtool} subst \
-        -e 's;osuuid="1";osuuid="0";' \
-        apr/configure
 
 %build
     #   configure package
@@ -93,10 +85,10 @@ PreReq:       sasl
     CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
 %if "%{with_sasl}" == "yes"
     LDFLAGS="%{l_ldflags} `pkg-config sasl --libs-only-L`" \
-    LIBS="`pkg-config sasl --libs-only-l` -lz" \
+    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
 %else
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lz" \
+    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
 %endif
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
@@ -104,23 +96,22 @@ PreReq:       sasl
         --libdir=%{l_prefix}/lib/subversion-apache \
         --mandir=%{l_prefix}/man \
         --without-berkeley-db \
-        --with-sqlite="`pwd`/sqlite-amalgamation/sqlite3.c" \
-        --without-ssl \
-        --without-libxml2 \
-        --without-odbc \
-        --without-pgsql \
-        --without-mysql \
+        --with-sqlite=%{l_prefix} \
+        --with-ssl=openssl \
+        --with-zlib=%{l_prefix} \
+        --with-apr=%{l_prefix} \
+        --with-apr-util=%{l_prefix} \
+        --with-neon=%{l_prefix} \
+        --with-serf=%{l_prefix} \
 %if "%{with_sasl}" == "yes"
         --with-sasl \
 %else
         --without-sasl \
 %endif
         --without-gssapi \
-        --without-serf \
         --with-apxs \
         --disable-mod-activation \
         --disable-nls \
-        --disable-threads \
         --enable-shared \
         --disable-static
 
