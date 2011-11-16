@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.0.0
-Release:      20110716
+Release:      20111116
 
 #   list of sources
 Source0:      http://serf.googlecode.com/files/serf-%{version}.tar.bz2
@@ -71,7 +71,9 @@ PreReq:       apr, openssl
         --prefix=%{l_prefix} \
         --with-apr=%{l_prefix} \
         --with-apr-util=%{l_prefix} \
-        --with-openssl=%{l_prefix}
+        --with-openssl=%{l_prefix} \
+        --disable-shared \
+        --enable-static
     %{l_make} %{l_mflags -O}
 
 %install
