@@ -31,15 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      LGPL
-Version:      3.0.0
-Release:      20110731
+Version:      3.0.8
+Release:      20111116
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/gnutls/gnutls-%{version}.tar.xz
-Patch0:       gnutls.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -48,8 +47,8 @@ BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
-BuildPreReq:  gcrypt, opencdk, libtasn1, lzo, zlib, getopt, nettle, p11kit
-PreReq:       gcrypt, opencdk, libtasn1, lzo, zlib, getopt, nettle, p11kit
+BuildPreReq:  gcrypt, opencdk, libtasn1, zlib, getopt, nettle, p11kit, libiconv
+PreReq:       gcrypt, opencdk, libtasn1, zlib, getopt, nettle, p11kit, libiconv
 
 %description
     GnuTLS is a project that aims to develop a library which provides a
@@ -66,7 +65,6 @@ PreReq:       gcrypt, opencdk, libtasn1, lzo, zlib, getopt, nettle, p11kit
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     libs=""
@@ -80,7 +78,7 @@ PreReq:       gcrypt, opencdk, libtasn1, lzo, zlib, getopt, nettle, p11kit
     CXX="%{l_cxx}" \
     CXXFLAGS="%{l_cxxflags -O}" \
 %endif
-    CPPFLAGS="%{l_cppflags} %{l_cppflags lzo}" \
+    CPPFLAGS="%{l_cppflags} %{l_cppflags p11-kit-1 libidn .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs -lgetopt `%{l_prefix}/bin/gpg-error-config --libs` -lz" \
     GREP="grep" \
@@ -89,13 +87,10 @@ PreReq:       gcrypt, opencdk, libtasn1, lzo, zlib, getopt, nettle, p11kit
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
-        --with-libgcrypt-prefix=%{l_prefix} \
-        --with-libopencdk-prefix=%{l_prefix} \
         --with-libtasn1-prefix=%{l_prefix} \
         --with-libz-prefix=%{l_prefix} \
+        --with-libiconv-prefix=%{l_prefix} \
         --with-zlib \
-        --with-lzo \
-        --without-included-lzo \
 %if "%{with_cxx}" == "yes"
         --enable-cxx \
 %else
