@@ -1,17 +1,17 @@
 Index: libcroco-0.6.pc
---- libcroco-0.6.pc.orig	2006-03-05 23:14:56 +0100
-+++ libcroco-0.6.pc	2006-03-06 07:46:06 +0100
+--- libcroco-0.6.pc.orig	2011-11-14 18:07:04.000000000 +0100
++++ libcroco-0.6.pc	2011-11-16 10:08:28.000000000 +0100
 @@ -8,5 +8,5 @@
  Description: a CSS2 Parsing and manipulation Library in C.
  Requires: glib-2.0 libxml-2.0
- Libs: -L${exec_prefix}/lib -lcroco-0.6
--Cflags: -I${prefix}/include/libcroco-0.6
-+Cflags: -I${prefix}/include
+ Libs: -L${libdir} -lcroco-0.6
+-Cflags: -I${includedir}/libcroco-0.6
++Cflags: -I${includedir}/libcroco
  
 Index: src/Makefile.in
---- src/Makefile.in.orig	2006-03-05 23:14:36 +0100
-+++ src/Makefile.in	2006-03-06 07:48:49 +0100
-@@ -170,7 +170,7 @@
+--- src/Makefile.in.orig	2011-11-14 18:06:40.000000000 +0100
++++ src/Makefile.in	2011-11-16 10:08:16.000000000 +0100
+@@ -253,7 +253,7 @@
  
  #Headers files to be distributed
  INSTALL_DIR_NAME = @PACKAGE@-@LIBCROCO_MAJOR_VERSION@.@LIBCROCO_MINOR_VERSION@
