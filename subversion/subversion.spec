@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_dist      1.6.17
-%define       V_opkg      1.6.17
-%define       V_book_html 20101125
-%define       V_book_pdf  20101125
+%define       V_dist      1.7.1
+%define       V_opkg      1.7.1
+%define       V_book_html 20111116
+%define       V_book_pdf  20111116
 
 #   package information
 Name:         subversion
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20110602
+Release:      20111116
 
 #   package options
 %option       with_fsl      yes
@@ -46,21 +46,20 @@ Release:      20110602
 %option       with_sasl     no
 
 #   list of sources
-Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.bz2
-Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.tar.bz2
-Source2:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_html}.html
-Source3:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_pdf}.pdf
-Source4:      subversion.config
-Source5:      subversion.servers
-Source6:      rc.subversion
-Source7:      fsl.subversion
+Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
+Source1:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_html}.html
+Source2:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_pdf}.pdf
+Source3:      subversion.config
+Source4:      subversion.servers
+Source5:      rc.subversion
+Source6:      fsl.subversion
 Patch0:       subversion.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  diffutils, openssl, zlib, libiconv, expat
-PreReq:       diffutils, openssl, zlib, libiconv, expat
+BuildPreReq:  diffutils, openssl, zlib, libiconv, expat, serf, neon, apr
+PreReq:       diffutils, openssl, zlib, libiconv, expat, serf, neon, apr
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -84,15 +83,13 @@ PreReq:       sasl
 %track
     prog subversion = {
         version   = %{V_dist}
-        url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
+        url       = http://subversion.apache.org/download/
         regex     = subversion-(\d+\.\d+.\d+)\.tar\.bz2
     }
 
 %prep
     %setup -q
-    %setup -q -T -D -b 1
     %patch -p0
-    rm -rf serf
 
     #   patch: correctly pass --disable-shared to sub-directories
     %{l_shtool} subst \
@@ -105,17 +102,6 @@ PreReq:       sasl
         subversion/libsvn_subr/config_impl.h \
         subversion/libsvn_subr/config_file.c
 
-    #   patch: fix installation of APR
-    %{l_shtool} subst \
-        -e '/^<Layout apr>/,/<\/Layout>/{ s!\(^[ 	]*prefix:\).*$!\1 %{l_prefix}!; s!\(^[ 	]*sysconfdir:\).*$!\1 %{l_prefix}/etc/subversion!; }' \
-        apr/config.layout \
-        apr-util/config.layout
-
-    #   patch: force APR to use own UUID generator to avoid conflicts between OS and OSSP uuid
-    %{l_shtool} subst \
-        -e 's;osuuid="1";osuuid="0";' \
-        apr/configure
-
 %build
     #   configure package
     CC="%{l_cc}" \
@@ -127,10 +113,10 @@ PreReq:       sasl
 %else
 %if "%{with_sasl}" == "yes"
     LDFLAGS="%{l_ldflags} `pkg-config sasl --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config sasl --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
 %else
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="-lz %{l_fsl_libs}" \
+    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
 %endif
 %endif
     CONFIG_SHELL="%{l_bash}" \
@@ -143,23 +129,21 @@ PreReq:       sasl
 %else
         --without-berkeley-db \
 %endif
-        --with-sqlite="`pwd`/sqlite-amalgamation/sqlite3.c" \
+        --with-sqlite=%{l_prefix} \
         --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
-        --without-libxml2 \
-        --without-odbc \
-        --without-pgsql \
-        --without-mysql \
+        --with-apr=%{l_prefix} \
+        --with-apr-util=%{l_prefix} \
+        --with-neon=%{l_prefix} \
+        --with-serf=%{l_prefix} \
 %if "%{with_sasl}" == "yes"
         --with-sasl \
 %else
         --without-sasl \
 %endif
         --without-gssapi \
-        --without-serf \
         --without-apxs \
         --disable-nls \
-        --disable-threads \
         --disable-shared \
         --enable-static
 
@@ -170,61 +154,13 @@ PreReq:       sasl
     #   install package
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
-    #   adjust APR installation for SVN local namespace
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/include/apr-1
-      for i in *; do
-          mv $i ../subversion-1/svn_$i
-      done
-    ) || exit $?
-    %{l_shtool} subst \
-        -e 's;^\(#include <\)\(apr.*\)$;\1svn_\2;' \
-        $RPM_BUILD_ROOT/%{l_prefix}/include/subversion-1/svn*.h
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib
-      for i in libapr*; do
-          [ ".$i" = ".libapr*" ] && continue
-          mv $i `echo "$i" | sed -e 's;^libapr\(.*\)$;libsvn_apr\1;'`
-      done
-    ) || exit $?
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/neon/lib
-      for i in libneon*; do
-          [ ".$i" = ".libneon*" ] && continue
-          mv $i $RPM_BUILD_ROOT%{l_prefix}/lib/`echo "$i" | sed -e 's;^libneon\(.*\)$;libsvn_neon\1;'`
-      done
-    ) || exit $?
-    %{l_shtool} subst \
-        -e 's;libapr;libsvn_apr;g' \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_apr*.la
-    %{l_shtool} subst \
-        -e 's;^\(libdir='\).*\('\);\1%{l_prefix}/lib\2;g' \
-        -e 's;libneon;libsvn_neon;g' \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_neon.la
-
     #   strip down installation
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/apr-1-config
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/apu-1-config
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/apr-1.pc
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/apr-util-1.pc
-    rmdir  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/apr-util-1
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libexpat.*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.exp
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/neon
-    rmdir  $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/apr-1
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/subversion-1/svn-revision.txt
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/subversion-1/mod_dav_svn.h
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build-1
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/neon*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man3/neon*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man3/ne_*
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-
-    #   install svn_load_dirs(1) tool
-    %{l_shtool} install -c -m 755 \
-        -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
-        contrib/client-side/svn_load_dirs/svn_load_dirs.pl \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/svn_load_dirs
 
     #   install Subversion default global configuration files
     %{l_shtool} mkdir -f -p -m 755 \
