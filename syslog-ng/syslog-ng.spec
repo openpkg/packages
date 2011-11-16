@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_sl_major 3.0
+%define       V_sl_major 3.3
 %define       V_sl_minor 2
 %define       V_ol_major 0.3
 %define       V_ol_minor 18
 %define       V_el_major 0.2
-%define       V_el_minor 5
+%define       V_el_minor 12
 
 #   package information
 Name:         syslog-ng
@@ -40,15 +40,14 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20090531
+Release:      20111116
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/files/syslog-ng/sources/%{V_sl_major}.%{V_sl_minor}/source/syslog-ng_%{V_sl_major}.%{V_sl_minor}.tar.gz
 Source1:      http://www.balabit.com/downloads/files/libol/%{V_ol_major}/libol-%{V_ol_major}.%{V_ol_minor}.tar.gz
-Source2:      http://www.balabit.com/downloads/files/eventlog/%{V_el_major}/eventlog-%{V_el_major}.%{V_el_minor}.tar.gz
+Source2:      http://www.balabit.com/downloads/files/eventlog/%{V_el_major}/eventlog_%{V_el_major}.%{V_el_minor}.tar.gz
 Source3:      rc.syslog-ng
 Source4:      syslog-ng.conf
-Patch0:       syslog-ng.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, gcc, pkgconfig
@@ -78,7 +77,7 @@ PreReq:       glib2
         url       = http://www.balabit.com/downloads/files/eventlog/
         regex     = (0\.\d+)
         url       = http://www.balabit.com/downloads/files/eventlog/__NEWVER__/
-        regex     = eventlog-(__VER__)\.tar\.gz
+        regex     = eventlog_(__VER__)\.tar\.gz
     }
     prog syslog-ng:syslog-ng = {
         version   = %{V_sl_major}.%{V_sl_minor}
@@ -90,7 +89,6 @@ PreReq:       glib2
     %setup -q
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %patch -p0
 
 %build
     #   configure and build libol
