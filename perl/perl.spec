@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.14.2
-Release:      20111114
+Release:      20111116
 
 #   list of sources
 Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
@@ -197,7 +197,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
           $RPM_BUILD_ROOT%{l_prefix}/bin/ptardiff \
           $RPM_BUILD_ROOT%{l_prefix}/bin/ptargrep \
           $RPM_BUILD_ROOT%{l_prefix}/man/man1/ptar.1 \
-          $RPM_BUILD_ROOT%{l_prefix}/man/man1/ptardiff.1
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/ptardiff.1 \
           $RPM_BUILD_ROOT%{l_prefix}/man/man1/ptargrep.1
 
     #   resolve file conflicts (with perl-crypto)
