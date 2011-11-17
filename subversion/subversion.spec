@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20111116
+Release:      20111117
 
 #   package options
 %option       with_fsl      yes
@@ -58,8 +58,8 @@ Patch0:       subversion.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  diffutils, openssl, zlib, libiconv, expat, serf, neon, apr
-PreReq:       diffutils, openssl, zlib, libiconv, expat, serf, neon, apr
+BuildPreReq:  diffutils, openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
+PreReq:       diffutils, openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
