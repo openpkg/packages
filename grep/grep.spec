@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      GPL
-Version:      2.9
-Release:      20110624
+Version:      2.10
+Release:      20111118
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, texinfo, xz
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  pcre
 PreReq:       pcre
@@ -52,7 +52,7 @@ PreReq:       pcre
     prog grep = {
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/grep/
-        regex     = grep-(__VER__)\.tar\.(bz2|gz)
+        regex     = grep-(__VER__)\.tar\.(bz2|gz|xz)
     }
 
 %prep
