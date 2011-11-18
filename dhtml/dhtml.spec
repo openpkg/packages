@@ -65,7 +65,7 @@
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
 %define       V_extjs                    4.0.7
-%define       V_raphael                  2.0.0
+%define       V_raphael                  2.0.1
 %define       V_svgweb                   20101219
 %define       V_canto                    0.15
 %define       V_mootools                 1.4.1
@@ -87,7 +87,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20111104
+Release:      20111118
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
