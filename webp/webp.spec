@@ -28,7 +28,7 @@
 #   package information
 Name:         webp
 Summary:      WebP Image Format
-URL:          http://www.webmproject.org/
+URL:          http://code.google.com/speed/webp/
 Vendor:       Pascal Massimino
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      %{V_opkg}
-Release:      20110925
+Release:      20111118
 
 #   list of sources
 Source0:      http://webp.googlecode.com/files/libwebp-%{V_dist}.tar.gz
