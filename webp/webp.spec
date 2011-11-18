@@ -28,7 +28,7 @@
 #   package information
 Name:         webp
 Summary:      WebP Image Format
-URL:          http://code.google.com/speed/webp/
+URL:          http://www.webmproject.org/
 Vendor:       Pascal Massimino
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
