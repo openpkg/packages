@@ -1,6 +1,6 @@
 Index: config.guess
 --- config.guess.orig	2011-03-21 16:02:29.000000000 +0100
-+++ config.guess	2011-04-02 22:43:51.000000000 +0200
++++ config.guess	2011-11-19 09:08:18.000000000 +0100
 @@ -194,7 +194,7 @@
  		release='-gnu'
  		;;
@@ -12,7 +12,7 @@ Index: config.guess
  	# Since CPU_TYPE-MANUFACTURER-KERNEL-OPERATING_SYSTEM:
 Index: gcc/config/i386/sol2-10.h
 --- gcc/config/i386/sol2-10.h.orig	2011-01-26 21:23:17.000000000 +0100
-+++ gcc/config/i386/sol2-10.h	2011-04-02 22:43:52.000000000 +0200
++++ gcc/config/i386/sol2-10.h	2011-11-19 09:08:18.000000000 +0100
 @@ -105,7 +105,7 @@
               -R /usr/ucblib/64} \
     %{!compat-bsd: \
@@ -33,7 +33,7 @@ Index: gcc/config/i386/sol2-10.h
  #endif
 Index: gcc/config/i386/sol2.h
 --- gcc/config/i386/sol2.h.orig	2011-02-02 17:58:49.000000000 +0100
-+++ gcc/config/i386/sol2.h	2011-04-02 22:43:52.000000000 +0200
++++ gcc/config/i386/sol2.h	2011-11-19 09:08:18.000000000 +0100
 @@ -73,6 +73,9 @@
  #undef ASM_QUAD
  #endif
@@ -45,9 +45,9 @@ Index: gcc/config/i386/sol2.h
  #define ASM_OUTPUT_DEF_FROM_DECLS(FILE, DECL, TARGET)	\
    do {							\
 Index: gcc/config/sol2.h
---- gcc/config/sol2.h.orig	2011-01-26 21:23:17.000000000 +0100
-+++ gcc/config/sol2.h	2011-04-02 22:43:52.000000000 +0200
-@@ -183,8 +183,8 @@
+--- gcc/config/sol2.h.orig	2011-07-15 11:39:41.000000000 +0200
++++ gcc/config/sol2.h	2011-11-19 09:30:13.000000000 +0100
+@@ -181,8 +181,8 @@
    "%{h*} %{v:-V} \
     %{!shared:%{!static:%{rdynamic: " RDYNAMIC_SPEC "}}} \
     %{static:-dn -Bstatic} \
@@ -55,12 +55,12 @@ Index: gcc/config/sol2.h
 -   %{symbolic:-Bsymbolic -G -dy -z text} \
 +   %{shared:-G -dy} \
 +   %{symbolic:-Bsymbolic -G -dy} \
+    %{pthreads|pthread|threads:" LIB_THREAD_LDFLAGS_SPEC "} \
     %(link_arch) \
     %{Qy:} %{!Qn:-Qy}"
- 
 Index: gcc/system.h
 --- gcc/system.h.orig	2011-01-09 13:41:33.000000000 +0100
-+++ gcc/system.h	2011-04-02 22:43:52.000000000 +0200
++++ gcc/system.h	2011-11-19 09:08:18.000000000 +0100
 @@ -430,10 +430,6 @@
  extern char *strstr (const char *, const char *);
  #endif
@@ -74,7 +74,7 @@ Index: gcc/system.h
  #endif
 Index: libcpp/charset.c
 --- libcpp/charset.c.orig	2011-01-03 21:52:22.000000000 +0100
-+++ libcpp/charset.c	2011-04-02 22:43:52.000000000 +0200
++++ libcpp/charset.c	2011-11-19 09:08:18.000000000 +0100
 @@ -75,6 +75,7 @@
  #define iconv_open(x, y) (errno = EINVAL, (iconv_t)-1)
  #define iconv(a,b,c,d,e) (errno = EINVAL, (size_t)-1)
@@ -85,7 +85,7 @@ Index: libcpp/charset.c
  
 Index: libcpp/internal.h
 --- libcpp/internal.h.orig	2010-09-29 20:18:38.000000000 +0200
-+++ libcpp/internal.h	2011-04-02 22:43:52.000000000 +0200
++++ libcpp/internal.h	2011-11-19 09:08:18.000000000 +0100
 @@ -29,6 +29,7 @@
  #if HAVE_ICONV
  #include <iconv.h>
