@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      0.5.5
-Release:      20110827
+Version:      0.6.2
+Release:      20111120
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake, make, gcc, python
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl, libexecinfo
-PreReq:       openssl, libexecinfo
+BuildPreReq:  openssl, libexecinfo, ares, v8, zlib
+PreReq:       openssl, libexecinfo, ares, v8, zlib
 
 %description
     Node.js provides an easy way to build scalable network servers in
@@ -61,13 +61,13 @@ PreReq:       openssl, libexecinfo
     %patch -p0
 
 %build
-    %{l_shtool} subst \
+    %{l_shtool} subst %{l_value -s -a } \
         -e 's;/usr/include;%{l_prefix}/include;g' \
         -e 's;/usr/lib;%{l_prefix}/lib;g' \
         -e 's;/usr/local/include;%{l_prefix}/include;g' \
         -e 's;/usr/local/lib;%{l_prefix}/lib;g' \
         -e 's;share/man/;man/;g' \
-        wscript deps/v8/SConstruct
+        wscript
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -75,7 +75,17 @@ PreReq:       openssl, libexecinfo
     ./configure \
         --prefix=%{l_prefix} \
         --openssl-includes=%{l_prefix}/include \
-        --openssl-libpath=%{l_prefix}/lib
+        --openssl-libpath=%{l_prefix}/lib \
+        --shared-v8 \
+        --shared-v8-includes=%{l_prefix}/include \
+        --shared-v8-libpath=%{l_prefix}/lib \
+        --shared-v8-libname=v8 \
+        --shared-cares \
+        --shared-cares-includes=%{l_prefix}/include \
+        --shared-cares-libpath=%{l_prefix}/lib \
+        --shared-zlib \
+        --shared-zlib-includes=%{l_prefix}/include \
+        --shared-zlib-libpath=%{l_prefix}/lib
     %{l_make} %{l_mflags -O}
 
 %install
