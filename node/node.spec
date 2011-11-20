@@ -39,7 +39,7 @@ Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
 Patch0:       node.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake, make, gcc, python
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, python
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, libexecinfo, ares, v8, zlib
 PreReq:       openssl, libexecinfo, ares, v8, zlib
