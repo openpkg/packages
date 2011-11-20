@@ -1,0 +1,12 @@
+Index: package/lib/build.js
+--- package/lib/build.js.orig	2011-11-20 09:00:25.000000000 +0100
++++ package/lib/build.js	2011-11-20 12:28:24.000000000 +0100
+@@ -166,7 +166,7 @@
+ 
+ function linkMans (pkg, folder, parent, gtop, cb) {
+   if (!pkg.man || !gtop || process.platform === "win32") return cb()
+-  var manRoot = path.resolve(npm.config.get("prefix"), "share", "man")
++  var manRoot = path.resolve(npm.config.get("prefix"), "man")
+   asyncMap(pkg.man, function (man, cb) {
+     if (typeof man !== "string") return cb()
+     var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
