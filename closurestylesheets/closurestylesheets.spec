@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      20111109
-Release:      20111118
+Version:      20111118
+Release:      20111120
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/closurestylesheets/closure-stylesheets-%{version}.jar
+Source0:      http://closure-stylesheets.googlecode.com/files/closure-stylesheets-%{version}.jar
 Source1:      closurestylesheets.sh
 
 #   build information
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog closurestylesheets = {
         version   = %{version}
-        url       = http://code.google.com/p/closure-compiler/downloads/list
-        regex     = compiler-(__VER__)\.tar\.gz
+        url       = http://code.google.com/p/closure-stylesheets/downloads/list
+        regex     = closure-stylesheets-(__VER__)\.jar
     }
 
 %prep
