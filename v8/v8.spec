@@ -67,6 +67,11 @@ PreReq:       libexecinfo
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
         SConstruct
+    CC="%{l_cc}" \
+    CCFLAGS="%{l_cflags -O}" \
+    CXX="%{l_cxx}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="-Isrc" \
     scons .
 
 %install
