@@ -8,9 +8,9 @@ Object Format" ELF header type. Also, fix the path to the dynamic
 linker under Solaris 10/amd64.
 
 Index: include/elf/common.h
---- include/elf/common.h.orig	2010-05-18 05:31:06.000000000 +0200
-+++ include/elf/common.h	2010-12-09 16:48:56.000000000 +0100
-@@ -474,6 +474,9 @@
+--- include/elf/common.h.orig	2011-07-22 22:22:36.000000000 +0200
++++ include/elf/common.h	2011-11-22 21:09:42.000000000 +0100
+@@ -475,6 +475,9 @@
  #define SHT_SUNW_verdef	0x6ffffffd	/* Versions defined by file */
  #define SHT_SUNW_verneed 0x6ffffffe	/* Versions needed by file */
  #define SHT_SUNW_versym	0x6fffffff	/* Symbol versions */
@@ -21,9 +21,9 @@ Index: include/elf/common.h
  #define SHT_GNU_verdef	SHT_SUNW_verdef
  #define SHT_GNU_verneed	SHT_SUNW_verneed
 Index: bfd/elf.c
---- bfd/elf.c.orig	2010-10-29 14:10:24.000000000 +0200
-+++ bfd/elf.c	2010-12-09 16:48:57.000000000 +0100
-@@ -1884,6 +1884,11 @@
+--- bfd/elf.c.orig	2011-07-03 15:37:06.000000000 +0200
++++ bfd/elf.c	2011-11-22 21:09:42.000000000 +0100
+@@ -1907,6 +1907,11 @@
        elf_tdata (abfd)->dynverref_hdr = *hdr;
        return _bfd_elf_make_section_from_shdr (abfd, hdr, name, shindex);
  
@@ -35,7 +35,7 @@ Index: bfd/elf.c
      case SHT_SHLIB:
        return TRUE;
  
-@@ -5036,6 +5041,12 @@
+@@ -5103,6 +5108,12 @@
    else
      i_ehdrp->e_type = ET_REL;
  
@@ -49,16 +49,18 @@ Index: bfd/elf.c
      {
      case bfd_arch_unknown:
 Index: bfd/elf64-x86-64.c
---- bfd/elf64-x86-64.c.orig	2010-10-21 14:29:02.000000000 +0200
-+++ bfd/elf64-x86-64.c	2010-12-09 16:48:57.000000000 +0100
-@@ -360,7 +360,11 @@
+--- bfd/elf64-x86-64.c.orig	2011-11-21 10:29:25.000000000 +0100
++++ bfd/elf64-x86-64.c	2011-11-22 21:12:41.000000000 +0100
+@@ -512,8 +512,13 @@
  /* The name of the dynamic interpreter.	 This is put in the .interp
     section.  */
  
 +#if defined(OPENPKG_OS_SOLARIS)
-+#define ELF_DYNAMIC_INTERPRETER "/lib/amd64/ld.so.1"
++#define ELF64_DYNAMIC_INTERPRETER "/lib/amd64/ld.so.1"
++#define ELF32_DYNAMIC_INTERPRETER "/lib/ld32.so.1"
 +#else
- #define ELF_DYNAMIC_INTERPRETER "/lib/ld64.so.1"
+ #define ELF64_DYNAMIC_INTERPRETER "/lib/ld64.so.1"
+ #define ELF32_DYNAMIC_INTERPRETER "/lib/ld32.so.1"
 +#endif
  
  /* If ELIMINATE_COPY_RELOCS is non-zero, the linker will try to avoid
@@ -66,30 +68,11 @@ Index: bfd/elf64-x86-64.c
 
 -----------------------------------------------------------------------------
 
-Support FreeBSD >= 4.10 by fixing platform detection.
-
-Index: bfd/configure
---- bfd/configure.orig	2010-12-08 09:37:34.000000000 +0100
-+++ bfd/configure	2010-12-09 16:48:57.000000000 +0100
-@@ -13876,6 +13876,10 @@
-   i[3-7]86-*-bsdi)
- 	COREFILE=
- 	;;
-+  i[3456]86-*-freebsd4.1[0-9]*)
-+	COREFILE=''
-+	TRAD_HEADER='"hosts/i386bsd.h"'
-+	;;
-   i[3-7]86-*-bsd* | i[3-7]86-*-freebsd[123] | i[3-7]86-*-freebsd[123]\.* | i[3-7]86-*-freebsd4\.[01234] | i[3-7]86-*-freebsd4\.[01234]\.* | i[3-7]86-*-freebsd*aout*)
- 	COREFILE=trad-core.lo
- 	TRAD_HEADER='"hosts/i386bsd.h"'
-
------------------------------------------------------------------------------
-
 Fight problems with --disable-nls under Solaris
 
 Index: gas/asintl.h
 --- gas/asintl.h.orig	2007-07-03 13:01:02.000000000 +0200
-+++ gas/asintl.h	2010-12-09 16:48:57.000000000 +0100
++++ gas/asintl.h	2011-11-22 21:09:42.000000000 +0100
 @@ -20,6 +20,11 @@
     Software Foundation, 51 Franklin Street - Fifth Floor, Boston, MA
     02110-1301, USA.  */
@@ -103,8 +86,8 @@ Index: gas/asintl.h
  # ifndef ENABLE_NLS
     /* The Solaris version of locale.h always includes libintl.h.  If we have
 Index: ld/ld.h
---- ld/ld.h.orig	2009-11-26 14:45:25.000000000 +0100
-+++ ld/ld.h	2010-12-09 16:48:57.000000000 +0100
+--- ld/ld.h.orig	2011-07-16 09:58:40.000000000 +0200
++++ ld/ld.h	2011-11-22 21:09:42.000000000 +0100
 @@ -23,6 +23,11 @@
  #ifndef LD_H
  #define LD_H
@@ -118,9 +101,9 @@ Index: ld/ld.h
  #endif
  #ifndef SEEK_CUR
 Index: ld/Makefile.in
---- ld/Makefile.in.orig	2010-11-05 11:34:22.000000000 +0100
-+++ ld/Makefile.in	2010-12-09 16:48:57.000000000 +0100
-@@ -360,7 +360,7 @@
+--- ld/Makefile.in.orig	2011-07-22 22:22:37.000000000 +0200
++++ ld/Makefile.in	2011-11-22 21:09:42.000000000 +0100
+@@ -366,7 +366,7 @@
  # We put the scripts in the directory $(scriptdir)/ldscripts.
  # We can't put the scripts in $(datadir) because the SEARCH_DIR
  # directives need to be different for native and cross linkers.
@@ -136,7 +119,7 @@ Workaround problems under Mac OS X.
 
 Index: libiberty/fibheap.c
 --- libiberty/fibheap.c.orig	2009-05-29 05:01:15.000000000 +0200
-+++ libiberty/fibheap.c	2010-12-09 16:48:57.000000000 +0100
++++ libiberty/fibheap.c	2011-11-22 21:09:42.000000000 +0100
 @@ -34,8 +34,11 @@
  #include "libiberty.h"
  #include "fibheap.h"
@@ -161,9 +144,9 @@ binutils this additional message was introduced. As we cannot observe
 any problems and this message really confused, just disable it for now.
 
 Index: bfd/elf-eh-frame.c
---- bfd/elf-eh-frame.c.orig	2010-04-09 16:40:15.000000000 +0200
-+++ bfd/elf-eh-frame.c	2010-12-09 16:48:57.000000000 +0100
-@@ -909,9 +909,11 @@
+--- bfd/elf-eh-frame.c.orig	2011-06-20 15:18:47.000000000 +0200
++++ bfd/elf-eh-frame.c	2011-11-22 21:09:42.000000000 +0100
+@@ -913,9 +913,11 @@
    goto success;
  
   free_no_table:
@@ -175,4 +158,3 @@ Index: bfd/elf-eh-frame.c
    hdr_info->table = FALSE;
    if (sec_info)
      free (sec_info);
-

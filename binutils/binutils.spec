@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  2.21.1
-%define       V_base  2.21
-%define       V_patch 2.21.1
+%define       V_opkg  2.22
+%define       V_base  2.22
+%define       V_patch %nil
 
 #   package information
 Name:         binutils
@@ -37,12 +37,11 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110731
+Release:      20111122
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{V_base}.tar.bz2
 Patch0:       binutils.patch
-Patch1:       ftp://sources.redhat.com/pub/binutils/releases/binutils-%{V_base}-%{V_patch}-patch.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -71,7 +70,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %prep
     %setup -q -n binutils-%{V_base}
     %patch -p0
-    %patch -p1 -P 1
 
 %build
     #   configure package
