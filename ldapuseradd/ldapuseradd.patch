@@ -1,6 +1,6 @@
 Index: man5/Makefile.in
---- man5/Makefile.in.orig	2010-09-16 08:18:32.000000000 +0200
-+++ man5/Makefile.in	2010-09-16 12:24:41.000000000 +0200
+--- man5/Makefile.in.orig	2011-11-21 22:58:10.000000000 +0100
++++ man5/Makefile.in	2011-11-22 07:46:57.000000000 +0100
 @@ -2,6 +2,7 @@
  groups.ldap.5 groups.ldap.cat5\
  ldapuseradd.conf.5 ldapuseradd.conf.cat5\
@@ -25,8 +25,8 @@ Index: man5/Makefile.in
  #%.5: %.5.xml
  #	xmltoman $^ > $@
 Index: man8/Makefile.in
---- man8/Makefile.in.orig	2010-09-16 08:18:32.000000000 +0200
-+++ man8/Makefile.in	2010-09-16 12:24:41.000000000 +0200
+--- man8/Makefile.in.orig	2011-11-21 22:58:10.000000000 +0100
++++ man8/Makefile.in	2011-11-22 07:46:57.000000000 +0100
 @@ -5,6 +5,7 @@
  ldapuseradd.8 ldapuseradd.cat8 \
  ldapuserdel.8 ldapuserdel.cat8 \
@@ -51,8 +51,8 @@ Index: man8/Makefile.in
  #%.8: %.8.xml
  #	xmltoman $^ > $@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2010-09-16 08:18:32.000000000 +0200
-+++ src/Makefile.in	2010-09-16 12:24:41.000000000 +0200
+--- src/Makefile.in.orig	2011-11-21 22:58:10.000000000 +0100
++++ src/Makefile.in	2011-11-22 07:46:57.000000000 +0100
 @@ -12,7 +12,7 @@
  LDAP_OBJS=$(patsubst %.c,%.o,$(wildcard ldap/*.c))
  API_OBJS=$(patsubst %.c,%.o,$(wildcard api/*.c))
@@ -83,8 +83,8 @@ Index: src/Makefile.in
 +	$(CC) -o ldapuseradd $(OBJS) $(LDAP_OBJS) $(API_OBJS) $(LDFLAGS) -lldap -llber -lssl -lcrypto
  
 Index: src/getopt.c
---- src/getopt.c.orig	2010-09-16 08:18:32.000000000 +0200
-+++ src/getopt.c	2010-09-16 12:24:41.000000000 +0200
+--- src/getopt.c.orig	2011-11-21 22:58:10.000000000 +0100
++++ src/getopt.c	2011-11-22 07:46:57.000000000 +0100
 @@ -39,6 +39,7 @@
  #endif
  
@@ -113,18 +113,18 @@ Index: src/getopt.c
  #ifndef attribute_hidden
  # define attribute_hidden
 Index: src/hooks/Makefile.in
---- src/hooks/Makefile.in.orig	2010-09-16 08:18:31.000000000 +0200
-+++ src/hooks/Makefile.in	2010-09-16 12:30:55.000000000 +0200
+--- src/hooks/Makefile.in.orig	2011-11-21 22:59:11.000000000 +0100
++++ src/hooks/Makefile.in	2011-11-22 07:47:47.000000000 +0100
 @@ -1,5 +1,5 @@
  SOBJS=hook_home.so hook_mail.so hook_sql.so hook_web.so hook_script.so
--CFLAGS=-Wunused -I.. -I../.. -I../api -I../ldap
-+CFLAGS=-Wunused -I.. -I../.. -I../api -I../ldap @CFLAGS@ @CPPFLAGS@
+-CFLAGS=-Wunused -I.. -I../.. -I../api -I../ldap -fPIC
++CFLAGS=-Wunused -I.. -I../.. -I../api -I../ldap -fPIC @CFLAGS@ @CPPFLAGS@
  CC=@CC@
  LIB_DIR=@LIB_DIR@
  
 Index: src/ldapuseradd.c
---- src/ldapuseradd.c.orig	2010-09-16 08:18:32.000000000 +0200
-+++ src/ldapuseradd.c	2010-09-16 12:24:41.000000000 +0200
+--- src/ldapuseradd.c.orig	2011-11-21 22:58:10.000000000 +0100
++++ src/ldapuseradd.c	2011-11-22 07:46:57.000000000 +0100
 @@ -36,7 +36,9 @@
   */
  
@@ -135,13 +135,13 @@ Index: src/ldapuseradd.c
  
  /**
   * catch_int: Here is the signal handler (to catch ctrl-c)
-@@ -57,7 +59,9 @@
-     struct user_account current_account;
-     struct user_account newmod_account;
+@@ -55,7 +57,9 @@
+     struct lua_struct uab;
+     struct lua_struct *ua1 = &uab;
  
 +#ifdef __linux__
      prctl(PR_SET_DUMPABLE, 1);
 +#endif
  
-     ua1->current_account = &current_account;
-     ua1->newmod_account = &newmod_account;
+     ua1->current_account = (struct user_account*)malloc(sizeof(struct user_account));
+     ua1->newmod_account = (struct user_account*)malloc(sizeof(struct user_account));

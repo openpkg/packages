@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        LDAP
 License:      GPL
-Version:      0.9.2
-Release:      20100916
+Version:      0.9.3
+Release:      20111122
 
 #   list of sources
 Source0:      ftp://ftp.unixdev.net/pub/unixdev/ldapuseradd/%{version}/ldapuseradd-%{version}.tar.bz2
