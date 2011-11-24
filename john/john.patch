@@ -1,7 +1,7 @@
 Index: src/params.h
---- src/params.h.orig	2006-03-05 02:06:48 +0100
-+++ src/params.h	2006-03-11 08:47:22 +0100
-@@ -49,15 +49,15 @@
+--- src/params.h.orig	2011-11-23 12:08:11.000000000 +0100
++++ src/params.h	2011-11-24 09:04:33.000000000 +0100
+@@ -70,15 +70,15 @@
   * notes above.
   */
  #ifndef JOHN_SYSTEMWIDE
@@ -21,15 +21,15 @@ Index: src/params.h
  #define JOHN_PRIVATE_HOME		"~/.john"
  #endif
 Index: src/recovery.c
---- src/recovery.c.orig	2011-07-24 13:01:56.000000000 +0200
-+++ src/recovery.c	2011-07-24 13:02:33.000000000 +0200
-@@ -5,7 +5,9 @@
-  * ...with changes in the jumbo patch, by JimF.
+--- src/recovery.c.orig	2011-03-20 16:02:41.000000000 +0100
++++ src/recovery.c	2011-11-24 09:04:49.000000000 +0100
+@@ -3,7 +3,9 @@
+  * Copyright (c) 1996-2003,2005,2006,2009,2010 by Solar Designer
   */
  
 +#ifndef __FreeBSD__
  #define _XOPEN_SOURCE 500 /* for fdopen(3), fileno(3), fsync(2), ftruncate(2) */
 +#endif
- 
  #include <stdio.h>
- #ifndef _MSC_VER
+ #include <unistd.h>
+ #include <sys/types.h>

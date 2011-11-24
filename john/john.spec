@@ -31,13 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      1.7.8
-Release:      20110922
+Version:      1.7.9
+Release:      20111124
 
 #   list of sources
 Source0:      http://www.openwall.com/john/g/john-%{version}.tar.gz
-Patch0:       http://www.openwall.com/john/g/john-%{version}-jumbo-7.diff.gz
-Patch1:       john.patch
+Patch0:       john.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -58,8 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p1
-    %patch -p0 -P 1
+    %patch -p0
 
 %build
     %{l_shtool} subst %{l_value -s -a} src/params.h
