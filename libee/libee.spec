@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libaries
 License:      LGPL
-Version:      0.3.1
-Release:      20110420
+Version:      0.3.2
+Release:      20111125
 
 #   list of sources
 Source0:      http://www.libee.org/files/download/libee-%{version}.tar.gz
