@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110403
+Release:      20111126
 
 #   list of sources
 Source0:      https://download.github.com/petris-xmlpatch-%{V_dist}.tar.gz
