@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20111125
+Release:      20111126
 
 #   package options
 %option       with_sasl     no
@@ -85,10 +85,10 @@ PreReq:       sasl
     CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
 %if "%{with_sasl}" == "yes"
     LDFLAGS="%{l_ldflags} `pkg-config sasl --libs-only-L` -pthread" \
-    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lssl -lcrypto" \
 %else
     LDFLAGS="%{l_ldflags} -pthread" \
-    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lssl -lcrypto" \
 %endif
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
