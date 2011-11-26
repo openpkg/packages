@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.3.0
-%define       V_dist 2.3.0
+%define       V_opkg 2.3.1
+%define       V_dist 2.3.1
 
 #   package information
 Name:         unixodbc
@@ -36,10 +36,10 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100420
+Release:      20111126
 
 #   list of sources
-Source0:      http://www.unixodbc.org/unixODBC-%{V_dist}.tar.gz
+Source0:      ftp://ftp.unixodbc.org/pub/unixODBC/unixODBC-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison
