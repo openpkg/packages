@@ -23,7 +23,8 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_lxml          2.3.1
+%define       V_lxml          2.3.2
+%define       V_elementtree   1.2.7-20070827
 
 #   package information
 Name:         python-xml
@@ -36,10 +37,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20110928
+Release:      20111126
 
 #   list of sources
-Source0:      http://codespeak.net/lxml/lxml-%{V_lxml}.tgz
+Source0:      http://lxml.de/files/lxml-%{V_lxml}.tgz
+Source1:      http://effbot.org/media/downloads/elementtree-%{V_elementtree}-preview.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
@@ -53,17 +55,30 @@ PreReq:       libxml, libxslt
 %track
     prog python-xml:lxml = {
         version   = %{V_lxml}
-        url       = http://codespeak.net/lxml/
+        url       = http://lxml.de/files/lxml-2.3.2.tgz
         regex     = lxml-(__VER__)\.tgz
+    }
+    prog python-xml:elementtree = {
+        version   = %{V_elementtree}
+        url       = http://effbot.org/downloads/
+        regex     = elementtree-(__VER__)-preview\.zip
     }
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
 
 %install
     ( cd lxml-%{V_lxml}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd elementtree-%{V_elementtree}-preview
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
