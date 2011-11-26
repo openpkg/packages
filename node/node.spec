@@ -61,6 +61,14 @@ PreReq:       openssl, libexecinfo, ares, v8, zlib
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;/usr/bin/env node;%{l_prefix}/bin/node;g' \
+        deps/npm/cli.js \
+        deps/npm/bin/npm-cli.js \
+        deps/npm/scripts/index-build.js \
+        deps/npm/node_modules/semver/bin/semver \
+        deps/npm/node_modules/which/bin/which \
+        deps/npm/node_modules/nopt/bin/nopt.js
     %{l_shtool} subst %{l_value -s -a } \
         -e 's;/usr/include;%{l_prefix}/include;g' \
         -e 's;/usr/lib;%{l_prefix}/lib;g' \
@@ -91,6 +99,9 @@ PreReq:       openssl, libexecinfo, ares, v8, zlib
 %install
     python tools/waf-light install --destdir="$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/npm/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/npm/man/man3
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

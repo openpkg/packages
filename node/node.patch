@@ -37,3 +37,15 @@ Index: wscript
  
    bld.install_files('${PREFIX}/include/node/', """
      config.h
+Index: deps/npm/lib/build.js
+--- deps/npm/lib/build.js.orig	2011-11-25 11:23:28.000000000 +0100
++++ deps/npm/lib/build.js	2011-11-26 14:54:38.000000000 +0100
+@@ -166,7 +166,7 @@
+ 
+ function linkMans (pkg, folder, parent, gtop, cb) {
+   if (!pkg.man || !gtop || process.platform === "win32") return cb()
+-  var manRoot = path.resolve(npm.config.get("prefix"), "share", "man")
++  var manRoot = path.resolve(npm.config.get("prefix"), "man")
+   asyncMap(pkg.man, function (man, cb) {
+     if (typeof man !== "string") return cb()
+     var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
