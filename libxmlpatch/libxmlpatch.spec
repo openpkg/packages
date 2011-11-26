@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XML
 License:      LGPL
 Version:      0.3.3
-Release:      20110402
+Release:      20111126
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlpatch/libxmlpatch-%{version}.tar.gz
