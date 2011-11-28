@@ -1,8 +1,8 @@
 Index: Makefile
---- Makefile.orig	2011-08-18 22:11:48.000000000 +0200
-+++ Makefile	2011-08-27 10:22:21.000000000 +0200
-@@ -4,7 +4,7 @@
- USELIBWRAP=	# Use libwrap?
+--- Makefile.orig	2011-11-26 19:06:58.000000000 +0100
++++ Makefile	2011-11-28 08:30:08.000000000 +0100
+@@ -5,7 +5,7 @@
+ COV_TEST= 	# Perform test coverage?
  PREFIX=/usr/local
  
 -MAN=sslh.8.gz	# man page name
@@ -10,18 +10,18 @@ Index: Makefile
  
  # End of configuration -- the rest should take care of
  # itself
-@@ -12,7 +12,8 @@
+@@ -17,7 +17,8 @@
  CC = gcc
- CFLAGS=-Wall -g
+ CFLAGS=-Wall -g $(CFLAGS_COV)
  
 -#LIBS=-lnet
 +CPPFLAGS=-D'VERSION=$(VERSION)' 
 +LDFLAGS=
  LIBS=
- OBJS=common.o
+ OBJS=common.o sslh-main.o
  
-@@ -24,22 +25,22 @@
- all: sslh $(MAN)
+@@ -29,24 +30,24 @@
+ all: sslh $(MAN) echosrv
  
  .c.o: *.h
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -c $<
@@ -32,18 +32,20 @@ Index: Makefile
  
  sslh-fork: $(OBJS) sslh-fork.o Makefile common.h
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -o sslh-fork sslh-fork.o $(OBJS) $(LIBS)
-+	$(CC) $(CFLAGS) $(LDFLAGS) -o sslh-fork sslh-fork.o $(OBJS) $(LIBS)
- 	strip sslh-fork
++	$(CC) $(CFLAGS) $(CPPFLAGS) -o sslh-fork sslh-fork.o $(OBJS) $(LIBS)
+ 	#strip sslh-fork
  
  sslh-select: $(OBJS) sslh-select.o Makefile common.h 
 -	$(CC) $(CFLAGS) -D'VERSION=$(VERSION)' -o sslh-select sslh-select.o $(OBJS) $(LIBS)
-+	$(CC) $(CFLAGS) $(LDFLAGS) -o sslh-select sslh-select.o $(OBJS) $(LIBS)
- 	strip sslh-select
++	$(CC) $(CFLAGS) $(CPPFLAGS) -o sslh-select sslh-select.o $(OBJS) $(LIBS)
+ 	#strip sslh-select
  
+ echosrv: $(OBJS) echosrv.o
+ 	$(CC) $(CFLAGS) -o echosrv echosrv.o common.o $(LIBS)
  
  $(MAN): sslh.pod Makefile
 -	pod2man --section=8 --release=$(VERSION) --center=" " sslh.pod | gzip -9 - > $(MAN)
-+	pod2man --section=8 --release=$(VERSION) --center=" " sslh.pod > $(MAN)
++	pod2man --section=8 --release=$(VERSION) --center=" " sslh.pod >$(MAN)
  
  # generic install: install binary and man page
  install: sslh $(MAN)
