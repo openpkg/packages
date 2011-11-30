@@ -29,7 +29,7 @@
 %define       V_gdgraph        1.44
 %define       V_gdgraph3d      0.56
 %define       V_gdgraphmap     1.05
-%define       V_chart          2.4.2
+%define       V_chart          2.4.3
 %define       V_chartthreed    0.01
 %define       V_chartplot      0.11
 %define       V_imagetimeline  0.11
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110619
+Release:      20111130
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/L/LD/LDS/GD-%{V_gd}.tar.gz
