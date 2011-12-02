@@ -45,7 +45,7 @@
 %define       V_tree_simple                1.18
 %define       V_tree_simple_view           0.17
 %define       V_tree_simple_visitorfactory 0.10
-%define       V_tree_trie                  1.8
+%define       V_tree_trie                  1.9
 %define       V_tree_bptree                1.08
 %define       V_array_window               1.02
 %define       V_array_each                 0.02
@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110805
+Release:      20111202
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{V_bit_vector}.tar.gz
