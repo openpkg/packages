@@ -31,17 +31,19 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      2.7
-Release:      20100430
+Version:      3.0
+Release:      20111203
 
 #   list of sources
-Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tgz
-Source1:      http://llvm.org/releases/%{version}/clang-%{version}.tgz
+Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tar.gz
+Source1:      http://llvm.org/releases/%{version}/clang-%{version}.tar.gz
 Patch0:       llvm.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libexecinfo
+PreReq:       libexecinfo
 
 %description
     Low Level Virtual Machine (LLVM) is a compilation strategy designed
@@ -67,16 +69,16 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q
-    %setup -q -T -D -a 1
-    mv clang-%{version} tools/clang
+    %setup -q -n llvm-%{version}.src
+    %setup -q -n llvm-%{version}.src -T -D -a 1
+    mv clang-%{version}.src tools/clang
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CC="%{l_cc} %{l_cppflags}" \
+    CXX="%{l_cxx} %{l_cppflags}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
