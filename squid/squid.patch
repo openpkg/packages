@@ -68,3 +68,14 @@ Index: src/cf.data.pre
  NOCOMMENT_END
  DOC_END
  
+Index: src/ftp.cc
+--- src/ftp.cc.orig	2011-12-02 15:29:23.000000000 +0100
++++ src/ftp.cc	2011-12-03 10:15:55.000000000 +0100
+@@ -3121,7 +3121,6 @@
+     data.opened(io.nfd, dataCloser());
+     data.port = io.details.peer.GetPort();
+ 
+-    static char ntoapeer[MAX_IPSTRLEN];
+     io.details.peer.NtoA(ntoapeer,sizeof(ntoapeer));
+     data.host = xstrdup(ntoapeer);
+ 
