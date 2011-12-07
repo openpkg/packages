@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.6.1
-%define       V_dist R-3.6.1-201009090800
+%define       V_opkg 3.7.1
+%define       V_dist R-3.7.1-201109091335
 
 #   package information
 Name:         equinox
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      EPL
 Version:      %{V_opkg}
-Release:      20101219
+Release:      20111207
 
 #   list of sources
 Source0:      http://download.eclipse.org/equinox/drops/%{V_dist}/equinox-SDK-%{V_opkg}.zip
