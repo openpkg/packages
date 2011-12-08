@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      0.81
-Release:      20111010
+Version:      0.82
+Release:      20111208
 
 #   package options
 %option       with_x11   no
