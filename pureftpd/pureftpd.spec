@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      BSD
-Version:      1.0.32
-Release:      20110731
+Version:      1.0.35
+Release:      20111208
 
 #   package options
 %option       with_fsl        yes
@@ -47,6 +47,7 @@ Release:      20110731
 Source0:      ftp://ftp.pureftpd.org/pub/pure-ftpd/releases/pure-ftpd-%{version}.tar.gz
 Source1:      rc.pureftpd
 Source2:      fsl.pureftpd
+Patch0:       pureftpd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -92,6 +93,7 @@ PreReq:       postgresql
 
 %prep
     %setup -q -n pure-ftpd-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
