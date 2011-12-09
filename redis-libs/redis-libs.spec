@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_hiredis_tgz        v0.9.2-32-gbf544ce
-%define       V_hiredis_dir        bf544ce
+%define       V_hiredis_tgz        20111210
+%define       V_hiredis_dir        95e8338
 %define       V_jedis              2.0.0
 %define       V_scala_redis        bdf2d79
 %define       V_perl_redis         1.904
@@ -42,13 +42,13 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20110731
+Release:      20111210
 
 #   package options
 %option       with_perl  yes
 
 #   list of sources
-Source0:      http://download.github.com/antirez-hiredis-%{V_hiredis_tgz}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/redis/hiredis-%{V_hiredis_tgz}.tar.gz
 Source1:      http://cloud.github.com/downloads/xetorthio/jedis/jedis-%{V_jedis}.jar
 Source2:      http://download.github.com/acrosa-scala-redis-%{V_scala_redis}.tar.gz
 Source3:      http://www.cpan.org/authors/id/M/ME/MELO/Redis-%{V_perl_redis}.tar.gz
@@ -70,8 +70,8 @@ PreReq:       perl
 %track
     prog redis-libs:hiredis = {
         version   = %{V_hiredis_tgz}
-        url       = http://github.com/antirez/hiredis/downloads
-        regex     = antirez-hiredis-(__VER__)\.tar\.gz
+        url       = http://download.openpkg.org/components/versioned/redis/
+        regex     = hiredis-(__VER__)\.tar\.gz
     }
     prog redis-libs:jedis = {
         version   = %{V_jedis}
