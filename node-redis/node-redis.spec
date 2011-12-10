@@ -88,7 +88,6 @@ PreReq:       node, redis-libs
 
     #   install "node-redis" package
     ( cd mranney-node_redis-%{V_redis_dir}
-      HOME=$RPM_BUILD_ROOT%{l_prefix} \
       npm --cache=cache --global --prefix=$RPM_BUILD_ROOT%{l_prefix} --yes install
     ) || exit $?
 
