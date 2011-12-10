@@ -1,0 +1,32 @@
+Index: mranney-node_redis-3a7c638/package.json
+--- mranney-node_redis-3a7c638/package.json.orig	2011-11-17 04:27:26.000000000 +0100
++++ mranney-node_redis-3a7c638/package.json	2011-12-10 09:50:19.000000000 +0100
+@@ -20,7 +20,6 @@
+         "test": "node ./test.js"
+     },
+     "devDependencies": {
+-        "metrics": ">=0.1.5"
+     },
+     "repository": {
+         "type": "git",
+Index: pietern-hiredis-node-94ecd49/Makefile
+--- pietern-hiredis-node-94ecd49/Makefile.orig	2011-12-07 19:23:41.000000000 +0100
++++ pietern-hiredis-node-94ecd49/Makefile	2011-12-10 09:56:43.000000000 +0100
+@@ -1,5 +1,4 @@
+ all:
+-	cd deps/hiredis && $(MAKE) static
+ 	node-waf configure build
+ 
+ clean:
+Index: pietern-hiredis-node-94ecd49/reader.h
+--- pietern-hiredis-node-94ecd49/reader.h.orig	2011-12-07 19:23:41.000000000 +0100
++++ pietern-hiredis-node-94ecd49/reader.h	2011-12-10 09:50:19.000000000 +0100
+@@ -1,7 +1,7 @@
+ #include <v8.h>
+ #include <node.h>
+ #include <node_version.h>
+-#include <hiredis/hiredis.h>
++#include <redis/hiredis.h>
+ 
+ namespace hiredis {
+ 
