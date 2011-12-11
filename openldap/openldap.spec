@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        LDAP
 License:      GPL
-Version:      2.4.26
-Release:      20110731
+Version:      2.4.28
+Release:      20111211
 
 #   package options
 %option       with_server   yes
@@ -119,7 +119,6 @@ PreReq:       ODBC
     ARGS="$ARGS --enable-syslog"
     ARGS="$ARGS --with-tls"
     ARGS="$ARGS --without-fetch"
-    ARGS="$ARGS --without-gssapi"
     ARGS="$ARGS --disable-dynamic"
     ARGS="$ARGS --disable-shared"
 %if "%{with_server}" == "yes"
@@ -135,7 +134,8 @@ PreReq:       ODBC
     ARGS="$ARGS --enable-dnssrv"
     ARGS="$ARGS --enable-null"
     ARGS="$ARGS --enable-shell"
-    ARGS="$ARGS --with-proxycache"
+    ARGS="$ARGS --enable-proxycache"
+    ARGS="$ARGS --disable-mdb"
 %else
     ARGS="$ARGS --disable-slapd"
     ARGS="$ARGS --disable-modules"
