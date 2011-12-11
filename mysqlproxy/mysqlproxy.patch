@@ -1,8 +1,8 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2010-01-24 11:26:56.000000000 +0100
-+++ src/Makefile.in	2010-07-26 13:14:29.000000000 +0200
-@@ -327,15 +327,15 @@
- mysql_proxy_SOURCES = chassis.c
+--- src/Makefile.in.orig	2011-08-17 16:51:16.000000000 +0200
++++ src/Makefile.in	2011-12-11 13:25:04.000000000 +0100
+@@ -370,15 +370,15 @@
+ mysql_proxy_SOURCES = mysql-proxy-cli.c
  mysql_proxy_CPPFLAGS = $(BUILD_CPPFLAGS)
  mysql_proxy_CFLAGS = $(BUILD_CFLAGS)
 -mysql_proxy_LDADD = $(BUILD_LDADD)
@@ -17,6 +17,6 @@ Index: src/Makefile.in
  mysql_myisam_dump_CFLAGS = $(BUILD_CFLAGS)
 -mysql_myisam_dump_LDADD = $(BUILD_LDADD)
 +mysql_myisam_dump_LDADD = $(BUILD_LDADD) -static
- lib_LTLIBRARIES = libmysql-chassis-timing.la libmysql-chassis.la \
- 	libmysql-proxy.la
- libmysql_chassis_timing_la_SOURCES = \
+ 
+ # functionality extending what's currently in glib
+ 

@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      0.8.0
-Release:      20100726
+Version:      0.8.2
+Release:      20111211
 
 #   list of sources
 Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-Proxy/mysql-proxy-%{version}.tar.gz
