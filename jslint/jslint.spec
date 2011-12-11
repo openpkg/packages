@@ -31,13 +31,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      20100828
-Release:      20100829
+Version:      20111211
+Release:      20111211
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jslint/jslint-%{version}.tar.gz
 Source1:      jslint.sh
-Patch0:       jslint.patch
+Source2:      jslint.js
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -56,10 +56,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, rhino
 
 %prep
     %setup -q -n jslint
-    %patch -p0
 
 %build
-    cat fulljslint.js json2.js rhino.js >jslint.js
+    cat jslint.js json2.js %{SOURCE jslint.js} >jslint.txt
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -69,8 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, rhino
         %{SOURCE jslint.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/jslint
     %{l_shtool} install -c -m 644 \
-        jslint.js \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/jslint/jslint.js
+        jslint.txt $RPM_BUILD_ROOT%{l_prefix}/lib/jslint/jslint.js
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

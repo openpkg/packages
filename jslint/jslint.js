@@ -1,0 +1,79 @@
+
+(function (a) {
+    var options = {
+        adsafe     : false, // if ADsafe should be enforced
+        bitwise    : false, // if bitwise operators should not be allowed
+        browser    : false, // if the standard browser globals should be predefined
+        cap        : false, // if upper case HTML should be allowed
+        css        : false, // if CSS workarounds should be tolerated
+        debug      : false, // if debugger statements should be allowed
+        devel      : false, // if logging should be allowed (console, alert, etc.)
+        eqeqeq     : true,  // if === should be required
+        es5        : false, // if ES5 syntax should be allowed
+        evil       : false, // if eval should be allowed
+        forin      : true,  // if for in statements must filter
+        fragment   : false, // if HTML fragments should be allowed
+        immed      : true,  // if immediate invocations must be wrapped in parens
+        laxbreak   : false, // if line breaks should not be checked
+        newcap     : false, // if constructor names must be capitalized
+        nomen      : true,  // if names should be checked
+        on         : false, // if HTML event handlers should be allowed
+        onevar     : false, // if only one var statement per function should be allowed
+        passfail   : false, // if the scan should stop on first error
+        plusplus   : false, // if increment/decrement should not be allowed
+        regexp     : false, // if the . should not be allowed in regexp literals
+        rhino      : false, // if the Rhino environment globals should be predefined
+        undef      : true,  // if variables should be declared before used
+        safe       : false, // if use of some browser features should be restricted
+        windows    : false, // if MS Windows-specific globals should be predefined
+        strict     : false, // require the "use strict"; pragma
+        sub        : false, // if all forms of subscript notation are tolerated
+        white      : true,  // if strict whitespace rules apply
+        widget     : false  // if the Yahoo Widgets globals should be predefined
+    };
+
+    var k;
+    for (k = 0; k < a.length; k++) {
+        if (   a[k].substring(0, 1) != '-'
+            && a[k].substring(0, 1) != '+')
+            break;
+        if (options[a[k].substring(1)] == undefined) {
+            print("jslint: ERROR: invalid command line option \"" + a[k] + "\"");
+            quit(1);
+        }
+        options[a[k].substring(1)] =
+            (a[k].substring(0, 1) == "-" ? true : false);
+    }
+
+    var e, i, input;
+    if (!a[k]) {
+        var o = "";
+        for (opt in options)
+            o += " [-|+" + opt + "]"
+        print("jslint: USAGE: jslint" + o + " file.js");
+        quit(1);
+    }
+    input = readFile(a[k]);
+    if (!input) {
+        print("jslint: ERROR: couldn't open file '" + a[k] + "'.");
+        quit(1);
+    }
+    if (!JSLINT(input, options)) {
+        for (i = 0; i < JSLINT.errors.length; i += 1) {
+            e = JSLINT.errors[i];
+            if (e) {
+                print('jslint: ERROR: line ' + e.line + ' character ' +
+                        e.character + ': ' + e.reason);
+                print(e.evidence || '');
+                var prefix = "";
+                for (var j = 0; j < e.character - 1; j++)
+                    prefix += " ";
+                print(prefix + '^');
+            }
+        }
+        quit(2);
+    } else {
+        quit();
+    }
+}(arguments));
+
