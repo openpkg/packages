@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_major 2.0
-%define       V_minor 0
+%define       V_class 2.3
+%define       V_major 2.3
+%define       V_minor 2
 
 #   package information
 Name:         haildb
@@ -36,10 +37,10 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100803
+Release:      20111211
 
 #   list of sources
-Source0:      http://launchpad.net/haildb/%{V_major}/release-%{V_major}/+download/haildb-%{version}.tar.gz
+Source0:      http://launchpad.net/haildb/%{V_class}/athens/+download/haildb-%{version}.tar.gz
 Patch0:       haildb.patch
 
 #   build information
