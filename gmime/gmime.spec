@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major  2.4
-%define       V_minor  24
+%define       V_major  2.6
+%define       V_minor  1
 %define       V_perl   1.6
 
 #   package information
@@ -37,13 +37,13 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110328
+Release:      20111211
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://download.gnome.org/sources/gmime/%{V_major}/gmime-%{version}.tar.gz
+Source0:      http://download.gnome.org/sources/gmime/%{V_major}/gmime-%{version}.tar.bz2
 Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Fast-%{V_perl}.tar.gz
 Patch0:       gmime.patch
 
@@ -68,7 +68,7 @@ PreReq:       perl
         url       = http://download.gnome.org/sources/gmime
         regex     = (\d+\.[02468])/
         url       = http://download.gnome.org/sources/gmime/__NEWVER__/
-        regex     = gmime-(\d+\.[02468]\.\d+)\.tar\.gz
+        regex     = gmime-(\d+\.[02468]\.\d+)\.tar\.bz2
     }
     prog gmime:MIME-Fast = {
         version   = %{V_perl}
