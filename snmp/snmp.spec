@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      5.7
-Release:      20110924
+Version:      5.7.1
+Release:      20111211
 
 #   package options
 %option       with_fsl          yes
@@ -139,6 +139,13 @@ PreReq:       perl
     esac
 
     #   configure package
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
+%if "%{with_mib_tables}" == "no"
+    CPPFLAGS="-DNETSNMP_FEATURE_REMOVE_TCP_COUNT_CONNECTIONS"
+%endif
     ./configure \
         --cache-file=./config.cache \
         --with-cc="%{l_cc}" \
