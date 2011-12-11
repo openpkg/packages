@@ -1,6 +1,6 @@
 Index: include/curses.h.in
---- include/curses.h.in.orig	2010-01-04 22:27:13 +0100
-+++ include/curses.h.in	2010-01-04 22:27:15 +0100
+--- include/curses.h.in.orig	2011-12-11 10:53:18.000000000 +0100
++++ include/curses.h.in	2011-12-11 10:53:19.000000000 +0100
 @@ -63,7 +63,11 @@
   * User-definable tweak to disable the include of <stdbool.h>.
   */
@@ -15,10 +15,10 @@ Index: include/curses.h.in
  
  /*
 Index: ncurses/Makefile.in
---- ncurses/Makefile.in.orig	2010-01-04 22:27:13 +0100
-+++ ncurses/Makefile.in	2010-01-04 22:27:15 +0100
-@@ -155,7 +155,7 @@
- 	keys.list
+--- ncurses/Makefile.in.orig	2011-12-11 10:53:17.000000000 +0100
++++ ncurses/Makefile.in	2011-12-11 10:53:19.000000000 +0100
+@@ -176,7 +176,7 @@
+ 	$(INCDIR)/nc_mingw.h
  
  TEST_DEPS	= ../lib/@LIB_PREFIX@ncurses@DFT_DEP_SUFFIX@
 -TEST_ARGS	= @LDFLAGS_STATIC@ @TEST_ARGS@ @LDFLAGS_SHARED@ 
@@ -26,7 +26,7 @@ Index: ncurses/Makefile.in
  TEST_LDFLAGS	= @LD_MODEL@ $(TEST_ARGS) @LIBS@ @LOCAL_LDFLAGS@ @LDFLAGS@
  
  TEST_PROGS = \
-@@ -271,7 +271,8 @@
+@@ -292,7 +292,8 @@
  	@ECHO_LINK@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DHASHDEBUG $(serial)/hashmap.c $(serial)/hardscroll.c $(TEST_LDFLAGS)
  
  lib_mvcur$x : $(serial)/lib_mvcur.c $(TEST_DEPS) \
@@ -36,10 +36,22 @@ Index: ncurses/Makefile.in
  	@ECHO_LINK@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DNCURSES_TEST -I$(serial)/../../progs $(serial)/lib_mvcur.c ../@DFT_OBJ_SUBDIR@/dump_entry$o $(TEST_LDFLAGS)
  
  link_test$x : ./link_test.c $(TEST_DEPS) \
+Index: ncurses/tinfo/comp_error.c
+--- ncurses/tinfo/comp_error.c.orig	2011-12-11 10:53:18.000000000 +0100
++++ ncurses/tinfo/comp_error.c	2011-12-11 10:53:19.000000000 +0100
+@@ -43,7 +43,7 @@
+ 
+ MODULE_ID("$Id: comp_error.c,v 1.33 2011/10/22 16:34:50 tom Exp $")
+ 
+-NCURSES_EXPORT_VAR(bool) _nc_suppress_warnings = FALSE;
++NCURSES_EXPORT_VAR(bool) _nc_suppress_warnings = TRUE;
+ NCURSES_EXPORT_VAR(int) _nc_curr_line = 0; /* current line # in input */
+ NCURSES_EXPORT_VAR(int) _nc_curr_col = 0; /* current column # in input */
+ 
 Index: ncurses/tinfo/comp_parse.c
---- ncurses/tinfo/comp_parse.c.orig	2010-01-04 22:27:13 +0100
-+++ ncurses/tinfo/comp_parse.c	2010-01-04 22:30:07 +0100
-@@ -190,6 +190,7 @@
+--- ncurses/tinfo/comp_parse.c.orig	2011-12-11 10:53:18.000000000 +0100
++++ ncurses/tinfo/comp_parse.c	2011-12-11 10:53:19.000000000 +0100
+@@ -281,6 +281,7 @@
  
      DEBUG(2, ("RESOLUTION BEGINNING"));
  
@@ -47,7 +59,7 @@ Index: ncurses/tinfo/comp_parse.c
      /*
       * Check for multiple occurrences of the same name.
       */
-@@ -217,6 +218,7 @@
+@@ -308,6 +309,7 @@
  	return (FALSE);
  
      DEBUG(2, ("NO MULTIPLE NAME OCCURRENCES"));
@@ -56,22 +68,22 @@ Index: ncurses/tinfo/comp_parse.c
      /*
       * First resolution stage: compute link pointers corresponding to names.
 Index: progs/Makefile.in
---- progs/Makefile.in.orig	2010-01-04 22:27:13 +0100
-+++ progs/Makefile.in	2010-01-04 22:27:15 +0100
-@@ -109,10 +109,10 @@
+--- progs/Makefile.in.orig	2011-12-11 10:53:17.000000000 +0100
++++ progs/Makefile.in	2011-12-11 10:54:18.000000000 +0100
+@@ -114,10 +114,10 @@
  
  LDFLAGS_DEFAULT	= $(LDFLAGS_@DFT_UPR_MODEL@)
  
--LIBS_TIC	= @LDFLAGS_STATIC@ @TICS_ARGS@ @TINFO_ARGS@ @LDFLAGS_SHARED@ @LD_MODEL@ @LIBS@
-+LIBS_TIC	= @TICS_ARGS@ @TINFO_ARGS@ @LDFLAGS_SHARED@ @LD_MODEL@ @LIBS@
- LDFLAGS_TIC	= $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_TIC)
+-LIBS_TIC	= @TINFO_LDFLAGS@ @LDFLAGS_STATIC@ @TICS_LIBS@ @TINFO_LIBS@ @LDFLAGS_SHARED@ @LD_MODEL@ @LIBS@
++LIBS_TIC	= @TINFO_LDFLAGS@ @TICS_LIBS@ @TINFO_LIBS@ @LDFLAGS_SHARED@ @LD_MODEL@ @LIBS@
+ LDFLAGS_TIC	= @TICS_LDFLAGS@ $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_TIC)
  
--LIBS_TINFO	= @LDFLAGS_STATIC@ @TINFO_ARGS@ @LDFLAGS_SHARED@ @LD_MODEL@ @LIBS@
-+LIBS_TINFO	= @TINFO_ARGS@ @LDFLAGS_SHARED@ @LD_MODEL@ @LIBS@
- LDFLAGS_TINFO	= $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_TINFO)
+-LIBS_TINFO	= @LDFLAGS_STATIC@ @TINFO_LIBS@ @LDFLAGS_SHARED@ @LD_MODEL@ @LIBS@
++LIBS_TINFO	= @TINFO_LIBS@ @LDFLAGS_SHARED@ @LD_MODEL@ @LIBS@
+ LDFLAGS_TINFO	= @TINFO_LDFLAGS@ $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_TINFO)
  
  LINT		= @LINT@
-@@ -223,6 +223,7 @@
+@@ -228,6 +228,7 @@
  DEPS_TIC = \
  	$(MODEL)/tic$o \
  	$(MODEL)/dump_entry$o \
@@ -79,7 +91,7 @@ Index: progs/Makefile.in
  	$(MODEL)/transform$o
  
  tic$x: $(DEPS_TIC) $(DEPS_CURSES) transform.h
-@@ -248,6 +249,7 @@
+@@ -253,6 +254,7 @@
  
  DEPS_TPUT = \
  	$(MODEL)/tput$o \
@@ -87,7 +99,7 @@ Index: progs/Makefile.in
  	$(MODEL)/transform$o
  
  tput$x: $(DEPS_TPUT) $(DEPS_CURSES) transform.h
-@@ -255,7 +257,8 @@
+@@ -260,7 +262,8 @@
  
  DEPS_INFOCMP = \
  	$(MODEL)/infocmp$o \
@@ -98,29 +110,29 @@ Index: progs/Makefile.in
  infocmp$x: $(DEPS_INFOCMP) $(DEPS_CURSES)
  	@ECHO_LINK@ $(LINK) $(DEPS_INFOCMP) $(LDFLAGS_TIC) -o $@
 Index: test/Makefile.in
---- test/Makefile.in.orig	2008-09-07 15:58:29 +0200
-+++ test/Makefile.in	2010-01-04 22:27:15 +0100
-@@ -88,7 +88,7 @@
+--- test/Makefile.in.orig	2011-12-11 10:53:17.000000000 +0100
++++ test/Makefile.in	2011-12-11 10:54:55.000000000 +0100
+@@ -102,7 +102,7 @@
  LDFLAGS_PROFILE	= $(LDFLAGS) $(CFLAGS_PROFILE)
  LDFLAGS_SHARED	= $(LDFLAGS) $(CFLAGS_SHARED) @LD_SHARED_OPTS@
  
--TEST_ARGS	= @LDFLAGS_STATIC@ @TEST_ARGS@ @LDFLAGS_SHARED@ 
-+TEST_ARGS	= @TEST_ARGS@ @LDFLAGS_SHARED@ 
+-TEST_ARGS	= @LDFLAGS_STATIC@ @TEST_ARGS@ @LDFLAGS_SHARED@
++TEST_ARGS	= @TEST_ARGS@
  
  # use these for linking with all of the libraries
  LIBS_DEFAULT	= $(TEST_ARGS) @LIBS@ $(TEST_LIBS) $(MATH_LIB)
-@@ -103,7 +103,7 @@
+@@ -117,7 +117,7 @@
  LDFLAGS_CURSES	= $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_CURSES)
  
  # use these for linking with the tinfo library if we have it, or curses library if not
--LIBS_TINFO	= @LDFLAGS_STATIC@ @TINFO_ARGS@ @LDFLAGS_SHARED@ @LIBS@ $(TEST_LIBS) $(MATH_LIB)
-+LIBS_TINFO	= @TINFO_ARGS@ @LDFLAGS_SHARED@ @LIBS@ $(TEST_LIBS) $(MATH_LIB)
- LDFLAGS_TINFO	= $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_TINFO)
+-LIBS_TINFO	= @LDFLAGS_STATIC@ @TINFO_LIBS@ @LDFLAGS_SHARED@ @LIBS@ $(TEST_LIBS) $(MATH_LIB)
++LIBS_TINFO	= @TINFO_LIBS@ @LIBS@ $(TEST_LIBS) $(MATH_LIB)
+ LDFLAGS_TINFO	= @TINFO_LDFLAGS@ $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_TINFO)
  
  LINT		= @LINT@
 Index: test/programs
---- test/programs.orig	2010-01-04 22:27:13 +0100
-+++ test/programs	2010-01-04 22:27:15 +0100
+--- test/programs.orig	2009-09-12 21:44:01.000000000 +0200
++++ test/programs	2011-12-11 10:53:19.000000000 +0100
 @@ -38,7 +38,7 @@
  clip_printw	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	clip_printw
  color_set	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	color_set
@@ -130,15 +142,3 @@ Index: test/programs
  demo_forms	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_forms edit_field
  demo_keyok	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_keyok
  demo_menus	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_menus
-Index: ncurses/tinfo/comp_error.c
---- ncurses/tinfo/comp_error.c.orig	2007-04-22 01:38:32 +0200
-+++ ncurses/tinfo/comp_error.c	2010-01-05 13:47:49 +0100
-@@ -43,7 +43,7 @@
- 
- MODULE_ID("$Id: comp_error.c,v 1.31 2007/04/21 23:38:32 tom Exp $")
- 
--NCURSES_EXPORT_VAR(bool) _nc_suppress_warnings = FALSE;
-+NCURSES_EXPORT_VAR(bool) _nc_suppress_warnings = TRUE;
- NCURSES_EXPORT_VAR(int) _nc_curr_line = 0; /* current line # in input */
- NCURSES_EXPORT_VAR(int) _nc_curr_col = 0; /* current column # in input */
- 
