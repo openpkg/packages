@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      3.1.4
-Release:      20100615
+Version:      3.1.5
+Release:      20111211
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/src-highlite/source-highlight-%{version}.tar.gz
