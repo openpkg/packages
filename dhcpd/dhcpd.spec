@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.2.1
-%define       V_dist 4.2.1
+%define       V_opkg 4.2.3
+%define       V_dist 4.2.3
 
 #   package information
 Name:         dhcpd
@@ -36,13 +36,13 @@ Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
 Version:      %{V_opkg}
-Release:      20110303
+Release:      20111211
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{V_dist}.tar.gz
+Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{V_dist}/dhcp-%{V_dist}.tar.gz
 Source1:      dhcpd.conf
 Source2:      rc.dhcpd
 Source3:      fsl.dhcpd
@@ -65,7 +65,7 @@ PreReq:       fsl
     prog dhcpd = {
         version   = %{V_dist}
         url       = ftp://ftp.isc.org/isc/dhcp/
-        regex     = dhcp-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = dhcp-(\d+\.\d+\.\d+)
     }
 
 %prep
