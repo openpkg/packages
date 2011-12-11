@@ -1,18 +1,19 @@
 Index: Makefile.in
---- Makefile.in.orig	2011-02-04 01:42:13.000000000 +0100
-+++ Makefile.in	2011-07-31 17:37:22.000000000 +0200
-@@ -80,7 +80,7 @@
+--- Makefile.in.orig	2011-08-05 22:15:18.000000000 +0200
++++ Makefile.in	2011-12-11 10:46:11.000000000 +0100
+@@ -90,7 +90,8 @@
+ 	loginrec.o auth-pam.o auth-shadow.o auth-sia.o md5crypt.o \
+ 	sftp-server.o sftp-common.o \
+ 	roaming_common.o roaming_serv.o \
+-	sandbox-null.o sandbox-rlimit.o sandbox-systrace.o sandbox-darwin.o
++	sandbox-null.o sandbox-rlimit.o sandbox-systrace.o sandbox-darwin.o \
++	ldapauth.o
  
- SSHOBJS= ssh.o readconf.o clientloop.o sshtty.o \
- 	sshconnect.o sshconnect1.o sshconnect2.o mux.o \
--	roaming_common.o roaming_client.o
-+	roaming_common.o roaming_client.o ldapauth.o
- 
- SSHDOBJS=sshd.o auth-rhosts.o auth-passwd.o auth-rsa.o auth-rh-rsa.o \
- 	audit.o audit-bsm.o audit-linux.o platform.o \
+ MANPAGES	= moduli.5.out scp.1.out ssh-add.1.out ssh-agent.1.out ssh-keygen.1.out ssh-keyscan.1.out ssh.1.out sshd.8.out sftp-server.8.out sftp.1.out ssh-keysign.8.out ssh-pkcs11-helper.8.out sshd_config.5.out ssh_config.5.out
+ MANPAGES_IN	= moduli.5 scp.1 ssh-add.1 ssh-agent.1 ssh-keygen.1 ssh-keyscan.1 ssh.1 sshd.8 sftp-server.8 sftp.1 ssh-keysign.8 ssh-pkcs11-helper.8 sshd_config.5 ssh_config.5
 Index: README.lpk
---- README.lpk.orig	2011-07-31 17:37:22.000000000 +0200
-+++ README.lpk	2011-07-31 17:37:22.000000000 +0200
+--- README.lpk.orig	2011-12-11 10:46:11.000000000 +0100
++++ README.lpk	2011-12-11 10:46:11.000000000 +0100
 @@ -0,0 +1,267 @@
 +OpenSSH LDAP PUBLIC KEY PATCH 
 +Copyright (c) 2003 Eric AUGE (eau@phear.org)
@@ -282,9 +283,9 @@ Index: README.lpk
 +  - Eric AUGE <eau@phear.org>
 +  - Andrea Barisani <andrea@inversepath.com>
 Index: auth-rsa.c
---- auth-rsa.c.orig	2010-12-04 23:01:47.000000000 +0100
-+++ auth-rsa.c	2011-07-31 17:37:22.000000000 +0200
-@@ -174,10 +174,96 @@
+--- auth-rsa.c.orig	2011-05-29 13:39:38.000000000 +0200
++++ auth-rsa.c	2011-12-11 10:46:11.000000000 +0100
+@@ -170,6 +170,93 @@
  	FILE *f;
  	u_long linenum = 0;
  	Key *key;
@@ -292,10 +293,7 @@ Index: auth-rsa.c
 +	ldap_key_t * k;
 +	unsigned int i = 0;
 +#endif
- 
- 	/* Temporarily use the user's uid. */
- 	temporarily_use_uid(pw);
- 
++
 +#ifdef WITH_LDAP_PUBKEY
 +	/* here is the job */
 +	key = key_new(KEY_RSA1);
@@ -378,12 +376,12 @@ Index: auth-rsa.c
 +	    }
 +	}
 +#endif
- 	/* The authorized keys. */
- 	file = authorized_keys_file(pw);
+ 
  	debug("trying public RSA key file %s", file);
+ 	if ((f = auth_openkeyfile(file, pw, options.strict_modes)) == NULL)
 Index: auth2-pubkey.c
---- auth2-pubkey.c.orig	2010-12-01 01:50:14.000000000 +0100
-+++ auth2-pubkey.c	2011-07-31 17:37:22.000000000 +0200
+--- auth2-pubkey.c.orig	2011-05-29 13:39:38.000000000 +0200
++++ auth2-pubkey.c	2011-12-11 10:46:11.000000000 +0100
 @@ -59,6 +59,10 @@
  #include "authfile.h"
  #include "match.h"
@@ -408,11 +406,11 @@ Index: auth2-pubkey.c
  	temporarily_use_uid(pw);
  
 +#ifdef WITH_LDAP_PUBKEY
-+ 	found_key = 0;
-+ 	/* allocate a new key type */
-+ 	found = key_new(key->type);
++	found_key = 0;
++	/* allocate a new key type */
++	found = key_new(key->type);
 + 
-+ 	/* first check if the options is enabled, then try.. */
++	/* first check if the options is enabled, then try.. */
 +	if (options.lpk.on) {
 +	    debug("[LDAP] trying LDAP first uid=%s",pw->pw_name);
 +	    if (ldap_ismember(&options.lpk, pw->pw_name) > 0) {
@@ -476,8 +474,8 @@ Index: auth2-pubkey.c
  	f = auth_openkeyfile(file, pw, options.strict_modes);
  
 Index: config.h.in
---- config.h.in.orig	2011-05-05 03:58:07.000000000 +0200
-+++ config.h.in	2011-07-31 17:37:22.000000000 +0200
+--- config.h.in.orig	2011-09-07 01:16:28.000000000 +0200
++++ config.h.in	2011-12-11 10:46:11.000000000 +0100
 @@ -596,6 +596,9 @@
  /* Define to 1 if you have the <linux/if_tun.h> header file. */
  #undef HAVE_LINUX_IF_TUN_H
@@ -489,9 +487,9 @@ Index: config.h.in
  #undef HAVE_LOGIN
  
 Index: configure.ac
---- configure.ac.orig	2011-02-04 01:42:14.000000000 +0100
-+++ configure.ac	2011-07-31 17:37:22.000000000 +0200
-@@ -1422,6 +1422,37 @@
+--- configure.ac.orig	2011-08-18 06:48:24.000000000 +0200
++++ configure.ac	2011-12-11 10:46:11.000000000 +0100
+@@ -1421,6 +1421,37 @@
  	esac ]
  )
  
@@ -527,9 +525,9 @@ Index: configure.ac
 +)
 +
  dnl    Checks for library functions. Please keep in alphabetical order
- AC_CHECK_FUNCS( \
+ AC_CHECK_FUNCS([ \
  	arc4random \
-@@ -4319,6 +4350,7 @@
+@@ -4235,6 +4266,7 @@
  echo "                 Smartcard support: $SCARD_MSG"
  echo "                     S/KEY support: $SKEY_MSG"
  echo "              TCP Wrappers support: $TCPW_MSG"
@@ -538,9 +536,17 @@ Index: configure.ac
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: configure
---- configure.orig	2011-05-05 03:58:10.000000000 +0200
-+++ configure	2011-07-31 17:37:22.000000000 +0200
-@@ -1349,6 +1349,7 @@
+--- configure.orig	2011-09-07 01:16:29.000000000 +0200
++++ configure	2011-12-11 10:48:04.000000000 +0100
+@@ -724,6 +724,7 @@
+ with_tcp_wrappers
+ with_libedit
+ with_audit
++with_ldap
+ with_ssl_dir
+ with_openssl_header_check
+ with_ssl_engine
+@@ -1413,6 +1414,7 @@
    --with-tcp-wrappers[=PATH] Enable tcpwrappers support (optionally in PATH)
    --with-libedit[=PATH]   Enable libedit support for sftp
    --with-audit=module     Enable audit support (modules=debug,bsm,linux)
@@ -548,7 +554,7 @@ Index: configure
    --with-ssl-dir=PATH     Specify path to OpenSSL installation
    --without-openssl-header-check Disable OpenSSL version consistency check
    --with-ssl-engine       Enable OpenSSL (hardware) ENGINE support
-@@ -13744,6 +13745,85 @@
+@@ -8980,6 +8982,57 @@
  fi
  
  
@@ -556,7 +562,7 @@ Index: configure
 +LDAP_MSG="no"
 +
 +# Check whether --with-ldap was given.
-+if test "${with_ldap+set}" = set; then
++if test "${with_ldap+set}" = set; then :
 +  withval=$with_ldap;
 +		if test "x$withval" != "xno" ; then
 +
@@ -566,20 +572,14 @@ Index: configure
 +			fi
 +
 +
-+cat >>confdefs.h <<\_ACEOF
-+#define WITH_LDAP_PUBKEY 1
-+_ACEOF
++$as_echo "#define WITH_LDAP_PUBKEY 1" >>confdefs.h
 +
 +			LIBS="-lldap $LIBS"
 +			LDAP_MSG="yes"
 +
-+			{ echo "$as_me:$LINENO: checking for LDAP support" >&5
-+echo $ECHO_N "checking for LDAP support... $ECHO_C" >&6; }
-+			cat >conftest.$ac_ext <<_ACEOF
-+/* confdefs.h.  */
-+_ACEOF
-+cat confdefs.h >>conftest.$ac_ext
-+cat >>conftest.$ac_ext <<_ACEOF
++			{ $as_echo "$as_me:${as_lineno-$LINENO}: checking for LDAP support" >&5
++$as_echo_n "checking for LDAP support... " >&6; }
++			cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 +/* end confdefs.h.  */
 +#include <sys/types.h>
 +				 #include <ldap.h>
@@ -591,39 +591,17 @@ Index: configure
 +  return 0;
 +}
 +_ACEOF
-+rm -f conftest.$ac_objext
-+if { (ac_try="$ac_compile"
-+case "(($ac_try" in
-+  *\"* | *\`* | *\\*) ac_try_echo=\$ac_try;;
-+  *) ac_try_echo=$ac_try;;
-+esac
-+eval "echo \"\$as_me:$LINENO: $ac_try_echo\"") >&5
-+  (eval "$ac_compile") 2>conftest.er1
-+  ac_status=$?
-+  grep -v '^ *+' conftest.er1 >conftest.err
-+  rm -f conftest.er1
-+  cat conftest.err >&5
-+  echo "$as_me:$LINENO: \$? = $ac_status" >&5
-+  (exit $ac_status); } && {
-+	 test -z "$ac_c_werror_flag" ||
-+	 test ! -s conftest.err
-+       } && test -s conftest.$ac_objext; then
-+  { echo "$as_me:$LINENO: result: yes" >&5
-+echo "${ECHO_T}yes" >&6; }
++if ac_fn_c_try_compile "$LINENO"; then :
++  { $as_echo "$as_me:${as_lineno-$LINENO}: result: yes" >&5
++$as_echo "yes" >&6; }
 +else
-+  echo "$as_me: failed program was:" >&5
-+sed 's/^/| /' conftest.$ac_ext >&5
 +
-+
-+				    { echo "$as_me:$LINENO: result: no" >&5
-+echo "${ECHO_T}no" >&6; }
-+					{ { echo "$as_me:$LINENO: error: ** Incomplete or missing ldap libraries **" >&5
-+echo "$as_me: error: ** Incomplete or missing ldap libraries **" >&2;}
-+   { (exit 1); exit 1; }; }
++				    { $as_echo "$as_me:${as_lineno-$LINENO}: result: no" >&5
++$as_echo "no" >&6; }
++					as_fn_error $? "** Incomplete or missing ldap libraries **" "$LINENO" 5
 +
 +
 +fi
-+
 +rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
 +		fi
 +
@@ -631,10 +609,10 @@ Index: configure
 +fi
 +
 +
- 
- 
- 
-@@ -31973,6 +32053,7 @@
+ for ac_func in  \
+ 	arc4random \
+ 	arc4random_buf \
+@@ -17479,6 +17532,7 @@
  echo "                 Smartcard support: $SCARD_MSG"
  echo "                     S/KEY support: $SKEY_MSG"
  echo "              TCP Wrappers support: $TCPW_MSG"
@@ -643,11 +621,11 @@ Index: configure
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: ldapauth.c
---- ldapauth.c.orig	2011-07-31 17:37:22.000000000 +0200
-+++ ldapauth.c	2011-07-31 17:37:22.000000000 +0200
-@@ -0,0 +1,576 @@
+--- ldapauth.c.orig	2011-12-11 10:46:11.000000000 +0100
++++ ldapauth.c	2011-12-11 10:46:11.000000000 +0100
+@@ -0,0 +1,579 @@
 +/* 
-+ * $Id: openssh.patch.lpk,v 1.3 2009/10/02 11:17:28 rse Exp $
++ * $Id: openssh-lpk-4.3p1-0.3.7.patch,v 1.3 2006/04/18 15:29:09 eau Exp $
 + */
 +
 +/*
@@ -677,17 +655,12 @@ Index: ldapauth.c
 +
 +#include <stdio.h>
 +#include <stdlib.h>
-+#include <stdarg.h>
 +#include <unistd.h>
 +#include <string.h>
++#include <stdarg.h>
 +
 +#include "ldapauth.h"
 +#include "log.h"
-+
-+static char *attrs[] = {
-+    PUBKEYATTR,
-+    NULL
-+};
 +
 +/* filter building infos */
 +#define FILTER_GROUP_PREFIX "(&(objectclass=posixGroup)"
@@ -732,16 +705,16 @@ Index: ldapauth.c
 +    snprintf(buffer,REQUEST_USER_SIZE(pwname),"(&(objectclass=posixAccount)(objectclass=ldapPublicKey)(uid=%s))",pwname)
 +   */
 +
-+#define REQUEST_USER_SIZE(uid, filter) (size_t) (strlen(uid)+64+(filter != NULL ? strlen(filter) : 0))
-+#define REQUEST_USER(buffer, pwname, customfilter) \
-+    buffer = (char *) calloc(REQUEST_USER_SIZE(pwname, customfilter), sizeof(char)); \
++#define REQUEST_USER_SIZE(uid, filter, uid_attr) (size_t) (strlen(uid)+strlen(uid_attr)+61+(filter != NULL ? strlen(filter) : 0))
++#define REQUEST_USER(buffer, pwname, customfilter, uid_attr) \
++    buffer = (char *) calloc(REQUEST_USER_SIZE(pwname, customfilter, uid_attr), sizeof(char)); \
 +    if (!buffer) { \
 +        perror("calloc()"); \
 +        return NULL; \
 +    } \
-+    snprintf(buffer, REQUEST_USER_SIZE(pwname, customfilter), \
-+    	"(&(objectclass=posixAccount)(objectclass=ldapPublicKey)(uid=%s)%s)", \
-+	pwname, (customfilter != NULL ? customfilter : ""))
++    snprintf(buffer, REQUEST_USER_SIZE(pwname, customfilter, uid_attr), \
++    	"(&(objectclass=posixAccount)(objectclass=ldapPublicKey)(%s=%s)%s)", \
++	uid_attr, pwname, (customfilter != NULL ? customfilter : ""))
 +
 +/* some portable and working tokenizer, lame though */
 +static int tokenize(char ** o, size_t size, char * input) {
@@ -984,6 +957,8 @@ Index: ldapauth.c
 +        debug("group: %s", ldap->sgroup);
 +    if (ldap->filter)
 +        debug("filter: %s", ldap->filter);
++    if (ldap->uid_attr)
++        debug("uid_attr: %s", ldap->uid_attr);
 +}
 +
 +void ldap_options_free(ldap_opt_t * l) {
@@ -1007,6 +982,8 @@ Index: ldapauth.c
 +        free(l->filter);
 +    if (l->l_conf)
 +        free(l->l_conf);
++    if (l->uid_attr)
++        free(l->uid_attr);
 +    free(l);
 +}
 +
@@ -1022,6 +999,10 @@ Index: ldapauth.c
 +    LDAPMessage *res, *e;
 +    char * filter;
 +    int i;
++    char *attrs[] = {
++      l->pub_key_attr,
++      NULL
++    };
 +
 +    if ((!k) || (!l))
 +         return NULL;
@@ -1039,7 +1020,7 @@ Index: ldapauth.c
 +        return NULL;
 +
 +    /* build  filter for LDAP request */
-+    REQUEST_USER(filter, user, l->filter);
++    REQUEST_USER(filter, user, l->filter, l->uid_attr);
 +
 +    if ( ldap_search_st( l->ld,
 +        l->u_basedn,
@@ -1073,7 +1054,7 @@ Index: ldapauth.c
 +        debug("[LDAP] duplicate entries, using the FIRST entry returned");
 +
 +    e = ldap_first_entry(l->ld, res);
-+    k->keys = ldap_get_values_len(l->ld, e, PUBKEYATTR);
++    k->keys = ldap_get_values_len(l->ld, e, l->pub_key_attr);
 +    k->num = ldap_count_values_len(k->keys);
 +
 +    ldap_msgfree(res);
@@ -1223,11 +1204,11 @@ Index: ldapauth.c
 +
 +#endif /* WITH_LDAP_PUBKEY */
 Index: ldapauth.h
---- ldapauth.h.orig	2011-07-31 17:37:22.000000000 +0200
-+++ ldapauth.h	2011-07-31 17:37:22.000000000 +0200
-@@ -0,0 +1,124 @@
+--- ldapauth.h.orig	2011-12-11 10:46:11.000000000 +0100
++++ ldapauth.h	2011-12-11 10:46:11.000000000 +0100
+@@ -0,0 +1,130 @@
 +/*
-+ * $Id: openssh.patch.lpk,v 1.3 2009/10/02 11:17:28 rse Exp $ 
++ * $Id: openssh-lpk-4.3p1-0.3.7.patch,v 1.3 2006/04/18 15:29:09 eau Exp $ 
 + */
 +
 +/*
@@ -1274,6 +1255,9 @@ Index: ldapauth.h
 +#define _DEFAULT_BTI_TOKEN "LpkBindTimelimit"
 +#define _DEFAULT_STI_TOKEN "LpkSearchTimelimit"
 +#define _DEFAULT_LDP_TOKEN "LpkLdapConf"
++#define _DEFAULT_UID_TOKEN "LpkUIDAttribute"
++
++#define _DEFAULT_PUB_TOKEN "LpkPubKeyAttr"
 +
 +/* default options */
 +#define _DEFAULT_LPK_ON 0
@@ -1288,6 +1272,8 @@ Index: ldapauth.h
 +#define _DEFAULT_LPK_BTIMEOUT 10
 +#define _DEFAULT_LPK_STIMEOUT 10
 +#define _DEFAULT_LPK_LDP NULL
++#define _DEFAULT_LPK_PUB "sshPublicKey"
++#define _DEFAULT_LPK_UID "uid"
 +
 +/* flags */
 +#define FLAG_EMPTY	    0x00000000
@@ -1301,7 +1287,6 @@ Index: ldapauth.h
 +/* defines */
 +#define FAILURE -1
 +#define SUCCESS 0
-+#define PUBKEYATTR "sshPublicKey"
 +
 +/* 
 + *
@@ -1319,6 +1304,7 @@ Index: ldapauth.h
 +    char * servers;		/* parsed servers for ldaplib failover handling */
 +    char * u_basedn;		/* user basedn */
 +    char * g_basedn;		/* group basedn */
++    char * uid_attr;        /* LDAP attribute that represents uid, defaults to uid*/
 +    char * binddn;		/* binddn */
 +    char * bindpw;		/* bind password */
 +    char * sgroup;		/* server group */
@@ -1329,6 +1315,7 @@ Index: ldapauth.h
 +    struct timeval b_timeout;   /* bind timeout */
 +    struct timeval s_timeout;   /* search timeout */
 +    unsigned int flags;		/* misc flags (reconnection, future use?) */
++    char * pub_key_attr;	/* Pubkey-Attribute */
 +} ldap_opt_t;
 +
 +typedef struct ldap_keys {
@@ -1351,8 +1338,8 @@ Index: ldapauth.h
 +
 +#endif
 Index: lpk-user-example.txt
---- lpk-user-example.txt.orig	2011-07-31 17:37:22.000000000 +0200
-+++ lpk-user-example.txt	2011-07-31 17:37:22.000000000 +0200
+--- lpk-user-example.txt.orig	2011-12-11 10:46:11.000000000 +0100
++++ lpk-user-example.txt	2011-12-11 10:46:11.000000000 +0100
 @@ -0,0 +1,117 @@
 +
 +Post to ML -> User Made Quick Install Doc.
@@ -1472,8 +1459,8 @@ Index: lpk-user-example.txt
 +
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Index: openssh-lpk_openldap.schema
---- openssh-lpk_openldap.schema.orig	2011-07-31 17:37:22.000000000 +0200
-+++ openssh-lpk_openldap.schema	2011-07-31 17:37:22.000000000 +0200
+--- openssh-lpk_openldap.schema.orig	2011-12-11 10:46:11.000000000 +0100
++++ openssh-lpk_openldap.schema	2011-12-11 10:46:11.000000000 +0100
 @@ -0,0 +1,19 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1495,8 +1482,8 @@ Index: openssh-lpk_openldap.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: openssh-lpk_sun.schema
---- openssh-lpk_sun.schema.orig	2011-07-31 17:37:22.000000000 +0200
-+++ openssh-lpk_sun.schema	2011-07-31 17:37:22.000000000 +0200
+--- openssh-lpk_sun.schema.orig	2011-12-11 10:46:11.000000000 +0100
++++ openssh-lpk_sun.schema	2011-12-11 10:46:11.000000000 +0100
 @@ -0,0 +1,21 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1520,8 +1507,8 @@ Index: openssh-lpk_sun.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: servconf.c
---- servconf.c.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.c	2011-07-31 17:37:22.000000000 +0200
+--- servconf.c.orig	2011-06-23 00:30:03.000000000 +0200
++++ servconf.c	2011-12-11 10:46:11.000000000 +0100
 @@ -46,6 +46,10 @@
  #include "channels.h"
  #include "groupaccess.h"
@@ -1533,10 +1520,10 @@ Index: servconf.c
  static void add_listen_addr(ServerOptions *, char *, int);
  static void add_one_listen_addr(ServerOptions *, char *, int);
  
-@@ -139,6 +143,24 @@
- 	options->authorized_principals_file = NULL;
- 	options->ip_qos_interactive = -1;
- 	options->ip_qos_bulk = -1;
+@@ -112,6 +116,26 @@
+ 	options->num_allow_groups = 0;
+ 	options->num_deny_groups = 0;
+ 	options->ciphers = NULL;
 +#ifdef WITH_LDAP_PUBKEY
 +	/* XXX dirty */
 +	options->lpk.ld = NULL;
@@ -1554,11 +1541,13 @@ Index: servconf.c
 +	options->lpk.b_timeout.tv_sec = -1;
 +	options->lpk.s_timeout.tv_sec = -1;
 +	options->lpk.flags = FLAG_EMPTY;
++	options->lpk.pub_key_attr = NULL;
++	options->lpk.uid_attr = NULL;
 +#endif
- }
- 
- void
-@@ -282,6 +304,33 @@
+ 	options->macs = NULL;
+ 	options->kex_algorithms = NULL;
+ 	options->protocol = SSH_PROTO_UNKNOWN;
+@@ -278,6 +302,37 @@
  	if (options->ip_qos_bulk == -1)
  		options->ip_qos_bulk = IPTOS_THROUGHPUT;
  
@@ -1571,6 +1560,8 @@ Index: servconf.c
 +	    options->lpk.u_basedn = _DEFAULT_LPK_UDN;
 +	if (options->lpk.g_basedn == NULL)
 +	    options->lpk.g_basedn = _DEFAULT_LPK_GDN;
++	if (options->lpk.uid_attr == NULL)
++	    options->lpk.uid_attr = _DEFAULT_LPK_UID;
 +	if (options->lpk.binddn == NULL)
 +	    options->lpk.binddn = _DEFAULT_LPK_BINDDN;
 +	if (options->lpk.bindpw == NULL)
@@ -1587,33 +1578,36 @@ Index: servconf.c
 +	    options->lpk.s_timeout.tv_sec = _DEFAULT_LPK_STIMEOUT;
 +	if (options->lpk.l_conf == NULL)
 +	    options->lpk.l_conf = _DEFAULT_LPK_LDP;
++	if (options->lpk.pub_key_attr == NULL)
++	    options->lpk.pub_key_attr = _DEFAULT_LPK_PUB;
 +#endif
 +
  	/* Turn privilege separation on by default */
  	if (use_privsep == -1)
- 		use_privsep = 1;
-@@ -329,6 +378,12 @@
+ 		use_privsep = PRIVSEP_ON;
+@@ -325,6 +380,12 @@
  	sRevokedKeys, sTrustedUserCAKeys, sAuthorizedPrincipalsFile,
  	sKexAlgorithms, sIPQoS,
  	sDeprecated, sUnsupported
 +#ifdef WITH_LDAP_PUBKEY
 +	,sLdapPublickey, sLdapServers, sLdapUserDN
-+	,sLdapGroupDN, sBindDN, sBindPw, sMyGroup
++        ,sLdapGroupDN, sBindDN, sBindPw, sUIDAttribute, sMyGroup
 +	,sLdapFilter, sForceTLS, sBindTimeout
-+	,sSearchTimeout, sLdapConf
++	,sSearchTimeout, sLdapConf ,sLpkPubKeyAttr 
 +#endif
  } ServerOpCodes;
  
  #define SSHCFG_GLOBAL	0x01	/* allowed in main section of sshd_config */
-@@ -452,6 +507,20 @@
- 	{ "authorizedprincipalsfile", sAuthorizedPrincipalsFile, SSHCFG_ALL },
- 	{ "kexalgorithms", sKexAlgorithms, SSHCFG_GLOBAL },
- 	{ "ipqos", sIPQoS, SSHCFG_ALL },
+@@ -435,6 +496,22 @@
+ 	{ "clientalivecountmax", sClientAliveCountMax, SSHCFG_GLOBAL },
+ 	{ "authorizedkeysfile", sAuthorizedKeysFile, SSHCFG_ALL },
+ 	{ "authorizedkeysfile2", sDeprecated, SSHCFG_ALL },
 +#ifdef WITH_LDAP_PUBKEY
 +	{ _DEFAULT_LPK_TOKEN, sLdapPublickey, SSHCFG_GLOBAL },
 +	{ _DEFAULT_SRV_TOKEN, sLdapServers, SSHCFG_GLOBAL },
 +	{ _DEFAULT_USR_TOKEN, sLdapUserDN, SSHCFG_GLOBAL },
 +	{ _DEFAULT_GRP_TOKEN, sLdapGroupDN, SSHCFG_GLOBAL },
++        { _DEFAULT_UID_TOKEN, sUIDAttribute, SSHCFG_GLOBAL },
 +	{ _DEFAULT_BDN_TOKEN, sBindDN, SSHCFG_GLOBAL },
 +	{ _DEFAULT_BPW_TOKEN, sBindPw, SSHCFG_GLOBAL },
 +	{ _DEFAULT_MYG_TOKEN, sMyGroup, SSHCFG_GLOBAL },
@@ -1622,11 +1616,28 @@ Index: servconf.c
 +	{ _DEFAULT_BTI_TOKEN, sBindTimeout, SSHCFG_GLOBAL },
 +	{ _DEFAULT_STI_TOKEN, sSearchTimeout, SSHCFG_GLOBAL },
 +	{ _DEFAULT_LDP_TOKEN, sLdapConf, SSHCFG_GLOBAL },
++	{ "LpkPubKeyAttr", sLpkPubKeyAttr, SSHCFG_GLOBAL },
 +#endif
- 	{ NULL, sBadOption, 0 }
- };
+ 	{ "useprivilegeseparation", sUsePrivilegeSeparation, SSHCFG_GLOBAL},
+ 	{ "acceptenv", sAcceptEnv, SSHCFG_GLOBAL },
+ 	{ "permittunnel", sPermitTunnel, SSHCFG_ALL },
+@@ -717,6 +794,7 @@
+ 	int cmdline = 0, *intptr, value, value2, n;
+ 	SyslogFacility *log_facility_ptr;
+ 	LogLevel *log_level_ptr;
++ 	unsigned long lvalue, *longptr;
+ 	ServerOpCodes opcode;
+ 	int port;
+ 	u_int i, flags = 0;
+@@ -732,6 +810,7 @@
+ 	if (!arg || !*arg || *arg == '#')
+ 		return 0;
+ 	intptr = NULL;
++	longptr = NULL;
+ 	charptr = NULL;
+ 	opcode = parse_token(arg, filename, linenum, &flags);
  
-@@ -1411,6 +1480,107 @@
+@@ -1408,6 +1487,133 @@
  		while (arg)
  		    arg = strdelim(&cp);
  		break;
@@ -1660,6 +1671,14 @@ Index: servconf.c
 +		    fatal("%s line %d: missing ldap server",filename,linenum);
 +		arg[strlen(arg)] = '\0';
 +		options->lpk.g_basedn = xstrdup(arg);
++		memset(arg,0,strlen(arg));
++		break;
++	case sUIDAttribute:
++		arg = cp;
++		if (!arg || *arg == '\0')
++		    fatal("%s line %d: missing uid_attr",filename,linenum);
++		arg[strlen(arg)] = '\0';
++		options->lpk.uid_attr = xstrdup(arg);
 +		memset(arg,0,strlen(arg));
 +		break;
 +	case sBindDN:
@@ -1716,11 +1735,20 @@ Index: servconf.c
 +			*intptr = value;
 +		break;
 +	case sBindTimeout:
-+		intptr = (int *) &options->lpk.b_timeout.tv_sec;
-+		goto parse_int;
++		longptr = (unsigned long *) &options->lpk.b_timeout.tv_sec;
++parse_ulong:
++		arg = strdelim(&cp);
++		if (!arg || *arg == '\0')
++			fatal("%s line %d: missing integer value.",
++			    filename, linenum);
++		lvalue = atol(arg);
++		if (*activep && *longptr == -1)
++			*longptr = lvalue;
++		break;
++
 +	case sSearchTimeout:
-+		intptr = (int *) &options->lpk.s_timeout.tv_sec;
-+		goto parse_int;
++		longptr = (unsigned long *) &options->lpk.s_timeout.tv_sec;
++		goto parse_ulong;
 +		break;
 +	case sLdapConf:
 +		arg = cp;
@@ -1730,13 +1758,22 @@ Index: servconf.c
 +		options->lpk.l_conf = xstrdup(arg);
 +		memset(arg, 0, strlen(arg));
 +		break;
++	case sLpkPubKeyAttr:
++		arg = cp;
++                if (!arg || *arg == '\0')
++                    fatal("%s line %d: missing pubkeyattr",filename,linenum);
++                arg[strlen(arg)] = '\0';
++                options->lpk.pub_key_attr = xstrdup(arg);
++                memset(arg,0,strlen(arg));
++                break;
++
 +#endif
  
  	default:
  		fatal("%s line %d: Missing handler for opcode %s (%d)",
 Index: servconf.h
---- servconf.h.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.h	2011-07-31 17:37:22.000000000 +0200
+--- servconf.h.orig	2011-06-23 00:30:03.000000000 +0200
++++ servconf.h	2011-12-11 10:46:11.000000000 +0100
 @@ -16,6 +16,10 @@
  #ifndef SERVCONF_H
  #define SERVCONF_H
@@ -1748,7 +1785,7 @@ Index: servconf.h
  #define MAX_PORTS		256	/* Max # ports. */
  
  #define MAX_ALLOW_USERS		256	/* Max # users on allow list. */
-@@ -153,6 +157,9 @@
+@@ -159,6 +163,9 @@
  	int	use_pam;		/* Enable auth via PAM */
  
  	int	permit_tun;
@@ -1759,9 +1796,9 @@ Index: servconf.h
  	int	num_permitted_opens;
  
 Index: sshd.c
---- sshd.c.orig	2011-01-11 07:20:31.000000000 +0100
-+++ sshd.c	2011-07-31 17:37:22.000000000 +0200
-@@ -127,6 +127,10 @@
+--- sshd.c.orig	2011-06-23 11:45:51.000000000 +0200
++++ sshd.c	2011-12-11 10:46:11.000000000 +0100
+@@ -128,6 +128,10 @@
  int deny_severity;
  #endif /* LIBWRAP */
  
@@ -1772,7 +1809,7 @@ Index: sshd.c
  #ifndef O_NOCTTY
  #define O_NOCTTY	0
  #endif
-@@ -1542,6 +1546,16 @@
+@@ -1564,6 +1568,16 @@
  		exit(1);
  	}
  
@@ -1790,9 +1827,9 @@ Index: sshd.c
  
  	/* Store privilege separation user for later use if required. */
 Index: sshd_config.5
---- sshd_config.5.orig	2010-12-26 04:26:48.000000000 +0100
-+++ sshd_config.5	2011-07-31 17:37:22.000000000 +0200
-@@ -1141,6 +1141,62 @@
+--- sshd_config.5.orig	2011-08-05 22:17:33.000000000 +0200
++++ sshd_config.5	2011-12-11 10:46:11.000000000 +0100
+@@ -1150,6 +1150,62 @@
  program.
  The default is
  .Pa /usr/X11R6/bin/xauth .
@@ -1856,24 +1893,27 @@ Index: sshd_config.5
  .Sh TIME FORMATS
  .Xr sshd 8
 Index: sshd_config
---- sshd_config.orig	2010-09-10 03:20:12.000000000 +0200
-+++ sshd_config	2011-07-31 17:37:22.000000000 +0200
-@@ -108,6 +108,19 @@
+--- sshd_config.orig	2011-05-29 13:39:39.000000000 +0200
++++ sshd_config	2011-12-11 10:46:11.000000000 +0100
+@@ -111,6 +111,22 @@
  # no default banner path
  #Banner none
  
++# here are the new patched ldap related tokens
++# entries in your LDAP must have posixAccount & ldapPublicKey objectclass
 +#UseLPK yes
 +#LpkLdapConf /etc/ldap.conf
-+#LpkServers ldap://10.1.7.1/ ldap://10.1.7.2/
-+#LpkUserDN ou=users,dc=example,dc=com
-+#LpkGroupDN ou=groups,dc=example,dc=com
-+#LpkBindDN cn=Manager,dc=example,dc=com
++#LpkServers  ldap://10.1.7.1/ ldap://10.1.7.2/
++#LpkUserDN   ou=users,dc=phear,dc=org
++#LpkGroupDN  ou=groups,dc=phear,dc=org
++#LpkBindDN cn=Manager,dc=phear,dc=org
 +#LpkBindPw secret
 +#LpkServerGroup mail
-+#LpkFilter (hostAccess=master.example.com)
++#LpkFilter (hostAccess=master.phear.org)
 +#LpkForceTLS no
 +#LpkSearchTimelimit 3
 +#LpkBindTimelimit 3
++#LpkPubKeyAttr sshPublicKey
 +
  # override default of no subsystems
  Subsystem	sftp	/usr/libexec/sftp-server

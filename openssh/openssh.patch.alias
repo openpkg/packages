@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2010-08-31 14:36:39.000000000 +0200
-+++ auth1.c	2011-07-31 17:36:59.000000000 +0200
++++ auth1.c	2011-12-11 10:37:35.000000000 +0100
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2010-08-31 14:36:39.000000000 +0200
-+++ auth2.c	2011-07-31 17:36:59.000000000 +0200
+--- auth2.c.orig	2011-05-05 06:04:11.000000000 +0200
++++ auth2.c	2011-12-11 10:37:35.000000000 +0100
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -99,9 +99,9 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.c	2011-07-31 17:36:59.000000000 +0200
-@@ -139,6 +139,9 @@
+--- servconf.c.orig	2011-06-23 00:30:03.000000000 +0200
++++ servconf.c	2011-12-11 10:37:35.000000000 +0100
+@@ -138,6 +138,9 @@
  	options->authorized_principals_file = NULL;
  	options->ip_qos_interactive = -1;
  	options->ip_qos_bulk = -1;
@@ -111,7 +111,7 @@ Index: servconf.c
  }
  
  void
-@@ -328,6 +331,9 @@
+@@ -324,6 +327,9 @@
  	sZeroKnowledgePasswordAuthentication, sHostCertificate,
  	sRevokedKeys, sTrustedUserCAKeys, sAuthorizedPrincipalsFile,
  	sKexAlgorithms, sIPQoS,
@@ -121,7 +121,7 @@ Index: servconf.c
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -452,6 +458,9 @@
+@@ -448,6 +454,9 @@
  	{ "authorizedprincipalsfile", sAuthorizedPrincipalsFile, SSHCFG_ALL },
  	{ "kexalgorithms", sKexAlgorithms, SSHCFG_GLOBAL },
  	{ "ipqos", sIPQoS, SSHCFG_ALL },
@@ -131,7 +131,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1405,6 +1414,26 @@
+@@ -1402,6 +1411,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,9 +159,9 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.h	2011-07-31 17:36:59.000000000 +0200
-@@ -160,6 +160,14 @@
+--- servconf.h.orig	2011-06-23 00:30:03.000000000 +0200
++++ servconf.h	2011-12-11 10:37:35.000000000 +0100
+@@ -166,6 +166,14 @@
  	char   *revoked_keys_file;
  	char   *trusted_user_ca_keys;
  	char   *authorized_principals_file;
@@ -175,10 +175,10 @@ Index: servconf.h
 +#endif
  }       ServerOptions;
  
- void	 initialize_server_options(ServerOptions *);
+ /*
 Index: sshd_config.5
---- sshd_config.5.orig	2010-12-26 04:26:48.000000000 +0100
-+++ sshd_config.5	2011-07-31 17:36:59.000000000 +0200
+--- sshd_config.5.orig	2011-08-05 22:17:33.000000000 +0200
++++ sshd_config.5	2011-12-11 10:37:35.000000000 +0100
 @@ -103,6 +103,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install

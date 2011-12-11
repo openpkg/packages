@@ -1,7 +1,7 @@
 Index: clientloop.c
---- clientloop.c.orig	2011-01-16 13:18:35.000000000 +0100
-+++ clientloop.c	2011-07-31 17:38:07.000000000 +0200
-@@ -161,6 +161,7 @@
+--- clientloop.c.orig	2011-06-23 00:31:58.000000000 +0200
++++ clientloop.c	2011-12-11 10:41:12.000000000 +0100
+@@ -158,6 +158,7 @@
  static u_int buffer_high;	/* Soft max buffer size. */
  static int connection_in;	/* Connection to server (input). */
  static int connection_out;	/* Connection to server (output). */
@@ -9,7 +9,7 @@ Index: clientloop.c
  static int need_rekeying;	/* Set to non-zero if rekeying is requested. */
  static int session_closed;	/* In SSH2: login session closed. */
  static int x11_refuse_time;	/* If >0, refuse x11 opens after this time. */
-@@ -621,8 +622,11 @@
+@@ -619,8 +620,11 @@
  		if (timeout_secs < 0)
  			timeout_secs = 0;
  	}
@@ -23,7 +23,7 @@ Index: clientloop.c
  	else {
  		tv.tv_sec = timeout_secs;
  		tv.tv_usec = 0;
-@@ -647,8 +651,43 @@
+@@ -645,8 +649,43 @@
  		snprintf(buf, sizeof buf, "select: %s\r\n", strerror(errno));
  		buffer_append(&stderr_buffer, buf, strlen(buf));
  		quit_pending = 1;
@@ -69,7 +69,7 @@ Index: clientloop.c
  }
  
  static void
-@@ -1367,6 +1406,7 @@
+@@ -1389,6 +1428,7 @@
  	debug("Entering interactive session.");
  
  	start_time = get_current_time();
@@ -78,8 +78,8 @@ Index: clientloop.c
  	/* Initialize variables. */
  	escape_pending1 = 0;
 Index: readconf.c
---- readconf.c.orig	2010-11-20 05:19:38.000000000 +0100
-+++ readconf.c	2011-07-31 17:38:07.000000000 +0200
+--- readconf.c.orig	2011-05-29 13:42:31.000000000 +0200
++++ readconf.c	2011-12-11 10:41:12.000000000 +0100
 @@ -120,7 +120,7 @@
  	oUser, oHost, oEscapeChar, oRhostsRSAAuthentication, oProxyCommand,
  	oGlobalKnownHostsFile, oUserKnownHostsFile, oConnectionAttempts,
@@ -97,7 +97,7 @@ Index: readconf.c
  	{ "numberofpasswordprompts", oNumberOfPasswordPrompts },
  	{ "loglevel", oLogLevel },
  	{ "dynamicforward", oDynamicForward },
-@@ -527,6 +528,10 @@
+@@ -530,6 +531,10 @@
  		intptr = &options->no_host_authentication_for_localhost;
  		goto parse_flag;
  
@@ -108,7 +108,7 @@ Index: readconf.c
  	case oNumberOfPasswordPrompts:
  		intptr = &options->number_of_password_prompts;
  		goto parse_int;
-@@ -1103,6 +1108,7 @@
+@@ -1149,6 +1154,7 @@
  	options->strict_host_key_checking = -1;
  	options->compression = -1;
  	options->tcp_keep_alive = -1;
@@ -116,7 +116,7 @@ Index: readconf.c
  	options->compression_level = -1;
  	options->port = -1;
  	options->address_family = -1;
-@@ -1213,6 +1219,8 @@
+@@ -1258,6 +1264,8 @@
  		options->compression = 0;
  	if (options->tcp_keep_alive == -1)
  		options->tcp_keep_alive = 1;
@@ -126,9 +126,9 @@ Index: readconf.c
  		options->compression_level = 6;
  	if (options->port == -1)
 Index: readconf.h
---- readconf.h.orig	2010-11-20 05:19:38.000000000 +0100
-+++ readconf.h	2011-07-31 17:38:07.000000000 +0200
-@@ -61,6 +61,9 @@
+--- readconf.h.orig	2011-05-29 13:42:33.000000000 +0200
++++ readconf.h	2011-12-11 10:41:12.000000000 +0100
+@@ -62,6 +62,9 @@
  	int     tcp_keep_alive;	/* Set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
  	int	ip_qos_bulk;		/* IP ToS/DSCP/class for bulk traffic */
@@ -139,8 +139,8 @@ Index: readconf.h
  
  	int     port;		/* Port to connect. */
 Index: servconf.c
---- servconf.c.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.c	2011-07-31 17:38:07.000000000 +0200
+--- servconf.c.orig	2011-06-23 00:30:03.000000000 +0200
++++ servconf.c	2011-12-11 10:41:12.000000000 +0100
 @@ -85,6 +85,8 @@
  	options->xauth_location = NULL;
  	options->strict_modes = -1;
@@ -150,7 +150,7 @@ Index: servconf.c
  	options->log_facility = SYSLOG_FACILITY_NOT_SET;
  	options->log_level = SYSLOG_LEVEL_NOT_SET;
  	options->rhosts_rsa_authentication = -1;
-@@ -202,6 +204,10 @@
+@@ -201,6 +203,10 @@
  		options->strict_modes = 1;
  	if (options->tcp_keep_alive == -1)
  		options->tcp_keep_alive = 1;
@@ -161,7 +161,7 @@ Index: servconf.c
  	if (options->log_facility == SYSLOG_FACILITY_NOT_SET)
  		options->log_facility = SYSLOG_FACILITY_AUTH;
  	if (options->log_level == SYSLOG_LEVEL_NOT_SET)
-@@ -313,7 +319,7 @@
+@@ -309,7 +315,7 @@
  	sListenAddress, sAddressFamily,
  	sPrintMotd, sPrintLastLog, sIgnoreRhosts,
  	sX11Forwarding, sX11DisplayOffset, sX11UseLocalhost,
@@ -170,7 +170,7 @@ Index: servconf.c
  	sPermitUserEnvironment, sUseLogin, sAllowTcpForwarding, sCompression,
  	sAllowUsers, sDenyUsers, sAllowGroups, sDenyGroups,
  	sIgnoreUserKnownHosts, sCiphers, sMacs, sProtocol, sPidFile,
-@@ -417,6 +423,8 @@
+@@ -413,6 +419,8 @@
  	{ "compression", sCompression, SSHCFG_GLOBAL },
  	{ "tcpkeepalive", sTCPKeepAlive, SSHCFG_GLOBAL },
  	{ "keepalive", sTCPKeepAlive, SSHCFG_GLOBAL },	/* obsolete alias */
@@ -179,7 +179,7 @@ Index: servconf.c
  	{ "allowtcpforwarding", sAllowTcpForwarding, SSHCFG_ALL },
  	{ "allowagentforwarding", sAllowAgentForwarding, SSHCFG_ALL },
  	{ "allowusers", sAllowUsers, SSHCFG_GLOBAL },
-@@ -996,6 +1004,14 @@
+@@ -1014,6 +1022,14 @@
  		intptr = &options->tcp_keep_alive;
  		goto parse_flag;
  
@@ -195,9 +195,9 @@ Index: servconf.c
  		intptr = &options->permit_empty_passwd;
  		goto parse_flag;
 Index: servconf.h
---- servconf.h.orig	2010-11-20 05:19:38.000000000 +0100
-+++ servconf.h	2011-07-31 17:38:07.000000000 +0200
-@@ -72,6 +72,10 @@
+--- servconf.h.orig	2011-06-23 00:30:03.000000000 +0200
++++ servconf.h	2011-12-11 10:41:12.000000000 +0100
+@@ -78,6 +78,10 @@
  	int     tcp_keep_alive;	/* If true, set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
  	int	ip_qos_bulk;		/* IP ToS/DSCP/class for bulk traffic */
@@ -209,8 +209,8 @@ Index: servconf.h
  	char   *macs;		/* Supported SSH2 macs. */
  	char   *kex_algorithms;	/* SSH2 kex methods in order of preference. */
 Index: serverloop.c
---- serverloop.c.orig	2009-09-09 03:07:28.000000000 +0200
-+++ serverloop.c	2011-07-31 17:38:07.000000000 +0200
+--- serverloop.c.orig	2011-05-20 11:02:50.000000000 +0200
++++ serverloop.c	2011-12-11 10:41:12.000000000 +0100
 @@ -107,6 +107,8 @@
  static int connection_closed = 0;	/* Connection to client closed. */
  static u_int buffer_high;	/* "Soft" max buffer size. */
@@ -382,9 +382,9 @@ Index: serverloop.c
  		if (!rekeying) {
  			channel_after_select(readset, writeset);
 Index: ssh.1
---- ssh.1.orig	2010-11-20 05:21:03.000000000 +0100
-+++ ssh.1	2011-07-31 17:38:07.000000000 +0200
-@@ -428,6 +428,7 @@
+--- ssh.1.orig	2011-08-05 22:17:32.000000000 +0200
++++ ssh.1	2011-12-11 10:41:12.000000000 +0100
+@@ -430,6 +430,7 @@
  .It GSSAPIAuthentication
  .It GSSAPIDelegateCredentials
  .It HashKnownHosts
@@ -393,9 +393,9 @@ Index: ssh.1
  .It HostbasedAuthentication
  .It HostKeyAlgorithms
 Index: ssh_config.5
---- ssh_config.5.orig	2010-12-26 04:26:48.000000000 +0100
-+++ ssh_config.5	2011-07-31 17:38:07.000000000 +0200
-@@ -530,6 +530,23 @@
+--- ssh_config.5.orig	2011-08-05 22:17:32.000000000 +0200
++++ ssh_config.5	2011-12-11 10:41:12.000000000 +0100
+@@ -549,6 +549,23 @@
  will not be converted automatically,
  but may be manually hashed using
  .Xr ssh-keygen 1 .
@@ -420,12 +420,12 @@ Index: ssh_config.5
  Specifies whether to try rhosts based authentication with public key
  authentication.
 Index: sshd_config.5
---- sshd_config.5.orig	2010-12-26 04:26:48.000000000 +0100
-+++ sshd_config.5	2011-07-31 17:38:07.000000000 +0200
-@@ -1070,6 +1070,30 @@
- escalation by containing any corruption within the unprivileged processes.
- The default is
- .Dq yes .
+--- sshd_config.5.orig	2011-08-05 22:17:33.000000000 +0200
++++ sshd_config.5	2011-12-11 10:41:57.000000000 +0100
+@@ -1079,6 +1079,30 @@
+ .Dq sandbox
+ then the pre-authentication unprivileged process is subject to additional
+ restrictions.
 +.It Cm WatchdogTimeout
 +Specifies the watchdog timeout interval, in seconds.
 +If a session input channel has been silent for more than the specified interval,
