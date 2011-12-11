@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 7.2a4
-%define       V_dist 7.2alpha4
+%define       V_opkg 7.2a6
+%define       V_dist 7.2alpha6
 
 #   package information
 Name:         gc
@@ -36,13 +36,14 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20100427
+Release:      20111211
 
 #   package version
 %option       with_threads no
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-%{V_dist}.tar.gz
+Patch0:       gc.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -63,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n gc-%{V_dist}
+    %patch -p0
     chmod a+x install-sh
 
 %build

@@ -1,0 +1,12 @@
+Index: Makefile.in
+--- Makefile.in.orig	2011-06-14 15:25:24.000000000 +0200
++++ Makefile.in	2011-12-11 11:07:16.000000000 +0100
+@@ -108,7 +108,7 @@
+ # C++ Interface
+ # -------------
+ @CPLUSPLUS_TRUE@am__append_5 = libgccpp.la
+-@CPLUSPLUS_TRUE@am__append_6 = include/gc_cpp.h include/gc_allocator.h
++@CPLUSPLUS_TRUE@am__append_6 =
+ DIST_COMMON = $(am__configure_deps) $(am__pkginclude_HEADERS_DIST) \
+ 	$(dist_noinst_HEADERS) $(dist_noinst_SCRIPTS) \
+ 	$(dist_pkgdata_DATA) $(include_HEADERS) $(srcdir)/Makefile.am \
