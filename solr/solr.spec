@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.5.0
-Release:      20111126
+Release:      20111211
 
 #   list of sources
 Source0:      http://www.apache.org/dist//lucene/solr/%{version}/apache-solr-%{version}.tgz
