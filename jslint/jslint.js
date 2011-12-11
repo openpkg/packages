@@ -10,7 +10,7 @@ if (typeof quit === 'undefined')
     quit = process.exit;
 if (typeof readFile === 'undefined') {
     var fs = require("fs");
-    readFile = function (filename) { return fs.readFileSync(filename, "utf8"); };
+    readFile = function (filename) { return fs.readFileSync(filename, "utf-8"); };
 }
 
 (function (a) {
