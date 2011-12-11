@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_opkg    0.11b2
-%define       V_compass 0.11.beta.2
-%define       V_git     303453d
-%define       V_subdir  c3fe219
+%define       V_opkg    0.11.5
+%define       V_compass 0.11.5-34
+%define       V_git     88c90f4
+%define       V_subdir  88c90f4
 
 #   package information
 Name:         compass
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_opkg}
-Release:      20110202
+Release:      20111211
 
 #   list of sources
-Source0:      http://download.github.com/chriseppstein-compass-v%{V_compass}-0-g%{V_git}.tar.gz
+Source0:      http://download.github.com/chriseppstein-compass-v%{V_compass}-g%{V_git}.tar.gz
 Patch0:       compass.patch
 
 #   build information
