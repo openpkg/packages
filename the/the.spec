@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.3b3
-%define       V_dist 3.3B3
+%define       V_opkg 3.3rc1
+%define       V_dist 3.3RC1
 
 #   package information
 Name:         the
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090327
+Release:      20111211
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/hessling-editor/THE-%{V_dist}.tar.gz
