@@ -1,4 +1,18 @@
 
+/*  compatibility between NodeJS and Rhino  */
+if (typeof print === 'undefined')
+    print = console.log;
+if (typeof console === 'undefined')
+    console = { log: print };
+if (typeof process !== 'undefined')
+    arguments = process.argv.splice(2); 
+if (typeof quit === 'undefined')
+    quit = process.exit;
+if (typeof readFile === 'undefined') {
+    var fs = require("fs");
+    readFile = function (filename) { return fs.readFileSync(filename, "utf-8"); };
+}
+
 (function (a) {
     var options = {
         adsafe     : false, // if ADsafe should be enforced
