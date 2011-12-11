@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.8.3
-Release:      20080101
+Version:      1.9.1
+Release:      20111211
 
 #   package options
 %option       with_ndbm    yes
-%option       with_nofsync no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdbm/gdbm-%{version}.tar.gz
@@ -60,33 +59,20 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q
 
 %build
-%if "%{with_ndbm}" == "yes"
-    %{l_shtool} subst -e 's;libgdbm_compat;libndbm;g' Makefile.in
-%endif
-%if "%{with_nofsync}" == "yes"
-    %{l_shtool} subst -e 's;fsync;if (!dbf->fast_write) fsync;g' gdbmclose.c
-%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
+        --enable-libgdbm-compat \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        BINOWN=`%{l_shtool} echo -e %u` \
-        BINGRP=`%{l_shtool} echo -e %g`
-%if "%{with_ndbm}" == "yes"
-    %{l_make} %{l_mflags} install-compat \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        BINOWN=`%{l_shtool} echo -e %u` \
-        BINGRP=`%{l_shtool} echo -e %g`
-%endif
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
