@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_subgit      0.0.1
-%define       V_dist        0.0.1-SNAPSHOT_r122_v20110518_0034
+%define       V_subgit      1.0.0.789
+%define       V_dist        1.0.0-EAP_789
 
 #   package information
 Name:         subgit
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_subgit}
-Release:      20110605
+Release:      20111211
 
 #   list of sources
-Source0:      http://subgit.com/subgit-%{V_dist}-bin.zip
+Source0:      http://subgit.com/download/subgit-%{V_dist}.zip
 Source1:      subgit.sh
 Source2:      subgit.properties
 
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog subgit = {
         version   = %{V_subgit}
-        url       = http://subgit.com/
-        regex     = subgit-(__VER__)bin.zip
+        url       = http://subgit.com/download/
+        regex     = subgit-(__VER__).zip
     }
 
 %prep
