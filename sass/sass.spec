@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_dist 3.1.2
-%define       V_rev  7
-%define       V_git  743da17
+%define       V_dist 3.1.11
+%define       V_rev  92
+%define       V_git  4c3357a
 
 #   package information
 Name:         sass
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_dist}.%{V_rev}
-Release:      20110609
+Release:      20111211
 
 #   list of sources
 Source0:      https://download.github.com/nex3-sass-%{V_dist}-%{V_rev}-g%{V_git}.tar.gz
