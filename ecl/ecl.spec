@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      10.3.1
-Release:      20100306
+Version:      11.1.1
+Release:      20111211
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ecls/ecl-%{version}.tgz
+Source0:      http://switch.dl.sourceforge.net/ecls/ecl-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
