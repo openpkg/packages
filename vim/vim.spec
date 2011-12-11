@@ -564,16 +564,24 @@ BuildPreReq:  autoconf
 %endif
 %if "%{with_perl}" == "yes"
         --enable-perlinterp \
+%else
+        --disable-perlinterp \
 %endif
 %if "%{with_python}" == "yes"
         --enable-pythoninterp \
         --with-python-config-dir=%{l_prefix}/lib/python/config \
+%else
+        --disable-pythoninterp \
 %endif
 %if "%{with_tcl}" == "yes"
         --enable-tclinterp \
+%else
+        --disable-tclinterp \
 %endif
 %if "%{with_ruby}" == "yes"
         --enable-rubyinterp \
+%else
+        --disable-rubyinterp \
 %endif
         --disable-nls
     %{l_shtool} subst \
