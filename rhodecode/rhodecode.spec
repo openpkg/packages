@@ -23,9 +23,9 @@
 
 #   package version
 %define       V_python            2.7
-%define       V_rhodecode_version 1.1.8
-%define       V_rhodecode_hash    c8974135732aa0ceb841cee6df66e29f089b4963
-%define       V_rhodecode_subdir  c8974135732a
+%define       V_rhodecode_version 1.2.3
+%define       V_rhodecode_hash    1ff606a7858dbd8a5f70b3da5cc89524bd0d84f9
+%define       V_rhodecode_subdir  1ff606a7858d
 
 #   package information
 Name:         rhodecode
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_rhodecode_version}
-Release:      20110808
+Release:      20111211
 
 #   list of sources
 Source0:      https://hg.rhodecode.org/rhodecode/archive/%{V_rhodecode_hash}.tar.gz
