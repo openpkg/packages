@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   0.1
-%define       V_dist   v0.1-0-g2c13159
-%define       V_subdir 2c13159
+%define       V_opkg   0.2
+%define       V_dist   v0.2-6-g0db6427
+%define       V_subdir 0db6427
 
 #   package information
 Name:         xmlpatch
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20111126
+Release:      20111211
 
 #   list of sources
 Source0:      https://download.github.com/petris-xmlpatch-%{V_dist}.tar.gz
