@@ -25,7 +25,7 @@
 %define       V_base_real 4.2
 %define       V_base_comp 42
 %define       V_plvl_raw  10
-%define       V_plvl_pad  010
+%define       V_plvl_pad  020
 
 #   package information
 Name:         bash
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20110731
+Release:      20111211
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -54,6 +54,16 @@ Patch7:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_ba
 Patch8:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-008
 Patch9:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-009
 Patch10:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-010
+Patch11:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-011
+Patch12:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-012
+Patch13:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-013
+Patch14:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-014
+Patch15:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-015
+Patch16:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-016
+Patch17:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-017
+Patch18:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-018
+Patch19:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-019
+Patch20:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-020
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -93,6 +103,16 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0 -P 8
     %patch -p0 -P 9
     %patch -p0 -P 10
+    %patch -p0 -P 11
+    %patch -p0 -P 12
+    %patch -p0 -P 13
+    %patch -p0 -P 14
+    %patch -p0 -P 15
+    %patch -p0 -P 16
+    %patch -p0 -P 17
+    %patch -p0 -P 18
+    %patch -p0 -P 19
+    %patch -p0 -P 20
 
     #   ensure generated data is not re-generated on-the-fly
     sleep 1
