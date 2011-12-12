@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20111116
+Release:      20111212
 
 #   package options
 %option       with_threads  yes

@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2011-10-14 15:31:10.000000000 +0200
-+++ Makefile.in	2011-10-20 15:30:04.000000000 +0200
+--- Makefile.in.orig	2011-11-11 23:11:57.000000000 +0100
++++ Makefile.in	2011-12-12 16:57:19.000000000 +0100
 @@ -431,7 +431,7 @@
  	gio-2.0-uninstalled.pc.in gio-unix-2.0-uninstalled.pc.in
  TEST_PROGS = 
@@ -10,9 +10,34 @@ Index: Makefile.in
  DIST_SUBDIRS = $(SUBDIRS) build
  bin_SCRIPTS = glib-gettextize
  AM_CPPFLAGS = \
+Index: gio/Makefile.in
+--- gio/Makefile.in.orig	2011-11-11 23:11:55.000000000 +0100
++++ gio/Makefile.in	2011-12-12 16:57:38.000000000 +0100
+@@ -434,8 +434,8 @@
+ CTAGS = ctags
+ am__tty_colors = \
+ red=; grn=; lgn=; blu=; std=
+-DIST_SUBDIRS = gdbus-2.0/codegen libasyncns xdgmime inotify fen win32 \
+-	. fam tests
++DIST_SUBDIRS = libasyncns xdgmime inotify fen win32 \
++	. fam
+ DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
+ am__relativize = \
+   dir0=`pwd`; \
+@@ -709,8 +709,8 @@
+ 	gschema.dtd $(NULL) $(completion_DATA)
+ TEST_PROGS = 
+ NULL = 
+-SUBDIRS = gdbus-2.0/codegen $(am__append_1) $(am__append_3) \
+-	$(am__append_7) $(am__append_10) . $(am__append_13) tests
++SUBDIRS = $(am__append_1) $(am__append_3) \
++	$(am__append_7) $(am__append_10) . $(am__append_13)
+ @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@noinst_DATA = gio-2.0.lib
+ @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@install_ms_lib_cmd = $(INSTALL) gio-2.0.lib $(DESTDIR)$(libdir)
+ @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@uninstall_ms_lib_cmd = -rm $(DESTDIR)$(libdir)/gio-2.0.lib
 Index: gio/glib-compile-schemas.c
---- gio/glib-compile-schemas.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ gio/glib-compile-schemas.c	2011-10-20 15:30:04.000000000 +0200
+--- gio/glib-compile-schemas.c.orig	2011-11-11 21:45:11.000000000 +0100
++++ gio/glib-compile-schemas.c	2011-12-12 16:57:19.000000000 +0100
 @@ -1491,7 +1491,7 @@
  }
  /* Text {{{2 */
@@ -32,8 +57,8 @@ Index: gio/glib-compile-schemas.c
    const gchar *filename;
    GError *error = NULL;
 Index: gio/libasyncns/asyncns.c
---- gio/libasyncns/asyncns.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ gio/libasyncns/asyncns.c	2011-10-20 15:30:04.000000000 +0200
+--- gio/libasyncns/asyncns.c.orig	2011-11-11 18:56:52.000000000 +0100
++++ gio/libasyncns/asyncns.c	2011-12-12 16:57:19.000000000 +0100
 @@ -39,6 +39,8 @@
  #include <errno.h>
  #include <sys/wait.h>
@@ -44,8 +69,8 @@ Index: gio/libasyncns/asyncns.c
  #include <netinet/in.h>
  #include <arpa/nameser.h>
 Index: gio/tests/gdbus-peer.c
---- gio/tests/gdbus-peer.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ gio/tests/gdbus-peer.c	2011-10-20 15:30:04.000000000 +0200
+--- gio/tests/gdbus-peer.c.orig	2011-11-11 18:56:52.000000000 +0100
++++ gio/tests/gdbus-peer.c	2011-12-12 16:57:19.000000000 +0100
 @@ -39,6 +39,8 @@
  #include <gio/gunixsocketaddress.h>
  #include <gio/gunixfdlist.h>
@@ -57,7 +82,7 @@ Index: gio/tests/gdbus-peer.c
  #include <gio/gunixconnection.h>
 Index: gio/xdgmime/xdgmimecache.h
 --- gio/xdgmime/xdgmimecache.h.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gio/xdgmime/xdgmimecache.h	2011-10-20 15:30:04.000000000 +0200
++++ gio/xdgmime/xdgmimecache.h	2011-12-12 16:57:19.000000000 +0100
 @@ -46,6 +46,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -70,7 +95,7 @@ Index: gio/xdgmime/xdgmimecache.h
  extern XdgMimeCache **_caches;
 Index: glib-2.0.pc.in
 --- glib-2.0.pc.in.orig	2011-08-16 02:51:30.000000000 +0200
-+++ glib-2.0.pc.in	2011-10-20 15:30:04.000000000 +0200
++++ glib-2.0.pc.in	2011-12-12 16:57:19.000000000 +0100
 @@ -10,6 +10,6 @@
  Name: GLib
  Description: C Utility Library
@@ -80,8 +105,8 @@ Index: glib-2.0.pc.in
  Libs.private: @ICONV_LIBS@ @GLIB_RT_LIBS@
  Cflags: -I${includedir}/glib-2.0 -I${libdir}/glib-2.0/include @GLIB_EXTRA_CFLAGS@
 Index: glib/gatomic.c
---- glib/gatomic.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ glib/gatomic.c	2011-10-20 15:30:04.000000000 +0200
+--- glib/gatomic.c.orig	2011-11-11 18:56:52.000000000 +0100
++++ glib/gatomic.c	2011-12-12 16:57:19.000000000 +0100
 @@ -21,6 +21,7 @@
  
  #include "config.h"
@@ -91,8 +116,8 @@ Index: glib/gatomic.c
  
  /**
 Index: glib/gregex.c
---- glib/gregex.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ glib/gregex.c	2011-10-20 15:30:04.000000000 +0200
+--- glib/gregex.c.orig	2011-11-11 18:56:52.000000000 +0100
++++ glib/gregex.c	2011-12-12 16:57:19.000000000 +0100
 @@ -227,8 +227,10 @@
      case PCRE_ERROR_DFA_RECURSE:
      case PCRE_ERROR_RECURSIONLIMIT:
@@ -106,7 +131,7 @@ Index: glib/gregex.c
      case PCRE_ERROR_BADOFFSET:
 Index: gmodule/gmodule-dl.c
 --- gmodule/gmodule-dl.c.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gmodule/gmodule-dl.c	2011-10-20 15:30:04.000000000 +0200
++++ gmodule/gmodule-dl.c	2011-12-12 16:57:19.000000000 +0100
 @@ -107,6 +107,7 @@
  static gpointer
  _g_module_self (void)
@@ -126,8 +151,8 @@ Index: gmodule/gmodule-dl.c
  
  static void
 Index: gthread/gthread-posix.c
---- gthread/gthread-posix.c.orig	2011-10-14 05:50:36.000000000 +0200
-+++ gthread/gthread-posix.c	2011-10-20 15:30:04.000000000 +0200
+--- gthread/gthread-posix.c.orig	2011-11-11 18:56:52.000000000 +0100
++++ gthread/gthread-posix.c	2011-12-12 16:57:19.000000000 +0100
 @@ -130,7 +130,8 @@
  g_thread_impl_init(void)
  {
@@ -148,8 +173,8 @@ Index: gthread/gthread-posix.c
  #else /* G_THREADS_IMPL_DCE */
    if (result == 0)
 Index: tests/errorcheck-mutex-test.c
---- tests/errorcheck-mutex-test.c.orig	2011-10-14 05:47:57.000000000 +0200
-+++ tests/errorcheck-mutex-test.c	2011-10-20 15:30:04.000000000 +0200
+--- tests/errorcheck-mutex-test.c.orig	2011-11-11 18:56:52.000000000 +0100
++++ tests/errorcheck-mutex-test.c	2011-12-12 16:57:19.000000000 +0100
 @@ -1,3 +1,5 @@
 +#ifdef G_THREADS_ENABLED
 +
