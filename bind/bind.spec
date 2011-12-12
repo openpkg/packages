@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20111117
+Release:      20111212
 
 #   package options
 %option       with_dnssec    yes
@@ -142,6 +142,7 @@ Conflicts:    powerdns
 %endif
         --without-libbind \
         --without-libxml2 \
+        --without-gssapi \
         --with-libtool \
         --disable-shared \
         --disable-nls
