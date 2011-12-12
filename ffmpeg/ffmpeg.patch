@@ -1,28 +1,16 @@
-Index: Makefile
---- Makefile.orig	2011-09-07 15:34:40.000000000 +0200
-+++ Makefile	2011-09-30 01:02:55.000000000 +0200
-@@ -128,7 +128,7 @@
- doc/%.pod: TAG = POD
- doc/%.pod: doc/%.texi
- 	$(Q)$(TEXIDEP)
--	$(M)doc/texi2pod.pl $< $@
-+	perl $(M)doc/texi2pod.pl $< $@
- 
- doc/%.1: TAG = MAN
- doc/%.1: doc/%.pod
 Index: configure
---- configure.orig	2011-09-22 02:34:29.000000000 +0200
-+++ configure	2011-09-30 01:03:57.000000000 +0200
-@@ -2922,7 +2922,7 @@
+--- configure.orig	2011-12-11 21:27:17.000000000 +0100
++++ configure	2011-12-12 18:42:24.000000000 +0100
+@@ -3071,7 +3071,7 @@
      "dirac_decoder_init dirac_encoder_init"
  enabled libfaac    && require2 libfaac "stdint.h faac.h" faacEncGetVersion -lfaac
  enabled libfreetype && require_pkg_config freetype2 "ft2build.h freetype/freetype.h" FT_Init_FreeType
 -enabled libgsm     && require  libgsm gsm/gsm.h gsm_create -lgsm
 +enabled libgsm     && require  libgsm gsm.h gsm_create -lgsm
+ enabled libmodplug && require  libmodplug libmodplug/modplug.h ModPlug_Load -lmodplug
  enabled libmp3lame && require  "libmp3lame >= 3.98.3" lame/lame.h lame_set_VBR_quality -lmp3lame
  enabled libnut     && require  libnut libnut.h nut_demuxer_init -lnut
- enabled libopencore_amrnb  && require libopencore_amrnb opencore-amrnb/interf_dec.h Decoder_Interface_init -lopencore-amrnb
-@@ -2937,9 +2937,9 @@
+@@ -3093,9 +3093,9 @@
  enabled libvo_amrwbenc && require libvo_amrwbenc vo-amrwbenc/enc_if.h E_IF_init -lvo-amrwbenc
  enabled libvorbis  && require  libvorbis vorbis/vorbisenc.h vorbis_info_init -lvorbisenc -lvorbis -logg
  enabled libvpx     && {
@@ -33,10 +21,22 @@ Index: configure
 +    enabled libvpx_encoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VPX_CQ" -lvpx ||
                                  die "ERROR: libvpx encoder version must be >=0.9.6"; } }
  enabled libx264    && require  libx264 x264.h x264_encoder_encode -lx264 &&
-                       { check_cpp_condition x264.h "X264_BUILD >= 115" ||
+                       { check_cpp_condition x264.h "X264_BUILD >= 118" ||
+Index: doc/Makefile
+--- doc/Makefile.orig	2011-12-11 21:27:17.000000000 +0100
++++ doc/Makefile	2011-12-12 18:43:02.000000000 +0100
+@@ -25,7 +25,7 @@
+ doc/%.pod: TAG = POD
+ doc/%.pod: doc/%.texi
+ 	$(Q)$(TEXIDEP)
+-	$(M)$(SRC_PATH)/doc/texi2pod.pl $< $@
++	perl $(M)$(SRC_PATH)/doc/texi2pod.pl $< $@
+ 
+ doc/%.1: TAG = MAN
+ doc/%.1: doc/%.pod
 Index: libavcodec/libgsm.c
---- libavcodec/libgsm.c.orig	2011-09-07 15:34:40.000000000 +0200
-+++ libavcodec/libgsm.c	2011-09-30 01:02:55.000000000 +0200
+--- libavcodec/libgsm.c.orig	2011-12-11 21:27:17.000000000 +0100
++++ libavcodec/libgsm.c	2011-12-12 18:41:27.000000000 +0100
 @@ -28,7 +28,7 @@
  // The idiosyncrasies of GSM-in-WAV are explained at http://kbs.cs.tu-berlin.de/~jutta/toast.html
  
@@ -47,8 +47,8 @@ Index: libavcodec/libgsm.c
  // gsm.h misses some essential constants
  #define GSM_BLOCK_SIZE 33
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2011-09-07 17:01:29.000000000 +0200
-+++ libavformat/tcp.c	2011-09-30 01:02:55.000000000 +0200
+--- libavformat/tcp.c.orig	2011-12-11 21:27:17.000000000 +0100
++++ libavformat/tcp.c	2011-12-12 18:41:27.000000000 +0100
 @@ -29,6 +29,7 @@
  #include <poll.h>
  #endif
@@ -58,8 +58,8 @@ Index: libavformat/tcp.c
  typedef struct TCPContext {
      int fd;
 Index: libavutil/common.h
---- libavutil/common.h.orig	2011-09-07 15:34:40.000000000 +0200
-+++ libavutil/common.h	2011-09-30 01:02:55.000000000 +0200
+--- libavutil/common.h.orig	2011-12-11 21:27:17.000000000 +0100
++++ libavutil/common.h	2011-12-12 18:41:27.000000000 +0100
 @@ -61,6 +61,10 @@
  #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
  #define FFALIGN(x, a) (((x)+(a)-1)&~((a)-1))
