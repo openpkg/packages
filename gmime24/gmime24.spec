@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20111211
+Release:      20111212
 
 #   package options
 %option       with_perl  no
@@ -63,14 +63,14 @@ PreReq:       perl
     Multipurpose Internet Mail Extension (MIME).
 
 %track
-    prog gmime22 = {
+    prog gmime24 = {
         version   = %{version}
         url       = http://download.gnome.org/sources/gmime
         regex     = (2\.4)/
         url       = http://download.gnome.org/sources/gmime/__NEWVER__/
         regex     = gmime-(__VER__)\.tar\.bz2
     }
-    prog gmime22:MIME-Fast = {
+    prog gmime24:MIME-Fast = {
         version   = %{V_perl}
         url       = http://www.cpan.org/modules/by-module/MIME/
         regex     = MIME-Fast-(__VER__)\.tar\.gz
