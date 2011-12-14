@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MPL/GPL
-Version:      0.47
-Release:      20111004
+Version:      0.48
+Release:      20111214
 
 #   package options
 %option       with_cxx  no
