@@ -1,45 +1,6 @@
-Index: wscript
---- wscript.orig	2011-11-18 23:43:03.000000000 +0100
-+++ wscript	2011-11-20 12:04:23.000000000 +0100
-@@ -276,7 +276,7 @@
- 
-   conf.env["USE_GDBJIT"] = o.use_gdbjit
- 
--  if not conf.env["USE_SHARED_ZLIB"] and not sys.platform.startswith("win32"):
-+  if conf.env["USE_SHARED_ZLIB"] and not sys.platform.startswith("win32"):
-     conf.env.append_value("LINKFLAGS", "-lz")
- 
-   conf.check(lib='dl', uselib_store='DL')
-@@ -301,12 +301,11 @@
-   if Options.options.efence:
-     conf.check(lib='efence', libpath=['/usr/lib', '/usr/local/lib'], uselib_store='EFENCE')
- 
--  if sys.platform.startswith("freebsd"):
--     if not conf.check(lib="execinfo",
--                       includes=['/usr/include', '/usr/local/include'],
--                       libpath=['/usr/lib', '/usr/local/lib'],
--                       uselib_store="EXECINFO"):
--       conf.fatal("Install the libexecinfo port from /usr/ports/devel/libexecinfo.")
-+  if not conf.check(lib="execinfo",
-+                    includes=['@l_prefix@/include'],
-+                    libpath=['@l_prefix@/lib'],
-+                    uselib_store="EXECINFO"):
-+    conf.fatal("Execinfo not found")
- 
-   if not Options.options.without_ssl:
-     # Don't override explicitly supplied openssl paths with pkg-config results.
-@@ -950,7 +949,7 @@
-     node_conf_g.install_path = None
- 
-   # After creating the debug clone, append the V8 dep
--  node.uselib += ' V8 UV '
-+  node.uselib = ' V8 UV ' + node.uselib
- 
-   bld.install_files('${PREFIX}/include/node/', """
-     config.h
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2011-11-25 11:23:28.000000000 +0100
-+++ deps/npm/lib/build.js	2011-11-26 14:54:38.000000000 +0100
+--- deps/npm/lib/build.js.orig	2011-12-15 18:37:40.000000000 +0100
++++ deps/npm/lib/build.js	2011-12-16 23:22:25.000000000 +0100
 @@ -166,7 +166,7 @@
  
  function linkMans (pkg, folder, parent, gtop, cb) {
@@ -49,3 +10,42 @@ Index: deps/npm/lib/build.js
    asyncMap(pkg.man, function (man, cb) {
      if (typeof man !== "string") return cb()
      var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
+Index: wscript
+--- wscript.orig	2011-12-15 18:37:40.000000000 +0100
++++ wscript	2011-12-16 23:24:09.000000000 +0100
+@@ -284,7 +284,7 @@
+   conf.env["USE_GDBJIT"] = o.use_gdbjit
+   conf.env['USE_NPM'] = not o.without_npm
+ 
+-  if not conf.env["USE_SHARED_ZLIB"] and not sys.platform.startswith("win32"):
++  if conf.env["USE_SHARED_ZLIB"] and not sys.platform.startswith("win32"):
+     conf.env.append_value("LINKFLAGS", "-lz")
+ 
+   conf.check(lib='dl', uselib_store='DL')
+@@ -309,12 +309,11 @@
+   if Options.options.efence:
+     conf.check(lib='efence', libpath=['/usr/lib', '/usr/local/lib'], uselib_store='EFENCE')
+ 
+-  if 'bsd' in sys.platform:
+-     if not conf.check(lib="execinfo",
+-                       includes=['/usr/include', '/usr/local/include'],
+-                       libpath=['/usr/lib', '/usr/local/lib'],
+-                       uselib_store="EXECINFO"):
+-       conf.fatal("Install the libexecinfo port from /usr/ports/devel/libexecinfo.")
++  if not conf.check(lib="execinfo",
++                    includes=['@l_prefix@/include'],
++                    libpath=['@l_prefix@/lib'],
++                    uselib_store="EXECINFO"):
++    conf.fatal("Install libexecinfo")
+ 
+   if not Options.options.without_ssl:
+     # Don't override explicitly supplied openssl paths with pkg-config results.
+@@ -953,7 +952,7 @@
+     node_conf_g.install_path = None
+ 
+   # After creating the debug clone, append the V8 dep
+-  node.uselib += ' V8 UV '
++  node.uselib = ' V8 UV ' + node.uselib
+ 
+   bld.install_files('${PREFIX}/include/node/', """
+     config.h
