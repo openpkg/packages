@@ -1,7 +1,17 @@
 Index: Makefile
 --- Makefile.orig	2011-12-16 03:47:39.000000000 +0100
-+++ Makefile	2011-12-17 16:25:02.000000000 +0100
-@@ -17,8 +17,8 @@
++++ Makefile	2011-12-17 17:13:17.000000000 +0100
+@@ -7,20 +7,13 @@
+ PEGDIR=peg
+ LEG=$(PEGDIR)/leg
+ 
+-$(PEGDIR):
+-	cp -r $(PEGDIR_ORIG) $(PEGDIR) ; \
+-	patch -p1 < peg-memory-fix.patch
+-
+-$(LEG): $(PEGDIR)
+-	CC=gcc make -C $(PEGDIR)
+-
  %.o : %.c markdown_peg.h
  	$(CC) -c `pkg-config --cflags glib-2.0` $(CFLAGS) -o $@ $<
  
@@ -10,11 +20,14 @@ Index: Makefile
 +$(PROGRAM) : markdown.o $(OBJS)
 +	$(CC) `pkg-config --cflags glib-2.0` $(LDFLAGS) -o $@ $(OBJS) $< `pkg-config --libs glib-2.0`
  
- markdown_parser.c : markdown_parser.leg $(LEG) markdown_peg.h parsing_functions.c utility_functions.c
+-markdown_parser.c : markdown_parser.leg $(LEG) markdown_peg.h parsing_functions.c utility_functions.c
++markdown_parser.c : markdown_parser.leg markdown_peg.h parsing_functions.c utility_functions.c
  	$(LEG) -o $@ $<
+ 
+ .PHONY: clean test
 Index: odf.c
 --- odf.c.orig	2011-12-16 03:47:39.000000000 +0100
-+++ odf.c	2011-12-17 16:25:51.000000000 +0100
++++ odf.c	2011-12-17 17:12:52.000000000 +0100
 @@ -99,7 +99,7 @@
      "             style:class=\"html\">\n" \
      "   <style:paragraph-properties fo:margin-left=\"0.3937in\" fo:margin-right=\"0.3937in\" fo:margin-top=\"0in\"\n" \
