@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.9.1
-Release:      20110731
+Version:      2.0.2
+Release:      20111217
 
 #   list of sources
 Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       mongodb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, scons
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  boost, pcre, js, libexecinfo
-PreReq:       boost, pcre, js, libexecinfo
+BuildPreReq:  boost, libexecinfo
+PreReq:       boost, libexecinfo
 
 %description
     MongoDB bridges the gap between key-value stores (which are fast and
@@ -82,6 +82,7 @@ PreReq:       boost, pcre, js, libexecinfo
     TERM=vt100 scons \
         --prefix=%{l_prefix} \
         --distname="OpenPKG" \
+        --cc="%{l_cc}" \
         --cxx="%{l_cxx}" \
         --release \
         --static \

@@ -1,27 +1,39 @@
 Index: SConstruct
---- SConstruct.orig	2011-03-16 16:33:30.000000000 +0100
-+++ SConstruct	2011-03-17 22:05:46.000000000 +0100
-@@ -338,6 +338,8 @@
- 
- coreServerFiles += processInfoFiles
+--- SConstruct.orig	2011-10-22 02:52:16.000000000 +0200
++++ SConstruct	2011-10-23 11:38:11.000000000 +0200
+@@ -324,6 +324,8 @@
+     installSetup.headers = True
+     installSetup.libraries = True
  
 +env.Append( CPPPATH=[ "@l_prefix@/include" ] )
 +env.Append( LIBPATH=[ "@l_prefix@/lib" ] )
  
+ # ------    SOURCE FILE SETUP -----------
  
- if has_option( "asio" ):
-@@ -688,7 +690,7 @@
+@@ -670,10 +672,9 @@
+         env["CXX"] = "distcc " + env["CXX"]
+         
+     # -Winvalid-pch Warn if a precompiled header (see Precompiled Headers) is found in the search path but can't be used. 
+-    env.Append( CPPFLAGS="-fPIC -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch" )
++    env.Append( CPPFLAGS="-fPIC -fno-strict-aliasing -pthread -Wno-unknown-pragmas" )
+     # env.Append( " -Wconversion" ) TODO: this doesn't really work yet
+     if linux:
+-        env.Append( CPPFLAGS=" -Werror " )
+         if not has_option('clang'): 
+             env.Append( CPPFLAGS=" -fno-builtin-memcmp " ) # glibc's memcmp is faster than gcc's
+ 
+@@ -693,7 +694,7 @@
          env.Append( CPPFLAGS=" -O0 -fstack-protector " );
          env['ENV']['GLIBCXX_FORCE_NEW'] = 1; # play nice with valgrind
      else:
--        env.Append( CPPFLAGS=" -O3" )
-+        env.Append( CPPFLAGS=" -O2" )
+-        env.Append( CPPFLAGS=" -O3 " )
++        env.Append( CPPFLAGS=" -O2 " )
          #env.Append( CPPFLAGS=" -fprofile-generate" )
          #env.Append( LINKFLAGS=" -fprofile-generate" )
          # then:
-@@ -950,10 +952,8 @@
-         if linux:
-             myCheckLib( "rt" , True )
+@@ -919,10 +920,8 @@
+         else:
+             myCheckLib( "v8" , True )
  
 -    # requires ports devel/libexecinfo to be installed
 -    if freebsd or openbsd:
@@ -33,9 +45,9 @@ Index: SConstruct
      # Handle staticlib,staticlibpath options.
      staticlibfiles = []
 Index: distsrc/client/SConstruct
---- distsrc/client/SConstruct.orig	2011-03-16 16:33:30.000000000 +0100
-+++ distsrc/client/SConstruct	2011-03-17 22:05:26.000000000 +0100
-@@ -45,7 +45,7 @@
+--- distsrc/client/SConstruct.orig	2011-10-22 02:52:16.000000000 +0200
++++ distsrc/client/SConstruct	2011-10-23 11:37:59.000000000 +0200
+@@ -46,7 +46,7 @@
      linux = True
  
  if nix:
@@ -44,18 +56,3 @@ Index: distsrc/client/SConstruct
      env.Append( LIBS=["pthread"] )
  if linux:
      env.Append( LINKFLAGS=" -Wl,--as-needed -Wl,-zdefs " )
-Index: scripting/engine_spidermonkey.h
---- scripting/engine_spidermonkey.h.orig	2011-03-16 16:33:30.000000000 +0100
-+++ scripting/engine_spidermonkey.h	2011-03-17 22:05:26.000000000 +0100
-@@ -64,9 +64,11 @@
- 
- #define JSCLASS_GLOBAL_FLAGS 0
- 
-+#if 0
- JSBool JS_CStringsAreUTF8() {
-     return false;
- }
-+#endif
- 
- #define SM16
- 
