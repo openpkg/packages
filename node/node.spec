@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      0.6.6
-Release:      20111216
+Release:      20111217
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
 Patch0:       node.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, python
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, libexecinfo, ares, v8, zlib
 PreReq:       openssl, libexecinfo, ares, v8, zlib
@@ -77,7 +77,9 @@ PreReq:       openssl, libexecinfo, ares, v8, zlib
         -e 's;share/man/;man/;g' \
         wscript
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
