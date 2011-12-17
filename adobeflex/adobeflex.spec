@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Flash
 License:      MPL
-Version:      4.5.1.21328
-Release:      20110717
+Version:      4.6.0.23201
+Release:      20111217
 
 #   list of sources
-Source0:      http://fpdownload.adobe.com/pub/flex/sdk/builds/flex4.5/flex_sdk_%{version}_mpl.zip
+Source0:      http://fpdownload.adobe.com/pub/flex/sdk/builds/flex4.6/flex_sdk_%{version}_mpl.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
