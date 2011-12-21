@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL
-Version:      2.6
-Release:      20090518
+Version:      2.7
+Release:      20111221
 
 #   list of sources
 Source0:      http://ftp.easysw.com/pub/mxml/%{version}/mxml-%{version}.tar.gz
-Patch0:       mxml.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -60,7 +59,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
