@@ -85,7 +85,7 @@
 %define       V_module_freelinking         6.x-3.2
 %define       V_module_front               6.x-1.3
 %define       V_module_geshifilter         6.x-1.4
-%define       V_module_globalredirect      6.x-1.2
+%define       V_module_globalredirect      6.x-1.4
 %define       V_module_glossary            6.x-1.7
 %define       V_module_gotwo               6.x-1.3
 %define       V_module_headerimage         6.x-1.0
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20111117
+Release:      20111221
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
