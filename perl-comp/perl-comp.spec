@@ -27,7 +27,7 @@
 %define       V_compress_raw_bzip2   2.045
 %define       V_compress_lzo         1.08
 %define       V_compress_lzf         3.43
-%define       V_io_compress          2.045
+%define       V_io_compress          2.046
 %define       V_io_compress_bzip2    2.015
 %define       V_io_compress_zlib     2.015
 %define       V_io_compress_lzop     2.045
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20111205
+Release:      20111221
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/P/PM/PMQS/Compress-Raw-Zlib-%{V_compress_raw_zlib}.tar.gz
