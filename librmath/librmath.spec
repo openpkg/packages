@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      2.14.0
-Release:      20111031
+Version:      2.14.1
+Release:      20111222
 
 #   list of sources
 Source0:      http://cran.r-project.org/src/base/R-2/R-%{version}.tar.gz
