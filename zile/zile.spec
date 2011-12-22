@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.3.24
-Release:      20110731
+Version:      2.4.3
+Release:      20111222
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/zile/zile-%{version}.tar.gz
-Patch0:       zile.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -57,7 +56,6 @@ PreReq:       ncurses
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     ( echo "ac_cv_path_HELP2MAN=true"
