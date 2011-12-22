@@ -37,9 +37,9 @@ Index: gc-utils/doc/Makefile
  endif
  
  uninstall:
-Index: git-1.7.8/Documentation/Makefile
---- git-1.7.8/Documentation/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
-+++ git-1.7.8/Documentation/Makefile	2011-10-17 10:35:51.000000000 +0200
+Index: git-1.7.8.1/Documentation/Makefile
+--- git-1.7.8.1/Documentation/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.8.1/Documentation/Makefile	2011-10-17 10:35:51.000000000 +0200
 @@ -52,10 +52,10 @@
  infodir?=$(prefix)/share/info
  MAKEINFO=makeinfo
@@ -53,9 +53,9 @@ Index: git-1.7.8/Documentation/Makefile
  endif
  
  -include ../config.mak.autogen
-Index: git-1.7.8/Makefile
---- git-1.7.8/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
-+++ git-1.7.8/Makefile	2011-10-17 10:36:38.000000000 +0200
+Index: git-1.7.8.1/Makefile
+--- git-1.7.8.1/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.8.1/Makefile	2011-10-17 10:36:38.000000000 +0200
 @@ -301,11 +301,11 @@
  bindir = $(prefix)/$(bindir_relative)
  mandir = share/man
@@ -97,9 +97,9 @@ Index: git-1.7.8/Makefile
  	$(MAKE) -C templates DESTDIR='$(DESTDIR_SQ)' install
  	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
  	(cd mergetools && $(TAR) cf - .) | \
-Index: git-1.7.8/config.mak.in
---- git-1.7.8/config.mak.in.orig	2011-09-30 23:51:08.000000000 +0200
-+++ git-1.7.8/config.mak.in	2011-10-17 10:35:51.000000000 +0200
+Index: git-1.7.8.1/config.mak.in
+--- git-1.7.8.1/config.mak.in.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.8.1/config.mak.in	2011-10-17 10:35:51.000000000 +0200
 @@ -15,9 +15,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -112,9 +112,9 @@ Index: git-1.7.8/config.mak.in
  sysconfdir = @sysconfdir@
  
  mandir=@mandir@
-Index: git-1.7.8/perl/Makefile.PL
---- git-1.7.8/perl/Makefile.PL.orig	2011-09-30 23:51:08.000000000 +0200
-+++ git-1.7.8/perl/Makefile.PL	2011-10-17 10:35:51.000000000 +0200
+Index: git-1.7.8.1/perl/Makefile.PL
+--- git-1.7.8.1/perl/Makefile.PL.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.8.1/perl/Makefile.PL	2011-10-17 10:35:51.000000000 +0200
 @@ -34,5 +34,6 @@
  	VERSION_FROM    => 'Git.pm',
  	PM		=> \%pm,
@@ -123,9 +123,9 @@ Index: git-1.7.8/perl/Makefile.PL
 +	INSTALLDIRS	=> 'vendor',
 +	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3'
  );
-Index: git-1.7.8/sha1_file.c
---- git-1.7.8/sha1_file.c.orig	2011-09-30 23:51:08.000000000 +0200
-+++ git-1.7.8/sha1_file.c	2011-10-17 10:35:51.000000000 +0200
+Index: git-1.7.8.1/sha1_file.c
+--- git-1.7.8.1/sha1_file.c.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.8.1/sha1_file.c	2011-10-17 10:35:51.000000000 +0200
 @@ -18,6 +18,7 @@
  #include "refs.h"
  #include "pack-revindex.h"
@@ -134,9 +134,9 @@ Index: git-1.7.8/sha1_file.c
  
  #ifndef O_NOATIME
  #if defined(__linux__) && (defined(__i386__) || defined(__PPC__))
-Index: git-1.7.8/templates/Makefile
---- git-1.7.8/templates/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
-+++ git-1.7.8/templates/Makefile	2011-10-17 10:35:51.000000000 +0200
+Index: git-1.7.8.1/templates/Makefile
+--- git-1.7.8.1/templates/Makefile.orig	2011-09-30 23:51:08.000000000 +0200
++++ git-1.7.8.1/templates/Makefile	2011-10-17 10:35:51.000000000 +0200
 @@ -8,7 +8,7 @@
  TAR ?= tar
  RM ?= rm -f
