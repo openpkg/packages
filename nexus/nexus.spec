@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      1.9.2.3
-Release:      20110928
+Version:      1.9.2.4
+Release:      20111223
 
 #   list of sources
 Source0:      http://nexus.sonatype.org/downloads/nexus-oss-webapp-%{version}-bundle.tar.gz
