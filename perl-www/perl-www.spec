@@ -24,6 +24,7 @@
 #   versions of individual parts
 %define       V_perl                                  5.14
 %define       V_libwww_perl                           6.03
+%define       V_lwp_protocol_https                    6.02
 %define       V_uri                                   1.59
 %define       V_uri_fetch                             0.09
 %define       V_uri_find                              20111103
@@ -105,7 +106,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20111120
+Release:      20111224
 
 #   package options
 %option       with_curl  no
@@ -181,6 +182,7 @@ Source66:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Message-%{V_http_mes
 Source67:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Negotiate-%{V_http_negotiate}.tar.gz
 Source68:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Date-%{V_http_date}.tar.gz
 Source69:     http://www.cpan.org/authors/id/G/GA/GAAS/LWP-MediaTypes-%{V_lwp_mediatypes}.tar.gz
+Source70:     http://search.cpan.org/CPAN/authors/id/G/GA/GAAS/LWP-Protocol-https-%{V_lwp_protocol_https}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -611,6 +613,11 @@ PreReq:       curl
         url       = http://www.cpan.org/authors/id/G/GA/GAAS/
         regex     = LWP-MediaTypes-(__VER__)\.tar\.gz
     }
+    prog perl-www:LWP-Protocol-https = {
+        version   = %{V_lwp_protocol_https}
+        url       = http://www.cpan.org/authors/id/G/GA/GAAS/
+        regex     = LWP-Protocol-https-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -689,6 +696,7 @@ PreReq:       curl
     %setup -q -T -D -a 67
     %setup -q -T -D -a 68
     %setup -q -T -D -a 69
+    %setup -q -T -D -a 70
     %patch -p0
 
 %build
@@ -767,6 +775,7 @@ PreReq:       curl
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE67} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE68} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE69} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE70} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
