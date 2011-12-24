@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.14.2
-Release:      20111116
+Release:      20111224
 
 #   list of sources
 Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
