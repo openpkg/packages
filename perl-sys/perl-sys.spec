@@ -33,7 +33,7 @@
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
 %define       V_ipc_run             0.90_03
-%define       V_ipc_run3            0.044
+%define       V_ipc_run3            0.045
 %define       V_ipc_signal          1.00
 %define       V_ipc_filter          0.004
 %define       V_file_tail           0.99.3
@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20111122
+Release:      20111224
 
 #   package options
 %option       with_pam   no
