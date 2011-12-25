@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  x509-util.sh -- X.509 Certificate Generation Utility
-##  Copyright (c) 2007-2011 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2007-2012 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This program is free software; you can redistribute it and/or modify
 ##  it under the terms of the GNU General Public License as published by
@@ -19,19 +19,64 @@
 ##  USA, or contact Ralf S. Engelschall <rse@engelschall.com>.
 ##
 
-# configuration
-prefix="${1-@l_prefix@}"
-tag="${2-snakeoil}"
-password="${3-snakeoil}"
-domain="${4-snakeoil.invalid}"
-organization="${5-Snakeoil Corporation}"
-lifetime="${6-3650}"
-num_server="${7-2}"
-num_client="${8-4}"
-num_object="${9-4}"
-outdir="."
+#   sane run-time environment
+umask 022
 
-# sanity check environment
+#   parameter defaults
+prefix="@l_prefix@"
+tag="snakeoil"
+password="snakeoil"
+domain="snakeoil.invalid"
+organization="Snakeoil Corporation"
+lifetime="3650"
+num_server="2"
+num_client="4"
+num_object="4"
+tmpdir="${TMPDIR-/tmp}"
+outdir="`pwd`"
+
+#   parse command line options
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --prefix=*       ) prefix=`echo "$1"       | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --tag=*          ) tag=`echo "$1"          | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --password=*     ) password=`echo "$1"     | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --domain=*       ) domain=`echo "$1"       | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --organization=* ) organization=`echo "$1" | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --lifetime=*     ) lifetime=`echo "$1"     | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --num-server=*   ) num_server=`echo "$1"   | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --num-client=*   ) num_client=`echo "$1"   | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --num-object=*   ) num_object=`echo "$1"   | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --tmpdir=*       ) tmpdir=`echo "$1"       | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --outdir=*       ) outdir=`echo "$1"       | sed -e 's;^--[^=]*=;;'`; shift ;;
+        --help )
+           echo "Usage: x509-util [--prefix=<prefix>] [--tag=<tag>] [--password=<password>]"
+           echo "    [--domain=<domain>] [--organization=<organization>] [--lifetime=<lifetime>]"
+           echo "    [--num-server=<num-server>] [--num-client=<num-client>] [--num-object=<num-object>]"
+           echo "    [--tmpdir=<tmpdir>] [--outdir=<outdir>] [--help]"
+           exit 0
+           ;;
+        * )
+           break
+           ;;
+    esac
+done
+
+#   display information about parameters
+echo "++ generating X.509 certificate/key set with configuration:"
+echo "-- OpenPKG prefix                (--prefix):       $prefix"
+echo "-- Short-hand tag                (--tag):          $tag"
+echo "-- Encryption Password           (--password):     $password"
+echo "-- DNS Domain                    (--domain):       $domain"
+echo "-- Organization Name             (--organization): $organization"
+echo "-- Certificate Lifetimes         (--lifetime):     $lifetime"
+echo "-- Number of Server Certificates (--num-server):   $num_server"
+echo "-- Number of Client Certificates (--num-client):   $num_client"
+echo "-- Number of Object Certificates (--num-object):   $num_object"
+echo "-- Temporary Directory           (--tmpdir):       $tmpdir"
+echo "-- Output Directory              (--outdir):       $outdir"
+
+#   sanity check environment
 if [ ! -x "$prefix/bin/shtool" ]; then
     echo "ERROR: $prefix/bin/shtool (OpenPKG \"shtool\" package) required" 1>&2
     exit 1
@@ -45,37 +90,50 @@ if [ ! -x "$prefix/bin/perl" ]; then
     exit 1
 fi
 
-# display processing information
+#   ensure out directory exists
+test -d $outdir || mkdir $outdir 2>/dev/null || true
+
+#   create temporary location
+echo "++ creating temporary location"
+if [ ! -d $tmpdir ]; then
+    echo "$0: ERROR: temporary directory not existing: $tmpdir" 1>&2
+    exit 1
+fi
+tmpdir="$tmpdir/x509-util.$$.tmp"
+test -d $tmpdir && rm -rf $tmpdir >/dev/null 2>&1 || true
+mkdir $tmpdir || exit $?
+cd $tmpdir || exit $?
+
+#   display processing information
 echo "++ creating CSP environment"
 
-# create CSP environment
+#   create CSP environment
 rm -rf etc csp
 ln -s $prefix/etc/csp etc
 mkdir csp
 $prefix/bin/csp $tag create
-mkdir $outdir 2>/dev/null || true
 
-# optionally adjust configuration
+#   optionally adjust configuration
 $prefix/bin/shtool subst -q \
     -e "s;example\\.com;$domain;g" \
     csp/$tag/extensions.conf
 
-# display processing information
+#   display processing information
 echo "++ generate CA private key and certificate"
 
-# generate CA private key and certificate
+#   generate CA private key and certificate
 $prefix/bin/csp $tag init \
     --keysize=4096 --keypass="$password" --type=ca --days=$lifetime \
     "CN=Certificate Authority (CA), OU=Certification Department, O=$organization"
 idx=0
 
-# make all files available under common path
+#   make all files available under common path
 echo "-- $tag-ca.key.pem"
 cp csp/$tag/private/ca.key $outdir/$tag-ca.key.pem
 echo "-- $tag-ca.crt.pem"
 cp csp/$tag/ca.crt $outdir/$tag-ca.crt.pem 
 
-# provide textual presentations
+#   provide textual presentations
 echo "-- $tag-ca.key.txt"
 $prefix/bin/openssl rsa \
     -in $outdir/$tag-ca.key.pem -passin "pass:$password" \
@@ -87,12 +145,12 @@ $prefix/bin/openssl x509 \
     -out $outdir/$tag-ca.crt.txt \
     -noout -text
 
-# generate regular private keys and certificates
+#   generate regular private keys and certificates
 for type in server client object; do
     eval "max=\$num_$type"
     i=1
     while [ $i -le $max ]; do
-        # determine name
+        #   determine name
         name="$type"
         if [ $max -gt 1 ]; then
             name="$name$i"
@@ -101,7 +159,7 @@ for type in server client object; do
 
         echo "++ generate $type private key and certificate"
 
-        # generate private key and certificate request
+        #   generate private key and certificate request
         echo "-- $tag-$name.key.pem"
         department=`$prefix/bin/perl -e 'printf("%s%s", uc(substr($ARGV[0], 0, 1)), substr($ARGV[0], 1));' $type`
         keysize=1024
@@ -114,21 +172,21 @@ for type in server client object; do
             --keysize=$keysize --keypass="$password" \
             "CN=$name.$domain, OU=$department, O=$organization"
 
-        # generate server certificate
+        #   generate server certificate
         echo "-- $tag-$name.crt.pem"
         echo "y" | $prefix/bin/csp $tag sign \
             --csrfile=$outdir/$tag-$name.csr.pem \
             --type=$type --days=$lifetime --capass="$password" >/dev/null
 
-        # cleanup by removing certificate request
+        #   cleanup by removing certificate request
         rm -f $outdir/$tag-$name.csr.pem
 
-        # make all files available under common path
+        #   make all files available under common path
         idx=`expr $idx + 1`
         cp  csp/$tag/certs/`echo . | awk '{ printf("%02X", idx); }' idx=$idx`.pem \
             $outdir/$tag-$name.crt.pem
 
-        # provide textual presentations
+        #   provide textual presentations
         echo "-- $tag-$name.key.txt"
         $prefix/bin/openssl rsa \
             -in $outdir/$tag-$name.key.pem -passin "pass:$password" \
@@ -140,8 +198,8 @@ for type in server client object; do
             -out $outdir/$tag-$name.crt.txt \
             -noout -text
 
-        # make server private key insecure but necessarily unprotected
-        # for unattended use by a server daemon
+        #   make server private key insecure but necessarily unprotected
+        #   for unattended use by a server daemon
         if [ ".$type" = .server ]; then
             $prefix/bin/openssl rsa \
                 -in  $outdir/$tag-$name.key.pem -passin "pass:$password" \
@@ -152,6 +210,8 @@ for type in server client object; do
     done
 done
 
-# cleanup
-rm -rf etc csp
+#   cleanup
+echo "++ deleting temporary location"
+cd / || exit $?
+rm -rf $tmpdir >/dev/null 2>&1 || true
 
