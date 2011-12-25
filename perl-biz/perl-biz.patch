@@ -1,7 +1,24 @@
 Index: Business-PayPal-EWP-1.02/EWP.xs
 --- Business-PayPal-EWP-1.02/EWP.xs.orig	2010-01-12 15:44:48.000000000 +0100
-+++ Business-PayPal-EWP-1.02/EWP.xs	2011-12-25 13:51:36.000000000 +0100
-@@ -136,9 +136,19 @@
++++ Business-PayPal-EWP-1.02/EWP.xs	2011-12-25 15:43:55.000000000 +0100
+@@ -123,22 +123,32 @@
+ 
+ end:
+ 	//Free everything
+-	if (p7)
+-		PKCS7_free(p7);
+ 	if (bio)
+ 		BIO_free_all(bio);
+-	if (memBio)
+-		BIO_free_all(memBio);
+ 	if (p7bio)
+ 		BIO_free_all(p7bio);
++	if (memBio)
++		BIO_free_all(memBio);
++	if (p7)
++		PKCS7_free(p7);
+ 	if (pkey)
+ 		EVP_PKEY_free(pkey);
  	return ret;
  }
  
@@ -35,6 +52,28 @@ Index: Business-PayPal-EWP-1.02/EWP.xs
      {
          printf("Fatal Error: Unable to read RSA key %s\n", keyPath);
          goto end;
+@@ -189,8 +203,8 @@
+     enc = sign_and_encrypt(sCmdTxt, rsa, x509, PPx509, verbose);
+ 
+ end:
+-    if (bio) {
+-        BIO_free_all(bio);
++    if (rsa) {
++        RSA_free(rsa);
+     }
+     if (x509) {
+         X509_free(x509);
+@@ -198,8 +212,8 @@
+     if (PPx509) {
+         X509_free(PPx509);
+     }
+-    if (rsa) {
+-        RSA_free(rsa);
++    if (bio) {
++        BIO_free_all(bio);
+     }
+     return enc;
+ }
 @@ -210,10 +224,11 @@
  PROTOTYPES: DISABLE
  
@@ -50,7 +89,7 @@ Index: Business-PayPal-EWP-1.02/EWP.xs
     
 Index: Business-PayPal-EWP-1.02/lib/Business/PayPal/EWP.pm
 --- Business-PayPal-EWP-1.02/lib/Business/PayPal/EWP.pm.orig	2010-01-12 15:46:21.000000000 +0100
-+++ Business-PayPal-EWP-1.02/lib/Business/PayPal/EWP.pm	2011-12-25 13:51:04.000000000 +0100
++++ Business-PayPal-EWP-1.02/lib/Business/PayPal/EWP.pm	2011-12-25 15:38:28.000000000 +0100
 @@ -14,17 +14,10 @@
  XSLoader::load('Business::PayPal::EWP', $VERSION);
  
