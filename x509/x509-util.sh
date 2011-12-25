@@ -65,7 +65,7 @@ echo "++ generate CA private key and certificate"
 
 # generate CA private key and certificate
 $prefix/bin/csp $tag init \
-    --keysize=4096 --keypass=$password --type=ca --days=$lifetime \
+    --keysize=4096 --keypass="$password" --type=ca --days=$lifetime \
     "CN=Certificate Authority (CA), OU=Certification Department, O=$organization"
 idx=0
 
@@ -78,7 +78,7 @@ cp csp/$tag/ca.crt $outdir/$tag-ca.crt.pem
 # provide textual presentations
 echo "-- $tag-ca.key.txt"
 $prefix/bin/openssl rsa \
-    -in $outdir/$tag-ca.key.pem -passin pass:$password \
+    -in $outdir/$tag-ca.key.pem -passin "pass:$password" \
     -out $outdir/$tag-ca.key.txt \
     -noout -text
 echo "-- $tag-ca.crt.txt"
@@ -104,18 +104,21 @@ for type in server client object; do
         # generate private key and certificate request
         echo "-- $tag-$name.key.pem"
         department=`$prefix/bin/perl -e 'printf("%s%s", uc(substr($ARGV[0], 0, 1)), substr($ARGV[0], 1));' $type`
-        keysize=1024; if [ ".$type" = .server ]; then keysize=2048; fi
+        keysize=1024
+        if [ ".$type" = .server ]; then
+            keysize=2048
+        fi
         $prefix/bin/csp $tag request \
             --csrfile=$outdir/$tag-$name.csr.pem \
             --keyfile=$outdir/$tag-$name.key.pem \
-            --keysize=$keysize --keypass=$password \
+            --keysize=$keysize --keypass="$password" \
             "CN=$name.$domain, OU=$department, O=$organization"
 
         # generate server certificate
         echo "-- $tag-$name.crt.pem"
         echo "y" | $prefix/bin/csp $tag sign \
             --csrfile=$outdir/$tag-$name.csr.pem \
-            --type=$type --days=$lifetime --capass=$password >/dev/null
+            --type=$type --days=$lifetime --capass="$password" >/dev/null
 
         # cleanup by removing certificate request
         rm -f $outdir/$tag-$name.csr.pem
@@ -128,7 +131,7 @@ for type in server client object; do
         # provide textual presentations
         echo "-- $tag-$name.key.txt"
         $prefix/bin/openssl rsa \
-            -in $outdir/$tag-$name.key.pem -passin pass:$password \
+            -in $outdir/$tag-$name.key.pem -passin "pass:$password" \
             -out $outdir/$tag-$name.key.txt \
             -noout -text
         echo "-- $tag-$name.crt.txt"
@@ -141,7 +144,7 @@ for type in server client object; do
         # for unattended use by a server daemon
         if [ ".$type" = .server ]; then
             $prefix/bin/openssl rsa \
-                -in  $outdir/$tag-$name.key.pem -passin pass:$password \
+                -in  $outdir/$tag-$name.key.pem -passin "pass:$password" \
                 -out $outdir/$tag-$name.key.pem.new 2>/dev/null
             mv  $outdir/$tag-$name.key.pem.new \
                 $outdir/$tag-$name.key.pem
