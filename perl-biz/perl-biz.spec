@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20111125
+Release:      20111225
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RU/RUZ/Business-Hours-%{V_business_hours}.tar.gz
@@ -66,6 +66,7 @@ Source10:     http://google-checkout-perl-sample-code.googlecode.com/files/Googl
 Source11:     http://www.cpan.org/authors/id/I/IV/IVAN/Business-OnlinePayment-%{V_business_onlinepayment}.tar.gz
 Source12:     http://www.cpan.org/authors/id/M/MO/MOCK/Business-OnlinePayment-StoredTransaction-%{V_business_onlinepayment_storedtransaction}.tar.gz
 Source13:     http://www.cpan.org/authors/id/P/PL/PLOBBES/Business-OnlinePayment-PayPal-%{V_business_onlinepayment_paypal}.tar.gz
+Patch0:       perl-biz.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -177,6 +178,7 @@ PreReq:       perl-ssl, perl-crypto, perl-www, perl-ds >= %{V_perl}-20050430
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
+    %patch -p0
 
 %build
 
