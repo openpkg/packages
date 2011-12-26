@@ -99,6 +99,7 @@ PreReq:       libxml, openssl
         --without-xml2 \
 %endif
         --without-expat \
+        --without-iconv \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
