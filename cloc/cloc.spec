@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      1.55
-Release:      20111014
+Release:      20111227
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cloc/cloc-%{version}.pl
