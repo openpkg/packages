@@ -47,12 +47,11 @@
 %define       V_xml_easyobj             1.12
 %define       V_xml_filter_buffertext   1.01
 %define       V_xml_gdome               0.86
-%define       V_xml_libxml              1.70
+%define       V_xml_libxml              1.89
 %define       V_xml_libxml_common       0.13
 %define       V_xml_libxml_iterator     1.04
 %define       V_xml_libxml_perl         0.08
-%define       V_xml_libxml_xpathcontext 0.07
-%define       V_xml_libxslt             1.70
+%define       V_xml_libxslt             1.75
 %define       V_xml_namespacesupport    1.11
 %define       V_xml_nodefilter          0.01
 %define       V_xml_parser              2.40
@@ -100,7 +99,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20111120
+Release:      20111228
 
 #   package options
 %option       with_libxml            no
@@ -146,44 +145,43 @@ Source23:     http://www.cpan.org/modules/by-module/HTML/HTML-Table-%{V_html_tab
 Source24:     http://www.cpan.org/authors/id/G/GU/GUS/HTML-TagReader-%{V_html_tagreader}.tar.gz
 Source25:     http://www.cpan.org/authors/id/K/KW/KWILLIAMS/HTML-SimpleParse-%{V_html_simpleparse}.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Common-%{V_xml_libxml_common}.tar.gz
-Source27:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-LibXML-%{V_xml_libxml}.tar.gz
+Source27:     http://www.cpan.org/authors/id/S/SH/SHLOMIF/XML-LibXML-%{V_xml_libxml}.tar.gz
 Source28:     http://www.cpan.org/authors/id/P/PH/PHISH/XML-LibXML-Iterator-%{V_xml_libxml_iterator}.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-XPathContext-%{V_xml_libxml_xpathcontext}.tar.gz
-Source30:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
-Source31:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
-Source32:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-XSH2-%{V_xml_xsh2}.tar.gz
-Source33:     http://www.cpan.org/authors/id/T/TJ/TJMATHER/XML-GDOME-%{V_xml_gdome}.tar.gz
-Source34:     http://www.cpan.org/authors/id/M/MI/MIKEWONG/XML-Dumper-%{V_xml_dumper}.tar.gz
-Source35:     http://www.cpan.org/authors/id/P/PD/PDEEGAN/XML-Mini-%{V_xml_mini}.tar.gz
-Source36:     http://www.cpan.org/authors/id/G/GM/GMPASSOS/XML-Smart-%{V_xml_smart}.tar.gz
-Source37:     http://www.cpan.org/authors/id/I/IA/IAMCAL/CSS-%{V_css}.tar.gz
-Source38:     http://www.cpan.org/authors/id/A/AD/ADAMK/CSS-Tiny-%{V_css_tiny}.tar.gz
-Source39:     http://www.cpan.org/authors/id/S/SA/SAMTREGAR/HTML-Template-%{V_html_template}.tar.gz
-Source40:     http://www.cpan.org/authors/id/E/EB/EBRUNI/HTML-Template-Extension-%{V_html_template_extension}.tar.gz
-Source41:     http://www.cpan.org/authors/id/A/AD/ADAMK/HTML-Email-Obfuscate-%{V_html_email_obfuscate}.tar.gz
-Source42:     http://www.cpan.org/authors/id/D/DA/DAPATRICK/XML-Stream-%{V_xml_stream}.tar.gz
-Source43:     http://www.cpan.org/modules/by-module/XML/XML-DT-%{V_xml_dt}.tar.gz
-Source44:     http://www.cpan.org/authors/id/R/RO/RONAN/SVG-%{V_svg}.tar.gz
-Source45:     http://www.cpan.org/authors/id/E/ES/ESSKAR/HTML-Prototype-%{V_html_prototype}.tar.gz
-Source46:     http://www.cpan.org/authors/id/M/MR/MRAMBERG/HTML-Prototype-Useful-%{V_html_prototype_useful}.tar.gz
-Source47:     http://www.cpan.org/authors/id/R/RH/RHUNDT/XML-DOM-Lite-%{V_xml_dom_lite}.tar.gz
-Source48:     http://www.cpan.org/authors/id/M/MI/MIROD/XML-XPathEngine-%{V_xml_xpathengine}.tar.gz
-Source49:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-Elemental-%{V_xml_elemental}.tar.gz
-Source50:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-RSS-Parser-%{V_xml_rss_parser}.tar.gz
-Source51:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-RAI-%{V_xml_rai}.tar.gz
-Source52:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/XML-Atom-%{V_xml_atom}.tar.gz
-Source53:     http://www.cpan.org/authors/id/M/MA/MARKPASC/XML-Atom-Filter-%{V_xml_atom_filter}.tar.gz
-Source54:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-Atom-Syndication-%{V_xml_atom_syndication}.tar.gz
-Source55:     http://www.cpan.org/authors/id/M/MA/MARCUS/XML-RSS-FromAtom-%{V_xml_rss_fromatom}.tar.gz
-Source56:     http://www.cpan.org/authors/id/D/DB/DBRIAN/XML-SimpleObject-LibXML-%{V_xml_simpleobject_libxml}.tar.gz
-Source57:     http://www.cpan.org/authors/id/P/PA/PAVELH/XML-Sablotron-%{V_xml_sablotron}.tar.gz
-Source58:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/HTML-Selector-XPath-%{V_html_selector_xpath}.tar.gz
-Source59:     http://www.cpan.org/authors/id/M/MI/MIROD/HTML-TreeBuilder-XPath-%{V_html_treebuilder_xpath}.tar.gz
-Source60:     http://www.cpan.org/authors/id/R/RK/RKRIMEN/HTML-TreeBuilder-Select-%{V_html_treebuilder_select}.tar.gz
-Source61:     http://www.cpan.org/authors/id/M/MS/MSISK/HTML-Element-Extended-%{V_html_element_extended}.tar.gz
-Source62:     http://www.cpan.org/authors/id/M/MS/MSISK/HTML-TableExtract-%{V_html_tableextract}.tar.gz
-Source63:     http://www.cpan.org/authors/id/P/PE/PERIGRIN/XML-SAX-Writer-%{V_xml_sax_writer}.tar.gz
-Source64:     http://www.cpan.org/authors/id/R/RB/RBERJON/XML-Filter-BufferText-%{V_xml_filter_buffertext}.tar.gz
+Source29:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
+Source30:     http://www.cpan.org/authors/id/S/SH/SHLOMIF/XML-LibXSLT-%{V_xml_libxslt}.tar.gz
+Source31:     http://www.cpan.org/authors/id/P/PA/PAJAS/XML-XSH2-%{V_xml_xsh2}.tar.gz
+Source32:     http://www.cpan.org/authors/id/T/TJ/TJMATHER/XML-GDOME-%{V_xml_gdome}.tar.gz
+Source33:     http://www.cpan.org/authors/id/M/MI/MIKEWONG/XML-Dumper-%{V_xml_dumper}.tar.gz
+Source34:     http://www.cpan.org/authors/id/P/PD/PDEEGAN/XML-Mini-%{V_xml_mini}.tar.gz
+Source35:     http://www.cpan.org/authors/id/G/GM/GMPASSOS/XML-Smart-%{V_xml_smart}.tar.gz
+Source36:     http://www.cpan.org/authors/id/I/IA/IAMCAL/CSS-%{V_css}.tar.gz
+Source37:     http://www.cpan.org/authors/id/A/AD/ADAMK/CSS-Tiny-%{V_css_tiny}.tar.gz
+Source38:     http://www.cpan.org/authors/id/S/SA/SAMTREGAR/HTML-Template-%{V_html_template}.tar.gz
+Source39:     http://www.cpan.org/authors/id/E/EB/EBRUNI/HTML-Template-Extension-%{V_html_template_extension}.tar.gz
+Source40:     http://www.cpan.org/authors/id/A/AD/ADAMK/HTML-Email-Obfuscate-%{V_html_email_obfuscate}.tar.gz
+Source41:     http://www.cpan.org/authors/id/D/DA/DAPATRICK/XML-Stream-%{V_xml_stream}.tar.gz
+Source42:     http://www.cpan.org/modules/by-module/XML/XML-DT-%{V_xml_dt}.tar.gz
+Source43:     http://www.cpan.org/authors/id/R/RO/RONAN/SVG-%{V_svg}.tar.gz
+Source44:     http://www.cpan.org/authors/id/E/ES/ESSKAR/HTML-Prototype-%{V_html_prototype}.tar.gz
+Source45:     http://www.cpan.org/authors/id/M/MR/MRAMBERG/HTML-Prototype-Useful-%{V_html_prototype_useful}.tar.gz
+Source46:     http://www.cpan.org/authors/id/R/RH/RHUNDT/XML-DOM-Lite-%{V_xml_dom_lite}.tar.gz
+Source47:     http://www.cpan.org/authors/id/M/MI/MIROD/XML-XPathEngine-%{V_xml_xpathengine}.tar.gz
+Source48:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-Elemental-%{V_xml_elemental}.tar.gz
+Source49:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-RSS-Parser-%{V_xml_rss_parser}.tar.gz
+Source50:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-RAI-%{V_xml_rai}.tar.gz
+Source51:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/XML-Atom-%{V_xml_atom}.tar.gz
+Source52:     http://www.cpan.org/authors/id/M/MA/MARKPASC/XML-Atom-Filter-%{V_xml_atom_filter}.tar.gz
+Source53:     http://www.cpan.org/authors/id/T/TI/TIMA/XML-Atom-Syndication-%{V_xml_atom_syndication}.tar.gz
+Source54:     http://www.cpan.org/authors/id/M/MA/MARCUS/XML-RSS-FromAtom-%{V_xml_rss_fromatom}.tar.gz
+Source55:     http://www.cpan.org/authors/id/D/DB/DBRIAN/XML-SimpleObject-LibXML-%{V_xml_simpleobject_libxml}.tar.gz
+Source56:     http://www.cpan.org/authors/id/P/PA/PAVELH/XML-Sablotron-%{V_xml_sablotron}.tar.gz
+Source57:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/HTML-Selector-XPath-%{V_html_selector_xpath}.tar.gz
+Source58:     http://www.cpan.org/authors/id/M/MI/MIROD/HTML-TreeBuilder-XPath-%{V_html_treebuilder_xpath}.tar.gz
+Source59:     http://www.cpan.org/authors/id/R/RK/RKRIMEN/HTML-TreeBuilder-Select-%{V_html_treebuilder_select}.tar.gz
+Source60:     http://www.cpan.org/authors/id/M/MS/MSISK/HTML-Element-Extended-%{V_html_element_extended}.tar.gz
+Source61:     http://www.cpan.org/authors/id/M/MS/MSISK/HTML-TableExtract-%{V_html_tableextract}.tar.gz
+Source62:     http://www.cpan.org/authors/id/P/PE/PERIGRIN/XML-SAX-Writer-%{V_xml_sax_writer}.tar.gz
+Source63:     http://www.cpan.org/authors/id/R/RB/RBERJON/XML-Filter-BufferText-%{V_xml_filter_buffertext}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -219,7 +217,6 @@ PreReq:       sablotron
     - XML::LibXML::Common (%{V_xml_libxml_common})
     - XML::LibXML (%{V_xml_libxml})
     - XML::LibXML::Iterator (%{V_xml_libxml_iterator})
-    - XML::LibXML::XPathContext (%{V_xml_libxml_xpathcontext})
     - XML::XUpdate::LibXML (%{V_xml_xupdate_libxml})
     - XML::SimpleObject::LibXML (%{V_xml_simpleobject_libxml})
 %endif
@@ -369,11 +366,6 @@ PreReq:       sablotron
         version   = %{V_xml_libxml_iterator}
         url       = http://www.cpan.org/authors/id/P/PH/PHISH/
         regex     = XML-LibXML-Iterator-(__VER__)\.tar\.gz
-    }
-    prog perl-xml:XML-LibXML-XPathContext = {
-        version   = %{V_xml_libxml_xpathcontext}
-        url       = http://www.cpan.org/modules/by-module/XML/
-        regex     = XML-LibXML-XPathContext-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXSLT = {
         version   = %{V_xml_libxslt}
@@ -638,7 +630,6 @@ PreReq:       sablotron
     %setup -q -T -D -a 61
     %setup -q -T -D -a 62
     %setup -q -T -D -a 63
-    %setup -q -T -D -a 64
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
     chmod u+w HTML-Prototype-Useful-*/Makefile.PL*
@@ -681,15 +672,15 @@ PreReq:       sablotron
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} --args XMLPREFIX=%{l_prefix} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} --args XMLPREFIX=%{l_prefix} configure build install
 %endif
 %if "%{with_libxslt}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE31} --args XMLPREFIX=%{l_prefix} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE32} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} --args XMLPREFIX=%{l_prefix} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE31} configure build install
 %endif
 %if "%{with_libgdome}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE33} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE32} configure build install
 %endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE33} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE34} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE36} configure build install
@@ -698,10 +689,10 @@ PreReq:       sablotron
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE39} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE40} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE41} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE42} configure build install
 %if "%{with_libxml}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE43} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE42} configure build install
 %endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE43} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE44} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE45} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE46} configure build install
@@ -713,12 +704,11 @@ PreReq:       sablotron
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE52} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE53} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE54} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE55} configure build install
 %if "%{with_libxml}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE56} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE55} configure build install
 %endif
 %if "%{with_sablotron}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE57} \
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE56} \
           --args SABLOTLIBPATH=%{l_prefix}/lib \
           --args SABLOTINCPATH=%{l_prefix}/include \
           --args EXPATLIBPATH=%{l_prefix}/lib \
@@ -726,13 +716,13 @@ PreReq:       sablotron
           --args "LIBS='`%{l_prefix}/bin/sablot-config --libs` -lstdc++'" \
           configure build install
 %endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE57} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE58} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE59} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE60} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE61} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE62} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE63} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE64} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
