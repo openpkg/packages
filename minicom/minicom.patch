@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2011-01-29 12:45:06.000000000 +0100
-+++ configure	2011-01-30 11:06:43.000000000 +0100
-@@ -7820,7 +7820,7 @@
+--- configure.orig	2011-12-27 21:35:43.000000000 +0100
++++ configure	2011-12-29 14:32:33.000000000 +0100
+@@ -8264,7 +8264,7 @@
  
  if test "x$ac_cv_c_compiler_gnu" = xyes
  then
@@ -11,9 +11,9 @@ Index: configure
  
  # this is a hack, if we need getopt_long we also need getopt
 Index: lib/Makefile.in
---- lib/Makefile.in.orig	2011-01-29 12:45:05.000000000 +0100
-+++ lib/Makefile.in	2011-01-30 11:06:24.000000000 +0100
-@@ -188,7 +188,7 @@
+--- lib/Makefile.in.orig	2011-12-27 21:35:42.000000000 +0100
++++ lib/Makefile.in	2011-12-29 14:32:33.000000000 +0100
+@@ -193,7 +193,7 @@
  noinst_LIBRARIES = libport.a
  noinst_HEADERS = libport.h getopt.h
  libport_a_SOURCES = 
@@ -22,7 +22,7 @@ Index: lib/Makefile.in
  all: all-am
  
  .SUFFIXES:
-@@ -243,6 +243,8 @@
+@@ -248,6 +248,8 @@
  @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/snprintf.Po@am__quote@
  @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/usleep.Po@am__quote@
  
@@ -31,10 +31,25 @@ Index: lib/Makefile.in
  .c.o:
  @am__fastdepCC_TRUE@	$(COMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ $<
  @am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/$*.Tpo $(DEPDIR)/$*.Po
+Index: src/main.c
+--- src/main.c.orig	2011-09-30 09:57:00.000000000 +0200
++++ src/main.c	2011-12-29 14:33:46.000000000 +0100
+@@ -112,7 +112,11 @@
+ static void get_alrm(int dummy)
+ {
+   (void)dummy;
++#ifdef ETIME
+   errno = ETIME;
++#else
++  errno = ETIMEDOUT;
++#endif
+   longjmp(albuf, 1);
+ }
+ 
 Index: src/minicom.h
---- src/minicom.h.orig	2010-07-16 10:43:32.000000000 +0200
-+++ src/minicom.h	2011-01-30 11:06:24.000000000 +0100
-@@ -40,6 +40,8 @@
+--- src/minicom.h.orig	2011-09-30 09:57:22.000000000 +0200
++++ src/minicom.h	2011-12-29 14:32:33.000000000 +0100
+@@ -45,6 +45,8 @@
  #include <sys/un.h>
  #endif
  
@@ -45,7 +60,7 @@ Index: src/minicom.h
   * COLS must be equal to or less than MAXCOLS.
 Index: src/port.h
 --- src/port.h.orig	2009-12-12 16:47:47.000000000 +0100
-+++ src/port.h	2011-01-30 11:06:24.000000000 +0100
++++ src/port.h	2011-12-29 14:32:33.000000000 +0100
 @@ -76,4 +76,7 @@
  # define VC_MUSIC 1
  #endif
@@ -55,9 +70,9 @@ Index: src/port.h
 +
  extern char **environ;
 Index: src/updown.c
---- src/updown.c.orig	2010-05-30 22:34:00.000000000 +0200
-+++ src/updown.c	2011-01-30 11:06:24.000000000 +0100
-@@ -419,6 +419,22 @@
+--- src/updown.c.orig	2011-09-07 23:04:32.000000000 +0200
++++ src/updown.c	2011-12-29 14:32:33.000000000 +0100
+@@ -423,6 +423,22 @@
    mcd("");
    timer_update();
  
@@ -82,7 +97,7 @@ Index: src/updown.c
  #if VC_MUSIC
 Index: src/window.c
 --- src/window.c.orig	2010-12-12 14:56:25.000000000 +0100
-+++ src/window.c	2011-01-30 11:06:24.000000000 +0100
++++ src/window.c	2011-12-29 14:32:33.000000000 +0100
 @@ -59,6 +59,7 @@
  #define swap(x, y) { int d = (x); (x) = (y); (y) = d; }
  
