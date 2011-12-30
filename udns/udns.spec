@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      LGPL
-Version:      0.1
-Release:      20101228
+Version:      0.2
+Release:      20111230
 
 #   list of sources
 Source0:      http://www.corpit.ru/mjt/udns/udns-%{version}.tar.gz
