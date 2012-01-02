@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      4.0.0
-Release:      20111222
+Release:      20120102
 
 #   package options
 %option       with_cxx  no
@@ -66,7 +66,6 @@ PreReq:       gcc
     %setup -q
     %{l_shtool} subst \
         -e 's;== "x";= "x";' \
-        -e 's;enable_c++;enable_cxx;' \
         -e 's;\[^-_$as_cr_alnum];[^+-_$as_cr_alnum];' \
         -e 's;\(echo \$ac_feature | sed \)\(.\)\([^\`]*\);\1\2\3 | sed \2s/+/x/g\2;g' \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
@@ -86,11 +85,12 @@ PreReq:       gcc
         --includedir=%{l_prefix}/include/tiff \
         --disable-shared \
         --enable-static \
-        --enable-c++ \
+        --enable-cxx \
         --with-zlib-include-dir=%{l_prefix}/include \
         --with-zlib-lib-dir=%{l_prefix}/lib \
         --with-jpeg-include-dir=%{l_prefix}/include \
         --with-jpeg-lib-dir=%{l_prefix}/lib \
+        --disable-lzma \
         --without-x
     %{l_make} %{l_mflags -O}
 
@@ -120,12 +120,13 @@ PreReq:       gcc
         --includedir=%{l_prefix}/include/tiff \
         --disable-shared \
         --enable-static \
-        --disable-c++ \
+        --disable-cxx \
         --with-zlib-include-dir=%{l_prefix}/include \
         --with-zlib-include-dir=%{l_prefix}/include \
         --with-zlib-lib-dir=%{l_prefix}/lib \
         --with-jpeg-include-dir=%{l_prefix}/include \
         --with-jpeg-lib-dir=%{l_prefix}/lib \
+        --disable-lzma \
         --without-x
     %{l_make} %{l_mflags -O}
 
