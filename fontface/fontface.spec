@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      20100405
-Release:      20100405
+Release:      20120103
 
 #   list of sources
 Source0:      fontface.pl

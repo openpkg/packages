@@ -101,6 +101,7 @@ run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $otf $ttf 2>/dev/nu
 run("$opt->{-fontfixname} $ttf $ttf.new && mv $ttf.new $ttf");
 
 #   convert TTF to EOT
+#   (we use TTF instead of OTF as ttf2eot only accepts TTF)
 verbose("converting font from TTF into EOT format");
 my $eot = $ttf; $eot =~ s/\.ttf$/.eot/;
 run("$opt->{-ttf2eot} <$ttf >$eot");
@@ -110,10 +111,11 @@ verbose("converting font from OTF into SVG format");
 my $svg = $otf; $svg =~ s/\.otf$/.svg/;
 run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $otf $svg 2>/dev/null");
 
-#   convert OTF to WOFF
-verbose("converting font from OTF into WOFF format");
-my $woff = $otf; $woff =~ s/\.otf$/.woff/;
-run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $otf $woff 2>/dev/null");
+#   convert TTF to WOFF
+#   (we use TTF instead of OTF because OTF causes a WOFF which renders strange in IE)
+verbose("converting font from TTF into WOFF format");
+my $woff = $ttf; $woff =~ s/\.ttf$/.woff/;
+run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $woff 2>/dev/null");
 
 #   convert OTF to CUFON
 verbose("converting font from OTF into CUFON format");
