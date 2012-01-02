@@ -1,6 +1,6 @@
 ##
 ##  php.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2011 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2012 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20110827
+Release:      20120102
 
 #   package options
 %option       with_suhosin              no
@@ -452,6 +452,7 @@ PreReq:       tidy
 %endif
 %if "%{with_xml}" == "yes"
         --enable-xml \
+        --enable-xmlreader \
         --enable-libxml \
         --with-libxml-dir=%{l_prefix} \
 %else
