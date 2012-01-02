@@ -1,6 +1,6 @@
 ##
 ##  ttf2eot.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2011 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2012 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100405
+Release:      20120102
 
 #   list of sources
 Source0:      http://ttf2eot.googlecode.com/files/ttf2eot-%{V_dist}.tar.gz
+Patch0:       ttf2eot.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -60,9 +61,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n ttf2eot-%{V_dist}
+    %patch -p0
 
 %build
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags} CXX="%{l_cxx}" CXXFLAGS="%{l_cxxflags} -Wno-multichar"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
