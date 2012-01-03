@@ -170,11 +170,18 @@ my $i = 0; foreach my $var (@vars) { $fontforge->{$var} = $output[$i++] };
 my $font_fullname  = $fontforge->{"fullname"};
 my $font_fontname  = $fontforge->{"fontname"};
 
-#   optionally make the "font-family" include all other "font-*" information
-#   (this is necessary to workaround Opera and IE bugs which require unique
-#   "font-family" when loading multiple fonts of the same family)
+#   optionally make the "font-family" include all other "font-*"
+#   information (this is necessary to workaround Opera and IE bugs which
+#   require unique "font-family" when loading multiple fonts of the same
+#   family) we have to keep the name extension very short as Internet
+#   Explorer ignores all fonts with a name longer than 32 characters.
 if ($opt->{-fullfamily}) {
-    $font_family .= sprintf(" <%s-%s-%s-%s>", $font_style, $font_weight, $font_stretch, $font_variant);
+    my $id = "";
+    $id .= uc(substr($font_style,   0, 1));
+    $id .= uc(substr($font_weight,  0, 1));
+    $id .= uc(substr($font_stretch, 0, 1));
+    $id .= uc(substr($font_variant, 0, 1));
+    $font_family .= " " . $id;
 }
 
 #   generate CSS text snippet

@@ -85,11 +85,11 @@ Do not output any CSS C<local('...')> specifiers with font names
 =item B<-f>, B<--fullfamily>
 
 Break the intentions of CSS and make C<font-family> fully qualified
-by appending " E<lt>style-weight-stretch-variantE<gt>" to its end.
-This workarounds a bug in Opera and some Internet Explorer which
-overload fonts of the same font family (last one or first one just
-wins). Alternatively, and even better, you can use the C<fontface.js>
-JavaScript library to fix the problem under run-time.
+by appending a 4-character "E<lt>style-weight-stretch-variantE<gt>"
+extension to its end. This workarounds a bug in Opera and some Internet
+Explorer which overload fonts of the same font family (last one or
+first one just wins). Alternatively, and even better, you can use the
+C<fontface.js> JavaScript library to fix the problem under run-time.
 
 =item B<--fontforge> I<path-to-fontforge>
 
