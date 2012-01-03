@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2011.07
-%define       V_dist  2011.07
+%define       V_opkg  2011.12
+%define       V_dist  2011.12
 
 #   package information
 Name:         rakudo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20110731
+Release:      20120103
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/rakudo/rakudo/rakudo-%{V_dist}.tar.gz
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, bison
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot >= 3.4.0
-PreReq:       parrot >= 3.4.0
+BuildPreReq:  parrot >= 3.11.0, nqp, gmp, libffi
+PreReq:       parrot >= 3.11.0, nqp, gmp, libffi
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,7 +67,8 @@ AutoReqProv:  no
 
 %build
     %{l_prefix}/bin/perl Configure.pl \
-        --parrot-config=%{l_prefix}/bin/parrot_config
+        --with-parrot=%{l_prefix}/bin/parrot \
+        --with-nqp=%{l_prefix}/bin/nqp
     %{l_make} %{l_mflags}
 
 %install
