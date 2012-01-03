@@ -53,8 +53,9 @@
                             /*  extract font related rules  */
                             var font_family  = "sans-serif";
                             var font_style   = "normal";
-                            var font_weight  = "400";
+                            var font_weight  = "normal";
                             var font_stretch = "normal";
+                            var font_variant = "normal";
                             if (m = rules.match(/font-family:\s*("([^""]+)"|'([^'']+)'|([^\s;}]+))/))
                                 font_family = m[2] || m[3] || m[4];
                             if (m = rules.match(/font-style:\s*("([^""]+)"|'([^'']+)'|([^\s;}]+))/))
@@ -63,6 +64,8 @@
                                 font_weight = m[2] || m[3] || m[4];
                             if (m = rules.match(/font-stretch:\s*("([^""]+)"|'([^'']+)'|([^\s;}]+))/))
                                 font_stretch = m[2] || m[3] || m[4];
+                            if (m = rules.match(/font-variant:\s*("([^""]+)"|'([^'']+)'|([^\s;}]+))/))
+                                font_variant = m[2] || m[3] || m[4];
 
                             /*  special treatment for oblique style  */
                             if (font_style == "oblique") {
@@ -72,7 +75,7 @@
 
                             /*  extend the font-family with the style-weight-stretch tag
                                 and remember the original font-family  */
-                            var tag = font_style + "-" + font_weight + "-" + font_stretch;
+                            var tag = font_style + "-" + font_weight + "-" + font_stretch + "-" + font_variant;
                             cssText = cssText.replace(/src:\s+url\('.+?\.eot'\);/, "");
                             cssText = cssText.replace(/src:\s+url\(.+?\.eot\);/, "");
                             cssText = cssText.replace(/url\('\S+?\.(eot|woff)'\) format\(.+?\),/g, "");
@@ -110,18 +113,18 @@
                     var style = window.getComputedStyle(node, null);
                     var font_family  = style.getPropertyValue("font-family")  || "sans-serif";
                     var font_style   = style.getPropertyValue("font-style")   || "normal";
-                    var font_weight  = style.getPropertyValue("font-weight")  || "400";
+                    var font_weight  = style.getPropertyValue("font-weight")  || "normal";
                     var font_stretch = style.getPropertyValue("font-stretch") || "normal";
 
                     /*  font-weight alias canonicalization  */
-                    if (font_weight == "normal") { font_weight = "400"; }
-                    if (font_weight == "bold")   { font_weight = "700"; }
+                    if    (font_weight == "normal") { font_weight = "400"; }
+                    elsif (font_weight == "bold")   { font_weight = "700"; }
 
                     /*  act on font-family styled elements for which a @font-face was seen  */
                     font_family = font_family.replace(/^"(.+)"$/, "$1").replace(/^'(.+)'$/, "$1");
                     if (typeof font_families[font_family] != "undefined" && font_families[font_family]) {
                         /*  extend the font-family with the style-weight-stretch tag  */
-                        font_family += " " + font_style + "-" + font_weight + "-" + font_stretch + "";
+                        font_family += " " + font_style + "-" + font_weight + "-" + font_stretch + "-" + font_variant;
 
                         /*  apply the font-family (but delay it a little bit to ensure
                             that Opera does not stumple over its feet because we are

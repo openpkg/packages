@@ -22,6 +22,7 @@ B<fontface>
 [B<-s>, B<--simplify> I<em-units>]
 [B<-k>, B<--nokerning>]
 [B<-l>, B<--nolocal>]
+[B<-f>, B<--fullfamily>]
 [B<--fontforge> I<path-to-fontforge>]
 [B<--ttf2eot> I<path-to-ttf2eot>]
 [B<--cufon> I<path-to-cufon>]
@@ -78,7 +79,17 @@ Remove all kerning information.
 
 =item B<-l>, B<--nolocal>
 
-Do not output any CSS C<local('...')> specifiers.
+Do not output any CSS C<local('...')> specifiers with font names
+(only the IE workaround specifier C<local('*')> is omitted).
+
+=item B<-f>, B<--fullfamily>
+
+Break the intentions of CSS and make C<font-family> fully qualified by
+appending " style-weight-stretch-variant" to its end. This workarounds
+a bug in Opera and some Internet Explorer which overload fonts of the
+same font family (last one or first one just wins). Alternatively, and
+even better, you can use the C<fontface.js> JavaScript library to fix
+the problem under run-time.
 
 =item B<--fontforge> I<path-to-fontforge>
 

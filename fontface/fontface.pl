@@ -21,6 +21,7 @@ my $opt = {
     -simplify    => 0,
     -nokerning   => 0,
     -nolocal     => 0,
+    -fullfamily  => 0,
     -fontforge   => '@l_prefix@/bin/fontforge',
     -fontfixname => '@l_prefix@/bin/font-fixname',
     -ttf2eot     => '@l_prefix@/bin/ttf2eot',
@@ -38,6 +39,7 @@ $p->getoptions(
     "s|simplify=i"  => \$opt->{-simplify},
     "k|nokerning"   => \$opt->{-nokerning},
     "l|nolocal"     => \$opt->{-nolocal},
+    "f|fullfamily"  => \$opt->{-fullfamily},
     "fontforge=s"   => \$opt->{-fontforge},
     "fontfixname=s" => \$opt->{-fontfixname},
     "ttf2eot=s"     => \$opt->{-ttf2eot},
@@ -148,6 +150,10 @@ if ($font_weight =~ m/^\d+$/) {
     if ((0+$font_weight) % 100 != 0) {
         $font_weight = "" . POSIX::floor($font_weight);
     }
+
+    #   translate weight to names which have a fixed mapping
+    if    ($font_weight == 400) { $font_weight = "normnal"; }
+    elsif ($font_weight == 700) { $font_weight = "bold";    }
 }
 
 #   determine font name and version via explicit query
@@ -163,6 +169,13 @@ my @output = split(/\r?\n/, $output);
 my $i = 0; foreach my $var (@vars) { $fontforge->{$var} = $output[$i++] };
 my $font_fullname  = $fontforge->{"fullname"};
 my $font_fontname  = $fontforge->{"fontname"};
+
+#   optionally make the "font-family" include all other "font-*" information
+#   (this is necessary to workaround Opera and IE bugs which require unique
+#   "font-family" when loading multiple fonts of the same family)
+if ($opt->{-fullfamily}) {
+    $font_family .= sprintf(" %s-%s-%s-%s", $font_style, $font_weight, $font_stretch, $font_variant);
+}
 
 #   generate CSS text snippet
 my $css = $otf; $css =~ s/\.otf$/.css/;
@@ -187,7 +200,7 @@ else {
 }
 $txt .= "                  url('$woff') format('woff'),\n" .
         "                  url('$otf') format('opentype'),\n" .
-        "                  url('$eot') format('embedded-opentype'),\n" .
+        "                  url('$eot?#iefix') format('embedded-opentype'),\n" .
         "                  url('$ttf') format('truetype'),\n" .
         "                  url('$svg#$font_svgid') format('svg');\n" .
         "    font-style:   $font_style;\n" .
