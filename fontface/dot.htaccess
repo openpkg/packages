@@ -19,7 +19,7 @@ Options -Indexes
     AddType application/x-font-otf        otf
     AddType application/x-font-ttf        ttf
     AddType image/svg+xml                 svg
-    AddType text/json                     cufon
+    AddType text/javascript               cufon
 </IfModule>
 
 #   compress all fonts (except already compressed WOFF)
