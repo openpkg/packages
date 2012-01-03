@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20110827
+Release:      20120103
 
 #   package options
 %option       with_suhosin              no
@@ -456,6 +456,7 @@ PreReq:       tidy
 %endif
 %if "%{with_xml}" == "yes"
         --enable-xml \
+        --enable-xmlreader \
         --enable-libxml \
         --with-libxml-dir=%{l_prefix} \
 %else
