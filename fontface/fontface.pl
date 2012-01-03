@@ -152,8 +152,8 @@ if ($font_weight =~ m/^\d+$/) {
     }
 
     #   translate weight to names which have a fixed mapping
-    if    ($font_weight == 400) { $font_weight = "normnal"; }
-    elsif ($font_weight == 700) { $font_weight = "bold";    }
+    if    ($font_weight == 400) { $font_weight = "normal"; }
+    elsif ($font_weight == 700) { $font_weight = "bold";   }
 }
 
 #   determine font name and version via explicit query
@@ -174,7 +174,7 @@ my $font_fontname  = $fontforge->{"fontname"};
 #   (this is necessary to workaround Opera and IE bugs which require unique
 #   "font-family" when loading multiple fonts of the same family)
 if ($opt->{-fullfamily}) {
-    $font_family .= sprintf(" %s-%s-%s-%s", $font_style, $font_weight, $font_stretch, $font_variant);
+    $font_family .= sprintf(" <%s-%s-%s-%s>", $font_style, $font_weight, $font_stretch, $font_variant);
 }
 
 #   generate CSS text snippet

@@ -1,14 +1,15 @@
 /*
 **  fontface -- Font Preparation for Web usage via CSS @font-face
-**  Copyright (c) 2010 Ralf S. Engelschall <rse@engelschall.com>
+**  Copyright (c) 2010-2012 Ralf S. Engelschall <rse@engelschall.com>
 **  Licensed under GPL <http://www.gnu.org/licenses/gpl.txt>
 **  fontface.js: browser workarounds (language: JavaScript/1.5)
 **
 **  Background:
-**     Opera (even until 10.50b1 (appVersion 9.80) is known to be
-**     buggy when it comes to the @font-face rules. The bug is that is
-**     does only use the font-family as the unique name and not the
-**     combination of font-family+font-style+font-weight+font-stretch.
+**     Opera (even until 10.50b1, appVersion 9.80) is known
+**     to be buggy when it comes to the @font-face rules.
+**     The bug is that is does only use the font-family
+**     as the unique name and not the combination of
+**     font-family+font-style+font-weight+font-stretch+font-variant.
 **     Additionally, the CSS3 font-stretch property is also not
 **     understood at all.
 **
@@ -19,9 +20,10 @@
 **  Workaround:
 **     We walk through all @font-face rules and make copies of
 **     them with a font-family property value including the
-**     font-weight+font-style+font-stretch information. Additionally, we
-**     activate these generated @font-face rules and change the style on
-**     all DOM elements to those generated @font-face rules.
+**     font-weight+font-style+font-stretch+font-variant information.
+**     Additionally, we activate these generated @font-face rules
+**     and change the style on all DOM elements to those generated
+**     @font-face rules.
 **
 **  See Also:
 **     http://dev.opera.com/articles/view/seven-web-fonts-showcases/

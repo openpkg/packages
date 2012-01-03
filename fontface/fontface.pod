@@ -1,6 +1,6 @@
 ##
 ##  fontface -- Font Preparation for Web usage via CSS @font-face
-##  Copyright (c) 2010 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2010-212 Ralf S. Engelschall <rse@engelschall.com>
 ##  Licensed under GPL <http://www.gnu.org/licenses/gpl.txt>
 ##  fontface.pod: Tool Manual Page (language: Perl/POD)
 ##
@@ -84,12 +84,12 @@ Do not output any CSS C<local('...')> specifiers with font names
 
 =item B<-f>, B<--fullfamily>
 
-Break the intentions of CSS and make C<font-family> fully qualified by
-appending " style-weight-stretch-variant" to its end. This workarounds
-a bug in Opera and some Internet Explorer which overload fonts of the
-same font family (last one or first one just wins). Alternatively, and
-even better, you can use the C<fontface.js> JavaScript library to fix
-the problem under run-time.
+Break the intentions of CSS and make C<font-family> fully qualified
+by appending " E<lt>style-weight-stretch-variantE<gt>" to its end.
+This workarounds a bug in Opera and some Internet Explorer which
+overload fonts of the same font family (last one or first one just
+wins). Alternatively, and even better, you can use the C<fontface.js>
+JavaScript library to fix the problem under run-time.
 
 =item B<--fontforge> I<path-to-fontforge>
 
@@ -129,7 +129,7 @@ Use Cufon found under path I<path-to-cufon>.
      </style>
    </head>
    <body>
-      <h1>Komika Text Kaps: VA Lorem Ipsum Dolor Sit Amet Quux</h1>
+      <h1>Lorem Ipsum Dolor Sit Amet Quux</h1>
    </body>
  </head>
 
