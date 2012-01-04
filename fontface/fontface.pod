@@ -23,6 +23,7 @@ B<fontface>
 [B<-k>, B<--nokerning>]
 [B<-l>, B<--nolocal>]
 [B<-f>, B<--fullfamily>]
+[B<--specimen> I<path-to-specimen>]
 [B<--fontforge> I<path-to-fontforge>]
 [B<--ttf2eot> I<path-to-ttf2eot>]
 [B<--cufon> I<path-to-cufon>]
@@ -90,6 +91,10 @@ extension to its end. This workarounds a bug in Opera and some Internet
 Explorer which overload fonts of the same font family (last one or
 first one just wins). Alternatively, and even better, you can use the
 C<fontface.js> JavaScript library to fix the problem under run-time.
+
+=item B<--specimen> I<path-to-specimen>
+
+Use the HTML specimen template under path I<path-to-specimen>.
 
 =item B<--fontforge> I<path-to-fontforge>
 

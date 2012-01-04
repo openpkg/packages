@@ -22,6 +22,7 @@ my $opt = {
     -nokerning   => 0,
     -nolocal     => 0,
     -fullfamily  => 0,
+    -specimen    => '@l_prefix@/share/fontface/fontface.html',
     -fontforge   => '@l_prefix@/bin/fontforge',
     -fontfixname => '@l_prefix@/bin/font-fixname',
     -ttf2eot     => '@l_prefix@/bin/ttf2eot',
@@ -40,6 +41,7 @@ $p->getoptions(
     "k|nokerning"   => \$opt->{-nokerning},
     "l|nolocal"     => \$opt->{-nolocal},
     "f|fullfamily"  => \$opt->{-fullfamily},
+    "specimen=s"    => \$opt->{-specimen},
     "fontforge=s"   => \$opt->{-fontforge},
     "fontfixname=s" => \$opt->{-fontfixname},
     "ttf2eot=s"     => \$opt->{-ttf2eot},
@@ -221,4 +223,17 @@ $txt .= "                  url('$woff') format('woff'),\n" .
 verbose("generating CSS text snippet");
 $txt > io($css);
 print $txt if ($opt->{-verbose});
+
+#   generate HTML specimen page
+verbose("generating HTML specimen page");
+my $html < io($opt->{-specimen});
+$html =~ s/\@font-fullname\@/$font_fullname/sg;
+$html =~ s/\@font-fontname\@/$font_fontname/sg;
+$html =~ s/\@font-family\@/$font_family/sg;
+$html =~ s/\@font-style\@/$font_style/sg;
+$html =~ s/\@font-weight\@/$font_weight/sg;
+$html =~ s/\@font-stretch\@/$font_stretch/sg;
+$html =~ s/\@font-variant\@/$font_variant/sg;
+my $specimen = $otf; $specimen =~ s/\.otf$/.html/;
+$html > io($specimen);
 

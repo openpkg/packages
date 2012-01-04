@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      20120103
-Release:      20120103
+Version:      20120104
+Release:      20120104
 
 #   list of sources
 Source0:      fontface.pl
 Source1:      fontface.pod
 Source2:      fontface.js
-Source3:      dot.htaccess
+Source3:      fontface.html
+Source4:      dot.htaccess
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -75,6 +76,7 @@ PreReq:       perl, perl-sys, fontforge, font-optimizer, ttf2eot, cufon
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE fontface.js} \
         %{SOURCE dot.htaccess} \
+        %{SOURCE fontface.html} \
         $RPM_BUILD_ROOT%{l_prefix}/share/fontface/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
