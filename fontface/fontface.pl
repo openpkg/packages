@@ -227,6 +227,9 @@ print $txt if ($opt->{-verbose});
 #   generate HTML specimen page
 verbose("generating HTML specimen page");
 my $html < io($opt->{-specimen});
+my $xxx = $css;
+$xxx =~ s/^.*\/([^\/]+)$/$1/s;
+$html =~ s/\@font-cssfile\@/$xxx/sg;
 $html =~ s/\@font-fullname\@/$font_fullname/sg;
 $html =~ s/\@font-fontname\@/$font_fontname/sg;
 $html =~ s/\@font-family\@/$font_family/sg;
