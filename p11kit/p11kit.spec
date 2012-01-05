@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      0.8
-Release:      20111025
+Version:      0.10
+Release:      20120105
 
 #   list of sources
 Source0:      http://p11-glue.freedesktop.org/releases/p11-kit-%{version}.tar.gz
@@ -65,14 +65,21 @@ PreReq:       OpenPKG, openpkg >= 20100101
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-shared \
+        --enable-shared \
+        --enable-static \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/pkcs11/pkcs11.conf.example \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/pkcs11/pkcs11.conf
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libp11-kit.la
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libp11-kit.so*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/pkcs11/*'
 
 %files -f files
 
