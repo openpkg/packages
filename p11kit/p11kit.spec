@@ -76,6 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/etc/pkcs11/pkcs11.conf
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libp11-kit.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libp11-kit.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/p11-kit-proxy.so
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
