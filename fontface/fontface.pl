@@ -207,10 +207,10 @@ if (not $opt->{-nolocal}) {
 else {
     $txt .=                   "local('*'),\n";
 }
-$txt .= "                  url('$woff') format('woff'),\n" .
+$txt .= "                  url('$eot?#iefix') format('embedded-opentype'),\n" .
         "                  url('$otf') format('opentype'),\n" .
-        "                  url('$eot?#iefix') format('embedded-opentype'),\n" .
         "                  url('$ttf') format('truetype'),\n" .
+        "                  url('$woff') format('woff'),\n" .
         "                  url('$svg#$font_svgid') format('svg');\n" .
         "    font-style:   $font_style;\n" .
         "    font-weight:  $font_weight;\n" .
