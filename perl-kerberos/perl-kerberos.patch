@@ -44,18 +44,6 @@ Index: Authen-Krb5-Easy-0.90/Makefile.PL
  chomp($krbincs);
  
  WriteMakefile(
-Index: Authen-Krb5-Simple-0.42/Makefile.PL
---- Authen-Krb5-Simple-0.42/Makefile.PL.orig	2009-08-06 04:48:30 +0200
-+++ Authen-Krb5-Simple-0.42/Makefile.PL	2010-01-05 11:24:34 +0100
-@@ -56,7 +56,7 @@
- #
- check_lib_or_exit(
-     lib     => [qw( krb5 )],
--    libpath => \@kr_lib_dirs
-+    libpath => \@krb_lib_dirs
- ) unless($ENV{skip_lib_check});
- 
- # Write out the Makefile
 Index: Krb5-1.9/Makefile.PL
 --- Krb5-1.9/Makefile.PL.orig	2008-03-16 15:59:50 +0100
 +++ Krb5-1.9/Makefile.PL	2010-01-05 11:23:36 +0100
