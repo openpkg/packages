@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_here  20110208
-%define       V_init  2011-02-08
+%define       V_init  2012-01-01
 %define       V_base  2011-02-08
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Archiver
 License:      CPL
 Version:      %{V_here}
-Release:      20110209
+Release:      20120109
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
