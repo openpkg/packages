@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      10.3.9
-Release:      20111222
+Version:      10.3.10
+Release:      20120111
 
 #   list of sources
 Source0:      http://www.newlisp.org/downloads/development/newlisp-%{version}.tgz
