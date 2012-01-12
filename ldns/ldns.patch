@@ -1,18 +1,14 @@
 Index: Makefile.in
---- Makefile.in.orig	2011-09-22 21:55:11.000000000 +0200
-+++ Makefile.in	2011-09-30 08:29:45.000000000 +0200
-@@ -210,14 +210,6 @@
- 	fi
+--- Makefile.in.orig	2012-01-11 14:11:36.000000000 +0100
++++ Makefile.in	2012-01-12 22:55:23.000000000 +0100
+@@ -251,10 +251,6 @@
+ 	test ! -d $(DESTDIR)$(mandir)/man1 || rmdir -p $(DESTDIR)$(mandir)/man1 || echo "ok, dir already gone"
  
- install-manpages:	manpages
--		${INSTALL} -d $(DESTDIR)$(mandir)/man3
--		for f in doc/man/man3/*; do \
--			${INSTALL} -c -m 444 $$f $(DESTDIR)$(mandir)/man3/; \
--		done
--		if [ $(INSTALL_LDNS_CONFIG) = "yes" ] ; then \
--			${INSTALL} -d $(DESTDIR)$(mandir)/man1; \
--			${INSTALL} -c -m 444 packaging/ldns-config.1 $(DESTDIR)$(mandir)/man1/; \
--		fi
+ install-manpages: manpages  @INSTALL_CONFIG_MANPAGE@
+-	${INSTALL} -d $(DESTDIR)$(mandir)/man3
+-	for f in doc/man/man3/*; do \
+-		${INSTALL} -c -m 444 $$f $(DESTDIR)$(mandir)/man3/; \
+-	done
  
- uninstall-manpages:
- 		for i in `cat doc/ldns_manpages`; do \
+ uninstall-manpages: @UNINSTALL_CONFIG_MANPAGE@
+ 	for m in `cat $(srcdir)/ldns/*.h | perl $(srcdir)/doc/doxyparse.pl -m $(srcdir)/doc/function_manpages 2>&1 | grep -v ^doxygen | grep -v ^cat` ; do \
