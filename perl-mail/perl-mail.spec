@@ -34,7 +34,7 @@
 %define       V_mime_explode            0.39
 %define       V_mime_lite               3.028
 %define       V_mime_tools              5.500
-%define       V_mime_types              1.32
+%define       V_mime_types              1.34
 %define       V_user_identity           0.93
 %define       V_email_address           1.893
 %define       V_email_valid             0.185
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120105
+Release:      20120112
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MA/MARKOV/MailTools-%{V_mailtools}.tar.gz
