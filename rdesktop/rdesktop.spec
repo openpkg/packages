@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.7.1
-Release:      20120111
+Release:      20120113
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
@@ -60,14 +60,17 @@ PreReq:       openssl, libiconv
     %setup -q
 
 %build
-    CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lm" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --with-openssl=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
         --with-x=`%{l_rc} --query x11_libdir`/..
     %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
         KEYMAP_PATH=%{l_prefix}/share/rdesktop/keymaps/
 
 %install
