@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.4.8
-Release:      20111116
+Release:      20120113
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
@@ -71,6 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --prefix=%{l_prefix} \
         --without-zlib \
+        --without-bzip2 \
         --disable-shared
     %{l_make} %{l_mflags}
 
