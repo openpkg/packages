@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      3.0.2
-Release:      20111226
+Version:      3.0.3
+Release:      20120113
 
 #   package options
 %option       with_xz   yes
