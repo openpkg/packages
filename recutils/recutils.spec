@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.4
-Release:      20111104
+Version:      1.5
+Release:      20120114
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/recutils/recutils-%{version}.tar.gz
