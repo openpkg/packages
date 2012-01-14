@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    1.0.1
-%define       V_davical 1.0.1
-%define       V_awl     0.50
+%define       V_opkg    1.0.2
+%define       V_davical 1.0.2
+%define       V_awl     0.51
 
 #   package information
 Name:         davical
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120109
+Release:      20120114
 
 #   package options
 %define       with_ssl  no
