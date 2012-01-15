@@ -32,14 +32,14 @@ Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      2.10
-Release:      20111118
+Release:      20120115
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, texinfo, xz
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  pcre
 PreReq:       pcre
 
