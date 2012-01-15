@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      3.0.10
-Release:      20120105
+Release:      20120115
 
 #   package options
 %option       with_cxx   no
@@ -41,8 +41,8 @@ Release:      20120105
 Source0:      ftp://ftp.gnu.org/pub/gnu/gnutls/gnutls-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
