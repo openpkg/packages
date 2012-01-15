@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        System
 License:      BSD
 Version:      0.1.8
-Release:      20120103
+Release:      20120115
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/hroptatyr/dateutils/dateutils-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     Dateutils are a bunch of tools that revolve around fiddling with
