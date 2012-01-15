@@ -31,19 +31,19 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      8.12
-Release:      20110731
+Version:      8.15
+Release:      20120115
 
 #   package options
 %option       with_legacy  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.xz
 Patch0:       coreutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     The GNU Core Utilities are the basic file, shell and text
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog coreutils = {
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/coreutils/
-        regex     = coreutils-(__VER__)\.tar\.(gz|bz2)
+        regex     = coreutils-(__VER__)\.tar\.(gz|bz2|xz)
     }
 
 %prep
@@ -81,7 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         src/Makefile.in
 
 %build
-    CC="%{l_cc}" \
+    CC="%{l_cc} -pthread" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
@@ -92,6 +92,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
         --mandir=%{l_prefix}/man \
+        --enable-threads=posix \
         --program-prefix=g \
         --disable-nls
     %{l_make} %{l_mflags -O}
