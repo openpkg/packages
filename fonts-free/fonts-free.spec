@@ -76,7 +76,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20120105
+Release:      20120115
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -354,7 +354,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     %setup -q -T -D -a 17
     %setup -q -T -D -a 18
     %setup -q -T -D -a 19
-    xz -d -c %{SOURCE20} | %{l_tar} xf -
+    %setup -q -T -D -a 20
     %setup -q -T -D -a 21
     %setup -q -T -D -a 23
     %setup -q -T -D -a 24
