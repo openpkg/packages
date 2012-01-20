@@ -23,7 +23,7 @@
 
 #   package component versions
 %define       V_major     2.2
-%define       V_minor     17
+%define       V_minor     18
 
 #   package information
 Name:         dbmail
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100901
+Release:      20120120
 
 #   package options
 %option       with_fsl    yes
