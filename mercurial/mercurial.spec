@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      2.0.2
-Release:      20120102
+Release:      20120121
 
 #   list of sources
 Source0:      http://mercurial.selenic.com/release/mercurial-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python, python::with_bzip2 = yes
     prog mercurial = {
         version   = %{version}
         url       = http://mercurial.selenic.com/release/
-        regex     = mercurial-(__VER__)\.tar\.gz
+        regex     = mercurial-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
 
 %prep
