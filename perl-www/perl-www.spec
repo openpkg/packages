@@ -94,6 +94,7 @@
 %define       V_http_negotiate                        6.00
 %define       V_http_date                             6.00
 %define       V_lwp_mediatypes                        6.01
+%define       V_http_body                             1.15
 
 #   package information
 Name:         perl-www
@@ -106,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120109
+Release:      20120121
 
 #   package options
 %option       with_curl  no
@@ -182,7 +183,8 @@ Source66:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Message-%{V_http_mes
 Source67:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Negotiate-%{V_http_negotiate}.tar.gz
 Source68:     http://www.cpan.org/authors/id/G/GA/GAAS/HTTP-Date-%{V_http_date}.tar.gz
 Source69:     http://www.cpan.org/authors/id/G/GA/GAAS/LWP-MediaTypes-%{V_lwp_mediatypes}.tar.gz
-Source70:     http://search.cpan.org/CPAN/authors/id/G/GA/GAAS/LWP-Protocol-https-%{V_lwp_protocol_https}.tar.gz
+Source70:     http://www.cpan.org/authors/id/G/GA/GAAS/LWP-Protocol-https-%{V_lwp_protocol_https}.tar.gz
+Source71:     http://www.cpan.org/authors/id/G/GE/GETTY/HTTP-Body-%{V_http_body}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -259,6 +261,7 @@ PreReq:       curl
     - Web::Scraper (%{V_web_scraper})
     - Net::OAuth (%{V_net_oauth})
     - Net::OAuth::Simple (%{V_net_oauth_simple})
+    - HTTP::Body (%{V_http_body})
 
 %track
     prog perl-www:CGI-Application = {
@@ -618,6 +621,11 @@ PreReq:       curl
         url       = http://www.cpan.org/authors/id/G/GA/GAAS/
         regex     = LWP-Protocol-https-(__VER__)\.tar\.gz
     }
+    prog perl-www:HTTP-Body = {
+        version   = %{V_http_body}
+        url       = http://www.cpan.org/authors/id/G/GE/GETTY/
+        regex     = HTTP-Body-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -697,6 +705,7 @@ PreReq:       curl
     %setup -q -T -D -a 68
     %setup -q -T -D -a 69
     %setup -q -T -D -a 70
+    %setup -q -T -D -a 71
     %patch -p0
 
 %build
@@ -776,6 +785,7 @@ PreReq:       curl
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE68} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE69} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE70} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE71} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
