@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      1.2.14
-Release:      20091021
+Version:      1.2.15
+Release:      20120121
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz
