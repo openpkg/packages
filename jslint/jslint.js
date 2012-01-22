@@ -29,7 +29,7 @@ if (typeof readFile === 'undefined') {
         evil       : false, // if eval should be allowed
         forin      : false, // if for in statements need not filter
         fragment   : false, // if HTML fragments should be allowed
-        indent     : 4,     // the indentation factor
+        indent     : 10,    // the indentation factor
         maxerr     : 1000,  // the maximum number of errors to allow
         maxlen     : 256,   // the maximum length of a source line
         newcap     : false, // if constructor names capitalization is ignored
@@ -52,24 +52,35 @@ if (typeof readFile === 'undefined') {
     };
 
     var k;
+    var m
     for (k = 0; k < a.length; k++) {
         if (   a[k].substring(0, 1) != '-'
             && a[k].substring(0, 1) != '+')
             break;
-        if (options[a[k].substring(1)] == undefined) {
+        var name = a[k]
+        var value = name.substring(0, 1) == "+" ? true : false;
+        name = name.substring(1)
+        if ((m = name.match(/^(.+)=(.+)$/))) {
+            name  = m[1]
+            value = m[2]
+        }
+        if (options[name] == undefined) {
             print("jslint: ERROR: invalid command line option \"" + a[k] + "\"");
             quit(1);
         }
-        options[a[k].substring(1)] =
-            (a[k].substring(0, 1) == "+" ? true : false);
+        options[name] = value
     }
 
     var e, i, input;
     if (!a[k]) {
         var o = "";
-        for (opt in options)
-            o += " [+|-" + opt + "]"
-        print("jslint: USAGE: jslint" + o + " file.js");
+        for (opt in options) {
+            if (typeof options[opt] == "boolean")
+                o += " [+|-" + opt + "]"
+            else
+                o += " [+" + opt + "=<value>]"
+        }
+        print("jslint: USAGE: jslint" + o + " <javascript-file>");
         quit(1);
     }
     input = readFile(a[k]);
@@ -91,8 +102,7 @@ if (typeof readFile === 'undefined') {
             }
         }
         quit(2);
-    } else {
+    } else
         quit();
-    }
 }(arguments));
 
