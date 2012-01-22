@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      20111211
-Release:      20111211
+Version:      20120122
+Release:      20120122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jslint/jslint-%{version}.tar.gz

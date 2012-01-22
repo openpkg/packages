@@ -15,35 +15,39 @@ if (typeof readFile === 'undefined') {
 
 (function (a) {
     var options = {
-        adsafe     : false, // if ADsafe should be enforced
-        bitwise    : false, // if bitwise operators should not be allowed
+        bitwise    : false, // if bitwise operators should be allowed
         browser    : false, // if the standard browser globals should be predefined
         cap        : false, // if upper case HTML should be allowed
+        confusion  : false, // if types can be used inconsistently
+        'continue' : false, // if the continuation statement should be tolerated
         css        : false, // if CSS workarounds should be tolerated
         debug      : false, // if debugger statements should be allowed
         devel      : false, // if logging should be allowed (console, alert, etc.)
-        eqeqeq     : true,  // if === should be required
+        eqeq       : false, // if == should be allowed
         es5        : false, // if ES5 syntax should be allowed
         evil       : false, // if eval should be allowed
-        forin      : true,  // if for in statements must filter
+        forin      : false, // if for in statements need not filter
         fragment   : false, // if HTML fragments should be allowed
-        immed      : true,  // if immediate invocations must be wrapped in parens
-        laxbreak   : false, // if line breaks should not be checked
-        newcap     : false, // if constructor names must be capitalized
-        nomen      : true,  // if names should be checked
+        indent     : 10,    // the indentation factor
+        maxerr     : 1000,  // the maximum number of errors to allow
+        maxlen     : 256,   // the maximum length of a source line
+        newcap     : false, // if constructor names capitalization is ignored
+        node       : false, // if Node.js globals should be predefined
+        nomen      : false, // if names may have dangling _
         on         : false, // if HTML event handlers should be allowed
-        onevar     : false, // if only one var statement per function should be allowed
         passfail   : false, // if the scan should stop on first error
-        plusplus   : false, // if increment/decrement should not be allowed
-        regexp     : false, // if the . should not be allowed in regexp literals
+        plusplus   : false, // if increment/decrement should be allowed
+        properties : false, // if all property names must be declared with /*properties*/
+        regexp     : false, // if the . should be allowed in regexp literals
         rhino      : false, // if the Rhino environment globals should be predefined
-        undef      : true,  // if variables should be declared before used
-        safe       : false, // if use of some browser features should be restricted
-        windows    : false, // if MS Windows-specific globals should be predefined
-        strict     : false, // require the "use strict"; pragma
+        undef      : false, // if variables can be declared out of order
+        unparam    : false, // if unused parameters should be tolerated
+        sloppy     : false, // if the 'use strict'; pragma is optional
         sub        : false, // if all forms of subscript notation are tolerated
-        white      : true,  // if strict whitespace rules apply
-        widget     : false  // if the Yahoo Widgets globals should be predefined
+        vars       : false, // if multiple var statements per function should be allowed
+        white      : false, // if sloppy whitespace is tolerated
+        widget     : false, // if the Yahoo Widgets globals should be predefined
+        windows    : false  // if MS Windows-specific globals should be predefined
     };
 
     var k;
@@ -56,14 +60,14 @@ if (typeof readFile === 'undefined') {
             quit(1);
         }
         options[a[k].substring(1)] =
-            (a[k].substring(0, 1) == "-" ? true : false);
+            (a[k].substring(0, 1) == "+" ? true : false);
     }
 
     var e, i, input;
     if (!a[k]) {
         var o = "";
         for (opt in options)
-            o += " [-|+" + opt + "]"
+            o += " [+|-" + opt + "]"
         print("jslint: USAGE: jslint" + o + " file.js");
         quit(1);
     }
