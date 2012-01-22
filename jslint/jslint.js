@@ -29,7 +29,7 @@ if (typeof readFile === 'undefined') {
         evil       : false, // if eval should be allowed
         forin      : false, // if for in statements need not filter
         fragment   : false, // if HTML fragments should be allowed
-        indent     : 10,    // the indentation factor
+        indent     : 4,     // the indentation factor
         maxerr     : 1000,  // the maximum number of errors to allow
         maxlen     : 256,   // the maximum length of a source line
         newcap     : false, // if constructor names capitalization is ignored
