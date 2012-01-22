@@ -15,6 +15,7 @@ if (typeof readFile === 'undefined') {
 
 (function (a) {
     var options = {
+        anon       : false, // if the space may be omitted in anonymous function declarations
         bitwise    : false, // if bitwise operators should be allowed
         browser    : false, // if the standard browser globals should be predefined
         cap        : false, // if upper case HTML should be allowed
