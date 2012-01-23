@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.14
-Release:      20091002
+Version:      0.15
+Release:      20120123
 
 #   list of sources
 Source0:      http://www.complang.org/kelbt/kelbt-%{version}.tar.gz
