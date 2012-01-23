@@ -21,9 +21,9 @@ Index: dirac-1.0.2/Makefile.in
  
  @HAVE_DOXYGEN_FALSE@DOC_DIR = 
  @HAVE_DOXYGEN_TRUE@DOC_DIR = doc
-Index: schroedinger-1.0.10/Makefile.in
---- schroedinger-1.0.10/Makefile.in.orig	2010-10-08 03:28:38.000000000 +0200
-+++ schroedinger-1.0.10/Makefile.in	2010-10-09 09:54:51.000000000 +0200
+Index: schroedinger-1.0.11/Makefile.in
+--- schroedinger-1.0.11/Makefile.in.orig	2010-10-08 03:28:38.000000000 +0200
++++ schroedinger-1.0.11/Makefile.in	2010-10-09 09:54:51.000000000 +0200
 @@ -290,7 +290,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
@@ -33,9 +33,9 @@ Index: schroedinger-1.0.10/Makefile.in
  DISTCHECK_CONFIGURE_FLAGS = --enable-gtk-doc
  DIST_SUBDIRS = schroedinger doc tools testsuite
  EXTRA_DIST = COPYING COPYING.GPL COPYING.LGPL COPYING.MIT COPYING.MPL \
-Index: schroedinger-1.0.10/schroedinger.pc.in
---- schroedinger-1.0.10/schroedinger.pc.in.orig	2010-09-22 22:32:47.000000000 +0200
-+++ schroedinger-1.0.10/schroedinger.pc.in	2010-10-09 09:55:06.000000000 +0200
+Index: schroedinger-1.0.11/schroedinger.pc.in
+--- schroedinger-1.0.11/schroedinger.pc.in.orig	2010-09-22 22:32:47.000000000 +0200
++++ schroedinger-1.0.11/schroedinger.pc.in	2010-10-09 09:55:06.000000000 +0200
 @@ -1,7 +1,7 @@
  prefix=@prefix@
  exec_prefix=@exec_prefix@
@@ -53,9 +53,9 @@ Index: schroedinger-1.0.10/schroedinger.pc.in
 -
 +Cflags: -I${includedir}/schroedinger -I${includedir}
  
-Index: schroedinger-1.0.10/schroedinger/Makefile.in
---- schroedinger-1.0.10/schroedinger/Makefile.in.orig	2010-10-08 03:28:36.000000000 +0200
-+++ schroedinger-1.0.10/schroedinger/Makefile.in	2010-10-09 09:54:51.000000000 +0200
+Index: schroedinger-1.0.11/schroedinger/Makefile.in
+--- schroedinger-1.0.11/schroedinger/Makefile.in.orig	2010-10-08 03:28:36.000000000 +0200
++++ schroedinger-1.0.11/schroedinger/Makefile.in	2010-10-09 09:54:51.000000000 +0200
 @@ -254,7 +254,7 @@
      dir1=`echo "$$dir1" | sed -e "$$sed_rest"`; \
    done; \
