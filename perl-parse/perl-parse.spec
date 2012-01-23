@@ -44,7 +44,7 @@
 %define       V_appconfig_std             1.07
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.06
-%define       V_text_csv_xs               0.85
+%define       V_text_csv_xs               0.86
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.38_02
 %define       V_getopt_attribute          2.101700
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120102
+Release:      20120123
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
