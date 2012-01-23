@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      LGPL
-Version:      2.4.0
-Release:      20100330
+Version:      2.5.0
+Release:      20120123
 
 #   list of sources
 Source0:      http://www.sable.mcgill.ca/software/sootclasses-%{version}.jar
