@@ -24,7 +24,7 @@
 #   package information
 Name:         beecrypt
 Summary:      Cryptography Library
-URL:          http://www.virtualunlimited.com/products/beecrypt/
+URL:          http://beecrypt.sourceforge.net/
 Vendor:       Virtual Unlimited, Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      4.2.1
-Release:      20100107
+Release:      20120124
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
