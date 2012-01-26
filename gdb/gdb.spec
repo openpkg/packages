@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 7.3.1
-%define       V_subdir  7.3.1
+%define       V_tarball 7.4
+%define       V_subdir  7.4
 
 #   package information
 Name:         gdb
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      %{V_tarball}
-Release:      20111211
+Release:      20120126
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{V_tarball}.tar.gz
