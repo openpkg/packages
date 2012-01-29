@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      BSD
-Version:      0.5.1
-Release:      20120117
+Version:      0.5.2
+Release:      20120129
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/duff/duff-%{version}.tar.bz2
