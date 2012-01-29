@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_git       1.7.8.4
+%define       V_git       1.7.9
 %define       V_cogito    0.18.2
 %define       V_stgit     0.14.3
 %define       V_guilt     0.35
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20120119
+Release:      20120129
 
 #   package options
 %option       with_doc     no
@@ -71,8 +71,8 @@ BuildPreReq:  asciidoc, xmlto
 %endif
 BuildPreReq:  bash, perl, diffutils
 PreReq:       bash, perl, diffutils
-BuildPreReq:  zlib, openssl, curl, expat, libiconv
-PreReq:       zlib, openssl, curl, expat, libiconv
+BuildPreReq:  zlib, openssl, curl, expat, libiconv, pcre
+PreReq:       zlib, openssl, curl, expat, libiconv, pcre
 BuildPreReq:  python
 PreReq:       python
 %if "%{with_tig}" == "yes"
@@ -154,21 +154,28 @@ PreReq:       subversion-perl
         echo "PYTHON_PATH           = %{l_prefix}/bin/python"
         echo "NEEDS_CRYPTO_WITH_SSL = YesPlease"
       ) >config.mak
+      ( echo "ac_cv_header_libintl_h=no"
+      ) >config.cache
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       LIBS="-lssl -lcrypto -lz" \
       ./configure \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
+          --with-gitconfig=%{l_prefix}/etc/git/gitconfig \
+          --with-gitattributes=%{l_prefix}/etc/git/gitattributes \
           --with-openssl=%{l_prefix} \
+          --with-libpcre=%{l_prefix} \
           --with-curl=%{l_prefix} \
           --with-expat=%{l_prefix} \
           --with-iconv=%{l_prefix} \
           --with-zlib=%{l_prefix} \
           --with-shell=%{l_prefix}/bin/bash \
           --with-perl=%{l_prefix}/bin/perl \
+          --without-python \
           --without-tcltk \
           --disable-pthreads
       %{l_make} %{l_mflags}
