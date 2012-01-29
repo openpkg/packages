@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_memcached       1.4.6
-%define       V_libmemcached    0.48
+%define       V_memcached       1.4.11
+%define       V_libmemcached    1.0.4
 %define       V_cache_memcached 1.28
 
 #   package information
@@ -37,11 +37,11 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20110716
+Release:      20120129
 
 #   list of sources
 Source0:      http://memcached.googlecode.com/files/memcached-%{V_memcached}.tar.gz
-Source1:      http://download.tangent.org/libmemcached-%{V_libmemcached}.tar.gz
+Source1:      http://launchpad.net/libmemcached/1.0/%{V_libmemcached}/+download/libmemcached-%{V_libmemcached}.tar.gz
 Source2:      http://www.cpan.org/authors/id/B/BR/BRADFITZ/Cache-Memcached-%{V_cache_memcached}.tar.gz
 Source3:      rc.memcached
 Patch0:       memcached.patch
@@ -49,8 +49,8 @@ Patch0:       memcached.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, perl, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libevent, sasl
-PreReq:       libevent, sasl
+BuildPreReq:  libevent, sasl, libexecinfo
+PreReq:       libevent, sasl, libexecinfo
 
 %description
     Memcached is a high-performance, distributed memory object caching
@@ -71,7 +71,7 @@ PreReq:       libevent, sasl
     }
     prog memcached:libmemcached = {
         version   = %{V_libmemcached}
-        url       = http://tangent.org/552/libmemcached.html
+        url       = https://launchpad.net/libmemcached/+download
         regex     = libmemcached-(__VER__)\.tar\.gz
     }
 
@@ -107,6 +107,7 @@ PreReq:       libevent, sasl
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
+      LIBS="-lexecinfo -lm" \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
