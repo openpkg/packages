@@ -35,7 +35,7 @@
 %define       V_plugin_stats          1.8.2
 %define       V_plugin_peterantispam  3.1.4
 %define       V_plugin_hashcash       4.6
-%define       V_plugin_twittergoodies 7.5.2
+%define       V_plugin_twittergoodies 7.5.3
 %define       V_plugin_cumulus        1.23
 
 #   package information
@@ -49,7 +49,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20120126
+Release:      20120131
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
