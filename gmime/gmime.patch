@@ -60,20 +60,6 @@ Index: gmime/gmime-gpg-context.c
  #include <sys/ioctl.h>
  #include <sys/stat.h>
  #include <sys/wait.h>
-Index: gmime/gmime.c
---- gmime/gmime.c.orig	2011-11-05 19:12:01.000000000 +0100
-+++ gmime/gmime.c	2011-12-24 10:15:32.000000000 +0100
-@@ -126,8 +126,10 @@
- 	g_mime_signature_list_get_type ();
- 	g_mime_certificate_get_type ();
- 	g_mime_signature_get_type ();
-+#ifdef ENABLE_CRYPTOGRAPHY
- 	g_mime_gpg_context_get_type ();
- 	g_mime_pkcs7_context_get_type ();
-+#endif
- 	
- 	g_mime_filter_get_type ();
- 	g_mime_filter_basic_get_type ();
 Index: util/list.h
 --- util/list.h.orig	2011-03-05 03:18:09.000000000 +0100
 +++ util/list.h	2011-12-24 10:15:09.000000000 +0100
