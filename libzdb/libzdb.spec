@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL (with exceptions)
 Version:      2.10
-Release:      20111029
+Release:      20120201
 
 #   package options
 %option       with_sqlite         yes
@@ -68,7 +68,7 @@ PreReq:       openssl, postgresql
 %track
     prog libzdb = {
         version   = %{version}
-        url       = http://www.tildeslash.com/libzdb/download.html
+        url       = http://www.tildeslash.com/libzdb/dist/
         regex     = libzdb-(__VER__)\.tar\.gz
     }
 
