@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.8.8
-Release:      20101214
+Version:      2.0.5
+Release:      20120201
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -69,6 +69,7 @@ PreReq:       gmp, libtool
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
         --disable-error-on-warning \
         --disable-shared \
