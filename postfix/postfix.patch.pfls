@@ -1,32 +1,28 @@
-This patch makes Pflogsumm working with the particular format
-of the OSSP fsl based Postfix logfile and additionally allows
-one to specify a more flexible data format.
-
 Index: pflogsumm.1
---- pflogsumm.1.orig	2010-03-20 22:33:26.000000000 +0100
-+++ pflogsumm.1	2010-03-21 09:20:46.000000000 +0100
-@@ -173,6 +173,8 @@
+--- pflogsumm.1.orig	2012-02-01 16:51:14.000000000 +0100
++++ pflogsumm.1	2012-02-02 08:43:17.000000000 +0100
+@@ -171,6 +171,8 @@
  \&
  \&    \-d today       generate report for just today
  \&    \-d yesterday   generate report for just "yesterday"
 +\&    \-d YYYY-MM-DD  generate report for just "YYYY-MM-DD"
 +\&                    (Really takes string Date::Parse will handle)
  \&
- \&    \-\-deferral_detail <cnt>
+ \&    \-\-deferral\-detail <cnt>
  \&
 Index: pflogsumm.pl
---- pflogsumm.pl.orig	2010-03-20 21:00:42.000000000 +0100
-+++ pflogsumm.pl	2010-03-21 09:21:50.000000000 +0100
+--- pflogsumm.pl.orig	2012-02-01 16:34:58.000000000 +0100
++++ pflogsumm.pl	2012-02-02 08:45:44.000000000 +0100
 @@ -10,7 +10,7 @@
  
  =head1 SYNOPSIS
  
 -    pflogsumm.pl -[eq] [-d <today|yesterday>] [--detail <cnt>]
 +    pflogsumm.pl -[eq] [-d <today|yesterday|YYYY-MM-DD>] [--detail <cnt>]
- 	[--bounce_detail <cnt>] [--deferral_detail <cnt>]
- 	[-h <cnt>] [-i|--ignore_case] [--iso_date_time] [--mailq]
- 	[-m|--uucp_mung] [--no_bounce_detail] [--no_deferral_detail]
-@@ -45,6 +45,9 @@
+ 	[--bounce-detail <cnt>] [--deferral-detail <cnt>]
+ 	[-h <cnt>] [-i|--ignore-case] [--iso-date-time] [--mailq]
+ 	[-m|--uucp-mung] [--no-no-msg-size] [--problems-first]
+@@ -43,6 +43,9 @@
  
      -d today       generate report for just today
      -d yesterday   generate report for just "yesterday"
@@ -34,9 +30,9 @@ Index: pflogsumm.pl
 +                   (Actually this will take any date string
 +                   parsable by the perl Date::Parse module)
  
-     --deferral_detail <cnt>
+     --deferral-detail <cnt>
  
-@@ -400,6 +403,7 @@
+@@ -398,6 +401,7 @@
  use strict;
  use locale;
  use Getopt::Long;
@@ -44,18 +40,18 @@ Index: pflogsumm.pl
  eval { require Date::Calc };
  my $hasDateCalc = $@ ? 0 : 1;
  
-@@ -636,8 +640,8 @@
+@@ -639,8 +643,8 @@
  	--$msgMon;
      }
  
--    unless((($cmd, $qid) = $logRmdr =~ m#^(?:postfix|$syslogName)/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
+-    unless((($cmd, $qid) = $logRmdr =~ m#^(?:postfix|$syslogName)(?:/(?:smtps|submission))?/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
 -           (($cmd, $qid) = $logRmdr =~ m#^((?:postfix)(?:-script)?)(?:\[\d+\])?: ([^:\s]+)#o) == 2)
-+    unless((($cmd, $qid) = $logRmdr =~ m#^<[a-z]+>\s+(?:postfix|$syslogName)/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
++    unless((($cmd, $qid) = $logRmdr =~ m#^<[a-z]+>\s+(?:postfix|$syslogName)(?:/(?:smtps|submission))?/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
 +           (($cmd, $qid) = $logRmdr =~ m#^<[a-z]+>\s+((?:postfix)(?:-script)?)(?:\[\d+\])?: ([^:\s]+)#o) == 2)
      {
  	#print UNPROCD "$_";
  	next;
-@@ -1507,11 +1511,11 @@
+@@ -1514,11 +1518,11 @@
  	# Back up to yesterday
  	$time -= ((localtime($time))[2] + 2) * 3600;
      } elsif($dateOpt ne "today") {
