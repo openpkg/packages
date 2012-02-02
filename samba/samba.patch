@@ -1,18 +1,35 @@
 Index: source3/configure
---- source3/configure.orig	2009-07-03 13:46:28 +0200
-+++ source3/configure	2009-07-19 13:39:21 +0200
-@@ -78688,7 +78689,7 @@
- 	LIBWBCLIENT_SHARED_TARGET=bin/libwbclient.$SHLIBEXT
- 	LIBWBCLIENT_STATIC_TARGET=bin/libwbclient.a
- 	LIBWBCLIENT_SOVER=0
+--- source3/configure.orig	2012-01-29 20:41:30.000000000 +0100
++++ source3/configure	2012-02-02 08:41:54.000000000 +0100
+@@ -6661,6 +6661,7 @@
+ SAMBA_CPPFLAGS="${SAMBA_CPPFLAGS} -I${srcdir-.}/../lib/replace"
+ SAMBA_CPPFLAGS="${SAMBA_CPPFLAGS} ${TEVENT_CFLAGS}"
+ SAMBA_CPPFLAGS="${SAMBA_CPPFLAGS} -I${srcdir-.}/librpc"
++SAMBA_CPPFLAGS="${SAMBA_CPPFLAGS} -I${srcdir-.}/../lib/iniparser/src"
+ SAMBA_CPPFLAGS="${SAMBA_CPPFLAGS} -I${srcdir-.}/.."
+ 
+ SAMBA_CONFIGURE_CPPFLAGS="${SAMBA_CPPFLAGS} -I${srcdir-.}/../lib/popt"
+@@ -35839,7 +35840,7 @@
+ 	LIBWBCLIENT_FULLVER=0
+ 	LIBWBCLIENT_SHARED_TARGET_SOVER=$LIBWBCLIENT_SHARED_TARGET.$LIBWBCLIENT_SOVER
+ 	LIBWBCLIENT_SHARED_TARGET_FULLVER=$LIBWBCLIENT_SHARED_TARGET.$LIBWBCLIENT_FULLVER
 -	if test $BLDSHARED = true -a x"$HAVE_WINBIND" = x"yes" -a x"$BUILD_LIBWBCLIENT_SHARED" = x"yes"; then
 +	if false; then
  		NSS_MODULES="${WINBIND_NSS} ${WINBIND_WINS_NSS}"
  		## Only worry about libwbclient if we have shared
  		# library support
+@@ -40319,6 +40320,8 @@
+ 	CFLAGS="-I../lib/zlib $CFLAGS"
+ 
+ fi
++LIBWBCLIENT_STATIC=$LIBWBCLIENT_STATIC_TARGET
++LIBWBCLIENT_SHARED=$LIBWBCLIENT_STATIC_TARGET
+ 
+ 
+ # Check whether --enable-dmalloc was given.
 Index: source3/lib/sysquotas_4A.c
---- source3/lib/sysquotas_4A.c.orig	2009-07-03 13:21:14 +0200
-+++ source3/lib/sysquotas_4A.c	2009-07-19 13:37:58 +0200
+--- source3/lib/sysquotas_4A.c.orig	2012-01-29 20:40:43.000000000 +0100
++++ source3/lib/sysquotas_4A.c	2012-02-01 23:21:43.000000000 +0100
 @@ -71,6 +71,10 @@
  #define dqb_curinodes	dqb_curfiles
  #endif
