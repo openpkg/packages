@@ -34,7 +34,7 @@
 %define       V_class_methodmaker        2.18
 %define       V_class_returnvalue        0.55
 %define       V_class_xpath              1.4
-%define       V_class_autouse            2.00
+%define       V_class_autouse            2.01
 %define       V_class_accessor           0.34
 %define       V_class_accessor_assert    1.41
 %define       V_class_accessor_chained   0.01
@@ -51,7 +51,7 @@
 %define       V_data_locations           5.5
 %define       V_data_swap                0.08
 %define       V_data_flow                1.02
-%define       V_data_table               1.54
+%define       V_data_table               1.58_v4
 %define       V_data_compare             1.22
 %define       V_data_dumper_simple       0.11
 %define       V_data_hierarchy           0.34
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120121
+Release:      20120204
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
