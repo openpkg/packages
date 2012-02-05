@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.22
-Release:      20120201
+Release:      20120205
 
 #   package options
 %option       with_mpm_prefork          yes
