@@ -51,7 +51,7 @@
 %define       V_data_locations           5.5
 %define       V_data_swap                0.08
 %define       V_data_flow                1.02
-%define       V_data_table               1.58_v4
+%define       V_data_table               1.59
 %define       V_data_compare             1.22
 %define       V_data_dumper_simple       0.11
 %define       V_data_hierarchy           0.34
@@ -60,7 +60,7 @@
 %define       V_object_realize_later     0.18
 %define       V_object_multitype         0.05
 %define       V_object_lexical           0.02
-%define       V_params_validate          1.00
+%define       V_params_validate          1.01
 %define       V_startup                  0.103
 %define       V_string_divert            0.96
 %define       V_test                     1.25
@@ -79,7 +79,7 @@
 %define       V_clone_pp                 1.02
 %define       V_data_page                2.02
 %define       V_data_page_pageset        1.02
-%define       V_want                     0.18
+%define       V_want                     0.20
 %define       V_class_insideout          1.10
 %define       V_class_trait              0.31
 %define       V_hash_merge               0.12
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120204
+Release:      20120206
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
