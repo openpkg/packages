@@ -1,18 +1,18 @@
 Index: Makedefs.in
---- Makedefs.in.orig	2012-01-20 22:49:02.000000000 +0100
-+++ Makedefs.in	2012-02-04 10:23:39.000000000 +0100
-@@ -233,7 +233,6 @@
+--- Makedefs.in.orig	2011-05-04 06:28:00.000000000 +0200
++++ Makedefs.in	2012-02-06 20:54:27.000000000 +0100
+@@ -273,7 +273,6 @@
  # Rules...
  #
  
 -.SILENT:
- .SUFFIXES:	.1 .1.gz .1m .1m.gz .3 .3.gz .5 .5.gz .7 .7.gz .8 .8.gz .a .c .cxx .h .man .o .gz
+ .SUFFIXES:	.1 .1.gz .1m .1m.gz .3 .3.gz .5 .5.gz .7 .7.gz .8 .8.gz .a .c .cxx .h .man .o .32.o .64.o .gz
  
  .c.o:
 Index: configure
---- configure.orig	2012-02-03 19:38:48.000000000 +0100
-+++ configure	2012-02-04 10:22:49.000000000 +0100
-@@ -12354,7 +12354,7 @@
+--- configure.orig	2012-02-05 19:56:16.000000000 +0100
++++ configure	2012-02-06 08:51:08.000000000 +0100
+@@ -11867,7 +11867,7 @@
  
  if test x$cachedir = x; then
  	if test "x$uname" = xDarwin; then
@@ -21,7 +21,7 @@ Index: configure
  	else
  		CUPS_CACHEDIR="$localstatedir/cache/cups"
  	fi
-@@ -12508,9 +12508,9 @@
+@@ -12021,9 +12021,9 @@
  
  
  # Longer-term spool data
@@ -34,9 +34,9 @@ Index: configure
  
  
 Index: scheduler/main.c
---- scheduler/main.c.orig	2012-01-13 23:12:04.000000000 +0100
-+++ scheduler/main.c	2012-02-04 10:22:49.000000000 +0100
-@@ -396,6 +396,25 @@
+--- scheduler/main.c.orig	2011-05-18 22:44:16.000000000 +0200
++++ scheduler/main.c	2012-02-06 08:51:08.000000000 +0100
+@@ -397,6 +397,25 @@
  
      chdir("/");
  
