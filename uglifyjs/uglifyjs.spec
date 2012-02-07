@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_version 1.2
-%define       V_hash    58d3600
+%define       V_version 1.2.5
+%define       V_hash    f5f3870
 
 #   package information
 Name:         uglifyjs
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        Languages
 License:      BSD
 Version:      %{V_version}
-Release:      20111210
+Release:      20120207
 
 #   list of sources
 Source0:      https://download.github.com/mishoo-UglifyJS-v%{V_version}-0-g%{V_hash}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, w3m
 PreReq:       OpenPKG, openpkg >= 20100101, node
 
 %description
@@ -60,11 +60,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %setup -q -n mishoo-UglifyJS-%{V_hash}
 
 %build
+   HOME=`pwd` w3m -dump README.html >uglifyjs.1
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs
+        $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs \
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
     %{l_shtool} install -c -m 755 \
         -e 's;#! /usr/bin/env node;#!%{l_prefix}/bin/node;' \
         -e 's;require("uglify-js");require("%{l_prefix}/lib/uglifyjs/uglify-js");' \
@@ -74,6 +76,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         uglify-js.js $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs/
     %{l_shtool} install -c -m 644 \
         lib/*.js $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs/
+    %{l_shtool} install -c -m 644 \
+        uglifyjs.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
