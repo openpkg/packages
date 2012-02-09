@@ -25,6 +25,7 @@
 %define       V_python        2.7
 %define       V_pygments      1.4
 %define       V_configobj     4.7.2
+%define       V_python_gflags 2.0
 
 #   package information
 Name:         python-text
@@ -37,11 +38,12 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20120128
+Release:      20120209
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
 Source1:      http://www.voidspace.org.uk/downloads/configobj-%{V_configobj}.zip
+Source2:      http://python-gflags.googlecode.com/files/python-gflags-%{V_python_gflags}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
@@ -61,10 +63,16 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = http://www.voidspace.org.uk/python/configobj.html
         regex     = configobj-(__VER__)\.tar\.gz
     }
+    prog python-text:python-gflags = {
+        version   = %{V_python_gflags}
+        url       = http://code.google.com/p/python-gflags/downloads/list
+        regex     = python-gflags-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
 
@@ -77,6 +85,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd configobj-%{V_configobj}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd python-gflags-%{V_python_gflags}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
