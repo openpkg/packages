@@ -194,3 +194,8 @@
     Publisher: Google
     Author:    Christian Robertson
 
+  o Font:      PT
+    Homepage:  http://www.paratype.com/public/
+    Publisher: ParaType
+    Author:    Olga Umpeleva, Vladimir Yefimov, Alexandra Korolkova, Isabella Chaeva 
+

@@ -64,6 +64,7 @@
 %define       V_amble         1.00000
 %define       V_ubuntu        0.69
 %define       V_roboto        4.0
+%define       V_pt            20120211
 
 #   package information
 Name:         fonts-free
@@ -76,7 +77,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20120201
+Release:      20120211
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -123,8 +124,11 @@ Source40:     http://download.openpkg.org/components/versioned/fonts-free/tiresi
 Source41:     http://download.openpkg.org/components/versioned/fonts-free/Amble-%{V_amble}.tar.gz
 Source42:     http://font.ubuntu.com/download/ubuntu-font-family-%{V_ubuntu}+ufl.zip
 Source43:     http://download.openpkg.org/components/versioned/fonts-free/Roboto-Fonts-%{V_roboto}.zip
-Source44:     fonts-free.txt
-Source45:     fonts-free.conf
+Source44:     http://download.openpkg.org/components/versioned/fonts-free/PTSerif-%{V_pt}.zip
+Source45:     http://download.openpkg.org/components/versioned/fonts-free/PTSans-%{V_pt}.zip
+Source46:     http://download.openpkg.org/components/versioned/fonts-free/PTMono-%{V_pt}.zip
+Source47:     fonts-free.txt
+Source48:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, cabextract
@@ -332,6 +336,11 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = Roboto-Fonts-(__VER__)\.zip
     }
+    prog fonts-free:pt = {
+        version   = %{V_pt}
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
+        regex     = PTSerif-(__VER__)\.zip
+    }
 
 %prep
     (
@@ -376,6 +385,9 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     %setup -q -T -D -a 41
     %setup -q -T -D -a 42
     %setup -q -T -D -a 43
+    %setup -q -T -D -a 44
+    %setup -q -T -D -a 45
+    %setup -q -T -D -a 46
 
 %build
 
@@ -632,6 +644,12 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Roboto
     cp Roboto*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Roboto/
+
+    #   install font: PT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/PT
+    cp PT*.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/PT/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
