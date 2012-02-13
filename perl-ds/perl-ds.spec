@@ -55,7 +55,7 @@
 %define       V_heap                       0.80
 %define       V_graph                      0.94
 %define       V_algorithm_permute          0.12
-%define       V_hash_multivalue            0.10
+%define       V_hash_multivalue            0.11
 
 #   package information
 Name:         perl-ds
@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120121
+Release:      20120213
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{V_bit_vector}.tar.gz
