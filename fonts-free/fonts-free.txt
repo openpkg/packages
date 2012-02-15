@@ -199,3 +199,8 @@
     Publisher: ParaType
     Author:    Olga Umpeleva, Vladimir Yefimov, Alexandra Korolkova, Isabella Chaeva 
 
+  o Font:      Open Sans
+    Homepage:  http://en.wikipedia.org/wiki/Open_Sans
+    Publisher: Ascender
+    Author:    Steve Matteson
+
