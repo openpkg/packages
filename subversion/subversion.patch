@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2011-10-20 19:42:25.000000000 +0200
-+++ configure	2011-11-16 12:19:04.000000000 +0100
-@@ -5945,6 +5945,11 @@
+--- configure.orig	2012-02-10 16:45:29.000000000 +0100
++++ configure	2012-02-15 10:31:57.000000000 +0100
+@@ -5956,6 +5956,11 @@
        ac_sub_cache_file="$ac_dots$cache_file" ;;
      esac
  
@@ -13,30 +13,10 @@ Index: configure
      # The eval makes quoting arguments work.
      if eval $SHELL $ac_abs_srcdir/configure $ac_configure_args --cache-file=$ac_sub_cache_file --srcdir=$ac_abs_srcdir --with-apr=$apr_config --with-apr-util=$apu_config
      then :
-Index: subversion/libsvn_ra_svn/cyrus_auth.c
---- subversion/libsvn_ra_svn/cyrus_auth.c.orig	2011-10-10 20:48:53.000000000 +0200
-+++ subversion/libsvn_ra_svn/cyrus_auth.c	2011-11-16 12:19:04.000000000 +0100
-@@ -171,10 +171,13 @@
- 
- static svn_error_t *sasl_init_cb(void *baton, apr_pool_t *pool)
- {
--  if (svn_ra_svn__sasl_common_init(pool) != APR_SUCCESS
--      || sasl_client_init(NULL) != SASL_OK)
-+  int result;
-+  if (svn_ra_svn__sasl_common_init(pool) != APR_SUCCESS)
-     return svn_error_create(SVN_ERR_RA_NOT_AUTHORIZED, NULL,
--                            _("Could not initialize the SASL library"));
-+                            _("Could not initialize the SASL library (APR failure)"));
-+  if ((result = sasl_client_init(NULL)) != SASL_OK)
-+    return svn_error_create(SVN_ERR_RA_NOT_AUTHORIZED, NULL,
-+                            sasl_errstring(result, NULL, NULL));
-   return SVN_NO_ERROR;
- }
- 
 Index: subversion/mod_dav_svn/repos.c
---- subversion/mod_dav_svn/repos.c.orig	2011-08-04 23:58:42.000000000 +0200
-+++ subversion/mod_dav_svn/repos.c	2011-11-16 12:20:04.000000000 +0100
-@@ -3495,6 +3495,7 @@
+--- subversion/mod_dav_svn/repos.c.orig	2012-02-02 17:13:30.000000000 +0100
++++ subversion/mod_dav_svn/repos.c	2012-02-15 10:31:57.000000000 +0100
+@@ -3507,6 +3507,7 @@
                */
                ap_fputs(output, bb,
                         " </ul>\n <hr noshade><em>Powered by "
@@ -46,7 +26,7 @@ Index: subversion/mod_dav_svn/repos.c
                         "</a> version " SVN_VERSION "."
 Index: subversion/svnserve/cyrus_auth.c
 --- subversion/svnserve/cyrus_auth.c.orig	2011-06-23 18:43:25.000000000 +0200
-+++ subversion/svnserve/cyrus_auth.c	2011-11-16 12:19:04.000000000 +0100
++++ subversion/svnserve/cyrus_auth.c	2012-02-15 10:31:57.000000000 +0100
 @@ -110,7 +110,7 @@
    status = svn_ra_svn__sasl_common_init(pool);
    if (status)
@@ -67,7 +47,7 @@ Index: subversion/svnserve/cyrus_auth.c
  }
 Index: subversion/svnserve/main.c
 --- subversion/svnserve/main.c.orig	2011-06-21 20:00:13.000000000 +0200
-+++ subversion/svnserve/main.c	2011-11-16 12:19:04.000000000 +0100
++++ subversion/svnserve/main.c	2012-02-15 10:31:57.000000000 +0100
 @@ -59,6 +59,10 @@
  
  #include "server.h"
