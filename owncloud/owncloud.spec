@@ -51,9 +51,12 @@ PreReq:       apache-php::with_sqlite = yes
 PreReq:       apache-php::with_curl = yes
 PreReq:       apache-php::with_json = yes
 PreReq:       apache-php::with_xml = yes
+PreReq:       apache-php::with_simplexml = yes
 PreReq:       apache-php::with_zip = yes
 PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_session = yes
+PreReq:       apache-php::with_ctype = yes
+PreReq:       apache-php::with_dom = yes
 
 %description
     ownCloud enables universal access to files through the widely
@@ -86,6 +89,7 @@ PreReq:       apache-php::with_session = yes
         $RPM_BUILD_ROOT%{l_prefix}/lib/owncloud \
         $RPM_BUILD_ROOT%{l_prefix}/var/owncloud/data \
         $RPM_BUILD_ROOT%{l_prefix}/var/owncloud/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/owncloud/run/session \
         $RPM_BUILD_ROOT%{l_prefix}/var/owncloud/log
 
     #   install default ownCloud configuration
@@ -125,7 +129,10 @@ PreReq:       apache-php::with_session = yes
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/owncloud/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*/*'
 
 %files -f files
 
