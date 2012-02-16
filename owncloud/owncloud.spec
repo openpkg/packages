@@ -53,6 +53,7 @@ PreReq:       apache-php::with_json = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_zip = yes
 PreReq:       apache-php::with_mbstring = yes
+PreReq:       apache-php::with_session = yes
 
 %description
     ownCloud enables universal access to files through the widely
@@ -93,7 +94,11 @@ PreReq:       apache-php::with_mbstring = yes
         $RPM_BUILD_ROOT%{l_prefix}/etc/owncloud/config.php
 
     #   install default Apache webserver configuration
+    l_hostname=`%{l_shtool} echo -e %h`
+    l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@l_hostname@;$l_hostname;g" \
+        -e "s;@l_domainname@;$l_domainname;g" \
         %{SOURCE owncloud-apache.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/owncloud/
 
     #   remove nasty files
