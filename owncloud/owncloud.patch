@@ -1,0 +1,19 @@
+Index: owncloud/config/config.sample.php
+--- owncloud/config/config.sample.php.orig	2012-01-29 14:50:19.000000000 +0100
++++ owncloud/config/config.sample.php	2012-02-09 14:35:39.000000000 +0100
+@@ -6,12 +6,12 @@
+ "installed" => false,
+ "dbtype" => "sqlite",
+ "dbname" => "owncloud",
+-"dbuser" => "",
+-"dbpassword" => "",
++"dbuser" => "owncloud",
++"dbpassword" => "owncloud",
+ "dbhost" => "",
+ "dbtableprefix" => "",
+ "forcessl" => false,
+ "enablebackup" => false,
+-// "datadirectory" => ""
++"datadirectory" => "@l_prefix@/var/owncloud/data"
+ );
+ ?>
