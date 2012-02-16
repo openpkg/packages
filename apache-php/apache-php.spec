@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20120206
+Release:      20120216
 
 #   package options
 %option       with_suhosin              no
@@ -366,8 +366,8 @@ PreReq:       tidy
 %if "%{with_calendar}" == "yes"
         --enable-calendar \
 %endif
-        --without-sqlite \
 %if "%{with_sqlite}" == "yes"
+        --with-sqlite \
         --with-pdo-sqlite=%{l_prefix} \
 %else
         --without-pdo-sqlite \
