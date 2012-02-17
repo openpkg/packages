@@ -32,7 +32,10 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      3.0.0
-Release:      20120216
+Release:      20120217
+
+#   package options
+%option       with_ldap  no
 
 #   list of sources
 Source0:      http://owncloud.org/releases/owncloud-%{version}.tar.bz2
@@ -57,6 +60,10 @@ PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_ctype = yes
 PreReq:       apache-php::with_dom = yes
+%if "%{with_ldap}" == "yes"
+PreReq:       apache-php::with_mhash = yes
+PreReq:       apache-php::with_openldap = yes
+%endif
 
 %description
     ownCloud enables universal access to files through the widely

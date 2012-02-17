@@ -12,17 +12,17 @@
     owncloud_log_rotepilog="true"
 
 %common
-    owncloud_apache_cfgfile="@l_prefix@/etc/owncloud/owncloud-apache.conf"
-    owncloud_apache_pidfile="@l_prefix@/var/owncloud/run/owncloud-apache.pid"
-    owncloud_apache_logfile="@l_prefix@/var/owncloud/log/owncloud-access.log"
+    owncloud_cfgfile="@l_prefix@/etc/owncloud/owncloud-apache.conf"
+    owncloud_pidfile="@l_prefix@/var/owncloud/run/owncloud-apache.pid"
+    owncloud_logfile="@l_prefix@/var/owncloud/log/owncloud-access.log"
 
 %status -u @l_susr@ -o
     owncloud_usable="no"
     owncloud_active="no"
-    @l_prefix@/sbin/apache -t -f $owncloud_apache_cfgfile 2>/dev/null && \
+    @l_prefix@/sbin/apache -t -f $owncloud_cfgfile 2>/dev/null && \
         owncloud_usable="yes"
-    [ -f $owncloud_apache_pidfile ] && \
-        kill -0 `cat $owncloud_apache_pidfile` && \
+    [ -f $owncloud_pidfile ] && \
+        kill -0 `cat $owncloud_pidfile` && \
         owncloud_active="yes"
     echo "owncloud_enable=\"$owncloud_enable\""
     echo "owncloud_usable=\"$owncloud_usable\""
@@ -31,13 +31,13 @@
 %start -u @l_susr@
     rcService owncloud enable yes || exit 0
     rcService owncloud active yes && exit 0
-    @l_prefix@/sbin/apache -f $owncloud_apache_cfgfile
+    @l_prefix@/sbin/apache -f $owncloud_cfgfile
 
 %stop -u @l_susr@
     rcService owncloud enable yes || exit 0
     rcService owncloud active no  && exit 0
-    [ -f $owncloud_apache_pidfile ] && \
-        kill -TERM `cat $owncloud_apache_pidfile`
+    [ -f $owncloud_pidfile ] && \
+        kill -TERM `cat $owncloud_pidfile`
     sleep 2
 
 %restart -u @l_susr@
@@ -48,14 +48,14 @@
 %reload -u @l_susr@
     rcService owncloud enable yes || exit 0
     rcService owncloud active no  && exit 0
-    @l_prefix@/sbin/apache -f $owncloud_apache_cfgfile -k graceful
+    @l_prefix@/sbin/apache -f $owncloud_cfgfile -k graceful
 
 %daily -u @l_susr@
     rcService owncloud enable yes || exit 0
     shtool rotate -f \
         -n $owncloud_log_rotsteps -s $owncloud_log_rotminsize -d \
-        -z $owncloud_log_rotcomplevel -o @l_susr@ -g @l_mgrp@ -m 644 \
+        -z $owncloud_log_rotcomplevel -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "$owncloud_log_rotprolog" \
         -E "$owncloud_log_rotepilog; rc owncloud reload" \
-        $owncloud_apache_logfile
+        $owncloud_logfile
 
