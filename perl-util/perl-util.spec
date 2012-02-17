@@ -72,7 +72,7 @@
 %define       V_fields_aliased           1.05
 %define       V_contize                  0.3
 %define       V_memoize                  1.01
-%define       V_path_class               0.24
+%define       V_path_class               0.25
 %define       V_anydata                  0.10
 %define       V_ootools                  2.21
 %define       V_clone                    0.31
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120211
+Release:      20120217
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
