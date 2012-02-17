@@ -1,6 +1,34 @@
+Index: owncloud/apps/user_ldap/user_ldap.php
+--- owncloud/apps/user_ldap/user_ldap.php.orig	2012-01-29 14:50:19.000000000 +0100
++++ owncloud/apps/user_ldap/user_ldap.php	2012-02-17 15:29:39.000000000 +0100
+@@ -150,19 +150,19 @@
+ 	public function getUsers()
+ 	{
+ 		if(!$this->configured)
+-		return false;
++		return array();
+ 	
+ 		// connect to server
+ 		$ds = $this->getDs();
+ 		if( !$ds )
+-			return false;
++			return array();
+ 	
+ 		// get users
+-		$filter = 'objectClass=person';
+-		$sr = ldap_search( $this->getDs(), $this->ldap_base, $filter );
++		$filter = str_replace('%uid', "*", $this->ldap_filter);
++		$sr = ldap_search( $this->getDs(), $this->ldap_base, $filter, array(strtolower($this->ldap_display_name)), 0, 100, 10);
+ 		$entries = ldap_get_entries( $this->getDs(), $sr );
+ 		if( $entries['count'] == 0 )
+-			return false;
++			return array();
+ 		else {
+ 			$users = array();
+ 			foreach($entries as $row) {
 Index: owncloud/config/config.sample.php
 --- owncloud/config/config.sample.php.orig	2012-01-29 14:50:19.000000000 +0100
-+++ owncloud/config/config.sample.php	2012-02-09 14:35:39.000000000 +0100
++++ owncloud/config/config.sample.php	2012-02-17 15:26:18.000000000 +0100
 @@ -6,12 +6,12 @@
  "installed" => false,
  "dbtype" => "sqlite",
