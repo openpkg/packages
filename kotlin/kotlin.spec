@@ -44,7 +44,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     Kotlin is a general purpose programming language, which is running
-    on the JVM.
+    on the JVM. It was developed by JetBrains as an alternative to Java.
 
 %track
     prog kotlin = {
