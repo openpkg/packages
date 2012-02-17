@@ -60,8 +60,8 @@ PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_ctype = yes
 PreReq:       apache-php::with_dom = yes
-%if "%{with_ldap}" == "yes"
 PreReq:       apache-php::with_mhash = yes
+%if "%{with_ldap}" == "yes"
 PreReq:       apache-php::with_openldap = yes
 %endif
 
