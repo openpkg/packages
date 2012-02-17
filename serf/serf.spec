@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      1.0.0
-Release:      20111116
+Version:      1.0.1
+Release:      20120217
 
 #   list of sources
 Source0:      http://serf.googlecode.com/files/serf-%{version}.tar.bz2
