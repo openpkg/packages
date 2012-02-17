@@ -22,9 +22,10 @@
 ##
 
 #   package version
-%define       V_bup    0.24b
-%define       V_git    92b297d
-%define       V_dir    d8d6406
+%define       V_opkg   0.25rc1
+%define       V_bup    0.25-rc1
+%define       V_git    ff8576a
+%define       V_dir    4525252
 
 #   package information
 Name:         bup
@@ -36,11 +37,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      %{V_bup}
-Release:      20110406
+Version:      %{V_opkg}
+Release:      20120217
 
 #   list of sources
-Source0:      https://download.github.com/apenwarr-bup-bup-%{V_bup}-0-g%{V_git}.zip
+Source0:      http://download.github.com/apenwarr-bup-bup-%{V_bup}-0-g%{V_git}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
