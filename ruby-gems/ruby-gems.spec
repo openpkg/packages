@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_rubygem          1.8.16
+%define       V_rubygem          1.8.17
 %define       V_rubygem_area_id  126
-%define       V_rubygem_file_id  75833
+%define       V_rubygem_file_id  75856
 
 #   package information
 Name:         ruby-gems
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_rubygem}
-Release:      20120211
+Release:      20120218
 
 #   list of sources
 Source0:      http://rubyforge.org/frs/download.php/%{V_rubygem_file_id}/rubygems-%{V_rubygem}.tgz
