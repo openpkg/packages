@@ -45,10 +45,14 @@ Release:      20120218
 Source0:      http://www.sudo.ws/sudo/dist/sudo-%{version}.tar.gz
 Source1:      rc.sudo
 Source2:      fsl.sudo
+Source3:      sudo.conf
+Source4:      sudoers
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  zlib
+PreReq:       zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -119,9 +123,12 @@ PreReq:       openldap
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/sudo \
-        --with-noexec=%{l_prefix}/libexec/sudo/sudo_noexec.so \
+        --libexecdir=%{l_prefix}/libexec/sudo \
+        --with-plugindir=%{l_prefix}/libexec/sudo/plugin \
+        --with-noexec=%{l_prefix}/libexec/sudo/helper/sudo_noexec.so \
         --with-logpath=%{l_prefix}/var/sudo/sudo.log \
         --with-timedir=%{l_prefix}/var/sudo \
+        --enable-zlib=%{l_prefix} \
 %if "%{with_fsl}" == "yes"
         --with-logging=syslog \
 %else
@@ -185,6 +192,11 @@ PreReq:       openldap
         %{SOURCE fsl.sudo} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
+    #   install default configuration file
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE sudo.conf} %{SOURCE sudoers} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/sudo/
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -192,9 +204,11 @@ PreReq:       openldap
         '%attr(4111,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/sudo' \
         '%attr(4111,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/sudoedit' \
         '%attr(0111,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/visudo' \
-        '%attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/sudoers.so' \
+        '%attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/sudo/plugin/sudoers.so' \
         '%attr(0700,%{l_susr},%{l_mgrp}) %dir %{l_prefix}/var/sudo' \
-        '%config %attr(0400,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudoers'
+        '%config %attr(0400,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudo.conf' \
+        '%config %attr(0400,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudoers' \
+        '%config %attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudoers.d'
 
 %files -f files
 
