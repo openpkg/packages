@@ -23,8 +23,8 @@
 
 #   versions of individual parts
 %define       V_perl                                  5.14
-%define       V_libwww_perl                           6.03
-%define       V_lwp_protocol_https                    6.02
+%define       V_libwww_perl                           6.04
+%define       V_lwp_protocol_https                    6.03
 %define       V_uri                                   1.59
 %define       V_uri_fetch                             0.09
 %define       V_uri_find                              20111103
@@ -91,7 +91,7 @@
 %define       V_net_oauth                             0.28
 %define       V_net_oauth_simple                      1.5
 %define       V_http_message                          6.03
-%define       V_http_negotiate                        6.00
+%define       V_http_negotiate                        6.01
 %define       V_http_date                             6.01
 %define       V_lwp_mediatypes                        6.02
 %define       V_http_body                             1.15
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120217
+Release:      20120219
 
 #   package options
 %option       with_curl  no
