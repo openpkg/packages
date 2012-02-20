@@ -1,0 +1,61 @@
+Index: src/sort.c
+--- src/sort.c.orig	2012-02-19 13:54:57.000000000 +0100
++++ src/sort.c	2012-02-20 21:47:03.000000000 +0100
+@@ -42,7 +42,7 @@
+ static int sort_type;
+ 
+ static int sort_dir_list(const void *one, const void *two);
+-#if defined(_WIN32) || defined(__APPLE__)
++#if defined(_WIN32) || defined(__APPLE__) || defined(__FreeBSD__)
+ #ifndef TEST
+ static
+ #endif
+@@ -95,14 +95,14 @@
+ 	if(!cfg.sort_numbers)
+ 		return strcmp(s, t);
+ 	else
+-#if defined(_WIN32) || defined(__APPLE__)
++#if defined(_WIN32) || defined(__APPLE__) || defined(__FreeBSD__)
+ 		return vercmp(s, t);
+ #else
+ 		return strverscmp(s, t);
+ #endif
+ }
+ 
+-#if defined(_WIN32) || defined(__APPLE__)
++#if defined(_WIN32) || defined(__APPLE__) || defined(__FreeBSD__)
+ #ifndef TEST
+ static
+ #endif
+Index: src/utils.c
+--- src/utils.c.orig	2012-02-19 13:54:57.000000000 +0100
++++ src/utils.c	2012-02-20 21:46:15.000000000 +0100
+@@ -43,7 +43,7 @@
+ #include <sys/wait.h> /* waitpid() */
+ #endif
+ 
+-#if !defined(_WIN32) && !defined(__APPLE__)
++#if !defined(_WIN32) && !defined(__APPLE__) && !defined(__FreeBSD__)
+ #include <mntent.h> /* getmntent() */
+ #endif
+ 
+@@ -535,7 +535,7 @@
+ int
+ is_on_slow_fs(const char *full_path)
+ {
+-#if defined(_WIN32) || defined(__APPLE__)
++#if defined(_WIN32) || defined(__APPLE__) || defined(__FreeBSD__)
+ 	return 0;
+ #else
+ 	FILE *f;
+Index: src/utils.h
+--- src/utils.h.orig	2012-02-19 13:54:57.000000000 +0100
++++ src/utils.h	2012-02-20 21:45:56.000000000 +0100
+@@ -24,6 +24,7 @@
+ #include <windef.h>
+ #endif
+ 
++#include <stdio.h>
+ #include <regex.h>
+ 
+ #include <limits.h> /* PATH_MAX */
