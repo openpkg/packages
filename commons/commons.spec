@@ -31,7 +31,7 @@
 %define       V_lang          2.6
 %define       V_launcher      1.1
 %define       V_logging       1.1.1
-%define       V_net           3.0.1
+%define       V_net           3.1
 
 #   package information
 Name:         commons
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Libraries
 License:      Apache
 Version:      0
-Release:      20111009
+Release:      20120223
 
 #   list of sources
 Source0:      http://www.apache.org/dist/commons/beanutils/binaries/commons-beanutils-%{V_beanutils}-bin.tar.gz
