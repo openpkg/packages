@@ -1,7 +1,7 @@
 Index: SConstruct
---- SConstruct.orig	2011-09-07 18:06:10.000000000 +0200
-+++ SConstruct	2011-11-12 08:15:38.000000000 +0100
-@@ -287,10 +287,7 @@
+--- SConstruct.orig	2012-02-24 09:15:17.000000000 +0100
++++ SConstruct	2012-02-24 09:16:50.000000000 +0100
+@@ -292,11 +292,7 @@
  V8_EXTRA_FLAGS = {
    'gcc': {
      'all': {
@@ -9,11 +9,12 @@ Index: SConstruct
 -                       '-Werror',
 -                       '-W',
 -                       '-Wno-unused-parameter',
+-                       '-Woverloaded-virtual',
 +      'WARNINGFLAGS': ['-Wno-unused-parameter',
                         '-Wnon-virtual-dtor']
      },
      'os:win32': {
-@@ -382,7 +379,7 @@
+@@ -391,7 +387,7 @@
  DTOA_EXTRA_FLAGS = {
    'gcc': {
      'all': {
@@ -22,7 +23,7 @@ Index: SConstruct
        'CCFLAGS': GCC_DTOA_EXTRA_CCFLAGS
      }
    },
-@@ -806,14 +803,14 @@
+@@ -822,14 +818,14 @@
        'LIBS': ['pthread'],
      },
      'os:freebsd': {
