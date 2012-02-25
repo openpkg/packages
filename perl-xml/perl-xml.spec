@@ -71,7 +71,7 @@
 %define       V_xml_xpath               1.13
 %define       V_xml_xpath_simple        0.05
 %define       V_xml_xpathengine         0.13
-%define       V_xml_xsh2                2.1.5
+%define       V_xml_xsh2                2.1.6
 %define       V_xml_xslt                0.50_2
 %define       V_xml_xupdate_libxml      0.6.0
 %define       V_xml_dumper              0.81
@@ -99,7 +99,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120117
+Release:      20120225
 
 #   package options
 %option       with_libxml            no
