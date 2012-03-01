@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      2.0.2
-Release:      20111217
+Version:      2.0.3
+Release:      20120301
 
 #   list of sources
 Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{version}.tar.gz
