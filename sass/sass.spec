@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 3.1.11
-%define       V_rev  92
-%define       V_git  4c3357a
+%define       V_dist 3.1.15
+%define       V_git  8a7194a
 
 #   package information
 Name:         sass
@@ -36,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      %{V_dist}.%{V_rev}
-Release:      20111211
+Version:      %{V_dist}
+Release:      20120303
 
 #   list of sources
-Source0:      https://download.github.com/nex3-sass-%{V_dist}-%{V_rev}-g%{V_git}.tar.gz
+Source0:      https://download.github.com/nex3-sass-%{V_dist}-g%{V_git}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
