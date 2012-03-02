@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0
-Release:      20120302
+Release:      20120303
 
 #   list of sources
 Source0:      http://rubygems.org/downloads/chunky_png-%{V_chunky_png}.gem
 Source1:      http://rubygems.org/downloads/oily_png-%{V_oily_png}.gem
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ruby, ruby-gems
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ruby
 PreReq:       OpenPKG, openpkg >= 20100101, ruby
 BuildPreReq:  ruby-spec
 PreReq:       ruby-spec
