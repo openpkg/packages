@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0
-Release:      20120302
+Release:      20120303
 
 #   list of sources
 Source0:      http://rubygems.org/downloads/rspec-%{V_rspec}.gem
@@ -49,7 +49,7 @@ Source3:      http://rubygems.org/downloads/rspec-mocks-%{V_rspec_mocks}.gem
 Source4:      http://rubygems.org/downloads/diff-lcs-%{V_diff_lcs}.gem
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ruby, ruby-gems
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ruby
 PreReq:       OpenPKG, openpkg >= 20100101, ruby
 
 %description
