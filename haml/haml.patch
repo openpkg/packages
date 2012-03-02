@@ -1,0 +1,10 @@
+Index: lib/sass.rb
+--- lib/sass.rb.orig	2011-11-22 21:49:38.000000000 +0100
++++ lib/sass.rb	2012-03-02 19:17:46.000000000 +0100
+@@ -4,5 +4,5 @@
+ require 'haml'
+ 
+ unless Haml::Util.try_sass
+-  load Haml::Util.scope('vendor/sass/lib/sass.rb')
++  load Haml::Util.scope('sass/sass.rb')
+ end

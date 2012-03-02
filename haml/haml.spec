@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      3.1.4
-Release:      20111130
+Release:      20120302
 
 #   list of sources
 Source0:      http://files.rubyforge.vm.bytemark.co.uk/haml/haml-%{version}.tar.gz
+Patch0:       haml.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -55,6 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
 
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
 
