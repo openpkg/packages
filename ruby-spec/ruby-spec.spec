@@ -73,7 +73,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
 %build
 
 %install
-    export GEM_HOME=$RPM_BUILD_ROOT%{l_prefix}/lib/ruby/gems/1.9.1
+    RUBY_VERSION=`%{l_prefix}/bin/gem which rubygems | sed -e 's;.*/\([^/]*\)/rubygems\.rb$;\1;'`
+    export GEM_HOME=$RPM_BUILD_ROOT%{l_prefix}/lib/ruby/gems/$RUBY_VERSION
     %{l_shtool} mkdir -f -p -m 755 $GEM_HOME
     %{l_prefix}/bin/gem install --local %{SOURCE diff-lcs-%{V_diff_lcs}.gem}
     %{l_prefix}/bin/gem install --local %{SOURCE rspec-mocks-%{V_rspec_mocks}.gem}
