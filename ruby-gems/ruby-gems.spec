@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_rubygem}
-Release:      20120218
+Release:      20120303
 
 #   list of sources
 Source0:      http://rubyforge.org/frs/download.php/%{V_rubygem_file_id}/rubygems-%{V_rubygem}.tgz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
 
 %install
     %{l_prefix}/bin/ruby setup.rb install \
-        --destdir=$RPM_BUILD_ROOT%{l_prefix} \
+        --destdir=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
