@@ -73,7 +73,6 @@ PreReq:       fontconfig
 
 %prep
     %setup -q
-    exit 0
     %patch -p0
     %{l_shtool} subst \
         -e 's;[ \t]*/usr/local/lib${libsuff};;g' \
