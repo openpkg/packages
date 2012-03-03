@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      1.2.0
-Release:      20110403
+Version:      1.2.1
+Release:      20120303
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/libpipeline/libpipeline-%{version}.tar.gz
