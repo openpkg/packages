@@ -32,7 +32,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.8.4p2
-Release:      20120301
+Release:      20120303
 
 #   package options
 %option       with_fsl    yes
@@ -206,9 +206,9 @@ PreReq:       openldap
         '%attr(0111,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/visudo' \
         '%attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/sudo/plugin/sudoers.so' \
         '%attr(0700,%{l_susr},%{l_mgrp}) %dir %{l_prefix}/var/sudo' \
-        '%config %attr(0400,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudo.conf' \
-        '%config %attr(0400,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudoers' \
-        '%config %attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudoers.d'
+        '%config(noreplace) %attr(0400,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudo.conf' \
+        '%config(noreplace) %attr(0400,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudoers' \
+        '%attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudoers.d'
 
 %files -f files
 
