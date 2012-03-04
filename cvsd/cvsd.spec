@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SCM
 License:      GPL
-Version:      1.0.22
-Release:      20110613
+Version:      1.0.23
+Release:      20120304
 
 #   package options
 %option       with_fsl  yes
