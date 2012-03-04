@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_memcache           3.0.6
-%define       V_memcached          2.0.0b2
+%define       V_memcached          2.0.1
 
 #   package information
 Name:         php-memcached
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      20101004
-Release:      20110625
+Version:      20120304
+Release:      20120304
 
 #   package options
 %option       with_apache  no
