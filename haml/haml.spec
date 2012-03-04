@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      3.1.4
-Release:      20120302
+Release:      20120304
 
 #   list of sources
 Source0:      http://files.rubyforge.vm.bytemark.co.uk/haml/haml-%{version}.tar.gz
