@@ -63,7 +63,7 @@
 %define       V_tiresias      20100417
 %define       V_amble         1.00000
 %define       V_ubuntu        0.69
-%define       V_roboto        4.0
+%define       V_roboto        20111129
 %define       V_pt            20120211
 %define       V_opensans      20120215
 
@@ -78,7 +78,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20120215
+Release:      20120305
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -124,7 +124,7 @@ Source39:     http://www.dotcolon.net/DL/font/vegur_L_R_M_B_%{V_vegur}.zip
 Source40:     http://download.openpkg.org/components/versioned/fonts-free/tiresias-%{V_tiresias}.tar.gz
 Source41:     http://download.openpkg.org/components/versioned/fonts-free/Amble-%{V_amble}.tar.gz
 Source42:     http://font.ubuntu.com/download/ubuntu-font-family-%{V_ubuntu}+ufl.zip
-Source43:     http://download.openpkg.org/components/versioned/fonts-free/Roboto-Fonts-%{V_roboto}.zip
+Source43:     https://dl-ssl.google.com/android/design/Roboto_Hinted_%{V_roboto}.zip
 Source44:     http://download.openpkg.org/components/versioned/fonts-free/PTSerif-%{V_pt}.zip
 Source45:     http://download.openpkg.org/components/versioned/fonts-free/PTSans-%{V_pt}.zip
 Source46:     http://download.openpkg.org/components/versioned/fonts-free/PTMono-%{V_pt}.zip
@@ -335,8 +335,8 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     }
     prog fonts-free:roboto = {
         version   = %{V_roboto}
-        url       = http://download.openpkg.org/components/versioned/fonts-free/
-        regex     = Roboto-Fonts-(__VER__)\.zip
+        url       = http://developer.android.com/design/style/typography.html
+        regex     = Roboto_Hinted_(__VER__)\.zip
     }
     prog fonts-free:pt = {
         version   = %{V_pt}
@@ -650,7 +650,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     #   install font: Roboto
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Roboto
-    cp Roboto*.ttf \
+    cp Roboto_Hinted_*/Roboto*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Roboto/
 
     #   install font: PT
