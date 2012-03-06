@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Monitoring
 License:      PD
-Version:      1.8.4
-Release:      20080101
+Version:      1.8.5
+Release:      20120306
 
 #   list of sources
 Source0:      http://www.adaptive-enterprises.com.au/~d/software/pktstat/pktstat-%{version}.tar.gz
