@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      0.6.5
-Release:      20111118
+Version:      0.7
+Release:      20120307
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/optipng/optipng-%{version}.tar.gz
+Patch0:       optipng.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -58,6 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc} %{l_cflags -O}" ./configure
@@ -68,9 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        src/optipng $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/optipng/optipng $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        man/optipng.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/optipng.man.txt $RPM_BUILD_ROOT%{l_prefix}/man/man1/optipng.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
