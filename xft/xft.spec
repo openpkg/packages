@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      2.2.0
-Release:      20101030
+Version:      2.3.0
+Release:      20120308
 
 #   list of sources
 Source0:      http://xorg.freedesktop.org/releases/individual/lib/libXft-%{version}.tar.bz2
