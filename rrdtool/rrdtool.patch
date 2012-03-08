@@ -1,6 +1,6 @@
-Index: RRDTool-OO-0.31/Makefile.PL
---- RRDTool-OO-0.31/Makefile.PL.orig	2010-01-09 00:50:31.000000000 +0100
-+++ RRDTool-OO-0.31/Makefile.PL	2012-01-17 19:09:17.000000000 +0100
+Index: RRDTool-OO-0.32/Makefile.PL
+--- RRDTool-OO-0.32/Makefile.PL.orig	2010-06-26 05:32:42.000000000 +0200
++++ RRDTool-OO-0.32/Makefile.PL	2012-03-08 10:57:56.000000000 +0100
 @@ -10,52 +10,12 @@
      }
  };
@@ -54,18 +54,18 @@ Index: RRDTool-OO-0.31/Makefile.PL
                           RRDs          => 0,
                           }, # e.g., Module::Name => 1.1
      $ExtUtils::MakeMaker::VERSION >= 6.50 ? (%$meta_merge) : (),
-Index: RRDTool-OO-0.31/lib/RRDTool/OO.pm
---- RRDTool-OO-0.31/lib/RRDTool/OO.pm.orig	2010-05-26 02:26:34.000000000 +0200
-+++ RRDTool-OO-0.31/lib/RRDTool/OO.pm	2012-01-17 19:09:17.000000000 +0100
-@@ -5,7 +5,6 @@
- use warnings;
+Index: RRDTool-OO-0.32/lib/RRDTool/OO.pm
+--- RRDTool-OO-0.32/lib/RRDTool/OO.pm.orig	2012-03-07 17:29:01.000000000 +0100
++++ RRDTool-OO-0.32/lib/RRDTool/OO.pm	2012-03-08 21:30:51.000000000 +0100
+@@ -6,7 +6,6 @@
  use Carp;
  use RRDs;
+ use Data::Dumper;
 -use Log::Log4perl qw(:easy);
  
- our $VERSION = '0.31';
+ our $VERSION = '0.32';
  
-@@ -189,7 +188,7 @@
+@@ -203,7 +202,7 @@
          # Check if we got all mandatory parameters
      for(@{$ref->{mandatory}}) {
          if(! exists $options_hash{$_}) {
@@ -74,7 +74,7 @@ Index: RRDTool-OO-0.31/lib/RRDTool/OO.pm
                  "Mandatory parameter '$_' not set " .
                  "in $method() (@{[%mandatory]}) (@$options)");
          }
-@@ -201,7 +200,7 @@
+@@ -215,7 +214,7 @@
          for(keys %options_hash) {
              if(! exists $optional{$_} and
                 ! exists $mandatory{$_}) {
@@ -85,7 +85,7 @@ Index: RRDTool-OO-0.31/lib/RRDTool/OO.pm
          }
 Index: bindings/perl-shared/Makefile.PL
 --- bindings/perl-shared/Makefile.PL.orig	2011-12-15 17:07:05.000000000 +0100
-+++ bindings/perl-shared/Makefile.PL	2012-01-17 19:11:59.000000000 +0100
++++ bindings/perl-shared/Makefile.PL	2012-03-08 10:57:56.000000000 +0100
 @@ -20,32 +20,7 @@
  		) : ()
  	);
@@ -122,7 +122,7 @@ Index: bindings/perl-shared/Makefile.PL
  		'NAME'         => 'RRDs',
 Index: bindings/python/setup.py
 --- bindings/python/setup.py.orig	2008-03-15 11:39:48.000000000 +0100
-+++ bindings/python/setup.py	2012-01-17 19:09:17.000000000 +0100
++++ bindings/python/setup.py	2012-03-08 10:57:56.000000000 +0100
 @@ -47,7 +47,7 @@
            Extension(
              "rrdtoolmodule",
@@ -133,9 +133,9 @@ Index: bindings/python/setup.py
              include_dirs=[include_dir],
            )
 Index: configure
---- configure.orig	2012-01-16 15:44:36.000000000 +0100
-+++ configure	2012-01-17 19:12:44.000000000 +0100
-@@ -25351,7 +25351,7 @@
+--- configure.orig	2012-01-24 11:09:06.000000000 +0100
++++ configure	2012-03-08 10:57:56.000000000 +0100
+@@ -25560,7 +25560,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -144,7 +144,7 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -25540,7 +25540,7 @@
+@@ -25749,7 +25749,7 @@
  
  fi
  if test "x$ac_cv_header_pango_pango_h" = x""yes; then
@@ -153,7 +153,7 @@ Index: configure
  fi
  
  
-@@ -25603,7 +25603,7 @@
+@@ -25812,7 +25812,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -162,7 +162,7 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -25891,13 +25891,13 @@
+@@ -26100,13 +26100,13 @@
   if test "x""" != "x"; then
     CPPFLAGS="$CPPFLAGS -I"""
   fi
@@ -179,7 +179,7 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -26086,7 +26086,7 @@
+@@ -26295,7 +26295,7 @@
  
  fi
  if test "x$ac_cv_header_glib_h" = x""yes; then
@@ -188,7 +188,7 @@ Index: configure
  fi
  
  
-@@ -26149,7 +26149,7 @@
+@@ -26358,7 +26358,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -197,7 +197,7 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -29500,9 +29500,9 @@
+@@ -29709,9 +29709,9 @@
  $as_echo_n "checking for headers required to compile python extensions... " >&6; }
  py_prefix=`$PYTHON -c "import sys; print sys.prefix"`
  py_exec_prefix=`$PYTHON -c "import sys; print sys.exec_prefix"`
@@ -211,7 +211,7 @@ Index: configure
  save_CPPFLAGS="$CPPFLAGS"
 Index: src/rrd_daemon.c
 --- src/rrd_daemon.c.orig	2011-12-16 08:29:44.000000000 +0100
-+++ src/rrd_daemon.c	2012-01-17 19:09:17.000000000 +0100
++++ src/rrd_daemon.c	2012-03-08 10:57:56.000000000 +0100
 @@ -105,7 +105,7 @@
  #include <tcpd.h>
  #endif /* HAVE_LIBWRAP */
@@ -222,8 +222,8 @@ Index: src/rrd_daemon.c
  
  #define RRDD_LOG(severity, ...) \
 Index: src/rrd_open.c
---- src/rrd_open.c.orig	2012-01-16 15:40:06.000000000 +0100
-+++ src/rrd_open.c	2012-01-17 19:09:17.000000000 +0100
+--- src/rrd_open.c.orig	2012-01-24 11:08:48.000000000 +0100
++++ src/rrd_open.c	2012-03-08 10:57:56.000000000 +0100
 @@ -296,7 +296,7 @@
  #endif
      if (rdwr & RRD_CREAT)
