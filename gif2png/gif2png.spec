@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      GPL
-Version:      2.5.5
-Release:      20120129
+Version:      2.5.6
+Release:      20120308
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
