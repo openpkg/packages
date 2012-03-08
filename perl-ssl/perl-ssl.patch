@@ -1,6 +1,6 @@
-Index: Crypt-SSLeay-0.58_01/Makefile.PL
---- Crypt-SSLeay-0.58_01/Makefile.PL.orig	2010-09-08 21:05:00.000000000 +0200
-+++ Crypt-SSLeay-0.58_01/Makefile.PL	2010-12-19 20:36:45.000000000 +0100
+Index: Crypt-SSLeay-0.59_01/Makefile.PL
+--- Crypt-SSLeay-0.59_01/Makefile.PL.orig	2010-09-08 21:05:00.000000000 +0200
++++ Crypt-SSLeay-0.59_01/Makefile.PL	2010-12-19 20:36:45.000000000 +0100
 @@ -279,17 +279,7 @@
  }
  
