@@ -1,6 +1,6 @@
-Index: Crypt-SSLeay-0.59_01/Makefile.PL
---- Crypt-SSLeay-0.59_01/Makefile.PL.orig	2010-09-08 21:05:00.000000000 +0200
-+++ Crypt-SSLeay-0.59_01/Makefile.PL	2010-12-19 20:36:45.000000000 +0100
+Index: Crypt-SSLeay-0.59_02/Makefile.PL
+--- Crypt-SSLeay-0.59_02/Makefile.PL.orig	2010-09-08 21:05:00.000000000 +0200
++++ Crypt-SSLeay-0.59_02/Makefile.PL	2010-12-19 20:36:45.000000000 +0100
 @@ -279,17 +279,7 @@
  }
  
@@ -20,9 +20,9 @@ Index: Crypt-SSLeay-0.59_01/Makefile.PL
  }
  
  sub print_ssl_dir_not_found {
-Index: IO-Socket-SSL-1.58/SSL.pm
---- IO-Socket-SSL-1.58/SSL.pm.orig	2010-12-09 09:32:07.000000000 +0100
-+++ IO-Socket-SSL-1.58/SSL.pm	2010-12-19 20:36:20.000000000 +0100
+Index: IO-Socket-SSL-1.59/SSL.pm
+--- IO-Socket-SSL-1.59/SSL.pm.orig	2010-12-09 09:32:07.000000000 +0100
++++ IO-Socket-SSL-1.59/SSL.pm	2010-12-19 20:36:20.000000000 +0100
 @@ -629,10 +629,7 @@
  
  sub read {
