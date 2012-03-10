@@ -43,12 +43,12 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, config
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
-    Recode converts files between various character sets and surfaces.
+    This is a small utility for PATH manipulations.
 
 %track
     prog path = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/path/
+        url       = http://members.pcug.org.au/~dbell/
         regex     = path-(__VER__)\.tar\.gz
     }
 
