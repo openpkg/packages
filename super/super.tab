@@ -1,0 +1,19 @@
+##
+##  super.tab -- super(1) configuration
+##
+
+:global patterns=shell
+
+:if $PATTERNS == shell :global arg1-99="[[-/:+.,_a-zA-Z0-9]]"
+:if $PATTERNS != shell :global arg1-99="^[-/:+.,_a-zA-Z0-9]*$$"
+
+:global logfile=@l_prefix@/var/super/super.log loguid=@l_susr@
+
+:global renewtime=y
+
+:define Admins :@l_sgrp@ :operator foo bar quux
+
+restart /sbin/restart \
+        $Admins \
+        info="Restart server"
+
