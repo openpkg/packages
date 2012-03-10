@@ -24,7 +24,7 @@
 #   package information
 Name:         ondir
 Summary:      Execute Commands On Directory Change
-URL:          http://swapoff.org/OnDir
+URL:          http://swapoff.org/ondir.html
 Vendor:       Alec Thomas
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      0.2.2
-Release:      20080101
+Release:      20120310
 
 #   package options
 %option       with_localrc  no
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog ondir = {
         version   = %{version}
-        url       = http://swapoff.org/OnDir
+        url       = http://swapoff.org/ondir.html
         regex     = ondir-(__VER__)\.tar\.gz
     }
 
