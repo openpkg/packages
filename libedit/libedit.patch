@@ -1,23 +1,22 @@
 Index: configure
---- configure.orig	2011-07-09 08:43:11.000000000 +0200
-+++ configure	2011-07-10 08:53:30.000000000 +0200
-@@ -2936,11 +2936,7 @@
- if $ac_preproc_ok; then
-   :
+--- configure.orig	2012-03-11 23:01:32.000000000 +0100
++++ configure	2012-03-12 20:32:42.000000000 +0100
+@@ -3216,10 +3216,7 @@
+ if $ac_preproc_ok; then :
+ 
  else
--  { { echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&5
--echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&2;}
--   { (exit 1); exit 1; }; }
-+  :
+-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details" "$LINENO" 5; }
++    :
  fi
  
  ac_ext=c
 Index: src/unvis.c
---- src/unvis.c.orig	2011-07-09 08:39:42.000000000 +0200
-+++ src/unvis.c	2011-07-10 08:55:08.000000000 +0200
-@@ -48,7 +48,7 @@
+--- src/unvis.c.orig	2012-03-11 16:20:28.000000000 +0100
++++ src/unvis.c	2012-03-12 20:31:02.000000000 +0100
+@@ -47,7 +47,7 @@
  #include <errno.h>
  #include <vis.h>
  
@@ -27,8 +26,8 @@ Index: src/unvis.c
  #endif
  
 Index: src/vi.c
---- src/vi.c.orig	2011-02-26 23:42:59.000000000 +0100
-+++ src/vi.c	2011-07-10 08:53:30.000000000 +0200
+--- src/vi.c.orig	2012-03-11 10:54:58.000000000 +0100
++++ src/vi.c	2012-03-12 20:31:02.000000000 +0100
 @@ -918,7 +918,7 @@
   * NB: posix implies that we should enter insert mode, however
   * this is against historical precedent...
@@ -40,7 +39,7 @@ Index: src/vi.c
  #endif
 @@ -926,7 +926,7 @@
  /*ARGSUSED*/
- vi_alias(EditLine *el, Int c)
+ vi_alias(EditLine *el, Int c __attribute__((__unused__)))
  {
 -#ifdef __weak_reference
 +#if defined(__linux__) && defined(__weak_reference)
