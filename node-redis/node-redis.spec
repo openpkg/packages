@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0
-Release:      20111210
+Release:      20120312
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis/node-hiredis-%{V_hiredis_tgz}.tar.gz
@@ -76,8 +76,9 @@ PreReq:       node, redis-libs
 
 %install
     #   prepare hierarchy
+    NPM_ROOT=`npm root -g`
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules
+        $RPM_BUILD_ROOT$NPM_ROOT
 
     #   install "node-hiredis" package
     ( cd pietern-hiredis-node-%{V_hiredis_dir}
