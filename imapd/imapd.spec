@@ -24,15 +24,15 @@
 #   package information
 Name:         imapd
 Summary:      Cyrus IMAP Server
-URL:          http://cyrusimap.web.cmu.edu/
+URL:          http://cyrusimap.org/
 Vendor:       Carnegie Mellon University
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.3.16
-Release:      20100110
+Version:      2.4.14
+Release:      20120313
 
 #   package options
 %option       with_fsl           yes
@@ -47,8 +47,7 @@ Release:      20100110
 %option       with_ldap          no
 
 #   list of sources
-#   (ping p@rdus.de if the Kolab patches are unavailable for the latest Cyrus IMAPd version)
-Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
+Source0:      ftp://ftp.cyrusimap.org/cyrus-imapd/cyrus-imapd-%{version}.tar.gz
 Source1:      rc.imapd
 Source2:      cyrus.conf
 Source3:      imapd.conf
@@ -85,7 +84,7 @@ PreReq:       drac
 %track
     prog imapd = {
         version   = %{version}
-        url       = ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/
+        url       = ftp://ftp.cyrusimap.org/cyrus-imapd/
         regex     = cyrus-imapd-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

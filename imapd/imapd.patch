@@ -1,6 +1,6 @@
 Index: com_err/et/com_err.c
---- com_err/et/com_err.c.orig	2008-03-24 19:53:40 +0100
-+++ com_err/et/com_err.c	2009-03-26 18:45:35 +0100
+--- com_err/et/com_err.c.orig	2012-03-12 12:47:51.000000000 +0100
++++ com_err/et/com_err.c	2012-03-13 20:51:55.000000000 +0100
 @@ -52,7 +52,7 @@
  #include <string.h>
  #include "mit-sipb-copyright.h"
@@ -11,8 +11,8 @@ Index: com_err/et/com_err.c
  #else
  #include <varargs.h>
 Index: com_err/et/com_err.h
---- com_err/et/com_err.h.orig	2008-03-24 19:53:40 +0100
-+++ com_err/et/com_err.h	2009-03-26 18:45:35 +0100
+--- com_err/et/com_err.h.orig	2012-03-12 12:47:51.000000000 +0100
++++ com_err/et/com_err.h	2012-03-13 20:51:55.000000000 +0100
 @@ -104,5 +104,7 @@
  extern void (*reset_com_err_hook ()) ();
  #endif
@@ -22,21 +22,21 @@ Index: com_err/et/com_err.h
  #define __COM_ERR_H
  #endif /* ! defined(__COM_ERR_H) */
 Index: configure
---- configure.orig	2009-03-25 12:37:47 +0100
-+++ configure	2009-03-26 18:45:35 +0100
-@@ -11907,7 +11907,7 @@
- done
+--- configure.orig	2012-03-12 12:59:30.000000000 +0100
++++ configure	2012-03-13 20:52:20.000000000 +0100
+@@ -7230,7 +7230,7 @@
+ 	fi
  
- 	if test "$ac_cv_header_pcreposix_h" == "yes"; then
+ 	if test "$cyrus_cv_pcre_utf8" = "yes"; then
 -		LIBS="$LIBS -lpcre -lpcreposix";
 +		LIBS="$LIBS -lpcreposix -lpcre";
  
- cat >>confdefs.h <<\_ACEOF
- #define ENABLE_REGEX /**/
+ $as_echo "#define ENABLE_REGEX /**/" >>confdefs.h
+ 
 Index: imap/fud.c
---- imap/fud.c.orig	2009-02-09 06:01:56 +0100
-+++ imap/fud.c	2009-03-26 18:46:21 +0100
-@@ -104,23 +104,23 @@
+--- imap/fud.c.orig	2012-03-12 12:47:51.000000000 +0100
++++ imap/fud.c	2012-03-13 20:53:01.000000000 +0100
+@@ -102,23 +102,23 @@
  
  char who[16];
  
@@ -51,9 +51,9 @@ Index: imap/fud.c
          socklen_t sfromsiz = sizeof(sfrom);
          int r;
 -        char    buf[MAXLOGNAME + MAXDOMNAME + MAX_MAILBOX_BUFFER];
--        char    username[MAXLOGNAME + MAXDOMNAME];
+-        char    username[MAXLOGNAME + MAXDOMNAME + 1];
 +        char    buf[MY_MAXLOGNAME + MY_MAXDOMNAME + MAX_MAILBOX_BUFFER];
-+        char    username[MY_MAXLOGNAME + MY_MAXDOMNAME];
++        char    username[MY_MAXLOGNAME + MY_MAXDOMNAME + 1];
          char    mbox[MAX_MAILBOX_BUFFER];
          char    *q;
          int     off;
@@ -67,8 +67,8 @@ Index: imap/fud.c
          while(1) {
              /* For safety */
 Index: imap/idled.c
---- imap/idled.c.orig	2008-03-24 18:09:16 +0100
-+++ imap/idled.c	2009-03-26 18:45:35 +0100
+--- imap/idled.c.orig	2012-03-12 12:47:51.000000000 +0100
++++ imap/idled.c	2012-03-13 20:51:55.000000000 +0100
 @@ -52,6 +52,7 @@
  #include <syslog.h>
  #include <sys/stat.h>
@@ -78,9 +78,9 @@ Index: imap/idled.c
  #ifdef HAVE_UNISTD_H
  #include <unistd.h>
 Index: imap/mboxname.c
---- imap/mboxname.c.orig	2009-02-09 06:01:58 +0100
-+++ imap/mboxname.c	2009-03-26 18:45:35 +0100
-@@ -131,7 +131,11 @@
+--- imap/mboxname.c.orig	2012-03-12 12:47:51.000000000 +0100
++++ imap/mboxname.c	2012-03-13 20:51:55.000000000 +0100
+@@ -385,7 +385,11 @@
  		sprintf(result, "%s!", cp);
  	    }
  	}
@@ -93,8 +93,8 @@ Index: imap/mboxname.c
  	    namelen = cp - name;
  
 Index: imap/sync_log.c
---- imap/sync_log.c.orig	2009-02-09 06:01:59 +0100
-+++ imap/sync_log.c	2009-03-26 18:45:35 +0100
+--- imap/sync_log.c.orig	2012-03-12 12:47:51.000000000 +0100
++++ imap/sync_log.c	2012-03-13 20:51:55.000000000 +0100
 @@ -58,6 +58,7 @@
  #include <varargs.h>
  #endif
@@ -103,22 +103,10 @@ Index: imap/sync_log.c
  #include <stdio.h>
  #include <string.h>
  #include <syslog.h>
-Index: imap/xversion.sh
---- imap/xversion.sh.orig	2008-03-24 18:09:20 +0100
-+++ imap/xversion.sh	2009-03-26 18:45:35 +0100
-@@ -62,7 +62,7 @@
- 	match ($0, pattern) {
- 	    printf "\"%s\"\n", substr($0, RSTART, RLENGTH)
- 	}' pattern="$DATEPAT $TIMEPAT" | \
--	sort | tail -1 >> $TMPF
-+	sort | sed -n -e '$p' >> $TMPF
- 
- if [ -f xversion.h ] && cmp -s $TMPF xversion.h
- then
 Index: lib/cyrusdb_berkeley.c
---- lib/cyrusdb_berkeley.c.orig	2009-03-10 03:56:22 +0100
-+++ lib/cyrusdb_berkeley.c	2009-03-26 18:45:35 +0100
-@@ -173,6 +173,7 @@
+--- lib/cyrusdb_berkeley.c.orig	2012-03-12 12:47:51.000000000 +0100
++++ lib/cyrusdb_berkeley.c	2012-03-13 20:51:55.000000000 +0100
+@@ -172,6 +172,7 @@
  
      dbenv->set_lk_detect(dbenv, CONFIG_DEADLOCK_DETECTION);
  
@@ -126,7 +114,7 @@ Index: lib/cyrusdb_berkeley.c
      if ((opt = libcyrus_config_getint(CYRUSOPT_BERKELEY_LOCKS_MAX)) < 0) {
  	syslog(LOG_WARNING,
  	       "DBERROR: invalid berkeley_locks_max value, using internal default");
-@@ -192,6 +193,7 @@
+@@ -191,6 +192,7 @@
  	    abort();
  	}
      }
@@ -135,8 +123,8 @@ Index: lib/cyrusdb_berkeley.c
      if ((opt = libcyrus_config_getint(CYRUSOPT_BERKELEY_TXNS_MAX)) < 0) {
  	syslog(LOG_WARNING,
 Index: lib/cyrusdb_skiplist.c
---- lib/cyrusdb_skiplist.c.orig	2008-10-08 17:47:08 +0200
-+++ lib/cyrusdb_skiplist.c	2009-03-26 18:45:35 +0100
+--- lib/cyrusdb_skiplist.c.orig	2012-03-12 12:47:51.000000000 +0100
++++ lib/cyrusdb_skiplist.c	2012-03-13 20:51:55.000000000 +0100
 @@ -75,6 +75,13 @@
  
  #define PROB (0.5)
@@ -152,8 +140,8 @@ Index: lib/cyrusdb_skiplist.c
   *
   * disk format; all numbers in network byte order
 Index: lib/prot.h
---- lib/prot.h.orig	2008-03-24 18:43:09 +0100
-+++ lib/prot.h	2009-03-26 18:45:35 +0100
+--- lib/prot.h.orig	2012-03-12 12:47:51.000000000 +0100
++++ lib/prot.h	2012-03-13 20:51:55.000000000 +0100
 @@ -49,6 +49,7 @@
  #include <time.h>
  #include <stdio.h>
@@ -162,10 +150,22 @@ Index: lib/prot.h
  
  #include <sasl/sasl.h>
  
+Index: lib/util.h
+--- lib/util.h.orig	2012-03-12 12:47:51.000000000 +0100
++++ lib/util.h	2012-03-13 20:51:55.000000000 +0100
+@@ -99,6 +99,8 @@
+ #define MIN(x, y) ((x) < (y) ? (x) : (y))
+ #endif
+ 
++#include <sys/stat.h>
++
+ typedef struct keyvalue {
+     char *key, *value;
+ } keyvalue;
 Index: perl/Makefile.in
---- perl/Makefile.in.orig	2008-04-04 14:47:07 +0200
-+++ perl/Makefile.in	2009-03-26 18:45:35 +0100
-@@ -84,7 +84,8 @@
+--- perl/Makefile.in.orig	2012-03-12 12:47:51.000000000 +0100
++++ perl/Makefile.in	2012-03-13 20:51:55.000000000 +0100
+@@ -86,7 +86,8 @@
  			   BDB_LIB="$(BDB_LIB)" BDB_INC="$(BDB_INC)" \
  			   OPENSSL_LIB="$(OPENSSL_LIB)" OPENSSL_INC="$(OPENSSL_INC)" \
  			   SASL_LIB="$(SASL_LIB)" SASL_INC="$(SASL_INC)" CC="$(CC)" \
@@ -176,9 +176,9 @@ Index: perl/Makefile.in
  			$(MAKE) $(MFLAGS) DESTDIR=$(DESTDIR) all) || exit 1; \
  	done
 Index: perl/sieve/Makefile.in
---- perl/sieve/Makefile.in.orig	2008-04-04 14:47:16 +0200
-+++ perl/sieve/Makefile.in	2009-03-26 18:45:35 +0100
-@@ -84,7 +84,8 @@
+--- perl/sieve/Makefile.in.orig	2012-03-12 12:47:51.000000000 +0100
++++ perl/sieve/Makefile.in	2012-03-13 20:51:55.000000000 +0100
+@@ -86,7 +86,8 @@
  			   BDB_LIB="$(BDB_LIB)" BDB_INC="$(BDB_INC)" \
  			   OPENSSL_LIB="$(OPENSSL_LIB)" OPENSSL_INC="$(OPENSSL_INC)" \
  			   SASL_LIB="$(SASL_LIB)" SASL_INC="$(SASL_INC)" CC="$(CC)" \
@@ -189,10 +189,10 @@ Index: perl/sieve/Makefile.in
  			$(MAKE) $(MFLAGS) DESTDIR=$(DESTDIR) all) || exit 1; \
  	done
 Index: perl/sieve/lib/isieve.c
---- perl/sieve/lib/isieve.c.orig	2009-02-16 19:18:10 +0100
-+++ perl/sieve/lib/isieve.c	2009-03-26 18:45:35 +0100
+--- perl/sieve/lib/isieve.c.orig	2012-03-12 12:47:51.000000000 +0100
++++ perl/sieve/lib/isieve.c	2012-03-13 20:51:55.000000000 +0100
 @@ -41,9 +41,7 @@
-  * $Id: isieve.c,v 1.36 2009/02/16 18:18:10 murch Exp $
+  * $Id: isieve.c,v 1.37 2010/01/06 17:01:56 murch Exp $
   */
  
 -#ifdef HAVE_CONFIG_H
@@ -202,15 +202,3 @@ Index: perl/sieve/lib/isieve.c
  
  #ifdef HAVE_UNISTD_H
  #include <unistd.h>
-Index: lib/util.h
---- lib/util.h.orig	2009-03-31 06:11:23 +0200
-+++ lib/util.h	2010-01-10 16:21:31 +0100
-@@ -64,6 +64,8 @@
- #define TOUPPER(c) (convert_to_uppercase[(unsigned char)(c)])
- #define TOLOWER(c) (convert_to_lowercase[(unsigned char)(c)])
- 
-+#include <sys/stat.h>
-+
- typedef struct keyvalue {
-     char *key, *value;
- } keyvalue;
