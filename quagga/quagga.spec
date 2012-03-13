@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
-Version:      0.99.20
-Release:      20110930
+Version:      0.99.20.1
+Release:      20120313
 
 #   package options
 %option       with_ipv6  yes
