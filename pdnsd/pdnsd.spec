@@ -24,21 +24,21 @@
 #   package information
 Name:         pdnsd
 Summary:      Proxy DNS Daemon
-URL:          http://www.phys.uu.nl/~rombouts/pdnsd/
+URL:          http://members.home.nl/p.a.rombouts/pdnsd.html
 Vendor:       Thomas Moestl
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.2.8
-Release:      20100222
+Version:      1.2.9
+Release:      20120313
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/releases/pdnsd-%{version}-par.tar.gz
+Source0:      http://members.home.nl/p.a.rombouts/pdnsd/releases/pdnsd-%{version}-par.tar.gz
 Source1:      rc.pdnsd
 Source2:      fsl.pdnsd
 Source3:      pdnsd.conf
@@ -61,7 +61,7 @@ PreReq:       fsl
 %track
     prog pdnsd = {
         version   = %{version}
-        url       = http://www.phys.uu.nl/~rombouts/pdnsd/dl.html
+        url       = http://members.home.nl/p.a.rombouts/pdnsd/dl.html
         regex     = pdnsd-(__VER__)-par\.src\.rpm
     }
 
