@@ -15,6 +15,6 @@ exec @l_prefix@/bin/java \
     -cp "$classpath" \
     -Djava.util.logging.config.file=@l_prefix@/etc/subgit/subgit.properties \
     -Dsun.io.useCanonCaches=false \
-    org.tmatesoft.translator.TsTranslator \
+    org.tmatesoft.translator.SubGit \
     ${1+"$@"}
 
