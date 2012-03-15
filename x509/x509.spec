@@ -41,9 +41,10 @@ Source2:      x509-ca.crt
 Source3:      x509-example.sh
 Source4:      x509-example.txt
 Source5:      x509-util.sh
+Source6:      x509-util.pod
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -59,16 +60,23 @@ PreReq:       OpenPKG, openpkg >= 20100101
     #   just make linting happy ;-)
     cat %{SOURCE x509-ca.sh} %{SOURCE x509-ca.pl} %{SOURCE x509-example.sh} >/dev/null
 
+    #   generate manual page
+    sed %{l_value -s -a} <%{SOURCE x509-util.pod} >x509-util.pod
+    pod2man x509-util.pod >x509-util.1
+
 %install
     #   create installation area
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/x509 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/x509
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   install X.509 utility
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE x509-util.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/x509-util
+    %{l_shtool} install -c -m 644 \
+        x509-util.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install public CA certificate bundle
     %{l_shtool} install -c -m 644 \
