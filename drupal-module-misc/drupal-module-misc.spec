@@ -68,7 +68,7 @@
 %define       V_module_faq                 6.x-1.13
 %define       V_module_faq_ask             6.x-2.1
 %define       V_module_fasttoggle          6.x-1.4
-%define       V_module_fckeditor           6.x-2.2
+%define       V_module_fckeditor           6.x-2.3
 %define       V_module_feedapi             6.x-1.8
 %define       V_module_filebrowser         6.x-1.4
 %define       V_module_fileframework       6.x-1.3
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20120309
+Release:      20120315
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
