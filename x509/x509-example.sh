@@ -1,5 +1,14 @@
 #!/bin/sh
-./x509-util.sh /openpkg-dev example example example.com "Example Corporation" 3650 1 1 1
+./x509-util.sh \
+    --prefix=/usr/opkg \
+    --tag="example" \
+    --password="example" \
+    --domain="example.com" \
+    --organization="Example Corporation" \
+    --lifetime=3650 \
+    --num-server=1 \
+    --num-client=1 \
+    --num-object=1
 ( for pem in *.pem; do
       txt=`echo $pem | sed -e 's;\.pem$;.txt;'`
       echo "<file name=\"$pem\">"
