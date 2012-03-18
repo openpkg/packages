@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.2.9
-Release:      20120313
+Version:      1.2.9a
+Release:      20120318
 
 #   package options
 %option       with_fsl  yes
