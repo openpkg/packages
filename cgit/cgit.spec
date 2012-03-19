@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.9.0.2
-Release:      20110810
+Version:      0.9.0.3
+Release:      20120319
 
 #   list of sources
 Source0:      http://hjemli.net/git/cgit/snapshot/cgit-%{version}.tar.gz
