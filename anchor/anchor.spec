@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      60
-Release:      20120304
+Version:      64
+Release:      20120319
 
 #   list of sources
 Source0:      http://anch.googlecode.com/files/anchor-r%{version}.zip
