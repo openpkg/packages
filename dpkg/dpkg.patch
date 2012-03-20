@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2011-04-02 05:37:25.000000000 +0200
-+++ configure	2011-04-02 23:00:40.000000000 +0200
-@@ -10611,7 +10611,7 @@
+--- configure.orig	2012-03-19 08:58:04.000000000 +0100
++++ configure	2012-03-20 08:27:36.000000000 +0100
+@@ -10791,7 +10791,7 @@
  WFLAGS="-Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers \
  	 -Wmissing-declarations -Wmissing-format-attribute \
  	 -Wformat-security -Wpointer-arith \
@@ -11,9 +11,9 @@ Index: configure
  	 -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition"
  # Temporarily here until #542031 gets fixed in ncurses
 Index: lib/dpkg/dpkg-db.h
---- lib/dpkg/dpkg-db.h.orig	2011-04-02 04:14:48.000000000 +0200
-+++ lib/dpkg/dpkg-db.h	2011-04-02 22:55:26.000000000 +0200
-@@ -26,6 +26,7 @@
+--- lib/dpkg/dpkg-db.h.orig	2012-03-19 08:56:40.000000000 +0100
++++ lib/dpkg/dpkg-db.h	2012-03-20 08:27:36.000000000 +0100
+@@ -27,6 +27,7 @@
  
  #include <stdbool.h>
  #include <stdio.h>
@@ -21,24 +21,16 @@ Index: lib/dpkg/dpkg-db.h
  
  #include <dpkg/macros.h>
  #include <dpkg/varbuf.h>
-Index: lib/dpkg/tarfn.c
---- lib/dpkg/tarfn.c.orig	2011-04-02 04:14:48.000000000 +0200
-+++ lib/dpkg/tarfn.c	2011-04-02 22:55:26.000000000 +0200
-@@ -88,7 +88,9 @@
- 	int len;
- 	char *str;
- 
--	len = strnlen(s, size);
-+	len = strlen(s);
-+    if (len > size)
-+        len = size;
- 	str = m_malloc(len + 1);
- 	memcpy(str, s, len);
- 	str[len] = '\0';
 Index: man/Makefile.in
---- man/Makefile.in.orig	2011-04-02 05:37:32.000000000 +0200
-+++ man/Makefile.in	2011-04-02 22:55:26.000000000 +0200
-@@ -594,7 +594,7 @@
+--- man/Makefile.in.orig	2012-03-19 08:58:07.000000000 +0100
++++ man/Makefile.in	2012-03-20 08:27:36.000000000 +0100
+@@ -592,12 +592,12 @@
+ 
+ 
+ # If the user has not defined it let's use the default.
+-LINGUAS ?= $(LINGUAS_DIST)
++LINGUAS =
+ 
  all-local: all-local-@USE_PO4A@
  
  all-local-no:
@@ -47,12 +39,3 @@ Index: man/Makefile.in
  
  # FIXME: Use a stamp file until po4a supports them internally.
  man.stamp:
-@@ -615,7 +615,7 @@
- 	$(PO4A) $(PO4A_BUILD_OPTS) --force po/po4a.cfg
- 
- # If the user has not defined it let's use the default.
--LINGUAS ?= $(LINGUAS_DIST)
-+LINGUAS =
- 
- install-data-local: install-data-local-@USE_PO4A@
- 
