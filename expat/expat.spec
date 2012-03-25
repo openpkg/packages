@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT/X11-style
-Version:      2.0.1
-Release:      20080101
+Version:      2.1.0
+Release:      20120325
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/expat/expat-%{version}.tar.gz
@@ -60,14 +60,17 @@ PreReq:       zlib
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     INSTALL="%{l_shtool} install -c" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} prefix=$RPM_BUILD_ROOT%{l_prefix} install
+    %{l_make} %{l_mflags} DESTDIR=$RPM_BUILD_ROOT install
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
