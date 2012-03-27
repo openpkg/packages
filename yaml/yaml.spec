@@ -37,7 +37,7 @@
 %define       V_java_jvyaml         0.2.1
 %define       V_java_jyaml          1.3
 %define       V_php_syck            0.9.3
-%define       V_php_yaml            1.1.0RC1
+%define       V_php_yaml            1.1.0RC2
 %define       V_php_spyc            0.4.5
 
 #   package information
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20120313
+Release:      20120327
 
 #   package options
 %option       with_perl   no
