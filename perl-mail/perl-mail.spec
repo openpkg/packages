@@ -37,7 +37,7 @@
 %define       V_mime_types              1.34
 %define       V_user_identity           0.93
 %define       V_email_address           1.895
-%define       V_email_valid             0.189
+%define       V_email_valid             0.190
 %define       V_email_simple            2.101
 %define       V_email_messageid         1.402
 %define       V_email_mime_contenttype  1.015
