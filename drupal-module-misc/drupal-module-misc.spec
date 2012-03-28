@@ -136,7 +136,7 @@
 %define       V_module_popups              6.x-1.3
 %define       V_module_porterstemmer       6.x-2.6
 %define       V_module_print               6.x-1.14
-%define       V_module_protected_node      6.x-1.7
+%define       V_module_protected_node      6.x-1.8
 %define       V_module_quotes              6.x-1.42
 %define       V_module_rdf                 6.x-1.0-alpha7
 %define       V_module_recent_changes      6.x-1.x-dev
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20120321
+Release:      20120328
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
