@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      LGPL
-Version:      3.52.7
-Release:      20101219
+Version:      3.52.8
+Release:      20120329
 
 #   list of sources
-Source0:      http://www.iodbc.org/downloads/iODBC/libiodbc-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/iodbc/libiodbc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -72,9 +72,10 @@ Conflicts:    unixodbc
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-iodbc-inidir=%{l_prefix}/etc/iodbc \
         --disable-gui \
-        --disable-threads \
+        --disable-pthreads \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
