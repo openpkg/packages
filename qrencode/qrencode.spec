@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_qrencode      3.2.0
+%define       V_qrencode      3.3.0
 %define       V_qrencode_php  2010100721_1.1.4
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_qrencode}
-Release:      20111130
+Release:      20120401
 
 #   list of sources
 Source0:      http://fukuchi.org/works/qrencode/qrencode-%{V_qrencode}.tar.gz
