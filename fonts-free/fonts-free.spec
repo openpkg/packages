@@ -54,7 +54,7 @@
 %define       V_komikaposter  20041019
 %define       V_graublau      20091207
 %define       V_mplusoutline  TESTFLIGHT-029
-%define       V_junicode      0-7-4
+%define       V_junicode      0-7-5
 %define       V_junius        20100331
 %define       V_aller         20090423
 %define       V_kaffeesatz    20100526
@@ -78,7 +78,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20120328
+Release:      20120402
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
