@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      3.0.0
-Release:      20120217
+Version:      20120403
+Release:      20120403
 
 #   package options
 %option       with_ldap  no
 
 #   list of sources
-Source0:      http://owncloud.org/releases/owncloud-%{version}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/owncloud/owncloud-%{version}.tar.bz2
 Source1:      owncloud-apache.conf
 Source2:      rc.owncloud
 Patch0:       owncloud.patch

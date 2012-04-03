@@ -1,24 +1,21 @@
 Index: owncloud/apps/user_ldap/user_ldap.php
---- owncloud/apps/user_ldap/user_ldap.php.orig	2012-01-29 14:50:19.000000000 +0100
-+++ owncloud/apps/user_ldap/user_ldap.php	2012-02-17 15:29:39.000000000 +0100
-@@ -150,19 +150,19 @@
+--- owncloud/apps/user_ldap/user_ldap.php.orig	2012-04-03 20:05:48.000000000 +0200
++++ owncloud/apps/user_ldap/user_ldap.php	2012-04-03 20:37:19.000000000 +0200
+@@ -200,18 +200,18 @@
  	public function getUsers()
  	{
  		if(!$this->configured)
 -		return false;
 +		return array();
- 	
+ 
  		// connect to server
  		$ds = $this->getDs();
  		if( !$ds )
 -			return false;
 +			return array();
- 	
+ 
  		// get users
--		$filter = 'objectClass=person';
--		$sr = ldap_search( $this->getDs(), $this->ldap_base, $filter );
-+		$filter = str_replace('%uid', "*", $this->ldap_filter);
-+		$sr = ldap_search( $this->getDs(), $this->ldap_base, $filter, array(strtolower($this->ldap_display_name)), 0, 100, 10);
+ 		$sr = ldap_search( $this->getDs(), $this->ldap_base, $this->ldap_userlist_filter );
  		$entries = ldap_get_entries( $this->getDs(), $sr );
  		if( $entries['count'] == 0 )
 -			return false;
@@ -27,21 +24,25 @@ Index: owncloud/apps/user_ldap/user_ldap.php
  			$users = array();
  			foreach($entries as $row) {
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2012-01-29 14:50:19.000000000 +0100
-+++ owncloud/config/config.sample.php	2012-02-17 15:26:18.000000000 +0100
-@@ -6,12 +6,12 @@
- "installed" => false,
- "dbtype" => "sqlite",
- "dbname" => "owncloud",
--"dbuser" => "",
--"dbpassword" => "",
-+"dbuser" => "owncloud",
-+"dbpassword" => "owncloud",
- "dbhost" => "",
- "dbtableprefix" => "",
- "forcessl" => false,
- "enablebackup" => false,
+--- owncloud/config/config.sample.php.orig	2012-04-03 20:05:48.000000000 +0200
++++ owncloud/config/config.sample.php	2012-04-03 20:37:34.000000000 +0200
+@@ -19,6 +19,6 @@
+ "knowledgebaseurl" => "",
+ "appstoreenabled" => true,
+ "appstoreurl" => "",
 -// "datadirectory" => ""
 +"datadirectory" => "@l_prefix@/var/owncloud/data"
  );
  ?>
+Index: owncloud/db_structure.xml
+--- owncloud/db_structure.xml.orig	2012-04-03 20:05:48.000000000 +0200
++++ owncloud/db_structure.xml	2012-04-03 20:07:30.000000000 +0200
+@@ -362,7 +362,7 @@
+    <field>
+     <name>moment</name>
+     <type>timestamp</type>
+-    <default>0000-00-00 00:00:00</default>
++    <default>1970-01-01 00:00:00</default>
+     <notnull>true</notnull>
+    </field>
+ 
