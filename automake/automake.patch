@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-05-17 15:43:45 +0200
-+++ Makefile.in	2009-05-28 19:46:09 +0200
-@@ -94,7 +94,7 @@
+--- Makefile.in.orig	2012-04-02 13:41:17.000000000 +0200
++++ Makefile.in	2012-04-03 23:00:41.000000000 +0200
+@@ -145,7 +145,7 @@
  CTAGS = ctags
  DIST_SUBDIRS = $(SUBDIRS)
  DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
@@ -9,11 +9,11 @@ Index: Makefile.in
 +distdir = $(PACKAGE)
  top_distdir = $(distdir)
  am__remove_distdir = \
-   { test ! -d "$(distdir)" \
+   if test -d "$(distdir)"; then \
 Index: aclocal.in
---- aclocal.in.orig	2009-05-17 15:30:14 +0200
-+++ aclocal.in	2009-05-28 19:46:09 +0200
-@@ -28,7 +28,7 @@
+--- aclocal.in.orig	2012-04-02 12:09:39.000000000 +0200
++++ aclocal.in	2012-04-03 23:00:41.000000000 +0200
+@@ -27,7 +27,7 @@
  
  BEGIN
  {
@@ -22,9 +22,9 @@ Index: aclocal.in
    unshift @INC, (split '@PATH_SEPARATOR@', $perllibdir);
  }
  
-@@ -57,7 +57,7 @@
- # @system_includes can be augmented with the `dirlist' file.  Also
- # --acdir will reset both @automake_includes and @system_includes.
+@@ -58,7 +58,7 @@
+ # ACLOCAL_PATH environment variable, and reset with the `--system-acdir'
+ # option.
  my @user_includes = ();
 -my @automake_includes = ("@datadir@/aclocal-$APIVERSION");
 +my @automake_includes = ("@datadir@/aclocal");
@@ -32,8 +32,8 @@ Index: aclocal.in
  
  # Whether we should copy M4 file in $user_includes[0].
 Index: automake.in
---- automake.in.orig	2009-05-17 15:50:19 +0200
-+++ automake.in	2009-05-28 19:46:09 +0200
+--- automake.in.orig	2012-04-02 12:09:39.000000000 +0200
++++ automake.in	2012-04-03 23:00:41.000000000 +0200
 @@ -31,7 +31,7 @@
  
  BEGIN
@@ -44,9 +44,9 @@ Index: automake.in
  
    # Override SHELL.  This is required on DJGPP so that system() uses
 Index: configure
---- configure.orig	2009-05-17 15:43:44 +0200
-+++ configure	2009-05-28 19:46:09 +0200
-@@ -2349,7 +2349,7 @@
+--- configure.orig	2012-04-02 13:41:15.000000000 +0200
++++ configure	2012-04-03 23:00:41.000000000 +0200
+@@ -2330,7 +2330,7 @@
  
  
  # A versioned directory, defined here for convenience.
@@ -56,26 +56,26 @@ Index: configure
  
  # $AUTOMAKE and $ACLOCAL are always run after a `cd $top_srcdir',
 Index: lib/Automake/Config.in
---- lib/Automake/Config.in.orig	2009-05-17 15:19:29 +0200
-+++ lib/Automake/Config.in	2009-05-28 19:46:35 +0200
-@@ -28,7 +28,7 @@
- our $APIVERSION = '@APIVERSION@';
+--- lib/Automake/Config.in.orig	2012-04-02 12:09:39.000000000 +0200
++++ lib/Automake/Config.in	2012-04-03 23:00:41.000000000 +0200
+@@ -31,7 +31,7 @@
  our $PACKAGE = '@PACKAGE@';
+ our $PACKAGE_BUGREPORT = '@PACKAGE_BUGREPORT@';
  our $VERSION = '@VERSION@';
 -our $libdir = '@datadir@/@PACKAGE@-@APIVERSION@';
 +our $libdir = '@datadir@/@PACKAGE@';
  our $perl_threads = @PERL_THREADS@;
  
- 1;;
+ 1;
 Index: m4/Makefile.in
---- m4/Makefile.in.orig	2009-05-17 15:43:45 +0200
-+++ m4/Makefile.in	2009-05-28 19:46:09 +0200
-@@ -165,7 +165,7 @@
+--- m4/Makefile.in.orig	2012-04-02 13:41:18.000000000 +0200
++++ m4/Makefile.in	2012-04-03 23:06:10.000000000 +0200
+@@ -221,7 +221,7 @@
  top_build_prefix = @top_build_prefix@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
--m4datadir = $(datadir)/aclocal-$(APIVERSION)
-+m4datadir = $(datadir)/aclocal
- dist_m4data_DATA = \
+-automake_acdir = $(datadir)/aclocal-$(APIVERSION)
++automake_acdir = $(datadir)/aclocal
+ system_acdir = $(datadir)/aclocal
+ dist_automake_ac_DATA = \
  $(top_srcdir)/m4/amversion.m4 \
- as.m4 \
