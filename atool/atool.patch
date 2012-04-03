@@ -1,14 +1,14 @@
 Index: atool
---- atool.orig	2009-02-26 18:23:12 +0100
-+++ atool	2009-05-16 15:16:30 +0200
-@@ -105,8 +105,8 @@
- $::cfg_path_nomarch         = 'nomarch';          # nomarch program
- $::cfg_path_pager           = 'pager';            # pager program
+--- atool.orig	2012-04-02 20:09:10.000000000 +0200
++++ atool	2012-04-03 09:15:27.000000000 +0200
+@@ -112,8 +112,8 @@
+ $::cfg_path_pigz            = 'pigz';             # pigz program
+ $::cfg_path_plzip           = 'plzip';            # plzip program
  $::cfg_path_rar             = 'rar';              # rar program
 -$::cfg_path_rpm             = 'rpm';              # rpm program
 -$::cfg_path_rpm2cpio        = 'rpm2cpio';         # rpm2cpio program
 +$::cfg_path_rpm             = 'openpkg rpm';      # rpm program
 +$::cfg_path_rpm2cpio        = 'openpkg rpm2cpio'; # rpm2cpio program
- $::cfg_path_rzip	    = 'rzip';		  # rzip program
- $::cfg_path_lrzip	    = 'lrzip';		  # lrzip program
- $::cfg_path_dpkg_deb        = 'dpkg-deb';         # dpkg-deb program
+ $::cfg_path_rzip            = 'rzip';             # rzip program
+ $::cfg_path_syscfg          = File::Spec->catfile($::SYSCONFDIR, $::PROGRAM.'.conf');  # system-wide configuration file
+ $::cfg_path_tar             = 'tar';              # tar program
