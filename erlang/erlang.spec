@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg R15B
-%define       V_real R15B
+%define       V_opkg R15B01
+%define       V_real R15B01
 
 #   package information
 Name:         erlang
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20111215
+Release:      20120404
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
