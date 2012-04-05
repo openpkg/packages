@@ -135,7 +135,7 @@
 %define       V_module_pngfix              6.x-1.0
 %define       V_module_popups              6.x-1.3
 %define       V_module_porterstemmer       6.x-2.6
-%define       V_module_print               6.x-1.14
+%define       V_module_print               6.x-1.15
 %define       V_module_protected_node      6.x-1.8
 %define       V_module_quotes              6.x-1.42
 %define       V_module_rdf                 6.x-1.0-alpha7
@@ -184,7 +184,7 @@
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-2.3
 %define       V_module_votingapi           6.x-2.3
-%define       V_module_weather             6.x-5.18
+%define       V_module_weather             6.x-5.19
 %define       V_module_wishlist            6.x-2.6
 %define       V_module_wysiwyg             6.x-2.4
 %define       V_module_wysiwyg_filter      6.x-1.5
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20120401
+Release:      20120405
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
