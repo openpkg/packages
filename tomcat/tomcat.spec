@@ -23,8 +23,8 @@
 
 #   package information
 Name:         tomcat
-Summary:      Apache Jakarta Tomcat
-URL:          http://jakarta.apache.org/tomcat/
+Summary:      Apache Tomcat
+URL:          http://tomcat.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -43,8 +43,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
-    Apache Jakarta Tomcat is the reference implementation of both a Java
-    Servlet API 3.0 and JSP Specification 2.5 compliant container.
+    Apache Tomcat is the reference implementation of both a Java Servlet
+    API 3.0, JavaServer Pages (JSP) 2.2 compliant container.
 
 %track
     prog tomcat = {
@@ -61,7 +61,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %build
 
 %install
-
     #   create installation tree
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
