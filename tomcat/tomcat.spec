@@ -32,14 +32,15 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
 Version:      7.0.27
-Release:      20120405
+Release:      20120406
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-7/v%{version}/bin/apache-tomcat-%{version}.tar.gz
 Source1:      rc.tomcat
+Patch0:       tomcat.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, apg
 PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
@@ -57,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %prep
     %setup -q -n apache-tomcat-%{version}
+    %patch -p0
 
 %build
 
@@ -101,8 +103,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/work
 
     #   relocate logfile and temporary directory
-    %{l_shtool} subst \
-        -e 's;directory="logs";directory="%{l_prefix}/var/tomcat/log";' \
+    %{l_shtool} subst %{l_value -s -a} \
+        -e "s;@l_password@;`apg -n1 -a0 -m8 -x8`;g" \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat/server.xml
     %{l_shtool} subst \
         -e 's;"$CATALINA_BASE"/temp;%{l_prefix}/var/tomcat/temp;' \
