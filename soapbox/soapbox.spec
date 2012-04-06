@@ -36,6 +36,7 @@ Release:      20120406
 
 #   list of sources
 Source0:      http://dag.wieers.com/home-made/soapbox/soapbox-%{version}.tar.bz2
+Source1:      soapbox.c
 Patch0:       soapbox.patch
 
 #   build information
@@ -59,6 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %prep
     %setup -q
     %patch -p0
+    cp %{SOURCE soapbox.c} libsoapbox.c
 
 %build
     LIBS="-lm"
