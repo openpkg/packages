@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      1.1.1
-Release:      20111101
+Version:      1.2.0
+Release:      20120407
 
 #   list of sources
-Source0:      http://www.apache.org/dist/couchdb/%{version}/apache-couchdb-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/couchdb/releases/%{version}/apache-couchdb-%{version}.tar.gz
 Source1:      couchdb.ini
 Source2:      rc.couchdb
 Patch0:       couchdb.patch
@@ -60,7 +60,7 @@ PreReq:       erlang, js, icu, curl
 %track
     prog couchdb = {
         version   = %{version}
-        url       = http://couchdb.apache.org/downloads.html
+        url       = http://couchdb.apache.org/
         regex     = apache-couchdb-(__VER__)\.tar\.gz
     }
 
