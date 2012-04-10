@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_version 1.2.5
-%define       V_hash    f5f3870
+%define       V_version 1.2.6
+%define       V_hash    b969f45
 
 #   package information
 Name:         uglifyjs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Languages
 License:      BSD
 Version:      %{V_version}
-Release:      20120207
+Release:      20120410
 
 #   list of sources
 Source0:      https://download.github.com/mishoo-UglifyJS-v%{V_version}-0-g%{V_hash}.zip
