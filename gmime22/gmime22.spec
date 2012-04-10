@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110308
+Release:      20120410
 
 #   package options
 %option       with_perl  no
@@ -48,8 +48,8 @@ Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Fast-%{V_perl}.tar
 Patch0:       gmime22.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  glib2, libiconv, zlib
 PreReq:       glib2, libiconv, zlib
 %if "%{with_perl}" == "yes"
