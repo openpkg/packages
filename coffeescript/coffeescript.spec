@@ -65,6 +65,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         -e 's;/lib;/lib/coffeescript;g' \
         -e 's;/usr/bin/env node;%{l_prefix}/bin/node;' \
         package/bin/coffee $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 755 \
+        -e 's;/lib;/lib/coffeescript;g' \
+        -e 's;/usr/bin/env node;%{l_prefix}/bin/node;' \
+        package/bin/cake $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         package/lib/coffee-script/*.js \
         $RPM_BUILD_ROOT%{l_prefix}/lib/coffeescript/coffee-script/
