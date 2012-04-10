@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_openssl 1.0.0g
+%define       V_openssl 1.0.1
 %define       V_zlib    1.2.6
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20120130
+Release:      20120410
 
 #   package options
 %option       with_zlib     no
@@ -52,8 +52,8 @@ Patch0:       openssl.patch
 Patch1:       openssl.patch.npn
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20120101, perl
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
