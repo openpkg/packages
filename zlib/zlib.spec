@@ -32,15 +32,15 @@ Class:        CORE
 Group:        Compression
 License:      MIT
 Version:      1.2.6
-Release:      20120130
+Release:      20120410
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz
 Patch0:       zlib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     ZLIB is designed to be a free, general-purpose, legally unencumbered
