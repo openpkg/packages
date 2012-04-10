@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_openssl 1.0.1
+%define       V_openssl 1.0.0g
 %define       V_zlib    1.2.6
 
 #   package information
