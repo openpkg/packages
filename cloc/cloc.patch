@@ -1,7 +1,7 @@
 Index: cloc
---- cloc.orig	2011-12-27 14:58:26.000000000 +0100
-+++ cloc	2011-12-27 15:00:04.000000000 +0100
-@@ -1431,6 +1431,7 @@
+--- cloc.orig	2012-04-10 09:33:08.000000000 +0200
++++ cloc	2012-04-10 09:33:08.000000000 +0200
+@@ -1507,6 +1507,7 @@
                     )?
                     $}x) {
                  if ($report_type eq "by language") {
@@ -9,16 +9,7 @@ Index: cloc
                      next unless defined @{$rhaa_Filters_by_Language->{$1}};
                      # above test necessary to avoid trying to sum reports
                      # of reports (which have no language breakdown).
-@@ -1838,7 +1839,7 @@
-        $line = "File, " if $BY_FILE;
-     foreach my $item (qw(files blank comment code)) {
-         next if $BY_FILE and $item eq 'files';
--        foreach my $symbol qw( == != + - ) {
-+        foreach my $symbol (qw( == != + - )) {
-             $line .= "$symbol $item, ";
-         }
-     }
-@@ -3767,6 +3768,7 @@
+@@ -3946,6 +3947,7 @@
              'sbl'         => 'Softbridge Basic'      ,
              'SBL'         => 'Softbridge Basic'      ,
              'sc'          => 'Lisp'                  ,
@@ -26,7 +17,7 @@ Index: cloc
              'scm'         => 'Lisp'                  ,
              'sed'         => 'sed'                   ,
              'ses'         => 'Patran Command Language'   ,
-@@ -4117,6 +4119,11 @@
+@@ -4323,6 +4325,11 @@
      'Teamcenter def'     => [   [ 'remove_matches'      , '^\s*#'  ], ], 
      'Teamcenter met'     => [   [ 'call_regexp_common'  , 'C'      ], ],
      'Teamcenter mth'     => [   [ 'remove_matches'      , '^\s*#'  ], ], 
@@ -38,7 +29,7 @@ Index: cloc
      'Softbridge Basic'   => [   [ 'remove_above'        , '^\s*Attribute\s+VB_Name\s+=' ],               
                                  [ 'remove_matches'      , '^\s*Attribute\s+'],
                                  [ 'remove_matches'      , '^\s*\47'], ],  # \47 = '
-@@ -4733,6 +4740,7 @@
+@@ -4949,6 +4956,7 @@
      'rpg ii'                       =>   1.63,
      'rpg iii'                      =>   1.63,
      'rtexpert 1.4'                 =>   1.38,
@@ -46,7 +37,7 @@ Index: cloc
      'sabretalk'                    =>   0.90,
      'sail'                         =>   0.75,
      'sapiens'                      =>   5.00,
-@@ -5227,7 +5235,7 @@
+@@ -5444,7 +5452,7 @@
       from_to   => [['<?_c', '_c?>']],
      },
  
