@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      1.5.3
-Release:      20120126
+Version:      1.5.4
+Release:      20120410
 
 #   list of sources
 Source0:      http://klish.googlecode.com/files/klish-%{version}.tar.bz2
