@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_coffeescript 1.1.3
-%define       V_git          621e564
-
 #   package information
 Name:         coffeescript
 Summary:      CoffeeScript Language Compiler
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      %{V_coffeescript}
-Release:      20111211
+Version:      1.3.0
+Release:      20120410
 
 #   list of sources
-Source0:      https://download.github.com/jashkenas-coffee-script-%{V_coffeescript}-0-g%{V_git}.tar.gz
+Source0:      http://registry.npmjs.org/coffee-script/-/coffee-script-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, node
@@ -52,15 +48,14 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 %track
     prog coffeescript = {
         version   = %{version}
-        url       = https://github.com/jashkenas/coffee-script/downloads
-        regex     = (\d+\.\d+\.\d+)\.zip
+        url       = http://search.npmjs.org/#/coffee-script
+        regex     = coffee-script-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
-    %setup -q -n jashkenas-coffee-script-%{V_git}
+    %setup -q -c
 
 %build
-    ./bin/cake build
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -68,9 +63,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         $RPM_BUILD_ROOT%{l_prefix}/lib/coffeescript/coffee-script
     %{l_shtool} install -c -m 755 \
         -e 's;/lib;/lib/coffeescript;g' \
-        bin/coffee $RPM_BUILD_ROOT%{l_prefix}/bin/
+        -e 's;/usr/bin/env node;%{l_prefix}/bin/node;' \
+        package/bin/coffee $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        lib/coffee-script/*.js $RPM_BUILD_ROOT%{l_prefix}/lib/coffeescript/coffee-script/
+        package/lib/coffee-script/*.js \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/coffeescript/coffee-script/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
