@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      1.4.47
-Release:      20110212
+Release:      20120411
 
 #   list of sources
 Source0:      http://fallabs.com/tokyocabinet/tokyocabinet-%{version}.tar.gz
+Patch0:       tokyocabinet.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -58,6 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -68,6 +70,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/cgi \
         --mandir=%{l_prefix}/man \
+        --disable-zlib \
+        --disable-bzip \
+        --disable-exlzma \
+        --disable-exlzo \
+        --disable-pthread \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
