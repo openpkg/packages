@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      LGPL
-Version:      3.5.0
-Release:      20110914
+Version:      4.0.0
+Release:      20120412
 
 #   list of sources
 Source0:      http://www.antisip.com/download/exosip2/libosip2-%{version}.tar.gz
