@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2012-01-28 23:48:50.000000000 +0100
-+++ Makefile.in	2012-01-30 08:58:10.000000000 +0100
++++ Makefile.in	2012-04-12 17:53:16.000000000 +0200
 @@ -191,16 +191,6 @@
  	cp $(STATICLIB) $(DESTDIR)$(libdir)
  	chmod 644 $(DESTDIR)$(libdir)/$(STATICLIB)
@@ -18,3 +18,15 @@ Index: Makefile.in
  	cp zlib.3 $(DESTDIR)$(man3dir)
  	chmod 644 $(DESTDIR)$(man3dir)/zlib.3
  	cp zlib.pc $(DESTDIR)$(pkgconfigdir)
+Index: configure
+--- configure.orig	2012-01-29 18:48:11.000000000 +0100
++++ configure	2012-04-12 17:54:45.000000000 +0200
+@@ -206,7 +206,7 @@
+              SHAREDLIBV=libz.$VER$shared_ext
+              SHAREDLIBM=libz.$VER1$shared_ext
+              LDSHARED=${LDSHARED-"$cc -dynamiclib -install_name $libdir/$SHAREDLIBM -compatibility_version $VER1 -current_version $VER3"}
+-             AR="libtool"
++             AR="/usr/bin/libtool"
+              ARFLAGS="-o" ;;
+   *)             LDSHARED=${LDSHARED-"$cc -shared"} ;;
+   esac
