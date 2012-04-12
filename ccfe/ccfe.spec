@@ -25,7 +25,7 @@
 Name:         ccfe
 Summary:      Curses Command Front-End
 URL:          http://ccfe.altervista.org/
-Vendor:       ?
+Vendor:       Massimo Loschi
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
