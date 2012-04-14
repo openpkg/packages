@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_api    0.118
-%define       V_date   20110930
-%define       V_subdir HEAD-8a62835
+%define       V_api    0.122
+%define       V_date   20120414
+%define       V_subdir HEAD-5c85e0a
 
 #   package information
 Name:         x264
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_api}.%{V_date}
-Release:      20110930
+Release:      20120414
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/x264/x264-%{V_date}.tar.gz
