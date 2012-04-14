@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_dist   1.9.2-p290
-%define       V_subdir 1.9.2-p290
-%define       V_opkg   1.9.2p290
+%define       V_dist   1.9.3-p125
+%define       V_subdir 1.9.3-p125
+%define       V_opkg   1.9.3p125
 
 #   package information
 Name:         ruby
@@ -37,11 +37,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110731
+Release:      20120414
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.gz
-Patch0:       ruby.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -64,7 +63,6 @@ PreReq:       ncurses, openssl, readline, zlib
 
 %prep
     %setup -q -n ruby-%{V_subdir}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
