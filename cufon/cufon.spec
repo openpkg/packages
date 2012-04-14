@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT
-Version:      20120101
-Release:      20120101
+Version:      20120414
+Release:      20120414
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cufon/cufon-%{version}.tar.gz
