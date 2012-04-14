@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      20120124
-Release:      20120124
+Version:      20120414
+Release:      20120414
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/go/go-%{version}.tar.gz
