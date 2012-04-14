@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20120413
+Release:      20120414
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{V_dist}.tgz
@@ -88,6 +88,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         man/man1/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     cp -rp bin lib misc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/scala/
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/scala/bin/*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
