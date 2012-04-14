@@ -1,7 +1,7 @@
 Index: compilers/imcc/imcc.l
---- compilers/imcc/imcc.l.orig	2010-09-21 09:48:54.000000000 +0200
-+++ compilers/imcc/imcc.l	2010-09-24 10:07:42.000000000 +0200
-@@ -115,6 +115,7 @@
+--- compilers/imcc/imcc.l.orig	2011-10-19 00:44:11.000000000 +0200
++++ compilers/imcc/imcc.l	2012-04-14 13:35:50.000000000 +0200
+@@ -94,6 +94,7 @@
  %option never-interactive
  %option stack
  %option yylineno
@@ -10,9 +10,9 @@ Index: compilers/imcc/imcc.l
  LETTER          [a-zA-Z_@]
  DIGIT           [0-9]
 Index: config/auto/icu.pm
---- config/auto/icu.pm.orig	2010-09-21 09:48:56.000000000 +0200
-+++ config/auto/icu.pm	2010-09-24 10:07:42.000000000 +0200
-@@ -328,7 +328,7 @@
+--- config/auto/icu.pm.orig	2011-10-19 00:44:11.000000000 +0200
++++ config/auto/icu.pm	2012-04-14 13:35:50.000000000 +0200
+@@ -327,7 +327,7 @@
          if (! -d $icuheaders) {
              $without = 1;
          }
@@ -21,10 +21,21 @@ Index: config/auto/icu.pm
          if (! -d $icuheaders) {
              $without = 1;
          }
+Index: config/auto/warnings.pm
+--- config/auto/warnings.pm.orig	2012-03-16 06:11:44.000000000 +0100
++++ config/auto/warnings.pm	2012-04-14 13:41:07.000000000 +0200
+@@ -145,7 +145,6 @@
+         -Wswitch
+         -Wswitch-default
+         -Wtrigraphs
+-        -Werror=undef
+         -Wno-unused
+         -Wunknown-pragmas
+         -Wvariadic-macros
 Index: config/init/install.pm
---- config/init/install.pm.orig	2010-09-21 09:48:56.000000000 +0200
-+++ config/init/install.pm	2010-09-24 10:07:42.000000000 +0200
-@@ -85,7 +85,7 @@
+--- config/init/install.pm.orig	2010-12-01 20:27:05.000000000 +0100
++++ config/init/install.pm	2012-04-14 13:35:50.000000000 +0200
+@@ -84,7 +84,7 @@
      my $mandir = assign_dir( $conf, 'mandir', $prefix, '/man' );
  
      #  --srcdir=DIR           source code files PREFIX/src]
