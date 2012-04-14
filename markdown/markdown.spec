@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_base  0.4.12
-%define       V_rev   22
-%define       V_git   2a5daec
+%define       V_rev   31
+%define       V_git   8f8fc22
 
 #   package information
 Name:         markdown
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT/GPL
 Version:      %{V_base}
-Release:      20111217
+Release:      20120414
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/markdown/jgm-peg-markdown-%{V_base}-%{V_rev}-g%{V_git}.tar.gz

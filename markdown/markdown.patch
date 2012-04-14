@@ -1,39 +1,23 @@
 Index: Makefile
---- Makefile.orig	2011-12-16 03:47:39.000000000 +0100
-+++ Makefile	2011-12-17 17:13:17.000000000 +0100
-@@ -7,20 +7,13 @@
- PEGDIR=peg
- LEG=$(PEGDIR)/leg
+--- Makefile.orig	2012-02-01 00:16:37.000000000 +0100
++++ Makefile	2012-04-14 13:32:30.000000000 +0200
+@@ -15,18 +15,10 @@
+ 
+ ALL : $(PROGRAM)
  
 -$(PEGDIR):
 -	cp -r $(PEGDIR_ORIG) $(PEGDIR) ; \
--	patch -p1 < peg-memory-fix.patch
+-	patch -p1 < peg-memory-fix.patch ; \
+-	patch -p1 < peg-exe-ext.patch
 -
 -$(LEG): $(PEGDIR)
 -	CC=gcc make -C $(PEGDIR)
 -
  %.o : %.c markdown_peg.h
- 	$(CC) -c `pkg-config --cflags glib-2.0` $(CFLAGS) -o $@ $<
+ 	$(CC) -c `$(PKG_CONFIG) --cflags glib-2.0` $(CFLAGS) -o $@ $<
  
 -$(PROGRAM) : markdown.c $(OBJS)
--	$(CC) `pkg-config --cflags glib-2.0` `pkg-config --libs glib-2.0` $(CFLAGS) -o $@ $(OBJS) $<
 +$(PROGRAM) : markdown.o $(OBJS)
-+	$(CC) `pkg-config --cflags glib-2.0` $(LDFLAGS) -o $@ $(OBJS) $< `pkg-config --libs glib-2.0`
+ 	$(CC) `$(PKG_CONFIG) --cflags glib-2.0` $(CFLAGS) -o $@ $< $(OBJS) `$(PKG_CONFIG) --libs glib-2.0`
  
--markdown_parser.c : markdown_parser.leg $(LEG) markdown_peg.h parsing_functions.c utility_functions.c
-+markdown_parser.c : markdown_parser.leg markdown_peg.h parsing_functions.c utility_functions.c
- 	$(LEG) -o $@ $<
- 
- .PHONY: clean test
-Index: odf.c
---- odf.c.orig	2011-12-16 03:47:39.000000000 +0100
-+++ odf.c	2011-12-17 17:12:52.000000000 +0100
-@@ -99,7 +99,7 @@
-     "             style:class=\"html\">\n" \
-     "   <style:paragraph-properties fo:margin-left=\"0.3937in\" fo:margin-right=\"0.3937in\" fo:margin-top=\"0in\"\n" \
-     "                               fo:margin-bottom=\"0.1965in\"\n" \
--    "                               fo:text-align=\"justify\"" \ 
-+    "                               fo:text-align=\"justify\"" \
-     "                               style:justify-single-word=\"false\"" \
-     "                               fo:text-indent=\"0in\"\n" \
-     "                               style:auto-text-indent=\"false\"/>\n" \
+ markdown_parser.c : markdown_parser.leg $(LEG) markdown_peg.h parsing_functions.c utility_functions.c
