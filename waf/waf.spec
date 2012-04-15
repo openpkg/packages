@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_tarball}
-Release:      20120205
+Release:      20120415
 
 #   list of sources
 Source0:      http://waf.googlecode.com/files/waf-%{V_tarball}.tar.bz2
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
     prog waf = {
         version   = %{V_tarball}
         url       = http://code.google.com/p/waf/downloads/list
-        regex     = waf-(__VER__)\.tar\.bz2
+        regex     = waf-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
