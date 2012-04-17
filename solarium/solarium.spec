@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_solarium  2.3.0
-%define       V_area      2012/01
+%define       V_solarium  2.4.0
+%define       V_area      2012/04
 
 #   package information
 Name:         solarium
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_solarium}
-Release:      20120105
+Release:      20120417
 
 #   list of sources
 Source0:      http://www.solarium-project.org/wp-content/uploads/%{V_area}/Solarium-%{V_solarium}.zip
