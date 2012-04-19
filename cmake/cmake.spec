@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_major  2.8
-%define       V_opkg   2.8.7
-%define       V_dist   2.8.7
+%define       V_opkg   2.8.8
+%define       V_dist   2.8.8
 
 #   package information
 Name:         cmake
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20111231
+Release:      20120419
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
