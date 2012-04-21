@@ -1,14 +1,3 @@
-Index: compilers/imcc/imcc.l
---- compilers/imcc/imcc.l.orig	2011-10-19 00:44:11.000000000 +0200
-+++ compilers/imcc/imcc.l	2012-04-14 13:35:50.000000000 +0200
-@@ -94,6 +94,7 @@
- %option never-interactive
- %option stack
- %option yylineno
-+%option array
- 
- LETTER          [a-zA-Z_@]
- DIGIT           [0-9]
 Index: config/auto/icu.pm
 --- config/auto/icu.pm.orig	2011-10-19 00:44:11.000000000 +0200
 +++ config/auto/icu.pm	2012-04-14 13:35:50.000000000 +0200
