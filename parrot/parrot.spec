@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      4.2.0
-Release:      20120414
+Version:      4.3.0
+Release:      20120421
 
 #   package options
 %option       with_gmp     yes
@@ -41,7 +41,7 @@ Release:      20120414
 %option       with_icu     no
 
 #   list of sources
-Source0:      ftp://ftp.parrot.org/pub/parrot/releases/devel/%{version}/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.parrot.org/pub/parrot/releases/supported/%{version}/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
