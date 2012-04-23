@@ -31,18 +31,17 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.7.5.2
-Release:      20110412
+Version:      4.8.3
+Release:      20120423
 
 #   list of sources
-Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.gz
-Patch0:       mc.patch
+Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  ncurses, glib2, pcre
-PreReq:       ncurses, glib2, pcre
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make
+PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  ncurses, glib2, pcre, gettext
+PreReq:       ncurses, glib2, pcre, gettext
 
 %description
     Midnight Commander is a visual shell much like a file manager, only
@@ -54,18 +53,18 @@ PreReq:       ncurses, glib2, pcre
     prog mc = {
         version   = %{version}
         url       = http://www.midnight-commander.org/downloads
-        regex     = mc-(\d+\.\d+(\.\d+)+)\.tar\.gz
+        regex     = mc-(\d+\.\d+(\.\d+)+)\.tar\.xz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lpcre -lintl" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mc \
