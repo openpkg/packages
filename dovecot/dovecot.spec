@@ -24,7 +24,7 @@
 #   package version
 %define       V_major       2.1
 %define       V_minor       5
-%define       V_pigeonhole  20120414
+%define       V_pigeonhole  20120424
 
 #   package information
 Name:         dovecot
