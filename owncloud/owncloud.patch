@@ -1,7 +1,7 @@
 Index: owncloud/apps/user_ldap/user_ldap.php
---- owncloud/apps/user_ldap/user_ldap.php.orig	2012-04-03 20:05:48.000000000 +0200
-+++ owncloud/apps/user_ldap/user_ldap.php	2012-04-03 20:37:19.000000000 +0200
-@@ -200,18 +200,18 @@
+--- owncloud/apps/user_ldap/user_ldap.php.orig	2012-04-14 13:54:49.000000000 +0200
++++ owncloud/apps/user_ldap/user_ldap.php	2012-04-24 13:39:23.000000000 +0200
+@@ -196,18 +196,18 @@
  	public function getUsers()
  	{
  		if(!$this->configured)
@@ -24,19 +24,19 @@ Index: owncloud/apps/user_ldap/user_ldap.php
  			$users = array();
  			foreach($entries as $row) {
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2012-04-03 20:05:48.000000000 +0200
-+++ owncloud/config/config.sample.php	2012-04-03 20:37:34.000000000 +0200
-@@ -19,6 +19,6 @@
- "knowledgebaseurl" => "",
- "appstoreenabled" => true,
- "appstoreurl" => "",
+--- owncloud/config/config.sample.php.orig	2012-04-24 13:38:45.000000000 +0200
++++ owncloud/config/config.sample.php	2012-04-24 13:42:36.000000000 +0200
+@@ -28,6 +28,6 @@
+ "log_type" => "",
+ "logfile" => "",
+ "loglevel" => "",
 -// "datadirectory" => ""
 +"datadirectory" => "@l_prefix@/var/owncloud/data"
  );
  ?>
 Index: owncloud/db_structure.xml
 --- owncloud/db_structure.xml.orig	2012-04-03 20:05:48.000000000 +0200
-+++ owncloud/db_structure.xml	2012-04-03 20:07:30.000000000 +0200
++++ owncloud/db_structure.xml	2012-04-24 13:39:23.000000000 +0200
 @@ -362,7 +362,7 @@
     <field>
      <name>moment</name>
