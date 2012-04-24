@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.10.1
-%define       V_dist 3.10.1
+%define       V_opkg 3.10.2
+%define       V_dist 3.10.2
 
 #   package information
 Name:         dspam
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110812
+Release:      20120424
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dspam/dspam-%{V_dist}.tar.gz
