@@ -1,9 +1,9 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-04-02 13:41:17.000000000 +0200
-+++ Makefile.in	2012-04-03 23:00:41.000000000 +0200
-@@ -145,7 +145,7 @@
- CTAGS = ctags
- DIST_SUBDIRS = $(SUBDIRS)
+--- Makefile.in.orig	2012-04-25 17:49:53.000000000 +0200
++++ Makefile.in	2012-04-26 19:46:28.000000000 +0200
+@@ -296,7 +296,7 @@
+ TAP_LOG_COMPILE = $(TAP_LOG_COMPILER) $(AM_TAP_LOG_FLAGS) \
+ 	$(TAP_LOG_FLAGS)
  DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 -distdir = $(PACKAGE)-$(VERSION)
 +distdir = $(PACKAGE)
@@ -11,8 +11,8 @@ Index: Makefile.in
  am__remove_distdir = \
    if test -d "$(distdir)"; then \
 Index: aclocal.in
---- aclocal.in.orig	2012-04-02 12:09:39.000000000 +0200
-+++ aclocal.in	2012-04-03 23:00:41.000000000 +0200
+--- aclocal.in.orig	2012-04-21 16:38:05.000000000 +0200
++++ aclocal.in	2012-04-26 19:46:28.000000000 +0200
 @@ -27,7 +27,7 @@
  
  BEGIN
@@ -23,7 +23,7 @@ Index: aclocal.in
  }
  
 @@ -58,7 +58,7 @@
- # ACLOCAL_PATH environment variable, and reset with the `--system-acdir'
+ # ACLOCAL_PATH environment variable, and reset with the '--system-acdir'
  # option.
  my @user_includes = ();
 -my @automake_includes = ("@datadir@/aclocal-$APIVERSION");
@@ -32,9 +32,9 @@ Index: aclocal.in
  
  # Whether we should copy M4 file in $user_includes[0].
 Index: automake.in
---- automake.in.orig	2012-04-02 12:09:39.000000000 +0200
-+++ automake.in	2012-04-03 23:00:41.000000000 +0200
-@@ -31,7 +31,7 @@
+--- automake.in.orig	2012-04-21 16:38:05.000000000 +0200
++++ automake.in	2012-04-26 19:46:28.000000000 +0200
+@@ -29,7 +29,7 @@
  
  BEGIN
  {
@@ -44,20 +44,20 @@ Index: automake.in
  
    # Override SHELL.  This is required on DJGPP so that system() uses
 Index: configure
---- configure.orig	2012-04-02 13:41:15.000000000 +0200
-+++ configure	2012-04-03 23:00:41.000000000 +0200
-@@ -2330,7 +2330,7 @@
+--- configure.orig	2012-04-25 17:49:51.000000000 +0200
++++ configure	2012-04-26 19:50:09.000000000 +0200
+@@ -2616,7 +2616,7 @@
+ APIVERSION=`echo "$VERSION" | sed -e 's/^\([0-9]*\.[0-9]*[a-z]*\).*$/\1/'`
  
  
- # A versioned directory, defined here for convenience.
 -pkgvdatadir="\${datadir}/$PACKAGE-$APIVERSION"
 +pkgvdatadir="\${datadir}/$PACKAGE"
  
+ scriptdir="\${pkgvdatadir}"
  
- # $AUTOMAKE and $ACLOCAL are always run after a `cd $top_srcdir',
 Index: lib/Automake/Config.in
---- lib/Automake/Config.in.orig	2012-04-02 12:09:39.000000000 +0200
-+++ lib/Automake/Config.in	2012-04-03 23:00:41.000000000 +0200
+--- lib/Automake/Config.in.orig	2012-04-21 16:38:05.000000000 +0200
++++ lib/Automake/Config.in	2012-04-26 19:46:28.000000000 +0200
 @@ -31,7 +31,7 @@
  our $PACKAGE = '@PACKAGE@';
  our $PACKAGE_BUGREPORT = '@PACKAGE_BUGREPORT@';
@@ -67,15 +67,3 @@ Index: lib/Automake/Config.in
  our $perl_threads = @PERL_THREADS@;
  
  1;
-Index: m4/Makefile.in
---- m4/Makefile.in.orig	2012-04-02 13:41:18.000000000 +0200
-+++ m4/Makefile.in	2012-04-03 23:06:10.000000000 +0200
-@@ -221,7 +221,7 @@
- top_build_prefix = @top_build_prefix@
- top_builddir = @top_builddir@
- top_srcdir = @top_srcdir@
--automake_acdir = $(datadir)/aclocal-$(APIVERSION)
-+automake_acdir = $(datadir)/aclocal
- system_acdir = $(datadir)/aclocal
- dist_automake_ac_DATA = \
- $(top_srcdir)/m4/amversion.m4 \
