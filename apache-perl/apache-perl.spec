@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      Artistic/GPL
-Version:      2.0.5
-Release:      20110208
+Version:      2.0.6
+Release:      20120426
 
 #   list of sources
 Source0:      http://perl.apache.org/dist/mod_perl-%{version}.tar.gz
