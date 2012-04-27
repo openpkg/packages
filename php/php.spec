@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_php                     5.4.0
+%define       V_php                     5.4.1
 %define       V_php_suhosin_p           5.3.9-0.9.10
-%define       V_php_suhosin_e           0.9.32.1
+%define       V_php_suhosin_e           0.9.33
 
 #   package information
 Name:         php
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20120302
+Release:      20120427
 
 #   package options
 %option       with_suhosin              no
@@ -124,7 +124,7 @@ Release:      20120302
 
 #   list of sources
 Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.bz2
-Source1:      http://download.suhosin.org/suhosin-%{V_php_suhosin_e}.tar.gz
+Source1:      http://download.suhosin.org/suhosin-%{V_php_suhosin_e}.tgz
 Source2:      php.ini
 Patch0:       http://download.suhosin.org/suhosin-patch-%{V_php_suhosin_p}.patch.gz
 Patch1:       php.patch
@@ -279,7 +279,7 @@ PreReq:       tidy
     prog php:suhosin-ext = {
         version   = %{V_php_suhosin_e}
         url       = http://www.hardened-php.net/suhosin/download.html
-        regex     = suhosin-(\d+(\.\d+)+)\.tar\.gz
+        regex     = suhosin-(\d+(\.\d+)+)\.tgz
     }
 
 %prep
