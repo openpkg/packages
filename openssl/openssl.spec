@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_openssl 1.0.0i
+%define       V_openssl 1.0.1b
 %define       V_zlib    1.2.6
 
 #   package information
@@ -36,20 +36,18 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20120419
+Release:      20120427
 
 #   package options
 %option       with_zlib     no
 %option       with_idea     no
 %option       with_threads  no
 %option       with_pic      no
-%option       with_npn      no
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/openssl-%{V_openssl}.tar.gz
 Source1:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Patch0:       openssl.patch
-Patch1:       openssl.patch.npn
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, make, gcc
@@ -86,9 +84,6 @@ PreReq:       zlib
     %setup -q -D -T -a 1
 %endif
     %patch -p0
-%if "%{with_npn}" == "yes"
-    %patch -p0 -P 1
-%endif
 
 %build
     %{l_shtool} subst \

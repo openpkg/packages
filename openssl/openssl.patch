@@ -1,6 +1,6 @@
 Index: Configure
---- Configure.orig	2010-11-30 23:19:26.000000000 +0100
-+++ Configure	2011-09-07 17:39:59.000000000 +0200
+--- Configure.orig	2012-03-14 23:20:40.000000000 +0100
++++ Configure	2012-04-27 18:35:30.000000000 +0200
 @@ -34,6 +34,7 @@
  #		(Default: KRB5_DIR/include)
  # --with-krb5-flavor  Declare what flavor of Kerberos 5 is used.  Currently
@@ -9,15 +9,15 @@ Index: Configure
  #
  # --test-sanity Make a number of sanity checks on the data in this file.
  #               This is a debugging tool for OpenSSL developers.
-@@ -122,6 +123,7 @@
+@@ -123,6 +124,7 @@
  #$bits2="THIRTY_TWO_BIT ";
  my $bits1="THIRTY_TWO_BIT ";
  my $bits2="SIXTY_FOUR_BIT ";
 +my $ccarg;
  
- my $x86_asm="x86cpuid.o:bn-586.o co-586.o x86-mont.o:des-586.o crypt586.o:aes-586.o:bf-586.o:md5-586.o:sha1-586.o sha256-586.o sha512-586.o:cast-586.o:rc4-586.o:rmd-586.o:rc5-586.o:wp_block.o wp-mmx.o:cmll-x86.o";
+ my $x86_asm="x86cpuid.o:bn-586.o co-586.o x86-mont.o x86-gf2m.o:des-586.o crypt586.o:aes-586.o vpaes-x86.o aesni-x86.o:bf-586.o:md5-586.o:sha1-586.o sha256-586.o sha512-586.o:cast-586.o:rc4-586.o:rmd-586.o:rc5-586.o:wp_block.o wp-mmx.o:cmll-x86.o:ghash-x86.o:";
  
-@@ -434,12 +436,12 @@
+@@ -460,12 +462,12 @@
  
  #### IBM's AIX.
  "aix3-cc",  "cc:-O -DB_ENDIAN -qmaxmem=16384::(unknown):AIX::BN_LLONG RC4_CHAR:::",
@@ -34,7 +34,7 @@ Index: Configure
  
  #
  # Cray T90 and similar (SDSC)
-@@ -783,6 +785,10 @@
+@@ -828,6 +830,10 @@
  			{
  			$strict_warnings = 1;
  			}
@@ -45,7 +45,7 @@ Index: Configure
  		elsif (/^reconfigure/ || /^reconf/)
  			{
  			if (open(IN,"<$Makefile"))
-@@ -1061,7 +1067,7 @@
+@@ -1143,7 +1149,7 @@
  print "IsMK1MF=$IsMK1MF\n";
  
  my @fields = split(/\s*:\s*/,$table{$target} . ":" x 30 , -1);
@@ -55,8 +55,8 @@ Index: Configure
  if($ENV{CC}) {
      $cc = $ENV{CC};
 Index: config
---- config.orig	2011-07-15 21:59:18.000000000 +0200
-+++ config	2011-09-07 17:39:59.000000000 +0200
+--- config.orig	2011-11-14 22:12:53.000000000 +0100
++++ config	2012-04-27 18:35:43.000000000 +0200
 @@ -277,6 +277,9 @@
  	    Power*)
  		echo "ppc-apple-darwin${VERSION}"
@@ -67,18 +67,18 @@ Index: config
  	    *)
  		echo "i686-apple-darwin${VERSION}"
  		;;
-@@ -407,7 +410,7 @@
- # this is where the translation occurs into SSLeay terms
- # ---------------------------------------------------------------------------
+@@ -413,7 +416,7 @@
  
--GCCVER=`(gcc -dumpversion) 2>/dev/null`
-+GCCVER=`(${CC-gcc} -dumpversion 2>/dev/null && exit; gcc -dumpversion 2>/dev/null && exit; cc --version 2>/dev/null | grep GCC >/dev/null && cc -dumpversion )`
- if [ "$GCCVER" != "" ]; then
-   # then strip off whatever prefix egcs prepends the number with...
-   # Hopefully, this will work for any future prefixes as well.
-@@ -425,8 +428,14 @@
- # we fallback to whatever cc does on the system
+ # Only set CC if not supplied already
+ if [ -z "$CROSS_COMPILE$CC" ]; then
+-  GCCVER=`sh -c "gcc -dumpversion" 2>/dev/null`
++  GCCVER=`sh -c "${CC-gcc} -dumpversion" 2>/dev/null`
    if [ "$GCCVER" != "" ]; then
+     # then strip off whatever prefix egcs prepends the number with...
+     # Hopefully, this will work for any future prefixes as well.
+@@ -424,8 +427,14 @@
+     # peak single digit before and after first dot, e.g. 2.95.1 gives 29
+     GCCVER=`echo $GCCVER | sed 's/\([0-9]\)\.\([0-9]\).*/\1\2/'`
      CC=gcc
 +    SUFFIX=gcc
    else
@@ -91,7 +91,7 @@ Index: config
    fi
  fi
  GCCVER=${GCCVER:-0}
-@@ -436,7 +445,7 @@
+@@ -435,7 +444,7 @@
    if [ $GCCVER -ge 30 ]; then
      # PA64 support only came in with gcc 3.0.x.
      # We check if the preprocessor symbol __LP64__ is defined...
@@ -100,7 +100,7 @@ Index: config
        : # __LP64__ has slipped through, it therefore is not defined
      else
        GCC_BITS="64"
-@@ -447,13 +456,14 @@
+@@ -446,13 +455,14 @@
    if [ $GCCVER -ge 30 ]; then
      # 64-bit ABI isn't officially supported in gcc 3.0, but it appears
      # to be working, at the very least 'make test' passes...
@@ -116,7 +116,7 @@ Index: config
    CCVER=`(cc -V 2>&1) 2>/dev/null | \
    	egrep -e '^cc: .* C [0-9]\.[0-9]' | \
  	sed 's/.* C \([0-9]\)\.\([0-9]\).*/\1\2/'`
-@@ -466,6 +476,7 @@
+@@ -465,6 +475,7 @@
        sleep 5
      fi
    fi
@@ -124,7 +124,7 @@ Index: config
  fi
  
  if [ "${SYSTEM}-${MACHINE}" = "Linux-alpha" ]; then
-@@ -483,6 +494,7 @@
+@@ -482,6 +493,7 @@
  
  if [ "${SYSTEM}" = "AIX" ]; then	# favor vendor cc over gcc
      (cc) 2>&1 | grep -iv "not found" > /dev/null && CC=cc
@@ -132,7 +132,7 @@ Index: config
  fi
  
  CCVER=${CCVER:-0}
-@@ -508,7 +520,7 @@
+@@ -507,7 +519,7 @@
  	if [ $CPU -ge 4000 ]; then
  		options="$options -mips2"
  	fi
@@ -141,7 +141,7 @@ Index: config
  	;;
    mips3-sgi-irix)
  	#CPU=`(hinv -t cpu) 2>/dev/null | head -1 | sed 's/^CPU:[^R]*R\([0-9]*\).*/\1/'`
-@@ -518,11 +530,11 @@
+@@ -517,11 +529,11 @@
  	#else
  	#	options="$options -mips3"
  	#fi
@@ -155,7 +155,7 @@ Index: config
  	if [ "$TEST" = "false" -a -t 1 ]; then
  	  echo "         You have about 5 seconds to press Ctrl-C to abort."
  	  (trap "stty `stty -g`" 2 0; stty -icanon min 0 time 50; read waste) <&1
-@@ -534,7 +546,7 @@
+@@ -533,7 +545,7 @@
          #else
          #        options="$options -mips3"
          #fi
@@ -164,13 +164,17 @@ Index: config
  	;;
    ppc-apple-rhapsody) OUT="rhapsody-ppc-cc" ;;
    ppc-apple-darwin*)
-@@ -559,13 +571,16 @@
- 	    fi
- 	fi
- 	OUT="darwin-i386-cc" ;;
+@@ -566,6 +578,9 @@
+ 	else
+ 	    OUT="darwin-i386-cc"
+ 	fi ;;
 +  x86_64-apple-darwin*)
 +    OUT="darwin64-x86_64-cc"
 +    ;;
+   armv6+7-*-iphoneos)
+ 	options="$options -arch%20armv6 -arch%20armv7"
+ 	OUT="iphoneos-cross" ;;
+@@ -575,10 +590,10 @@
    alpha-*-linux2)
          ISA=`awk '/cpu model/{print$4;exit(0);}' /proc/cpuinfo`
  	case ${ISA:-generic} in
@@ -184,8 +188,8 @@ Index: config
  	    case ${ISA:-generic} in
  	    EV5|EV45)		options="$options -mcpu=ev5";;
  	    EV56|PCA56)		options="$options -mcpu=ev56";;
-@@ -632,7 +647,7 @@
-   s390x-*-linux2) OUT="linux-s390x" ;;
+@@ -662,7 +677,7 @@
+ 	;;
    x86_64-*-linux?) OUT="linux-x86_64" ;;
    *86-*-linux2) OUT="linux-elf"
 -	if [ "$GCCVER" -gt 28 ]; then
@@ -193,14 +197,14 @@ Index: config
            if grep '^model.*Pentium' /proc/cpuinfo >/dev/null ; then
  	    options="$options -march=pentium"
            fi
-@@ -646,17 +661,17 @@
+@@ -676,17 +691,17 @@
    *-*-linux1) OUT="linux-aout" ;;
    *-*-linux2) OUT="linux-generic32" ;;
    sun4[uv]*-*-solaris2)
 -	OUT="solaris-sparcv9-$CC"
 +	OUT="solaris-sparcv9-$SUFFIX"
  	ISA64=`(isalist) 2>/dev/null | grep sparcv9`
- 	if [ "$ISA64" != "" ]; then
+ 	if [ "$ISA64" != "" -a "$KERNEL_BITS" = "" ]; then
 -	    if [ "$CC" = "cc" -a $CCVER -ge 50 ]; then
 +	    if [ $GCCVER -eq 0 -a $CCVER -ge 50 ]; then
  		echo "WARNING! If you wish to build 64-bit library, then you have to"
@@ -214,8 +218,8 @@ Index: config
  		# $GCC_ARCH denotes default ABI chosen by compiler driver
  		# (first one found on the $PATH). I assume that user
  		# expects certain consistency with the rest of his builds
-@@ -679,21 +694,21 @@
- 	    fi
+@@ -712,21 +727,21 @@
+ 	    OUT="solaris64-sparcv9-$CC"
  	fi
  	;;
 -  sun4m-*-solaris2)	OUT="solaris-sparcv8-$CC" ;;
@@ -226,9 +230,9 @@ Index: config
 +  sun4*-*-solaris2)	OUT="solaris-sparcv7-$SUFFIX" ;;
    *86*-*-solaris2)
  	ISA64=`(isalist) 2>/dev/null | grep amd64`
--	if [ "$ISA64" != "" ]; then
+-	if [ "$ISA64" != "" -a ${KERNEL_BITS:-64} -eq 64 ]; then
 -	    OUT="solaris64-x86_64-$CC"
-+	if [ "$ISA64" != "" -a $GCCVER -gt 0 -a "$GCC_ARCH" = "-m64" ]; then
++	if [ "$ISA64" != "" -a ${KERNEL_BITS:-64} -eq 64 -a $GCCVER -gt 0 -a "$GCC_ARCH" = "-m64" ]; then
 +	    OUT="solaris64-x86_64-$SUFFIX"
  	else
 -	    OUT="solaris-x86-$CC"
@@ -243,7 +247,7 @@ Index: config
  
    *86*-*-bsdi4)		OUT="BSD-x86-elf"; options="$options no-sse2 -ldl" ;;
    alpha*-*-*bsd*)	OUT="BSD-generic64"; options="$options -DL_ENDIAN" ;;
-@@ -717,7 +732,7 @@
+@@ -750,7 +765,7 @@
    *-*-osf)		OUT="osf1-alpha-cc" ;;
    *-*-tru64)		OUT="tru64-alpha-cc" ;;
    *-*-[Uu]nix[Ww]are7)
@@ -252,7 +256,7 @@ Index: config
  	  OUT="unixware-7-gcc" ; options="$options no-sse2"
  	else    
  	  OUT="unixware-7" ; options="$options no-sse2 -D__i386__"
-@@ -728,12 +743,12 @@
+@@ -761,12 +776,12 @@
    *-*-vos)
  	options="$options no-threads no-shared no-asm no-dso"
  	EXE=".pm"
@@ -266,10 +270,10 @@ Index: config
 +	if [ $GCCVER -gt 0 -a $GCC_BITS = "64" ]; then
  	    OUT="hpux64-parisc2-gcc"
  	fi
- 	KERNEL_BITS=`(getconf KERNEL_BITS) 2>/dev/null`
-@@ -751,8 +766,8 @@
- 	     fi
- 	     OUT="hpux64-ia64-cc"
+ 	[ "$KERNEL_BITS" ] || KERNEL_BITS=`(getconf KERNEL_BITS) 2>/dev/null`
+@@ -781,8 +796,8 @@
+ 	        OUT="hpux-ia64-cc"
+              fi
  	elif [ $CPU_VERSION -ge 532 ]; then	# PA-RISC 2.x CPU
 -	     OUT=${OUT:-"hpux-parisc2-${CC}"}
 -	     if [ $KERNEL_BITS -eq 64 -a "$CC" = "cc" ]; then
@@ -278,7 +282,7 @@ Index: config
  		echo "WARNING! If you wish to build 64-bit library then you have to"
  		echo "         invoke './Configure hpux64-parisc2-cc' *manually*."
  		if [ "$TEST" = "false" -a -t 1 ]; then
-@@ -761,19 +776,19 @@
+@@ -791,9 +806,9 @@
  		fi
  	     fi
  	elif [ $CPU_VERSION -ge 528 ]; then	# PA-RISC 1.1+ CPU
@@ -288,14 +292,10 @@ Index: config
 -	     OUT="hpux-parisc-${CC}"
 +	     OUT="hpux-parisc-${SUFFIX}"
  	else					# Motorola(?) CPU
--	     OUT="hpux-$CC"
-+	     OUT="hpux-$SUFFIX"
+ 	     OUT="hpux-$CC"
  	fi
- 	options="$options -D_REENTRANT" ;;
--  *-hpux)	OUT="hpux-parisc-$CC" ;;
-+  *-hpux)	OUT="hpux-parisc-$SUFFIX" ;;
-   *-aix)
- 	KERNEL_BITS=`(getconf KERNEL_BITMODE) 2>/dev/null`
+@@ -803,7 +818,7 @@
+ 	[ "$KERNEL_BITS" ] || KERNEL_BITS=`(getconf KERNEL_BITMODE) 2>/dev/null`
  	KERNEL_BITS=${KERNEL_BITS:-32}
  	OBJECT_MODE=${OBJECT_MODE:-32}
 -	if [ "$CC" = "gcc" ]; then
@@ -303,7 +303,7 @@ Index: config
  	    OUT="aix-gcc"
            if [ $OBJECT_MODE -eq 64 ]; then
              echo 'Your $OBJECT_MODE was found to be set to 64'
-@@ -879,7 +894,7 @@
+@@ -913,7 +928,7 @@
  #fi
  
  if [ -z "$OUT" ]; then
@@ -312,7 +312,7 @@ Index: config
  fi
  
  if [ ".$PERL" = . ] ; then
-@@ -911,9 +926,9 @@
+@@ -945,9 +960,9 @@
  # compiler for the platform ... in which case we add it on
  # the end ... otherwise we leave it off
  
@@ -324,7 +324,7 @@ Index: config
  fi
  
  OUT="$PREFIX$OUT"
-@@ -923,9 +938,9 @@
+@@ -957,9 +972,9 @@
    echo Configuring for $OUT
  
    if [ "$TEST" = "true" ]; then
