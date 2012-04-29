@@ -32,11 +32,10 @@ Class:        BASE
 Group:        Building
 License:      GPL
 Version:      1.12
-Release:      20120426
+Release:      20120429
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
-Patch0:       automake.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, autoconf >= 2.60, grep
@@ -55,10 +54,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, autoconf >= 2.60
 
 %prep
     %setup -q
-    %patch -p0
-    %{l_shtool} subst \
-        -e "s;^\(.SUFFIXES: .*\) \.info \(.*\);\1 \2;" \
-        doc/Makefile.in
 
 %build
     CC="%{l_cc}" \
@@ -73,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, autoconf >= 2.60
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/automake/amhello-*.tar.gz \
-       $RPM_BUILD_ROOT%{l_prefix}/share/automake/
+       $RPM_BUILD_ROOT%{l_prefix}/share/automake-*/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
