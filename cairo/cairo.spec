@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      1.12.0
-Release:      20120324
+Version:      1.12.2
+Release:      20120501
 
 #   package options
 %option       with_pdf      yes
@@ -42,12 +42,12 @@ Release:      20120324
 %option       with_threads  no
 
 #   list of sources
-Source0:      http://cairographics.org/releases/cairo-%{version}.tar.gz
+Source0:      http://cairographics.org/releases/cairo-%{version}.tar.xz
 Patch0:       cairo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  libpixman >= 0.12, fontconfig, freetype
 PreReq:       libpixman >= 0.12, fontconfig, freetype
 %if "%{with_png}" == "yes"
@@ -79,7 +79,7 @@ PreReq:       x11, xrender
     prog cairo = {
         version   = %{version}
         url       = http://cairographics.org/releases/
-        regex     = \bcairo-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = \bcairo-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
