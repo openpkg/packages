@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      1.2.0
-Release:      20120424
+Release:      20120506
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{version}.tar.gz
