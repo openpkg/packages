@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_nginx      1.2.0
+%define       V_nginx_ajp  20120506
+
 #   package information
 Name:         nginx
 Summary:      Reverse Proxy Server
@@ -31,13 +35,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT-style
-Version:      1.2.0
+Version:      %{V_nginx}
 Release:      20120506
 
+#   package options
+%option       with_ajp    yes
+
 #   list of sources
-Source0:      http://nginx.org/download/nginx-%{version}.tar.gz
-Source1:      nginx.conf
-Source2:      rc.nginx
+Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/nginx/nginx_ajp_module-%{V_nginx_ajp}.zip
+Source2:      nginx.conf
+Source3:      rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -57,15 +65,26 @@ PreReq:       zlib, pcre, openssl, geoip
     ability to handle more than 10.000 simultaneous connections.
 
 %track
-    prog nginx = {
-        version   = %{version}
+    prog nginx:nginx = {
+        version   = %{V_nginx}
         url       = http://nginx.org/en/download.html
         regex     = nginx-(__VER__)\.tar\.gz
+    }
+    prog nginx:nginx-ajp = {
+        version   = %{V_nginx_ajp}
+        url       = http://download.openpkg.org/components/versioned/nginx/
+        regex     = nginx_ajp_module-(__VER__)\.zip
     }
 
 %prep
     %setup -q
     %patch -p0
+%if "%{with_ajp}" == "yes"
+    %setup -q -T -D -a 1
+    mv *nginx_ajp_module* nginx_ajp_module
+    %{l_patch} -p1 -b <nginx_ajp_module/ajp.patch
+    mv nginx_ajp_module/config_1.1.4+ nginx_ajp_module/config
+%endif
 
 %build
     #   configure program
@@ -90,6 +109,9 @@ PreReq:       zlib, pcre, openssl, geoip
         --http-scgi-temp-path=%{l_prefix}/var/nginx/tmp \
         --user=%{l_nusr} \
         --group=%{l_ngrp} \
+%if "%{with_ajp}" == "yes"
+        --add-module=`pwd`/nginx_ajp_module \
+%endif
         --with-http_addition_module \
         --with-http_dav_module \
         --with-http_degradation_module \
