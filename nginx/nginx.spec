@@ -24,6 +24,7 @@
 #   package version
 %define       V_nginx      1.2.0
 %define       V_nginx_ajp  20120506
+%define       V_nginx_lua  v0.5.0rc25
 
 #   package information
 Name:         nginx
@@ -39,14 +40,16 @@ Version:      %{V_nginx}
 Release:      20120506
 
 #   package options
-%option       with_ajp    yes
-%option       with_perl   yes
+%option       with_ajp    no
+%option       with_perl   no
+%option       with_lua    no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
 Source1:      http://download.openpkg.org/components/versioned/nginx/nginx_ajp_module-%{V_nginx_ajp}.zip
-Source2:      nginx.conf
-Source3:      rc.nginx
+Source2:      http://download.openpkg.org/components/versioned/nginx/nginx_lua_module-%{V_nginx_lua}.tar.gz
+Source3:      nginx.conf
+Source4:      rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -80,6 +83,12 @@ PreReq:       perl
         url       = http://download.openpkg.org/components/versioned/nginx/
         regex     = nginx_ajp_module-(__VER__)\.zip
     }
+    prog nginx:nginx-lua = {
+        version   = %{V_nginx_lua}
+        url       = http://download.openpkg.org/components/versioned/nginx/
+        regex     = nginx_lua_module-(__VER__)\.tar\
+        gz
+    }
 
 %prep
     %setup -q
@@ -89,6 +98,10 @@ PreReq:       perl
     mv *nginx_ajp_module* nginx_ajp_module
     %{l_patch} -p1 -b <nginx_ajp_module/ajp.patch
     mv nginx_ajp_module/config_1.1.4+ nginx_ajp_module/config
+%endif
+%if "%{with_lua}" == "yes"
+    %setup -q -T -D -a 2
+    mv *lua-nginx-module* nginx_lua_module
 %endif
 
 %build
@@ -100,6 +113,10 @@ PreReq:       perl
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+%if "%{with_lua}" == "yes"
+    LUA_INC=%{l_prefix}/include/lua \
+    LUA_LIB=%{l_prefix}/lib \
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --conf-path=%{l_prefix}/etc/nginx/nginx.conf \
@@ -120,6 +137,9 @@ PreReq:       perl
 %if "%{with_perl}" == "yes"
         --with-http_perl_module \
         --with-perl=%{l_prefix}/bin/perl \
+%endif
+%if "%{with_lua}" == "yes"
+        --add-module=`pwd`/nginx_lua_module \
 %endif
         --with-http_addition_module \
         --with-http_dav_module \
