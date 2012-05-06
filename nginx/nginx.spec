@@ -22,9 +22,10 @@
 ##
 
 #   package version
-%define       V_nginx      1.2.0
-%define       V_nginx_ajp  20120506
-%define       V_nginx_lua  v0.5.0rc25
+%define       V_nginx           1.2.0
+%define       V_nginx_ajp       20120506
+%define       V_nginx_lua       v0.5.0rc25
+%define       V_nginx_headmore  20120506
 
 #   package information
 Name:         nginx
@@ -48,8 +49,9 @@ Release:      20120506
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
 Source1:      http://download.openpkg.org/components/versioned/nginx/nginx_ajp_module-%{V_nginx_ajp}.zip
 Source2:      http://download.openpkg.org/components/versioned/nginx/nginx_lua_module-%{V_nginx_lua}.tar.gz
-Source3:      nginx.conf
-Source4:      rc.nginx
+Source3:      http://download.openpkg.org/components/versioned/nginx/nginx_headers_more_module-%{V_nginx_headmore}.tar.gz
+Source4:      nginx.conf
+Source5:      rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -86,8 +88,12 @@ PreReq:       perl
     prog nginx:nginx-lua = {
         version   = %{V_nginx_lua}
         url       = http://download.openpkg.org/components/versioned/nginx/
-        regex     = nginx_lua_module-(__VER__)\.tar\
-        gz
+        regex     = nginx_lua_module-(__VER__)\.tar\.gz
+    }
+    prog nginx:nginx-headmore = {
+        version   = %{V_nginx_headmore}
+        url       = http://download.openpkg.org/components/versioned/nginx/
+        regex     = nginx_headers_more_module-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -103,6 +109,8 @@ PreReq:       perl
     %setup -q -T -D -a 2
     mv *lua-nginx-module* nginx_lua_module
 %endif
+    %setup -q -T -D -a 3
+    mv *headers-more-nginx-module* nginx_headers_more_module
 
 %build
     #   configure program
@@ -141,6 +149,7 @@ PreReq:       perl
 %if "%{with_lua}" == "yes"
         --add-module=`pwd`/nginx_lua_module \
 %endif
+        --add-module=`pwd`/nginx_headers_more_module \
         --with-http_addition_module \
         --with-http_dav_module \
         --with-http_degradation_module \
