@@ -144,11 +144,11 @@ PreReq:       perl
         --pid-path=%{l_prefix}/var/nginx/var/nginx.pid \
         --lock-path=%{l_prefix}/var/nginx/var/nginx.lck \
         --http-log-path=%{l_prefix}/var/nginx/log/nginx.access.log \
-        --http-client-body-temp-path=%{l_prefix}/var/nginx/tmp \
-        --http-proxy-temp-path=%{l_prefix}/var/nginx/tmp \
-        --http-fastcgi-temp-path=%{l_prefix}/var/nginx/tmp \
-        --http-uwsgi-temp-path=%{l_prefix}/var/nginx/tmp \
-        --http-scgi-temp-path=%{l_prefix}/var/nginx/tmp \
+        --http-client-body-temp-path=%{l_prefix}/var/nginx/tmp/cbody \
+        --http-proxy-temp-path=%{l_prefix}/var/nginx/tmp/proxy \
+        --http-fastcgi-temp-path=%{l_prefix}/var/nginx/tmp/fastcgi \
+        --http-uwsgi-temp-path=%{l_prefix}/var/nginx/tmp/uwsgi \
+        --http-scgi-temp-path=%{l_prefix}/var/nginx/tmp/scgi \
         --user=%{l_nusr} \
         --group=%{l_ngrp} \
         --add-module=`pwd`/nginx_headers_more_module \
@@ -205,7 +205,11 @@ PreReq:       perl
 
     #   create run-time directories
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/nginx/tmp \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nginx/tmp/cbody \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nginx/tmp/proxy \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nginx/tmp/fastcgi \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nginx/tmp/uwsgi \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nginx/tmp/scgi \
         $RPM_BUILD_ROOT%{l_prefix}/var/nginx/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/nginx/run
 
@@ -213,7 +217,8 @@ PreReq:       perl
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/nginx/*' \
-        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/nginx/*'
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/nginx/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/nginx/*/*'
 
 %files -f files
 
