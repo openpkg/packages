@@ -40,6 +40,7 @@ Release:      20120506
 
 #   package options
 %option       with_ajp    yes
+%option       with_perl   yes
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -53,6 +54,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, pcre, openssl, geoip
 PreReq:       zlib, pcre, openssl, geoip
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl
+PreReq:       perl
+%endif
 
 %description
     Nginx (pronounced "engine X" is a lightweight, event-driven
@@ -111,6 +116,10 @@ PreReq:       zlib, pcre, openssl, geoip
         --group=%{l_ngrp} \
 %if "%{with_ajp}" == "yes"
         --add-module=`pwd`/nginx_ajp_module \
+%endif
+%if "%{with_perl}" == "yes"
+        --with-http_perl_module \
+        --with-perl=%{l_prefix}/bin/perl \
 %endif
         --with-http_addition_module \
         --with-http_dav_module \
