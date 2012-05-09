@@ -55,7 +55,7 @@
 %define       V_io_util             1.5
 %define       V_io_mux              0.08
 %define       V_boulder             1.30
-%define       V_error               0.17017
+%define       V_error               0.17018
 %define       V_file_fnmatch        0.02
 %define       V_user                1.9
 %define       V_file_rsync          0.43
@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120320
+Release:      20120509
 
 #   package options
 %option       with_pam   no
