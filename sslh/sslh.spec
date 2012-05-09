@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.11
-%define       V_dist 1.11
+%define       V_opkg 1.12
+%define       V_dist 1.12
 
 #   package information
 Name:         sslh
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120422
+Release:      20120509
 
 #   package options
 %option       with_fsl  yes
