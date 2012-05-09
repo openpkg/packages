@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      5.5.1
-Release:      20111126
+Version:      5.6.0
+Release:      20120509
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
@@ -81,8 +81,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
         bin/run.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/
     cp -rp lib \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/
-    cp -rp lib/jaxb-api-*.jar \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/endorsed/
     cp -rp webapps/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/activemq/
 
