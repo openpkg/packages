@@ -31,19 +31,18 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Algorithm
 License:      LGPL
-Version:      5.0.2
-Release:      20110731
+Version:      5.0.5
+Release:      20120511
 
 #   package options
 %option       with_cxx  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
-Patch0:       gmp.patch
+Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
@@ -68,8 +67,6 @@ BuildPreReq:  gcc::with_cxx = yes
 
 %prep
     %setup -q
-    %patch -p0
-    rm -rf mpn/sparc*
 
 %build
     export CC="%{l_cc}"
