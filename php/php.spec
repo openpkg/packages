@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20120509
+Release:      20120512
 
 #   package options
 %option       with_suhosin              no
@@ -392,7 +392,7 @@ PreReq:       tidy
         --enable-posix \
 %endif
 %if "%{with_gd}" == "yes"
-        --with-gd=%{l_prefix} \
+        --with-gd=yes \
         --with-jpeg-dir=%{l_prefix} \
         --with-png-dir=%{l_prefix} \
 %endif
