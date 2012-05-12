@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      3.2
-Release:      20111211
+Release:      20120512
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz

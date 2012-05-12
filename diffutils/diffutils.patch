@@ -1,7 +1,7 @@
 Index: lib/c-stack.c
---- lib/c-stack.c.orig	2010-01-08 11:35:21 +0100
-+++ lib/c-stack.c	2010-02-14 14:28:22 +0100
-@@ -36,6 +36,10 @@
+--- lib/c-stack.c.orig	2011-08-28 13:55:52.000000000 +0200
++++ lib/c-stack.c	2012-05-12 10:06:32.000000000 +0200
+@@ -35,6 +35,10 @@
  
  #include <config.h>
  
@@ -13,22 +13,22 @@ Index: lib/c-stack.c
  # if __GNUC__ < 3
  #  define __attribute__(x)
 Index: man/diff3.1
---- man/diff3.1.orig	2010-02-11 10:46:59 +0100
-+++ man/diff3.1	2010-02-14 14:05:10 +0100
-@@ -38,6 +38,9 @@
- \fB\-a\fR  \fB\-\-text\fR
- Treat all files as text.
+--- man/diff3.1.orig	2011-09-02 17:19:12.000000000 +0200
++++ man/diff3.1	2012-05-12 10:06:32.000000000 +0200
+@@ -39,6 +39,9 @@
+ \fB\-a\fR, \fB\-\-text\fR
+ treat all files as text
  .TP
 +\fB\-O\fR
 +Always show content of OLDFILE in bracketing output of unmerged changes. (OpenPKG only)
 +.TP
  \fB\-\-strip\-trailing\-cr\fR
- Strip trailing carriage return on input.
+ strip trailing carriage return on input
  .TP
 Index: src/diff3.c
---- src/diff3.c.orig	2010-02-11 10:39:17 +0100
-+++ src/diff3.c	2010-02-14 14:05:10 +0100
-@@ -159,6 +159,9 @@
+--- src/diff3.c.orig	2011-07-03 22:42:54.000000000 +0200
++++ src/diff3.c	2012-05-12 10:06:32.000000000 +0200
+@@ -158,6 +158,9 @@
  /* If nonzero, show information for DIFF_2ND diffs.  */
  static bool show_2nd;
  
@@ -38,7 +38,7 @@ Index: src/diff3.c
  /* If nonzero, include `:wq' at the end of the script
     to write out the file being edited.   */
  static bool finalwrite;
-@@ -238,7 +241,7 @@
+@@ -237,7 +240,7 @@
    textdomain (PACKAGE);
    c_stack_action (0);
  
@@ -47,7 +47,7 @@ Index: src/diff3.c
      {
        switch (c)
  	{
-@@ -273,6 +276,9 @@
+@@ -272,6 +275,9 @@
  	case 'e':
  	  incompat++;
  	  break;
@@ -57,7 +57,7 @@ Index: src/diff3.c
  	case 'T':
  	  initial_tab = true;
  	  break;
-@@ -1529,7 +1535,7 @@
+@@ -1547,7 +1553,7 @@
  	  leading_dot = false;
  	  if (type == DIFF_ALL)
  	    {
@@ -66,7 +66,7 @@ Index: src/diff3.c
  		{
  		  /* Append lines from FILE1.  */
  		  fprintf (outputfile, "||||||| %s\n", file1);
-@@ -1668,7 +1674,7 @@
+@@ -1686,7 +1692,7 @@
  			D_RELLEN (b, mapping[FILE0], i), outputfile);
  	    }
  
