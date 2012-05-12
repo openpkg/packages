@@ -330,6 +330,7 @@ PreReq:       tidy
 %endif
         --without-sqlite \
 %if "%{with_sqlite}" == "yes"
+        --with-sqlite3=%{l_prefix} \
         --with-pdo-sqlite=%{l_prefix} \
 %else
         --without-pdo-sqlite \
