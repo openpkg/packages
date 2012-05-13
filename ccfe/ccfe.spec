@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      1.55
-Release:      20120412
+Version:      1.56
+Release:      20120513
 
 #   list of sources
 Source0:      http://ccfe.altervista.org/dnload/dnload.php?fname=ccfe-%{version}.tar.gz
