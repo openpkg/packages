@@ -333,7 +333,7 @@ PreReq:       tidy
         --enable-calendar \
 %endif
 %if "%{with_sqlite}" == "yes"
-        --with-sqlite \
+        --with-sqlite3=%{l_prefix} \
         --with-pdo-sqlite=%{l_prefix} \
 %else
         --without-pdo-sqlite \
