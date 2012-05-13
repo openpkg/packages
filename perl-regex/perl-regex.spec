@@ -28,7 +28,7 @@
 %define       V_re_engine_pcre           0.17
 %define       V_re_engine_tre            0.04
 %define       V_re_engine_plan9          0.16
-%define       V_re_engine_lua            0.06
+%define       V_re_engine_lua            0.07
 %define       V_re_engine_onig           0.04
 %define       V_re_engine_re2            0.09
 %define       V_regexp_bind              0.05
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120402
+Release:      20120513
 
 #   package options
 %option       with_posix  no
