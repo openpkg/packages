@@ -35,7 +35,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20120512
+Release:      20120513
 
 #   package options
 %option       with_bc                   no
@@ -59,7 +59,7 @@ Release:      20120512
 %option       with_mbregex              no
 %option       with_mbstring             no
 %option       with_mcrypt               no
-%option       with_hash                 no
+%option       with_mhash                no
 %option       with_mm                   no
 %option       with_mysql                no
 %option       with_mysqlnd              no
@@ -208,7 +208,7 @@ PreReq:       libxml, libxslt
 BuildPreReq:  curl
 PreReq:       curl
 %endif
-%if "%{with_hash}" == "yes"
+%if "%{with_mhash}" == "yes"
 BuildPreReq:  mhash
 PreReq:       mhash
 %endif
@@ -328,11 +328,11 @@ PreReq:       tidy
 %if "%{with_calendar}" == "yes"
         --enable-calendar \
 %endif
-        --without-sqlite \
 %if "%{with_sqlite}" == "yes"
         --with-sqlite3=%{l_prefix} \
         --with-pdo-sqlite=%{l_prefix} \
 %else
+        --without-sqlite3 \
         --without-pdo-sqlite \
 %endif
 %if "%{with_mysql}" == "yes" || "%{with_mysqlnd}" == "yes"
@@ -444,8 +444,8 @@ PreReq:       tidy
 %if "%{with_bc}" == "yes"
         --enable-bcmath \
 %endif
-%if "%{with_hash}" == "yes"
-        --with-hash=%{l_prefix} \
+%if "%{with_mhash}" == "yes"
+        --with-mhash=%{l_prefix} \
 %endif
 %if "%{with_mcrypt}" == "yes"
         --with-mcrypt=%{l_prefix} \
