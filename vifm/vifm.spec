@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist   0.7.2a
+%define       V_subdir 0.7.2
+
 #   package information
 Name:         vifm
 Summary:      Vi File Manager
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      0.7.2
-Release:      20120220
+Version:      %{V_dist}
+Release:      20120515
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/vifm/vifm-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/vifm/vifm-%{V_dist}.tar.bz2
 Patch0:       vifm.patch
 
 #   build information
@@ -51,13 +55,13 @@ PreReq:       file, ncurses
 
 %track
     prog vifm = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://vifm.sourceforge.net/downloads.html
         regex     = vifm-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q -c
+    %setup -q -n vifm-%{V_subdir}
     %patch -p0
 
 %build
