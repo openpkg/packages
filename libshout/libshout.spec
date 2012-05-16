@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      LGPL
-Version:      2.2.2
-Release:      20090301
+Version:      2.3.0
+Release:      20120516
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/libshout/libshout-%{version}.tar.gz
+Patch0:       libshout.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
@@ -59,6 +60,7 @@ PreReq:       vorbis-libs, speex, theora
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure library
