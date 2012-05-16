@@ -1,7 +1,7 @@
 Index: Makedefs.in
---- Makedefs.in.orig	2011-05-04 06:28:00.000000000 +0200
-+++ Makedefs.in	2012-02-06 20:54:27.000000000 +0100
-@@ -273,7 +273,6 @@
+--- Makedefs.in.orig	2012-03-01 01:05:55.000000000 +0100
++++ Makedefs.in	2012-05-16 19:36:30.000000000 +0200
+@@ -274,7 +274,6 @@
  # Rules...
  #
  
@@ -10,9 +10,9 @@ Index: Makedefs.in
  
  .c.o:
 Index: configure
---- configure.orig	2012-02-05 19:56:16.000000000 +0100
-+++ configure	2012-02-06 08:51:08.000000000 +0100
-@@ -11867,7 +11867,7 @@
+--- configure.orig	2012-05-15 16:08:07.000000000 +0200
++++ configure	2012-05-16 19:36:30.000000000 +0200
+@@ -6226,7 +6226,7 @@
  
  if test x$cachedir = x; then
  	if test "x$uname" = xDarwin; then
@@ -21,7 +21,7 @@ Index: configure
  	else
  		CUPS_CACHEDIR="$localstatedir/cache/cups"
  	fi
-@@ -12021,9 +12021,9 @@
+@@ -6380,9 +6380,9 @@
  
  
  # Longer-term spool data
@@ -33,9 +33,21 @@ Index: configure
  _ACEOF
  
  
+Index: install-sh
+--- install-sh.orig	2012-03-01 01:05:55.000000000 +0100
++++ install-sh	2012-05-16 22:41:10.000000000 +0200
+@@ -61,7 +61,7 @@
+ dst=""
+ dir_arg=""
+ 
+-function gzipcp {
++gzipcp () {
+ 	# gzipcp from to
+ 	$gzipprog -9 <"$1" >"$2"
+ }
 Index: scheduler/main.c
 --- scheduler/main.c.orig	2011-05-18 22:44:16.000000000 +0200
-+++ scheduler/main.c	2012-02-06 08:51:08.000000000 +0100
++++ scheduler/main.c	2012-05-16 19:36:30.000000000 +0200
 @@ -397,6 +397,25 @@
  
      chdir("/");
