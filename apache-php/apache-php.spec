@@ -35,7 +35,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20120513
+Release:      20120517
 
 #   package options
 %option       with_bc                   no
