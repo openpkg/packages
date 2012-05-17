@@ -35,7 +35,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20120513
+Release:      20120517
 
 #   package options
 %option       with_bc                   no
@@ -321,6 +321,7 @@ PreReq:       tidy
         --sysconfdir=%{l_prefix}/etc/php \
         --with-config-file-path=%{l_prefix}/etc/php \
         --libdir=%{l_prefix}/lib/php \
+        --mandir=%{l_prefix}/man \
         --disable-all \
         --enable-pdo \
         --enable-filter \
