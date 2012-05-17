@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      1.0.2
-Release:      20120511
+Version:      1.0.3
+Release:      20120517
 
 #   list of sources
 Source0:      http://www.apache.org/dist/hadoop/common/hadoop-%{version}/hadoop-%{version}-bin.tar.gz
