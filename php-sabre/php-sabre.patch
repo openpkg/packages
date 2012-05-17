@@ -1,0 +1,12 @@
+Index: lib/Sabre/DAV/Locks/Backend/PDO.php
+--- lib/Sabre/DAV/Locks/Backend/PDO.php.orig	2012-04-16 01:57:00.000000000 +0200
++++ lib/Sabre/DAV/Locks/Backend/PDO.php	2012-05-17 10:35:14.000000000 +0200
+@@ -59,7 +59,7 @@
+         // NOTE: the following 10 lines or so could be easily replaced by
+         // pure sql. MySQL's non-standard string concatenation prevents us
+         // from doing this though.
+-        $query = 'SELECT owner, token, timeout, created, scope, depth, uri FROM '.$this->tableName.' WHERE ((created + timeout) > CAST(? AS UNSIGNED INTEGER)) AND ((uri = ?)';
++        $query = 'SELECT owner, token, timeout, created, scope, depth, uri FROM '.$this->tableName.' WHERE ((created + timeout) > CAST(? AS INTEGER)) AND ((uri = ?)';
+         $params = array(time(),$uri);
+ 
+         // We need to check locks for every part in the uri.

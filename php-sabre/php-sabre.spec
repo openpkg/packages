@@ -36,6 +36,7 @@ Release:      20120517
 
 #   list of sources
 Source0:      http://sabredav.googlecode.com/files/SabreDAV-%{version}.zip
+Patch0:       php-sabre.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -59,6 +60,7 @@ PreReq:       apache-php::with_dom = yes
 
 %prep
     %setup -q -n SabreDAV
+    %patch -p0
 
 %build
 
