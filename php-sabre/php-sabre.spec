@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.6.2
-Release:      20120417
+Release:      20120517
 
 #   list of sources
 Source0:      http://sabredav.googlecode.com/files/SabreDAV-%{version}.zip
@@ -45,7 +45,6 @@ PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_ctype = yes
 PreReq:       apache-php::with_simplexml = yes
 PreReq:       apache-php::with_dom = yes
-PreReq:       apache-php::with_sqlite = yes
 
 %description
     SabreDAV is a WebDAV toolkit for PHP for implementing WebDAV server
