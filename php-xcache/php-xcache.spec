@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      2.0.0
-Release:      20120420
+Release:      20120517
 
 #   package options
 %option       with_apache  yes
