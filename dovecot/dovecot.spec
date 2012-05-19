@@ -24,7 +24,7 @@
 #   package version
 %define       V_major       2.1
 %define       V_minor       6
-%define       V_pigeonhole  20120424
+%define       V_pigeonhole  20120519
 
 #   package information
 Name:         dovecot
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120507
+Release:      20120519
 
 #   package options
 %option       with_fsl          yes
