@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 1.12
-%define       V_dist 1.12
+%define       V_opkg   1.13b
+%define       V_dist   1.13b
+%define       V_subdir 1.13
 
 #   package information
 Name:         sslh
@@ -36,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120509
+Release:      20120519
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +71,7 @@ PreReq:       fsl
     }
 
 %prep
-    %setup -q -n sslh-%{V_dist}
+    %setup -q -n sslh-%{V_subdir}
     %patch -p0
 
 %build
