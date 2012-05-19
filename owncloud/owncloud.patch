@@ -1,32 +1,7 @@
-Index: owncloud/apps/user_ldap/user_ldap.php
---- owncloud/apps/user_ldap/user_ldap.php.orig	2012-04-14 13:54:49.000000000 +0200
-+++ owncloud/apps/user_ldap/user_ldap.php	2012-04-24 13:39:23.000000000 +0200
-@@ -196,18 +196,18 @@
- 	public function getUsers()
- 	{
- 		if(!$this->configured)
--		return false;
-+		return array();
- 
- 		// connect to server
- 		$ds = $this->getDs();
- 		if( !$ds )
--			return false;
-+			return array();
- 
- 		// get users
- 		$sr = ldap_search( $this->getDs(), $this->ldap_base, $this->ldap_userlist_filter );
- 		$entries = ldap_get_entries( $this->getDs(), $sr );
- 		if( $entries['count'] == 0 )
--			return false;
-+			return array();
- 		else {
- 			$users = array();
- 			foreach($entries as $row) {
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2012-04-24 13:38:45.000000000 +0200
-+++ owncloud/config/config.sample.php	2012-04-24 13:42:36.000000000 +0200
-@@ -28,6 +28,6 @@
+--- owncloud/config/config.sample.php.orig	2012-05-19 17:41:51.000000000 +0200
++++ owncloud/config/config.sample.php	2012-05-19 17:42:43.000000000 +0200
+@@ -29,6 +29,6 @@
  "log_type" => "",
  "logfile" => "",
  "loglevel" => "",
@@ -35,8 +10,8 @@ Index: owncloud/config/config.sample.php
  );
  ?>
 Index: owncloud/db_structure.xml
---- owncloud/db_structure.xml.orig	2012-04-03 20:05:48.000000000 +0200
-+++ owncloud/db_structure.xml	2012-04-24 13:39:23.000000000 +0200
+--- owncloud/db_structure.xml.orig	2012-05-19 17:41:51.000000000 +0200
++++ owncloud/db_structure.xml	2012-05-19 17:42:43.000000000 +0200
 @@ -362,7 +362,7 @@
     <field>
      <name>moment</name>
