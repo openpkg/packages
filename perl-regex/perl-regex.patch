@@ -1,26 +1,49 @@
+Index: Regexp-Compare-0.17/engine.h
+--- Regexp-Compare-0.17/engine.h.orig	2011-07-09 09:08:23.000000000 +0200
++++ Regexp-Compare-0.17/engine.h	2012-05-20 13:30:48.000000000 +0200
+@@ -21,10 +21,17 @@
+ #define ANYOF_UNICODE 0
+ typedef REGEXP RCRegexp;
+ #else
++#if PERL_API_VERSION == 14
++#define ANYOF_UNICODE ANYOF_NONBITMAP_NON_UTF8
++#define RC_PLUGGABLE_REGEXP_ENGINE
++#define RC_FIST_CLASS_REGEXP
++typedef REGEXP RCRegexp;
++#else
+ #error Unsupported PERL_API_VERSION
+ #endif
+ #endif
+ #endif
++#endif
+ #endif
+ 
+ /* Set on error (i.e. failed memory allocation, unexpected regexp
 Index: Regexp-Keep-0.02/Keep.xs
 --- Regexp-Keep-0.02/Keep.xs.orig	2004-05-07 19:23:36.000000000 +0200
-+++ Regexp-Keep-0.02/Keep.xs	2011-01-31 10:02:29.000000000 +0100
++++ Regexp-Keep-0.02/Keep.xs	2012-05-20 13:30:48.000000000 +0200
 @@ -11,4 +11,4 @@
  KEEP()
      PROTOTYPE:
      CODE:
 -	PL_regstartp[0] = PL_reginput - PL_bostr;
 +	PL_reg_state.re_state_regoffs[0].start = PL_reginput - PL_bostr;
-Index: re-engine-Lua-0.08/Makefile.PL
---- re-engine-Lua-0.08/Makefile.PL.orig	2008-12-07 12:29:50.000000000 +0100
-+++ re-engine-Lua-0.08/Makefile.PL	2011-01-31 10:02:29.000000000 +0100
-@@ -8,7 +8,5 @@
+Index: re-engine-Lua-0.09/Makefile.PL
+--- re-engine-Lua-0.09/Makefile.PL.orig	2012-05-18 15:38:32.000000000 +0200
++++ re-engine-Lua-0.09/Makefile.PL	2012-05-20 13:31:42.000000000 +0200
+@@ -8,9 +8,6 @@
      ABSTRACT_FROM => 'Lua.pm',
      LICENSE       => 'MIT',
      PREREQ_PM     => {
--            'Test::Exception'   => 0,
--            'Test::Warn'        => 0,
+-        'Test::Exception' => 0,
+-        'Test::Warn'      => 0,
+-        'XSLoader'        => 0,
      },
+     MIN_PERL_VERSION => 5.010,
  );
 Index: re-engine-PCRE-0.17/Makefile.PL
 --- re-engine-PCRE-0.17/Makefile.PL.orig	2011-01-29 13:12:53.000000000 +0100
-+++ re-engine-PCRE-0.17/Makefile.PL	2011-01-31 10:02:29.000000000 +0100
++++ re-engine-PCRE-0.17/Makefile.PL	2012-05-20 13:30:48.000000000 +0200
 @@ -18,9 +18,8 @@
    },
    'DISTNAME' => 're-engine-PCRE',
@@ -34,8 +57,8 @@ Index: re-engine-PCRE-0.17/Makefile.PL
    'NAME' => 're::engine::PCRE',
    'PREREQ_PM' => {
 Index: re-engine-RE2-0.09/Makefile.PL
---- re-engine-RE2-0.09/Makefile.PL.orig	2011-01-29 14:07:30.000000000 +0100
-+++ re-engine-RE2-0.09/Makefile.PL	2011-01-31 10:02:38.000000000 +0100
+--- re-engine-RE2-0.09/Makefile.PL.orig	2012-04-01 11:28:59.000000000 +0200
++++ re-engine-RE2-0.09/Makefile.PL	2012-05-20 13:30:48.000000000 +0200
 @@ -4,14 +4,11 @@
  
  use Config;
@@ -58,10 +81,10 @@ Index: re-engine-RE2-0.09/Makefile.PL
 -  $guess->makemaker_options
  );
  
- if($Config{usethreads} eq 'define') {
+ if(eval { ExtUtils::MakeMaker->VERSION(6.46) }) {
 Index: re-engine-TRE-0.04/Makefile.PL
 --- re-engine-TRE-0.04/Makefile.PL.orig	2008-02-18 12:11:31.000000000 +0100
-+++ re-engine-TRE-0.04/Makefile.PL	2011-01-31 10:02:29.000000000 +0100
++++ re-engine-TRE-0.04/Makefile.PL	2012-05-20 13:30:48.000000000 +0200
 @@ -8,6 +8,6 @@
      ABSTRACT_FROM => 'TRE.pm',
      LICENSE       => 'perl',
@@ -71,24 +94,3 @@ Index: re-engine-TRE-0.04/Makefile.PL
 +    INC           => `pkg-config tre --cflags`,
 +    LDDLFLAGS     => [ `pkg-config tre --libs` ]
  );
-Index: Regexp-Compare-0.17/engine.h
---- Regexp-Compare-0.17/engine.h.orig	2010-12-29 14:02:01.000000000 +0100
-+++ Regexp-Compare-0.17/engine.h	2011-06-24 20:21:46.000000000 +0200
-@@ -20,10 +20,17 @@
- #define RC_FIST_CLASS_REGEXP
- typedef REGEXP RCRegexp;
- #else
-+#if PERL_API_VERSION == 14
-+#define ANYOF_UNICODE ANYOF_NONBITMAP_NON_UTF8
-+#define RC_PLUGGABLE_REGEXP_ENGINE
-+#define RC_FIST_CLASS_REGEXP
-+typedef REGEXP RCRegexp;
-+#else
- #error Unsupported PERL_API_VERSION
- #endif
- #endif
- #endif
-+#endif
- #endif
- 
- /* Set on error (i.e. failed memory allocation, unexpected regexp
