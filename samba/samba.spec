@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.6.5
-Release:      20120501
+Release:      20120521
 
 #   package options
 %option       with_pam   no
@@ -115,7 +115,7 @@ PreReq:       KERBEROS
 %endif
     options=""
     case "%{l_platform -t}" in
-        *-linux2.[46]* ) options="--with-smbmount" ;;
+        *-linux2.[46]* | *-linux3.* ) options="--with-smbmount" ;;
     esac
     export CC
     export CFLAGS
