@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.12
-Release:      20080101
+Release:      20120521
 
 #   package options
 %option       with_fsl     yes
@@ -91,7 +91,7 @@ PreReq:       db >= 4.2
             ldflags="$ldflags -lnsl"
             ldflags_tst="$ldflags_tst -lnsl"
             ;;
-        *-freebsd[45]* | *-linux2* | *-netbsd1* )
+        *-freebsd[4-9]* | *-linux[23].* | *-netbsd1* )
             cppflags="$cppflags -DSOCK_RPC -DFLOCK_LOCK -DGETHOST -DDASH_C"
             ;;
         *-irix6* )
