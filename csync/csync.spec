@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.44.0
-Release:      20100328
+Version:      0.49.9
+Release:      20120522
 
 #   list of sources
 Source0:      http://www.csync.org/files/csync-%{version}.tar.gz
@@ -45,7 +45,13 @@ BuildPreReq:  log4c, check, sqlite, iniparser, libsmbclient, argp
 PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp
 
 %description
-    csync is the most badly packaged program in the OpenPKG world.
+    CSync is a lightweight utility to synchronize files between two
+    directories on a system or between multiple systems. It synchronizes
+    bidirectionally and allows the user to keep two copies of files and
+    directories in sync. CSync uses widely adopted protocols, such as
+    SMB or SFTP, so that there is no need for a server component. It is
+    a user-level program which means you don’t need to be a superuser
+    or administrator.
 
 %track
     prog csync = {

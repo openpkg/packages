@@ -1,6 +1,6 @@
 Index: client/CMakeLists.txt
---- client/CMakeLists.txt.orig	2010-02-15 12:38:31.000000000 +0100
-+++ client/CMakeLists.txt	2010-02-16 08:54:09.000000000 +0100
+--- client/CMakeLists.txt.orig	2012-02-22 18:28:48.000000000 +0100
++++ client/CMakeLists.txt	2012-05-22 22:53:17.000000000 +0200
 @@ -19,6 +19,7 @@
  set(CLIENT_LINK_LIBRARIES
    ${CLIENT_EXECUTABLE}
@@ -10,24 +10,24 @@ Index: client/CMakeLists.txt
  
  set(client_SRCS
 Index: cmake/Modules/DefineCompilerFlags.cmake
---- cmake/Modules/DefineCompilerFlags.cmake.orig	2010-02-15 12:38:32.000000000 +0100
-+++ cmake/Modules/DefineCompilerFlags.cmake	2010-02-16 08:54:38.000000000 +0100
-@@ -38,11 +38,6 @@
-       add_definitions(${_lfs_CFLAGS})
-     endif (CMAKE_SIZEOF_VOID_P MATCHES "8")
+--- cmake/Modules/DefineCompilerFlags.cmake.orig	2012-02-22 18:28:48.000000000 +0100
++++ cmake/Modules/DefineCompilerFlags.cmake	2012-05-22 22:53:36.000000000 +0200
+@@ -20,11 +20,6 @@
+             set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
+         endif (WITH_FPIC)
  
--    check_c_compiler_flag("-fstack-protector" WITH_STACK_PROTECTOR)
--    if (WITH_STACK_PROTECTOR)
--      add_definitions(-fstack-protector)
--    endif (WITH_STACK_PROTECTOR)
+-        check_c_compiler_flag_ssp("-fstack-protector" WITH_STACK_PROTECTOR)
+-        if (WITH_STACK_PROTECTOR)
+-            set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fstack-protector")
+-        endif (WITH_STACK_PROTECTOR)
 -
-     check_c_compiler_flag("-D_FORTIFY_SOURCE=2" WITH_FORTIFY_SOURCE)
-     if (WITH_FORTIFY_SOURCE)
-       add_definitions(-D_FORTIFY_SOURCE=2)
+         check_c_compiler_flag("-D_FORTIFY_SOURCE=2" WITH_FORTIFY_SOURCE)
+         if (WITH_FORTIFY_SOURCE)
+             set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -D_FORTIFY_SOURCE=2")
 Index: src/csync_propagate.c
---- src/csync_propagate.c.orig	2010-02-15 12:38:32.000000000 +0100
-+++ src/csync_propagate.c	2010-02-16 08:54:09.000000000 +0100
-@@ -101,10 +101,12 @@
+--- src/csync_propagate.c.orig	2012-02-22 18:28:48.000000000 +0100
++++ src/csync_propagate.c	2012-05-22 22:53:17.000000000 +0200
+@@ -103,10 +103,12 @@
    /* Open the source file */
    ctx->replica = srep;
    flags = O_RDONLY|O_NOFOLLOW;
@@ -41,8 +41,8 @@ Index: src/csync_propagate.c
    if (sfp == NULL) {
      if (errno == ENOMEM) {
 Index: src/std/c_file.c
---- src/std/c_file.c.orig	2010-02-15 12:38:32.000000000 +0100
-+++ src/std/c_file.c	2010-02-16 08:54:09.000000000 +0100
+--- src/std/c_file.c.orig	2012-02-22 18:28:48.000000000 +0100
++++ src/std/c_file.c	2012-05-22 22:53:17.000000000 +0200
 @@ -93,14 +93,22 @@
        /* done */
        break;
