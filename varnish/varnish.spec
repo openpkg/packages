@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20111211
+Release:      20120521
 
 #   list of sources
 Source0:      http://repo.varnish-cache.org/source/varnish-%{V_dist}.tar.gz
@@ -73,8 +73,8 @@ PreReq:       ncurses
     #   platform checks
     case "%{l_platform -t}" in
         *-sunos5.1[01]* ) ;;
-        *-freebsd[6-8]* ) ;;
-        *-linux2.6*     ) ;;
+        *-freebsd[6-9]* ) ;;
+        *-linux2.6* | *-linux3.* ) ;;
         * )
             set +x
             echo "Platform \"%{l_platform -t}\" not supported." |\
