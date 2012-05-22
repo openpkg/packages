@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      5.51
-Release:      20110212
+Version:      6.00
+Release:      20120522
 
 #   list of sources
 Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
@@ -104,6 +104,7 @@ PreReq:       python, libpcap, openssl, getopt, pcre
         mandir=$RPM_BUILD_ROOT%{l_prefix}/man
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/icons
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnome
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/*/man1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
