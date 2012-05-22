@@ -71,7 +71,7 @@ PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DINFO_INSTALL_DIR="%{l_prefix}/info" \
-        -DMAN_INSTALL_DIR="%{l_prefix}/info" \
+        -DMAN_INSTALL_DIR="%{l_prefix}/man" \
         -DLIBEXEC_INSTALL_DIR="%{l_prefix}/libexec/csync" \
         -DLIB_INSTALL_DIR="%{l_prefix}/lib/csync" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
