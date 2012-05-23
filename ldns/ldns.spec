@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT-style
-Version:      1.6.12
-Release:      20120112
+Version:      1.6.13
+Release:      20120523
 
 #   list of sources
 Source0:      http://www.nlnetlabs.nl/downloads/ldns/ldns-%{version}.tar.gz
