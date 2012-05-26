@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 7.2
-%define       V_dist 7.2
+%define       V_opkg   7.2b
+%define       V_dist   7.2b
+%define       V_subdir 7.2
 
 #   package information
 Name:         gc
@@ -36,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20120515
+Release:      20120526
 
 #   package version
 %option       with_threads no
@@ -62,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q -n gc-%{V_dist}
+    %setup -q -n gc-%{V_subdir}
 
 %build
 %if "%{with_threads}" == "yes"
