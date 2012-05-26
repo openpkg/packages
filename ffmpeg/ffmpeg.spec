@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 0.10.3
-%define       V_subdir  0.10.3
+%define       V_tarball 0.11
+%define       V_subdir  0.11
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20120506
+Release:      20120526
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
@@ -79,7 +79,6 @@ PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut,
         --enable-libx264 \
         --enable-libvpx \
         --enable-libschroedinger \
-        --disable-libdirac \
         --enable-libfaac \
         --enable-libmp3lame \
         --enable-libxvid \
