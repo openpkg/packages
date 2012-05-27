@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                     5.14
 %define       V_apache_authcookie        3.18
-%define       V_apache_authcookiedbi     2.15
+%define       V_apache_authcookiedbi     2.16
 %define       V_apache_admin_config      0.94
 %define       V_apache_dbi               1.11
 %define       V_apache_filter            1.024
