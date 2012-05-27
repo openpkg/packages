@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.46.1
-%define       V_dist       1_46_1
+%define       V_openpkg    1.49.0
+%define       V_dist       1_49_0
 
 #   package information
 Name:         boost
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20110625
+Release:      20120527
 
 #   package options
 %option       with_debug     yes
@@ -84,19 +84,16 @@ PreReq:       bzip2
 %prep
     %setup -q -n boost_%{V_dist}
     %patch -p0
-    rm -rf \
-        libs/python \
-        boost/python* \
-        tools/build/v2/tools/python.jam
 
 %build
     #   bootstrap bjam(1), the boost build system
-    ( cd tools/build/v2/engine/src
-      ./build.sh gcc
-    ) || exit $?
+    ./bootstrap.sh \
+        --prefix=%{l_prefix} \
+        --exec-prefix=%{l_prefix} \
+        --includedir=%{l_prefix}/include \
+        --libdir=%{l_prefix}/lib \
+        --without-libraries=python
 
-    #   create build subdirectory, prepare to build
-    ln -sf tools/build/v2/engine/src/bin.*/bjam bjam
     %{l_shtool} mkdir -p obj
 
     #   configure build options for bjam(1) -sBUILD parameter
@@ -114,7 +111,7 @@ PreReq:       bzip2
 %endif
 
     #   build all libraries
-    ./bjam --toolset=gcc --layout=system --builddir=obj "-sBUILD=$debugopts $optimizeopts $threadopts" \
+    ./b2 --toolset=gcc --layout=system --builddir=obj "-sBUILD=$debugopts $optimizeopts $threadopts" \
 %if "%{with_zlib}" == "yes"
         "-sNO_COMPRESSION=0" "-sZLIB_INCLUDE=%{l_prefix}/include" "-sZLIB_LIBPATH=%{l_prefix}/lib" \
 %else

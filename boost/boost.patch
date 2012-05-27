@@ -42,27 +42,3 @@ Index: boost/test/impl/execution_monitor.ipp
  #ifdef BOOST_TEST_IGNORE_NON_ZERO_CHILD_CODE
              ;
  #else
-Index: tools/build/v2/engine/src/build.jam
---- tools/build/v2/engine/src/build.jam.orig	2011-01-25 19:06:12.000000000 +0100
-+++ tools/build/v2/engine/src/build.jam	2011-06-08 21:40:48.000000000 +0200
-@@ -212,7 +212,7 @@
- ## GCC 2.x, 3.x, 4.x
- toolset gcc gcc : "-o " : -D
-     : -pedantic -fno-strict-aliasing
--    [ opt --release : [ opt --symbols : -g : -s ] -O3 ]
-+    [ opt --release : [ opt --symbols : -g : -s ] -O0 ]
-     [ opt --debug : -g -O0 -fno-inline ]
-     -I$(--python-include) -I$(--extra-include) -Wno-long-long
-     : -L$(--python-lib[1]) -l$(--python-lib[2]) ;
-Index: tools/build/v2/engine/src/build.sh
---- tools/build/v2/engine/src/build.sh.orig	2011-01-25 19:06:12.000000000 +0100
-+++ tools/build/v2/engine/src/build.sh	2011-06-08 21:40:48.000000000 +0200
-@@ -129,7 +129,7 @@
-     ;;
- 
-     gcc)
--    BOOST_JAM_CC=gcc
-+    BOOST_JAM_CC="gcc -O0"
-     ;;
- 
-     darwin)
