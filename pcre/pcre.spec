@@ -32,9 +32,10 @@ Class:        BASE
 Group:        RegExp
 License:      BSD
 Version:      8.30
-Release:      20120204
+Release:      20120528
 
 #   package options
+%option       with_cxx   yes
 %option       with_utf8  yes
 
 #   list of sources
@@ -44,6 +45,9 @@ Patch0:       pcre.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101
+%if "%{with_cxx}" == "yes"
+BuildPreReq:  gcc, gcc::with_cxx = yes
+%endif
 
 %description
     PCRE is a library implementing Perl Compatible Regular Expressions.
@@ -70,7 +74,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --enable-utf8 \
         --enable-unicode-properties \
 %endif
+%if "%{with_cxx}" == "yes"
+        --enable-cpp \
+%else
         --disable-cpp \
+%endif
         --disable-shared
     %{l_make} %{l_mflags}
 
