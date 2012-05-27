@@ -1,12 +1,38 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-11-21 11:14:16 +0100
-+++ Makefile.in	2007-12-15 10:29:38 +0100
-@@ -18,7 +18,7 @@
- srcdir = @srcdir@
- top_srcdir = @top_srcdir@
+--- Makefile.in.orig	2012-04-23 06:40:36.000000000 +0200
++++ Makefile.in	2012-05-27 19:41:58.000000000 +0200
+@@ -17,10 +17,10 @@
+ 
+ 
  VPATH = @srcdir@
 -pkgdatadir = $(datadir)/@PACKAGE@
+-pkgincludedir = $(includedir)/@PACKAGE@
+-pkglibdir = $(libdir)/@PACKAGE@
+-pkglibexecdir = $(libexecdir)/@PACKAGE@
 +pkgdatadir = $(datadir)/pgpool
- pkglibdir = $(libdir)/@PACKAGE@
- pkgincludedir = $(includedir)/@PACKAGE@
- top_builddir = .
++pkgincludedir = $(includedir)/pgpool
++pkglibdir = $(libdir)/pgpool
++pkglibexecdir = $(libexecdir)/pgpool
+ am__cd = CDPATH="$${ZSH_VERSION+.}$(PATH_SEPARATOR)" && cd
+ install_sh_DATA = $(install_sh) -c -m 644
+ install_sh_PROGRAM = $(install_sh) -c
+Index: parser/wchar.c
+--- parser/wchar.c.orig	2012-04-23 06:40:07.000000000 +0200
++++ parser/wchar.c	2012-05-27 19:42:41.000000000 +0200
+@@ -10,6 +10,7 @@
+ #include <string.h>
+ #include "pg_wchar.h"
+ 
++#if 0
+ 
+ /*
+  * conversion to pg_wchar is done by "table driven."
+@@ -1441,6 +1442,8 @@
+ 	return pg_wchar_table[encoding].maxmblen;
+ }
+ 
++#endif
++
+ #ifndef FRONTEND
+ 
+ /*

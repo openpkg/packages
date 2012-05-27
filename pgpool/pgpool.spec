@@ -22,14 +22,13 @@
 ##
 
 #   package versions
-%define       V_openpkg      3.0.5
-%define       V_pgpool       3.0.5
-%define       V_pgpool_dir   3164
+%define       V_openpkg      3.1.3
+%define       V_pgpool       3.1.3
 
 #   package information
 Name:         pgpool
 Summary:      PostgreSQL Connection Pooling
-URL:          http://pgpool.projects.postgresql.org/
+URL:          http://www.pgpool.net/
 Vendor:       Tatsuo Ishii
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +36,10 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20111031
+Release:      20120527
 
 #   list of sources
-Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-II-%{V_pgpool}.tar.gz
+Source0:      http://www.pgpool.net/mediawiki/images/pgpool-II-%{V_pgpool}.tar.gz
 Source1:      rc.pgpool
 Patch0:       pgpool.patch
 
@@ -62,10 +61,9 @@ PreReq:       postgresql, openssl, getopt
 
 %track
     prog pgpool = {
-        version   = %{V_pgpool_dir}-%{V_pgpool}
-        url       = http://pgfoundry.org/frs/?group_id=1000055
-        regex     = /(\d+/pgpool-II-__VER__)\.tar\.gz
-        transform = "s/^(\\d+)\/pgpool-II-(\d+(\.\d+)+)/$1-$2/; $_"
+        version   = %{V_pgpool}
+        url       = http://www.pgpool.net/mediawiki/index.php/Downloads
+        regex     = pgpool-II-(__VER__)\.tar\.gz
     }
 
 %prep
