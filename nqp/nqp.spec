@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   20120515
-%define       V_subdir 5308279
+%define       V_opkg   20120528
+%define       V_subdir 2aee15e
 
 #   package information
 Name:         nqp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20120515
+Release:      20120528
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nqp/nqp-%{V_opkg}.tar.gz
