@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.11.3
-Release:      20120519
+Version:      3.11.6
+Release:      20120528
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/v8/v8-%{version}.tar.bz2
@@ -46,11 +46,10 @@ PreReq:       libexecinfo
 
 %description
     V8 is Google's Open-Source JavaScript engine. V8 is written in C++
-    and is used in Google Chrome, the open source browser from Google.
-    V8 implements ECMAScript as specified in ECMA-262, 3rd edition, and
-    runs on Windows XP and Vista, Mac OS X 10.5 (Leopard), and Linux
-    systems that use IA-32 or ARM processors. V8 can run standalone, or
-    can be embedded into any C++ application.
+    and is used in Google Chrome, the Open Source browser from Google.
+    V8 implements ECMAScript as specified in ECMA-262, 5th edition, and
+    runs on all major platform that use IA32, x64 or ARM processors. V8
+    can run standalone, or can be embedded into any C++ application.
 
 %track
     prog v8 = {
