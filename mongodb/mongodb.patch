@@ -1,6 +1,6 @@
 Index: SConstruct
 --- SConstruct.orig	2012-05-08 16:51:28.000000000 +0200
-+++ SConstruct	2012-05-27 15:30:48.000000000 +0200
++++ SConstruct	2012-05-28 01:05:18.000000000 +0200
 @@ -353,6 +353,8 @@
      installSetup.headers = True
      installSetup.libraries = True
@@ -31,7 +31,28 @@ Index: SConstruct
          #env.Append( CPPFLAGS=" -fprofile-generate" )
          #env.Append( LINKFLAGS=" -fprofile-generate" )
          # then:
-@@ -951,10 +952,8 @@
+@@ -765,10 +766,6 @@
+         print( "removing precompiled headers" )
+         os.unlink('pch.h.gch') # gcc uses the file if it exists
+ 
+-if usev8:
+-    env.Prepend( CPPPATH=["../v8/include/"] )
+-    env.Prepend( LIBPATH=["../v8/"] )
+-
+ if "uname" in dir(os):
+     hacks = buildscripts.findHacks( os.uname() )
+     if hacks is not None:
+@@ -777,8 +774,7 @@
+ if has_option( "ssl" ):
+     env.Append( CPPDEFINES=["MONGO_SSL"] )
+     env.Append( LIBS=["ssl"] )
+-    if darwin:
+-        env.Append( LIBS=["crypto"] )
++    env.Append( LIBS=["crypto"] )
+ 
+ try:
+     umask = os.umask(022)
+@@ -951,10 +947,8 @@
          else:
              myCheckLib( "v8" , True )
  
@@ -44,7 +65,7 @@ Index: SConstruct
  
      # Handle staticlib,staticlibpath options.
      staticlibfiles = []
-@@ -1144,7 +1143,7 @@
+@@ -1144,7 +1138,7 @@
  clientTests += [ clientEnv.Program( "bsondemo" , [ "bson/bsondemo/bsondemo.cpp" ] ) ]
  
  # dbtests test binary
@@ -55,7 +76,7 @@ Index: SConstruct
  perftest = testEnv.Program( "perftest", [ "dbtests/framework.cpp" , "dbtests/perf/perftest.cpp" ] )
 Index: distsrc/client/SConstruct
 --- distsrc/client/SConstruct.orig	2012-05-08 16:51:28.000000000 +0200
-+++ distsrc/client/SConstruct	2012-05-27 15:30:04.000000000 +0200
++++ distsrc/client/SConstruct	2012-05-28 01:05:18.000000000 +0200
 @@ -46,7 +46,7 @@
      linux = True
  
@@ -65,3 +86,14 @@ Index: distsrc/client/SConstruct
      env.Append( LIBS=["pthread"] )
  if linux:
      env.Append( LINKFLAGS=" -Wl,--as-needed -Wl,-zdefs " )
+Index: third_party/pcre.py
+--- third_party/pcre.py.orig	2012-05-08 16:51:28.000000000 +0200
++++ third_party/pcre.py	2012-05-28 01:05:38.000000000 +0200
+@@ -34,6 +34,7 @@
+ def configureSystem( env , fileLists , options ):
+ 
+     env.Append( LIBS=[ "pcrecpp" ] )
++    env.Append( LIBS=[ "pcre" ] )
+ 
+ 
+ if __name__ == "__main__":

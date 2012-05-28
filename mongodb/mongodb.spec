@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      2.0.5
-Release:      20120527
+Release:      20120528
 
 #   list of sources
 Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       mongodb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, scons
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  boost, libexecinfo
-PreReq:       boost, libexecinfo
+BuildPreReq:  boost, libexecinfo, v8, openssl, pcre, pcre::with_cxx = yes
+PreReq:       boost, libexecinfo, v8, openssl, pcre, pcre::with_cxx = yes
 
 %description
     MongoDB bridges the gap between key-value stores (which are fast and
@@ -69,6 +69,8 @@ PreReq:       boost, libexecinfo
 %build
     #   build program
     %{l_shtool} subst %{l_value -s -a} \
+        -e 's;/usr/local/include;%{l_prefix}/include;g' \
+        -e 's;/usr/local/lib;%{l_prefix}/lib;g' \
         SConstruct
     %{l_shtool} subst \
         -e 's;/data/db;%{l_prefix}/var/mongo/db;g' \
@@ -86,6 +88,9 @@ PreReq:       boost, libexecinfo
         --cxx="%{l_cxx}" \
         --release \
         --static \
+        --use-system-pcre \
+        --usev8 \
+        --ssl \
         .
 
 %install
