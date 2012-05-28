@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Languages
 License:      BSD
 Version:      %{V_version}
-Release:      20120410
+Release:      20120528
 
 #   list of sources
 Source0:      https://download.github.com/mishoo-UglifyJS-v%{V_version}-0-g%{V_hash}.zip
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1
     %{l_shtool} install -c -m 755 \
-        -e 's;#! /usr/bin/env node;#!%{l_prefix}/bin/node;' \
+        -e 's;#!/usr/bin/env node;#!%{l_prefix}/bin/node;' \
         -e 's;require("uglify-js");require("%{l_prefix}/lib/uglifyjs/uglify-js");' \
         bin/uglifyjs $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
