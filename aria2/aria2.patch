@@ -1,6 +1,28 @@
+Index: src/BitfieldMan.h
+--- src/BitfieldMan.h.orig	2011-12-25 15:54:13.000000000 +0100
++++ src/BitfieldMan.h	2012-05-28 10:36:52.000000000 +0200
+@@ -38,6 +38,7 @@
+ #include "common.h"
+ 
+ #include <vector>
++#include <unistd.h>
+ 
+ #include "SharedHandle.h"
+ 
+Index: src/BtRuntime.h
+--- src/BtRuntime.h.orig	2011-12-25 15:54:22.000000000 +0100
++++ src/BtRuntime.h	2012-05-28 10:38:59.000000000 +0200
+@@ -36,6 +36,7 @@
+ #define D_BT_RUNTIME_H
+ 
+ #include "common.h"
++#include <unistd.h>
+ #include "SharedHandle.h"
+ 
+ namespace aria2 {
 Index: src/SocketRecvBuffer.cc
 --- src/SocketRecvBuffer.cc.orig	2011-02-11 10:54:02.000000000 +0100
-+++ src/SocketRecvBuffer.cc	2011-03-19 11:14:14.000000000 +0100
++++ src/SocketRecvBuffer.cc	2012-05-28 10:33:38.000000000 +0200
 @@ -35,6 +35,7 @@
  #include "SocketRecvBuffer.h"
  
@@ -20,7 +42,7 @@ Index: src/SocketRecvBuffer.cc
    if(len > 0) {
 Index: src/SocketRecvBuffer.h
 --- src/SocketRecvBuffer.h.orig	2011-02-11 10:54:02.000000000 +0100
-+++ src/SocketRecvBuffer.h	2011-03-19 11:14:26.000000000 +0100
++++ src/SocketRecvBuffer.h	2012-05-28 10:33:38.000000000 +0200
 @@ -50,7 +50,7 @@
    ~SocketRecvBuffer();
    // Reads data from socket as much as capacity allows. Returns the
@@ -31,9 +53,9 @@ Index: src/SocketRecvBuffer.h
    // getBufferLength().
    void shiftBuffer(size_t offset);
 Index: test/FileTest.cc
---- test/FileTest.cc.orig	2011-02-12 10:20:07.000000000 +0100
-+++ test/FileTest.cc	2011-03-18 22:47:23.000000000 +0100
-@@ -149,18 +149,6 @@
+--- test/FileTest.cc.orig	2011-10-25 15:45:06.000000000 +0200
++++ test/FileTest.cc	2012-05-28 10:33:38.000000000 +0200
+@@ -151,18 +151,6 @@
  void FileTest::testGetDirname()
  {
    {
@@ -52,7 +74,7 @@ Index: test/FileTest.cc
      File f("/");
      CPPUNIT_ASSERT_EQUAL(std::string("/"), f.getDirname());
    }
-@@ -181,18 +169,6 @@
+@@ -189,18 +177,6 @@
  void FileTest::testGetBasename()
  {
    {
