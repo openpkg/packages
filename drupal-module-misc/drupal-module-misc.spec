@@ -153,7 +153,7 @@
 %define       V_module_slideshow_creator   6.x-1.45
 %define       V_module_splash              6.x-2.7
 %define       V_module_stringoverrides     6.x-1.8
-%define       V_module_subscriptions       6.x-1.4
+%define       V_module_subscriptions       6.x-1.5
 %define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.1
 %define       V_module_table_altrow        6.x-1.2
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20120526
+Release:      20120528
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
