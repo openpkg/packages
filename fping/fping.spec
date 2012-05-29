@@ -22,24 +22,24 @@
 ##
 
 #   package versions
-%define       V_here  2.4b2to
-%define       V_real  2.4b2_to
+%define       V_here  3.2
+%define       V_real  3.2
 
 #   package information
 Name:         fping
 Summary:      ICMP Host Pinging Tool
-URL:          http://fping.sourceforge.net/
-Vendor:       Thomas Dzubin
+URL:          http://fping.org/
+Vendor:       Thomas Dzubin, David Schweikert
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      Open Source
 Version:      %{V_here}
-Release:      20080101
+Release:      20120529
 
 #   list of sources
-Source0:      http://fping.sourceforge.net/download/fping-%{V_real}.tar.gz
+Source0:      http://fping.org/dist/fping-%{V_real}.tar.gz
 Patch0:       fping.patch
 
 #   build information
@@ -61,11 +61,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog fping = {
-        disabled
-        comment   = "rse: unversioned tarball"
         version   = %{V_real}
-        url       = http://fping.sourceforge.net/download/
-        regex     = fping-(\d+\.\w+)\.tar\.gz
+        url       = http://fping.org/dist/
+        regex     = fping-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -85,9 +83,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
     %{l_shtool} install -c \
-        fping $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/fping $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
-        fping.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+        doc/fping.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%attr(4711,%{l_susr},%{l_sgrp}) %{l_prefix}/sbin/fping'
 
