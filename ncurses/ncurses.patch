@@ -1,6 +1,6 @@
 Index: include/curses.h.in
---- include/curses.h.in.orig	2011-12-11 10:53:18.000000000 +0100
-+++ include/curses.h.in	2011-12-11 10:53:19.000000000 +0100
+--- include/curses.h.in.orig	2012-05-29 10:39:26.000000000 +0200
++++ include/curses.h.in	2012-05-29 10:39:27.000000000 +0200
 @@ -63,7 +63,11 @@
   * User-definable tweak to disable the include of <stdbool.h>.
   */
@@ -15,8 +15,8 @@ Index: include/curses.h.in
  
  /*
 Index: ncurses/Makefile.in
---- ncurses/Makefile.in.orig	2011-12-11 10:53:17.000000000 +0100
-+++ ncurses/Makefile.in	2011-12-11 10:53:19.000000000 +0100
+--- ncurses/Makefile.in.orig	2012-05-29 10:39:27.000000000 +0200
++++ ncurses/Makefile.in	2012-05-29 10:40:19.000000000 +0200
 @@ -176,7 +176,7 @@
  	$(INCDIR)/nc_mingw.h
  
@@ -27,21 +27,21 @@ Index: ncurses/Makefile.in
  
  TEST_PROGS = \
 @@ -292,7 +292,8 @@
- 	@ECHO_LINK@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DHASHDEBUG $(serial)/hashmap.c $(serial)/hardscroll.c $(TEST_LDFLAGS)
+ 	@ECHO_LD@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DHASHDEBUG $(serial)/hashmap.c $(serial)/hardscroll.c $(TEST_LDFLAGS)
  
  lib_mvcur$x : $(serial)/lib_mvcur.c $(TEST_DEPS) \
 -		../@DFT_OBJ_SUBDIR@/dump_entry$o
 +		../@DFT_OBJ_SUBDIR@/dump_entry$o \
 +		../@DFT_OBJ_SUBDIR@/comp_parse$o
- 	@ECHO_LINK@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DNCURSES_TEST -I$(serial)/../../progs $(serial)/lib_mvcur.c ../@DFT_OBJ_SUBDIR@/dump_entry$o $(TEST_LDFLAGS)
+ 	@ECHO_LD@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DNCURSES_TEST -I$(serial)/../../progs $(serial)/lib_mvcur.c ../@DFT_OBJ_SUBDIR@/dump_entry$o $(TEST_LDFLAGS)
  
  link_test$x : ./link_test.c $(TEST_DEPS) \
 Index: ncurses/tinfo/comp_error.c
---- ncurses/tinfo/comp_error.c.orig	2011-12-11 10:53:18.000000000 +0100
-+++ ncurses/tinfo/comp_error.c	2011-12-11 10:53:19.000000000 +0100
+--- ncurses/tinfo/comp_error.c.orig	2012-05-29 10:39:26.000000000 +0200
++++ ncurses/tinfo/comp_error.c	2012-05-29 10:39:27.000000000 +0200
 @@ -43,7 +43,7 @@
  
- MODULE_ID("$Id: comp_error.c,v 1.33 2011/10/22 16:34:50 tom Exp $")
+ MODULE_ID("$Id: comp_error.c,v 1.36 2012/02/22 22:34:31 tom Exp $")
  
 -NCURSES_EXPORT_VAR(bool) _nc_suppress_warnings = FALSE;
 +NCURSES_EXPORT_VAR(bool) _nc_suppress_warnings = TRUE;
@@ -49,8 +49,8 @@ Index: ncurses/tinfo/comp_error.c
  NCURSES_EXPORT_VAR(int) _nc_curr_col = 0; /* current column # in input */
  
 Index: ncurses/tinfo/comp_parse.c
---- ncurses/tinfo/comp_parse.c.orig	2011-12-11 10:53:18.000000000 +0100
-+++ ncurses/tinfo/comp_parse.c	2011-12-11 10:53:19.000000000 +0100
+--- ncurses/tinfo/comp_parse.c.orig	2012-05-29 10:39:27.000000000 +0200
++++ ncurses/tinfo/comp_parse.c	2012-05-29 10:39:27.000000000 +0200
 @@ -281,6 +281,7 @@
  
      DEBUG(2, ("RESOLUTION BEGINNING"));
@@ -68,8 +68,8 @@ Index: ncurses/tinfo/comp_parse.c
      /*
       * First resolution stage: compute link pointers corresponding to names.
 Index: progs/Makefile.in
---- progs/Makefile.in.orig	2011-12-11 10:53:17.000000000 +0100
-+++ progs/Makefile.in	2011-12-11 10:54:18.000000000 +0100
+--- progs/Makefile.in.orig	2012-05-29 10:39:27.000000000 +0200
++++ progs/Makefile.in	2012-05-29 10:39:27.000000000 +0200
 @@ -114,10 +114,10 @@
  
  LDFLAGS_DEFAULT	= $(LDFLAGS_@DFT_UPR_MODEL@)
@@ -108,10 +108,10 @@ Index: progs/Makefile.in
 +	$(MODEL)/comp_parse$o
  
  infocmp$x: $(DEPS_INFOCMP) $(DEPS_CURSES)
- 	@ECHO_LINK@ $(LINK) $(DEPS_INFOCMP) $(LDFLAGS_TIC) -o $@
+ 	@ECHO_LD@ $(LINK) $(DEPS_INFOCMP) $(LDFLAGS_TIC) -o $@
 Index: test/Makefile.in
---- test/Makefile.in.orig	2011-12-11 10:53:17.000000000 +0100
-+++ test/Makefile.in	2011-12-11 10:54:55.000000000 +0100
+--- test/Makefile.in.orig	2012-05-29 10:39:26.000000000 +0200
++++ test/Makefile.in	2012-05-29 10:39:27.000000000 +0200
 @@ -102,7 +102,7 @@
  LDFLAGS_PROFILE	= $(LDFLAGS) $(CFLAGS_PROFILE)
  LDFLAGS_SHARED	= $(LDFLAGS) $(CFLAGS_SHARED) @LD_SHARED_OPTS@
@@ -132,7 +132,7 @@ Index: test/Makefile.in
  LINT		= @LINT@
 Index: test/programs
 --- test/programs.orig	2009-09-12 21:44:01.000000000 +0200
-+++ test/programs	2011-12-11 10:53:19.000000000 +0100
++++ test/programs	2012-05-29 10:39:27.000000000 +0200
 @@ -38,7 +38,7 @@
  clip_printw	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	clip_printw
  color_set	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	color_set

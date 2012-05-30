@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_base 1.3.0
-%define       V_snap 20120414
-%define       V_git  cb78933
+%define       V_snap 20120529
+%define       V_git  b235734
 
 #   package information
 Name:         lessjs
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_base}
-Release:      20120414
+Release:      20120529
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lessjs/lessjs-%{V_snap}.tar.gz

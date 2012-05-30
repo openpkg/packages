@@ -1,22 +1,22 @@
 Index: configure
---- configure.orig	2011-03-01 15:22:31.000000000 +0100
-+++ configure	2011-03-01 19:51:02.000000000 +0100
-@@ -4889,10 +4889,7 @@
+--- configure.orig	2012-05-23 10:36:44.000000000 +0200
++++ configure	2012-05-29 09:37:30.000000000 +0200
+@@ -4984,10 +4984,7 @@
  if $ac_preproc_ok; then :
  
  else
 -  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
 -$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
 -as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details" "$LINENO" 5 ; }
+-See \`config.log' for more details" "$LINENO" 5; }
 +    :
  fi
  
  ac_ext=c
 Index: contrib/doxygen/Doxyfile
 Index: gl/error.c
---- gl/error.c.orig	2011-01-30 09:22:10.000000000 +0100
-+++ gl/error.c	2011-03-01 19:50:41.000000000 +0100
+--- gl/error.c.orig	2012-04-27 10:18:42.000000000 +0200
++++ gl/error.c	2012-05-29 09:37:03.000000000 +0200
 @@ -28,7 +28,7 @@
  #include <stdlib.h>
  #include <string.h>
@@ -27,9 +27,9 @@ Index: gl/error.c
  # define _(msgid) gettext (msgid)
  #endif
 Index: gl/gettext.h
---- gl/gettext.h.orig	2011-03-01 14:11:59.000000000 +0100
-+++ gl/gettext.h	2011-03-01 19:50:41.000000000 +0100
-@@ -20,7 +20,7 @@
+--- gl/gettext.h.orig	2012-04-27 10:18:42.000000000 +0200
++++ gl/gettext.h	2012-05-29 09:37:03.000000000 +0200
+@@ -19,7 +19,7 @@
  #define _LIBGETTEXT_H 1
  
  /* NLS can be disabled through the configure --disable-nls option.  */
@@ -39,9 +39,9 @@ Index: gl/gettext.h
  /* Get declarations of GNU message catalog functions.  */
  # include <libintl.h>
 Index: lib/gl/gettext.h
---- lib/gl/gettext.h.orig	2011-03-01 14:12:08.000000000 +0100
-+++ lib/gl/gettext.h	2011-03-01 19:50:41.000000000 +0100
-@@ -20,7 +20,7 @@
+--- lib/gl/gettext.h.orig	2012-04-27 10:18:42.000000000 +0200
++++ lib/gl/gettext.h	2012-05-29 09:37:03.000000000 +0200
+@@ -19,7 +19,7 @@
  #define _LIBGETTEXT_H 1
  
  /* NLS can be disabled through the configure --disable-nls option.  */
@@ -51,9 +51,9 @@ Index: lib/gl/gettext.h
  /* Get declarations of GNU message catalog functions.  */
  # include <libintl.h>
 Index: lib/gl/stdint.in.h
---- lib/gl/stdint.in.h.orig	2011-03-01 14:12:09.000000000 +0100
-+++ lib/gl/stdint.in.h	2011-03-01 19:50:41.000000000 +0100
-@@ -84,7 +84,7 @@
+--- lib/gl/stdint.in.h.orig	2012-05-22 19:55:38.000000000 +0200
++++ lib/gl/stdint.in.h	2012-05-29 09:37:03.000000000 +0200
+@@ -105,7 +105,7 @@
  # include <sys/inttypes.h>
  #endif
  
@@ -62,7 +62,7 @@ Index: lib/gl/stdint.in.h
    /* Linux libc4 >= 4.6.7 and libc5 have a <sys/bitypes.h> that defines
       int{8,16,32,64}_t and __BIT_TYPES_DEFINED__.  In libc5 >= 5.2.2 it is
       included by <sys/types.h>.  */
-@@ -488,7 +488,7 @@
+@@ -535,7 +535,7 @@
  #  define SIZE_MAX  _STDINT_MAX (0, 32, 0ul)
  # endif
  #else
@@ -72,9 +72,9 @@ Index: lib/gl/stdint.in.h
  
  /* wchar_t limits */
 Index: lib/stringprep.c
---- lib/stringprep.c.orig	2011-03-01 15:03:51.000000000 +0100
-+++ lib/stringprep.c	2011-03-01 19:50:41.000000000 +0100
-@@ -26,6 +26,14 @@
+--- lib/stringprep.c.orig	2012-04-27 12:48:08.000000000 +0200
++++ lib/stringprep.c	2012-05-29 09:37:03.000000000 +0200
+@@ -33,6 +33,14 @@
  
  #include <stdlib.h>
  #include <string.h>

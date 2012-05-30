@@ -35,8 +35,8 @@ Version:      8.30
 Release:      20120528
 
 #   package options
-%option       with_cxx   yes
 %option       with_utf8  yes
+%option       with_cxx   no
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz

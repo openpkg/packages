@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.23.3
-Release:      20091216
+Release:      20120530
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz

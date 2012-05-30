@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      1.7.0
-Release:      20101023
+Version:      1.8.0
+Release:      20120529
 
 #   package options
 %option       with_kerberos  no
 %option       with_ntlm      no
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/gsasl/gsasl-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/gsasl/gsasl-%{version}.tar.gz
 Patch0:       gsasl.patch
 
 #   build information
@@ -57,7 +57,7 @@ PreReq:       gcrypt, libgsasl, readline
 %track
     prog gsasl = {
         version   = %{version}
-        url       = ftp://alpha.gnu.org/gnu/gsasl/
+        url       = ftp://ftp.gnu.org/gnu/gsasl/
         regex     = gsasl-(__VER__)\.tar\.gz
     }
 
