@@ -1,6 +1,43 @@
+Index: common.gypi
+--- common.gypi.orig	2012-05-29 05:03:03.000000000 +0200
++++ common.gypi	2012-05-31 16:16:45.000000000 +0200
+@@ -137,7 +137,7 @@
+         ],
+       }],
+       [ 'OS=="linux" or OS=="freebsd" or OS=="openbsd" or OS=="solaris"', {
+-        'cflags': [ '-Wall', '-pthread', ],
++        'cflags': [ '-pthread', ],
+         'cflags_cc': [ '-fno-rtti', '-fno-exceptions' ],
+         'ldflags': [ '-pthread', ],
+         'conditions': [
+Index: configure
+--- configure.orig	2012-05-29 05:03:03.000000000 +0200
++++ configure	2012-05-31 16:58:37.000000000 +0200
+@@ -253,8 +253,7 @@
+   # turn off strict aliasing if gcc < 4.6.0 unless it's llvm-gcc
+   # see http://gcc.gnu.org/bugzilla/show_bug.cgi?id=45883
+   # see http://code.google.com/p/v8/issues/detail?id=884
+-  o['variables']['strict_aliasing'] = b(
+-    'clang' in CC or cc_version() >= [False, 4, 6, 0])
++  o['variables']['strict_aliasing'] = b(False);
+ 
+   # clang has always supported -fvisibility=hidden, right?
+   if 'clang' not in CC and cc_version() < [False, 4, 0, 0]:
+@@ -295,9 +294,9 @@
+   if options.shared_v8_libpath:
+     o['libraries'] += ['-L%s' % options.shared_v8_libpath]
+   if options.shared_v8_libname:
+-    o['libraries'] += ['-l%s' % options.shared_v8_libname]
++    o['libraries'] += ['-l%s -lexecinfo' % options.shared_v8_libname]
+   elif options.shared_v8:
+-    o['libraries'] += ['-lv8']
++    o['libraries'] += ['-lv8 -lexecinfo']
+   if options.shared_v8_includes:
+     o['include_dirs'] += [options.shared_v8_includes]
+     o['variables']['node_shared_v8_includes'] = options.shared_v8_includes
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2011-12-15 18:37:40.000000000 +0100
-+++ deps/npm/lib/build.js	2011-12-16 23:22:25.000000000 +0100
+--- deps/npm/lib/build.js.orig	2012-05-29 05:03:03.000000000 +0200
++++ deps/npm/lib/build.js	2012-05-31 16:16:45.000000000 +0200
 @@ -166,7 +166,7 @@
  
  function linkMans (pkg, folder, parent, gtop, cb) {
@@ -10,42 +47,3 @@ Index: deps/npm/lib/build.js
    asyncMap(pkg.man, function (man, cb) {
      if (typeof man !== "string") return cb()
      var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
-Index: wscript
---- wscript.orig	2011-12-15 18:37:40.000000000 +0100
-+++ wscript	2011-12-16 23:24:09.000000000 +0100
-@@ -284,7 +284,7 @@
-   conf.env["USE_GDBJIT"] = o.use_gdbjit
-   conf.env['USE_NPM'] = not o.without_npm
- 
--  if not conf.env["USE_SHARED_ZLIB"] and not sys.platform.startswith("win32"):
-+  if conf.env["USE_SHARED_ZLIB"] and not sys.platform.startswith("win32"):
-     conf.env.append_value("LINKFLAGS", "-lz")
- 
-   conf.check(lib='dl', uselib_store='DL')
-@@ -309,12 +309,11 @@
-   if Options.options.efence:
-     conf.check(lib='efence', libpath=['/usr/lib', '/usr/local/lib'], uselib_store='EFENCE')
- 
--  if 'bsd' in sys.platform:
--     if not conf.check(lib="execinfo",
--                       includes=['/usr/include', '/usr/local/include'],
--                       libpath=['/usr/lib', '/usr/local/lib'],
--                       uselib_store="EXECINFO"):
--       conf.fatal("Install the libexecinfo port from /usr/ports/devel/libexecinfo.")
-+  if not conf.check(lib="execinfo",
-+                    includes=['@l_prefix@/include'],
-+                    libpath=['@l_prefix@/lib'],
-+                    uselib_store="EXECINFO"):
-+    conf.fatal("Install libexecinfo")
- 
-   if not Options.options.without_ssl:
-     # Don't override explicitly supplied openssl paths with pkg-config results.
-@@ -953,7 +952,7 @@
-     node_conf_g.install_path = None
- 
-   # After creating the debug clone, append the V8 dep
--  node.uselib += ' V8 UV '
-+  node.uselib = ' V8 UV ' + node.uselib
- 
-   bld.install_files('${PREFIX}/include/node/', """
-     config.h

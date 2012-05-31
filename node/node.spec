@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      0.6.18
-Release:      20120516
+Version:      0.7.9
+Release:      20120531
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl, libexecinfo, ares, v8, zlib
-PreReq:       openssl, libexecinfo, ares, v8, zlib
+BuildPreReq:  openssl, libexecinfo, v8, zlib
+PreReq:       openssl, libexecinfo, v8, zlib
 
 %description
     Node.js provides an easy way to build scalable network servers in
@@ -69,37 +69,29 @@ PreReq:       openssl, libexecinfo, ares, v8, zlib
         deps/npm/node_modules/semver/bin/semver \
         deps/npm/node_modules/which/bin/which \
         deps/npm/node_modules/nopt/bin/nopt.js
-    %{l_shtool} subst %{l_value -s -a } \
-        -e 's;/usr/include;%{l_prefix}/include;g' \
-        -e 's;/usr/lib;%{l_prefix}/lib;g' \
-        -e 's;/usr/local/include;%{l_prefix}/include;g' \
-        -e 's;/usr/local/lib;%{l_prefix}/lib;g' \
-        -e 's;share/man/;man/;g' \
-        wscript
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    ./configure \
+    LIBS="-lexecinfo" \
+    %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
+        --openssl-use-sys \
         --openssl-includes=%{l_prefix}/include \
         --openssl-libpath=%{l_prefix}/lib \
         --shared-v8 \
         --shared-v8-includes=%{l_prefix}/include \
         --shared-v8-libpath=%{l_prefix}/lib \
         --shared-v8-libname=v8 \
-        --shared-cares \
-        --shared-cares-includes=%{l_prefix}/include \
-        --shared-cares-libpath=%{l_prefix}/lib \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib
     %{l_make} %{l_mflags -O}
 
 %install
-    python tools/waf-light install --destdir="$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/npm/man/man1 \
