@@ -32,12 +32,13 @@ Class:        BASE
 Group:        Web
 License:      Artistic/GPL
 Version:      2.0.6
-Release:      20120426
+Release:      20120531
 
 #   list of sources
 Source0:      http://perl.apache.org/dist/mod_perl-%{version}.tar.gz
 Source1:      apache-perl.pl
 Source2:      apache-perl.conf
+Patch0:       apache-perl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
@@ -69,6 +70,7 @@ PreReq:       apache, perl
 
 %prep
     %setup -q -n mod_perl-%{version}
+    %patch -p0
 
 %build
     #   configure toolkit
