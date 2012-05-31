@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_perl                5.14
+%define       V_perl                5.16
 %define       V_wx                  0.98
 %define       V_wx_perl_treechecker 1.13
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110619
+Release:      20120531
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MB/MBARBON/Wx-%{V_wx}.tar.gz
