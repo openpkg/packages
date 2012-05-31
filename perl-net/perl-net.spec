@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                  5.14
+%define       V_perl                  5.16
 %define       V_math_base85           0.2
 %define       V_net_ipv4addr          0.10
 %define       V_net_ipv6addr          0.2
