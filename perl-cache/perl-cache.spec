@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                       5.14
+%define       V_perl                       5.16
 %define       V_cache                      2.04
 %define       V_cache_cache                1.06
 %define       V_cache_simple_timedexpiry   0.27
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110619
+Release:      20120531
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/C/CL/CLEISHMAN/Cache-%{V_cache}.tar.gz
