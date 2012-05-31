@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl         5.14
+%define       V_perl         5.16
 %define       V_aspect       0.14
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110618
+Release:      20120531
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MA/MARCEL/Aspect-%{V_aspect}.tar.gz
