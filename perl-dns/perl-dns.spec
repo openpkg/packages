@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                  5.14
+%define       V_perl                  5.16
 %define       V_net_dns               0.68
 %define       V_net_dns_async         1.07
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120201
+Release:      20120531
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/O/OL/OLAF/Net-DNS-%{V_net_dns}.tar.gz
