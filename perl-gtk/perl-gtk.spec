@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_perl               5.14
+%define       V_perl               5.16
 %define       V_gtk_perl           0.7009
 %define       V_cairo              1.060
 %define       V_glib               1.183
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20110619
+Release:      20120531
 
 #   package options
 %option       with_gtk1          yes
