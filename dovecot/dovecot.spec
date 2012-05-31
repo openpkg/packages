@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major       2.1
-%define       V_minor       6
+%define       V_minor       7
 %define       V_pigeonhole  20120519
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120519
+Release:      20120531
 
 #   package options
 %option       with_fsl          yes
