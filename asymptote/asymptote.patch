@@ -1,37 +1,29 @@
 Index: Makefile.in
---- Makefile.in.orig	2010-08-01 09:08:42.000000000 +0200
-+++ Makefile.in	2010-08-21 16:48:11.000000000 +0200
-@@ -56,8 +56,8 @@
- OPTS = $(DEFS) $(CFLAGS)
- INCL = -I . @INCL@
+--- Makefile.in.orig	2012-05-30 21:46:28.000000000 +0200
++++ Makefile.in	2012-06-01 23:46:32.000000000 +0200
+@@ -66,8 +66,8 @@
+ # shared library.
+ SHAREDOPTS = $(filter-out -DUSEGC, $(DEFS)) $(CFLAGS) -fPIC -DFOR_SHARED
  
--CXX = @CXX@ -Wall -ansi
--CC = @CC@ -Wall -ansi
+-CXX = @CXX@ -Wall
+-CC = @CC@ -Wall
 +CXX = @CXX@ @CPPFLAGS@ @CXXFLAGS@
 +CC = @CC@ @CPPFLAGS@ @CFLAGS@
  MAKEDEPEND = $(OPTS) -O0 -M -DDEPEND
  BISON = bison
  LEX = @LEX@
-@@ -185,14 +185,14 @@
- install: asy-keywords.el install-man install-texhash 
- 	${INSTALL} -p -m 644 asy-keywords.el $(asydir)
- 
--install-all: install install-html
-+install-all: install
- 
- install-texhash: install-asy
- 	-if test -z "$(DESTDIR)"; then \
+@@ -208,7 +208,7 @@
  	  texhash; \
  	fi
  
--install-asy: asy
+-install-asy: asy sty
 +install-asy:
  	${INSTALL} -d $(bindir) $(asydir) $(GUIdir) $(exampledir) \
            $(animationsdir)
  	-${INSTALL} -d $(latexdir)
-@@ -200,7 +200,7 @@
- 	${INSTALL} -p -m 755 $(NAME) $(bindir)
- 	${INSTALL} -p -m 644 base/*.asy $(addprefix base/,$(EXTRA)) $(asydir)
+@@ -217,7 +217,7 @@
+ 	${INSTALL} -p -m 644 base/*.asy $(addprefix base/,$(EXTRA)) \
+ 		asy-keywords.el $(asydir)
  	${INSTALL} -p -m 755 GUI/*.py $(GUIdir)
 -	ln -sf @datadir@/asymptote/GUI/xasy.py $(bindir)/$(XNAME)
 +	ln $(datadir)/asymptote/GUI/xasy.py $(bindir)/$(XNAME)
@@ -39,11 +31,11 @@ Index: Makefile.in
  	  doc/extra/*.asy $(addprefix doc/,$(DOCEXTRA)) $(exampledir)
  	${INSTALL} -p -m 644 examples/animations/*.asy \
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2010-08-01 09:42:17.000000000 +0200
-+++ doc/Makefile.in	2010-08-21 16:44:20.000000000 +0200
-@@ -4,10 +4,10 @@
- ASY = ../asy -dir ../base -config "" -render=0
- DOCFILES = asymptote.pdf CAD.pdf
+--- doc/Makefile.in.orig	2012-05-30 21:46:05.000000000 +0200
++++ doc/Makefile.in	2012-06-01 23:45:05.000000000 +0200
+@@ -5,10 +5,10 @@
+ DOCFILES = asymptote.pdf asy-latex.pdf CAD.pdf TeXShopAndAsymptote.pdf \
+            asyRefCard.pdf
  
 -docdir = $(DESTDIR)@docdir@
 +docdir = $(DESTDIR)@prefix@/share/doc/asymptote
