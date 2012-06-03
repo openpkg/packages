@@ -35,7 +35,7 @@ Version:      1.4.1
 Release:      20091001
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gengen/gengen-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gengen/gengen-%{version}.tar.gz
 Patch0:       gengen.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gengen = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gengen/
+        url       = http://ftp.gnu.org/gnu/gengen/
         regex     = gengen-(__VER__)\.tar\.gz
     }
 

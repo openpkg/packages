@@ -38,7 +38,7 @@ Release:      20120603
 %option       with_legacy  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/inetutils/inetutils-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/inetutils/inetutils-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -55,7 +55,7 @@ PreReq:       ncurses
 %track
     prog inetutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/inetutils/
+        url       = http://ftp.gnu.org/gnu/inetutils/
         regex     = inetutils-(__VER__)\.tar\.gz
     }
 

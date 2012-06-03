@@ -35,7 +35,7 @@ Version:      1.5
 Release:      20120114
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/recutils/recutils-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/recutils/recutils-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog recutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/recutils/
+        url       = http://ftp.gnu.org/gnu/recutils/
         regex     = (\d+\.\d+\.\d+)
     }
 

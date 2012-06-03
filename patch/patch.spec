@@ -35,7 +35,7 @@ Version:      2.6.1
 Release:      20091230
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
 Patch0:       patch.patch
 
 #   build information
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog patch = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/patch/
+        url       = http://ftp.gnu.org/gnu/patch/
         regex     = patch-(__VER__)\.tar\.gz
     }
 

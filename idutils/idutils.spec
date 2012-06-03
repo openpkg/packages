@@ -35,7 +35,7 @@ Version:      4.6
 Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/idutils/idutils-%{version}.tar.xz
+Source0:      http://ftp.gnu.org/gnu/idutils/idutils-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 %track
     prog idutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/idutils/
+        url       = http://ftp.gnu.org/gnu/idutils/
         regex     = idutils-(__VER__)\.tar\.gz
     }
 

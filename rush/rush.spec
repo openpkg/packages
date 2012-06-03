@@ -35,7 +35,7 @@ Version:      1.7
 Release:      20100708
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/rush/rush-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/rush/rush-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog rush = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/rush/
+        url       = http://ftp.gnu.org/gnu/rush/
         regex     = rush-(__VER__)\.tar\.gz
     }
 

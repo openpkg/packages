@@ -35,7 +35,7 @@ Version:      1.4.16
 Release:      20110303
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog m4 = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/m4/
+        url       = http://ftp.gnu.org/gnu/m4/
         regex     = m4-(__VER__)\.tar\.gz
     }
 

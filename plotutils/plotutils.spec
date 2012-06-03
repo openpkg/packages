@@ -35,7 +35,7 @@ Version:      2.6
 Release:      20100507
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/plotutils/plotutils-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/plotutils/plotutils-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog plotutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/plotutils/
+        url       = http://ftp.gnu.org/gnu/plotutils/
         regex     = plotutils-(__VER__)\.tar\.(gz|bz2)
     }
 

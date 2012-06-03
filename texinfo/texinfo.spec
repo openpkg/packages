@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ncurses
 %track
     prog texinfo = {
         version   = %{V_tarball}
-        url       = ftp://ftp.gnu.org/gnu/texinfo/
+        url       = http://ftp.gnu.org/gnu/texinfo/
         regex     = texinfo-(__VER__)\.tar\.(bz2|gz)
     }
 

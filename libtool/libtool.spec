@@ -39,7 +39,7 @@ Version:      %{V_dist}
 Release:      20111211
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{V_dist}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/libtool/libtool-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libtool = {
         version   = %{V_dist}
-        url       = ftp://ftp.gnu.org/gnu/libtool/
+        url       = http://ftp.gnu.org/gnu/libtool/
         regex     = libtool-(__VER__)\.tar\.gz
     }
 

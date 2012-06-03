@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gsl = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gsl/
+        url       = http://ftp.gnu.org/gnu/gsl/
         regex     = gsl-(__VER__)\.tar\.gz
     }
 

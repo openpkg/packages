@@ -35,7 +35,7 @@ Version:      1.1.2
 Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/wdiff/wdiff-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/wdiff/wdiff-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog wdiff = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/wdiff/
+        url       = http://ftp.gnu.org/gnu/wdiff/
         regex     = wdiff-(__VER__)\.tar\.gz
     }
 

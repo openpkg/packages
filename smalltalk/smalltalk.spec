@@ -35,7 +35,7 @@ Version:      3.2.1
 Release:      20100726
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/smalltalk/smalltalk-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/smalltalk/smalltalk-%{version}.tar.gz
 Patch0:       smalltalk.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog smalltalk = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/smalltalk/
+        url       = http://ftp.gnu.org/gnu/smalltalk/
         regex     = smalltalk-(__VER__)\.tar\.gz
     }
 

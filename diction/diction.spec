@@ -35,7 +35,7 @@ Version:      1.11
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/diction/diction-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/diction/diction-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, config
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog diction = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/diction/
+        url       = http://ftp.gnu.org/gnu/diction/
         regex     = diction-(__VER__)\.tar\.gz
     }
 

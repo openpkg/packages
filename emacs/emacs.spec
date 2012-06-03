@@ -56,8 +56,8 @@ Release:      20120603
 %endif
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{V_emacs}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/emacs/emacs-%{V_emacs}.tar.gz
+Source1:      http://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, binutils, texinfo
@@ -100,12 +100,12 @@ PreReq:       giflib
 %track
     prog emacs = {
         version   = %{V_emacs}
-        url       = ftp://ftp.gnu.org/gnu/emacs/
+        url       = http://ftp.gnu.org/gnu/emacs/
         regex     = emacs-(__VER__)\.tar\.gz
     }
     prog emacs:leim = {
         version   = %{V_leim}
-        url       = ftp://ftp.gnu.org/gnu/emacs/
+        url       = http://ftp.gnu.org/gnu/emacs/
         regex     = leim-(__VER__)\.tar\.gz
     }
 

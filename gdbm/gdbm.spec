@@ -38,7 +38,7 @@ Release:      20120603
 %option       with_ndbm    yes
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gdbm/gdbm-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gdbm/gdbm-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gdbm = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gdbm/
+        url       = http://ftp.gnu.org/gnu/gdbm/
         regex     = gdbm-(__VER__)\.tar\.gz
     }
 

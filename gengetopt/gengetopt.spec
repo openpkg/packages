@@ -35,7 +35,7 @@ Version:      2.22.4
 Release:      20091224
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gengetopt/gengetopt-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gengetopt/gengetopt-%{version}.tar.gz
 Patch0:       gengetopt.patch
 
 #   build information
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gengetopt = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gengetopt/
+        url       = http://ftp.gnu.org/gnu/gengetopt/
         regex     = gengetopt-(__VER__)\.tar\.gz
     }
 

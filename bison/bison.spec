@@ -42,8 +42,8 @@ Release:      20111211
 %option       with_old   no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
+Source1:      http://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
 Patch0:       bison.patch
 
 #   build information
@@ -64,12 +64,12 @@ Conflicts:    yacc
 %track
     prog bison:new = {
         version   = %{V_new}
-        url       = ftp://ftp.gnu.org/gnu/bison/
+        url       = http://ftp.gnu.org/gnu/bison/
         regex     = bison-(2.\d+(.\d+)*[a-z]?)\.tar\.gz
     }
     prog bison:old = {
         version   = %{V_old}
-        url       = ftp://ftp.gnu.org/gnu/bison/
+        url       = http://ftp.gnu.org/gnu/bison/
         regex     = bison-(1\.3\d+)\.tar\.gz
     }
 

@@ -35,7 +35,7 @@ Version:      4.0.1
 Release:      20120331
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -54,7 +54,7 @@ Conflicts:    awk
 %track
     prog gawk = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gawk/
+        url       = http://ftp.gnu.org/gnu/gawk/
         regex     = gawk-(__VER__)\.tar\.gz
     }
 

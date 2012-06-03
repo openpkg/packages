@@ -39,7 +39,7 @@ Version:      %{V_tarball}
 Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{V_tarball}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gdb/gdb-%{V_tarball}.tar.gz
 Patch0:       gdb.patch
 
 #   build information
@@ -56,7 +56,7 @@ PreReq:       ncurses, libiconv
 %track
     prog gdb = {
         version   = %{V_tarball}
-        url       = ftp://ftp.gnu.org/gnu/gdb/
+        url       = http://ftp.gnu.org/gnu/gdb/
         regex     = gdb-(__VER__)\.tar\.gz
     }
 

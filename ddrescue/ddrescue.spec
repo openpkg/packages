@@ -35,7 +35,7 @@ Version:      1.15
 Release:      20120103
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/ddrescue/ddrescue-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/ddrescue/ddrescue-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog ddrescue = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/ddrescue/
+        url       = http://ftp.gnu.org/gnu/ddrescue/
         regex     = ddrescue-(__VER__)\.tar\.gz
     }
 

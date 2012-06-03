@@ -35,7 +35,7 @@ Version:      2.13
 Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/libtasn1/libtasn1-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/libtasn1/libtasn1-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libtasn1 = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/libtasn1/
+        url       = http://ftp.gnu.org/gnu/libtasn1/
         regex     = libtasn1-(__VER__)\.tar\.gz
     }
 

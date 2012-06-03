@@ -38,7 +38,7 @@ Release:      20120511
 %option       with_cxx  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.xz
+Source0:      http://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -61,7 +61,7 @@ BuildPreReq:  gcc::with_cxx = yes
 %track
     prog gmp = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gmp/
+        url       = http://ftp.gnu.org/gnu/gmp/
         regex     = gmp-(__VER__)\.tar\.gz
     }
 

@@ -35,7 +35,7 @@ Version:      1.12.1
 Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, autoconf >= 2.60, grep
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, autoconf >= 2.60
 %track
     prog automake = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/automake/
+        url       = http://ftp.gnu.org/gnu/automake/
         regex     = automake-(__VER__)\.tar\.gz
     }
 

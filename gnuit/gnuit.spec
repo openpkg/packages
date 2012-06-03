@@ -35,7 +35,7 @@ Version:      4.9.5
 Release:      20090224
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gnuit/gnuit-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gnuit/gnuit-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gnuit = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gnuit/
+        url       = http://ftp.gnu.org/gnu/gnuit/
         regex     = gnuit-(__VER__)\.tar\.gz
     }
 

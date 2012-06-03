@@ -43,9 +43,9 @@ Version:      %{V_latest}
 Release:      20120426
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_older}.tar.gz
-Source2:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_ancient}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
+Source1:      http://ftp.gnu.org/gnu/autoconf/autoconf-%{V_older}.tar.gz
+Source2:      http://ftp.gnu.org/gnu/autoconf/autoconf-%{V_ancient}.tar.gz
 Patch0:       autoconf.patch
 
 #   build information
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, m4 >= 1.4, perl
 %track
     prog autoconf = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/autoconf/
+        url       = http://ftp.gnu.org/gnu/autoconf/
         regex     = autoconf-(__VER__)\.tar\.gz
     }
 

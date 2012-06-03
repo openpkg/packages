@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20120103
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog ed = {
         version   = %{V_dist}
-        url       = ftp://ftp.gnu.org/gnu/ed/
+        url       = http://ftp.gnu.org/gnu/ed/
         regex     = ed-(__VER__)\.tar\.gz
     }
 

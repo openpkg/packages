@@ -39,7 +39,7 @@ Release:      20120529
 %option       with_ntlm      no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gsasl/gsasl-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gsasl/gsasl-%{version}.tar.gz
 Patch0:       gsasl.patch
 
 #   build information
@@ -57,7 +57,7 @@ PreReq:       gcrypt, libgsasl, readline
 %track
     prog gsasl = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gsasl/
+        url       = http://ftp.gnu.org/gnu/gsasl/
         regex     = gsasl-(__VER__)\.tar\.gz
     }
 

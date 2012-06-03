@@ -35,7 +35,7 @@ Version:      1.4
 Release:      20110130
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
 Patch0:       gzip.patch
 
 #   build information
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gzip = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gzip/
+        url       = http://ftp.gnu.org/gnu/gzip/
         regex     = gzip-(__VER__)\.tar(\.gz)?
     }
 

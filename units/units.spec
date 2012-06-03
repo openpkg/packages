@@ -35,7 +35,7 @@ Version:      1.88
 Release:      20100216
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog units = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/units/
+        url       = http://ftp.gnu.org/gnu/units/
         regex     = units-(__VER__)\.tar\.gz
     }
 

@@ -35,7 +35,7 @@ Version:      3.0.4
 Release:      20090206
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gperf/gperf-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gperf/gperf-%{version}.tar.gz
 Patch0:       gperf.patch
 
 #   build information
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gperf = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gperf/
+        url       = http://ftp.gnu.org/gnu/gperf/
         regex     = gperf-(__VER__)\.tar\.gz
     }
 

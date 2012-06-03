@@ -35,7 +35,7 @@ Version:      4.2.1
 Release:      20090628
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
 Patch0:       sed.patch
 
 #   build information
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog sed = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/sed/
+        url       = http://ftp.gnu.org/gnu/sed/
         regex     = sed-(__VER__)\.tar\.gz
     }
 

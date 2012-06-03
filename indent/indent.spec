@@ -35,7 +35,7 @@ Version:      2.2.10
 Release:      20090614
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
 Patch0:       indent.patch
 
 #   build information
@@ -53,7 +53,7 @@ PreReq:       gettext, libiconv
 %track
     prog indent = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/indent/
+        url       = http://ftp.gnu.org/gnu/indent/
         regex     = indent-(__VER__)\.tar\.gz
     }
 

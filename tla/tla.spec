@@ -35,7 +35,7 @@ Version:      1.3.5
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, diffutils, patch, make, gcc, grep, gawk
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, diffutils, patch
 %track
     prog tla = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gnu-arch/
+        url       = http://ftp.gnu.org/gnu/gnu-arch/
         regex     = tla-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 

@@ -35,7 +35,7 @@ Version:      2.0
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/termutils/termutils-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/termutils/termutils-%{version}.tar.gz
 Patch0:       termutils.patch
 
 #   build information
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog termutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/termutils/
+        url       = http://ftp.gnu.org/gnu/termutils/
         regex     = termutils-(__VER__)\.tar\.gz
     }
 

@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, diffutils
 %track
     prog rcs = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/rcs/
+        url       = http://ftp.gnu.org/gnu/rcs/
         regex     = rcs-(__VER__)\.tar\.gz
     }
 

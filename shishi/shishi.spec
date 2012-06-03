@@ -35,7 +35,7 @@ Version:      1.0.0
 Release:      20111116
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/shishi/shishi-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/shishi/shishi-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -50,7 +50,7 @@ PreReq:       libtasn1, libidn, gcrypt
 %track
     prog shishi = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/shishi/
+        url       = http://ftp.gnu.org/gnu/shishi/
         regex     = shishi-(__VER__)\.tar\.gz
     }
 

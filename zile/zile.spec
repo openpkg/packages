@@ -35,7 +35,7 @@ Version:      2.4.3
 Release:      20111222
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/zile/zile-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/zile/zile-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -50,7 +50,7 @@ PreReq:       ncurses
 %track
     prog zile = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/zile/
+        url       = http://ftp.gnu.org/gnu/zile/
         regex     = zile-(__VER__)\.tar\.gz
     }
 

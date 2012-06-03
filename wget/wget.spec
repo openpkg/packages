@@ -35,7 +35,7 @@ Version:      1.13.4
 Release:      20111018
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, texinfo
@@ -52,7 +52,7 @@ PreReq:       openssl
 %track
     prog wget = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/wget/
+        url       = http://ftp.gnu.org/gnu/wget/
         regex     = wget-(__VER__)\.tar\.gz
     }
 

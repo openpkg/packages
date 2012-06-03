@@ -35,7 +35,7 @@ Version:      2.12
 Release:      20120425
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
+Source0:      http://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make, texinfo
@@ -51,7 +51,7 @@ PreReq:       pcre
 %track
     prog grep = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/grep/
+        url       = http://ftp.gnu.org/gnu/grep/
         regex     = grep-(__VER__)\.tar\.(bz2|gz|xz)
     }
 

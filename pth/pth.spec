@@ -39,7 +39,7 @@ Release:      20080101
 %option       with_pthread  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
 Patch0:       pth.patch
 
 #   build information
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog pth = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/pth/
+        url       = http://ftp.gnu.org/gnu/pth/
         regex     = pth-(__VER__)\.tar\.gz
     }
 

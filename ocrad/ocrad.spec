@@ -35,7 +35,7 @@ Version:      0.21
 Release:      20110111
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/ocrad/ocrad-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/ocrad/ocrad-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog ocrad = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/ocrad/
+        url       = http://ftp.gnu.org/gnu/ocrad/
         regex     = ocrad-(__VER__)\.tar\.gz
     }
 

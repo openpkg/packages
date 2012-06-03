@@ -35,7 +35,7 @@ Version:      1.3.0
 Release:      20110515
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/cssc/CSSC-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/cssc/CSSC-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -52,7 +52,7 @@ Conflicts:    sccs
 %track
     prog cssc = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/cssc/
+        url       = http://ftp.gnu.org/gnu/cssc/
         regex     = CSSC-(__VER__)\.tar\.gz
     }
 

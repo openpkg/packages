@@ -35,7 +35,7 @@ Version:      4.47
 Release:      20111211
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog glpk = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/glpk/
+        url       = http://ftp.gnu.org/gnu/glpk/
         regex     = glpk-(__VER__)\.tar\.gz
     }
 

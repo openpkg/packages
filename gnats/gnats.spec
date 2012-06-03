@@ -43,8 +43,8 @@ Release:      20080101
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gnats/gnats-%{V_gnats}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/gnatsweb/gnatsweb-%{V_gnatsweb}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gnats/gnats-%{V_gnats}.tar.gz
+Source1:      http://ftp.gnu.org/gnu/gnatsweb/gnatsweb-%{V_gnatsweb}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/gnatsperl/Net-Gnats-%{V_gnatsperl}.tgz
 Source3:      gnatsdd.tar.gz
 Source4:      rc.gnats
@@ -71,12 +71,12 @@ PreReq:       perl
 %track
     prog gnats = {
         version   = %{V_gnats}
-        url       = ftp://ftp.gnu.org/gnu/gnats/
+        url       = http://ftp.gnu.org/gnu/gnats/
         regex     = gnats-(__VER__)\.tar\.gz
     }
     prog gnats:gnatsweb = {
         version   = %{V_gnatsweb}
-        url       = ftp://ftp.gnu.org/gnu/gnatsweb/
+        url       = http://ftp.gnu.org/gnu/gnatsweb/
         regex     = gnatsweb-(__VER__)\.tar\.gz
     }
     prog gnats:gnatsperl = {

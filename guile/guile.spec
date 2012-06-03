@@ -35,7 +35,7 @@ Version:      2.0.5
 Release:      20120201
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
 Patch0:       guile.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       gmp, libtool
 %track
     prog guile = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/guile/
+        url       = http://ftp.gnu.org/gnu/guile/
         regex     = guile-(__VER__)\.tar\.gz
     }
 

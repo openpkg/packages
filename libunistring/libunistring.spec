@@ -35,7 +35,7 @@ Version:      0.9.3
 Release:      20110216
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/libunistring/libunistring-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/libunistring/libunistring-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -50,7 +50,7 @@ PreReq:       libiconv
 %track
     prog libunistring = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/libunistring/
+        url       = http://ftp.gnu.org/gnu/libunistring/
         regex     = libunistring-(__VER__)\.tar\.gz
     }
 

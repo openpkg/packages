@@ -39,7 +39,7 @@ Version:      %{V_gjdoc}
 Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/classpath/gjdoc-%{V_gjdoc}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/classpath/gjdoc-%{V_gjdoc}.tar.gz
 Source1:      http://www.antlr.org/download/antlr-%{V_antlr}-complete.jar
 Patch0:       gjdoc.patch
 
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gjdoc = {
         version   = %{V_gjdoc}
-        url       = ftp://ftp.gnu.org/gnu/classpath/
+        url       = http://ftp.gnu.org/gnu/classpath/
         regex     = gjdoc-(__VER__)\.tar\.gz
     }
     prog gjdoc:antlr = {

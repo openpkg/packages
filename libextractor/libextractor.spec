@@ -35,7 +35,7 @@ Version:      0.6.3
 Release:      20111211
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
 Source1:      libextractor.pc
 Patch0:       libextractor.patch
 
@@ -59,7 +59,7 @@ PreReq:       libtool, gettext, libiconv, bzip2, zlib, flac, png, libgsf, glib2,
 %track
     prog libextractor = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/libextractor/
+        url       = http://ftp.gnu.org/gnu/libextractor/
         regex     = libextractor-(__VER__)\.tar\.gz
     }
 

@@ -38,7 +38,7 @@ Release:      20120201
 %option       with_ssl  yes
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -59,7 +59,7 @@ PreReq:       gcrypt
 %track
     prog libmicrohttpd = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/libmicrohttpd/
+        url       = http://ftp.gnu.org/gnu/libmicrohttpd/
         regex     = libmicrohttpd-(__VER__)\.tar\.gz
     }
 

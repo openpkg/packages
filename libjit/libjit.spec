@@ -35,7 +35,7 @@ Version:      0.1.2
 Release:      20081210
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/dotgnu/libjit/libjit-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/dotgnu/libjit/libjit-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, gcc
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libjit = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/dotgnu/libjit/
+        url       = http://ftp.gnu.org/gnu/dotgnu/libjit/
         regex     = libjit-(__VER__)\.tar\.gz
     }
 

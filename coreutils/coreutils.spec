@@ -38,7 +38,7 @@ Release:      20120603
 %option       with_legacy  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.xz
+Source0:      http://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.xz
 Patch0:       coreutils.patch
 
 #   build information
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 %track
     prog coreutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/coreutils/
+        url       = http://ftp.gnu.org/gnu/coreutils/
         regex     = coreutils-(__VER__)\.tar\.(gz|bz2|xz)
     }
 

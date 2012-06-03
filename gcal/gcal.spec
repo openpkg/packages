@@ -35,7 +35,7 @@ Version:      3.6.2
 Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gcal/gcal-%{version}.tar.xz
+Source0:      http://ftp.gnu.org/gnu/gcal/gcal-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, make
@@ -58,7 +58,7 @@ PreReq:       ncurses
 %track
     prog gcal = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gcal/
+        url       = http://ftp.gnu.org/gnu/gcal/
         regex     = gcal-(__VER__)\.tar\.gz
     }
 

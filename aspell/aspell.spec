@@ -45,10 +45,10 @@ Release:      20110731
 %option       with_perl  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/aspell/dict/en/aspell6-en-%{V_aspell_en}.tar.bz2
-Source2:      ftp://ftp.gnu.org/gnu/aspell/dict/de/aspell6-de-%{V_aspell_de_new}.tar.bz2
-Source3:      ftp://ftp.gnu.org/gnu/aspell/dict/de/aspell6-de-alt-%{V_aspell_de_old}.tar.bz2
+Source0:      http://ftp.gnu.org/gnu/aspell/aspell-%{V_aspell}.tar.gz
+Source1:      http://ftp.gnu.org/gnu/aspell/dict/en/aspell6-en-%{V_aspell_en}.tar.bz2
+Source2:      http://ftp.gnu.org/gnu/aspell/dict/de/aspell6-de-%{V_aspell_de_new}.tar.bz2
+Source3:      http://ftp.gnu.org/gnu/aspell/dict/de/aspell6-de-alt-%{V_aspell_de_old}.tar.bz2
 Source4:      http://www.cpan.org/modules/by-module/Text/Text-Aspell-%{V_aspell_perl}.tar.gz
 Patch0:       aspell.patch
 
@@ -74,22 +74,22 @@ PreReq:       perl, perl-openpkg >= 5.8.3-20040126
 %track
     prog aspell:aspell = {
         version   = %{V_aspell}
-        url       = ftp://ftp.gnu.org/gnu/aspell/
+        url       = http://ftp.gnu.org/gnu/aspell/
         regex     = aspell-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
     prog aspell:aspell-en = {
         version   = %{V_aspell_en}
-        url       = ftp://ftp.gnu.org/gnu/aspell/dict/en/
+        url       = http://ftp.gnu.org/gnu/aspell/dict/en/
         regex     = aspell\d*-en-(__VER__)\.tar\.bz2
     }
     prog aspell:aspell-de-new = {
         version   = %{V_aspell_de_new}
-        url       = ftp://ftp.gnu.org/gnu/aspell/dict/de/
+        url       = http://ftp.gnu.org/gnu/aspell/dict/de/
         regex     = aspell\d*-de-(__VER__)\.tar\.bz2
     }
     prog aspell:aspell-de-old = {
         version   = %{V_aspell_de_old}
-        url       = ftp://ftp.gnu.org/gnu/aspell/dict/de-alt/
+        url       = http://ftp.gnu.org/gnu/aspell/dict/de-alt/
         regex     = aspell\d*-de-alt-(__VER__)\.tar\.bz2
     }
     prog aspell:aspell-perl = {

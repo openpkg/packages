@@ -35,7 +35,7 @@ Version:      1.07
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
 Source1:      uucpd.tar.gz
 Source2:      uucp.txt
 Source3:      rc.uucp
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog uucp = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/uucp/
+        url       = http://ftp.gnu.org/gnu/uucp/
         regex     = uucp-(__VER__)\.tar\.gz
     }
 

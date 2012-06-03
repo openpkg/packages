@@ -35,7 +35,7 @@ Version:      1.21
 Release:      20101231
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
 Patch0:       groff.patch
 
 #   build information
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
 %track
     prog groff = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/groff/
+        url       = http://ftp.gnu.org/gnu/groff/
         regex     = groff-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 

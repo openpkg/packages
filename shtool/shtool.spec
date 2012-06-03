@@ -38,7 +38,7 @@ Release:      20080718
 %option       with_shtoolize  yes
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/shtool/shtool-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/shtool/shtool-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
@@ -59,7 +59,7 @@ PreReq:       perl
 %track
     prog shtool = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/shtool/
+        url       = http://ftp.gnu.org/gnu/shtool/
         regex     = shtool-(__VER__)\.tar\.gz
     }
 

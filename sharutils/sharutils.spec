@@ -35,7 +35,7 @@ Version:      4.9
 Release:      20110924
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog sharutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/sharutils/
+        url       = http://ftp.gnu.org/gnu/sharutils/
         regex     = (\d+\.\d+\.\d+)
     }
 

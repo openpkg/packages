@@ -35,7 +35,7 @@ Version:      3.2
 Release:      20120512
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
 Patch0:       diffutils.patch
 
 #   build information
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog diffutils = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/diffutils/
+        url       = http://ftp.gnu.org/gnu/diffutils/
         regex     = diffutils-(__VER__)\.tar\.gz
     }
 

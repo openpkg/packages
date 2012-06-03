@@ -35,7 +35,7 @@ Version:      1.0.0
 Release:      20111116
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gss/gss-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gss/gss-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gss = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gss/
+        url       = http://ftp.gnu.org/gnu/gss/
         regex     = gss-(__VER__)\.tar\.gz
     }
 

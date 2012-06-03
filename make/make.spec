@@ -35,7 +35,7 @@ Version:      3.82
 Release:      20100729
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
 Patch0:       make.patch
 
 #   build information
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog make = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/make/
+        url       = http://ftp.gnu.org/gnu/make/
         regex     = make-(__VER__)\.tar\.gz
     }
 

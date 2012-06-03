@@ -35,7 +35,7 @@ Version:      20120522
 Release:      20120522
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
+Source0:      http://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog parallel = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/parallel/
+        url       = http://ftp.gnu.org/gnu/parallel/
         regex     = parallel-(__VER__)\.tar\.(gz|bz2)
     }
 

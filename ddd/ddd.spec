@@ -35,7 +35,7 @@ Version:      3.3.12
 Release:      20090212
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
 Patch0:       ddd.patch
 
 #   build information
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, X11, lesstif, xpm, readline, ncurses
 %track
     prog ddd = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/ddd/
+        url       = http://ftp.gnu.org/gnu/ddd/
         regex     = ddd-(__VER__)\.tar\.gz
     }
 

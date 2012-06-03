@@ -35,7 +35,7 @@ Version:      1.06
 Release:      20080829
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
 Patch0:       bc.patch
 
 #   build information
@@ -53,7 +53,7 @@ PreReq:       readline, ncurses
 %track
     prog bc = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/bc/
+        url       = http://ftp.gnu.org/gnu/bc/
         regex     = bc-(__VER__)\.tar\.gz
     }
 

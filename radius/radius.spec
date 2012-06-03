@@ -40,7 +40,7 @@ Release:      20081217
 %option       with_odbc   no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
 Source1:      rc.radius
 Patch0:       radius.patch
 
@@ -72,7 +72,7 @@ PreReq:       ODBC
 %track
     prog radius = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/radius/
+        url       = http://ftp.gnu.org/gnu/radius/
         regex     = radius-(__VER__)\.tar\.gz
     }
 

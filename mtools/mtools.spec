@@ -38,7 +38,7 @@ Version:      %{V_base}
 Release:      20110629
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/mtools/mtools-%{V_base}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/mtools/mtools-%{V_base}.tar.gz
 Patch0:       mtools.patch
 
 #   build information

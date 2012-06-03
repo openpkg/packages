@@ -35,7 +35,7 @@ Version:      3.1.5
 Release:      20111211
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/src-highlite/source-highlight-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/src-highlite/source-highlight-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, flex, bison
@@ -56,7 +56,7 @@ PreReq:       boost
 %track
     prog source-highlight = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/src-highlite/
+        url       = http://ftp.gnu.org/gnu/src-highlite/
         regex     = source-highlight-(__VER__)\.tar\.gz
     }
 

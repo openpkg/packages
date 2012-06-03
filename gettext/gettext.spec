@@ -35,7 +35,7 @@ Version:      0.18.1.1
 Release:      20100607
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
 Patch0:       gettext.patch
 
 #   build information
@@ -50,7 +50,7 @@ PreReq:       libiconv
 %track
     prog gettext = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/gettext/
+        url       = http://ftp.gnu.org/gnu/gettext/
         regex     = gettext-(__VER__)\.tar\.gz
     }
 
