@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      LGPL
-Version:      2.11
-Release:      20111211
+Version:      2.13
+Release:      20120603
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtasn1/libtasn1-%{version}.tar.gz
