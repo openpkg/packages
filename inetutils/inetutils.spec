@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      1.7
-Release:      20100105
+Version:      1.9.1
+Release:      20120603
 
 #   package options
 %option       with_legacy  no
@@ -88,6 +88,7 @@ PreReq:       ncurses
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     for i in tftp syslog.conf ftpd inetd rexecd rlogind rshd syslogd talkd \
         telnetd tftpd; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man?/g$i.?
