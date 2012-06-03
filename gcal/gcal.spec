@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Calendar
 License:      GPL
-Version:      3.6
-Release:      20100603
+Version:      3.6.2
+Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/gcal/gcal-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/gcal/gcal-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, make
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 
