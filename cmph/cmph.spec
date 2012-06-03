@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MPL
-Version:      1.1
-Release:      20110517
+Version:      2.0
+Release:      20120603
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cmph/cmph-%{version}.tar.gz
