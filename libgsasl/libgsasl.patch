@@ -1,11 +1,11 @@
 Index: libgsasl.pc.in
---- libgsasl.pc.in.orig	2010-10-22 01:32:08.000000000 +0200
-+++ libgsasl.pc.in	2011-08-28 08:12:30.000000000 +0200
-@@ -14,5 +14,6 @@
+--- libgsasl.pc.in.orig	2012-05-16 00:35:28.000000000 +0200
++++ libgsasl.pc.in	2012-06-03 15:18:38.000000000 +0200
+@@ -14,6 +14,6 @@
  Description: GNU Simple Authentication and Security Layer (SASL)
  URL: http://www.gnu.org/software/gsasl/
  Version: @VERSION@
 -Libs: -L${libdir} -lgsasl
 +Libs: -L${libdir} -lgsasl -lgcrypt
+ Libs.private: @LTLIBGCRYPT@ @LTLIBIDN@ @LTLIBNTLM@
  Cflags: -I${includedir}
-+Requires: libidn
