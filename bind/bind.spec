@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.8.1p1
-%define       V_dist  9.8.1-P1
+%define       V_opkg  9.9.1
+%define       V_dist  9.9.1
 
 #   package information
 Name:         bind
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20111212
+Release:      20120603
 
 #   package options
 %option       with_dnssec    yes
