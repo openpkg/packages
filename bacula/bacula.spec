@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      5.2.6
-Release:      20120223
+Version:      5.2.7
+Release:      20120603
 
 #   package options
 %option       with_server       yes
