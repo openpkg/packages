@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      6.1
-Release:      20111211
+Version:      6.2.4
+Release:      20120603
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
