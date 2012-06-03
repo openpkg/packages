@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      0.82
-Release:      20080508
+Version:      0.91
+Release:      20120603
 
 #   package options
 %option       with_odbc    no
@@ -76,6 +76,7 @@ PreReq:       unixodbc
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/freetds \
         --includedir=%{l_prefix}/include/freetds \
         --libdir=%{l_prefix}/lib/freetds \
