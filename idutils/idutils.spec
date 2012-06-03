@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      4.5
-Release:      20100617
+Version:      4.6
+Release:      20120603
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/idutils/idutils-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/idutils/idutils-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     An "ID database" is a binary file containing a list of file names, a
@@ -63,6 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
         --datadir=%{l_prefix}/share/idutils \
         --disable-nls
     %{l_make} %{l_mflags}
@@ -71,6 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
