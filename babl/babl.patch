@@ -1,0 +1,12 @@
+Index: babl/babl-palette.c
+--- babl/babl-palette.c.orig	2012-03-30 01:10:26.000000000 +0200
++++ babl/babl-palette.c	2012-06-03 11:46:02.000000000 +0200
+@@ -19,7 +19,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <stdio.h>
+-#include <values.h>
++#include <limits.h>
+ #include <assert.h>
+ #include "config.h"
+ #include "babl-internal.h"

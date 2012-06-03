@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 0.0
-%define       V_minor 22
+%define       V_major 0.1
+%define       V_minor 10
 
 #   package information
 Name:         babl
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20081002
+Release:      20120603
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/babl/%{V_major}/babl-%{V_major}.%{V_minor}.tar.bz2
+Patch0:       babl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -63,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
