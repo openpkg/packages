@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      1.9.1
-Release:      20111211
+Release:      20120603
 
 #   package options
 %option       with_ndbm    yes
@@ -65,12 +65,20 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
+%if "%{with_ndbm}" == "yes"
         --enable-libgdbm-compat \
+%else
+        --disable-libgdbm-compat \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+%if "%{with_ndbm}" == "yes"
+    ln  $RPM_BUILD_ROOT%{l_prefix}/lib/libgdbm_compat.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libndbm.a
+%endif
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
