@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_gjdoc  0.7.9
-%define       V_antlr  3.4rc2
+%define       V_antlr  3.4
 
 #   package information
 Name:         gjdoc
@@ -36,11 +36,11 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_gjdoc}
-Release:      20110624
+Release:      20120603
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/classpath/gjdoc-%{V_gjdoc}.tar.gz
-Source1:      http://www.antlr.org/download/antlr-%{V_antlr}.jar
+Source1:      http://www.antlr.org/download/antlr-%{V_antlr}-complete.jar
 Patch0:       gjdoc.patch
 
 #   build information
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    cp %{SOURCE antlr-%{V_antlr}.jar} .
+    cp %{SOURCE antlr-%{V_antlr}-complete.jar} .
     %patch -p0
 
 %build
@@ -80,7 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --libdir=%{l_prefix}/libexec/gjdoc \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
-        --with-antlr-jar=`pwd`/antlr-%{V_antlr}.jar \
+        --with-antlr-jar=`pwd`/antlr-%{V_antlr}-complete.jar \
         --enable-native
     %{l_make} %{l_mflags -O}
 
