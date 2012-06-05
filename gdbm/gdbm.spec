@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.9.1
-Release:      20120603
+Version:      1.10
+Release:      20120605
 
 #   package options
 %option       with_ndbm    yes
@@ -79,6 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ln  $RPM_BUILD_ROOT%{l_prefix}/lib/libgdbm_compat.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libndbm.a
 %endif
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
