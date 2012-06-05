@@ -26,7 +26,7 @@
 %define       V_b_c             1.42
 %define       V_b_utils         0.21
 %define       V_b_recdeparse    0.05
-%define       V_b_generate      1.34
+%define       V_b_generate      1.44
 
 #   package information
 Name:         perl-bytecode
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120531
+Release:      20120605
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RU/RURBAN/B-C-%{V_b_c}.tar.gz
