@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.7.12
-Release:      20120122
+Version:      0.7.13
+Release:      20120605
 
 #   list of sources
 Source0:      http://pdf2djvu.googlecode.com/files/pdf2djvu_%{version}.tar.gz
