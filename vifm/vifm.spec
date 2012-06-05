@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   0.7.2a
-%define       V_subdir 0.7.2
+%define       V_dist   0.7.3
+%define       V_subdir 0.7.3
 
 #   package information
 Name:         vifm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      %{V_dist}
-Release:      20120515
+Release:      20120605
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/vifm/vifm-%{V_dist}.tar.bz2
