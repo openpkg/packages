@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      4.9
-Release:      20110924
+Version:      4.11.1
+Release:      20120605
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
@@ -84,6 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         infodir=$RPM_BUILD_ROOT%{l_prefix}/info \
         mandir=$RPM_BUILD_ROOT%{l_prefix}/man
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
