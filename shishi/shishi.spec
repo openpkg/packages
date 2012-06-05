@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      1.0.0
-Release:      20111116
+Version:      1.0.1
+Release:      20120605
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/shishi/shishi-%{version}.tar.gz
