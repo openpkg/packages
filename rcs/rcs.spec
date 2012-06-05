@@ -24,22 +24,24 @@
 #   package information
 Name:         rcs
 Summary:      Revision Control System
-URL:          http://www.cs.purdue.edu/homes/trinkle/RCS/
+URL:          http://www.gnu.org/software/rcs/
 Vendor:       Walter F. Tichy, Paul Eggert
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      5.7
-Release:      20080101
+Version:      5.8
+Release:      20120605
 
 #   list of sources
-Source0:      ftp://ftp.cs.purdue.edu/pub/RCS/rcs-%{version}.tar.Z
+Source0:      http://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, diffutils, make
-PreReq:       OpenPKG, openpkg >= 20100101, diffutils
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  diffutils
+PreReq:       diffutils
 
 %description
     The Revision Control System (RCS) manages multiple revisions
@@ -59,21 +61,19 @@ PreReq:       OpenPKG, openpkg >= 20100101, diffutils
     %setup -q
 
 %build
-    %{l_shtool} subst \
-        -e 's/\(.*superuser permissions.*\)/\1; : \\/' \
-        src/conf.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-diffutils
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
+        --disable-threads
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
