@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.2.1
-Release:      20100726
+Version:      3.2.4
+Release:      20120605
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/smalltalk/smalltalk-%{version}.tar.gz
