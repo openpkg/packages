@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20120503
+Release:      20120606
 
 #   package options
 %option       with_zlib     no
