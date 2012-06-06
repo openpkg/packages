@@ -25,7 +25,7 @@
 %define       V_python        2.7
 %define       V_pydns         2.3.6
 %define       V_dnspython     1.10.0
-%define       V_twisted_major 12.0
+%define       V_twisted_major 12.1
 %define       V_twisted_minor 0
 %define       V_celery_v      2.0.0
 %define       V_celery_c      d23e2ba
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20120409
+Release:      20120606
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
