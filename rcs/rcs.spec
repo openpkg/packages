@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      5.8
-Release:      20120605
+Version:      5.8.1
+Release:      20120606
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
