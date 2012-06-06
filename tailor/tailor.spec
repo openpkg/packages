@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.9.35
-Release:      20080602
+Release:      20120606
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
+Patch0:       tailor.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python
@@ -55,6 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
 
