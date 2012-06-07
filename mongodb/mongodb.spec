@@ -30,9 +30,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      GPL
+License:      AGPL
 Version:      2.0.6
-Release:      20120606
+Release:      20120607
 
 #   list of sources
 Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{version}.tar.gz
@@ -98,12 +98,17 @@ PreReq:       boost, libexecinfo, v8, openssl, pcre, pcre::with_cxx = yes
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     for prg in \
-        bsondump mongobridge mongofiles \
-        mongo mongod mongodump mongoexport mongofiles \
-        mongoimport mongorestore mongos mongosniff mongostat; do
+        bsondump mongo mongobridge mongod mongodump mongoexport mongofiles \
+        mongoimport mongorestore mongos mongosniff mongostat mongotop; do
         %{l_shtool} install -c -s -m 755 \
             $prg $RPM_BUILD_ROOT%{l_prefix}/bin/
     done
+
+    #   install manual pages
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -m 644 \
+        debian/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \

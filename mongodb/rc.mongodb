@@ -5,7 +5,6 @@
 
 %config
     mongodb_enable="$openpkg_rc_def"
-    mongodb_bind="127.0.0.1:110"
     mongodb_log_prolog="true"
     mongodb_log_epilog="true"
     mongodb_log_numfiles="10"
@@ -16,12 +15,11 @@
     mongodb_cfgfile="@l_prefix@/etc/mongodb/mongodb.conf"
     mongodb_pidfile="@l_prefix@/var/mongodb/run/mongodb.pid"
     mongodb_logfile="@l_prefix@/var/mongodb/log/mongodb.log"
-    mongodb_dbdir="@l_prefix@/var/mongodb/db"
     mongodb_signal () {
         [ -f $mongodb_pidfile ] && kill -$1 `cat $mongodb_pidfile`
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     mongodb_usable="unknown"
     mongodb_active="no"
     rcService mongodb enable yes && \
@@ -30,33 +28,28 @@
     echo "mongodb_usable=\"$mongodb_usable\""
     echo "mongodb_active=\"$mongodb_active\""
 
-%start -u @l_susr@
+%start -u @l_rusr@
     rcService mongodb enable yes || exit 0
     rcService mongodb active yes && exit 0
-    @l_prefix@/sbin/mongod \
-        --config $mongodb_cfgfile \
-        --directoryperdb \
-        --dbpath $mongodb_dbdir \
-        --pidfilepath $mongodb_pidfile \
-        --logpath $mongodb_logfile \
-        --logappend \
-        --fork
+    @l_prefix@/bin/mongod --config "$mongodb_cfgfile"
 
-%stop -u @l_susr@
+%stop -u @l_rusr@
     rcService mongodb enable yes || exit 0
     rcService mongodb active no  && exit 0
-    @l_prefix@/sbin/mongo --eval 'db.shutdownServer()'
+    @l_prefix@/bin/mongo --eval 'db.shutdownServer({ force: true })'
+    sleep 2
+    mongodb_signal INT
     sleep 2
     mongodb_signal TERM
     sleep 1
     rm -f $mongodb_pidfile >/dev/null 2>&1 || true
 
-%restart -u @l_susr@
+%restart -u @l_rusr@
     rcService mongodb enable yes || exit 0
     rcService mongodb active no  && exit 0
     rc mongodb stop start
 
-%daily -u @l_susr@
+%daily -u @l_rusr@
     rcService mongodb enable yes || exit 0
     shtool rotate -f \
         -n ${mongodb_log_numfiles} -s ${mongodb_log_minsize} -d \
