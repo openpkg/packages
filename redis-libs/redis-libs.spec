@@ -28,8 +28,8 @@
 %define       V_scala_redis        bdf2d79
 %define       V_perl_redis         1.951
 %define       V_perl_redis_hiredis 0.10.1
-%define       V_predis_tgz         v0.6.5-0-gf76d616
-%define       V_predis_dir         8806da7
+%define       V_predis_tgz         v0.7.3-0-g4bc6f58
+%define       V_predis_dir         35ea06d
 
 #   package information
 Name:         redis-libs
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20120408
+Release:      20120607
 
 #   package options
 %option       with_perl  yes
@@ -148,9 +148,8 @@ PreReq:       perl
 %else
     >perl-openpkg-files
 %endif
-    %{l_shtool} install -c -m 644 \
-        nrk-predis-%{V_predis_dir}/lib/Predis.php \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/redis/Predis.php
+    cp -r nrk-predis-%{V_predis_dir}/lib/Predis \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/redis/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
