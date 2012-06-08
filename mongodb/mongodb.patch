@@ -97,3 +97,25 @@ Index: third_party/pcre.py
  
  
  if __name__ == "__main__":
+Index: shell/mongo.cpp
+--- shell/mongo.cpp.orig	2012-06-08 16:10:55.000000000 +0200
++++ shell/mongo.cpp	2012-06-08 18:31:21.000000000 +0200
+@@ -620,7 +620,6 @@
+ "}*/\n" 
+ "\n" 
+ "if ( typeof _threadInject != \"undefined\" ){\n" 
+-"print( \"fork() available!\" );\n" 
+ "\n" 
+ "Thread = function(){\n" 
+ "this.init.apply( this, arguments );\n" 
+Index: shell/utils.js
+--- shell/utils.js.orig	2012-06-04 15:42:54.000000000 +0200
++++ shell/utils.js	2012-06-08 18:31:30.000000000 +0200
+@@ -615,7 +615,6 @@
+ }*/
+ 
+ if ( typeof _threadInject != "undefined" ){
+-    print( "fork() available!" );
+     
+     Thread = function(){
+         this.init.apply( this, arguments );

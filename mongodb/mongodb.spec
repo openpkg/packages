@@ -151,11 +151,10 @@ PreReq:       boost, libexecinfo, v8, openssl, pcre, pcre::with_cxx = yes
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mongodb start"
           echo "...you should immediately configure an administrator account:"
           echo "    \$ echo 'db.addUser(\"admin\", \"<admin-password>\");' | \\ "
-          echo "      $RPM_INSTALL_PREFIX/bin/mongo admin \\ "
-          echo "      --username \"$admin_user\" --password \"$admin_pass\""
+          echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet admin"
           echo "Later create service account <name> for database <name>:"
-          echo "    \$ echo 'db.addUser(\"<name>\", \"<name-password>\");' | \\ "
-          echo "      $RPM_INSTALL_PREFIX/bin/mongo <name> \\ "
+          echo "    \$ echo 'use <name>; db.addUser(\"<name>\", \"<name-password>\");' | \\ "
+          echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet admin \\ "
           echo "      --username \"admin\" --password \"<admin-password>\""
         ) | %{l_rpmtool} msg -b -t notice
     fi
