@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      2.0.6
-Release:      20120607
+Release:      20120608
 
 #   list of sources
 Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{version}.tar.gz
@@ -137,4 +137,43 @@ PreReq:       boost, libexecinfo, v8, openssl, pcre, pcre::with_cxx = yes
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   create cluster key file
+        apg -n1 -a1 -m64 -x64 -M NCL \
+            >$RPM_INSTALL_PREFIX/etc/mongodb/mongodb.key
+        chmod 700 $RPM_INSTALL_PREFIX/etc/mongodb/mongodb.key
+        chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/etc/mongodb/mongodb.key
+
+        #   display information about next steps
+        ( echo "After initially starting MongoDB with..."
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mongodb start"
+          echo "...you should immediately configure an administrator account:"
+          echo "    \$ echo 'db.addUser(\"admin\", \"<admin-password>\");' | \\ "
+          echo "      $RPM_INSTALL_PREFIX/bin/mongo admin \\ "
+          echo "      --username \"$admin_user\" --password \"$admin_pass\""
+          echo "Later create service account <name> for database <name>:"
+          echo "    \$ echo 'db.addUser(\"<name>\", \"<name-password>\");' | \\ "
+          echo "      $RPM_INSTALL_PREFIX/bin/mongo <name> \\ "
+          echo "      --username \"admin\" --password \"<admin-password>\""
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} mongodb status 2>/dev/null`
+        [ ".$mongodb_active" = .yes ] && %{l_rc} mongodb restart
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    if [ $1 -eq 0 ]; then
+        %{l_rc} mongodb stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/mongodb/run/*       >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/mongodb/log/*       >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/mongodb/db/*        >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/mongodb/mongodb.key >/dev/null 2>&1 || true
+    fi
+    exit 0
 

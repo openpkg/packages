@@ -36,8 +36,6 @@
 %stop -u @l_rusr@
     rcService mongodb enable yes || exit 0
     rcService mongodb active no  && exit 0
-    @l_prefix@/bin/mongo --eval 'db.shutdownServer({ force: true })'
-    sleep 2
     mongodb_signal INT
     sleep 2
     mongodb_signal TERM
