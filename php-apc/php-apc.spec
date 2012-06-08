@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      3.1.10
-Release:      20120420
+Release:      20120608
 
 #   package options
 %option       with_apache  yes
@@ -115,7 +115,7 @@ PreReq:       apache, apache-php
         fi
 %if "%{with_apache}" == "yes"
         #   add hook to Apache/PHP configuration
-        phpini="$RPM_INSTALL_PREFIX/etc/apache/php.ini"
+        phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
         if [ -f $phpini ]; then
             cat $RPM_INSTALL_PREFIX/share/php-apc/php-apc.ini |\
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
@@ -134,7 +134,7 @@ PreReq:       apache, apache-php
         fi
 %if "%{with_apache}" == "yes"
         #   remove hook from Apache/PHP configuration
-        phpini="$RPM_INSTALL_PREFIX/etc/apache/php.ini"
+        phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
         if [ -f $phpini ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:php-apc" -p ";" $phpini
