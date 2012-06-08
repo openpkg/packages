@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      20100731
-Release:      20100731
+Release:      20120608
 
 #   package options
 %option       with_apache  no
@@ -135,7 +135,7 @@ PreReq:       apache, apache-php
         fi
 %if "%{with_apache}" == "yes"
         #   add hook to Apache/PHP configuration
-        phpini="$RPM_INSTALL_PREFIX/etc/apache/php.ini"
+        phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
         if [ -f $phpini ]; then
             echo "extension = $RPM_INSTALL_PREFIX/libexec/php-couchdb/couchdb.so" |\
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
@@ -154,7 +154,7 @@ PreReq:       apache, apache-php
         fi
 %if "%{with_apache}" == "yes"
         #   remove hook from Apache/PHP configuration
-        phpini="$RPM_INSTALL_PREFIX/etc/apache/php.ini"
+        phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
         if [ -f $phpini ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:php-couchdb" -p ";" $phpini
