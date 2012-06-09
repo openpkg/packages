@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      LGPL
-Version:      3.0.19
-Release:      20120422
+Version:      3.0.20
+Release:      20120609
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/pub/gnu/gnutls/gnutls-%{version}.tar.xz
+Source0:      http://ftp.gnu.org/gnu/gnutls/gnutls-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -59,8 +59,8 @@ PreReq:       gcrypt, opencdk, libtasn1, zlib, getopt, nettle, p11kit, libiconv
 %track
     prog gnutls = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/pub/gnu/gnutls/
-        regex     = gnutls-(\d+\.\d*[02468](\.\d+)+)\.tar\.bz2
+        url       = http://ftp.gnu.org/gnu/gnutls/
+        regex     = gnutls-(\d+\.\d*[02468](\.\d+)+)\.tar\.xz
     }
 
 %prep
