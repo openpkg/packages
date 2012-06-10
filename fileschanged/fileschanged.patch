@@ -627,3 +627,15 @@ Index: src/wl.c
  #include "wl_priv.h"
  #include "fileschanged_priv.h"
  
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2008-09-06 03:42:04.000000000 +0200
++++ src/Makefile.in	2012-06-10 20:00:36.000000000 +0200
+@@ -481,7 +481,7 @@
+ 	fileschanged.h
+ 
+ fileschanged_LDADD = @LIBINTL@ ../gnulib/lib/libgnu.a
+-AM_CFLAGS = -Wall -Werror 
++AM_CFLAGS =
+ all: all-am
+ 
+ .SUFFIXES:

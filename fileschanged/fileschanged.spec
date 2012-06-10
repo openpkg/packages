@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.6.9
-Release:      20101212
+Release:      20120610
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/fileschanged/fileschanged-%{version}.tar.gz
