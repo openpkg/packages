@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.91
-%define       V_dist 0.91
+%define       V_opkg 0.92
+%define       V_dist 0.92
 
 #   package information
 Name:         nant
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20111025
+Release:      20120610
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nant/nant-%{V_dist}-src.tar.gz
