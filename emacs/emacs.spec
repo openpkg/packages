@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_emacs  23.4
-%define       V_subdir 23.4
+%define       V_emacs  24.1
+%define       V_subdir 24.1
 %define       V_leim   21.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20120603
+Release:      20120610
 
 #   package options
 %option       with_x11       no
