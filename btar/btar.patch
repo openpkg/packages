@@ -1,0 +1,23 @@
+Index: Makefile
+--- Makefile.orig	2012-06-02 19:55:18.000000000 +0200
++++ Makefile	2012-06-10 19:51:29.000000000 +0200
+@@ -1,4 +1,6 @@
+ VERSION=1.0.1 [$(shell if test -f manifest.uuid; then cat manifest.uuid | cut -c -10 ; else echo undefined; fi)]
++CFLAGS=$(MY_CFLAGS)
++LDFLAGS=$(MY_LDFLAGS)
+ CFLAGS+=-DVERSION="$(VERSION)" -D_FILE_OFFSET_BITS=64 -g -Wall -Wextra
+ 
+ PREFIX?=/usr/local
+@@ -16,8 +18,11 @@
+ 	   	index_from_tar.o block.o blockprocess.o filememory.o \
+ 		readtar.o extract.o listindex.o rsync.o
+ 
++.c.o:
++	$(CC) $(CFLAGS) -c -o $@ $<
++
+ btar: $(OBJECTS)
+-	gcc  -o $@ $^ $(LDFLAGS)
++	$(CC)  -o $@ $^ $(LDFLAGS)
+ 
+ install: btar
+ 	mkdir -p $(PREFIX)/bin
