@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_glib2_major  2.30
-%define       V_glib2_minor  2
+%define       V_glib2_minor  3
 
 #   package information
 Name:         glib2
@@ -36,18 +36,18 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20111212
+Release:      20120610
 
 #   package options
 %option       with_threads  yes
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/glib-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/glib-%{version}.tar.xz
 Patch0:       glib2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20120101, perl
 BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
 PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
 
@@ -60,7 +60,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
 %track
     prog glib2 = {
         version   = %{version}
-        url       = ftp://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/
+        url       = http://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/
         regex     = glib-(__VER__)\.tar\.(gz|bz2)
     }
 
