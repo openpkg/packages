@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.1.10
-Release:      20101212
+Release:      20120610
 
 #   list of sources
 Source0:      http://people.gnome.org/~veillard/gamin/sources/gamin-%{version}.tar.gz
