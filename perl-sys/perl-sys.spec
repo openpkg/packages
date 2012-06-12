@@ -60,7 +60,7 @@
 %define       V_user                1.9
 %define       V_file_rsync          0.43
 %define       V_storable_amf        1.00
-%define       V_file_next           1.09_01
+%define       V_file_next           1.09_02
 
 #   package information
 Name:         perl-sys
@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120610
+Release:      20120612
 
 #   package options
 %option       with_pam   no
