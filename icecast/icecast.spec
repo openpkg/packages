@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      2.3.2
-Release:      20090301
+Version:      2.3.3
+Release:      20120612
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/icecast/icecast-%{version}.tar.gz
