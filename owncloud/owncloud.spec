@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      20120522
-Release:      20120522
+Version:      20120614
+Release:      20120614
 
 #   package options
 %option       with_ldap  no
@@ -112,9 +112,10 @@ PreReq:       apache-php::with_openldap = yes
         -e "s;@l_domainname@;$l_domainname;g" \
         %{SOURCE owncloud-apache.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/owncloud/
 
-    #   remove nasty files
+    #   remove nasty files (containing whitespaces)
     rm -f "owncloud/apps/calendar/img/Icon License"
     rm -f "owncloud/settings/img/log Icon License"
+    rm -f "owncloud/apps/files_texteditor/css/DroidSansMono/Google Android License.txt"
 
     #   remove empty directories
     rm -rf owncloud/config owncloud/data
