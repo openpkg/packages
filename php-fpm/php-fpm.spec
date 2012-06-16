@@ -21,9 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_php   5.4.3
-
 #   package information
 Name:         php-fpm
 Summary:      Standalone PHP FastCGI Process Manager (FPM)
@@ -34,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      PHP
-Version:      %{V_php}
-Release:      20120607
+Version:      5.4.4
+Release:      20120616
 
 #   package options
 %option       with_bc                   no
@@ -120,7 +117,7 @@ Release:      20120607
 %endif
 
 #   list of sources
-Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.bz2
+Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar.bz2
 Source1:      php-fpm.conf
 Source2:      php-fpm.ini
 Source3:      rc.php-fpm
@@ -259,13 +256,13 @@ PreReq:       tidy
 
 %track
     prog php-fpm = {
-        version   = %{V_php}
+        version   = %{version}
         url       = http://www.php.net/downloads.php
         regex     = php-(5\.\d+\.\d+)\.tar\.(bz2|gz)
     }
 
 %prep
-    %setup -q -n php-%{V_php}
+    %setup -q -n php-%{version}
     %{l_shtool} subst \
         -e 's;-i -a -n php5;-i -n php5;' \
         configure
