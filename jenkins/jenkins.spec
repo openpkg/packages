@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      1.470
-Release:      20120614
+Release:      20120616
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jenkins/jenkins-%{version}.war
