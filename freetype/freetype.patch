@@ -1,6 +1,6 @@
 Index: builds/unix/freetype-config.in
 --- builds/unix/freetype-config.in.orig	2011-01-05 19:25:28.000000000 +0100
-+++ builds/unix/freetype-config.in	2011-06-25 15:21:41.000000000 +0200
++++ builds/unix/freetype-config.in	2012-06-16 20:31:22.000000000 +0200
 @@ -118,20 +118,20 @@
  fi
  
@@ -28,7 +28,7 @@ Index: builds/unix/freetype-config.in
    else
 Index: builds/unix/freetype2.in
 --- builds/unix/freetype2.in.orig	2011-01-05 19:25:28.000000000 +0100
-+++ builds/unix/freetype2.in	2011-06-25 15:23:14.000000000 +0200
++++ builds/unix/freetype2.in	2012-06-16 20:31:22.000000000 +0200
 @@ -9,4 +9,4 @@
  Requires:
  Libs: -L${libdir} -lfreetype
@@ -37,7 +37,7 @@ Index: builds/unix/freetype2.in
 +Cflags: -I${includedir}
 Index: builds/unix/install.mk
 --- builds/unix/install.mk.orig	2009-03-14 14:45:26.000000000 +0100
-+++ builds/unix/install.mk	2011-06-25 15:21:41.000000000 +0200
++++ builds/unix/install.mk	2012-06-16 20:31:22.000000000 +0200
 @@ -30,30 +30,30 @@
  install: $(PROJECT_LIBRARY)
  	$(MKINSTALLDIRS) $(DESTDIR)$(libdir)                               \
@@ -96,12 +96,13 @@ Index: builds/unix/install.mk
  	-$(DELETE) $(DESTDIR)$(bindir)/freetype-config
  	-$(DELETE) $(DESTDIR)$(datadir)/aclocal/freetype2.m4
 Index: include/freetype/freetype.h
---- include/freetype/freetype.h.orig	2011-06-24 13:34:20.000000000 +0200
-+++ include/freetype/freetype.h	2011-06-25 15:21:41.000000000 +0200
-@@ -16,15 +16,6 @@
- /***************************************************************************/
+--- include/freetype/freetype.h.orig	2012-06-15 06:39:01.000000000 +0200
++++ include/freetype/freetype.h	2012-06-16 20:31:54.000000000 +0200
+@@ -19,16 +19,6 @@
+ #ifndef __FREETYPE_H__
+ #define __FREETYPE_H__
  
- 
+-
 -#ifndef FT_FREETYPE_H
 -#error "`ft2build.h' hasn't been included yet!"
 -#error "Please always use macros to include FreeType header files."
@@ -111,6 +112,6 @@ Index: include/freetype/freetype.h
 -#endif
 -
 -
- #ifndef __FREETYPE_H__
- #define __FREETYPE_H__
- 
+ #include <ft2build.h>
+ #include FT_CONFIG_CONFIG_H
+ #include FT_ERRORS_H
