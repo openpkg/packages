@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      GPL
-Version:      0.97.4
-Release:      20120320
+Version:      0.97.5
+Release:      20120617
 
 #   package options
 %option       with_milter  no
@@ -153,8 +153,7 @@ PreReq:       milter
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/clamav/*.conf' \
-        '%attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/clamav' \
-        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/share/clamav'
+        '%attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/clamav'
 
 %files -f files
 
