@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      GPL
-Version:      1.4
-Release:      20110130
+Version:      1.5
+Release:      20120618
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
-Patch0:       gzip.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -61,7 +60,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure package
