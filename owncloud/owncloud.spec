@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      20120614
-Release:      20120614
+Version:      20120618
+Release:      20120618
 
 #   package options
 %option       with_ldap  no
@@ -139,6 +139,7 @@ PreReq:       apache-php::with_openldap = yes
         '%config %{l_prefix}/etc/owncloud/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/owncloud/apps' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*/*'
 
