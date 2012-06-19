@@ -74,6 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/work
 
     #   unpack vendor distribution and relocate to final location
+    find . -name "*.orig" -print | xargs rm -f
     %{l_tar} -cf - \
         bin/*.sh bin/*.jar conf lib webapps |\
     ( umask 022
