@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      4.1.6
-Release:      20080101
+Version:      5.0.0
+Release:      20120620
 
 #   package options
 %option       with_tools  no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/giflib/giflib-%{version}.tar.gz
+Patch0:       giflib.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -57,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     echo "ac_cv_lib_X11_main=no" >config.cache
@@ -70,7 +72,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --without-x \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

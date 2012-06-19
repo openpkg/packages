@@ -1,0 +1,12 @@
+Index: Makefile.in
+--- Makefile.in.orig	2012-06-19 13:23:13.000000000 +0200
++++ Makefile.in	2012-06-20 00:31:42.000000000 +0200
+@@ -225,7 +225,7 @@
+ top_build_prefix = @top_build_prefix@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-SUBDIRS = lib util doc pic
++SUBDIRS = lib util
+ EXTRA_DIST = Makefile.unx \
+ 	     autogen.sh \
+ 	     test.sh \
