@@ -119,7 +119,7 @@
 %define       V_module_menutree            6.x-1.4
 %define       V_module_modr8               6.x-1.3
 %define       V_module_multisite_manager   6.x-1.0
-%define       V_module_multisite_search    6.x-2.2
+%define       V_module_multisite_search    6.x-2.3
 %define       V_module_nice_menus          6.x-2.1
 %define       V_module_node_clone          6.x-1.3
 %define       V_module_node_privacy_byrole 6.x-1.6
@@ -151,7 +151,7 @@
 %define       V_module_shoutbox            6.x-2.8
 %define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_slideshow_creator   6.x-1.45
-%define       V_module_splash              6.x-2.7
+%define       V_module_splash              6.x-2.8
 %define       V_module_stringoverrides     6.x-1.8
 %define       V_module_subscriptions       6.x-1.5
 %define       V_module_supernav            6.x-1.0
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20120618
+Release:      20120621
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
