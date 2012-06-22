@@ -1,0 +1,12 @@
+Index: epan/emem.h
+--- epan/emem.h.orig	2012-06-05 18:33:40.000000000 +0200
++++ epan/emem.h	2012-06-22 22:53:09.000000000 +0200
+@@ -193,6 +193,8 @@
+ 
+ void *sl_alloc(struct ws_memory_slab *mem_chunk);
+ void *sl_alloc0(struct ws_memory_slab *mem_chunk);
++/* resolve conflict with sl_free in FreeBSD's libc */
++#define sl_free wireshark_sl_free
+ void sl_free(struct ws_memory_slab *mem_chunk, gpointer ptr);
+ 
+ /** release all memory allocated */
