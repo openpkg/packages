@@ -31,19 +31,19 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      ASL
-Version:      2.1.4
-Release:      20101211
+Version:      3.2.0
+Release:      20120622
 
 #   list of sources
-Source0:      http://www.apache.org/dist/trafficserver/trafficserver-%{version}-unstable.tar.bz2
+Source0:      http://www.apache.org/dist/trafficserver/trafficserver-%{version}.tar.bz2
 Source1:      rc.trafficserver
 Patch0:       trafficserver.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libiconv, libexecinfo, openssl, zlib, expat, sqlite, pcre
-PreReq:       libiconv, libexecinfo, openssl, zlib, expat, sqlite, pcre
+BuildPreReq:  libiconv, libexecinfo, openssl, zlib, expat, xz, pcre, tcl
+PreReq:       libiconv, libexecinfo, openssl, zlib, expat, xz, pcre, tcl
 
 %description
     Apache Traffic Server is a fast, scalable and extensible HTTP/1.1
@@ -54,11 +54,11 @@ PreReq:       libiconv, libexecinfo, openssl, zlib, expat, sqlite, pcre
     prog trafficserver = {
         version   = %{version}
         url       = http://www.apache.org/dist/trafficserver/
-        regex     = trafficserver-(__VER__)-unstable\.tar\.bz2
+        regex     = trafficserver-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n trafficserver-%{version}-unstable
+    %setup -q
     %patch -p0
 
 %build
@@ -66,8 +66,6 @@ PreReq:       libiconv, libexecinfo, openssl, zlib, expat, sqlite, pcre
     %{l_shtool} subst \
         -e 's;-Wall;;' -e 's;-Werror;;' -e 's;-O3;;' \
         configure
-    ( echo "ac_cv_c_tclconfig="
-    ) >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -80,9 +78,10 @@ PreReq:       libiconv, libexecinfo, openssl, zlib, expat, sqlite, pcre
         --prefix=%{l_prefix} \
         --with-openssl=%{l_prefix} \
         --with-zlib=%{l_prefix} \
+        --with-lzma=%{l_prefix} \
         --with-expat=%{l_prefix} \
-        --with-sqlite3=%{l_prefix} \
-        --with-pcre=%{l_prefix}
+        --with-pcre=%{l_prefix} \
+        --with-tcl=%{l_prefix}/lib
 
     #   build program
     %{l_make} %{l_mflags}
@@ -94,6 +93,7 @@ PreReq:       libiconv, libexecinfo, openssl, zlib, expat, sqlite, pcre
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/log >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
