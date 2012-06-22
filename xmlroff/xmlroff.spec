@@ -41,8 +41,8 @@ Patch0:       xmlroff.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  popt, glib2, gtk2, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
-PreReq:       popt, glib2, gtk2, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
+BuildPreReq:  popt, glib2, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
+PreReq:       popt, glib2, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
 
 %description
     Xmlroff is an XSL formatter written in C that produces PDF and

@@ -38,11 +38,10 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20120603
+Release:      20120623
 
 #   package options
 %option       with_perl   no
-%option       with_x11    no
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.bz2
@@ -56,10 +55,6 @@ PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, 
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
-%endif
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
 %endif
 
 %description
@@ -89,11 +84,6 @@ PreReq:       X11
         -e 's/^\(MagickLibSubdir="\)[^"]*\("\)/\1imagemagick\2/' \
         -e 's/\(-lxml2\)/\1 -liconv/' \
         configure
-%if "%{with_x11}" == "yes"
-    %{l_shtool} subst \
-        -e "s;\\(-lMagickCore\\);\\1 -L`%{l_rc} --query x11_libdir` -lX11 -lXext;" \
-        PerlMagick/Makefile.PL.in
-%endif
     %{l_shtool} subst \
         -e "s;\\(-lMagickCore\\);\\1 `pkg-config fontconfig --libs`;" \
         PerlMagick/Makefile.PL.in
@@ -128,14 +118,7 @@ PreReq:       X11
         --without-fftw \
         --without-gvc \
         --without-perl \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --without-dps \
-%else
         --without-x \
-%endif
         --without-threads
     %{l_make} %{l_mflags}
 %if "%{with_perl}" == "yes"

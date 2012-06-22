@@ -41,10 +41,9 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20120503
+Release:      20120623
 
 #   package options
-%option       with_x11     yes
 %option       with_a4      yes
 
 #   list of sources
@@ -59,10 +58,6 @@ Patch0:       ghostscript.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
-%endif
 
 %description
     Ghostscript is an interpreter for the PostScript language, with the
@@ -115,35 +110,20 @@ PreReq:       X11
         *-sunos*   ) mtcflags=""; mtldflags="-lpthread" ;;
     esac
     cd ghostscript-%{version}
-%if "%{with_x11}" == "yes"
-    x11_inc="-Ijpeg -I`%{l_rc} --query x11_incdir`"
-    x11_lib="-L`%{l_rc} --query x11_libdir`"
-    x11_ext=""
-    [ -f `%{l_rc} --query x11_libdir`/libSM.a ]  && x11_ext="$x11_ext -lSM"
-    [ -f `%{l_rc} --query x11_libdir`/libICE.a ] && x11_ext="$x11_ext -lICE"
-%else
-    x11_inc=""
-    x11_lib=""
-    x11_ext=""
-%endif
 %if "%{with_a4}" == "yes"
     mtcflags="$mtcflags -DA4"
 %endif
     %{l_shtool} subst \
          -e "s;^STDLIBS=-lpthread -lm;STDLIBS=$mtldflags -lm;" \
-         -e "s;^EXTRALIBS=.*$;EXTRALIBS=$x11_lib $x11_ext;" \
+         -e "s;^EXTRALIBS=.*$;EXTRALIBS=;" \
          -e "s;^prefix = /usr/local;prefix = %{l_prefix};" \
          -e "s;CC=gcc;CC=%{l_cc};" \
          -e "s;GCFLAGS=.*\\(-fno.*\\)\$;GCFLAGS=\$1;" \
          -e "s;XCFLAGS=.*\$;XCFLAGS=$mtcflags;" \
-         -e "s;XINCLUDE=.*\$;XINCLUDE=$x11_inc;" \
-         -e "s;XLIBDIRS=.*\$;XLIBDIRS=$x11_lib;" \
          base/unix-gcc.mak
-%if "%{with_x11}" != "yes"
     %{l_shtool} subst \
          -e 's;DEVICE_DEVS=.*$;DEVICE_DEVS=;' \
          base/unix-gcc.mak
-%endif
     %{l_make} %{l_mflags} -f base/unix-gcc.mak
 
 %install

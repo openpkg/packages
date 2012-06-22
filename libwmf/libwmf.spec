@@ -32,10 +32,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      0.2.8.4
-Release:      20080101
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
@@ -44,8 +41,8 @@ Patch0:       libwmf.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
-PreReq:       X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
+BuildPreReq:  libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
+PreReq:       libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
 
 %description
     Libwmf is a library for reading vector images in Microsoft's native
@@ -77,13 +74,7 @@ PreReq:       X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
     ./configure \
         --prefix=%{l_prefix} \
         --with-docdir=%{l_prefix}/share/libwmf \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-%else
         --without-x \
-%endif
         --with-zlib=%{l_prefix} \
         --with-jpeg=%{l_prefix} \
         --with-png=%{l_prefix} \

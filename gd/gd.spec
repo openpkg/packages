@@ -32,10 +32,9 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.35
-Release:      20120303
+Release:      20120623
 
 #   package options
-%option       with_xpm         no
 %option       with_fontconfig  no
 
 #   list of sources
@@ -47,10 +46,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
 PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  png, zlib, jpeg, freetype
 PreReq:       png, zlib, jpeg, freetype
-%if "%{with_xpm}" == "yes"
-BuildPreReq:  X11, xpm
-PreReq:       X11, xpm
-%endif
 %if "%{with_fontconfig}" == "yes"
 BuildPreReq:  fontconfig, pkgconfig
 PreReq:       fontconfig
@@ -106,15 +101,8 @@ PreReq:       fontconfig
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-%if "%{with_xpm}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --with-xpm=%{l_prefix} \
-%else
         --without-x \
         --without-xpm \
-%endif
         --with-png=%{l_prefix} \
         --with-jpeg=%{l_prefix} \
         --with-freetype=%{l_prefix} \

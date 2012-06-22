@@ -32,10 +32,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      0.82
-Release:      20111208
-
-#   package options
-%option       with_x11   no
+Release:      20120623
 
 #   list of sources
 Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
@@ -44,10 +41,6 @@ Patch0:       mtr.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
 PreReq:       OpenPKG, openpkg >= 20100101, ncurses
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11, gtk
-PreReq:       X11, gtk
-%endif
 
 %description
     mtr combines the functionality of the traceroute(8) and ping(8)
@@ -86,17 +79,9 @@ PreReq:       X11, gtk
     ./configure -C \
         --prefix=%{l_prefix} \
         --disable-dependency-tracking \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --with-gtk-prefix=%{l_prefix} \
-        --enable-gtk2
-%else
         --without-x \
         --without-gtk \
         --disable-gtk2
-%endif
     %{l_shtool} subst \
         -e 's;^AUTOCONF =.*;AUTOCONF = true;' \
         -e 's;^AUTOMAKE =.*;AUTOMAKE = true;' \

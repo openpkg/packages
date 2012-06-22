@@ -32,10 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD-like
 Version:      110.74
-Release:      20120202
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      http://smlnj.cs.uchicago.edu/dist/working/%{version}/boot.sparc-unix.tgz
@@ -59,10 +56,6 @@ Source16:     smlnj-config.sh
 #   build information
 BuildPreReq:  OpenPKG, openpkg, gcc, make
 PreReq:       OpenPKG, openpkg
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
-%endif
 
 %description
     Standard ML of New Jersey (SML/NJ) is a compiler for the Standard
@@ -96,13 +89,6 @@ PreReq:       X11
 
     #   pre-unpack and patch some parts
     %{l_gzip} -d -c runtime.tgz | (mkdir src; cd src; %{l_tar} xf -) || exit $?
-
-    #   configure package
-%if "%{with_x11}" == "yes"
-    %{l_shtool} subst \
-        -e 's;#request eXene;request eXene;g' \
-        config/targets
-%endif
 
 %build
     #   the actual build can't proceed this early, since the custom build

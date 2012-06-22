@@ -38,7 +38,7 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101, tetex
 BuildPreReq:  imagemagick, zlib, png, libwmf, glib, libxml, libiconv
 PreReq:       imagemagick, zlib, png, libwmf, glib, libxml, libiconv
@@ -68,9 +68,7 @@ PreReq:       imagemagick, zlib, png, libwmf, glib, libxml, libiconv
     LIBWMF_CONFIG=%{l_prefix}/bin/libwmf-config \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
+        --without-x \
         --with-exporter \
         --with-zlib=%{l_prefix} \
         --with-png=%{l_prefix} \

@@ -36,17 +36,7 @@ Class:        EVAL
 Group:        Diagram
 License:      BSD
 Version:      %{V_dist}
-Release:      20120102
-
-#   package options
-%option       with_x11  no
-%option       with_qt   no
-
-#   option dependencies
-%if "%{with_qt}" == "yes"
-%undefine     with_x11
-%define       with_x11  yes
-%endif
+Release:      20120623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/glx/gle-graphics-%{version}-src.tar.gz
@@ -56,14 +46,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  jpeg, png, tiff
 PreReq:       jpeg, png, tiff
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
-%endif
-%if "%{with_qt}" == "yes"
-BuildPreReq:  qt4
-PreReq:       qt4
-%endif
 
 %description
     GLE is a graphics language that produces PostScript, EPS, PDF, PNG,
@@ -84,16 +66,6 @@ PreReq:       qt4
     %setup -q -n gle-graphics-%{V_subdir}
 
 %build
-%if "%{with_qt}" == "yes"
-    export QTDIR=%{l_prefix}
-    case "%{l_platform -t}" in
-        *-freebsd* ) QMAKESPEC="freebsd-g++"  ;;
-        *-linux*   ) QMAKESPEC="linux-g++"    ;;
-        *-sunos*   ) QMAKESPEC="solaris-g++"  ;;
-        * ) echo "platform %{l_platform -t} not recognized" 2>&1; exit 1 ;;
-    esac
-    export QMAKESPEC="%{l_prefix}/share/qt/mkspecs/$QMAKESPEC"
-%endif
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -103,16 +75,8 @@ PreReq:       qt4
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-%if "%{with_x11}" == "yes"
-        --with-x \
-%else
         --without-x \
-%endif
-%if "%{with_qt}" == "yes"
-        --with-qt=%{l_prefix} \
-%else
         --without-qt \
-%endif
         --with-jpeg=%{l_prefix} \
         --with-png=%{l_prefix} \
         --with-tiff=%{l_prefix}

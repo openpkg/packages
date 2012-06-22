@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20120606
+Release:      20120623
 
 #   package options
 %option       with_server       yes
@@ -57,7 +57,6 @@ Release:      20120606
 %option       with_odbc         no
 %option       with_jdbc         no
 %option       with_compat       no
-%option       with_tcl          no
 %option       with_slony1       no
 %option       with_pgcluster    no
 %option       with_kerberos     no
@@ -96,10 +95,6 @@ PreReq:       unixodbc
 %if "%{with_jdbc}" == "yes"
 BuildPreReq:  java, JAVA-JDK, ant
 PreReq:       java, JAVA-JDK
-%endif
-%if "%{with_tcl}" == "yes"
-BuildPreReq:  tcl, tcl::with_x11 = yes, X11
-PreReq:       tcl, tcl::with_x11 = yes, X11
 %endif
 %if "%{with_kerberos}" == "yes"
 BuildPreReq:  KERBEROS
@@ -260,10 +255,6 @@ PreReq:       uuid
 %if "%{with_slony1}" == "yes"
     CFLAGS="$CFLAGS -pthread"
 %endif
-%if "%{with_tcl}" == "yes"
-    CPPFLAGS="$CPPFLAGS %{l_cppflags tcl}"
-    LDFLAGS="$LDFLAGS -L`%{l_rc} --query x11_libdir`"
-%endif
 %if "%{with_kerberos}" == "yes"
     CPPFLAGS="$CPPFLAGS `krb5-config --cflags`"
     LIBS="$LIBS `krb5-config --libs`"
@@ -287,11 +278,6 @@ PreReq:       uuid
         --with-openssl \
         --with-readline \
         --with-zlib \
-%if "%{with_tcl}" == "yes"
-        --with-tcl \
-        --with-tclconfig="%{l_prefix}/lib" \
-        --with-tkconfig="%{l_prefix}/lib" \
-%endif
 %if "%{with_slony1}" == "yes"
         --enable-thread-safety \
 %endif

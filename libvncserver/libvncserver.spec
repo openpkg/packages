@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.9.9
-Release:      20120505
+Release:      20120623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/LibVNCSe
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  X11, zlib, jpeg
-PreReq:       X11, zlib, jpeg
+BuildPreReq:  zlib, jpeg
+PreReq:       zlib, jpeg
 
 %description
     LibVNCServer is a library implementing the server-side of the
@@ -65,9 +65,7 @@ PreReq:       X11, zlib, jpeg
     LIBS="-lm" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
+        --without-x \
         --with-zlib=%{l_prefix} \
         --without-pthread \
         --disable-shared

@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20080101
+Release:      20120623
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
 Patch0:       max.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, gcc, X11, perl, config
+BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, gcc, perl, config
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -71,9 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CFLAGS="%{l_cflags -O} -DHAVE_STRERROR" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir`
+        --without-x
     %{l_make} %{l_mflags}
 
 %install

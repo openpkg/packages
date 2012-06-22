@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110924
+Release:      20120623
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20100101, glib2, png, jpeg, tiff, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, glib2, png, jpeg, tiff
 
 %description
     The Gtk/Gdk pixel buffer library for reading images.
@@ -63,16 +63,14 @@ PreReq:       OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags tiff glib}" \
+    CPPFLAGS="%{l_cppflags tiff glib .}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
+        --without-x \
         --with-glib-prefix=%{l_prefix} \
-        --with-gtk-prefix=%{l_prefix} \
+        --without-gtk-prefix \
         --disable-gtk-doc \
         --enable-shared
     %{l_shtool} subst \
@@ -85,6 +83,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gdk-pixbuf/loaders/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gdk-pixbuf/loaders/*.a
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gnome*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnome
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale

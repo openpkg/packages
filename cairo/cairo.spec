@@ -32,13 +32,12 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT-style
 Version:      1.12.2
-Release:      20120501
+Release:      20120623
 
 #   package options
 %option       with_pdf      yes
 %option       with_ps       yes
 %option       with_png      yes
-%option       with_x11      no
 %option       with_threads  no
 
 #   list of sources
@@ -57,10 +56,6 @@ PreReq:       png, zlib
 %if "%{with_ps}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
-%endif
-%if "%{with_x11}" == "yes"
-BuildPreReq:  x11, xrender
-PreReq:       x11, xrender
 %endif
 
 %description
@@ -94,10 +89,6 @@ PreReq:       x11, xrender
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
-%if "%{with_x11}" == "yes"
-    CPPFLAGS="$CPPFLAGS -I`%{l_rc} --query x11_incdir`"
-    LDFLAGS="$LDFLAGS -L`%{l_rc} --query x11_libdir`"
-%endif
 %if "%{with_png}" == "yes"
     export PNG_CFLAGS="%{l_cppflags}"
     export PNG_LIBS="%{l_ldflags} -lpng -lz"
@@ -124,14 +115,7 @@ PreReq:       x11, xrender
 %else
         --disable-ps \
 %endif
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --enable-xlib \
-%else
         --disable-xlib \
-%endif
 %if "%{with_threads}" == "yes"
         --enable-pthread \
 %else

@@ -32,10 +32,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      5.1.2
-Release:      20080110
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
@@ -43,10 +40,6 @@ Source0:      http://www.ibiblio.org/pub/Linux/libs/graphics/t1lib-%{version}.ta
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, config
 PreReq:       OpenPKG, openpkg >= 20100101
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
-%endif
 
 %description
     t1lib is a rasterizer library for Adobe Type 1 Fonts. It supports
@@ -74,13 +67,7 @@ PreReq:       X11
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/etc \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-%else
         --without-x \
-%endif
         --disable-shared
     %{l_make} %{l_mflags -O} without_doc
 

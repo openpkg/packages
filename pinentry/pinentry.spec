@@ -32,10 +32,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      0.8.1
-Release:      20101217
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/pinentry/pinentry-%{version}.tar.gz
@@ -46,10 +43,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, libiconv
 PreReq:       ncurses, libiconv
-%if "%{with_x11}" == "yes"
-BuildPreReq:  gtk2
-PreReq:       gtk2
-%endif
 
 %description
     PINentry is a collection of simple PIN or passphrase entry dialogs
@@ -81,12 +74,7 @@ PreReq:       gtk2
         --enable-pinentry-curses \
         --enable-fallback-curses \
         --with-ncurses-include-dir=%{l_prefix}/include/ncurses \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --enable-pinentry-gtk2 \
-%else
         --disable-pinentry-gtk2 \
-%endif
         --disable-pinentry-gtk \
         --disable-pinentry-qt \
         --disable-threading

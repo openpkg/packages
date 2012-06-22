@@ -36,10 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Freeware
 Version:      %{V_real}
-Release:      20120515
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      http://spinroot.com/spin/Src/spin%{V_dist}.tar.gz
@@ -47,9 +44,6 @@ Source0:      http://spinroot.com/spin/Src/spin%{V_dist}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, bison
 PreReq:       OpenPKG, openpkg >= 20100101
-%if "%{with_x11}" == "yes"
-PreReq:       tcl, tcl::with_x11 = yes, graphviz, gcc
-%endif
 
 %description
     Spin is a popular software tool that can be used for the formal
@@ -87,22 +81,7 @@ PreReq:       tcl, tcl::with_x11 = yes, graphviz, gcc
           YACC="%{l_prefix}/bin/bison -y"
     ) || exit $?
 
-%if "%{with_x11}" == "yes"
-    #   build xspin
-    ( cd Xspin*
-      %{l_shtool} subst \
-          -e 's;^#!/bin/sh;#!%{l_prefix}/bin/wish -f;' \
-          -e 's;^\(exec wish\);#\1;' \
-          -e 's;"gcc -w";"%{l_cc}";' \
-          -e 's;"cpp";"%{l_cc} -E";' \
-          -e 's;"spin";"%{l_prefix}/bin/spin";' \
-          -e 's;"dot";"%{l_prefix}/bin/dot";' \
-          xspin*.tcl
-    ) || exit $?
-%endif
-
 %install
-
     #   make installation hierarchy
     %{l_shtool} mkdir -p -f -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
@@ -113,12 +92,6 @@ PreReq:       tcl, tcl::with_x11 = yes, graphviz, gcc
         Src%{V_real}/spin $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         Man/spin.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-
-%if "%{with_x11}" == "yes"
-    #   install xspin
-    %{l_shtool} install -c -m 755 \
-        Xspin*/xspin*.tcl $RPM_BUILD_ROOT%{l_prefix}/bin/xspin
-%endif
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

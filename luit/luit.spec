@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Charset
 License:      GPL
 Version:      20120129
-Release:      20120201
+Release:      20120623
 
 #   list of sources
 Source0:      ftp://invisible-island.net/luit/luit-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, x11
-PreReq:       OpenPKG, openpkg >= 20100101, x11
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Luit is a filter that can be run between an arbitrary application
@@ -64,7 +64,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, x11
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --without-x
     %{l_make} %{l_mflags -O}
 
 %install

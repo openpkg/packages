@@ -37,22 +37,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20111110
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/tcl/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
-Source1:      http://switch.dl.sourceforge.net/tcl/tk%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
-%endif
 
 %description
     The Tool Command Language (TCL), optionally including the
@@ -64,15 +56,9 @@ PreReq:       X11
         url       = http://sourceforge.net/projects/tcl/files/
         regex     = tcl(\d+\.\d+(\.\d+)?)-src\.tar.gz
     }
-    prog tcl:tk = {
-        version   = %{version}
-        url       = http://sourceforge.net/projects/tcl/files/
-        regex     = tk(\d+\.\d+(\.\d+)?)-src\.tar.gz
-    }
 
 %prep
     %setup -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}
-    %setup -q -T -D -a 1
 
 %build
     #   build Tcl
@@ -85,23 +71,6 @@ PreReq:       X11
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
-
-    #   build Tk (optional)
-%if "%{with_x11}" == "yes"
-    ( cd tk%{V_major}.%{V_minor}.%{V_level}/unix
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --includedir=%{l_prefix}/include/tcl \
-          --disable-shared \
-          --with-tcl=../../tcl%{V_major}.%{V_minor}.%{V_level}/unix \
-          --with-x \
-          --x-includes=`%{l_rc} --query x11_incdir` \
-          --x-libraries=`%{l_rc} --query x11_libdir`
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-%endif
 
 %install
 
@@ -130,35 +99,6 @@ PreReq:       X11
           fi
       done
     ) || exit $?
-
-    #   install Tk (optional)
-%if "%{with_x11}" == "yes"
-    ( cd tk%{V_major}.%{V_minor}.%{V_level}/unix
-      %{l_shtool} subst \
-          -e 's;-L[^ ]*;%{l_ldflags};g' \
-          -e "s;\\(TK_BUILD_STUB_LIB_PATH=\\).*;\\1'%{l_prefix}/lib/libtkstub%{V_major}.%{V_minor}.a';" \
-          tkConfig.sh
-      %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
-    ) || exit $?
-    ( cd $RPM_BUILD_ROOT%{l_prefix}
-      mv bin/wish%{V_major}.%{V_minor} bin/wish
-      ln lib/libtk%{V_major}.%{V_minor}.a lib/libtk.a
-      ln lib/libtkstub%{V_major}.%{V_minor}.a lib/libtkstub.a
-      cd man/mann
-      for mo in *.n; do
-          mn=`echo $mo | sed -e 's;\.n$;.3;'`
-          mv $mo ../man3/$mn
-      done
-      cd ../man3
-      chmod u+w *
-      for mp in *.3; do
-          if [ ".`echo $mp | grep '^Tcl_'`" = . ] && \
-             [ ".`echo $mp | grep '^Tk_'`"  = . ]; then
-              mv $mp Tk_$mp
-          fi
-      done
-    ) || exit $?
-%endif
 
     #   post-process installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

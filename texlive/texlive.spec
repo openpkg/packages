@@ -37,10 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_base}
-Release:      20091222
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_source}-source.tar.xz
@@ -117,23 +114,11 @@ Conflicts:    tetex
           --without-lcdf-typetools \
           --without-dialog \
           --without-xindy \
-%if "%{with_x11}" == "yes"
-          --with-xdvik \
-          --with-xdvipdfmx \
-          --with-xdv2pdf \
-          --with-pdfopen \
-          --with-x \
-          --with-mf-x-toolkit=xaw3d \
-          --with-xdvi-x-toolkit=xaw3d \
-          --x-includes=`%{l_rc} --query x11_incdir` \
-          --x-libraries=`%{l_rc} --query x11_libdir` \
-%else
           --without-xdvik \
           --without-xdvipdfmx \
           --without-xdv2pdf \
           --without-pdfopen \
           --without-x \
-%endif
           --with-system-ncurses \
           --with-ncurses-libdir=%{l_prefix}/lib \
           --with-ncurses-include=%{l_prefix}/include \

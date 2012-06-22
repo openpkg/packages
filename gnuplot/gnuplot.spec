@@ -32,10 +32,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      4.6.0
-Release:      20120312
-
-#   package options
-%option       with_x11 no
+Release:      20120623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
@@ -44,10 +41,6 @@ Patch0:       gnuplot.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, png, zlib, readline, ncurses, texinfo
 PreReq:       OpenPKG, openpkg >= 20100101, png, zlib, readline, ncurses
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
-%endif
 
 %description
     Gnuplot is a command-driven interactive function plotting program.
@@ -81,13 +74,7 @@ PreReq:       X11
         --with-png=%{l_prefix} \
         --with-gd=%{l_prefix} \
         --without-pdf \
-%if "%{with_x11}" == "yes"
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --with-x
-%else
         --without-x
-%endif
     %{l_make} %{l_mflags -O}
 
 %install

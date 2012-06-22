@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20120619
+Release:      20120623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/seed7/seed7_%{V_dist}.tgz
@@ -45,8 +45,8 @@ Patch0:       seed7.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  X11, ncurses
-PreReq:       X11, ncurses
+BuildPreReq:  ncurses
+PreReq:       ncurses
 
 %description
     Seed7 is an extensible general purpose programming language. It is
@@ -70,8 +70,8 @@ PreReq:       X11, ncurses
 %build
     cd src
     %{l_make} %{l_mflags} \
-        CFLAGS="%{l_cflags} %{l_cppflags} -I`%{l_rc} --query x11_incdir`" \
-        LFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
+        CFLAGS="%{l_cflags} %{l_cppflags}" \
+        LFLAGS="%{l_ldflags}" \
         SEED7_LIBRARY="%{l_prefix}/lib/seed7" \
         depend hi
 

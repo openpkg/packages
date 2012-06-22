@@ -39,10 +39,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_src}
-Release:      20100108
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-src-%{V_src}.tar.gz
@@ -56,10 +53,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, info
 PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11, xaw3d
-PreReq:       X11, xaw3d
-%endif
 
 %description
     teTeX is a complete TeX distribution for Unix compatible systems,
@@ -172,22 +165,11 @@ PreReq:       X11, xaw3d
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --datadir=$RPM_BUILD_ROOT%{l_prefix}/share \
-%if "%{with_x11}" == "yes"
-        --with-xdvik \
-        --with-oxdvik \
-        --with-x \
-        --with-x11 \
-        --with-x11win \
-        --with-xdvi-x-toolkit=xaw3d \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-%else
         --without-xdvik \
         --without-oxdvik \
         --without-x \
         --without-x11 \
         --without-x11win \
-%endif
         --without-texinfo \
         --disable-multiplatform \
         --enable-gf \

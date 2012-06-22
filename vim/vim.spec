@@ -40,7 +40,6 @@ Version:      %{V_vl}.%{V_pl}
 Release:      20120519
 
 #   package options
-%option       with_x11        no
 %option       with_features   normal
 %option       with_multibyte  yes
 %option       with_perl       no
@@ -583,10 +582,6 @@ Patch624:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.524
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
 PreReq:       OpenPKG, openpkg >= 20100101, ncurses
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11, gtk
-PreReq:       X11, gtk
-%endif
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl
@@ -686,18 +681,8 @@ BuildPreReq:  autoconf
         --with-global-runtime=%{l_prefix}/lib/vim \
         --with-modified-by='%{l_openpkg_release}' \
         --with-tlib=ncurses \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --enable-gui=gtk \
-        --with-gtk-prefix=%{l_prefix} \
-        --disable-gtktest \
-        --without-gnome \
-%else
         --without-x \
         --disable-gui \
-%endif
 %if "%{with_features}" == "huge"
         --with-features=huge \
 %else

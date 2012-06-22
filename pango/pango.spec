@@ -37,10 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20111005
-
-#   package options
-%option       with_x11  no
+Release:      20120623
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.bz2
@@ -53,10 +50,6 @@ BuildPreReq:  glib2 >= %{V_glib_major}
 PreReq:       glib2 >= %{V_glib_major}
 BuildPreReq:  gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
 PreReq:       gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11, xft
-PreReq:       X11, xft
-%endif
 
 %description
     Pango is a library for layout and rendering of text, with an
@@ -89,24 +82,13 @@ PreReq:       X11, xft
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-%if "%{with_x11}" == "yes"
-    CPPFLAGS="%{l_cppflags} -I`%{l_rc} --query x11_incdir`" \
-    LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
-%else
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-%endif
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-%else
         --without-x \
-%endif
         --with-html-dir="%{l_prefix}/share/pango/doc" \
         --with-xml-catalog="%{l_prefix}/share/sgml/catalog.xml" \
         --disable-dependency-tracking \

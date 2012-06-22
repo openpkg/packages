@@ -37,23 +37,10 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20120610
+Release:      20120623
 
 #   package options
-%option       with_x11       no
-%option       with_gtk       no
-%option       with_xaw3d     no
-%option       with_jpeg      no
-%option       with_png       no
-%option       with_tiff      no
-%option       with_gif       no
 %option       with_leim      no
-
-#   package option dependencies
-%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes" || "%{with_tiff}" == "yes" || "%{with_gif}" == "yes" || "%{with_xaw3d}" == "yes" || "%{with_gtk}" == "yes"
-%undefine     with_x11
-%define       with_x11       yes
-%endif
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/emacs/emacs-%{V_emacs}.tar.gz
@@ -62,34 +49,6 @@ Source1:      http://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, binutils, texinfo
 PreReq:       OpenPKG, openpkg >= 20100101
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
-%if "%{with_gtk}" == "yes"
-BuildPreReq:  gtk2, pkgconfig
-PreReq:       gtk2
-%endif
-%if "%{with_xaw3d}" == "yes"
-BuildPreReq:  xaw3d
-PreReq:       xaw3d
-%endif
-%if "%{with_jpeg}" == "yes"
-BuildPreReq:  jpeg
-PreReq:       jpeg
-%endif
-%if "%{with_png}" == "yes"
-BuildPreReq:  png, zlib
-PreReq:       png, zlib
-%endif
-%if "%{with_tiff}" == "yes"
-BuildPreReq:  tiff
-PreReq:       tiff
-%endif
-%if "%{with_gif}" == "yes"
-BuildPreReq:  giflib
-PreReq:       giflib
-%endif
-%endif
 
 %description
     The popular GNU Emacs text editor, an extensible, customizable,
@@ -120,11 +79,6 @@ PreReq:       giflib
 
 %build
     #   configure program
-%if "%{with_xaw3d}" != "yes"
-    ( echo "ac_cv_header_X11_Xaw3d_Scrollbar_h=no"
-      echo "ac_cv_lib_Xaw3d_XawScrollbarSetThumb=no"
-    ) >config.cache
-%endif
     %{l_shtool} subst \
         -e 's;/${version}/;/;g' \
         -e 's;/${version};;g' \
@@ -137,49 +91,14 @@ PreReq:       giflib
 %endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-%if "%{with_tiff}" == "yes"
-    CPPFLAGS="%{l_cppflags tiff .}" \
-%else
     CPPFLAGS="%{l_cppflags}" \
-%endif
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-%if "%{with_xaw3d}" != "yes"
-        --cache-file=./config.cache \
-%endif
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-%if "%{with_gtk}" == "yes"
-        --with-x-toolkit=gtk \
-%else
-        --with-x-toolkit=athena \
-%endif
-%if "%{with_xaw3d}" == "yes"
-        --with-toolkit-scroll-bars \
-%else
-        --without-toolkit-scroll-bars \
-%endif
-%if "%{with_jpeg}" == "yes"
-        --with-jpeg \
-%endif
-%if "%{with_png}" == "yes"
-        --with-png \
-%endif
-%if "%{with_tiff}" == "yes"
-        --with-tiff \
-%endif
-%if "%{with_gif}" == "yes"
-        --with-gif \
-%endif
-%else
         --with-x-toolkit=no \
         --without-x
-%endif
 
     #   build program
     cmd="%{l_make} %{l_mflags -O}"

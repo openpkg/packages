@@ -38,9 +38,6 @@ License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
 Release:      20110827
 
-#   package options
-%option       with_x11  no
-
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
 
@@ -49,10 +46,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  freetype >= 2.2, t1lib
 PreReq:       freetype >= 2.2, t1lib
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11, xpm, openmotif
-PreReq:       X11, xpm, openmotif
-%endif
 
 %description
     Xpdf is an open source viewer for Portable Document Format (PDF)
@@ -85,17 +78,9 @@ PreReq:       X11, xpm, openmotif
     LIBS="`%{l_prefix}/bin/freetype-config --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/xpdf \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --with-appdef-dir=%{l_prefix}/share/xpdf \
-        --with-Xpm-includes=%{l_prefix}/include \
-        --with-Xpm-library=%{l_prefix}/lib \
-%else
         --without-x \
-%endif
         --with-t1-includes=%{l_prefix}/include \
         --with-t1-library=%{l_prefix}/lib \
         --with-freetype2-includes=%{l_prefix}/include \

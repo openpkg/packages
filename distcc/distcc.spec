@@ -32,10 +32,7 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      3.2rc1
-Release:      20111027
-
-#   package option
-%option       with_x11 no
+Release:      20120623
 
 #   list of sources
 Source0:      http://distcc.googlecode.com/files/distcc-%{version}.tar.bz2
@@ -45,10 +42,6 @@ Patch0:       distcc.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11, gtk2
-PreReq:       X11, gtk2
-%endif
 
 %description
     distcc is a program to distribute builds of C, C++, Objective C or
@@ -79,9 +72,6 @@ PreReq:       X11, gtk2
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-%if "%{with_x11}" == "yes"
-        --with-gtk \
-%endif
         --with-included-popt \
         --disable-Werror
 

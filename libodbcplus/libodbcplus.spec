@@ -32,10 +32,9 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      0.2.3
-Release:      20080101
+Release:      20120623
 
 #   package options
-%option       with_qt       no
 %option       with_threads  yes
 
 #   list of sources
@@ -45,16 +44,6 @@ Patch0:       libodbcplus.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, unixodbc, gcc
 PreReq:       OpenPKG, openpkg >= 20100101, unixodbc
-%if "%{with_qt}" == "yes"
-BuildPreReq:  pkgconfig
-%if "%{with_threads}" == "yes"
-BuildPreReq:  qt, qt::with_threads = yes
-PreReq:       qt, qt::with_threads = yes
-%else
-BuildPreReq:  qt
-PreReq:       qt
-%endif
-%endif
 
 %description
     Libodbc++ is a C++ class library for accessing SQL databases. It
@@ -76,19 +65,6 @@ PreReq:       qt
     %patch -p0
     touch aclocal.m4 config.h.in `find . -name Makefile.in`
 
-#   configure does not guess the correct Qt libraries, so help it out
-%if "%{with_qt}" == "yes"
-%if "%{with_threads}" == "yes"
-    QTNAME=qt-mt
-%else
-    QTNAME=qt
-%endif
-    LOCQTLIBS=`%{l_prefix}/bin/pkg-config $QTNAME --libs-only-L --libs-only-l`
-    %{l_shtool} subst \
-        -e "s/\(s,@QT_LIBS@,\)\$QT_LIBS\(,;t t\)/\1$LOCQTLIBS\2/" \
-        configure
-%endif
-
 %build
     CXX="%{l_cxx}" \
     CXXFLAGS="%{l_cxxflags -O}" \
@@ -105,15 +81,7 @@ PreReq:       qt
 %else
         --disable-threads \
 %endif
-%if "%{with_qt}" == "yes"
-        --with-qt=%{l_prefix} \
-        --with-qt-includes=%{l_prefix}/include/qt \
-        --with-qt-libs=%{l_prefix}/lib \
-        --with-moc=%{l_prefix}/bin/moc \
-        --with-qtsqlxx \
-%else
         --without-qt \
-%endif
         --with-odbc=%{l_prefix} \
         --with-odbc-includes=%{l_prefix}/include \
         --with-odbc-libraries=%{l_prefix}/lib

@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20090327
+Release:      20120623
 
 #   package options
 %option       with_fsl  yes
-%option       with_x11  yes
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/diogene87/diogene87-%{V_diogene87}.tar.gz
@@ -57,10 +56,6 @@ PreReq:       gettext
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
-%endif
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11, gtk
-PreReq:       X11, gtk
 %endif
 
 %description
@@ -110,23 +105,9 @@ PreReq:       X11, gtk
     #   build program
     %{l_make} %{l_mflags -O}
 
-%if "%{with_x11}" == "yes"
-    #   build GUI
-    ( cd narcisse81-%{V_narcisse81}/src
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-%endif
-
 %install
     #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-
-%if "%{with_x11}" == "yes"
-    #   install GUI
-    %{l_shtool} install -c -s -m 755 \
-        narcisse81-%{V_narcisse81}/src/narcisse81 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
-%endif
 
     #   strip down installation files
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/diogene87

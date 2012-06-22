@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20120119
+Release:      20120623
 
 #   package options
 %option       with_fsl          yes
@@ -52,7 +52,6 @@ Release:      20120119
 %option       with_skey         no
 %option       with_watchdog     no
 %option       with_wrap         no
-%option       with_x11          no
 %option       with_trysetpath   no
 %option       with_libedit      no
 %option       with_hpn          no
@@ -97,10 +96,6 @@ PreReq:       fsl
 %if "%{with_skey}" == "yes"
 BuildPreReq:  skey
 PreReq:       skey
-%endif
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
@@ -218,9 +213,6 @@ PreReq:       libedit
         --with-pam \
 %else
         --without-pam \
-%endif
-%if "%{with_x11}" == "yes"
-        --with-xauth="`%{l_rc} --query x11_bindir`/xauth" \
 %endif
 %if "%{with_wrap}" == "yes"
         --with-tcp-wrappers=%{l_prefix} \

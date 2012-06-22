@@ -37,10 +37,9 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20110507
+Release:      20120623
 
 #   package options
-%option       with_x11   no
 %option       with_perl  no
 %option       with_pango no
 
@@ -55,10 +54,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, autoconf, au
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  freetype, png, zlib, jpeg, gd
 PreReq:       freetype, png, zlib, jpeg, gd
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11, fontconfig
-PreReq:       X11, fontconfig
-%endif
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-sys, perl-openpkg
 PreReq:       perl, perl-sys
@@ -136,15 +131,7 @@ PreReq:       pango, cairo
         --disable-tcl \
         --without-tclsh \
         --without-wish \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --with-fontconfigincludedir=%{l_prefix}/include \
-        --with-fontconfiglibdir=%{l_prefix}/lib \
-%else
         --without-x \
-%endif
 %if "%{with_pango}" == "yes"
         --with-pangocairo \
 %else
@@ -180,9 +167,7 @@ PreReq:       pango, cairo
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/graphviz/*.tcl
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/graphviz/python*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/graphviz/doc/html
-%if "%{with_x11}" != "yes"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/graphviz/lefty
-%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     for lang in lua ocaml perl php python ruby sharp tcl guile io java; do
         rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/graphviz/$lang 2>/dev/null || true

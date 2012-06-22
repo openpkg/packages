@@ -32,15 +32,15 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.49
-Release:      20100925
+Release:      20120623
 
 #   list of sources
 Source0:      http://www-e.uni-magdeburg.de/jschulen/ocr/gocr-%{version}.tar.gz
 Patch0:       gocr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, netpbm, transfig, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, X11, netpbm, transfig
+BuildPreReq:  OpenPKG, openpkg >= 20100101, netpbm, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, netpbm
 
 %description
     GOCR, also known as JOCR, is an optical character recognition
@@ -63,13 +63,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, X11, netpbm, transfig
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    FIG2DEV="%{l_prefix}/bin/fig2dev" \
     LIBS="-lm" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir`
+        --without-x
     %{l_make} %{l_mflags -O}
 
 %install

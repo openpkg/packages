@@ -36,10 +36,7 @@ Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
-
-#   package options
-%option       with_x11 no
+Release:      20120623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ploticus/pl%{V_dist}src.tar.gz
@@ -49,10 +46,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gd, png, zlib, freetype, fontconfig
 PreReq:       gd, png, zlib, freetype, fontconfig
-%if "%{with_x11}" == "yes"
-BuildPreReq:  X11
-PreReq:       X11
-%endif
 
 %description
     Ploticus is a non-interactive tool for producing plots, charts, and
@@ -73,19 +66,12 @@ PreReq:       X11
 
 %build
     ( cd src
-      x11_incdir=`%{l_rc} --query x11_incdir`
-      x11_libdir=`%{l_rc} --query x11_libdir`
       %{l_shtool} subst \
           -e 's;^\(CC =\).*;\1 %{l_cc} %{l_cflags -O};' \
-%if "%{with_x11}" == "yes"
-          -e "s;^\\(XLIBS =\\).*;\\1 -L$x11_libdir -lX11;" \
-          -e "s;^\\(INCLUDEDIRS =\\).*;\\1 -I$x11_incdir %{l_cppflags};" \
-%else
           -e "s;^\\(XLIBS =\\).*;\\1;" \
           -e "s;^\\(INCLUDEDIRS =\\).*;\\1 %{l_cppflags};" \
           -e 's;^# \(NOXFLAG = -DNOX11.*\)$;\1;' \
           -e 's;^# \(XOBJ =\).*;\1;' \
-%endif
           -e 's;^\(ploticus:.*\)$;# \1;' \
           -e 's;^# \(ploticus: plgd18.*\)$;\1;' \
           -e 's;^# \(GD18LIBS =\)\( -lgd -lpng -lz -ljpeg -lfreetype.*\)$;\1 %{l_ldflags} \2 -lfontconfig -lfreetype -liconv -lexpat;' \

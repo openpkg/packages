@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_imlib2_major}.%{V_imlib2_minor}
-Release:      20110827
+Release:      20120623
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_imlib1_major}/imlib-%{V_imlib1_major}.%{V_imlib1_minor}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       imlib.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib, gtk, tiff, jpeg, png, giflib, freetype
-PreReq:       glib, gtk, tiff, jpeg, png, giflib, freetype
+BuildPreReq:  glib2, tiff, jpeg, png, giflib, freetype
+PreReq:       glib2, tiff, jpeg, png, giflib, freetype
 
 %description
     Imlib is an image processing library for use with Gtk. It can
@@ -96,38 +96,22 @@ PreReq:       glib, gtk, tiff, jpeg, png, giflib, freetype
     ( cd imlib2-%{V_imlib2_major}.%{V_imlib2_minor}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags tiff} -I`%{l_rc} --query x11_incdir`" \
-      LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
+      CPPFLAGS="%{l_cppflags tiff .}" \
+      LDFLAGS="%{l_ldflags}" \
       LIBS="-ljpeg -lz -lm" \
       ./configure \
           --prefix=%{l_prefix} \
+          --without-x \
+          --without-gtk \
           --without-zlib \
           --without-bzip2 \
           --without-id3 \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
-    ( cd imlib-%{V_imlib1_major}.%{V_imlib1_minor}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O} %{l_cppflags tiff}" \
-      CPPFLAGS="%{l_cppflags tiff}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --sysconfdir=%{l_prefix}/etc/imlib \
-          --with-gtk-prefix=%{l_prefix} \
-          --with-glib-prefix=%{l_prefix} \
-          --disable-shared \
-          --disable-nls \
-          --enable-shm
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
 
 %install
     ( cd imlib2-%{V_imlib2_major}.%{V_imlib2_minor}
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
-    ( cd imlib-%{V_imlib1_major}.%{V_imlib1_minor}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
