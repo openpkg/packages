@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MPL
-Version:      2.8.2
-Release:      20120501
+Version:      2.8.4
+Release:      20120622
 
 #   list of sources
 Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, erlang
 %track
     prog rabbitmq = {
         version   = %{version}
-        url       = http://www.rabbitmq.com/server.html
+        url       = http://www.rabbitmq.com/download.html
         regex     = rabbitmq-server-generic-unix-(__VER__)\.tar\.gz
     }
 
