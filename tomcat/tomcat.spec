@@ -125,6 +125,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/log' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/temp' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/work' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/webapps' \
         '%dir %attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat' \
         '%config %attr(644,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat/*'
 
@@ -147,6 +148,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         rm -f  $RPM_INSTALL_PREFIX/var/tomcat/log/*
         rm -rf $RPM_INSTALL_PREFIX/var/tomcat/temp/*
         rm -rf $RPM_INSTALL_PREFIX/var/tomcat/work/*
+        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/webapps/*
     fi
     exit 0
 
