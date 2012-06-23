@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.92rc5
-%define       V_dist 192rc5-build120225-20120225
+%define       V_opkg 1.92
+%define       V_dist 192plus-build120623
 
 #   package information
 Name:         limesurvey
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120301
+Release:      20120623
 
 #   package options
 %option       with_pgsql   yes
@@ -51,7 +51,7 @@ Release:      20120301
 %endif
 
 #   list of sources
-Source0:      http://download.limesurvey.org/Unstable_releases/limesurvey%{V_dist}.tar.bz2
+Source0:      http://download.limesurvey.org/Latest_stable_release/limesurvey%{V_dist}.tar.bz2
 Source1:      limesurvey-apache.conf
 Source2:      limesurvey-setup.sh
 Source3:      rc.limesurvey
@@ -81,7 +81,7 @@ PreReq:       apache-php::with_gd = yes
 %track
     prog limesurvey = {
         version   = %{V_dist}
-        url       = http://www.limesurvey.org/en/unstable-release/viewcategory/26-unstable-releases
+        url       = http://www.limesurvey.org/en/stable-release
         regex     = limesurvey(\d+-.+?)\.tar\.bz2
     }
 
