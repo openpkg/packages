@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      1.2.4
-Release:      20080101
+Release:      20120623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
