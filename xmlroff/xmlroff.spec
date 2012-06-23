@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      BSD
 Version:      0.6.2
-Release:      20090312
+Release:      20120623
 
 #   list of sources
 Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
