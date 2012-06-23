@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20120527
+Release:      20120623
 
 #   package options
 %option       with_debug     yes
@@ -111,7 +111,7 @@ PreReq:       bzip2
 %endif
 
     #   build all libraries
-    ./b2 --toolset=gcc --layout=system --builddir=obj "-sBUILD=$debugopts $optimizeopts $threadopts" \
+    ./b2 --toolset=gcc --layout=system --builddir=obj "-sBUILD=<link>static $debugopts $optimizeopts $threadopts" \
 %if "%{with_zlib}" == "yes"
         "-sNO_COMPRESSION=0" "-sZLIB_INCLUDE=%{l_prefix}/include" "-sZLIB_LIBPATH=%{l_prefix}/lib" \
 %else
