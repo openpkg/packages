@@ -111,7 +111,7 @@ PreReq:       bzip2
 %endif
 
     #   build all libraries
-    ./b2 --toolset=gcc --layout=system --builddir=obj "-sBUILD=<link>static $debugopts $optimizeopts $threadopts" \
+    ./b2 --toolset=gcc --layout=system --builddir=obj "-sBUILD=$debugopts $optimizeopts $threadopts" \
 %if "%{with_zlib}" == "yes"
         "-sNO_COMPRESSION=0" "-sZLIB_INCLUDE=%{l_prefix}/include" "-sZLIB_LIBPATH=%{l_prefix}/lib" \
 %else
@@ -122,7 +122,7 @@ PreReq:       bzip2
 %else
         "-sNOBZIP2=1" \
 %endif
-        stage
+        link=static stage
 
 %install
     ./bjam --toolset=gcc --layout=system --prefix=$RPM_BUILD_ROOT%{l_prefix} \
