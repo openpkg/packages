@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   7.2b
-%define       V_dist   7.2b
+%define       V_opkg   7.2c
+%define       V_dist   7.2c
 %define       V_subdir 7.2
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20120526
+Release:      20120626
 
 #   package version
 %option       with_threads no
