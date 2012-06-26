@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      0.8.0
-Release:      20120625
+Release:      20120626
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
@@ -78,7 +78,6 @@ PreReq:       openssl, libexecinfo, v8, zlib
     LIBS="-lexecinfo" \
     %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
         --openssl-use-sys \
         --openssl-includes=%{l_prefix}/include \
         --openssl-libpath=%{l_prefix}/lib \
