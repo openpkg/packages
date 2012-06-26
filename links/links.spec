@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      BSD
-Version:      2.6
-Release:      20120410
+Version:      2.7
+Release:      20120626
 
 #   list of sources
 Source0:      http://links.twibright.com/download/links-%{version}.tar.gz
