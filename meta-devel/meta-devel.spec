@@ -32,10 +32,7 @@ Class:        EVAL
 Group:        Meta
 License:      -
 Version:      0
-Release:      20080101
-
-#   package options
-%option       with_x11  no
+Release:      20120627
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -48,9 +45,6 @@ PreReq:       make
 PreReq:       flex
 PreReq:       bison
 PreReq:       gcc
-%if "%{with_x11}" == "yes"
-PreReq:       ddd
-%endif
 
 %description
     This is the OpenPKG Meta Package for Development Tools. Installing
@@ -58,7 +52,7 @@ PreReq:       ddd
     for developing in C/C++ are available on a particular platform.
 
     It references the following packages:
-    automake, autoconf, libtool, shtool, make, flex, bison, gcc, gdb, ddd*
+    automake, autoconf, libtool, shtool, make, flex, bison, gcc, gdb
 
 %track
     prog meta-devel = {
