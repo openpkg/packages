@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      444
-Release:      20110610
+Version:      449
+Release:      20120627
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source2:      rc.less
 Patch0:       less.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     Less is a program similar to more(1), but which allows backward movement
