@@ -32,42 +32,35 @@ Class:        EVAL
 Group:        Meta
 License:      -
 Version:      0
-Release:      20090418
+Release:      20120627
 
 #   package options
-%option       with_rdbms_sqlite yes
-%option       with_rdbms_pgsql  no
-%option       with_rdbms_mysql  no
+%option       with_sqlite yes
+%option       with_pgsql  no
+%option       with_mysql  no
 %option       with_perl         yes
-%option       with_x11          yes
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-%if "%{with_rdbms_sqlite}" == "yes"
+%if "%{with_sqlite}" == "yes"
 PreReq:       sqlite
 %endif
-%if "%{with_rdbms_pgsql}" == "yes"
+%if "%{with_pgsql}" == "yes"
 PreReq:       postgresql
 %if "%{with_perl}" == "yes"
 PreReq:       postgresql::with_perl = yes
 %endif
-%if "%{with_x11}" == "yes"
-PreReq:       pgadmin
 %endif
-%endif
-%if "%{with_rdbms_mysql}" == "yes"
+%if "%{with_mysql}" == "yes"
 PreReq:       mysql
-%if "%{with_x11}" == "yes"
-PreReq:       mysqlcc
-%endif
 %endif
 %if "%{with_perl}" == "yes"
 PreReq:       perl, perl-dbi
-%if "%{with_rdbms_pgsql}" == "yes"
+%if "%{with_pgsql}" == "yes"
 PreReq:       perl-dbi::with_pgsql = yes
 %endif
-%if "%{with_rdbms_mysql}" == "yes"
+%if "%{with_mysql}" == "yes"
 PreReq:       perl-dbi::with_mysql = yes
 %endif
 %endif
@@ -78,7 +71,7 @@ PreReq:       perl-dbi::with_mysql = yes
     with RDBMS are available on a particular platform.
 
     It references the following packages:
-    sqlite*, postgresql*, pgadmin*, mysql*, mysqlcc*, perl*, perl-dbi*
+    sqlite*, postgresql*, mysql*, mysqlcc*, perl*, perl-dbi*
 
 %track
     prog meta-rdbms = {
