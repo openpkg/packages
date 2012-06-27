@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      5.4.4
-Release:      20120614
+Release:      20120627
 
 #   package options
 %option       with_bc                   no
@@ -123,8 +123,8 @@ Source2:      apache-php.conf
 Patch0:       apache-php.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  apache
 PreReq:       apache
 BuildPreReq:  pcre
