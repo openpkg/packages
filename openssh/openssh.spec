@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20120623
+Release:      20120627
 
 #   package options
 %option       with_fsl          yes
@@ -315,7 +315,6 @@ PreReq:       libedit
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openssh
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        -e 's;@l_x11forwarding@;%{with_x11};' \
         %{SOURCE sshd_config} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openssh/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \

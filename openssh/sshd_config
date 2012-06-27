@@ -30,7 +30,7 @@ IgnoreRhosts             yes
 KeepAlive                yes
 GatewayPorts             no
 AllowTcpForwarding       yes
-X11Forwarding            @l_x11forwarding@
+X11Forwarding            no
 Compression              yes
 
 UsePrivilegeSeparation   no
