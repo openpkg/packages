@@ -43,10 +43,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20120603
-
-#   package options
-%option       with_x11   no
+Release:      20120627
 
 #   list of sources
 Source0:      ftp://invisible-island.net/vile/vile-%{V_base}.tgz
@@ -102,9 +99,6 @@ PreReq:       ncurses
         filters/sql-filt.l
 
 %build
-%if "%{with_x11}" == "yes"
-    PATH="`%{l_rc} --query x11_bindir`:$PATH"
-%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -114,13 +108,7 @@ PreReq:       ncurses
         --with-screen=ncurses \
         --with-curses-dir=%{l_prefix} \
         --with-ncurses \
-%if "%{with_x11}" == "yes"
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-%else
         --without-x \
-%endif
         --without-iconv \
         --without-locale
     %{l_make} %{l_mflags}
