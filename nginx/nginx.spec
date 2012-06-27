@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nginx           1.3.1
+%define       V_nginx           1.3.2
 %define       V_nginx_headmore  20120506
 %define       V_nginx_ajp       20120506
 %define       V_nginx_lua       v0.5.0rc25
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20120606
+Release:      20120627
 
 #   package options
 %option       with_ajp    no
@@ -58,8 +58,8 @@ Source6:      rc.nginx
 Patch0:       nginx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  zlib, pcre, openssl, geoip
 PreReq:       zlib, pcre, openssl, geoip
 %if "%{with_perl}" == "yes"
