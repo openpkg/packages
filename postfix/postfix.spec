@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20120603
+Release:      20120627
 
 #   package options
 %option       with_fsl       yes
@@ -61,8 +61,8 @@ Patch1:       postfix.patch.pfls
 Patch2:       http://download.openpkg.org/components/versioned/postfix/postfix-%{V_whoson}-whoson.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, perl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20120101, perl, procmail, perl-time
 BuildPreReq:  make, pcre, db
 PreReq:       make, pcre, db
 %if "%{with_fsl}" == "yes"
