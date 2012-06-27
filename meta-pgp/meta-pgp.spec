@@ -32,10 +32,9 @@ Class:        EVAL
 Group:        Meta
 License:      -
 Version:      0
-Release:      20080101
+Release:      20120627
 
 #   package options
-%option       with_x11     no
 %option       with_server  no
 
 #   build information
@@ -45,9 +44,6 @@ PreReq:       gnupg
 PreReq:       pgp
 PreReq:       pgp2
 PreReq:       pgpdump
-%if "%{with_x11}" == "yes"
-PreReq:       gpa
-%endif
 %if "%{with_server}" == "yes"
 PreReq:       pks
 %endif
@@ -59,7 +55,7 @@ PreReq:       pks
     particular platform.
 
     It references the following packages:
-    gnupg, pgp, pgp2, pgpdump, gpa*, pks*
+    gnupg, pgp, pgp2, pgpdump, pks*
 
 %track
     prog meta-pgp = {
