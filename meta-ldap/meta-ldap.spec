@@ -32,11 +32,10 @@ Class:        EVAL
 Group:        Meta
 License:      -
 Version:      0
-Release:      20080101
+Release:      20120627
 
 #   package options
 %option       with_perl         yes
-%option       with_x11          yes
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -48,9 +47,6 @@ PreReq:       cpu
 %if "%{with_perl}" == "yes"
 PreReq:       perl-ldap
 %endif
-%if "%{with_x11}" == "yes"
-PreReq:       gq
-%endif
 
 %description
     This is the OpenPKG Meta Package for LDAP. Installing this and its
@@ -58,7 +54,7 @@ PreReq:       gq
     with LDAP are available on a particular platform.
 
     It references the following packages:
-    openldap, ldapdiff, ldapvi, cpu, perl-ldap*, gq*
+    openldap, ldapdiff, ldapvi, cpu, perl-ldap*
 
 %track
     prog meta-ldap = {
