@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD-style
-Version:      0.7
-Release:      20120609
+Version:      0.8
+Release:      20120628
 
 #   list of sources
 Source0:      http://neon1.net/mod_auth_pubtkt/mod_auth_pubtkt-%{version}.tar.gz
