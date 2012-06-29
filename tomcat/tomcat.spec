@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
 Version:      7.0.28
-Release:      20120623
+Release:      20120629
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-7/v%{version}/bin/apache-tomcat-%{version}.tar.gz
@@ -90,6 +90,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     ln -s \
         %{l_prefix}/etc/tomcat \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf
+    %{l_shtool} subst %{l_value -s -a} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat/server.xml
 
     #   relocate web application directory
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps \
@@ -102,6 +104,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     ln -s \
         %{l_prefix}/var/tomcat/work \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/work
+
+    #   relocate logging directory
+    ln -s \
+        %{l_prefix}/var/tomcat/log \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/logs
 
     #   relocate logfile and temporary directory
     %{l_shtool} subst %{l_value -s -a} \
