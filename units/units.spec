@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      1.88
-Release:      20100216
+Version:      2.00
+Release:      20120629
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
+Patch0:       units.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -57,25 +58,19 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;\(sed.*\)\\";\1/";g' \
-        units.c
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --datadir=%{l_prefix}/share/units/
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
-        datadir=$RPM_BUILD_ROOT%{l_prefix}/share/units/ \
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
