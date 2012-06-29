@@ -70,6 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat \
         $RPM_BUILD_ROOT%{l_prefix}/share/tomcat/doc \
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/temp \
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/work
 
@@ -131,6 +132,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     #   determine package files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/run' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/log' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/temp' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/work' \
@@ -155,10 +157,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} tomcat stop 2>/dev/null
-        rm -f  $RPM_INSTALL_PREFIX/var/tomcat/log/*
-        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/temp/*
-        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/work/*
-        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/webapps/*
+        rm -f  $RPM_INSTALL_PREFIX/var/tomcat/run/*     >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/tomcat/log/*     >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/temp/*    >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/work/*    >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/tomcat/webapps/* >/dev/null 2>&1 || true
     fi
     exit 0
 

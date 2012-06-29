@@ -13,7 +13,7 @@
     tomcat_log_complevel="9"
 
 %common
-    tomcat_pidfile="@l_prefix@/var/tomcat/log/tomcat.pid"
+    tomcat_pidfile="@l_prefix@/var/tomcat/run/tomcat.pid"
     tomcat_signal () {
         [ -f $tomcat_pidfile ] && kill -$1 `cat $tomcat_pidfile`
     }
