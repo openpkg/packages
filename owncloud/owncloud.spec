@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      20120618
-Release:      20120618
+Version:      4.0.4
+Release:      20120629
 
 #   package options
 %option       with_ldap  no
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/owncloud/owncloud-%{version}.tar.bz2
+Source0:      http://download.owncloud.org/releases/owncloud-%{version}.tar.bz2
 Source1:      owncloud-apache.conf
 Source2:      rc.owncloud
 Patch0:       owncloud.patch
@@ -76,10 +76,9 @@ PreReq:       apache-php::with_openldap = yes
 
 %track
     prog owncloud = {
-        comment   = "upstream vendor does not support automatic tracking"
         version   = %{version}
         url       = http://owncloud.org/releases/
-        regex     = owncloud-(__VER__)\.tar\.bz2
+        regex     = (\d+\.\d+\.\d+)
     }
 
 %prep
