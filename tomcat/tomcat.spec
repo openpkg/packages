@@ -92,6 +92,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/conf
     %{l_shtool} subst %{l_value -s -a} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat/server.xml
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat/Catalina/localhost
 
     #   relocate web application directory
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps \
@@ -134,7 +136,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/work' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/webapps' \
         '%dir %attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat' \
-        '%config %attr(644,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat/*'
+        '%config %attr(644,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat/*' \
+        '%attr(644,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat/Catalina/localhost'
 
 %files -f files
 
