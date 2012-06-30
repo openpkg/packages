@@ -5,6 +5,7 @@
 
 %config
     mongodb_enable="$openpkg_rc_def"
+    mongodb_flags=""
     mongodb_log_prolog="true"
     mongodb_log_epilog="true"
     mongodb_log_numfiles="10"
@@ -31,7 +32,7 @@
 %start -u @l_rusr@
     rcService mongodb enable yes || exit 0
     rcService mongodb active yes && exit 0
-    @l_prefix@/bin/mongod --config "$mongodb_cfgfile"
+    @l_prefix@/bin/mongod --config "$mongodb_cfgfile" ${mongodb_flags}
 
 %stop -u @l_rusr@
     rcService mongodb enable yes || exit 0
