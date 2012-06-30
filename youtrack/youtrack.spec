@@ -75,7 +75,6 @@ PreReq:       tomcat
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat/Catalina/localhost \
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/webapps/youtrack \
         $RPM_BUILD_ROOT%{l_prefix}/var/youtrack/db.bak \
         $RPM_BUILD_ROOT%{l_prefix}/var/youtrack/db
