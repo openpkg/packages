@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      1.5.4
-Release:      20120410
+Version:      1.6.0
+Release:      20120630
 
 #   list of sources
 Source0:      http://klish.googlecode.com/files/klish-%{version}.tar.bz2
@@ -43,8 +43,8 @@ Patch0:       klish.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  pcre
-PreReq:       pcre
+BuildPreReq:  pcre, expat
+PreReq:       pcre, expat
 
 %description
     Klish is a framework for implementing a CISCO-like Command-Line
@@ -73,6 +73,7 @@ PreReq:       pcre
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/klish \
         --libdir=%{l_prefix}/lib/klish \
+        --with-libexpat=%{l_prefix} \
         --disable-shared \
         --disable-gpl
 
