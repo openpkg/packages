@@ -49,7 +49,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20120629
+Release:      20120701
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -304,12 +304,12 @@ PreReq:       apache-extfwd
           echo "   At least set a MySQL administrator password in:"
           echo "     \$ $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
           echo ""
-          echo "3. By default, Wordpress runs its own Apache server on IPv4 address"
+          echo "2. By default, Wordpress runs its own Apache server on IPv4 address"
           echo "   127.0.0.1, TCP port 8081. Please change this by editing the"
           echo "   \"Listen 127.0.0.1:8081\" directives in the configuration file"
           echo "   $RPM_INSTALL_PREFIX/etc/wordpress/wordpress-apache.conf"
           echo ""
-          echo "4. After this postinstallation, start Wordpress by running"
+          echo "3. After this postinstallation, start Wordpress by running"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc wordpress start"
           echo "   and initialize the Wordpress database by connecting to:"
           echo "     http://127.0.0.1:8081/wp-admin/install.php"
