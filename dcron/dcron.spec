@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080424
+Release:      20120701
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, MTA, vim
         -e 's;/usr/bin/vi;%{l_prefix}/bin/vim;' \
         -e 's;/var/run/dcron.pid;%{l_prefix}/var/dcron/dcron.pid;' \
         defs.h
-    %{l_make} %{l_mflags -O} \
+    %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags} -I."
 
