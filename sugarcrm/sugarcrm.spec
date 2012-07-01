@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      6.5.0
-Release:      20120630
+Release:      20120701
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sugarcrm/SugarCE-%{version}.zip
@@ -80,8 +80,8 @@ PreReq:       dcron
 %track
     prog sugarcrm = {
         version   = %{version}
-        url       = ?
-        regex     = SugarCE-(__VER__)\.zip
+        url       = http://www.sugarcrm.com/download-sugar-community-edition-free-0
+        regex     = SugarCE-(\d+\.\d+\.\d+)\.zip
     }
 
 %prep
