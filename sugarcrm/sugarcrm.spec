@@ -110,7 +110,7 @@ PreReq:       dcron
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.sugarcrm} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install MySQL database setup script
+    #   install database setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE sugarcrm-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/sugarcrm-setup
 
@@ -140,6 +140,7 @@ PreReq:       dcron
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/sugarcrm' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/sugarcrm/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/.htaccess' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/sugarcrm.log' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/config*.php' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/custom' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/custom/*' \
@@ -165,22 +166,25 @@ PreReq:       dcron
           echo "   At least set a MySQL administrator password in:"
           echo "     \$ $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
           echo ""
-          echo "3. By default, SugarCRM runs its own Apache server on IPv4 address"
+          echo "2. By default, SugarCRM runs its own Apache server on IPv4 address"
           echo "   127.0.0.1, TCP port 8081. Please change this by editing the"
           echo "   \"Listen 127.0.0.1:8081\" directives in the configuration file"
           echo "   $RPM_INSTALL_PREFIX/etc/sugarcrm/sugarcrm-apache.conf"
           echo ""
-          echo "4. After this postinstallation, start SugarCRM by running"
+          echo "3. After this postinstallation, start SugarCRM by running"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc sugarcrm start"
           echo "   and initialize the SugarCRM database by connecting to:"
-          echo "     http://127.0.0.1:8081/sugarcrm/"
+          echo "     http://127.0.0.1:8081/sugarcrm/install.php"
+          echo "   Then follow the interactive setup process..."
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
         #   display final hints on update installation
-        ( echo "Please perform a SugarCRM database upgrade by visiting the"
-          echo "     http://127.0.0.1:8081/sugarcrm/FIXME.php"
-          echo "page on your SugarCRM website."
+        ( echo "Please run the SugarCRM upgrade procedure by visiting..."
+          echo "    http://127.0.0.1:8081/sugarcrm/"
+          echo "...and navigate to..."
+          echo "    Administration Home / Systems / Upgrade Wizard"
+          echo "...in oder to let SugarCRM upgrade the installation."
         ) | %{l_rpmtool} msg -b -t notice
 
         #   after upgrade, restart service
@@ -200,6 +204,7 @@ PreReq:       dcron
         #   remove run-time files
         rm -f $RPM_INSTALL_PREFIX/var/sugarcrm/log/* >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/sugarcrm/run/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/sugarcrm/tmp/* >/dev/null 2>&1 || true
     fi
     exit 0
 

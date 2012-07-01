@@ -51,13 +51,6 @@
     rcService sugarcrm active no  && exit 0
     @l_prefix@/sbin/apache -f $sugarcrm_apache_cfgfile -k graceful
 
-%quarterly -u @l_rusr@
-    rcService sugarcrm enable yes || exit 0
-    rcService sugarcrm active no  && exit 0
-    if [ ".$sugarcrm_cron" = .yes ]; then
-        @l_prefix@/sbin/sugarcrm-cron
-    fi
-
 %daily -u @l_susr@
     rcService sugarcrm enable yes || exit 0
     shtool rotate -f \
