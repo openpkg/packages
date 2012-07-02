@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      6.5.0
-Release:      20120701
+Release:      20120702
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sugarcrm/SugarCE-%{version}.zip
@@ -103,7 +103,7 @@ PreReq:       dcron
         $RPM_BUILD_ROOT%{l_prefix}/var/sugarcrm/tmp
 
     #   install application
-    cp -rp .[a-z] * $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/
+    cp -rp .[a-z]* * $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/
     find $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm -name "*.orig" -print | xargs rm -f
 
     #   install run-command script
