@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      LGPL
-Version:      2.3.0
-Release:      20120516
+Version:      2.3.1
+Release:      20120702
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/libshout/libshout-%{version}.tar.gz
