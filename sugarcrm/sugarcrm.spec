@@ -101,6 +101,7 @@ PreReq:       dcron
         $RPM_BUILD_ROOT%{l_prefix}/etc/dcron/crontabs \
         $RPM_BUILD_ROOT%{l_prefix}/etc/sugarcrm \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sugarcrm/data \
         $RPM_BUILD_ROOT%{l_prefix}/var/sugarcrm/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/sugarcrm/run/sugarcrm-apache.php-session \
         $RPM_BUILD_ROOT%{l_prefix}/var/sugarcrm/log \
@@ -109,6 +110,27 @@ PreReq:       dcron
     #   install application
     cp -rp .[a-z]* * $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/
     find $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm -name "*.orig" -print | xargs rm -f
+
+    #   move config files to dedicated area
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/config.php \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/sugarcrm/config.php
+    ln -s \
+        ../../etc/sugarcrm/config.php \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/config.php
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/config_override.php \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/sugarcrm/config_override.php
+    ln -s \
+        ../../etc/sugarcrm/config_override.php \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/config_override.php
+
+    #   move writeable directories to dedicated area
+    for dir in custom cache upload; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/$dir \
+            $RPM_BUILD_ROOT%{l_prefix}/var/sugarcrm/data/$dir
+        ln -s \
+            ../../var/sugarcrm/data/$dir \
+            $RPM_BUILD_ROOT%{l_prefix}/libexec/sugarcrm/$dir
+    done
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -136,24 +158,22 @@ PreReq:       dcron
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/sugarcrm/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/sugarcrm' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/sugarcrm/*' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/sugarcrm/run/sugarcrm-apache.php-session' \
         '%not %dir %{l_prefix}/etc/dcron' \
         '%not %dir %{l_prefix}/etc/dcron/crontabs' \
         '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dcron/crontabs/sugarcrm' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/sugarcrm' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/sugarcrm/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/.htaccess' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/sugarcrm.log' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/sugarcrm/*/*' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/.htaccess' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/config*.php' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/custom' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/custom/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/cache' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/cache/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/sugarcrm.log' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/modules' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/modules/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/upload' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/upload/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/custom' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/cache' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/upload'
 
 %files -f files
 
