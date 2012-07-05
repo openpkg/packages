@@ -24,7 +24,7 @@
 #   package version
 %define       V_svn_notify                        2.83
 %define       V_svn_notify_config                 0.0911
-%define       V_svn_notify_mirror                 0.038
+%define       V_svn_notify_mirror                 0.040
 %define       V_svn_notify_snapshot               0.04
 %define       V_svn_notify_filter_authzmail       1.01
 %define       V_svn_notify_filter_emailflatfiledb 1.01
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL/Artistic
 Version:      %{V_svn_notify}
-Release:      20111030
+Release:      20120705
 
 #   package options
 %option       with_config  yes
