@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      6.5.0
-Release:      20120702
+Release:      20120705
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sugarcrm/SugarCE-%{version}.zip
@@ -58,6 +58,8 @@ PreReq:       apache-php::with_zlib = yes
 PreReq:       apache-php::with_zip = yes
 PreReq:       apache-php::with_imap = yes
 PreReq:       apache-php::with_curl = yes
+PreReq:       apache-php::with_json = yes
+PreReq:       apache-php::with_ctype = yes
 PreReq:       php
 PreReq:       php::with_mysql = yes
 PreReq:       php::with_sendmail = yes
@@ -70,6 +72,8 @@ PreReq:       php::with_zlib = yes
 PreReq:       php::with_zip = yes
 PreReq:       php::with_imap = yes
 PreReq:       php::with_curl = yes
+PreReq:       php::with_json = yes
+PreReq:       php::with_ctype = yes
 PreReq:       dcron
 
 %description
