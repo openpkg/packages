@@ -125,9 +125,9 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
         --with-libiconv=gnu \
         --with-pcre=system \
 %if "%{with_threads}" == "yes"
-        --enable-threads \
+        --with-threads=posix \
 %else
-        --disable-threads \
+        --without-threads \
 %endif
         --disable-gtk-doc \
         --disable-dtrace \
