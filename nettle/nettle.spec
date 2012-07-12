@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL/GPL
 Version:      2.5
-Release:      20120708
+Release:      20120712
 
 #   list of sources
 Source0:      http://www.lysator.liu.se/~nisse/archive/nettle-%{version}.tar.gz
@@ -69,7 +69,8 @@ PreReq:       openssl, gmp
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --infodir=%{l_prefix}/info
+        --infodir=%{l_prefix}/info \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
