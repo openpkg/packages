@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      5.0.5
-Release:      20120511
+Release:      20120712
 
 #   package options
 %option       with_cxx  no
@@ -69,10 +69,10 @@ BuildPreReq:  gcc::with_cxx = yes
     %setup -q
 
 %build
-    export CC="%{l_cc}"
+    export CC="%{l_cc} %{l_cflags -O}"
     export CFLAGS="%{l_cflags -O}"
 %if "%{with_cxx}" == "yes"
-    export CXX="%{l_cxx}"
+    export CXX="%{l_cxx} %{l_cxxflags -O}"
     export CXXFLAGS="%{l_cxxflags -O}"
 %endif
     case "%{l_platform -p}" in
