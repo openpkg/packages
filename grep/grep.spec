@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      GPL
-Version:      2.13
-Release:      20120705
+Version:      2.12
+Release:      20120712
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
@@ -75,7 +75,6 @@ PreReq:       pcre
         --mandir=%{l_prefix}/man \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --with-included-gettext \
         --without-libintl-prefix \
         --without-libiconv-prefix \
         --disable-nls
