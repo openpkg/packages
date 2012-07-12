@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
 Version:      7.0.29
-Release:      20120708
+Release:      20120712
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-7/v%{version}/bin/apache-tomcat-%{version}.tar.gz
@@ -139,7 +139,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tomcat/webapps' \
         '%dir %attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat' \
         '%config %attr(644,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat/*' \
-        '%attr(644,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat/Catalina/localhost'
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat/Catalina' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tomcat/Catalina/localhost'
 
 %files -f files
 
