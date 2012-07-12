@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_glib2_major  2.30
+%define       V_glib2_major  2.32
 %define       V_glib2_minor  3
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20120610
+Release:      20120712
 
 #   package options
 %option       with_threads  yes
