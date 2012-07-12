@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Compiler
 License:      LGPL
 Version:      3.0.11
-Release:      20120603
+Release:      20120712
 
 #   list of sources
 Source0:      ftp://sourceware.org/pub/libffi/libffi-%{version}.tar.gz
@@ -77,7 +77,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %prep
     %setup -q
     %patch -p0
-    chmod a+x install-sh
 
 %build
     CC="%{l_cc}" \
