@@ -45,7 +45,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     Apache Tomcat is the reference implementation of both a Java Servlet
-    API 3.0, JavaServer Pages (JSP) 2.2 compliant container.
+    API 3.0 and a JavaServer Pages (JSP) 2.2 compliant container.
 
 %track
     prog tomcat = {
