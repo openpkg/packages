@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0.1rc3
+%define       V_dist 2.0.1-rc3
+
 #   package information
 Name:         php-xcache
 Summary:      PHP/Zend Cache
@@ -31,14 +35,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      PHP
-Version:      2.0.0
-Release:      20120608
+Version:      %{V_opkg}
+Release:      20120712
 
 #   package options
 %option       with_apache  yes
 
 #   list of sources
-Source0:      http://xcache.lighttpd.net/pub/Releases/%{version}/xcache-%{version}.tar.gz
+Source0:      http://xcache.lighttpd.net/pub/Releases/%{V_dist}/xcache-%{V_dist}.tar.gz
 Source1:      php-xcache.ini
 
 #   build information
@@ -59,13 +63,13 @@ PreReq:       apache, apache-php
 
 %track
     prog php-xcache = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://xcache.lighttpd.net/wiki/ReleaseArchive
         regex     = XCache\s+(\d+(\.\d+)+)
     }
 
 %prep
-    %setup -q -n xcache-%{version}
+    %setup -q -n xcache-%{V_dist}
 
 %build
     #   configure module
@@ -83,7 +87,7 @@ PreReq:       apache, apache-php
         --disable-static
 
     #   build module
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     #   create installation hierarchy
