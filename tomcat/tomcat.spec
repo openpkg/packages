@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      7.0.29
+Version:      7.0.28
 Release:      20120712
 
 #   list of sources
