@@ -41,7 +41,7 @@
     eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
     CATALINA_HOME="$tomcat_home"; export CATALINA_HOME
     CATALINA_PID="$tomcat_pidfile"; export CATALINA_PID
-    $CATALINA_HOME/bin/shutdown.sh
+    $CATALINA_HOME/bin/shutdown.sh -force
     rm -f $tomcat_pidfile 2>/dev/null || true
 
 %restart -u @l_rusr@
@@ -58,9 +58,4 @@
         -P "${tomcat_log_prolog}" \
         -E "${tomcat_log_epilog}; rc tomcat restart" \
         @l_prefix@/var/tomcat/log/catalina.out
-
-%env
-    rcService tomcat enable yes || exit 0
-    CATALINA_HOME="$tomcat_home"
-    export CATALINA
 
