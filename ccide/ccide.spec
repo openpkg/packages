@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major  0.4.0
+%define       V_major  0.6.1
 %define       V_minor  1
 
 #   package information
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20101009
+Release:      20120712
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
 Patch0:       ccide.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, m4, flex, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, m4, flex, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20100101, m4
 
 %description
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, m4
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
