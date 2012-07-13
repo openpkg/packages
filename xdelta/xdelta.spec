@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_v1   1.1.4
-%define       V_v3   3.0z
-
 #   package information
 Name:         xdelta
 Summary:      Binary Difference Tool
@@ -35,20 +31,17 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
-Version:      %{V_v1}
-Release:      20100803
-
-#   package options
-%option       with_v3  yes
+Version:      3.0.0
+Release:      20120713
 
 #   list of sources
-Source0:      http://xdelta.googlecode.com/files/xdelta-%{V_v1}.tar.gz
-Source1:      http://xdelta.googlecode.com/files/xdelta%{V_v3}.tar.gz
-Patch0:       xdelta.patch
+Source0:      http://xdelta.googlecode.com/files/xdelta%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, glib, zlib, gcc, config
-PreReq:       OpenPKG, openpkg >= 20100101, glib, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, config
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  zlib
+PreReq:       zlib
 
 %description
     Xdelta is a complete system for managing delta-compressed storage
@@ -57,63 +50,43 @@ PreReq:       OpenPKG, openpkg >= 20100101, glib, zlib
 
 %track
     prog xdelta = {
-        version   = %{V_v1}
-        url       = http://code.google.com/p/xdelta/downloads/list
-        regex     = xdelta-(1\.\d+\.\d+)\.tar\.gz
-    }
-    prog xdelta:v3 = {
-        version   = %{V_v3}
+        version   = %{version}
         url       = http://code.google.com/p/xdelta/downloads/list
         regex     = xdelta(3\.\d+[a-z])\.tar\.gz
     }
 
 %prep
-    %setup -q -c
-    %setup -q -D -T -a 1
-    %patch -p0
-    %{l_prefix}/bin/config install xdelta-%{V_v1}/
+    %setup -q -n xdelta%{version}
 
 %build
-    ( cd xdelta-%{V_v1}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --disable-shared
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-%if "%{with_v3}" == "yes"
-    ( cd xdelta%{V_v3}
-      %{l_shtool} subst \
-          -e 's;gcc;%{l_cc};g' \
-          Makefile
-      %{l_make} %{l_mflags} CFLAGS="%{l_cflags}" xdelta3 xdelta3-all.o
-      ar cr libxdelta3.a xdelta3-all.o
-      ranlib libxdelta3.a
-    ) || exit $?
-%endif
+    %{l_shtool} subst \
+        -e 's;gcc;%{l_cc};g' \
+        Makefile
+    %{l_make} %{l_mflags} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags}" \
+        xdelta3 xdelta3-all.o
+    ar cr libxdelta3.a xdelta3-all.o
+    ranlib libxdelta3.a
 
 %install
-    ( cd xdelta-%{V_v1}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
-%if "%{with_v3}" == "yes"
-    ( cd xdelta%{V_v3}
-      %{l_shtool} mkdir -f -p -m 755 \
-          $RPM_BUILD_ROOT%{l_prefix}/bin \
-          $RPM_BUILD_ROOT%{l_prefix}/include \
-          $RPM_BUILD_ROOT%{l_prefix}/lib
-      %{l_shtool} install -c -s -m 755 \
-          xdelta3 $RPM_BUILD_ROOT%{l_prefix}/bin/xdelta3
-      %{l_shtool} install -c -m 644 \
-          libxdelta3.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-      %{l_shtool} install -c -m 644 \
-          xdelta3.h $RPM_BUILD_ROOT%{l_prefix}/include/
-    ) || exit $?
-%endif
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/include \
+        $RPM_BUILD_ROOT%{l_prefix}/lib
+    %{l_shtool} install -c -s -m 755 \
+        xdelta3 $RPM_BUILD_ROOT%{l_prefix}/bin/xdelta3
+    %{l_shtool} install -c -m 644 \
+        libxdelta3.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_shtool} install -c -m 644 \
+        xdelta3.h $RPM_BUILD_ROOT%{l_prefix}/include/
+    %{l_shtool} install -c -m 644 \
+        xdelta3.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/xdelta3 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/xdelta
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/xdelta3.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/xdelta.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
