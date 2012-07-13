@@ -71,7 +71,11 @@ PreReq:       glib
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     LIBS="$libs" \
+    GLIB_CFLAGS="%{l_cppflags glib .}" \
+    GLIB_LIBS="%{l_ldflags} -lglib -lintl -liconv -lpcre" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
