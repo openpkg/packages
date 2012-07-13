@@ -43,11 +43,13 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{versi
 Patch0:       linc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, glib >= 2.2.0, openssl, pkgconfig, make
-PreReq:       OpenPKG, openpkg >= 20100101, glib >= 2.2.0, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  glib, openssl
+PreReq:       glib, openssl
 
 %description
-    linc is a library that eases the task of writing networked servers
+    Linc is a library that eases the task of writing networked servers
     & clients. It takes care of connection initiation and maintainance,
     and the details of various transports.
 
