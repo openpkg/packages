@@ -74,7 +74,7 @@ PreReq:       glib
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs" \
-    GLIB_CFLAGS="%{l_cppflags glib .}" \
+    GLIB_CFLAGS="%{l_cppflags glib .} -I%{l_prefix}/lib/glib/include" \
     GLIB_LIBS="%{l_ldflags} -lglib -lintl -liconv -lpcre" \
     GREP="grep" \
     ./configure \
