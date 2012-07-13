@@ -130,8 +130,6 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
         --with-pcre=system \
 %if "%{with_threads}" == "yes"
         --with-threads=posix \
-%else
-        --without-threads \
 %endif
         --disable-gtk-doc \
         --disable-dtrace \
