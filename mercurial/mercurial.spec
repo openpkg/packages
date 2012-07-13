@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      2.2.3
-Release:      20120702
+Release:      20120713
 
 #   list of sources
 Source0:      http://mercurial.selenic.com/release/mercurial-%{version}.tar.gz
@@ -40,8 +40,10 @@ Source1:      hgweb.cgi
 Source2:      hgweb.cfg
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python, python::with_bzip2 = yes
-PreReq:       OpenPKG, openpkg >= 20100101, python, python::with_bzip2 = yes
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  python, python::with_bzip2 = yes
+PreReq:       python, python::with_bzip2 = yes
 
 %description
     Mercurial is a fast, lightweight Source Control Management (SCM)
