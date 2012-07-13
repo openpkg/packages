@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2012-05-15 00:09:32.000000000 +0200
-+++ Makefile.in	2012-07-12 21:43:13.000000000 +0200
++++ Makefile.in	2012-07-13 20:35:15.000000000 +0200
 @@ -426,7 +426,7 @@
  	gio-windows-2.0.pc.in
  TEST_PROGS = 
@@ -10,9 +10,25 @@ Index: Makefile.in
  DIST_SUBDIRS = $(SUBDIRS) build
  bin_SCRIPTS = glib-gettextize
  AM_CPPFLAGS = \
+Index: configure
+--- configure.orig	2012-05-15 00:09:26.000000000 +0200
++++ configure	2012-07-13 20:35:26.000000000 +0200
+@@ -21276,12 +21276,6 @@
+ 
+ 
+ 
+-if test "x$GCC" = "xyes"; then
+-  case " $CFLAGS " in
+-  *[\ \	]-Wall[\ \	]*) ;;
+-  *) CFLAGS="$CFLAGS -Wall" ;;
+-  esac
+-fi
+ 
+ if test "$glib_native_win32" = "yes"; then
+   if test x$enable_static = xyes -a x$enable_shared = xyes; then
 Index: gio/Makefile.in
 --- gio/Makefile.in.orig	2012-05-15 00:09:29.000000000 +0200
-+++ gio/Makefile.in	2012-07-12 21:44:58.000000000 +0200
++++ gio/Makefile.in	2012-07-13 20:35:15.000000000 +0200
 @@ -482,7 +482,7 @@
  CTAGS = ctags
  am__tty_colors = \
@@ -35,7 +51,7 @@ Index: gio/Makefile.in
  @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@uninstall_ms_lib_cmd = -rm $(DESTDIR)$(libdir)/gio-2.0.lib
 Index: gio/glib-compile-schemas.c
 --- gio/glib-compile-schemas.c.orig	2012-04-13 15:39:41.000000000 +0200
-+++ gio/glib-compile-schemas.c	2012-07-12 21:43:13.000000000 +0200
++++ gio/glib-compile-schemas.c	2012-07-13 20:35:15.000000000 +0200
 @@ -1530,7 +1530,7 @@
  }
  /* Text {{{2 */
@@ -56,7 +72,7 @@ Index: gio/glib-compile-schemas.c
    GError *error = NULL;
 Index: gio/tests/gdbus-peer.c
 --- gio/tests/gdbus-peer.c.orig	2012-05-14 23:58:01.000000000 +0200
-+++ gio/tests/gdbus-peer.c	2012-07-12 21:43:13.000000000 +0200
++++ gio/tests/gdbus-peer.c	2012-07-13 20:35:15.000000000 +0200
 @@ -39,6 +39,8 @@
  #include <gio/gunixsocketaddress.h>
  #include <gio/gunixfdlist.h>
@@ -68,7 +84,7 @@ Index: gio/tests/gdbus-peer.c
  #include <gio/gunixconnection.h>
 Index: gio/xdgmime/xdgmimecache.h
 --- gio/xdgmime/xdgmimecache.h.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gio/xdgmime/xdgmimecache.h	2012-07-12 21:43:13.000000000 +0200
++++ gio/xdgmime/xdgmimecache.h	2012-07-13 20:35:15.000000000 +0200
 @@ -46,6 +46,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -81,7 +97,7 @@ Index: gio/xdgmime/xdgmimecache.h
  extern XdgMimeCache **_caches;
 Index: glib/gatomic.c
 --- glib/gatomic.c.orig	2012-03-12 01:42:41.000000000 +0100
-+++ glib/gatomic.c	2012-07-12 21:43:13.000000000 +0200
++++ glib/gatomic.c	2012-07-13 20:35:15.000000000 +0200
 @@ -21,6 +21,7 @@
  
  #include "config.h"
@@ -92,7 +108,7 @@ Index: glib/gatomic.c
  /**
 Index: glib/gregex.c
 --- glib/gregex.c.orig	2012-04-02 05:08:41.000000000 +0200
-+++ glib/gregex.c	2012-07-12 21:43:13.000000000 +0200
++++ glib/gregex.c	2012-07-13 20:35:15.000000000 +0200
 @@ -228,8 +228,10 @@
      case PCRE_ERROR_DFA_RECURSE:
      case PCRE_ERROR_RECURSIONLIMIT:
@@ -106,7 +122,7 @@ Index: glib/gregex.c
      case PCRE_ERROR_BADOFFSET:
 Index: gmodule/gmodule-dl.c
 --- gmodule/gmodule-dl.c.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gmodule/gmodule-dl.c	2012-07-12 21:43:13.000000000 +0200
++++ gmodule/gmodule-dl.c	2012-07-13 20:35:15.000000000 +0200
 @@ -107,6 +107,7 @@
  static gpointer
  _g_module_self (void)
