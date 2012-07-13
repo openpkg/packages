@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      LGPL
 Version:      0.8.1
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libxml, libiconv, glib2
-PreReq:       libxml, libiconv, glib2
+BuildPreReq:  libxml, libiconv, glib
+PreReq:       libxml, libiconv, glib
 
 %description
     This is the DOM C library developped for the Gnome project. The

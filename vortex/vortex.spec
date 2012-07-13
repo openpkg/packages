@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20120105
+Release:      20120713
 
 #   package options
 %option       with_ssl     yes
@@ -50,8 +50,8 @@ Patch0:       vortex.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  axl >= 0.6.2, glib2, readline
-PreReq:       axl >= 0.6.2, glib2, readline
+BuildPreReq:  axl >= 0.6.2, glib, readline
+PreReq:       axl >= 0.6.2, glib, readline
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl

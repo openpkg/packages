@@ -45,8 +45,8 @@ Patch0:       gconf.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig, gcc, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, orbit, libxml, gettext, dbus, dbus-glib
-PreReq:       glib2, orbit, libxml, gettext, dbus, dbus-glib
+BuildPreReq:  glib, orbit, libxml, gettext, dbus, dbus-glib
+PreReq:       glib, orbit, libxml, gettext, dbus, dbus-glib
 
 %description
     GConf is a system for storing application preferences. It is

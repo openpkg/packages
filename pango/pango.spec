@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20120623
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.bz2
@@ -46,8 +46,8 @@ Patch0:       pango.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2 >= %{V_glib_major}
-PreReq:       glib2 >= %{V_glib_major}
+BuildPreReq:  glib >= %{V_glib_major}
+PreReq:       glib >= %{V_glib_major}
 BuildPreReq:  gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
 PreReq:       gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
 

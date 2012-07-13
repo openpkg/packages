@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20111116
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroco-%{version}.tar.bz2
@@ -45,8 +45,8 @@ Patch0:       libcroco.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libxml, glib2
-PreReq:       libxml, glib2
+BuildPreReq:  libxml, glib
+PreReq:       libxml, glib
 
 %description
     Libcroco is an effort to build a generic Cascading Style Sheet (CSS)

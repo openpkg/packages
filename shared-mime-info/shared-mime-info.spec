@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Data
 License:      GPL
 Version:      0.90
-Release:      20101205
+Release:      20120713
 
 #   list of sources
 Source0:      http://people.freedesktop.org/~hadess/shared-mime-info-%{version}.tar.bz2
@@ -41,8 +41,8 @@ Patch0:       shared-mime-info.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libxml
-PreReq:       glib2, libxml
+BuildPreReq:  glib, libxml
+PreReq:       glib, libxml
 
 %description
     The shared-mime-info is the merged KDE and GNOME MIME database in

@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        LDAP
 License:      GPL
 Version:      1.7
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openldap, openssl, glib2, popt, ncurses
-PreReq:       openldap, openssl, glib2, popt, ncurses
+BuildPreReq:  openldap, openssl, glib, popt, ncurses
+PreReq:       openldap, openssl, glib, popt, ncurses
 
 %description
     LDAPvi allows retrieving LDAP database records, edit them in LDIF

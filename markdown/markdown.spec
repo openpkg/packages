@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT/GPL
 Version:      %{V_base}
-Release:      20120414
+Release:      20120713
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/markdown/jgm-peg-markdown-%{V_base}-%{V_rev}-g%{V_git}.tar.gz
@@ -46,8 +46,8 @@ Patch0:       markdown.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, peg, make, gcc, pkgconfig, w3m
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2
-PreReq:       glib2
+BuildPreReq:  glib
+PreReq:       glib
 
 %description
     This is an implementation of John Gruber's markdown in C. It uses a

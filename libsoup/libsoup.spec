@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20111122
+Release:      20120713
 
 #   package options
 %option       with_ssl  no
@@ -48,8 +48,8 @@ Patch0:       libsoup.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libxml
-PreReq:       glib2, libxml
+BuildPreReq:  glib, libxml
+PreReq:       glib, libxml
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl

@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Writing
 License:      GPL
 Version:      0.5.0
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libots/ots-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       ots.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libxml, popt
-PreReq:       glib2, libxml, popt
+BuildPreReq:  glib, libxml, popt
+PreReq:       glib, libxml, popt
 
 %description
     The Open Text Summarizer (OTS) is a tool and C library for

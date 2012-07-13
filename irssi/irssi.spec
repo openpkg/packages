@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100403
+Release:      20120713
 
 #   package options
 %option       with_perl  yes
@@ -48,8 +48,8 @@ Source0:      http://mirror.irssi.org/irssi-%{V_dist}.tar.bz2
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, gc, openssl, ncurses
-PreReq:       glib2, gc, openssl, ncurses
+BuildPreReq:  glib, gc, openssl, ncurses
+PreReq:       glib, gc, openssl, ncurses
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl

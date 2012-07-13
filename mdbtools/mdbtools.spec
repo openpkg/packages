@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Database
 License:      LGPL/GPL
 Version:      0.6pre1
-Release:      20080102
+Release:      20120713
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       mdbtools.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, pkgconfig, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  readline, ncurses, libiconv, gettext, glib2
-PreReq:       readline, ncurses, libiconv, gettext, glib2
+BuildPreReq:  readline, ncurses, libiconv, gettext, glib
+PreReq:       readline, ncurses, libiconv, gettext, glib
 
 %description
     The MDB Tools project is a effort to document the MDB file format

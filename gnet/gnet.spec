@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100220
+Release:      20120713
 
 #   package options
 %option       with_threads yes
@@ -48,14 +48,14 @@ Patch0:       gnet.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2
-PreReq:       glib2
+BuildPreReq:  glib
+PreReq:       glib
 %if "%{with_threads}" == "yes"
-BuildPreReq:  glib2::with_threads = yes
-PreReq:       glib2::with_threads = yes
+BuildPreReq:  glib::with_threads = yes
+PreReq:       glib::with_threads = yes
 %else
-BuildPreReq:  glib2::with_threads = no
-PreReq:       glib2::with_threads = no
+BuildPreReq:  glib::with_threads = no
+PreReq:       glib::with_threads = no
 %endif
 
 %description

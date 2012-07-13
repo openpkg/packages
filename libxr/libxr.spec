@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        RPC
 License:      LGPL
 Version:      1.0
-Release:      20090223
+Release:      20120713
 
 #   list of sources
 Source0:      http://oss.zonio.net/releases/libxr/libxr-%{version}.tar.bz2
@@ -41,8 +41,8 @@ Patch0:       libxr.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, re2c, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libxml, openssl
-PreReq:       glib2, libxml, openssl
+BuildPreReq:  glib, libxml, openssl
+PreReq:       glib, libxml, openssl
 
 %description
     Cross-platform XML-RPC client/server library written in C that

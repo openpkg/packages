@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      4.8.3
-Release:      20120423
+Release:      20120713
 
 #   list of sources
 Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
@@ -40,8 +40,8 @@ Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, make
 PreReq:       OpenPKG, openpkg >= 20120101
-BuildPreReq:  ncurses, glib2, pcre, gettext
-PreReq:       ncurses, glib2, pcre, gettext
+BuildPreReq:  ncurses, glib, pcre, gettext
+PreReq:       ncurses, glib, pcre, gettext
 
 %description
     Midnight Commander is a visual shell much like a file manager, only

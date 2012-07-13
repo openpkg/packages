@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.1.4
-Release:      20110923
+Release:      20120713
 
 #   list of sources
 Source0:      http://4store.org/download/4store-v%{version}.tar.gz
@@ -44,8 +44,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pkgconfig, make
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  redland, redland-raptor, redland-rasqal
 PreReq:       redland, redland-raptor, redland-rasqal
-BuildPreReq:  pcre, glib2, libxml, zlib
-PreReq:       pcre, glib2, libxml, zlib
+BuildPreReq:  pcre, glib, libxml, zlib
+PreReq:       pcre, glib, libxml, zlib
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
 

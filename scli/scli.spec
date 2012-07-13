@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.4.0
-Release:      20100220
+Release:      20120713
 
 #   list of sources
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/scli/scli-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/scli/scli-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, gnet, gsnmp, libxml, readline, ncurses
-PreReq:       glib2, gnet, gsnmp, libxml, readline, ncurses
+BuildPreReq:  glib, gnet, gsnmp, libxml, readline, ncurses
+PreReq:       glib, gnet, gsnmp, libxml, readline, ncurses
 
 %description
     scli(1) is an SNMP client command line interface.

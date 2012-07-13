@@ -36,15 +36,15 @@ Class:        PLUS
 Group:        RPC
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100331
+Release:      20120713
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
 Patch0:       libidl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, glib2 >= 2.2.0, pkgconfig, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101, glib2 >= 2.2.0
+BuildPreReq:  OpenPKG, openpkg >= 20100101, glib >= 2.2.0, pkgconfig, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101, glib >= 2.2.0
 
 %description
     libIDL is a library for creating trees of CORBA Interface Definition

@@ -40,8 +40,8 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101, tetex
-BuildPreReq:  imagemagick, zlib, png, libwmf, glib2, libxml, libiconv
-PreReq:       imagemagick, zlib, png, libwmf, glib2, libxml, libiconv
+BuildPreReq:  imagemagick, zlib, png, libwmf, glib, libxml, libiconv
+PreReq:       imagemagick, zlib, png, libwmf, glib, libxml, libiconv
 
 %description
     Wv is a library which allows access to Microsoft Word files. It can load
@@ -63,9 +63,6 @@ PreReq:       imagemagick, zlib, png, libwmf, glib2, libxml, libiconv
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \
-    XML2_CONFIG=%{l_prefix}/bin/xml2-config \
-    GLIB_CONFIG=%{l_prefix}/bin/glib-config \
-    LIBWMF_CONFIG=%{l_prefix}/bin/libwmf-config \
     ./configure \
         --prefix=%{l_prefix} \
         --without-x \

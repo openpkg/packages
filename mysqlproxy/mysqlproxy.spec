@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      0.8.2
-Release:      20111211
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-Proxy/mysql-proxy-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       mysqlproxy.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, flex
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  mysql, lua, glib2, gettext, pcre, libevent, gettext
-PreReq:       mysql, lua, glib2, gettext, pcre, libevent, gettext
+BuildPreReq:  mysql, lua, glib, gettext, pcre, libevent, gettext
+PreReq:       mysql, lua, glib, gettext, pcre, libevent, gettext
 
 %description
     MySQL Proxy is a proxy server for the MySQL RDBMS.

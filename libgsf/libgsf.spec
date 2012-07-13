@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110521
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.bz2
@@ -44,8 +44,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-xml, pkgconfig, make, intltool
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libxml, zlib, bzip2
-PreReq:       glib2, libxml, zlib, bzip2
+BuildPreReq:  glib, libxml, zlib, bzip2
+PreReq:       glib, libxml, zlib, bzip2
 
 %description
     Libgsf is the GNOME library for working with structured file

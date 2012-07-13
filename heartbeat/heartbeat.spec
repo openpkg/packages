@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      2.0.8
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      http://linux-ha.org/download/heartbeat-%{version}.tar.gz
@@ -47,8 +47,8 @@ Patch0:       heartbeat.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, python, pkgconfig, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101, perl, python
-BuildPreReq:  libnet, libxml, uuid, glib2, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
-PreReq:       libnet, libxml, uuid, glib2, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
+BuildPreReq:  libnet, libxml, uuid, glib, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
+PreReq:       libnet, libxml, uuid, glib, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
 
 %description
     The heartbeat program is one of the core components of the Linux

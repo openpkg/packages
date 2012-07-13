@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_pwmd}.%{V_libpwmd}
-Release:      20101122
+Release:      20120713
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/bjk/pwmd-%{V_pwmd}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       pwmd.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pinentry, apg, pkgconfig, automake, autoconf
 PreReq:       OpenPKG, openpkg >= 20100101, pinentry
-BuildPreReq:  glib2, gcrypt, libassuan, gpg-error, libxml, zlib
-PreReq:       glib2, gcrypt, libassuan, gpg-error, libxml, zlib
+BuildPreReq:  glib, gcrypt, libassuan, gpg-error, libxml, zlib
+PreReq:       glib, gcrypt, libassuan, gpg-error, libxml, zlib
 
 %description
     Password Manager Daemon (PWD) is a daemon that serves data to

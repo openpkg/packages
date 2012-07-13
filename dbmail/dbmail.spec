@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120120
+Release:      20120713
 
 #   package options
 %option       with_fsl    yes
@@ -62,8 +62,8 @@ Patch0:       dbmail.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101, MTA, perl
-BuildPreReq:  libiconv, gettext, gc, glib2, gmime22
-PreReq:       libiconv, gettext, gc, glib2, gmime22
+BuildPreReq:  libiconv, gettext, gc, glib, gmime22
+PreReq:       libiconv, gettext, gc, glib, gmime22
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

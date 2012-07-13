@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Building
 License:      GPL
 Version:      0.27
-Release:      20120712
+Release:      20120713
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       pkgconfig.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2
-PreReq:       glib2
+BuildPreReq:  glib
+PreReq:       glib
 
 %description
     pkg-config is a system for managing library compile/link flags

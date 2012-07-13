@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120623
+Release:      20120713
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, glib2, png, jpeg, tiff, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, glib2, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20100101, glib, png, jpeg, tiff, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, glib, png, jpeg, tiff
 
 %description
     The Gtk/Gdk pixel buffer library for reading images.

@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.6.3
-Release:      20111211
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       libextractor.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libtool, gettext, libiconv, bzip2, zlib, flac, png, libgsf, glib2, poppler
-PreReq:       libtool, gettext, libiconv, bzip2, zlib, flac, png, libgsf, glib2, poppler
+BuildPreReq:  libtool, gettext, libiconv, bzip2, zlib, flac, png, libgsf, glib, poppler
+PreReq:       libtool, gettext, libiconv, bzip2, zlib, flac, png, libgsf, glib, poppler
 
 %description
     libextractor is a library used to extract meta-data from files of

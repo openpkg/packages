@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_glibmm}
-Release:      20100107
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.bz2
@@ -45,8 +45,8 @@ Patch0:       glibmm.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libsigcxx, glib2
-PreReq:       libsigcxx, glib2
+BuildPreReq:  libsigcxx, glib
+PreReq:       libsigcxx, glib
 
 %description
     GLibMM provides a corresponding C++ API for the GLib C API.

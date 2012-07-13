@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL/LGPL
 Version:      0.4.1
-Release:      20090725
+Release:      20120713
 
 #   list of sources
 Source0:      http://liblqr.wikidot.com/local--files/en:download-page/liblqr-1-%{version}.tar.bz2
@@ -40,8 +40,8 @@ Source0:      http://liblqr.wikidot.com/local--files/en:download-page/liblqr-1-%
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2
-PreReq:       glib2
+BuildPreReq:  glib
+PreReq:       glib
 
 %description
     LibLQR is a seam-carving C/C++ library based on the Liquid Rescale

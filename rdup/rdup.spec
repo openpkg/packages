@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      1.1.13
-Release:      20120219
+Release:      20120713
 
 #   list of sources
 Source0:      http://www.miek.nl/projects/rdup/rdup-%{version}.tar.bz2
@@ -41,8 +41,8 @@ Patch0:       rdup.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, pcre, libarchive, nettle
-PreReq:       glib2, pcre, libarchive, nettle
+BuildPreReq:  glib, pcre, libarchive, nettle
+PreReq:       glib, pcre, libarchive, nettle
 
 %description
     rdup(1) is a utility inspired by rsync(1) and the Plan9 way of doing

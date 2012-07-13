@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      OSI
 Version:      0.9.1
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/orphaned/roadrunner-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      http://download.openpkg.org/components/orphaned/roadrunner-%{versi
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libxml, libiconv
-PreReq:       glib2, libxml, libiconv
+BuildPreReq:  glib, libxml, libiconv
+PreReq:       glib, libxml, libiconv
 
 %description
     RoadRunner is a complete application toolkit library implementing

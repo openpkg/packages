@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_imlib2_major}.%{V_imlib2_minor}
-Release:      20120623
+Release:      20120713
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_imlib1_major}/imlib-%{V_imlib1_major}.%{V_imlib1_minor}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       imlib.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, tiff, jpeg, png, giflib, freetype
-PreReq:       glib2, tiff, jpeg, png, giflib, freetype
+BuildPreReq:  glib, tiff, jpeg, png, giflib, freetype
+PreReq:       glib, tiff, jpeg, png, giflib, freetype
 
 %description
     Imlib is an image processing library for use with Gtk. It can

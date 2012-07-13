@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.3.0
-Release:      20100220
+Release:      20120713
 
 #   list of sources
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/gsnmp/gsnmp-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/gsnmp/gsnmp-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, gnet
-PreReq:       glib2, gnet
+BuildPreReq:  glib, gnet
+PreReq:       glib, gnet
 
 %description
     GNET-SNMP is an SNMP library implementation based on glib and gnet.

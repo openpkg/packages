@@ -45,8 +45,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make, bison, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libidl >= 0.8.10, linc >= 1.1.0, popt
-PreReq:       glib2, libidl >= 0.8.10, linc >= 1.1.0, popt
+BuildPreReq:  glib, libidl >= 0.8.10, linc >= 1.1.0, popt
+PreReq:       glib, libidl >= 0.8.10, linc >= 1.1.0, popt
 
 %description
     ORBit is a CORBA 2.2-compliant Object Request Broker (ORB) featuring

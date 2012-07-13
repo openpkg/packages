@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100929
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.bz2
@@ -45,8 +45,8 @@ Patch0:       libgnomeprint.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libiconv, gettext, glib2, pango, freetype, fontconfig, zlib, libart, libxml
-PreReq:       libiconv, gettext, glib2, pango, freetype, fontconfig, zlib, libart, libxml
+BuildPreReq:  libiconv, gettext, glib, pango, freetype, fontconfig, zlib, libart, libxml
+PreReq:       libiconv, gettext, glib, pango, freetype, fontconfig, zlib, libart, libxml
 
 %description
     libgnomeprint is a C API that implements the Postscript imaging

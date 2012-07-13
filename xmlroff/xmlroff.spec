@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      BSD
 Version:      0.6.2
-Release:      20120623
+Release:      20120713
 
 #   list of sources
 Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       xmlroff.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  popt, glib2, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
-PreReq:       popt, glib2, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
+BuildPreReq:  popt, glib, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
+PreReq:       popt, glib, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
 
 %description
     Xmlroff is an XSL formatter written in C that produces PDF and

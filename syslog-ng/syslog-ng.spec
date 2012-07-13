@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20120527
+Release:      20120713
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/files/syslog-ng/sources/%{V_sl_major}.%{V_sl_minor}/source/syslog-ng_%{V_sl_major}.%{V_sl_minor}.tar.gz
@@ -52,8 +52,8 @@ Source4:      syslog-ng.conf
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, openssl, pcre
-PreReq:       glib2, openssl, pcre
+BuildPreReq:  glib, openssl, pcre
+PreReq:       glib, openssl, pcre
 
 %description
     syslog-ng is a syslogd(8) replacement, but with new functionality

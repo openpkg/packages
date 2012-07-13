@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.6.2
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/giftcurs/giFTcurs-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       giftcurs.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  ncurses, glib2
-PreReq:       ncurses, glib2
+BuildPreReq:  ncurses, glib
+PreReq:       ncurses, glib
 
 %description
     giFTcurs is a text-mode Curses frontend for the giFT Internet File

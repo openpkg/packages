@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100216
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/lasem/%{V_major}/lasem-%{version}.tar.bz2
@@ -44,8 +44,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/lasem/%{V_major}/lasem-%{ve
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, cairo, pango
-PreReq:       glib2, cairo, pango
+BuildPreReq:  glib, cairo, pango
+PreReq:       glib, cairo, pango
 
 %description
     Lasem aims to be a C/Gobject based SVG/Mathml renderer and editor,

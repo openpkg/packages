@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20100331
+Release:      20120713
 
 #   list of sources
 Source0:      http://download.github.com/clarkparsia-4Store-API-%{V_git}.tar.gz
@@ -45,8 +45,8 @@ Source1:      fourstore.sh
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  curl, libxml, glib2, readline, ncurses
-PreReq:       curl, libxml, glib2, readline, ncurses
+BuildPreReq:  curl, libxml, glib, readline, ncurses
+PreReq:       curl, libxml, glib, readline, ncurses
 
 %description
     This is a Java API for accessing the 4store RDF store.

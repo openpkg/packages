@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20120713
 
 #   package options
 %option       with_sqlite  yes
@@ -54,8 +54,8 @@ Patch0:       libgda.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libxml, libxslt, perl-xml
-PreReq:       glib2, libxml, libxslt, perl-xml
+BuildPreReq:  glib, libxml, libxslt, perl-xml
+PreReq:       glib, libxml, libxslt, perl-xml
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite

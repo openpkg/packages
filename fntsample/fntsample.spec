@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      3.2
-Release:      20100806
+Release:      20120713
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/fntsample/fntsample-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source1:      http://unicode.org/Public/UNIDATA/Blocks.txt
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  cairo, fontconfig, freetype, glib2
-PreReq:       cairo, fontconfig, freetype, glib2
+BuildPreReq:  cairo, fontconfig, freetype, glib
+PreReq:       cairo, fontconfig, freetype, glib
 
 %description
     FntSample is a program for making font samples that show Unicode

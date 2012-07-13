@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.7.0
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      http://www.treshna.com/downloads/papyrus-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       papyrus.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, gcc, make, pkgconfig, config
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, gettext, libiconv, libxml, libxslt, libgda >= 2.99
-PreReq:       glib2, gettext, libiconv, libxml, libxslt, libgda >= 2.99
+BuildPreReq:  glib, gettext, libiconv, libxml, libxslt, libgda >= 2.99
+PreReq:       glib, gettext, libiconv, libxml, libxslt, libgda >= 2.99
 
 %description
     Papyrus is an XML reporting engine. It enables you to generate

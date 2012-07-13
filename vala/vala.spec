@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110918
+Release:      20120713
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/vala/%{V_major}/vala-%{version}.tar.bz2
@@ -44,8 +44,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/vala/%{V_major}/vala-%{versi
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2
-PreReq:       glib2
+BuildPreReq:  glib
+PreReq:       glib
 
 %description
     Vala is a programming language that aims to bring modern programming

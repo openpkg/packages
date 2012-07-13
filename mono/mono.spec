@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110106
+Release:      20120713
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.bz2
@@ -45,8 +45,8 @@ Patch0:       mono.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl, bison, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, glib2::with_threads = yes, gc, gc::with_threads = yes
-PreReq:       glib2, glib2::with_threads = yes, gc, gc::with_threads = yes
+BuildPreReq:  glib2, glib::with_threads = yes, gc, gc::with_threads = yes
+PreReq:       glib2, glib::with_threads = yes, gc, gc::with_threads = yes
 Conflicts:    pnet
 
 %description

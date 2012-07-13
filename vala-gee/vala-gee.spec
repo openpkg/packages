@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090721
+Release:      20120713
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgee/%{V_major}/libgee-%{version}.tar.bz2
@@ -44,8 +44,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgee/%{V_major}/libgee-%{
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  vala, glib2
-PreReq:       vala, glib2
+BuildPreReq:  vala, glib
+PreReq:       vala, glib
 
 %description
     This is a collection library providing GLib/GObject-based interfaces

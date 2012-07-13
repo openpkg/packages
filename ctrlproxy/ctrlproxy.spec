@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090503
+Release:      20120713
 
 #   list of sources
 Source0:      http://www.ctrlproxy.org/releases/ctrlproxy-%{V_dist}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       ctrlproxy.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, gnutls, libtasn1, readline
-PreReq:       glib2, gnutls, libtasn1, readline
+BuildPreReq:  glib, gnutls, libtasn1, readline
+PreReq:       glib, gnutls, libtasn1, readline
 
 %description
     CtrlProxy is an IRC client proxy which runs on a computer with a

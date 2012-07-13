@@ -36,15 +36,15 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz
 Patch0:       linc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, glib2 >= 2.2.0, openssl, pkgconfig, make
-PreReq:       OpenPKG, openpkg >= 20100101, glib2 >= 2.2.0, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, glib >= 2.2.0, openssl, pkgconfig, make
+PreReq:       OpenPKG, openpkg >= 20100101, glib >= 2.2.0, openssl
 
 %description
     linc is a library that eases the task of writing networked servers

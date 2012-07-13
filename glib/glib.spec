@@ -21,9 +21,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_glib_major 1.2
-%define       V_glib_minor 10
+#   package version
+%define       V_major  2.32
+%define       V_minor  3
 
 #   package information
 Name:         glib
@@ -35,61 +35,129 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      %{V_glib_major}.%{V_glib_minor}
-Release:      20080101
+Version:      %{V_major}.%{V_minor}
+Release:      20120713
 
 #   package options
-%option       with_threads  no
+%option       with_threads  yes
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/glib-%{version}.tar.gz
+Source0:      http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/glib-%{version}.tar.xz
 Patch0:       glib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, make
+PreReq:       OpenPKG, openpkg >= 20120101, perl
+BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
+PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
 
 %description
-    GLib is the low-level core library that forms the basis of GTK+
-    and GNOME. It provides data structure handling for C, portability
-    wrappers, and interfaces for such runtime functionality as an
-    event loop, threads, dynamic loading, and an object system.
+    GLib is the low-level core library that originally was split out
+    from Gtk+. It provides data structure handling for C, portability
+    wrappers, and interfaces for such runtime functionality as an event
+    loop, threads, dynamic loading, and an object system.
 
 %track
     prog glib = {
         version   = %{version}
-        url       = ftp://ftp.gtk.org/pub/gtk/v1.2/
-        regex     = glib-(__VER__)\.tar\.gz
+        url       = http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/
+        regex     = glib-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
-    %setup -q
+    %setup -q -n glib-%{version}
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;glib-%{V_glib_major};glib;g' \
-        Makefile.in glib-config.in glib.pc.in \
-        gmodule/Makefile.in
-    %{l_prefix}/bin/config install
 
 %build
+    #   configure package
+    %{l_shtool} subst \
+        -e 's;\$export_dynamic_flag_spec;;g' \
+        -e 's;eval echo \\\\;eval echo ;' \
+        configure
+    %{l_shtool} subst \
+        -e 's;/glib-2\.0\.pc;/glib-x.x.pc;g' \
+        -e 's;/gobject-2\.0\.pc;/gobject-x.x.pc;g' \
+        -e 's;/gthread-2\.0\.pc;/gthread-x.x.pc;g' \
+        -e 's;/gmodule-2\.0\.pc;/gmodule-x.x.pc;g' \
+        -e 's;/gio-unix-2\.0\.pc;/gio-unix-x.x.pc;g' \
+        -e 's;/gio-2\.0\.pc;/gio-x.x.pc;g' \
+        -e 's;/glib-2\.0;/glib;g' \
+        -e 's;/gobject-2\.0;/gobject;g' \
+        -e 's;/gthread-2\.0;/gthread;g' \
+        -e 's;/gmodule-2\.0;/gmodule;g' \
+        -e 's;/gio-unix-2\.0;/gio-unix;g' \
+        -e 's;/gio-2\.0;/gio;g' \
+        -e 's;/glib-x\.x\.pc;/glib-2.0.pc;g' \
+        -e 's;/gobject-x\.x\.pc;/gobject-2.0.pc;g' \
+        -e 's;/gthread-x\.x\.pc;/gthread-2.0.pc;g' \
+        -e 's;/gmodule-x\.x\.pc;/gmodule-2.0.pc;g' \
+        -e 's;/gio-unix-x\.x\.pc;/gio-unix-2.0.pc;g' \
+        -e 's;/gio-x\.x\.pc;/gio-2.0.pc;g' \
+        -e 's;lib\(g[a-z]*\)-2\.0;lib\1;g' \
+        `find . -name Makefile.in -print` \
+        m4macros/glib-2.0.m4
+    %{l_shtool} subst \
+        -e 's;/glib-2\.0;/glib;g' \
+        -e 's;/gobject-2\.0;/gobject;g' \
+        -e 's;/gthread-2\.0;/gthread;g' \
+        -e 's;/gmodule-2\.0;/gmodule;g' \
+        -e 's;/gio-unix-2\.0;/gio-unix;g' \
+        -e 's;/gio-2\.0;/gio;g' \
+        -e 's;-l\(g[a-z]*\)-2\.0;-l\1;g' \
+        *-2.0.pc.in
+    libs=""
+%if "%{with_threads}" == "yes"
+    case "%{l_platform -t}" in
+        *-netbsd*  ) libs="-lpthread" ;;
+    esac
+%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="$libs" \
+    LIBFFI_CFLAGS="%{l_cppflags}" \
+    LIBFFI_LIBS="%{l_ldflags} -lffi" \
+    PCRE_CFLAGS="%{l_cppflags pcre .}" \
+    PCRE_LIBS="%{l_ldflags} -lpcre" \
+    PERL="%{l_prefix}/bin/perl" \
+    PERL_PATH="%{l_prefix}/bin/perl" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-debug \
-        --disable-shared \
+        --mandir=%{l_prefix}/man \
+        --with-libiconv=gnu \
+        --with-pcre=system \
 %if "%{with_threads}" == "yes"
-        --enable-threads
+        --with-threads=posix \
 %else
-        --disable-threads
+        --without-threads \
 %endif
-    %{l_make} %{l_mflags -O}
+        --disable-gtk-doc \
+        --disable-dtrace \
+        --disable-fam \
+        --disable-debug \
+        --disable-shared
+
+    #   build package
+    %{l_make} %{l_mflags}
 
 %install
+    #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+
+    #   strip down installation
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/glib-2.0
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gdb
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 

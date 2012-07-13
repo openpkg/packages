@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20110103
+Release:      20120713
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/goaccess/goaccess-%{V_dist}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       goaccess.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  ncurses, glib2, geoip
-PreReq:       ncurses, glib2, geoip
+BuildPreReq:  ncurses, glib, geoip
+PreReq:       ncurses, glib, geoip
 
 %description
     GoAccess is an open source real-time Apache web log analyzer and

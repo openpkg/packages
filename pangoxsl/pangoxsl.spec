@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.6.0.3
-Release:      20080101
+Release:      20120713
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       pangoxsl.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, pango
-PreReq:       glib2, pango
+BuildPreReq:  glib, pango
+PreReq:       glib, pango
 
 %description
     PangoXSL is a library that implements several of the inline

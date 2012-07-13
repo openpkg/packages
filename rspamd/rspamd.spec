@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      %{V_opkg}
-Release:      20110227
+Release:      20120713
 
 #   list of sources
 Source0:      http://bitbucket.org/vstakhov/rspamd/downloads/rspamd-%{V_dist}.tar.gz
@@ -46,8 +46,8 @@ Patch0:       rspamd.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cmake, perl
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  lua, pcre, glib2, gmime, libevent, libjudy
-PreReq:       lua, pcre, glib2, gmime, libevent, libjudy
+BuildPreReq:  lua, pcre, glib, gmime, libevent, libjudy
+PreReq:       lua, pcre, glib, gmime, libevent, libjudy
 
 %description
     Rspamd is an anti-spam system designed to work faster than

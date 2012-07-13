@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.24
-Release:      20100314
+Release:      20120713
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       libnids.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, config, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, libnet, libpcap
-PreReq:       glib2, libnet, libpcap
+BuildPreReq:  glib, libnet, libpcap
+PreReq:       glib, libnet, libpcap
 
 %description
     Libnids is an implementation of an E-component of Network Intrusion

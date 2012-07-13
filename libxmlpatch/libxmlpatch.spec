@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XML
 License:      LGPL
 Version:      0.3.3
-Release:      20111126
+Release:      20120713
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlpatch/libxmlpatch-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       libxmlpatch.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libxml, glib2, check
-PreReq:       libxml, glib2, check
+BuildPreReq:  libxml, glib, check
+PreReq:       libxml, glib, check
 
 %description
     Extensible Markup Language (XML) documents are widely used as
