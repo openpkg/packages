@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20120518
+Release:      20120714
 
 #   package options
 %option       with_fsl      yes
@@ -125,7 +125,6 @@ PreReq:       sasl
         --mandir=%{l_prefix}/man \
 %if "%{with_db}" == "yes"
         --with-berkeley-db="db.h:%{l_prefix}/include:%{l_prefix}/lib:db" \
-        --with-dbm=db45 \
 %else
         --without-berkeley-db \
 %endif
