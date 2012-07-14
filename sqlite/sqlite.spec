@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20120625
+Release:      20120714
 
 #   package options
 %option       with_debug           no
@@ -261,7 +261,7 @@ PreReq:       java, JAVA-JDK
     if [ $1 -eq 1 ]; then : ;
         #   optionally unlink from ODBC
 %if "%{with_odbc}" == "yes"
-        $RPM_INSTALL_PREFIX/bin/odbcinst -u -s -l -n "SQLite3 DataSource" >/dev/null 2>&1 || true
+        $RPM_INSTALL_PREFIX/bin/odbcinst -u -s -l -n "SQLite3" >/dev/null 2>&1 || true
 %endif
     fi
 
