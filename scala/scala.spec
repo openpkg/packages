@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20120414
+Release:      20120714
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{V_dist}.tgz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog scala = {
         version   = %{V_dist}
         url       = http://www.scala-lang.org/downloads
-        regex     = scala-(__VER__(?:\.final)?)\.(tgz|tar\.gz)
+        regex     = scala-(\d+\.\d+\.\d+(?:\.final)?)\.(tgz|tar\.gz)
     }
 
 %prep
