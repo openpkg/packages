@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Building
 License:      GPL
 Version:      0.27
-Release:      20120713
+Release:      20120715
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
