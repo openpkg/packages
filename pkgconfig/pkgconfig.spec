@@ -65,17 +65,15 @@ PreReq:       glib
         configure glib/configure
 
 %build
-    libs=""
-    case "%{l_platform -t}" in
-        *-freebsd* ) libs="-pthread" ;;
-    esac
+    glib_cflags="%{l_cppflags glib .} -I%{l_prefix}/lib/glib/include"
+    glib_libs="%{l_ldflags} -lglib -lintl -liconv -lpcre"
+    glib_libs="$glib_libs `grep '^Libs\.private:' %{l_prefix}/lib/pkgconfig/glib-2.0.pc | sed -e 's;.*:;;'`"
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="$libs" \
-    GLIB_CFLAGS="%{l_cppflags glib .} -I%{l_prefix}/lib/glib/include" \
-    GLIB_LIBS="%{l_ldflags} -lglib -lintl -liconv -lpcre" \
+    GLIB_CFLAGS="$glib_cflags" \
+    GLIB_LIBS="$glib_libs" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
