@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        LDAP
 License:      Apache
 Version:      %{V_major}.%{V_minor}
-Release:      20100410
+Release:      20120715
 
 #   list of sources
 Source0:      http://www.apache.org/dist/directory/apacheds/unstable/%{V_major}/%{V_major}.%{V_minor}/apacheds-%{V_major}.%{V_minor}.tar.gz
@@ -47,7 +47,7 @@ Patch0:       apacheds.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     The Apache Directory Server is an LDAP server which has been
