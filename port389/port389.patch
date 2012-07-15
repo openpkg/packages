@@ -311,3 +311,15 @@ Index: lib/ldaputil/encode.c
  #include <string.h>
  #include <ldaputil/certmap.h>
  #include <ldaputil/encode.h>
+Index: ldap/servers/slapd/tools/ldclt/ldclt.c
+--- ldap/servers/slapd/tools/ldclt/ldclt.c.orig	2012-06-27 18:57:12.000000000 +0200
++++ ldap/servers/slapd/tools/ldclt/ldclt.c	2012-07-15 13:43:22.000000000 +0200
+@@ -1328,7 +1328,7 @@
+       oflags = O_APPEND|O_WRONLY|O_CREAT;			/*JLS 05-04-01*/
+     else							/*JLS 05-04-01*/
+       oflags = O_EXCL|O_WRONLY|O_CREAT;				/*JLS 05-04-01*/
+-#if !defined(_WIN32) && !defined(OSF1) && !defined(__LP64__) && !defined(_LP64)				/*JLS 05-04-01*/
++#if defined (O_LARGEFILE) && !defined(_WIN32) && !defined(OSF1) && !defined(__LP64__) && !defined(_LP64)				/*JLS 05-04-01*/
+     oflags |= O_LARGEFILE;					/*JLS 05-04-01*/
+ #endif								/*JLS 03-04-01*/
+     mctx.genldifFile = open (mctx.genldifName, oflags, 0666);	/*JLS 05-04-01*/

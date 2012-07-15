@@ -39,7 +39,7 @@ Source0:      http://port389.org/sources/389-ds-base-%{version}.tar.bz2
 Patch0:       port389.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  nspr, nss, svrcore, mozldap, sasl, db, icu, snmp, kerberos, pcre
 PreReq:       nspr, nss, svrcore, mozldap, sasl, db, icu, snmp, kerberos, pcre
@@ -77,10 +77,6 @@ PreReq:       nspr, nss, svrcore, mozldap, sasl, db, icu, snmp, kerberos, pcre
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-nspr-inc=%{l_prefix}/include/nspr \
-        --with-nspr-lib=%{l_prefix}/lib/nspr \
-        --with-nss-inc=%{l_prefix}/include/nss \
-        --with-nss-lib=%{l_prefix}/lib/nss \
         --with-ldapsdk-inc=%{l_prefix}/include/mozldap/ldap \
         --with-ldapsdk-lib=%{l_prefix}/lib \
         --with-ldapsdk-bin=%{l_prefix}/bin \
