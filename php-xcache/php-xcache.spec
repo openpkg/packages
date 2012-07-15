@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_opkg}
-Release:      20120712
+Release:      20120715
 
 #   package options
 %option       with_apache  yes
@@ -94,7 +94,6 @@ PreReq:       apache, apache-php
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/php-xcache \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/php-xcache \
         $RPM_BUILD_ROOT%{l_prefix}/share/php-xcache
 
     #   install module
