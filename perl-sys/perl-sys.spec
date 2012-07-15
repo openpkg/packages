@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120616
+Release:      20120715
 
 #   package options
 %option       with_pam   no
