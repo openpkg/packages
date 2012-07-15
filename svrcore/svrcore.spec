@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      4.0.4
-Release:      20090410
+Release:      20120715
 
 #   list of sources
 Source0:      http://ftp.mozilla.org/pub/mozilla.org/directory/svrcore/releases/%{version}/src/svrcore-%{version}.tar.bz2
+Patch0:       svrcore.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -63,6 +64,7 @@ PreReq:       nspr, nss
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
