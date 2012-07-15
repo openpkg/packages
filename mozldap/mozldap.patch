@@ -1,6 +1,6 @@
-Index: mozilla/directory/c-sdk/ldap/libraries/libprldap/Makefile.in
---- mozilla/directory/c-sdk/ldap/libraries/libprldap/Makefile.in.orig	2008-09-11 16:38:35 +0200
-+++ mozilla/directory/c-sdk/ldap/libraries/libprldap/Makefile.in	2009-04-09 23:27:31 +0200
+Index: c-sdk/ldap/libraries/libprldap/Makefile.in
+--- c-sdk/ldap/libraries/libprldap/Makefile.in.orig	2008-09-11 16:38:35 +0200
++++ c-sdk/ldap/libraries/libprldap/Makefile.in	2009-04-09 23:27:31 +0200
 @@ -57,12 +57,8 @@
  DISTHDIR	= $(DIST)/public/ldap
  HDIR		= $(topsrcdir)/ldap/include
@@ -23,9 +23,9 @@ Index: mozilla/directory/c-sdk/ldap/libraries/libprldap/Makefile.in
  endif
  
  $(DLLPRLDAP): $(OBJS) $(LIBDIR) $(PRLDAP_EXPORT_DEFS)
-Index: mozilla/directory/c-sdk/ldap/libraries/libssldap/Makefile.in
---- mozilla/directory/c-sdk/ldap/libraries/libssldap/Makefile.in.orig	2008-09-11 16:38:35 +0200
-+++ mozilla/directory/c-sdk/ldap/libraries/libssldap/Makefile.in	2009-04-09 23:29:29 +0200
+Index: c-sdk/ldap/libraries/libssldap/Makefile.in
+--- c-sdk/ldap/libraries/libssldap/Makefile.in.orig	2008-09-11 16:38:35 +0200
++++ c-sdk/ldap/libraries/libssldap/Makefile.in	2009-04-09 23:29:29 +0200
 @@ -218,7 +218,7 @@
   ifdef SO_FILES_TO_REMOVE
  	-$(RM) $(SO_FILES_TO_REMOVE)

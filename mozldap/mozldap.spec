@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        LDAP
 License:      MPL
-Version:      6.0.6
-Release:      20090410
+Version:      6.0.7
+Release:      20120715
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/directory/c-sdk/releases/v%{version}/src/mozldap-%{version}.tar.gz
@@ -68,7 +68,7 @@ PreReq:       nspr, nss, sasl
     %patch -p0
 
 %build
-    cd mozilla/directory/c-sdk
+    cd c-sdk
     %{l_shtool} subst \
         -e 's;^\(TARGETS[^=]*=.$(LIBRARY)\) $(SHARED_LIBRARY);\1;' \
         config/rules.mk
@@ -96,23 +96,17 @@ PreReq:       nspr, nss, sasl
         --disable-debug
     %{l_make} %{l_mflags} DLLLDAP="" DLLPRLDAP="" DLLLDIF="" DLLSSLDAP=""
     ( cd ldap/libraries/libssldap && %{l_make} %{l_mflags} libssldap60.a ) || exit $?
-    cp ldap/libraries/lib*/lib*.a ../../dist/lib/ >/dev/null 2>&1 || true
+    cp ldap/libraries/lib*/lib*.a ../dist/lib/ >/dev/null 2>&1 || true
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/mozldap \
         $RPM_BUILD_ROOT%{l_prefix}/include/mozldap/ldap \
-        $RPM_BUILD_ROOT%{l_prefix}/include/mozldap/ldap-private \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_shtool} install -c -m 644 \
-        mozilla/dist/lib/*.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+        c-sdk/ldap/libraries/lib*/lib*.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
-        mozilla/dist/public/ldap/*.h $RPM_BUILD_ROOT%{l_prefix}/include/mozldap/ldap/
-    %{l_shtool} install -c -m 644 \
-        mozilla/dist/public/ldap-private/*.h $RPM_BUILD_ROOT%{l_prefix}/include/mozldap/ldap-private/
-    %{l_shtool} install -c -m 644 \
-        mozilla/dist/etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/mozldap/
+        c-sdk/ldap/include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/mozldap/ldap/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e 's;@l_version@;%{version};' \
         %{SOURCE mozldap.pc} $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
