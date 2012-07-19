@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      6.5.0
-Release:      20120711
+Release:      20120719
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sugarcrm/SugarCE-%{version}.zip
@@ -45,6 +45,7 @@ Source4:      rc.sugarcrm
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache
+PreReq:       apache::with_mod_proxy = yes
 PreReq:       apache-extfwd
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
@@ -172,10 +173,7 @@ PreReq:       dcron
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/.htaccess' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/config*.php' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/sugarcrm.log' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/modules' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/custom' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/cache' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/upload'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/modules'
 
 %files -f files
 
