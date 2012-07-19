@@ -37,7 +37,7 @@
     cmd="$cmd --httpListenAddress=\"$jenkins_host\""
     cmd="$cmd --httpPort=\"$jenkins_port\""
     cmd="$cmd --httpsPort=\"-1\""
-    cmd="$cmd --ajpPort=\"-1\""
+    cmd="$cmd --ajp13Port=\"-1\""
     cmd="$cmd $jenkins_flags"
     ( eval "nohup $cmd </dev/null >>$jenkins_logfile 2>&1 &"
       echo $! >$jenkins_pidfile
