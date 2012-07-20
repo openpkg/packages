@@ -34,6 +34,9 @@ License:      AGPL
 Version:      6.5.0
 Release:      20120720
 
+#   package options
+%option       with_ldap  yes
+
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sugarcrm/SugarCE-%{version}.zip
 Source1:      sugarcrm-apache.conf
@@ -62,6 +65,9 @@ PreReq:       apache-php::with_imap = yes
 PreReq:       apache-php::with_curl = yes
 PreReq:       apache-php::with_json = yes
 PreReq:       apache-php::with_ctype = yes
+%if "%{with_ldap}" == "yes"
+PreReq:       apache-php::with_openldap = yes
+%endif
 PreReq:       php
 PreReq:       php::with_mysql = yes
 PreReq:       php::with_sendmail = yes
@@ -77,6 +83,9 @@ PreReq:       php::with_imap = yes
 PreReq:       php::with_curl = yes
 PreReq:       php::with_json = yes
 PreReq:       php::with_ctype = yes
+%if "%{with_ldap}" == "yes"
+PreReq:       php::with_openldap = yes
+%endif
 PreReq:       dcron
 
 %description
@@ -199,11 +208,12 @@ PreReq:       dcron
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc sugarcrm start"
           echo "   and initialize the SugarCRM database by connecting to:"
           echo "     http://127.0.0.1:8081/sugarcrm/install.php"
-          echo "   Then follow the interactive setup process and use the"
+          echo ""
+          echo "4. Then follow the interactive setup process and use the"
           echo "   following MySQL database information:"
-          echo "      database: sugarcrm"
-          echo "      username: sugarcrm"
-          echo "      password: sugarcrm"
+          echo "      Database: sugarcrm"
+          echo "      Username: sugarcrm"
+          echo "      Password: sugarcrm"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
