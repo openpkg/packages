@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      PHP
-Version:      5.4.4
-Release:      20120616
+Version:      5.4.5
+Release:      20120720
 
 #   package options
 %option       with_bc                   no
@@ -122,8 +122,8 @@ Source1:      php.ini
 Patch0:       php.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  pcre
 PreReq:       pcre
 %if "%{with_sqlite}" == "yes"
