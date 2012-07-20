@@ -39,6 +39,7 @@
 %define       V_html_selector_xpath     0.07
 %define       V_html_element_extended   1.18
 %define       V_html_tableextract       2.11
+%define       V_html_tableparser        0.38
 %define       V_css                     1.09
 %define       V_css_tiny                1.19
 %define       V_xml_dom                 1.44
@@ -99,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120626
+Release:      20120720
 
 #   package options
 %option       with_libxml            no
@@ -182,6 +183,7 @@ Source60:     http://www.cpan.org/authors/id/M/MS/MSISK/HTML-Element-Extended-%{
 Source61:     http://www.cpan.org/authors/id/M/MS/MSISK/HTML-TableExtract-%{V_html_tableextract}.tar.gz
 Source62:     http://www.cpan.org/authors/id/P/PE/PERIGRIN/XML-SAX-Writer-%{V_xml_sax_writer}.tar.gz
 Source63:     http://www.cpan.org/authors/id/R/RB/RBERJON/XML-Filter-BufferText-%{V_xml_filter_buffertext}.tar.gz
+Source64:     http://www.cpan.org/authors/id/D/DJ/DJERIUS/HTML-TableParser-%{V_html_tableparser}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -272,6 +274,7 @@ PreReq:       sablotron
     - HTML::TreeBuilder::Select (%{V_html_treebuilder_select})
     - HTML::Element::Extended (%{V_html_element_extended})
     - HTML::TableExtract (%{V_html_tableextract})
+    - HTML::TableParser (%{V_html_tableparser})
     - CSS (%{V_css})
     - CSS::Tiny (%{V_css_tiny})
     - SVG (%{V_svg})
@@ -562,6 +565,11 @@ PreReq:       sablotron
         url       = http://www.cpan.org/authors/id/R/RB/RBERJON/
         regex     = XML-Filter-BufferText-(__VER__)\.tar\.gz
     }
+    prog perl-xml:HTML-TableParser = {
+        version   = %{V_html_tableparser}
+        url       = http://www.cpan.org/authors/id/D/DJ/DJERIUS/
+        regex     = HTML-TableParser-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -630,6 +638,7 @@ PreReq:       sablotron
     %setup -q -T -D -a 61
     %setup -q -T -D -a 62
     %setup -q -T -D -a 63
+    %setup -q -T -D -a 64
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
     chmod u+w HTML-Prototype-Useful-*/Makefile.PL*
@@ -723,6 +732,7 @@ PreReq:       sablotron
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE61} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE62} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE63} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE64} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
