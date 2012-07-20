@@ -25,14 +25,14 @@
 Name:         php-mongodb
 Summary:      PHP MongoDB API
 URL:          http://pecl.php.net/package/mongo
-Vendor:       ?
+Vendor:       Mongo Community
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      1.2.10
-Release:      20120608
+Version:      1.2.11
+Release:      20120720
 
 #   package options
 %option       with_apache  no
