@@ -31,16 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
-Version:      1.34
-Release:      20080504
+Version:      1.35
+Release:      20120720
 
 #   list of sources
 Source0:      http://search.cpan.org/CPAN/authors/id/T/TL/TLINDEN/WWW-Dict-Leo-Org-%{version}.tar.gz
 Patch0:       leo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-db
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  perl, perl-db, perl-xml
+PreReq:       perl, perl-db, perl-xml
 
 %description
     This is a convenient command-line interface to the LEO
