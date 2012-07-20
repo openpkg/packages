@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      6.5.0
-Release:      20120719
+Release:      20120720
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sugarcrm/SugarCE-%{version}.zip
@@ -199,7 +199,11 @@ PreReq:       dcron
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc sugarcrm start"
           echo "   and initialize the SugarCRM database by connecting to:"
           echo "     http://127.0.0.1:8081/sugarcrm/install.php"
-          echo "   Then follow the interactive setup process..."
+          echo "   Then follow the interactive setup process and use the"
+          echo "   following MySQL database information:"
+          echo "      database: sugarcrm"
+          echo "      username: sugarcrm"
+          echo "      password: sugarcrm"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
