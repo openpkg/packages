@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         4.6.3
+%define       V_full         4.7.1
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20120321
+Release:      20120721
 
 #   package options
 %option       with_binutils  yes
@@ -50,11 +50,7 @@ Release:      20120321
 %option       with_multilib  no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-core-%{V_full}.tar.bz2
-Source1:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-g++-%{V_full}.tar.bz2
-Source2:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-objc-%{V_full}.tar.bz2
-Source3:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-java-%{V_full}.tar.bz2
-Source4:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-fortran-%{V_full}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc.patch
 
 #   build information
@@ -86,23 +82,11 @@ PreReq:       zlib
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
         regex     = gcc-(4\.\d+\.\d+)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
-        regex     = gcc-core-(\d+\.\d+\.\d+)\.tar\.bz2
+        regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
     %setup -q
-%if "%{with_cxx}" == "yes"
-    %setup -q -T -D -b 1
-%endif
-%if "%{with_objc}" == "yes"
-    %setup -q -T -D -b 2
-%endif
-%if "%{with_java}" == "yes"
-    %setup -q -T -D -b 3
-%endif
-%if "%{with_fortran}" == "yes"
-    %setup -q -T -D -b 4
-%endif
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
