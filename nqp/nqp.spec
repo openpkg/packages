@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot >= 4.3.0
-PreReq:       parrot >= 4.3.0
+BuildPreReq:  parrot >= 4.6.0
+PreReq:       parrot >= 4.6.0
 AutoReq:      no
 AutoReqProv:  no
 
