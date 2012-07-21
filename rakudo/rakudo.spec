@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, bison
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot >= 4.3.0, nqp, gmp, libffi
-PreReq:       parrot >= 4.3.0, nqp, gmp, libffi
+BuildPreReq:  parrot >= 4.6.0, nqp >= 2012.07, gmp, libffi
+PreReq:       parrot >= 4.6.0, nqp >= 2012.07, gmp, libffi
 AutoReq:      no
 AutoReqProv:  no
 
