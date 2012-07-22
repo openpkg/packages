@@ -40,3 +40,17 @@ Index: SConstruct
      },
      'os:win32': {
        'LIBS': ['winmm', 'ws2_32'],
+Index: build/all.gyp
+--- build/all.gyp.orig	2011-09-07 18:05:57.000000000 +0200
++++ build/all.gyp	2012-07-21 16:17:27.000000000 +0200
+@@ -8,10 +8,7 @@
+       'target_name': 'All',
+       'type': 'none',
+       'dependencies': [
+-        '../preparser/preparser.gyp:*',
+-        '../samples/samples.gyp:*',
+         '../src/d8.gyp:d8',
+-        '../test/cctest/cctest.gyp:*',
+       ],
+     }
+   ]
