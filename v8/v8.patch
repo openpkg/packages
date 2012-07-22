@@ -1,7 +1,7 @@
 Index: SConstruct
---- SConstruct.orig	2012-02-24 09:15:17.000000000 +0100
-+++ SConstruct	2012-02-24 09:16:50.000000000 +0100
-@@ -292,11 +292,7 @@
+--- SConstruct.orig	2012-05-19 15:32:33.000000000 +0200
++++ SConstruct	2012-07-22 11:35:51.000000000 +0200
+@@ -301,11 +301,7 @@
  V8_EXTRA_FLAGS = {
    'gcc': {
      'all': {
@@ -14,7 +14,7 @@ Index: SConstruct
                         '-Wnon-virtual-dtor']
      },
      'os:win32': {
-@@ -391,7 +387,7 @@
+@@ -405,7 +401,7 @@
  DTOA_EXTRA_FLAGS = {
    'gcc': {
      'all': {
@@ -23,7 +23,7 @@ Index: SConstruct
        'CCFLAGS': GCC_DTOA_EXTRA_CCFLAGS
      }
    },
-@@ -822,14 +818,14 @@
+@@ -851,14 +847,14 @@
        'LIBS': ['pthread'],
      },
      'os:freebsd': {
@@ -42,7 +42,7 @@ Index: SConstruct
        'LIBS': ['winmm', 'ws2_32'],
 Index: build/all.gyp
 --- build/all.gyp.orig	2011-09-07 18:05:57.000000000 +0200
-+++ build/all.gyp	2012-07-21 16:17:27.000000000 +0200
++++ build/all.gyp	2012-07-22 11:35:51.000000000 +0200
 @@ -8,10 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -54,3 +54,16 @@ Index: build/all.gyp
        ],
      }
    ]
+Index: tools/gyp/v8.gyp
+--- tools/gyp/v8.gyp.orig	2012-07-21 13:43:24.000000000 +0200
++++ tools/gyp/v8.gyp	2012-07-22 11:37:24.000000000 +0200
+@@ -220,6 +220,9 @@
+             '../../src',
+           ],
+           'sources': [
++            '<(SHARED_INTERMEDIATE_DIR)/libraries.cc',
++            '<(SHARED_INTERMEDIATE_DIR)/experimental-libraries.cc',
++            '../../src/snapshot-empty.cc',
+             '../../src/accessors.cc',
+             '../../src/accessors.h',
+             '../../src/allocation.cc',

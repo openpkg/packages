@@ -35,7 +35,7 @@ Version:      3.12.14
 Release:      20120722
 
 #   package options
-%option       with_gyp  no
+%option       with_gyp  yes
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/v8/v8-%{version}.tar.bz2
@@ -109,9 +109,7 @@ BuildPreReq:  scons
 %if "%{with_gyp}" == "yes"
     %{l_shtool} install -c -m 644 \
         out/native/obj.target/tools/gyp/libv8_base.a \
-        out/native/obj.target/tools/gyp/libv8_snapshot.a \
-        out/native/obj.target/tools/gyp/libv8_nosnapshot.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libv8.a
 %else
     %{l_shtool} install -c -m 644 \
         libv8.a \
