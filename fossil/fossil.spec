@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.21
-%define       V_dist  20111213135356
+%define       V_opkg  1.22
+%define       V_dist  20120317175325
 
 #   package information
 Name:         fossil
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20111214
+Release:      20120722
 
 #   list of sources
 Source0:      http://www.fossil-scm.org/download/fossil-src-%{V_dist}.tar.gz
@@ -65,13 +65,15 @@ PreReq:       openssl
     %setup -q -n fossil-src-%{V_dist}
 
 %build
+    echo "D 2012-07-22 00:00:00" >manifest
+    echo "0000000000" >manifest.uuid
     libs="-lz -lssl -lcrypto"
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lrt -lsocket -lnsl" ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags} -Dpqueue_insert=pqueue_insert_fossil" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs" \
     ./configure \
