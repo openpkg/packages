@@ -1,28 +1,19 @@
 Index: common.gypi
---- common.gypi.orig	2012-07-08 00:15:17.000000000 +0200
-+++ common.gypi	2012-07-11 10:05:36.000000000 +0200
-@@ -137,7 +137,7 @@
+--- common.gypi.orig	2012-07-19 19:01:56.000000000 +0200
++++ common.gypi	2012-07-22 14:02:09.000000000 +0200
+@@ -153,7 +153,7 @@
          ],
        }],
        [ 'OS=="linux" or OS=="freebsd" or OS=="openbsd" or OS=="solaris"', {
 -        'cflags': [ '-Wall', '-pthread', ],
 +        'cflags': [ '-pthread', ],
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions' ],
-         'ldflags': [ '-pthread', ],
+         'ldflags': [ '-pthread', '-rdynamic' ],
          'conditions': [
 Index: configure
---- configure.orig	2012-07-08 00:15:17.000000000 +0200
-+++ configure	2012-07-11 10:07:17.000000000 +0200
-@@ -291,7 +291,7 @@
-   # turn off strict aliasing if gcc < 4.6.0 unless it's llvm-gcc
-   # see http://gcc.gnu.org/bugzilla/show_bug.cgi?id=45883
-   # see http://code.google.com/p/v8/issues/detail?id=884
--  no_strict_aliasing = int(not(is_clang or cc_version >= (4,6,0)))
-+  no_strict_aliasing = b(False)
-   o['variables']['v8_no_strict_aliasing'] = no_strict_aliasing
-   o['variables']['node_no_strict_aliasing'] = no_strict_aliasing
- 
-@@ -345,9 +345,9 @@
+--- configure.orig	2012-07-19 19:01:56.000000000 +0200
++++ configure	2012-07-22 14:02:09.000000000 +0200
+@@ -332,9 +332,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
    if options.shared_v8_libname:
@@ -35,8 +26,8 @@ Index: configure
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2012-07-08 00:15:17.000000000 +0200
-+++ deps/npm/lib/build.js	2012-07-11 10:05:36.000000000 +0200
+--- deps/npm/lib/build.js.orig	2012-07-19 19:01:56.000000000 +0200
++++ deps/npm/lib/build.js	2012-07-22 14:02:09.000000000 +0200
 @@ -166,7 +166,7 @@
  
  function linkMans (pkg, folder, parent, gtop, cb) {
@@ -46,3 +37,15 @@ Index: deps/npm/lib/build.js
    asyncMap(pkg.man, function (man, cb) {
      if (typeof man !== "string") return cb()
      var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
+Index: tools/installer.js
+--- tools/installer.js.orig	2012-07-19 19:01:56.000000000 +0200
++++ tools/installer.js	2012-07-22 14:08:31.000000000 +0200
+@@ -130,7 +130,7 @@
+     // a bit annoying.  If it's a symlink, skip it.
+     var isSymlink = false;
+     var exists = true;
+-    var npmDir = path.resolve(node_prefix, 'lib/node_modules/npm');
++    var npmDir = path.resolve(path.join(dest_dir, node_prefix), 'lib/node_modules/npm');
+     try {
+       var st = fs.lstatSync(npmDir);
+       isSymlink = st.isSymbolicLink();
