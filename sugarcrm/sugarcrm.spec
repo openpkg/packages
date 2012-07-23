@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      6.5.0
-Release:      20120720
+Release:      20120723
 
 #   package options
 %option       with_ldap  yes
@@ -65,6 +65,7 @@ PreReq:       apache-php::with_imap = yes
 PreReq:       apache-php::with_curl = yes
 PreReq:       apache-php::with_json = yes
 PreReq:       apache-php::with_ctype = yes
+PreReq:       apache-php::with_tokenizer = yes
 %if "%{with_ldap}" == "yes"
 PreReq:       apache-php::with_openldap = yes
 %endif
@@ -83,6 +84,7 @@ PreReq:       php::with_imap = yes
 PreReq:       php::with_curl = yes
 PreReq:       php::with_json = yes
 PreReq:       php::with_ctype = yes
+PreReq:       php::with_tokenizer = yes
 %if "%{with_ldap}" == "yes"
 PreReq:       php::with_openldap = yes
 %endif
