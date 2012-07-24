@@ -31,18 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.49.9
-Release:      20120522
+Version:      20120724
+Release:      20120724
 
 #   list of sources
-Source0:      http://www.csync.org/files/csync-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/csync/csync-%{version}.tar.bz2
 Patch0:       csync.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  log4c, check, sqlite, iniparser, libsmbclient, argp
-PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp
+BuildPreReq:  log4c, check, sqlite, iniparser, libsmbclient, argp, libssh2
+PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp, libssh2
 
 %description
     CSync is a lightweight utility to synchronize files between two
@@ -61,11 +61,10 @@ PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp
     }
 
 %prep
-    %setup -q
+    %setup -q -n csync
     %patch -p0
 
 %build
-    mkdir build
     cd build
     cmake \
         -DCMAKE_BUILD_TYPE="Release" \
@@ -79,8 +78,10 @@ PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCLIENT_LINK_LIBRARIES="%{l_prefix}/lib/libargp.a" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DINIPARSER_INCLUDE_DIR="%{l_prefix}/include/iniparser/" \
-        -DINIPARSER_LIBRARY="%{l_prefix}/lib/libiniparser.a" \
+        -DINIPARSER_INCLUDE_DIRS="%{l_prefix}/include/iniparser" \
+        -DSQLITE3_INCLUDE_DIRS="%{l_prefix}/include" \
+        -DSQLITE3_LIBRARY="%{l_prefix}/lib/libsqlite3.a" \
+        -DLIBSSH_INCLUDE_DIRS="%{l_prefix}/include/libssh" \
         ..
     %{l_make} %{l_mflags}
 
