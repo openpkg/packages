@@ -1,12 +1,99 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-01-21 23:36:34.000000000 +0100
-+++ Makefile.in	2012-01-23 09:11:10.000000000 +0100
-@@ -221,7 +221,7 @@
+--- Makefile.in.orig	2012-07-21 21:22:09.000000000 +0200
++++ Makefile.in	2012-07-24 08:49:58.000000000 +0200
+@@ -225,7 +225,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
- ACLOCAL_AMFLAGS = -I m4
+ ACLOCAL_AMFLAGS = -I m4 
 -SUBDIRS = 3rdparty src include samples tools unittests java
 +SUBDIRS = 3rdparty src include tools
  DOCUMENTATION_FILES = documentation/Doxyfile*           \
               documentation/hamsterdb-main.jpg           \
               documentation/*.doc	              	    \
+Index: src/changeset.h
+--- src/changeset.h.orig	2012-07-21 21:22:06.000000000 +0200
++++ src/changeset.h	2012-07-24 08:49:58.000000000 +0200
+@@ -18,11 +18,7 @@
+ #ifndef HAM_CHANGESET_H__
+ #define HAM_CHANGESET_H__
+ 
+-#ifdef HAVE_MALLOC_H
+-#  include <malloc.h>
+-#else
+-#  include <stdlib.h>
+-#endif
++#include <stdlib.h>
+ 
+ #include "internal_fwd_decl.h"
+ #include "errorinducer.h"
+Index: src/hamsterdb.cc
+--- src/hamsterdb.cc.orig	2012-07-21 21:22:06.000000000 +0200
++++ src/hamsterdb.cc	2012-07-24 08:49:58.000000000 +0200
+@@ -12,11 +12,7 @@
+ 
+ #include "config.h"
+ 
+-#ifdef HAVE_MALLOC_H
+-#  include <malloc.h>
+-#else
+-#  include <stdlib.h>
+-#endif
++#include <stdlib.h>
+ #include <string.h>
+ 
+ #if HAM_ENABLE_REMOTE
+Index: src/mem.cc
+--- src/mem.cc.orig	2012-07-21 21:22:06.000000000 +0200
++++ src/mem.cc	2012-07-24 08:49:58.000000000 +0200
+@@ -15,11 +15,7 @@
+ #include <string.h>
+ #include <stack>
+ 
+-#ifdef HAVE_MALLOC_H
+-#  include <malloc.h>
+-#else
+-#  include <stdlib.h>
+-#endif
++#include <stdlib.h>
+ 
+ #include "db.h"
+ #include "error.h"
+Index: src/server/hamserver.cc
+--- src/server/hamserver.cc.orig	2012-07-21 21:22:06.000000000 +0200
++++ src/server/hamserver.cc	2012-07-24 08:49:58.000000000 +0200
+@@ -11,7 +11,7 @@
+ 
+ 
+ #include <stdio.h> /* needed for mongoose.h */
+-#include <malloc.h>
++#include <stdlib.h>
+ #include <string.h>
+ 
+ #include <mongoose/mongoose.h>
+Index: tools/config.c
+--- tools/config.c.orig	2012-07-21 21:22:06.000000000 +0200
++++ tools/config.c	2012-07-24 08:49:58.000000000 +0200
+@@ -12,7 +12,7 @@
+ #include <JSON_parser.h>
+ #include <stdio.h>
+ #include <string.h>
+-#include <malloc.h>
++#include <stdlib.h>
+ 
+ #include "config.h"
+ 
+Index: tools/hamzilla.c
+--- tools/hamzilla.c.orig	2012-07-21 21:22:06.000000000 +0200
++++ tools/hamzilla.c	2012-07-24 08:52:22.000000000 +0200
+@@ -246,7 +246,11 @@
+     /* umask(0); */
+ 
+     /* disassociate from process group */
++#if defined(__FreeBSD__)
++    setpgrp(0, 0);
++#elif defined(__linux__)
+     setpgrp();
++#endif
+ 
+     /* disassociate from control terminal */
+     if ((fd=open("dev/tty", O_RDWR)) >= 0) {

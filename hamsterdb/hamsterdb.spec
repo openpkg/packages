@@ -31,16 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      2.0.0
-Release:      20120123
+Version:      2.0.4
+Release:      20120724
 
 #   list of sources
 Source0:      http://hamsterdb.com/public/dl/hamsterdb-%{version}.tar.gz
 Patch0:       hamsterdb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  boost
+PreReq:       boost
 
 %description
     Hamsterdb Embedded Storage is a lightweight embedded "NoSQL"
@@ -61,6 +63,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lstdc++" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
