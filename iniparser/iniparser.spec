@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT-style
-Version:      3.0b
-Release:      20080401
+Version:      3.1
+Release:      20120724
 
 #   list of sources
-Source0:      http://ndevilla.free.fr/iniparser/iniparser%{version}.tar.gz
+Source0:      http://ndevilla.free.fr/iniparser/iniparser-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q -n iniparser%{version}
+    %setup -q -n iniparser
 
 %build
     %{l_make} %{l_mflags} \
