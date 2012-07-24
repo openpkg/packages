@@ -29,7 +29,7 @@
 %define       V_convert_scalar           1.1
 %define       V_convert_units            0.43
 %define       V_convert_uulib            1.34
-%define       V_convert_tnef             0.17
+%define       V_convert_tnef             0.18
 
 #   package information
 Name:         perl-conv
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120610
+Release:      20120724
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/Convert-ASN1-%{V_convert_asn1}.tar.gz
