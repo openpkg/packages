@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      6.5.0
-Release:      20120723
+Version:      6.5.2
+Release:      20120725
 
 #   package options
 %option       with_ldap  yes
@@ -98,7 +98,7 @@ PreReq:       dcron
 %track
     prog sugarcrm = {
         version   = %{version}
-        url       = http://www.sugarcrm.com/download-sugar-community-edition-free-0
+        url       = http://www.sugarforge.org/content/downloads/index-sugarcrm-sourceforge.php
         regex     = SugarCE-(\d+\.\d+\.\d+)\.zip
     }
 
