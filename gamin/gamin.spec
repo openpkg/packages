@@ -72,6 +72,7 @@ PreReq:       glib
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --libexecdir=%{l_prefix}/libexec/gamin \
         --without-python \
         --without-threads \
         --disable-more-warnings \
