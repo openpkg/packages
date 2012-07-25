@@ -39,8 +39,10 @@ Source0:      http://people.gnome.org/~veillard/gamin/sources/gamin-%{version}.t
 Patch0:       gamin.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  glib
+PreReq:       glib
 
 %description
     Gamin is a file and directory monitoring system defined to be a
