@@ -184,7 +184,12 @@ PreReq:       dcron
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/.htaccess' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/config*.php' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/sugarcrm.log' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/modules'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/modules' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/*/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/sugarcrm/*/*/*/*'
 
 %files -f files
 
