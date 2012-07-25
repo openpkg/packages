@@ -24,7 +24,7 @@
 #   package information
 Name:         gamin
 Summary:      Filesystem Alteration Monitor
-URL:          http://www.gnu.org/software/gamin/
+URL:          http://people.gnome.org/~veillard/gamin/
 Vendor:       Daniel Veillard et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.1.10
-Release:      20120610
+Release:      20120725
 
 #   list of sources
 Source0:      http://people.gnome.org/~veillard/gamin/sources/gamin-%{version}.tar.gz
