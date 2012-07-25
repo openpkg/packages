@@ -1,24 +1,33 @@
 Index: Makefile.in
 --- Makefile.in.orig	2008-11-24 16:25:07.000000000 +0100
-+++ Makefile.in	2012-07-25 13:23:55.000000000 +0200
++++ Makefile.in	2012-07-25 13:58:16.000000000 +0200
 @@ -309,7 +309,7 @@
  	-rm -f libtool
  install-pkgconfigDATA: $(pkgconfig_DATA)
  	@$(NORMAL_INSTALL)
 -	test -z "$(pkgconfigdir)" || $(MKDIR_P) "$(DESTDIR)$(pkgconfigdir)"
-+	test -z "$(DESTDIR)$(pkgconfigdir)" || $(MKDIR_P) "$(DESTDIR)$(pkgconfigdir)"
++	test -d "$(DESTDIR)$(pkgconfigdir)" || $(MKDIR_P) "$(DESTDIR)$(pkgconfigdir)"
  	@list='$(pkgconfig_DATA)'; for p in $$list; do \
  	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
  	  f=$(am__strip_dir) \
 Index: libgamin/Makefile.in
 --- libgamin/Makefile.in.orig	2008-11-24 16:25:07.000000000 +0100
-+++ libgamin/Makefile.in	2012-07-25 13:25:10.000000000 +0200
++++ libgamin/Makefile.in	2012-07-25 14:05:11.000000000 +0200
+@@ -239,7 +239,7 @@
+ 	gamin_sym.version
+ 
+ lib_LTLIBRARIES = libgamin-1.la libfam.la
+-gaminincludedir = $(includedir)/
++gaminincludedir = $(includedir)
+ gamininclude_HEADERS = \
+ 	fam.h
+ 
 @@ -302,7 +302,7 @@
  	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
  install-libLTLIBRARIES: $(lib_LTLIBRARIES)
  	@$(NORMAL_INSTALL)
 -	test -z "$(libdir)" || $(MKDIR_P) "$(DESTDIR)$(libdir)"
-+	test -z "$(DESTDIR)$(libdir)" || $(MKDIR_P) "$(DESTDIR)$(libdir)"
++	test -d "$(DESTDIR)$(libdir)" || $(MKDIR_P) "$(DESTDIR)$(libdir)"
  	@list='$(lib_LTLIBRARIES)'; for p in $$list; do \
  	  if test -f $$p; then \
  	    f=$(am__strip_dir) \
@@ -27,13 +36,22 @@ Index: libgamin/Makefile.in
  install-gaminincludeHEADERS: $(gamininclude_HEADERS)
  	@$(NORMAL_INSTALL)
 -	test -z "$(gaminincludedir)" || $(MKDIR_P) "$(DESTDIR)$(gaminincludedir)"
-+	test -z "$(DESTDIR)$(gaminincludedir)" || $(MKDIR_P) "$(DESTDIR)$(gaminincludedir)"
++	test -d "$(DESTDIR)$(gaminincludedir)" || $(MKDIR_P) "$(DESTDIR)$(gaminincludedir)"
  	@list='$(gamininclude_HEADERS)'; for p in $$list; do \
  	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
  	  f=$(am__strip_dir) \
+@@ -477,7 +477,7 @@
+ all-am: Makefile $(LTLIBRARIES) $(PROGRAMS) $(HEADERS)
+ installdirs:
+ 	for dir in "$(DESTDIR)$(libdir)" "$(DESTDIR)$(gaminincludedir)"; do \
+-	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
++	  test -d "$$dir" || $(MKDIR_P) "$$dir"; \
+ 	done
+ install: install-am
+ install-exec: install-exec-am
 Index: libgamin/gam_api.c
 --- libgamin/gam_api.c.orig	2007-08-27 12:21:03.000000000 +0200
-+++ libgamin/gam_api.c	2012-07-25 13:23:55.000000000 +0200
++++ libgamin/gam_api.c	2012-07-25 13:58:16.000000000 +0200
 @@ -14,6 +14,7 @@
  #include <sys/socket.h>
  #include <sys/un.h>
@@ -153,7 +171,7 @@ Index: libgamin/gam_api.c
      if (ret < 0) {
 Index: python/Makefile.in
 --- python/Makefile.in.orig	2008-11-24 16:25:07.000000000 +0100
-+++ python/Makefile.in	2012-07-25 13:23:55.000000000 +0200
++++ python/Makefile.in	2012-07-25 13:58:16.000000000 +0200
 @@ -53,7 +53,7 @@
  am__installdirs = "$(DESTDIR)$(pythondir)" "$(DESTDIR)$(pythondir)"
  pythonLTLIBRARIES_INSTALL = $(INSTALL)
@@ -174,7 +192,7 @@ Index: python/Makefile.in
  all: all-recursive
 Index: server/gam_channel.c
 --- server/gam_channel.c.orig	2007-07-04 15:36:49.000000000 +0200
-+++ server/gam_channel.c	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_channel.c	2012-07-25 13:58:16.000000000 +0200
 @@ -7,6 +7,7 @@
  #include <sys/stat.h>
  #include <sys/un.h>
@@ -303,7 +321,7 @@ Index: server/gam_channel.c
  #endif
 Index: server/gam_fs.c
 --- server/gam_fs.c.orig	2008-11-12 21:45:28.000000000 +0100
-+++ server/gam_fs.c	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_fs.c	2012-07-25 13:58:16.000000000 +0200
 @@ -7,6 +7,11 @@
  #include <string.h>
  #include <errno.h>
@@ -465,7 +483,7 @@ Index: server/gam_fs.c
  }
 Index: server/gam_kqueue.c
 --- server/gam_kqueue.c.orig	2007-07-04 15:50:41.000000000 +0200
-+++ server/gam_kqueue.c	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_kqueue.c	2012-07-25 13:58:16.000000000 +0200
 @@ -5,7 +5,8 @@
   *
   *     * http://techpubs.sgi.com/library/tpl/cgi-bin/getdoc.cgi?coll=0650&db=bks&fname=/SGI_Developer/books/IIDsktp_IG/sgi_html/ch08.html
@@ -822,7 +840,7 @@ Index: server/gam_kqueue.c
  }
 Index: server/gam_node.c
 --- server/gam_node.c.orig	2007-07-04 15:36:49.000000000 +0200
-+++ server/gam_node.c	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_node.c	2012-07-25 13:58:16.000000000 +0200
 @@ -23,6 +23,7 @@
  #include "gam_event.h"
  #include "gam_node.h"
@@ -842,7 +860,7 @@ Index: server/gam_node.c
      g_assert(node);
 Index: server/gam_node.h
 --- server/gam_node.h.orig	2007-07-04 15:36:49.000000000 +0200
-+++ server/gam_node.h	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_node.h	2012-07-25 13:58:16.000000000 +0200
 @@ -58,7 +58,7 @@
  void                  gam_node_set_is_dir          (GamNode         *node,
  						   gboolean        is_dir);
@@ -854,7 +872,7 @@ Index: server/gam_node.h
  
 Index: server/gam_poll_basic.c
 --- server/gam_poll_basic.c.orig	2007-07-04 15:46:29.000000000 +0200
-+++ server/gam_poll_basic.c	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_poll_basic.c	2012-07-25 13:58:16.000000000 +0200
 @@ -345,7 +345,7 @@
  #ifdef ST_MTIM_NSEC
  		GAM_DEBUG(DEBUG_INFO, "%d %d : %d %d\n", node->sbuf.st_mtim.tv_sec, node->sbuf.st_mtim.tv_nsec, sbuf.st_mtim.tv_sec, sbuf.st_mtim.tv_nsec);
@@ -866,7 +884,7 @@ Index: server/gam_poll_basic.c
  	}
 Index: server/gam_server.c
 --- server/gam_server.c.orig	2007-07-04 15:36:49.000000000 +0200
-+++ server/gam_server.c	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_server.c	2012-07-25 13:58:16.000000000 +0200
 @@ -32,7 +32,7 @@
  #include "gam_server.h"
  #include "gam_channel.h"
@@ -907,7 +925,7 @@ Index: server/gam_server.c
  gboolean
 Index: server/gam_subscription.c
 --- server/gam_subscription.c.orig	2007-07-04 15:36:49.000000000 +0200
-+++ server/gam_subscription.c	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_subscription.c	2012-07-25 13:58:16.000000000 +0200
 @@ -141,7 +141,7 @@
   * @param sub the GamSubscription
   * @returns The path being monitored.  It should not be freed.
@@ -919,7 +937,7 @@ Index: server/gam_subscription.c
      if (sub == NULL)
 Index: server/gam_subscription.h
 --- server/gam_subscription.h.orig	2007-07-04 15:36:49.000000000 +0200
-+++ server/gam_subscription.h	2012-07-25 13:23:55.000000000 +0200
++++ server/gam_subscription.h	2012-07-25 13:58:16.000000000 +0200
 @@ -21,7 +21,7 @@
  
  int                  gam_subscription_get_reqno    (GamSubscription *sub);
@@ -931,7 +949,7 @@ Index: server/gam_subscription.h
  
 Index: tests/testing.c
 --- tests/testing.c.orig	2007-07-04 15:36:49.000000000 +0200
-+++ tests/testing.c	2012-07-25 13:23:55.000000000 +0200
++++ tests/testing.c	2012-07-25 13:58:16.000000000 +0200
 @@ -376,11 +376,11 @@
          }
          printf("chmod %s to %s\n", arg, arg2);
