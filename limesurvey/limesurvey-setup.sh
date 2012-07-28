@@ -9,8 +9,6 @@ if [ $# -eq 0 ]; then
     echo "$prg:ERROR: invalid command line" 1>&2
     echo "$prg:USAGE: $prg install [<database-directory>]" 1>&2
     echo "$prg:USAGE: $prg uninstall" 1>&2
-    echo "$prg:USAGE: $prg backup [<dump-file>]" 1>&2
-    echo "$prg:USAGE: $prg restore [<dump-file>|<dump-number>]" 1>&2
     exit 1
 fi
 
