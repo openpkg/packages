@@ -5,7 +5,7 @@
 
 %config
     tomcat_enable="$openpkg_rc_def"
-    tomcat_flags="-Xmn256M -Xms512M -Xmx2048M -XX:PermSize=256m -XX:MaxPermSize=512m"
+    tomcat_flags="-Xmn256M -Xms512M -Xmx2048M"
     tomcat_home="@l_prefix@/libexec/tomcat"
     tomcat_log_prolog="true"
     tomcat_log_epilog="true"
