@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      0.8.4
-Release:      20120726
+Release:      20120729
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
@@ -69,13 +69,17 @@ PreReq:       openssl, libexecinfo, v8, zlib
         deps/npm/node_modules/semver/bin/semver \
         deps/npm/node_modules/which/bin/which \
         deps/npm/node_modules/nopt/bin/nopt.js
+    libs="-lexecinfo"
+    case "%{l_platform -t} " in
+        *-linux* ) libs="$libs -ldl" ;;
+    esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lexecinfo" \
+    LIBS="$libs" \
     %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
         --openssl-use-sys \
