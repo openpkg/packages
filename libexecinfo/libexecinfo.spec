@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        System
 License:      BSD
 Version:      1.1
-Release:      20100328
+Release:      20120729
 
 #   list of sources
 Source0:      ftp://ftp.freebsd.org/pub/FreeBSD/ports/local-distfiles/itetcu/libexecinfo-%{version}.tar.bz2
