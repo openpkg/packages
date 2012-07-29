@@ -34,6 +34,9 @@ License:      GPL
 Version:      1.2.2
 Release:      20120729
 
+#   package options
+%option       with_utempter  yes
+
 #   list of sources
 Source0:      https://github.com/downloads/keithw/mosh/mosh-%{version}.tar.gz
 Patch0:       mosh.patch
@@ -43,6 +46,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  protobuf, ncurses, zlib
 PreReq:       protobuf, ncurses, zlib
+%if "%{with_utempter}" == "yes"
+BuildPreReq:  libutempter
+PreReq:       libutempter
+%endif
 
 %description
     Mosh is a remote terminal application that allows roaming, supports
@@ -73,7 +80,11 @@ PreReq:       protobuf, ncurses, zlib
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --enable-compile-warnings=no \
+%if "%{with_utempter}" == "yes"
+        --with-utempter
+%else
         --without-utempter
+%endif
     %{l_make} %{l_mflags -O}
 
 %install
