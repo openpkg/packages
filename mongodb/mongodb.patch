@@ -1,6 +1,6 @@
 Index: SConstruct
---- SConstruct.orig	2012-05-08 16:51:28.000000000 +0200
-+++ SConstruct	2012-05-28 01:05:18.000000000 +0200
+--- SConstruct.orig	2012-06-04 15:42:54.000000000 +0200
++++ SConstruct	2012-07-29 20:37:38.000000000 +0200
 @@ -353,6 +353,8 @@
      installSetup.headers = True
      installSetup.libraries = True
@@ -52,7 +52,7 @@ Index: SConstruct
  
  try:
      umask = os.umask(022)
-@@ -951,10 +947,8 @@
+@@ -951,10 +947,10 @@
          else:
              myCheckLib( "v8" , True )
  
@@ -62,10 +62,12 @@ Index: SConstruct
 -        env.Append( LIBS=[ "execinfo" ] )
 +    myCheckLib( "execinfo", True )
 +    env.Append( LIBS=[ "execinfo" ] )
++    if linux:
++        env.Append( LIBS=[ "dl" ] )
  
      # Handle staticlib,staticlibpath options.
      staticlibfiles = []
-@@ -1144,7 +1138,7 @@
+@@ -1144,7 +1140,7 @@
  clientTests += [ clientEnv.Program( "bsondemo" , [ "bson/bsondemo/bsondemo.cpp" ] ) ]
  
  # dbtests test binary
@@ -75,8 +77,8 @@ Index: SConstruct
      testEnv.Alias( "test" , "test.exe" )
  perftest = testEnv.Program( "perftest", [ "dbtests/framework.cpp" , "dbtests/perf/perftest.cpp" ] )
 Index: distsrc/client/SConstruct
---- distsrc/client/SConstruct.orig	2012-05-08 16:51:28.000000000 +0200
-+++ distsrc/client/SConstruct	2012-05-28 01:05:18.000000000 +0200
+--- distsrc/client/SConstruct.orig	2012-06-04 15:42:54.000000000 +0200
++++ distsrc/client/SConstruct	2012-07-29 20:36:44.000000000 +0200
 @@ -46,7 +46,7 @@
      linux = True
  
@@ -86,20 +88,9 @@ Index: distsrc/client/SConstruct
      env.Append( LIBS=["pthread"] )
  if linux:
      env.Append( LINKFLAGS=" -Wl,--as-needed -Wl,-zdefs " )
-Index: third_party/pcre.py
---- third_party/pcre.py.orig	2012-05-08 16:51:28.000000000 +0200
-+++ third_party/pcre.py	2012-05-28 01:05:38.000000000 +0200
-@@ -34,6 +34,7 @@
- def configureSystem( env , fileLists , options ):
- 
-     env.Append( LIBS=[ "pcrecpp" ] )
-+    env.Append( LIBS=[ "pcre" ] )
- 
- 
- if __name__ == "__main__":
 Index: shell/utils.js
 --- shell/utils.js.orig	2012-06-04 15:42:54.000000000 +0200
-+++ shell/utils.js	2012-06-08 18:31:30.000000000 +0200
++++ shell/utils.js	2012-07-29 20:36:44.000000000 +0200
 @@ -615,7 +615,6 @@
  }*/
  
@@ -108,3 +99,14 @@ Index: shell/utils.js
      
      Thread = function(){
          this.init.apply( this, arguments );
+Index: third_party/pcre.py
+--- third_party/pcre.py.orig	2012-06-04 15:42:54.000000000 +0200
++++ third_party/pcre.py	2012-07-29 20:36:44.000000000 +0200
+@@ -34,6 +34,7 @@
+ def configureSystem( env , fileLists , options ):
+ 
+     env.Append( LIBS=[ "pcrecpp" ] )
++    env.Append( LIBS=[ "pcre" ] )
+ 
+ 
+ if __name__ == "__main__":
