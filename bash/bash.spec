@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 4.2
 %define       V_base_comp 42
-%define       V_plvl_raw  29
-%define       V_plvl_pad  029
+%define       V_plvl_raw  37
+%define       V_plvl_pad  037
 
 #   package information
 Name:         bash
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20120603
+Release:      20120729
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -73,6 +73,14 @@ Patch26:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_ba
 Patch27:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-027
 Patch28:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-028
 Patch29:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-029
+Patch30:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-030
+Patch31:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-031
+Patch32:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-032
+Patch33:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-033
+Patch34:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-034
+Patch35:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-035
+Patch36:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-036
+Patch37:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-037
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -131,6 +139,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0 -P 27
     %patch -p0 -P 28
     %patch -p0 -P 29
+    %patch -p0 -P 30
+    %patch -p0 -P 31
+    %patch -p0 -P 32
+    %patch -p0 -P 33
+    %patch -p0 -P 34
+    %patch -p0 -P 35
+    %patch -p0 -P 36
+    %patch -p0 -P 37
 
     #   ensure generated data is not re-generated on-the-fly
     sleep 1
