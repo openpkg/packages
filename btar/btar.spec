@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archive
 License:      GPL
-Version:      1.0.1
-Release:      20120610
+Version:      1.1
+Release:      20120730
 
 #   list of sources
 Source0:      http://vicerveza.homeunix.net/~viric/soft/btar/btar-%{version}.tar.gz
