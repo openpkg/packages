@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl              5.16
 %define       V_net_ssleay        1.36
-%define       V_crypt_ssleay      0.60
+%define       V_crypt_ssleay      0.60_01
 %define       V_io_socket_ssl     1.76
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120730
+Release:      20120731
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/Net-SSLeay-%{V_net_ssleay}.tar.gz
@@ -96,7 +96,7 @@ PreReq:       openssl, perl-ds, perl-mail
 
     ( cd Crypt-SSLeay-%{V_crypt_ssleay}
       %{l_shtool} subst \
-          -e 's;qw(/usr);qw(%{l_prefix});' \
+          -e 's;-lz;%{l_ldflags} -lz;' \
           Makefile.PL
     ) || exit $?
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
