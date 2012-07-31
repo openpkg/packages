@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20120714
+Release:      20120731
 
 #   package options
 %option       with_perl   no
@@ -232,8 +232,7 @@ PreReq:       java, JAVA-JDK
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
-          --prefix=%{l_prefix} \
-          --disable-shared
+          --prefix=%{l_prefix}
       %{l_make} %{l_mflags}
     ) || exit $?
 
