@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      6.5.2
-Release:      20120725
+Release:      20120731
 
 #   package options
 %option       with_ldap  yes
