@@ -77,7 +77,7 @@ BuildPreReq:  scons
     CXX="%{l_cxx} %{l_cxxflags -O} -I`pwd`/src %{l_cppflags}" \
     %{l_make} %{l_mflags} \
         native \
-        snapshot=on \
+        snapshot=off \
         werror=no \
         strictaliasing=off
 %else
