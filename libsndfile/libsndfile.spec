@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      1.0.25
-Release:      20110715
+Release:      20120805
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/libsndfile/files/libsndfile-%{version}.tar.gz
@@ -40,6 +40,8 @@ Source0:      http://www.mega-nerd.com/libsndfile/files/libsndfile-%{version}.ta
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  vorbis-libs, flac
+PreReq:       vorbis-libs, flac
 
 %description
     Libsndfile is a C library for reading and writing files containing
