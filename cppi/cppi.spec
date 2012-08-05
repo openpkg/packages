@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.16
-Release:      20120603
+Version:      1.17
+Release:      20120805
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/cppi/cppi-%{version}.tar.xz
