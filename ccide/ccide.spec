@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major  0.6.1
-%define       V_minor  1
+%define       V_major  0.6.2
+%define       V_minor  9
 
 #   package information
 Name:         ccide
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120712
+Release:      20120808
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
