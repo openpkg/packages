@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_chunky_png  1.2.5
+%define       V_chunky_png  1.2.6
 %define       V_oily_png    1.0.2
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0
-Release:      20120303
+Release:      20120808
 
 #   list of sources
 Source0:      http://rubygems.org/downloads/chunky_png-%{V_chunky_png}.gem
