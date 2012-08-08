@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_pkg   20110208
-%define       V_ksh   2011-02-08
-%define       V_init  2012-01-01
+%define       V_pkg   20120801
+%define       V_ksh   2012-08-01
+%define       V_init  2012-08-01
 
 #   package information
 Name:         ksh
@@ -35,9 +35,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
-License:      CPL
+License:      EPL
 Version:      %{V_pkg}
-Release:      20120109
+Release:      20120808
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
