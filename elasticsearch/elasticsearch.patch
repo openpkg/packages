@@ -1,0 +1,12 @@
+Index: bin/elasticsearch.in.sh
+--- bin/elasticsearch.in.sh.orig	2012-07-02 22:04:22.000000000 +0200
++++ bin/elasticsearch.in.sh	2012-08-08 19:36:25.000000000 +0200
+@@ -56,7 +56,7 @@
+ # JAVA_OPTS="$JAVA_OPTS -Xloggc:/var/log/elasticsearch/gc.log"
+ 
+ # Causes the JVM to dump its heap on OutOfMemory.
+-JAVA_OPTS="$JAVA_OPTS -XX:+HeapDumpOnOutOfMemoryError"
++#JAVA_OPTS="$JAVA_OPTS -XX:+HeapDumpOnOutOfMemoryError"
+ # The path to the heap dump location, note directory must exists and have enough
+ # space for a full heap dump.
+ #JAVA_OPTS="$JAVA_OPTS -XX:HeapDumpPath=$ES_HOME/logs/heapdump.hprof"
