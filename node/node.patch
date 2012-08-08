@@ -37,15 +37,3 @@ Index: deps/npm/lib/build.js
    asyncMap(pkg.man, function (man, cb) {
      if (typeof man !== "string") return cb()
      var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
-Index: tools/installer.js
---- tools/installer.js.orig	2012-07-19 19:01:56.000000000 +0200
-+++ tools/installer.js	2012-07-22 14:08:31.000000000 +0200
-@@ -130,7 +130,7 @@
-     // a bit annoying.  If it's a symlink, skip it.
-     var isSymlink = false;
-     var exists = true;
--    var npmDir = path.resolve(node_prefix, 'lib/node_modules/npm');
-+    var npmDir = path.resolve(path.join(dest_dir, node_prefix), 'lib/node_modules/npm');
-     try {
-       var st = fs.lstatSync(npmDir);
-       isSymlink = st.isSymbolicLink();
