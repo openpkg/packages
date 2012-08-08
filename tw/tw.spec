@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_here  20110208
-%define       V_init  2012-01-01
-%define       V_base  2011-02-08
+%define       V_here  20120801
+%define       V_init  2012-08-01
+%define       V_base  2012-08-01
 
 #   package information
 Name:         tw
@@ -35,9 +35,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
-License:      CPL
+License:      EPL
 Version:      %{V_here}
-Release:      20120109
+Release:      20120808
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
