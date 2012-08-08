@@ -9,3 +9,15 @@ Index: zzjson-1.1.0/src/zzjson_parse.c
  #define GETC()          config->getchar(config->ihandle)
  #define UNGETC(c)       config->ungetchar(c, config->ihandle)
  #define SKIPWS()        skipws(config)
+Index: JSON-DWIW-0.47/libjsonevt/fixup_config
+--- JSON-DWIW-0.47/libjsonevt/fixup_config.orig	2010-05-27 17:25:50.000000000 +0200
++++ JSON-DWIW-0.47/libjsonevt/fixup_config	2012-08-08 13:57:17.000000000 +0200
+@@ -2,7 +2,7 @@
+ 
+ perl_run=$1
+ 
+-if [ "x$perl_run" == "x" ]; then
++if [ "x$perl_run" = "x" ]; then
+     for p in /usr/local/bin/perl /usr/bin/perl; do
+ 	if [ -e $p ]; then
+ 	    perl_run=$p
