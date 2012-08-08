@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Audio
 License:      GPL/LGPL
 Version:      1.2.1
-Release:      20090228
+Release:      20120808
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/flac/flac-%{version}.tar.gz
+Patch0:       flac.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -61,6 +62,7 @@ PreReq:       vorbis-libs
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
