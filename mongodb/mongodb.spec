@@ -35,6 +35,7 @@ Version:      2.0.7
 Release:      20120809
 
 #   package options
+%option       with_v8   no
 %option       with_ssl  no
 
 #   list of sources
@@ -46,8 +47,12 @@ Patch0:       mongodb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, scons
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  boost, libexecinfo, v8, pcre, pcre::with_cxx = yes, snappy
-PreReq:       boost, libexecinfo, v8, pcre, pcre::with_cxx = yes, snappy
+BuildPreReq:  boost, libexecinfo, pcre, pcre::with_cxx = yes, snappy
+PreReq:       boost, libexecinfo, pcre, pcre::with_cxx = yes, snappy
+%if "%{with_v8}" == "yes"
+BuildPreReq:  v8
+PreReq:       v8
+%endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl, x509
 PreReq:       openssl, x509
@@ -97,7 +102,9 @@ PreReq:       openssl, x509
         --static \
         --use-system-pcre \
         --use-system-snappy \
+%if "%{with_v8}" == "yes"
         --usev8 \
+%endif
 %if "%{with_ssl}" == "yes"
         --ssl \
 %endif
