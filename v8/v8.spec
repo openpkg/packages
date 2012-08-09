@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      3.12.19
-Release:      20120805
+Release:      20120809
 
 #   package options
 %option       with_gyp  yes
