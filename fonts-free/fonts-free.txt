@@ -203,4 +203,10 @@
     Homepage:  http://en.wikipedia.org/wiki/Open_Sans
     Publisher: Ascender
     Author:    Steve Matteson
+  
+  o Font:      Source Sans Pro
+    Homepage:  http://blogs.adobe.com/typblography/2012/08/source-sans-pro.html
+               http://sourceforge.net/projects/sourcesans.adobe/ 
+    Publisher: Adobe
+    Author:    Adobe
 

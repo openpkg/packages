@@ -66,6 +66,7 @@
 %define       V_roboto        20111129
 %define       V_pt            20120211
 %define       V_opensans      20120215
+%define       V_sourcesans    1.033
 
 #   package information
 Name:         fonts-free
@@ -78,7 +79,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20120614
+Release:      20120809
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -129,11 +130,12 @@ Source44:     http://download.openpkg.org/components/versioned/fonts-free/PTSeri
 Source45:     http://download.openpkg.org/components/versioned/fonts-free/PTSans-%{V_pt}.zip
 Source46:     http://download.openpkg.org/components/versioned/fonts-free/PTMono-%{V_pt}.zip
 Source47:     http://download.openpkg.org/components/versioned/fonts-free/open-sans-%{V_opensans}.zip
-Source48:     fonts-free.txt
-Source49:     fonts-free.conf
+Source48:     http://switch.dl.sourceforge.net/sourcesans.adobe/SourceSansPro_FontsOnly-%{V_sourcesans}.zip
+Source49:     fonts-free.txt
+Source50:     fonts-free.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, cabextract
+BuildPreReq:  OpenPKG, openpkg >= 20120101, cabextract, infozip
 PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
 
 %description
@@ -348,6 +350,11 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = open-sans-(__VER__)\.zip
     }
+    prog fonts-free:source-sans = {
+        version   = %{V_sourcesans}
+        url       = http://sourceforge.net/projects/sourcesans.adobe/files/
+        regex     = SourceSansPro_FontsOnly-(__VER__)\.zip
+    }
 
 %prep
     (
@@ -396,6 +403,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     %setup -q -T -D -a 45
     %setup -q -T -D -a 46
     %setup -q -T -D -a 47
+    unzip -x %{SOURCE48}
 
 %build
 
@@ -664,6 +672,12 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/OpenSans
     cp OpenSans*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/OpenSans/
+
+    #   install font: Open Sans
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/SourceSans
+    cp SourceSans*/OTF/*.otf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/SourceSans/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
