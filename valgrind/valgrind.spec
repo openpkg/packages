@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_valgrind      3.7.0
-%define       V_valgrind_bsd  3.5.0-4
+%define       V_valgrind      3.8.0
+%define       V_valgrind_bsd  3.7.0-3
 
 #   package information
 Name:         valgrind
@@ -36,11 +36,11 @@ Class:        EVAL
 Group:        Debugging
 License:      Development
 Version:      %{V_valgrind}
-Release:      20111107
+Release:      20120810
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{V_valgrind}.tar.bz2
-Source1:      ftp://ftp.SpringDaemons.com/soft/valgrind-%{V_valgrind_bsd}.tar.bz2
+Source1:      ftp://ftp.SpringDaemons.com/soft/valgrind-freebsd-%{V_valgrind_bsd}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
@@ -81,7 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     case "%{l_platform -t}" in
         *-freebsd* )
             CC="/usr/bin/cc"
-            subdir="valgrind-%{V_valgrind_bsd}"
+            subdir="valgrind-freebsd-%{V_valgrind_bsd}"
             ;;
     esac
     cd $subdir
@@ -93,7 +93,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     subdir="valgrind-%{V_valgrind}"
     case "%{l_platform -t}" in
         *-freebsd* )
-            subdir="valgrind-%{V_valgrind_bsd}"
+            subdir="valgrind-freebsd-%{V_valgrind_bsd}"
             ;;
     esac
     ( cd $subdir
