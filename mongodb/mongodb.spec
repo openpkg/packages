@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      2.0.7
-Release:      20120809
+Release:      20120810
 
 #   package options
 %option       with_v8   no
