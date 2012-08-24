@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      8.17
-Release:      20120603
+Version:      8.19
+Release:      20120824
 
 #   package options
 %option       with_legacy  no
@@ -126,8 +126,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 %endif
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gsu'
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
