@@ -1,6 +1,6 @@
-Index: Business-PayPal-EWP-1.02/EWP.xs
---- Business-PayPal-EWP-1.02/EWP.xs.orig	2010-01-12 15:44:48.000000000 +0100
-+++ Business-PayPal-EWP-1.02/EWP.xs	2011-12-25 15:43:55.000000000 +0100
+Index: Business-PayPal-EWP-1.03/EWP.xs
+--- Business-PayPal-EWP-1.03/EWP.xs.orig	2010-01-12 15:44:48.000000000 +0100
++++ Business-PayPal-EWP-1.03/EWP.xs	2011-12-25 15:43:55.000000000 +0100
 @@ -123,22 +123,32 @@
  
  end:
@@ -87,9 +87,9 @@ Index: Business-PayPal-EWP-1.02/EWP.xs
      bool  verbose
 +    char* passPhrase
     
-Index: Business-PayPal-EWP-1.02/lib/Business/PayPal/EWP.pm
---- Business-PayPal-EWP-1.02/lib/Business/PayPal/EWP.pm.orig	2010-01-12 15:46:21.000000000 +0100
-+++ Business-PayPal-EWP-1.02/lib/Business/PayPal/EWP.pm	2011-12-25 15:38:28.000000000 +0100
+Index: Business-PayPal-EWP-1.03/lib/Business/PayPal/EWP.pm
+--- Business-PayPal-EWP-1.03/lib/Business/PayPal/EWP.pm.orig	2010-01-12 15:46:21.000000000 +0100
++++ Business-PayPal-EWP-1.03/lib/Business/PayPal/EWP.pm	2011-12-25 15:38:28.000000000 +0100
 @@ -14,17 +14,10 @@
  XSLoader::load('Business::PayPal::EWP', $VERSION);
  
