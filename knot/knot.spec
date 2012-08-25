@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.0.3
-Release:      20120421
+Version:      1.0.6
+Release:      20120825
 
 #   list of sources
 Source0:      http://public.nic.cz/files/knot-dns/knot-%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       liburcu, openssl
     prog knot = {
         version   = %{version}
         url       = http://www.knot-dns.cz/
-        regex     = knot-(__VER__)\.tar\.gz
+        regex     = knot-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
