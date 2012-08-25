@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libevent     2.0.19
+%define       V_libevent     2.0.20
 %define       V_libeventxx   1.0.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_libevent}
-Release:      20120504
+Release:      20120825
 
 #   list of sources
 Source0:      https://github.com/downloads/libevent/libevent/libevent-%{V_libevent}-stable.tar.gz
