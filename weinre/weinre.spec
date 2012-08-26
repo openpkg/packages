@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg  2.0.0.pre.20120629
+%define       V_opkg  2.0.0pre20120629
 %define       V_dist  2.0.0-pre-H41DGW8S-incubating
 
 #   package information
