@@ -65,7 +65,7 @@
 %define       V_ubuntu        0.69
 %define       V_roboto        20111129
 %define       V_pt            20120211
-%define       V_opensans      20120215
+%define       V_opensans      20120829
 %define       V_sourcesans    1.034
 
 #   package information
@@ -79,7 +79,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20120824
+Release:      20120829
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -130,9 +130,10 @@ Source44:     http://download.openpkg.org/components/versioned/fonts-free/PTSeri
 Source45:     http://download.openpkg.org/components/versioned/fonts-free/PTSans-%{V_pt}.zip
 Source46:     http://download.openpkg.org/components/versioned/fonts-free/PTMono-%{V_pt}.zip
 Source47:     http://download.openpkg.org/components/versioned/fonts-free/open-sans-%{V_opensans}.zip
-Source48:     http://switch.dl.sourceforge.net/sourcesans.adobe/SourceSansPro_FontsOnly-%{V_sourcesans}.zip
-Source49:     fonts-free.txt
-Source50:     fonts-free.conf
+Source48:     http://download.openpkg.org/components/versioned/fonts-free/open-sans-condensed-%{V_opensans}.zip
+Source49:     http://switch.dl.sourceforge.net/sourcesans.adobe/SourceSansPro_FontsOnly-%{V_sourcesans}.zip
+Source50:     fonts-free.txt
+Source51:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, cabextract, infozip
@@ -403,7 +404,8 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     %setup -q -T -D -a 45
     %setup -q -T -D -a 46
     %setup -q -T -D -a 47
-    unzip -x %{SOURCE48}
+    unzip -o -x %{SOURCE48}
+    unzip -o -x %{SOURCE49}
 
 %build
 
