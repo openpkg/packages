@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 2.99
-%define       V_minor 6
+%define       V_major 5.1
+%define       V_minor 1
 
 #   package information
 Name:         libgda
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20120828
 
 #   package options
 %option       with_sqlite  yes
@@ -48,7 +48,7 @@ Release:      20120713
 %option       with_ldap    no
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/libgda-%{version}.tar.gz
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/libgda-%{version}.tar.xz
 Patch0:       libgda.patch
 
 #   build information
