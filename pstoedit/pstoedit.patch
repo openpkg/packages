@@ -22,14 +22,3 @@ Index: src/Makefile.in
  libpstoedit_la_LDFLAGS = -no-undefined
  pstoedit_SOURCES = cmdmain.cpp
  pstoedit_LDFLAGS = -no-undefined -L. libpstoedit.la ${LIBLD_LDFLAGS}
-Index: src/drvswf.cpp
---- src/drvswf.cpp.orig	2009-06-21 17:10:21.000000000 +0200
-+++ src/drvswf.cpp	2010-05-07 16:01:51.000000000 +0200
-@@ -32,7 +32,6 @@
- //static bool cubic = false;
- 
- #include "mingpp.h"
--#include "ming_config.h"
- 
- #if defined(_WIN32)
- extern "C" {
