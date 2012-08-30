@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20110123
+Release:      20120830
 
 #   build options
 %option       with_pop       yes
@@ -159,7 +159,7 @@ PreReq:       slang
     %patch -p1 -P 3
 %endif
 %if "%{with_sidebar}" == "yes"
-    %patch -p0 -P 4
+    %patch -p1 -P 4
 %endif
     %patch -p0 -P 5
     %{l_shtool} subst \
