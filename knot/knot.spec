@@ -31,14 +31,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.0.6
-Release:      20120825
+Version:      1.1.0
+Release:      20120901
 
 #   list of sources
 Source0:      http://public.nic.cz/files/knot-dns/knot-%{version}.tar.gz
 Source1:      knot.conf
 Source2:      rc.knot
-Patch0:       knot.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
@@ -60,7 +59,6 @@ PreReq:       liburcu, openssl
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure program
