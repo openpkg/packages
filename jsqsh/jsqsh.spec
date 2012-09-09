@@ -25,7 +25,7 @@
 %define       V_jsqsh         1.4
 %define       V_jdbc_mysql    5.1.21
 %define       V_jdbc_pgsql    9.1-902
-%define       V_jdbc_h2       2012-07-13
+%define       V_jdbc_h2       2012-09-09
 
 #   package information
 Name:         jsqsh
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        RDBMS
 License:      GPL
 Version:      %{V_jsqsh}
-Release:      20120713
+Release:      20120909
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/jsqsh/jsqsh-%{V_jsqsh}-bin.zip
