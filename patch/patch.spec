@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Patching
 License:      GPL
-Version:      2.6.1
-Release:      20091230
+Version:      2.7
+Release:      20120913
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
@@ -59,8 +59,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
-    chmod a+x install-sh
-    echo '#!' >update-version.sh
     echo "ac_cv_func_setmode=\${ac_cv_func_setmode=no}" >config.cache
     false=`%{l_shtool} path false`
     echo "ac_cv_path_ed_PROGRAM=\${ac_cv_path_ed_PROGRAM=$false}" >>config.cache
@@ -76,6 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
