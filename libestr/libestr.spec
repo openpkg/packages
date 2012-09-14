@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libaries
 License:      LGPL
-Version:      0.1.3
-Release:      20120706
+Version:      0.1.4
+Release:      20120914
 
 #   list of sources
 Source0:      http://libestr.adiscon.com/files/download/libestr-%{version}.tar.gz
