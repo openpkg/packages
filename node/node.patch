@@ -37,3 +37,15 @@ Index: deps/npm/lib/build.js
    asyncMap(pkg.man, function (man, cb) {
      if (typeof man !== "string") return cb()
      var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
+Index: tools/install.py
+--- tools/install.py.orig	2012-09-11 20:08:07.000000000 +0200
++++ tools/install.py	2012-09-15 12:03:31.000000000 +0200
+@@ -191,7 +191,7 @@
+           'deps/uv/include/uv-private/uv-unix.h',
+           'deps/uv/include/uv-private/uv-win.h'],
+           'include/node/uv-private/')
+-  action(['doc/node.1'], 'share/man/man1/')
++  action(['doc/node.1'], 'man/man1/')
+   action(['out/Release/node'], 'bin/node')
+ 
+   # install unconditionally, checking if the platform supports dtrace doesn't
