@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_zip    20120410
-%define       V_subdir badc2fe/
+%define       V_zip    20120915
+%define       V_subdir 211a219
 
 #   package information
 Name:         js2coffee
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Languages
 License:      BSD
 Version:      %{V_zip}
-Release:      20120410
+Release:      20120915
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/js2coffee/js2coffee-%{V_zip}.zip
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node, node-underscore, coffeescript
         $RPM_BUILD_ROOT%{l_prefix}/lib/js2coffee
     %{l_shtool} install -c -m 755 \
         -e 's;/lib;/lib/js2coffee;g' \
-        -e 's;/usr/bin/env node;%{l_prefix}/bin/node;' \
+        -e 's;/usr/bin/env coffee;%{l_prefix}/bin/coffee;' \
         bin/js2coffee $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         lib/*.js lib/*.coffee \
