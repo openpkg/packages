@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.8.3
-Release:      20120713
+Version:      4.8.6
+Release:      20120915
 
 #   list of sources
 Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
@@ -75,7 +75,8 @@ PreReq:       ncurses, glib, pcre, gettext
         --without-gnome \
         --without-edit \
         --disable-nls \
-        --with-vfs
+        --with-vfs \
+        --disable-vfs-sftp
     %{l_make} %{l_mflags -O}
 
 %install
