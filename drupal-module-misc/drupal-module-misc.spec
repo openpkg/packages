@@ -70,7 +70,7 @@
 %define       V_module_fasttoggle          6.x-1.5
 %define       V_module_fckeditor           6.x-2.3
 %define       V_module_feedapi             6.x-1.8
-%define       V_module_filebrowser         6.x-1.4
+%define       V_module_filebrowser         6.x-2.1
 %define       V_module_fileframework       6.x-1.4
 %define       V_module_fivestar            6.x-1.20
 %define       V_module_flag_content        6.x-1.x-dev
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20120913
+Release:      20120918
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
