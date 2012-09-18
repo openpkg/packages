@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      20120710
-Release:      20120711
+Version:      20120917
+Release:      20120918
 
 #   list of sources
 Source0:      http://closure-compiler.googlecode.com/files/compiler-%{version}.tar.gz
