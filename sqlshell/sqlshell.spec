@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_sqlshell      0.7.3
+%define       V_sqlshell      0.8.1
 %define       V_jdbc_mysql    5.1.22
 %define       V_jdbc_pgsql    9.1-902
 %define       V_jdbc_h2       2012-09-09
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_sqlshell}
-Release:      20120912
+Release:      20120919
 
 #   list of sources
-Source0:      http://cloud.github.com/downloads/bmc/sqlshell/sqlshell-%{V_sqlshell}-install.jar
+Source0:      http://cloud.github.com/downloads/bmc/sqlshell/sqlshell-%{V_sqlshell}-installer.jar
 Source1:      http://www.h2database.com/h2-%{V_jdbc_h2}.zip
 Source2:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
 Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc4.jar
@@ -61,8 +61,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog sqlshell = {
         version   = %{V_sqlshell}
-        url       = https://github.com/bmc/sqlshell/downloads
-        regex     = release-(__VER__)\.zip
+        url       = http://github.com/bmc/sqlshell/downloads
+        regex     = sqlshell-(__VER__)-installer\.jar
     }
     prog sqlshell:jdbc-mysql = {
         version   = %{V_jdbc_mysql}
