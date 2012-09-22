@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         4.8
 %define       V_comp         48
-%define       V_snap         20120715
+%define       V_snap         20120916
 
 #   package information
 Name:         gcc48
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20120721
+Release:      20120922
 
 #   package options
 %option       with_binutils  yes
