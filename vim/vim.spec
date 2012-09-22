@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.3
 %define       V_vs  73
-%define       V_pl  524
+%define       V_pl  532
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20120623
+Release:      20120922
 
 #   package options
 %option       with_features   normal
@@ -578,6 +578,14 @@ Patch621:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.521
 Patch622:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.522
 Patch623:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.523
 Patch624:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.524
+Patch625:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.525
+Patch626:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.526
+Patch627:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.527
+Patch628:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.528
+Patch629:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.529
+Patch630:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.530
+Patch631:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.531
+Patch632:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.532
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
@@ -628,7 +636,7 @@ BuildPreReq:  autoconf
     %setup -q -c
     %patch -p0
 %if "%{with_shell}" == "yes"
-    %patch -p0 -d vim73 -P 1
+    %patch -p0 -d vim%{V_vs} -P 1
 %endif
 
     #   apply bundle patchsets
