@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_memcache           3.0.6
+%define       V_memcache           3.0.7
 %define       V_memcached          2.1.0
 
 #   package information
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      20120304
-Release:      20120807
+Version:      20120923
+Release:      20120923
 
 #   package options
 %option       with_apache  no
