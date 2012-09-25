@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.10.1
-Release:      20120727
+Release:      20120925
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -75,9 +75,8 @@ PreReq:       libiconv, freetype, expat, libxml
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-freetype-config=%{l_prefix}/bin/freetype-config \
         --with-expat=%{l_prefix} \
-        --with-confdir=%{l_prefix}/etc/fontconfig \
+        --with-baseconfigdir=%{l_prefix}/etc/fontconfig \
         --with-cache-dir=%{l_prefix}/var/fontconfig \
         --disable-shared
     %{l_make} %{l_mflags -O}
