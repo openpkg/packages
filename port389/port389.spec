@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        LDAP
 License:      GPL
-Version:      1.2.11.14
-Release:      20120908
+Version:      1.2.11.15
+Release:      20120926
 
 #   list of sources
 Source0:      http://port389.org/sources/389-ds-base-%{version}.tar.bz2
