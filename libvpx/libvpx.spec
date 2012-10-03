@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.9.6
-Release:      20110403
+Version:      1.1.0
+Release:      20121003
 
 #   list of sources
 Source0:      http://webm.googlecode.com/files/libvpx-v%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, yasm
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -67,11 +67,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
     ../configure \
+        --as=yasm \
         --enable-pic \
         --enable-vp8 \
         --enable-postproc \
         --disable-examples \
         --disable-optimizations
+    %{l_make} %{l_mflags} asm_enc_offsets.asm
     %{l_make} %{l_mflags}
 
 %install
