@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      2.0.7
-Release:      20120810
+Release:      20121003
 
 #   package options
 %option       with_v8   no
@@ -117,8 +117,10 @@ PreReq:       openssl, x509
     for prg in \
         bsondump mongo mongobridge mongod mongodump mongoexport mongofiles \
         mongoimport mongorestore mongos mongosniff mongostat mongotop; do
-        %{l_shtool} install -c -s -m 755 \
-            $prg $RPM_BUILD_ROOT%{l_prefix}/bin/
+        if [ -x $prg ]; then
+            %{l_shtool} install -c -s -m 755 \
+                $prg $RPM_BUILD_ROOT%{l_prefix}/bin/
+        fi
     done
 
     #   install manual pages
