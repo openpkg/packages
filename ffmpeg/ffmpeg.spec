@@ -45,8 +45,8 @@ Patch0:       ffmpeg.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
-PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx
+BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
+PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
 
 %description
     FFmpeg is a toolkit of various audio and video codecs.
@@ -83,6 +83,7 @@ PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut,
         --enable-libmp3lame \
         --enable-libxvid \
         --enable-libtheora \
+        --enable-libopus \
         --enable-libgsm \
         --enable-libnut \
         --enable-libopenjpeg \
