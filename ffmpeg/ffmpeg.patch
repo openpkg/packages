@@ -1,42 +1,30 @@
 Index: configure
---- configure.orig	2012-05-25 20:02:15.000000000 +0200
-+++ configure	2012-05-26 09:20:31.000000000 +0200
-@@ -3211,7 +3211,7 @@
-                         die "ERROR: libcelt version must be >= 0.11.0."; }
- enabled libfaac    && require2 libfaac "stdint.h faac.h" faacEncGetVersion -lfaac
+--- configure.orig	2012-09-28 03:37:35.000000000 +0200
++++ configure	2012-10-03 10:58:06.000000000 +0200
+@@ -3646,7 +3646,7 @@
+ flite_libs="-lflite_cmu_time_awb -lflite_cmu_us_awb -lflite_cmu_us_kal -lflite_cmu_us_kal16 -lflite_cmu_us_rms -lflite_cmu_us_slt -lflite_usenglish -lflite_cmulex -lflite"
+ enabled libflite   && require2 libflite "flite/flite.h" flite_init $flite_libs
  enabled libfreetype && require_pkg_config freetype2 "ft2build.h freetype/freetype.h" FT_Init_FreeType
 -enabled libgsm     && require  libgsm gsm/gsm.h gsm_create -lgsm
 +enabled libgsm     && require  libgsm gsm.h gsm_create -lgsm
+ enabled libilbc    && require  libilbc ilbc.h WebRtcIlbcfix_InitDecode -lilbc
  enabled libmodplug && require  libmodplug libmodplug/modplug.h ModPlug_Load -lmodplug
  enabled libmp3lame && require  "libmp3lame >= 3.98.3" lame/lame.h lame_set_VBR_quality -lmp3lame
- enabled libnut     && require  libnut libnut.h nut_demuxer_init -lnut
-@@ -3233,9 +3233,9 @@
+@@ -3673,9 +3673,9 @@
  enabled libvo_amrwbenc && require libvo_amrwbenc vo-amrwbenc/enc_if.h E_IF_init -lvo-amrwbenc
  enabled libvorbis  && require  libvorbis vorbis/vorbisenc.h vorbis_info_init -lvorbisenc -lvorbis -logg
  enabled libvpx     && {
 -    enabled libvpx_decoder && { check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
 +    enabled libvpx_decoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
-                                 die "ERROR: libvpx decoder version must be >=0.9.1"; }
--    enabled libvpx_encoder && { check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VPX_CQ" -lvpx ||
-+    enabled libvpx_encoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VPX_CQ" -lvpx ||
-                                 die "ERROR: libvpx encoder version must be >=0.9.6"; } }
+                                 die "ERROR: libvpx decoder must be installed and version must be >=0.9.1"; }
+-    enabled libvpx_encoder && { check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VP8E_SET_MAX_INTRA_BITRATE_PCT" -lvpx ||
++    enabled libvpx_encoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VP8E_SET_MAX_INTRA_BITRATE_PCT" -lvpx ||
+                                 die "ERROR: libvpx encoder version must be >=0.9.7"; } }
  enabled libx264    && require  libx264 x264.h x264_encoder_encode -lx264 &&
                        { check_cpp_condition x264.h "X264_BUILD >= 118" ||
-Index: doc/Makefile
---- doc/Makefile.orig	2012-05-25 20:02:15.000000000 +0200
-+++ doc/Makefile	2012-05-26 09:21:35.000000000 +0200
-@@ -46,7 +46,7 @@
- doc/%.pod: TAG = POD
- doc/%.pod: doc/%.texi $(GENTEXI)
- 	$(Q)$(TEXIDEP)
--	$(M)$(SRC_PATH)/doc/texi2pod.pl -Idoc $< $@
-+	perl $(M)$(SRC_PATH)/doc/texi2pod.pl -Idoc $< $@
- 
- doc/%.1: TAG = MAN
- doc/%.1: doc/%.pod $(GENTEXI)
 Index: libavcodec/libgsm.c
---- libavcodec/libgsm.c.orig	2012-05-25 20:02:15.000000000 +0200
-+++ libavcodec/libgsm.c	2012-05-26 09:20:31.000000000 +0200
+--- libavcodec/libgsm.c.orig	2012-09-28 03:37:35.000000000 +0200
++++ libavcodec/libgsm.c	2012-10-02 21:21:41.000000000 +0200
 @@ -27,7 +27,7 @@
  
  // The idiosyncrasies of GSM-in-WAV are explained at http://kbs.cs.tu-berlin.de/~jutta/toast.html
@@ -47,19 +35,19 @@ Index: libavcodec/libgsm.c
  #include "avcodec.h"
  #include "internal.h"
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2012-05-25 20:02:16.000000000 +0200
-+++ libavformat/tcp.c	2012-05-26 09:20:31.000000000 +0200
-@@ -29,6 +29,7 @@
+--- libavformat/tcp.c.orig	2012-09-28 03:37:35.000000000 +0200
++++ libavformat/tcp.c	2012-10-03 10:58:48.000000000 +0200
+@@ -27,6 +27,7 @@
+ #if HAVE_POLL_H
  #include <poll.h>
  #endif
- #include <sys/time.h>
 +#include <sys/socket.h>
  
  typedef struct TCPContext {
      int fd;
 Index: libavutil/common.h
---- libavutil/common.h.orig	2012-05-25 20:02:16.000000000 +0200
-+++ libavutil/common.h	2012-05-26 09:20:31.000000000 +0200
+--- libavutil/common.h.orig	2012-09-28 03:37:35.000000000 +0200
++++ libavutil/common.h	2012-10-02 21:21:41.000000000 +0200
 @@ -61,6 +61,10 @@
  #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
  #define FFALIGN(x, a) (((x)+(a)-1)&~((a)-1))
