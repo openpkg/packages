@@ -79,7 +79,9 @@ BuildPreReq:  scons
         native \
         snapshot=off \
         werror=no \
-        strictaliasing=off
+        component=static_library \
+        strictaliasing=off \
+        vfp3=off
 %else
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
