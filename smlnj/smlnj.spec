@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD-like
-Version:      110.74
-Release:      20120623
+Version:      110.75
+Release:      20121006
 
 #   list of sources
 Source0:      http://smlnj.cs.uchicago.edu/dist/working/%{version}/boot.sparc-unix.tgz
