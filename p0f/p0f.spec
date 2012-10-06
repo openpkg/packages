@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      LGPL
-Version:      3.05b
-Release:      20120512
+Version:      3.06b
+Release:      20121006
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f3/releases/p0f-%{version}.tgz
