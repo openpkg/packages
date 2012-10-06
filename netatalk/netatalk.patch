@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2012-01-12 10:11:55.000000000 +0100
-+++ configure	2012-01-16 19:37:59.000000000 +0100
-@@ -27051,6 +27051,7 @@
+--- configure.orig	2012-09-28 11:17:58.000000000 +0200
++++ configure	2012-10-06 10:03:51.000000000 +0200
+@@ -14134,6 +14134,7 @@
  	saved_CPPFLAGS="$CPPFLAGS"
          savedcflags="$CFLAGS"
          savedldflags="$LDFLAGS"
@@ -9,7 +9,7 @@ Index: configure
  	ICONV_CFLAGS=""
  	ICONV_LIBS=""
  
-@@ -27074,7 +27075,8 @@
+@@ -14157,7 +14158,8 @@
  
  
  	CFLAGS="$ICONV_CFLAGS $CFLAGS"
@@ -17,9 +17,9 @@ Index: configure
 +        LDFLAGS="$LDFLAGS $ICONV_LIBS"
 +        LIBS="$LIBS -liconv"
  
- 	{ echo "$as_me:$LINENO: checking for libiconv" >&5
- echo $ECHO_N "checking for libiconv... $ECHO_C" >&6; }
-@@ -27141,6 +27143,7 @@
+ 	{ $as_echo "$as_me:${as_lineno-$LINENO}: checking for libiconv" >&5
+ $as_echo_n "checking for libiconv... " >&6; }
+@@ -14199,6 +14201,7 @@
          else
  	    CFLAGS="$savedcflags"
  	    LDFLAGS="$savedldflags"
@@ -28,8 +28,8 @@ Index: configure
  	    ICONV_CFLAGS=""
  	    if test x"$withval" != x"no"; then
 Index: include/atalk/paths.h
---- include/atalk/paths.h.orig	2011-11-07 11:27:48.000000000 +0100
-+++ include/atalk/paths.h	2012-01-16 19:39:50.000000000 +0100
+--- include/atalk/paths.h.orig	2012-03-30 10:45:54.000000000 +0200
++++ include/atalk/paths.h	2012-10-06 13:49:15.000000000 +0200
 @@ -15,21 +15,8 @@
  
  
@@ -52,52 +52,14 @@ Index: include/atalk/paths.h
 +#undef _PATH_LOCKDIR
 +#define _PATH_LOCKDIR	"/var/run/"
  
+ 
  /*
-  * papd paths
-@@ -51,7 +38,7 @@
-  */
- #define _PATH_ATALKDEBUG	"/tmp/atalkd.debug"
- #define _PATH_ATALKDTMP		"atalkd.tmp"
--#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__)
-+#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__) || 1
- #  define _PATH_ATALKDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"atalkd.pid")
- #else
- #  define _PATH_ATALKDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"atalkd")
-@@ -61,7 +48,7 @@
-  * psorder paths
-  */
- #define _PATH_TMPPAGEORDER	"/tmp/psorderXXXXXX"
--#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__)
-+#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__) || 1
- #  define _PATH_PAPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"papd.pid")
- #else
- #  define _PATH_PAPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"papd")
-@@ -72,7 +59,7 @@
+@@ -37,7 +24,7 @@
   */
  #define _PATH_AFPTKT		"/tmp/AFPtktXXXXXX"
  #define _PATH_AFP_IPC       ATALKPATHCAT(_PATH_LOCKDIR,"afpd_ipc")
 -#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__)
 +#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__) || 1
- #  define _PATH_AFPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"afpd.pid")
+ #  define _PATH_NETATALK_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"netatalk.pid")
  #else
- #  define _PATH_AFPDLOCK	ATALKPATHCAT(_PATH_LOCKDIR,"afpd")
-@@ -82,7 +69,7 @@
-  * cnid_metad paths
-  */
- #if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__)
--#  define _PATH_CNID_METAD_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"cnid_metad.pid")
-+#  define _PATH_CNID_METAD_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"cnid_metad.pid") || 1
- #else
- #  define _PATH_CNID_METAD_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"cnid_metad")
- #endif
-Index: include/atalk/util.h
---- include/atalk/util.h.orig	2011-11-11 14:21:39.000000000 +0100
-+++ include/atalk/util.h	2012-01-16 19:37:59.000000000 +0100
-@@ -13,6 +13,7 @@
- 
- #include <sys/cdefs.h>
- #include <sys/types.h>
-+#include <sys/socket.h>
- #ifdef HAVE_UNISTD_H
- #include <unistd.h>
- #endif /* HAVE_UNISTD_H */
+ #  define _PATH_NETATALK_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"netatalk")
