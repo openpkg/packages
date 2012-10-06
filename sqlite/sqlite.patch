@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-05-14 05:12:27.000000000 +0200
-+++ Makefile.in	2012-05-14 20:54:52.000000000 +0200
-@@ -188,6 +188,21 @@
+--- Makefile.in.orig	2012-10-04 21:49:23.000000000 +0200
++++ Makefile.in	2012-10-06 09:57:10.000000000 +0200
+@@ -189,6 +189,21 @@
  #
  LIBOBJ = $(LIBOBJS$(USE_AMALGAMATION))
  
@@ -23,7 +23,7 @@ Index: Makefile.in
  
  # All of the source code files.
  #
-@@ -324,6 +339,8 @@
+@@ -325,6 +340,8 @@
  SRC += \
    $(TOP)/ext/rtree/rtree.h \
    $(TOP)/ext/rtree/rtree.c
@@ -42,24 +42,23 @@ Index: Makefile.in
  # Rules to build the 'testfixture' application.
  #
 Index: configure
---- configure.orig	2012-05-14 05:12:27.000000000 +0200
-+++ configure	2012-05-14 20:54:38.000000000 +0200
-@@ -6008,11 +6008,7 @@
- if $ac_preproc_ok; then
-   :
+--- configure.orig	2012-10-04 21:49:23.000000000 +0200
++++ configure	2012-10-06 13:47:41.000000000 +0200
+@@ -5987,10 +5987,7 @@
+ if $ac_preproc_ok; then :
+ 
  else
--  { { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&5
--$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&2;}
--   { (exit 1); exit 1; }; }
-+  :
+-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details" "$LINENO" 5; }
++    :
  fi
  
  ac_ext=c
 Index: ext/regexp/regexp.c
---- ext/regexp/regexp.c.orig	2012-05-14 20:54:38.000000000 +0200
-+++ ext/regexp/regexp.c	2012-05-14 20:54:38.000000000 +0200
+--- ext/regexp/regexp.c.orig	2012-10-06 09:57:10.000000000 +0200
++++ ext/regexp/regexp.c	2012-10-06 09:57:10.000000000 +0200
 @@ -0,0 +1,147 @@
 +/*
 + * SQLite REGEXP(regex, string) function
@@ -209,8 +208,8 @@ Index: ext/regexp/regexp.c
 +#endif
 +
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2012-05-14 05:12:27.000000000 +0200
-+++ sqlite3.pc.in	2012-05-14 20:54:38.000000000 +0200
+--- sqlite3.pc.in.orig	2012-10-04 21:49:22.000000000 +0200
++++ sqlite3.pc.in	2012-10-06 09:57:10.000000000 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
@@ -220,9 +219,9 @@ Index: sqlite3.pc.in
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
 Index: src/main.c
---- src/main.c.orig	2012-05-14 05:12:27.000000000 +0200
-+++ src/main.c	2012-05-14 20:54:38.000000000 +0200
-@@ -2298,6 +2298,13 @@
+--- src/main.c.orig	2012-10-04 21:49:22.000000000 +0200
++++ src/main.c	2012-10-06 09:57:10.000000000 +0200
+@@ -2403,6 +2403,13 @@
    }
  #endif
  
@@ -237,8 +236,8 @@ Index: src/main.c
  
    /* -DSQLITE_DEFAULT_LOCKING_MODE=1 makes EXCLUSIVE the default locking
 Index: src/mem1.c
---- src/mem1.c.orig	2012-05-14 05:12:27.000000000 +0200
-+++ src/mem1.c	2012-05-14 20:54:38.000000000 +0200
+--- src/mem1.c.orig	2012-10-04 21:49:22.000000000 +0200
++++ src/mem1.c	2012-10-06 09:57:10.000000000 +0200
 @@ -87,7 +87,7 @@
  
  #if (defined(_MSC_VER) && !defined(SQLITE_WITHOUT_MSIZE)) \
