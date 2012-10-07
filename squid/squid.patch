@@ -68,3 +68,15 @@ Index: src/cf.data.pre
  NOCOMMENT_END
  DOC_END
  
+Index: configure
+--- configure.orig	2012-09-23 16:02:46.000000000 +0200
++++ configure	2012-09-25 21:17:50.000000000 +0200
+@@ -17232,7 +17232,7 @@
+ 
+   if test "X${ac_cv_test_checkforhugeobjects}" != Xno
+   then
+-    HUGE_OBJECT_FLAG="-fhuge-objects"
++    : # HUGE_OBJECT_FLAG="-fhuge-objects"
+   fi
+  fi #gcc
+ 
