@@ -1,19 +1,30 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-05-15 00:09:32.000000000 +0200
-+++ Makefile.in	2012-07-13 20:35:15.000000000 +0200
-@@ -426,7 +426,7 @@
+--- Makefile.in.orig	2012-09-24 03:26:28.000000000 +0200
++++ Makefile.in	2012-10-07 10:51:54.000000000 +0200
+@@ -66,8 +66,8 @@
+ 	$(top_srcdir)/Makefile.decl $(top_srcdir)/configure AUTHORS \
+ 	COPYING ChangeLog INSTALL NEWS compile config.guess config.sub \
+ 	install-sh ltmain.sh missing mkinstalldirs
+-@BUILD_MODULAR_TESTS_TRUE@am__append_1 = tests 
+-@BUILD_MODULAR_TESTS_FALSE@am__append_2 = tests
++@BUILD_MODULAR_TESTS_TRUE@am__append_1 =
++@BUILD_MODULAR_TESTS_FALSE@am__append_2 =
+ @OS_UNIX_TRUE@am__append_3 = gio-unix-2.0.pc
+ @OS_WIN32_TRUE@am__append_4 = gio-windows-2.0.pc
+ subdir = .
+@@ -459,7 +459,7 @@
  	gio-windows-2.0.pc.in
  TEST_PROGS = 
  ACLOCAL_AMFLAGS = -I m4macros ${ACLOCAL_FLAGS}
--SUBDIRS = . m4macros glib gmodule gthread gobject gio tests po docs
-+SUBDIRS = . m4macros glib gmodule gthread gobject gio po
- DIST_SUBDIRS = $(SUBDIRS) build
+-SUBDIRS = . m4macros glib gmodule gthread gobject gio po docs \
++SUBDIRS = . m4macros glib gmodule gthread gobject gio po \
+ 	$(am__append_1)
+ DIST_SUBDIRS = $(SUBDIRS) build $(am__append_2)
  bin_SCRIPTS = glib-gettextize
- AM_CPPFLAGS = \
 Index: configure
---- configure.orig	2012-05-15 00:09:26.000000000 +0200
-+++ configure	2012-07-13 20:35:26.000000000 +0200
-@@ -21276,12 +21276,6 @@
+--- configure.orig	2012-09-24 03:26:24.000000000 +0200
++++ configure	2012-10-07 10:34:23.000000000 +0200
+@@ -21354,12 +21354,6 @@
  
  
  
@@ -24,34 +35,41 @@ Index: configure
 -  esac
 -fi
  
- if test "$glib_native_win32" = "yes"; then
-   if test x$enable_static = xyes -a x$enable_shared = xyes; then
+ if test "$glib_native_win32" = "yes"; then :
+ 
 Index: gio/Makefile.in
---- gio/Makefile.in.orig	2012-05-15 00:09:29.000000000 +0200
-+++ gio/Makefile.in	2012-07-13 20:35:15.000000000 +0200
-@@ -482,7 +482,7 @@
- CTAGS = ctags
- am__tty_colors = \
- red=; grn=; lgn=; blu=; std=
+--- gio/Makefile.in.orig	2012-09-24 03:26:29.000000000 +0200
++++ gio/Makefile.in	2012-10-07 10:52:57.000000000 +0200
+@@ -90,7 +90,7 @@
+ 
+ @OS_WIN32_TRUE@am__append_19 = gwin32appinfo.c gwin32appinfo.h
+ @OS_WIN32_TRUE@am__append_20 = -lshlwapi -lws2_32 -ldnsapi
+-@BUILD_MODULAR_TESTS_TRUE@am__append_21 = tests 
++@BUILD_MODULAR_TESTS_TRUE@am__append_21 =
+ @OS_COCOA_TRUE@am__append_22 = -Wl,-framework,Foundation
+ bin_PROGRAMS = gio-querymodules$(EXEEXT) glib-compile-schemas$(EXEEXT) \
+ 	glib-compile-resources$(EXEEXT) gsettings$(EXEEXT) \
+@@ -523,7 +523,7 @@
+   mgn= red= grn= lgn= blu= brg= std=; \
+   am__color_tests=no
+ am__tty_colors = $(am__tty_colors_dummy)
 -DIST_SUBDIRS = gdbus-2.0/codegen xdgmime inotify fen win32 . fam tests
 +DIST_SUBDIRS = xdgmime inotify fen win32 . fam
  DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
  am__relativize = \
    dir0=`pwd`; \
-@@ -760,8 +760,8 @@
+@@ -802,7 +802,7 @@
  	gschema.dtd gconstructor_as_data.h $(NULL) $(completion_DATA)
  TEST_PROGS = 
  NULL = 
 -SUBDIRS = gdbus-2.0/codegen $(am__append_1) $(am__append_4) \
--	$(am__append_8) $(am__append_11) . $(am__append_14) tests
 +SUBDIRS = $(am__append_1) $(am__append_4) \
-+	$(am__append_8) $(am__append_11) . $(am__append_14)
+ 	$(am__append_8) $(am__append_11) . $(am__append_14) \
+ 	$(am__append_21)
  @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@noinst_DATA = gio-2.0.lib
- @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@install_ms_lib_cmd = $(INSTALL) gio-2.0.lib $(DESTDIR)$(libdir)
- @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@uninstall_ms_lib_cmd = -rm $(DESTDIR)$(libdir)/gio-2.0.lib
 Index: gio/glib-compile-schemas.c
---- gio/glib-compile-schemas.c.orig	2012-04-13 15:39:41.000000000 +0200
-+++ gio/glib-compile-schemas.c	2012-07-13 20:35:15.000000000 +0200
+--- gio/glib-compile-schemas.c.orig	2012-08-19 16:39:53.000000000 +0200
++++ gio/glib-compile-schemas.c	2012-10-07 10:34:23.000000000 +0200
 @@ -1530,7 +1530,7 @@
  }
  /* Text {{{2 */
@@ -71,8 +89,8 @@ Index: gio/glib-compile-schemas.c
    const gchar *filename;
    GError *error = NULL;
 Index: gio/tests/gdbus-peer.c
---- gio/tests/gdbus-peer.c.orig	2012-05-14 23:58:01.000000000 +0200
-+++ gio/tests/gdbus-peer.c	2012-07-13 20:35:15.000000000 +0200
+--- gio/tests/gdbus-peer.c.orig	2012-08-29 03:27:51.000000000 +0200
++++ gio/tests/gdbus-peer.c	2012-10-07 10:34:23.000000000 +0200
 @@ -39,6 +39,8 @@
  #include <gio/gunixsocketaddress.h>
  #include <gio/gunixfdlist.h>
@@ -84,7 +102,7 @@ Index: gio/tests/gdbus-peer.c
  #include <gio/gunixconnection.h>
 Index: gio/xdgmime/xdgmimecache.h
 --- gio/xdgmime/xdgmimecache.h.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gio/xdgmime/xdgmimecache.h	2012-07-13 20:35:15.000000000 +0200
++++ gio/xdgmime/xdgmimecache.h	2012-10-07 10:34:23.000000000 +0200
 @@ -46,6 +46,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -97,7 +115,7 @@ Index: gio/xdgmime/xdgmimecache.h
  extern XdgMimeCache **_caches;
 Index: glib/gatomic.c
 --- glib/gatomic.c.orig	2012-03-12 01:42:41.000000000 +0100
-+++ glib/gatomic.c	2012-07-13 20:35:15.000000000 +0200
++++ glib/gatomic.c	2012-10-07 10:34:23.000000000 +0200
 @@ -21,6 +21,7 @@
  
  #include "config.h"
@@ -106,23 +124,9 @@ Index: glib/gatomic.c
  #include "gatomic.h"
  
  /**
-Index: glib/gregex.c
---- glib/gregex.c.orig	2012-04-02 05:08:41.000000000 +0200
-+++ glib/gregex.c	2012-07-13 20:35:15.000000000 +0200
-@@ -228,8 +228,10 @@
-     case PCRE_ERROR_DFA_RECURSE:
-     case PCRE_ERROR_RECURSIONLIMIT:
-       return _("recursion limit reached");
-+#ifdef PCRE_ERROR_NULLWSLIMIT
-     case PCRE_ERROR_NULLWSLIMIT:
-       return _("workspace limit for empty substrings reached");
-+#endif
-     case PCRE_ERROR_BADNEWLINE:
-       return _("invalid combination of newline flags");
-     case PCRE_ERROR_BADOFFSET:
 Index: gmodule/gmodule-dl.c
 --- gmodule/gmodule-dl.c.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gmodule/gmodule-dl.c	2012-07-13 20:35:15.000000000 +0200
++++ gmodule/gmodule-dl.c	2012-10-07 10:34:23.000000000 +0200
 @@ -107,6 +107,7 @@
  static gpointer
  _g_module_self (void)
