@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.6.1
-Release:      20120722
+Release:      20121008
 
 #   list of sources
 Source0:      http://www.apache.org/dist//lucene/solr/%{version}/apache-solr-%{version}.tgz
@@ -80,29 +80,32 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     find . -name CHANGES.txt -print | xargs rm -f
     find . -name "*LICENSE*.txt" -print | xargs rm -f
     find . -name "*NOTICE*.txt" -print | xargs rm -f
+    find . -name "*.orig" -print | xargs rm -f
 
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/solr \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/solr/default \
         $RPM_BUILD_ROOT%{l_prefix}/lib/solr \
         $RPM_BUILD_ROOT%{l_prefix}/var/solr/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/solr/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/solr/app \
-        $RPM_BUILD_ROOT%{l_prefix}/var/solr/dat
+        $RPM_BUILD_ROOT%{l_prefix}/var/solr/tmp \
+        $RPM_BUILD_ROOT%{l_prefix}/var/solr/dat/default
 
     #   install distribution
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/lib/solr/
+
+    #   post-adjust installation for server environment
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/solr.xml $RPM_BUILD_ROOT%{l_prefix}/etc/solr/
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/conf $RPM_BUILD_ROOT%{l_prefix}/etc/solr/default/
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/solr/
     ln -s ../../../../etc/solr/jetty.xml $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/
     ln -s ../../../../etc/solr/webdefault.xml $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/webapps/solr.war
     ln -s ../../dist/apache-solr-%{version}.war $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/webapps/solr.war
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/conf/* $RPM_BUILD_ROOT%{l_prefix}/etc/solr/
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/conf
-    ln -s ../../../../etc/solr $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/conf
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -127,7 +130,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
           echo "127.0.0.1, TCP port 8983. Start the Solr server by running:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc solr start"
           echo "Connect to the Solr admin console by visiting URL:"
-          echo "    http://localhost:8983/solr/admin/"
+          echo "    http://localhost:8983/solr/default/admin/"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
@@ -141,10 +144,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove runtime files
         %{l_rc} solr stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/solr/run/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/solr/log/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/solr/app/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/solr/dat/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/solr/run/*         >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/solr/log/*         >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/solr/tmp/*         >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/solr/dat/default/* >/dev/null 2>&1 || true
     fi
     exit 0
 
