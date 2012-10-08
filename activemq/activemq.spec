@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      5.6.0
-Release:      20120509
+Release:      20121008
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz

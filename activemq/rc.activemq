@@ -40,6 +40,7 @@
     cmd="$cmd -Dactivemq.base=\"${activemq_base}\""
     cmd="$cmd -Dactivemq.classpath=\"${activemq_classpath}\""
     cmd="$cmd -Djava.endorsed.dirs=\"@l_prefix@/libexec/activemq/endorsed\""
+    cmd="$cmd -Djava.io.tmpdir=@l_prefix@/var/activemq/run"
     cmd="$cmd -jar @l_prefix@/libexec/activemq/run.jar"
     cmd="$cmd start"
     ( eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
