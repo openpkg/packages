@@ -23,6 +23,7 @@
         cmd="$cmd -Dsolr.solr.home=@l_prefix@/etc/solr"
         cmd="$cmd -Dsolr.data.dir=@l_prefix@/var/solr/dat"
         cmd="$cmd -Djavax.servlet.context.tempdir=@l_prefix@/var/solr/tmp"
+        cmd="$cmd -Djava.io.tmpdir=@l_prefix@/var/solr/tmp"
         cmd="$cmd -DSTOP.PORT=8079 -DSTOP.KEY=\"`cat $solr_keyfile`\""
         cmd="$cmd -jar start.jar"
         eval "$cmd $@ </dev/null >>$solr_logfile 2>&1 &"
