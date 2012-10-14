@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Languages
 License:      BSD
-Version:      1.3.0
-Release:      20120528
+Version:      1.3.3
+Release:      20121014
 
 #   list of sources
 Source0:      http://registry.npmjs.org/uglify-js/-/uglify-js-%{version}.tgz
