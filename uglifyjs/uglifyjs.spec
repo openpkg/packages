@@ -24,7 +24,7 @@
 #   package information
 Name:         uglifyjs
 Summary:      JavaScript Parser/Compressor/Beautifier
-URL:          https://github.com/mishoo/UglifyJS
+URL:          http://lisperator.net/uglifyjs/
 Vendor:       Mihai Bazon
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
