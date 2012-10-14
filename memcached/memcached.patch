@@ -1,26 +1,26 @@
-Index: libmemcached-1.0.10/Makefile.in
---- libmemcached-1.0.10/Makefile.in.orig	2012-07-31 07:05:24.000000000 +0200
-+++ libmemcached-1.0.10/Makefile.in	2012-08-01 18:22:44.000000000 +0200
-@@ -868,7 +868,7 @@
+Index: libmemcached-1.0.12/Makefile.in
+--- libmemcached-1.0.12/Makefile.in.orig	2012-09-19 08:55:01.000000000 +0200
++++ libmemcached-1.0.12/Makefile.in	2012-09-20 20:52:20.000000000 +0200
+@@ -864,7 +864,7 @@
+ 	$(LDFLAGS) -o $@
  @BUILD_MEMASLAP_TRUE@@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__EXEEXT_1 = clients/memaslap$(EXEEXT)
  @HAVE_LIBEVENT_TRUE@am__EXEEXT_2 = example/memcached_light$(EXEEXT)
- @HAVE_LIBEVENT_TRUE@am__EXEEXT_3 = memcached/memcached$(EXEEXT)
 -PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
 +PROGRAMS = $(bin_PROGRAMS)
  am_clients_memaslap_OBJECTS = clients/memaslap.$(OBJEXT) \
  	clients/ms_conn.$(OBJEXT) clients/ms_setting.$(OBJEXT) \
  	clients/ms_sigsegv.$(OBJEXT) clients/ms_stats.$(OBJEXT) \
-Index: libmemcached-1.0.10/support/libmemcached.pc.in
---- libmemcached-1.0.10/support/libmemcached.pc.in.orig	2012-07-31 07:04:00.000000000 +0200
-+++ libmemcached-1.0.10/support/libmemcached.pc.in	2012-08-01 17:56:52.000000000 +0200
+Index: libmemcached-1.0.12/support/libmemcached.pc.in
+--- libmemcached-1.0.12/support/libmemcached.pc.in.orig	2012-09-19 08:54:12.000000000 +0200
++++ libmemcached-1.0.12/support/libmemcached.pc.in	2012-09-20 20:52:01.000000000 +0200
 @@ -9,3 +9,4 @@
  Version: @VERSION@
  Libs: -L${libdir} -lmemcached -lmemcachedutil
  Cflags: -I${includedir}
 +Requires: libevent sasl
 Index: memcached-1.4.15/configure
---- memcached-1.4.15/configure.orig	2012-07-30 22:56:58.000000000 +0200
-+++ memcached-1.4.15/configure	2012-08-01 17:56:52.000000000 +0200
+--- memcached-1.4.15/configure.orig	2012-09-04 02:13:01.000000000 +0200
++++ memcached-1.4.15/configure	2012-09-20 20:52:01.000000000 +0200
 @@ -6261,7 +6261,6 @@
  elif test "$GCC" = "yes"
  then
@@ -31,7 +31,7 @@ Index: memcached-1.4.15/configure
      CFLAGS="$CFLAGS -fno-strict-aliasing"
 Index: memcached-1.4.15/sasl_defs.c
 --- memcached-1.4.15/sasl_defs.c.orig	2012-02-02 07:01:29.000000000 +0100
-+++ memcached-1.4.15/sasl_defs.c	2012-08-01 17:56:52.000000000 +0200
++++ memcached-1.4.15/sasl_defs.c	2012-09-20 20:52:01.000000000 +0200
 @@ -148,7 +148,7 @@
     { SASL_CB_SERVER_USERDB_CHECKPASS, sasl_server_userdb_checkpass, NULL },
  #endif
@@ -42,9 +42,9 @@ Index: memcached-1.4.15/sasl_defs.c
  #ifdef HAVE_SASL_CB_GETCONF
     { SASL_CB_GETCONF, sasl_getconf, NULL },
 Index: memcached-1.4.15/thread.c
---- memcached-1.4.15/thread.c.orig	2012-07-30 22:28:21.000000000 +0200
-+++ memcached-1.4.15/thread.c	2012-08-01 17:56:52.000000000 +0200
-@@ -703,6 +703,7 @@
+--- memcached-1.4.15/thread.c.orig	2012-09-03 20:23:23.000000000 +0200
++++ memcached-1.4.15/thread.c	2012-09-20 20:52:01.000000000 +0200
+@@ -812,6 +812,7 @@
          perror("Can't allocate thread descriptors");
          exit(1);
      }
