@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      5.0.0
-Release:      20120620
+Version:      5.0.1
+Release:      20121015
 
 #   package options
 %option       with_tools  no
