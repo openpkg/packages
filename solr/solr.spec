@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      3.6.1
-Release:      20121008
+Version:      4.0.0
+Release:      20121015
 
 #   list of sources
 Source0:      http://www.apache.org/dist//lucene/solr/%{version}/apache-solr-%{version}.tgz
@@ -66,7 +66,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
 
 %build
     #   substitute parameters
-    %{l_shtool} subst %{l_value -s -a} example/etc/jetty.xml
+    %{l_shtool} subst %{l_value -s -a} \
+        example/etc/jetty.xml \
+        example/contexts/solr.xml
 
     #   adjust distribution
     mv example server
@@ -74,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     #   strip down distribution
     rm -f [A-Z]*
     rm -rf client docs
-    rm -rf server/example* server/multicore server/logs server/work
+    rm -rf server/example* server/multicore server/logs server/work server/cloud-scripts server/solr-webapp
     rmdir server/solr/bin
     find . -name README.txt -print | xargs rm -f
     find . -name CHANGES.txt -print | xargs rm -f
@@ -98,14 +100,25 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/lib/solr/
 
     #   post-adjust installation for server environment
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/solr.xml $RPM_BUILD_ROOT%{l_prefix}/etc/solr/
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/conf $RPM_BUILD_ROOT%{l_prefix}/etc/solr/default/
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/solr/
-    ln -s ../../../../etc/solr/jetty.xml $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/
-    ln -s ../../../../etc/solr/webdefault.xml $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/webapps/solr.war
-    ln -s ../../dist/apache-solr-%{version}.war $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/webapps/solr.war
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/solr.xml \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/solr/
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr/collection1/conf \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/solr/default/
+    rm -rf \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/solr
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/* \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/solr/
+    ln -s \
+        ../../../../etc/solr/jetty.xml \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/
+    ln -s \
+        ../../../../etc/solr/webdefault.xml \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/etc/
+    rm -f \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/webapps/solr.war
+    ln -s \
+        ../../dist/apache-solr-%{version}.war \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/webapps/solr.war
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

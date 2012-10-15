@@ -5,6 +5,7 @@
 
 %config
     solr_enable="$openpkg_rc_def"
+    solr_admin_port="8079"
     solr_log_prolog="true"
     solr_log_epilog="true"
     solr_log_numfiles="10"
@@ -24,7 +25,7 @@
         cmd="$cmd -Dsolr.data.dir=@l_prefix@/var/solr/dat"
         cmd="$cmd -Djavax.servlet.context.tempdir=@l_prefix@/var/solr/tmp"
         cmd="$cmd -Djava.io.tmpdir=@l_prefix@/var/solr/tmp"
-        cmd="$cmd -DSTOP.PORT=8079 -DSTOP.KEY=\"`cat $solr_keyfile`\""
+        cmd="$cmd -DSTOP.PORT=$solr_admin_port -DSTOP.KEY=\"`cat $solr_keyfile`\""
         cmd="$cmd -jar start.jar"
         eval "$cmd $@ </dev/null >>$solr_logfile 2>&1 &"
     }
@@ -33,7 +34,7 @@
     solr_usable="unknown"
     solr_active="no"
     if rcService solr enable yes; then
-        @l_prefix@/bin/curl -q -s -m 2 http://127.0.0.1:8079 </dev/null >/dev/null 2>&1
+        @l_prefix@/bin/curl -q -s -m 2 http://127.0.0.1:$solr_admin_port </dev/null >/dev/null 2>&1
         if [ $? -eq 52 ]; then
             solr_active="yes"
         fi
