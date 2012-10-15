@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      0.8.0
-Release:      20121002
+Version:      20121015
+Release:      20121015
 
 #   list of sources
-Source0:      https://registry.npmjs.org/typescript/-/typescript-%{version}.tgz
+Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{version}.tar.gz
 Source1:      tsc.sh
 Patch0:       typescript.patch
 
@@ -50,12 +50,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 %track
     prog typescript = {
         version   = %{version}
-        url       = http://typescript.codeplex.com/releases/view/95554
-        regex     = TypeScript\s+(\d+\.\d+\.\d+)
+        url       = http://download.openpkg.org/components/versioned/typescript/
+        regex     = typescript-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -c
+    %setup -q -n typescript
     %patch -p0
 
 %build
@@ -68,9 +68,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE tsc.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/tsc
     %{l_shtool} install -c -m 644 \
-        package/bin/tsc.js \
-        package/bin/typescript.js \
-        package/bin/lib.d.ts \
+        bin/tsc.js \
+        bin/typescript.js \
+        bin/typescriptServices.js \
+        bin/lib.d.ts \
+        bin/jquery.d.ts \
         $RPM_BUILD_ROOT%{l_prefix}/lib/typescript/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

@@ -1,6 +1,6 @@
-Index: package/bin/tsc.js
---- package/bin/tsc.js.orig	2012-10-01 17:35:36.000000000 +0200
-+++ package/bin/tsc.js	2012-10-02 21:09:57.000000000 +0200
+Index: bin/tsc.js
+--- bin/tsc.js.orig	2012-10-01 17:35:36.000000000 +0200
++++ bin/tsc.js	2012-10-02 21:09:57.000000000 +0200
 @@ -21837,7 +21837,7 @@
          if(this.compilationSettings.useDefaultLib) {
              var compilerFilePath = this.ioHost.getExecutingFilePath();
