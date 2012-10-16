@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20121006
+Release:      20121016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netatalk/netatalk-%{V_dist}.tar.bz2
@@ -46,8 +46,8 @@ Patch0:       netatalk.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl, gcrypt, db, libiconv
-PreReq:       openssl, gcrypt, db, libiconv
+BuildPreReq:  openssl, gcrypt, db, libiconv, libevent
+PreReq:       openssl, gcrypt, db, libiconv, libevent
 
 %description
     Netatalk is Open Source Apple Filetransfer Protocol (AFP)
@@ -84,7 +84,10 @@ PreReq:       openssl, gcrypt, db, libiconv
         --with-ssl-dir=%{l_prefix} \
         --with-bdb=%{l_prefix} \
         --with-libiconv=%{l_prefix} \
+        --with-libevent-header=%{l_prefix}/include \
+        --with-libevent-lib=%{l_prefix}/lib \
         --without-ldap \
+        --without-kerberos \
         --disable-pgp-uam \
         --disable-krb4-uam \
         --disable-krbV-uam \
