@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      MIT-style
 Version:      %{V_dist}
-Release:      20121015
+Release:      20121016
 
 #   list of sources
 Source0:      http://download.forge.objectweb.org/asm/asm-%{V_dist}-bin.zip
