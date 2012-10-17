@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      4.0.0
-Release:      20121015
+Release:      20121017
 
 #   list of sources
 Source0:      http://www.apache.org/dist//lucene/solr/%{version}/apache-solr-%{version}.tgz
@@ -129,6 +129,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
         %{l_files_std} \
         '%config %{l_prefix}/etc/solr/*' \
         '%config %{l_prefix}/etc/solr/*/*' \
+        '%config %{l_prefix}/etc/solr/*/*/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/solr' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/solr/*'
 

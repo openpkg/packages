@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.14.1
-Release:      20121006
+Version:      3.14.4
+Release:      20121016
 
 #   package options
 %option       with_gyp  yes
