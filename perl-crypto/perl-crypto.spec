@@ -50,7 +50,7 @@
 %define       V_crypt_ecb             1.45
 %define       V_crypt_cbc             2.30
 %define       V_crypt_openssl_bignum  0.04
-%define       V_crypt_openssl_dsa     0.13
+%define       V_crypt_openssl_dsa     0.14
 %define       V_crypt_openssl_rsa     0.26
 %define       V_crypt_openssl_random  0.04
 %define       V_crypt_openssl_x509    1.800.2
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120925
+Release:      20121017
 
 #   package options
 %option       with_pari  no
