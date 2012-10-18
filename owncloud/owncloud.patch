@@ -1,23 +1,25 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2012-06-14 20:00:57.000000000 +0200
-+++ owncloud/config/config.sample.php	2012-06-14 20:03:50.000000000 +0200
-@@ -95,6 +95,6 @@
+--- owncloud/config/config.sample.php.orig	2012-10-10 15:21:20.000000000 +0200
++++ owncloud/config/config.sample.php	2012-10-18 18:40:09.000000000 +0200
+@@ -89,7 +89,7 @@
  /* The directory where the user data is stored, default to data in the owncloud
   * directory. The sqlite database is also stored here, when sqlite is used.
   */
--// "datadirectory" => ""
-+"datadirectory" => "@l_prefix@/var/owncloud/data"
- );
- ?>
-Index: owncloud/db_structure.xml
---- owncloud/db_structure.xml.orig	2012-06-14 20:00:57.000000000 +0200
-+++ owncloud/db_structure.xml	2012-06-14 20:02:18.000000000 +0200
-@@ -362,7 +362,7 @@
-    <field>
-     <name>moment</name>
-     <type>timestamp</type>
--    <default>0000-00-00 00:00:00</default>
-+    <default>1970-01-01 00:00:00</default>
-     <notnull>true</notnull>
-    </field>
+-// "datadirectory" => "",
++"datadirectory" => "@l_prefix@/var/owncloud/data",
  
+ "apps_paths" => array(
+ 
+@@ -99,9 +99,9 @@
+  You must have at least 1 app folder writable or you must set the parameter : appstoreenabled to false
+ */
+ 	array(
+-		'path'=> '/var/www/owncloud/apps',
++		'path'=> '@l_prefix@/lib/owncloud/apps',
+ 		'url' => '/apps',
+ 		'writable' => true,
+   ),
+  ),
+-);
+\ No newline at end of file
++);
