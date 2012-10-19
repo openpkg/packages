@@ -66,7 +66,7 @@
 %define       V_roboto        20120823
 %define       V_pt            20120211
 %define       V_opensans      20120829
-%define       V_sourcesans    1.036
+%define       V_sourcesans    1.038
 
 #   package information
 Name:         fonts-free
@@ -79,7 +79,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20121006
+Release:      20121019
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -675,10 +675,10 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     cp OpenSans*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/OpenSans/
 
-    #   install font: Open Sans
+    #   install font: Source Sans
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/SourceSans
-    cp SourceSans*/*.otf \
+    cp SourceSans*/OTF/*.otf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/SourceSans/
 
     #   hook into fontconfig(1)
