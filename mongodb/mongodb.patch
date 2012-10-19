@@ -1,112 +1,104 @@
 Index: SConstruct
---- SConstruct.orig	2012-08-07 13:31:19.000000000 +0200
-+++ SConstruct	2012-08-10 09:31:51.000000000 +0200
-@@ -353,6 +353,8 @@
-     installSetup.headers = True
-     installSetup.libraries = True
+--- SConstruct.orig	2012-08-28 07:28:11.000000000 +0200
++++ SConstruct	2012-10-18 23:39:33.000000000 +0200
+@@ -379,6 +379,9 @@
+ 
+              CPPPATH=[ '$BUILD_DIR', "$BUILD_DIR/mongo" ] )
  
 +env.Append( CPPPATH=[ "@l_prefix@/include" ] )
 +env.Append( LIBPATH=[ "@l_prefix@/lib" ] )
++
+ if has_option( "safeshell" ):
+     env.Append( CPPDEFINES=[ "MONGO_SAFE_SHELL" ] )
  
- # ------    SOURCE FILE SETUP -----------
- 
-@@ -700,10 +702,9 @@
-         env["CXX"] = "distcc " + env["CXX"]
-         
-     # -Winvalid-pch Warn if a precompiled header (see Precompiled Headers) is found in the search path but can't be used. 
--    env.Append( CPPFLAGS="-fPIC -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch" )
-+    env.Append( CPPFLAGS="-fPIC -fno-strict-aliasing -pthread -Wno-unknown-pragmas" )
+@@ -677,7 +680,6 @@
+     # -Winvalid-pch Warn if a precompiled header (see Precompiled Headers) is found in the search path but can't be used.
+     env.Append( CCFLAGS=["-fPIC",
+                          "-fno-strict-aliasing",
+-                         "-ggdb",
+                          "-pthread",
+                          "-Wall",
+                          "-Wsign-compare",
+@@ -685,7 +687,7 @@
+                          "-Winvalid-pch"] )
      # env.Append( " -Wconversion" ) TODO: this doesn't really work yet
      if linux:
--        env.Append( CPPFLAGS=" -Werror " )
-         if not has_option('clang'): 
-             env.Append( CPPFLAGS=" -fno-builtin-memcmp " ) # glibc's memcmp is faster than gcc's
+-        env.Append( CCFLAGS=["-Werror", "-pipe"] )
++        env.Append( CCFLAGS=["-pipe"] )
+         if not has_option('clang'):
+             env.Append( CCFLAGS=["-fno-builtin-memcmp"] ) # glibc's memcmp is faster than gcc's
  
-@@ -726,7 +727,7 @@
-         env.Append( CPPFLAGS=" -O0 -fstack-protector " );
+@@ -712,7 +714,7 @@
+         env.Append( CCFLAGS=["-O0", "-fstack-protector"] )
          env['ENV']['GLIBCXX_FORCE_NEW'] = 1; # play nice with valgrind
      else:
--        env.Append( CPPFLAGS=" -O3 " )
-+        env.Append( CPPFLAGS=" -O2 " )
-         #env.Append( CPPFLAGS=" -fprofile-generate" )
-         #env.Append( LINKFLAGS=" -fprofile-generate" )
-         # then:
-@@ -765,10 +766,6 @@
+-        env.Append( CCFLAGS=["-O3"] )
++        env.Append( CCFLAGS=["-O2"] )
+ 
+     if debugLogging:
+         env.Append( CPPDEFINES=["_DEBUG"] );
+@@ -743,10 +745,6 @@
          print( "removing precompiled headers" )
-         os.unlink('pch.h.gch') # gcc uses the file if it exists
+         os.unlink( env.File("$BUILD_DIR/mongo/pch.h.$GCHSUFFIX").abspath ) # gcc uses the file if it exists
  
 -if usev8:
--    env.Prepend( CPPPATH=["../v8/include/"] )
--    env.Prepend( LIBPATH=["../v8/"] )
+-    env.Prepend( EXTRACPPPATH=["#/../v8/include/"] )
+-    env.Prepend( EXTRALIBPATH=["#/../v8/"] )
 -
- if "uname" in dir(os):
-     hacks = buildscripts.findHacks( os.uname() )
-     if hacks is not None:
-@@ -777,8 +774,7 @@
- if has_option( "ssl" ):
-     env.Append( CPPDEFINES=["MONGO_SSL"] )
-     env.Append( LIBS=["ssl"] )
--    if darwin:
--        env.Append( LIBS=["crypto"] )
-+    env.Append( LIBS=["crypto"] )
+ if usesm:
+     env.Append( CPPDEFINES=["JS_C_STRINGS_ARE_UTF8"] )
  
- try:
-     umask = os.umask(022)
-@@ -951,10 +947,10 @@
-         else:
-             myCheckLib( "v8" , True )
+@@ -826,10 +824,12 @@
+         if not conf.CheckLib( v8_lib_choices ):
+             Exit(1)
  
 -    # requires ports devel/libexecinfo to be installed
 -    if freebsd or openbsd:
--        myCheckLib( "execinfo", True )
--        env.Append( LIBS=[ "execinfo" ] )
-+    myCheckLib( "execinfo", True )
-+    myenv.Append( LIBS=[ "execinfo" ] )
+-        if not conf.CheckLib("execinfo"):
+-            Exit(1)
++    conf.CheckLib("execinfo")
++    conf.CheckLib("pcrecpp")
++    conf.CheckLib("pcre")
++    conf.CheckLib("snappy")
 +    if linux:
-+        myenv.Append( LIBS=[ "dl" ] )
++        conf.CheckLib("dl")
  
-     # Handle staticlib,staticlibpath options.
-     staticlibfiles = []
-@@ -1144,7 +1140,7 @@
- clientTests += [ clientEnv.Program( "bsondemo" , [ "bson/bsondemo/bsondemo.cpp" ] ) ]
- 
- # dbtests test binary
--test = testEnv.Program( "test" , Glob( "dbtests/*.cpp" ) )
-+test = True
- if windows:
-     testEnv.Alias( "test" , "test.exe" )
- perftest = testEnv.Program( "perftest", [ "dbtests/framework.cpp" , "dbtests/perf/perftest.cpp" ] )
+     # 'tcmalloc' needs to be the last library linked. Please, add new libraries before this 
+     # point.
 Index: distsrc/client/SConstruct
---- distsrc/client/SConstruct.orig	2012-08-07 13:31:19.000000000 +0200
-+++ distsrc/client/SConstruct	2012-08-10 09:30:48.000000000 +0200
-@@ -46,7 +46,7 @@
-     linux = True
+--- distsrc/client/SConstruct.orig	2012-08-28 07:28:11.000000000 +0200
++++ distsrc/client/SConstruct	2012-10-18 23:37:42.000000000 +0200
+@@ -62,7 +62,7 @@
+     env['DIST_ARCHIVE_SUFFIX'] = '.tgz'
  
  if nix:
--    env.Append( CPPFLAGS=" -O3" )
-+    env.Append( CPPFLAGS=" -O2" )
-     env.Append( LIBS=["pthread"] )
+-    env.Append(CCFLAGS=["-O3", "-pthread"])
++    env.Append(CCFLAGS=["-O2", "-pthread"])
  if linux:
-     env.Append( LINKFLAGS=" -Wl,--as-needed -Wl,-zdefs " )
-Index: shell/utils.js
---- shell/utils.js.orig	2012-08-07 13:31:19.000000000 +0200
-+++ shell/utils.js	2012-08-10 09:30:48.000000000 +0200
-@@ -615,7 +615,6 @@
- }*/
+     env.Append(LINKFLAGS=["-Wl,--as-needed", "-Wl,-zdefs", "-pthread"])
  
- if ( typeof _threadInject != "undefined" ){
--    print( "fork() available!" );
-     
-     Thread = function(){
-         this.init.apply( this, arguments );
-Index: third_party/pcre.py
---- third_party/pcre.py.orig	2012-08-07 13:31:19.000000000 +0200
-+++ third_party/pcre.py	2012-08-10 09:30:48.000000000 +0200
-@@ -34,6 +34,7 @@
- def configureSystem( env , fileLists , options ):
+Index: src/third_party/SConscript
+--- src/third_party/SConscript.orig	2012-08-28 07:28:11.000000000 +0200
++++ src/third_party/SConscript	2012-10-18 23:37:42.000000000 +0200
+@@ -6,9 +6,12 @@
+         "murmurhash3/SConscript",
+         ] )
  
-     env.Append( LIBS=[ "pcrecpp" ] )
-+    env.Append( LIBS=[ "pcre" ] )
- 
- 
- if __name__ == "__main__":
++conf = Configure(env)
+ if use_system_version_of_library("pcre"):
+     env.StaticLibrary( "pcrecpp", ['shim_pcrecpp.cc'],
+-                       SYSLIBDEPS=[ 'pcre' , 'pcrecpp' ] )
++                       SYSLIBDEPS=[ 'pcrecpp' , 'pcre', ] )
++    conf.CheckLib( "pcrecpp" )
++    conf.CheckLib( "pcre" )
+ else:
+     env.SConscript('pcre-${PCRE_VERSION}/SConscript')
+     env.StaticLibrary( "pcrecpp", ['shim_pcrecpp.cc'],
+@@ -27,6 +30,7 @@
+ if use_system_version_of_library("snappy"):
+     env.StaticLibrary("shim_snappy", ['shim_snappy.cpp'],
+                       SYSLIBDEPS=['snappy'])
++    conf.CheckLib( "snappy" )
+ else:
+     env.Append(CPPPATH='$BUILD_DIR/third_party/snappy')
+     env.SConscript('snappy/SConscript')

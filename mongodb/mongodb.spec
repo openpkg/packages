@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      2.0.7
-Release:      20121003
+Version:      2.2.0
+Release:      20121019
 
 #   package options
 %option       with_v8   no
@@ -87,12 +87,16 @@ PreReq:       openssl, x509
     %{l_shtool} subst \
         -e 's;/data/db;%{l_prefix}/var/mongo/db;g' \
         buildscripts/cleanbb.py \
+        buildscripts/emr/emr.java \
         buildscripts/smoke.py \
-        db/db.cpp \
-        db/flushtest.cpp \
-        db/pdfile.cpp \
-        dbtests/perf/perftest.cpp \
-        shell/mongo_vstudio.cpp
+        src/mongo/db/flushtest.cpp \
+        src/mongo/db/pdfile.cpp \
+        src/mongo/dbtests/perf/perftest.cpp \
+        src/mongo/shell/replsettest.js \
+        src/mongo/shell/servers.js \
+        src/mongo/shell/servers_misc.js \
+        src/mongo/shell/shardingtest.js \
+        src/mongo/shell/utils.js
     TERM=vt100 scons \
         --prefix=%{l_prefix} \
         --distname="OpenPKG" \
