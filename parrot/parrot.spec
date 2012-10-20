@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      4.6.0
-Release:      20120721
+Version:      4.9.0
+Release:      20121020
 
 #   package options
 %option       with_gmp     yes
