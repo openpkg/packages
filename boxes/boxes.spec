@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
-Version:      1.1
-Release:      20080101
+Version:      1.1.1
+Release:      20121020
 
 #   list of sources
 Source0:      http://boxes.thomasjensen.com/download/boxes-%{version}.src.tar.gz
