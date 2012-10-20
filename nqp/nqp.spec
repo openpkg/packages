@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2012.07
-%define       V_dist  2012.07
+%define       V_opkg  2012.10
+%define       V_dist  2012.10
 
 #   package information
 Name:         nqp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20120721
+Release:      20121020
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/perl6/nqp/nqp-%{V_dist}.tar.gz
@@ -65,12 +65,12 @@ AutoReqProv:  no
 %track
     prog nqp = {
         version   = %{V_dist}
-        url       = http://github.com/rakudo/rakudo/downloads
+        url       = http://github.com/perl6/nqp/downloads
         regex     = nqp-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -c
+    %setup -q
 
 %build
     %{l_prefix}/bin/perl Configure.pl \
