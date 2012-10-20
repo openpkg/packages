@@ -28,7 +28,7 @@
 %define       V_libpqxx         4.0
 %define       V_perl            5.10.0
 %define       V_pgperl          2.0.2
-%define       V_psqlodbc        09.00.0200
+%define       V_psqlodbc        09.01.0200
 %define       V_pgjdbc          9.2-1000
 %define       V_slony1_major    1.2
 %define       V_slony1_minor    23
@@ -131,9 +131,9 @@ PreReq:       uuid
 %track
     prog postgresql = {
         version   = %{V_postgresql_dist}
-        url       = ftp://ftp.postgresql.org/pub/source/
+        url       = http://www.postgresql.org/ftp/source/
         regex     = v(\d+(\.\d+)+)
-        url       = ftp://ftp.postgresql.org/pub/source/v__NEWVER__/
+        url       = http://www.postgresql.org/ftp/source/v__NEWVER__/
         regex     = postgresql-(\d+(\.\d+)+)\.tar\.(bz2|gz)
     }
     prog postgresql:libpqxx = {
