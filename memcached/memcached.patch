@@ -1,6 +1,6 @@
-Index: libmemcached-1.0.12/Makefile.in
---- libmemcached-1.0.12/Makefile.in.orig	2012-09-19 08:55:01.000000000 +0200
-+++ libmemcached-1.0.12/Makefile.in	2012-09-20 20:52:20.000000000 +0200
+Index: libmemcached-1.0.13/Makefile.in
+--- libmemcached-1.0.13/Makefile.in.orig	2012-09-19 08:55:01.000000000 +0200
++++ libmemcached-1.0.13/Makefile.in	2012-09-20 20:52:20.000000000 +0200
 @@ -864,7 +864,7 @@
  	$(LDFLAGS) -o $@
  @BUILD_MEMASLAP_TRUE@@BUILD_WIN32_WRAPPERS_FALSE@@HAVE_LIBEVENT_TRUE@am__EXEEXT_1 = clients/memaslap$(EXEEXT)
@@ -10,9 +10,9 @@ Index: libmemcached-1.0.12/Makefile.in
  am_clients_memaslap_OBJECTS = clients/memaslap.$(OBJEXT) \
  	clients/ms_conn.$(OBJEXT) clients/ms_setting.$(OBJEXT) \
  	clients/ms_sigsegv.$(OBJEXT) clients/ms_stats.$(OBJEXT) \
-Index: libmemcached-1.0.12/support/libmemcached.pc.in
---- libmemcached-1.0.12/support/libmemcached.pc.in.orig	2012-09-19 08:54:12.000000000 +0200
-+++ libmemcached-1.0.12/support/libmemcached.pc.in	2012-09-20 20:52:01.000000000 +0200
+Index: libmemcached-1.0.13/support/libmemcached.pc.in
+--- libmemcached-1.0.13/support/libmemcached.pc.in.orig	2012-09-19 08:54:12.000000000 +0200
++++ libmemcached-1.0.13/support/libmemcached.pc.in	2012-09-20 20:52:01.000000000 +0200
 @@ -9,3 +9,4 @@
  Version: @VERSION@
  Libs: -L${libdir} -lmemcached -lmemcachedutil
