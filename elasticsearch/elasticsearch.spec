@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      0.19.10
-Release:      20121006
+Version:      0.20.0.RC1
+Release:      20121022
 
 #   list of sources
 Source0:      https://github.com/downloads/elasticsearch/elasticsearch/elasticsearch-%{version}.tar.gz
