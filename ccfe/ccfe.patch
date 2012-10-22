@@ -1,7 +1,7 @@
 Index: install.sh
---- install.sh.orig	2012-04-11 23:07:38.000000000 +0200
-+++ install.sh	2012-04-12 14:02:23.000000000 +0200
-@@ -65,7 +65,7 @@
+--- install.sh.orig	2012-06-30 14:56:00.000000000 +0200
++++ install.sh	2012-10-22 09:06:32.000000000 +0200
+@@ -84,7 +84,7 @@
    local s       # Manual section
  
    s=`echo $p | cut -c ${#p}`
@@ -10,7 +10,7 @@ Index: install.sh
  }
  
  
-@@ -106,36 +106,36 @@
+@@ -125,36 +125,36 @@
    umask 0022
    if [ $update -eq 0 ]; then
      echo "Creating directories..."
@@ -67,14 +67,16 @@ Index: install.sh
      export PATH
      cd ccfe-plugin-sysmon
      ./install.sh
-@@ -149,13 +149,13 @@
+@@ -168,14 +168,14 @@
    done
  
    echo "Copying release documentation and samples..."
 -  cp README COPYING AUTHORS ChangeLog $DOCDIR/
 -  cp -rp ccfe-plugin-sysmon $DOCDIR/samples
+-  cp -p ccfe.conf.console $DOCDIR/samples
 +  cp README COPYING AUTHORS ChangeLog $DESTDIR$DOCDIR/
 +  cp -rp ccfe-plugin-sysmon $DESTDIR$DOCDIR/samples
++  cp -p ccfe.conf.console $DESTDIR$DOCDIR/samples
  
    if [ $update -eq 0 ]; then
      # Save subdirs for future uninstall option:
