@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_new      2.6.2
+%define       V_new      2.6.3
 %define       V_old      1.35
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20120805
+Release:      20121023
 
 #   package options
 %option       with_old   no
