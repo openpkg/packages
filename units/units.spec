@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      2.00
-Release:      20120629
+Version:      2.01
+Release:      20121025
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
-Patch0:       units.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -58,7 +57,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
