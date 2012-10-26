@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      BSD
-Version:      20120721
-Release:      20120721
+Version:      20121026
+Release:      20121026
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gyp/gyp-%{version}.tar.bz2
+Patch0:       gyp.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -55,6 +56,7 @@ PreReq:       python
 
 %prep
     %setup -q -n gyp
+    %patch -p0
 
 %build
 
