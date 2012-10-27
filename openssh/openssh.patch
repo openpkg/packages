@@ -31,3 +31,15 @@ Index: version.h
  #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
 +#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE " @l_openpkg_release@"
+Index: openbsd-compat/bsd-openpty.c
+--- openbsd-compat/bsd-openpty.c.orig	2006-08-24 11:52:30.000000000 +0200
++++ openbsd-compat/bsd-openpty.c	2012-10-27 22:56:01.000000000 +0200
+@@ -90,7 +90,7 @@
+ 	}
+ 	return (0);
+ 
+-#elif defined(HAVE_DEV_PTMX)
++#elif defined(HAVE_DEV_PTMX) && defined(I_PUSH)
+ 	/*
+ 	 * This code is used e.g. on Solaris 2.x.  (Note that Solaris 2.3
+ 	 * also has bsd-style ptys, but they simply do not work.)
