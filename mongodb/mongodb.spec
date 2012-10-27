@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      2.2.0
-Release:      20121019
+Release:      20121027
 
 #   package options
 %option       with_v8   no
@@ -102,10 +102,14 @@ PreReq:       openssl, x509
         --distname="OpenPKG" \
         --cc="%{l_cc}" \
         --cxx="%{l_cxx}" \
+        --cpppath="%{l_prefix}/include" \
+        --libpath="%{l_prefix}/lib" \
         --release \
         --static \
+        --allocator=system \
         --use-system-pcre \
         --use-system-snappy \
+        --use-system-boost \
 %if "%{with_v8}" == "yes"
         --usev8 \
 %endif
