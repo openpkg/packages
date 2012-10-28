@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.10
-%define       V_dist 2.1.10
+%define       V_opkg   3.2.1rc2
+%define       V_dist   3.2.1-rc2
+%define       V_subdir 3.2.1
 
 #   package information
 Name:         zmq
@@ -36,11 +37,10 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20111004
+Release:      20121028
 
 #   list of sources
 Source0:      http://download.zeromq.org/zeromq-%{V_dist}.tar.gz
-Patch0:       zmq.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -58,8 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q -n zeromq-%{V_dist}
-    %patch -p0
+    %setup -q -n zeromq-%{V_subdir}
 
 %build
     CC="%{l_cc}" \
