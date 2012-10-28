@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_new        2.5.35
+%define       V_new        2.5.37
 %define       V_old        2.5.4a
 %define       V_old_maj    2.5.4
 %define       V_reflex     20100906
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20100913
+Release:      20121028
 
 #   package options
 %option       with_old     no
@@ -100,14 +100,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, m4
     ( cd flex-%{V_new}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      HELP2MAN=`type -P true` \
+      M4="%{l_prefix}/bin/m4" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --infodir=%{l_prefix}/info \
           --disable-nls
       cp -p doc/flex.1 doc/flex.1.saved
-      %{l_shtool} subst \
-          -e 's;"m4";"%{l_prefix}/bin/m4";' \
-          main.c
       %{l_make} %{l_mflags}
     ) || exit $?
 
@@ -158,12 +157,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, m4
     ( cd flex-%{V_new}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       %{l_shtool} install -c -m 644 \
-          doc/flex.1.saved \
-          $RPM_BUILD_ROOT%{l_prefix}/man/man1/flex.1
+          doc/flex.1.saved $RPM_BUILD_ROOT%{l_prefix}/man/man1/flex.1
     ) || exit $?
 
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
