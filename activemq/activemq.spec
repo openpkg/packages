@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      5.6.0
-Release:      20121008
+Version:      5.7.0
+Release:      20121028
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
@@ -86,7 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
 
     #   post-adjust installation
     %{l_shtool} subst \
-        -e 's;${activemq.base}/conf/credentials\.properties;%{l_prefix}/etc/activemq/activemq.properties;' \
+        -e 's;${activemq.conf}/credentials\.properties;%{l_prefix}/etc/activemq/activemq.properties;' \
         $RPM_BUILD_ROOT%{l_prefix}/share/activemq/admin/WEB-INF/webconsole-embedded.xml
 
     #   install run-command script
@@ -108,10 +108,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
                 $name $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/
         fi
     done
-    %{l_shtool} install -c -m 644 \
-        conf/broker.ks $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/activemq.broker.ks
-    %{l_shtool} install -c -m 644 \
-        conf/broker.ts $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/activemq.broker.ts
     %{l_shtool} install -c -m 644 \
         %{SOURCE activemq-ajax.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/activemq/service/ajax.js

@@ -56,13 +56,6 @@
             <amqPersistenceAdapter syncOnWrite="false" directory="@l_prefix@/var/activemq/data" maxFileLength="20 mb"/>
         </persistenceAdapter>
 
-        <sslContext>
-            <sslContext
-                keyStore="file:@l_prefix@/etc/activemq/activemq.broker.ks" keyStorePassword="password"
-                trustStore="file:@l_prefix@/etc/activemq/activemq.broker.ts" trustStorePassword="password"
-            />
-        </sslContext>
-
         <systemUsage>
             <systemUsage>
                 <memoryUsage>
