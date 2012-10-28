@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      1.0
-Release:      20120515
+Version:      1.2.0
+Release:      20121028
 
 #   list of sources
 Source0:      http://orient.googlecode.com/files/orientdb-%{version}.zip
@@ -52,12 +52,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog orientdb = {
         version   = %{version}
-        url       = http://code.google.com/p/orient/downloads/list?q=label:database
+        url       = http://code.google.com/p/orient/downloads/list
         regex     = orientdb-(__VER__)\.zip
     }
 
 %prep
-    %setup -q -c
+    %setup -q
 
 %build
 
