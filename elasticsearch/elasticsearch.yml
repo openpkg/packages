@@ -14,3 +14,9 @@ network.host:         127.0.0.1
 transport.tcp.port:   9300
 http.port:            9200
 
+plugin.mandatory:     http-basic-server-plugin, mapper-attachments
+
+http.basic.enabled:   true
+http.basic.user:      "elasticsearch"
+http.basic.password:  "elasticsearch"
+

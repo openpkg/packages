@@ -21,6 +21,12 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg        0.20.0rc1
+%define       V_dist        0.20.0.RC1
+%define       V_httpbasic   1.0.3
+%define       V_attachments 1.6.0
+
 #   package information
 Name:         elasticsearch
 Summary:      Enterprise Indexing and Search Server
@@ -31,18 +37,20 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      0.20.0.RC1
-Release:      20121022
+Version:      %{V_opkg}
+Release:      20121028
 
 #   list of sources
-Source0:      https://github.com/downloads/elasticsearch/elasticsearch/elasticsearch-%{version}.tar.gz
-Source1:      rc.elasticsearch
-Source2:      elasticsearch.yml
-Source3:      logging.yml
+Source0:      https://github.com/downloads/elasticsearch/elasticsearch/elasticsearch-%{V_dist}.tar.gz
+Source1:      http://cloud.github.com/downloads/Asquera/elasticsearch-http-basic/elasticsearch-http-basic-%{V_httpbasic}.jar
+Source2:      http://cloud.github.com/downloads/elasticsearch/elasticsearch-mapper-attachments/elasticsearch-mapper-attachments-%{V_attachments}.zip
+Source3:      rc.elasticsearch
+Source4:      elasticsearch.yml
+Source5:      logging.yml
 Patch0:       elasticsearch.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
 PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
 
 %description
@@ -51,13 +59,23 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
 
 %track
     prog elasticsearch = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.elasticsearch.org/download/
         regex     = (0\.\d+\.\d+)
     }
+    prog elasticsearch:httpbasic = {
+        version   = %{V_httpbasic}
+        url       = https://github.com/Asquera/elasticsearch-http-basic/downloads
+        regex     = elasticsearch-http-basic-(__VER__)\.jar
+    }
+    prog elasticsearch:attachments = {
+        version   = %{V_attachments}
+        url       = https://github.com/elasticsearch/elasticsearch-mapper-attachments/downloads
+        regex     = elasticsearch-mapper-attachments-(__VER__)\.zip
+    }
 
 %prep
-    %setup -q
+    %setup -q -n elasticsearch-%{V_dist}
     %patch -p0
 
 %build
@@ -73,7 +91,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/plugins \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/mapper-attachments \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/tmp \
@@ -86,6 +105,18 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     #   install link to configuration files
     ln -s ../../etc/elasticsearch \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/config
+
+    #   install link to plugins directory
+    ln -s ../../libexec/elasticsearch \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/plugins
+
+    #   install additional plugins
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE elasticsearch-http-basic-%{V_httpbasic}.jar} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic/
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/mapper-attachments || exit $?
+      unzip -q %{SOURCE elasticsearch-mapper-attachments-%{V_attachments}.zip}
+    ) || exit $?
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
