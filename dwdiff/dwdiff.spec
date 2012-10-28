@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Patching
 License:      GPL
 Version:      2.0.4
-Release:      20120613
+Release:      20121028
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/dist/dwdiff-%{version}.tgz
