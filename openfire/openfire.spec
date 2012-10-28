@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.6.4
-%define       V_dist 3_6_4
+%define       V_opkg 3.7.1
+%define       V_dist 3_7_1
 
 #   package information
 Name:         openfire
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090503
+Release:      20121028
 
 #   list of sources
 Source0:      http://download.igniterealtime.org/openfire/openfire_src_%{V_dist}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %track
     prog openfire = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.igniterealtime.org/downloads/source.jsp
         regex     = openfire_src_(__VER__)\.tar\.gz
     }
@@ -82,11 +82,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
       cp -r lib plugins resources \
           $RPM_BUILD_ROOT%{l_prefix}/lib/openfire/
     ) || exit $?
-    %{l_shtool} mkln -s \
-        $RPM_BUILD_ROOT%{l_prefix}/var/openfire/log \
+    ln -s \
+        ../../var/openfire/log \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openfire/logs
-    %{l_shtool} mkln -s \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/openfire \
+    ln -s \
+        ../../etc/openfire \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openfire/conf
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE openfire.xml} $RPM_BUILD_ROOT%{l_prefix}/etc/openfire/
