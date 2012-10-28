@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      ASL
-Version:      1.0
-Release:      20111111
+Version:      1.2
+Release:      20121028
 
 #   list of sources
-Source0:      http://www.apache.org/dist/tika/%{version}/tika-app-%{version}.jar
+Source0:      http://www.apache.org/dist/tika/tika-app-%{version}.jar
 Source1:      tika.sh
 
 #   build information
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog tika = {
         version   = %{version}
         url       = http://www.apache.org/dist/tika/
-        regex     = (\d+\.\d+(\.\d+)?)/
+        regex     = tika-app-(\d+\.\d+(\.\d+)?)\.jar
     }
 
 %prep
