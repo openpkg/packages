@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.22
-%define       V_base  2.22
+%define       V_opkg  2.23
+%define       V_base  2.23
 %define       V_patch %nil
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20111122
+Release:      20121028
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{V_base}.tar.bz2
