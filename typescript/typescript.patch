@@ -1,6 +1,18 @@
-Index: bin/tsc.js
---- bin/tsc.js.orig	2012-10-01 17:35:36.000000000 +0200
-+++ bin/tsc.js	2012-10-02 21:09:57.000000000 +0200
+Index: typescript-master/bin/tsc.js
+--- typescript-master/bin/tsc.js.orig	2012-10-01 17:35:36.000000000 +0200
++++ typescript-master/bin/tsc.js	2012-10-02 21:09:57.000000000 +0200
+@@ -21837,7 +21837,7 @@
+         if(this.compilationSettings.useDefaultLib) {
+             var compilerFilePath = this.ioHost.getExecutingFilePath();
+             var binDirPath = this.ioHost.dirName(compilerFilePath);
+-            var libStrPath = this.ioHost.resolvePath(binDirPath + "\\lib.d.ts");
++            var libStrPath = this.ioHost.resolvePath(binDirPath + "/../lib/typescript/lib.d.ts");
+             code = new TypeScript.SourceUnit(libStrPath, null);
+             this.compilationEnvironment.code.push(code);
+         }
+Index: typescript-develop/bin/tsc.js
+--- typescript-develop/bin/tsc.js.orig	2012-10-01 17:35:36.000000000 +0200
++++ typescript-develop/bin/tsc.js	2012-10-02 21:09:57.000000000 +0200
 @@ -21837,7 +21837,7 @@
          if(this.compilationSettings.useDefaultLib) {
              var compilerFilePath = this.ioHost.getExecutingFilePath();
