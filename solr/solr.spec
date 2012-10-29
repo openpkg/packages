@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      4.0.0
-Release:      20121017
+Release:      20121029
 
 #   list of sources
-Source0:      http://www.apache.org/dist//lucene/solr/%{version}/apache-solr-%{version}.tgz
+Source0:      http://www.apache.org/dist/lucene/solr/%{version}/apache-solr-%{version}.tgz
 Source1:      rc.solr
 Patch0:       solr.patch
 
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
 %track
     prog solr = {
         version   = %{version}
-        url       = http://www.apache.org/dist//lucene/solr/
+        url       = http://www.apache.org/dist/lucene/solr/
         regex     = (\d+\.\d+\.\d+)/
     }
 
