@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.1
-%define       V_dist 2.0.1
+%define       V_opkg 3.0.0
+%define       V_dist 3.0.0
 
 #   package information
 Name:         php-xcache
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_opkg}
-Release:      20120824
+Release:      20121030
 
 #   package options
 %option       with_apache  yes
