@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      2.2.0
-Release:      20121027
+Version:      2.2.1
+Release:      20121030
 
 #   package options
 %option       with_v8   no
