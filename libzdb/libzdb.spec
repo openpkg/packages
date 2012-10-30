@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL (with exceptions)
-Version:      2.10.5
-Release:      20120714
+Version:      2.10.6
+Release:      20121030
 
 #   package options
 %option       with_sqlite         yes
