@@ -120,7 +120,8 @@ PreReq:       apache-php::with_openldap = yes
     rm -rf owncloud/config owncloud/data
 
     #   move ownCloud program files into place
-    cp -rp owncloud/* $RPM_BUILD_ROOT%{l_prefix}/lib/owncloud/
+    cp -rp owncloud/.[a-z]* owncloud/* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/owncloud/
 
     #   link data and config directories to our location
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/owncloud
@@ -138,6 +139,7 @@ PreReq:       apache-php::with_openldap = yes
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/owncloud/apps' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/.[a-z]*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*/*'
 
