@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      4.5.1
-Release:      20121024
+Release:      20121030
 
 #   package options
 %option       with_ldap  no
@@ -135,9 +135,8 @@ PreReq:       apache-php::with_openldap = yes
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/owncloud/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud/*' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/owncloud/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/owncloud/apps' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/owncloud/*/*'
