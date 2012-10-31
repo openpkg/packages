@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.12pre5
-Release:      20090708
+Version:      0.12pre6
+Release:      20121031
 
 #   package options
 %option       with_ssl   yes
@@ -46,8 +46,8 @@ Source0:      http://elinks.cz/download/elinks-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  expat, zlib, bzip2, libiconv
-PreReq:       expat, zlib, bzip2, libiconv
+BuildPreReq:  expat, zlib, bzip2, libiconv, libexecinfo
+PreReq:       expat, zlib, bzip2, libiconv, libexecinfo
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -82,7 +82,7 @@ PreReq:       libidn
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
-    export LIBS=""
+    export LIBS="-lexecinfo"
     CFLAGS="$CFLAGS `pkg-config libidn js --cflags-only-other`"
     CPPFLAGS="$CPPFLAGS `pkg-config libidn js --cflags-only-I`"
     LDFLAGS="$LDFLAGS `pkg-config libidn js --libs-only-other`"
