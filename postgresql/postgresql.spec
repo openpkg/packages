@@ -29,13 +29,14 @@
 %define       V_perl            5.10.0
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        09.01.0200
-%define       V_pgjdbc          9.2-1000
+%define       V_pgjdbc          9.2-1001
 %define       V_slony1_major    1.2
 %define       V_slony1_minor    23
 %define       V_pgcluster       1.9.0rc5
 %define       V_pgcluster_dir   1706
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
+%define       V_pgxnode         0.7.2
 
 #   package information
 Name:         postgresql
@@ -48,7 +49,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20121020
+Release:      20121101
 
 #   package options
 %option       with_server       yes
@@ -74,9 +75,10 @@ Source4:      http://slony.info/downloads/%{V_slony1_major}/source/slony1-%{V_sl
 Source5:      http://pgfoundry.org/frs/download.php/%{V_pgcluster_dir}/pgcluster-%{V_pgcluster}.patch.tar.gz
 Source6:      http://pgfoundry.org/frs/download.php/%{V_mysqlcompat_dir}/mysqlcompat-%{V_mysqlcompat}.tar.gz
 Source7:      http://jdbc.postgresql.org/download/postgresql-jdbc-%{V_pgjdbc}.src.tar.gz
-Source8:      rc.postgresql
-Source9:      pg_migrate
-Source10:     pg_passwd
+Source8:      http://www.pg-xnode.org/download/pg_xnode-%{V_pgxnode}.tar.gz
+Source9:      rc.postgresql
+Source10:     pg_migrate
+Source11:     pg_passwd
 Patch0:       postgresql.patch
 
 #   build information
@@ -173,6 +175,11 @@ PreReq:       uuid
         regex     = (\d+/mysqlcompat-__VER__)\.tar\.gz
         transform = "s/^(\\d+)\/mysqlcompat-(.+)$/$2.$1/; $_"
     }
+    prog postgresql:pgxnode = {
+        version   = %{V_pgxnode}
+        url       = http://www.pg-xnode.org/download.html
+        regex     = pg_xnode-(\d+\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -217,6 +224,16 @@ PreReq:       uuid
 %endif
 %if "%{with_jdbc}" == "yes"
     %setup -q -T -D -a 7
+%endif
+%if "%{with_xml}" == "yes"
+    %setup -q -T -D -a 8
+    mv pg_xnode-%{V_pgxnode} contrib/pgxnode
+    %{l_shtool} subst -e '/^include/d' contrib/pgxnode/src/Makefile
+    ( echo "subdir = contrib/pgnode/src"
+      echo "top_builddir = ../../.."
+      echo "include \$(top_builddir)/src/Makefile.global"
+      echo "include \$(top_srcdir)/contrib/contrib-global.mk"
+    ) >>contrib/pgxnode/src/Makefile
 %endif
 
     #   adjust source tree
@@ -409,6 +426,14 @@ PreReq:       uuid
     ) || exit $?
 %endif
 
+    #   build PG XNODE extension
+%if "%{with_xml}" == "yes"
+    ( cd contrib/pgxnode/src
+      %{l_make} %{l_mflags}
+      %{l_make} %{l_mflags} xnode.so
+    ) || exit $?
+%endif
+
     #   rebuild pg_config with hard-coded path to avoid that it provides
     #   dynamically resolved paths which circumvent symlinks, etc.
     ( cd src/bin/pg_config
@@ -545,6 +570,16 @@ PreReq:       uuid
     ( cd contrib/uuid-ossp
       %{l_shtool} install -c -m 644 \
           uuid-ossp.sql uuid-ossp.so \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/postgresql/
+    ) || exit $?
+%endif
+
+    #   install PG XNODE extension
+%if "%{with_xml}" == "yes"
+    ( cd contrib/pgxnode/src
+      cp xnode--*.sql xnode.sql
+      %{l_shtool} install -c -m 644 \
+          xnode.sql xnode.so \
           $RPM_BUILD_ROOT%{l_prefix}/lib/postgresql/
     ) || exit $?
 %endif
