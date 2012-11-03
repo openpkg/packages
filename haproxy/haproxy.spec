@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 1.4
-%define       V_minor 22
+%define       V_major 1.5
+%define       V_minor dev12
 
 #   package information
 Name:         haproxy
@@ -36,13 +36,14 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120905
+Release:      20121103
 
 #   package options
 %option       with_fsl  yes
+%option       with_ssl  no
 
 #   list of sources
-Source0:      http://haproxy.1wt.eu/download/%{V_major}/src/haproxy-%{version}.tar.gz
+Source0:      http://haproxy.1wt.eu/download/%{V_major}/src/devel/haproxy-%{V_major}-%{V_minor}.tar.gz
 Source1:      haproxy.cfg
 Source2:      fsl.haproxy
 Source3:      rc.haproxy
@@ -54,11 +55,20 @@ PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
 BuildPreReq:  pcre
 PreReq:       pcre
 
 %description
-    ?
+    HAProxy is a free, very fast and reliable solution offering high
+    availability, load balancing, and proxying for TCP and HTTP-based
+    applications. It is particularly suited for web sites crawling under
+    very high loads while needing persistence or Layer7 processing.
+    Supporting tens of thousands of connections is clearly realistic
+    with todays hardware.
 
 %track
     prog haproxy = {
@@ -68,7 +78,7 @@ PreReq:       pcre
     }
 
 %prep
-    %setup -q
+    %setup -q -n haproxy-%{V_major}-%{V_minor}
 
 %build
     #   build program
@@ -82,8 +92,12 @@ PreReq:       pcre
         TARGET=$target \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
+        ADDINC="%{l_cppflags}" \
         LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
         ADDLIB="%{l_fsl_libs}" \
+%if "%{with_ssl}" == "yes"
+        USE_OPENSSL=1 \
+%endif
         USE_STATIC_PCRE=1
 
 %install
