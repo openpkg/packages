@@ -93,8 +93,8 @@ PreReq:       pcre
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         ADDINC="%{l_cppflags}" \
-        LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-        ADDLIB="%{l_fsl_libs}" \
+        LDFLAGS="%{l_ldflags}" \
+        ADDLIB="%{l_fsl_ldflags} %{l_fsl_libs}" \
 %if "%{with_ssl}" == "yes"
         USE_OPENSSL=1 \
 %endif
