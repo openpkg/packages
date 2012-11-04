@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.7.1
-Release:      20121007
+Release:      20121104
 
 #   list of sources
 Source0:      http://sabredav.googlecode.com/files/SabreDAV-%{version}.zip
@@ -68,6 +68,7 @@ PreReq:       apache-php::with_dom = yes
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/php
     cp -rp lib/Sabre $RPM_BUILD_ROOT%{l_prefix}/lib/php/
+    cp -rp vendor $RPM_BUILD_ROOT%{l_prefix}/lib/php/Sabre/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

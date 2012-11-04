@@ -10,3 +10,12 @@ Index: lib/Sabre/DAV/Locks/Backend/PDO.php
          $params = array(time(),$uri);
  
          // We need to check locks for every part in the uri.
+Index: lib/Sabre/autoload.php
+--- lib/Sabre/autoload.php.orig	2012-10-07 12:07:52.000000000 +0200
++++ lib/Sabre/autoload.php	2012-11-04 17:32:03.000000000 +0100
+@@ -24,4 +24,4 @@
+  * those cases it's not expected that people will look for this file anyway.
+  */
+ 
+-require __DIR__ . '/../../vendor/autoload.php';
++require __DIR__ . '/vendor/autoload.php';
