@@ -9,8 +9,9 @@
     postgresql_datadir="@l_prefix@/var/postgresql/db"
     postgresql_rundir="@l_prefix@/var/postgresql/run"
     postgresql_shut_mode="fast"
-    postgresql_socket_inet="127.0.0.1"
-    postgresql_socket_unix="@l_prefix@/var/postgresql/run"
+    postgresql_socket_inet_host="127.0.0.1"
+    postgresql_socket_inet_port="5432"
+    postgresql_socket_unix_path="@l_prefix@/var/postgresql/run"
     postgresql_log_prolog="true"
     postgresql_log_epilog="true"
     postgresql_log_numfiles="10"
@@ -19,7 +20,7 @@
     postgresql_slony1="no"
 
 %common
-    postgresql_opts="-h $postgresql_socket_inet -k $postgresql_socket_unix"
+    postgresql_opts="-h $postgresql_socket_inet_host -p postgresql_socket_inet_port -k $postgresql_socket_unix_path"
     postgresql_opts="$postgresql_opts $postgresql_flags"
     postgresql_logfile="$postgresql_rundir/postgresql.log"
     postgresql_pidfile="$postgresql_datadir/postgresql.pid"
