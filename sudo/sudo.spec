@@ -32,7 +32,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.8.6p3
-Release:      20120919
+Release:      20121104
 
 #   package options
 %option       with_fsl    yes

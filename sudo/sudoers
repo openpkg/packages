@@ -5,13 +5,15 @@
 
 #includedir @l_prefix@/etc/sudo/sudoers.d
 
-#   - allow root (first entry) and
-#   - anybody in group "wheel" (second entry)
+#   - allow root to use sudo at all (first entry)
+#   - allow root (second entry) and
+#   - anybody in group "wheel" (third entry)
 #   - to run on all hosts
 #   - under any user
 #   - without password request
 #   - with set environment variables
 #   - any command
+Defaults root_sudo
 root    ALL = (ALL) NOPASSWD: SETENV: ALL
 %wheel  ALL = (ALL) NOPASSWD: SETENV: ALL
 
