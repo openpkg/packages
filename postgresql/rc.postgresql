@@ -20,7 +20,7 @@
     postgresql_slony1="no"
 
 %common
-    postgresql_opts="-h $postgresql_socket_inet_host -p postgresql_socket_inet_port -k $postgresql_socket_unix_path"
+    postgresql_opts="-h $postgresql_socket_inet_host -p $postgresql_socket_inet_port -k $postgresql_socket_unix_path"
     postgresql_opts="$postgresql_opts $postgresql_flags"
     postgresql_logfile="$postgresql_rundir/postgresql.log"
     postgresql_pidfile="$postgresql_datadir/postgresql.pid"
