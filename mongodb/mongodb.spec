@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      2.2.1
-Release:      20121030
+Release:      20121107
 
 #   package options
 %option       with_v8   no
@@ -47,8 +47,8 @@ Patch0:       mongodb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, scons
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  boost, libexecinfo, pcre, pcre::with_cxx = yes, snappy
-PreReq:       boost, libexecinfo, pcre, pcre::with_cxx = yes, snappy
+BuildPreReq:  libexecinfo, pcre, pcre::with_cxx = yes, snappy
+PreReq:       libexecinfo, pcre, pcre::with_cxx = yes, snappy
 %if "%{with_v8}" == "yes"
 BuildPreReq:  v8
 PreReq:       v8
@@ -109,7 +109,6 @@ PreReq:       openssl, x509
         --allocator=system \
         --use-system-pcre \
         --use-system-snappy \
-        --use-system-boost \
 %if "%{with_v8}" == "yes"
         --usev8 \
 %endif
