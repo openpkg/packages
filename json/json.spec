@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_api_c   0.9
+%define       V_api_c   0.10
 %define       V_api_c2  1.1.0
 %define       V_api_c3  0.8
 %define       V_api_pl1 2.53
@@ -44,10 +44,10 @@ Class:        PLUS
 Group:        Language
 License:      Open Source
 Version:      %{V_api_js2}
-Release:      20120808
+Release:      20121108
 
 #   list of sources
-Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
+Source0:      http://github.com/downloads/json-c/json-c/json-c-%{V_api_c}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/zzjson/zzjson-%{V_api_c2}.tar.gz
 Source2:      http://projects.snarc.org/libjson/download/libjson-%{V_api_c3}.tar.bz2
 Source3:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-%{V_api_pl1}.tar.gz
@@ -77,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
 %track
     prog json:json-c = {
         version   = %{V_api_c}
-        url       = http://oss.metaparadigm.com/json-c/
+        url       = https://github.com/json-c/json-c/downloads
         regex     = json-c-(__VER__)\.tar\.gz
     }
     prog json:json-c2 = {
