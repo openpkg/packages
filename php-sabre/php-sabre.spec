@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.7.1
-Release:      20121104
+Version:      1.8.0
+Release:      20121109
 
 #   list of sources
 Source0:      http://sabredav.googlecode.com/files/SabreDAV-%{version}.zip
