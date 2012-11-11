@@ -36,7 +36,7 @@
 %define       V_dbd_sprite      0.59
 %define       V_dbd_sqlite      1.38_01
 %define       V_dbd_mysql       4.022
-%define       V_dbd_pgsql       2.18.1
+%define       V_dbd_pgsql       2.19.3
 %define       V_dbd_oracle      1.26
 %define       V_dbd_sybase      1.14_1
 %define       V_dbd_odbc        1.41
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20121030
+Release:      20121111
 
 #   package options
 %option       with_sqlite       yes
