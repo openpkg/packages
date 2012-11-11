@@ -48,7 +48,7 @@ options {
     statistics-file      "@l_prefix@/var/bind/named.stats";
     allow-query          { any; };
     allow-transfer       { any; };
-    allow-recursion      { 127.0.0.0/8; };
+    allow-recursion      { localnets; };
     recursion            yes;
     transfers-in         10;
     transfers-per-ns     2;
