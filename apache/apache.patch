@@ -1,6 +1,6 @@
 Index: build/config_vars.sh.in
 --- build/config_vars.sh.in.orig	2008-02-05 00:00:07.000000000 +0100
-+++ build/config_vars.sh.in	2011-05-11 20:35:42.000000000 +0200
++++ build/config_vars.sh.in	2012-11-11 10:02:46.000000000 +0100
 @@ -35,7 +35,7 @@
     APU_CONFIG=@APU_CONFIG@
  fi
@@ -11,8 +11,8 @@ Index: build/config_vars.sh.in
  APU_INCLUDEDIR="`${APU_CONFIG} --includedir`"
  
 Index: config.layout
---- config.layout.orig	2004-11-21 19:50:36.000000000 +0100
-+++ config.layout	2011-05-11 20:35:42.000000000 +0200
+--- config.layout.orig	2012-02-27 23:57:18.000000000 +0100
++++ config.layout	2012-11-11 10:02:46.000000000 +0100
 @@ -50,7 +50,7 @@
      iconsdir:      ${datadir}/icons
      htdocsdir:     ${datadir}/htdocs
@@ -23,10 +23,10 @@ Index: config.layout
      localstatedir: ${prefix}/var+
      runtimedir:    ${localstatedir}/run
 Index: configure
---- configure.orig	2011-05-08 08:52:50.000000000 +0200
-+++ configure	2011-05-11 20:35:43.000000000 +0200
-@@ -3605,6 +3605,11 @@
-    { (exit 1); exit 1; }; }
+--- configure.orig	2012-08-21 20:39:21.000000000 +0200
++++ configure	2012-11-11 10:02:46.000000000 +0100
+@@ -3865,6 +3865,11 @@
+   as_fn_error $? "APR not found.  Please read the documentation." "$LINENO" 5
  fi
  
 +if test "x${USE_BUNDLED_APR}" != "x" ; then
@@ -37,8 +37,8 @@ Index: configure
  if test "$apr_found" = "reconfig"; then
  
    # save our work to this point; this allows the sub-package to use it
-@@ -3965,6 +3970,11 @@
-    { (exit 1); exit 1; }; }
+@@ -4217,6 +4222,11 @@
+   as_fn_error $? "APR-util not found.  Please read the documentation." "$LINENO" 5
  fi
  
 +if test "x${USE_BUNDLED_APR}" != "x" ; then
@@ -49,20 +49,9 @@ Index: configure
  # Catch some misconfigurations:
  case ${apr_found}.${apu_found} in
  reconfig.yes)
-Index: docs/conf/mime.types
---- docs/conf/mime.types.orig	2011-05-03 22:13:58.000000000 +0200
-+++ docs/conf/mime.types	2011-05-11 20:37:13.000000000 +0200
-@@ -119,6 +119,7 @@
- # application/media_control+xml
- application/mediaservercontrol+xml		mscml
- application/metalink4+xml			meta4
-+application/metalink+xml			metalink
- application/mets+xml				mets
- # application/mikey
- application/mods+xml				mods
 Index: docs/docroot/index.html
 --- docs/docroot/index.html.orig	2004-11-20 21:16:24.000000000 +0100
-+++ docs/docroot/index.html	2011-05-11 20:35:43.000000000 +0200
++++ docs/docroot/index.html	2012-11-11 10:02:46.000000000 +0100
 @@ -1 +1,7 @@
 -<html><body><h1>It works!</h1></body></html>
 \ No newline at end of file
@@ -75,7 +64,7 @@ Index: docs/docroot/index.html
 +</html>
 Index: modules/generators/mod_autoindex.c
 --- modules/generators/mod_autoindex.c.orig	2011-02-10 16:24:20.000000000 +0100
-+++ modules/generators/mod_autoindex.c	2011-05-11 20:35:43.000000000 +0200
++++ modules/generators/mod_autoindex.c	2012-11-11 10:02:46.000000000 +0100
 @@ -1574,17 +1574,17 @@
  
              ++cols;
@@ -125,7 +114,7 @@ Index: modules/generators/mod_autoindex.c
          }
 Index: server/Makefile.in
 --- server/Makefile.in.orig	2011-04-14 18:37:58.000000000 +0200
-+++ server/Makefile.in	2011-05-11 20:35:43.000000000 +0200
++++ server/Makefile.in	2012-11-11 10:02:46.000000000 +0100
 @@ -56,7 +56,8 @@
  	tmp=export_files_unsorted.txt; \
  	rm -f $$tmp && touch $$tmp; \
@@ -138,7 +127,7 @@ Index: server/Makefile.in
  	    (ls $$dir/ap[ru].h $$dir/ap[ru]_*.h >> $$tmp 2>/dev/null); \
 Index: support/Makefile.in
 --- support/Makefile.in.orig	2011-04-16 21:09:47.000000000 +0200
-+++ support/Makefile.in	2011-05-11 20:35:43.000000000 +0200
++++ support/Makefile.in	2012-11-11 10:02:46.000000000 +0100
 @@ -22,12 +22,6 @@
  	        chmod 755 $(DESTDIR)$(sbindir)/$$i; \
  	    fi ; \
@@ -154,7 +143,7 @@ Index: support/Makefile.in
  htpasswd: $(htpasswd_OBJECTS)
 Index: support/apachectl.in
 --- support/apachectl.in.orig	2006-07-12 05:38:44.000000000 +0200
-+++ support/apachectl.in	2011-05-11 20:35:43.000000000 +0200
++++ support/apachectl.in	2012-11-11 10:02:46.000000000 +0100
 @@ -43,11 +43,6 @@
  # the path to your httpd binary, including options if necessary
  HTTPD='@exp_sbindir@/@progname@'
@@ -169,7 +158,7 @@ Index: support/apachectl.in
  # programs may work.  
 Index: support/apxs.in
 --- support/apxs.in.orig	2010-05-10 22:02:56.000000000 +0200
-+++ support/apxs.in	2011-05-11 20:35:43.000000000 +0200
++++ support/apxs.in	2012-11-11 10:02:46.000000000 +0100
 @@ -80,6 +80,7 @@
  #   the "+" metacharacter at the format string to allow a list to be built by
  #   subsequent occurrences of the same option.
@@ -209,7 +198,7 @@ Index: support/apxs.in
  chomp($apr_includedir);
 Index: support/htdigest.c
 --- support/htdigest.c.orig	2010-09-22 03:35:42.000000000 +0200
-+++ support/htdigest.c	2011-05-11 20:35:43.000000000 +0200
++++ support/htdigest.c	2012-11-11 10:02:46.000000000 +0100
 @@ -119,7 +119,7 @@
  }
  
@@ -314,25 +303,4 @@ Index: support/htdigest.c
 +        add_password(user, realm, password, tfp);
      }
      apr_file_close(f);
- 
-Index: server/util_pcre.c
---- server/util_pcre.c.orig	2005-11-10 16:20:05.000000000 +0100
-+++ server/util_pcre.c	2012-02-05 21:25:24.000000000 +0100
-@@ -128,6 +128,7 @@
- const char *errorptr;
- int erroffset;
- int options = 0;
-+int nsub = 0;
- 
- if ((cflags & AP_REG_ICASE) != 0) options |= PCRE_CASELESS;
- if ((cflags & AP_REG_NEWLINE) != 0) options |= PCRE_MULTILINE;
-@@ -137,7 +138,8 @@
- 
- if (preg->re_pcre == NULL) return AP_REG_INVARG;
- 
--preg->re_nsub = pcre_info((const pcre *)preg->re_pcre, NULL, NULL);
-+pcre_fullinfo((const pcre *)preg->re_pcre, NULL, PCRE_INFO_CAPTURECOUNT, &nsub);
-+preg->re_nsub = (apr_size_t)nsub;
- return 0;
- }
  
