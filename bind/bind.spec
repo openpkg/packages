@@ -152,18 +152,16 @@ Conflicts:    powerdns
 %if "%{with_ldap}" == "yes"
         --with-dlz-ldap=%{l_prefix} \
 %endif
-        --without-libbind \
+        --disable-libbind \
         --without-libxml2 \
         --without-gssapi \
         --with-libtool \
-        --disable-shared \
-        --disable-nls
+        --disable-shared
 
     #   build program
     %{l_make} %{l_mflags}
 
 %install
-
     #   perform standard install procedure
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
