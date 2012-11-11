@@ -23,17 +23,17 @@
 
 #   versions of individual parts
 %define       V_perl                            5.16
-%define       V_dbix_dbschema                   0.39
+%define       V_dbix_dbschema                   0.40
 %define       V_dbix_datasource                 0.02
 %define       V_dbix_searchbuilder              1.59
-%define       V_dbix_dwiw                       0.49
+%define       V_dbix_dwiw                       0.50
 %define       V_dbix_ha                         1.1
 %define       V_dbix_anydbd                     2.01
 %define       V_dbix_sqlengine                  0.93
 %define       V_dbix_simple                     1.35
-%define       V_dbix_wrapper                    0.28
+%define       V_dbix_wrapper                    0.29
 %define       V_dbix_contextualfetch            1.03
-%define       V_dbix_connector                  0.45
+%define       V_dbix_connector                  0.52
 %define       V_ima_dbi                         0.35
 %define       V_class_dbi                       3.0.17
 %define       V_class_dbi_plugin                0.03
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20120531
+Release:      20121111
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IV/IVAN/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
