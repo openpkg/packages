@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      1.7
-Release:      20110310
+Version:      1.8
+Release:      20121111
 
 #   list of sources
 Source0:      http://www.vanheusden.com/rsstail/rsstail-%{version}.tgz
