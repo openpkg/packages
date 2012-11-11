@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      LGPL
-Version:      3.0.26
-Release:      20121109
+Version:      3.1.4
+Release:      20121111
 
 #   package options
 %option       with_cxx   no
