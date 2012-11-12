@@ -5,7 +5,11 @@
 
 %config
     tomcat_enable="$openpkg_rc_def"
-    tomcat_flags="-Xmn256M -Xms512M -Xmx2048M"
+    #   -Xss: per-thread       stack size
+    #   -Xmn: young generation heap size
+    #   -Xms: start/initial    heap size
+    #   -Xmx: maximum          heap size
+    tomcat_flags="-server -Xss2M -Xmn256M -Xms512M -Xmx1024M"
     tomcat_home="@l_prefix@/libexec/tomcat"
     tomcat_log_prolog="true"
     tomcat_log_epilog="true"
