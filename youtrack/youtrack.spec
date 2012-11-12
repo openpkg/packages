@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Ticketing
 License:      Commercial
-Version:      4.0.4
-Release:      20121007
+Version:      4.1
+Release:      20121112
 
 #   list of sources
 Source0:      http://download.jetbrains.com/charisma/youtrack-%{version}.war
