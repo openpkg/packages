@@ -1,0 +1,24 @@
+Index: lib/sjs.js
+--- lib/sjs.js.orig	2012-10-31 23:28:40.000000000 +0100
++++ lib/sjs.js	2012-11-17 13:22:52.000000000 +0100
+@@ -2,7 +2,7 @@
+ 
+ var sweet = require("./sweet.js");
+ 
+-var argv = require("optimist")
++var argv = require("./optimist")
+             .usage("Usage: sjs [options] path/to/file.js")
+             .demand(1)
+             .alias('o', 'output')
+Index: lib/sweet.js
+--- lib/sweet.js.orig	2012-10-31 23:28:40.000000000 +0100
++++ lib/sweet.js	2012-11-17 13:20:10.000000000 +0100
+@@ -28,7 +28,7 @@
+         // CommonJS
+         var parser = require("./parser");
+         var expander = require("./expander");
+-        var codegen = require("escodegen");
++        var codegen = require("./escodegen");
+ 
+         factory(exports, parser, expander, codegen);
+ 
