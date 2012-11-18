@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Building
 License:      GPL
-Version:      1.12.4
-Release:      20121111
+Version:      1.12.5
+Release:      20121118
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
