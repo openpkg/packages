@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      4.5.2
-Release:      20121114
+Release:      20121121
 
 #   package options
 %option       with_ldap  no
@@ -61,6 +61,7 @@ PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_ctype = yes
 PreReq:       apache-php::with_dom = yes
 PreReq:       apache-php::with_mhash = yes
+PreReq:       apache-php::with_iconv = yes
 %if "%{with_ldap}" == "yes"
 PreReq:       apache-php::with_openldap = yes
 %endif
