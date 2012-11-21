@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.2
-%define       V_dist 1.2
+%define       V_opkg 1.3
+%define       V_dist 1.3
 
 #   package information
 Name:         gradle
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20120913
+Release:      20121121
 
 #   list of sources
 Source0:      http://services.gradle.org/distributions/gradle-%{V_dist}-bin.zip
