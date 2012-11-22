@@ -36,7 +36,6 @@ Release:      20121122
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cparser/cparser-%{version}.tar.bz2
-Patch0:       cparser.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig
@@ -59,7 +58,6 @@ PreReq:       libfirm >= 1.16
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
