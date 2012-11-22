@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      4.5.2
-Release:      20121121
+Release:      20121122
 
 #   package options
 %option       with_ldap  no
@@ -147,4 +147,21 @@ PreReq:       apache-php::with_openldap = yes
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} owncloud status 2>/dev/null`
+    [ ".$owncloud_active" = .yes ] && %{l_rc} owncloud restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} owncloud stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/owncloud/data/*  >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/owncloud/log/*   >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/owncloud/run/*/* >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/owncloud/run/*   >/dev/null 2>&1 || true
+    exit 0
 
