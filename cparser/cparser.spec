@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.9.10
-Release:      20100416
+Version:      0.9.14
+Release:      20121122
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cparser/cparser-%{version}.tar.bz2
@@ -67,13 +67,13 @@ PreReq:       libfirm >= 1.16
         CFLAGS="%{l_cflags -O}" \
         CPPFLAGS="%{l_cppflags} -I`pwd`" \
         LDFLAGS="%{l_ldflags}" \
-        .depend all
+        config.h all
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        build/cparser $RPM_BUILD_ROOT%{l_prefix}/bin/
+        build/debug/cparser $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
