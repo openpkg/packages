@@ -31,16 +31,18 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      5.2.9
-Release:      20111231
+Version:      5.2.10
+Release:      20121123
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
 Patch0:       multitail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  ncurses, libexecinfo
+PreReq:       ncurses, libexecinfo
 
 %description
     Multitail lets you view one or multiple files like the original
@@ -79,6 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ncurses
             libs="$libs -lsocket -lnsl"
             ;;
     esac
+    libs="$libs -lexecinfo"
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         OPENPKG_CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
