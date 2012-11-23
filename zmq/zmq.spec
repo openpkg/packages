@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.2.1rc2
-%define       V_dist   3.2.1-rc2
-%define       V_subdir 3.2.1
+%define       V_opkg   3.2.2
+%define       V_dist   3.2.2
+%define       V_subdir 3.2.2
 
 #   package information
 Name:         zmq
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20121028
+Release:      20121123
 
 #   list of sources
 Source0:      http://download.zeromq.org/zeromq-%{V_dist}.tar.gz
