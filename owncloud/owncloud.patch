@@ -1,16 +1,18 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2012-10-10 15:21:20.000000000 +0200
-+++ owncloud/config/config.sample.php	2012-10-18 18:40:09.000000000 +0200
-@@ -89,7 +89,7 @@
+--- owncloud/config/config.sample.php.orig	2012-11-26 19:57:05.000000000 +0100
++++ owncloud/config/config.sample.php	2012-11-27 21:34:52.000000000 +0100
+@@ -95,7 +95,9 @@
  /* The directory where the user data is stored, default to data in the owncloud
   * directory. The sqlite database is also stored here, when sqlite is used.
   */
 -// "datadirectory" => "",
 +"datadirectory" => "@l_prefix@/var/owncloud/data",
++
++"call_lifespan" => 3600,
  
  "apps_paths" => array(
  
-@@ -99,9 +99,9 @@
+@@ -105,7 +107,7 @@
   You must have at least 1 app folder writable or you must set the parameter : appstoreenabled to false
  */
  	array(
@@ -19,7 +21,28 @@ Index: owncloud/config/config.sample.php
  		'url' => '/apps',
  		'writable' => true,
    ),
-  ),
--);
-\ No newline at end of file
-+);
+Index: owncloud/lib/base.php
+--- owncloud/lib/base.php.orig	2012-11-26 19:57:06.000000000 +0100
++++ owncloud/lib/base.php	2012-11-27 21:35:51.000000000 +0100
+@@ -345,6 +345,8 @@
+ 			exit;
+ 		}
+ 
++		OC_Util::setCallLifespan();
++
+ 		// User and Groups
+ 		if( !OC_Config::getValue( "installed", false )) {
+ 			$_SESSION['user_id'] = '';
+Index: owncloud/lib/util.php
+--- owncloud/lib/util.php.orig	2012-11-26 19:57:06.000000000 +0100
++++ owncloud/lib/util.php	2012-11-27 21:35:41.000000000 +0100
+@@ -444,6 +444,9 @@
+ 	 * timespan coded here has expired. 
+ 	 */
+ 	public static $callLifespan = 3600; // 3600 secs = 1 hour
++	public static function setCallLifespan() {
++		self::$callLifespan = OC_Config::getValue('call_lifespan', 3600);
++	}
+ 
+ 	/**
+ 	 * @brief Register an get/post call. Important to prevent CSRF attacks.
