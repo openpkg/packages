@@ -1,14 +1,14 @@
-Index: IO-Socket-SSL-1.77/SSL.pm
---- IO-Socket-SSL-1.77/SSL.pm.orig	2012-06-18 08:15:42.000000000 +0200
-+++ IO-Socket-SSL-1.77/SSL.pm	2012-07-31 08:54:43.000000000 +0200
-@@ -688,10 +688,7 @@
+Index: IO-Socket-SSL-1.79/lib/IO/Socket/SSL.pm
+--- IO-Socket-SSL-1.79/lib/IO/Socket/SSL.pm.orig	2012-11-25 16:43:07.000000000 +0100
++++ IO-Socket-SSL-1.79/lib/IO/Socket/SSL.pm	2012-11-27 21:39:17.000000000 +0100
+@@ -722,10 +722,7 @@
  
  sub read {
- 	my $self = shift;
--	return $self->generic_read(
--		$self->blocking ? \&Net::SSLeay::ssl_read_all : \&Net::SSLeay::read,
--		@_
--	);
+     my $self = shift;
+-    return $self->generic_read(
+-	$self->blocking ? \&Net::SSLeay::ssl_read_all : \&Net::SSLeay::read,
+-	@_
+-    );
 +    return $self->generic_read(\&Net::SSLeay::read, @_);
  }
  
