@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typography
 License:      GPL
-Version:      0.92
-Release:      20120808
+Version:      0.94
+Release:      20121129
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/freetype/ttfautohint-%{version}.tar.gz
