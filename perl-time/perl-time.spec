@@ -26,7 +26,7 @@
 %define       V_time_date               1.20
 %define       V_time_hires              1.9721
 %define       V_time_local              1.2300
-%define       V_date_manip              6.36
+%define       V_date_manip              6.37
 %define       V_date_calc               6.3
 %define       V_class_date              1.1.10
 %define       V_benchmark_timer         0.7102
@@ -34,8 +34,8 @@
 %define       V_time_tai64              2.11
 %define       V_datetime_locale         0.45
 %define       V_datetime                0.66
-%define       V_datetime_timezone       1.54
-%define       V_datetime_businesshours  2.00
+%define       V_datetime_timezone       1.55
+%define       V_datetime_businesshours  2.02
 %define       V_datetime_format_natural 1.01_02
 %define       V_datetime_format_mail    0.3001
 %define       V_datetime_format_http    0.40
