@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      1.6.1
-Release:      20120825
+Version:      1.6.2
+Release:      20121201
 
 #   list of sources
 Source0:      http://klish.googlecode.com/files/klish-%{version}.tar.bz2
@@ -74,8 +74,7 @@ PreReq:       pcre, expat
         --includedir=%{l_prefix}/include/klish \
         --libdir=%{l_prefix}/lib/klish \
         --with-libexpat=%{l_prefix} \
-        --disable-shared \
-        --disable-gpl
+        --disable-shared
 
     #   build program
     %{l_make} %{l_mflags -O}
