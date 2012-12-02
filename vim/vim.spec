@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20121201
+Release:      20121202
 
 #   package options
 %option       with_features   normal
