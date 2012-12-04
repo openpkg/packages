@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.6.6
-%define       V_dist 2.6.6
+%define       V_opkg 2.6.7
+%define       V_dist 2.6.7
 
 #   package information
 Name:         redis
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20121129
+Release:      20121204
 
 #   list of sources
 Source0:      http://redis.googlecode.com/files/redis-%{V_dist}.tar.gz
