@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      BSD
-Version:      1.7
-Release:      20101021
+Version:      1.8
+Release:      20121204
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/hexdump/hexdump-%{version}.tar.gz
