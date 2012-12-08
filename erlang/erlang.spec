@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg R15B03
-%define       V_real R15B03
+%define       V_opkg   R15B03.1
+%define       V_real   R15B03-1
+%define       V_subdir R15B03
 
 #   package information
 Name:         erlang
@@ -36,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20121129
+Release:      20121208
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
@@ -63,7 +64,7 @@ PreReq:       openssl
     }
 
 %prep
-    %setup -q -n otp_src_%{V_real}
+    %setup -q -n otp_src_%{V_subdir}
     %patch -p0
 
 %build
