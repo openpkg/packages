@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        0.20.0rc1
-%define       V_dist        0.20.0.RC1
+%define       V_opkg        0.20.1
+%define       V_dist        0.20.1
 %define       V_httpbasic   1.0.3
 %define       V_attachments 1.6.0
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20121028
+Release:      20121209
 
 #   list of sources
 Source0:      https://github.com/downloads/elasticsearch/elasticsearch/elasticsearch-%{V_dist}.tar.gz
