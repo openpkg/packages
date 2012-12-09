@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_rt                         3.8.8
-%define       V_log_dispatch               2.33
+%define       V_log_dispatch               2.34
 %define       V_html_mason                 1.50
 %define       V_mldbm                      2.01
 %define       V_html_format                2.04
