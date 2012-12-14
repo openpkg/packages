@@ -1,7 +1,7 @@
 Index: common.gypi
---- common.gypi.orig	2012-07-19 19:01:56.000000000 +0200
-+++ common.gypi	2012-07-22 14:02:09.000000000 +0200
-@@ -153,7 +153,7 @@
+--- common.gypi.orig	2012-12-12 23:44:54.000000000 +0100
++++ common.gypi	2012-12-14 23:29:50.000000000 +0100
+@@ -161,7 +161,7 @@
          ],
        }],
        [ 'OS=="linux" or OS=="freebsd" or OS=="openbsd" or OS=="solaris"', {
@@ -11,9 +11,9 @@ Index: common.gypi
          'ldflags': [ '-pthread', '-rdynamic' ],
          'conditions': [
 Index: configure
---- configure.orig	2012-07-19 19:01:56.000000000 +0200
-+++ configure	2012-07-22 14:02:09.000000000 +0200
-@@ -332,9 +332,9 @@
+--- configure.orig	2012-12-12 23:44:54.000000000 +0100
++++ configure	2012-12-14 23:29:50.000000000 +0100
+@@ -417,9 +417,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
    if options.shared_v8_libname:
@@ -26,9 +26,9 @@ Index: configure
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2012-07-19 19:01:56.000000000 +0200
-+++ deps/npm/lib/build.js	2012-07-22 14:02:09.000000000 +0200
-@@ -166,7 +166,7 @@
+--- deps/npm/lib/build.js.orig	2012-12-12 23:44:54.000000000 +0100
++++ deps/npm/lib/build.js	2012-12-14 23:29:50.000000000 +0100
+@@ -168,7 +168,7 @@
  
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
@@ -38,14 +38,14 @@ Index: deps/npm/lib/build.js
      if (typeof man !== "string") return cb()
      var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
 Index: tools/install.py
---- tools/install.py.orig	2012-09-11 20:08:07.000000000 +0200
-+++ tools/install.py	2012-09-15 12:03:31.000000000 +0200
-@@ -191,7 +191,7 @@
-           'deps/uv/include/uv-private/uv-unix.h',
-           'deps/uv/include/uv-private/uv-win.h'],
-           'include/node/uv-private/')
--  action(['doc/node.1'], 'share/man/man1/')
-+  action(['doc/node.1'], 'man/man1/')
-   action(['out/Release/node'], 'bin/node')
+--- tools/install.py.orig	2012-12-12 23:44:54.000000000 +0100
++++ tools/install.py	2012-12-14 23:29:59.000000000 +0100
+@@ -201,7 +201,7 @@
+   if 'freebsd' in sys.platform:
+     action(['doc/node.1'], 'man/man1/')
+   else:
+-    action(['doc/node.1'], 'share/man/man1/')
++    action(['doc/node.1'], 'man/man1/')
  
-   # install unconditionally, checking if the platform supports dtrace doesn't
+   if 'true' == variables.get('node_install_waf'): waf_files(action)
+   if 'true' == variables.get('node_install_npm'): npm_files(action)
