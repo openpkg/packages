@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT-style
-Version:      1.2
-Release:      20121101
+Version:      1.3
+Release:      20121215
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/autorevision/autorevision-%{version}.tgz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog autorevision = {
         version   = %{version}
-        url       = http://ftp.gnu.org/gnu/autorevision/
+        url       = http://www.catb.org/~esr/autorevision/
         regex     = autorevision-(__VER__)\.tar\.gz
     }
 
