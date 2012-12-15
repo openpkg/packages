@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_snapshot  20120805
+%define       V_snapshot  20121214
 %define       V_release   20120618
 %define       V_freetype  2.4.10
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_snapshot}
-Release:      20120805
+Release:      20121215
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_snapshot}.tar.gz
@@ -46,10 +46,10 @@ Source2:      fontconvert.sh
 Patch0:       fontforge.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
+BuildPreReq:  OpenPKG, openpkg >= 20100101, config, autoconf, libtool, automake
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype
-PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype
+BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo
+PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo
 
 %description
     An outline font editor that lets you create your own postscript,
@@ -82,6 +82,7 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype
     find . -name CVS -type d -print | xargs rm -rf
 
 %build
+    ./autogen.sh
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
         -e 's;/usr/pkg;%{l_prefix};g' \
@@ -95,24 +96,18 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype
     CFLAGS="%{l_cflags} %{l_cppflags tiff libpng14 .}" \
     CPPFLAGS="%{l_cppflags tiff libpng14 .}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-ljpeg -lz -lm -liconv" \
+    LIBS="-ljpeg -lz -lm -liconv -lintl -lexecinfo" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-freetype-src=`pwd`/freetype-%{V_freetype} \
-        --without-freetype-bytecode \
-        --with-static-imagelibs \
-        --enable-devicetables \
+        --with-freetype-source=`pwd`/freetype-%{V_freetype} \
         --enable-gb12345 \
-        --enable-type3 \
-        --enable-double \
         --without-cairo \
-        --without-pango \
         --without-x \
-        --without-python \
         --without-iconv \
-        --disable-pyextension \
+        --disable-python-scripting \
+        --disable-python-extension \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

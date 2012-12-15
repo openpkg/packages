@@ -1,45 +1,3 @@
-Index: Makefile.dynamic.in
---- Makefile.dynamic.in.orig	2008-11-12 05:41:46.000000000 +0100
-+++ Makefile.dynamic.in	2012-01-02 23:26:37.000000000 +0100
-@@ -22,7 +22,7 @@
- 
- libs: libgunicode libgutils @GDRAW_LIB@
- 
--fontforge: libgunicode libgutils @GDRAW_LIB@ pos
-+fontforge: libgunicode libgutils @GDRAW_LIB@
- 	( cd fontforge ; $(MAKE) )
- 
- libgunicode:
-@@ -123,7 +123,7 @@
- 	$(INSTALL_DATA) $(srcdir)/fontforge/fontimage.1 $(DESTDIR)$(mandir)/man1
- 	$(INSTALL_DATA) $(srcdir)/fontforge/fontlint.1 $(DESTDIR)$(mandir)/man1
- 
--install: $(DESTDIR)$(sharedir) all install_libs install_incs install_po install_prog install_pycontrib
-+install: $(DESTDIR)$(sharedir) all install_libs install_incs install_prog install_pycontrib
- # You may need to be root to do the install
- #explicit use of sh to make sure we don't invoke csh with different "if" syntax
- 	sh -c "if test -d $(srcdir)/htdocs >/dev/null ; then $(MAKE) install_docs ; fi"
-Index: Makefile.static.in
---- Makefile.static.in.orig	2008-07-29 02:48:21.000000000 +0200
-+++ Makefile.static.in	2012-01-02 23:26:37.000000000 +0100
-@@ -20,7 +20,7 @@
- 
- libs: libgunicode @GDRAW_LIB@
- 
--fontforge: libgunicode libgutils @GDRAW_LIB@ pos
-+fontforge: libgunicode libgutils @GDRAW_LIB@
- 	( cd fontforge ; $(MAKE) )
- 
- libgunicode:
-@@ -66,7 +66,7 @@
- 	mkdir -p $(DESTDIR)$(pythondir)
- 	( cd pycontrib ; $(INSTALL_DATA) *.py $(DESTDIR)$(pythondir) )
- 
--install: $(sharedir) all install_libs install_po install_pycontrib
-+install: $(sharedir) all install_libs install_pycontrib
- # You may need to be root to do the install
- 	mkdir -p $(DESTDIR)$(bindir)
- 	mkdir -p $(DESTDIR)$(mandir)/man1
 Index: fontforge/splinechar.c
 --- fontforge/splinechar.c.orig	2011-02-22 20:56:16.000000000 +0100
 +++ fontforge/splinechar.c	2012-01-02 23:26:37.000000000 +0100
@@ -93,15 +51,3 @@ Index: gutils/gioftp.c
  	ftp->ctl = ctl = socket(PF_INET,SOCK_STREAM,IPPROTO_TCP);
  	setnopipe(ctl);
  	locaddr = addr->addr;
-Index: inc/utype.h
---- inc/utype.h.orig	2009-08-04 17:45:55.000000000 +0200
-+++ inc/utype.h	2012-01-02 23:26:37.000000000 +0100
-@@ -33,6 +33,8 @@
- # undef ishexdigit
- #endif
- 
-+#include <ctype.h>
-+
- #define ____L	0x1
- #define ____U	0x2
- #define ____TITLE	0x4
