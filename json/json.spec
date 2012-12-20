@@ -44,7 +44,7 @@ Class:        PLUS
 Group:        Language
 License:      Open Source
 Version:      %{V_api_js2}
-Release:      20121108
+Release:      20121220
 
 #   list of sources
 Source0:      http://github.com/downloads/json-c/json-c/json-c-%{V_api_c}.tar.gz
