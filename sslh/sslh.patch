@@ -1,7 +1,13 @@
 Index: Makefile
---- Makefile.orig	2012-05-08 11:19:11.000000000 +0200
-+++ Makefile	2012-05-09 09:20:18.000000000 +0200
-@@ -6,7 +6,7 @@
+--- Makefile.orig	2012-12-15 16:29:38.000000000 +0100
++++ Makefile	2012-12-21 14:25:56.000000000 +0100
+@@ -1,12 +1,12 @@
+ # Configuration
+ 
+ VERSION="1.14"
+-USELIBCONFIG=1	# Use libconfig? (necessary to use configuration files)
++USELIBCONFIG=	# Use libconfig? (necessary to use configuration files)
+ USELIBWRAP=	# Use libwrap?
  COV_TEST= 	# Perform test coverage?
  PREFIX=/usr/local
  
@@ -10,17 +16,16 @@ Index: Makefile
  
  # End of configuration -- the rest should take care of
  # itself
-@@ -18,7 +18,8 @@
- CC = gcc
- CFLAGS=-Wall -g $(CFLAGS_COV)
+@@ -18,6 +18,8 @@
+ CC ?= gcc
+ CFLAGS ?=-Wall -g $(CFLAGS_COV)
  
--LIBS=
 +CPPFLAGS=-D'VERSION=$(VERSION)' 
 +LDFLAGS=
+ LIBS=$(LDFLAGS)
  OBJS=common.o sslh-main.o probe.o
  
- ifneq ($(strip $(USELIBWRAP)),)
-@@ -34,24 +35,24 @@
+@@ -34,24 +36,24 @@
  all: sslh $(MAN) echosrv
  
  .c.o: *.h
@@ -41,11 +46,11 @@ Index: Makefile
  	#strip sslh-select
  
  echosrv: $(OBJS) echosrv.o
- 	$(CC) $(CFLAGS) -o echosrv echosrv.o common.o $(LIBS)
+ 	$(CC) $(CFLAGS) -o echosrv echosrv.o probe.o common.o $(LIBS)
  
  $(MAN): sslh.pod Makefile
 -	pod2man --section=8 --release=$(VERSION) --center=" " sslh.pod | gzip -9 - > $(MAN)
-+	pod2man --section=8 --release=$(VERSION) --center=" " sslh.pod >$(MAN)
++	pod2man --section=8 --release=$(VERSION) --center=" " sslh.pod > $(MAN)
  
- # generic install: install binary and man page
- install: sslh $(MAN)
+ # Create release: export clean tree and tag current
+ # configuration
