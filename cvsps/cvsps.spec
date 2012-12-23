@@ -24,18 +24,18 @@
 #   package information
 Name:         cvsps
 Summary:      CVS Patchset Utility
-URL:          http://www.cobite.com/cvsps/
-Vendor:       David Mansfield
+URL:          http://www.catb.org/~esr/cvsps/
+Vendor:       David Mansfield et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      2.2b1
-Release:      20080402
+Version:      3.1
+Release:      20121223
 
 #   list of sources
-Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
+Source0:      http://www.catb.org/~esr/cvsps/cvsps-%{version}.tar.gz
 Patch0:       cvsps.patch
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, zlib
 %track
     prog cvsps = {
         version   = %{version}
-        url       = http://www.cobite.com/cvsps/
+        url       = http://www.catb.org/~esr/cvsps/
         regex     = cvsps-(__VER__)\.tar\.gz
     }
 
