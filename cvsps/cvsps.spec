@@ -31,16 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      3.1
-Release:      20121223
+Version:      3.2
+Release:      20121225
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/cvsps/cvsps-%{version}.tar.gz
 Patch0:       cvsps.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, zlib
-PreReq:       OpenPKG, openpkg >= 20100101, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, asciidoc
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  zlib
+PreReq:       zlib
 
 %description
     CVSps is a program for generating "patchset" information from a CVS
@@ -68,7 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, zlib
         *-sunos* ) extra_libs="-lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags -O} \
-        CC="%{l_cc} %{l_cppflags}" LDFLAGS="%{l_ldflags} ${extra_libs}"
+        CC="%{l_cc} %{l_cppflags}" LDFLAGS="%{l_ldflags} ${extra_libs}" \
+        cvsps cvsps.1
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
