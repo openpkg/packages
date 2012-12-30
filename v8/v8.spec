@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.16.0
-Release:      20121225
+Version:      3.16.1
+Release:      20121229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/v8/v8-%{version}.tar.bz2
