@@ -1,8 +1,8 @@
 Index: Makefile
---- Makefile.orig	2012-12-24 21:12:10.000000000 +0100
-+++ Makefile	2012-12-25 14:41:18.000000000 +0100
+--- Makefile.orig	2012-12-30 17:43:16.000000000 +0100
++++ Makefile	2012-12-31 23:39:30.000000000 +0100
 @@ -1,9 +1,10 @@
- VERSION=3.2
+ VERSION=3.3
  
 -CC?=gcc
 -CFLAGS?=-g -O2 -Wall 
@@ -13,12 +13,12 @@ Index: Makefile
 +LDFLAGS=
 +LIBS=-lz
 +prefix=/usr/local
- OBJS=\
- 	cbtcommon/debug.o\
- 	cbtcommon/hash.o\
-@@ -21,8 +22,11 @@
+ OBJS= debug.o \
+ 	hash.o \
+ 	sio.o \
+@@ -19,8 +20,11 @@
  deps:
- 	makedepend -Y -I. *.c cbtcommon/*.c
+ 	makedepend -Y -I. *.c *.c
  
 +.c.o:
 +	$(CC) $(CFLAGS) -c -o $@ $<
