@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      BSD
-Version:      20071023
-Release:      20080101
+Version:      20121220
+Release:      20130103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/awk/awk-%{version}.tar.gz
-Patch0:       awk.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison
@@ -56,11 +55,10 @@ Conflicts:    gawk
 
 %prep
     %setup -q -c
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
-        YACC="bison -y" CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
+        YACC="bison -y -d" CC="%{l_cc}" CFLAGS="%{l_cflags -O} -DHAS_ISBLANK"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
