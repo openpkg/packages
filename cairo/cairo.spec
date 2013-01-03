@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT-style
 Version:      1.12.8
-Release:      20121216
+Release:      20130103
 
 #   package options
 %option       with_pdf      yes
@@ -123,6 +123,8 @@ PreReq:       zlib
 %endif
         --enable-ft \
         --enable-fc \
+        --disable-test-surfaces \
+        --disable-full-testing \
         --disable-xcb \
         --disable-gl \
         --disable-shared
