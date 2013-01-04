@@ -21,11 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg     1.3s20110922
-%define       V_snapshot 20110922
-%define       V_release  1.3.6
-
 #   package information
 Name:         punbb
 Summary:      Web Discussion Board
@@ -36,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      %{V_opkg}
-Release:      20110922
+Version:      1.4.2
+Release:      20130104
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/punbb/punbb-%{V_snapshot}.tar.gz
+Source0:      http://punbb.informer.com/download/punbb-%{version}.tar.gz
 Source1:      punbb-apache.conf
 Source2:      punbb-setup.sh
 Source3:      rc.punbb
@@ -59,7 +54,7 @@ PreReq:       apache-php::with_ctype = yes
 PreReq:       apache-php::with_curl = yes
 PreReq:       pcre
 PreReq:       pcre::with_utf8 = yes
-PreReq:       postgresql >= 8.2.4-20070906
+PreReq:       postgresql
 
 %description
     PunBB is a fast and lightweight PHP-powered discussion board.
@@ -69,19 +64,14 @@ PreReq:       postgresql >= 8.2.4-20070906
     and outputs smaller, semantically correct XHTML-compliant pages.
 
 %track
-    prog punbb:release = {
-        version   = %{V_release}
+    prog punbb = {
+        version   = %{version}
         url       = http://punbb.informer.com/downloads.php
-        regex     = punbb-(__VER__)\.tar\.gz
-    }
-    prog punbb:snapshot = {
-        version   = %{V_snapshot}
-        url       = http://download.openpkg.org/components/versioned/punbb/
         regex     = punbb-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n punbb
+    %setup -q
     %patch -p0
 
 %build
