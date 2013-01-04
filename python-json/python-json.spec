@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_simplejson    3.0.4
+%define       V_simplejson    3.0.5
 
 #   package information
 Name:         python-json
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      MIT
 Version:      %{V_python}
-Release:      20130103
+Release:      20130104
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
