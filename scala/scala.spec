@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.9.2
-%define       V_dist 2.9.2
+%define       V_opkg 2.10.0
+%define       V_dist 2.10.0
 
 #   package information
 Name:         scala
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20120714
+Release:      20130105
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{V_dist}.tgz
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     cp %{SOURCE scala.c} .
     %{l_shtool} subst %{l_value -s -a} scala.c
     %{l_cc} %{l_cflags} %{l_ldflags} -o scala scala.c
-    %{l_shtool} subst -e 's;/bin/bash;%{l_bash};g' bin/*
+    %{l_shtool} subst -e 's;/usr/bin/env bash;%{l_bash};g' bin/*
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
