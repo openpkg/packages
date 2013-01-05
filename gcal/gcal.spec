@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Calendar
 License:      GPL
 Version:      3.6.2
-Release:      20120603
+Release:      20130105
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gcal/gcal-%{version}.tar.xz
@@ -80,6 +80,7 @@ PreReq:       ncurses
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
