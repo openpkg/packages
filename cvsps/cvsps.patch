@@ -1,31 +1,29 @@
 Index: Makefile
---- Makefile.orig	2012-12-30 17:43:16.000000000 +0100
-+++ Makefile	2012-12-31 23:39:30.000000000 +0100
-@@ -1,9 +1,10 @@
- VERSION=3.3
+--- Makefile.orig	2013-01-06 20:54:46.000000000 +0100
++++ Makefile	2013-01-07 09:36:06.000000000 +0100
+@@ -1,10 +1,10 @@
+ VERSION=3.6
  
 -CC?=gcc
 -CFLAGS?=-g -O2 -Wall 
 -CPPFLAGS+=-I. -DVERSION=\"$(VERSION)\"
+-LDLIBS+=-lz # += to allow solaris and friends add their libs like -lsocket
 -prefix?=/usr/local
 +CC=gcc
 +CFLAGS=-Wall -I. -DVERSION=\"$(MAJOR).$(MINOR)\"
 +LDFLAGS=
-+LIBS=-lz
++LDLIBS=-lz
 +prefix=/usr/local
+ target=$(DESTDIR)$(prefix)
+ 
  OBJS= debug.o \
- 	hash.o \
- 	sio.o \
-@@ -19,8 +20,11 @@
- deps:
- 	makedepend -Y -I. *.c *.c
+@@ -17,6 +17,9 @@
+ 	cvsclient.o \
+ 	list_sort.o
  
 +.c.o:
 +	$(CC) $(CFLAGS) -c -o $@ $<
 +
- cvsps: $(OBJS)
--	$(CC) -o cvsps $(OBJS) -lz
-+	$(CC) -o cvsps $(OBJS) $(LDFLAGS) $(LIBS)
+ all: cvsps 
  
- check:
- 	@(cd test >/dev/null; make --quiet)
+ deps:
