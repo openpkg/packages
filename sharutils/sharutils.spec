@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      4.13.2
-Release:      20130105
+Version:      4.13.3
+Release:      20130108
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     GNU shar makes so-called shell archives out of many files, preparing
