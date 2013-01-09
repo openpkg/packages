@@ -1,7 +1,7 @@
-Index: tun.c
---- tun.c.orig	2011-04-06 18:05:52.000000000 +0200
-+++ tun.c	2011-04-30 10:22:38.000000000 +0200
-@@ -1400,7 +1400,8 @@
+Index: src/openvpn/tun.c
+--- src/openvpn/tun.c.orig	2012-11-22 13:07:51.000000000 +0100
++++ src/openvpn/tun.c	2013-01-09 08:53:45.000000000 +0100
+@@ -1671,7 +1671,8 @@
  #elif defined(TARGET_SOLARIS)
  
  #ifndef TUNNEWPPA

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.2.2
-%define       V_opkg 2.2.2
+%define       V_dist 2.3.0
+%define       V_opkg 2.3.0
 
 #   package information
 Name:         openvpn
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20111223
+Release:      20130109
 
 #   package options
 %option       with_fsl  yes
@@ -78,16 +78,14 @@ PreReq:       fsl >= 1.3.0
     #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags lzo openssl}" \
+    CPPFLAGS="%{l_cppflags lzo openssl .}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-ssl-headers=%{l_prefix}/include/openssl \
-        --with-ssl-lib=%{l_prefix}/lib \
-        --with-lzo-headers=%{l_prefix}/include/lzo \
-        --with-lzo-lib=%{l_prefix}/lib
+        --enable-ssl \
+        --enable-lzo
 
     #   build program
     %{l_make} %{l_mflags -O}
@@ -103,7 +101,7 @@ PreReq:       fsl >= 1.3.0
     #   install additional files
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
-        sample-scripts/verify-cn $RPM_BUILD_ROOT%{l_prefix}/sbin/openvpn-verify-cn
+        sample/sample-scripts/verify-cn $RPM_BUILD_ROOT%{l_prefix}/sbin/openvpn-verify-cn
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
