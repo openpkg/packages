@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      Artistic
-Version:      2.00b05
-Release:      20130106
+Version:      2.00b06
+Release:      20130109
 
 #   list of sources
 Source0:      http://ftp.hosteurope.de/pub/CPAN/authors/id/P/PE/PETDANCE/ack-%{version}.tar.gz
