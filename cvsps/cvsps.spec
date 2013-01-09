@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      3.6
-Release:      20130107
+Release:      20130109
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/cvsps/cvsps-%{version}.tar.gz
@@ -69,7 +69,7 @@ PreReq:       zlib
     case "%{l_platform -t}" in
         *-sunos* ) extra_libs="-lsocket -lnsl" ;;
     esac
-    %{l_make} %{l_mflags -O} \
+    %{l_make} %{l_mflags} \
         CC="%{l_cc} %{l_cppflags}" LDFLAGS="%{l_ldflags} ${extra_libs}" \
         cvsps cvsps.1
 
