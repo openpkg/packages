@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      3.6
-Release:      20130109
+Version:      3.7
+Release:      20130112
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/cvsps/cvsps-%{version}.tar.gz
