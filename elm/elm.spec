@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 2.4
-%define       V_me   125
+%define       V_me   126
 %define       V_pl   %nil
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}%{V_pl}
-Release:      20110526
+Release:      20130112
 
 #   list of sources
 Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz
