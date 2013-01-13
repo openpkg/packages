@@ -32,15 +32,15 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      1.22.1
-Release:      20121231
+Release:      20130113
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
 Patch0:       groff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, bison, texinfo, grep
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, bison, texinfo, grep, ghostscript
+PreReq:       OpenPKG, openpkg >= 20100101, perl, ghostscript
 
 %description
     Groff (GNU Troff) is a document processor which reads plain text
