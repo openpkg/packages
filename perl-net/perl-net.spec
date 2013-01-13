@@ -58,6 +58,7 @@
 %define       V_net_rabbitmq          0.0.4
 %define       V_netaddr_ip            4.066
 %define       V_net_http              6.05
+%define       V_io_socket_ip          0.18
 
 #   package information
 Name:         perl-net
@@ -70,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130112
+Release:      20130113
 
 #   package options
 %option       with_pcap   no
@@ -111,6 +112,7 @@ Source31:     http://www.cpan.org/authors/id/H/HU/HUGUEI/Net-Stomp-Receipt-%{V_n
 Source32:     http://www.cpan.org/authors/id/J/JE/JESUS/Net-RabbitMQ-%{V_net_rabbitmq}.tar.gz
 Source33:     http://www.cpan.org/authors/id/M/MI/MIKER/NetAddr-IP-%{V_netaddr_ip}.tar.gz
 Source34:     http://www.cpan.org/authors/id/G/GA/GAAS/Net-HTTP-%{V_net_http}.tar.gz
+Source35:     http://www.cpan.org/authors/id/P/PE/PEVANS/IO-Socket-IP-%{V_io_socket_ip}.tar.gz
 Patch0:       perl-net.patch
 
 #   build information
@@ -172,6 +174,7 @@ PreReq:       libpcap
     - Net::RabbitMQ (%{V_net_rabbitmq})
     - NetAddr::IP (%{V_netaddr_ip})
     - Net::HTTP (%{V_net_http})
+    - IO::Socket::IP (%{V_io_socket_ip})
 
 %track
     prog perl-net:Net-Netmask = {
@@ -351,6 +354,11 @@ PreReq:       libpcap
         url       = http://www.cpan.org/authors/id/G/GA/GAAS/
         regex     = Net-HTTP-(__VER__)\.tar\.gz
     }
+    prog perl-net:IO-Socket-IP = {
+        version   = %{V_net_http}
+        url       = http://www.cpan.org/authors/id/P/PE/PEVANS/
+        regex     = IO-Socket-IP-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -390,6 +398,7 @@ PreReq:       libpcap
     %setup -q -T -D -a 32
     %setup -q -T -D -a 33
     %setup -q -T -D -a 34
+    %setup -q -T -D -a 35
     sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
@@ -436,6 +445,7 @@ PreReq:       libpcap
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE32} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE33} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE34} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
