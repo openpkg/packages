@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20121107
+Release:      20130113
 
 #   package options
 %option       with_debug     yes
@@ -136,7 +136,7 @@ PreReq:       bzip2
 %else
         "-sNOBZIP2=1" \
 %endif
-        install
+        link=static install
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/boost-*
     find $RPM_BUILD_ROOT%{l_prefix}/lib/ \
         -name "*.so" -print -o \
