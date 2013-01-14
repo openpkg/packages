@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Flash
 License:      Apache
-Version:      4.8.0
-Release:      20120724
+Version:      4.9.0
+Release:      20130114
 
 #   list of sources
-Source0:      http://www.us.apache.org/dist/incubator/flex/%{version}-incubating/binaries/apache-flex-sdk-%{version}-incubating-bin.tar.gz
+Source0:      http://www.us.apache.org/dist/flex/%{version}/binaries/apache-flex-sdk-%{version}-bin.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
@@ -49,12 +49,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog apacheflex = {
         version   = %{version}
-        url       = http://incubator.apache.org/flex/download.html
-        regex     = apache-flex-sdk-(4\.\d+\.\d+)-incubating-bin\.tar\.gz
+        url       = http://flex.apache.org/download.html
+        regex     = apache-flex-sdk-(4\.\d+\.\d+)-bin\.tar\.gz
     }
 
 %prep
-    %setup -q -n apache-flex-sdk-%{version}-incubating-bin
+    %setup -q -n apache-flex-sdk-%{version}-bin
 
 %build
     rm -f bin/*.exe bin/*.bat bin/*.config
