@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-12-28 14:56:01 +0100
-+++ Makefile.in	2010-01-16 09:54:27 +0100
-@@ -300,10 +300,10 @@
+--- Makefile.in.orig	2013-01-03 19:58:55.000000000 +0100
++++ Makefile.in	2013-01-15 23:54:19.109326069 +0100
+@@ -353,10 +353,10 @@
  SYSDEPSOURCES = jmemansi.c jmemname.c jmemnobs.c jmemdos.c jmemmac.c
  
  # Headers which are installed to support the library
@@ -13,4 +13,16 @@ Index: Makefile.in
 +OTHERINCLUDES = cderror.h cdjpeg.h jdct.h jmemsys.h  \
          jversion.h transupp.h
  
+ 
+Index: jmorecfg.h
+--- jmorecfg.h.orig	2012-08-08 16:23:20.000000000 +0200
++++ jmorecfg.h	2013-01-15 23:54:45.931217068 +0100
+@@ -260,6 +260,8 @@
+ #define TRUE	1
+ #endif
+ #else
++#undef FALSE
++#undef TRUE
+ typedef enum { FALSE = 0, TRUE = 1 } boolean;
+ #endif
  
