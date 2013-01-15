@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      8.6.8
-Release:      20120717
+Release:      20130115
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asciidoc/asciidoc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, bash, python
+PreReq:       OpenPKG, openpkg >= 20100101, bash, python, docbook
 
 %description
     AsciiDoc is a text document format for writing short documents,
