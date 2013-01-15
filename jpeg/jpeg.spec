@@ -30,9 +30,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
-License:      GPL
-Version:      8d
-Release:      20120116
+License:      Open Source
+Version:      9
+Release:      20130115
 
 #   list of sources
 Source0:      http://www.ijg.org/files/jpegsrc.v%{version}.tar.gz
