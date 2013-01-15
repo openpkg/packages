@@ -39,7 +39,7 @@ Source0:      http://switch.dl.sourceforge.net/asciidoc/asciidoc-%{version}.tar.
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, bash, python, docbook
+PreReq:       OpenPKG, openpkg >= 20100101, bash, python, docbook, libxml, libxslt
 
 %description
     AsciiDoc is a text document format for writing short documents,
