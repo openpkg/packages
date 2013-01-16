@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.7
-%define       V_dist 3.7
+%define       V_opkg 3.12
+%define       V_dist 3.12
 
 #   package information
 Name:         highlight
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120105
+Release:      20130116
 
 #   list of sources
-Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
+Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
 Source1:      rse.theme
 
 #   build information
@@ -57,7 +57,7 @@ PreReq:       boost, lua
     prog highlight = {
         version   = %{V_dist}
         url       = http://www.andre-simon.de/zip/download.html
-        regex     = highlight-(__VER__)\.tar\.gz
+        regex     = highlight-(__VER__)\.tar\.bz2
     }
 
 %prep
