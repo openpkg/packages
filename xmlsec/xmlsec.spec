@@ -32,14 +32,16 @@ Class:        BASE
 Group:        XML
 License:      MIT
 Version:      1.2.18
-Release:      20110512
+Release:      20130116
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libxml, libxslt, openssl
-PreReq:       OpenPKG, openpkg >= 20100101, libxml, libxslt, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libxml, libxslt, openssl
+PreReq:       libxml, libxslt, openssl
 
 %description
     XML Security Library is a companion C library to LibXML, supporting
