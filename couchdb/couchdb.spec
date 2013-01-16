@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      1.2.0
-Release:      20120407
+Version:      1.2.1
+Release:      20130116
 
 #   list of sources
-Source0:      http://www.apache.org/dist/couchdb/releases/%{version}/apache-couchdb-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/couchdb/%{version}/apache-couchdb-%{version}.tar.gz
 Source1:      couchdb.ini
 Source2:      rc.couchdb
 Patch0:       couchdb.patch
@@ -70,7 +70,7 @@ PreReq:       erlang, js, icu, curl
 
 %build
     #   configure program
-    CC="%{l_cc}" \
+    CC="%{l_cc} -fPIC" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags js icu .} -I%{l_prefix}/lib/erlang/usr/include" \
     LDFLAGS="%{l_ldflags erlang/usr/lib}" \
