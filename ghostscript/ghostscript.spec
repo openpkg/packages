@@ -26,7 +26,7 @@
 %define       V_comp       902
 %define       V_font_std   8.11
 %define       V_font_other 6.0
-%define       V_jpeg       8d
+%define       V_jpeg       9
 %define       V_png        1.4.8
 %define       V_zlib       1.2.7
 
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20120623
+Release:      20130116
 
 #   package options
 %option       with_a4      yes
