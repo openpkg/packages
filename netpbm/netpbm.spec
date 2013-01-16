@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT-style
-Version:      10.49.20100202
-Release:      20100202
+Version:      10.61.20130116
+Release:      20130116
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/netpbm/netpbm-%{version}.tar.gz
 Patch0:       netpbm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, flex, m4
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, flex, m4, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  tiff, jasper, jpeg, png, zlib
 PreReq:       tiff, jasper, jpeg, png, zlib
