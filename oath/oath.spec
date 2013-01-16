@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      2.0.1
-Release:      20121025
+Version:      2.0.2
+Release:      20130116
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/oath-toolkit/oath-toolkit-%{version}.tar.gz
@@ -40,6 +40,8 @@ Source0:      http://download.savannah.gnu.org/releases/oath-toolkit/oath-toolki
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  xmlsec
+PreReq:       xmlsec
 
 %description
     The OATH Toolkit contains a shared library, command line tool and
