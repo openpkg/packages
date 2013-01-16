@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 1.7.8
-%define       V_subdir  1.7.8
+%define       V_tarball 1.7.9
+%define       V_subdir  1.7.9
 
 #   package information
 Name:         waf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_tarball}
-Release:      20121218
+Release:      20130116
 
 #   list of sources
 Source0:      http://waf.googlecode.com/files/waf-%{V_tarball}.tar.bz2
