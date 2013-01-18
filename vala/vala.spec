@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 0.14
-%define       V_minor 0
+%define       V_major 0.18
+%define       V_minor 1
 
 #   package information
 Name:         vala
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20130118
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/vala/%{V_major}/vala-%{version}.tar.bz2
+Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/vala/%{V_major}/vala-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  glib
 PreReq:       glib
 
