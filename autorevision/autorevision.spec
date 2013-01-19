@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT-style
-Version:      1.3
-Release:      20121215
+Version:      1.4
+Release:      20130119
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/autorevision/autorevision-%{version}.tgz
