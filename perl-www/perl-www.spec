@@ -41,7 +41,7 @@
 %define       V_cgi_application_plugin_forward        1.06
 %define       V_cgi_application_plugin_anytemplate    0.18
 %define       V_cgi_application_plugin_config_context 0.18
-%define       V_cgi_application_plugin_dbh            4.00
+%define       V_cgi_application_plugin_dbh            4.01
 %define       V_cgi_application_plugin_session        1.03
 %define       V_cgi_application_plugin_stream         3.00_1
 %define       V_cgi_formbuilder                       3.08
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20121021
+Release:      20130119
 
 #   package options
 %option       with_curl  no
