@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 1.1
-%define       V_subdir  1.1
+%define       V_tarball 1.1.1
+%define       V_subdir  1.1.1
 
 #   package information
 Name:         ffmpeg
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20130107
+Release:      20130120
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
 Patch0:       ffmpeg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, yasm
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
 PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
