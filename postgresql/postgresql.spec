@@ -26,7 +26,7 @@
 %define       V_postgresql_dist 9.2.2
 %define       V_postgresql_dir  9.2.2
 %define       V_libpqxx         4.0
-%define       V_perl            5.10.0
+%define       V_perl            5.16.0
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        09.01.0200
 %define       V_pgjdbc          9.2-1002
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20121206
+Release:      20130121
 
 #   package options
 %option       with_server       yes
