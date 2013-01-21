@@ -1,11 +1,35 @@
-Index: SVN-Look-0.38/lib/SVN/Look.pm
---- SVN-Look-0.38/lib/SVN/Look.pm.orig	2011-09-18 19:11:19.000000000 +0200
-+++ SVN-Look-0.38/lib/SVN/Look.pm	2011-09-18 19:12:42.000000000 +0200
-@@ -44,6 +44,7 @@
- =cut
+Index: SVN-Look-0.38/Makefile.PL
+--- SVN-Look-0.38/Makefile.PL.orig	2013-01-21 08:59:52.672126227 +0100
++++ SVN-Look-0.38/Makefile.PL	2013-01-21 09:04:12.233491817 +0100
+@@ -3,31 +3,6 @@
+ use strict;
+ use warnings;
  
- BEGIN {
-+    $ENV{"PATH"} = "@l_prefix@/bin:" . $ENV{"PATH"};
-     my $path = $ENV{PATH} || '';
-     open my $svnlook, '-|', 'svnlook', '--version'
- 	or die "Aborting because I couldn't find the 'svnlook' executable in PATH='$path'.\n";
+-# Check if we have a suitable version of the svnlook command.
+-eval {
+-    my $path = $ENV{PATH} || '';
+-    open my $svnlook, '-|', 'svnlook --version'
+-        or die "Aborting because I couldn't find the 'svnlook' executable in PATH='$path'.\n";
+-    $_ = <$svnlook>;
+-    if (my ($major, $minor, $patch) = (/(\d+)\.(\d+)\.(\d+)/)) {
+-        $major > 1 || $major == 1 && $minor >= 4
+-            or die "I need at least version 1.4.0 of svnlook but you have only $major.$minor.$patch.\n";
+-    } else {
+-        die "Can't grok Subversion version from svnlook --version command.\n";
+-    }
+-    local $/ = undef;           # slurp mode
+-    <$svnlook>;
+-    close $svnlook or die "Can't close svnlook commnand.\n";
+-};
+-if ($@) {
+-    warn $@;
+-    # CPAN Testers says
+-    # (http://wiki.cpantesters.org/wiki/CPANAuthorNotes) that we
+-    # should simply exit normally before generating the Makefile if
+-    # there is an unmet depencency.
+-    exit 0;
+-}
+-
+ use ExtUtils::MakeMaker 6.30;
+ 
+ my %WriteMakefileArgs = (
