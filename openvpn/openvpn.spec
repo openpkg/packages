@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130109
+Release:      20130121
 
 #   package options
 %option       with_fsl  yes
@@ -80,7 +80,7 @@ PreReq:       fsl >= 1.3.0
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags lzo openssl .}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+    LIBS="%{l_fsl_libs} -lssl -lcrypto" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
