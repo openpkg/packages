@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      20121212
-Release:      20121213
+Release:      20130123
 
 #   list of sources
 Source0:      http://closure-compiler.googlecode.com/files/compiler-%{version}.tar.gz
@@ -40,7 +40,7 @@ Source1:      closurecompiler.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     The Closure Compiler is a tool for making JavaScript download
