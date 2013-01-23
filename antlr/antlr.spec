@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_antlr          3.5
+%define       V_antlr          4.0
 %define       V_antlrworks     1.5
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_antlr}
-Release:      20130106
+Release:      20130123
 
 #   list of sources
 Source0:      http://www.antlr.org/download/antlr-%{V_antlr}-complete.jar
