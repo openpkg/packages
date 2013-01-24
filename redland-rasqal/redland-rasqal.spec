@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL/GPL
-Version:      0.9.29
-Release:      20120515
+Version:      0.9.30
+Release:      20130124
 
 #   list of sources
 Source0:      http://download.librdf.org/source/rasqal-%{version}.tar.gz
