@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      4.0.0
-Release:      20121029
+Version:      4.1.0
+Release:      20130126
 
 #   list of sources
-Source0:      http://www.apache.org/dist/lucene/solr/%{version}/apache-solr-%{version}.tgz
+Source0:      http://www.apache.org/dist/lucene/solr/%{version}/solr-%{version}.tgz
 Source1:      rc.solr
 Patch0:       solr.patch
 
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     }
 
 %prep
-    %setup -q -n apache-solr-%{version}
+    %setup -q -n solr-%{version}
     %patch -p0
 
 %build
