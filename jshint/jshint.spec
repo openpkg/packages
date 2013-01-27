@@ -38,6 +38,7 @@ Release:      20130127
 Source0:      https://github.com/jshint/jshint/archive/r%{version}.tar.gz
 Source1:      jshint.sh
 Source2:      jshint.js
+Source3:      jshint.txt
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -63,10 +64,14 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat1 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jshint
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE jshint.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/jshint
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE jshint.txt} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat1/jshint.1
     %{l_shtool} install -c -m 644 \
         jshint.txt $RPM_BUILD_ROOT%{l_prefix}/lib/jshint/jshint.js
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
