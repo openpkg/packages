@@ -22,8 +22,7 @@
 ##
 
 #   package version
-%define       V_snapshot  20121214
-%define       V_release   20120618
+%define       V_snapshot  20130127
 %define       V_freetype  2.4.11
 
 #   package information
@@ -37,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_snapshot}
-Release:      20121220
+Release:      20130127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_snapshot}.tar.gz
@@ -46,10 +45,10 @@ Source2:      fontconvert.sh
 Patch0:       fontforge.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config, autoconf, libtool, automake
+BuildPreReq:  OpenPKG, openpkg >= 20100101, config, autoconf, libtool, automake, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo
-PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo
+BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib
+PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib
 
 %description
     An outline font editor that lets you create your own postscript,
@@ -59,15 +58,10 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
     formats, too.
 
 %track
-    prog fontforge:fontforge-snapshot = {
+    prog fontforge:fontforge = {
         version   = %{V_snapshot}
         url       = http://download.openpkg.org/components/versioned/fontforge/
         regex     = fontforge-(__VER__)\.tar\.gz
-    }
-    prog fontforge:fontforge-release = {
-        version   = %{V_release}
-        url       = http://sourceforge.net/projects/fontforge/files/
-        regex     = fontforge_full-(__VER__)\.tar\.bz2
     }
     prog fontforge:freetype = {
         version   = %{V_freetype}
@@ -93,10 +87,10 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
       echo "ac_cv_header_pthread_h=no"
     ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng14 .}" \
-    CPPFLAGS="%{l_cppflags tiff libpng14 .}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="-ljpeg -lz -lm -liconv -lintl -lexecinfo" \
+    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng14 .} `pkg-config glib-2.0 --cflags`" \
+    CPPFLAGS="%{l_cppflags tiff libpng14 .} `pkg-config glib-2.0 --cflags`" \
+    LDFLAGS="%{l_ldflags} `pkg-config glib-2.0 --libs-only-L`" \
+    LIBS="-ljpeg -lz -lm -liconv -lintl -lexecinfo `pkg-config glib-2.0 --libs-only-l`" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
