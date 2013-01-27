@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      20100403
-Release:      20100405
+Version:      20110118
+Release:      20130127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/font-optimizer/font-optimizer-%{version}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       perl, perl-font
     }
 
 %prep
-    %setup -q -n font-optimizer
+    %setup -q -n philip-font-optimizer-3ec118f146c7
     %patch -p0
 
 %build
