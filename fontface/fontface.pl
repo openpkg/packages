@@ -188,6 +188,7 @@ if ($opt->{-fullfamily}) {
 
 #   generate CSS text snippet
 my $css = $otf; $css =~ s/\.otf$/.css/;
+my $specimen = $otf; $specimen =~ s/\.otf$/.html/;
 $woff =~ s/^.*\///;
 $otf  =~ s/^.*\///;
 $eot  =~ s/^.*\///;
@@ -237,6 +238,5 @@ $html =~ s/\@font-style\@/$font_style/sg;
 $html =~ s/\@font-weight\@/$font_weight/sg;
 $html =~ s/\@font-stretch\@/$font_stretch/sg;
 $html =~ s/\@font-variant\@/$font_variant/sg;
-my $specimen = $otf; $specimen =~ s/\.otf$/.html/;
 $html > io($specimen);
 
