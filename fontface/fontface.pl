@@ -19,6 +19,9 @@ my $opt = {
     -unicode     => 'U+00-FF',
     -scale       => 0,
     -simplify    => 0,
+    -round       => 0,
+    -autohint    => 0,
+    -autoinst    => 0,
     -nokerning   => 0,
     -nolocal     => 0,
     -fullfamily  => 0,
@@ -38,6 +41,9 @@ $p->getoptions(
     "u|unicode=s"   => \$opt->{-unicode},
     "x|scale=i"     => \$opt->{-scale},
     "s|simplify=i"  => \$opt->{-simplify},
+    "r|round"       => \$opt->{-round},
+    "h|autohint"    => \$opt->{-autohint},
+    "i|autoinst"    => \$opt->{-autoinst},
     "k|nokerning"   => \$opt->{-nokerning},
     "l|nolocal"     => \$opt->{-nolocal},
     "f|fullfamily"  => \$opt->{-fullfamily},
@@ -89,7 +95,10 @@ my $script =
 	"SelectAll();" .
     ($opt->{-scale} > 0 ? sprintf("ScaleToEm(%d);", $opt->{-scale}) : "") .
     ($opt->{-simplify} > 0 ? sprintf("Simplify(1|2|4|8|32|64,%d);", $opt->{-simplify}) : "") .
+    ($opt->{-round} ? "RoundToInt();" : "") .
     ($opt->{-nokerning} ? "RemoveAllKerns();" : "") .
+    ($opt->{-autohint} ? "AutoHint();" : "") .
+    ($opt->{-autoinst} ? "AutoInst();" : "") .
     "Generate(\$2);" .
     "Close()";
 my $otf = $file;

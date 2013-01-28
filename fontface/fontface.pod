@@ -19,6 +19,9 @@ B<fontface>
 [B<-o>, B<--outputdir> I<directory>]
 [B<-u>, B<--unicode> I<unicode-range>]
 [B<-x>, B<--scale> I<em-units>]
+[B<-r>, B<--round>]
+[B<-h>, B<--autohint>]
+[B<-i>, B<--autoinst>]
 [B<-s>, B<--simplify> I<em-units>]
 [B<-k>, B<--nokerning>]
 [B<-l>, B<--nolocal>]
@@ -67,6 +70,22 @@ Unicode range, not recommended).
 
 Scale the font to I<em-units> instead of using the scaling of the
 original I<input-font>. Example: "C<2048>".
+
+=item B<-r>, B<--round>
+
+Rounds all points/hints/reference-offsets to be integers. Useful
+in combination with B<--scale>.
+
+=item B<-h>, B<--autohint>
+
+Throw away any existing hints for the glyphs and guess new ones. 
+
+=item B<-i>, B<--autoinst>
+
+Produce TrueType instructions based on Type1 hints.
+If the source is not a Type1 font, B<--autohint> is
+usually also required as B<--autoinst> needs the hinting
+information.
 
 =item B<-s>, B<--simplify> I<em-units>
 
