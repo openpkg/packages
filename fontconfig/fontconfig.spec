@@ -32,14 +32,14 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.10.91
-Release:      20130112
+Release:      20130129
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
 Patch0:       fontconfig.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, grep
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, grep, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libiconv, freetype, expat, libxml
 PreReq:       libiconv, freetype, expat, libxml
