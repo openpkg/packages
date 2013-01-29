@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20120311
+Release:      20130130
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
@@ -46,7 +46,7 @@ Source1:      http://www.voidspace.org.uk/downloads/configobj-%{V_configobj}.zip
 Source2:      http://python-gflags.googlecode.com/files/python-gflags-%{V_python_gflags}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, python-setup
 PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 
 %description
