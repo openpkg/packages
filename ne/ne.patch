@@ -1,20 +1,20 @@
 Index: src/makefile
---- src/makefile.orig	2012-04-19 00:46:29.000000000 +0200
-+++ src/makefile	2012-04-19 20:25:00.000000000 +0200
+--- src/makefile.orig	2012-11-02 22:58:41.000000000 +0100
++++ src/makefile	2013-01-30 10:54:43.562942249 +0100
 @@ -104,8 +104,8 @@
  
  LIBS=$(if $(NE_TERMCAP)$(NE_ANSI),,-lcurses)
  
 -ne:	$(OBJS) $(if $(NE_TERMCAP)$(NE_ANSI),$(TERMCAPOBJS),)
--	$(CC) -lm $(OPTS) $(LDFLAGS) $(if $(NE_TEST), -coverage,) $^ $(LIBS) -o $(PROGRAM)
+-	$(CC) $(OPTS) $(LDFLAGS) $(if $(NE_TEST), -coverage,) $^ -lm $(LIBS) -o $(PROGRAM)
 +ne:	$(OBJS)
 +	$(CC) $(OPTS) $(LDFLAGS) $^ -o $(PROGRAM) $(LIBS) -lm
  
  clean:
  	rm -f *.o *.gcda *.gcda.info *.gcno core
 Index: src/regex_internal.h
---- src/regex_internal.h.orig	2011-01-14 15:03:17.000000000 +0100
-+++ src/regex_internal.h	2012-04-19 20:22:50.000000000 +0200
+--- src/regex_internal.h.orig	2011-03-08 10:14:29.000000000 +0100
++++ src/regex_internal.h	2013-01-30 10:53:15.732120800 +0100
 @@ -418,7 +418,7 @@
  #define re_string_skip_bytes(pstr,idx) ((pstr)->cur_idx += (idx))
  #define re_string_set_index(pstr,idx) ((pstr)->cur_idx = (idx))
