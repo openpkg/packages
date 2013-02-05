@@ -210,3 +210,8 @@
     Publisher: Adobe
     Author:    Adobe
 
+  o Font:      Lora
+    Homepage:  http://www.cyreal.org/2012/07/lora/
+    Publisher: Cyreal
+    Author:    Cyreal
+

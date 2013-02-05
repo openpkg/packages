@@ -67,6 +67,7 @@
 %define       V_pt            20120211
 %define       V_opensans      20120829
 %define       V_sourcesans    1.038
+%define       V_lora          20130205
 
 #   package information
 Name:         fonts-free
@@ -79,7 +80,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20121231
+Release:      20130205
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -132,8 +133,9 @@ Source46:     http://download.openpkg.org/components/versioned/fonts-free/PTMono
 Source47:     http://download.openpkg.org/components/versioned/fonts-free/open-sans-%{V_opensans}.zip
 Source48:     http://download.openpkg.org/components/versioned/fonts-free/open-sans-condensed-%{V_opensans}.zip
 Source49:     http://switch.dl.sourceforge.net/sourcesans.adobe/SourceSansPro_FontsOnly-%{V_sourcesans}.zip
-Source50:     fonts-free.txt
-Source51:     fonts-free.conf
+Source50:     http://download.openpkg.org/components/versioned/fonts-free/Lora-%{V_lora}.zip
+Source51:     fonts-free.txt
+Source52:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, cabextract, infozip
@@ -147,7 +149,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     ArkPandora, Microsoft CoreFonts, Libertine, Asana Math, UniFont,
     Tuffy, Komika Hands, Graublau Sans Web, M+ Outline, Junius &
     Junius-Unicode, Aller, Kaffesatz, Vollkorn, Vegur, Tiresias, Amble,
-    Ubuntu, Roboto, PT, Open Sans.
+    Ubuntu, Roboto, PT, Open Sans, Source Sans, Lora.
 
 %track
     prog fonts-free:liberation = {
@@ -356,6 +358,11 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         url       = http://sourceforge.net/projects/sourcesans.adobe/files/
         regex     = SourceSansPro_FontsOnly-(__VER__)\.zip
     }
+    prog fonts-free:lora = {
+        version   = %{V_lora}
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
+        regex     = Lora-(__VER__)\.zip
+    }
 
 %prep
     (
@@ -406,6 +413,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     %setup -q -T -D -a 47
     unzip -o -x %{SOURCE48}
     unzip -o -x %{SOURCE49}
+    unzip -o -x %{SOURCE50}
 
 %build
 
@@ -680,6 +688,12 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/SourceSans
     cp SourceSans*/OTF/*.otf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/SourceSans/
+
+    #   install font: Lora
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Lora
+    cp Lora*.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Lora/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
