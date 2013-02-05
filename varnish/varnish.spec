@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20120926
+Release:      20130205
 
 #   list of sources
 Source0:      http://repo.varnish-cache.org/source/varnish-%{V_dist}.tar.gz
@@ -45,10 +45,10 @@ Source2:      varnish.vcl
 Patch0:       varnish.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101, gcc
-BuildPreReq:  ncurses
-PreReq:       ncurses
+BuildPreReq:  ncurses, pcre
+PreReq:       ncurses, pcre
 
 %description
     Varnish was written from the ground up to be a high performance
