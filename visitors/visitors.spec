@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Logfile
 License:      GPL
 Version:      0.7
-Release:      20080101
+Release:      20130205
 
 #   list of sources
 Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz
@@ -61,7 +61,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, adns
 
 %build
     %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        CPPFLAGS="%{l_cppflags}" \
+        LDFLAGS="%{l_ldflags}"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
