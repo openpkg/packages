@@ -1,28 +1,28 @@
 Index: configure
---- configure.orig	2012-09-08 22:39:39.000000000 +0200
-+++ configure	2012-10-18 17:17:20.000000000 +0200
-@@ -4904,10 +4904,7 @@
+--- configure.orig	2013-02-06 10:47:26.000000000 +0100
++++ configure	2013-02-07 08:56:53.152117681 +0100
+@@ -4832,10 +4832,7 @@
  if $ac_preproc_ok; then :
  
  else
 -  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
 -$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
--as_fn_error "C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." "$LINENO" 5; }
+-as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details" "$LINENO" 5; }
 +    :
  fi
  
  ac_ext=c
-@@ -19482,7 +19479,7 @@
+@@ -20360,7 +20357,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
 -LIBS="-l"$LDAPLIBNAME"  $LIBS"
-+LIBS="-l$LDAPLIBNAME $LIBS"
++LIBS="-l$LDAPLIBNAME  $LIBS"
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -19516,7 +19513,7 @@
+@@ -20393,7 +20390,7 @@
  #define `$as_echo "HAVE_LIB"$LDAPLIBNAME"" | $as_tr_cpp` 1
  _ACEOF
  
@@ -32,8 +32,8 @@ Index: configure
  else
  
 Index: curl-config.in
---- curl-config.in.orig	2012-08-08 23:38:25.000000000 +0200
-+++ curl-config.in	2012-10-18 17:18:07.000000000 +0200
+--- curl-config.in.orig	2012-12-11 23:32:22.000000000 +0100
++++ curl-config.in	2013-02-07 08:55:55.532691166 +0100
 @@ -137,7 +137,7 @@
         	if test "X@includedir@" = "X/usr/include"; then
            echo "$CPPFLAG_CURL_STATICLIB"

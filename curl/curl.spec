@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
-Version:      7.28.1
-Release:      20121120
+Version:      7.29.0
+Release:      20130207
 
 #   package options
 %option       with_ssl       yes
@@ -110,7 +110,7 @@ PreReq:       openldap, openssl
     ) >config.cache
     export CC="%{l_cc}"
     export CXX="%{l_cxx}"
-    export CFLAGS="%{l_cflags -O} %{l_cppflags}"
+    export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
