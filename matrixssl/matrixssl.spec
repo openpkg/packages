@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.1
-%define       V_dist  3-1
+%define       V_opkg  3.4.1
+%define       V_dist  3-4-1
 
 #   package information
 Name:         matrixssl
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        SSL
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100310
+Release:      20130207
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/matrixssl/matrixssl-%{V_dist}-open.tgz
+Patch0:       matrixssl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -58,6 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n matrixssl-%{V_dist}-open
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \

@@ -1,12 +1,16 @@
-Index: src/os/linux/linux.c
---- src/os/linux/linux.c.orig	2008-08-27 00:36:07 +0200
-+++ src/os/linux/linux.c	2008-09-11 08:21:38 +0200
-@@ -121,7 +121,7 @@
- */
- #ifdef USE_MULTITHREADING
- 	pthread_mutexattr_init(&attr);
--#ifndef OSX
-+#if defined(__linux__)
- 	pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE_NP);
- #endif /* !OSX */
- #endif /* USE_MULTITHREADING */
+Index: Makefile
+--- Makefile.orig	2013-01-23 20:48:16.000000000 +0100
++++ Makefile	2013-02-07 19:53:14.432152160 +0100
+@@ -124,8 +124,12 @@
+   ifeq ($(shell uname -m),x86_64)
+     CFLAGS  += -fPIC -DPSTM_64BIT -DPSTM_X86_64
+   else
++  ifeq ($(shell uname -m),amd64)
++    CFLAGS  += -fPIC -DPSTM_64BIT -DPSTM_X86_64
++  else
+     CFLAGS  += -DPSTM_X86
+   endif
++  endif
+ endif
+ 
+ #
