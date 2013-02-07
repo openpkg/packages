@@ -78,7 +78,7 @@
 %define       V_www_search_alltheweb                  1.5
 %define       V_www_wikipedia                         2.00
 %define       V_http_daemon_ssl                       1.05_01
-%define       V_http_proxy                            0.25
+%define       V_http_proxy                            0.26
 %define       V_http_request_params                   1.01
 %define       V_http_recorder                         0.05
 %define       V_http_response_encoding                0.06
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130119
+Release:      20130207
 
 #   package options
 %option       with_curl  no
