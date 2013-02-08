@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL/LGPL
-Version:      2.0.927
-Release:      20121104
+Version:      2.2.1017
+Release:      20130208
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nxlog-ce/nxlog-ce-%{version}.tar.gz
