@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      6.7
-Release:      20110524
+Version:      6.8
+Release:      20130214
 
 #   list of sources
 Source0:      http://www.complang.org/ragel/ragel-%{version}.tar.gz
