@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2012-01-03 17:01:00.000000000 +0100
-+++ configure	2012-01-05 09:59:49.000000000 +0100
-@@ -14397,9 +14397,6 @@
+--- configure.orig	2013-02-05 15:07:00.000000000 +0100
++++ configure	2013-02-06 10:07:27.642136700 +0100
+@@ -14564,9 +14564,6 @@
  
  
  
@@ -12,9 +12,9 @@ Index: configure
  { $as_echo "$as_me:${as_lineno-$LINENO}: checking for win32" >&5
  $as_echo_n "checking for win32... " >&6; }
 Index: p11-kit/modules.c
---- p11-kit/modules.c.orig	2011-10-24 08:30:32.000000000 +0200
-+++ p11-kit/modules.c	2012-01-05 09:59:49.000000000 +0100
-@@ -56,6 +56,7 @@
+--- p11-kit/modules.c.orig	2013-02-05 09:42:34.000000000 +0100
++++ p11-kit/modules.c	2013-02-06 10:07:27.642136700 +0100
+@@ -58,6 +58,7 @@
  #include <stdlib.h>
  #include <string.h>
  #include <unistd.h>
@@ -23,14 +23,14 @@ Index: p11-kit/modules.c
  /**
   * SECTION:p11-kit
 Index: tools/Makefile.in
---- tools/Makefile.in.orig	2012-01-03 17:00:59.000000000 +0100
-+++ tools/Makefile.in	2012-01-05 10:00:34.000000000 +0100
-@@ -250,7 +250,7 @@
- 	compat.c compat.h \
- 	p11-kit.c
+--- tools/Makefile.in.orig	2013-02-05 15:07:02.000000000 +0100
++++ tools/Makefile.in	2013-02-06 10:09:28.842231470 +0100
+@@ -404,7 +404,7 @@
+ 	$(LIBTASN1_CFLAGS) \
+ 	$(NULL)
  
--p11_kit_LDADD = \
-+p11_kit_LDADD = -static \
- 	$(top_builddir)/p11-kit/libp11-kit.la \
- 	$(LTLIBINTL)
- 
+-p11_kit_LDADD = $(top_builddir)/p11-kit/libp11-kit.la \
++p11_kit_LDADD = -static $(top_builddir)/p11-kit/libp11-kit.la \
+ 	$(top_builddir)/common/libp11-library.la \
+ 	$(top_builddir)/common/libp11-compat.la $(LTLIBINTL) $(NULL) \
+ 	$(am__append_1)

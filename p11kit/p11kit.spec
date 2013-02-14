@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      0.14
-Release:      20120907
+Version:      0.15.2
+Release:      20130214
 
 #   list of sources
 Source0:      http://p11-glue.freedesktop.org/releases/p11-kit-%{version}.tar.gz
@@ -41,6 +41,8 @@ Patch0:       p11kit.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libtasn1
+PreReq:       libtasn1
 
 %description
     Provides a way to load and enumerate PKCS#11 modules. Provides a
@@ -67,6 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --prefix=%{l_prefix} \
         --enable-shared \
         --enable-static \
+        --without-system-anchors \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
