@@ -1,0 +1,26 @@
+Index: libpng-config.in
+--- libpng-config.in.orig	2013-02-14 05:49:07.000000000 +0100
++++ libpng-config.in	2013-02-16 09:36:11.322104684 +0100
+@@ -16,8 +16,8 @@
+ exec_prefix="@exec_prefix@"
+ libdir="@libdir@"
+ includedir="@includedir@/libpng@PNGLIB_MAJOR@@PNGLIB_MINOR@"
+-libs="-lpng@PNGLIB_MAJOR@@PNGLIB_MINOR@"
+-all_libs="-lpng@PNGLIB_MAJOR@@PNGLIB_MINOR@ @LIBS@"
++libs="-lpng"
++all_libs="-lpng -lz @LIBS@"
+ I_opts="-I${includedir}"
+ L_opts="-L${libdir}"
+ R_opts=""
+Index: libpng.pc.in
+--- libpng.pc.in.orig	2013-02-14 05:49:07.000000000 +0100
++++ libpng.pc.in	2013-02-16 09:36:11.332158177 +0100
+@@ -6,6 +6,6 @@
+ Name: libpng
+ Description: Loads and saves PNG files
+ Version: @PNGLIB_VERSION@
+-Libs: -L${libdir} -lpng@PNGLIB_MAJOR@@PNGLIB_MINOR@
+-Libs.private: @LIBS@
++Libs: -L${libdir} -lpng
++Libs.private: -lz @LIBS@
+ Cflags: -I${includedir}
