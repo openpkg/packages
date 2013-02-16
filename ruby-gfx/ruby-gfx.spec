@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_chunky_png  1.2.7
-%define       V_oily_png    1.0.3
+%define       V_oily_png    1.1.0
 
 #   package information
 Name:         ruby-gfx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0
-Release:      20130120
+Release:      20130216
 
 #   list of sources
 Source0:      http://rubygems.org/downloads/chunky_png-%{V_chunky_png}.gem
