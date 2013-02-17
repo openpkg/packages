@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.6
-Release:      20120219
+Version:      2.0
+Release:      20130217
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ustl/ustl-%{version}.tar.bz2
