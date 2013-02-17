@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      1.6.0
-Release:      20130216
+Release:      20130217
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -55,7 +55,7 @@ Provides:     png = %{version}-%{release}
     interlacing (a method of progressive display).
 
 %track
-    prog png = {
+    prog png16 = {
         version   = %{version}
         url       = http://sourceforge.net/projects/libpng/files/
         regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
