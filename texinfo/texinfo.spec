@@ -42,8 +42,10 @@ Release:      20130218
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{V_tarball}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20100101, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  ncurses, perl
+PreReq:       ncurses, perl
 
 %description
     Texinfo is a documentation system that uses a single source file to
