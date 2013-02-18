@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 4.13a
-%define       V_subdir  4.13
+%define       V_tarball 5.0
+%define       V_subdir  5.0
 
 #   package information
 Name:         texinfo
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_tarball}
-Release:      20080923
+Release:      20130218
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{V_tarball}.tar.gz
