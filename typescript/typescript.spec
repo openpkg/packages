@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      20130215
-Release:      20130215
+Version:      20130218
+Release:      20130218
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{version}.tar.gz
