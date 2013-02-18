@@ -36,26 +36,3 @@ Index: parser/wchar.c
  #ifndef FRONTEND
  
  /*
-Index: watchdog/watchdog.c
---- watchdog/watchdog.c.orig	2012-08-03 03:15:54.000000000 +0200
-+++ watchdog/watchdog.c	2012-08-05 19:05:52.000000000 +0200
-@@ -25,7 +25,7 @@
- #include <string.h>
- #include <stdlib.h>
- #include <signal.h>
--#include <wait.h>
-+#include <sys/wait.h>
- #include <ctype.h>
- #include <sys/un.h>
- #include <sys/types.h>
-Index: watchdog/wd_packet.c
---- watchdog/wd_packet.c.orig	2012-07-31 10:37:40.000000000 +0200
-+++ watchdog/wd_packet.c	2012-08-05 19:07:19.000000000 +0200
-@@ -33,6 +33,7 @@
- #include <sys/un.h>
- #include <sys/types.h>
- #include <sys/socket.h>
-+#include <netinet/in.h>
- #include <netinet/tcp.h>
- #include <netdb.h>
- #include <arpa/inet.h>
