@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  2.6
-%define       V_minor  14
+%define       V_minor  15
 %define       V_perl   1.6
 
 #   package information
