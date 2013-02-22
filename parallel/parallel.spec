@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      20130122
-Release:      20130123
+Version:      20130222
+Release:      20130222
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
