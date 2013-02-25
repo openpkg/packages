@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      GPL
-Version:      1.14.4
-Release:      20120727
+Version:      1.15.1
+Release:      20130225
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{version}.tar.bz2
