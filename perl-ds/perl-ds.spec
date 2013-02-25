@@ -30,7 +30,7 @@
 %define       V_set_object                 1.29
 %define       V_io_string                  1.08
 %define       V_io_stringy                 2.110
-%define       V_tie_ixhash                 1.22
+%define       V_tie_ixhash                 1.23
 %define       V_tie_persistent             1.00
 %define       V_sort_key                   1.32
 %define       V_sort_key_radix             0.14
@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130214
+Release:      20130225
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{V_bit_vector}.tar.gz
