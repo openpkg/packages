@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.8.0
-Release:      20101230
+Version:      2.0.1
+Release:      20130304
 
 #   list of sources
 Source0:      http://speculate.de/styx/styx-%{version}.tar.gz
@@ -67,6 +67,7 @@ PreReq:       libiconv
     find . -name "*.[ch]" -print |\
     xargs %{l_shtool} subst -e 's;<malloc.h>;<stdlib.h>;'
     rm -f config.cache
+    chmod a+x install-sh
 
 %build
     CC="%{l_cc}" \
