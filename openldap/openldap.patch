@@ -37,9 +37,9 @@ Index: libraries/libldap_r/tpool.c
 +	return ctx != NULL ? ctx->ltu_id : 0;
  }
  #endif /* LDAP_THREAD_HAVE_TPOOL */
-Index: libraries/libmdb/mdb.c
---- libraries/libmdb/mdb.c.orig	2011-11-25 19:52:29.000000000 +0100
-+++ libraries/libmdb/mdb.c	2011-12-11 14:01:59.000000000 +0100
+Index: libraries/liblmdb/mdb.c
+--- libraries/liblmdb/mdb.c.orig	2011-11-25 19:52:29.000000000 +0100
++++ libraries/liblmdb/mdb.c	2011-12-11 14:01:59.000000000 +0100
 @@ -198,7 +198,11 @@
   * Otherwise compile with the less efficient -DMDB_DSYNC=O_SYNC.
   */
