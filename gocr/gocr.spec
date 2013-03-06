@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.49
-Release:      20120623
+Version:      0.50
+Release:      20130306
 
 #   list of sources
 Source0:      http://www-e.uni-magdeburg.de/jschulen/ocr/gocr-%{version}.tar.gz
