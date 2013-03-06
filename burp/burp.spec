@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      AGPL
-Version:      1.3.24
-Release:      20130130
+Version:      1.3.26
+Release:      20130306
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/burp/burp-%{version}.tar.bz2
