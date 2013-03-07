@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2012-12-21 21:15:05.000000000 +0100
-+++ common.gypi	2012-12-26 15:47:01.000000000 +0100
+--- common.gypi.orig	2013-03-06 22:06:10.000000000 +0100
++++ common.gypi	2013-03-07 08:41:45.909715765 +0100
 @@ -160,7 +160,7 @@
          ],
        }],
@@ -21,9 +21,9 @@ Index: common.gypi
            ],
          },
 Index: configure
---- configure.orig	2012-12-21 21:15:05.000000000 +0100
-+++ configure	2012-12-26 15:47:01.000000000 +0100
-@@ -555,9 +555,9 @@
+--- configure.orig	2013-03-06 22:06:10.000000000 +0100
++++ configure	2013-03-07 08:41:45.909715765 +0100
+@@ -571,9 +571,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
    if options.shared_v8_libname:
@@ -36,9 +36,9 @@ Index: configure
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2012-12-21 21:15:05.000000000 +0100
-+++ deps/npm/lib/build.js	2012-12-26 15:47:01.000000000 +0100
-@@ -168,7 +168,7 @@
+--- deps/npm/lib/build.js.orig	2013-03-06 22:06:10.000000000 +0100
++++ deps/npm/lib/build.js	2013-03-07 08:41:45.909715765 +0100
+@@ -171,7 +171,7 @@
  
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
@@ -47,10 +47,222 @@ Index: deps/npm/lib/build.js
    asyncMap(pkg.man, function (man, cb) {
      if (typeof man !== "string") return cb()
      var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
+Index: src/fs_event_wrap.cc
+--- src/fs_event_wrap.cc.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/fs_event_wrap.cc	2013-03-07 22:58:28.954777467 +0100
+@@ -172,7 +172,7 @@
+   // and legal, HandleWrap::Close() deals with them the same way.
+   assert(!args.Holder().IsEmpty());
+   assert(args.Holder()->InternalFieldCount() > 0);
+-  void* ptr = args.Holder()->GetPointerFromInternalField(0);
++  void* ptr = args.Holder()->GetAlignedPointerFromInternalField(0);
+   FSEventWrap* wrap = static_cast<FSEventWrap*>(ptr);
+ 
+   if (wrap == NULL || wrap->initialized_ == false) {
+Index: src/handle_wrap.cc
+--- src/handle_wrap.cc.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/handle_wrap.cc	2013-03-07 23:00:10.816539970 +0100
+@@ -27,7 +27,7 @@
+   assert(!args.Holder().IsEmpty());                                         \
+   assert(args.Holder()->InternalFieldCount() > 0);                          \
+   type* wrap = static_cast<type*>(                                          \
+-      args.Holder()->GetPointerFromInternalField(0));
++      args.Holder()->GetAlignedPointerFromInternalField(0));
+ 
+ namespace node {
+ 
+@@ -90,7 +90,7 @@
+   HandleScope scope;
+ 
+   HandleWrap *wrap = static_cast<HandleWrap*>(
+-      args.Holder()->GetPointerFromInternalField(0));
++      args.Holder()->GetAlignedPointerFromInternalField(0));
+ 
+   // guard against uninitialized handle or double close
+   if (wrap == NULL || wrap->handle__ == NULL) {
+@@ -122,7 +122,7 @@
+   assert(object_.IsEmpty());
+   assert(object->InternalFieldCount() > 0);
+   object_ = v8::Persistent<v8::Object>::New(object);
+-  object_->SetPointerInInternalField(0, this);
++  object_->SetAlignedPointerInInternalField(0, this);
+   ngx_queue_insert_tail(&handle_wrap_queue, &handle_wrap_queue_);
+ }
+ 
+@@ -153,7 +153,7 @@
+     MakeCallback(wrap->object_, close_sym, 0, NULL);
+   }
+ 
+-  wrap->object_->SetPointerInInternalField(0, NULL);
++  wrap->object_->SetAlignedPointerInInternalField(0, NULL);
+   wrap->object_.Dispose();
+   wrap->object_.Clear();
+ 
+Index: src/node_internals.h
+--- src/node_internals.h.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/node_internals.h	2013-03-07 22:58:56.419740976 +0100
+@@ -93,7 +93,7 @@
+   assert(!args.Holder().IsEmpty());                                         \
+   assert(args.Holder()->InternalFieldCount() > 0);                          \
+   type* wrap = static_cast<type*>(                                          \
+-      args.Holder()->GetPointerFromInternalField(0));                \
++      args.Holder()->GetAlignedPointerFromInternalField(0));                \
+   if (!wrap) {                                                              \
+     fprintf(stderr, #type ": Aborting due to unwrap failure at %s:%d\n",    \
+             __FILE__, __LINE__);                                            \
+Index: src/node_object_wrap.h
+--- src/node_object_wrap.h.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/node_object_wrap.h	2013-03-07 22:58:14.043307120 +0100
+@@ -59,7 +59,7 @@
+   static inline T* Unwrap (v8::Handle<v8::Object> handle) {
+     assert(!handle.IsEmpty());
+     assert(handle->InternalFieldCount() > 0);
+-    return static_cast<T*>(handle->GetPointerFromInternalField(0));
++    return static_cast<T*>(handle->GetAlignedPointerFromInternalField(0));
+   }
+ 
+ 
+@@ -70,7 +70,7 @@
+     assert(handle_.IsEmpty());
+     assert(handle->InternalFieldCount() > 0);
+     handle_ = v8::Persistent<v8::Object>::New(handle);
+-    handle_->SetPointerInInternalField(0, this);
++    handle_->SetAlignedPointerInInternalField(0, this);
+     MakeWeak();
+   }
+ 
+Index: src/pipe_wrap.cc
+--- src/pipe_wrap.cc.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/pipe_wrap.cc	2013-03-07 23:00:32.969729796 +0100
+@@ -69,7 +69,7 @@
+ PipeWrap* PipeWrap::Unwrap(Local<Object> obj) {
+   assert(!obj.IsEmpty());
+   assert(obj->InternalFieldCount() > 0);
+-  return static_cast<PipeWrap*>(obj->GetPointerFromInternalField(0));
++  return static_cast<PipeWrap*>(obj->GetAlignedPointerFromInternalField(0));
+ }
+ 
+ 
+@@ -214,7 +214,7 @@
+   // Unwrap the client javascript object.
+   assert(client_obj->InternalFieldCount() > 0);
+   PipeWrap* client_wrap =
+-      static_cast<PipeWrap*>(client_obj->GetPointerFromInternalField(0));
++      static_cast<PipeWrap*>(client_obj->GetAlignedPointerFromInternalField(0));
+ 
+   if (uv_accept(handle, (uv_stream_t*)&client_wrap->handle_)) return;
+ 
+Index: src/stream_wrap.cc
+--- src/stream_wrap.cc.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/stream_wrap.cc	2013-03-07 23:00:47.289950862 +0100
+@@ -199,7 +199,7 @@
+     return Local<Object>();
+ 
+   wrap = static_cast<WrapType*>(
+-      wrap_obj->GetPointerFromInternalField(0));
++      wrap_obj->GetAlignedPointerFromInternalField(0));
+   handle = wrap->UVHandle();
+ 
+   if (uv_accept(pipe, reinterpret_cast<uv_stream_t*>(handle)))
+@@ -436,7 +436,7 @@
+       Local<Object> send_handle_obj = args[1]->ToObject();
+       assert(send_handle_obj->InternalFieldCount() > 0);
+       HandleWrap* send_handle_wrap = static_cast<HandleWrap*>(
+-          send_handle_obj->GetPointerFromInternalField(0));
++          send_handle_obj->GetAlignedPointerFromInternalField(0));
+       send_handle = send_handle_wrap->GetHandle();
+ 
+       // Reference StreamWrap instance to prevent it from being garbage
+Index: src/tcp_wrap.cc
+--- src/tcp_wrap.cc.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/tcp_wrap.cc	2013-03-07 23:01:06.580003525 +0100
+@@ -130,7 +130,7 @@
+ TCPWrap* TCPWrap::Unwrap(Local<Object> obj) {
+   assert(!obj.IsEmpty());
+   assert(obj->InternalFieldCount() > 0);
+-  return static_cast<TCPWrap*>(obj->GetPointerFromInternalField(0));
++  return static_cast<TCPWrap*>(obj->GetAlignedPointerFromInternalField(0));
+ }
+ 
+ 
+@@ -327,7 +327,7 @@
+     // Unwrap the client javascript object.
+     assert(client_obj->InternalFieldCount() > 0);
+     TCPWrap* client_wrap = static_cast<TCPWrap*>(
+-        client_obj->GetPointerFromInternalField(0));
++        client_obj->GetAlignedPointerFromInternalField(0));
+ 
+     if (uv_accept(handle, (uv_stream_t*)&client_wrap->handle_)) return;
+ 
+Index: src/tty_wrap.cc
+--- src/tty_wrap.cc.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/tty_wrap.cc	2013-03-07 23:01:19.330008910 +0100
+@@ -88,7 +88,7 @@
+ TTYWrap* TTYWrap::Unwrap(Local<Object> obj) {
+   assert(!obj.IsEmpty());
+   assert(obj->InternalFieldCount() > 0);
+-  return static_cast<TTYWrap*>(obj->GetPointerFromInternalField(0));
++  return static_cast<TTYWrap*>(obj->GetAlignedPointerFromInternalField(0));
+ }
+ 
+ 
+Index: src/udp_wrap.cc
+--- src/udp_wrap.cc.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/udp_wrap.cc	2013-03-07 23:01:49.350826703 +0100
+@@ -427,7 +427,7 @@
+ UDPWrap* UDPWrap::Unwrap(Local<Object> obj) {
+   assert(!obj.IsEmpty());
+   assert(obj->InternalFieldCount() > 0);
+-  return static_cast<UDPWrap*>(obj->GetPointerFromInternalField(0));
++  return static_cast<UDPWrap*>(obj->GetAlignedPointerFromInternalField(0));
+ }
+ 
+ 
+Index: src/v8_typed_array.cc
+--- src/v8_typed_array.cc.orig	2013-03-06 22:06:10.000000000 +0100
++++ src/v8_typed_array.cc	2013-03-07 23:01:37.110791785 +0100
+@@ -108,7 +108,7 @@
+     if (!buf)
+       return ThrowError("Unable to allocate ArrayBuffer.");
+ 
+-    args.This()->SetPointerInInternalField(0, buf);
++    args.This()->SetAlignedPointerInInternalField(0, buf);
+ 
+     args.This()->Set(v8::String::New("byteLength"),
+                      v8::Integer::NewFromUnsigned(num_bytes),
+@@ -159,8 +159,8 @@
+ 
+     if (buffer.IsEmpty()) return v8::Undefined();  // constructor failed
+ 
+-    void* src = args.This()->GetPointerFromInternalField(0);
+-    void* dest = buffer->GetPointerFromInternalField(0);
++    void* src = args.This()->GetAlignedPointerFromInternalField(0);
++    void* dest = buffer->GetAlignedPointerFromInternalField(0);
+     memcpy(dest, static_cast<char*>(src) + begin, slice_length);
+ 
+     return buffer;
+@@ -298,7 +298,7 @@
+                  GetFunction()->NewInstance(1, argv);
+       if (buffer.IsEmpty()) return v8::Undefined(); // constructor failed
+ 
+-      void* buf = buffer->GetPointerFromInternalField(0);
++      void* buf = buffer->GetAlignedPointerFromInternalField(0);
+       args.This()->SetIndexedPropertiesToExternalArrayData(
+           buf, TEAType, length);
+       // TODO(deanm): check for failure.
+@@ -327,7 +327,7 @@
+                  GetFunction()->NewInstance(1, argv);
+       if (buffer.IsEmpty()) return v8::Undefined(); // constructor failed
+ 
+-      void* buf = buffer->GetPointerFromInternalField(0);
++      void* buf = buffer->GetAlignedPointerFromInternalField(0);
+       args.This()->SetIndexedPropertiesToExternalArrayData(
+           buf, TEAType, length);
+       // TODO(deanm): check for failure.
 Index: tools/install.py
---- tools/install.py.orig	2012-12-21 21:15:05.000000000 +0100
-+++ tools/install.py	2012-12-26 15:55:58.000000000 +0100
-@@ -114,7 +114,7 @@
+--- tools/install.py.orig	2013-03-06 22:06:10.000000000 +0100
++++ tools/install.py	2013-03-07 08:41:45.909715765 +0100
+@@ -119,7 +119,7 @@
      assert(0) # unhandled action type
  
  def files(action):
@@ -59,7 +271,7 @@ Index: tools/install.py
    action(['out/Release/node'], 'bin/node')
  
    # install unconditionally, checking if the platform supports dtrace doesn't
-@@ -122,11 +122,6 @@
+@@ -127,11 +127,6 @@
    # with dtrace support now (oracle's "unbreakable" linux)
    action(['src/node.d'], 'lib/dtrace/')
  
