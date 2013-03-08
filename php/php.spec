@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      5.4.12
-Release:      20130222
+Release:      20130308
 
 #   package options
 %option       with_bc                   no
@@ -44,6 +44,7 @@ Release:      20130222
 %option       with_debug                no
 %option       with_dom                  no
 %option       with_exif                 no
+%option       with_fileinfo             no
 %option       with_freetype             no
 %option       with_ftp                  no
 %option       with_gd                   no
@@ -324,6 +325,9 @@ PreReq:       tidy
         --enable-pdo \
         --enable-filter \
         --with-pcre-regex=%{l_prefix} \
+%if "%{with_fileinfo}" == "yes"
+        --enable-fileinfo \
+%endif
 %if "%{with_calendar}" == "yes"
         --enable-calendar \
 %endif
