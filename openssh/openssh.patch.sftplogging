@@ -1,10 +1,10 @@
 Index: servconf.c
---- servconf.c.orig	2011-06-23 00:30:03.000000000 +0200
-+++ servconf.c	2011-12-11 10:40:52.000000000 +0100
-@@ -138,6 +138,12 @@
- 	options->authorized_principals_file = NULL;
+--- servconf.c.orig	2012-07-31 04:22:38.000000000 +0200
++++ servconf.c	2013-03-10 19:58:13.879876777 +0100
+@@ -142,6 +142,12 @@
  	options->ip_qos_interactive = -1;
  	options->ip_qos_bulk = -1;
+ 	options->version_addendum = NULL;
 + 	options->log_sftp = LOG_SFTP_NOT_SET;
 + 	options->sftp_log_facility = SYSLOG_FACILITY_NOT_SET;
 + 	options->sftp_log_level = SYSLOG_LEVEL_NOT_SET;
@@ -14,10 +14,10 @@ Index: servconf.c
  }
  
  void
-@@ -278,6 +284,24 @@
- 	if (options->ip_qos_bulk == -1)
+@@ -283,6 +289,24 @@
  		options->ip_qos_bulk = IPTOS_THROUGHPUT;
- 
+ 	if (options->version_addendum == NULL)
+ 		options->version_addendum = xstrdup("");
 +	/* Turn sftp-server logging off by default */
 +	if (options->log_sftp == LOG_SFTP_NOT_SET)
 +		options->log_sftp = LOG_SFTP_NO;
@@ -38,18 +38,18 @@ Index: servconf.c
 +
  	/* Turn privilege separation on by default */
  	if (use_privsep == -1)
- 		use_privsep = PRIVSEP_ON;
-@@ -324,6 +348,9 @@
+ 		use_privsep = PRIVSEP_NOSANDBOX;
+@@ -329,6 +353,9 @@
  	sZeroKnowledgePasswordAuthentication, sHostCertificate,
  	sRevokedKeys, sTrustedUserCAKeys, sAuthorizedPrincipalsFile,
- 	sKexAlgorithms, sIPQoS,
+ 	sKexAlgorithms, sIPQoS, sVersionAddendum,
 +	sLogSftp, sSftpLogFacility, sSftpLogLevel,
 +	sSftpUmask,
 +	sSftpPermitChown, sSftpPermitChmod,
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -338,6 +365,12 @@
+@@ -343,6 +370,12 @@
  	u_int flags;
  } keywords[] = {
  	/* Portable-specific options */
@@ -62,16 +62,16 @@ Index: servconf.c
  #ifdef USE_PAM
  	{ "usepam", sUsePAM, SSHCFG_GLOBAL },
  #else
-@@ -604,6 +637,8 @@
- 	int result = 1;
+@@ -627,6 +660,8 @@
+ 	int result = 1, port;
  	char *arg, *attrib, *cp = *condition;
  	size_t len;
 +	unsigned int umaskvalue = 0;
 +	char *umaskptr;
  
- 	if (user == NULL)
+ 	if (ci == NULL)
  		debug3("checking syntax for 'Match %s'", cp);
-@@ -1232,6 +1267,58 @@
+@@ -1310,6 +1345,58 @@
  		charptr = &options->banner;
  		goto parse_filename;
  
@@ -131,11 +131,11 @@ Index: servconf.c
  	 * These options can contain %X options expanded at
  	 * connect time, so that you can specify paths like:
 Index: servconf.h
---- servconf.h.orig	2011-06-23 00:30:03.000000000 +0200
-+++ servconf.h	2011-12-11 10:40:52.000000000 +0100
+--- servconf.h.orig	2013-03-10 19:50:12.051426000 +0100
++++ servconf.h	2013-03-10 19:57:37.179739766 +0100
 @@ -41,6 +41,19 @@
  #define PRIVSEP_ON		1
- #define PRIVSEP_SANDBOX		2
+ #define PRIVSEP_NOSANDBOX	2
  
 +/* sftp-server logging */
 +#define LOG_SFTP_NOT_SET	-1
@@ -153,10 +153,10 @@ Index: servconf.h
  #define DEFAULT_AUTH_FAIL_MAX	6	/* Default for MaxAuthTries */
  #define DEFAULT_SESSIONS_MAX	10	/* Default for MaxSessions */
  
-@@ -166,6 +179,12 @@
- 	char   *revoked_keys_file;
- 	char   *trusted_user_ca_keys;
+@@ -168,6 +181,12 @@
  	char   *authorized_principals_file;
+ 
+ 	char   *version_addendum;	/* Appended to SSH banner */
 +	int	log_sftp;		/* perform sftp-server logging */
 +	SyslogFacility sftp_log_facility;    /* Facility for sftp subsystem logging. */
 +	LogLevel sftp_log_level;     /* Level for sftp subsystem logging. */
@@ -165,10 +165,10 @@ Index: servconf.h
 +	int	sftp_permit_chown;
  }       ServerOptions;
  
- /*
+ /* Information about the incoming connection as used by Match */
 Index: session.c
---- session.c.orig	2011-05-20 03:23:10.000000000 +0200
-+++ session.c	2011-12-11 10:40:52.000000000 +0100
+--- session.c.orig	2012-04-22 03:08:10.000000000 +0200
++++ session.c	2013-03-10 19:57:20.209781174 +0100
 @@ -158,6 +158,15 @@
  
  static int is_child = 0;
@@ -255,7 +255,7 @@ Index: session.c
  		snprintf(buf, sizeof buf, "%.200s/.ssh/environment",
 Index: sftp-server.8
 --- sftp-server.8.orig	2010-01-09 12:25:46.000000000 +0100
-+++ sftp-server.8	2011-12-11 10:40:52.000000000 +0100
++++ sftp-server.8	2013-03-10 19:57:20.209781174 +0100
 @@ -51,6 +51,20 @@
  .Cm Subsystem
  declaration.
@@ -279,7 +279,7 @@ Index: sftp-server.8
  .Pp
 Index: sftp-server.c
 --- sftp-server.c.orig	2011-06-20 06:42:52.000000000 +0200
-+++ sftp-server.c	2011-12-11 10:40:52.000000000 +0100
++++ sftp-server.c	2013-03-10 19:57:20.209781174 +0100
 @@ -59,6 +59,12 @@
  /* Our verbosity */
  LogLevel log_level = SYSLOG_LEVEL_ERROR;
@@ -569,9 +569,9 @@ Index: sftp-server.c
  	setmode(in, O_BINARY);
  	setmode(out, O_BINARY);
 Index: sshd_config.5
---- sshd_config.5.orig	2011-08-05 22:17:33.000000000 +0200
-+++ sshd_config.5	2011-12-11 10:40:52.000000000 +0100
-@@ -647,6 +647,10 @@
+--- sshd_config.5.orig	2012-07-02 10:53:38.000000000 +0200
++++ sshd_config.5	2013-03-10 19:57:20.219716917 +0100
+@@ -649,6 +649,10 @@
  DEBUG and DEBUG1 are equivalent.
  DEBUG2 and DEBUG3 each specify higher levels of debugging output.
  Logging with a DEBUG level violates the privacy of users and is not recommended.
@@ -582,7 +582,7 @@ Index: sshd_config.5
  .It Cm MACs
  Specifies the available MAC (message authentication code) algorithms.
  The MAC algorithm is used in protocol version 2
-@@ -934,6 +938,37 @@
+@@ -945,6 +949,37 @@
  .It Cm ServerKeyBits
  Defines the number of bits in the ephemeral protocol version 1 server key.
  The minimum value is 512, and the default is 1024.
@@ -621,9 +621,9 @@ Index: sshd_config.5
  Specifies whether
  .Xr sshd 8
 Index: sshd_config
---- sshd_config.orig	2011-05-29 13:39:39.000000000 +0200
-+++ sshd_config	2011-12-11 10:40:52.000000000 +0100
-@@ -114,6 +114,17 @@
+--- sshd_config.orig	2012-07-31 04:21:34.000000000 +0200
++++ sshd_config	2013-03-10 19:57:20.219716917 +0100
+@@ -117,6 +117,17 @@
  # override default of no subsystems
  Subsystem	sftp	/usr/libexec/sftp-server
  

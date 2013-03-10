@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2010-08-31 14:36:39.000000000 +0200
-+++ auth1.c	2011-12-11 10:37:35.000000000 +0100
++++ auth1.c	2013-03-10 19:50:12.051426090 +0100
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2011-05-05 06:04:11.000000000 +0200
-+++ auth2.c	2011-12-11 10:37:35.000000000 +0100
+--- auth2.c.orig	2011-12-19 00:52:51.000000000 +0100
++++ auth2.c	2013-03-10 19:50:12.051426090 +0100
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -99,39 +99,39 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2011-06-23 00:30:03.000000000 +0200
-+++ servconf.c	2011-12-11 10:37:35.000000000 +0100
-@@ -138,6 +138,9 @@
- 	options->authorized_principals_file = NULL;
+--- servconf.c.orig	2012-07-31 04:22:38.000000000 +0200
++++ servconf.c	2013-03-10 19:50:53.029698623 +0100
+@@ -142,6 +142,9 @@
  	options->ip_qos_interactive = -1;
  	options->ip_qos_bulk = -1;
+ 	options->version_addendum = NULL;
 +#ifdef USE_ALIAS
 + 	options->num_alias = 0;
 +#endif
  }
  
  void
-@@ -324,6 +327,9 @@
- 	sZeroKnowledgePasswordAuthentication, sHostCertificate,
+@@ -330,6 +333,9 @@
  	sRevokedKeys, sTrustedUserCAKeys, sAuthorizedPrincipalsFile,
- 	sKexAlgorithms, sIPQoS,
+ 	sKexAlgorithms, sIPQoS, sVersionAddendum,
+ 	sDeprecated, sUnsupported
 +#ifdef USE_ALIAS
 +	sAlias,
 +#endif
- 	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -448,6 +454,9 @@
- 	{ "authorizedprincipalsfile", sAuthorizedPrincipalsFile, SSHCFG_ALL },
+ #define SSHCFG_GLOBAL	0x01	/* allowed in main section of sshd_config */
+@@ -454,6 +460,9 @@
  	{ "kexalgorithms", sKexAlgorithms, SSHCFG_GLOBAL },
  	{ "ipqos", sIPQoS, SSHCFG_ALL },
+ 	{ "versionaddendum", sVersionAddendum, SSHCFG_GLOBAL },
 +#ifdef USE_ALIAS
 + 	{ "alias", sAlias },
 +#endif
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1402,6 +1411,26 @@
+@@ -1504,6 +1513,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,12 +159,12 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2011-06-23 00:30:03.000000000 +0200
-+++ servconf.h	2011-12-11 10:37:35.000000000 +0100
-@@ -166,6 +166,14 @@
- 	char   *revoked_keys_file;
- 	char   *trusted_user_ca_keys;
+--- servconf.h.orig	2013-03-10 19:50:12.051426000 +0100
++++ servconf.h	2013-03-10 19:51:09.119759724 +0100
+@@ -168,6 +168,14 @@
  	char   *authorized_principals_file;
+ 
+ 	char   *version_addendum;	/* Appended to SSH banner */
 +#ifdef USE_ALIAS
 +#define MAX_ALIAS 256
 +	u_int num_alias;
@@ -175,10 +175,10 @@ Index: servconf.h
 +#endif
  }       ServerOptions;
  
- /*
+ /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2011-08-05 22:17:33.000000000 +0200
-+++ sshd_config.5	2011-12-11 10:37:35.000000000 +0100
+--- sshd_config.5.orig	2012-07-02 10:53:38.000000000 +0200
++++ sshd_config.5	2013-03-10 19:50:12.059753704 +0100
 @@ -103,6 +103,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
