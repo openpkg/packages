@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Games
 License:      GPL
-Version:      6.0.2
-Release:      20120603
+Version:      6.0.3
+Release:      20130311
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/chess/gnuchess-%{version}.tar.gz
