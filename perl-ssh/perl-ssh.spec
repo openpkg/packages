@@ -28,7 +28,7 @@
 %define       V_net_ssh_expect     1.09
 %define       V_net_scp            0.08
 %define       V_net_scp_expect     0.16
-%define       V_net_sftp_foreign   1.74_05
+%define       V_net_sftp_foreign   1.74_06
 %define       V_net_openssh        0.60
 
 #   package information
@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130221
+Release:      20130312
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RK/RKITOVER/Net-SSH2-%{V_net_ssh2}.tar.gz
