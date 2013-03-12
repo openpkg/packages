@@ -66,3 +66,27 @@ Index: Web-Scraper-0.37/Makefile.PL
  
  build_requires 'Test::More';
  build_requires 'Test::Base';
+Index: CGI-Application-Plugin-DBH-4.01/Makefile.PL
+--- CGI-Application-Plugin-DBH-4.01/Makefile.PL.orig	2013-01-19 04:44:56.000000000 +0100
++++ CGI-Application-Plugin-DBH-4.01/Makefile.PL	2013-03-12 23:12:09.425676110 +0100
+@@ -8,7 +8,6 @@
+   'EXE_FILES' => [],
+   'VERSION_FROM' => 'lib/CGI/Application/Plugin/DBH.pm',
+   'PREREQ_PM' => {
+-                   'Test::MockObject' => '1.20120301',
+                    'CGI::Application' => 0,
+                    'parent' => 0,
+                    'DBI' => 0
+Index: CGI-Application-Plugin-DBH-4.01/Build.PL
+--- CGI-Application-Plugin-DBH-4.01/Build.PL.orig	2013-03-12 23:13:32.744996169 +0100
++++ CGI-Application-Plugin-DBH-4.01/Build.PL	2013-03-12 23:14:17.870634514 +0100
+@@ -6,8 +6,7 @@
+     requires => {
+         'parent'           => 0,
+         'CGI::Application' => 0,
+-        'DBI'              => 0,
+-        'Test::MockObject' => 1.20120301,
++        'DBI'              => 0
+     },
+     configure_requires => { 'Module::Build' => 0.40 },
+     create_makefile_pl => 'traditional',
