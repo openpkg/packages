@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      4.5.7
-Release:      20130219
+Version:      5.0.0
+Release:      20130315
 
 #   package options
 %option       with_ldap  no
 
 #   list of sources
-Source0:      http://download.owncloud.org/releases/owncloud-%{version}.tar.bz2
+Source0:      http://download.owncloud.org/community/owncloud-%{version}.tar.bz2
 Source1:      owncloud-apache.conf
 Source2:      rc.owncloud
 Patch0:       owncloud.patch
@@ -116,6 +116,7 @@ PreReq:       apache-php::with_openldap = yes
     rm -f "owncloud/apps/calendar/img/Icon License"
     rm -f "owncloud/settings/img/log Icon License"
     rm -f "owncloud/apps/files_texteditor/css/DroidSansMono/Google Android License.txt"
+    rm -f "owncloud/3rdparty/LICENSE INFO"
 
     #   remove empty directories
     rm -rf owncloud/config owncloud/data
