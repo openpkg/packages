@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 1.1.3
-%define       V_subdir  1.1.3
+%define       V_tarball 1.2
+%define       V_subdir  1.2
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20130224
+Release:      20130315
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
