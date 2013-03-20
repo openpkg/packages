@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_sqlite   3.7.15.2
-%define       V_dist     3071502
-%define       V_odbc     0.99
+%define       V_sqlite   3.7.16.0
+%define       V_dist     3071600
+%define       V_odbc     0.991
 %define       V_jdbc     20120209
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20130112
+Release:      20130320
 
 #   package options
 %option       with_debug           no
@@ -48,7 +48,7 @@ Release:      20130112
 %option       with_rtree           no
 %option       with_odbc            no
 %option       with_jdbc            no
-%option       with_regexp          yes
+%option       with_regexp          no
 
 #   list of sources
 Source0:      http://www.sqlite.org/sqlite-src-%{V_dist}.zip
