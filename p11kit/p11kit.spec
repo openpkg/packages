@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      0.17.3
-Release:      20130320
+Version:      0.17.4
+Release:      20130321
 
 #   list of sources
 Source0:      http://p11-glue.freedesktop.org/releases/p11-kit-%{version}.tar.gz
