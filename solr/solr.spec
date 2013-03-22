@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      4.1.0
-Release:      20130126
+Release:      20130322
 
 #   list of sources
 Source0:      http://www.apache.org/dist/lucene/solr/%{version}/solr-%{version}.tgz
@@ -117,7 +117,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     rm -f \
         $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/webapps/solr.war
     ln -s \
-        ../../dist/apache-solr-%{version}.war \
+        ../../dist/solr-%{version}.war \
         $RPM_BUILD_ROOT%{l_prefix}/lib/solr/server/webapps/solr.war
 
     #   install run-command script
