@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.1.12
-%define       V_dist  03.01.12
+%define       V_opkg  3.1.13
+%define       V_dist  03.01.13
 
 #   package information
 Name:         remind
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Calendar
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120124
+Release:      20130323
 
 #   list of sources
 Source0:      http://www.roaringpenguin.com/files/download/remind-%{V_dist}.tar.gz
