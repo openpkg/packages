@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130325
+Release:      20130326
 
 #   package options
 %option       with_pgsql   yes
@@ -103,7 +103,7 @@ PreReq:       apache-php::with_gd = yes
         $RPM_BUILD_ROOT%{l_prefix}/var/limesurvey/db
 
     #   install base system
-    mv "fonts/fireflysung - Chinese.ttf.txt" "fonts/fireflysung-Chinese.ttf.txt"
+    rm -f "fonts/DejaVuSans - CREDITS" "fonts/FreeSans - CREDITS" fonts/*.ttf.txt
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/libexec/limesurvey/
 
     #   adjust default configuration
