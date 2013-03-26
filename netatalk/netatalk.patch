@@ -27,39 +27,3 @@ Index: configure
  	    ICONV_LIBS=""
  	    ICONV_CFLAGS=""
  	    if test x"$withval" != x"no"; then
-Index: include/atalk/paths.h
---- include/atalk/paths.h.orig	2012-03-30 10:45:54.000000000 +0200
-+++ include/atalk/paths.h	2012-10-06 13:49:15.000000000 +0200
-@@ -15,21 +15,8 @@
- 
- 
- /* lock file path. this should be re-organized a bit. */
--#if ! defined (_PATH_LOCKDIR)
--#  if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__)
--#    define _PATH_LOCKDIR	"/var/run/"
--#  elif defined (BSD4_4)
--#    ifdef MACOSX_SERVER
--#      define _PATH_LOCKDIR	"/var/run/"
--#    else
--#      define _PATH_LOCKDIR	"/var/spool/lock/"
--#    endif
--#  elif defined (linux)
--#    define _PATH_LOCKDIR	"/var/lock/"
--#  else
--#    define _PATH_LOCKDIR	"/var/spool/locks/"
--#  endif
--#endif
-+#undef _PATH_LOCKDIR
-+#define _PATH_LOCKDIR	"/var/run/"
- 
- 
- /*
-@@ -37,7 +24,7 @@
-  */
- #define _PATH_AFPTKT		"/tmp/AFPtktXXXXXX"
- #define _PATH_AFP_IPC       ATALKPATHCAT(_PATH_LOCKDIR,"afpd_ipc")
--#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__)
-+#if defined (FHS_COMPATIBILITY) || defined (__NetBSD__) || defined (__OpenBSD__) || 1
- #  define _PATH_NETATALK_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"netatalk.pid")
- #else
- #  define _PATH_NETATALK_LOCK	ATALKPATHCAT(_PATH_LOCKDIR,"netatalk")

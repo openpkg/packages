@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.0.2
-%define       V_dist 3.0.2
+%define       V_opkg 3.0.3
+%define       V_dist 3.0.3
 
 #   package information
 Name:         netatalk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130124
+Release:      20130326
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netatalk/netatalk-%{V_dist}.tar.bz2
@@ -69,9 +69,6 @@ PreReq:       openssl, gcrypt, db, libiconv, libevent
 
 %build
     #   configure program
-    %{l_shtool} subst \
-        -e 's;/var/run/;%{l_prefix}/var/netatalk/run/;' \
-        include/atalk/paths.h
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -81,6 +78,7 @@ PreReq:       openssl, gcrypt, db, libiconv, libevent
         --libexecdir=%{l_prefix}/libexec/netatalk \
         --mandir=%{l_prefix}/man \
         --with-uams-path=%{l_prefix}/lib/netatalk \
+        --with-lockfile=%{l_prefix}/var/netatalk/run/netatalk.pid \
         --with-ssl-dir=%{l_prefix} \
         --with-bdb=%{l_prefix} \
         --with-libiconv=%{l_prefix} \
@@ -88,6 +86,7 @@ PreReq:       openssl, gcrypt, db, libiconv, libevent
         --with-libevent-lib=%{l_prefix}/lib \
         --without-ldap \
         --without-kerberos \
+        --without-dtrace \
         --disable-pgp-uam \
         --disable-krb4-uam \
         --disable-krbV-uam \
