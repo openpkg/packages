@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      BSD-style
-Version:      0.9.21
-Release:      20080101
+Version:      0.9.24
+Release:      20130326
 
 #   list of sources
 Source0:      http://lionet.info/soft/asn1c-%{version}.tar.gz
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-autoconf \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
