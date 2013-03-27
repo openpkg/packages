@@ -1,21 +1,21 @@
 Index: Makefile.in
---- Makefile.in.orig	2011-07-09 18:12:32.000000000 +0200
-+++ Makefile.in	2011-07-10 08:42:17.000000000 +0200
-@@ -54,9 +54,9 @@
- @IS_DEBUG_TRUE@@IS_GCC_TRUE@	-Wundef -Wbad-function-cast \
- @IS_DEBUG_TRUE@@IS_GCC_TRUE@	-Winline -Wcast-align
+--- Makefile.in.orig	2013-03-26 21:21:41.000000000 +0100
++++ Makefile.in	2013-03-27 14:35:06.995151825 +0100
+@@ -73,9 +73,9 @@
+ @IS_DEBUG_TRUE@@IS_GCC_TRUE@	-Wdeclaration-after-statement
  @IS_DEBUG_TRUE@@IS_GCC_TRUE@am__append_4 = -DDEBUG
--@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_5 = -iquote. -I/usr/local/include
-+@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_5 = -iquote.
- @IS_DEBUG_TRUE@@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_6 = -Wno-pointer-sign
--@IS_GCC4_FALSE@@IS_GCC_TRUE@am__append_7 = -I. -I- -I/usr/local/include
-+@IS_GCC4_FALSE@@IS_GCC_TRUE@am__append_7 = -I. -I-
+ @IS_DEBUG_FALSE@@IS_GCC_TRUE@am__append_5 = -O2
+-@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_6 = -iquote. -I/usr/local/include
++@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_6 = -iquote.
+ @IS_DEBUG_TRUE@@IS_GCC4_TRUE@@IS_GCC_TRUE@am__append_7 = -Wno-pointer-sign
+-@IS_GCC4_FALSE@@IS_GCC_TRUE@am__append_8 = -I. -I- -I/usr/local/include
++@IS_GCC4_FALSE@@IS_GCC_TRUE@am__append_8 = -I. -I-
  
- # Set flags for static.
- @IS_STATIC_TRUE@am__append_8 = -static
+ # Set flags for Solaris.
+ @IS_SUNOS_TRUE@am__append_9 = -D_XPG4_2 -D__EXTENSIONS__ -D_POSIX_PTHREAD_SEMANTICS
 Index: arguments.c
---- arguments.c.orig	2011-07-09 11:42:37.000000000 +0200
-+++ arguments.c	2011-07-10 08:52:24.000000000 +0200
+--- arguments.c.orig	2013-02-10 17:20:15.000000000 +0100
++++ arguments.c	2013-03-27 14:31:38.944675563 +0100
 @@ -61,7 +61,9 @@
  	if ((args->flags = bit_alloc(SCHAR_MAX)) == NULL)
  		fatal("bit_alloc failed");
