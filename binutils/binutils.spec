@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_opkg  2.23.1
-%define       V_base  2.23.1
+%define       V_opkg  2.23.2
+%define       V_base  2.23.2
 %define       V_patch %nil
 
 #   package information
 Name:         binutils
 Summary:      GNU Binary Utilities
-URL:          http://sources.redhat.com/binutils/
+URL:          http://www.gnu.org/software/binutils/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +37,10 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130129
+Release:      20130328
 
 #   list of sources
-Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{V_base}.tar.bz2
+Source0:      http://ftp.gnu.org/gnu/binutils/binutils-%{V_base}.tar.bz2
 Patch0:       binutils.patch
 
 #   build information
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog binutils = {
         version   = %{V_base}
-        url       = ftp://sources.redhat.com/pub/binutils/releases/
+        url       = http://ftp.gnu.org/gnu/binutils/
         regex     = binutils-(__VER__)\.tar\.bz2
     }
 
