@@ -33,7 +33,7 @@
 %define       V_locale_po                    0.21
 %define       V_locale_maketext              1.23
 %define       V_locale_maketext_fuzzy        0.11
-%define       V_locale_maketext_lexicon      0.91
+%define       V_locale_maketext_lexicon      0.93
 %define       V_locale_maketext_simple       0.21
 %define       V_locale_codes                 3.25
 %define       V_locale_subcountry            1.61
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130305
+Release:      20130329
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/I18N/I18N-LangTags-%{V_i18n_langtags}.tar.gz
