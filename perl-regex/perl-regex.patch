@@ -28,9 +28,9 @@ Index: Regexp-Keep-0.02/Keep.xs
      CODE:
 -	PL_regstartp[0] = PL_reginput - PL_bostr;
 +	PL_reg_state.re_state_regoffs[0].start = PL_reginput - PL_bostr;
-Index: re-engine-Lua-0.11/Makefile.PL
---- re-engine-Lua-0.11/Makefile.PL.orig	2012-05-18 15:38:32.000000000 +0200
-+++ re-engine-Lua-0.11/Makefile.PL	2012-05-31 23:12:35.000000000 +0200
+Index: re-engine-Lua-0.12/Makefile.PL
+--- re-engine-Lua-0.12/Makefile.PL.orig	2012-05-18 15:38:32.000000000 +0200
++++ re-engine-Lua-0.12/Makefile.PL	2012-05-31 23:12:35.000000000 +0200
 @@ -8,9 +8,6 @@
      ABSTRACT_FROM => 'Lua.pm',
      LICENSE       => 'MIT',
