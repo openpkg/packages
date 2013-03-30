@@ -23,7 +23,8 @@
 
 #   package version
 %define       V_sqlite   3.7.16.1
-%define       V_dist     3071600
+%define       V_dist     3071601
+%define       V_year     2013
 %define       V_odbc     0.991
 %define       V_jdbc     20120209
 
@@ -51,7 +52,7 @@ Release:      20130330
 %option       with_regexp          no
 
 #   list of sources
-Source0:      http://www.sqlite.org/sqlite-src-%{V_dist}.zip
+Source0:      http://www.sqlite.org/%{V_year}/sqlite-src-%{V_dist}.zip
 Source1:      http://www.ch-werner.de/sqliteodbc/sqliteodbc-%{V_odbc}.tar.gz
 Source2:      http://www.ch-werner.de/javasqlite/javasqlite-%{V_jdbc}.tar.gz
 Patch0:       sqlite.patch
