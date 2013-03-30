@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2010-12-17 01:08:42.000000000 +0100
-+++ Makefile.in	2011-01-03 18:01:23.000000000 +0100
-@@ -107,7 +107,7 @@
+--- Makefile.in.orig	2012-06-03 22:57:18.000000000 +0200
++++ Makefile.in	2013-03-30 19:27:54.554726857 +0100
+@@ -108,7 +108,7 @@
  INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
  LDFLAGS = @LDFLAGS@
  LIBOBJS = @LIBOBJS@
@@ -10,14 +10,43 @@ Index: Makefile.in
  LTLIBOBJS = @LTLIBOBJS@
  MAKEINFO = @MAKEINFO@
  MKDIR_P = @MKDIR_P@
+Index: configure
+--- configure.orig	2012-06-03 22:57:22.000000000 +0200
++++ configure	2013-03-30 19:27:54.554726857 +0100
+@@ -3913,12 +3913,12 @@
+ # Checks for libraries.
+ 
+ { echo "$as_me:$LINENO: checking for g_free in -lglib-2.0" >&5
+-echo $ECHO_N "checking for g_free in -lglib-2.0... $ECHO_C" >&6; }
++echo $ECHO_N "checking for g_free in -lglib... $ECHO_C" >&6; }
+ if test "${ac_cv_lib_glib_2_0_g_free+set}" = set; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-lglib-2.0  $LIBS"
++LIBS="-lglib  $LIBS"
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -3978,7 +3978,7 @@
+ #define HAVE_LIBGLIB_2_0 1
+ _ACEOF
+ 
+-  LIBS="-lglib-2.0 $LIBS"
++  LIBS="-lglib $LIBS"
+ 
+ else
+   { { echo "$as_me:$LINENO: error: glib-2.x is missing" >&5
 Index: util.c
---- util.c.orig	2011-01-03 02:47:48.000000000 +0100
-+++ util.c	2011-01-03 18:00:42.000000000 +0100
-@@ -34,6 +34,7 @@
- #include <string.h>
+--- util.c.orig	2012-06-04 04:16:26.000000000 +0200
++++ util.c	2013-03-30 19:29:38.334787478 +0100
+@@ -41,6 +41,9 @@
  #include <sys/stat.h>
  #include <sys/types.h>
-+#include <sys/socket.h>
+ #include <sys/socket.h>
++#ifdef __FreeBSD__
++#include <netinet/in.h>
++#endif
  #include <time.h>
  #include <unistd.h>
  

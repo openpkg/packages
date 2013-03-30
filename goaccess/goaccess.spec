@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.4.2
-%define       V_dist 0.4.2
+%define       V_opkg 0.5
+%define       V_dist 0.5
 
 #   package information
 Name:         goaccess
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120713
+Release:      20130330
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/goaccess/goaccess-%{V_dist}.tar.gz
 Patch0:       goaccess.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, glib, geoip
 PreReq:       ncurses, glib, geoip
@@ -66,10 +66,11 @@ PreReq:       ncurses, glib, geoip
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CC="%{l_cc} `pkg-config --cflags glib-2.0` -pthread" \
+    CFLAGS="%{l_cflags -O} `pkg-config --cflags-only-other glib-2.0`" \
+    CPPFLAGS="%{l_cppflags} `pkg-config --cflags-only-I glib-2.0`" \
+    LDFLAGS="%{l_ldflags} `pkg-config --libs-only-L glib-2.0`" \
+    LIBS="`pkg-config --libs-only-l glib-2.0`" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
