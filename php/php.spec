@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      5.4.13
-Release:      20130315
+Release:      20130331
 
 #   package options
 %option       with_bc                   no
@@ -50,6 +50,7 @@ Release:      20130315
 %option       with_gd                   no
 %option       with_gdbm                 no
 %option       with_gettext              no
+%option       with_gmp                  no
 %option       with_iconv                no
 %option       with_imap                 no
 %option       with_json                 no
@@ -243,6 +244,10 @@ PreReq:       libxml
 BuildPreReq:  tidy
 PreReq:       tidy
 %endif
+%if "%{with_gmp}" == "yes"
+BuildPreReq:  gmp
+PreReq:       gmp
+%endif
 
 %description
     PHP is an HTML-embedded scripting language. Much of its syntax is
@@ -365,6 +370,9 @@ PreReq:       tidy
         --with-gd=yes \
         --with-jpeg-dir=%{l_prefix} \
         --with-png-dir=%{l_prefix} \
+%endif
+%if "%{with_gmp}" == "yes"
+        --with-gmp=%{l_prefix} \
 %endif
 %if "%{with_freetype}" == "yes"
         --enable-gd-native-ttf \
