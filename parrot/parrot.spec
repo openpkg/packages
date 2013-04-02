@@ -31,12 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      4.11.0
-Release:      20130103
+Version:      5.2.0
+Release:      20130402
 
 #   package options
-%option       with_gmp     yes
 %option       with_pcre    yes
+%option       with_gmp     no
 %option       with_crypto  no
 %option       with_icu     no
 
