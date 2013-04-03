@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.3.0rc7
-%define       V_dist  0.3.0-rc7
+%define       V_opkg  0.3.0
+%define       V_dist  0.3.0
 
 #   package information
 Name:         webp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      %{V_opkg}
-Release:      20130330
+Release:      20130403
 
 #   list of sources
 Source0:      http://webp.googlecode.com/files/libwebp-%{V_dist}.tar.gz
