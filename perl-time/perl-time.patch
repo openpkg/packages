@@ -1,6 +1,6 @@
-Index: Time-Duration-1.06/Makefile.PL
---- Time-Duration-1.06/Makefile.PL.orig	2007-08-19 02:29:54 +0200
-+++ Time-Duration-1.06/Makefile.PL	2008-04-08 18:44:31 +0200
+Index: Time-Duration-1.1/Makefile.PL
+--- Time-Duration-1.1/Makefile.PL.orig	2007-08-19 02:29:54 +0200
++++ Time-Duration-1.1/Makefile.PL	2008-04-08 18:44:31 +0200
 @@ -3,8 +3,5 @@
  name 'Time-Duration';
  all_from 'Duration.pm';

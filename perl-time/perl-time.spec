@@ -36,12 +36,12 @@
 %define       V_datetime                0.66
 %define       V_datetime_timezone       1.58
 %define       V_datetime_businesshours  2.02
-%define       V_datetime_format_natural 1.01_04
+%define       V_datetime_format_natural 1.01_05
 %define       V_datetime_format_mail    0.3001
 %define       V_datetime_format_http    0.40
 %define       V_datetime_format_w3cdtf  0.05
 %define       V_time_piece              1.20
-%define       V_time_duration           1.06
+%define       V_time_duration           1.1
 %define       V_time_progress           1.7
 
 #   package information
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130312
+Release:      20130403
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/TimeDate-%{V_time_date}.tar.gz
