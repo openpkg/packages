@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
-Version:      3.2
-Release:      20120512
+Version:      3.3
+Release:      20130404
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.xz
 Patch0:       diffutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, texinfo, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, texinfo, make, gcc
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     The GNU set of diff utilities: cmp, diff, diff3 and sdiff.
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog diffutils = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/diffutils/
-        regex     = diffutils-(__VER__)\.tar\.gz
+        regex     = diffutils-(__VER__)\.tar\.xz
     }
 
 %prep

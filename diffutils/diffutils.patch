@@ -1,6 +1,6 @@
 Index: lib/c-stack.c
---- lib/c-stack.c.orig	2011-08-28 13:55:52.000000000 +0200
-+++ lib/c-stack.c	2012-05-12 10:06:32.000000000 +0200
+--- lib/c-stack.c.orig	2013-03-22 05:20:49.000000000 +0100
++++ lib/c-stack.c	2013-04-04 08:53:14.204719267 +0200
 @@ -35,6 +35,10 @@
  
  #include <config.h>
@@ -13,8 +13,8 @@ Index: lib/c-stack.c
  # if __GNUC__ < 3
  #  define __attribute__(x)
 Index: man/diff3.1
---- man/diff3.1.orig	2011-09-02 17:19:12.000000000 +0200
-+++ man/diff3.1	2012-05-12 10:06:32.000000000 +0200
+--- man/diff3.1.orig	2013-03-24 19:05:09.000000000 +0100
++++ man/diff3.1	2013-04-04 08:53:14.204719267 +0200
 @@ -39,6 +39,9 @@
  \fB\-a\fR, \fB\-\-text\fR
  treat all files as text
@@ -26,8 +26,8 @@ Index: man/diff3.1
  strip trailing carriage return on input
  .TP
 Index: src/diff3.c
---- src/diff3.c.orig	2011-07-03 22:42:54.000000000 +0200
-+++ src/diff3.c	2012-05-12 10:06:32.000000000 +0200
+--- src/diff3.c.orig	2013-02-02 05:39:05.000000000 +0100
++++ src/diff3.c	2013-04-04 08:53:39.534754014 +0200
 @@ -158,6 +158,9 @@
  /* If nonzero, show information for DIFF_2ND diffs.  */
  static bool show_2nd;
@@ -35,7 +35,7 @@ Index: src/diff3.c
 +/* If nonzero, show information for DIFF_2ND on overlaps, too. */
 +static bool show_2nd_on_overlap;
 +
- /* If nonzero, include `:wq' at the end of the script
+ /* If nonzero, include ':wq' at the end of the script
     to write out the file being edited.   */
  static bool finalwrite;
 @@ -237,7 +240,7 @@
@@ -57,7 +57,7 @@ Index: src/diff3.c
  	case 'T':
  	  initial_tab = true;
  	  break;
-@@ -1547,7 +1553,7 @@
+@@ -1526,7 +1532,7 @@
  	  leading_dot = false;
  	  if (type == DIFF_ALL)
  	    {
@@ -66,7 +66,7 @@ Index: src/diff3.c
  		{
  		  /* Append lines from FILE1.  */
  		  fprintf (outputfile, "||||||| %s\n", file1);
-@@ -1686,7 +1692,7 @@
+@@ -1665,7 +1671,7 @@
  			D_RELLEN (b, mapping[FILE0], i), outputfile);
  	    }
  
