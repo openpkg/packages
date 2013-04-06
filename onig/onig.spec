@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      MIT-style
-Version:      5.9.3
-Release:      20121028
+Version:      5.9.4
+Release:      20130406
 
 #   list of sources
 Source0:      http://www.geocities.jp/kosako3/oniguruma/archive/onig-%{version}.tar.gz
