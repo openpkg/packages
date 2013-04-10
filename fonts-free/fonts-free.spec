@@ -66,7 +66,7 @@
 %define       V_roboto        20120823
 %define       V_pt            20120211
 %define       V_opensans      20120829
-%define       V_sourcesans    1.038
+%define       V_sourcesans    1.040
 %define       V_lora          20130205
 
 #   package information
@@ -80,7 +80,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20130205
+Release:      20130410
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
