@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_uglifyjs      2.2.5
+%define       V_uglifyjs_snap 20130413
+
 #   package information
 Name:         uglifyjs
 Summary:      JavaScript Parser/Compressor/Beautifier
@@ -31,14 +35,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Languages
 License:      BSD
-Version:      1.3.3
-Release:      20121014
+Version:      %{V_uglifyjs}
+Release:      20130413
 
 #   list of sources
-Source0:      http://registry.npmjs.org/uglify-js/-/uglify-js-%{version}.tgz
+Source0:      http://download.openpkg.org/components/versioned/uglifyjs/uglifyjs-%{V_uglifyjs}-%{V_uglifyjs_snap}.tar.gz
+Source1:      uglifyjs.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, w3m
+BuildPreReq:  OpenPKG, openpkg >= 20100101, discount, w3m
 PreReq:       OpenPKG, openpkg >= 20100101, node
 
 %description
@@ -56,25 +61,26 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %setup -q -c
 
 %build
-   cd package
-   HOME=`pwd` w3m -dump README.html >uglifyjs.1
+    (   cd node_modules/uglify-js
+        mkd2html README.md
+        HOME=`pwd` w3m -dump README.html >uglifyjs.1
+    ) || exit $?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1
-    %{l_shtool} install -c -m 755 \
-        -e 's;#!/usr/bin/env node;#!%{l_prefix}/bin/node;' \
-        -e 's;require("\.\./uglify-js");require("%{l_prefix}/lib/uglifyjs/uglify-js");' \
-        package/bin/uglifyjs $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        -e 's;require("\./lib/;require("%{l_prefix}/lib/uglifyjs/;g' \
-        package/uglify-js.js $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs/
-    %{l_shtool} install -c -m 644 \
-        package/lib/*.js $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs/
-    %{l_shtool} install -c -m 644 \
-        package/uglifyjs.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE uglifyjs.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/uglifyjs
+    (   cd node_modules/uglify-js
+        %{l_shtool} install -c -m 644 \
+            uglifyjs.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
+        cp -rp \
+            bin lib tools node_modules \
+            $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs/
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
