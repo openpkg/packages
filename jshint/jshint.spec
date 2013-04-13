@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jshint      1.1.0
-%define       V_jshint_deps 20130306
+%define       V_jshint_snap 20130413
 
 #   package information
 Name:         jshint
@@ -36,13 +36,12 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jshint}
-Release:      20130306
+Release:      20130413
 
 #   list of sources
-Source0:      https://github.com/jshint/jshint/archive/%{V_jshint}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/jshint/jshint-deps-%{V_jshint_deps}.tar.gz
-Source2:      jshint.sh
-Source3:      jshint.txt
+Source0:      http://download.openpkg.org/components/versioned/jshint/jshint-%{V_jshint}-%{V_jshint_snap}.tar.gz
+Source1:      jshint.sh
+Source2:      jshint.txt
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -60,8 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     }
 
 %prep
-    %setup -q -n jshint-%{version}
-    %setup -q -D -T -a 1
+    %setup -q -c
 
 %build
 
@@ -76,8 +74,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %{l_shtool} install -c -m 644 \
         %{SOURCE jshint.txt} \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1/jshint.1
+    rm -rf node_modules/jshint/node_modules/shelljs/test
     cp -rp \
-        package.json bin src node_modules \
+        node_modules/jshint/package.json \
+        node_modules/jshint/bin \
+        node_modules/jshint/src \
+        node_modules/jshint/node_modules \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jshint/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
