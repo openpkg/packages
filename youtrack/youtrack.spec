@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Ticketing
 License:      Commercial
-Version:      4.1
-Release:      20121112
+Version:      4.2.1
+Release:      20130413
 
 #   list of sources
 Source0:      http://download.jetbrains.com/charisma/youtrack-%{version}.war
@@ -53,7 +53,7 @@ PreReq:       tomcat
 %track
     prog youtrack = {
         version   = %{version}
-        url       = http://www.jetbrains.com/youtrack/download/download_thanks.jsp
+        url       = http://www.jetbrains.com/youtrack/download/get_youtrack.html
         regex     = youtrack-(__VER__)\.war
     }
 
