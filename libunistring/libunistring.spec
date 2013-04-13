@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Charset
 License:      LGPL
 Version:      0.9.3
-Release:      20110216
+Release:      20130413
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/libunistring/libunistring-%{version}.tar.gz
@@ -66,8 +66,7 @@ PreReq:       libiconv
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
         --with-libiconv-prefix=%{l_prefix} \
-        --disable-shared \
-        --disable-nls
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
