@@ -1,0 +1,12 @@
+Index: src/relpsrv.c
+--- src/relpsrv.c.orig	2013-03-20 10:37:43.000000000 +0100
++++ src/relpsrv.c	2013-04-13 15:35:29.334717992 +0200
+@@ -33,6 +33,8 @@
+ #include "config.h"
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/types.h>
++#include <sys/socket.h>
+ #include <netinet/in.h>
+ #include <assert.h>
+ #include "relp.h"

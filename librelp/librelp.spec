@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      GPL
-Version:      1.0.1
-Release:      20120907
+Version:      1.0.3
+Release:      20130413
 
 #   list of sources
 Source0:      http://download.rsyslog.com/librelp/librelp-%{version}.tar.gz
+Patch0:       librelp.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -63,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
