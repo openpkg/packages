@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.2.4
-Release:      20120605
+Version:      3.2.5
+Release:      20130414
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/smalltalk/smalltalk-%{version}.tar.gz
@@ -60,11 +60,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    ( echo "ac_cv_header_execinfo_h=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \

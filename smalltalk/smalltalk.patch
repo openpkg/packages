@@ -1,7 +1,7 @@
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2010-04-21 12:03:14.000000000 +0200
-+++ doc/Makefile.in	2010-05-02 20:25:42.000000000 +0200
-@@ -936,7 +936,7 @@
+--- doc/Makefile.in.orig	2013-04-08 07:52:21.000000000 +0200
++++ doc/Makefile.in	2013-04-10 20:01:44.294712912 +0200
+@@ -1018,7 +1018,7 @@
  
  install-data-local: install-man
  	rm -f $(DESTDIR)$(man1dir)/gst-reload.1
@@ -9,11 +9,22 @@ Index: doc/Makefile.in
 +	$(LN_S) $(man1dir)/gst-load.1 $(DESTDIR)$(man1dir)/gst-reload.1
  
  $(srcdir)/blox.texi: $(top_srcdir)/packages/blox/tk/stamp-classes
- 	$(GST_PACKAGE) $(patsubst %, %/package.xml, $(^D)) \
+ 	files=`$(GST_PACKAGE) $(patsubst %, %/package.xml, $(^D)) \
+Index: libgst/cint.c
+--- libgst/cint.c.orig	2013-03-23 20:56:26.000000000 +0100
++++ libgst/cint.c	2013-04-13 15:34:12.454709629 +0200
+@@ -399,6 +399,7 @@
+ static char **
+ get_environ (void)
+ {
++  extern char **environ;
+   return environ;
+ }
+ 
 Index: libgst/prims.def
---- libgst/prims.def.orig	2010-04-21 11:25:01.000000000 +0200
-+++ libgst/prims.def	2010-05-02 20:25:42.000000000 +0200
-@@ -1928,7 +1928,11 @@
+--- libgst/prims.def.orig	2013-04-07 21:24:12.000000000 +0200
++++ libgst/prims.def	2013-04-10 20:01:44.294712912 +0200
+@@ -1929,7 +1929,11 @@
        long double oopValue = FLOATQ_OOP_VALUE (oop1);
        if COMMON (oopValue >= MIN_ST_INT && oopValue <= MAX_ST_INT)
  	{
@@ -26,8 +37,8 @@ Index: libgst/prims.def
  	}
      }
 Index: snprintfv/snprintfv/format.c
---- snprintfv/snprintfv/format.c.orig	2010-01-26 12:49:38.000000000 +0100
-+++ snprintfv/snprintfv/format.c	2010-05-02 20:25:42.000000000 +0200
+--- snprintfv/snprintfv/format.c.orig	2013-03-23 20:56:26.000000000 +0100
++++ snprintfv/snprintfv/format.c	2013-04-10 20:01:44.294712912 +0200
 @@ -55,7 +55,7 @@
  #   define isinfl(x) isnanl ((x) - (x))
  #  endif
