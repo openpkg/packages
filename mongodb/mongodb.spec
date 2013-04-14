@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      2.2.3
-Release:      20130202
+Version:      2.4.1
+Release:      20130414
 
 #   package options
 %option       with_v8   no
@@ -111,6 +111,8 @@ PreReq:       openssl, x509
         --use-system-snappy \
 %if "%{with_v8}" == "yes"
         --usev8 \
+%else
+        --usesm \
 %endif
 %if "%{with_ssl}" == "yes"
         --ssl \

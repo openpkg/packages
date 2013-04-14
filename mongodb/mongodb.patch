@@ -1,34 +1,7 @@
 Index: SConstruct
---- SConstruct.orig	2012-08-28 07:28:11.000000000 +0200
-+++ SConstruct	2012-10-18 23:39:33.000000000 +0200
-@@ -379,6 +379,9 @@
- 
-              CPPPATH=[ '$BUILD_DIR', "$BUILD_DIR/mongo" ] )
- 
-+env.Append( CPPPATH=[ "@l_prefix@/include" ] )
-+env.Append( LIBPATH=[ "@l_prefix@/lib" ] )
-+
- if has_option( "safeshell" ):
-     env.Append( CPPDEFINES=[ "MONGO_SAFE_SHELL" ] )
- 
-@@ -677,7 +680,6 @@
-     # -Winvalid-pch Warn if a precompiled header (see Precompiled Headers) is found in the search path but can't be used.
-     env.Append( CCFLAGS=["-fPIC",
-                          "-fno-strict-aliasing",
--                         "-ggdb",
-                          "-pthread",
-                          "-Wall",
-                          "-Wsign-compare",
-@@ -685,7 +687,7 @@
-                          "-Winvalid-pch"] )
-     # env.Append( " -Wconversion" ) TODO: this doesn't really work yet
-     if linux:
--        env.Append( CCFLAGS=["-Werror", "-pipe"] )
-+        env.Append( CCFLAGS=["-pipe"] )
-         if not has_option('clang'):
-             env.Append( CCFLAGS=["-fno-builtin-memcmp"] ) # glibc's memcmp is faster than gcc's
- 
-@@ -712,7 +714,7 @@
+--- SConstruct.orig	2013-04-14 16:53:22.124724000 +0200
++++ SConstruct	2013-04-14 18:16:55.784987165 +0200
+@@ -719,7 +719,7 @@
          env.Append( CCFLAGS=["-O0", "-fstack-protector"] )
          env['ENV']['GLIBCXX_FORCE_NEW'] = 1; # play nice with valgrind
      else:
@@ -37,37 +10,9 @@ Index: SConstruct
  
      if debugLogging:
          env.Append( CPPDEFINES=["_DEBUG"] );
-@@ -743,10 +745,6 @@
-         print( "removing precompiled headers" )
-         os.unlink( env.File("$BUILD_DIR/mongo/pch.h.$GCHSUFFIX").abspath ) # gcc uses the file if it exists
- 
--if usev8:
--    env.Prepend( EXTRACPPPATH=["#/../v8/include/"] )
--    env.Prepend( EXTRALIBPATH=["#/../v8/"] )
--
- if usesm:
-     env.Append( CPPDEFINES=["JS_C_STRINGS_ARE_UTF8"] )
- 
-@@ -826,10 +824,12 @@
-         if not conf.CheckLib( v8_lib_choices ):
-             Exit(1)
- 
--    # requires ports devel/libexecinfo to be installed
--    if freebsd or openbsd:
--        if not conf.CheckLib("execinfo"):
--            Exit(1)
-+    conf.CheckLib("execinfo")
-+    conf.CheckLib("pcrecpp")
-+    conf.CheckLib("pcre")
-+    conf.CheckLib("snappy")
-+    if linux:
-+        conf.CheckLib("dl")
- 
-     # 'tcmalloc' needs to be the last library linked. Please, add new libraries before this 
-     # point.
 Index: distsrc/client/SConstruct
---- distsrc/client/SConstruct.orig	2012-08-28 07:28:11.000000000 +0200
-+++ distsrc/client/SConstruct	2012-10-18 23:37:42.000000000 +0200
+--- distsrc/client/SConstruct.orig	2013-03-22 20:55:25.000000000 +0100
++++ distsrc/client/SConstruct	2013-04-14 16:53:22.044712637 +0200
 @@ -62,7 +62,7 @@
      env['DIST_ARCHIVE_SUFFIX'] = '.tgz'
  
@@ -77,12 +22,26 @@ Index: distsrc/client/SConstruct
  if linux:
      env.Append(LINKFLAGS=["-Wl,--as-needed", "-Wl,-zdefs", "-pthread"])
  
+Index: src/mongo/SConscript
+--- src/mongo/SConscript.orig	2013-03-22 20:55:25.000000000 +0100
++++ src/mongo/SConscript	2013-04-14 16:53:22.044712637 +0200
+@@ -451,10 +451,6 @@
+ 
+ env.Library('stacktrace', 'util/stacktrace.cpp')
+ 
+-env.Program('lame_stacktrace_test', 'util/lame_stacktrace_test.cpp',
+-            LIBDEPS=['stacktrace',
+-                     '$BUILD_DIR/mongo/base/base'])
+-
+ serverOnlyFiles += mmapFiles
+ 
+ serverOnlyFiles += [ "db/stats/snapshots.cpp" ]
 Index: src/third_party/SConscript
---- src/third_party/SConscript.orig	2012-08-28 07:28:11.000000000 +0200
-+++ src/third_party/SConscript	2012-10-18 23:37:42.000000000 +0200
-@@ -6,9 +6,12 @@
-         "murmurhash3/SConscript",
+--- src/third_party/SConscript.orig	2013-03-22 20:55:25.000000000 +0100
++++ src/third_party/SConscript	2013-04-14 16:53:22.044712637 +0200
+@@ -8,9 +8,12 @@
          ] )
+ env.Append(CPPPATH='$BUILD_DIR/third_party/s2')
  
 +conf = Configure(env)
  if use_system_version_of_library("pcre"):
@@ -94,7 +53,7 @@ Index: src/third_party/SConscript
  else:
      env.SConscript('pcre-${PCRE_VERSION}/SConscript')
      env.StaticLibrary( "pcrecpp", ['shim_pcrecpp.cc'],
-@@ -27,6 +30,7 @@
+@@ -29,6 +32,7 @@
  if use_system_version_of_library("snappy"):
      env.StaticLibrary("shim_snappy", ['shim_snappy.cpp'],
                        SYSLIBDEPS=['snappy'])
