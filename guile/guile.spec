@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      2.0.7
-Release:      20121201
+Version:      2.0.9
+Release:      20130414
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -60,6 +60,9 @@ PreReq:       gmp, libtool
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;#!.*;#!%{l_bash};' \
+        build-aux/install-sh
     ( echo "ac_cv_header_complex_h=no"
     ) >config.cache
     CC="%{l_cc}" \
