@@ -1,6 +1,6 @@
-Index: IO-Socket-SSL-1.84/lib/IO/Socket/SSL.pm
---- IO-Socket-SSL-1.84/lib/IO/Socket/SSL.pm.orig	2012-11-25 16:43:07.000000000 +0100
-+++ IO-Socket-SSL-1.84/lib/IO/Socket/SSL.pm	2012-11-27 21:39:17.000000000 +0100
+Index: IO-Socket-SSL-1.85/lib/IO/Socket/SSL.pm
+--- IO-Socket-SSL-1.85/lib/IO/Socket/SSL.pm.orig	2012-11-25 16:43:07.000000000 +0100
++++ IO-Socket-SSL-1.85/lib/IO/Socket/SSL.pm	2012-11-27 21:39:17.000000000 +0100
 @@ -722,10 +722,7 @@
  
  sub read {
