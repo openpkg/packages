@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      20110729
-Release:      20110730
+Version:      1.9.0
+Release:      20130419
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/leveldb/leveldb-%{version}.tar.gz
+Source0:      http://leveldb.googlecode.com/files/leveldb-%{version}.tar.gz
 Patch0:       leveldb.patch
 
 #   build information
@@ -51,19 +51,18 @@ PreReq:       snappy
 %track
     prog leveldb = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/leveldb/
+        url       = http://code.google.com/p/leveldb/downloads/list
         regex     = leveldb-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n leveldb
+    %setup -q
     %patch -p0
 
 %build
     export CC="%{l_cc}"
     export CPPFLAGS="%{l_cflags -O} %{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
-    sh build*
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CPPFLAGS="%{l_cflags -O} %{l_cppflags}" \
