@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL/LGPL
-Version:      0.9.9
-Release:      20121023
+Version:      0.9.10
+Release:      20130419
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/check/check-%{version}.tar.gz
