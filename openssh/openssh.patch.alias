@@ -1,6 +1,6 @@
 Index: auth1.c
---- auth1.c.orig	2010-08-31 14:36:39.000000000 +0200
-+++ auth1.c	2013-03-10 19:50:12.051426090 +0100
+--- auth1.c.orig	2012-12-02 23:53:20.000000000 +0100
++++ auth1.c	2013-04-20 09:55:10.015846813 +0200
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -11,7 +11,7 @@ Index: auth1.c
  
  /* import */
  extern ServerOptions options;
-@@ -384,6 +387,10 @@
+@@ -386,6 +389,10 @@
  {
  	u_int ulen;
  	char *user, *style = NULL;
@@ -22,7 +22,7 @@ Index: auth1.c
  
  	/* Get the name of the user that we wish to log in as. */
  	packet_read_expect(SSH_CMSG_USER);
-@@ -395,6 +402,25 @@
+@@ -397,6 +404,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = '\0';
  
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2011-12-19 00:52:51.000000000 +0100
-+++ auth2.c	2013-03-10 19:50:12.051426090 +0100
+--- auth2.c.orig	2012-12-02 23:53:20.000000000 +0100
++++ auth2.c	2013-04-20 09:55:10.015846813 +0200
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -61,7 +61,7 @@ Index: auth2.c
  
  #ifdef GSSAPI
  #include "ssh-gss.h"
-@@ -217,6 +220,10 @@
+@@ -219,6 +222,10 @@
  	Authmethod *m = NULL;
  	char *user, *service, *method, *style = NULL;
  	int authenticated = 0;
@@ -72,7 +72,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -230,6 +237,25 @@
+@@ -232,6 +239,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -99,9 +99,9 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2012-07-31 04:22:38.000000000 +0200
-+++ servconf.c	2013-03-10 19:50:53.029698623 +0100
-@@ -142,6 +142,9 @@
+--- servconf.c.orig	2013-02-12 01:02:08.000000000 +0100
++++ servconf.c	2013-04-20 09:55:42.912802747 +0200
+@@ -146,6 +146,9 @@
  	options->ip_qos_interactive = -1;
  	options->ip_qos_bulk = -1;
  	options->version_addendum = NULL;
@@ -111,9 +111,9 @@ Index: servconf.c
  }
  
  void
-@@ -330,6 +333,9 @@
- 	sRevokedKeys, sTrustedUserCAKeys, sAuthorizedPrincipalsFile,
- 	sKexAlgorithms, sIPQoS, sVersionAddendum,
+@@ -336,6 +339,9 @@
+ 	sAuthorizedKeysCommand, sAuthorizedKeysCommandUser,
+ 	sAuthenticationMethods,
  	sDeprecated, sUnsupported
 +#ifdef USE_ALIAS
 +	sAlias,
@@ -121,17 +121,17 @@ Index: servconf.c
  } ServerOpCodes;
  
  #define SSHCFG_GLOBAL	0x01	/* allowed in main section of sshd_config */
-@@ -454,6 +460,9 @@
- 	{ "kexalgorithms", sKexAlgorithms, SSHCFG_GLOBAL },
- 	{ "ipqos", sIPQoS, SSHCFG_ALL },
+@@ -463,6 +469,9 @@
+ 	{ "authorizedkeyscommanduser", sAuthorizedKeysCommandUser, SSHCFG_ALL },
  	{ "versionaddendum", sVersionAddendum, SSHCFG_GLOBAL },
+ 	{ "authenticationmethods", sAuthenticationMethods, SSHCFG_ALL },
 +#ifdef USE_ALIAS
 + 	{ "alias", sAlias },
 +#endif
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1504,6 +1513,26 @@
+@@ -1559,6 +1568,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,12 +159,12 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2013-03-10 19:50:12.051426000 +0100
-+++ servconf.h	2013-03-10 19:51:09.119759724 +0100
-@@ -168,6 +168,14 @@
- 	char   *authorized_principals_file;
+--- servconf.h.orig	2013-04-20 09:55:10.022706000 +0200
++++ servconf.h	2013-04-20 09:56:00.732739147 +0200
+@@ -180,6 +180,14 @@
  
- 	char   *version_addendum;	/* Appended to SSH banner */
+ 	u_int	num_auth_methods;
+ 	char   *auth_methods[MAX_AUTH_METHODS];
 +#ifdef USE_ALIAS
 +#define MAX_ALIAS 256
 +	u_int num_alias;
@@ -177,8 +177,8 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2012-07-02 10:53:38.000000000 +0200
-+++ sshd_config.5	2013-03-10 19:50:12.059753704 +0100
+--- sshd_config.5.orig	2013-02-12 01:02:09.000000000 +0100
++++ sshd_config.5	2013-04-20 09:55:10.022706674 +0200
 @@ -103,6 +103,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install

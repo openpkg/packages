@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-04-04 03:27:57.000000000 +0200
-+++ Makefile.in	2013-03-10 19:49:51.130005375 +0100
-@@ -232,7 +232,7 @@
+--- Makefile.in.orig	2013-03-07 16:37:13.000000000 +0100
++++ Makefile.in	2013-04-20 09:54:51.975553277 +0200
+@@ -241,7 +241,7 @@
  	$(AUTORECONF)
  	-rm -rf autom4te.cache
  
@@ -12,7 +12,7 @@ Index: Makefile.in
  
 Index: auth-pam.h
 --- auth-pam.h.orig	2004-09-11 14:17:26.000000000 +0200
-+++ auth-pam.h	2013-03-10 19:49:51.130005375 +0100
++++ auth-pam.h	2013-04-20 09:54:51.975553277 +0200
 @@ -28,7 +28,7 @@
  #ifdef USE_PAM
  
@@ -22,9 +22,20 @@ Index: auth-pam.h
  #endif
  
  void start_pam(Authctxt *);
+Index: configure
+--- configure.orig	2013-03-22 00:38:28.000000000 +0100
++++ configure	2013-04-20 09:54:51.982745296 +0200
+@@ -9579,7 +9579,6 @@
+ 	strlcpy \
+ 	strmode \
+ 	strnlen \
+-	strnvis \
+ 	strptime \
+ 	strtonum \
+ 	strtoll \
 Index: openbsd-compat/bsd-openpty.c
 --- openbsd-compat/bsd-openpty.c.orig	2006-08-24 11:52:30.000000000 +0200
-+++ openbsd-compat/bsd-openpty.c	2013-03-10 19:49:51.139714278 +0100
++++ openbsd-compat/bsd-openpty.c	2013-04-20 09:54:51.975553277 +0200
 @@ -90,7 +90,7 @@
  	}
  	return (0);
@@ -35,22 +46,11 @@ Index: openbsd-compat/bsd-openpty.c
  	 * This code is used e.g. on Solaris 2.x.  (Note that Solaris 2.3
  	 * also has bsd-style ptys, but they simply do not work.)
 Index: version.h
---- version.h.orig	2012-07-31 04:23:16.000000000 +0200
-+++ version.h	2013-03-10 19:49:51.130005375 +0100
+--- version.h.orig	2013-02-12 01:03:11.000000000 +0100
++++ version.h	2013-04-20 09:54:51.975553277 +0200
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_6.1"
+ #define SSH_VERSION	"OpenSSH_6.2"
  
  #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
 +#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE " @l_openpkg_release@"
-Index: configure
---- configure.orig	2012-08-29 02:53:03.000000000 +0200
-+++ configure	2013-03-11 23:00:35.904725256 +0100
-@@ -9579,7 +9579,6 @@
- 	strlcpy \
- 	strmode \
- 	strnlen \
--	strnvis \
- 	strptime \
- 	strtonum \
- 	strtoll \
