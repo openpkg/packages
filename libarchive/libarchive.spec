@@ -24,22 +24,22 @@
 #   package information
 Name:         libarchive
 Summary:      Archiving Format File Library
-URL:          http://libarchive.googlecode.com/
+URL:          http://www.libarchive.org/
 Vendor:       Tim Kientzle
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      3.0.3
-Release:      20120113
+Version:      3.1.2
+Release:      20130420
 
 #   package options
 %option       with_xz   yes
 %option       with_xar  yes
 
 #   list of sources
-Source0:      http://libarchive.googlecode.com/files/libarchive-%{version}.tar.gz
+Source0:      http://www.libarchive.org/downloads/libarchive-%{version}.tar.gz
 Patch0:       libarchive.patch
 
 #   build information
@@ -65,7 +65,7 @@ PreReq:       libxml, openssl
 %track
     prog libarchive = {
         version   = %{version}
-        url       = http://code.google.com/p/libarchive/downloads/list
+        url       = http://www.libarchive.org/downloads/
         regex     = libarchive-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
