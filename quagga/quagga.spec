@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
-Version:      0.99.21
-Release:      20120502
+Version:      0.99.22.1
+Release:      20130420
 
 #   package options
 %option       with_ipv6  yes
 
 #   list of sources
-Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/quagga/quagga-%{version}.tar.gz
 Source1:      rc.quagga
 Source2:      bgpd.conf
 Source3:      ospfd.conf
@@ -67,7 +67,7 @@ Conflicts:    zebra
 %track
     prog quagga = {
         version   = %{version}
-        url       = http://www.quagga.net/download/
+        url       = http://download.savannah.gnu.org/releases/quagga/
         regex     = quagga-(__VER__)\.tar\.gz
     }
 
