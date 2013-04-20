@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.17.16
-Release:      20130413
+Version:      3.18.1
+Release:      20130420
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/v8/v8-%{version}.tar.bz2
@@ -84,7 +84,7 @@ PreReq:       libexecinfo
     %{l_shtool} install -c -m 644 \
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
-        out/native/obj.target/tools/gyp/libv8_base.a \
+        out/native/obj.target/tools/gyp/libv8_base*.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libv8.a
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
