@@ -34,7 +34,7 @@
 %define       V_net_ftp_common        7.0.d
 %define       V_net_snmp              5.2.0
 %define       V_net_tftp              0.19
-%define       V_net_telnet            3.03
+%define       V_net_telnet            3.04
 %define       V_net_telnet_cisco      1.10
 %define       V_plrpc                 0.2020
 %define       V_net_imap_simple       1.20271
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130404
+Release:      20130423
 
 #   package options
 %option       with_pcap   no
