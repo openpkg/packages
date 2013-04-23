@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.03.01
+%define       V_dist 2.03_01
+
 #   package information
 Name:         ack
 Summary:      Regular Expression Based Line Matching
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      Artistic
-Version:      2.02
-Release:      20130420
+Version:      %{V_opkg}
+Release:      20130423
 
 #   list of sources
-Source0:      http://ftp.hosteurope.de/pub/CPAN/authors/id/P/PE/PETDANCE/ack-%{version}.tar.gz
+Source0:      http://ftp.hosteurope.de/pub/CPAN/authors/id/P/PE/PETDANCE/ack-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
@@ -51,13 +55,13 @@ PreReq:       perl
 
 %track
     prog ack = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://ftp.hosteurope.de/pub/CPAN/authors/id/P/PE/PETDANCE/
         regex     = ack-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n ack-%{V_dist}
 
 %build
 
