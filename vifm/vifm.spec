@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_dist   0.7.3a
-%define       V_subdir 0.7.3a
+%define       V_opkg   0.7.5b
+%define       V_dist   0.7.5-beta
+%define       V_subdir 0.7.5-beta
 
 #   package information
 Name:         vifm
@@ -35,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      %{V_dist}
-Release:      20120625
+Version:      %{V_opkg}
+Release:      20130423
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/vifm/vifm-%{V_dist}.tar.bz2
@@ -78,7 +79,6 @@ PreReq:       file, ncurses
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --disable-shared \
         --with-libmagic \
         --without-gtk
     %{l_make} %{l_mflags -O}
