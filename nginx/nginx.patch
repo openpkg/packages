@@ -1,7 +1,7 @@
 Index: auto/install
---- auto/install.orig	2011-11-22 14:26:44.000000000 +0100
-+++ auto/install	2011-11-30 23:04:08.000000000 +0100
-@@ -146,8 +146,9 @@
+--- auto/install.orig	2012-09-11 14:43:59.000000000 +0200
++++ auto/install	2013-04-24 21:38:07.613590677 +0200
+@@ -147,8 +147,9 @@
  	test -d '\$(DESTDIR)`dirname "$NGX_HTTP_LOG_PATH"`' || \
  		mkdir -p '\$(DESTDIR)`dirname "$NGX_HTTP_LOG_PATH"`'
  

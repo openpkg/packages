@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nginx           1.3.16
+%define       V_nginx           1.4.0
 %define       V_nginx_headmore  20120506
 %define       V_nginx_ajp       20120506
 %define       V_nginx_lua       v0.5.0rc25
@@ -39,13 +39,14 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20130419
+Release:      20130424
 
 #   package options
 %option       with_ajp    no
 %option       with_perl   no
 %option       with_lua    no
 %option       with_redis  no
+%option       with_spdy   no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -152,6 +153,9 @@ PreReq:       perl
         --user=%{l_nusr} \
         --group=%{l_ngrp} \
         --add-module=`pwd`/nginx_headers_more_module \
+%if "%{with_spdy}" == "yes"
+        --with-http_spdy_module \
+%endif
 %if "%{with_ajp}" == "yes"
         --add-module=`pwd`/nginx_ajp_module \
 %endif
