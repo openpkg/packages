@@ -1,6 +1,6 @@
-Index: example/contexts/solr.xml
---- example/contexts/solr.xml.orig	2013-01-16 23:12:17.000000000 +0100
-+++ example/contexts/solr.xml	2013-01-26 09:36:51.862117068 +0100
+Index: example/contexts/solr-jetty-context.xml
+--- example/contexts/solr-jetty-context.xml.orig	2013-01-16 23:12:17.000000000 +0100
++++ example/contexts/solr-jetty-context.xml	2013-01-26 09:36:51.862117068 +0100
 @@ -4,5 +4,5 @@
    <Set name="contextPath"><SystemProperty name="hostContext" default="/solr"/></Set>
    <Set name="war"><SystemProperty name="jetty.home"/>/webapps/solr.war</Set>

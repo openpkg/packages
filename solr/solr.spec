@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      4.1.0
-Release:      20130322
+Version:      4.2.1
+Release:      20130425
 
 #   list of sources
 Source0:      http://www.apache.org/dist/lucene/solr/%{version}/solr-%{version}.tgz
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     #   substitute parameters
     %{l_shtool} subst %{l_value -s -a} \
         example/etc/jetty.xml \
-        example/contexts/solr.xml
+        example/contexts/solr-jetty-context.xml
 
     #   adjust distribution
     mv example server
