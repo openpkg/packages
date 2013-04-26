@@ -36,10 +36,13 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20130423
+Release:      20130426
 
 #   list of sources
 Source0:      https://www.arangodb.org/repositories/devel/Source/ArangoDB-%{V_dist}.tar.bz2
+Source1:      rc.arangodb
+Source2:      arangod.conf
+Source3:      arangosh.conf
 Patch0:       arangodb.patch
 
 #   build information
@@ -96,13 +99,64 @@ PreReq:       readline, ncurses, openssl, libev, v8, icu
 
     #   post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/lib >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/log >/dev/null 2>&1 || true
+
+    #   install default configuration
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/arangodb/*
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE arangod.conf} \
+        %{SOURCE arangosh.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/arangodb/
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.arangodb} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   create run-time directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/arangodb/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/arangodb/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/arangodb/run
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/*'
+        '%config %{l_prefix}/etc/arangodb/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/arangodb/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   display information about next steps
+        ( echo "After initially starting ArangoDB with..."
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc arangodb start"
+          echo "...you should immediately configure an administrator account:"
+          echo "    \$ echo 'require(\"users\").save(\"admin\", \"<admin-password>\", );' | \\ "
+          echo "      $RPM_INSTALL_PREFIX/bin/arangosh"
+          echo "    \$ echo 'require(\"users\").reload();' | \\ "
+          echo "      $RPM_INSTALL_PREFIX/bin/arangosh"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} arangodb status 2>/dev/null`
+        [ ".$arangodb_active" = .yes ] && %{l_rc} mongodb restart
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    if [ $1 -eq 0 ]; then
+        %{l_rc} arangodb stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/run/*       >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/log/*       >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/arangodb/db/*        >/dev/null 2>&1 || true
+    fi
+    exit 0
 
