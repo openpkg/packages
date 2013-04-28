@@ -1,6 +1,6 @@
 Index: build/all.gyp
 --- build/all.gyp.orig	2011-09-07 18:05:57.000000000 +0200
-+++ build/all.gyp	2012-07-22 11:35:51.000000000 +0200
++++ build/all.gyp	2013-04-28 13:48:01.283606900 +0200
 @@ -8,10 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -13,12 +13,12 @@ Index: build/all.gyp
      }
    ]
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2012-07-21 13:43:24.000000000 +0200
-+++ tools/gyp/v8.gyp	2012-07-22 11:37:24.000000000 +0200
-@@ -220,6 +220,9 @@
+--- tools/gyp/v8.gyp.orig	2013-04-28 13:46:12.000000000 +0200
++++ tools/gyp/v8.gyp	2013-04-28 13:50:24.943634722 +0200
+@@ -203,6 +203,9 @@
              '../../src',
            ],
-           'sources': [
+           'sources': [  ### gcmole(all) ###
 +            '<(SHARED_INTERMEDIATE_DIR)/libraries.cc',
 +            '<(SHARED_INTERMEDIATE_DIR)/experimental-libraries.cc',
 +            '../../src/snapshot-empty.cc',
