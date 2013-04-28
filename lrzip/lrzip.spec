@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      0.608
-Release:      20110928
+Version:      0.614
+Release:      20130428
 
 #   list of sources
 Source0:      http://ck.kolivas.org/apps/lrzip/lrzip-%{version}.tar.bz2
+Patch0:       lrzip.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, nasm
@@ -59,12 +60,16 @@ PreReq:       zlib, bzip2, lzo
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lstdc++" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
