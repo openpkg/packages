@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0.4
+%define       V_dist 2.0.4-alpha
+
 #   package information
 Name:         hadoop
 Summary:      Distributed Storage Engine
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      1.1.0
-Release:      20121111
+Version:      %{V_opkg}
+Release:      20130428
 
 #   list of sources
-Source0:      http://www.apache.org/dist/hadoop/common/hadoop-%{version}/hadoop-%{version}-bin.tar.gz
+Source0:      http://www.apache.org/dist/hadoop/common/hadoop-%{V_dist}/hadoop-%{V_dist}.tar.gz
 Source1:      rc.hadoop
 Source2:      hadoop.sh
 
@@ -56,13 +60,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
 
 %track
     prog hadoop = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.apache.org/dist/hadoop/common/
-        regex     = hadoop-(\d+\.\d+\.\d+)
+        regex     = hadoop-(\d+\.\d+\.\d+(?:-alpha|beta|rc)?)
     }
 
 %prep
-    %setup -q -n hadoop-%{version}
+    %setup -q -n hadoop-%{V_dist}
 
 %build
     rm -rf "c++"
@@ -83,8 +87,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
         $RPM_BUILD_ROOT%{l_prefix}/var/hadoop/data
 
     #   install configuration
-    cp conf/* $RPM_BUILD_ROOT%{l_prefix}/etc/hadoop/
-    rm -rf conf
+    cp etc/hadoop/* $RPM_BUILD_ROOT%{l_prefix}/etc/hadoop/
+
+    #   strip down installation
+    rm -rf etc
+    rm -rf share/doc
 
     #   install program
     cp -r * $RPM_BUILD_ROOT%{l_prefix}/libexec/hadoop/
