@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2007-02-03 14:35:55 +0100
-+++ configure	2007-03-15 11:11:59 +0100
-@@ -19031,9 +19031,7 @@
+--- configure.orig	2013-04-27 15:33:27.000000000 +0200
++++ configure	2013-04-28 09:44:21.013602733 +0200
+@@ -15191,9 +15191,7 @@
  
  ### Default CFLAGS
  DEFAULT_CFLAGS=""
@@ -13,17 +13,16 @@ Index: configure
  
  
 Index: html/Makefile.in
---- html/Makefile.in.orig	2007-02-03 14:35:48 +0100
-+++ html/Makefile.in	2007-03-15 11:12:36 +0100
-@@ -150,9 +150,9 @@
+--- html/Makefile.in.orig	2013-04-27 15:33:25.000000000 +0200
++++ html/Makefile.in	2013-04-28 09:44:51.293582480 +0200
+@@ -209,8 +209,8 @@
  WebHtmldir = $(datadir)/doc/httrack/html/server
  WebHtmlimagesdir = $(datadir)/doc/httrack/html/server/images
  WebHtmlsfxdir = $(datadir)/doc/httrack/html/server/sfx
 -WebPixmapdir = $(datadir)/pixmaps
-+WebPixmapdir = $(datadir)/httrack/pixmaps
- WebGPixmapdir = $(datadir)/httrack/icons
 -VFolderEntrydir = $(prefix)/share/applications
++WebPixmapdir = $(datadir)/httrack/pixmaps
 +VFolderEntrydir = $(prefix)/share/httrack/applications
- 
  HelpHtmlroot_DATA = ../httrack-doc.html ../history.txt
  HelpHtml_DATA = *.html
+ HelpHtmldiv_DATA = div/search.sh
