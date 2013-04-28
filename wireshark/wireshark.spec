@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      1.9.2
-Release:      20130329
+Release:      20130428
 
 #   list of sources
 Source0:      http://wiresharkdownloads.riverbed.com/wireshark/src/wireshark-%{version}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       libpcap, openssl, zlib, geoip, ares
     prog wireshark = {
         version   = %{version}
         url       = http://www.wireshark.org/download.html
-        regex     = wireshark-(__VER__)\.tar\.bz2
+        regex     = wireshark-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
