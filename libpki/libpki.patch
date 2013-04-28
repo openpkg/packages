@@ -1,9 +1,9 @@
 Index: configure
---- configure.orig	2010-09-03 02:00:58.000000000 +0200
-+++ configure	2010-09-04 10:25:45.000000000 +0200
-@@ -13796,6 +13796,11 @@
- 	enablemysql=no
-    fi
+--- configure.orig	2012-02-18 02:04:49.000000000 +0100
++++ configure	2013-04-28 14:03:16.083622257 +0200
+@@ -13993,6 +13993,11 @@
+ 		enablemysql=no
+ 	fi
  
 +   if [ "${enablemysql}" = "no" ] ; then
 +       mysql_cflags=""
@@ -13,9 +13,9 @@ Index: configure
     if ! [ "${enablemysql}" = "no" ] ; then
  
  
-@@ -13964,6 +13969,11 @@
- 	enablepg=no
-    fi
+@@ -14161,6 +14166,11 @@
+ 		enablepg=no
+ 	fi
  
 +   if [ "${enablepg}" = "no" ] ; then
 +       pg_cflags=""
@@ -25,3 +25,24 @@ Index: configure
     if ! [ "${enablepg}" = "no" ] ; then
  
  # Check whether --with-pg-prefix was given.
+Index: src/net/dns.c
+--- src/net/dns.c.orig	2012-02-18 02:04:49.000000000 +0100
++++ src/net/dns.c	2013-04-28 14:05:40.234185594 +0200
+@@ -244,6 +244,7 @@
+ 	int ret = -1;
+ 	if (!str) return ret;
+ 
++#ifdef HAVE_LIBRESOLV
+ 	if (strncmp_nocase(str, "AAAA", 4) == 0) {
+ 		ret = T_AAAA;
+ 	} else if (strncmp_nocase(str, "A", 1) == 0) {
+@@ -262,6 +263,9 @@
+ 		ret = T_CERT;
+ 	} else if (strncmp_nocase(str, "ANY", 3) == 0) {
+ 		ret = T_ANY;
++#else
++    if (0) {
++#endif
+ 	} else if (atoi(str) > 0) {
+ 		ret = atoi(str);
+ 	} else {
