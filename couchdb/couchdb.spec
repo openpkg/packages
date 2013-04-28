@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      1.2.1
-Release:      20130116
+Version:      1.3.0
+Release:      20130428
 
 #   list of sources
-Source0:      http://www.apache.org/dist/couchdb/%{version}/apache-couchdb-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/couchdb/source/%{version}/apache-couchdb-%{version}.tar.gz
 Source1:      couchdb.ini
 Source2:      rc.couchdb
 Patch0:       couchdb.patch
