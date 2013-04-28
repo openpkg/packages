@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      0.10.1
-Release:      20120321
+Version:      0.11.1
+Release:      20130428
 
 #   list of sources
-Source0:      http://www.nih.at/libzip/libzip-%{version}.tar.bz2
+Source0:      http://www.nih.at/libzip/libzip-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  zlib
 PreReq:       zlib
 
@@ -53,7 +53,7 @@ PreReq:       zlib
     prog libzip = {
         version   = %{version}
         url       = http://www.nih.at/libzip/
-        regex     = libzip-(__VER__)\.tar\.bz2
+        regex     = libzip-(__VER__)\.tar\.xz
     }
 
 %prep
