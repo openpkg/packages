@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      20130428
-Release:      20130428
+Version:      20130501
+Release:      20130501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{version}.tar.gz
@@ -44,8 +44,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, node
 
 %description
-    TypeScript is a type-safe subset of JavaScript that compiles down to
-    plain JavaScript.
+    TypeScript is a type-safe superset of JavaScript that compiles down
+    to plain JavaScript.
 
 %track
     prog typescript = {
