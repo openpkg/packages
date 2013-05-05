@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT-style
-Version:      1.4
-Release:      20091212
+Version:      1.6
+Release:      20130505
 
 #   list of sources
 Source0:      http://tamentis.com/projects/prwd/files/prwd-%{version}.tar.gz
@@ -57,9 +57,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q
 
 %build
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure
+    %{l_make} %{l_mflags}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
