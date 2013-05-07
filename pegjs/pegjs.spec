@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      %{V_version}
-Release:      20130506
+Release:      20130507
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pegjs/pegjs-%{V_date}.zip
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 
 %track
     prog pegjs = {
-        version   = %{version}
+        version   = %{V_date}
         url       = http://download.openpkg.org/components/versioned/pegjs/
         regex     = pegjs-(__VER__)\.zip
     }
