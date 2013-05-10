@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      2.8
-Release:      20130507
+Release:      20130510
 
 #   list of sources
 Source0:      http://dotat.at/prog/unifdef/unifdef-%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog unifdef = {
         version   = %{version}
         url       = http://dotat.at/prog/unifdef/
-        regex     = unifdef-(__VER__)\.tar\.gz
+        regex     = unifdef-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
