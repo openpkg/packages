@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_snapshot  20130127
-%define       V_freetype  2.4.11
+%define       V_fontforge 20130510
+%define       V_freetype  2.4.12
 
 #   package information
 Name:         fontforge
@@ -35,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      %{V_snapshot}
-Release:      20130127
+Version:      %{V_fontforge}
+Release:      20130510
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_snapshot}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_fontforge}.tar.gz
 Source1:      http://download.savannah.gnu.org/releases/freetype/freetype-%{V_freetype}.tar.gz
 Source2:      fontconvert.sh
 Patch0:       fontforge.patch
@@ -47,8 +47,8 @@ Patch0:       fontforge.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, config, autoconf, libtool, automake, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib
-PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib
+BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro
+PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro
 
 %description
     An outline font editor that lets you create your own postscript,
@@ -59,7 +59,7 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
 
 %track
     prog fontforge:fontforge = {
-        version   = %{V_snapshot}
+        version   = %{V_fontforge}
         url       = http://download.openpkg.org/components/versioned/fontforge/
         regex     = fontforge-(__VER__)\.tar\.gz
     }
