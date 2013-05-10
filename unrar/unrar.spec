@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      freely distributable
-Version:      4.2.4
-Release:      20120614
+Version:      5.0.3
+Release:      20130510
 
 #   list of sources
 Source0:      http://www.rarlab.com/rar/unrarsrc-%{version}.tar.gz
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         amd64-*  ) defines="$defines -DLITTLE_ENDIAN" ;;
         sparc*-* ) defines="$defines -DBIG_ENDIAN"    ;;
     esac
-    %{l_make} %{l_mflags -O} -f makefile.unix \
+    %{l_make} %{l_mflags -O} -f makefile \
         CXX="%{l_cxx}" \
         CXXFLAGS="$cxxflags" \
         DEFINES="$defines"
