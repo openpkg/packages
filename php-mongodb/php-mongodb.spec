@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      1.3.7
-Release:      20130412
+Release:      20130511
 
 #   package options
 %option       with_apache  no
@@ -56,7 +56,7 @@ PreReq:       apache, apache-php
     prog php-mongodb = {
         version   = %{version}
         url       = http://pecl.php.net/package/mongo
-        regex     = mongo-(__VER__)\.tgz
+        regex     = mongo-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
