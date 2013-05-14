@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      GPL
-Version:      1.0.6
-Release:      20130507
+Version:      1.0.7
+Release:      20130514
 
 #   list of sources
 Source0:      http://download.rsyslog.com/librelp/librelp-%{version}.tar.gz
