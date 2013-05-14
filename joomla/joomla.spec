@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_dist   1.7.3
-%define       V_opkg   1.7.3
-%define       V_subdir 6/9/6/69674
+%define       V_dist   3.1.1
+%define       V_opkg   3.1.1
+%define       V_subdir 8/0/3/80368
 
 #   package information
 Name:         joomla
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20111211
+Release:      20130514
 
 #   list of sources
 Source0:      http://downloads.joomlacode.org/frsrelease/%{V_subdir}/Joomla_%{V_dist}-Stable-Full_Package.zip
@@ -52,11 +52,14 @@ PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_zlib = yes
+PreReq:       apache-php::with_zip = yes
 PreReq:       apache-php::with_xml = yes
+PreReq:       apache-php::with_simplexml = yes
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mm = yes
 PreReq:       apache-php::with_sendmail = yes
+PreReq:       apache-php::with_json = yes
 PreReq:       MTA
 
 %description
@@ -89,7 +92,8 @@ PreReq:       MTA
         $RPM_BUILD_ROOT%{l_prefix}/lib/joomla/runtime \
         $RPM_BUILD_ROOT%{l_prefix}/var/joomla/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/joomla/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/joomla/run
+        $RPM_BUILD_ROOT%{l_prefix}/var/joomla/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/joomla/run/joomla-apache.php-session
 
     #   adjust default configuration
     %{l_shtool} subst \
@@ -136,7 +140,8 @@ PreReq:       MTA
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/joomla/*/*/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/joomla/*/*/*/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/joomla' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/joomla/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/joomla/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/joomla/*/*'
 
 %files -f files
 
@@ -154,7 +159,7 @@ PreReq:       MTA
           echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc joomla start"
           echo "4. setup Joomla! through the Web installer..."
           echo "   http://localhost:8080/joomla/"
-          echo "   ..and on page \"4: Database\" use:"
+          echo "   ..and on page \"2: Database\" use:"
           echo "   - Host Name:     \"localhost\""
           echo "   - User Name:     \"joomla\""
           echo "   - Password:      \"joomla\""
