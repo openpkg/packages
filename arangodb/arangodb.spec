@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.3.0a2
-%define       V_dist  1.3.0-alpha2
+%define       V_opkg  1.3.0
+%define       V_dist  1.3.0
 
 #   package information
 Name:         arangodb
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20130426
+Release:      20130514
 
 #   list of sources
-Source0:      https://www.arangodb.org/repositories/devel/Source/ArangoDB-%{V_dist}.tar.bz2
+Source0:      https://www.arangodb.org/repositories/Source/ArangoDB-%{V_dist}.tar.bz2
 Source1:      rc.arangodb
 Source2:      arangod.conf
 Source3:      arangosh.conf
@@ -60,7 +60,7 @@ PreReq:       readline, ncurses, openssl, libev, v8, icu
 %track
     prog arangodb = {
         version   = %{version}
-        url       = https://www.arangodb.org/repositories/devel/index.html
+        url       = https://www.arangodb.org/repositories/index.html
         regex     = ArangoDB-(__VER__(?:-(?:alpha|beta|rc)\d+)?)\.tar\.bz2
     }
 
@@ -77,6 +77,9 @@ PreReq:       readline, ncurses, openssl, libev, v8, icu
     CPPFLAGS="%{l_cppflags ev icu .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lcrypto -lncurses -lexecinfo -lm" \
+    AUTOMAKE="true" \
+    AUTOCONF="true" \
+    ACLOCAL="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
