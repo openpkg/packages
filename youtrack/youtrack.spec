@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      4.2.2
-Release:      20130515
+Release:      20130516
 
 #   list of sources
 Source0:      http://download.jetbrains.com/charisma/youtrack-%{version}.war
