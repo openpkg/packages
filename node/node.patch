@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2013-04-11 18:39:16.000000000 +0200
-+++ common.gypi	2013-04-11 22:33:22.114747257 +0200
+--- common.gypi.orig	2013-05-17 22:59:10.000000000 +0200
++++ common.gypi	2013-05-18 11:08:18.293587577 +0200
 @@ -160,7 +160,7 @@
          ],
        }],
@@ -21,8 +21,8 @@ Index: common.gypi
            ],
          },
 Index: configure
---- configure.orig	2013-04-11 18:39:16.000000000 +0200
-+++ configure	2013-04-11 22:33:22.114747257 +0200
+--- configure.orig	2013-05-17 22:59:10.000000000 +0200
++++ configure	2013-05-18 11:08:18.293587577 +0200
 @@ -571,9 +571,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
@@ -36,20 +36,20 @@ Index: configure
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2013-04-11 18:39:16.000000000 +0200
-+++ deps/npm/lib/build.js	2013-04-11 22:33:22.114747257 +0200
-@@ -171,7 +171,7 @@
- 
+--- deps/npm/lib/build.js.orig	2013-05-17 22:59:10.000000000 +0200
++++ deps/npm/lib/build.js	2013-05-18 11:09:13.734131285 +0200
+@@ -197,7 +197,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
+ 
 -  var manRoot = path.resolve(npm.config.get("prefix"), "share", "man")
 +  var manRoot = path.resolve(npm.config.get("prefix"), "man")
    asyncMap(pkg.man, function (man, cb) {
      if (typeof man !== "string") return cb()
      var parseMan = man.match(/(.*)\.([0-9]+)(\.gz)?$/)
 Index: src/fs_event_wrap.cc
---- src/fs_event_wrap.cc.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/fs_event_wrap.cc	2013-04-11 22:33:22.114747257 +0200
+--- src/fs_event_wrap.cc.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/fs_event_wrap.cc	2013-05-18 11:08:18.293587577 +0200
 @@ -172,7 +172,7 @@
    // and legal, HandleWrap::Close() deals with them the same way.
    assert(!args.Holder().IsEmpty());
@@ -60,8 +60,8 @@ Index: src/fs_event_wrap.cc
  
    if (wrap == NULL || wrap->initialized_ == false) {
 Index: src/handle_wrap.cc
---- src/handle_wrap.cc.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/handle_wrap.cc	2013-04-11 22:33:22.114747257 +0200
+--- src/handle_wrap.cc.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/handle_wrap.cc	2013-05-18 11:08:18.293587577 +0200
 @@ -84,7 +84,7 @@
    HandleScope scope;
  
@@ -90,8 +90,8 @@ Index: src/handle_wrap.cc
    wrap->object_.Clear();
  
 Index: src/handle_wrap.h
---- src/handle_wrap.h.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/handle_wrap.h	2013-04-11 22:33:22.114747257 +0200
+--- src/handle_wrap.h.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/handle_wrap.h	2013-05-18 11:08:18.293587577 +0200
 @@ -50,7 +50,7 @@
    assert(!args.Holder().IsEmpty());                                         \
    assert(args.Holder()->InternalFieldCount() > 0);                          \
@@ -102,8 +102,8 @@ Index: src/handle_wrap.h
  class HandleWrap {
    public:
 Index: src/node_internals.h
---- src/node_internals.h.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/node_internals.h	2013-04-11 22:33:22.124999440 +0200
+--- src/node_internals.h.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/node_internals.h	2013-05-18 11:08:18.293587577 +0200
 @@ -99,7 +99,7 @@
    assert(!args.Holder().IsEmpty());                                         \
    assert(args.Holder()->InternalFieldCount() > 0);                          \
@@ -114,8 +114,8 @@ Index: src/node_internals.h
      fprintf(stderr, #type ": Aborting due to unwrap failure at %s:%d\n",    \
              __FILE__, __LINE__);                                            \
 Index: src/node_object_wrap.h
---- src/node_object_wrap.h.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/node_object_wrap.h	2013-04-12 08:28:24.344712280 +0200
+--- src/node_object_wrap.h.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/node_object_wrap.h	2013-05-18 11:08:18.293587577 +0200
 @@ -48,7 +48,7 @@
      if (!handle_.IsEmpty()) {
        assert(handle_.IsNearDeath());
@@ -144,8 +144,8 @@ Index: src/node_object_wrap.h
    }
  
 Index: src/pipe_wrap.cc
---- src/pipe_wrap.cc.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/pipe_wrap.cc	2013-04-11 22:33:22.124999440 +0200
+--- src/pipe_wrap.cc.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/pipe_wrap.cc	2013-05-18 11:08:18.293587577 +0200
 @@ -69,7 +69,7 @@
  PipeWrap* PipeWrap::Unwrap(Local<Object> obj) {
    assert(!obj.IsEmpty());
@@ -165,8 +165,8 @@ Index: src/pipe_wrap.cc
    if (uv_accept(handle, (uv_stream_t*)&client_wrap->handle_)) return;
  
 Index: src/stream_wrap.cc
---- src/stream_wrap.cc.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/stream_wrap.cc	2013-04-11 22:33:22.124999440 +0200
+--- src/stream_wrap.cc.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/stream_wrap.cc	2013-05-18 11:08:18.293587577 +0200
 @@ -199,7 +199,7 @@
      return Local<Object>();
  
@@ -176,7 +176,7 @@ Index: src/stream_wrap.cc
    handle = wrap->UVHandle();
  
    if (uv_accept(pipe, reinterpret_cast<uv_stream_t*>(handle)))
-@@ -436,7 +436,7 @@
+@@ -391,7 +391,7 @@
        Local<Object> send_handle_obj = args[1]->ToObject();
        assert(send_handle_obj->InternalFieldCount() > 0);
        HandleWrap* send_handle_wrap = static_cast<HandleWrap*>(
@@ -186,8 +186,8 @@ Index: src/stream_wrap.cc
  
        // Reference StreamWrap instance to prevent it from being garbage
 Index: src/tcp_wrap.cc
---- src/tcp_wrap.cc.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/tcp_wrap.cc	2013-04-11 22:33:22.124999440 +0200
+--- src/tcp_wrap.cc.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/tcp_wrap.cc	2013-05-18 11:08:18.293587577 +0200
 @@ -131,7 +131,7 @@
  TCPWrap* TCPWrap::Unwrap(Local<Object> obj) {
    assert(!obj.IsEmpty());
@@ -207,8 +207,8 @@ Index: src/tcp_wrap.cc
      if (uv_accept(handle, (uv_stream_t*)&client_wrap->handle_)) return;
  
 Index: src/tty_wrap.cc
---- src/tty_wrap.cc.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/tty_wrap.cc	2013-04-11 22:33:22.124999440 +0200
+--- src/tty_wrap.cc.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/tty_wrap.cc	2013-05-18 11:08:18.293587577 +0200
 @@ -88,7 +88,7 @@
  TTYWrap* TTYWrap::Unwrap(Local<Object> obj) {
    assert(!obj.IsEmpty());
@@ -219,8 +219,8 @@ Index: src/tty_wrap.cc
  
  
 Index: src/udp_wrap.cc
---- src/udp_wrap.cc.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/udp_wrap.cc	2013-04-11 22:33:22.124999440 +0200
+--- src/udp_wrap.cc.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/udp_wrap.cc	2013-05-18 11:08:18.293587577 +0200
 @@ -427,7 +427,7 @@
  UDPWrap* UDPWrap::Unwrap(Local<Object> obj) {
    assert(!obj.IsEmpty());
@@ -231,8 +231,8 @@ Index: src/udp_wrap.cc
  
  
 Index: src/v8_typed_array.cc
---- src/v8_typed_array.cc.orig	2013-04-11 18:39:16.000000000 +0200
-+++ src/v8_typed_array.cc	2013-04-11 22:33:22.124999440 +0200
+--- src/v8_typed_array.cc.orig	2013-05-17 22:59:10.000000000 +0200
++++ src/v8_typed_array.cc	2013-05-18 11:08:18.293587577 +0200
 @@ -108,7 +108,7 @@
      if (!buf)
        return ThrowError("Unable to allocate ArrayBuffer.");
@@ -272,8 +272,8 @@ Index: src/v8_typed_array.cc
            buf, TEAType, length);
        // TODO(deanm): check for failure.
 Index: tools/install.py
---- tools/install.py.orig	2013-04-11 18:39:16.000000000 +0200
-+++ tools/install.py	2013-04-11 22:33:22.124999440 +0200
+--- tools/install.py.orig	2013-05-17 22:59:10.000000000 +0200
++++ tools/install.py	2013-05-18 11:08:18.293587577 +0200
 @@ -126,11 +126,6 @@
    # with dtrace support now (oracle's "unbreakable" linux)
    action(['src/node.d'], 'lib/dtrace/')
