@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl               5.16
+%define       V_perl               5.18
 %define       V_term_readkey       2.30
 %define       V_term_inkey         1.04
 %define       V_term_size          0.207
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130112
+Release:      20130519
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/J/JS/JSTOWE/TermReadKey-%{V_term_readkey}.tar.gz
