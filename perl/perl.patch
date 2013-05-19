@@ -4,8 +4,8 @@ the "vendor" area, so make sure it is created the same way the "site"
 area is.
 
 Index: installperl
---- installperl.orig	2012-04-25 02:18:34.000000000 +0200
-+++ installperl	2012-05-31 21:51:43.000000000 +0200
+--- installperl.orig	2013-05-01 04:52:55.000000000 +0200
++++ installperl	2013-05-19 17:36:13.973607109 +0200
 @@ -196,6 +196,8 @@
  my $installarchlib = "$opts{destdir}$Config{installarchlib}";
  my $installsitelib = "$opts{destdir}$Config{installsitelib}";
@@ -15,7 +15,7 @@ Index: installperl
  my $installman1dir = "$opts{destdir}$Config{installman1dir}";
  my $man1ext = $Config{man1ext};
  my $libperl = $Config{libperl};
-@@ -347,6 +349,8 @@
+@@ -337,6 +339,8 @@
  mkpath($installarchlib, $opts{verbose}, 0777);
  mkpath($installsitelib, $opts{verbose}, 0777) if ($installsitelib);
  mkpath($installsitearch, $opts{verbose}, 0777) if ($installsitearch);
@@ -41,8 +41,8 @@ Port to [Open]Darwin 6.6.2:
    related to the non-standard "__private_extern__" attribute.
 
 Index: hints/darwin.sh
---- hints/darwin.sh.orig	2012-02-20 20:48:38.000000000 +0100
-+++ hints/darwin.sh	2012-05-31 21:51:43.000000000 +0200
+--- hints/darwin.sh.orig	2013-05-07 16:45:09.000000000 +0200
++++ hints/darwin.sh	2013-05-19 17:36:13.973607109 +0200
 @@ -181,6 +181,20 @@
     ldflags="${ldflags} -flat_namespace"
     lddlflags="${ldflags} -bundle -undefined suppress"
@@ -82,8 +82,8 @@ Index: hints/darwin.sh
 +usenm='false'
 +
 Index: ext/DynaLoader/dl_dyld.xs
---- ext/DynaLoader/dl_dyld.xs.orig	2012-02-15 05:44:47.000000000 +0100
-+++ ext/DynaLoader/dl_dyld.xs	2012-05-31 21:51:43.000000000 +0200
+--- ext/DynaLoader/dl_dyld.xs.orig	2013-02-26 22:28:27.000000000 +0100
++++ ext/DynaLoader/dl_dyld.xs	2013-05-19 17:36:13.973607109 +0200
 @@ -47,7 +47,13 @@
  
  #undef environ
@@ -110,8 +110,8 @@ really don't need any more optimization because we are already happy if
 it works at all.
 
 Index: hints/dec_osf.sh
---- hints/dec_osf.sh.orig	2012-04-25 02:18:34.000000000 +0200
-+++ hints/dec_osf.sh	2012-05-31 21:51:43.000000000 +0200
+--- hints/dec_osf.sh.orig	2013-05-01 04:52:55.000000000 +0200
++++ hints/dec_osf.sh	2013-05-19 17:36:13.973607109 +0200
 @@ -73,15 +73,6 @@
  *)            if $test "X$optimize" = "X$undef"; then
                        lddlflags="$lddlflags -msym"
@@ -134,14 +134,11 @@ Index: hints/dec_osf.sh
 Linker flag change for Solaris.
 
 Index: Configure
---- Configure.orig	2012-04-25 02:18:30.000000000 +0200
-+++ Configure	2012-05-31 21:51:44.000000000 +0200
-@@ -8014,9 +7994,9 @@
- 			      ;;
- 			linux|irix*|gnu*)  dflt="-shared $optimize" ;;
- 			next)  dflt='none' ;;
--			solaris) dflt='-G' ;;
-+			solaris) dflt='-shared' ;;
+--- Configure.orig	2013-05-10 16:13:56.000000000 +0200
++++ Configure	2013-05-19 17:39:40.274405126 +0200
+@@ -8063,7 +8043,7 @@
+ 				esac
+ 				;;
  			sunos) dflt='-assert nodefinitions' ;;
 -			svr4*|esix*|nonstopux) dflt="-G $ldflags" ;;
 +			svr4*|esix*|nonstopux) dflt="-shared $ldflags" ;;
@@ -154,9 +151,9 @@ Index: Configure
 Security Fix (CVE-2005-3962, OpenPKG-SA-2005.025-perl)
 
 Index: sv.c
---- sv.c.orig	2012-04-25 02:18:35.000000000 +0200
-+++ sv.c	2012-05-31 21:51:44.000000000 +0200
-@@ -10283,7 +10283,10 @@
+--- sv.c.orig	2013-05-01 04:52:56.000000000 +0200
++++ sv.c	2013-05-19 17:36:13.993590296 +0200
+@@ -10477,7 +10477,10 @@
  	if ( (width = expect_number(&q)) ) {
  	    if (*q == '$') {
  		++q;
@@ -174,9 +171,9 @@ Index: sv.c
 Do not use -fstack-protector as it causes too much portability issues.
 
 Index: Configure
---- Configure.orig	2012-04-25 02:18:30.000000000 +0200
-+++ Configure	2012-05-31 21:51:44.000000000 +0200
-@@ -5103,17 +5103,6 @@
+--- Configure.orig	2013-05-10 16:13:56.000000000 +0200
++++ Configure	2013-05-19 17:39:40.274405126 +0200
+@@ -5112,17 +5112,6 @@
  		;;
  	esac
  
@@ -194,23 +191,23 @@ Index: Configure
  	;;
  esac
  
-@@ -5252,15 +5241,6 @@
+@@ -5261,15 +5250,6 @@
  	;;
  *) dflt="$ldflags";;
  esac
 -# See note above about -fstack-protector
 -case "$ccflags" in
--*-fstack-protector*) 
+-*-fstack-protector*)
 -	case "$dflt" in
 -	*-fstack-protector*) ;; # Don't add it again
--	*) dflt="$dflt -fstack-protector" ;; 
+-	*) dflt="$dflt -fstack-protector" ;;
 -	esac
 -	;;
 -esac
  
  : Try to guess additional flags to pick up local libraries.
  for thislibdir in $libpth; do
-@@ -8043,14 +8023,6 @@
+@@ -8090,14 +8070,6 @@
  	''|' ') dflt='none' ;;
  	esac
  
@@ -231,9 +228,9 @@ Index: Configure
 Make sure we install into <prefix>/lib/perl/ and not <prefix>/lib/perl5/
 
 Index: Configure
---- Configure.orig	2012-04-25 02:18:30.000000000 +0200
-+++ Configure	2012-05-31 21:51:44.000000000 +0200
-@@ -1778,7 +1778,7 @@
+--- Configure.orig	2013-05-10 16:13:56.000000000 +0200
++++ Configure	2013-05-19 17:39:40.274405126 +0200
+@@ -1783,7 +1783,7 @@
  touch posthint.sh
  
  : set package name
@@ -251,8 +248,8 @@ http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0976
     users to overwrite files via a symlink attack on temporary files.
 
 Index: cpan/CGI/lib/CGI/Cookie.pm
---- cpan/CGI/lib/CGI/Cookie.pm.orig	2012-02-15 05:44:36.000000000 +0100
-+++ cpan/CGI/lib/CGI/Cookie.pm	2012-05-31 21:51:44.000000000 +0200
+--- cpan/CGI/lib/CGI/Cookie.pm.orig	2013-05-01 04:52:54.000000000 +0200
++++ cpan/CGI/lib/CGI/Cookie.pm	2013-05-19 17:36:13.993590296 +0200
 @@ -464,7 +464,7 @@
  You may also retrieve cookies that were stored in some external
  form using the parse() class method:
@@ -269,8 +266,8 @@ Linking against just libgdbm_compat under at least SUSE fails
 because it also needs libgdbm (which Perl doesn't pick up, too)
 
 Index: hints/linux.sh
---- hints/linux.sh.orig	2012-05-14 21:49:22.000000000 +0200
-+++ hints/linux.sh	2012-05-31 21:51:44.000000000 +0200
+--- hints/linux.sh.orig	2013-05-01 04:52:55.000000000 +0200
++++ hints/linux.sh	2013-05-19 17:36:14.003594215 +0200
 @@ -58,7 +58,9 @@
  libswanted="$*"
  
