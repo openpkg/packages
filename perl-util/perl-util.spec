@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                     5.16
+%define       V_perl                     5.18
 %define       V_alias                    2.32
 %define       V_attribute_handlers       0.93
 %define       V_class_container          0.12
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130426
+Release:      20130519
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
