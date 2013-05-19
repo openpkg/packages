@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base   1.1.32
-%define       V_dragon 1.3.4
+%define       V_dragon  1.3.9
+%define       V_lfcbase 1.5.4
 
 #   package information
 Name:         dragon
@@ -36,11 +36,11 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_dragon}
-Release:      20100816
+Release:      20130520
 
 #   list of sources
-Source0:      http://www.lemke-it.com/base-%{V_base}.tar.gz
-Source1:      http://www.lemke-it.com/dragon-%{V_dragon}.tar.gz
+Source0:      http://www.lemke-it.com/dragon-%{V_dragon}.tar.gz
+Source1:      http://www.lemke-it.com/lfcbase-%{V_lfcbase}.tar.gz
 Patch0:       dragon.patch
 
 #   build information
@@ -61,14 +61,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
     compiled but also for the compilation of the generated C++ code.
 
 %track
-    prog dragon:base = {
-        version   = %{V_base}
-        url       = http://www.lemke-it.com/opensource.html
-        regex     = base-(__VER__)\.tar\.gz
+    prog dragon:lfcbase = {
+        version   = %{V_lfcbase}
+        url       = http://www.lemke-it.com/litexec?request=pubdownlfcxml&user=&lang=en
+        regex     = lfcbase-(__VER__)\.tar\.gz
     }
     prog dragon:dragon = {
         version   = %{V_dragon}
-        url       = http://www.lemke-it.com/opensource.html
+        url       = http://www.lemke-it.com/litexec?request=pubdowndragon&user=&lang=en
         regex     = dragon-(__VER__)\.tar\.gz
     }
 
@@ -78,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
-    ( cd base
+    ( cd lfcbase-%{V_lfcbase}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
@@ -86,18 +86,21 @@ PreReq:       OpenPKG, openpkg >= 20100101
       export CPPFLAGS="%{l_cppflags}"
       export LDFLAGS="%{l_ldflags}"
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --disable-shared
       %{l_make} %{l_mflags}
+      ln -s src lfcbase
     ) || exit $?
-    ( cd dragon
+    ( cd dragon-%{V_dragon}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
       export CXXFLAGS="%{l_cxxflags -O}"
-      export CPPFLAGS="%{l_cppflags} -I`pwd`/../base/src"
-      export LDFLAGS="%{l_ldflags} -L`pwd`/../base/src"
+      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfcbase-%{V_lfcbase} -I`pwd`/../lfcbase-%{V_lfcbase}/src"
+      export LDFLAGS="%{l_ldflags} -L`pwd`/../lfcbase-%{V_lfcbase}/src -L`pwd`/../lfcbase-%{V_lfcbase}/src/.libs"
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --disable-shared
       %{l_make} %{l_mflags}
     ) || exit $?
 
@@ -105,11 +108,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    ( cd dragon
-      %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    ( cd dragon-%{V_dragon}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     %{l_shtool} install -c -m 644 \
-        dragon/man/dragon.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        dragon-%{V_dragon}/man/dragon.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std}
