@@ -27,7 +27,7 @@
 #   shipped with the standard Perl distribution.
 
 #   versions of individual parts
-%define       V_perl                     5.16
+%define       V_perl                     5.18
 %define       V_extutils_depends         0.304
 %define       V_extutils_pkgconfig       1.12
 %define       V_extutils_modulemaker     0.51
