@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      5.2.0
-Release:      20130402
+Version:      5.3.0
+Release:      20130520
 
 #   package options
 %option       with_pcre    yes
