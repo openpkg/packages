@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130519
+Release:      20130520
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
@@ -762,7 +762,7 @@ PreReq:       perl-module
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE36} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE37} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE38} configure build install
+    #   %{l_prefix}/bin/perl-openpkg -d %{SOURCE38} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE39} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE40} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE41} configure build install
@@ -778,7 +778,7 @@ PreReq:       perl-module
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE51} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE52} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE53} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE54} configure build install
+    #   %{l_prefix}/bin/perl-openpkg -d %{SOURCE54} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE55} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE56} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE57} configure build install
