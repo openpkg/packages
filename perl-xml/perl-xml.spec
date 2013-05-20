@@ -55,7 +55,7 @@
 %define       V_xml_libxslt             1.75
 %define       V_xml_namespacesupport    1.11
 %define       V_xml_nodefilter          0.01
-%define       V_xml_parser              2.40
+%define       V_xml_parser              2.41
 %define       V_xml_quote               1.02
 %define       V_xml_regexp              0.04
 %define       V_xml_rss                 1.51
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130519
+Release:      20130520
 
 #   package options
 %option       with_libxml            no
@@ -119,7 +119,7 @@ Release:      20130519
 %endif
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/C/CH/CHORNY/XML-Parser-%{V_xml_parser}.tar.gz
+Source0:      http://www.cpan.org/authors/id/T/TO/TODDR/XML-Parser-%{V_xml_parser}.tar.gz
 Source1:      http://www.cpan.org/authors/id/T/TJ/TJMATHER/XML-RegExp-%{V_xml_regexp}.tar.gz
 Source2:      http://www.cpan.org/authors/id/G/GR/GRANTM/XML-Simple-%{V_xml_simple}.tar.gz
 Source3:      http://www.cpan.org/authors/id/P/PE/PERIGRIN/XML-NamespaceSupport-%{V_xml_namespacesupport}.tar.gz
@@ -387,7 +387,7 @@ PreReq:       sablotron
     }
     prog perl-xml:XML-Parser = {
         version   = %{V_xml_parser}
-        url       = http://www.cpan.org/authors/id/C/CH/CHORNY/
+        url       = http://www.cpan.org/authors/id/T/TO/TODDR/
         regex     = XML-Parser-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-Quote = {
