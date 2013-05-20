@@ -24,10 +24,10 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_cego     2.18.2
-%define       V_lfc      1.5.1
-%define       V_lfcxml   1.1.0
-%define       V_jdbc     1.4.5
+%define       V_cego     2.18.3
+%define       V_lfcbase  1.5.4
+%define       V_lfcxml   1.1.3
+%define       V_jdbc     1.4.8
 
 #   package information
 Name:         cego
@@ -40,17 +40,16 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20130517
+Release:      20130520
 
 #   package options
 %option       with_jdbc   no
 
 #   list of sources
-Source0:      http://www.lemke-it.com/lfc-%{V_lfc}.tar.gz
+Source0:      http://www.lemke-it.com/lfcbase-%{V_lfcbase}.tar.gz
 Source1:      http://www.lemke-it.com/lfcxml-%{V_lfcxml}.tar.gz
 Source2:      http://www.lemke-it.com/cego-%{V_cego}.tar.gz
 Source3:      http://www.lemke-it.com/cegojdbc-%{V_jdbc}.jar
-Patch0:       cego.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
@@ -73,24 +72,24 @@ PreReq:       java, JAVA-JDK
     node and this node gets the active node for the tableset.
 
 %track
-    prog cego:lfc = {
-        version   = %{V_lfc}
-        url       = http://www.lemke-it.com/opensource.html
-        regex     = lfc-(__VER__)\.tar\.gz
+    prog cego:lfcbase = {
+        version   = %{V_lfcbase}
+        url       = http://www.lemke-it.com/litexec?request=pubdownlfc&user=&lang=en
+        regex     = lfcbase-(__VER__)\.tar\.gz
     }
     prog cego:lfcxml = {
         version   = %{V_lfcxml}
-        url       = http://www.lemke-it.com/opensource.html
+        url       = http://www.lemke-it.com/litexec?request=pubdownlfcxml&user=&lang=en
         regex     = lfcxml-(__VER__)\.tar\.gz
     }
     prog cego:cego = {
         version   = %{V_cego}
-        url       = http://www.lemke-it.com/opensource.html
+        url       = http://www.lemke-it.com/litexec?request=pubdowncego&user=&lang=en
         regex     = cego-(__VER__)\.tar\.gz
     }
     prog cego:jdbc = {
         version   = %{V_jdbc}
-        url       = http://www.lemke-it.com/opensource.html
+        url       = http://www.lemke-it.com/litexec?request=pubdowncegojdbc&user=&lang=en
         regex     = cegojdbc-(__VER__)\.jar
     }
 
@@ -98,10 +97,9 @@ PreReq:       java, JAVA-JDK
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %patch -p0
 
 %build
-    ( cd lfc-%{V_lfc}
+    ( cd lfcbase-%{V_lfcbase}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
@@ -109,37 +107,40 @@ PreReq:       java, JAVA-JDK
       export CPPFLAGS="%{l_cppflags}"
       export LDFLAGS="%{l_ldflags}"
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --disable-shared
       %{l_make} %{l_mflags -O}
-      ln -s src lfc
+      ln -s src lfcbase
     ) || exit $?
     ( cd lfcxml-%{V_lfcxml}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
       export CXXFLAGS="%{l_cxxflags -O}"
-      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfc-%{V_lfc} -I`pwd`/../lfc-%{V_lfc}/src"
-      export LDFLAGS="%{l_ldflags} -L`pwd`/../lfc-%{V_lfc}/src"
+      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfcbase-%{V_lfcbase} -I`pwd`/../lfcbase-%{V_lfcbase}/src"
+      export LDFLAGS="%{l_ldflags} -L`pwd`/../lfcbase-%{V_lfcbase}/src"
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --disable-shared
       %{l_make} %{l_mflags -O}
-      ln -s src lfc
+      ln -s src lfcxml
     ) || exit $?
     ( cd cego-%{V_cego}
       export CC="%{l_cc}"
       export CXX="%{l_cxx}"
       export CFLAGS="%{l_cflags -O}"
       export CXXFLAGS="%{l_cxxflags -O}"
-      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfc-%{V_lfc} -I`pwd`/../lfc-%{V_lfc}/src -I`pwd`/../lfcxml-%{V_lfcxml} -I`pwd`/../lfcxml-%{V_lfcxml}/src"
-      export LDFLAGS="%{l_ldflags} -L`pwd`/../lfc-%{V_lfc}/src -L`pwd`/../lfcxml-%{V_lfcxml}/src"
-      export LIBS=""
+      export CPPFLAGS="%{l_cppflags} -I`pwd`/../lfcbase-%{V_lfcbase} -I`pwd`/../lfcbase-%{V_lfcbase}/src -I`pwd`/../lfcxml-%{V_lfcxml} -I`pwd`/../lfcxml-%{V_lfcxml}/src"
+      export LDFLAGS="%{l_ldflags} -L`pwd`/../lfcbase-%{V_lfcbase}/src -L`pwd`/../lfcbase-%{V_lfcbase}/src/.libs -L`pwd`/../lfcxml-%{V_lfcxml}/src -L`pwd`/../lfcxml-%{V_lfcxml}/src/.libs"
+      export LIBS="-llfcxml -llfcbase"
       case "%{l_platform -t}" in
           *-linux*   ) LIBS="$LIBS -lcrypt" ;;
           *-freebsd* ) LIBS="$LIBS -lcrypt" ;;
           *-netbsd*  ) LIBS="$LIBS -lcrypt" ;;
       esac
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
 
@@ -148,14 +149,14 @@ PreReq:       java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/cego
-    ( cd lfc-%{V_lfc}
-      %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    ( cd lfcbase-%{V_lfcbase}
+      #   %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     ( cd lfcxml-%{V_lfcxml}
-      %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+      #   %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     ( cd cego-%{V_cego}
-      %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
 %if "%{with_jdbc}" == "yes"
     %{l_shtool} mkdir -f -p -m 755 \
