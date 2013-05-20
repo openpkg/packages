@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      Artistic/GPL
-Version:      2.0.7
-Release:      20120606
+Version:      2.0.8
+Release:      20130520
 
 #   list of sources
-Source0:      http://perl.apache.org/dist/mod_perl-%{version}.tar.gz
+Source0:      http://www.cpan.org/authors/id/P/PH/PHRED/mod_perl-%{version}.tar.gz
 Source1:      apache-perl.pl
 Source2:      apache-perl.conf
 
@@ -63,7 +63,7 @@ PreReq:       apache, perl
 %track
     prog apache-perl:mod_perl = {
         version   = %{version}
-        url       = http://perl.apache.org/dist/
+        url       = http://search.cpan.org/dist/mod_perl/
         regex     = mod_perl-(__VER__)\.tar\.gz
     }
 
