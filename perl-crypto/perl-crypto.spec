@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130519
+Release:      20130520
 
 #   package options
 %option       with_pari  no

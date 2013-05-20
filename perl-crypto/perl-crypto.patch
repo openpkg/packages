@@ -78,3 +78,69 @@ Index: Data-UUID-1.218/UUID.xs
        memcpy(&(RETVAL->nodeid), seed, sizeof(uuid_node_t));
        mask = umask(_DEFAULT_UMASK);
        if ((fd = fopen(UUID_NODEID_NV_STORE, "wb"))) {
+Index: Crypt-DES-2.05/DES.xs
+--- Crypt-DES-2.05/DES.xs.orig	2005-12-08 16:52:50.000000000 +0100
++++ Crypt-DES-2.05/DES.xs	2013-05-20 08:29:16.963692141 +0200
+@@ -64,8 +64,7 @@
+ 			output = sv_newmortal();
+ 		output_len = 8;
+ 
+-		if (!SvUPGRADE(output, SVt_PV))
+-			croak("cannot use output argument as lvalue");
++		SvUPGRADE(output, SVt_PV);
+ 
+ 		perl_des_crypt(input, SvGROW(output, output_len), (i32 *)ks, enc_flag);
+ 
+Index: Crypt-GOST-1.00/GOST.xs
+--- Crypt-GOST-1.00/GOST.xs.orig	2001-05-13 16:11:35.000000000 +0200
++++ Crypt-GOST-1.00/GOST.xs	2013-05-20 08:31:03.095495272 +0200
+@@ -54,8 +54,9 @@
+             output = sv_newmortal();
+         outlen = 8;
+ 
+-        if (SvREADONLY(output) || !SvUPGRADE(output, SVt_PV))
++        if (SvREADONLY(output))
+             croak("cannot use output as lvalue");
++        SvUPGRADE(output, SVt_PV);
+ 
+         gost_crypt(self,
+                    (unsigned char *)input,
+Index: Crypt-Blowfish-2.12/Blowfish.xs
+--- Crypt-Blowfish-2.12/Blowfish.xs.orig	2000-11-30 07:25:21.000000000 +0100
++++ Crypt-Blowfish-2.12/Blowfish.xs	2013-05-20 08:31:56.583555744 +0200
+@@ -63,8 +63,7 @@
+ 			output = sv_newmortal();
+ 		output_len = 8;
+ 
+-		if (!SvUPGRADE(output, SVt_PV))
+-			croak("cannot use output argument as lvalue");
++		SvUPGRADE(output, SVt_PV);
+ 
+ 		/* blowfish_crypt_8bytes(input, SvGROW(output, 8), ks, dir); */
+ 		/* HP-UX (HP cc) fix below, thanks Addi! */
+Index: Crypt-Twofish-2.16/Twofish.xs
+--- Crypt-Twofish-2.16/Twofish.xs.orig	2001-05-21 19:38:01.000000000 +0200
++++ Crypt-Twofish-2.16/Twofish.xs	2013-05-20 08:32:45.916426409 +0200
+@@ -54,8 +54,9 @@
+             output = sv_newmortal();
+         outlen = 16;
+ 
+-        if (SvREADONLY(output) || !SvUPGRADE(output, SVt_PV))
++        if (SvREADONLY(output))
+             croak("cannot use output as lvalue");
++        SvUPGRADE(output, SVt_PV);
+ 
+         twofish_crypt(self,
+                       (unsigned char *)input,
+Index: Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm
+--- Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm.orig	2005-06-11 08:16:43.000000000 +0200
++++ Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm	2013-05-20 09:32:43.969413843 +0200
+@@ -21,7 +21,7 @@
+ # ExtUtils::AutoInstall Bootstrap Code, version 7.
+ AUTO:{my$p='ExtUtils::AutoInstall';my$v=0.49;$p->VERSION||0>=$v
+ or+eval"use $p $v;1"or+do{my$e=$ENV{PERL_EXTUTILS_AUTOINSTALL};
+-(!defined($e)||$e!~m/--(?:default|skip|testonly)/and-t STDIN or
++(!defined($e)||$e!~m/--(?:default|skip|testonly)/ and-t STDIN or
+ eval"use ExtUtils::MakeMaker;WriteMakefile(PREREQ_PM=>{'$p',$v}
+ );1"and exit)and print"==> $p $v required. Install it from CP".
+ "AN? [Y/n] "and<STDIN>!~/^n/i and print"*** Installing $p\n"and
