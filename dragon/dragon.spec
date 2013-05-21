@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_dragon  1.3.9
+%define       V_dragon  1.3.10
 %define       V_lfcbase 1.5.4
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_dragon}
-Release:      20130520
+Release:      20130521
 
 #   list of sources
 Source0:      http://www.lemke-it.com/dragon-%{V_dragon}.tar.gz
