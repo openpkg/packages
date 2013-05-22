@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_wordpress             3.5.1
-%define       V_plugin_akismet        2.5.7
+%define       V_plugin_akismet        2.5.8
 %define       V_plugin_dbmanager      2.62
 %define       V_plugin_pagenavi       2.74
 %define       V_plugin_polls          2.61
@@ -49,7 +49,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20130125
+Release:      20130522
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
