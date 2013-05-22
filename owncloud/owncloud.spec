@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      5.0.6
-Release:      20130516
+Release:      20130522
 
 #   package options
 %option       with_ldap  no
@@ -50,6 +50,7 @@ PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_json = yes
 PreReq:       apache-php::with_gd = yes
+PreReq:       apache-php::with_fileinfo = yes
 PreReq:       apache-php::with_sqlite = yes
 PreReq:       apache-php::with_curl = yes
 PreReq:       apache-php::with_json = yes
