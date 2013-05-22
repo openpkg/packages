@@ -118,20 +118,6 @@ Index: Crypt-Blowfish-2.12/Blowfish.xs
  
  		/* blowfish_crypt_8bytes(input, SvGROW(output, 8), ks, dir); */
  		/* HP-UX (HP cc) fix below, thanks Addi! */
-Index: Crypt-Twofish-2.16/Twofish.xs
---- Crypt-Twofish-2.16/Twofish.xs.orig	2001-05-21 19:38:01.000000000 +0200
-+++ Crypt-Twofish-2.16/Twofish.xs	2013-05-20 08:32:45.916426409 +0200
-@@ -54,8 +54,9 @@
-             output = sv_newmortal();
-         outlen = 16;
- 
--        if (SvREADONLY(output) || !SvUPGRADE(output, SVt_PV))
-+        if (SvREADONLY(output))
-             croak("cannot use output as lvalue");
-+        SvUPGRADE(output, SVt_PV);
- 
-         twofish_crypt(self,
-                       (unsigned char *)input,
 Index: Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm
 --- Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm.orig	2005-06-11 08:16:43.000000000 +0200
 +++ Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm	2013-05-20 09:32:43.969413843 +0200
