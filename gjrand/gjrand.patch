@@ -1,32 +1,39 @@
 Index: src/compile
---- src/compile.orig	2011-05-08 16:22:55.000000000 +0200
-+++ src/compile	2011-05-12 21:05:18.000000000 +0200
-@@ -2,24 +2,16 @@
+--- src/compile.orig	2013-05-21 13:46:51.000000000 +0200
++++ src/compile	2013-05-22 21:01:19.536836999 +0200
+@@ -7,10 +7,10 @@
  
  . ../compiler
  
 -rm a.out config.h
 +rm -f a.out config.h
- eval $CC $CFLAGS mkconf/mkconf.c
+ eval $CC $CFLAGS mkconf/mkconf.c $LDFLAGS
  ./a.out > config.h
 -rm a.out
 +rm -f a.out
  
  # We compile twice, once for static link, once for dynamic.
+ # I don't much like -fPIC for static linking, since on some platforms
+@@ -20,20 +20,10 @@
+ # (On a few platforms -fpic might be useful instead.)
  
  # static link
--rm *.o gjrand.a
-+rm -f *.o gjrand.a
- eval $CC $CFLAGS -c *.c
+-rm *.o gjrand.a combo.c
++rm -f *.o gjrand.a combo.c
+ eval $CC $CFLAGS -DGJRAND_STATIC=' ' -DGJRAND_STATICE=extern -c *.c
  
 -ar rcs gjrand.a *.o
-+ar rc libgjrand.a *.o
- 
+-
 -# dynamic link
 -rm *.o gjrand.so
+-cat *.c > combo.c
 -
--eval $CC -combine $CFLAGS -fPIC -c *.c -o obj1.o
+-eval $CC $CFLAGS -DGJRAND_STATIC=static -DGJRAND_STATICE=static -fPIC -c combo.c
 -
--$CC -shared $CFLAGS -fPIC obj1.o -o gjrand.so
+-$CC -shared $CFLAGS -fPIC combo.o -o gjrand.so
 -
--rm *.o
+-rm *.o combo.c
++ar rc gjrand.a *.o
+ 
+ # This is a more obvious way to do dynamic link.
+ # If something is going wrong with the compile, and the messages are too

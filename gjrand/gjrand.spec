@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.0.1
-%define       V_dist   4.0.1
-%define       V_subdir 4.0.1.0
+%define       V_opkg   4.0.2
+%define       V_dist   4.0.2
+%define       V_subdir 4.0.2.0
 
 #   package information
 Name:         gjrand
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130304
+Release:      20130522
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gjrand/gjrand-%{V_dist}.tar.bz2
@@ -81,7 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -m 644 \
         src/gjrand.h $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
-        src/libgjrand.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+        src/gjrand.a $RPM_BUILD_ROOT%{l_prefix}/lib/libgjrand.a
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
