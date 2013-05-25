@@ -1,6 +1,6 @@
 Index: RRDTool-OO-0.32/Makefile.PL
 --- RRDTool-OO-0.32/Makefile.PL.orig	2010-06-26 05:32:42.000000000 +0200
-+++ RRDTool-OO-0.32/Makefile.PL	2012-03-08 10:57:56.000000000 +0100
++++ RRDTool-OO-0.32/Makefile.PL	2013-05-23 12:09:50.393597788 +0200
 @@ -10,52 +10,12 @@
      }
  };
@@ -56,7 +56,7 @@ Index: RRDTool-OO-0.32/Makefile.PL
      $ExtUtils::MakeMaker::VERSION >= 6.50 ? (%$meta_merge) : (),
 Index: RRDTool-OO-0.32/lib/RRDTool/OO.pm
 --- RRDTool-OO-0.32/lib/RRDTool/OO.pm.orig	2012-03-07 17:29:01.000000000 +0100
-+++ RRDTool-OO-0.32/lib/RRDTool/OO.pm	2012-03-08 21:30:51.000000000 +0100
++++ RRDTool-OO-0.32/lib/RRDTool/OO.pm	2013-05-23 12:09:50.393597788 +0200
 @@ -6,7 +6,6 @@
  use Carp;
  use RRDs;
@@ -84,8 +84,8 @@ Index: RRDTool-OO-0.32/lib/RRDTool/OO.pm
              }
          }
 Index: bindings/perl-shared/Makefile.PL
---- bindings/perl-shared/Makefile.PL.orig	2011-12-15 17:07:05.000000000 +0100
-+++ bindings/perl-shared/Makefile.PL	2012-03-08 10:57:56.000000000 +0100
+--- bindings/perl-shared/Makefile.PL.orig	2013-05-23 09:55:07.000000000 +0200
++++ bindings/perl-shared/Makefile.PL	2013-05-23 12:09:50.393597788 +0200
 @@ -20,32 +20,7 @@
  		) : ()
  	);
@@ -116,13 +116,13 @@ Index: bindings/perl-shared/Makefile.PL
 -	} else {
 -		$librrd = "-L../../src/.libs/ $R -lrrd";
 -	}
-+    my $librrd = "-L../../src/.libs/ -lrrd -L$Config{prefix}/lib -lcairo -lpangocairo -lpixman-1 -lpango -lpangoft2 -lfreetype -lpng -lgobject2 -lgio2 -lgmodule2 -lglib2 -lfontconfig -lfreetype -lxml2 -lexpat -lpcre -lz -liconv -lintl";
++    my $librrd = "-L../../src/.libs/ -lrrd -L$Config{prefix}/lib -lcairo -lpangocairo -lpixman-1 -lpango -lpangoft2 -lfreetype -lpng -lgobject -lgio -lgmodule -lglib -lfontconfig -lfreetype -lxml2 -lexpat -lpcre -lz -liconv -lintl";
  
  	WriteMakefile(
  		'NAME'         => 'RRDs',
 Index: bindings/python/setup.py
---- bindings/python/setup.py.orig	2008-03-15 11:39:48.000000000 +0100
-+++ bindings/python/setup.py	2012-03-08 10:57:56.000000000 +0100
+--- bindings/python/setup.py.orig	2013-05-23 09:55:07.000000000 +0200
++++ bindings/python/setup.py	2013-05-23 12:09:50.393597788 +0200
 @@ -47,7 +47,7 @@
            Extension(
              "rrdtoolmodule",
@@ -133,71 +133,63 @@ Index: bindings/python/setup.py
              include_dirs=[include_dir],
            )
 Index: configure
---- configure.orig	2012-01-24 11:09:06.000000000 +0100
-+++ configure	2012-03-08 10:57:56.000000000 +0100
-@@ -25560,7 +25560,7 @@
+--- configure.orig	2013-05-23 09:55:19.000000000 +0200
++++ configure	2013-05-25 15:08:52.793625780 +0200
+@@ -19171,7 +19171,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
 -LIBS="-lpangocairo-1.0  $LIBS"
 +LIBS="-lpangocairo  $LIBS"
- cat >conftest.$ac_ext <<_ACEOF
- /* confdefs.h.  */
- _ACEOF
-@@ -25749,7 +25749,7 @@
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
  
- fi
- if test "x$ac_cv_header_pango_pango_h" = x""yes; then
+@@ -19205,7 +19205,7 @@
+ 
+     ac_fn_c_check_header_mongrel "$LINENO" "pango/pango.h" "ac_cv_header_pango_pango_h" "$ac_includes_default"
+ if test "x$ac_cv_header_pango_pango_h" = xyes; then :
 -  LIBS="-lpangocairo-1.0 ${LIBS}";EX_CHECK_STATE=YES
 +  LIBS="-lpangocairo ${LIBS}";EX_CHECK_STATE=YES
  fi
  
  
-@@ -25812,7 +25812,7 @@
+@@ -19268,7 +19268,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
 -LIBS="-lpangocairo-1.0  $LIBS"
 +LIBS="-lpangocairo  $LIBS"
- cat >conftest.$ac_ext <<_ACEOF
- /* confdefs.h.  */
- _ACEOF
-@@ -26100,13 +26100,13 @@
-  if test "x""" != "x"; then
-    CPPFLAGS="$CPPFLAGS -I"""
-  fi
--  { $as_echo "$as_me:$LINENO: checking for glib_check_version in -lglib-2.0" >&5
--$as_echo_n "checking for glib_check_version in -lglib-2.0... " >&6; }
-+  { $as_echo "$as_me:$LINENO: checking for glib_check_version in -lglib2" >&5
-+$as_echo_n "checking for glib_check_version in -lglib2... " >&6; }
- if test "${ac_cv_lib_glib_2_0_glib_check_version+set}" = set; then
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -19407,7 +19407,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
 -LIBS="-lglib-2.0  $LIBS"
-+LIBS="-lglib2  $LIBS"
- cat >conftest.$ac_ext <<_ACEOF
- /* confdefs.h.  */
- _ACEOF
-@@ -26295,7 +26295,7 @@
++LIBS="-lglib $LIBS"
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
  
- fi
- if test "x$ac_cv_header_glib_h" = x""yes; then
+@@ -19441,7 +19441,7 @@
+ 
+     ac_fn_c_check_header_mongrel "$LINENO" "glib.h" "ac_cv_header_glib_h" "$ac_includes_default"
+ if test "x$ac_cv_header_glib_h" = xyes; then :
 -  LIBS="-lglib-2.0 ${LIBS}";EX_CHECK_STATE=YES
-+  LIBS="-lglib2 ${LIBS}";EX_CHECK_STATE=YES
++  LIBS="-lglib ${LIBS}";EX_CHECK_STATE=YES
  fi
  
  
-@@ -26358,7 +26358,7 @@
+@@ -19504,7 +19504,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
 -LIBS="-lglib-2.0  $LIBS"
-+LIBS="-lglib2  $LIBS"
- cat >conftest.$ac_ext <<_ACEOF
- /* confdefs.h.  */
- _ACEOF
-@@ -29709,9 +29709,9 @@
++LIBS="-lglib  $LIBS"
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -21086,9 +21086,9 @@
  $as_echo_n "checking for headers required to compile python extensions... " >&6; }
  py_prefix=`$PYTHON -c "import sys; print sys.prefix"`
  py_exec_prefix=`$PYTHON -c "import sys; print sys.exec_prefix"`
@@ -209,22 +201,10 @@ Index: configure
  fi
  
  save_CPPFLAGS="$CPPFLAGS"
-Index: src/rrd_daemon.c
---- src/rrd_daemon.c.orig	2011-12-16 08:29:44.000000000 +0100
-+++ src/rrd_daemon.c	2012-03-08 10:57:56.000000000 +0100
-@@ -105,7 +105,7 @@
- #include <tcpd.h>
- #endif /* HAVE_LIBWRAP */
- 
--#include <glib-2.0/glib.h>
-+#include <glib2/glib.h>
- /* }}} */
- 
- #define RRDD_LOG(severity, ...) \
 Index: src/rrd_open.c
---- src/rrd_open.c.orig	2012-01-24 11:08:48.000000000 +0100
-+++ src/rrd_open.c	2012-03-08 10:57:56.000000000 +0100
-@@ -296,7 +296,7 @@
+--- src/rrd_open.c.orig	2013-05-23 09:55:07.000000000 +0200
++++ src/rrd_open.c	2013-05-23 12:09:50.413634516 +0200
+@@ -303,7 +303,7 @@
  #endif
      if (rdwr & RRD_CREAT)
          goto out_done;
@@ -233,7 +213,7 @@ Index: src/rrd_open.c
      if (rdwr & RRD_COPY) {
          /* We will read everything in a moment (copying) */
          madvise(data, rrd_file->file_len, MADV_WILLNEED );
-@@ -331,7 +331,7 @@
+@@ -338,7 +338,7 @@
                        rrd->stat_head->version);
          goto out_nullify_head;
      }
@@ -242,7 +222,7 @@ Index: src/rrd_open.c
      /* the ds_def will be needed soonish, so hint accordingly */
      madvise(data + PAGE_START(offset),
              sizeof(ds_def_t) * rrd->stat_head->ds_cnt, MADV_WILLNEED);
-@@ -339,7 +339,7 @@
+@@ -346,7 +346,7 @@
      __rrd_read(rrd->ds_def, ds_def_t,
                 rrd->stat_head->ds_cnt);
  
@@ -251,7 +231,7 @@ Index: src/rrd_open.c
      /* the rra_def will be needed soonish, so hint accordingly */
      madvise(data + PAGE_START(offset),
              sizeof(rra_def_t) * rrd->stat_head->rra_cnt, MADV_WILLNEED);
-@@ -354,7 +354,7 @@
+@@ -361,7 +361,7 @@
              rrd_set_error("live_head_t malloc");
              goto out_close;
          }
@@ -260,7 +240,7 @@ Index: src/rrd_open.c
          /* the live_head will be needed soonish, so hint accordingly */
          madvise(data + PAGE_START(offset), sizeof(time_t), MADV_WILLNEED);
  #endif
-@@ -364,7 +364,7 @@
+@@ -371,7 +371,7 @@
          rrd->live_head->last_up = *rrd->legacy_last_up;
          rrd->live_head->last_up_usec = 0;
      } else {
@@ -269,7 +249,7 @@ Index: src/rrd_open.c
          /* the live_head will be needed soonish, so hint accordingly */
          madvise(data + PAGE_START(offset),
                  sizeof(live_head_t), MADV_WILLNEED);
-@@ -535,7 +535,7 @@
+@@ -542,7 +542,7 @@
                         + rrd->rra_ptr[i].cur_row
                         * rrd->stat_head->ds_cnt * sizeof(rrd_value_t));
          if (active_block > dontneed_start) {
@@ -278,7 +258,7 @@ Index: src/rrd_open.c
              madvise(rrd_simple_file->file_start + dontneed_start,
                      active_block - dontneed_start - 1, MADV_DONTNEED);
  #endif
-@@ -560,7 +560,7 @@
+@@ -567,7 +567,7 @@
      }
  
      if (dontneed_start < rrd_file->file_len) {
