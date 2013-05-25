@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      4.49
-Release:      20130419
+Version:      4.50
+Release:      20130525
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
