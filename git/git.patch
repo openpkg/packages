@@ -1,6 +1,6 @@
 Index: cogito-0.18.2/Makefile
 --- cogito-0.18.2/Makefile.orig	2006-11-17 01:37:24.000000000 +0100
-+++ cogito-0.18.2/Makefile	2012-06-18 16:02:16.000000000 +0200
++++ cogito-0.18.2/Makefile	2013-05-25 12:53:56.093583098 +0200
 @@ -2,8 +2,8 @@
  prefix="$(HOME)"
  
@@ -14,7 +14,7 @@ Index: cogito-0.18.2/Makefile
  
 Index: gc-utils/doc/Makefile
 --- gc-utils/doc/Makefile.orig	2008-08-01 17:39:15.000000000 +0200
-+++ gc-utils/doc/Makefile	2012-06-18 16:02:16.000000000 +0200
++++ gc-utils/doc/Makefile	2013-05-25 12:53:56.093583098 +0200
 @@ -29,17 +29,17 @@
  
  .PHONY: gen install clean uninstall
@@ -37,10 +37,10 @@ Index: gc-utils/doc/Makefile
  endif
  
  uninstall:
-Index: git-1.8.2.3/Documentation/Makefile
---- git-1.8.2.3/Documentation/Makefile.orig	2012-06-18 00:01:30.000000000 +0200
-+++ git-1.8.2.3/Documentation/Makefile	2012-06-18 16:02:16.000000000 +0200
-@@ -56,10 +56,10 @@
+Index: git-1.8.3/Documentation/Makefile
+--- git-1.8.3/Documentation/Makefile.orig	2013-05-24 21:15:35.000000000 +0200
++++ git-1.8.3/Documentation/Makefile	2013-05-25 12:53:56.093583098 +0200
+@@ -101,10 +101,10 @@
  infodir?=$(prefix)/share/info
  MAKEINFO=makeinfo
  INSTALL_INFO=install-info
@@ -53,13 +53,13 @@ Index: git-1.8.2.3/Documentation/Makefile
  endif
  
  -include ../config.mak.autogen
-Index: git-1.8.2.3/Makefile
---- git-1.8.2.3/Makefile.orig	2012-06-18 00:01:30.000000000 +0200
-+++ git-1.8.2.3/Makefile	2012-06-18 16:02:16.000000000 +0200
-@@ -339,12 +339,12 @@
+Index: git-1.8.3/Makefile
+--- git-1.8.3/Makefile.orig	2013-05-24 21:15:35.000000000 +0200
++++ git-1.8.3/Makefile	2013-05-25 12:54:51.433575537 +0200
+@@ -374,12 +374,12 @@
  bindir = $(prefix)/$(bindir_relative)
- mandir = share/man
- infodir = share/info
+ mandir = $(prefix)/share/man
+ infodir = $(prefix)/share/info
 -gitexecdir = libexec/git-core
 +gitexecdir = libexec/git
  mergetoolsdir = $(gitexecdir)/mergetools
@@ -68,10 +68,10 @@ Index: git-1.8.2.3/Makefile
  localedir = $(sharedir)/locale
 -template_dir = share/git-core/templates
 +template_dir = share/git/templates
- htmldir = share/doc/git-doc
+ htmldir = $(prefix)/share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -1455,10 +1455,10 @@
+@@ -1089,10 +1089,10 @@
  else
  	ifdef CURLDIR
  		# Try "-Wl,-rpath=$(CURLDIR)/$(lib)" in such a case.
@@ -84,8 +84,8 @@ Index: git-1.8.2.3/Makefile
 +		CURL_LIBCURL = -lcurl -lssl -lcrypto
  	endif
  	ifdef NEEDS_SSL_WITH_CURL
- 		CURL_LIBCURL +=	-lssl
-@@ -2553,6 +2553,12 @@
+ 		CURL_LIBCURL += -lssl
+@@ -2297,6 +2297,12 @@
  	$(INSTALL) $(ALL_PROGRAMS) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(install_bindir_programs) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -98,10 +98,10 @@ Index: git-1.8.2.3/Makefile
  	$(MAKE) -C templates DESTDIR='$(DESTDIR_SQ)' install
  	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
  	$(INSTALL) -m 644 mergetools/* '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
-Index: git-1.8.2.3/config.mak.in
---- git-1.8.2.3/config.mak.in.orig	2012-06-18 00:01:30.000000000 +0200
-+++ git-1.8.2.3/config.mak.in	2012-06-18 16:02:16.000000000 +0200
-@@ -15,9 +15,9 @@
+Index: git-1.8.3/config.mak.in
+--- git-1.8.3/config.mak.in.orig	2013-05-24 21:15:35.000000000 +0200
++++ git-1.8.3/config.mak.in	2013-05-25 12:53:56.093583098 +0200
+@@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
  bindir = @bindir@
@@ -111,12 +111,12 @@ Index: git-1.8.2.3/config.mak.in
 -template_dir = @datadir@/git-core/templates
 +template_dir = @datadir@/git/templates
  sysconfdir = @sysconfdir@
+ docdir = @docdir@
  
- mandir=@mandir@
-Index: git-1.8.2.3/perl/Makefile.PL
---- git-1.8.2.3/perl/Makefile.PL.orig	2012-06-18 00:01:30.000000000 +0200
-+++ git-1.8.2.3/perl/Makefile.PL	2012-06-18 16:02:16.000000000 +0200
-@@ -55,5 +55,6 @@
+Index: git-1.8.3/perl/Makefile.PL
+--- git-1.8.3/perl/Makefile.PL.orig	2013-05-24 21:15:35.000000000 +0200
++++ git-1.8.3/perl/Makefile.PL	2013-05-25 12:53:56.093583098 +0200
+@@ -58,5 +58,6 @@
  	PM		=> \%pm,
  	PM_FILTER	=> qq[\$(PERL) -pe "s<\\Q++LOCALEDIR++\\E><$localedir>"],
  	MAKEFILE	=> 'perl.mak',
@@ -124,20 +124,20 @@ Index: git-1.8.2.3/perl/Makefile.PL
 +	INSTALLDIRS	=> 'vendor',
 +	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3'
  );
-Index: git-1.8.2.3/sha1_file.c
---- git-1.8.2.3/sha1_file.c.orig	2012-06-18 00:01:30.000000000 +0200
-+++ git-1.8.2.3/sha1_file.c	2012-06-18 16:32:16.000000000 +0200
-@@ -20,6 +20,7 @@
- #include "sha1-lookup.h"
+Index: git-1.8.3/sha1_file.c
+--- git-1.8.3/sha1_file.c.orig	2013-05-24 21:15:35.000000000 +0200
++++ git-1.8.3/sha1_file.c	2013-05-25 12:55:12.693667152 +0200
+@@ -22,6 +22,7 @@
  #include "bulk-checkin.h"
  #include "streaming.h"
+ #include "dir.h"
 +#include <sys/resource.h>
  
  #ifndef O_NOATIME
  #if defined(__linux__) && (defined(__i386__) || defined(__PPC__))
-Index: git-1.8.2.3/templates/Makefile
---- git-1.8.2.3/templates/Makefile.orig	2012-06-18 00:01:30.000000000 +0200
-+++ git-1.8.2.3/templates/Makefile	2012-06-18 16:02:16.000000000 +0200
+Index: git-1.8.3/templates/Makefile
+--- git-1.8.3/templates/Makefile.orig	2013-05-24 21:15:35.000000000 +0200
++++ git-1.8.3/templates/Makefile	2013-05-25 12:53:56.093583098 +0200
 @@ -8,7 +8,7 @@
  TAR ?= tar
  RM ?= rm -f
@@ -149,7 +149,7 @@ Index: git-1.8.2.3/templates/Makefile
  ifndef SHELL_PATH
 Index: stgit-0.14.3/setup.py
 --- stgit-0.14.3/setup.py.orig	2008-06-09 00:26:03.000000000 +0200
-+++ stgit-0.14.3/setup.py	2012-06-18 16:02:16.000000000 +0200
++++ stgit-0.14.3/setup.py	2013-05-25 12:53:56.093583098 +0200
 @@ -61,10 +61,10 @@
        long_description = 'Push/pop utility on top of GIT',
        scripts = ['stg'],
@@ -167,7 +167,7 @@ Index: stgit-0.14.3/setup.py
                      ('share/doc/stgit', glob.glob('doc/*.txt'))]
 Index: stgit-0.14.3/stg
 --- stgit-0.14.3/stg.orig	2006-04-07 23:38:54.000000000 +0200
-+++ stgit-0.14.3/stg	2012-06-18 16:02:16.000000000 +0200
++++ stgit-0.14.3/stg	2013-05-25 12:53:56.103616377 +0200
 @@ -26,12 +26,13 @@
  # It is assumed that the user installed StGIT using the --prefix= option
  prefix, bin = os.path.split(sys.path[0])
