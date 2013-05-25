@@ -1,31 +1,31 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2010-03-31 02:12:14.000000000 +0200
-+++ src/Makefile.in	2010-03-31 09:56:11.000000000 +0200
-@@ -91,7 +91,7 @@
- tests_seek_whence_OBJECTS = $(am_tests_seek_whence_OBJECTS)
- am_tests_text_OBJECTS = text.$(OBJEXT) compat.$(OBJEXT)
- tests_text_OBJECTS = $(am_tests_text_OBJECTS)
+--- src/Makefile.in.orig	2013-05-20 14:46:06.000000000 +0200
++++ src/Makefile.in	2013-05-25 16:46:16.553582171 +0200
+@@ -121,7 +121,7 @@
+ am__v_at_ = $(am__v_at_@AM_DEFAULT_V@)
+ am__v_at_0 = @
+ am__v_at_1 = 
 -DEFAULT_INCLUDES = -I.@am__isrc@
 +DEFAULT_INCLUDES = -I.@am__isrc@ -I. -I$(top_srcdir)/libltdl
  depcomp = $(SHELL) $(top_srcdir)/build/depcomp
  am__depfiles_maybe = depfiles
  am__mv = mv -f
-@@ -352,7 +352,7 @@
- top_srcdir = @top_srcdir@
- AM_CPPFLAGS = -DPKGLIBDIR="\"$(pkglibdir)\""
+@@ -421,7 +421,7 @@
+ AM_CPPFLAGS = -DPKGLIBDIR="\"$(pkglibdir)\"" $(LTDLINCL) \
+ 	-I$(top_builddir)/src/libmpg123 -I$(top_srcdir)/src/libmpg123
  mpg123_LDADD = $(LIBLTDL) libmpg123/libmpg123.la @MODULE_OBJ@ @OUTPUT_OBJ@ @OUTPUT_LIBS@
 -mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ @OUTPUT_LDFLAGS@
 +mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ @OUTPUT_LDFLAGS@ -static
- # Just mpg123_INCLUDES has no effect on build! Trying that before reverting to AM_CPPFLAGS.
- INCLUDES = $(LTDLINCL) -I$(top_builddir)/src/libmpg123 -I$(top_srcdir)/src/libmpg123
  # libltdl is not mentioned here... it's not that trivial
+ mpg123_DEPENDENCIES = @OUTPUT_OBJ@ @MODULE_OBJ@ libmpg123/libmpg123.la
+ SUBDIRS = output libmpg123
 Index: src/output/Makefile.in
---- src/output/Makefile.in.orig	2010-03-31 02:12:14.000000000 +0200
-+++ src/output/Makefile.in	2010-03-31 09:52:06.000000000 +0200
-@@ -316,7 +316,7 @@
- 	$(CFLAGS) $(output_win32_la_LDFLAGS) $(LDFLAGS) -o $@
- @HAVE_MODULES_TRUE@@HAVE_WIN32_TRUE@am_output_win32_la_rpath = -rpath \
- @HAVE_MODULES_TRUE@@HAVE_WIN32_TRUE@	$(pkglibdir)
+--- src/output/Makefile.in.orig	2013-05-20 14:46:06.000000000 +0200
++++ src/output/Makefile.in	2013-05-25 16:46:37.463587391 +0200
+@@ -376,7 +376,7 @@
+ am__v_at_ = $(am__v_at_@AM_DEFAULT_V@)
+ am__v_at_0 = @
+ am__v_at_1 = 
 -DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/src
 +DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/src -I$(top_srcdir)/libltdl
  depcomp = $(SHELL) $(top_srcdir)/build/depcomp
