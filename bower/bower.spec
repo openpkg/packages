@@ -41,6 +41,7 @@ Release:      20130525
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
 Source1:      bower.sh
+Patch0:       bower.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -66,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node, git
 
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
 

@@ -1,0 +1,14 @@
+Index: node_modules/bower/node_modules/tmp/lib/tmp.js
+--- node_modules/bower/node_modules/tmp/lib/tmp.js.orig	2013-04-19 20:30:10.000000000 +0200
++++ node_modules/bower/node_modules/tmp/lib/tmp.js	2013-05-25 18:58:33.853633688 +0200
+@@ -253,8 +253,9 @@
+   _gracefulCleanup = true;
+ }
+ 
+-process.addListener('uncaughtException', function _uncaughtExceptionThrown() {
++process.addListener('uncaughtException', function _uncaughtExceptionThrown(err) {
+   _uncaughtException = true;
++  console.log("ERROR: " + err);
+ });
+ 
+ process.addListener('exit', _garbageCollector);
