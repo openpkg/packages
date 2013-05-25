@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      0.10.7
-Release:      20130518
+Version:      0.10.8
+Release:      20130525
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
