@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache Software License
-Version:      3.0.4
-Release:      20120121
+Version:      3.0.5
+Release:      20130525
 
 #   list of sources
 Source0:      http://www.apache.org/dist/maven/binaries/apache-maven-%{version}-bin.tar.gz
