@@ -286,3 +286,43 @@ Index: tools/install.py
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
  def run(args):
+Index: deps/npm/lib/cache.js
+--- deps/npm/lib/cache.js.orig	2013-05-25 00:06:33.000000000 +0200
++++ deps/npm/lib/cache.js	2013-05-27 08:29:15.103726780 +0200
+@@ -934,12 +934,7 @@
+       return cb(er, cacheStat)
+     }
+ 
+-    if (!made) return cb(er, cacheStat)
+-
+-    // ensure that the ownership is correct.
+-    chownr(made, cacheStat.uid, cacheStat.gid, function (er) {
+-      return cb(er, cacheStat)
+-    })
++    cb(er, cacheStat)
+   }
+ }
+ 
+@@ -1073,8 +1068,8 @@
+                 && typeof gid === "number"
+                 && parseInt(uid, 10) === uid
+                 && parseInt(gid, 10) === gid) {
+-              log.verbose("chown", f, [uid, gid])
+-              fs.chown(f, uid, gid, cb)
++              log.verbose("chown", "skipping")
++              cb()
+             } else {
+               log.verbose("chown", "skip for invalid uid/gid", [f, uid, gid])
+               cb()
+@@ -1125,10 +1120,7 @@
+           // a number, then just move on.  chown would fail anyway.
+           if (!cs || isNaN(cs.uid) || isNaN(cs.gid)) return cb()
+ 
+-          chownr(made || tgz, cs.uid, cs.gid, function (er) {
+-            if (er) return cb(er)
+-            addLocalTarball(tgz, name, shasum, cb)
+-          })
++          addLocalTarball(tgz, name, shasum, cb)
+         })
+       })
+     })
