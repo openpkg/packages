@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT-style
-Version:      1.6
-Release:      20130505
+Version:      1.7
+Release:      20130527
 
 #   list of sources
 Source0:      http://tamentis.com/projects/prwd/files/prwd-%{version}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        prwd $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/prwd $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         prwd.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
