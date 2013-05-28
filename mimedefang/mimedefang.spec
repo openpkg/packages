@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.71
-Release:      20100819
+Version:      2.74
+Release:      20130528
 
 #   package options
 %option       with_clamav    no
@@ -77,6 +77,7 @@ PreReq:       clamav
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/mimedefang \
         --with-confsubdir="" \
         --with-sendmail=%{l_prefix}/sbin/sendmail \
@@ -108,11 +109,11 @@ PreReq:       clamav
 %endif
 
     #   build program
-    %{l_make} %{l_mflags} install RPM_INSTALL_ROOT=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags}
 
 %install
     #   install program
-    %{l_make} %{l_mflags} install RPM_INSTALL_ROOT=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
