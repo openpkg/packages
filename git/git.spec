@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20130525
+Release:      20130528
 
 #   package options
 %option       with_doc     no
@@ -157,10 +157,10 @@ PreReq:       subversion-perl
       ( echo "ac_cv_header_libintl_h=no"
       ) >config.cache
       CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
+      CFLAGS="%{l_cflags -O} `curl-config --cflags`" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
-      LIBS="-lssl -lcrypto -lz" \
+      LIBS="`curl-config --libs` -lssl -lcrypto -lz" \
       ./configure \
           --cache-file=./config.cache \
           --prefix=%{l_prefix} \
