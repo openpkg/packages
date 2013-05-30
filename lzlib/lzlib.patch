@@ -1,12 +1,18 @@
 Index: Makefile.in
---- Makefile.in.orig	2010-01-30 20:11:21.000000000 +0100
-+++ Makefile.in	2010-02-16 08:49:47.000000000 +0100
-@@ -92,7 +92,7 @@
+--- Makefile.in.orig	2013-05-09 01:30:09.000000000 +0200
++++ Makefile.in	2013-05-30 10:34:47.323585526 +0200
+@@ -86,12 +86,12 @@
  	$(INSTALL_DATA) ./lib$(libname).a "$(DESTDIR)$(libdir)/lib$(libname).a"
  	if [ -n "$(progname_shared)" ] ; then \
  	  $(INSTALL_PROGRAM) ./lib$(libname).so.$(pkgversion) "$(DESTDIR)$(libdir)/lib$(libname).so.$(pkgversion)" ; \
 -	  if [ -e "$(DESTDIR)$(libdir)/lib$(libname).so.$(soversion)" ] ; then \
 +	  if [ -f "$(DESTDIR)$(libdir)/lib$(libname).so.$(soversion)" ] ; then \
- 	    run_ldconfig=no ; rm -f "$(DESTDIR)$(libdir)/lib$(libname).so.$(soversion)" ; \
+ 	    rm -f "$(DESTDIR)$(libdir)/lib$(libname).so.$(soversion)" ; \
+ 	    run_ldconfig=no ; \
  	  else run_ldconfig=yes ; \
  	  fi ; \
+-	  if [ -e "$(DESTDIR)$(libdir)/lib$(libname).so" ] ; then \
++	  if [ -f "$(DESTDIR)$(libdir)/lib$(libname).so" ] ; then \
+ 	    rm -f "$(DESTDIR)$(libdir)/lib$(libname).so" ; \
+ 	  fi ; \
+ 	  cd "$(DESTDIR)$(libdir)" && ln -s lib$(libname).so.$(pkgversion) lib$(libname).so ; \
