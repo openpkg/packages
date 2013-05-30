@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      1.7.9
-Release:      20111124
+Version:      1.8.0
+Release:      20130530
 
 #   list of sources
-Source0:      http://www.openwall.com/john/g/john-%{version}.tar.gz
+Source0:      http://www.openwall.com/john/j/john-%{version}.tar.gz
 Patch0:       john.patch
 
 #   build information

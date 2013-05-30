@@ -1,7 +1,7 @@
 Index: src/params.h
---- src/params.h.orig	2011-11-23 12:08:11.000000000 +0100
-+++ src/params.h	2011-11-24 09:04:33.000000000 +0100
-@@ -70,15 +70,15 @@
+--- src/params.h.orig	2013-05-30 05:32:02.000000000 +0200
++++ src/params.h	2013-05-30 16:04:25.733613416 +0200
+@@ -75,15 +75,15 @@
   * notes above.
   */
  #ifndef JOHN_SYSTEMWIDE
@@ -20,16 +20,3 @@ Index: src/params.h
  #endif
  #define JOHN_PRIVATE_HOME		"~/.john"
  #endif
-Index: src/recovery.c
---- src/recovery.c.orig	2011-03-20 16:02:41.000000000 +0100
-+++ src/recovery.c	2011-11-24 09:04:49.000000000 +0100
-@@ -3,7 +3,9 @@
-  * Copyright (c) 1996-2003,2005,2006,2009,2010 by Solar Designer
-  */
- 
-+#ifndef __FreeBSD__
- #define _XOPEN_SOURCE 500 /* for fdopen(3), fileno(3), fsync(2), ftruncate(2) */
-+#endif
- #include <stdio.h>
- #include <unistd.h>
- #include <sys/types.h>
