@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      LGPL
-Version:      0.17.0
-Release:      20120612
+Version:      0.18.0
+Release:      20130530
 
 #   list of sources
-Source0:      https://github.com/downloads/libgit2/libgit2/libgit2-%{version}.tar.gz
+Source0:      https://github.com/libgit2/libgit2/archive/v%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake
