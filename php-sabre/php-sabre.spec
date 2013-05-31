@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.8.5
-Release:      20130412
+Release:      20130531
 
 #   list of sources
 Source0:      http://sabredav.googlecode.com/files/SabreDAV-%{version}.zip
