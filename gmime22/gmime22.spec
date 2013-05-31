@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20130531
 
 #   package options
 %option       with_perl  no
@@ -92,7 +92,6 @@ PreReq:       perl
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/gmime \
-        --with-glib-prefix=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
         --disable-gtk-doc \
         --disable-mono \
