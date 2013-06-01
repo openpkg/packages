@@ -1,6 +1,6 @@
 Index: servconf.c
 --- servconf.c.orig	2013-02-12 01:02:08.000000000 +0100
-+++ servconf.c	2013-04-20 09:59:36.137475035 +0200
++++ servconf.c	2013-06-01 13:34:12.663668590 +0200
 @@ -146,6 +146,12 @@
  	options->ip_qos_interactive = -1;
  	options->ip_qos_bulk = -1;
@@ -131,8 +131,8 @@ Index: servconf.c
  	 * These options can contain %X options expanded at
  	 * connect time, so that you can specify paths like:
 Index: servconf.h
---- servconf.h.orig	2013-04-20 09:55:10.022706000 +0200
-+++ servconf.h	2013-04-20 09:59:49.592823322 +0200
+--- servconf.h.orig	2013-01-09 05:56:45.000000000 +0100
++++ servconf.h	2013-06-01 13:34:12.663668590 +0200
 @@ -48,6 +48,19 @@
  #define FORWARD_LOCAL		(1<<1)
  #define FORWARD_ALLOW		(FORWARD_REMOTE|FORWARD_LOCAL)
@@ -168,7 +168,7 @@ Index: servconf.h
  /* Information about the incoming connection as used by Match */
 Index: session.c
 --- session.c.orig	2013-03-15 01:22:37.000000000 +0100
-+++ session.c	2013-04-20 09:59:12.502725282 +0200
++++ session.c	2013-06-01 13:34:12.663668590 +0200
 @@ -158,6 +158,15 @@
  
  static int is_child = 0;
@@ -255,7 +255,7 @@ Index: session.c
  		snprintf(buf, sizeof buf, "%.200s/.ssh/environment",
 Index: sftp-server.8
 --- sftp-server.8.orig	2013-01-09 05:58:22.000000000 +0100
-+++ sftp-server.8	2013-04-20 09:59:12.502725282 +0200
++++ sftp-server.8	2013-06-01 13:34:12.673597482 +0200
 @@ -52,6 +52,20 @@
  .Cm Subsystem
  declaration.
@@ -279,7 +279,7 @@ Index: sftp-server.8
  .Pp
 Index: sftp-server.c
 --- sftp-server.c.orig	2013-01-09 05:58:22.000000000 +0100
-+++ sftp-server.c	2013-04-20 09:59:12.502725282 +0200
++++ sftp-server.c	2013-06-01 13:34:12.673597482 +0200
 @@ -59,6 +59,12 @@
  /* Our verbosity */
  LogLevel log_level = SYSLOG_LEVEL_ERROR;
@@ -570,7 +570,7 @@ Index: sftp-server.c
  	setmode(out, O_BINARY);
 Index: sshd_config.5
 --- sshd_config.5.orig	2013-02-12 01:02:09.000000000 +0100
-+++ sshd_config.5	2013-04-20 09:59:12.502725282 +0200
++++ sshd_config.5	2013-06-01 13:34:12.673597482 +0200
 @@ -704,6 +704,10 @@
  DEBUG and DEBUG1 are equivalent.
  DEBUG2 and DEBUG3 each specify higher levels of debugging output.
@@ -622,7 +622,7 @@ Index: sshd_config.5
  .Xr sshd 8
 Index: sshd_config
 --- sshd_config.orig	2013-02-12 01:02:09.000000000 +0100
-+++ sshd_config	2013-04-20 09:59:12.502725282 +0200
++++ sshd_config	2013-06-01 13:34:12.673597482 +0200
 @@ -120,6 +120,17 @@
  # override default of no subsystems
  Subsystem	sftp	/usr/libexec/sftp-server

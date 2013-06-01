@@ -1,6 +1,6 @@
 Index: clientloop.c
 --- clientloop.c.orig	2013-01-09 05:55:51.000000000 +0100
-+++ clientloop.c	2013-04-20 10:00:04.896944774 +0200
++++ clientloop.c	2013-06-01 13:34:21.893633276 +0200
 @@ -158,6 +158,7 @@
  static u_int buffer_high;	/* Soft max buffer size. */
  static int connection_in;	/* Connection to server (input). */
@@ -78,8 +78,8 @@ Index: clientloop.c
  	/* Initialize variables. */
  	escape_pending1 = 0;
 Index: readconf.c
---- readconf.c.orig	2011-10-02 09:59:03.000000000 +0200
-+++ readconf.c	2013-04-20 10:00:04.902728546 +0200
+--- readconf.c.orig	2013-04-05 02:18:58.000000000 +0200
++++ readconf.c	2013-06-01 13:34:21.893633276 +0200
 @@ -120,7 +120,7 @@
  	oUser, oHost, oEscapeChar, oRhostsRSAAuthentication, oProxyCommand,
  	oGlobalKnownHostsFile, oUserKnownHostsFile, oConnectionAttempts,
@@ -97,7 +97,7 @@ Index: readconf.c
  	{ "numberofpasswordprompts", oNumberOfPasswordPrompts },
  	{ "loglevel", oLogLevel },
  	{ "dynamicforward", oDynamicForward },
-@@ -531,6 +532,10 @@
+@@ -551,6 +552,10 @@
  		intptr = &options->no_host_authentication_for_localhost;
  		goto parse_flag;
  
@@ -108,7 +108,7 @@ Index: readconf.c
  	case oNumberOfPasswordPrompts:
  		intptr = &options->number_of_password_prompts;
  		goto parse_int;
-@@ -1150,6 +1155,7 @@
+@@ -1169,6 +1174,7 @@
  	options->strict_host_key_checking = -1;
  	options->compression = -1;
  	options->tcp_keep_alive = -1;
@@ -116,7 +116,7 @@ Index: readconf.c
  	options->compression_level = -1;
  	options->port = -1;
  	options->address_family = -1;
-@@ -1259,6 +1265,8 @@
+@@ -1278,6 +1284,8 @@
  		options->compression = 0;
  	if (options->tcp_keep_alive == -1)
  		options->tcp_keep_alive = 1;
@@ -126,8 +126,8 @@ Index: readconf.c
  		options->compression_level = 6;
  	if (options->port == -1)
 Index: readconf.h
---- readconf.h.orig	2011-10-02 09:59:03.000000000 +0200
-+++ readconf.h	2013-04-20 10:00:04.902728546 +0200
+--- readconf.h.orig	2013-04-05 02:18:58.000000000 +0200
++++ readconf.h	2013-06-01 13:34:21.893633276 +0200
 @@ -63,6 +63,9 @@
  	int     tcp_keep_alive;	/* Set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
@@ -140,7 +140,7 @@ Index: readconf.h
  	int     port;		/* Port to connect. */
 Index: servconf.c
 --- servconf.c.orig	2013-02-12 01:02:08.000000000 +0100
-+++ servconf.c	2013-04-20 10:00:04.902728546 +0200
++++ servconf.c	2013-06-01 13:34:21.893633276 +0200
 @@ -90,6 +90,8 @@
  	options->xauth_location = NULL;
  	options->strict_modes = -1;
@@ -195,8 +195,8 @@ Index: servconf.c
  		intptr = &options->permit_empty_passwd;
  		goto parse_flag;
 Index: servconf.h
---- servconf.h.orig	2013-04-20 09:55:10.022706000 +0200
-+++ servconf.h	2013-04-20 10:00:04.902728546 +0200
+--- servconf.h.orig	2013-01-09 05:56:45.000000000 +0100
++++ servconf.h	2013-06-01 13:34:21.893633276 +0200
 @@ -85,6 +85,10 @@
  	int     tcp_keep_alive;	/* If true, set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
@@ -210,7 +210,7 @@ Index: servconf.h
  	char   *kex_algorithms;	/* SSH2 kex methods in order of preference. */
 Index: serverloop.c
 --- serverloop.c.orig	2012-12-07 03:07:47.000000000 +0100
-+++ serverloop.c	2013-04-20 10:00:04.902728546 +0200
++++ serverloop.c	2013-06-01 13:34:21.893633276 +0200
 @@ -107,6 +107,8 @@
  static int connection_closed = 0;	/* Connection to client closed. */
  static u_int buffer_high;	/* "Soft" max buffer size. */
@@ -383,7 +383,7 @@ Index: serverloop.c
  			channel_after_select(readset, writeset);
 Index: ssh.1
 --- ssh.1.orig	2012-10-05 03:02:40.000000000 +0200
-+++ ssh.1	2013-04-20 10:00:04.902728546 +0200
++++ ssh.1	2013-06-01 13:34:21.893633276 +0200
 @@ -434,6 +434,7 @@
  .It GSSAPIAuthentication
  .It GSSAPIDelegateCredentials
@@ -394,7 +394,7 @@ Index: ssh.1
  .It HostKeyAlgorithms
 Index: ssh_config.5
 --- ssh_config.5.orig	2013-01-09 06:12:19.000000000 +0100
-+++ ssh_config.5	2013-04-20 10:00:04.902728546 +0200
++++ ssh_config.5	2013-06-01 13:34:21.893633276 +0200
 @@ -552,6 +552,23 @@
  will not be converted automatically,
  but may be manually hashed using
@@ -421,7 +421,7 @@ Index: ssh_config.5
  authentication.
 Index: sshd_config.5
 --- sshd_config.5.orig	2013-02-12 01:02:09.000000000 +0100
-+++ sshd_config.5	2013-04-20 10:00:04.902728546 +0200
++++ sshd_config.5	2013-06-01 13:34:21.893633276 +0200
 @@ -1169,6 +1169,30 @@
  sent by the server upon connection.
  The default is

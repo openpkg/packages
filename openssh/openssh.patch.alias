@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2012-12-02 23:53:20.000000000 +0100
-+++ auth1.c	2013-04-20 09:55:10.015846813 +0200
++++ auth1.c	2013-06-01 13:32:45.073651039 +0200
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -50,7 +50,7 @@ Index: auth1.c
  
 Index: auth2.c
 --- auth2.c.orig	2012-12-02 23:53:20.000000000 +0100
-+++ auth2.c	2013-04-20 09:55:10.015846813 +0200
++++ auth2.c	2013-06-01 13:32:45.073651039 +0200
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -100,7 +100,7 @@ Index: auth2.c
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
 --- servconf.c.orig	2013-02-12 01:02:08.000000000 +0100
-+++ servconf.c	2013-04-20 09:55:42.912802747 +0200
++++ servconf.c	2013-06-01 13:33:16.016994560 +0200
 @@ -146,6 +146,9 @@
  	options->ip_qos_interactive = -1;
  	options->ip_qos_bulk = -1;
@@ -111,16 +111,16 @@ Index: servconf.c
  }
  
  void
-@@ -336,6 +339,9 @@
+@@ -335,6 +338,9 @@
+ 	sKexAlgorithms, sIPQoS, sVersionAddendum,
  	sAuthorizedKeysCommand, sAuthorizedKeysCommandUser,
  	sAuthenticationMethods,
- 	sDeprecated, sUnsupported
 +#ifdef USE_ALIAS
 +	sAlias,
 +#endif
+ 	sDeprecated, sUnsupported
  } ServerOpCodes;
  
- #define SSHCFG_GLOBAL	0x01	/* allowed in main section of sshd_config */
 @@ -463,6 +469,9 @@
  	{ "authorizedkeyscommanduser", sAuthorizedKeysCommandUser, SSHCFG_ALL },
  	{ "versionaddendum", sVersionAddendum, SSHCFG_GLOBAL },
@@ -159,8 +159,8 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2013-04-20 09:55:10.022706000 +0200
-+++ servconf.h	2013-04-20 09:56:00.732739147 +0200
+--- servconf.h.orig	2013-01-09 05:56:45.000000000 +0100
++++ servconf.h	2013-06-01 13:32:45.083610730 +0200
 @@ -180,6 +180,14 @@
  
  	u_int	num_auth_methods;
@@ -178,7 +178,7 @@ Index: servconf.h
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
 --- sshd_config.5.orig	2013-02-12 01:02:09.000000000 +0100
-+++ sshd_config.5	2013-04-20 09:55:10.022706674 +0200
++++ sshd_config.5	2013-06-01 13:32:45.083610730 +0200
 @@ -103,6 +103,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install

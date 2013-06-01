@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2013-03-07 16:37:13.000000000 +0100
-+++ Makefile.in	2013-04-20 09:56:45.722789453 +0200
++++ Makefile.in	2013-06-01 13:33:48.654058640 +0200
 @@ -93,7 +93,7 @@
  	sftp-server.o sftp-common.o \
  	roaming_common.o roaming_serv.o \
@@ -11,8 +11,8 @@ Index: Makefile.in
  MANPAGES	= moduli.5.out scp.1.out ssh-add.1.out ssh-agent.1.out ssh-keygen.1.out ssh-keyscan.1.out ssh.1.out sshd.8.out sftp-server.8.out sftp.1.out ssh-keysign.8.out ssh-pkcs11-helper.8.out sshd_config.5.out ssh_config.5.out
  MANPAGES_IN	= moduli.5 scp.1 ssh-add.1 ssh-agent.1 ssh-keygen.1 ssh-keyscan.1 ssh.1 sshd.8 sftp-server.8 sftp.1 ssh-keysign.8 ssh-pkcs11-helper.8 sshd_config.5 ssh_config.5
 Index: README.lpk
---- README.lpk.orig	2013-04-20 09:56:45.722789453 +0200
-+++ README.lpk	2013-04-20 09:56:45.722789453 +0200
+--- README.lpk.orig	2013-06-01 13:33:48.654058640 +0200
++++ README.lpk	2013-06-01 13:33:48.654058640 +0200
 @@ -0,0 +1,267 @@
 +OpenSSH LDAP PUBLIC KEY PATCH 
 +Copyright (c) 2003 Eric AUGE (eau@phear.org)
@@ -283,7 +283,7 @@ Index: README.lpk
 +  - Andrea Barisani <andrea@inversepath.com>
 Index: auth-rsa.c
 --- auth-rsa.c.orig	2012-10-30 22:58:59.000000000 +0100
-+++ auth-rsa.c	2013-04-20 09:56:45.722789453 +0200
++++ auth-rsa.c	2013-06-01 13:33:48.654058640 +0200
 @@ -170,6 +170,93 @@
  	FILE *f;
  	u_long linenum = 0;
@@ -380,7 +380,7 @@ Index: auth-rsa.c
  	if ((f = auth_openkeyfile(file, pw, options.strict_modes)) == NULL)
 Index: auth2-pubkey.c
 --- auth2-pubkey.c.orig	2013-02-15 00:28:56.000000000 +0100
-+++ auth2-pubkey.c	2013-04-20 09:58:25.042685083 +0200
++++ auth2-pubkey.c	2013-06-01 13:33:48.654058640 +0200
 @@ -65,6 +65,10 @@
  #include "authfile.h"
  #include "match.h"
@@ -470,8 +470,8 @@ Index: auth2-pubkey.c
  		char *cp, *key_options = NULL;
  
 Index: config.h.in
---- config.h.in.orig	2013-03-22 00:38:18.000000000 +0100
-+++ config.h.in	2013-04-20 09:56:45.722789453 +0200
+--- config.h.in.orig	2013-05-16 03:35:08.000000000 +0200
++++ config.h.in	2013-06-01 13:33:48.654058640 +0200
 @@ -636,6 +636,9 @@
  /* Define to 1 if you have the <linux/seccomp.h> header file. */
  #undef HAVE_LINUX_SECCOMP_H
@@ -484,7 +484,7 @@ Index: config.h.in
  
 Index: configure.ac
 --- configure.ac.orig	2013-03-20 02:55:15.000000000 +0100
-+++ configure.ac	2013-04-20 09:56:45.722789453 +0200
++++ configure.ac	2013-06-01 13:33:48.654058640 +0200
 @@ -1509,6 +1509,37 @@
  	esac ]
  )
@@ -532,8 +532,8 @@ Index: configure.ac
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: configure
---- configure.orig	2013-03-22 00:38:28.000000000 +0100
-+++ configure	2013-04-20 09:56:45.722789453 +0200
+--- configure.orig	2013-05-16 03:35:15.000000000 +0200
++++ configure	2013-06-01 13:33:48.663587211 +0200
 @@ -727,6 +727,7 @@
  with_ldns
  with_libedit
@@ -617,8 +617,8 @@ Index: configure
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: ldapauth.c
---- ldapauth.c.orig	2013-04-20 09:56:45.732699632 +0200
-+++ ldapauth.c	2013-04-20 09:56:45.732699632 +0200
+--- ldapauth.c.orig	2013-06-01 13:33:48.663587211 +0200
++++ ldapauth.c	2013-06-01 13:33:48.663587211 +0200
 @@ -0,0 +1,579 @@
 +/* 
 + * $Id: openssh-lpk-4.3p1-0.3.7.patch,v 1.3 2006/04/18 15:29:09 eau Exp $
@@ -1200,8 +1200,8 @@ Index: ldapauth.c
 +
 +#endif /* WITH_LDAP_PUBKEY */
 Index: ldapauth.h
---- ldapauth.h.orig	2013-04-20 09:56:45.732699632 +0200
-+++ ldapauth.h	2013-04-20 09:56:45.732699632 +0200
+--- ldapauth.h.orig	2013-06-01 13:33:48.663587211 +0200
++++ ldapauth.h	2013-06-01 13:33:48.663587211 +0200
 @@ -0,0 +1,130 @@
 +/*
 + * $Id: openssh-lpk-4.3p1-0.3.7.patch,v 1.3 2006/04/18 15:29:09 eau Exp $ 
@@ -1334,8 +1334,8 @@ Index: ldapauth.h
 +
 +#endif
 Index: lpk-user-example.txt
---- lpk-user-example.txt.orig	2013-04-20 09:56:45.732699632 +0200
-+++ lpk-user-example.txt	2013-04-20 09:56:45.732699632 +0200
+--- lpk-user-example.txt.orig	2013-06-01 13:33:48.663587211 +0200
++++ lpk-user-example.txt	2013-06-01 13:33:48.663587211 +0200
 @@ -0,0 +1,117 @@
 +
 +Post to ML -> User Made Quick Install Doc.
@@ -1455,8 +1455,8 @@ Index: lpk-user-example.txt
 +
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Index: openssh-lpk_openldap.schema
---- openssh-lpk_openldap.schema.orig	2013-04-20 09:56:45.732699632 +0200
-+++ openssh-lpk_openldap.schema	2013-04-20 09:56:45.732699632 +0200
+--- openssh-lpk_openldap.schema.orig	2013-06-01 13:33:48.663587211 +0200
++++ openssh-lpk_openldap.schema	2013-06-01 13:33:48.663587211 +0200
 @@ -0,0 +1,19 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1478,8 +1478,8 @@ Index: openssh-lpk_openldap.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: openssh-lpk_sun.schema
---- openssh-lpk_sun.schema.orig	2013-04-20 09:56:45.732699632 +0200
-+++ openssh-lpk_sun.schema	2013-04-20 09:56:45.732699632 +0200
+--- openssh-lpk_sun.schema.orig	2013-06-01 13:33:48.663587211 +0200
++++ openssh-lpk_sun.schema	2013-06-01 13:33:48.663587211 +0200
 @@ -0,0 +1,21 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1504,7 +1504,7 @@ Index: openssh-lpk_sun.schema
 +	)
 Index: servconf.c
 --- servconf.c.orig	2013-02-12 01:02:08.000000000 +0100
-+++ servconf.c	2013-04-20 09:56:45.732699632 +0200
++++ servconf.c	2013-06-01 13:33:48.663587211 +0200
 @@ -51,6 +51,10 @@
  #include "hostfile.h"
  #include "auth.h"
@@ -1767,8 +1767,8 @@ Index: servconf.c
  	default:
  		fatal("%s line %d: Missing handler for opcode %s (%d)",
 Index: servconf.h
---- servconf.h.orig	2013-04-20 09:55:10.022706000 +0200
-+++ servconf.h	2013-04-20 09:56:45.732699632 +0200
+--- servconf.h.orig	2013-01-09 05:56:45.000000000 +0100
++++ servconf.h	2013-06-01 13:33:48.663587211 +0200
 @@ -16,6 +16,10 @@
  #ifndef SERVCONF_H
  #define SERVCONF_H
@@ -1792,7 +1792,7 @@ Index: servconf.h
  
 Index: sshd.c
 --- sshd.c.orig	2013-02-12 01:04:48.000000000 +0100
-+++ sshd.c	2013-04-20 09:58:44.312648641 +0200
++++ sshd.c	2013-06-01 13:33:48.663587211 +0200
 @@ -128,6 +128,10 @@
  int deny_severity;
  #endif /* LIBWRAP */
@@ -1824,7 +1824,7 @@ Index: sshd.c
  
 Index: sshd_config.5
 --- sshd_config.5.orig	2013-02-12 01:02:09.000000000 +0100
-+++ sshd_config.5	2013-04-20 09:56:45.732699632 +0200
++++ sshd_config.5	2013-06-01 13:33:48.663587211 +0200
 @@ -1240,6 +1240,62 @@
  program.
  The default is
@@ -1890,7 +1890,7 @@ Index: sshd_config.5
  .Xr sshd 8
 Index: sshd_config
 --- sshd_config.orig	2013-02-12 01:02:09.000000000 +0100
-+++ sshd_config	2013-04-20 09:56:45.732699632 +0200
++++ sshd_config	2013-06-01 13:33:48.663587211 +0200
 @@ -117,6 +117,22 @@
  # no default banner path
  #Banner none
