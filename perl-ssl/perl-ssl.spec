@@ -25,7 +25,7 @@
 %define       V_perl              5.18
 %define       V_net_ssleay        1.36
 %define       V_crypt_ssleay      0.65_02
-%define       V_io_socket_ssl     1.93
+%define       V_io_socket_ssl     1.94
 
 #   package information
 Name:         perl-ssl
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130601
+Release:      20130602
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/Net-SSLeay-%{V_net_ssleay}.tar.gz
