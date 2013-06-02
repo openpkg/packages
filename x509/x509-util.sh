@@ -137,13 +137,13 @@ cp csp/$tag/ca.crt $outdir/$tag-ca.crt.pem
 echo "-- $tag-ca.key.txt"
 $prefix/bin/openssl rsa \
     -in $outdir/$tag-ca.key.pem -passin "pass:$password" \
-    -out $outdir/$tag-ca.key.txt \
-    -noout -text
+    -noout -text \
+    >$outdir/$tag-ca.key.txt
 echo "-- $tag-ca.crt.txt"
 $prefix/bin/openssl x509 \
     -in $outdir/$tag-ca.crt.pem \
-    -out $outdir/$tag-ca.crt.txt \
-    -noout -text
+    -noout -text \
+    >$outdir/$tag-ca.crt.txt
 
 #   generate regular private keys and certificates
 for type in server client object; do
