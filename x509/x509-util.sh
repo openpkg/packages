@@ -190,13 +190,13 @@ for type in server client object; do
         echo "-- $tag-$name.key.txt"
         $prefix/bin/openssl rsa \
             -in $outdir/$tag-$name.key.pem -passin "pass:$password" \
-            -out $outdir/$tag-$name.key.txt \
-            -noout -text
+            -noout -text \
+            >$outdir/$tag-$name.key.txt
         echo "-- $tag-$name.crt.txt"
         $prefix/bin/openssl x509 \
             -in $outdir/$tag-$name.crt.pem \
-            -out $outdir/$tag-$name.crt.txt \
-            -noout -text
+            -noout -text \
+            >$outdir/$tag-$name.crt.txt
 
         #   make server private key insecure but necessarily unprotected
         #   for unattended use by a server daemon
