@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  x509-util.sh -- X.509 Certificate Generation Utility
-##  Copyright (c) 2007-2012 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2007-2013 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This program is free software; you can redistribute it and/or modify
 ##  it under the terms of the GNU General Public License as published by
