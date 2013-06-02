@@ -21,24 +21,29 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base  3.2
+%define       V_dist  3.2.1
+
 #   package information
 Name:         gnutls
 Summary:      GNU SSL/TLS Library
-URL:          http://www.gnu.org/software/gnutls/
+URL:          http://www.gnutls.org/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      LGPL
-Version:      3.1.5
-Release:      20121125
+Version:      %{V_dist}
+Release:      20130602
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/gnutls/gnutls-%{version}.tar.xz
+Source0:      ftp://ftp.gnutls.org/gcrypt/gnutls/v%{V_base}/gnutls-%{version}.tar.xz
+Patch0:       gnutls.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -59,12 +64,13 @@ PreReq:       gcrypt, opencdk, libtasn1, zlib, getopt, nettle, p11kit, libiconv
 %track
     prog gnutls = {
         version   = %{version}
-        url       = http://ftp.gnu.org/gnu/gnutls/
-        regex     = gnutls-(\d+\.\d*[02468](\.\d+)+)\.tar\.xz
+        url       = ftp://ftp.gnutls.org/gcrypt/gnutls/v%{V_base}/
+        regex     = gnutls-(\d+(?:\.\d+)+)\.tar\.xz
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     libs=""
