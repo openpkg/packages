@@ -32,13 +32,14 @@ Class:        CORE
 Group:        Building
 License:      GPL
 Version:      2.0.8
-Release:      20080718
+Release:      20130602
 
 #   package options
 %option       with_shtoolize  yes
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/shtool/shtool-%{version}.tar.gz
+Patch0:       shtool.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
@@ -65,6 +66,7 @@ PreReq:       perl
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ./configure \
