@@ -24,15 +24,15 @@
 #   package information
 Name:         gmp
 Summary:      GNU Arbitrary Precision Arithmetic Library
-URL:          http://swox.com/gmp/
+URL:          http://gmplib.org/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        CORE
 Group:        Algorithm
 License:      LGPL
-Version:      5.0.5
-Release:      20120712
+Version:      5.1.2
+Release:      20130602
 
 #   package options
 %option       with_cxx  no
@@ -62,7 +62,7 @@ BuildPreReq:  gcc::with_cxx = yes
     prog gmp = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/gmp/
-        regex     = gmp-(__VER__)\.tar\.gz
+        regex     = gmp-(__VER__)\.tar\.xz
     }
 
 %prep
