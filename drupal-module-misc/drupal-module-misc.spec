@@ -33,7 +33,7 @@
 %define       V_module_alt_login           6.x-1.2
 %define       V_module_archive             6.x-1.4
 %define       V_module_atom                6.x-1.1
-%define       V_module_autologout          6.x-4.1
+%define       V_module_autologout          6.x-4.2
 %define       V_module_avatar_selection    6.x-1.7
 %define       V_module_backup_migrate      6.x-2.7
 %define       V_module_biblio              6.x-1.18
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20130523
+Release:      20130605
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
