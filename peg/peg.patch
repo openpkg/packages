@@ -1,16 +1,18 @@
 Index: Makefile
---- Makefile.orig	2012-04-30 02:03:36.000000000 +0200
-+++ Makefile	2012-05-01 14:26:05.000000000 +0200
-@@ -1,4 +1,4 @@
--CFLAGS = -g -Wall $(OFLAGS) $(XFLAGS)
-+CFLAGS = $(OFLAGS) $(XFLAGS)
- OFLAGS = -O3 -DNDEBUG
+--- Makefile.orig	2013-06-06 07:41:07.000000000 +0200
++++ Makefile	2013-06-06 19:53:35.703616329 +0200
+@@ -1,5 +1,5 @@
+-CFLAGS = -g -Wall $(OFLAGS) $(XFLAGS) -Isrc
+-OFLAGS = -O3 -DNDEBUG
++CFLAGS = $(OFLAGS) $(XFLAGS) -Isrc
++OFLAGS = -O2 -DNDEBUG
  #OFLAGS = -pg
  
-Index: peg.1
---- peg.1.orig	2012-04-30 02:03:36.000000000 +0200
-+++ peg.1	2012-05-01 14:25:42.000000000 +0200
-@@ -513,7 +513,7 @@
+ OBJS = tree.o compile.o
+Index: src/peg.1
+--- src/peg.1.orig	2013-06-06 07:41:05.000000000 +0200
++++ src/peg.1	2013-06-06 19:53:15.543613948 +0200
+@@ -543,7 +543,7 @@
  .I identifier
  and can be referred to in subsequent actions.
  .PP
@@ -19,12 +21,12 @@ Index: peg.1
  .SH LEG EXAMPLE: A DESK CALCULATOR
  The extensions in
  .I leg
-@@ -879,7 +879,7 @@
+@@ -1041,7 +1041,7 @@
  .IR lex (1)
  features (yywrap(), yyin, etc.) are completely absent.
  .PP
 -The generated parser foes not contain '#line' directives to direct C
 +The generated parser does not contain '#line' directives to direct C
  compiler errors back to the grammar description when appropriate.
- .IR lex (1)
- features (yywrap(), yyin, etc.) are completely absent.
+ .SH SEE ALSO
+ D. Val Schorre,

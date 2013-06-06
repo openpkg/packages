@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      0.1.9
-Release:      20120501
+Version:      0.1.11
+Release:      20130606
 
 #   list of sources
 Source0:      http://piumarta.com/software/peg/peg-%{version}.tar.gz
@@ -88,7 +88,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -s -m 755 \
         peg leg $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        peg.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        src/peg.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
