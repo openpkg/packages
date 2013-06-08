@@ -326,3 +326,19 @@ Index: deps/npm/lib/cache.js
          })
        })
      })
+Index: deps/npm/node_modules/node-gyp/lib/node-gyp.js
+--- deps/npm/node_modules/node-gyp/lib/node-gyp.js.orig	2013-06-04 21:13:46.000000000 +0200
++++ deps/npm/node_modules/node-gyp/lib/node-gyp.js	2013-06-08 20:21:54.003764706 +0200
+@@ -42,11 +42,7 @@
+ function Gyp () {
+   var self = this
+ 
+-  // set the dir where node-gyp dev files get installed
+-  // TODO: make this *more* configurable?
+-  //       see: https://github.com/TooTallNate/node-gyp/issues/21
+-  var homeDir = process.env.HOME || process.env.USERPROFILE
+-  this.devDir = path.resolve(homeDir, '.node-gyp')
++  this.devDir = "@l_prefix@/share/node/node-gyp";
+ 
+   this.commands = {}
+ 

@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      0.10.10
-Release:      20130605
+Release:      20130608
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
@@ -69,6 +69,8 @@ PreReq:       openssl, libexecinfo, v8, zlib
         deps/npm/node_modules/semver/bin/semver \
         deps/npm/node_modules/which/bin/which \
         deps/npm/node_modules/nopt/bin/nopt.js
+    %{l_shtool} subst %{l_value -s -a} \
+        deps/npm/node_modules/node-gyp/lib/node-gyp.js
     libs="-lexecinfo"
     case "%{l_platform -t} " in
         *-linux* ) libs="$libs -ldl" ;;
@@ -100,6 +102,15 @@ PreReq:       openssl, libexecinfo, v8, zlib
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/npm/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/npm/man/man3
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
+    (   cd $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
+        %{l_gzip} -d -c %{SOURCE0} | %{l_tar} xf -
+        mv node-v%{version} %{version}
+        cd %{version}
+        rm -rf deps/npm/node_modules/node-gyp/gyp/test
+        echo "9" >installVersion
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
