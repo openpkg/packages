@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      2.11
-Release:      20130427
+Version:      3.1
+Release:      20130610
 
 #   list of sources
 Source0:      http://www.thrysoee.dk/xtermcontrol/xtermcontrol-%{version}.tar.gz
