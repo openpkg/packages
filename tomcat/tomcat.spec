@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      7.0.40
-Release:      20130510
+Version:      7.0.41
+Release:      20130610
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-7/v%{version}/bin/apache-tomcat-%{version}.tar.gz
