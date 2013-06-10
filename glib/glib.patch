@@ -1,10 +1,10 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-05-13 14:28:36.000000000 +0200
-+++ Makefile.in	2013-05-29 10:05:09.933626218 +0200
-@@ -66,8 +66,8 @@
+--- Makefile.in.orig	2013-06-10 00:53:44.000000000 +0200
++++ Makefile.in	2013-06-10 17:51:01.834837748 +0200
+@@ -94,8 +94,8 @@
  	$(srcdir)/README.in $(srcdir)/config.h.win32.in test-driver \
- 	COPYING compile config.guess config.sub depcomp install-sh \
- 	missing py-compile ltmain.sh
+ 	COPYING compile config.guess config.sub install-sh missing \
+ 	ltmain.sh
 -@BUILD_MODULAR_TESTS_TRUE@am__append_1 = tests 
 -@BUILD_MODULAR_TESTS_FALSE@am__append_2 = tests
 +@BUILD_MODULAR_TESTS_TRUE@am__append_1 =
@@ -12,7 +12,7 @@ Index: Makefile.in
  @OS_UNIX_TRUE@am__append_3 = gio-unix-2.0.pc
  @OS_WIN32_TRUE@am__append_4 = gio-windows-2.0.pc
  subdir = .
-@@ -658,7 +658,7 @@
+@@ -686,7 +686,7 @@
  	gio-unix-2.0.pc.in gio-windows-2.0.pc.in check-abis.sh
  TEST_PROGS = 
  ACLOCAL_AMFLAGS = -I m4macros ${ACLOCAL_FLAGS}
@@ -22,9 +22,9 @@ Index: Makefile.in
  DIST_SUBDIRS = $(SUBDIRS) build $(am__append_2)
  bin_SCRIPTS = glib-gettextize
 Index: gio/Makefile.in
---- gio/Makefile.in.orig	2013-05-13 14:28:38.000000000 +0200
-+++ gio/Makefile.in	2013-05-29 10:03:27.523582591 +0200
-@@ -92,7 +92,7 @@
+--- gio/Makefile.in.orig	2013-06-10 00:53:45.000000000 +0200
++++ gio/Makefile.in	2013-06-10 17:50:21.024847147 +0200
+@@ -120,7 +120,7 @@
  
  @OS_WIN32_TRUE@am__append_22 = gwin32appinfo.c gwin32appinfo.h
  @OS_WIN32_TRUE@am__append_23 = -lshlwapi -lws2_32 -ldnsapi
@@ -33,7 +33,7 @@ Index: gio/Makefile.in
  
  # This is dumb.  The ObjC source file should be properly named .m
  @OS_COCOA_TRUE@am__append_25 = -xobjective-c
-@@ -548,8 +548,8 @@
+@@ -576,8 +576,8 @@
    done | $(am__uniquify_input)`
  ETAGS = etags
  CTAGS = ctags
@@ -44,7 +44,7 @@ Index: gio/Makefile.in
  DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
  am__relativize = \
    dir0=`pwd`; \
-@@ -830,7 +830,7 @@
+@@ -858,7 +858,7 @@
  	gnetworking.h.win32 $(NULL) $(completion_DATA)
  TEST_PROGS = 
  NULL = 
@@ -54,8 +54,8 @@ Index: gio/Makefile.in
  	$(am__append_17) $(am__append_24)
  @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@noinst_DATA = gio-2.0.lib
 Index: gio/glib-compile-schemas.c
---- gio/glib-compile-schemas.c.orig	2012-11-17 00:01:40.000000000 +0100
-+++ gio/glib-compile-schemas.c	2013-05-29 10:03:27.523582591 +0200
+--- gio/glib-compile-schemas.c.orig	2013-06-10 00:03:17.000000000 +0200
++++ gio/glib-compile-schemas.c	2013-06-10 17:50:21.024847147 +0200
 @@ -1534,7 +1534,7 @@
  }
  /* Text {{{2 */
@@ -75,8 +75,8 @@ Index: gio/glib-compile-schemas.c
    const gchar *filename;
    GError *error = NULL;
 Index: gio/tests/gdbus-peer.c
---- gio/tests/gdbus-peer.c.orig	2012-12-19 21:14:35.000000000 +0100
-+++ gio/tests/gdbus-peer.c	2013-05-29 10:03:27.523582591 +0200
+--- gio/tests/gdbus-peer.c.orig	2013-06-10 00:03:17.000000000 +0200
++++ gio/tests/gdbus-peer.c	2013-06-10 17:50:21.024847147 +0200
 @@ -39,6 +39,8 @@
  #include <gio/gunixsocketaddress.h>
  #include <gio/gunixfdlist.h>
@@ -88,7 +88,7 @@ Index: gio/tests/gdbus-peer.c
  #include <gio/gunixconnection.h>
 Index: gio/xdgmime/xdgmimecache.h
 --- gio/xdgmime/xdgmimecache.h.orig	2011-08-16 02:51:30.000000000 +0200
-+++ gio/xdgmime/xdgmimecache.h	2013-05-29 10:03:27.523582591 +0200
++++ gio/xdgmime/xdgmimecache.h	2013-06-10 17:50:21.024847147 +0200
 @@ -46,6 +46,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -100,8 +100,8 @@ Index: gio/xdgmime/xdgmimecache.h
  
  extern XdgMimeCache **_caches;
 Index: glib/gatomic.c
---- glib/gatomic.c.orig	2013-05-09 22:05:04.000000000 +0200
-+++ glib/gatomic.c	2013-05-29 10:03:27.523582591 +0200
+--- glib/gatomic.c.orig	2013-06-10 00:03:17.000000000 +0200
++++ glib/gatomic.c	2013-06-10 17:50:21.024847147 +0200
 @@ -21,6 +21,7 @@
  
  #include "config.h"
@@ -111,8 +111,8 @@ Index: glib/gatomic.c
  
  /**
 Index: gmodule/gmodule-dl.c
---- gmodule/gmodule-dl.c.orig	2013-05-09 22:05:04.000000000 +0200
-+++ gmodule/gmodule-dl.c	2013-05-29 10:03:27.523582591 +0200
+--- gmodule/gmodule-dl.c.orig	2013-06-10 00:03:18.000000000 +0200
++++ gmodule/gmodule-dl.c	2013-06-10 17:50:21.024847147 +0200
 @@ -107,6 +107,7 @@
  static gpointer
  _g_module_self (void)
