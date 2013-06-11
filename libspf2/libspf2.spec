@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      LGPL/BSD
-Version:      1.2.9
-Release:      20081105
+Version:      1.2.10
+Release:      20130611
 
 #   list of sources
 Source0:      http://www.libspf2.org/spf/libspf2-%{version}.tar.gz
