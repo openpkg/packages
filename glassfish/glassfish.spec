@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      CDDL/GPL
-Version:      3.1.2.2
-Release:      20120718
+Version:      4.0
+Release:      20130612
 
 #   list of sources
 Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     }
 
 %prep
-    %setup -q -n glassfish3
+    %setup -q -n glassfish4
     %patch -p0
 
 %build
@@ -84,7 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/var/glassfish/log
 
     #   install components
-    cp glassfish/config/* $RPM_BUILD_ROOT%{l_prefix}/etc/glassfish/
+    cp -rp glassfish/config/* $RPM_BUILD_ROOT%{l_prefix}/etc/glassfish/
     rm -rf glassfish/config
     rm -rf glassfish/domains
     cp -r * $RPM_BUILD_ROOT%{l_prefix}/lib/glassfish/
