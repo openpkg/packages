@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      3.2.4
-Release:      20120211
+Version:      3.5.0
+Release:      20130613
 
 #   package options
 %option       with_fsl  yes
@@ -41,12 +41,13 @@ Release:      20120211
 Source0:      http://cfengine.com/source-code/download?file=cfengine-%{version}.tar.gz
 Source1:      rc.cfengine
 Source2:      fsl.cfengine
+Patch0:       cfengine.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  db, openssl, pcre
-PreReq:       db, openssl, pcre
+BuildPreReq:  db, openssl, pcre, tokyocabinet
+PreReq:       db, openssl, pcre, tokyocabinet
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -71,13 +72,14 @@ PreReq:       fsl
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure package
-    loclibs=""
+    loclibs="-lm"
     case "%{l_platform -t}" in
         *-sunos* )
-            loclibs="-lrt"
+            loclibs="$loclibs -lrt"
         ;;
     esac
     CC="%{l_cc}" \
@@ -90,9 +92,9 @@ PreReq:       fsl
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
         --with-workdir=%{l_prefix}/var/cfengine \
-        --with-berkeleydb=%{l_prefix} \
         --with-openssl=%{l_prefix} \
         --with-pcre=%{l_prefix} \
+        --with-tokyocabinet=%{l_prefix} \
         --without-sql
 
     #   build package
