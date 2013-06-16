@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.0.0pre20120629
-%define       V_dist  2.0.0-pre-H41DGW8S-incubating
+%define       V_opkg  2.0.0pre20130522
+%define       V_dist  2.0.0-pre-HH0SN197
 
 #   package information
 Name:         weinre
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20120826
+Release:      20130616
 
 #   list of sources
 Source0:      http://people.apache.org/~pmuellr/weinre/builds/%{V_dist}/apache-cordova-weinre-%{V_dist}-bin.tar.gz
@@ -55,7 +55,7 @@ PreReq:       node
     prog weinre = {
         version   = %{V_dist}
         url       = http://people.apache.org/~pmuellr/weinre/builds/
-        regex     = (\d+\.\d+\.\d+-pre-.+?-incubating)
+        regex     = (\d+\.\d+\.\d+-pre-[A-Z0-9]+)
     }
 
 %prep
