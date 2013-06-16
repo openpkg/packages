@@ -41,6 +41,7 @@ Release:      20130616
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-inspector/node-inspector-%{V_inspector}.tar.gz
 Source1:      node-inspector.sh
+Source2:      node-debugger.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -69,6 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE node-inspector.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/node-inspector
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE node-debugger.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/node-debugger
     cp -rp \
         node_modules/node-inspector/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node-inspector/
