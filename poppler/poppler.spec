@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.22.4
-Release:      20130514
+Version:      0.22.5
+Release:      20130617
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
 Patch0:       poppler.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101, poppler-data
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20120101, poppler-data
 BuildPreReq:  zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib
 PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib
 
@@ -53,7 +53,7 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms
     prog poppler = {
         version   = %{version}
         url       = http://poppler.freedesktop.org/
-        regex     = poppler-(__VER__)\.tar\.gz
+        regex     = poppler-(__VER__)\.tar\.(gz|xz)
     }
 
 %prep
