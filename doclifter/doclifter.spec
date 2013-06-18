@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
-Version:      2.11
-Release:      20130602
+Version:      2.12
+Release:      20130618
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
