@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.7.10
-%define       V_opkg      1.7.10
+%define       V_dist      1.8.0
+%define       V_opkg      1.8.0
 
 #   package information
 Name:         subversion-apache
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20130601
+Release:      20130620
 
 #   package options
 %option       with_sasl     no
@@ -94,6 +94,7 @@ PreReq:       sasl
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/subversion-apache \
+        --libexecdir=%{l_prefix}/libexec/apache \
         --mandir=%{l_prefix}/man \
         --without-berkeley-db \
         --with-sqlite=%{l_prefix} \
