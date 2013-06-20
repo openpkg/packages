@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.7.10
-%define       V_opkg      1.7.10
+%define       V_dist      1.8.0
+%define       V_opkg      1.8.0
 %define       V_book_html 20130601
 %define       V_book_pdf  20130601
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20130601
+Release:      20130620
 
 #   package options
 %option       with_fsl      yes
@@ -58,8 +58,8 @@ Patch0:       subversion.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  diffutils, openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
-PreReq:       diffutils, openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
+BuildPreReq:  diffutils, zlib, libiconv, expat, serf, apr, sqlite
+PreReq:       diffutils, zlib, libiconv, expat, serf, apr, sqlite
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -108,15 +108,15 @@ PreReq:       sasl
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
 %if "%{with_sasl}" == "yes" && "%{with_db}" == "yes"
-    LDFLAGS="%{l_ldflags} `pkg-config db sasl --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config db sasl --libs-only-l` -lz %{l_fsl_libs}" \
+    LDFLAGS="%{l_ldflags} `pkg-config serf-1 db sasl --libs-only-L` %{l_fsl_ldflags}" \
+    LIBS="`pkg-config serf-1 db sasl --libs-only-l` -lz %{l_fsl_libs}" \
 %else
 %if "%{with_sasl}" == "yes"
-    LDFLAGS="%{l_ldflags} `pkg-config sasl --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    LDFLAGS="%{l_ldflags} `pkg-config serf-1 sasl --libs-only-L` %{l_fsl_ldflags}" \
+    LIBS="`pkg-config serf-1 sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
 %else
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config serf-1 apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
 %endif
 %endif
     CONFIG_SHELL="%{l_bash}" \
@@ -129,18 +129,15 @@ PreReq:       sasl
         --without-berkeley-db \
 %endif
         --with-sqlite=%{l_prefix} \
-        --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
         --with-apr=%{l_prefix} \
         --with-apr-util=%{l_prefix} \
-        --with-neon=%{l_prefix} \
         --with-serf=%{l_prefix} \
 %if "%{with_sasl}" == "yes"
         --with-sasl \
 %else
         --without-sasl \
 %endif
-        --without-gssapi \
         --without-apxs \
         --disable-nls \
         --disable-shared \
