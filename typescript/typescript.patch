@@ -1,12 +1,12 @@
 Index: typescript-develop/bin/tsc.js
---- typescript-develop/bin/tsc.js.orig	2013-06-02 10:40:21.000000000 +0200
-+++ typescript-develop/bin/tsc.js	2013-06-02 11:10:34.473586822 +0200
-@@ -57044,7 +57044,7 @@
-         BatchCompiler.prototype.getDefaultLibraryFilePath = function () {
+--- typescript-develop/bin/tsc.js.orig	2013-06-20 23:40:05.000000000 +0200
++++ typescript-develop/bin/tsc.js	2013-06-21 19:40:29.088463999 +0200
+@@ -56765,7 +56765,7 @@
+         if (this.compilationSettings.useDefaultLib) {
              var compilerFilePath = this.ioHost.getExecutingFilePath();
-             var containingDirectoryPath = this.ioHost.dirName(compilerFilePath);
--            var libraryFilePath = this.ioHost.resolvePath(IOUtils.combine(containingDirectoryPath, "lib.d.ts"));
-+            var libraryFilePath = this.ioHost.resolvePath(IOUtils.combine(containingDirectoryPath, "../lib/typescript/lib.d.ts"));
- 
-             return libraryFilePath;
-         };
+             var binDirPath = this.ioHost.dirName(compilerFilePath);
+-            var libStrPath = this.ioHost.resolvePath(binDirPath + "/lib.d.ts");
++            var libStrPath = this.ioHost.resolvePath(binDirPath + "/../lib/typescript/lib.d.ts");
+             code = new TypeScript.SourceUnit(libStrPath, null);
+             this.compilationEnvironment.code.push(code);
+         }
