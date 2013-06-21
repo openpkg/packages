@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      PHP
-Version:      5.4.16
-Release:      20130608
+Version:      5.5.0
+Release:      20130621
 
 #   package options
 %option       with_bc                   no
@@ -62,6 +62,7 @@ Release:      20130608
 %option       with_mysqlnd              no
 %option       with_oci8                 no
 %option       with_odbc                 no
+%option       with_opcache              no
 %option       with_openldap             no
 %option       with_openldapsasl         no
 %option       with_pear                 no
@@ -121,7 +122,6 @@ Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar
 Source1:      php-fpm.conf
 Source2:      php-fpm.ini
 Source3:      rc.php-fpm
-Patch0:       php-fpm.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
@@ -270,7 +270,6 @@ PreReq:       tidy
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
         ext/gd/config.m4
-    %patch -p0
 
 %build
     #   configure package
@@ -501,6 +500,9 @@ PreReq:       tidy
 %endif
 %if "%{with_zip}" == "yes"
         --enable-zip \
+%endif
+%if "%{with_opcache}" == "yes"
+        --enable-opcache \
 %endif
         --enable-fpm \
         --with-fpm-user=%{l_nusr} \
