@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      BSD
-Version:      2.3
-Release:      20100405
+Version:      2.4
+Release:      20130622
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/fonttools/fonttools-%{version}.tar.gz
