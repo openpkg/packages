@@ -68,6 +68,7 @@
 %define       V_opensans      20120829
 %define       V_sourcesans    1.050
 %define       V_lora          20130205
+%define       V_neuton        20130622
 
 #   package information
 Name:         fonts-free
@@ -80,7 +81,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20130423
+Release:      20130622
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -134,8 +135,9 @@ Source47:     http://download.openpkg.org/components/versioned/fonts-free/open-s
 Source48:     http://download.openpkg.org/components/versioned/fonts-free/open-sans-condensed-%{V_opensans}.zip
 Source49:     http://switch.dl.sourceforge.net/sourcesans.adobe/SourceSansPro_FontsOnly-%{V_sourcesans}.zip
 Source50:     http://download.openpkg.org/components/versioned/fonts-free/Lora-%{V_lora}.zip
-Source51:     fonts-free.txt
-Source52:     fonts-free.conf
+Source51:     http://download.openpkg.org/components/versioned/fonts-free/Neuton-%{V_neuton}.zip
+Source52:     fonts-free.txt
+Source53:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, cabextract, infozip
@@ -149,7 +151,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     ArkPandora, Microsoft CoreFonts, Libertine, Asana Math, UniFont,
     Tuffy, Komika Hands, Graublau Sans Web, M+ Outline, Junius &
     Junius-Unicode, Aller, Kaffesatz, Vollkorn, Vegur, Tiresias, Amble,
-    Ubuntu, Roboto, PT, Open Sans, Source Sans, Lora.
+    Ubuntu, Roboto, PT, Open Sans, Source Sans, Lora, Neuton.
 
 %track
     prog fonts-free:liberation = {
@@ -363,6 +365,11 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = Lora-(__VER__)\.zip
     }
+    prog fonts-free:neuton = {
+        version   = %{V_neuton}
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
+        regex     = Neuton-(__VER__)\.zip
+    }
 
 %prep
     (
@@ -414,6 +421,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     unzip -o -x %{SOURCE48}
     unzip -o -x %{SOURCE49}
     unzip -o -x %{SOURCE50}
+    unzip -o -x %{SOURCE51}
 
 %build
 
@@ -694,6 +702,12 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Lora
     cp Lora*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Lora/
+
+    #   install font: Neuton
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Neuton
+    cp Neuton*.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Neuton/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \

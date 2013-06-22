@@ -215,3 +215,8 @@
     Publisher: Cyreal
     Author:    Cyreal
 
+  o Font:      Neuton
+    Homepage:  http://www.fontsquirrel.com/fonts/neuton
+    Publisher: Brian Zick
+    Author:    Brian Zick
+
