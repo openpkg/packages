@@ -1,7 +1,33 @@
+Index: fontforge/cvexport.c
+--- fontforge/cvexport.c.orig	2013-06-22 15:18:03.000000000 +0200
++++ fontforge/cvexport.c	2013-06-22 15:25:06.758559613 +0200
+@@ -214,7 +214,7 @@
+     fprintf( pdf, "    /CreationDate (D:%04d%02d%02d%02d%02d%02d",
+ 	    1900+tm->tm_year, tm->tm_mon+1, tm->tm_mday,
+ 	    tm->tm_hour, tm->tm_min, tm->tm_sec );
+-#ifdef _NO_TZSET
++#if defined(_NO_TZSET) || defined(__FreeBSD__)
+     fprintf( pdf, "Z)\n" );
+ #else
+     tzset();
+Index: fontforge/print.c
+--- fontforge/print.c.orig	2013-06-22 15:18:03.000000000 +0200
++++ fontforge/print.c	2013-06-22 15:25:48.029927484 +0200
+@@ -1147,8 +1147,8 @@
+     tm = localtime(&now);
+     fprintf( pi->out, "    /CreationDate (D:%04d%02d%02d%02d%02d%02d",
+ 	    tm->tm_year+1900, tm->tm_mon+1, tm->tm_mday, tm->tm_hour, tm->tm_min, tm->tm_sec );
+-#ifdef _NO_TZSET
+-    fprintf( pdf, "Z)\n" );
++#if defined(_NO_TZSET) || defined(__FreeBSD__)
++    fprintf( pi->out, "Z)\n" );
+ #else
+     if ( timezone==0 )
+ 	fprintf( pi->out, "Z)\n" );
 Index: fontforge/splinechar.c
---- fontforge/splinechar.c.orig	2011-02-22 20:56:16.000000000 +0100
-+++ fontforge/splinechar.c	2012-01-02 23:26:37.000000000 +0100
-@@ -250,6 +250,7 @@
+--- fontforge/splinechar.c.orig	2013-06-22 15:18:03.000000000 +0200
++++ fontforge/splinechar.c	2013-06-22 15:19:21.308399379 +0200
+@@ -251,6 +251,7 @@
  	    if ( sp->next==NULL )
  	break;
  	    sp = sp->next->to;
@@ -10,8 +36,8 @@ Index: fontforge/splinechar.c
  	}
      }
 Index: fontforge/splinesaveafm.c
---- fontforge/splinesaveafm.c.orig	2011-02-22 20:56:16.000000000 +0100
-+++ fontforge/splinesaveafm.c	2012-01-02 23:26:37.000000000 +0100
+--- fontforge/splinesaveafm.c.orig	2013-06-22 15:18:03.000000000 +0200
++++ fontforge/splinesaveafm.c	2013-06-22 15:19:21.308399379 +0200
 @@ -474,6 +474,7 @@
      (*gvbase)->part_cnt = cnt;
      (*gvbase)->parts = gcalloc(cnt,sizeof(struct gv_part));
@@ -29,8 +55,8 @@ Index: fontforge/splinesaveafm.c
  
  #define BigEndianWord(pt) ((((uint8 *) pt)[0]<<24) | (((uint8 *) pt)[1]<<16) | (((uint8 *) pt)[2]<<8) | (((uint8 *) pt)[3]))
 Index: gutils/gioftp.c
---- gutils/gioftp.c.orig	2011-02-22 20:56:17.000000000 +0100
-+++ gutils/gioftp.c	2012-01-02 23:26:37.000000000 +0100
+--- gutils/gioftp.c.orig	2013-06-22 15:18:03.000000000 +0200
++++ gutils/gioftp.c	2013-06-22 15:19:21.308399379 +0200
 @@ -613,7 +613,9 @@
      } else {
  	ftp = gcalloc(1,sizeof(struct ftpconnectiondata));
@@ -51,3 +77,14 @@ Index: gutils/gioftp.c
  	ftp->ctl = ctl = socket(PF_INET,SOCK_STREAM,IPPROTO_TCP);
  	setnopipe(ctl);
  	locaddr = addr->addr;
+Index: gutils/gnetwork.c
+--- gutils/gnetwork.c.orig	2013-06-22 15:18:03.000000000 +0200
++++ gutils/gnetwork.c	2013-06-22 15:23:02.898422132 +0200
+@@ -42,6 +42,7 @@
+ extern int h_errno;
+ #  include <netdb.h>
+ #  include <arpa/inet.h>
++#  include <sys/socket.h>
+ #endif
+ 
+ 
