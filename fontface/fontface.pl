@@ -1,7 +1,7 @@
-#!@l_prefix@/bin/perl
+#!/usr/opkg/bin/perl
 ##
 ##  fontface -- Font Conversion Utility for Web usage via CSS @font-face
-##  Copyright (c) 2010 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2010-2013 Ralf S. Engelschall <rse@engelschall.com>
 ##  Licensed under GPL <http://www.gnu.org/licenses/gpl.txt>
 ##  fontface.pl: Tool Implementation (language: Perl/5)
 ##
@@ -25,11 +25,10 @@ my $opt = {
     -nokerning   => 0,
     -nolocal     => 0,
     -fullfamily  => 0,
-    -specimen    => '@l_prefix@/share/fontface/fontface.html',
-    -fontforge   => '@l_prefix@/bin/fontforge',
-    -fontfixname => '@l_prefix@/bin/font-fixname',
-    -ttf2eot     => '@l_prefix@/bin/ttf2eot',
-    -cufon       => '@l_prefix@/bin/cufon'
+    -specimen    => '/usr/opkg/share/fontface/fontface.html',
+    -fontforge   => '/usr/opkg/bin/fontforge',
+    -fontfixname => '/usr/opkg/bin/font-fixname',
+    -ttf2eot     => '/usr/opkg/bin/ttf2eot'
 };
 my $p = new Getopt::Long::Parser;
 $p->configure("bundling");
@@ -47,11 +46,11 @@ $p->getoptions(
     "k|nokerning"   => \$opt->{-nokerning},
     "l|nolocal"     => \$opt->{-nolocal},
     "f|fullfamily"  => \$opt->{-fullfamily},
+    "F|formats"     => \$opt->{-formats},
     "specimen=s"    => \$opt->{-specimen},
     "fontforge=s"   => \$opt->{-fontforge},
     "fontfixname=s" => \$opt->{-fontfixname},
-    "ttf2eot=s"     => \$opt->{-ttf2eot},
-    "cufon=s"       => \$opt->{-cufon}
+    "ttf2eot=s"     => \$opt->{-ttf2eot}
 )   or die "option parsing failed";
 my $file = $ARGV[0]
     or die "no input font given";
@@ -77,10 +76,19 @@ sub verbose {
     }
 }
 
-#   import original font (OTF, TTF or any other format)
-#   and generate a symbol-reduced OTF file which then
-#   acts as the base for all further conversions
-verbose("importing and reducing source font into OTF format");
+#   generate output filename
+sub outfile ($$) {
+    my ($source, $ext) = @_;
+    my $target = $source;
+    $target =~ s/^([^\/]+)$/.\/$1/s;
+    $target =~ s/^.*\//$opt->{-outputdir}\//s;
+    $target =~ s/\.[^.]+$/.$ext/s;
+    return $target;
+}
+
+#   convert into TTF
+verbose("generating TTF format");
+my $ttf = outfile($file, "ttf");
 my ($unicode_from, $unicode_to) =
     ($opt->{-unicode} =~ m/^U\+([\da-fA-F]+)-([\da-fA-F]+)$/);
 my $script =
@@ -101,39 +109,23 @@ my $script =
     ($opt->{-autoinst} ? "AutoInst();" : "") .
     "Generate(\$2);" .
     "Close()";
-my $otf = $file;
-$otf =~ s/^([^\/]+)$/.\/$1/s;
-$otf =~ s/^.*\//$opt->{-outputdir}\//s;
-$otf =~ s/\.[^.]+$/.otf/s;
-run("$opt->{-fontforge} -c '$script' $file $otf 2>/dev/null");
-
-#   convert OTF to TTF
-verbose("converting font from OTF into TTF format");
-my $ttf = $otf; $ttf =~ s/\.otf$/.ttf/s;
-run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $otf $ttf 2>/dev/null");
+run("$opt->{-fontforge} -c '$script' $file $ttf 2>/dev/null");
 run("$opt->{-fontfixname} $ttf $ttf.new && mv $ttf.new $ttf");
 
-#   convert TTF to EOT
-#   (we use TTF instead of OTF as ttf2eot only accepts TTF)
-verbose("converting font from TTF into EOT format");
-my $eot = $ttf; $eot =~ s/\.ttf$/.eot/;
+#   convert into EOT
+verbose("generating EOT format");
+$eot = outfile($file, "eot");
 run("$opt->{-ttf2eot} <$ttf >$eot");
 
-#   convert OTF to SVG
-verbose("converting font from OTF into SVG format");
-my $svg = $otf; $svg =~ s/\.otf$/.svg/;
-run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $otf $svg 2>/dev/null");
+#   convert into WOFF
+verbose("generating WOFF format");
+my $woff = outfile($file, "woff");
+run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $file $woff 2>/dev/null");
 
-#   convert TTF to WOFF
-#   (we use TTF instead of OTF because OTF causes a WOFF which renders strange in IE)
-verbose("converting font from TTF into WOFF format");
-my $woff = $ttf; $woff =~ s/\.ttf$/.woff/;
-run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $woff 2>/dev/null");
-
-#   convert OTF to CUFON
-verbose("converting font from OTF into CUFON format");
-my $cufon = $otf; $cufon =~ s/\.otf$/.cufon/;
-run("$opt->{-cufon} -m -u 'U+????' $otf >$cufon 2>/dev/null");
+#   convert into SVG
+verbose("generating SVG format");
+my $svg = outfile($file, "svg");
+run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $svg 2>/dev/null");
 
 #   generate corresponding CSS snippet
 my $font_family  = '';
@@ -174,7 +166,7 @@ my $cmd = "$opt->{-fontforge} -c 'Open(\$1);";
 foreach my $var (@vars) {
     $cmd .= ";Print(\$$var)";
 }
-$cmd .= ";Close()' $otf 2>/dev/null";
+$cmd .= ";Close()' $ttf 2>/dev/null";
 my $output = `$cmd`;
 my @output = split(/\r?\n/, $output);
 my $i = 0; foreach my $var (@vars) { $fontforge->{$var} = $output[$i++] };
@@ -196,10 +188,8 @@ if ($opt->{-fullfamily}) {
 }
 
 #   generate CSS text snippet
-my $css = $otf; $css =~ s/\.otf$/.css/;
-my $specimen = $otf; $specimen =~ s/\.otf$/.html/;
+verbose("generating CSS text snippet");
 $woff =~ s/^.*\///;
-$otf  =~ s/^.*\///;
 $eot  =~ s/^.*\///;
 $ttf  =~ s/^.*\///;
 $svg  =~ s/^.*\///;
@@ -218,9 +208,8 @@ else {
     $txt .=                   "local('*'),\n";
 }
 $txt .= "                  url('$eot?#iefix') format('embedded-opentype'),\n" .
-        "                  url('$otf') format('opentype'),\n" .
-        "                  url('$ttf') format('truetype'),\n" .
         "                  url('$woff') format('woff'),\n" .
+        "                  url('$ttf') format('truetype'),\n" .
         "                  url('$svg#$font_svgid') format('svg');\n" .
         "    font-style:   $font_style;\n" .
         "    font-weight:  $font_weight;\n" .
@@ -228,14 +217,13 @@ $txt .= "                  url('$eot?#iefix') format('embedded-opentype'),\n" .
         "    font-variant: $font_variant;\n" .
         "}\n" .
         "\n";
-
-#   write out CSS text snippet
-verbose("generating CSS text snippet");
+my $css = outfile($file, "css");
 $txt > io($css);
 print $txt if ($opt->{-verbose});
 
 #   generate HTML specimen page
 verbose("generating HTML specimen page");
+my $specimen = outfile($file, "html");
 my $html < io($opt->{-specimen});
 my $xxx = $css;
 $xxx =~ s/^.*\/([^\/]+)$/$1/s;

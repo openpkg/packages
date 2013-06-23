@@ -1,6 +1,6 @@
 /*
 **  fontface -- Font Preparation for Web usage via CSS @font-face
-**  Copyright (c) 2010-2012 Ralf S. Engelschall <rse@engelschall.com>
+**  Copyright (c) 2010-2013 Ralf S. Engelschall <rse@engelschall.com>
 **  Licensed under GPL <http://www.gnu.org/licenses/gpl.txt>
 **  fontface.js: browser workarounds (language: JavaScript/1.5)
 **
