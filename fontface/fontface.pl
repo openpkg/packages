@@ -120,7 +120,7 @@ run("$opt->{-ttf2eot} <$ttf >$eot");
 #   convert into WOFF
 verbose("generating WOFF format");
 my $woff = outfile($file, "woff");
-run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $file $woff 2>/dev/null");
+run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $woff 2>/dev/null");
 
 #   convert into SVG
 verbose("generating SVG format");
