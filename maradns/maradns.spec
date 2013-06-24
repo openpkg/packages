@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2.0
-%define       V_minor 07
+%define       V_minor 07b
 
 #   package information
 Name:         maradns
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        DNS
 License:      MIT-style
 Version:      %{V_major}.%{V_minor}
-Release:      20130121
+Release:      20130624
 
 #   package options
 %option       with_authonly  no
