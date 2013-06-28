@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      1.3.0
-Release:      20130428
+Version:      1.3.1
+Release:      20130628
 
 #   list of sources
 Source0:      http://www.apache.org/dist/couchdb/source/%{version}/apache-couchdb-%{version}.tar.gz
