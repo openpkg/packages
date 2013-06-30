@@ -21,44 +21,45 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_sweetjs      0.1.2
+%define       V_sweetjs_snap 20130630
+
 #   package information
 Name:         sweetjs
 Summary:      JavaScript Macro Language
 URL:          http://sweetjs.org/
-Vendor:       ?
+Vendor:       Mozilla
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
-License:      ?
-Version:      0.1.1
-Release:      20121117
+License:      BSD
+Version:      %{V_sweetjs}
+Release:      20130630
 
 #   list of sources
-Source0:      https://github.com/mozilla/sweet.js/archive/v%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/sweetjs/sweetjs-%{V_sweetjs}-%{V_sweetjs_snap}.tar.gz
 Source1:      sjs.sh
-Source2:      escodegen.js
-Source3:      optimist.js
-Source4:      wordwrap.js
-Patch0:       sweetjs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, node
 
 %description
-    ?
+    Sweet.js brings hygienic macros from languages like Scheme and Rust
+    to JavaScript. Macros allow you to sweeten the syntax of JavaScript
+    and craft the language you've always wanted.
 
 %track
     prog sweetjs = {
-        version   = %{version}
-        url       = https://github.com/mozilla/sweet.js/archive/v0.1.1.tar.gz
-        regex     = v(__VER__)\.tar\.gz
+        version   = %{V_sweetjs}-%{V_sweetjs_snap}
+        url       = http://download.openpkg.org/components/versioned/sweetjs/
+        regex     = sweetjs-(__VER__-\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n sweet.js-%{version}
-    %patch -p0
+    %setup -q -c
 
 %build
 
@@ -69,12 +70,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE sjs.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sjs
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE escodegen.js} \
-        %{SOURCE optimist.js} \
-        %{SOURCE wordwrap.js} \
-        lib/*.js \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/sweetjs/
+    (   cd node_modules/sweet.js
+        cp -rp \
+            bin lib node_modules package.json \
+            $RPM_BUILD_ROOT%{l_prefix}/lib/sweetjs/
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
