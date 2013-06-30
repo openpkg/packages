@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Datbase
 License:      AGPL
-Version:      1.9
-Release:      20130525
+Version:      1.9.1
+Release:      20130630
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{version}-unix.tar.gz
