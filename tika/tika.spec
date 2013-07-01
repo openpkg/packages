@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      ASL
-Version:      1.3
-Release:      20130123
+Version:      1.4
+Release:      20130701
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tika/tika-app-%{version}.jar
