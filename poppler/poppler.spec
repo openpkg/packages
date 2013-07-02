@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.22.5
-Release:      20130617
+Version:      0.23.3
+Release:      20130702
 
 #   list of sources
-Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
+Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.xz
 Patch0:       poppler.patch
 
 #   build information

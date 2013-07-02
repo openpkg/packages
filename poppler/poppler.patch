@@ -1,6 +1,6 @@
 Index: poppler-glib.pc.in
---- poppler-glib.pc.in.orig	2013-01-07 00:55:40.000000000 +0100
-+++ poppler-glib.pc.in	2013-03-12 19:21:32.014793212 +0100
+--- poppler-glib.pc.in.orig	2013-04-16 23:29:11.000000000 +0200
++++ poppler-glib.pc.in	2013-07-02 20:48:23.735534329 +0200
 @@ -9,5 +9,5 @@
  Requires: glib-2.0 >= @GLIB_REQUIRED@ gobject-2.0 >= @GLIB_REQUIRED@ gio-2.0 >= @GLIB_REQUIRED@ cairo >= @CAIRO_VERSION@
  @PC_REQUIRES_PRIVATE@
@@ -9,8 +9,8 @@ Index: poppler-glib.pc.in
 +Libs: -L${libdir} -lpoppler-glib -lstdc++
  Cflags: -I${includedir}/poppler/glib
 Index: poppler.pc.in
---- poppler.pc.in.orig	2012-12-30 23:43:26.000000000 +0100
-+++ poppler.pc.in	2013-03-12 19:21:32.014793212 +0100
+--- poppler.pc.in.orig	2011-11-22 22:47:26.000000000 +0100
++++ poppler.pc.in	2013-07-02 20:48:23.735534329 +0200
 @@ -7,5 +7,6 @@
  Description: PDF rendering library
  Version: @VERSION@
@@ -19,3 +19,31 @@ Index: poppler.pc.in
 +Libs: -L${libdir} -lpoppler -ltiff -ljpeg -lopenjpeg -llcms2 -lz
  Cflags: -I${includedir}/poppler
 +Requires: fontconfig freetype2 lcms
+Index: poppler/Lexer.cc
+--- poppler/Lexer.cc.orig	2013-05-16 21:26:18.000000000 +0200
++++ poppler/Lexer.cc	2013-07-02 21:00:12.945187672 +0200
+@@ -39,6 +39,10 @@
+ #include "Error.h"
+ #include "XRef.h"
+ 
++#ifndef LLONG_MAX
++#define LLONG_MAX LONG_MAX*2
++#endif
++
+ //------------------------------------------------------------------------
+ 
+ // A '1' in this array means the character is white space.  A '1' or
+Index: poppler/PDFDoc.cc
+--- poppler/PDFDoc.cc.orig	2013-06-16 18:59:14.000000000 +0200
++++ poppler/PDFDoc.cc	2013-07-02 21:00:40.055430928 +0200
+@@ -84,6 +84,10 @@
+ #  define pdfdocLocker()
+ #endif
+ 
++#ifndef LLONG_MAX
++#define LLONG_MAX LONG_MAX*2
++#endif
++
+ //------------------------------------------------------------------------
+ 
+ #define headerSearchSize 1024	// read this many bytes at beginning of
