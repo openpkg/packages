@@ -48,7 +48,8 @@ PreReq:       perl, perl-ds
     its already prepared text content into possibly overlapping areas,
     called "slices". These slices are determined by enclosing blocks
     defined by begin and end delimiters which have to be already in the
-    file.
+    file. The final output gets calculated by a slice term consisting of
+    slice names, set theory operators and optional round brackets.
 
 %track
     prog slice = {
