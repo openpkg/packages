@@ -36,6 +36,7 @@ Release:      20130704
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/slice/slice-%{version}.tar.gz
+Patch0:       slice.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf
@@ -60,6 +61,7 @@ PreReq:       perl, perl-ds
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     autoconf

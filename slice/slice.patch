@@ -1,0 +1,83 @@
+Index: slice_pass3.pl
+--- slice_pass3.pl.orig	2002-02-10 22:49:45.000000000 +0100
++++ slice_pass3.pl	2013-07-04 19:44:15.335124778 +0200
+@@ -92,11 +92,13 @@
+         #   skip file if requested by options
+         if ($status->{z} > 0 and $out eq '') {
+                 printwarning("Empty output: skip generation of $outfile\n");
+-                next if $status->{z} > 1;
++                main::error("Execution stopped\n") if $status->{z} > 2;
++                next if $status->{z} == 2;
+         }
+         if ($status->{s} > 0 and ($out eq '' or $out !~ m/\S/)) {
+                 printwarning("Whitespace only: skip generation of $outfile\n");
+-                next if $status->{s} > 1;
++                main::error("Execution stopped\n") if $status->{s} > 2;
++                next if $status->{s} == 2;
+         }
+ 
+         #   open output file
+@@ -104,9 +106,12 @@
+             print $out;
+         }
+         else {
+-            open(OUT, ">$outfile");
+-            print OUT $out;
+-            close(OUT);
++            open(OUT, ">$outfile")
++                or main::error("Unable to write into $outfile: $!\n");
++            print OUT $out
++                or main::fileerror($outfile, "Unable to write into $outfile: $!\n");
++            close(OUT)
++                or main::fileerror($outfile, "Unable to close $outfile: $!\n");
+         }
+ 
+         #   additionally run chmod on the output file
+Index: slice_setup.pl
+--- slice_setup.pl.orig	2002-01-12 22:22:18.000000000 +0100
++++ slice_setup.pl	2013-07-04 19:44:15.335124778 +0200
+@@ -75,17 +75,21 @@
+     #   read input file
+     if (($#ARGV == 0 and $ARGV[0] eq '-') or $#ARGV == -1) {
+         $fp = new IO::Handle;
+-        $fp->fdopen(fileno(STDIN), "r");
++        $fp->fdopen(fileno(STDIN), "r")
++            || error("Unable to load STDIN: $!\n");
+         local ($/) = undef;
+         $INPUT = <$fp>;
+-        $fp->close;
++        $fp->close()
++            || error("Unable to close STDIN: $!\n");
+     }
+     elsif ($#ARGV == 0) {
+         $fp = new IO::File;
+-        $fp->open($ARGV[0]);
++        $fp->open($ARGV[0])
++            || error("Unable to load $ARGV[0]: $!\n");
+         local ($/) = undef;
+         $INPUT = <$fp>;
+-        $fp->close;
++        $fp->close()
++            || error("Unable to close $ARGV[0]: $!\n");
+     }
+     else {
+         usage();
+Index: slice_util.pl
+--- slice_util.pl.orig	2002-01-12 22:23:15.000000000 +0100
++++ slice_util.pl	2013-07-04 19:44:15.335124778 +0200
+@@ -29,6 +29,15 @@
+     exit(1);
+ }
+ 
++sub fileerror {
++    my $file  = shift;
++    my ($str) = @_;
++
++    printerror($str);
++    unlink $file;
++    exit(1);
++}
++
+ sub printwarning {
+     my ($str) = @_;
+ 
