@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      5.5.0
-Release:      20130621
+Release:      20130705
 
 #   package options
 %option       with_bc                   no
@@ -123,6 +123,7 @@ Release:      20130621
 #   list of sources
 Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar.bz2
 Source1:      php.ini
+Patch0:       php.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, flex, bison
@@ -270,6 +271,7 @@ PreReq:       gmp
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
