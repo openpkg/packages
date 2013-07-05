@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      5.5.0
-Release:      20130621
+Release:      20130705
 
 #   package options
 %option       with_bc                   no
@@ -124,6 +124,7 @@ Release:      20130621
 Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar.bz2
 Source1:      apache-php.ini
 Source2:      apache-php.conf
+Patch0:       apache-php.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, flex, bison
@@ -271,6 +272,7 @@ PreReq:       gmp
 
 %prep
     %setup -q -n php-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;-i -a -n php5;-i -n php5;' \
         configure
