@@ -15,7 +15,7 @@ Options -Indexes
 #   provide reasonable MIME content-types
 <IfModule mime_module>
     AddType application/vnd.ms-fontobject eot
-    AddType application/x-font-woff       woff
+    AddType application/font-woff         woff
     AddType application/x-font-ttf        ttf
     AddType image/svg+xml                 svg
 </IfModule>
