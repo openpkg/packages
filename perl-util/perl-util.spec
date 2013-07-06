@@ -85,7 +85,7 @@
 %define       V_hash_merge               0.12
 %define       V_readonly                 1.03
 %define       V_params_util              1.07
-%define       V_data_optlist             0.107
+%define       V_data_optlist             0.108
 %define       V_sub_uplevel              0.22
 %define       V_sub_install              0.926
 %define       V_sub_exporter             0.986
@@ -96,7 +96,7 @@
 %define       V_package_constants        0.02
 %define       V_carp_clan                6.04
 %define       V_class_isa                0.36
-%define       V_try_tiny                 0.13
+%define       V_try_tiny                 0.14
 
 #   package information
 Name:         perl-util
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130705
+Release:      20130706
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
