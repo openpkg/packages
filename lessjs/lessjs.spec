@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_base 1.3.1
-%define       V_snap 20121024
-%define       V_git  461b370
+%define       V_base 1.4.1
+%define       V_snap 20130707
 
 #   package information
 Name:         lessjs
@@ -37,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_base}
-Release:      20121024
+Release:      20130707
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/lessjs/lessjs-%{V_snap}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/lessjs/lessjs-%{V_snap}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -54,13 +53,13 @@ PreReq:       node
 
 %track
     prog lessjs = {
-        version   = %{V_git}
-        url       = http://download.openpkg.org/components/versioned/
-        regex     = lessjs-(__VER__)\.tar\.gz
+        version   = %{V_snap}
+        url       = http://download.openpkg.org/components/versioned/lessjs/
+        regex     = lessjs-(__VER__)\.zip
     }
 
 %prep
-    %setup -q -n cloudhead-less.js-%{V_git}
+    %setup -q -n less.js-master
 
 %build
 
