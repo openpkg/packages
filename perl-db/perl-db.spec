@@ -25,7 +25,7 @@
 %define       V_perl           5.18
 %define       V_berkeleydb     0.52
 %define       V_bdb            1.89
-%define       V_db_file        1.828
+%define       V_db_file        1.829
 %define       V_db_file_lock   0.05
 
 #   package information
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130608
+Release:      20130708
 
 #   package options
 %option       with_pthreads  no
