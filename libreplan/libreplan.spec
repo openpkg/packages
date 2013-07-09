@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_libreplan    1.4.0
-%define       V_jdbc_pgsql   9.2-1002
+%define       V_jdbc_pgsql   9.2-1003
 
 #   package information
 Name:         libreplan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      %{V_libreplan}
-Release:      20130430
+Release:      20130709
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libreplan/libreplan_%{V_libreplan}.war
