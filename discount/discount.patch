@@ -1,11 +1,11 @@
-Index: Text-Markdown-Discount-0.02/Makefile.PL
---- Text-Markdown-Discount-0.02/Makefile.PL.orig	2012-01-02 07:35:34.000000000 +0100
-+++ Text-Markdown-Discount-0.02/Makefile.PL	2012-01-03 18:17:45.000000000 +0100
+Index: text-markdown-discount-0.05/Makefile.PL
+--- text-markdown-discount-0.05/Makefile.PL.orig	2013-07-09 23:56:30.000000000 +0200
++++ text-markdown-discount-0.05/Makefile.PL	2013-07-10 20:05:12.025331347 +0200
 @@ -4,65 +4,9 @@
  use ExtUtils::MakeMaker;
  use File::Spec;
  
--my $extdir = 'discount-2.1.2';
+-my $extdir = 'discount';
 +my $extdir = '..';
  my $myextlib = File::Spec->catfile($extdir, 'libmarkdown.a');
 -my $clean_files = join (" ",

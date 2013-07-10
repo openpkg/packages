@@ -24,7 +24,7 @@
 #   package version
 %define       V_discount               2.1.6
 %define       V_text_markdown          1.000031
-%define       V_text_markdown_discount 0.02
+%define       V_text_markdown_discount 0.05
 
 #   package information
 Name:         discount
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Print
 License:      BSD
 Version:      %{V_discount}
-Release:      20130317
+Release:      20130710
 
 #   package options
 %option       with_perl  no
@@ -96,7 +96,7 @@ PreReq:       perl
       %{l_prefix}/bin/perl-openpkg prepare
       %{l_prefix}/bin/perl-openpkg configure build
     ) || exit $?
-    ( cd Text-Markdown-Discount-%{V_text_markdown_discount}
+    ( cd text-markdown-discount-%{V_text_markdown_discount}
       %{l_prefix}/bin/perl-openpkg prepare
       %{l_prefix}/bin/perl-openpkg configure build
     ) || exit $?
@@ -120,7 +120,7 @@ PreReq:       perl
     ( cd Text-Markdown-%{V_text_markdown}
       %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
-    ( cd Text-Markdown-Discount-%{V_text_markdown_discount}
+    ( cd text-markdown-discount-%{V_text_markdown_discount}
       %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
