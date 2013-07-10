@@ -1,31 +1,36 @@
 Index: configure
---- configure.orig	2013-03-15 01:09:16.000000000 +0100
-+++ configure	2013-03-15 19:12:26.384678990 +0100
-@@ -3901,7 +3901,7 @@
- flite_libs="-lflite_cmu_time_awb -lflite_cmu_us_awb -lflite_cmu_us_kal -lflite_cmu_us_kal16 -lflite_cmu_us_rms -lflite_cmu_us_slt -lflite_usenglish -lflite_cmulex -lflite"
- enabled libflite   && require2 libflite "flite/flite.h" flite_init $flite_libs
- enabled libfreetype && require_pkg_config freetype2 "ft2build.h freetype/freetype.h" FT_Init_FreeType
--enabled libgsm     && { for gsm_hdr in "gsm.h" "gsm/gsm.h"; do
-+enabled libgsm     && { for gsm_hdr in "gsm.h" "gsm.h"; do
-                             check_lib "${gsm_hdr}" gsm_create -lgsm && break;
-                         done || die "ERROR: libgsm not found"; }
- enabled libilbc    && require  libilbc ilbc.h WebRtcIlbcfix_InitDecode -lilbc
-@@ -3933,9 +3933,9 @@
- enabled libvo_amrwbenc && require libvo_amrwbenc vo-amrwbenc/enc_if.h E_IF_init -lvo-amrwbenc
- enabled libvorbis  && require  libvorbis vorbis/vorbisenc.h vorbis_info_init -lvorbisenc -lvorbis -logg
- enabled libvpx     && {
+--- configure.orig	2013-07-10 02:43:00.000000000 +0200
++++ configure	2013-07-10 19:55:46.945253161 +0200
+@@ -4145,7 +4145,7 @@
+ enabled libflite          && require2 libflite "flite/flite.h" flite_init $flite_libs
+ enabled libfreetype       && require_pkg_config freetype2 "ft2build.h freetype/freetype.h" FT_Init_FreeType
+ enabled libgme            && require  libgme gme/gme.h gme_new_emu -lgme
+-enabled libgsm            && { for gsm_hdr in "gsm.h" "gsm/gsm.h"; do
++enabled libgsm            && { for gsm_hdr in "gsm.h" "gsm.h"; do
+                                    check_lib "${gsm_hdr}" gsm_create -lgsm && break;
+                                done || die "ERROR: libgsm not found"; }
+ enabled libilbc           && require libilbc ilbc.h WebRtcIlbcfix_InitDecode -lilbc
+@@ -4180,12 +4180,12 @@
+ enabled libvo_amrwbenc    && require libvo_amrwbenc vo-amrwbenc/enc_if.h E_IF_init -lvo-amrwbenc
+ enabled libvorbis         && require libvorbis vorbis/vorbisenc.h vorbis_info_init -lvorbisenc -lvorbis -logg
+ enabled libvpx            && {
 -    enabled libvpx_vp8_decoder && { check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
 +    enabled libvpx_vp8_decoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
-                                 die "ERROR: libvpx decoder version must be >=0.9.1"; }
+                                     die "ERROR: libvpx decoder version must be >=0.9.1"; }
 -    enabled libvpx_vp8_encoder && { check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VP8E_SET_MAX_INTRA_BITRATE_PCT" -lvpx ||
 +    enabled libvpx_vp8_encoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VP8E_SET_MAX_INTRA_BITRATE_PCT" -lvpx ||
-                                 die "ERROR: libvpx encoder version must be >=0.9.7"; }
-     enabled libvpx_vp9_decoder && { check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_vp9_dx" -lvpx || disable libvpx_vp9_decoder;  }
-     enabled libvpx_vp9_encoder && { check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_vp9_cx" -lvpx || disable libvpx_vp9_encoder; } }
+                                     die "ERROR: libvpx encoder version must be >=0.9.7"; }
+-    enabled libvpx_vp9_decoder && { check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_vp9_dx" -lvpx || disable libvpx_vp9_decoder; }
+-    enabled libvpx_vp9_encoder && { check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_vp9_cx" -lvpx || disable libvpx_vp9_encoder; } }
++    enabled libvpx_vp9_decoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_vp9_dx" -lvpx || disable libvpx_vp9_decoder; }
++    enabled libvpx_vp9_encoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_vp9_cx" -lvpx || disable libvpx_vp9_encoder; } }
+ enabled libwavpack        && require libwavpack wavpack/wavpack.h WavpackOpenFileOutput  -lwavpack
+ enabled libx264           && require libx264 x264.h x264_encoder_encode -lx264 &&
+                              { check_cpp_condition x264.h "X264_BUILD >= 118" ||
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2013-03-15 01:09:17.000000000 +0100
-+++ libavformat/tcp.c	2013-03-15 19:02:30.234730138 +0100
-@@ -28,6 +28,7 @@
+--- libavformat/tcp.c.orig	2013-07-10 02:43:01.000000000 +0200
++++ libavformat/tcp.c	2013-07-10 19:54:21.035078448 +0200
+@@ -29,6 +29,7 @@
  #if HAVE_POLL_H
  #include <poll.h>
  #endif
@@ -34,9 +39,9 @@ Index: libavformat/tcp.c
  typedef struct TCPContext {
      const AVClass *class;
 Index: libavutil/common.h
---- libavutil/common.h.orig	2013-03-15 01:09:17.000000000 +0100
-+++ libavutil/common.h	2013-03-15 19:02:30.234730138 +0100
-@@ -62,6 +62,10 @@
+--- libavutil/common.h.orig	2013-07-10 02:43:01.000000000 +0200
++++ libavutil/common.h	2013-07-10 19:54:21.035078448 +0200
+@@ -65,6 +65,10 @@
  #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
  #define FFALIGN(x, a) (((x)+(a)-1)&~((a)-1))
  
