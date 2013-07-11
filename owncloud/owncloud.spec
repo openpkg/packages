@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      5.0.7
-Release:      20130608
+Version:      5.0.8
+Release:      20130711
 
 #   package options
 %option       with_ldap  no
