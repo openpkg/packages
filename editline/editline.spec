@@ -24,22 +24,22 @@
 #   package information
 Name:         editline
 Summary:      Line Editing Library
-URL:          http://vmlinux.org/jocke/editline.shtml
+URL:          http://troglobit.com/editline.html
 Vendor:       Simmule Turner, Rich Salz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      BSD
-Version:      1.14.0
-Release:      20100813
+Version:      1.14.1
+Release:      20130711
 
 #   list of sources
-Source0:      ftp://ftp.vmlinux.org/pub/People/jocke/editline/editline-%{version}.tar.bz2
+Source0:      ftp://troglobit.com/editline/editline-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 Conflicts:    libedit
 
 %description
@@ -50,8 +50,8 @@ Conflicts:    libedit
 %track
     prog editline = {
         version   = %{version}
-        url       = http://vmlinux.org/jocke/editline.shtml
-        regex     = editline-(__VER__)\.tar\.bz2
+        url       = http://troglobit.com/editline.html
+        regex     = editline-(__VER__)\.tar\.xz
     }
 
 %prep
