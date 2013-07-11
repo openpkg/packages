@@ -1,12 +1,12 @@
 Index: makefile_original_install
---- makefile_original_install.orig	2010-03-17 14:08:00.000000000 +0100
-+++ makefile_original_install	2010-03-17 20:05:52.000000000 +0100
+--- makefile_original_install.orig	2013-07-09 18:13:07.000000000 +0200
++++ makefile_original_install	2013-07-11 08:30:36.255875144 +0200
 @@ -33,7 +33,7 @@
  	-install -d $(datadir)/doc/newlisp
  	-rm $(bindir)/newlisp
  	-install -m 755  newlisp $(bindir)/newlisp-$(VERSION)
 -	-ln -s $(bindir)/newlisp-$(VERSION) $(bindir)/newlisp
 +	-ln $(bindir)/newlisp-$(VERSION) $(bindir)/newlisp
- 	-install -m 644 examples/init.lsp.example $(datadir)/newlisp/init.lsp.example
  	-install -m 755 util/newlispdoc $(bindir)/newlispdoc
  	-install -m 644 util/syntax.cgi $(datadir)/newlisp/util/syntax.cgi
+ 	-install -m 644 util/newlisp.vim $(datadir)/newlisp/util/newlisp.vim
