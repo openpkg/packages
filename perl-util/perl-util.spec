@@ -96,7 +96,7 @@
 %define       V_package_constants        0.02
 %define       V_carp_clan                6.04
 %define       V_class_isa                0.36
-%define       V_try_tiny                 0.15
+%define       V_try_tiny                 0.16
 
 #   package information
 Name:         perl-util
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130709
+Release:      20130711
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
