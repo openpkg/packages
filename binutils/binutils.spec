@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130711
+Release:      20130712
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/binutils/binutils-%{V_base}.tar.bz2
@@ -101,7 +101,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --infodir=%{l_prefix}/info \
         --includedir=%{l_prefix}/include/binutils \
         --libdir=%{l_prefix}/lib/binutils \
-        --with-build-sysroot=/ \
+        --with-sysroot=/ \
         --disable-werror \
         --disable-nls \
         $ARGS
