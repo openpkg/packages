@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2013-07-10 16:42:07.000000000 +0200
-+++ configure	2013-07-11 08:29:49.495184835 +0200
+--- configure.orig	2013-07-12 20:39:58.000000000 +0200
++++ configure	2013-07-13 10:02:07.865085246 +0200
 @@ -3305,10 +3305,7 @@
  if $ac_preproc_ok; then :
  
@@ -15,7 +15,7 @@ Index: configure
  ac_ext=c
 Index: src/unvis.c
 --- src/unvis.c.orig	2013-06-01 17:46:07.000000000 +0200
-+++ src/unvis.c	2013-07-11 08:29:49.505090201 +0200
++++ src/unvis.c	2013-07-13 10:02:07.865085246 +0200
 @@ -49,7 +49,7 @@
  #include <errno.h>
  #include <vis.h>
@@ -26,8 +26,8 @@ Index: src/unvis.c
  #endif
  
 Index: src/vi.c
---- src/vi.c.orig	2013-07-10 15:51:18.000000000 +0200
-+++ src/vi.c	2013-07-11 08:31:26.795106321 +0200
+--- src/vi.c.orig	2013-07-12 16:13:34.000000000 +0200
++++ src/vi.c	2013-07-13 10:02:41.425199450 +0200
 @@ -918,7 +918,7 @@
   * NB: posix implies that we should enter insert mode, however
   * this is against historical precedent...
@@ -37,10 +37,10 @@ Index: src/vi.c
  __weakref_visible char *my_get_alias_text(const char *)
      __weak_reference(get_alias_text);
  #endif
-@@ -927,7 +927,7 @@
- vi_alias(EditLine *el, Int c __attribute__((__unused__)))
+@@ -926,7 +926,7 @@
+ /*ARGSUSED*/
+ vi_alias(EditLine *el __attribute__((__unused__)), Int c __attribute__((__unused__)))
  {
-    (void)el;
 -#ifdef __weak_reference
 +#if defined(__linux__) && defined(__weak_reference)
  	char alias_name[3];
