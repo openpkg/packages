@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_bower      0.10.0
-%define       V_bower_snap 20130707
+%define       V_bower_snap 20130715
 
 #   package information
 Name:         bower
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT
 Version:      %{V_bower}
-Release:      20130707
+Release:      20130715
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
