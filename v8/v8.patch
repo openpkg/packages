@@ -1,6 +1,6 @@
 Index: build/all.gyp
 --- build/all.gyp.orig	2011-09-07 18:05:57.000000000 +0200
-+++ build/all.gyp	2013-04-28 13:48:01.283606900 +0200
++++ build/all.gyp	2013-07-03 09:36:06.365162248 +0200
 @@ -8,10 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -13,15 +13,15 @@ Index: build/all.gyp
      }
    ]
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2013-04-28 13:46:12.000000000 +0200
-+++ tools/gyp/v8.gyp	2013-04-28 13:50:24.943634722 +0200
-@@ -203,6 +203,9 @@
-             '../../src',
-           ],
-           'sources': [  ### gcmole(all) ###
-+            '<(SHARED_INTERMEDIATE_DIR)/libraries.cc',
-+            '<(SHARED_INTERMEDIATE_DIR)/experimental-libraries.cc',
-+            '../../src/snapshot-empty.cc',
-             '../../src/accessors.cc',
-             '../../src/accessors.h',
-             '../../src/allocation.cc',
+--- tools/gyp/v8.gyp.orig	2013-07-03 09:28:04.000000000 +0200
++++ tools/gyp/v8.gyp	2013-07-03 10:40:50.725174118 +0200
+@@ -204,6 +204,9 @@
+         '../../src',
+       ],
+       'sources': [  ### gcmole(all) ###
++        '<(SHARED_INTERMEDIATE_DIR)/libraries.cc',
++        '<(SHARED_INTERMEDIATE_DIR)/experimental-libraries.cc',
++        '../../src/snapshot-empty.cc',
+         '../../src/accessors.cc',
+         '../../src/accessors.h',
+         '../../src/allocation.cc',
