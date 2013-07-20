@@ -1,6 +1,6 @@
 Index: build/config_vars.sh.in
 --- build/config_vars.sh.in.orig	2008-02-05 00:00:07.000000000 +0100
-+++ build/config_vars.sh.in	2013-07-06 09:38:57.425213086 +0200
++++ build/config_vars.sh.in	2013-07-20 13:45:09.170422292 +0200
 @@ -35,7 +35,7 @@
     APU_CONFIG=@APU_CONFIG@
  fi
@@ -12,7 +12,7 @@ Index: build/config_vars.sh.in
  
 Index: config.layout
 --- config.layout.orig	2012-02-27 23:57:18.000000000 +0100
-+++ config.layout	2013-07-06 09:38:57.425213086 +0200
++++ config.layout	2013-07-20 13:45:09.170422292 +0200
 @@ -50,7 +50,7 @@
      iconsdir:      ${datadir}/icons
      htdocsdir:     ${datadir}/htdocs
@@ -23,8 +23,8 @@ Index: config.layout
      localstatedir: ${prefix}/var+
      runtimedir:    ${localstatedir}/run
 Index: configure
---- configure.orig	2012-08-21 20:39:21.000000000 +0200
-+++ configure	2013-07-06 09:38:57.425213086 +0200
+--- configure.orig	2013-06-28 22:38:28.000000000 +0200
++++ configure	2013-07-20 13:45:09.180420546 +0200
 @@ -3865,6 +3865,11 @@
    as_fn_error $? "APR not found.  Please read the documentation." "$LINENO" 5
  fi
@@ -51,7 +51,7 @@ Index: configure
  reconfig.yes)
 Index: docs/conf/mime.types
 --- docs/conf/mime.types.orig	2012-03-17 10:09:46.000000000 +0100
-+++ docs/conf/mime.types	2013-07-06 09:47:39.515147208 +0200
++++ docs/conf/mime.types	2013-07-20 13:45:09.180420546 +0200
 @@ -1047,14 +1047,14 @@
  application/x-font-ghostscript			gsf
  # application/x-font-libgrx
@@ -83,7 +83,7 @@ Index: docs/conf/mime.types
 +
 Index: docs/docroot/index.html
 --- docs/docroot/index.html.orig	2004-11-20 21:16:24.000000000 +0100
-+++ docs/docroot/index.html	2013-07-06 09:38:57.425213086 +0200
++++ docs/docroot/index.html	2013-07-20 13:45:09.180420546 +0200
 @@ -1 +1,7 @@
 -<html><body><h1>It works!</h1></body></html>
 \ No newline at end of file
@@ -96,7 +96,7 @@ Index: docs/docroot/index.html
 +</html>
 Index: modules/generators/mod_autoindex.c
 --- modules/generators/mod_autoindex.c.orig	2011-02-10 16:24:20.000000000 +0100
-+++ modules/generators/mod_autoindex.c	2013-07-06 09:38:57.425213086 +0200
++++ modules/generators/mod_autoindex.c	2013-07-20 13:45:09.180420546 +0200
 @@ -1574,17 +1574,17 @@
  
              ++cols;
@@ -146,7 +146,7 @@ Index: modules/generators/mod_autoindex.c
          }
 Index: server/Makefile.in
 --- server/Makefile.in.orig	2011-04-14 18:37:58.000000000 +0200
-+++ server/Makefile.in	2013-07-06 09:38:57.425213086 +0200
++++ server/Makefile.in	2013-07-20 13:45:09.180420546 +0200
 @@ -56,7 +56,8 @@
  	tmp=export_files_unsorted.txt; \
  	rm -f $$tmp && touch $$tmp; \
@@ -159,7 +159,7 @@ Index: server/Makefile.in
  	    (ls $$dir/ap[ru].h $$dir/ap[ru]_*.h >> $$tmp 2>/dev/null); \
 Index: support/Makefile.in
 --- support/Makefile.in.orig	2011-04-16 21:09:47.000000000 +0200
-+++ support/Makefile.in	2013-07-06 09:38:57.425213086 +0200
++++ support/Makefile.in	2013-07-20 13:45:09.180420546 +0200
 @@ -22,12 +22,6 @@
  	        chmod 755 $(DESTDIR)$(sbindir)/$$i; \
  	    fi ; \
@@ -174,8 +174,8 @@ Index: support/Makefile.in
  htpasswd_OBJECTS = htpasswd.lo
  htpasswd: $(htpasswd_OBJECTS)
 Index: support/ab.c
---- support/ab.c.orig	2011-04-14 15:56:17.000000000 +0200
-+++ support/ab.c	2013-07-06 09:38:57.436099910 +0200
+--- support/ab.c.orig	2013-02-12 12:21:15.000000000 +0100
++++ support/ab.c	2013-07-20 13:47:05.140493651 +0200
 @@ -156,25 +156,8 @@
  #include "ap_config_auto.h"
  #endif
@@ -203,9 +203,9 @@ Index: support/ab.c
  #include <openssl/rsa.h>
  #include <openssl/crypto.h>
  #include <openssl/x509.h>
-@@ -200,6 +183,9 @@
- #else
- #define AB_SSL_CIPHER_CONST
+@@ -203,6 +186,9 @@
+ #ifdef SSL_OP_NO_TLSv1_2
+ #define HAVE_TLSV1_X
  #endif
 +#ifdef SSL_OP_NO_TLSv1_2
 +#define HAVE_TLSV1_X
@@ -213,7 +213,7 @@ Index: support/ab.c
  #endif
  
  #include <math.h>
-@@ -221,19 +207,25 @@
+@@ -224,19 +210,25 @@
  /* maximum number of requests on a time limited test */
  #define MAX_REQUESTS (INT_MAX > 50000 ? 50000 : INT_MAX)
  
@@ -244,7 +244,7 @@ Index: support/ab.c
      int state;
      apr_size_t read;            /* amount of bytes read */
      apr_size_t bread;           /* amount of body read */
-@@ -264,8 +256,8 @@
+@@ -267,8 +259,8 @@
      apr_interval_time_t time;     /* time for connection */
  };
  
@@ -255,7 +255,7 @@ Index: support/ab.c
  #define ap_round_ms(a) ((apr_time_t)((a) + 500)/1000)
  #define ap_double_ms(a) ((double)(a)/1000.0)
  #define MAX_CONCURRENCY 20000
-@@ -274,7 +266,9 @@
+@@ -277,7 +269,9 @@
  
  int verbosity = 0;      /* no verbosity by default */
  int recverrok = 0;      /* ok to proceed after socket receive errors */
@@ -266,7 +266,7 @@ Index: support/ab.c
  int requests = 1;       /* Number of requests to make */
  int heartbeatres = 100; /* How often do we say we're alive */
  int concurrency = 1;    /* Number of multiple requests to make */
-@@ -285,24 +279,26 @@
+@@ -288,24 +282,26 @@
  int windowsize = 0;     /* we use the OS default window size */
  char servername[1024];  /* name that server reports */
  char *hostname;         /* host name from URL */
@@ -302,7 +302,7 @@ Index: support/ab.c
  int isproxy = 0;
  apr_interval_time_t aprtimeout = apr_time_from_sec(30); /* timeout value */
  
-@@ -361,6 +357,7 @@
+@@ -364,6 +360,7 @@
  
  apr_pollset_t *readbits;
  
@@ -310,7 +310,7 @@ Index: support/ab.c
  apr_sockaddr_t *destsa;
  
  #ifdef NOT_ASCII
-@@ -374,7 +371,7 @@
+@@ -377,7 +374,7 @@
  
  /* simple little function to write an error string and exit */
  
@@ -319,7 +319,7 @@ Index: support/ab.c
  {
      fprintf(stderr, "%s\n", s);
      if (done)
-@@ -384,7 +381,7 @@
+@@ -387,7 +384,7 @@
  
  /* simple little function to write an APR error string and exit */
  
@@ -328,7 +328,7 @@ Index: support/ab.c
  {
      char buf[120];
  
-@@ -396,6 +393,45 @@
+@@ -399,6 +396,45 @@
      exit(rv);
  }
  
@@ -374,7 +374,7 @@ Index: support/ab.c
  /* --------------------------------------------------------- */
  /* write out request to a connection - assumes we can write
   * (small) request out in one go into our new socket buffer
-@@ -461,7 +497,6 @@
+@@ -464,7 +500,6 @@
  
  static void ssl_rand_seed(void)
  {
@@ -382,7 +382,7 @@ Index: support/ab.c
      int n, l;
      time_t t;
      pid_t pid;
-@@ -473,7 +508,6 @@
+@@ -476,7 +511,6 @@
      t = time(NULL);
      l = sizeof(time_t);
      RAND_seed((unsigned char *)&t, l);
@@ -390,7 +390,7 @@ Index: support/ab.c
  
      /*
       * seed in the current process id (usually just 4 bytes)
-@@ -481,14 +515,12 @@
+@@ -484,14 +518,12 @@
      pid = getpid();
      l = sizeof(pid_t);
      RAND_seed((unsigned char *)&pid, l);
@@ -405,16 +405,16 @@ Index: support/ab.c
  }
  
  static int ssl_print_connection_info(BIO *bio, SSL *ssl)
-@@ -496,6 +528,8 @@
-     AB_SSL_CIPHER_CONST SSL_CIPHER *c;
-     int alg_bits,bits;
+@@ -501,6 +533,8 @@
+ 
+     BIO_printf(bio,"Transport Protocol      :%s\n", SSL_get_version(ssl));
  
 +    BIO_printf(bio,"Transport Protocol      :%s\n", SSL_get_version(ssl));
 +
      c = SSL_get_current_cipher(ssl);
      BIO_printf(bio,"Cipher Suite Protocol   :%s\n", SSL_CIPHER_get_version(c));
      BIO_printf(bio,"Cipher Suite Name       :%s\n",SSL_CIPHER_get_name(c));
-@@ -509,6 +543,7 @@
+@@ -514,6 +548,7 @@
  static void ssl_print_cert_info(BIO *bio, X509 *cert)
  {
      X509_NAME *dn;
@@ -422,7 +422,7 @@ Index: support/ab.c
      char buf[1024];
  
      BIO_printf(bio, "Certificate version: %ld\n", X509_get_version(cert)+1);
-@@ -520,8 +555,10 @@
+@@ -525,8 +560,10 @@
      ASN1_UTCTIME_print(bio, X509_get_notAfter(cert));
      BIO_printf(bio,"\n");
  
@@ -434,7 +434,7 @@ Index: support/ab.c
  
      dn = X509_get_issuer_name(cert);
      X509_NAME_oneline(dn, buf, sizeof(buf));
-@@ -548,7 +585,6 @@
+@@ -553,7 +590,6 @@
          for (i=1; i<count; i++) {
              cert = (X509 *)SK_VALUE(sk, i);
              ssl_print_cert_info(bio_out, cert);
@@ -442,7 +442,7 @@ Index: support/ab.c
      }
      }
      cert = SSL_get_peer_certificate(c->ssl);
-@@ -569,7 +605,6 @@
+@@ -574,7 +610,6 @@
  
      while (do_next) {
          int ret, ecode;
@@ -450,16 +450,7 @@ Index: support/ab.c
  
          ret = SSL_do_handshake(c->ssl);
          ecode = SSL_get_error(c->ssl, ret);
-@@ -593,7 +628,7 @@
- 
-                 ssl_info = malloc(128);
-                 apr_snprintf(ssl_info, 128, "%s,%s,%d,%d",
--                             SSL_CIPHER_get_version(ci),
-+                             SSL_get_version(c->ssl),
-                              SSL_CIPHER_get_name(ci),
-                              pk_bits, sk_bits);
-             }
-@@ -601,11 +636,7 @@
+@@ -606,11 +641,7 @@
              do_next = 0;
              break;
          case SSL_ERROR_WANT_READ:
@@ -472,7 +463,7 @@ Index: support/ab.c
              do_next = 0;
              break;
          case SSL_ERROR_WANT_WRITE:
-@@ -629,6 +660,10 @@
+@@ -634,6 +665,10 @@
  
  static void write_request(struct connection * c)
  {
@@ -483,7 +474,7 @@ Index: support/ab.c
      do {
          apr_time_t tnow;
          apr_size_t l = c->rwrite;
-@@ -644,7 +679,7 @@
+@@ -649,7 +684,7 @@
              c->connect = tnow;
              c->rwrote = 0;
              c->rwrite = reqlen;
@@ -492,7 +483,7 @@ Index: support/ab.c
                  c->rwrite += postlen;
          }
          else if (tnow > c->connect + aprtimeout) {
-@@ -681,16 +716,9 @@
+@@ -686,16 +721,9 @@
          c->rwrite -= l;
      } while (c->rwrite);
  
@@ -511,7 +502,7 @@ Index: support/ab.c
  }
  
  /* --------------------------------------------------------- */
-@@ -770,10 +798,9 @@
+@@ -775,10 +803,9 @@
      if (keepalive)
          printf("Keep-Alive requests:    %d\n", doneka);
      printf("Total transferred:      %" APR_INT64_T_FMT " bytes\n", totalread);
@@ -525,7 +516,7 @@ Index: support/ab.c
      printf("HTML transferred:       %" APR_INT64_T_FMT " bytes\n", totalbread);
  
      /* avoid divide by zero */
-@@ -786,7 +813,7 @@
+@@ -791,7 +818,7 @@
                 (double) timetaken * 1000 / done);
          printf("Transfer rate:          %.2f [Kbytes/sec] received\n",
                 (double) totalread / 1024 / timetaken);
@@ -534,7 +525,7 @@ Index: support/ab.c
              printf("                        %.2f kb/s sent\n",
                 (double) totalposted / timetaken / 1024);
              printf("                        %.2f kb/s total\n",
-@@ -1057,14 +1084,11 @@
+@@ -1062,14 +1089,11 @@
      printf("<tr %s><th colspan=2 %s>Total transferred:</th>"
         "<td colspan=2 %s>%" APR_INT64_T_FMT " bytes</td></tr>\n",
         trstring, tdstring, tdstring, totalread);
@@ -553,7 +544,7 @@ Index: support/ab.c
      printf("<tr %s><th colspan=2 %s>HTML transferred:</th>"
         "<td colspan=2 %s>%" APR_INT64_T_FMT " bytes</td></tr>\n",
         trstring, tdstring, tdstring, totalbread);
-@@ -1073,11 +1097,11 @@
+@@ -1078,11 +1102,11 @@
      if (timetaken) {
          printf("<tr %s><th colspan=2 %s>Requests per second:</th>"
             "<td colspan=2 %s>%.2f</td></tr>\n",
@@ -567,7 +558,7 @@ Index: support/ab.c
              printf("<tr %s><td colspan=2 %s>&nbsp;</td>"
                 "<td colspan=2 %s>%.2f kb/s sent</td></tr>\n",
                 trstring, tdstring, tdstring,
-@@ -1166,18 +1190,30 @@
+@@ -1171,18 +1195,30 @@
                  SOCK_STREAM, 0, c->ctx)) != APR_SUCCESS) {
      apr_err("socket", rv);
      }
@@ -600,7 +591,7 @@ Index: support/ab.c
                                  windowsize);
          if (rv != APR_SUCCESS && rv != APR_ENOTIMPL) {
              apr_err("socket receive buffer", rv);
-@@ -1210,21 +1246,12 @@
+@@ -1215,21 +1251,12 @@
  #endif
      if ((rv = apr_socket_connect(c->aprsock, destsa)) != APR_SUCCESS) {
          if (APR_STATUS_IS_EINPROGRESS(rv)) {
@@ -624,7 +615,7 @@ Index: support/ab.c
              apr_socket_close(c->aprsock);
              err_conn++;
              if (bad++ > 10) {
-@@ -1232,15 +1259,14 @@
+@@ -1237,15 +1264,14 @@
                     "\nTest aborted after 10 failures\n\n");
                  apr_err("apr_socket_connect()", rv);
              }
@@ -642,7 +633,7 @@ Index: support/ab.c
  #ifdef USE_SSL
      if (c->ssl) {
          ssl_proceed_handshake(c);
-@@ -1288,21 +1314,15 @@
+@@ -1293,21 +1319,15 @@
          }
      }
  
@@ -671,7 +662,7 @@ Index: support/ab.c
  
      /* connect again */
      start_connect(c);
-@@ -1332,11 +1352,21 @@
+@@ -1337,11 +1357,21 @@
                  good++;
                  close_connection(c);
              }
@@ -694,7 +685,7 @@ Index: support/ab.c
                  ERR_print_errors(bio_err);
                  close_connection(c);
              }
-@@ -1420,10 +1450,7 @@
+@@ -1425,10 +1455,7 @@
              }
              else {
              /* header is in invalid or too big - close connection */
@@ -706,7 +697,7 @@ Index: support/ab.c
                  apr_socket_close(c->aprsock);
                  err_response++;
                  if (bad++ > 10) {
-@@ -1486,12 +1513,12 @@
+@@ -1491,12 +1518,12 @@
                  if (cl) {
                      c->keepalive = 1;
                      /* response to HEAD doesn't have entity body */
@@ -721,7 +712,7 @@ Index: support/ab.c
                  }
              }
              c->bread += c->cbx - (s + l - c->cbuff) + r - tocopy;
-@@ -1547,7 +1574,8 @@
+@@ -1552,7 +1579,8 @@
  static void test(void)
  {
      apr_time_t stoptime;
@@ -731,7 +722,7 @@ Index: support/ab.c
      int i;
      apr_status_t status;
      int snprintf_res = 0;
-@@ -1575,9 +1603,17 @@
+@@ -1580,9 +1608,17 @@
  
      con = calloc(concurrency, sizeof(struct connection));
  
@@ -750,7 +741,7 @@ Index: support/ab.c
          apr_err("apr_pollset_create failed", status);
      }
  
-@@ -1607,12 +1643,12 @@
+@@ -1612,12 +1648,12 @@
      }
  
      /* setup request */
@@ -765,7 +756,7 @@ Index: support/ab.c
              (isproxy) ? fullurl : path,
              keepalive ? "Connection: Keep-Alive\r\n" : "",
              cookie, auth, hdrs);
-@@ -1625,7 +1661,7 @@
+@@ -1630,7 +1666,7 @@
              "Content-type: %s\r\n"
              "%s"
              "\r\n",
@@ -774,7 +765,7 @@ Index: support/ab.c
              (isproxy) ? fullurl : path,
              keepalive ? "Connection: Keep-Alive\r\n" : "",
              cookie, auth,
-@@ -1637,15 +1673,15 @@
+@@ -1642,15 +1678,15 @@
      }
  
      if (verbosity >= 2)
@@ -794,7 +785,7 @@ Index: support/ab.c
          char *buff = malloc(postlen + reqlen + 1);
          if (!buff) {
              fprintf(stderr, "error creating request buffer: out of memory\n");
-@@ -1667,9 +1703,21 @@
+@@ -1672,9 +1708,21 @@
          exit(1);
      }
  #endif              /* NOT_ASCII */
@@ -818,7 +809,7 @@ Index: support/ab.c
         != APR_SUCCESS) {
          char buf[120];
          apr_snprintf(buf, sizeof(buf),
-@@ -1681,7 +1729,7 @@
+@@ -1686,7 +1734,7 @@
      start = lasttime = apr_time_now();
      stoptime = tlimit ? (start + apr_time_from_sec(tlimit)) : AB_MAX;
  
@@ -827,7 +818,7 @@ Index: support/ab.c
      /* Output the results if the user terminates the run early. */
      apr_signal(SIGINT, output_results);
  #endif
-@@ -1694,24 +1742,19 @@
+@@ -1699,24 +1747,19 @@
  
      do {
          apr_int32_t n;
@@ -857,7 +848,7 @@ Index: support/ab.c
  
              /*
               * If the connection isn't connected how can we check it?
-@@ -1719,7 +1762,7 @@
+@@ -1724,7 +1767,7 @@
              if (c->state == STATE_UNCONNECTED)
                  continue;
  
@@ -866,7 +857,7 @@ Index: support/ab.c
  
  #ifdef USE_SSL
              if (c->state == STATE_CONNECTED && c->ssl && SSL_in_init(c->ssl)) {
-@@ -1740,22 +1783,25 @@
+@@ -1745,22 +1788,25 @@
               * connection is done and we loop here endlessly calling
               * apr_poll().
               */
@@ -900,7 +891,7 @@ Index: support/ab.c
                          apr_socket_close(c->aprsock);
                          err_conn++;
                          if (bad++ > 10) {
-@@ -1763,13 +1809,11 @@
+@@ -1768,13 +1814,11 @@
                                      "\nTest aborted after 10 failures\n\n");
                              apr_err("apr_socket_connect()", rv);
                          }
@@ -915,7 +906,7 @@ Index: support/ab.c
  #ifdef USE_SSL
                          if (c->ssl)
                              ssl_proceed_handshake(c);
-@@ -1782,25 +1826,9 @@
+@@ -1787,25 +1831,9 @@
                      write_request(c);
                  }
              }
@@ -942,7 +933,7 @@ Index: support/ab.c
      if (heartbeatres)
          fprintf(stderr, "Finished %d requests\n", done);
      else
-@@ -1818,14 +1846,14 @@
+@@ -1823,14 +1851,14 @@
  static void copyright(void)
  {
      if (!use_html) {
@@ -959,7 +950,7 @@ Index: support/ab.c
          printf(" Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/<br>\n");
          printf(" Licensed to The Apache Software Foundation, http://www.apache.org/<br>\n");
          printf("</p>\n<p>\n");
-@@ -1844,12 +1872,16 @@
+@@ -1849,12 +1877,16 @@
   */
      fprintf(stderr, "Options are:\n");
      fprintf(stderr, "    -n requests     Number of requests to perform\n");
@@ -979,7 +970,7 @@ Index: support/ab.c
      fprintf(stderr, "                    'application/x-www-form-urlencoded'\n");
      fprintf(stderr, "                    Default is 'text/plain'\n");
      fprintf(stderr, "    -v verbosity    How much troubleshooting info to print\n");
-@@ -1858,7 +1890,7 @@
+@@ -1863,7 +1895,7 @@
      fprintf(stderr, "    -x attributes   String to insert as table attributes\n");
      fprintf(stderr, "    -y attributes   String to insert as tr attributes\n");
      fprintf(stderr, "    -z attributes   String to insert as td or th attributes\n");
@@ -988,7 +979,7 @@ Index: support/ab.c
      fprintf(stderr, "    -H attribute    Add Arbitrary header line, eg. 'Accept-Encoding: gzip'\n");
      fprintf(stderr, "                    Inserted after all normal header lines. (repeatable)\n");
      fprintf(stderr, "    -A attribute    Add Basic WWW Authentication, the attributes\n");
-@@ -1870,17 +1902,28 @@
+@@ -1875,6 +1907,7 @@
      fprintf(stderr, "    -k              Use HTTP KeepAlive feature\n");
      fprintf(stderr, "    -d              Do not show percentiles served table.\n");
      fprintf(stderr, "    -S              Do not show confidence estimators and warnings.\n");
@@ -996,31 +987,7 @@ Index: support/ab.c
      fprintf(stderr, "    -g filename     Output collected data to gnuplot format file.\n");
      fprintf(stderr, "    -e filename     Output CSV file with percentages served\n");
      fprintf(stderr, "    -r              Don't exit on socket receive errors.\n");
-     fprintf(stderr, "    -h              Display usage information (this message)\n");
- #ifdef USE_SSL
--    fprintf(stderr, "    -Z ciphersuite  Specify SSL/TLS cipher suite (See openssl ciphers)\n");
-+
- #ifndef OPENSSL_NO_SSL2
--    fprintf(stderr, "    -f protocol     Specify SSL/TLS protocol (SSL2, SSL3, TLS1, or ALL)\n");
-+#define SSL2_HELP_MSG "SSL2, "
- #else
--    fprintf(stderr, "    -f protocol     Specify SSL/TLS protocol (SSL3, TLS1, or ALL)\n");
-+#define SSL2_HELP_MSG ""
- #endif
-+
-+#ifdef HAVE_TLSV1_X
-+#define TLS1_X_HELP_MSG ", TLS1.1, TLS1.2"
-+#else
-+#define TLS1_X_HELP_MSG ""
-+#endif
-+
-+    fprintf(stderr, "    -Z ciphersuite  Specify SSL/TLS cipher suite (See openssl ciphers)\n");
-+    fprintf(stderr, "    -f protocol     Specify SSL/TLS protocol\n"); 
-+    fprintf(stderr, "                    (" SSL2_HELP_MSG "SSL3, TLS1" TLS1_X_HELP_MSG " or ALL)\n");
- #endif
-     exit(EINVAL);
- }
-@@ -1889,7 +1932,7 @@
+@@ -1904,7 +1937,7 @@
  
  /* split URL into parts */
  
@@ -1029,7 +996,7 @@ Index: support/ab.c
  {
      char *cp;
      char *h;
-@@ -1920,9 +1963,7 @@
+@@ -1935,9 +1968,7 @@
  
      if ((cp = strchr(url, '/')) == NULL)
          return 1;
@@ -1040,7 +1007,7 @@ Index: support/ab.c
      rv = apr_parse_addr_port(&hostname, &scope_id, &port, h, cntxt);
      if (rv != APR_SUCCESS || !hostname || scope_id) {
          return 1;
-@@ -1959,9 +2000,9 @@
+@@ -1974,9 +2005,9 @@
  
  /* ------------------------------------------------------- */
  
@@ -1052,7 +1019,7 @@ Index: support/ab.c
  {
      apr_file_t *postfd;
      apr_finfo_t finfo;
-@@ -1994,7 +2035,7 @@
+@@ -2009,7 +2040,7 @@
          return rv;
      }
      apr_file_close(postfd);
@@ -1061,7 +1028,7 @@ Index: support/ab.c
  }
  
  /* ------------------------------------------------------- */
-@@ -2002,11 +2043,11 @@
+@@ -2017,11 +2048,11 @@
  /* sort out command-line args and call test */
  int main(int argc, const char * const argv[])
  {
@@ -1075,7 +1042,7 @@ Index: support/ab.c
      char c;
  #ifdef USE_SSL
      AB_SSL_METHOD_CONST SSL_METHOD *meth = SSLv23_client_method();
-@@ -2043,15 +2084,17 @@
+@@ -2058,15 +2089,17 @@
      }
  #endif
  
@@ -1096,7 +1063,7 @@ Index: support/ab.c
                  if (requests <= 0) {
                      err("Invalid number of requests\n");
                  }
-@@ -2063,76 +2106,77 @@
+@@ -2078,76 +2111,77 @@
                  heartbeatres = 0;
                  break;
              case 'c':
@@ -1203,7 +1170,7 @@ Index: support/ab.c
                  tmp[l] = '\0';
  
                  auth = apr_pstrcat(cntxt, auth, "Authorization: Basic ", tmp,
-@@ -2142,27 +2186,27 @@
+@@ -2157,27 +2191,27 @@
                  /*
                   * assume username passwd already to be in colon separated form.
                   */
@@ -1239,7 +1206,7 @@ Index: support/ab.c
                      opt_useragent = 1;
                  }
                  break;
-@@ -2175,7 +2219,7 @@
+@@ -2190,7 +2224,7 @@
                   */
              case 'x':
                  use_html = 1;
@@ -1248,7 +1215,7 @@ Index: support/ab.c
                  break;
              case 'X':
                  {
-@@ -2183,22 +2227,22 @@
+@@ -2198,22 +2232,22 @@
                      /*
                       * assume proxy-name[:port]
                       */
@@ -1275,7 +1242,7 @@ Index: support/ab.c
                  break;
              case 'h':
                  usage(argv[0]);
-@@ -2206,20 +2250,29 @@
+@@ -2221,26 +2255,29 @@
              case 'V':
                  copyright();
                  return 0;
@@ -1299,18 +1266,20 @@ Index: support/ab.c
 -                } else if (strncasecmp(optarg, "SSL3", 4) == 0) {
 +                } else if (strncasecmp(opt_arg, "SSL3", 4) == 0) {
                      meth = SSLv3_client_method();
--                } else if (strncasecmp(optarg, "TLS1", 4) == 0) {
-+#ifdef HAVE_TLSV1_X
+ #ifdef HAVE_TLSV1_X
+-                } else if (strncasecmp(optarg, "TLS1.1", 6) == 0) {
 +                } else if (strncasecmp(opt_arg, "TLS1.1", 6) == 0) {
-+                    meth = TLSv1_1_client_method();
+                     meth = TLSv1_1_client_method();
+-                } else if (strncasecmp(optarg, "TLS1.2", 6) == 0) {
 +                } else if (strncasecmp(opt_arg, "TLS1.2", 6) == 0) {
-+                    meth = TLSv1_2_client_method();
-+#endif
+                     meth = TLSv1_2_client_method();
+ #endif
+-                } else if (strncasecmp(optarg, "TLS1", 4) == 0) {
 +                } else if (strncasecmp(opt_arg, "TLS1", 4) == 0) {
                      meth = TLSv1_client_method();
                  }
                  break;
-@@ -2232,6 +2285,10 @@
+@@ -2253,6 +2290,10 @@
          usage(argv[0]);
      }
  
@@ -1321,7 +1290,7 @@ Index: support/ab.c
      if (parse_url(apr_pstrdup(cntxt, opt->argv[opt->ind++]))) {
          fprintf(stderr, "%s: invalid URL\n", argv[0]);
          usage(argv[0]);
-@@ -2275,6 +2332,10 @@
+@@ -2296,6 +2337,10 @@
          exit(1);
      }
      SSL_CTX_set_options(ssl_ctx, SSL_OP_ALL);
@@ -1334,7 +1303,7 @@ Index: support/ab.c
              fprintf(stderr, "error setting cipher list [%s]\n", ssl_cipher);
 Index: support/apachectl.in
 --- support/apachectl.in.orig	2006-07-12 05:38:44.000000000 +0200
-+++ support/apachectl.in	2013-07-06 09:38:57.436099910 +0200
++++ support/apachectl.in	2013-07-20 13:45:09.180420546 +0200
 @@ -43,11 +43,6 @@
  # the path to your httpd binary, including options if necessary
  HTTPD='@exp_sbindir@/@progname@'
@@ -1349,7 +1318,7 @@ Index: support/apachectl.in
  # programs may work.  
 Index: support/apxs.in
 --- support/apxs.in.orig	2010-05-10 22:02:56.000000000 +0200
-+++ support/apxs.in	2013-07-06 09:38:57.436099910 +0200
++++ support/apxs.in	2013-07-20 13:45:09.180420546 +0200
 @@ -80,6 +80,7 @@
  #   the "+" metacharacter at the format string to allow a list to be built by
  #   subsequent occurrences of the same option.
@@ -1388,9 +1357,9 @@ Index: support/apxs.in
  my $apr_includedir = `$apr_config --includes`;
  chomp($apr_includedir);
 Index: support/htdigest.c
---- support/htdigest.c.orig	2010-09-22 03:35:42.000000000 +0200
-+++ support/htdigest.c	2013-07-06 09:38:57.436099910 +0200
-@@ -119,7 +119,7 @@
+--- support/htdigest.c.orig	2013-04-26 16:58:20.000000000 +0200
++++ support/htdigest.c	2013-07-20 13:45:09.180420546 +0200
+@@ -122,7 +122,7 @@
  }
  
  
@@ -1399,7 +1368,7 @@ Index: support/htdigest.c
  {
      char *pw;
      apr_md5_ctx_t context;
-@@ -130,6 +130,9 @@
+@@ -133,6 +133,9 @@
      unsigned int i;
      apr_size_t len = sizeof(pwin);
  
@@ -1409,7 +1378,7 @@ Index: support/htdigest.c
      if (apr_password_get("New password: ", pwin, &len) != APR_SUCCESS) {
          apr_file_printf(errfile, "password too long");
          cleanup_tempfile_and_exit(5);
-@@ -141,6 +144,7 @@
+@@ -144,6 +147,7 @@
          cleanup_tempfile_and_exit(1);
      }
      pw = pwin;
@@ -1417,7 +1386,7 @@ Index: support/htdigest.c
      apr_file_printf(f, "%s:%s:", user, realm);
  
      /* Do MD5 stuff */
-@@ -161,7 +165,7 @@
+@@ -164,7 +168,7 @@
  
  static void usage(void)
  {
@@ -1426,7 +1395,7 @@ Index: support/htdigest.c
      apr_file_printf(errfile, "The -c flag creates a new file.\n");
      exit(1);
  }
-@@ -188,6 +192,8 @@
+@@ -191,6 +195,8 @@
      char *dirname;
      char user[MAX_STRING_LEN];
      char realm[MAX_STRING_LEN];
@@ -1435,7 +1404,7 @@ Index: support/htdigest.c
      char line[3 * MAX_STRING_LEN];
      char l[3 * MAX_STRING_LEN];
      char w[MAX_STRING_LEN];
-@@ -209,9 +215,7 @@
+@@ -212,9 +218,7 @@
  #endif
  
      apr_signal(SIGINT, (void (*)(int)) interrupted);
@@ -1446,7 +1415,7 @@ Index: support/htdigest.c
          rv = apr_file_open(&f, argv[2], APR_WRITE | APR_CREATE,
                             APR_OS_DEFAULT, cntxt);
          if (rv != APR_SUCCESS) {
-@@ -222,15 +226,19 @@
+@@ -225,15 +229,19 @@
                      apr_strerror(rv, errmsg, sizeof errmsg));
              exit(1);
          }
@@ -1468,7 +1437,7 @@ Index: support/htdigest.c
          usage();
  
      if (apr_temp_dir_get((const char**)&dirname, cntxt) != APR_SUCCESS) {
-@@ -253,6 +261,10 @@
+@@ -256,6 +264,10 @@
      }
      apr_cpystrn(user, argv[3], sizeof(user));
      apr_cpystrn(realm, argv[2], sizeof(realm));
@@ -1479,7 +1448,7 @@ Index: support/htdigest.c
  
      found = 0;
      while (!(get_line(line, sizeof(line), f))) {
-@@ -270,13 +282,13 @@
+@@ -273,13 +285,13 @@
          else {
              apr_file_printf(errfile, "Changing password for user %s in realm %s\n",
                      user, realm);
