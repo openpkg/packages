@@ -115,7 +115,7 @@
 %define       V_module_login_destination   6.x-2.12
 %define       V_module_markitup            6.x-2.x-dev
 %define       V_module_marksmarty          6.x-1.0
-%define       V_module_menu_breadcrumb     6.x-1.3
+%define       V_module_menu_breadcrumb     6.x-1.4
 %define       V_module_menutree            6.x-1.4
 %define       V_module_modr8               6.x-1.3
 %define       V_module_multisite_manager   6.x-1.0
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20130706
+Release:      20130722
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
