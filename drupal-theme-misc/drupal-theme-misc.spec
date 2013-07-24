@@ -27,7 +27,7 @@
 #   package versions (themes)
 %define       V_theme_alek_2_0             6.x-1.x-dev
 %define       V_theme_amadou               6.x-1.4
-%define       V_theme_barlow               6.x-1.6
+%define       V_theme_barlow               6.x-1.7
 %define       V_theme_barron               6.x-2.3
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.1
@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20130205
+Release:      20130724
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
