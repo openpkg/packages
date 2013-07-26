@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        PGP
 License:      GPL
-Version:      1.4.13
-Release:      20130108
+Version:      1.4.14
+Release:      20130726
 
 #   package options
 %option       with_curl  no
