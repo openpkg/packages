@@ -22,6 +22,7 @@
 ##
 
 #   package versions
+%define       V_ng       3.0
 %define       V_new      2.7.1
 %define       V_old      1.35
 
@@ -36,14 +37,16 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20130419
+Release:      20130726
 
 #   package options
+%option       with_ng    no
 %option       with_old   no
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
-Source1:      http://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
+Source1:      http://ftp.gnu.org/gnu/bison/bison-%{V_ng}.tar.gz
+Source2:      http://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
 Patch0:       bison.patch
 
 #   build information
@@ -67,6 +70,11 @@ Conflicts:    yacc
         url       = http://ftp.gnu.org/gnu/bison/
         regex     = bison-(2.\d+(.\d+)*[a-z]?)\.tar\.gz
     }
+    prog bison:ng = {
+        version   = %{V_ng}
+        url       = http://ftp.gnu.org/gnu/bison/
+        regex     = bison-(3.\d+(.\d+)*[a-z]?)\.tar\.gz
+    }
     prog bison:old = {
         version   = %{V_old}
         url       = http://ftp.gnu.org/gnu/bison/
@@ -77,6 +85,7 @@ Conflicts:    yacc
     %setup -q -c -n bison-%{V_new}
     %patch -p0 -d bison-%{V_new}
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     %{l_shtool} subst \
         -e 's;ac_config_files.*etc/bench\.pl";;' \
         bison-%{V_new}/configure
@@ -100,6 +109,19 @@ Conflicts:    yacc
           --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?
+%if "%{with_ng}" == "yes"
+    ( cd bison-%{V_ng}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      GREP="grep" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --infodir=%{l_prefix}/info \
+          --disable-nls
+      %{l_make} -f Makefile %{l_mflags}
+    ) || exit $?
+%endif
 %if "%{with_old}" == "yes"
     ( cd bison-%{V_old}
       CC="%{l_cc}" \
@@ -115,6 +137,15 @@ Conflicts:    yacc
 %endif
 
 %install
+%if "%{with_ng}" == "yes"
+    ( cd bison-%{V_ng}
+      %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+      mv $RPM_BUILD_ROOT%{l_prefix}/bin/bison \
+         $RPM_BUILD_ROOT%{l_prefix}/bin/bison-ng
+      mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison.1 \
+         $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison-ng.1
+    ) || exit $?
+%endif
 %if "%{with_old}" == "yes"
     ( cd bison-%{V_old}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
