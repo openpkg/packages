@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_inspector      20130616
-%define       V_inspector_snap 20130616
+%define       V_inspector      0.3.2
+%define       V_inspector_snap 20130727
 
 #   package information
 Name:         node-inspector
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Languages
 License:      MIT
 Version:      %{V_inspector}
-Release:      20130616
+Release:      20130727
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/node-inspector/node-inspector-%{V_inspector}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/node-inspector/node-inspector-%{V_inspector}-%{V_inspector_snap}.tar.gz
 Source1:      node-inspector.sh
 Source2:      node-debugger.sh
 
