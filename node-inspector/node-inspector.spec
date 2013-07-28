@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Languages
 License:      MIT
 Version:      %{V_inspector}
-Release:      20130727
+Release:      20130728
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-inspector/node-inspector-%{V_inspector}-%{V_inspector_snap}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 
 %track
     prog node-inspector = {
-        version   = %{V_inspector}
+        version   = %{V_inspector}-%{V_inspector_snap}
         url       = http://download.openpkg.org/components/versioned/node-inspector/
         regex     = node-inspector-(__VER__)\.tar\.gz
     }
