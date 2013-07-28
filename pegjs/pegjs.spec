@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_version  0.7
-%define       V_date     20130506
+%define       V_version  0.7.x
+%define       V_date     20130728
 
 #   package information
 Name:         pegjs
@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      %{V_version}
-Release:      20130507
+Release:      20130728
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pegjs/pegjs-%{V_date}.zip
 Source1:      pegjs.sh
+Patch0:       pegjs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -62,6 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 
 %prep
     %setup -q -n pegjs-master
+    %patch -p0
 
 %build
 
