@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_subgit      2.0.0
-%define       V_dist        2.0.0-EAP_1844
+%define       V_dist        2.0.0
 
 #   package information
 Name:         subgit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_subgit}
-Release:      20121119
+Release:      20130729
 
 #   list of sources
 Source0:      http://subgit.com/eap/subgit-%{V_dist}.zip
