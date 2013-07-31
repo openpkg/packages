@@ -37,18 +37,18 @@
 %define       V_crypt_enigma          1.1
 %define       V_crypt_unixcrypt       1.0
 %define       V_crypt_passwdmd5       1.3
-%define       V_crypt_des             2.05
+%define       V_crypt_des             2.07
 %define       V_crypt_des_ede3        0.01
 %define       V_crypt_rc4             2.02
 %define       V_crypt_rc5             2.00
 %define       V_crypt_rc6             1.0
 %define       V_crypt_gost            1.00
-%define       V_crypt_blowfish        2.12
+%define       V_crypt_blowfish        2.14
 %define       V_crypt_twofish         2.17
 %define       V_crypt_rot13           0.6
 %define       V_crypt_null            1.02
 %define       V_crypt_ecb             1.45
-%define       V_crypt_cbc             2.32
+%define       V_crypt_cbc             2.33
 %define       V_crypt_openssl_bignum  0.04
 %define       V_crypt_openssl_dsa     0.14
 %define       V_crypt_openssl_rsa     0.26
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130708
+Release:      20130731
 
 #   package options
 %option       with_pari  no

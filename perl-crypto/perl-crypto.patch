@@ -1,6 +1,32 @@
+Index: Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm
+--- Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm.orig	2005-06-11 08:16:43.000000000 +0200
++++ Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm	2013-07-31 19:30:23.930455222 +0200
+@@ -21,7 +21,7 @@
+ # ExtUtils::AutoInstall Bootstrap Code, version 7.
+ AUTO:{my$p='ExtUtils::AutoInstall';my$v=0.49;$p->VERSION||0>=$v
+ or+eval"use $p $v;1"or+do{my$e=$ENV{PERL_EXTUTILS_AUTOINSTALL};
+-(!defined($e)||$e!~m/--(?:default|skip|testonly)/and-t STDIN or
++(!defined($e)||$e!~m/--(?:default|skip|testonly)/ and-t STDIN or
+ eval"use ExtUtils::MakeMaker;WriteMakefile(PREREQ_PM=>{'$p',$v}
+ );1"and exit)and print"==> $p $v required. Install it from CP".
+ "AN? [Y/n] "and<STDIN>!~/^n/i and print"*** Installing $p\n"and
+Index: Crypt-GOST-1.00/GOST.xs
+--- Crypt-GOST-1.00/GOST.xs.orig	2001-05-13 16:11:35.000000000 +0200
++++ Crypt-GOST-1.00/GOST.xs	2013-07-31 19:30:23.930455222 +0200
+@@ -54,8 +54,9 @@
+             output = sv_newmortal();
+         outlen = 8;
+ 
+-        if (SvREADONLY(output) || !SvUPGRADE(output, SVt_PV))
++        if (SvREADONLY(output))
+             croak("cannot use output as lvalue");
++        SvUPGRADE(output, SVt_PV);
+ 
+         gost_crypt(self,
+                    (unsigned char *)input,
 Index: Data-UUID-1.219/UUID.h
---- Data-UUID-1.219/UUID.h.orig	2008-11-21 22:37:56 +0100
-+++ Data-UUID-1.219/UUID.h	2009-04-19 10:10:42 +0200
+--- Data-UUID-1.219/UUID.h.orig	2013-07-07 03:52:51.000000000 +0200
++++ Data-UUID-1.219/UUID.h	2013-07-31 19:30:23.930455222 +0200
 @@ -61,7 +61,11 @@
  #define UUID_NODEID_NV_STORE		_STDIR"/"UUID_NODEID
  #endif
@@ -15,9 +41,9 @@ Index: Data-UUID-1.219/UUID.h
  #define I64(C) C##i64
  #else
 Index: Data-UUID-1.219/UUID.pm
---- Data-UUID-1.219/UUID.pm.orig	2009-04-18 20:10:25 +0200
-+++ Data-UUID-1.219/UUID.pm	2009-04-19 10:10:42 +0200
-@@ -109,7 +109,7 @@
+--- Data-UUID-1.219/UUID.pm.orig	2013-07-07 04:57:29.000000000 +0200
++++ Data-UUID-1.219/UUID.pm	2013-07-31 19:30:23.930455222 +0200
+@@ -80,7 +80,7 @@
     $ug->create_from_name_bin(<namespace>, <name>);
  
     # creates UUID string, using conventional UUID string format,
@@ -27,9 +53,9 @@ Index: Data-UUID-1.219/UUID.pm
     $ug->create_from_name_str(<namespace>, <name>);
  
 Index: Data-UUID-1.219/UUID.xs
---- Data-UUID-1.219/UUID.xs.orig	2008-11-21 22:37:56 +0100
-+++ Data-UUID-1.219/UUID.xs	2009-04-19 10:11:33 +0200
-@@ -106,7 +106,7 @@
+--- Data-UUID-1.219/UUID.xs.orig	2013-07-07 03:51:00.000000000 +0200
++++ Data-UUID-1.219/UUID.xs	2013-07-31 19:30:23.930455222 +0200
+@@ -141,7 +141,7 @@
  }
  
  static void get_system_time(perl_uuid_time_t *perl_uuid_time) {
@@ -38,7 +64,7 @@ Index: Data-UUID-1.219/UUID.xs
     /* ULARGE_INTEGER time; */
     LARGE_INTEGER time;
  
-@@ -130,7 +130,7 @@
+@@ -165,7 +165,7 @@
  
  static void get_random_info(unsigned char seed[16]) {
     SV* ctx;
@@ -47,7 +73,7 @@ Index: Data-UUID-1.219/UUID.xs
     typedef struct {
        MEMORYSTATUS  m;
        SYSTEM_INFO   s;
-@@ -149,7 +149,7 @@
+@@ -188,7 +188,7 @@
  #endif
     randomness r;
  
@@ -56,7 +82,7 @@ Index: Data-UUID-1.219/UUID.xs
     GlobalMemoryStatus(&r.m);
     GetSystemInfo(&r.s);
     GetSystemTimeAsFileTime(&r.t);
-@@ -181,10 +181,10 @@
+@@ -225,10 +225,10 @@
        len = sizeof(perl_uuid_t);
        break;
     case F_STR:
@@ -69,7 +95,7 @@ Index: Data-UUID-1.219/UUID.xs
        len = strlen(buf);
        break;
     case F_HEX:
-@@ -348,7 +348,7 @@
+@@ -370,7 +370,7 @@
        *hate += getpid();
     } else {
        get_random_info(seed);
@@ -78,55 +104,3 @@ Index: Data-UUID-1.219/UUID.xs
        memcpy(&(RETVAL->nodeid), seed, sizeof(uuid_node_t));
        mask = umask(_DEFAULT_UMASK);
        if ((fd = fopen(UUID_NODEID_NV_STORE, "wb"))) {
-Index: Crypt-DES-2.05/DES.xs
---- Crypt-DES-2.05/DES.xs.orig	2005-12-08 16:52:50.000000000 +0100
-+++ Crypt-DES-2.05/DES.xs	2013-05-20 08:29:16.963692141 +0200
-@@ -64,8 +64,7 @@
- 			output = sv_newmortal();
- 		output_len = 8;
- 
--		if (!SvUPGRADE(output, SVt_PV))
--			croak("cannot use output argument as lvalue");
-+		SvUPGRADE(output, SVt_PV);
- 
- 		perl_des_crypt(input, SvGROW(output, output_len), (i32 *)ks, enc_flag);
- 
-Index: Crypt-GOST-1.00/GOST.xs
---- Crypt-GOST-1.00/GOST.xs.orig	2001-05-13 16:11:35.000000000 +0200
-+++ Crypt-GOST-1.00/GOST.xs	2013-05-20 08:31:03.095495272 +0200
-@@ -54,8 +54,9 @@
-             output = sv_newmortal();
-         outlen = 8;
- 
--        if (SvREADONLY(output) || !SvUPGRADE(output, SVt_PV))
-+        if (SvREADONLY(output))
-             croak("cannot use output as lvalue");
-+        SvUPGRADE(output, SVt_PV);
- 
-         gost_crypt(self,
-                    (unsigned char *)input,
-Index: Crypt-Blowfish-2.12/Blowfish.xs
---- Crypt-Blowfish-2.12/Blowfish.xs.orig	2000-11-30 07:25:21.000000000 +0100
-+++ Crypt-Blowfish-2.12/Blowfish.xs	2013-05-20 08:31:56.583555744 +0200
-@@ -63,8 +63,7 @@
- 			output = sv_newmortal();
- 		output_len = 8;
- 
--		if (!SvUPGRADE(output, SVt_PV))
--			croak("cannot use output argument as lvalue");
-+		SvUPGRADE(output, SVt_PV);
- 
- 		/* blowfish_crypt_8bytes(input, SvGROW(output, 8), ks, dir); */
- 		/* HP-UX (HP cc) fix below, thanks Addi! */
-Index: Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm
---- Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm.orig	2005-06-11 08:16:43.000000000 +0200
-+++ Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm	2013-05-20 09:32:43.969413843 +0200
-@@ -21,7 +21,7 @@
- # ExtUtils::AutoInstall Bootstrap Code, version 7.
- AUTO:{my$p='ExtUtils::AutoInstall';my$v=0.49;$p->VERSION||0>=$v
- or+eval"use $p $v;1"or+do{my$e=$ENV{PERL_EXTUTILS_AUTOINSTALL};
--(!defined($e)||$e!~m/--(?:default|skip|testonly)/and-t STDIN or
-+(!defined($e)||$e!~m/--(?:default|skip|testonly)/ and-t STDIN or
- eval"use ExtUtils::MakeMaker;WriteMakefile(PREREQ_PM=>{'$p',$v}
- );1"and exit)and print"==> $p $v required. Install it from CP".
- "AN? [Y/n] "and<STDIN>!~/^n/i and print"*** Installing $p\n"and
