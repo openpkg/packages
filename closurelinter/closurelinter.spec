@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      2.3.10
-Release:      20130510
+Version:      2.3.11
+Release:      20130731
 
 #   list of sources
 Source0:      http://closure-linter.googlecode.com/files/closure_linter-%{version}.tar.gz
