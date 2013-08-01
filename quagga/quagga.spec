@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
-Version:      0.99.22.1
-Release:      20130420
+Version:      0.99.22.3
+Release:      20130801
 
 #   package options
 %option       with_ipv6  yes
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/quagga/quagga-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/quagga/quagga-%{version}.tar.xz
 Source1:      rc.quagga
 Source2:      bgpd.conf
 Source3:      ospfd.conf
@@ -48,8 +48,8 @@ Source6:      vtysh.conf
 Patch0:       quagga.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, perl, make
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  readline
 PreReq:       readline
 Conflicts:    zebra
