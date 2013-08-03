@@ -64,7 +64,7 @@
 %define       V_module_epublish            6.x-1.16
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_exhibit             6.x-1.0-beta1
-%define       V_module_extlink             6.x-1.14
+%define       V_module_extlink             6.x-1.15
 %define       V_module_faq                 6.x-1.13
 %define       V_module_faq_ask             6.x-2.3
 %define       V_module_fasttoggle          6.x-1.6
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20130801
+Release:      20130803
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
