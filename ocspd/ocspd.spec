@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      Apache-style
-Version:      2.1.0
-Release:      20110212
+Version:      2.4.2
+Release:      20130804
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/openca/openca-ocspd-%{version}.tar.gz
