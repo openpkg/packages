@@ -24,7 +24,7 @@
 #   package version
 %define       V_discount               2.1.6
 %define       V_text_markdown          1.000031
-%define       V_text_markdown_discount 0.08
+%define       V_text_markdown_discount 0.09
 
 #   package information
 Name:         discount
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Print
 License:      BSD
 Version:      %{V_discount}
-Release:      20130805
+Release:      20130806
 
 #   package options
 %option       with_perl  no
