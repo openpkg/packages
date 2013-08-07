@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      0.6.60
-Release:      20130613
+Version:      0.6.61
+Release:      20130807
 
 #   list of sources
 Source0:      http://www.five-ten-sg.com/libpst/packages/libpst-%{version}.tar.gz
