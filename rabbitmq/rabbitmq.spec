@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MPL
-Version:      3.1.3
-Release:      20130627
+Version:      3.1.4
+Release:      20130808
 
 #   list of sources
 Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.gz
