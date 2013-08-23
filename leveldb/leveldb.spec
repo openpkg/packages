@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.12.0
-Release:      20130620
+Version:      1.13.0
+Release:      20130823
 
 #   list of sources
 Source0:      http://leveldb.googlecode.com/files/leveldb-%{version}.tar.gz
