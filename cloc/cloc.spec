@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      1.58
-Release:      20130314
+Version:      1.60
+Release:      20130824
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cloc/cloc-%{version}.pl
