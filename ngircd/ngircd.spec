@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20
-%define       V_dist 20
+%define       V_opkg 20.3
+%define       V_dist 20.3
 
 #   package information
 Name:         ngircd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GNU
 Version:      %{V_opkg}
-Release:      20121220
+Release:      20130824
 
 #   package options
 %option       with_fsl  yes
