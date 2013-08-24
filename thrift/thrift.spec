@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      Apache
-Version:      0.9.0
-Release:      20121111
+Version:      0.9.1
+Release:      20130824
 
 #   package options
 %option       with_java no
