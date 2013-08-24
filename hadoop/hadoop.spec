@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.5
-%define       V_dist 2.0.5-alpha
+%define       V_opkg 2.0.6
+%define       V_dist 2.0.6-alpha
 
 #   package information
 Name:         hadoop
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20130608
+Release:      20130824
 
 #   list of sources
 Source0:      http://www.apache.org/dist/hadoop/common/hadoop-%{V_dist}/hadoop-%{V_dist}.tar.gz
