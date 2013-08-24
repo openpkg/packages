@@ -35,7 +35,7 @@
 %define       V_extutils_xsbuilder       0.28
 %define       V_module_scandeps          1.10
 %define       V_module_build             0.4007
-%define       V_module_corelist          2.94
+%define       V_module_corelist          2.97
 %define       V_module_info              0.34
 %define       V_module_locate            1.74
 %define       V_module_pluggable         4.8
@@ -44,7 +44,7 @@
 %define       V_file_sharedir            1.03
 %define       V_cpan                     2.00
 %define       V_cpan_wait                0.27-2
-%define       V_version                  0.9902
+%define       V_version                  0.9903
 
 #   package information
 Name:         perl-module
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130725
+Release:      20130824
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
