@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-06-22 13:56:07.000000000 +0200
-+++ Makefile.in	2012-06-27 10:11:55.000000000 +0200
-@@ -333,7 +333,7 @@
+--- Makefile.in.orig	2013-06-30 15:17:56.000000000 +0200
++++ Makefile.in	2013-08-24 14:40:34.499104263 +0200
+@@ -399,7 +399,7 @@
  # Use -n to prevent gzip from adding a timestamp to the .gz headers.
  GZIP_ENV = -9n
  DIST_SUBDIRS = lib src po tests debug
@@ -11,14 +11,15 @@ Index: Makefile.in
  	AUTHORS \
  	COPYING \
 Index: configure
---- configure.orig	2012-06-22 13:56:05.000000000 +0200
-+++ configure	2012-06-27 10:11:55.000000000 +0200
-@@ -17680,26 +17680,7 @@
+--- configure.orig	2013-06-30 15:17:54.000000000 +0200
++++ configure	2013-08-24 14:41:02.379058276 +0200
+@@ -18055,27 +18055,7 @@
  	#     don't seem so useful here; at least the last one gives some
  	#     warnings which are not bugs.
  	for NEW_FLAG in \
 -			-Wall \
 -			-Wextra \
+-			-Wvla \
 -			-Wformat=2 \
 -			-Winit-self \
 -			-Wmissing-include-dirs \
@@ -37,7 +38,7 @@ Index: configure
 -			-Wmissing-declarations \
 -			-Wmissing-noreturn \
 -			-Wredundant-decls
-+        none
++			none
  	do
  		{ $as_echo "$as_me:${as_lineno-$LINENO}: checking if $CC accepts $NEW_FLAG" >&5
  $as_echo_n "checking if $CC accepts $NEW_FLAG... " >&6; }
