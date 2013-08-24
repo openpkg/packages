@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      LGPL
-Version:      0.9.27
-Release:      20130506
+Version:      0.9.29
+Release:      20130824
 
 #   package options
 %option       with_ssl  yes
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-%{version}.tar.gz
+Patch0:       libmicrohttpd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -65,6 +66,7 @@ PreReq:       gcrypt
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -82,7 +84,6 @@ PreReq:       gcrypt
         --disable-https \
 %endif
         --disable-curl \
-        --disable-client-side \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
