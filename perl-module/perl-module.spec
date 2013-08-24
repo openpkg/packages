@@ -37,7 +37,7 @@
 %define       V_module_build             0.4007
 %define       V_module_corelist          2.97
 %define       V_module_info              0.34
-%define       V_module_locate            1.74
+%define       V_module_locate            1.76
 %define       V_module_pluggable         4.8
 %define       V_module_pluggable_ordered 1.5
 %define       V_class_inspector          1.28
