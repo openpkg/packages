@@ -59,6 +59,10 @@ PreReq:       python
     %patch -p0
 
 %build
+    cp gyp_main.py gyp
+    %{l_shtool} subst \
+        -e 's;/usr/bin/env python;%{l_prefix}/bin/python;g' \
+        gyp
 
 %install
     %{l_prefix}/bin/python \
