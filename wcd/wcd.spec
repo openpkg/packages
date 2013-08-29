@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      5.2.3
-Release:      20121030
+Version:      5.2.4
+Release:      20130829
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~waterlan/wcd-%{version}-src.tar.gz
-Patch0:       wcd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
@@ -61,7 +60,6 @@ PreReq:       ncurses
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     cd src
