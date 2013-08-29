@@ -1,11 +1,11 @@
 Index: fontconfig.pc.in
---- fontconfig.pc.in.orig	2009-06-24 19:52:14 +0200
-+++ fontconfig.pc.in	2009-06-25 20:30:31 +0200
-@@ -7,5 +7,6 @@
- Description: Font configuration and customization library
- Version: @VERSION@
+--- fontconfig.pc.in.orig	2013-08-26 04:49:32.000000000 +0200
++++ fontconfig.pc.in	2013-08-29 21:11:18.679027202 +0200
+@@ -14,5 +14,6 @@
+ Requires: @PKGCONFIG_REQUIRES@
+ Requires.private: @PKGCONFIG_REQUIRES_PRIVATELY@
  Libs: -L${libdir} -lfontconfig
--Libs.private: @LIBXML2_LIBS@ @EXPAT_LIBS@ @FREETYPE_LIBS@ @ICONV_LIBS@
+-Libs.private: @EXPAT_LIBS@ @FREETYPE_LIBS@ @ICONV_LIBS@ @LIBXML2_LIBS@
 +Libs.private: @EXPAT_LIBS@ @ICONV_LIBS@
 +Requires: freetype2 libxml-2.0
- Cflags: -I${includedir}
+ Cflags: -I${includedir} @EXPAT_CFLAGS@ @FREETYPE_CFLAGS@ @ICONV_CFLAGS@ @LIBXML2_CFLAGS@
