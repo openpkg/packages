@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      2.2.0
-Release:      20130709
+Version:      2.2.1
+Release:      20130830
 
 #   list of sources
-Source0:      http://download.akka.io/downloads/akka-%{version}.tgz
+Source0:      http://downloads.typesafe.com/akka/akka-%{version}.tgz
 Source1:      rc.akka
 Source2:      akka.sh
 Source3:      akka.conf
