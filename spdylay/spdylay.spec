@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      1.0.0
-Release:      20130610
+Version:      1.1.0
+Release:      20130901
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/spdylay/spdylay-%{version}.tar.xz
