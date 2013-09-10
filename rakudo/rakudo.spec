@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2012.11
-%define       V_dist  2012.11
+%define       V_opkg  2013.08
+%define       V_dist  2013.08
 
 #   package information
 Name:         rakudo
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20130103
+Release:      20130910
 
 #   list of sources
-Source0:      http://cloud.github.com/downloads/rakudo/rakudo/rakudo-%{V_dist}.tar.gz
+Source0:      https://github.com/rakudo/rakudo/archive/%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog rakudo = {
         version   = %{V_dist}
-        url       = http://github.com/rakudo/rakudo/downloads
+        url       = https://github.com/rakudo/rakudo/releases
         regex     = rakudo-(__VER__)\.tar\.gz
     }
 
