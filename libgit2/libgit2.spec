@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      LGPL
-Version:      0.18.0
-Release:      20130530
+Version:      0.19.0
+Release:      20130912
 
 #   list of sources
 Source0:      https://github.com/libgit2/libgit2/archive/v%{version}.tar.gz
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libgit2 = {
         version   = %{version}
-        url       = https://github.com/libgit2/libgit2/downloads
+        url       = https://github.com/libgit2/libgit2/releases
         regex     = libgit2-(__VER__)\.tar\.gz
     }
 
