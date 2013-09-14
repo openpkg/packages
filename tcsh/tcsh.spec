@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  6.16.00
-%define       V_base  6.16.00
+%define       V_opkg  6.18.01
+%define       V_base  6.18.01
 
 #   package information
 Name:         tcsh
@@ -36,10 +36,10 @@ Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      %{V_opkg}
-Release:      20081010
+Release:      20130914
 
 #   list of sources
-Source0:      ftp://ftp.gw.com/pub/unix/tcsh/tcsh-%{V_base}.tar.gz
+Source0:      ftp://ftp.funet.fi/pub/unix/shells/tcsh/tcsh-%{V_base}.tar.gz
 Patch0:       tcsh.patch
 
 #   build information
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog tcsh = {
         version   = %{V_base}
-        url       = ftp://ftp.gw.com/pub/unix/tcsh/
+        url       = ftp://ftp.funet.fi/pub/unix/shells/tcsh/
         regex     = tcsh-(__VER__)\.tar\.gz
     }
 
