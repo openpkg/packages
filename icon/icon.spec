@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_real 950
-%define       V_here 9.5.0
+%define       V_real 951
+%define       V_here 9.5.1
 
 #   package information
 Name:         icon
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20100414
+Release:      20130914
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon-v%{V_real}src.tgz
