@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   0.8.15
-%define       V_dist   0.8.15
-%define       V_subdir 0.8.15
+%define       V_opkg   0.8.16rc1
+%define       V_dist   0.8.16-rc1
+%define       V_subdir 0.8.16-rc1
 
 #   package information
 Name:         irssi
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120713
+Release:      20130916
 
 #   package options
 %option       with_perl  yes
