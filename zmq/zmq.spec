@@ -37,7 +37,10 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20130503
+Release:      20130916
+
+#   package options
+%option       with_pgm no
 
 #   list of sources
 Source0:      http://download.zeromq.org/zeromq-%{V_dist}.tar.gz
@@ -70,6 +73,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+%if "%{with_pgm}" == "yes"
+        --with-pgm \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
