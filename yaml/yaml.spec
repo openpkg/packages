@@ -26,7 +26,7 @@
 %define       V_libyaml             0.1.4
 %define       V_perl_yaml           0.84
 %define       V_perl_yaml_syck      1.27
-%define       V_perl_yaml_tiny      1.51
+%define       V_perl_yaml_tiny      1.55
 %define       V_perl_yaml_appconfig 0.16
 %define       V_perl_yaml_libyaml   0.41
 %define       V_perl_yaml_active    1.100810
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20130521
+Release:      20130920
 
 #   package options
 %option       with_perl   no
