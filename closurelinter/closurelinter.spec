@@ -32,16 +32,16 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      2.3.11
-Release:      20130731
+Release:      20130923
 
 #   list of sources
 Source0:      http://closure-linter.googlecode.com/files/closure_linter-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python, python-setup
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python
 PreReq:       OpenPKG, openpkg >= 20100101, python
-BuildPreReq:  python-text
-PreReq:       python-text
+BuildPreReq:  python-text, python-setup
+PreReq:       python-text, python-setup
 
 %description
     This is the Google Closure Linter, a JavaScript language linting
