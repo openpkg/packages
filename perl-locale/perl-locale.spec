@@ -39,6 +39,8 @@
 %define       V_locale_subcountry            1.62
 %define       V_locale_keyedtext             1.73.0
 %define       V_text_iconv                   1.7
+%define       V_unicode_eastasianwidth       1.33
+%define       V_text_unidecode               0.04
 
 #   package information
 Name:         perl-locale
@@ -51,7 +53,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130914
+Release:      20130923
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/I18N/I18N-LangTags-%{V_i18n_langtags}.tar.gz
@@ -70,6 +72,8 @@ Source12:     http://www.cpan.org/authors/id/K/KI/KIMRYAN/Locale-SubCountry-%{V_
 Source13:     http://www.cpan.org/modules/by-module/Locale/DUNCAND/Locale-KeyedText-v%{V_locale_keyedtext}.tar.gz
 Source14:     http://www.cpan.org/authors/id/M/MP/MPIOTR/Text-Iconv-%{V_text_iconv}.tar.gz
 Source15:     http://www.cpan.org/authors/id/G/GA/GAAS/Encode-Locale-%{V_encode_locale}.tar.gz
+Source16:     http://www.cpan.org/authors/id/A/AU/AUDREYT/Unicode-EastAsianWidth-%{V_unicode_eastasianwidth}.tar.gz
+Source17:     http://www.cpan.org/authors/id/S/SB/SBURKE/Text-Unidecode-%{V_text_unidecode}.tar.gz
 Patch0:       perl-locale.patch
 
 #   build information
@@ -96,6 +100,8 @@ PreReq:       perl-util, gettext, libiconv
     - Locale::SubCountry (%{V_locale_subcountry})
     - Locale::KeyedText (%{V_locale_keyedtext})
     - Text::Iconv (%{V_text_iconv})
+    - Unicode::EastAsianWidth (%{V_unicode_eastasianwidth})
+    - Text::Unidecode (%{V_text_unidecode})
 
 %track
     prog perl-locale:I18N-LangTags = {
@@ -178,6 +184,16 @@ PreReq:       perl-util, gettext, libiconv
         url       = http://www.cpan.org/authors/id/M/MP/MPIOTR/
         regex     = Text-Iconv-(__VER__)\.tar\.gz
     }
+    prog perl-locale:Unicode-EastAsianWidth = {
+        version   = %{V_unicode_eastasianwidth}
+        url       = http://www.cpan.org/authors/id/A/AU/AUDREYT/
+        regex     = Unicode-EastAsianWidth-(__VER__)\.tar\.gz
+    }
+    prog perl-locale:Text-Unidecode = {
+        version   = %{V_text_unidecode}
+        url       = http://www.cpan.org/authors/id/S/SB/SBURKE/
+        regex     = Text-Unidecode-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -196,6 +212,8 @@ PreReq:       perl-util, gettext, libiconv
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
     %setup -q -T -D -a 15
+    %setup -q -T -D -a 16
+    %setup -q -T -D -a 17
     %patch -p0
 
 %build
@@ -241,6 +259,8 @@ PreReq:       perl-util, gettext, libiconv
     ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/xgettext.pl
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
