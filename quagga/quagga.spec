@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
-Version:      0.99.22.3
-Release:      20130801
+Version:      0.99.22.4
+Release:      20130923
 
 #   package options
 %option       with_ipv6  yes
@@ -48,7 +48,7 @@ Source6:      vtysh.conf
 Patch0:       quagga.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, perl, make
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, perl, make, gawk
 PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  readline
 PreReq:       readline
