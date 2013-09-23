@@ -36,16 +36,16 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_tarball}
-Release:      20130313
+Release:      20130923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{V_tarball}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  ncurses, perl, perl-openpkg
-PreReq:       ncurses, perl
+BuildPreReq:  ncurses, perl, perl-locale
+PreReq:       ncurses, perl, perl-locale
 
 %description
     Texinfo is a documentation system that uses a single source file to
