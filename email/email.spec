@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_real 3.1.4
+%define       V_dist 3.1.3
+
 #   package information
 Name:         email
 Summary:      SMTP Message Sending Command Line Interface
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      3.1.3
-Release:      20101101
+Version:      %{V_real}
+Release:      20130923
 
 #   list of sources
-Source0:      http://www.cleancode.org/downloads/email/email-%{version}.tar.gz
+Source0:      http://www.cleancode.org/downloads/email/email-%{V_real}.tar.gz
 Patch0:       email.patch
 
 #   build information
@@ -54,13 +58,13 @@ PreReq:       openssl
 
 %track
     prog email = {
-        version   = %{version}
+        version   = %{V_real}
         url       = http://www.cleancode.org/downloads/email/
         regex     = email-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n email-%{V_dist}
     %patch -p0
 
 %build
