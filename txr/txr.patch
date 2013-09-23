@@ -1,0 +1,12 @@
+Index: stream.c
+--- stream.c.orig	2013-07-14 04:04:16.000000000 +0200
++++ stream.c	2013-09-23 10:51:54.807781373 +0200
+@@ -43,6 +43,8 @@
+ #if HAVE_SYS_STAT
+ #include <sys/stat.h>
+ #endif
++#include <sys/types.h>
++#include <signal.h>
+ #include "lib.h"
+ #include "gc.h"
+ #include "unwind.h"

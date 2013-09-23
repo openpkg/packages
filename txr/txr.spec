@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      BSD
-Version:      65
-Release:      20120421
+Version:      67
+Release:      20130923
 
 #   list of sources
 Source0:      http://www.kylheku.com/cgit/txr/snapshot/txr-%{version}.tar.bz2
+Patch0:       txr.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -56,6 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
