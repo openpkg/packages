@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL/Artistic
 Version:      %{V_svn_notify}
-Release:      20130824
+Release:      20130925
 
 #   package options
 %option       with_config  yes
