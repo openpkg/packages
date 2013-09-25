@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Patching
 License:      GPL
 Version:      1.2.1
-Release:      20130923
+Release:      20130925
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wdiff/wdiff-%{version}.tar.gz
