@@ -32,13 +32,13 @@ Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      2.14
-Release:      20120824
+Release:      20130925
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  pcre
 PreReq:       pcre
@@ -68,7 +68,7 @@ PreReq:       pcre
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     INTLBISON="true" \
-    MAKEINFO="%{l_prefix}/bin/makeinfo" \
+    MAKEINFO="true" \
     GREP="grep" \
     %{l_bash} ./configure \
         --infodir=%{l_prefix}/info \
