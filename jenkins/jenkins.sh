@@ -1,5 +1,7 @@
 #!/bin/sh
 
+HOME=@l_prefix@/var/jenkins/tmp
+export HOME
 exec @l_prefix@/bin/java \
     -Vsun-jdk \
     -Djava.io.tmpdir=@l_prefix@/var/jenkins/tmp \
