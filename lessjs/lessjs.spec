@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_base 1.4.2
-%define       V_snap 20130901
-
 #   package information
 Name:         lessjs
 Summary:      Less Style-Sheet Language
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      %{V_base}
+Version:      1.4.2
 Release:      20130928
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/lessjs/lessjs-%{V_snap}.zip
+Source0:      https://github.com/less/less.js/archive/v%{version}.tar.gz
 Patch0:       lessjs.patch
 
 #   build information
@@ -54,13 +50,13 @@ PreReq:       node
 
 %track
     prog lessjs = {
-        version   = %{V_snap}
-        url       = http://download.openpkg.org/components/versioned/lessjs/
-        regex     = lessjs-(__VER__)\.zip
+        version   = %{version}
+        url       = https://github.com/less/less.js/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n less.js-master
+    %setup -q -n less.js-%{version}
     %patch -p0
 
 %build
@@ -77,8 +73,8 @@ PreReq:       node
     cp -r lib/less/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/lessjs/
     %{l_shtool} install -c -m 644 \
-        dist/less-%{V_base}.js \
-        dist/less-%{V_base}.min.js \
+        dist/less-%{version}.js \
+        dist/less-%{version}.min.js \
         $RPM_BUILD_ROOT%{l_prefix}/share/lessjs/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
