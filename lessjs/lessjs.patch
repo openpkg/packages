@@ -1,6 +1,6 @@
 Index: bin/lessc
---- bin/lessc.orig	2013-08-29 01:58:19.000000000 +0200
-+++ bin/lessc	2013-09-28 17:48:26.728660054 +0200
+--- bin/lessc.orig	2013-07-20 22:03:30.000000000 +0200
++++ bin/lessc	2013-09-28 18:29:31.977811692 +0200
 @@ -35,7 +35,7 @@
  
  var checkArgFunc = function(arg, option) {
@@ -79,3 +79,24 @@ Index: bin/lessc
                  }
              } catch (e) {
                  less.writeError(e, options);
+Index: lib/less/index.js
+--- lib/less/index.js.orig	2013-07-20 22:03:30.000000000 +0200
++++ lib/less/index.js	2013-09-28 18:30:09.278465197 +0200
+@@ -85,7 +85,7 @@
+     writeError: function (ctx, options) {
+         options = options || {};
+         if (options.silent) { return }
+-        sys.error(less.formatError(ctx, options));
++        console.log(less.formatError(ctx, options));
+     }
+ };
+ 
+@@ -167,7 +167,7 @@
+                 return;
+             }
+             if (!body) {
+-                sys.error( 'Warning: Empty body (HTTP '+ res.statusCode + ') returned by "' + urlStr +'"' );
++                console.log( 'Warning: Empty body (HTTP '+ res.statusCode + ') returned by "' + urlStr +'"' );
+             }
+             if (error) {
+                 callback({ type: 'File', message: "resource '" + urlStr + "' gave this Error:\n  "+ error +"\n" });
