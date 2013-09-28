@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      2.12.4.12
-Release:      20130923
+Version:      2.12.4.13
+Release:      20130928
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/calc/calc-%{version}.tar.bz2
