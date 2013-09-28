@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_base}
-Release:      20130901
+Release:      20130928
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lessjs/lessjs-%{V_snap}.zip
+Patch0:       lessjs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -60,6 +61,7 @@ PreReq:       node
 
 %prep
     %setup -q -n less.js-master
+    %patch -p0
 
 %build
 

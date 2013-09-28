@@ -1,0 +1,81 @@
+Index: bin/lessc
+--- bin/lessc.orig	2013-08-29 01:58:19.000000000 +0200
++++ bin/lessc	2013-09-28 17:48:26.728660054 +0200
+@@ -35,7 +35,7 @@
+ 
+ var checkArgFunc = function(arg, option) {
+     if (!option) {
+-        sys.puts(arg + " option requires a parameter");
++        console.log(arg + " option requires a parameter");
+         continueProcessing = false;
+         return false;
+     }
+@@ -45,7 +45,7 @@
+ var checkBooleanArg = function(arg) {
+     var onOff = /^((on|t|true|y|yes)|(off|f|false|n|no))$/i.exec(arg);
+     if (!onOff) {
+-        sys.puts(" unable to parse "+arg+" as a boolean. use one of on/t/true/y/yes/off/f/false/n/no");
++        console.log(" unable to parse "+arg+" as a boolean. use one of on/t/true/y/yes/off/f/false/n/no");
+         continueProcessing = false;
+         return false;
+     }
+@@ -66,7 +66,7 @@
+     switch (arg) {
+         case 'v':
+         case 'version':
+-            sys.puts("lessc " + less.version.join('.') + " (LESS Compiler) [JavaScript]");
++            console.log("lessc " + less.version.join('.') + " (LESS Compiler) [JavaScript]");
+             continueProcessing = false;
+         case 'verbose':
+             options.verbose = true;
+@@ -170,8 +170,8 @@
+ }
+ 
+ if (! input) {
+-    sys.puts("lessc: no input files");
+-    sys.puts("");
++    console.log("lessc: no input files");
++    console.log("");
+     require('../lib/less/lessc_helper').printUsage();
+     currentErrorcode = 1;
+     return;
+@@ -193,15 +193,15 @@
+ 
+ if (options.depends) {
+     if (!outputbase) {
+-        sys.print("option --depends requires an output path to be specified");
++        console.log("option --depends requires an output path to be specified");
+         return;
+     }
+-    sys.print(outputbase + ": ");
++    console.log(outputbase + ": ");
+ }
+ 
+ var parseLessFile = function (e, data) {
+     if (e) {
+-        sys.puts("lessc: " + e.message);
++        console.log("lessc: " + e.message);
+         currentErrorcode = 1;
+         return;
+     }
+@@ -217,9 +217,9 @@
+             return;
+         } else if (options.depends) {
+             for(var file in parser.imports.files) {
+-                sys.print(file + " ")
++                console.log(file + " ")
+             }
+-            sys.print("\n");
++            console.log("\n");
+         } else if(!options.lint) {
+             try {
+                 var css = tree.toCSS({
+@@ -239,7 +239,7 @@
+                         console.log('lessc: wrote ' + output);
+                     }
+                 } else {
+-                    sys.print(css);
++                    console.log(css);
+                 }
+             } catch (e) {
+                 less.writeError(e, options);
