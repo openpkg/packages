@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      3.0.9
-Release:      20110924
+Version:      3.1.0
+Release:      20130929
 
 #   package options
 %option       with_iconv     no
@@ -50,6 +50,7 @@ Patch0:       rsync.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  zlib
 %if "%{with_fileflags}" == "yes" || "%{with_atimes}" == "yes" || "%{with_acls}" == "yes"
 BuildPreReq:  autoconf
 %endif
@@ -112,6 +113,7 @@ PreReq:       libiconv
 %else
         --disable-iconv \
 %endif
+        --with-included-zlib=no \
         --with-included-popt \
         --with-rsh="ssh"
 
