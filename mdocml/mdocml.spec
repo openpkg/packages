@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.12.2b4
+%define       V_dist 1.12.2beta4
+
 #   package information
 Name:         mdocml
 Summary:      Unix Manual Page Rendering Utility
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      1.12.0
-Release:      20111009
+Version:      %{V_opkg}
+Release:      20131003
 
 #   list of sources
-Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{version}.tar.gz
+Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{V_dist}.tar.gz
 Patch0:       mdocml.patch
 
 #   build information
@@ -51,13 +55,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog mdocml = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://mdocml.bsd.lv/snapshots/
         regex     = mdocml-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n mdocml-%{V_dist}
     %patch -p0
 
 %build
