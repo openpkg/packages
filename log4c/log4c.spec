@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      1.2.3
-Release:      20130407
+Version:      1.2.4
+Release:      20131004
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/log4c/log4c-%{version}.tar.gz
