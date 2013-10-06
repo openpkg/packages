@@ -70,6 +70,7 @@
 %define       V_lora          20130205
 %define       V_neuton        20130622
 %define       V_lato          1.105
+%define       V_junction      18de841
 
 #   package information
 Name:         fonts-free
@@ -82,7 +83,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20131004
+Release:      20131006
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -138,8 +139,9 @@ Source49:     http://switch.dl.sourceforge.net/sourcesans.adobe/SourceSansPro_Fo
 Source50:     http://download.openpkg.org/components/versioned/fonts-free/Lora-%{V_lora}.zip
 Source51:     http://download.openpkg.org/components/versioned/fonts-free/Neuton-%{V_neuton}.zip
 Source52:     http://download.openpkg.org/components/versioned/fonts-free/LatoOFL-%{V_lato}.zip
-Source53:     fonts-free.txt
-Source54:     fonts-free.conf
+Source53:     http://files.theleagueofmoveabletype.com/downloads/theleagueof-junction-%{V_junction}.zip
+Source54:     fonts-free.txt
+Source55:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, cabextract, infozip
@@ -377,6 +379,11 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = LatoOFL-(__VER__)\.zip
     }
+    prog fonts-free:junction = {
+        version   = %{V_lato}
+        url       = https://www.theleagueofmoveabletype.com/junction
+        regex     = theleagueof-junction-(__VER__)\.zip
+    }
 
 %prep
     (
@@ -430,6 +437,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     unzip -o -x %{SOURCE50}
     %setup -q -T -D -a 51
     %setup -q -T -D -a 52
+    %setup -q -T -D -a 53
 
 %build
 
@@ -722,6 +730,12 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Lato
     cp TTF/Lato*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Lato/
+
+    #   install font: Junction
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Junction
+    cp theleagueof-junction-*/*.otf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Junction/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \

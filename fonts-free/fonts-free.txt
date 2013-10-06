@@ -225,3 +225,8 @@
     Publisher: Lukasz Dziedzi
     Author:    Lukasz Dziedzi
 
+  o Font:      Junction
+    Homepage:  https://www.theleagueofmoveabletype.com/junction
+    Publisher: The League of Moveable Type
+    Author:    Caroline Hadilaksono
+
