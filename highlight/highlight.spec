@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.12
-%define       V_dist 3.12
+%define       V_opkg 3.16
+%define       V_dist 3.16
 
 #   package information
 Name:         highlight
@@ -36,14 +36,15 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130116
+Release:      20131006
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
 Source1:      rse.theme
+Patch0:       highlight.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  boost, lua
 PreReq:       boost, lua
@@ -62,6 +63,7 @@ PreReq:       boost, lua
 
 %prep
     %setup -q -n highlight-%{V_dist}
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
