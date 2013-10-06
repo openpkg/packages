@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_full         4.8
-%define       V_comp         48
-%define       V_snap         20120916
+%define       V_full         4.8.1
+%define       V_comp         481
 
 #   package information
 Name:         gcc48
@@ -36,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      %{V_full}s%{V_snap}
-Release:      20120922
+Version:      %{V_full}
+Release:      20131006
 
 #   package options
 %option       with_binutils  yes
@@ -52,7 +51,7 @@ Release:      20120922
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_full}-%{V_snap}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc48.patch
 
 #   build information
@@ -92,15 +91,15 @@ Provides:     gcc::with_gcc = %{with_gcc}
 
 %track
     prog gcc48 = {
-        version   = %{V_full}-%{V_snap}
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (%{V_full}-\d{8})
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
+        version   = %{V_full}
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        regex     = %{V_full}
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
     }
 
 %prep
-    %setup -q -n gcc-%{V_full}-%{V_snap}
+    %setup -q -n gcc-%{V_full}
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
