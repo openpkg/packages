@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jshint      2.1.11
-%define       V_jshint_snap 20130928
+%define       V_jshint_snap 20131008
 
 #   package information
 Name:         jshint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jshint}
-Release:      20130928
+Release:      20131008
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jshint/jshint-%{V_jshint}-%{V_jshint_snap}.tar.gz
