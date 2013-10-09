@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Building
 License:      GPL
-Version:      3.82
-Release:      20100729
+Version:      4.0
+Release:      20131009
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/make/make-%{version}.tar.gz

@@ -17,15 +17,3 @@ Index: glob/glob.c
  #  endif /* sparc or HAVE_ALLOCA_H.  */
  # endif	/* GCC.  */
  
-Index: make.h
---- make.h.orig	2010-07-20 15:12:06.000000000 +0200
-+++ make.h	2010-07-29 14:27:20.000000000 +0200
-@@ -36,7 +36,7 @@
-  #pragma alloca
- # else
- #  if !defined(__GNUC__) && !defined(WINDOWS32)
--#   ifndef alloca /* predefined by HP cc +Olibcalls */
-+#   if !defined(alloca) && !defined(__FreeBSD__) /* predefined by HP cc +Olibcalls, part of stdlib.h on FreeBSD */
- char *alloca ();
- #   endif
- #  endif
