@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_here  3.5
-%define       V_real  3.5
+%define       V_here  3.6
+%define       V_real  3.6
 
 #   package information
 Name:         fping
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Mapping
 License:      Open Source
 Version:      %{V_here}
-Release:      20130522
+Release:      20131011
 
 #   list of sources
 Source0:      http://fping.org/dist/fping-%{V_real}.tar.gz
