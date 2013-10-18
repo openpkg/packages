@@ -1,0 +1,31 @@
+Index: yyast/Makefile.in
+--- yyast/Makefile.in.orig	2013-10-17 21:42:34.000000000 +0200
++++ yyast/Makefile.in	2013-10-19 00:14:13.142823858 +0200
+@@ -37,7 +37,7 @@
+     test $$am__dry = yes; \
+   }
+ pkgdatadir = $(datadir)/@PACKAGE@
+-pkgincludedir = $(includedir)/@PACKAGE@
++pkgincludedir = $(includedir)/yyast
+ pkglibdir = $(libdir)/@PACKAGE@
+ pkglibexecdir = $(libexecdir)/@PACKAGE@
+ am__cd = CDPATH="$${ZSH_VERSION+.}$(PATH_SEPARATOR)" && cd
+@@ -295,7 +295,7 @@
+ 
+ # Do not link against yyast, as yyast was designed to be only linked against a lex & yacc program.
+ yadump_SOURCES = yadump.c
+-library_includedir = $(includedir)/yyast-$(VERSION)/yyast
++library_includedir = $(includedir)/yyast
+ library_include_HEADERS = yyast.h types.h error.h utils.h count.h leaf.h node.h header.h main.h config.h
+ pkgconfigdir = $(libdir)/pkgconfig
+ pkgconfig_DATA = yyast.pc
+Index: yyast/yyast.pc.in
+--- yyast/yyast.pc.in.orig	2013-10-15 17:50:10.000000000 +0200
++++ yyast/yyast.pc.in	2013-10-19 00:13:28.407817454 +0200
+@@ -8,5 +8,5 @@
+ Requires:
+ Version: @VERSION@
+ Libs: -L${libdir} -lyyast
+-Cflags: -I${includedir}/yyast-@VERSION@
++Cflags: -I${includedir}/yyast
+ 
