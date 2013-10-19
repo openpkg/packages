@@ -26,7 +26,7 @@
 %define       V_minor   72
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
-%define       V_jdbc    5.1.25
+%define       V_jdbc    5.1.26
 
 #   package information
 Name:         mysql
