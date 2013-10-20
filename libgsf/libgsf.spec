@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   1.14
-%define       V_minor   21
+%define       V_minor   28
 
 #   package information
 Name:         libgsf
@@ -36,14 +36,14 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20131020
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-xml, pkgconfig, make, intltool
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, perl-xml, pkgconfig, make, intltool
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  glib, libxml, zlib, bzip2
 PreReq:       glib, libxml, zlib, bzip2
 
