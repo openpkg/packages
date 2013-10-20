@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major  2.36
-%define       V_minor  4
+%define       V_major  2.38
+%define       V_minor  1
 
 #   package information
 Name:         glib
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20130824
+Release:      20131020
 
 #   package options
 %option       with_threads  yes
@@ -151,6 +151,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/glib-2.0
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gdb
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/bash-completion
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
 
