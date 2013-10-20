@@ -37,7 +37,6 @@ Release:      20131020
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
 Source1:      libextractor.pc
-Patch0:       libextractor.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make, pkgconfig
@@ -65,7 +64,6 @@ PreReq:       libtool, gettext, libiconv, bzip2, zlib, flac, png, libgsf, glib, 
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     ( echo "ac_cv_prog_HAVE_CXX=yes"
