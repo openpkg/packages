@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 5.1
-%define       V_minor 1
+%define       V_minor 2
 
 #   package information
 Name:         libgda
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120828
+Release:      20131020
 
 #   package options
 %option       with_sqlite  yes
@@ -52,8 +52,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/libgda-%{
 Patch0:       libgda.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  glib, libxml, libxslt, perl-xml
 PreReq:       glib, libxml, libxslt, perl-xml
 %if "%{with_sqlite}" == "yes"
