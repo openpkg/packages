@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_major 2.24
+%define       V_major 2.30
 %define       V_minor 0
 
 #   package information
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20131020
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, glib, png, jpeg, tiff, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, glib, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20120101, glib, png, jpeg, tiff, make, gcc
+PreReq:       OpenPKG, openpkg >= 20120101, glib, png, jpeg, tiff
 
 %description
     The Gtk/Gdk pixel buffer library for reading images.
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, glib, png, jpeg, tiff
         url       = http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/
         regex     = "href=\"(\\d+.\\d+)/\">"
         url       = http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/__NEWVER__/
-        regex     = gdk-pixbuf-(__VER__)\.tar\.bz2
+        regex     = gdk-pixbuf-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -87,6 +87,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, glib, png, jpeg, tiff
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gnome*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnome
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std}
 
