@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_libev 4.04
-%define       V_perl  4.00
+%define       V_libev 4.15
+%define       V_perl  4.15
 
 #   package information
 Name:         libev
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      %{V_libev}
-Release:      20110216
+Release:      20131020
 
 #   package options
-%option       with_perl  yes
+%option       with_perl  no
 
 #   list of sources
 Source0:      http://dist.schmorp.de/libev/libev-%{V_libev}.tar.gz
