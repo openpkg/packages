@@ -5,7 +5,7 @@
 
 %config
     activemq_enable="$openpkg_rc_def"
-    activemq_flags="-server -Xms256M -Xmx512M -Dorg.apache.activemq.UseDedicatedTaskRunner=true -Dcom.sun.management.jmxremote"
+    activemq_flags="-server -Xms1G -Xmx1G -Dorg.apache.activemq.UseDedicatedTaskRunner=true -Dcom.sun.management.jmxremote"
     activemq_log_prolog="true"
     activemq_log_epilog="true"
     activemq_log_numfiles="10"
@@ -33,15 +33,24 @@
     rcService activemq active yes && exit 0
     activemq_home="@l_prefix@/libexec/activemq"
     activemq_base="@l_prefix@/libexec/activemq"
+    activemq_conf="@l_prefix@/etc/activemq"
+    activemq_data="@l_prefix@/var/activemq/data"
     activemq_classpath="@l_prefix@/etc/activemq"
     cmd="@l_prefix@/bin/java"
     cmd="$cmd $activemq_flags"
     cmd="$cmd -Dactivemq.home=\"${activemq_home}\""
     cmd="$cmd -Dactivemq.base=\"${activemq_base}\""
+    cmd="$cmd -Dactivemq.conf=\"${activemq_conf}\""
+    cmd="$cmd -Dactivemq.data=\"${activemq_data}\""
     cmd="$cmd -Dactivemq.classpath=\"${activemq_classpath}\""
     cmd="$cmd -Djava.endorsed.dirs=\"@l_prefix@/libexec/activemq/endorsed\""
     cmd="$cmd -Djava.io.tmpdir=@l_prefix@/var/activemq/run"
-    cmd="$cmd -jar @l_prefix@/libexec/activemq/run.jar"
+    cmd="$cmd -Djava.util.logging.config.file=@l_prefix@/etc/activemq/logging.properties"
+    cmd="$cmd -Djava.security.auth.login.config=@l_prefix@/etc/activemq/login.config"
+    cmd="$cmd -Dhawtio.realm=activemq"
+    cmd="$cmd -Dhawtio.role=admins"
+    cmd="$cmd -Dhawtio.rolePrincipalClasses=org.apache.activemq.jaas.GroupPrincipal"
+    cmd="$cmd -jar @l_prefix@/libexec/activemq/activemq.jar"
     cmd="$cmd start"
     ( eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
       JETTY_RUN=@l_prefix@/var/activemq/run

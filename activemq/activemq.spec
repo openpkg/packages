@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      5.7.0
-Release:      20121028
+Version:      5.9.0
+Release:      20131023
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
@@ -64,7 +64,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
 %build
 
 %install
-
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -78,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
 
     #   install program components
     %{l_shtool} install -c -m 644 \
-        bin/run.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/
+        bin/activemq* $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/
     cp -rp lib \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq/
     cp -rp webapps/* \
