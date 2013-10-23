@@ -1,0 +1,86 @@
+Index: bin/cassandra.in.sh
+--- bin/cassandra.in.sh.orig	2013-09-20 12:26:58.000000000 +0200
++++ bin/cassandra.in.sh	2013-10-23 23:30:45.767806414 +0200
+@@ -15,27 +15,27 @@
+ # limitations under the License.
+ 
+ if [ "x$CASSANDRA_HOME" = "x" ]; then
+-    CASSANDRA_HOME="`dirname "$0"`/.."
++    CASSANDRA_HOME="`dirname "$0"`/../.."
+ fi
+ 
+ # The directory where Cassandra's configs live (required)
+ if [ "x$CASSANDRA_CONF" = "x" ]; then
+-    CASSANDRA_CONF="$CASSANDRA_HOME/conf"
++    CASSANDRA_CONF="$CASSANDRA_HOME/etc/cassandra"
+ fi
+ 
+ # This can be the path to a jar file, or a directory containing the 
+ # compiled classes. NOTE: This isn't needed by the startup script,
+ # it's just used here in constructing the classpath.
+-cassandra_bin="$CASSANDRA_HOME/build/classes/main"
+-cassandra_bin="$cassandra_bin:$CASSANDRA_HOME/build/classes/thrift"
++#cassandra_bin="$CASSANDRA_HOME/build/classes/main"
++#cassandra_bin="$cassandra_bin:$CASSANDRA_HOME/build/classes/thrift"
+ #cassandra_bin="$cassandra_home/build/cassandra.jar"
+ 
+ # JAVA_HOME can optionally be set here
+ #JAVA_HOME=/usr/local/jdk6
+ 
+ # The java classpath (required)
+-CLASSPATH="$CASSANDRA_CONF:$cassandra_bin"
++CLASSPATH="$CASSANDRA_CONF"
+ 
+-for jar in "$CASSANDRA_HOME"/lib/*.jar; do
++for jar in "$CASSANDRA_HOME"/lib/cassandra/*.jar; do
+     CLASSPATH="$CLASSPATH:$jar"
+ done
+Index: conf/cassandra-env.sh
+--- conf/cassandra-env.sh.orig	2013-09-20 12:26:58.000000000 +0200
++++ conf/cassandra-env.sh	2013-10-23 23:30:45.767806414 +0200
+@@ -157,7 +157,7 @@
+ if [ "$JVM_VENDOR" != "OpenJDK" -o "$JVM_VERSION" \> "1.6.0" ] \
+       || [ "$JVM_VERSION" = "1.6.0" -a "$JVM_PATCH_VERSION" -ge 23 ]
+ then
+-    JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/jamm-0.2.5.jar"
++    JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/cassandra/jamm-0.2.5.jar"
+ fi
+ 
+ # enable thread priorities, primarily so we can give periodic tasks
+Index: conf/cassandra.yaml
+--- conf/cassandra.yaml.orig	2013-09-20 12:26:58.000000000 +0200
++++ conf/cassandra.yaml	2013-10-23 23:30:45.767806414 +0200
+@@ -103,10 +103,10 @@
+ # will spread data evenly across them, subject to the granularity of
+ # the configured compaction strategy.
+ data_file_directories:
+-    - /var/lib/cassandra/data
++    - @l_prefix@/var/cassandra/db/data
+ 
+ # commit log
+-commitlog_directory: /var/lib/cassandra/commitlog
++commitlog_directory: @l_prefix@/var/cassandra/db/commitlog
+ 
+ # policy for data disk failures:
+ # stop: shut down gossip and Thrift, leaving the node effectively dead, but
+@@ -181,7 +181,7 @@
+ # memory_allocator: NativeAllocator
+ 
+ # saved caches
+-saved_caches_directory: /var/lib/cassandra/saved_caches
++saved_caches_directory: @l_prefix@/var/cassandra/db/saved_caches
+ 
+ # commitlog_sync may be either "periodic" or "batch." 
+ # When in batch mode, Cassandra won't ack writes until the commit log
+Index: conf/log4j-server.properties
+--- conf/log4j-server.properties.orig	2013-09-20 12:26:58.000000000 +0200
++++ conf/log4j-server.properties	2013-10-23 23:31:24.377991786 +0200
+@@ -32,7 +32,7 @@
+ log4j.appender.R.layout=org.apache.log4j.PatternLayout
+ log4j.appender.R.layout.ConversionPattern=%5p [%t] %d{ISO8601} %F (line %L) %m%n
+ # Edit the next line to point to your logs directory
+-log4j.appender.R.File=/var/log/cassandra/system.log
++log4j.appender.R.File=@l_prefix@/var/cassandra/log/cassandra.system.log
+ 
+ # Application logging options
+ #log4j.logger.org.apache.cassandra=DEBUG
