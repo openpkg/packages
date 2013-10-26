@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  3.2
-%define       V_dist  3.2.3
+%define       V_dist  3.2.5
 
 #   package information
 Name:         gnutls
@@ -36,14 +36,13 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      %{V_dist}
-Release:      20130731
+Release:      20131026
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
 Source0:      ftp://ftp.gnutls.org/gcrypt/gnutls/v%{V_base}/gnutls-%{version}.tar.xz
-Patch0:       gnutls.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -52,8 +51,8 @@ BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
-BuildPreReq:  gcrypt, opencdk, libtasn1, zlib, getopt, nettle, p11kit, libiconv
-PreReq:       gcrypt, opencdk, libtasn1, zlib, getopt, nettle, p11kit, libiconv
+BuildPreReq:  gcrypt, libtasn1, zlib, getopt, nettle, p11kit, libiconv
+PreReq:       gcrypt, libtasn1, zlib, getopt, nettle, p11kit, libiconv
 
 %description
     GnuTLS is a project that aims to develop a library which provides a
@@ -70,7 +69,6 @@ PreReq:       gcrypt, opencdk, libtasn1, zlib, getopt, nettle, p11kit, libiconv
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     libs=""
