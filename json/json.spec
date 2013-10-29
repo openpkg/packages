@@ -28,7 +28,7 @@
 %define       V_api_pl1 2.61
 %define       V_api_pl2 0.03
 %define       V_api_pl3 0.47
-%define       V_api_pl4 2.2311
+%define       V_api_pl4 3.0
 %define       V_api_pl5 0.011
 %define       V_api_js1 20091209
 %define       V_api_js2 20091209
@@ -44,7 +44,7 @@ Class:        PLUS
 Group:        Language
 License:      Open Source
 Version:      %{V_api_js2}
-Release:      20131018
+Release:      20131029
 
 #   list of sources
 Source0:      http://github.com/downloads/json-c/json-c/json-c-%{V_api_c}.tar.gz
