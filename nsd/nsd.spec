@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      3.2.16
-Release:      20130724
+Version:      4.0.0
+Release:      20131030
 
 #   package option
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ Patch0:       nsd.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, libevent
+PreReq:       openssl, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -91,6 +91,7 @@ PreReq:       fsl
         --with-zonesfile=%{l_prefix}/etc/nsd/nsd.zones \
         --with-dbfile=%{l_prefix}/var/nsd/nsd.db \
         --with-user="%{l_ruid}.%{l_rgid}" \
+        --with-libevent="%{l_prefix}" \
         --enable-bind8-stats \
         --enable-dnssec \
         --with-ssl=%{l_prefix} \
