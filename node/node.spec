@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      0.11.8
-Release:      20131030
+Release:      20131031
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
