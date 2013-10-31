@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.21.11
-Release:      20130907
+Version:      3.22.24
+Release:      20131031
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/v8/v8-%{version}.tar.bz2
@@ -72,6 +72,7 @@ PreReq:       libexecinfo
         werror=no \
         component=static_library \
         strictaliasing=off \
+        i18nsupport=off \
         vfp3=off
 
 %install
