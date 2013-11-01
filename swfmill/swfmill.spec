@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Flash
 License:      GPL
-Version:      0.3.2
-Release:      20111107
+Version:      0.3.3
+Release:      20131101
 
 #   list of sources
 Source0:      http://swfmill.org/releases/swfmill-%{version}.tar.gz
