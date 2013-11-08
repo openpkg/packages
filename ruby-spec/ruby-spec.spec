@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_rspec              2.14.0
-%define       V_rspec_core         2.14.0
-%define       V_rspec_expectations 2.14.0
-%define       V_rspec_mocks        2.14.0
-%define       V_diff_lcs           1.2.4
+%define       V_rspec              2.14.1
+%define       V_rspec_core         2.14.1
+%define       V_rspec_expectations 2.14.1
+%define       V_rspec_mocks        2.14.1
+%define       V_diff_lcs           1.2.5
 
 #   package information
 Name:         ruby-spec
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0
-Release:      20130707
+Release:      20131108
 
 #   list of sources
 Source0:      http://rubygems.org/downloads/rspec-%{V_rspec}.gem
