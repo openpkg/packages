@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typography
 License:      GPL
-Version:      0.96
-Release:      20130809
+Version:      0.97
+Release:      20131109
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/freetype/ttfautohint-%{version}.tar.gz
+Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/ttfautohint-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
