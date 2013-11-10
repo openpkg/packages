@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-03-07 16:37:13.000000000 +0100
-+++ Makefile.in	2013-06-01 13:32:33.905871886 +0200
-@@ -241,7 +241,7 @@
+--- Makefile.in.orig	2013-06-11 03:26:10.000000000 +0200
++++ Makefile.in	2013-11-09 12:46:16.452548451 +0100
+@@ -244,7 +244,7 @@
  	$(AUTORECONF)
  	-rm -rf autom4te.cache
  
@@ -12,7 +12,7 @@ Index: Makefile.in
  
 Index: auth-pam.h
 --- auth-pam.h.orig	2004-09-11 14:17:26.000000000 +0200
-+++ auth-pam.h	2013-06-01 13:32:33.905871886 +0200
++++ auth-pam.h	2013-11-09 12:46:16.452548451 +0100
 @@ -28,7 +28,7 @@
  #ifdef USE_PAM
  
@@ -23,9 +23,9 @@ Index: auth-pam.h
  
  void start_pam(Authctxt *);
 Index: configure
---- configure.orig	2013-05-16 03:35:15.000000000 +0200
-+++ configure	2013-06-01 13:32:33.913606626 +0200
-@@ -9579,7 +9579,6 @@
+--- configure.orig	2013-11-08 02:41:15.000000000 +0100
++++ configure	2013-11-09 12:46:16.461679019 +0100
+@@ -9821,7 +9821,6 @@
  	strlcpy \
  	strmode \
  	strnlen \
@@ -35,7 +35,7 @@ Index: configure
  	strtoll \
 Index: openbsd-compat/bsd-openpty.c
 --- openbsd-compat/bsd-openpty.c.orig	2006-08-24 11:52:30.000000000 +0200
-+++ openbsd-compat/bsd-openpty.c	2013-06-01 13:32:33.913606626 +0200
++++ openbsd-compat/bsd-openpty.c	2013-11-09 12:46:16.461679019 +0100
 @@ -90,7 +90,7 @@
  	}
  	return (0);
@@ -46,11 +46,11 @@ Index: openbsd-compat/bsd-openpty.c
  	 * This code is used e.g. on Solaris 2.x.  (Note that Solaris 2.3
  	 * also has bsd-style ptys, but they simply do not work.)
 Index: version.h
---- version.h.orig	2013-05-10 08:02:21.000000000 +0200
-+++ version.h	2013-06-01 13:32:33.913606626 +0200
+--- version.h.orig	2013-11-08 02:40:07.000000000 +0100
++++ version.h	2013-11-09 12:46:16.461679019 +0100
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_6.2"
+ #define SSH_VERSION	"OpenSSH_6.4"
  
- #define SSH_PORTABLE	"p2"
+ #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
 +#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE " @l_openpkg_release@"

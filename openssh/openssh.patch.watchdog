@@ -1,6 +1,6 @@
 Index: clientloop.c
---- clientloop.c.orig	2013-01-09 05:55:51.000000000 +0100
-+++ clientloop.c	2013-06-01 13:34:21.893633276 +0200
+--- clientloop.c.orig	2013-11-08 02:28:04.000000000 +0100
++++ clientloop.c	2013-11-10 14:53:05.071804977 +0100
 @@ -158,6 +158,7 @@
  static u_int buffer_high;	/* Soft max buffer size. */
  static int connection_in;	/* Connection to server (input). */
@@ -9,7 +9,7 @@ Index: clientloop.c
  static int need_rekeying;	/* Set to non-zero if rekeying is requested. */
  static int session_closed;	/* In SSH2: login session closed. */
  static int x11_refuse_time;	/* If >0, refuse x11 opens after this time. */
-@@ -643,8 +644,11 @@
+@@ -645,8 +646,11 @@
  	}
  	if (minwait_secs != 0)
  		timeout_secs = MIN(timeout_secs, (int)minwait_secs);
@@ -23,53 +23,46 @@ Index: clientloop.c
  	else {
  		tv.tv_sec = timeout_secs;
  		tv.tv_usec = 0;
-@@ -669,8 +673,43 @@
- 		snprintf(buf, sizeof buf, "select: %s\r\n", strerror(errno));
- 		buffer_append(&stderr_buffer, buf, strlen(buf));
- 		quit_pending = 1;
--	} else if (ret == 0)
--		server_alive_check();
-+	} else if (ret == 0){
-+		if (options.server_alive_interval != 0 && compat20){
-+			server_alive_check();
-+		}
-+	}
+@@ -680,6 +684,38 @@
+ 			server_alive_check();
+ 	}
+ 
++ 	/* If the output channel has been silent for more than a specified
++ 	 * time, send a keepalive packet (heartbeat) to the server.
++ 	 * Keepalive packet is useful for keeping the connection over
++ 	 * IP masquerade / NAT boxes, firewalls, etc.
++ 	 * Some servers equipped with a watchdog timer require keepalive
++ 	 * packets (heartbeats) to detect link down.
++ 	 *
++ 	 * Note: Although the interval between keepalive packets is not
++ 	 * very precise, it's okay.
++ 	 *
++ 	 * Note: Some old servers may crash when they receive SSH_MSG_IGNORE.
++ 	 * Those who want to connect to such a server should turn this
++ 	 * function off by the option setting (e.g. Heartbeat 0).
++ 	 */
++ 	if (options.heartbeat_interval > 0) {
++ 		if (FD_ISSET(connection_out,*writesetp)) {
++ 			/* Update the time of last data transmission. */
++ 			idle_time_last = time(NULL);
++ 		}
++ 		if (time(NULL) - idle_time_last >= (int)options.heartbeat_interval){
++ 			if (compat20) {
++ 				packet_start(SSH2_MSG_IGNORE);
++ 			}
++ 			else {
++ 				packet_start(SSH_MSG_IGNORE);
++ 			}
++ 			packet_put_string("", 0);
++ 			packet_send();
++ 			/* fputs("*",stderr); */
++ 		}
++ 	}
 +
-+	/* If the output channel has been silent for more than a specified
-+	 * time, send a keepalive packet (heartbeat) to the server.
-+	 * Keepalive packet is useful for keeping the connection over
-+	 * IP masquerade / NAT boxes, firewalls, etc.
-+	 * Some servers equipped with a watchdog timer require keepalive
-+	 * packets (heartbeats) to detect link down.
-+	 *
-+	 * Note: Although the interval between keepalive packets is not
-+	 * very precise, it's okay.
-+	 *
-+	 * Note: Some old servers may crash when they receive SSH_MSG_IGNORE.
-+	 * Those who want to connect to such a server should turn this
-+	 * function off by the option setting (e.g. Heartbeat 0).
-+	 */
-+	if (options.heartbeat_interval > 0) {
-+		if (FD_ISSET(connection_out,*writesetp)) {
-+			/* Update the time of last data transmission. */
-+			idle_time_last = time(NULL);
-+		}
-+		if (time(NULL) - idle_time_last >= (int)options.heartbeat_interval){
-+			if (compat20) {
-+				packet_start(SSH2_MSG_IGNORE);
-+			}
-+			else {
-+				packet_start(SSH_MSG_IGNORE);
-+			}
-+			packet_put_string("", 0);
-+			packet_send();
-+			/* fputs("*",stderr); */
-+		}
-+	}
  }
  
  static void
-@@ -1480,6 +1519,7 @@
+@@ -1489,6 +1525,7 @@
  	debug("Entering interactive session.");
  
  	start_time = get_current_time();
@@ -78,9 +71,9 @@ Index: clientloop.c
  	/* Initialize variables. */
  	escape_pending1 = 0;
 Index: readconf.c
---- readconf.c.orig	2013-04-05 02:18:58.000000000 +0200
-+++ readconf.c	2013-06-01 13:34:21.893633276 +0200
-@@ -120,7 +120,7 @@
+--- readconf.c.orig	2013-07-18 08:09:05.000000000 +0200
++++ readconf.c	2013-11-10 14:52:07.792432137 +0100
+@@ -123,7 +123,7 @@
  	oUser, oHost, oEscapeChar, oRhostsRSAAuthentication, oProxyCommand,
  	oGlobalKnownHostsFile, oUserKnownHostsFile, oConnectionAttempts,
  	oBatchMode, oCheckHostIP, oStrictHostKeyChecking, oCompression,
@@ -89,7 +82,7 @@ Index: readconf.c
  	oUsePrivilegedPort, oLogLevel, oCiphers, oProtocol, oMacs,
  	oGlobalKnownHostsFile2, oUserKnownHostsFile2, oPubkeyAuthentication,
  	oKbdInteractiveAuthentication, oKbdInteractiveDevices, oHostKeyAlias,
-@@ -204,6 +204,7 @@
+@@ -207,6 +207,7 @@
  	{ "compressionlevel", oCompressionLevel },
  	{ "tcpkeepalive", oTCPKeepAlive },
  	{ "keepalive", oTCPKeepAlive },				/* obsolete */
@@ -97,7 +90,7 @@ Index: readconf.c
  	{ "numberofpasswordprompts", oNumberOfPasswordPrompts },
  	{ "loglevel", oLogLevel },
  	{ "dynamicforward", oDynamicForward },
-@@ -551,6 +552,10 @@
+@@ -564,6 +565,10 @@
  		intptr = &options->no_host_authentication_for_localhost;
  		goto parse_flag;
  
@@ -108,7 +101,7 @@ Index: readconf.c
  	case oNumberOfPasswordPrompts:
  		intptr = &options->number_of_password_prompts;
  		goto parse_int;
-@@ -1169,6 +1174,7 @@
+@@ -1179,6 +1184,7 @@
  	options->strict_host_key_checking = -1;
  	options->compression = -1;
  	options->tcp_keep_alive = -1;
@@ -116,7 +109,7 @@ Index: readconf.c
  	options->compression_level = -1;
  	options->port = -1;
  	options->address_family = -1;
-@@ -1278,6 +1284,8 @@
+@@ -1288,6 +1294,8 @@
  		options->compression = 0;
  	if (options->tcp_keep_alive == -1)
  		options->tcp_keep_alive = 1;
@@ -126,8 +119,8 @@ Index: readconf.c
  		options->compression_level = 6;
  	if (options->port == -1)
 Index: readconf.h
---- readconf.h.orig	2013-04-05 02:18:58.000000000 +0200
-+++ readconf.h	2013-06-01 13:34:21.893633276 +0200
+--- readconf.h.orig	2013-05-16 12:30:03.000000000 +0200
++++ readconf.h	2013-11-10 14:52:07.801897582 +0100
 @@ -63,6 +63,9 @@
  	int     tcp_keep_alive;	/* Set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
@@ -139,9 +132,9 @@ Index: readconf.h
  
  	int     port;		/* Port to connect. */
 Index: servconf.c
---- servconf.c.orig	2013-02-12 01:02:08.000000000 +0100
-+++ servconf.c	2013-06-01 13:34:21.893633276 +0200
-@@ -90,6 +90,8 @@
+--- servconf.c.orig	2013-07-20 05:21:53.000000000 +0200
++++ servconf.c	2013-11-10 14:52:07.801897582 +0100
+@@ -95,6 +95,8 @@
  	options->xauth_location = NULL;
  	options->strict_modes = -1;
  	options->tcp_keep_alive = -1;
@@ -150,7 +143,7 @@ Index: servconf.c
  	options->log_facility = SYSLOG_FACILITY_NOT_SET;
  	options->log_level = SYSLOG_LEVEL_NOT_SET;
  	options->rhosts_rsa_authentication = -1;
-@@ -209,6 +211,10 @@
+@@ -216,6 +218,10 @@
  		options->strict_modes = 1;
  	if (options->tcp_keep_alive == -1)
  		options->tcp_keep_alive = 1;
@@ -161,17 +154,17 @@ Index: servconf.c
  	if (options->log_facility == SYSLOG_FACILITY_NOT_SET)
  		options->log_facility = SYSLOG_FACILITY_AUTH;
  	if (options->log_level == SYSLOG_LEVEL_NOT_SET)
-@@ -318,7 +324,7 @@
+@@ -329,7 +335,7 @@
  	sListenAddress, sAddressFamily,
  	sPrintMotd, sPrintLastLog, sIgnoreRhosts,
  	sX11Forwarding, sX11DisplayOffset, sX11UseLocalhost,
 -	sStrictModes, sEmptyPasswd, sTCPKeepAlive,
 +	sStrictModes, sEmptyPasswd, sTCPKeepAlive, sWatchdogTimeout, sWatchdogTimeout1,
  	sPermitUserEnvironment, sUseLogin, sAllowTcpForwarding, sCompression,
- 	sAllowUsers, sDenyUsers, sAllowGroups, sDenyGroups,
+ 	sRekeyLimit, sAllowUsers, sDenyUsers, sAllowGroups, sDenyGroups,
  	sIgnoreUserKnownHosts, sCiphers, sMacs, sProtocol, sPidFile,
-@@ -424,6 +430,8 @@
- 	{ "compression", sCompression, SSHCFG_GLOBAL },
+@@ -437,6 +443,8 @@
+ 	{ "rekeylimit", sRekeyLimit, SSHCFG_ALL },
  	{ "tcpkeepalive", sTCPKeepAlive, SSHCFG_GLOBAL },
  	{ "keepalive", sTCPKeepAlive, SSHCFG_GLOBAL },	/* obsolete alias */
 +	{ "watchdogtimeout", sWatchdogTimeout, SSHCFG_GLOBAL },
@@ -179,7 +172,7 @@ Index: servconf.c
  	{ "allowtcpforwarding", sAllowTcpForwarding, SSHCFG_ALL },
  	{ "allowagentforwarding", sAllowAgentForwarding, SSHCFG_ALL },
  	{ "allowusers", sAllowUsers, SSHCFG_ALL },
-@@ -1101,6 +1109,14 @@
+@@ -1125,6 +1133,14 @@
  		intptr = &options->tcp_keep_alive;
  		goto parse_flag;
  
@@ -195,9 +188,9 @@ Index: servconf.c
  		intptr = &options->permit_empty_passwd;
  		goto parse_flag;
 Index: servconf.h
---- servconf.h.orig	2013-01-09 05:56:45.000000000 +0100
-+++ servconf.h	2013-06-01 13:34:21.893633276 +0200
-@@ -85,6 +85,10 @@
+--- servconf.h.orig	2013-07-20 05:21:53.000000000 +0200
++++ servconf.h	2013-11-10 14:52:07.801897582 +0100
+@@ -86,6 +86,10 @@
  	int     tcp_keep_alive;	/* If true, set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
  	int	ip_qos_bulk;		/* IP ToS/DSCP/class for bulk traffic */
@@ -209,8 +202,8 @@ Index: servconf.h
  	char   *macs;		/* Supported SSH2 macs. */
  	char   *kex_algorithms;	/* SSH2 kex methods in order of preference. */
 Index: serverloop.c
---- serverloop.c.orig	2012-12-07 03:07:47.000000000 +0100
-+++ serverloop.c	2013-06-01 13:34:21.893633276 +0200
+--- serverloop.c.orig	2013-07-18 08:12:45.000000000 +0200
++++ serverloop.c	2013-11-10 14:53:41.281637778 +0100
 @@ -107,6 +107,8 @@
  static int connection_closed = 0;	/* Connection to client closed. */
  static u_int buffer_high;	/* "Soft" max buffer size. */
@@ -273,7 +266,7 @@ Index: serverloop.c
  }
  
 @@ -566,7 +599,9 @@
- 	u_int max_time_milliseconds;
+ 	u_int64_t max_time_milliseconds;
  	u_int previous_stdout_buffer_bytes;
  	u_int stdout_buffer_bytes;
 -	int type;
@@ -302,32 +295,31 @@ Index: serverloop.c
  		/* Process any channel events. */
  		channel_after_select(readset, writeset);
  
-@@ -722,6 +762,24 @@
+@@ -722,13 +762,33 @@
  		/* Process output to the client and to program stdin. */
  		process_output(writeset);
  	}
-+
-+	/*
-+	 * If the child should be terminated due to
-+	 * watchdog timeout, send kill signal to the child.
-+	 */
-+	if (child_forced_to_terminate) {
-+		/* We won't have pid=0. However, for safety... */
-+		if ( pid != 0 ){
-+			kill(pid, SIGHUP);
-+			for (i=0 ; i<5 ; i++){
-+				sleep(1);
-+				if (child_terminated)  break;
-+			}
-+			if (i>=5)  kill(pid, SIGKILL);
-+ 			logit("Warning: Command has been killed due to watchdog timeout.");
-+		}
-+	}
-+
- 	if (readset)
- 		xfree(readset);
- 	if (writeset)
-@@ -730,7 +788,9 @@
++ 
++ 	/*
++ 	 * If the child should be terminated due to
++ 	 * watchdog timeout, send kill signal to the child.
++ 	 */
++ 	if (child_forced_to_terminate) {
++ 		/* We won't have pid=0. However, for safety... */
++ 		if ( pid != 0 ){
++ 			kill(pid, SIGHUP);
++ 			for (i=0 ; i<5 ; i++){
++ 				sleep(1);
++ 				if (child_terminated)  break;
++ 			}
++ 			if (i>=5)  kill(pid, SIGKILL);
++  			logit("Warning: Command has been killed due to watchdog timeout.");
++ 		}
++ 	}
++ 
+ 	free(readset);
+ 	free(writeset);
+ 
  	/* Cleanup and termination code. */
  
  	/* Wait until all output has been sent to the client. */
@@ -338,7 +330,7 @@ Index: serverloop.c
  
  	debug("End of interactive session; stdin %ld, stdout (read %ld, sent %ld), stderr %ld bytes.",
  	    stdin_bytes, fdout_bytes, stdout_bytes, stderr_bytes);
-@@ -758,6 +818,12 @@
+@@ -756,6 +816,12 @@
  	/* We no longer want our SIGCHLD handler to be called. */
  	mysignal(SIGCHLD, SIG_DFL);
  
@@ -368,7 +360,7 @@ Index: serverloop.c
  	for (;;) {
  		process_buffered_input_packets();
  
-@@ -863,6 +932,12 @@
+@@ -868,6 +937,12 @@
  			cleanup_exit(255);
  		}
  
@@ -382,9 +374,9 @@ Index: serverloop.c
  		if (!rekeying) {
  			channel_after_select(readset, writeset);
 Index: ssh.1
---- ssh.1.orig	2012-10-05 03:02:40.000000000 +0200
-+++ ssh.1	2013-06-01 13:34:21.893633276 +0200
-@@ -434,6 +434,7 @@
+--- ssh.1.orig	2013-07-18 08:14:34.000000000 +0200
++++ ssh.1	2013-11-10 14:52:07.801897582 +0100
+@@ -441,6 +441,7 @@
  .It GSSAPIAuthentication
  .It GSSAPIDelegateCredentials
  .It HashKnownHosts
@@ -393,9 +385,9 @@ Index: ssh.1
  .It HostbasedAuthentication
  .It HostKeyAlgorithms
 Index: ssh_config.5
---- ssh_config.5.orig	2013-01-09 06:12:19.000000000 +0100
-+++ ssh_config.5	2013-06-01 13:34:21.893633276 +0200
-@@ -552,6 +552,23 @@
+--- ssh_config.5.orig	2013-07-18 08:11:50.000000000 +0200
++++ ssh_config.5	2013-11-10 14:52:07.811770750 +0100
+@@ -551,6 +551,23 @@
  will not be converted automatically,
  but may be manually hashed using
  .Xr ssh-keygen 1 .
@@ -420,9 +412,9 @@ Index: ssh_config.5
  Specifies whether to try rhosts based authentication with public key
  authentication.
 Index: sshd_config.5
---- sshd_config.5.orig	2013-02-12 01:02:09.000000000 +0100
-+++ sshd_config.5	2013-06-01 13:34:21.893633276 +0200
-@@ -1169,6 +1169,30 @@
+--- sshd_config.5.orig	2013-07-20 05:21:53.000000000 +0200
++++ sshd_config.5	2013-11-10 14:52:07.811770750 +0100
+@@ -1206,6 +1206,30 @@
  sent by the server upon connection.
  The default is
  .Dq none .
