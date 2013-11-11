@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      2.7.5
-Release:      20130516
+Version:      2.7.6
+Release:      20131111
 
 #   package options
 %option       with_readline      no
@@ -46,7 +46,7 @@ Release:      20130516
 %option       with_ssl           no
 
 #   list of sources
-Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tar.bz2
+Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tgz
 Patch0:       python.patch
 
 #   build information
