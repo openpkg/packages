@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.10.3
-Release:      20131102
+Version:      1.11.1
+Release:      20131116
 
 #   list of sources
 Source0:      http://wiresharkdownloads.riverbed.com/wireshark/src/wireshark-%{version}.tar.bz2
@@ -62,6 +62,9 @@ PreReq:       libpcap, openssl, zlib, geoip, ares
     %setup -q
 
 %build
+    %{l_shtool} subst -e 's;-Werror;;g' \
+        configure \
+        Makefile.in */Makefile.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
