@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.3
-Release:      20080101
+Version:      1.4
+Release:      20131121
 
 #   list of sources
 Source0:      http://www.pc-tools.net/files/unix/grepcidr-%{version}.tar.gz
