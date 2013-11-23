@@ -1,6 +1,6 @@
 Index: example/contexts/solr-jetty-context.xml
---- example/contexts/solr-jetty-context.xml.orig	2013-07-10 17:11:38.000000000 +0200
-+++ example/contexts/solr-jetty-context.xml	2013-07-24 07:47:38.610446454 +0200
+--- example/contexts/solr-jetty-context.xml.orig	2013-11-13 10:51:18.000000000 +0100
++++ example/contexts/solr-jetty-context.xml	2013-11-23 10:16:54.701769477 +0100
 @@ -4,5 +4,5 @@
    <Set name="contextPath"><SystemProperty name="hostContext" default="/solr"/></Set>
    <Set name="war"><SystemProperty name="jetty.home"/>/webapps/solr.war</Set>
@@ -9,8 +9,8 @@ Index: example/contexts/solr-jetty-context.xml
 +  <Set name="tempDirectory">@l_prefix@/var/solr/tmp</Set>
  </Configure>
 Index: example/etc/jetty.xml
---- example/etc/jetty.xml.orig	2013-07-10 17:11:38.000000000 +0200
-+++ example/etc/jetty.xml	2013-07-24 07:47:38.700666446 +0200
+--- example/etc/jetty.xml.orig	2013-11-13 10:51:18.000000000 +0100
++++ example/etc/jetty.xml	2013-11-23 10:19:12.111838821 +0100
 @@ -32,7 +32,7 @@
      <Call name="addConnector">
        <Arg>
@@ -20,16 +20,16 @@ Index: example/etc/jetty.xml
              <Set name="port"><SystemProperty name="jetty.port" default="8983"/></Set>
              <Set name="maxIdleTime">50000</Set>
              <Set name="Acceptors">2</Set>
-@@ -52,7 +52,7 @@
+@@ -51,7 +51,7 @@
+     <Call name="addConnector">
        <Arg>
            <New class="org.eclipse.jetty.server.bio.SocketConnector">
-             <Call class="java.lang.System" name="setProperty"> <Arg>log4j.configuration</Arg> <Arg>etc/log4j.properties</Arg> </Call>
 -            <Set name="host"><SystemProperty name="jetty.host" /></Set>
 +            <Set name="host"><SystemProperty name="jetty.host" default="127.0.0.1"/></Set>
              <Set name="port"><SystemProperty name="jetty.port" default="8983"/></Set>
              <Set name="maxIdleTime">50000</Set>
              <Set name="lowResourceMaxIdleTime">1500</Set>
-@@ -122,7 +122,6 @@
+@@ -121,7 +121,6 @@
      <!-- =========================================================== -->
      <!-- Configure Request Log                                       -->
      <!-- =========================================================== -->
@@ -37,7 +37,7 @@ Index: example/etc/jetty.xml
      <Ref id="Handlers">
        <Call name="addHandler">
          <Arg>
-@@ -130,7 +129,7 @@
+@@ -129,7 +128,7 @@
              <Set name="requestLog">
                <New id="RequestLogImpl" class="org.eclipse.jetty.server.NCSARequestLog">
                  <Set name="filename">
@@ -46,7 +46,7 @@ Index: example/etc/jetty.xml
                  </Set>
                  <Set name="filenameDateFormat">yyyy_MM_dd</Set>
                  <Set name="retainDays">90</Set>
-@@ -144,7 +143,6 @@
+@@ -143,7 +142,6 @@
          </Arg>
        </Call>
      </Ref>
@@ -55,8 +55,8 @@ Index: example/etc/jetty.xml
      <!-- =========================================================== -->
      <!-- extra options                                               -->
 Index: example/solr/collection1/conf/schema.xml
---- example/solr/collection1/conf/schema.xml.orig	2013-07-10 17:11:38.000000000 +0200
-+++ example/solr/collection1/conf/schema.xml	2013-07-24 07:47:38.700666446 +0200
+--- example/solr/collection1/conf/schema.xml.orig	2013-11-13 10:51:17.000000000 +0100
++++ example/solr/collection1/conf/schema.xml	2013-11-23 10:16:54.701769477 +0100
 @@ -45,7 +45,7 @@
      that avoids logging every request
  -->
@@ -67,8 +67,8 @@ Index: example/solr/collection1/conf/schema.xml
         version="x.y" is Solr's version number for the schema syntax and 
         semantics.  It should not normally be changed by applications.
 Index: example/solr/collection1/conf/solrconfig.xml
---- example/solr/collection1/conf/solrconfig.xml.orig	2013-07-18 19:46:04.000000000 +0200
-+++ example/solr/collection1/conf/solrconfig.xml	2013-07-24 07:47:38.700666446 +0200
+--- example/solr/collection1/conf/solrconfig.xml.orig	2013-11-13 10:51:17.000000000 +0100
++++ example/solr/collection1/conf/solrconfig.xml	2013-11-23 10:16:54.701769477 +0100
 @@ -99,7 +99,7 @@
         replication is in use, this should match the replication
         configuration.
@@ -79,8 +79,8 @@ Index: example/solr/collection1/conf/solrconfig.xml
  
    <!-- The DirectoryFactory to use for indexes.
 Index: example/solr/solr.xml
---- example/solr/solr.xml.orig	2013-07-10 17:11:38.000000000 +0200
-+++ example/solr/solr.xml	2013-07-24 23:15:54.720603841 +0200
+--- example/solr/solr.xml.orig	2013-11-13 10:51:17.000000000 +0100
++++ example/solr/solr.xml	2013-11-23 10:16:54.701769477 +0100
 @@ -29,7 +29,7 @@
  <solr>
  
