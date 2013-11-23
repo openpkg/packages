@@ -79,6 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         node_modules/jshint/package.json \
         node_modules/jshint/bin \
         node_modules/jshint/src \
+        node_modules/jshint/data \
         node_modules/jshint/node_modules \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jshint/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
