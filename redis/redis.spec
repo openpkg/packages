@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.6.14
-%define       V_dist 2.6.14
+%define       V_opkg 2.8.0
+%define       V_dist 2.8.0
 
 #   package information
 Name:         redis
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20130620
+Release:      20131125
 
 #   list of sources
-Source0:      http://redis.googlecode.com/files/redis-%{V_dist}.tar.gz
+Source0:      http://download.redis.io/releases/redis-%{V_dist}.tar.gz
 Source1:      rc.redis
 Source2:      redis.conf
 Patch0:       redis.patch
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog redis = {
         version   = %{V_dist}
-        url       = http://code.google.com/p/redis/downloads/list
+        url       = http://redis.io/download
         regex     = redis-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

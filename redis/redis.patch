@@ -1,25 +1,25 @@
 Index: src/Makefile
---- src/Makefile.orig	2013-03-11 19:51:10.000000000 +0100
-+++ src/Makefile	2013-03-12 19:21:21.514861548 +0100
+--- src/Makefile.orig	2013-11-22 10:25:29.000000000 +0100
++++ src/Makefile	2013-11-25 07:47:51.082131330 +0100
 @@ -18,8 +18,8 @@
  DEPENDENCY_TARGETS=hiredis linenoise lua
  
  # Default settings
--STD= -std=c99 -pedantic
--WARN= -Wall
-+STD= -std=c99
+-STD=-std=c99 -pedantic
+-WARN=-Wall
++STD=-std=c99
 +WARN=
- OPT= $(OPTIMIZATION)
+ OPT=$(OPTIMIZATION)
  
- # Default allocator
+ PREFIX?=/usr/local
 Index: src/mkreleasehdr.sh
---- src/mkreleasehdr.sh.orig	2013-03-11 19:51:10.000000000 +0100
-+++ src/mkreleasehdr.sh	2013-03-12 19:22:23.146857023 +0100
+--- src/mkreleasehdr.sh.orig	2013-11-22 10:25:29.000000000 +0100
++++ src/mkreleasehdr.sh	2013-11-25 07:48:05.101669155 +0100
 @@ -1,6 +1,6 @@
  #!/bin/sh
  GIT_SHA1=`(git show-ref --head --hash=8 2> /dev/null || echo 00000000) | head -n1`
 -GIT_DIRTY=`git diff --no-ext-diff 2> /dev/null | wc -l`
 +GIT_DIRTY=`(git diff --no-ext-diff) 2>/dev/null | wc -l`
+ BUILD_ID=`uname -n`"-"`date +%s`
  test -f release.h || touch release.h
  (cat release.h | grep SHA1 | grep $GIT_SHA1) && \
- (cat release.h | grep DIRTY | grep $GIT_DIRTY) && exit 0 # Already up-to-date
