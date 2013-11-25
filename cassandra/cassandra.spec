@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      2.0.2
-Release:      20131029
+Version:      2.0.3
+Release:      20131125
 
 #   list of sources
 Source0:      http://www.apache.org/dist/cassandra/%{version}/apache-cassandra-%{version}-bin.tar.gz
