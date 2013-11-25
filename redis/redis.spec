@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.8.0
-%define       V_dist 2.8.0
+%define       V_opkg 2.8.1
+%define       V_dist 2.8.1
 
 #   package information
 Name:         redis
