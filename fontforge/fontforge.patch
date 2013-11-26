@@ -88,3 +88,15 @@ Index: gutils/gnetwork.c
  #endif
  
  
+Index: inc/gfile.h
+--- inc/gfile.h.orig	2013-11-25 20:30:55.000000000 +0100
++++ inc/gfile.h	2013-11-25 20:44:40.682238201 +0100
+@@ -27,6 +27,8 @@
+ #ifndef _GFILE_H
+ #define _GFILE_H
+ 
++#include <fcntl.h>
++
+ /* home directories for fontforge */
+ enum { Cache, Config, Data };
+ 

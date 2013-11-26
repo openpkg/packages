@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_fontforge 20130907
+%define       V_fontforge 20131126
 %define       V_freetype  2.5.0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20130907
+Release:      20131126
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_fontforge}.tar.gz
@@ -103,6 +103,9 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
         --disable-python-scripting \
         --disable-python-extension \
         --disable-shared
+    (   cd plugins
+        %{l_make} %{l_mflags}
+    ) || exit $?
     %{l_make} %{l_mflags -O}
 
 %install
