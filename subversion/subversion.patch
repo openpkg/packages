@@ -1,6 +1,6 @@
 Index: build-outputs.mk
---- build-outputs.mk.orig	2013-06-13 11:08:06.000000000 +0200
-+++ build-outputs.mk	2013-06-20 21:25:31.338380628 +0200
+--- build-outputs.mk.orig	2013-11-15 02:07:10.000000000 +0100
++++ build-outputs.mk	2013-11-26 08:23:25.141699247 +0100
 @@ -20,7 +20,7 @@
  RA_SVN_DEPS = subversion/libsvn_ra_svn/libsvn_ra_svn-1.la subversion/libsvn_delta/libsvn_delta-1.la subversion/libsvn_subr/libsvn_subr-1.la
  RA_SVN_LINK = ../../subversion/libsvn_ra_svn/libsvn_ra_svn-1.la ../../subversion/libsvn_delta/libsvn_delta-1.la ../../subversion/libsvn_subr/libsvn_subr-1.la
@@ -38,17 +38,17 @@ Index: build-outputs.mk
  	cd tools/server-side ; $(INSTALL_TOOLS) svn-rep-sharing-stats$(EXEEXT) $(DESTDIR)$(toolsdir)/svn-rep-sharing-stats$(EXEEXT)
 @@ -2881,9 +2880,6 @@
  
- tools/server-side/fsfs-stats.lo: tools/server-side/fsfs-stats.c subversion/include/private/svn_cache.h subversion/include/private/svn_debug.h subversion/include/private/svn_dep_compat.h subversion/include/private/svn_string_private.h subversion/include/private/svn_subr_private.h subversion/include/svn_cache_config.h subversion/include/svn_checksum.h subversion/include/svn_config.h subversion/include/svn_delta.h subversion/include/svn_diff.h subversion/include/svn_dirent_uri.h subversion/include/svn_error.h subversion/include/svn_error_codes.h subversion/include/svn_hash.h subversion/include/svn_io.h subversion/include/svn_iter.h subversion/include/svn_pools.h subversion/include/svn_sorts.h subversion/include/svn_string.h subversion/include/svn_types.h subversion/include/svn_utf.h
+ tools/server-side/fsfs-stats.lo: tools/server-side/fsfs-stats.c subversion/include/private/svn_cache.h subversion/include/private/svn_debug.h subversion/include/private/svn_dep_compat.h subversion/include/private/svn_string_private.h subversion/include/private/svn_subr_private.h subversion/include/svn_cache_config.h subversion/include/svn_checksum.h subversion/include/svn_config.h subversion/include/svn_delta.h subversion/include/svn_diff.h subversion/include/svn_dirent_uri.h subversion/include/svn_error.h subversion/include/svn_error_codes.h subversion/include/svn_hash.h subversion/include/svn_io.h subversion/include/svn_iter.h subversion/include/svn_pools.h subversion/include/svn_sorts.h subversion/include/svn_string.h subversion/include/svn_types.h subversion/include/svn_utf.h subversion/include/svn_version.h
  
--tools/server-side/mod_dontdothat/mod_dontdothat.lo: tools/server-side/mod_dontdothat/mod_dontdothat.c subversion/include/mod_dav_svn.h subversion/include/private/svn_debug.h subversion/include/svn_checksum.h subversion/include/svn_config.h subversion/include/svn_error.h subversion/include/svn_error_codes.h subversion/include/svn_io.h subversion/include/svn_string.h subversion/include/svn_types.h
+-tools/server-side/mod_dontdothat/mod_dontdothat.lo: tools/server-side/mod_dontdothat/mod_dontdothat.c subversion/include/mod_dav_svn.h subversion/include/private/svn_debug.h subversion/include/private/svn_fspath.h subversion/include/svn_checksum.h subversion/include/svn_config.h subversion/include/svn_dirent_uri.h subversion/include/svn_error.h subversion/include/svn_error_codes.h subversion/include/svn_io.h subversion/include/svn_path.h subversion/include/svn_string.h subversion/include/svn_types.h
 -	if $(INSTALL_APACHE_MODS) ; then $(COMPILE_APACHE_MOD) $(canonicalized_srcdir)tools/server-side/mod_dontdothat/mod_dontdothat.c ; else echo "fake" > tools/server-side/mod_dontdothat/mod_dontdothat.lo ; fi
 -
  tools/server-side/svn-populate-node-origins-index.lo: tools/server-side/svn-populate-node-origins-index.c subversion/include/private/svn_debug.h subversion/include/svn_auth.h subversion/include/svn_checksum.h subversion/include/svn_cmdline.h subversion/include/svn_config.h subversion/include/svn_delta.h subversion/include/svn_dirent_uri.h subversion/include/svn_error.h subversion/include/svn_error_codes.h subversion/include/svn_fs.h subversion/include/svn_io.h subversion/include/svn_mergeinfo.h subversion/include/svn_path.h subversion/include/svn_pools.h subversion/include/svn_repos.h subversion/include/svn_string.h subversion/include/svn_types.h subversion/include/svn_utf.h
  
  tools/server-side/svn-rep-sharing-stats.lo: tools/server-side/svn-rep-sharing-stats.c subversion/include/private/svn_atomic.h subversion/include/private/svn_cache.h subversion/include/private/svn_cmdline_private.h subversion/include/private/svn_debug.h subversion/include/private/svn_dep_compat.h subversion/include/private/svn_editor.h subversion/include/private/svn_fs_private.h subversion/include/private/svn_mutex.h subversion/include/private/svn_named_atomic.h subversion/include/private/svn_sqlite.h subversion/include/private/svn_token.h subversion/include/svn_auth.h subversion/include/svn_checksum.h subversion/include/svn_cmdline.h subversion/include/svn_config.h subversion/include/svn_delta.h subversion/include/svn_dirent_uri.h subversion/include/svn_error.h subversion/include/svn_error_codes.h subversion/include/svn_fs.h subversion/include/svn_io.h subversion/include/svn_iter.h subversion/include/svn_mergeinfo.h subversion/include/svn_opt.h subversion/include/svn_pools.h subversion/include/svn_repos.h subversion/include/svn_string.h subversion/include/svn_types.h subversion/include/svn_utf.h subversion/include/svn_version.h subversion/libsvn_fs_fs/fs.h subversion/libsvn_fs_fs/fs_fs.h subversion/libsvn_fs_fs/id.h subversion/svn_private_config.h
 Index: build.conf
---- build.conf.orig	2013-05-22 06:02:11.000000000 +0200
-+++ build.conf	2013-06-20 21:24:33.558417867 +0200
+--- build.conf.orig	2013-11-14 19:18:26.000000000 +0100
++++ build.conf	2013-11-26 08:22:02.601918019 +0100
 @@ -374,16 +374,6 @@
  install = apache-mod
  msvc-libs = libhttpd.lib
@@ -76,9 +76,9 @@ Index: build.conf
  
  [__ALL_TESTS__]
 Index: subversion/mod_dav_svn/repos.c
---- subversion/mod_dav_svn/repos.c.orig	2013-04-19 06:00:52.000000000 +0200
-+++ subversion/mod_dav_svn/repos.c	2013-06-20 21:15:39.188448680 +0200
-@@ -3449,6 +3449,7 @@
+--- subversion/mod_dav_svn/repos.c.orig	2013-11-14 22:02:26.000000000 +0100
++++ subversion/mod_dav_svn/repos.c	2013-11-26 08:22:02.601918019 +0100
+@@ -3431,6 +3431,7 @@
                */
                ap_fputs(output, bb,
                         " </ul>\n <hr noshade><em>Powered by "
@@ -88,7 +88,7 @@ Index: subversion/mod_dav_svn/repos.c
                         "</a> version " SVN_VERSION "."
 Index: subversion/svnserve/cyrus_auth.c
 --- subversion/svnserve/cyrus_auth.c.orig	2013-04-11 16:38:20.000000000 +0200
-+++ subversion/svnserve/cyrus_auth.c	2013-06-20 21:16:45.251718348 +0200
++++ subversion/svnserve/cyrus_auth.c	2013-11-26 08:22:02.601918019 +0100
 @@ -116,7 +116,7 @@
        svn_error_t *err = svn_error_create(SVN_ERR_RA_NOT_AUTHORIZED, NULL,
                                            sasl_errstring(result, NULL, NULL));
@@ -99,9 +99,9 @@ Index: subversion/svnserve/cyrus_auth.c
    return SVN_NO_ERROR;
  }
 Index: subversion/svnserve/svnserve.c
---- subversion/svnserve/svnserve.c.orig	2013-05-22 06:02:10.000000000 +0200
-+++ subversion/svnserve/svnserve.c	2013-06-20 21:15:39.188448680 +0200
-@@ -63,6 +63,10 @@
+--- subversion/svnserve/svnserve.c.orig	2013-08-22 21:40:59.000000000 +0200
++++ subversion/svnserve/svnserve.c	2013-11-26 08:22:02.601918019 +0100
+@@ -64,6 +64,10 @@
  
  #include "server.h"
  
@@ -112,7 +112,7 @@ Index: subversion/svnserve/svnserve.c
  /* The strategy for handling incoming connections.  Some of these may be
     unavailable due to platform limitations. */
  enum connection_handling_mode {
-@@ -519,6 +523,7 @@
+@@ -521,6 +525,7 @@
  
  #ifdef SVN_HAVE_SASL
    SVN_INT_ERR(cyrus_init(pool));
