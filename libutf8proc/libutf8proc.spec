@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      MIT-style
-Version:      1.1.5
-Release:      20100110
+Version:      1.1.6
+Release:      20131127
 
 #   list of sources
 Source0:      http://www.public-software-group.org/pub/projects/utf8proc/v%{version}/utf8proc-v%{version}.tar.gz
