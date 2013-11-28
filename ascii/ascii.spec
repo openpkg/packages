@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Writing
 License:      GPL
-Version:      3.13
-Release:      20131121
+Version:      3.14
+Release:      20131128
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
