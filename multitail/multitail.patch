@@ -1,16 +1,19 @@
 Index: Makefile
---- Makefile.orig	2013-06-19 20:22:09.000000000 +0200
-+++ Makefile	2013-06-20 23:16:12.340009359 +0200
-@@ -4,10 +4,8 @@
- CONFIG_FILE=$(DESTDIR)/etc/multitail.conf
- 
+--- Makefile.orig	2013-11-26 21:33:35.000000000 +0100
++++ Makefile	2013-11-28 20:45:03.523578037 +0100
+@@ -7,11 +7,11 @@
  CC=gcc
--DEBUG=-g -D_FORTIFY_SOURCE=2 # -D_DEBUG # -pg #  -D_DEBUG  #-pg -W -pedantic # -pg #-fprofile-arcs
+ DEBUG=-g -D_FORTIFY_SOURCE=2 # -D_DEBUG # -pg #  -D_DEBUG  #-pg -W -pedantic # -pg #-fprofile-arcs
+ ifeq ($(UTF8_SUPPORT),yes)
+-LDFLAGS+=-lpanelw -lncursesw -lutil -lm $(DEBUG) -rdynamic
+-CFLAGS+=-funsigned-char -D`uname` -O2 -Wall -DVERSION=\"$(VERSION)\" $(DEBUG) -DCONFIG_FILE=\"$(CONFIG_FILE)\" -DUTF8_SUPPORT
++LDFLAGS+=$(OPENPKG_LDFLAGS) -lpanelw -lncursesw -lutil -lm $(DEBUG) -rdynamic
++CFLAGS+=$(OPENPKG_CFLAGS) -funsigned-char -D`uname` -O2 -Wall -DVERSION=\"$(VERSION)\" $(DEBUG) -DCONFIG_FILE=\"$(CONFIG_FILE)\" -DUTF8_SUPPORT
+ else
 -LDFLAGS+=-lpanel -lncurses -lutil -lm $(DEBUG) -rdynamic
--# LDFLAGS+=-lc_p -lpanel_g -lncurses_g -lutil -lm -pg -g -rdynamic
 -CFLAGS+=-funsigned-char -D`uname` -O2 -Wall -DVERSION=\"$(VERSION)\" $(DEBUG) -DCONFIG_FILE=\"$(CONFIG_FILE)\"
-+LDFLAGS = $(OPENPKG_LDFLAGS)
-+CFLAGS = $(OPENPKG_CFLAGS) -D`uname` -O2 -Wall -DVERSION=\"$(VERSION)\" $(DEBUG) -DCONFIG_FILE=\"$(CONFIG_FILE)\"
++LDFLAGS+=$(OPENPKG_LDFLAGS) -lpanel -lncurses -lutil -lm $(DEBUG) -rdynamic
++CFLAGS+=$(OPENPKG_CFLAGS) -funsigned-char -D`uname` -O2 -Wall -DVERSION=\"$(VERSION)\" $(DEBUG) -DCONFIG_FILE=\"$(CONFIG_FILE)\"
+ endif
  
  OBJS=utils.o mt.o error.o my_pty.o term.o scrollback.o help.o mem.o cv.o selbox.o stripstring.o color.o misc.o ui.o exec.o diff.o config.o cmdline.o globals.o history.o
- 

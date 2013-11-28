@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      5.2.13
-Release:      20130620
+Version:      6.0
+Release:      20131128
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -85,7 +85,8 @@ PreReq:       ncurses, libexecinfo
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         OPENPKG_CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
-        OPENPKG_LDFLAGS="%{l_ldflags} $libs"
+        OPENPKG_LDFLAGS="%{l_ldflags} $libs" \
+        UTF8_SUPPORT=no
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
