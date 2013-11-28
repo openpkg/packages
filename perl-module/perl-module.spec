@@ -34,7 +34,7 @@
 %define       V_extutils_makemaker       6.82
 %define       V_extutils_xsbuilder       0.28
 %define       V_module_scandeps          1.11
-%define       V_module_build             0.4202
+%define       V_module_build             0.4203
 %define       V_module_corelist          3.01
 %define       V_module_info              0.35
 %define       V_module_locate            1.76
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20131121
+Release:      20131128
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
