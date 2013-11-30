@@ -32,9 +32,10 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      5.5.6
-Release:      20131115
+Release:      20131130
 
 #   package options
+%option       with_cgi                  no
 %option       with_bc                   no
 %option       with_bdb                  no
 %option       with_bzip2                no
@@ -521,8 +522,10 @@ PreReq:       gmp
 %if "%{with_opcache}" == "yes"
         --enable-opcache \
 %endif
-        --enable-cli \
-        --enable-cgi
+%if "%{with_cgi}" == "yes"
+        --enable-cgi \
+%endif
+        --enable-cli
 
     #   build package
     %{l_make} %{l_mflags}
@@ -531,11 +534,13 @@ PreReq:       gmp
     #   install package
     %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
 
+%if "%{with_cgi}" == "yes"
     #   move CGI executale
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/cgi
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/php-cgi \
         $RPM_BUILD_ROOT%{l_prefix}/cgi/php
+%endif
 
     #   install default configuration file
     %{l_shtool} mkdir -f -p -m 755 \
