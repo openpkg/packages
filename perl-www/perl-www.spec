@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20131006
+Release:      20131130
 
 #   package options
 %option       with_curl  no
@@ -797,10 +797,6 @@ PreReq:       curl
           rm -f $prog
       done
     ) || exit $?
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi
-    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/embpcgi \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi/embpcgi || true
 
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
