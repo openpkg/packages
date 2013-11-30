@@ -44,7 +44,7 @@
 %define       V_cgi_application_plugin_dbh            4.01
 %define       V_cgi_application_plugin_session        1.03
 %define       V_cgi_application_plugin_stream         3.00_1
-%define       V_cgi_formbuilder                       3.08
+%define       V_cgi_formbuilder                       3.09
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
