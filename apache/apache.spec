@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      ASF
-Version:      2.2.25
-Release:      20130720
+Version:      2.2.26
+Release:      20131130
 
 #   package options
 %option       with_mpm_prefork          yes
