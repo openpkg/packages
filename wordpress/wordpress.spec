@@ -24,16 +24,16 @@
 #   package versions
 %define       V_wordpress             3.7.1
 %define       V_plugin_akismet        2.5.9
-%define       V_plugin_dbmanager      2.62
-%define       V_plugin_pagenavi       2.74
-%define       V_plugin_polls          2.61
-%define       V_plugin_postviews      1.60
-%define       V_plugin_print          2.50
+%define       V_plugin_dbmanager      2.65
+%define       V_plugin_pagenavi       2.83
+%define       V_plugin_polls          2.64
+%define       V_plugin_postviews      1.65
+%define       V_plugin_print          2.52
 %define       V_plugin_relativedate   1.50
-%define       V_plugin_ban            1.50
+%define       V_plugin_ban            1.62
 %define       V_plugin_ela            0.20alpha3
 %define       V_plugin_stats          1.8.6
-%define       V_plugin_peterantispam  3.1.4
+%define       V_plugin_peterantispam  3.2.1
 %define       V_plugin_hashcash       4.6
 %define       V_plugin_twittergoodies 7.8.1
 %define       V_plugin_cumulus        1.23
@@ -49,7 +49,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20131030
+Release:      20131202
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
