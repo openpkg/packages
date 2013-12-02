@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20120830
+Release:      20131202
 
 #   build options
 %option       with_pop       yes
@@ -64,7 +64,7 @@ Patch4:       mutt.patch.sidebar
 Patch5:       mutt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libidn, libiconv
 PreReq:       libidn, libiconv
