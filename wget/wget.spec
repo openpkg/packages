@@ -32,10 +32,11 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.14
-Release:      20120807
+Release:      20131202
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
+Patch0:       wget.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, texinfo
@@ -58,13 +59,14 @@ PreReq:       openssl
 
 %prep
     %setup -q
+    %patch -p0
+
+%build
     %{l_shtool} subst \
         -e 's;/usr/local/etc;%{l_prefix}/etc/wget;g' \
         doc/sample.wgetrc \
         doc/sample.wgetrc.munged_for_texi_inclusion \
         doc/wget.texi
-
-%build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
