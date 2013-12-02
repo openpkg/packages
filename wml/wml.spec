@@ -32,7 +32,7 @@ Class:        BASE
 Group:        MacroProcessor
 License:      GPL
 Version:      2.0.11
-Release:      20110213
+Release:      20131202
 
 #   list of sources
 Source0:      http://thewml.org/distrib/wml-%{version}.tar.gz
