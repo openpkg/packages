@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_eslint      0.1.1
-%define       V_eslint_snap 20131123
+%define       V_eslint      0.1.3
+%define       V_eslint_snap 20131202
 
 #   package information
 Name:         eslint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_eslint}
-Release:      20131123
+Release:      20131202
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/eslint/eslint-%{V_eslint}-%{V_eslint_snap}.tar.gz
@@ -75,7 +75,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         node_modules/eslint/package.json \
         node_modules/eslint/bin \
         node_modules/eslint/conf \
-        node_modules/eslint/docs \
         node_modules/eslint/lib \
         node_modules/eslint/node_modules \
         $RPM_BUILD_ROOT%{l_prefix}/lib/eslint/
