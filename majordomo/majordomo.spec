@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20110208
+Release:      20131203
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz
@@ -40,8 +40,10 @@ Source1:      users.config
 Patch0:       majordomo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, perl, bash, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, bash, MTA
+BuildPreReq:  perl, perl-perl4
+PreReq:       perl, perl-perl4
 
 %description
     Majordomo is a program which automates the management of Internet
