@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_ng       3.0.1
+%define       V_ng       3.0.2
 %define       V_new      2.7.1
 %define       V_old      1.35
 
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20131113
+Release:      20131206
 
 #   package options
 %option       with_ng    no
