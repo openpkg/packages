@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-08-29 19:47:25.000000000 +0200
-+++ Makefile.in	2013-08-30 08:42:00.499085643 +0200
+--- Makefile.in.orig	2013-12-06 16:05:13.000000000 +0100
++++ Makefile.in	2013-12-07 09:41:51.032198349 +0100
 @@ -190,6 +190,21 @@
  #
  LIBOBJ = $(LIBOBJS$(USE_AMALGAMATION))
@@ -23,7 +23,7 @@ Index: Makefile.in
  
  # All of the source code files.
  #
-@@ -327,6 +342,8 @@
+@@ -328,6 +343,8 @@
  SRC += \
    $(TOP)/ext/rtree/rtree.h \
    $(TOP)/ext/rtree/rtree.c
@@ -32,7 +32,7 @@ Index: Makefile.in
  
  
  # Generated source code files
-@@ -886,6 +903,8 @@
+@@ -889,6 +906,8 @@
  rtree.lo:	$(TOP)/ext/rtree/rtree.c $(HDR) $(EXTHDR)
  	$(LTCOMPILE) -DSQLITE_CORE -c $(TOP)/ext/rtree/rtree.c
  
@@ -42,9 +42,9 @@ Index: Makefile.in
  # Rules to build the 'testfixture' application.
  #
 Index: configure
---- configure.orig	2013-08-29 19:47:25.000000000 +0200
-+++ configure	2013-08-30 08:42:00.499085643 +0200
-@@ -6007,11 +6007,7 @@
+--- configure.orig	2013-12-06 16:05:13.000000000 +0100
++++ configure	2013-12-07 09:41:51.032198349 +0100
+@@ -6006,11 +6006,7 @@
  if $ac_preproc_ok; then
    :
  else
@@ -58,8 +58,8 @@ Index: configure
  
  ac_ext=c
 Index: ext/regexp/regexp.c
---- ext/regexp/regexp.c.orig	2013-08-30 08:42:00.499085643 +0200
-+++ ext/regexp/regexp.c	2013-08-30 08:42:00.499085643 +0200
+--- ext/regexp/regexp.c.orig	2013-12-07 09:41:51.032198349 +0100
++++ ext/regexp/regexp.c	2013-12-07 09:41:51.032198349 +0100
 @@ -0,0 +1,147 @@
 +/*
 + * SQLite REGEXP(regex, string) function
@@ -209,8 +209,8 @@ Index: ext/regexp/regexp.c
 +#endif
 +
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2013-08-29 19:47:25.000000000 +0200
-+++ sqlite3.pc.in	2013-08-30 08:43:10.069204393 +0200
+--- sqlite3.pc.in.orig	2013-12-06 16:05:13.000000000 +0100
++++ sqlite3.pc.in	2013-12-07 09:41:51.043365790 +0100
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
@@ -220,9 +220,9 @@ Index: sqlite3.pc.in
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
 Index: src/main.c
---- src/main.c.orig	2013-08-29 19:47:25.000000000 +0200
-+++ src/main.c	2013-08-30 08:42:00.499085643 +0200
-@@ -2588,6 +2588,13 @@
+--- src/main.c.orig	2013-12-06 16:05:13.000000000 +0100
++++ src/main.c	2013-12-07 09:41:51.043365790 +0100
+@@ -2625,6 +2625,13 @@
    }
  #endif
  
@@ -236,15 +236,3 @@ Index: src/main.c
    sqlite3Error(db, rc, 0);
  
    /* -DSQLITE_DEFAULT_LOCKING_MODE=1 makes EXCLUSIVE the default locking
-Index: src/mem1.c
---- src/mem1.c.orig	2013-08-29 19:47:25.000000000 +0200
-+++ src/mem1.c	2013-08-30 08:42:00.499085643 +0200
-@@ -87,7 +87,7 @@
- 
- #if (defined(_MSC_VER) && !defined(SQLITE_WITHOUT_MSIZE)) \
-       || (defined(HAVE_MALLOC_H) && defined(HAVE_MALLOC_USABLE_SIZE))
--# include <malloc.h>    /* Needed for malloc_usable_size on linux */
-+# include <stdlib.h>    /* Needed for malloc_usable_size on linux */
- #endif
- #ifdef HAVE_MALLOC_USABLE_SIZE
- # ifndef SQLITE_MALLOCSIZE
