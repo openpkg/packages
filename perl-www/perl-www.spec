@@ -94,7 +94,7 @@
 %define       V_http_negotiate                        6.01
 %define       V_http_date                             6.02
 %define       V_lwp_mediatypes                        6.02
-%define       V_http_body                             1.17
+%define       V_http_body                             1.19
 
 #   package information
 Name:         perl-www
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20131130
+Release:      20131207
 
 #   package options
 %option       with_curl  no
