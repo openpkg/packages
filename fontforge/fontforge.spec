@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_fontforge 20131126
-%define       V_freetype  2.5.0
+%define       V_freetype  2.5.2
 
 #   package information
 Name:         fontforge
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20131126
+Release:      20131209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_fontforge}.tar.gz
