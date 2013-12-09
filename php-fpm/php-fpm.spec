@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      5.5.6
-Release:      20131115
+Release:      20131209
 
 #   package options
 %option       with_bc                   no
@@ -267,7 +267,7 @@ PreReq:       tidy
         -e 's;-i -a -n php5;-i -n php5;' \
         configure
     %{l_shtool} subst \
-        -e 's;\(/include\)/freetype2;\1;' \
+        -e 's;\(/include/freetype\)2;\1;' \
         configure \
         ext/gd/config.m4
 
@@ -280,6 +280,9 @@ PreReq:       tidy
     cppflags="%{l_cppflags}"
     ldflags="%{l_ldflags}"
     libs=""
+%if "%{with_freetype}" == "yes"
+    cppflags="%{l_cppflags freetype .}"
+%endif
 %if "%{with_gdbm}" == "yes"
     libs="$libs -lndbm -lgdbm"
 %endif
