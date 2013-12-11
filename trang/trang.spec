@@ -24,18 +24,18 @@
 #   package information
 Name:         trang
 Summary:      XML Schema Language Converter
-URL:          http://www.thaiopensource.com/relaxng/trang.html
+URL:          http://code.google.com/p/jing-trang/
 Vendor:       James Clark
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      BSD
-Version:      20030619
-Release:      20080815
+Version:      20091111
+Release:      20131211
 
 #   list of sources
-Source0:      http://www.thaiopensource.com/download/trang-%{version}.zip
+Source0:      http://jing-trang.googlecode.com/files/trang-%{version}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, w3m
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
 %track
     prog trang = {
         version   = %{version}
-        url       = http://www.thaiopensource.com/download/
+        url       = http://code.google.com/p/jing-trang/downloads/list
         regex     = trang-(__VER__)\.zip
     }
 
