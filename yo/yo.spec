@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_yo      1.0.4
-%define       V_yo_snap 20131207
+%define       V_yo      1.0.5
+%define       V_yo_snap 20131211
 
 #   package information
 Name:         yo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_yo}
-Release:      20131207
+Release:      20131211
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yeoman/yo-%{V_yo}-%{V_yo_snap}.tar.gz
@@ -68,7 +68,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE yo.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/yo
-    rm -rf node_modules/yo/node_modules/yeoman-generator/node_modules/shelljs/test
+    find . -name "test" -type d -print | xargs rm -rf
+    find . -name "examples" -type d -print | xargs rm -rf
+    find . -name "readme.md" -type f -print | xargs rm -f
+    find . -name "package.json" -type f -print | xargs rm -f
+    find . -name "README.md" -type f -print | xargs rm -f
     cp -rp \
         node_modules/yo/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/yo/
