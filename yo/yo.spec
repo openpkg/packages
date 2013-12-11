@@ -69,6 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE yo.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/yo
     find . -name "test" -type d -print | xargs rm -rf
+    find . -name "tests" -type d -print | xargs rm -rf
     find . -name "examples" -type d -print | xargs rm -rf
     find . -name "readme.md" -type f -print | xargs rm -f
     find . -name "package.json" -type f -print | xargs rm -f
