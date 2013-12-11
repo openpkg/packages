@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      BSD-style
-Version:      3.1.3
-Release:      20101006
+Version:      3.3.5
+Release:      20131211
 
 #   package options
 %option       with_server      no
@@ -107,6 +107,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, tar, xinetd, grep
         --libdir=%{l_prefix}/lib/amanda \
         --localstatedir=%{l_prefix}/var/amanda \
         --includedir=%{l_prefix}/include/amanda \
+        --disable-installperms \
         --enable-static \
         --enable-shared \
         --with-user=%{l_musr} \
