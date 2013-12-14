@@ -1,15 +1,3 @@
-Index: doc/Makefile.in
---- doc/Makefile.in.orig	2006-10-22 22:36:24 +0200
-+++ doc/Makefile.in	2006-10-23 09:43:48 +0200
-@@ -824,7 +824,7 @@
- 	mv t-$@ $@
- 
- $(DVIS): $(EXTRA_DIST)
--$(INFO_DEPS): $(EXTRA_DIST)
-+###$(INFO_DEPS): $(EXTRA_DIST)
- 
- # List words/regexps here that should not appear in the texinfo documentation.
- # E.g., use @sc{nul}, not `NUL'
 Index: lib/mountlist.c
 --- lib/mountlist.c.orig	2006-09-14 11:53:59 +0200
 +++ lib/mountlist.c	2006-10-23 09:43:48 +0200
