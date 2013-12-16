@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      BSD
-Version:      3.8.g4
-Release:      20080906
+Version:      3.8.g5
+Release:      20131216
 
 #   list of sources
-Source0:      http://arglist.com/regex/rxspencer-alpha%{version}.tar.gz
+Source0:      http://arglist.com/regex/files/rxspencer-alpha%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
