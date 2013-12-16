@@ -31,7 +31,7 @@
 %define       V_class_factory_util       1.7
 %define       V_class_loader             2.03
 %define       V_class_makemethods        1.01
-%define       V_class_methodmaker        2.18
+%define       V_class_methodmaker        2.19
 %define       V_class_returnvalue        0.55
 %define       V_class_xpath              1.4
 %define       V_class_autouse            2.01
@@ -79,13 +79,13 @@
 %define       V_clone_pp                 1.02
 %define       V_data_page                2.02
 %define       V_data_page_pageset        1.02
-%define       V_want                     0.21
+%define       V_want                     0.22
 %define       V_class_insideout          1.13
 %define       V_class_trait              0.31
 %define       V_hash_merge               0.12
 %define       V_readonly                 1.03
 %define       V_params_util              1.07
-%define       V_data_optlist             0.108
+%define       V_data_optlist             0.109
 %define       V_sub_uplevel              0.22
 %define       V_sub_install              0.927
 %define       V_sub_exporter             0.987
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20131212
+Release:      20131216
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
