@@ -230,3 +230,8 @@
     Publisher: The League of Moveable Type
     Author:    Caroline Hadilaksono
 
+  o Font:      Clear Sans
+    Homepage:  https://01.org/clear-sans
+    Publisher: Intel Corporation
+    Author:    Darren Wilson
+

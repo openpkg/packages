@@ -71,6 +71,7 @@
 %define       V_neuton        20130622
 %define       V_lato          1.105
 %define       V_junction      18de841
+%define       V_clearsans     1.00
 
 #   package information
 Name:         fonts-free
@@ -83,7 +84,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20131007
+Release:      20131218
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -140,8 +141,9 @@ Source50:     http://download.openpkg.org/components/versioned/fonts-free/Lora-%
 Source51:     http://download.openpkg.org/components/versioned/fonts-free/Neuton-%{V_neuton}.zip
 Source52:     http://download.openpkg.org/components/versioned/fonts-free/LatoOFL-%{V_lato}.zip
 Source53:     http://files.theleagueofmoveabletype.com/downloads/theleagueof-junction-%{V_junction}.zip
-Source54:     fonts-free.txt
-Source55:     fonts-free.conf
+Source54:     https://01.org/sites/default/files/downloads/clearsans-%{V_clearsans}.zip
+Source55:     fonts-free.txt
+Source56:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, cabextract, infozip
@@ -384,6 +386,11 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         url       = https://www.theleagueofmoveabletype.com/junction
         regex     = theleagueof-junction-(__VER__)\.zip
     }
+    prog fonts-free:clearsans = {
+        version   = %{V_clearsans}
+        url       = https://01.org/clear-sans
+        regex     = clearsans-(__VER__)\.zip
+    }
 
 %prep
     (
@@ -438,6 +445,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     %setup -q -T -D -a 51
     %setup -q -T -D -a 52
     %setup -q -T -D -a 53
+    unzip -o -x %{SOURCE54}
 
 %build
 
@@ -736,6 +744,12 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Junction
     cp theleagueof-junction-*/*.otf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Junction/
+
+    #   install font: Clear Sans
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/ClearSans
+    cp TTF/ClearSans*.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/ClearSans/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
