@@ -47,6 +47,7 @@
 %define       V_text_csv_xs               1.02
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.42
+%define       V_getopt_long_descriptive   0.096
 %define       V_getopt_attribute          2.101700
 %define       V_getopt_argvfile           1.11
 %define       V_getopt_fancy              0.06
@@ -64,7 +65,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20131112
+Release:      20131218
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -96,6 +97,7 @@ Source25:     http://www.cpan.org/authors/id/I/IV/IVORW/Parse-RecDescent-Topiary
 Source26:     http://www.cpan.org/authors/id/I/IO/IOANNIS/Parse-Flex-%{V_parse_flex}.tar.gz
 Source27:     http://www.cpan.org/authors/id/C/CA/CASIANO/Parse-Eyapp-%{V_parse_eyapp}.tar.gz
 Source28:     http://www.cpan.org/authors/id/R/RP/RPKELLY/Getopt-Flex-%{V_getopt_flex}.tar.gz
+Source29:     http://www.cpan.org/authors/id/R/RJ/RJBS/Getopt-Long-Descriptive-%{V_getopt_long_descriptive}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
@@ -129,6 +131,7 @@ PreReq:       perl-util, perl-module, flex
     - Text::CSV_XS (%{V_text_csv_xs})
     - Text::CSV::Simple (%{V_text_csv_simple})
     - Getopt::Long (%{V_getopt_long})
+    - Getopt::Long::Descriptive (%{V_getopt_long_descriptive})
     - Getopt::Attribute (%{V_getopt_attribute})
     - Getopt::ArgvFile (%{V_getopt_argvfile})
     - Getopt::Fancy (%{V_getopt_fancy})
@@ -256,6 +259,11 @@ PreReq:       perl-util, perl-module, flex
         url       = http://www.cpan.org/authors/id/J/JV/JV/
         regex     = Getopt-Long-(__VER__)\.tar\.gz
     }
+    prog perl-parse:Getopt-Long-Descriptive = {
+        version   = %{V_getopt_long_descriptive}
+        url       = http://www.cpan.org/authors/id/R/RJ/RJBS/
+        regex     = Getopt-Long-Descriptive-(__VER__)\.tar\.gz
+    }
     prog perl-parse:Getopt-Attribute = {
         version   = %{V_getopt_attribute}
         url       = http://www.cpan.org/authors/id/M/MA/MARCEL/
@@ -312,6 +320,7 @@ PreReq:       perl-util, perl-module, flex
     %setup -q -T -D -a 26
     %setup -q -T -D -a 27
     %setup -q -T -D -a 28
+    %setup -q -T -D -a 29
 
 %build
 
@@ -350,6 +359,7 @@ PreReq:       perl-util, perl-module, flex
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE26} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
