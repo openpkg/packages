@@ -1,6 +1,6 @@
 Index: src/compile
---- src/compile.orig	2013-05-21 13:46:51.000000000 +0200
-+++ src/compile	2013-05-22 21:01:19.536836999 +0200
+--- src/compile.orig	2013-12-16 14:22:18.000000000 +0100
++++ src/compile	2013-12-20 18:31:31.963945652 +0100
 @@ -7,10 +7,10 @@
  
  . ../compiler
@@ -14,21 +14,19 @@ Index: src/compile
  
  # We compile twice, once for static link, once for dynamic.
  # I don't much like -fPIC for static linking, since on some platforms
-@@ -20,20 +20,10 @@
- # (On a few platforms -fpic might be useful instead.)
- 
- # static link
--rm *.o gjrand.a combo.c
-+rm -f *.o gjrand.a combo.c
- eval $CC $CFLAGS -DGJRAND_STATIC=' ' -DGJRAND_STATICE=extern -c *.c
+@@ -23,19 +23,7 @@
+ rm *.o gjrand.a combo.c
+ eval $CC $CFLAGS -DGJRAND_STATIC=' ' -DGJRAND_STATICE=1 -c *.c
  
 -ar rcs gjrand.a *.o
 -
 -# dynamic link
 -rm *.o gjrand.so
+-# It's important that aanormaltab.c comes before several others.
+-# Bourne shell does this. Be careful if translating this script.
 -cat *.c > combo.c
 -
--eval $CC $CFLAGS -DGJRAND_STATIC=static -DGJRAND_STATICE=static -fPIC -c combo.c
+-eval $CC $CFLAGS -DGJRAND_STATIC=static -DGJRAND_STATICE=0 -fPIC -c combo.c
 -
 -$CC -shared $CFLAGS -fPIC combo.o -o gjrand.so
 -
