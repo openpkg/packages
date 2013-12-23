@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      %{V_opkg}
-Release:      20130620
+Release:      20131223
 
 #   list of sources
 Source0:      http://webp.googlecode.com/files/libwebp-%{V_dist}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       png, jpeg, libvpx
     prog webp = {
         version   = %{version}
         url       = http://code.google.com/p/webp/downloads/list
-        regex     = libwebp-(__VER__)\.tar\.gz
+        regex     = libwebp-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
