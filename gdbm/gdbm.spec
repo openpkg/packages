@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.10
-Release:      20120605
+Version:      1.11
+Release:      20131227
 
 #   package options
 %option       with_ndbm    yes
