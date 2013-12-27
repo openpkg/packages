@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_typescript       0.9.5
+%define       V_typescript_snap  20131227
+
 #   package information
 Name:         typescript
 Summary:      TypeScript Language Compiler
@@ -31,13 +35,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      20130620
-Release:      20130621
+Version:      %{V_typescript}
+Release:      20131227
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{V_typescript}-%{V_typescript_snap}.tar.gz
 Source1:      tsc.sh
-Patch0:       typescript.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -49,14 +52,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 
 %track
     prog typescript = {
-        version   = %{version}
+        version   = %{V_typescript}-%{V_typescript_snap}
         url       = http://download.openpkg.org/components/versioned/typescript/
-        regex     = typescript-(__VER__)\.tar\.gz
+        regex     = typescript-(__VER__)-(\d+)\.tar\.gz
     }
 
 %prep
     %setup -q -c
-    %patch -p0
 
 %build
 
@@ -67,12 +69,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE tsc.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/tsc
-    %{l_shtool} install -c -m 644 \
-        typescript-develop/bin/tsc.js \
-        typescript-develop/bin/typescript.js \
-        typescript-develop/bin/typescriptServices.js \
-        typescript-develop/bin/lib.d.ts \
-        typescript-develop/bin/jquery.d.ts \
+    cp -rp \
+        node_modules/typescript/bin/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/typescript/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
