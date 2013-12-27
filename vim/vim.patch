@@ -55,9 +55,18 @@ Index: vim74/runtime/syntax/spec.vim
 Activate additional language files.
 
 Index: vim74/runtime/filetype.vim
---- vim74/runtime/filetype.vim.orig	2010-08-03 22:44:00.000000000 +0200
-+++ vim74/runtime/filetype.vim	2012-12-01 12:43:11.000000000 +0100
-@@ -2322,6 +2322,15 @@
+--- vim74/runtime/filetype.vim.orig	2013-08-03 17:50:05.000000000 +0200
++++ vim74/runtime/filetype.vim	2013-12-27 17:08:28.997948852 +0100
+@@ -2374,7 +2374,7 @@
+ au BufNewFile,BufRead *.csproj,*.csproj.user	setf xml
+ 
+ " Qt Linguist translation source and Qt User Interface Files are XML
+-au BufNewFile,BufRead *.ts,*.ui			setf xml
++au BufNewFile,BufRead *.ui			setf xml
+ 
+ " TPM's are RDF-based descriptions of TeX packages (Nikolai Weibull)
+ au BufNewFile,BufRead *.tpm			setf xml
+@@ -2447,6 +2447,15 @@
  " Z80 assembler asz80
  au BufNewFile,BufRead *.z8a			setf z8a
  
