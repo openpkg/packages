@@ -25,7 +25,7 @@
 %define       V_perl            5.18
 %define       V_dbi             1.630
 %define       V_sql_statement   1.405
-%define       V_sql_abstract    1.74_02
+%define       V_sql_abstract    1.75
 %define       V_sql_routine     0.70.3
 %define       V_sql_builder     0.033
 %define       V_sql_interpolate 0.41
