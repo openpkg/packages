@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      20110118
-Release:      20130127
+Release:      20131230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/font-optimizer/font-optimizer-%{version}.tar.gz

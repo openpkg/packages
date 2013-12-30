@@ -1,6 +1,6 @@
 Index: convert-eot.pl
---- convert-eot.pl.orig	2009-12-18 22:04:14.000000000 +0100
-+++ convert-eot.pl	2010-04-03 20:50:10.000000000 +0200
+--- convert-eot.pl.orig	2011-01-18 15:12:08.000000000 +0100
++++ convert-eot.pl	2013-12-30 17:31:25.392027114 +0100
 @@ -1,9 +1,9 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
@@ -14,8 +14,8 @@ Index: convert-eot.pl
  use Font::EOTWrapper;
  
 Index: list-features.pl
---- list-features.pl.orig	2009-12-18 22:04:14.000000000 +0100
-+++ list-features.pl	2010-04-03 20:50:34.000000000 +0200
+--- list-features.pl.orig	2011-01-18 15:12:08.000000000 +0100
++++ list-features.pl	2013-12-30 17:31:25.392027114 +0100
 @@ -1,9 +1,9 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
@@ -29,8 +29,8 @@ Index: list-features.pl
  
  use Getopt::Long;
 Index: modify-names.pl
---- modify-names.pl.orig	2009-12-18 22:04:14.000000000 +0100
-+++ modify-names.pl	2010-04-03 20:50:55.000000000 +0200
+--- modify-names.pl.orig	2011-01-18 15:12:08.000000000 +0100
++++ modify-names.pl	2013-12-30 17:33:15.021918369 +0100
 @@ -1,4 +1,4 @@
 -#!/usr/bin/perl -CA
 +#!@l_prefix@/bin/perl -CA
@@ -46,9 +46,43 @@ Index: modify-names.pl
  use Font::TTF::Font;
  
  my @name_strings = qw(
+@@ -53,6 +53,7 @@
+ Any sequence of the following commands:
+   --print                             print the font's current name strings
+   --set [name] [string]               replace the name string's value
++  --prepend [name] [string]           prepend to the name string's value
+   --append [name] [string]            append to the name string's value
+   --subst [name] [string1] [string2]  replace all occurrences of [string1]
+                                       with [string2] in the name string's value
+@@ -147,6 +148,11 @@
+             my $id = parse_id(shift @args);
+             my $val = shift @args;
+             push @commands, [ 'set', $id, $val ];
++        } elsif ($_ eq '--prepend') {
++            @args >= 2 or help();
++            my $id = parse_id(shift @args);
++            my $val = shift @args;
++            push @commands, [ 'prepend', $id, $val ];
+         } elsif ($_ eq '--append') {
+             @args >= 2 or help();
+             my $id = parse_id(shift @args);
+@@ -181,6 +187,13 @@
+                 print "Setting string $id (platform=$plat encoding=$enc lang=$lang)\n" if $verbose;
+                 return $cmd->[2];
+             });
++        } elsif ($cmd->[0] eq 'prepend') {
++            my $id = $cmd->[1];
++            modify_name($font, $id, sub {
++                my ($val, $plat, $enc, $lang) = @_;
++                print "Prepending to string $id (platform=$plat encoding=$enc lang=$lang)\n" if $verbose;
++                return $cmd->[2] . $val;
++            });
+         } elsif ($cmd->[0] eq 'append') {
+             my $id = $cmd->[1];
+             modify_name($font, $id, sub {
 Index: obfuscate-font.pl
---- obfuscate-font.pl.orig	2009-12-18 22:04:14.000000000 +0100
-+++ obfuscate-font.pl	2010-04-03 20:51:08.000000000 +0200
+--- obfuscate-font.pl.orig	2011-01-18 15:12:08.000000000 +0100
++++ obfuscate-font.pl	2013-12-30 17:31:25.392027114 +0100
 @@ -1,9 +1,9 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
@@ -62,8 +96,8 @@ Index: obfuscate-font.pl
  
  use Getopt::Long;
 Index: subset.pl
---- subset.pl.orig	2009-12-18 22:04:14.000000000 +0100
-+++ subset.pl	2010-04-03 20:51:24.000000000 +0200
+--- subset.pl.orig	2011-01-18 15:12:08.000000000 +0100
++++ subset.pl	2013-12-30 17:31:25.392027114 +0100
 @@ -1,10 +1,10 @@
 -#!/usr/bin/perl -CA
 +#!@l_prefix@/bin/perl -CA
