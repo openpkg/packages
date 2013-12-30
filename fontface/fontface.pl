@@ -1,4 +1,4 @@
-#!/usr/opkg/bin/perl
+#!@l_prefix@/bin/perl
 ##
 ##  fontface -- Font Conversion Utility for Web usage via CSS @font-face
 ##  Copyright (c) 2010-2013 Ralf S. Engelschall <rse@engelschall.com>
@@ -25,10 +25,10 @@ my $opt = {
     -nokerning   => 0,
     -nolocal     => 0,
     -fullfamily  => 0,
-    -specimen    => '/usr/opkg/share/fontface/fontface.html',
-    -fontforge   => '/usr/opkg/bin/fontforge',
-    -fontfixname => '/usr/opkg/bin/font-fixname',
-    -ttf2eot     => '/usr/opkg/bin/ttf2eot'
+    -specimen    => '@l_prefix@/share/fontface/fontface.html',
+    -fontforge   => '@l_prefix@/bin/fontforge',
+    -fontfixname => '@l_prefix@/bin/font-fixname',
+    -ttf2eot     => '@l_prefix@/bin/ttf2eot'
 };
 my $p = new Getopt::Long::Parser;
 $p->configure("bundling");
@@ -143,6 +143,10 @@ if ($xml =~ m/\s+font-style="(.+?)"/s)   { $font_style   = $1; }
 if ($xml =~ m/\s+font-stretch="(.+?)"/s) { $font_stretch = $1; }
 if ($xml =~ m/\s+font-variant="(.+?)"/s) { $font_variant = $1; }
 if ($xml =~ m/<font\s+id="(.+?)"/s)      { $font_svgid   = $1; }
+
+#   compress SVG
+run("gzip -9 <$svg >${svg}z; rm -f $svg");
+$svg = $svg . "z";
 
 #   fix weight
 if ($font_weight =~ m/^\d+$/) {

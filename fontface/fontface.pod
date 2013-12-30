@@ -46,8 +46,8 @@ tools B<fontforge>(1), B<font-fixname>(1) and B<ttf2eot>(1).
 
 =item B<-t>, B<--trace>
 
-Display the actually executed B<fontforge>(1), B<ttf2eot>(1) and
-B<cufon>(1) commands for performing the actual conversions.
+Display the actually executed B<fontforge>(1) and B<ttf2eot>(1)
+commands for performing the actual conversions.
 
 =item B<-v>, B<--verbose>
 

@@ -18,6 +18,7 @@ Options -Indexes
     AddType application/font-woff         woff
     AddType application/x-font-ttf        ttf
     AddType image/svg+xml                 svg
+    AddEncoding gzip                      svgz
 </IfModule>
 
 #   compress all fonts (except already compressed WOFF)
