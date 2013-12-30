@@ -1,6 +1,6 @@
 Index: convert-eot.pl
 --- convert-eot.pl.orig	2011-01-18 15:12:08.000000000 +0100
-+++ convert-eot.pl	2013-12-30 17:31:25.392027114 +0100
++++ convert-eot.pl	2013-12-30 17:38:22.142046736 +0100
 @@ -1,9 +1,9 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
@@ -15,7 +15,7 @@ Index: convert-eot.pl
  
 Index: list-features.pl
 --- list-features.pl.orig	2011-01-18 15:12:08.000000000 +0100
-+++ list-features.pl	2013-12-30 17:31:25.392027114 +0100
++++ list-features.pl	2013-12-30 17:38:22.142046736 +0100
 @@ -1,9 +1,9 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
@@ -30,7 +30,7 @@ Index: list-features.pl
  use Getopt::Long;
 Index: modify-names.pl
 --- modify-names.pl.orig	2011-01-18 15:12:08.000000000 +0100
-+++ modify-names.pl	2013-12-30 17:33:15.021918369 +0100
++++ modify-names.pl	2013-12-30 17:39:26.972230443 +0100
 @@ -1,4 +1,4 @@
 -#!/usr/bin/perl -CA
 +#!@l_prefix@/bin/perl -CA
@@ -54,6 +54,15 @@ Index: modify-names.pl
    --append [name] [string]            append to the name string's value
    --subst [name] [string1] [string2]  replace all occurrences of [string1]
                                        with [string2] in the name string's value
+@@ -87,7 +88,7 @@
+         }
+     }
+     if (not $exists) {
+-        warn "Can't find existing name string '$name_strings[$id]' ($id)\n";
++        warn "WARNING: Can't find existing name string '$name_strings[$id]' ($id)\n";
+     }
+ }
+ 
 @@ -147,6 +148,11 @@
              my $id = parse_id(shift @args);
              my $val = shift @args;
@@ -82,7 +91,7 @@ Index: modify-names.pl
              modify_name($font, $id, sub {
 Index: obfuscate-font.pl
 --- obfuscate-font.pl.orig	2011-01-18 15:12:08.000000000 +0100
-+++ obfuscate-font.pl	2013-12-30 17:31:25.392027114 +0100
++++ obfuscate-font.pl	2013-12-30 17:38:22.142046736 +0100
 @@ -1,9 +1,9 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
@@ -97,7 +106,7 @@ Index: obfuscate-font.pl
  use Getopt::Long;
 Index: subset.pl
 --- subset.pl.orig	2011-01-18 15:12:08.000000000 +0100
-+++ subset.pl	2013-12-30 17:31:25.392027114 +0100
++++ subset.pl	2013-12-30 17:38:22.142046736 +0100
 @@ -1,10 +1,10 @@
 -#!/usr/bin/perl -CA
 +#!@l_prefix@/bin/perl -CA
