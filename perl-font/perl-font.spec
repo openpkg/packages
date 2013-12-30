@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130519
+Release:      20131230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/font-ttf/Font-TTF-%{V_font_ttf}.tar.gz
@@ -109,7 +109,7 @@ PreReq:       freetype
     %patch -p0
     %{l_shtool} subst \
         -e 's;\(-lfreetype\);%{l_ldflags} \1;' \
-        -e 's;-I/usr/include/freetype2;%{l_cppflags};' \
+        -e 's;-I/usr/include/freetype2;%{l_cppflags freetype .};' \
         Font-FreeType-%{V_font_freetype}/Makefile.PL
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
