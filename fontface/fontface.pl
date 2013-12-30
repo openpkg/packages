@@ -123,7 +123,7 @@ if ($opt->{-prefix} ne "") {
         $flags .= " --prepend $name \"" . $opt->{-prefix} . " \"";
     }
     $flags .= " --prepend postscript \"" . $opt->{-prefix} . "-\"";
-    run("$opt->{-fontmodname} $flags $ttf $ttf.new && mv $ttf.new $ttf");
+    run("$opt->{-fontmodname} $flags $ttf $ttf.new 2>/dev/null && mv $ttf.new $ttf");
 }
 
 #   convert into EOT
