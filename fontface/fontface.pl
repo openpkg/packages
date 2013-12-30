@@ -25,9 +25,11 @@ my $opt = {
     -nokerning   => 0,
     -nolocal     => 0,
     -fullfamily  => 0,
+    -prefix      => "",
     -specimen    => '@l_prefix@/share/fontface/fontface.html',
     -fontforge   => '@l_prefix@/bin/fontforge',
     -fontfixname => '@l_prefix@/bin/font-fixname',
+    -fontmodname => '@l_prefix@/bin/font-modify-names',
     -ttf2eot     => '@l_prefix@/bin/ttf2eot'
 };
 my $p = new Getopt::Long::Parser;
@@ -46,10 +48,11 @@ $p->getoptions(
     "k|nokerning"   => \$opt->{-nokerning},
     "l|nolocal"     => \$opt->{-nolocal},
     "f|fullfamily"  => \$opt->{-fullfamily},
-    "F|formats"     => \$opt->{-formats},
+    "p|prefix=s"    => \$opt->{-prefix},
     "specimen=s"    => \$opt->{-specimen},
     "fontforge=s"   => \$opt->{-fontforge},
     "fontfixname=s" => \$opt->{-fontfixname},
+    "fontmodname=s" => \$opt->{-fontmodname},
     "ttf2eot=s"     => \$opt->{-ttf2eot}
 )   or die "option parsing failed";
 my $file = $ARGV[0]
@@ -81,7 +84,7 @@ sub outfile ($$) {
     my ($source, $ext) = @_;
     my $target = $source;
     $target =~ s/^([^\/]+)$/.\/$1/s;
-    $target =~ s/^.*\//$opt->{-outputdir}\//s;
+    $target =~ s/^.*\//$opt->{-outputdir}\/$opt->{-prefix}-/s;
     $target =~ s/\.[^.]+$/.$ext/s;
     return $target;
 }
@@ -111,6 +114,17 @@ my $script =
     "Close()";
 run("$opt->{-fontforge} -c '$script' $file $ttf 2>/dev/null");
 run("$opt->{-fontfixname} $ttf $ttf.new && mv $ttf.new $ttf");
+
+#   optionally prefix name of font
+#   (usually a requirement imposed by certain licenses)
+if ($opt->{-prefix} ne "") {
+    my $flags = "";
+    foreach my $name (qw(family full-name preferred-family wws-family)) {
+        $flags .= " --prepend $name \"" . $opt->{-prefix} . " \"";
+    }
+    $flags .= " --prepend postscript \"" . $opt->{-prefix} . "-\"";
+    run("$opt->{-fontmodname} $flags $ttf $ttf.new && mv $ttf.new $ttf");
+}
 
 #   convert into EOT
 verbose("generating EOT format");

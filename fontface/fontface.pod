@@ -26,9 +26,11 @@ B<fontface>
 [B<-k>, B<--nokerning>]
 [B<-l>, B<--nolocal>]
 [B<-f>, B<--fullfamily>]
+[B<-p>, B<--prefix>]
 [B<--specimen> I<path-to-specimen>]
 [B<--fontforge> I<path-to-fontforge>]
 [B<--fontfixname> I<path-to-fontfixname>]
+[B<--fontmodname> I<path-to-fontmodname>]
 [B<--ttf2eot> I<path-to-ttf2eot>]
 I<input-font>
 
@@ -111,6 +113,14 @@ Explorer which overload fonts of the same font family (last one or
 first one just wins). Alternatively, and even better, you can use the
 C<fontface.js> JavaScript library to fix the problem under run-time.
 
+=item B<-p>, B<--prefix> I<name>
+
+Prefix the font encoded names with "I<name> " and the font file name
+with "I<name>C<->". This is usually a requirement imposed by certain
+licenses, like the Open Font License (OFL) which considers a format
+conversion to be a font modification and as a consequence requires a
+name change.
+
 =item B<--specimen> I<path-to-specimen>
 
 Use the HTML specimen template under path I<path-to-specimen>.
@@ -121,7 +131,12 @@ Use B<FontForge> found under path I<path-to-fontforge>.
 
 =item B<--fontfixname> I<path-to-fontfixname>
 
-Use B<font-fixname> under path I<path-to-fontfixname>.
+Use B<font-optimizer>'s B<font-fixname> under path I<path-to-fontfixname>.
+
+=item B<--fontmodname> I<path-to-fontmodname>
+
+Use B<font-optimizer>'s B<font-modify-names> under path I<path-to-fontmodname>.
+(Only required for option B<--prefix>)
 
 =item B<--ttf2eot> I<path-to-ttf2eot>
 
@@ -158,7 +173,7 @@ Use B<TTF2EOT> found under path I<path-to-ttf2eot>.
 
 =head1 SEE ALSO
 
-fontforge(1), font-fixname(1), ttf2eot(1).
+fontforge(1), font-fixname(1), font-modify-names(1), ttf2eot(1).
 
 =head1 AUTHOR
 
