@@ -13,49 +13,57 @@ use POSIX;
 
 #   parse command line arguments
 my $opt = {
-    -trace       => 0,
-    -verbose     => 0,
-    -outputdir   => ".",
-    -unicode     => 'U+00-FF',
-    -scale       => 0,
-    -simplify    => 0,
-    -round       => 0,
-    -autohint    => 0,
-    -autoinst    => 0,
-    -nokerning   => 0,
-    -nolocal     => 0,
-    -family      => "",
-    -fullfamily  => 0,
-    -prefix      => "",
-    -specimen    => '@l_prefix@/share/fontface/fontface.html',
-    -fontforge   => '@l_prefix@/bin/fontforge',
-    -fontfixname => '@l_prefix@/bin/font-fixname',
-    -fontmodname => '@l_prefix@/bin/font-modify-names',
-    -ttf2eot     => '@l_prefix@/bin/ttf2eot'
+    -trace        => 0,
+    -verbose      => 0,
+    -outputdir    => ".",
+    -unicode      => 'U+00-FF',
+    -scale        => 0,
+    -simplify     => 0,
+    -round        => 0,
+    -autohint     => 0,
+    -autoinst     => 0,
+    -nokerning    => 0,
+    -nolocal      => 0,
+    -family       => "",
+    -fullfamily   => 0,
+    -prefix       => "",
+    -forceweight  => "",
+    -forcestyle   => "",
+    -forcestretch => "",
+    -forcevariant => "",
+    -specimen     => '@l_prefix@/share/fontface/fontface.html',
+    -fontforge    => '@l_prefix@/bin/fontforge',
+    -fontfixname  => '@l_prefix@/bin/font-fixname',
+    -fontmodname  => '@l_prefix@/bin/font-modify-names',
+    -ttf2eot      => '@l_prefix@/bin/ttf2eot'
 };
 my $p = new Getopt::Long::Parser;
 $p->configure("bundling");
 $p->configure("require_order");
 $p->getoptions(
-    "t|trace"       => \$opt->{-trace},
-    "v|verbose"     => \$opt->{-verbose},
-    "o|outputdir=s" => \$opt->{-outputdir},
-    "u|unicode=s"   => \$opt->{-unicode},
-    "x|scale=i"     => \$opt->{-scale},
-    "s|simplify=i"  => \$opt->{-simplify},
-    "r|round"       => \$opt->{-round},
-    "h|autohint"    => \$opt->{-autohint},
-    "i|autoinst"    => \$opt->{-autoinst},
-    "k|nokerning"   => \$opt->{-nokerning},
-    "l|nolocal"     => \$opt->{-nolocal},
-    "f|family=s"    => \$opt->{-family},
-    "F|fullfamily"  => \$opt->{-fullfamily},
-    "p|prefix=s"    => \$opt->{-prefix},
-    "specimen=s"    => \$opt->{-specimen},
-    "fontforge=s"   => \$opt->{-fontforge},
-    "fontfixname=s" => \$opt->{-fontfixname},
-    "fontmodname=s" => \$opt->{-fontmodname},
-    "ttf2eot=s"     => \$opt->{-ttf2eot}
+    "t|trace"           => \$opt->{-trace},
+    "v|verbose"         => \$opt->{-verbose},
+    "o|outputdir=s"     => \$opt->{-outputdir},
+    "u|unicode=s"       => \$opt->{-unicode},
+    "x|scale=i"         => \$opt->{-scale},
+    "s|simplify=i"      => \$opt->{-simplify},
+    "r|round"           => \$opt->{-round},
+    "h|autohint"        => \$opt->{-autohint},
+    "i|autoinst"        => \$opt->{-autoinst},
+    "k|nokerning"       => \$opt->{-nokerning},
+    "l|nolocal"         => \$opt->{-nolocal},
+    "f|family=s"        => \$opt->{-family},
+    "F|fullfamily"      => \$opt->{-fullfamily},
+    "p|prefix=s"        => \$opt->{-prefix},
+    "W|force-weight=s"  => \$opt->{-forceweight},
+    "Y|force-style=s"   => \$opt->{-forcestyle},
+    "S|force-stretch=s" => \$opt->{-forcestretch},
+    "V|force-variant=s" => \$opt->{-forcevariant},
+    "specimen=s"        => \$opt->{-specimen},
+    "fontforge=s"       => \$opt->{-fontforge},
+    "fontfixname=s"     => \$opt->{-fontfixname},
+    "fontmodname=s"     => \$opt->{-fontmodname},
+    "ttf2eot=s"         => \$opt->{-ttf2eot}
 )   or die "option parsing failed";
 my $file = $ARGV[0]
     or die "no input font given";
@@ -184,6 +192,12 @@ if ($font_weight =~ m/^\d+$/) {
     if    ($font_weight == 400) { $font_weight = "normal"; }
     elsif ($font_weight == 700) { $font_weight = "bold";   }
 }
+
+#   optionally let the font discriminating parameters (below same family) be forced
+if ($opt->{-forceweight}  ne "") { font_weight  = $opt->{-forceweight};  }
+if ($opt->{-forcestyle}   ne "") { font_style   = $opt->{-forcestyle};   }
+if ($opt->{-forcestretch} ne "") { font_stretch = $opt->{-forcestretch}; }
+if ($opt->{-forcevariant} ne "") { font_variant = $opt->{-forcevariant}; }
 
 #   determine font name and version via explicit query
 my $fontforge = {};

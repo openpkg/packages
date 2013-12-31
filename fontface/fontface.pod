@@ -25,9 +25,13 @@ B<fontface>
 [B<-s>, B<--simplify> I<em-units>]
 [B<-k>, B<--nokerning>]
 [B<-l>, B<--nolocal>]
-[B<-f>, B<--family>]
+[B<-f>, B<--family> I<name>]
 [B<-F>, B<--fullfamily>]
-[B<-p>, B<--prefix>]
+[B<-p>, B<--prefix> I<name>]
+[B<-W>, B<--force-weight> I<weight>]
+[B<-Y>, B<--force-style> I<style>]
+[B<-S>, B<--force-stretch> I<stretch>]
+[B<-V>, B<--force-variant> I<variant>]
 [B<--specimen> I<path-to-specimen>]
 [B<--fontforge> I<path-to-fontforge>]
 [B<--fontfixname> I<path-to-fontfixname>]
@@ -127,6 +131,30 @@ with "I<name>C<->". This is usually a requirement imposed by certain
 licenses, like the Open Font License (OFL) which considers a format
 conversion to be a font modification and as a consequence requires a
 name change.
+
+=item B<-W>, B<--force-weight> I<weight>
+
+Force the C<@font-face> attribute C<font-weight> to I<weight> in case it
+cannot be determined correctly from the encoded information in the font
+file.
+
+=item B<-Y>, B<--force-style> I<style>
+
+Force the C<@font-face> attribute C<font-style> to I<style> in case it
+cannot be determined correctly from the encoded information in the font
+file.
+
+=item B<-S>, B<--force-stretch> I<stretch>
+
+Force the C<@font-face> attribute C<font-stretch> to I<stretch> in case it
+cannot be determined correctly from the encoded information in the font
+file.
+
+=item B<-V>, B<--force-variant> I<variant>
+
+Force the C<@font-face> attribute C<font-variant> to I<variant> in case it
+cannot be determined correctly from the encoded information in the font
+file.
 
 =item B<--specimen> I<path-to-specimen>
 
