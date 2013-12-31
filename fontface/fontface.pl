@@ -24,6 +24,7 @@ my $opt = {
     -autoinst    => 0,
     -nokerning   => 0,
     -nolocal     => 0,
+    -family      => "",
     -fullfamily  => 0,
     -prefix      => "",
     -specimen    => '@l_prefix@/share/fontface/fontface.html',
@@ -47,7 +48,8 @@ $p->getoptions(
     "i|autoinst"    => \$opt->{-autoinst},
     "k|nokerning"   => \$opt->{-nokerning},
     "l|nolocal"     => \$opt->{-nolocal},
-    "f|fullfamily"  => \$opt->{-fullfamily},
+    "f|family=s"    => \$opt->{-family},
+    "F|fullfamily"  => \$opt->{-fullfamily},
     "p|prefix=s"    => \$opt->{-prefix},
     "specimen=s"    => \$opt->{-specimen},
     "fontforge=s"   => \$opt->{-fontforge},
@@ -115,14 +117,20 @@ my $script =
 run("$opt->{-fontforge} -c '$script' $file $ttf 2>/dev/null");
 run("$opt->{-fontfixname} $ttf $ttf.new && mv $ttf.new $ttf");
 
-#   optionally prefix name of font
-#   (usually a requirement imposed by certain licenses)
-if ($opt->{-prefix} ne "") {
+#   optionally override font family name and prefix all names
+if ($opt->{-family} ne "" or $opt->{-prefix} ne "") {
     my $flags = "";
-    foreach my $name (qw(family full-name preferred-family wws-family)) {
-        $flags .= " --prepend $name \"" . $opt->{-prefix} . " \"";
+    if ($opt->{-family} ne "") {
+        foreach my $name (qw(family preferred-family wws-family)) {
+            $flags .= " --set $name \"" . $opt->{-family} . " \"";
+        }
     }
-    $flags .= " --prepend postscript \"" . $opt->{-prefix} . "-\"";
+    if ($opt->{-prefix} ne "") {
+        foreach my $name (qw(family full-name preferred-family wws-family)) {
+            $flags .= " --prepend $name \"" . $opt->{-prefix} . " \"";
+        }
+        $flags .= " --prepend postscript \"" . $opt->{-prefix} . "-\"";
+    }
     run("$opt->{-fontmodname} $flags $ttf $ttf.new 2>/dev/null && mv $ttf.new $ttf");
 }
 

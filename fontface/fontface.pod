@@ -25,7 +25,8 @@ B<fontface>
 [B<-s>, B<--simplify> I<em-units>]
 [B<-k>, B<--nokerning>]
 [B<-l>, B<--nolocal>]
-[B<-f>, B<--fullfamily>]
+[B<-f>, B<--family>]
+[B<-F>, B<--fullfamily>]
 [B<-p>, B<--prefix>]
 [B<--specimen> I<path-to-specimen>]
 [B<--fontforge> I<path-to-fontforge>]
@@ -104,7 +105,13 @@ Remove all kerning information.
 Do not output any CSS C<local('...')> specifiers with font names
 (only the IE workaround specifier C<local('*')> is omitted).
 
-=item B<-f>, B<--fullfamily>
+=item B<-f>, B<--family> I<name>
+
+Set the font encoded family names to I<name>. This is usually wished to
+remove extra style information in family names, which is unnecessary
+because this information is already present in dedicated fields.
+
+=item B<-F>, B<--fullfamily>
 
 Break the intentions of CSS and make C<font-family> fully qualified
 by appending a 4-character "E<lt>style-weight-stretch-variantE<gt>"
