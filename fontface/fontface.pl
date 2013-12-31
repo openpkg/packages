@@ -94,7 +94,12 @@ sub outfile ($$) {
     my ($source, $ext) = @_;
     my $target = $source;
     $target =~ s/^([^\/]+)$/.\/$1/s;
-    $target =~ s/^.*\//$opt->{-outputdir}\/$opt->{-prefix}-/s;
+    if ($opt->{-prefix} ne "") {
+        $target =~ s/^.*\//$opt->{-outputdir}\/$opt->{-prefix}-/s;
+    }
+    else {
+        $target =~ s/^.*\//$opt->{-outputdir}\//s;
+    }
     $target =~ s/\.[^.]+$/.$ext/s;
     return $target;
 }
@@ -109,11 +114,11 @@ my $script =
     "if(\$iscid);CIDFlatten();endif;" .
     "Reencode(\"unicode\");" .
     "SelectNone();" .
-	"SelectMoreSingletons(0u20);" .
-	sprintf("SelectMore(0u%s,0u%s);", $unicode_from, $unicode_to) .
-	"SelectInvert();" .
-	"DetachAndRemoveGlyphs();" .
-	"SelectAll();" .
+    "SelectMoreSingletons(0u20);" .
+    sprintf("SelectMore(0u%s,0u%s);", $unicode_from, $unicode_to) .
+    "SelectInvert();" .
+    "DetachAndRemoveGlyphs();" .
+    "SelectAll();" .
     ($opt->{-scale} > 0 ? sprintf("ScaleToEm(%d);", $opt->{-scale}) : "") .
     ($opt->{-simplify} > 0 ? sprintf("Simplify(1|2|4|8|32|64,%d);", $opt->{-simplify}) : "") .
     ($opt->{-round} ? "RoundToInt();" : "") .
