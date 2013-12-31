@@ -194,10 +194,10 @@ if ($font_weight =~ m/^\d+$/) {
 }
 
 #   optionally let the font discriminating parameters (below same family) be forced
-if ($opt->{-forceweight}  ne "") { font_weight  = $opt->{-forceweight};  }
-if ($opt->{-forcestyle}   ne "") { font_style   = $opt->{-forcestyle};   }
-if ($opt->{-forcestretch} ne "") { font_stretch = $opt->{-forcestretch}; }
-if ($opt->{-forcevariant} ne "") { font_variant = $opt->{-forcevariant}; }
+if ($opt->{-forceweight}  ne "") { $font_weight  = $opt->{-forceweight};  }
+if ($opt->{-forcestyle}   ne "") { $font_style   = $opt->{-forcestyle};   }
+if ($opt->{-forcestretch} ne "") { $font_stretch = $opt->{-forcestretch}; }
+if ($opt->{-forcevariant} ne "") { $font_variant = $opt->{-forcevariant}; }
 
 #   determine font name and version via explicit query
 my $fontforge = {};
