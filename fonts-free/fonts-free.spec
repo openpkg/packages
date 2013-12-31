@@ -38,7 +38,7 @@
 %define       V_corefonts     20020815
 %define       V_libertine     4.7.5-2
 %define       V_asanamath     20071214
-%define       V_unifont       6.3.20131006
+%define       V_unifont       6.3.20131221
 %define       V_tuffy         20120614
 %define       V_luxi          1.0.3
 %define       V_droid         20110218
@@ -84,7 +84,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20131218
+Release:      20131231
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -103,7 +103,7 @@ Source12:     http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-%{V_arkpand
 Source13:     http://download.openpkg.org/components/versioned/corefonts/corefonts-%{V_corefonts}.tar
 Source14:     http://switch.dl.sourceforge.net/linuxlibertine/LinLibertineFont-%{V_libertine}.tgz
 Source15:     http://download.openpkg.org/components/versioned/fonts-free/asanamath-%{V_asanamath}.otf
-Source16:     http://unifoundry.com/unifont-%{V_unifont}.ttf.gz
+Source16:     http://unifoundry.com/pub/unifont-%{V_unifont}/font-builds/unifont-%{V_unifont}.ttf.gz
 Source17:     http://tulrich.com/fonts/tuffy-%{V_tuffy}.tar.gz
 Source18:     http://xorg.freedesktop.org/releases/individual/font/font-bh-ttf-%{V_luxi}.tar.bz2
 Source19:     http://download.openpkg.org/components/versioned/fonts-free/droid-%{V_droid}.tar.gz
