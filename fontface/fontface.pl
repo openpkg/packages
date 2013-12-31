@@ -190,7 +190,10 @@ if ($font_weight =~ m/^\d+$/) {
     #    Safari and Chrome dislike it and seem to treat the font then
     #    incorrectly. So, always round down to the next multiple of 100.
     if ((0+$font_weight) % 100 != 0) {
-        $font_weight = "" . (POSIX::ceil($font_weight / 100) * 100);
+        if ((0+$font_weight) > 500)
+            $font_weight = "" . (POSIX::ceil($font_weight / 100) * 100);
+        else
+            $font_weight = "" . (POSIX::floor($font_weight / 100) * 100);
     }
 
     #   translate weight to names which have a fixed mapping
