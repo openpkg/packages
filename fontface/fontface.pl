@@ -122,7 +122,7 @@ if ($opt->{-family} ne "" or $opt->{-prefix} ne "") {
     my $flags = "";
     if ($opt->{-family} ne "") {
         foreach my $name (qw(family preferred-family wws-family)) {
-            $flags .= " --set $name \"" . $opt->{-family} . " \"";
+            $flags .= " --set $name \"" . $opt->{-family} . "\"";
         }
     }
     if ($opt->{-prefix} ne "") {
