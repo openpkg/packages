@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL
-Version:      2.7
-Release:      20111221
+Version:      2.8
+Release:      20140105
 
 #   list of sources
-Source0:      http://ftp.easysw.com/pub/mxml/%{version}/mxml-%{version}.tar.gz
+Source0:      http://www.msweet.org/files/project3/mxml-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -65,7 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
