@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2013.08
-%define       V_dist  2013.08
+%define       V_opkg  2013.12
+%define       V_dist  2013.12
 
 #   package information
 Name:         rakudo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20130910
+Release:      20140106
 
 #   list of sources
 Source0:      https://github.com/rakudo/rakudo/archive/%{V_dist}.tar.gz
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, bison
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot >= 4.6.0, nqp >= 2012.07, gmp, libffi
-PreReq:       parrot >= 4.6.0, nqp >= 2012.07, gmp, libffi
+BuildPreReq:  parrot >= 5.10.0, nqp >= 2013.12, gmp, libffi
+PreReq:       parrot >= 5.10.0, nqp >= 2013.12, gmp, libffi
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,8 +67,8 @@ AutoReqProv:  no
 
 %build
     %{l_prefix}/bin/perl Configure.pl \
-        --with-parrot=%{l_prefix}/bin/parrot \
-        --with-nqp=%{l_prefix}/bin/nqp
+        --backends=parrot \
+        --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
 %install
