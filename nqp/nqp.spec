@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2013.08
-%define       V_dist  2013.08
+%define       V_opkg  2013.12.1
+%define       V_dist  2013.12.1
 
 #   package information
 Name:         nqp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20130910
+Release:      20140106
 
 #   list of sources
 Source0:      https://github.com/perl6/nqp/archive/%{V_dist}.tar.gz
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot >= 4.6.0
-PreReq:       parrot >= 4.6.0
+BuildPreReq:  parrot >= 5.10.0
+PreReq:       parrot >= 5.10.0
 AutoReq:      no
 AutoReqProv:  no
 
