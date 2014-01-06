@@ -1,7 +1,7 @@
 Index: configure.in
---- configure.in.orig	2010-03-12 02:56:44.000000000 +0100
-+++ configure.in	2010-03-31 09:51:51.000000000 +0200
-@@ -739,10 +739,10 @@
+--- configure.in.orig	2013-11-08 00:22:54.000000000 +0100
++++ configure.in	2014-01-06 15:08:29.168738288 +0100
+@@ -758,10 +758,10 @@
  
  if test $ac_cv_func_pcap_lib_version = "no" ; then
      AC_MSG_CHECKING(whether pcap_version is defined by libpcap)
@@ -14,7 +14,7 @@ Index: configure.in
  	return (int)pcap_version;
         ],
         ac_lbl_cv_pcap_version_defined=yes,
-@@ -755,10 +755,10 @@
+@@ -774,10 +774,10 @@
      fi
  fi
  AC_MSG_CHECKING(whether pcap_debug is defined by libpcap)
@@ -27,7 +27,7 @@ Index: configure.in
  	return pcap_debug;
     ],
     ac_lbl_cv_pcap_debug_defined=yes,
-@@ -772,10 +772,10 @@
+@@ -791,10 +791,10 @@
  	# OK, what about "yydebug"?
  	#
  	AC_MSG_CHECKING(whether yydebug is defined by libpcap)
@@ -41,8 +41,8 @@ Index: configure.in
  	   ],
  	   ac_lbl_cv_yydebug_defined=yes,
 Index: ether.h
---- ether.h.orig	2010-03-12 02:56:44.000000000 +0100
-+++ ether.h	2010-03-31 09:51:51.000000000 +0200
+--- ether.h.orig	2013-11-08 00:22:54.000000000 +0100
++++ ether.h	2014-01-06 15:08:29.168738288 +0100
 @@ -34,7 +34,9 @@
   *	@(#)if_ether.h	8.3 (Berkeley) 5/2/95
   */
@@ -63,11 +63,11 @@ Index: ether.h
  	u_int8_t	ether_shost[ETHER_ADDR_LEN];
  	u_int16_t	ether_type;
 Index: print-ether.c
---- print-ether.c.orig	2010-03-12 02:56:44.000000000 +0100
-+++ print-ether.c	2010-03-31 09:55:05.000000000 +0200
-@@ -86,10 +86,10 @@
- static inline void
- ether_hdr_print(register const u_char *bp, u_int length)
+--- print-ether.c.orig	2013-11-08 00:22:54.000000000 +0100
++++ print-ether.c	2014-01-06 15:08:29.168738288 +0100
+@@ -95,10 +95,10 @@
+ ether_hdr_print(netdissect_options *ndo,
+                 const u_char *bp, u_int length)
  {
 -	register const struct ether_header *ep;
 +	register const struct tcpdump_ether_header *ep;
@@ -76,18 +76,18 @@ Index: print-ether.c
 -	ep = (const struct ether_header *)bp;
 +	ep = (const struct tcpdump_ether_header *)bp;
  
- 	(void)printf("%s > %s",
+ 	(void)ND_PRINT((ndo, "%s > %s",
  		     etheraddr_string(ESRC(ep)),
-@@ -123,7 +123,7 @@
- ether_print(const u_char *p, u_int length, u_int caplen,
-     void (*print_encap_header)(const u_char *), const u_char *encap_header_arg)
+@@ -133,7 +133,7 @@
+             const u_char *p, u_int length, u_int caplen,
+             void (*print_encap_header)(netdissect_options *ndo, const u_char *), const u_char *encap_header_arg)
  {
 -	struct ether_header *ep;
 +	struct tcpdump_ether_header *ep;
  	u_int orig_length;
  	u_short ether_type;
  	u_short extracted_ether_type;
-@@ -142,7 +142,7 @@
+@@ -152,7 +152,7 @@
  
  	length -= ETHER_HDRLEN;
  	caplen -= ETHER_HDRLEN;
@@ -97,8 +97,8 @@ Index: print-ether.c
  
  	ether_type = EXTRACT_16BITS(&ep->ether_type);
 Index: print-fddi.c
---- print-fddi.c.orig	2010-03-12 02:56:44.000000000 +0100
-+++ print-fddi.c	2010-03-31 09:51:51.000000000 +0200
+--- print-fddi.c.orig	2013-11-08 00:22:54.000000000 +0100
++++ print-fddi.c	2014-01-06 15:08:29.168738288 +0100
 @@ -242,7 +242,7 @@
  fddi_print(const u_char *p, u_int length, u_int caplen)
  {
@@ -109,8 +109,8 @@ Index: print-fddi.c
  
  	if (caplen < FDDI_HDRLEN) {
 Index: print-ipfc.c
---- print-ipfc.c.orig	2010-03-12 02:56:44.000000000 +0100
-+++ print-ipfc.c	2010-03-31 09:51:51.000000000 +0200
+--- print-ipfc.c.orig	2013-11-08 00:22:54.000000000 +0100
++++ print-ipfc.c	2014-01-06 15:08:29.178938244 +0100
 @@ -81,7 +81,7 @@
  ipfc_print(const u_char *p, u_int length, u_int caplen)
  {
@@ -121,8 +121,8 @@ Index: print-ipfc.c
  
  	if (caplen < IPFC_HDRLEN) {
 Index: print-rrcp.c
---- print-rrcp.c.orig	2010-03-12 02:56:44.000000000 +0100
-+++ print-rrcp.c	2010-03-31 09:55:19.000000000 +0200
+--- print-rrcp.c.orig	2013-11-08 00:22:54.000000000 +0100
++++ print-rrcp.c	2014-01-06 15:08:29.178938244 +0100
 @@ -88,11 +88,11 @@
  	const u_char *rrcp;
  	u_int8_t rrcp_proto;
@@ -138,8 +138,8 @@ Index: print-rrcp.c
  
  	ND_TCHECK(*(rrcp + RRCP_PROTO_OFFSET));
 Index: print-token.c
---- print-token.c.orig	2010-03-12 02:56:44.000000000 +0100
-+++ print-token.c	2010-03-31 09:51:51.000000000 +0200
+--- print-token.c.orig	2013-11-08 00:22:54.000000000 +0100
++++ print-token.c	2014-01-06 15:08:29.178938244 +0100
 @@ -103,7 +103,7 @@
  {
  	const struct token_header *trp;
@@ -149,14 +149,3 @@ Index: print-token.c
  	u_int route_len = 0, hdr_len = TOKEN_HDRLEN;
  	int seg;
  
-Index: print-pflog.c
---- print-pflog.c.orig	2010-03-12 02:56:44.000000000 +0100
-+++ print-pflog.c	2010-03-31 10:00:24.000000000 +0200
-@@ -44,6 +44,7 @@
- 
- #include "interface.h"
- #include "addrtoname.h"
-+#include "extract.h"
- 
- static struct tok pf_reasons[] = {
- 	{ 0,	"0(match)" },
