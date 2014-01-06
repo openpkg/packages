@@ -5,7 +5,7 @@ Index: Makefile.in
  
  # Miscelaneous install paths
  bindir=$(prefix)/bin
--docdir=$(prefix)/share/doc/dwdiff-2.0.7
+-docdir=$(prefix)/share/doc/dwdiff-2.0.9
 -mandir=$(prefix)/share/man
 +docdir=$(prefix)/share/dwdiff
 +mandir=$(prefix)/man
