@@ -54,7 +54,6 @@ Index: Configure
  # Allow environment CC to override compiler...
  if($ENV{CC}) {
      $cc = $ENV{CC};
-Index: config
 --- config.orig	2013-02-05 12:53:14.000000000 +0100
 +++ config	2013-02-08 07:35:41.952177267 +0100
 @@ -277,6 +277,9 @@
@@ -336,7 +335,6 @@ Index: config
    fi
  else
    echo "This system ($OUT) is not supported. See file INSTALL for details."
-Index: util/perlpath.pl
 --- util/perlpath.pl.orig	2013-02-05 00:40:12.000000000 +0100
 +++ util/perlpath.pl	2013-02-08 07:35:41.952177267 +0100
 @@ -4,7 +4,10 @@
@@ -351,9 +349,8 @@ Index: util/perlpath.pl
  
  $#ARGV == 0 || print STDERR "usage: perlpath newpath  (eg /usr/bin)\n";
  &find(".");
-Index: doc/apps/cms.pod
---- doc/apps/cms.pod.orig	2013-02-11 16:26:04.000000000 +0100
-+++ doc/apps/cms.pod	2013-05-20 11:50:33.153619020 +0200
+--- doc/apps/cms.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/apps/cms.pod	2014-01-07 11:57:14.165866745 +0100
 @@ -450,28 +450,28 @@
  
  =over 4
@@ -389,9 +386,8 @@ Index: doc/apps/cms.pod
  
  the message was verified correctly but an error occurred writing out
  the signers certificates.
-Index: doc/apps/smime.pod
---- doc/apps/smime.pod.orig	2013-02-11 16:26:04.000000000 +0100
-+++ doc/apps/smime.pod	2013-05-20 11:50:49.423653018 +0200
+--- doc/apps/smime.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/apps/smime.pod	2014-01-07 11:57:14.165866745 +0100
 @@ -308,28 +308,28 @@
  
  =over 4
@@ -427,21 +423,8 @@ Index: doc/apps/smime.pod
  
  the message was verified correctly but an error occurred writing out
  the signers certificates.
-Index: doc/crypto/X509_STORE_CTX_get_error.pod
---- doc/crypto/X509_STORE_CTX_get_error.pod.orig	2013-02-11 16:26:04.000000000 +0100
-+++ doc/crypto/X509_STORE_CTX_get_error.pod	2013-05-20 11:52:45.644845008 +0200
-@@ -278,6 +278,8 @@
- an application specific error. This will never be returned unless explicitly
- set by an application.
- 
-+=back
-+
- =head1 NOTES
- 
- The above functions should be used instead of directly referencing the fields
-Index: doc/ssl/SSL_COMP_add_compression_method.pod
---- doc/ssl/SSL_COMP_add_compression_method.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_COMP_add_compression_method.pod	2013-05-20 11:53:33.323661500 +0200
+--- doc/ssl/SSL_COMP_add_compression_method.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_COMP_add_compression_method.pod	2014-01-07 11:57:16.276292863 +0100
 @@ -53,11 +53,11 @@
  
  =over 4
@@ -456,9 +439,8 @@ Index: doc/ssl/SSL_COMP_add_compression_method.pod
  
  The operation failed. Check the error queue to find out the reason.
  
-Index: doc/ssl/SSL_CTX_add_session.pod
---- doc/ssl/SSL_CTX_add_session.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_CTX_add_session.pod	2013-05-20 11:54:41.684392687 +0200
+--- doc/ssl/SSL_CTX_add_session.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_CTX_add_session.pod	2014-01-07 11:57:16.276292863 +0100
 @@ -52,13 +52,13 @@
  
  =over 4
@@ -475,9 +457,8 @@ Index: doc/ssl/SSL_CTX_add_session.pod
   
   The operation succeeded.
  
-Index: doc/ssl/SSL_CTX_load_verify_locations.pod
---- doc/ssl/SSL_CTX_load_verify_locations.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_CTX_load_verify_locations.pod	2013-05-20 11:56:30.593861478 +0200
+--- doc/ssl/SSL_CTX_load_verify_locations.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_CTX_load_verify_locations.pod	2014-01-07 11:57:16.276292863 +0100
 @@ -100,13 +100,13 @@
  
  =over 4
@@ -494,26 +475,26 @@ Index: doc/ssl/SSL_CTX_load_verify_locations.pod
  
  The operation succeeded.
  
-Index: doc/ssl/SSL_CTX_set_client_CA_list.pod
---- doc/ssl/SSL_CTX_set_client_CA_list.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_CTX_set_client_CA_list.pod	2013-05-20 11:57:30.783639113 +0200
-@@ -66,11 +66,11 @@
+--- doc/ssl/SSL_CTX_set_client_CA_list.pod.orig	2014-01-07 11:57:16.276292000 +0100
++++ doc/ssl/SSL_CTX_set_client_CA_list.pod	2014-01-07 11:58:30.637175422 +0100
+@@ -66,13 +66,13 @@
  
  =over 4
- 
--=item 1
-+=item 1:
- 
- The operation succeeded.
  
 -=item 0
 +=item 0:
  
  A failure while manipulating the STACK_OF(X509_NAME) object occurred or
  the X509_NAME could not be extracted from B<cacert>. Check the error stack
-Index: doc/ssl/SSL_CTX_set_session_id_context.pod
---- doc/ssl/SSL_CTX_set_session_id_context.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_CTX_set_session_id_context.pod	2013-05-20 11:58:35.195161562 +0200
+ to find out the reason.
+ 
+-=item 1
++=item 1:
+ 
+ The operation succeeded.
+ 
+--- doc/ssl/SSL_CTX_set_session_id_context.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_CTX_set_session_id_context.pod	2014-01-07 11:57:16.276292863 +0100
 @@ -64,13 +64,13 @@
  
  =over 4
@@ -530,9 +511,8 @@ Index: doc/ssl/SSL_CTX_set_session_id_context.pod
  
  The operation succeeded.
  
-Index: doc/ssl/SSL_CTX_set_ssl_version.pod
---- doc/ssl/SSL_CTX_set_ssl_version.pod.orig	2013-02-11 16:26:04.000000000 +0100
-+++ doc/ssl/SSL_CTX_set_ssl_version.pod	2013-05-20 11:59:47.186763235 +0200
+--- doc/ssl/SSL_CTX_set_ssl_version.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_CTX_set_ssl_version.pod	2014-01-07 11:57:16.276292863 +0100
 @@ -42,11 +42,11 @@
  
  =over 4
@@ -547,21 +527,18 @@ Index: doc/ssl/SSL_CTX_set_ssl_version.pod
  
  The operation succeeded.
  
-Index: doc/ssl/SSL_CTX_use_psk_identity_hint.pod
---- doc/ssl/SSL_CTX_use_psk_identity_hint.pod.orig	2013-02-11 16:26:04.000000000 +0100
-+++ doc/ssl/SSL_CTX_use_psk_identity_hint.pod	2013-05-20 12:02:23.174729224 +0200
-@@ -81,7 +81,9 @@
+--- doc/ssl/SSL_CTX_use_psk_identity_hint.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_CTX_use_psk_identity_hint.pod	2014-01-07 11:58:48.956064965 +0100
+@@ -83,7 +83,7 @@
  
- Return values from the server callback are interpreted as follows:
+ =over 4
  
 -=item > 0
-+=over 4
-+
 +=item >0:
  
  PSK identity was found and the server callback has provided the PSK
  successfully in parameter B<psk>. Return value is the length of
-@@ -94,9 +96,11 @@
+@@ -96,7 +96,7 @@
  connection will fail with decryption_error before it will be finished
  completely.
  
@@ -570,22 +547,11 @@ Index: doc/ssl/SSL_CTX_use_psk_identity_hint.pod
  
  PSK identity was not found. An "unknown_psk_identity" alert message
  will be sent and the connection setup fails.
- 
-+=back
-+
- =cut
-Index: doc/ssl/SSL_accept.pod
---- doc/ssl/SSL_accept.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_accept.pod	2013-05-20 12:03:20.284755015 +0200
+--- doc/ssl/SSL_accept.pod.orig	2014-01-07 11:57:16.276292000 +0100
++++ doc/ssl/SSL_accept.pod	2014-01-07 11:59:05.265984237 +0100
 @@ -44,18 +44,18 @@
  
  =over 4
- 
--=item 1
-+=item 1:
- 
- The TLS/SSL handshake was successfully completed, a TLS/SSL connection has been
- established.
  
 -=item 0
 +=item 0:
@@ -594,14 +560,19 @@ Index: doc/ssl/SSL_accept.pod
  by the specifications of the TLS/SSL protocol. Call SSL_get_error() with the
  return value B<ret> to find out the reason.
  
+-=item 1
++=item 1:
+ 
+ The TLS/SSL handshake was successfully completed, a TLS/SSL connection has been
+ established.
+ 
 -=item E<lt>0
 +=item E<lt>0:
  
  The TLS/SSL handshake was not successful because a fatal error occurred either
  at the protocol level or a connection failure occurred. The shutdown was
-Index: doc/ssl/SSL_clear.pod
---- doc/ssl/SSL_clear.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_clear.pod	2013-05-20 12:04:24.125593501 +0200
+--- doc/ssl/SSL_clear.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_clear.pod	2014-01-07 11:57:16.286882156 +0100
 @@ -56,12 +56,12 @@
  
  =over 4
@@ -617,18 +588,11 @@ Index: doc/ssl/SSL_clear.pod
  
  The SSL_clear() operation was successful.
  
-Index: doc/ssl/SSL_connect.pod
---- doc/ssl/SSL_connect.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_connect.pod	2013-05-20 12:05:14.963798937 +0200
+--- doc/ssl/SSL_connect.pod.orig	2014-01-07 11:57:16.286882000 +0100
++++ doc/ssl/SSL_connect.pod	2014-01-07 11:57:42.785942060 +0100
 @@ -41,18 +41,18 @@
  
  =over 4
- 
--=item 1
-+=item 1:
- 
- The TLS/SSL handshake was successfully completed, a TLS/SSL connection has been
- established.
  
 -=item 0
 +=item 0:
@@ -636,24 +600,23 @@ Index: doc/ssl/SSL_connect.pod
  The TLS/SSL handshake was not successful but was shut down controlled and
  by the specifications of the TLS/SSL protocol. Call SSL_get_error() with the
  return value B<ret> to find out the reason.
+ 
+-=item 1
++=item 1:
+ 
+ The TLS/SSL handshake was successfully completed, a TLS/SSL connection has been
+ established.
  
 -=item E<lt>0
 +=item E<lt>0:
  
  The TLS/SSL handshake was not successful, because a fatal error occurred either
  at the protocol level or a connection failure occurred. The shutdown was
-Index: doc/ssl/SSL_do_handshake.pod
---- doc/ssl/SSL_do_handshake.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_do_handshake.pod	2013-05-20 12:06:02.355497485 +0200
+--- doc/ssl/SSL_do_handshake.pod.orig	2014-01-07 11:57:16.286882000 +0100
++++ doc/ssl/SSL_do_handshake.pod	2014-01-07 11:59:19.086800859 +0100
 @@ -45,18 +45,18 @@
  
  =over 4
- 
--=item 1
-+=item 1:
- 
- The TLS/SSL handshake was successfully completed, a TLS/SSL connection has been
- established.
  
 -=item 0
 +=item 0:
@@ -662,14 +625,19 @@ Index: doc/ssl/SSL_do_handshake.pod
  by the specifications of the TLS/SSL protocol. Call SSL_get_error() with the
  return value B<ret> to find out the reason.
  
+-=item 1
++=item 1:
+ 
+ The TLS/SSL handshake was successfully completed, a TLS/SSL connection has been
+ established.
+ 
 -=item E<lt>0
 +=item E<lt>0:
  
  The TLS/SSL handshake was not successful because a fatal error occurred either
  at the protocol level or a connection failure occurred. The shutdown was
-Index: doc/ssl/SSL_read.pod
---- doc/ssl/SSL_read.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_read.pod	2013-05-20 12:06:57.723542531 +0200
+--- doc/ssl/SSL_read.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_read.pod	2014-01-07 11:57:16.286882156 +0100
 @@ -81,12 +81,12 @@
  
  =over 4
@@ -694,9 +662,8 @@ Index: doc/ssl/SSL_read.pod
  
  The read operation was not successful, because either an error occurred
  or action must be taken by the calling process. Call SSL_get_error() with the
-Index: doc/ssl/SSL_session_reused.pod
---- doc/ssl/SSL_session_reused.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_session_reused.pod	2013-05-20 12:08:19.644781546 +0200
+--- doc/ssl/SSL_session_reused.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_session_reused.pod	2014-01-07 11:57:16.286882156 +0100
 @@ -27,11 +27,11 @@
  
  =over 4
@@ -711,9 +678,8 @@ Index: doc/ssl/SSL_session_reused.pod
  
  A session was reused.
  
-Index: doc/ssl/SSL_set_fd.pod
---- doc/ssl/SSL_set_fd.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_set_fd.pod	2013-05-20 12:09:40.734989312 +0200
+--- doc/ssl/SSL_set_fd.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_set_fd.pod	2014-01-07 11:57:16.286882156 +0100
 @@ -35,11 +35,11 @@
  
  =over 4
@@ -728,9 +694,8 @@ Index: doc/ssl/SSL_set_fd.pod
  
  The operation succeeded.
  
-Index: doc/ssl/SSL_set_session.pod
---- doc/ssl/SSL_set_session.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_set_session.pod	2013-05-20 12:09:49.855279222 +0200
+--- doc/ssl/SSL_set_session.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_set_session.pod	2014-01-07 11:57:16.286882156 +0100
 @@ -37,11 +37,11 @@
  
  =over 4
@@ -745,9 +710,8 @@ Index: doc/ssl/SSL_set_session.pod
  
  The operation succeeded.
  
-Index: doc/ssl/SSL_set_shutdown.pod
---- doc/ssl/SSL_set_shutdown.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_set_shutdown.pod	2013-05-20 12:10:02.183678952 +0200
+--- doc/ssl/SSL_set_shutdown.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_set_shutdown.pod	2014-01-07 11:57:16.286882156 +0100
 @@ -24,7 +24,7 @@
  
  =over 4
@@ -757,18 +721,11 @@ Index: doc/ssl/SSL_set_shutdown.pod
  
  No shutdown setting, yet.
  
-Index: doc/ssl/SSL_shutdown.pod
---- doc/ssl/SSL_shutdown.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_shutdown.pod	2013-05-20 12:10:22.794220955 +0200
+--- doc/ssl/SSL_shutdown.pod.orig	2014-01-07 11:57:16.295987000 +0100
++++ doc/ssl/SSL_shutdown.pod	2014-01-07 11:59:33.666560255 +0100
 @@ -92,19 +92,19 @@
  
  =over 4
- 
--=item 1
-+=item 1:
- 
- The shutdown was successfully completed. The "close notify" alert was sent
- and the peer's "close notify" alert was received.
  
 -=item 0
 +=item 0:
@@ -778,14 +735,19 @@ Index: doc/ssl/SSL_shutdown.pod
  The output of L<SSL_get_error(3)|SSL_get_error(3)> may be misleading, as an
  erroneous SSL_ERROR_SYSCALL may be flagged even though no error occurred.
  
+-=item 1
++=item 1:
+ 
+ The shutdown was successfully completed. The "close notify" alert was sent
+ and the peer's "close notify" alert was received.
+ 
 -=item -1
 +=item -1:
  
  The shutdown was not successful because a fatal error occurred either
  at the protocol level or a connection failure occurred. It can also occur if
-Index: doc/ssl/SSL_write.pod
---- doc/ssl/SSL_write.pod.orig	2013-02-11 16:02:48.000000000 +0100
-+++ doc/ssl/SSL_write.pod	2013-05-20 12:10:36.869613649 +0200
+--- doc/ssl/SSL_write.pod.orig	2014-01-06 14:47:42.000000000 +0100
++++ doc/ssl/SSL_write.pod	2014-01-07 11:57:16.295987276 +0100
 @@ -74,12 +74,12 @@
  
  =over 4
