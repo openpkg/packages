@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.18.2
-Release:      20140107
+Release:      20140108
 
 #   list of sources
 Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
@@ -112,6 +112,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         -Uusedevel
 
     #   build the Perl package
+    %{l_shtool} subst -e 's;^\(libs.*\)$;\1 -lm;' Makefile
     %{l_make} %{l_mflags} -f Makefile
 
 %install
