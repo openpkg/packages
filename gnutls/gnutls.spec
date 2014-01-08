@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  3.2
-%define       V_dist  3.2.5
+%define       V_dist  3.2.8
 
 #   package information
 Name:         gnutls
@@ -36,13 +36,14 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      %{V_dist}
-Release:      20131026
+Release:      20140108
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
 Source0:      ftp://ftp.gnutls.org/gcrypt/gnutls/v%{V_base}/gnutls-%{version}.tar.xz
+Patch0:       gnutls.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -69,6 +70,7 @@ PreReq:       gcrypt, libtasn1, zlib, getopt, nettle, p11kit, libiconv
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     libs=""
