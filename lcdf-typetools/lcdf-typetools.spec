@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_typetools   2.93
+%define       V_typetools   2.100
 %define       V_t1utils     1.38
 %define       V_autofont    0.96
 %define       V_fontools    20120414
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20130930
+Release:      20140109
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz
@@ -47,8 +47,10 @@ Source2:      http://www.lcdf.org/type/Autofont-%{V_autofont}.tar.gz
 Source3:      http://download.openpkg.org/components/versioned/fontools/fontools-%{V_fontools}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, tetex, perl, perl-openpkg, infozip, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101, tetex, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  perl, perl-openpkg, infozip, gcc, gcc::with_cxx = yes
+PreReq:       perl
 
 %description
     The LCDF Typetools package contains several command-line programs
