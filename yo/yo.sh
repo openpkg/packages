@@ -2,5 +2,5 @@
 NODE_PATH=@l_prefix@/lib/yo
 export NODE_PATH
 exec @l_prefix@/bin/node \
-    @l_prefix@/lib/yo/bin/yo \
+    @l_prefix@/lib/yo/cli.js \
     ${1+"$@"}
