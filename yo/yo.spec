@@ -72,7 +72,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     find . -name "tests" -type d -print | xargs rm -rf
     find . -name "examples" -type d -print | xargs rm -rf
     find . -name "readme.md" -type f -print | xargs rm -f
-    find . -name "package.json" -type f -print | xargs rm -f
     find . -name "README.md" -type f -print | xargs rm -f
     cp -rp \
         node_modules/yo/* \
