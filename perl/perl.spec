@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.18.2
-Release:      20140108
+Release:      20140111
 
 #   list of sources
 Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
@@ -81,7 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         optimize="-Doptimize=$optimize"
     fi
     libdirs=""
-    for dir in %{l_prefix}/lib /lib64 /usr/lib64 /lib /usr/lib /usr/ccs/lib; do
+    for dir in %{l_prefix}/lib /lib64 /usr/lib64 /lib /usr/lib /usr/ccs/lib /lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu; do
         if [ -d $dir ]; then
             if [ ".$libdirs" = . ]; then
                 libdirs="$dir"
@@ -112,7 +112,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
         -Uusedevel
 
     #   build the Perl package
-    %{l_shtool} subst -e 's;^\(libs.*\)$;\1 -lm;' Makefile
     %{l_make} %{l_mflags} -f Makefile
 
 %install
