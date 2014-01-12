@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.34.0
-Release:      20131218
+Release:      20140112
 
 #   package options
 %option       with_ssl       yes
@@ -126,6 +126,7 @@ PreReq:       openldap, openssl
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --datarootdir=%{l_prefix} \
+        --datadir=%{l_prefix}/share \
 %if "%{with_ssl}" == "yes"
         --with-ssl=%{l_prefix} \
         --with-ca-bundle=%{l_prefix}/etc/x509/public-ca.crt.pem \
