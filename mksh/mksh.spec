@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      R40f
-Release:      20120407
+Version:      R49
+Release:      20140114
 
 #   list of sources
-Source0:      http://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-%{version}.cpio.gz
+Source0:      http://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cpio
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -50,15 +50,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog mksh = {
         version   = %{version}
         url       = http://www.mirbsd.org/MirOS/dist/mir/mksh/
-        regex     = mksh-(__VER__)\.cpio\.gz
+        regex     = mksh-(__VER__)\.tgz
     }
 
 %prep
-    %setup -q -c -T
-    %{l_gzip} -d -c %{SOURCE0} | %{l_prefix}/bin/cpio -idvmu
+    %setup -q -n mksh
 
 %build
-    cd mksh
     %{l_shtool} subst \
         -e 's;-static;;g' \
         Build.sh
@@ -71,9 +69,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        mksh/mksh $RPM_BUILD_ROOT%{l_prefix}/bin/
+        mksh $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        mksh/mksh.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        mksh.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
