@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      1.9.1
-Release:      20120603
+Version:      1.9.2
+Release:      20140114
 
 #   package options
 %option       with_legacy  no
