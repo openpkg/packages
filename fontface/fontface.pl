@@ -1,7 +1,7 @@
 #!@l_prefix@/bin/perl
 ##
 ##  fontface -- Font Conversion Utility for Web usage via CSS @font-face
-##  Copyright (c) 2010-2013 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2010-2014 Ralf S. Engelschall <rse@engelschall.com>
 ##  Licensed under GPL <http://www.gnu.org/licenses/gpl.txt>
 ##  fontface.pl: Tool Implementation (language: Perl/5)
 ##
