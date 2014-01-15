@@ -16,7 +16,7 @@ my $opt = {
     -trace        => 0,
     -verbose      => 0,
     -outputdir    => ".",
-    -unicode      => 'U+00-FF',
+    -unicode      => '0000-00FF',
     -scale        => 0,
     -simplify     => 0,
     -round        => 0,
@@ -107,15 +107,25 @@ sub outfile ($$) {
 #   convert into TTF
 verbose("generating TTF format");
 my $ttf = outfile($file, "ttf");
-my ($unicode_from, $unicode_to) =
-    ($opt->{-unicode} =~ m/^U\+([\da-fA-F]+)-([\da-fA-F]+)$/);
 my $script =
     "Open(\$1,1);" .
     "if(\$iscid);CIDFlatten();endif;" .
     "Reencode(\"unicode\");" .
     "SelectNone();" .
-    "SelectMoreSingletons(0u20);" .
-    sprintf("SelectMore(0u%s,0u%s);", $unicode_from, $unicode_to) .
+    "SelectMoreSingletons(0u20);";
+foreach my $range (split(/,/, $opt->{-unicode})) {
+    if ($range =~ m/^([\da-fA-F]+)-([\da-fA-F]+)$/) {
+        $script .= sprintf("SelectMore(0u%s,0u%s);", $1, $2);
+    }
+    elsif ($range =~ m/^([\da-fA-F]+)$/) {
+        $script .= sprintf("SelectMoreSingletons(0u%s);", $range);
+    }
+    else {
+        print STDERR "$0: ERROR: invalid Unicode range \"$range\"\n";
+        exit(1);
+    }
+}
+$script .=
     "SelectInvert();" .
     "DetachAndRemoveGlyphs();" .
     "SelectAll();" .

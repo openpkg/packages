@@ -17,7 +17,7 @@ B<fontface>
 [B<-t>, B<--trace>]
 [B<-v>, B<--verbose>]
 [B<-o>, B<--outputdir> I<directory>]
-[B<-u>, B<--unicode> I<unicode-range>]
+[B<-u>, B<--unicode> I<unicode-range>[,I<unicode-range>[,...]]]
 [B<-x>, B<--scale> I<em-units>]
 [B<-r>, B<--round>]
 [B<-h>, B<--autohint>]
@@ -65,12 +65,12 @@ Display verbose messages showing the processing steps.
 Write all generated files to I<directory> instead of
 the current working directory.
 
-=item B<-u>, B<--unicode> I<unicode-range>
+=item B<-u>, B<--unicode> I<unicode-range>[,I<unicode-range>[,...]]
 
 Subset the I<input-font> by using only the glyphs corresponding the
-specified Unicode range. The argument I<unicode-range> has to use
-the syntax "C<U+>I<n>C<->I<n>". Example: "C<U+00-7F>" (ASCII only),
-"C<U+00-FF>" (ISO-Latin-1, the default) or "C<U+0000-FFFF>" (full
+specified Unicode ranges. The argument I<unicode-range> has to use
+the syntax "I<n>C<->I<n>" or "I<n>". Examples: "C<00-7F>" (ASCII only),
+"C<00-FF>" (ISO-Latin-1, the default) or "C<0000-FFFF>" (full
 Unicode range, not recommended).
 
 =item B<-x>, B<--scale> I<em-units>
