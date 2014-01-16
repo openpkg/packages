@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_git       1.8.5.2
+%define       V_git       1.8.5.3
 %define       V_cogito    0.18.2
 %define       V_stgit     0.14.3
 %define       V_guilt     0.35
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20131218
+Release:      20140116
 
 #   package options
 %option       with_doc     no
