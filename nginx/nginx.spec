@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20131218
+Release:      20140116
 
 #   package options
 %option       with_ajp    no
@@ -132,7 +132,7 @@ PreReq:       perl
         auto/lib/*/conf
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags openssl .}" \
     LDFLAGS="%{l_ldflags}" \
 %if "%{with_lua}" == "yes"
     LUA_INC=%{l_prefix}/include/lua \
