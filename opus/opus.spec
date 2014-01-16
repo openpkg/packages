@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      BSD
-Version:      1.0.2
-Release:      20121208
+Version:      1.1
+Release:      20140116
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/opus/opus-%{version}.tar.gz
@@ -62,13 +62,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    ./configure \
+    %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        SHELL=%{l_bash}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install SHELL=%{l_bash} AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
