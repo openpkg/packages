@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_postfix      2.9.8
+%define       V_postfix      2.11.0
 %define       V_pflogsumm    1.1.5
 %define       V_whoson       2.4.0
 
