@@ -1,3 +1,69 @@
+Index: makedefs
+--- makedefs.orig	2012-11-30 00:53:34.000000000 +0100
++++ makedefs	2014-01-16 11:10:12.306386481 +0100
+@@ -299,9 +299,16 @@
+ 		#     GDBM_LIBS=gdbm
+ 		# fi
+ 		SYSLIBS="-ldb"
++		SEARCHDIRS=$(${CC-gcc} -print-search-dirs 2>/dev/null |
++			sed -n '/^libraries: =/s/libraries: =//p' |
++			sed -e 's/:/\n/g' | xargs -n1 readlink -f |
++			grep -v 'gcc\|/[0-9.]\+$' | sort -u)
++		if [ -z "$SEARCHDIRS" ]; then
++			SEARCHDIRS="/usr/lib64 /lib64 /usr/lib /lib"
++		fi
+ 		for name in nsl resolv $GDBM_LIBS
+ 		do
+-		    for lib in /usr/lib64 /lib64 /usr/lib /lib
++		    for lib in $SEARCHDIRS
+ 		    do
+ 			test -e $lib/lib$name.a -o -e $lib/lib$name.so && {
+ 			    SYSLIBS="$SYSLIBS -l$name"
+@@ -367,9 +374,16 @@
+ 		    exit 1
+ 		fi
+ 		SYSLIBS="-ldb"
++		SEARCHDIRS=$(${CC-gcc} -print-search-dirs 2>/dev/null |
++			sed -n '/^libraries: =/s/libraries: =//p' |
++			sed -e 's/:/\n/g' | xargs -n1 readlink -f |
++			grep -v 'gcc\|/[0-9.]\+$' | sort -u)
++		if [ -z "$SEARCHDIRS" ]; then
++			SEARCHDIRS="/usr/lib64 /lib64 /usr/lib /lib"
++		fi
+ 		for name in nsl resolv
+ 		do
+-		    for lib in /usr/lib64 /lib64 /usr/lib /lib
++		    for lib in $SEARCHDIRS
+ 		    do
+ 			test -e $lib/lib$name.a -o -e $lib/lib$name.so && {
+ 			    SYSLIBS="$SYSLIBS -l$name"
+@@ -378,7 +392,7 @@
+ 		    done
+ 		done
+ 		;;
+-     GNU.0*|GNU/kFreeBSD.[567]*)
++     GNU.0*|GNU/kFreeBSD.*)
+      		SYSTYPE=GNU0
+ 		# Postfix no longer needs DB 1.85 compatibility
+ 		if [ -f /usr/include/db.h ]
+@@ -397,9 +411,16 @@
+ 		    exit 1
+ 		fi
+ 		SYSLIBS="-ldb"
++		SEARCHDIRS=$(${CC-gcc} -print-search-dirs 2>/dev/null |
++			sed -n '/^libraries: =/s/libraries: =//p' |
++			sed -e 's/:/\n/g' | xargs -n1 readlink -f |
++			grep -v 'gcc\|/[0-9.]\+$' | sort -u)
++		if [ -z "$SEARCHDIRS" ]; then
++			SEARCHDIRS="/usr/lib64 /lib64 /usr/lib /lib"
++		fi
+ 		for name in nsl resolv
+ 		do
+-		    for lib in /usr/lib64 /lib64 /usr/lib /lib
++		    for lib in $SEARCHDIRS
+ 		    do
+ 			test -e $lib/lib$name.a -o -e $lib/lib$name.so && {
+ 			    SYSLIBS="$SYSLIBS -l$name"
 Index: src/util/file_limit.c
 --- src/util/file_limit.c.orig	2003-10-22 20:48:36.000000000 +0200
 +++ src/util/file_limit.c	2011-01-21 09:43:55.000000000 +0100
