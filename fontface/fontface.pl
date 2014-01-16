@@ -16,7 +16,8 @@ my $opt = {
     -trace        => 0,
     -verbose      => 0,
     -outputdir    => ".",
-    -unicode      => '0000-00FF',
+    -outputformat => "ttf,eot,woff,svgz,css,html",
+    -unicode      => "0000-00FF",
     -scale        => 0,
     -simplify     => 0,
     -round        => 0,
@@ -35,7 +36,8 @@ my $opt = {
     -fontforge    => '@l_prefix@/bin/fontforge',
     -fontfixname  => '@l_prefix@/bin/font-fixname',
     -fontmodname  => '@l_prefix@/bin/font-modify-names',
-    -ttf2eot      => '@l_prefix@/bin/ttf2eot'
+    -ttf2eot      => '@l_prefix@/bin/ttf2eot',
+    -gzip         => '@l_prefix@/bin/gzip'
 };
 my $p = new Getopt::Long::Parser;
 $p->configure("bundling");
@@ -44,6 +46,7 @@ $p->getoptions(
     "t|trace"           => \$opt->{-trace},
     "v|verbose"         => \$opt->{-verbose},
     "o|outputdir=s"     => \$opt->{-outputdir},
+    "O|outputformat=s"  => \$opt->{-outputformat},
     "u|unicode=s"       => \$opt->{-unicode},
     "x|scale=i"         => \$opt->{-scale},
     "s|simplify=i"      => \$opt->{-simplify},
@@ -63,7 +66,8 @@ $p->getoptions(
     "fontforge=s"       => \$opt->{-fontforge},
     "fontfixname=s"     => \$opt->{-fontfixname},
     "fontmodname=s"     => \$opt->{-fontmodname},
-    "ttf2eot=s"         => \$opt->{-ttf2eot}
+    "ttf2eot=s"         => \$opt->{-ttf2eot},
+    "gzip=s"            => \$opt->{-gzip}
 )   or die "option parsing failed";
 my $file = $ARGV[0]
     or die "no input font given";
@@ -102,6 +106,30 @@ sub outfile ($$) {
     }
     $target =~ s/\.[^.]+$/.$ext/s;
     return $target;
+}
+
+#   determine output formats
+my $formats = { -ttf => 0, -eot => 0, -woff => 0, -svgz => 0, -css => 0, -html => 0 };
+foreach my $format (split(/,/, $opt->{-outputformat})) {
+    if ($format =~ m/^(?:ttf|eot|woff|svgz|css|html)$/) {
+        $formats->{"-$format"} = 1;
+    }
+    else {
+        print STDERR "$0: ERROR: invalid output format \"$format\"\n";
+        exit(1);
+    }
+}
+if (!$formats->{-ttf}) {
+    print STDERR "$0: ERROR: TTF output format is mandatory\n";
+    exit(1);
+}
+if (!$formats->{-svgz} and $formats->{-css}) {
+    print STDERR "$0: ERROR: CSS output format requires also SVGZ output format\n";
+    exit(1);
+}
+if (!$formats->{-css} and $formats->{-html}) {
+    print STDERR "$0: ERROR: HTML output format requires also CSS output format\n";
+    exit(1);
 }
 
 #   convert into TTF
@@ -158,19 +186,20 @@ if ($opt->{-family} ne "" or $opt->{-prefix} ne "") {
 }
 
 #   convert into EOT
-verbose("generating EOT format");
-$eot = outfile($file, "eot");
-run("$opt->{-ttf2eot} <$ttf >$eot");
+my $eot;
+if ($formats->{-eot}) {
+    verbose("generating EOT format");
+    $eot = outfile($file, "eot");
+    run("$opt->{-ttf2eot} <$ttf >$eot");
+}
 
 #   convert into WOFF
-verbose("generating WOFF format");
-my $woff = outfile($file, "woff");
-run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $woff 2>/dev/null");
-
-#   convert into SVG
-verbose("generating SVG format");
-my $svg = outfile($file, "svg");
-run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $svg 2>/dev/null");
+my $woff;
+if ($formats->{-woff}) {
+    verbose("generating WOFF format");
+    $woff = outfile($file, "woff");
+    run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $woff 2>/dev/null");
+}
 
 #   generate corresponding CSS snippet
 my $font_family  = '';
@@ -180,120 +209,149 @@ my $font_stretch = 'normal';
 my $font_variant = 'normal';
 my $font_svgid   = '';
 
-#   determine font family/weight/style/stretch via SVG
-my $xml < io($svg);
-if ($xml =~ m/\s+font-family="(.+?)"/s)  { $font_family  = $1; }
-if ($xml =~ m/\s+font-weight="(.+?)"/s)  { $font_weight  = $1; }
-if ($xml =~ m/\s+font-style="(.+?)"/s)   { $font_style   = $1; }
-if ($xml =~ m/\s+font-stretch="(.+?)"/s) { $font_stretch = $1; }
-if ($xml =~ m/\s+font-variant="(.+?)"/s) { $font_variant = $1; }
-if ($xml =~ m/<font\s+id="(.+?)"/s)      { $font_svgid   = $1; }
+#   convert into SVGZ
+my $svg;
+if ($formats->{-svgz}) {
+    verbose("generating SVGZ format");
+    $svg = outfile($file, "svg");
+    run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $svg 2>/dev/null");
 
-#   compress SVG
-run("gzip -9 <$svg >${svg}z; rm -f $svg");
-$svg = $svg . "z";
-
-#   fix weight
-if ($font_weight =~ m/^\d+$/) {
-    #    While Firefox, Internet Explorer and Opera have no problem
-    #    with "font-weight" which is not a multiple of 100, OmniWeb,
-    #    Safari and Chrome dislike it and seem to treat the font then
-    #    incorrectly. So, always round down to the next multiple of 100.
-    if ((0+$font_weight) % 100 != 0) {
-        if ((0+$font_weight) > 500) {
-            $font_weight = "" . (POSIX::ceil($font_weight / 100) * 100);
-        }
-        else {
-            $font_weight = "" . (POSIX::floor($font_weight / 100) * 100);
-        }
+    #   determine font family/weight/style/stretch via SVG
+    if ($formats->{-css}) {
+        my $xml < io($svg);
+        if ($xml =~ m/\s+font-family="(.+?)"/s)  { $font_family  = $1; }
+        if ($xml =~ m/\s+font-weight="(.+?)"/s)  { $font_weight  = $1; }
+        if ($xml =~ m/\s+font-style="(.+?)"/s)   { $font_style   = $1; }
+        if ($xml =~ m/\s+font-stretch="(.+?)"/s) { $font_stretch = $1; }
+        if ($xml =~ m/\s+font-variant="(.+?)"/s) { $font_variant = $1; }
+        if ($xml =~ m/<font\s+id="(.+?)"/s)      { $font_svgid   = $1; }
     }
 
-    #   translate weight to names which have a fixed mapping
-    if    ($font_weight == 400) { $font_weight = "normal"; }
-    elsif ($font_weight == 700) { $font_weight = "bold";   }
+    #   compress SVG
+    run("$opt->{-gzip} -9 <$svg >${svg}z; rm -f $svg");
+    $svg = $svg . "z";
 }
 
-#   optionally let the font discriminating parameters (below same family) be forced
-if ($opt->{-forceweight}  ne "") { $font_weight  = $opt->{-forceweight};  }
-if ($opt->{-forcestyle}   ne "") { $font_style   = $opt->{-forcestyle};   }
-if ($opt->{-forcestretch} ne "") { $font_stretch = $opt->{-forcestretch}; }
-if ($opt->{-forcevariant} ne "") { $font_variant = $opt->{-forcevariant}; }
+#   start generating CSS text snippet
+if ($formats->{-css}) {
+    #   fix weight
+    if ($font_weight =~ m/^\d+$/) {
+        #    While Firefox, Internet Explorer and Opera have no problem
+        #    with "font-weight" which is not a multiple of 100, OmniWeb,
+        #    Safari and Chrome dislike it and seem to treat the font then
+        #    incorrectly. So, always round down to the next multiple of 100.
+        if ((0+$font_weight) % 100 != 0) {
+            if ((0+$font_weight) > 500) {
+                $font_weight = "" . (POSIX::ceil($font_weight / 100) * 100);
+            }
+            else {
+                $font_weight = "" . (POSIX::floor($font_weight / 100) * 100);
+            }
+        }
 
-#   determine font name and version via explicit query
-my $fontforge = {};
-my @vars = qw(fullname fontname);
-my $cmd = "$opt->{-fontforge} -c 'Open(\$1);";
-foreach my $var (@vars) {
-    $cmd .= ";Print(\$$var)";
-}
-$cmd .= ";Close()' $ttf 2>/dev/null";
-my $output = `$cmd`;
-my @output = split(/\r?\n/, $output);
-my $i = 0; foreach my $var (@vars) { $fontforge->{$var} = $output[$i++] };
-my $font_fullname  = $fontforge->{"fullname"};
-my $font_fontname  = $fontforge->{"fontname"};
+        #   translate weight to names which have a fixed mapping
+        if    ($font_weight == 400) { $font_weight = "normal"; }
+        elsif ($font_weight == 700) { $font_weight = "bold";   }
+    }
 
-#   optionally make the "font-family" include all other "font-*"
-#   information (this is necessary to workaround Opera and IE bugs which
-#   require unique "font-family" when loading multiple fonts of the same
-#   family) we have to keep the name extension very short as Internet
-#   Explorer ignores all fonts with a name longer than 32 characters.
-if ($opt->{-fullfamily}) {
-    my $id = "";
-    $id .= uc(substr($font_style,   0, 1));
-    $id .= uc(substr($font_weight,  0, 1));
-    $id .= uc(substr($font_stretch, 0, 1));
-    $id .= uc(substr($font_variant, 0, 1));
-    $font_family .= " " . $id;
-}
+    #   optionally let the font discriminating parameters (below same family) be forced
+    if ($opt->{-forceweight}  ne "") { $font_weight  = $opt->{-forceweight};  }
+    if ($opt->{-forcestyle}   ne "") { $font_style   = $opt->{-forcestyle};   }
+    if ($opt->{-forcestretch} ne "") { $font_stretch = $opt->{-forcestretch}; }
+    if ($opt->{-forcevariant} ne "") { $font_variant = $opt->{-forcevariant}; }
 
-#   generate CSS text snippet
-verbose("generating CSS text snippet");
-$woff =~ s/^.*\///;
-$eot  =~ s/^.*\///;
-$ttf  =~ s/^.*\///;
-$svg  =~ s/^.*\///;
-my $txt = "";
-$txt .= "\n" .
-        "/* $font_fullname */\n" .
-        "\@font-face {\n" .
-        "    font-family:  '$font_family';\n" .
-        "    src:          url('$eot');\n" .
-        "    src:          ";
-if (not $opt->{-nolocal}) {
-    $txt .=                   "local('$font_fullname'),\n";
-    $txt .= "                  local('$font_fontname'),\n" if ($font_fullname ne $font_fontname);
-}
-else {
-    $txt .=                   "local('*'),\n";
-}
-$txt .= "                  url('$eot?#iefix') format('embedded-opentype'),\n" .
-        "                  url('$woff') format('woff'),\n" .
-        "                  url('$ttf') format('truetype'),\n" .
-        "                  url('$svg#$font_svgid') format('svg');\n" .
-        "    font-style:   $font_style;\n" .
-        "    font-weight:  $font_weight;\n" .
-        "    font-stretch: $font_stretch;\n" .
-        "    font-variant: $font_variant;\n" .
-        "}\n" .
-        "\n";
-my $css = outfile($file, "css");
-$txt > io($css);
-print $txt if ($opt->{-verbose});
+    #   determine font name and version via explicit query
+    my $fontforge = {};
+    my @vars = qw(fullname fontname);
+    my $cmd = "$opt->{-fontforge} -c 'Open(\$1);";
+    foreach my $var (@vars) {
+        $cmd .= ";Print(\$$var)";
+    }
+    $cmd .= ";Close()' $ttf 2>/dev/null";
+    my $output = `$cmd`;
+    my @output = split(/\r?\n/, $output);
+    my $i = 0; foreach my $var (@vars) { $fontforge->{$var} = $output[$i++] };
+    my $font_fullname  = $fontforge->{"fullname"};
+    my $font_fontname  = $fontforge->{"fontname"};
 
-#   generate HTML specimen page
-verbose("generating HTML specimen page");
-my $specimen = outfile($file, "html");
-my $html < io($opt->{-specimen});
-my $xxx = $css;
-$xxx =~ s/^.*\/([^\/]+)$/$1/s;
-$html =~ s/\@font-cssfile\@/$xxx/sg;
-$html =~ s/\@font-fullname\@/$font_fullname/sg;
-$html =~ s/\@font-fontname\@/$font_fontname/sg;
-$html =~ s/\@font-family\@/$font_family/sg;
-$html =~ s/\@font-style\@/$font_style/sg;
-$html =~ s/\@font-weight\@/$font_weight/sg;
-$html =~ s/\@font-stretch\@/$font_stretch/sg;
-$html =~ s/\@font-variant\@/$font_variant/sg;
-$html > io($specimen);
+    #   optionally make the "font-family" include all other "font-*"
+    #   information (this is necessary to workaround Opera and IE bugs which
+    #   require unique "font-family" when loading multiple fonts of the same
+    #   family) we have to keep the name extension very short as Internet
+    #   Explorer ignores all fonts with a name longer than 32 characters.
+    if ($opt->{-fullfamily}) {
+        my $id = "";
+        $id .= uc(substr($font_style,   0, 1));
+        $id .= uc(substr($font_weight,  0, 1));
+        $id .= uc(substr($font_stretch, 0, 1));
+        $id .= uc(substr($font_variant, 0, 1));
+        $font_family .= " " . $id;
+    }
+
+    #   generate CSS text snippet
+    verbose("generating CSS text snippet");
+    $woff =~ s/^.*\///;
+    $eot  =~ s/^.*\///;
+    $ttf  =~ s/^.*\///;
+    $svg  =~ s/^.*\///;
+    my $txt = "";
+    $txt .= "\n" .
+            "/* $font_fullname */\n" .
+            "\@font-face {\n" .
+            "    font-family:  '$font_family';\n" .
+            "    src:          ";
+    if ($formats->{-eot}) {
+        $txt .= "url('$eot');\n";
+        $txt .= "    src:          ";
+    }
+    if (not $opt->{-nolocal}) {
+        $txt .=                   "local('$font_fullname'),\n";
+        $txt .= "                  local('$font_fontname')" if ($font_fullname ne $font_fontname);
+    }
+    elsif ($formats->{-eot}) {
+        $txt .=                   "local('*'),\n";
+        $txt .= "                  url('$eot?#iefix') format('embedded-opentype')";
+    }
+    if ($formats->{-woff}) {
+        $txt .= ",\n                  " if ($txt !~ m/\s+$/);
+        $txt .= "url('$woff') format('woff')";
+    }
+    if ($formats->{-ttf}) {
+        $txt .= ",\n                  " if ($txt !~ m/\s+$/);
+        $txt .= "url('$ttf') format('truetype')";
+    }
+    if ($formats->{-svgz}) {
+        $txt .= ",\n                  " if ($txt !~ m/\s+$/);
+        $txt .= "url('$svg#$font_svgid') format('svg')";
+    }
+    $txt .= ";\n";
+    $txt .=
+            "    font-style:   $font_style;\n" .
+            "    font-weight:  $font_weight;\n" .
+            "    font-stretch: $font_stretch;\n" .
+            "    font-variant: $font_variant;\n" .
+            "}\n" .
+            "\n";
+    my $css = outfile($file, "css");
+    $txt > io($css);
+    print $txt if ($opt->{-verbose});
+
+    #   generate HTML specimen page
+    if ($formats->{-html}) {
+        verbose("generating HTML specimen page");
+        my $specimen = outfile($file, "html");
+        my $html < io($opt->{-specimen});
+        my $xxx = $css;
+        $xxx =~ s/^.*\/([^\/]+)$/$1/s;
+        $html =~ s/\@font-cssfile\@/$xxx/sg;
+        $html =~ s/\@font-fullname\@/$font_fullname/sg;
+        $html =~ s/\@font-fontname\@/$font_fontname/sg;
+        $html =~ s/\@font-family\@/$font_family/sg;
+        $html =~ s/\@font-style\@/$font_style/sg;
+        $html =~ s/\@font-weight\@/$font_weight/sg;
+        $html =~ s/\@font-stretch\@/$font_stretch/sg;
+        $html =~ s/\@font-variant\@/$font_variant/sg;
+        $html > io($specimen);
+    }
+}
 

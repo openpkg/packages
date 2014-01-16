@@ -17,6 +17,7 @@ B<fontface>
 [B<-t>, B<--trace>]
 [B<-v>, B<--verbose>]
 [B<-o>, B<--outputdir> I<directory>]
+[B<-O>, B<--outputformat> I<format>[,I<format>[,...]]
 [B<-u>, B<--unicode> I<unicode-range>[,I<unicode-range>[,...]]]
 [B<-x>, B<--scale> I<em-units>]
 [B<-r>, B<--round>]
@@ -37,6 +38,7 @@ B<fontface>
 [B<--fontfixname> I<path-to-fontfixname>]
 [B<--fontmodname> I<path-to-fontmodname>]
 [B<--ttf2eot> I<path-to-ttf2eot>]
+[B<--gzip> I<path-to-gzip>]
 I<input-font>
 
 =head1 DESCRIPTION
@@ -45,7 +47,8 @@ B<fontface> is a Unix command-line tool (and a small companion
 JavaScript library) for converting an OpenType Font (OTF) or TrueType
 Font (TTF) into appropriate formats for cross-browser use on the Web via
 the CSS C<@font-face> selector. B<fontface> requires the font conversion
-tools B<fontforge>(1), B<font-fixname>(1) and B<ttf2eot>(1).
+tools B<fontforge>(1), B<font-fixname>(1) and B<ttf2eot>(1)
+and the compression utility B<gzip>(1).
 
 =head1 OPTIONS
 
@@ -64,6 +67,18 @@ Display verbose messages showing the processing steps.
 
 Write all generated files to I<directory> instead of
 the current working directory.
+
+=item B<-O>, B<--outputformat> I<format>[,I<format>[,...]]
+
+Generate various output formats. Default is C<ttf,eot,woff,svgz,css,html>.
+The C<ttf> format is the regular and mandatory TrueType (TTF) font format.
+The C<eot> format is the optional Embedded-OpenType (EOT) font format.
+The C<woff> format is the optional Web-Open-Font-Format (WOFF) font format.
+The C<svgz> format is the optional Scalable-Vector-Graphics (SVG compressed) font format.
+The C<css> format is the optional Cascading-Style-Sheet (CSS) format for referencing
+the font in the various formats.
+The C<html> format is the optional Hyper-Text-Markup-Language (HTML) format for showing
+the font in the specimen.
 
 =item B<-u>, B<--unicode> I<unicode-range>[,I<unicode-range>[,...]]
 
@@ -162,20 +177,24 @@ Use the HTML specimen template under path I<path-to-specimen>.
 
 =item B<--fontforge> I<path-to-fontforge>
 
-Use B<FontForge> found under path I<path-to-fontforge>.
+Use B<FontForge> (C<fontforge>) found under path I<path-to-fontforge>.
 
 =item B<--fontfixname> I<path-to-fontfixname>
 
-Use B<font-optimizer>'s B<font-fixname> under path I<path-to-fontfixname>.
+Use B<font-optimizer>'s C<font-fixname> under path I<path-to-fontfixname>.
 
 =item B<--fontmodname> I<path-to-fontmodname>
 
-Use B<font-optimizer>'s B<font-modify-names> under path I<path-to-fontmodname>.
+Use B<font-optimizer>'s C<font-modify-names> under path I<path-to-fontmodname>.
 (Only required for option B<--prefix>)
 
 =item B<--ttf2eot> I<path-to-ttf2eot>
 
-Use B<TTF2EOT> found under path I<path-to-ttf2eot>.
+Use B<TTF2EOT> (C<ttf2eot>) found under path I<path-to-ttf2eot>.
+
+=item B<--gzip> I<path-to-gzip>
+
+Use B<GNU zip> (C<gzip>) found under path I<path-to-gzip>.
 
 =back
 

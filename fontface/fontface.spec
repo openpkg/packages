@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      20140115
-Release:      20140115
+Version:      20140116
+Release:      20140116
 
 #   list of sources
 Source0:      fontface.pl
@@ -45,7 +45,7 @@ Source4:      dot.htaccess
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl
-PreReq:       perl, perl-sys, fontforge, font-optimizer, ttf2eot
+PreReq:       perl, perl-sys, fontforge, font-optimizer, ttf2eot, gzip
 
 %description
     This is Ralf S. Engelschall's toolkit for preparation of OTF/TTF
