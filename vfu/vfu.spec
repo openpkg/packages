@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      4.14
-Release:      20140106
+Version:      4.15
+Release:      20140117
 
 #   list of sources
 Source0:      http://cade.datamax.bg/vfu/vfu-%{version}.tar.gz
