@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      1.14
-Release:      20131202
+Version:      1.15
+Release:      20140119
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
