@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      6.0.0
-Release:      20131211
+Version:      6.0.0a
+Release:      20140120
 
 #   package options
 %option       with_ldap  no
@@ -115,9 +115,13 @@ PreReq:       apache-php::with_openldap = yes
 
     #   remove nasty files (containing whitespaces)
     rm -f "owncloud/apps/calendar/img/Icon License"
-    rm -f "owncloud/settings/img/log Icon License"
     rm -f "owncloud/apps/files_texteditor/css/DroidSansMono/Google Android License.txt"
+    rm -f "owncloud/settings/img/log Icon License"
+    rm -f "owncloud/core/skeleton/photos/san francisco.jpg"
     rm -f "owncloud/3rdparty/LICENSE INFO"
+    rm -f "owncloud/3rdparty/phpdocx/Faq and Docs.txt"
+    rm -f "owncloud/3rdparty/phpdocx/How to install.txt"
+    rm -f "owncloud/3rdparty/PHPExcel/Classes/PHPExcel/Chart/Renderer/PHP Charting Libraries.txt"
 
     #   remove empty directories
     rm -rf owncloud/config owncloud/data
