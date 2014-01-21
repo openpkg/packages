@@ -1,7 +1,14 @@
 Index: node_modules/uglify-js/bin/uglifyjs
---- node_modules/uglify-js/bin/uglifyjs.orig	2013-10-03 11:31:41.000000000 +0200
-+++ node_modules/uglify-js/bin/uglifyjs	2013-10-31 21:25:20.748079575 +0100
-@@ -102,18 +102,18 @@
+--- node_modules/uglify-js/bin/uglifyjs.orig	2014-01-08 10:27:42.000000000 +0100
++++ node_modules/uglify-js/bin/uglifyjs	2014-01-21 20:29:44.217070277 +0100
+@@ -108,24 +108,24 @@
+ 
+ if (ARGS.noerr) {
+     UglifyJS.DefaultsError.croak = function(msg, defs) {
+-        sys.error("WARN: " + msg);
++        console.error("WARN: " + msg);
+     };
+ }
  
  if (ARGS.version || ARGS.V) {
      var json = require("../package.json");
@@ -23,7 +30,7 @@ Index: node_modules/uglify-js/bin/uglifyjs
      process.exit(0);
  }
  
-@@ -167,7 +167,7 @@
+@@ -180,7 +180,7 @@
  
  if (ARGS.self) {
      if (files.length > 0) {
@@ -32,7 +39,7 @@ Index: node_modules/uglify-js/bin/uglifyjs
      }
      files = UglifyJS.FILES;
      if (!ARGS.wrap) ARGS.wrap = "UglifyJS";
-@@ -179,7 +179,7 @@
+@@ -192,7 +192,7 @@
  if (ORIG_MAP) {
      ORIG_MAP = JSON.parse(fs.readFileSync(ORIG_MAP));
      if (files.length == 0) {
@@ -41,7 +48,7 @@ Index: node_modules/uglify-js/bin/uglifyjs
          files = [ ORIG_MAP.file ];
      }
      if (ARGS.source_map_root == null) {
-@@ -192,12 +192,12 @@
+@@ -205,12 +205,12 @@
  }
  
  if (files.indexOf("-") >= 0 && ARGS.source_map) {
@@ -56,7 +63,7 @@ Index: node_modules/uglify-js/bin/uglifyjs
      process.exit(1);
  }
  
-@@ -219,9 +219,9 @@
+@@ -232,9 +232,9 @@
      var compressor = COMPRESS && UglifyJS.Compressor(COMPRESS);
  } catch(ex) {
      if (ex instanceof UglifyJS.DefaultsError) {
@@ -69,7 +76,7 @@ Index: node_modules/uglify-js/bin/uglifyjs
          process.exit(1);
      }
  }
-@@ -229,7 +229,7 @@
+@@ -242,7 +242,7 @@
  async.eachLimit(files, 1, function (file, cb) {
      read_whole_file(file, function (err, code) {
          if (err) {
@@ -78,7 +85,7 @@ Index: node_modules/uglify-js/bin/uglifyjs
              process.exit(1);
          }
          if (ARGS.p != null) {
-@@ -265,9 +265,9 @@
+@@ -277,9 +277,9 @@
                      });
                  } catch(ex) {
                      if (ex instanceof UglifyJS.JS_Parse_Error) {
@@ -91,14 +98,12 @@ Index: node_modules/uglify-js/bin/uglifyjs
                          process.exit(1);
                      }
                      throw ex;
-@@ -344,16 +344,16 @@
+@@ -356,15 +356,15 @@
      if (OUTPUT_FILE) {
          fs.writeFileSync(OUTPUT_FILE, output, "utf8");
      } else {
 -        sys.print(output);
--        sys.error("\n");
 +        console.log(output);
-+        console.error("\n");
      }
  
      if (ARGS.stats) {
@@ -112,8 +117,8 @@ Index: node_modules/uglify-js/bin/uglifyjs
                  name: i,
                  time: (STATS[i] / 1000).toFixed(3)
              }));
-@@ -380,7 +380,7 @@
-             ast = UglifyJS.parse(x);
+@@ -391,7 +391,7 @@
+             ast = UglifyJS.parse(x, { expression: true });
          } catch(ex) {
              if (ex instanceof UglifyJS.JS_Parse_Error) {
 -                sys.error("Error parsing arguments in: " + x);
@@ -121,8 +126,8 @@ Index: node_modules/uglify-js/bin/uglifyjs
                  process.exit(1);
              }
          }
-@@ -396,8 +396,8 @@
-                 ret[name] = value;
+@@ -410,8 +410,8 @@
+                 ret[name] = true;
                  return true;    // no descend
              }
 -            sys.error(node.TYPE)
