@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.4.3
-Release:      20090131
+Version:      1.5.0
+Release:      20140121
 
 #   list of sources
 Source0:      http://jflex.de/jflex-%{version}.tar.gz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         jflex $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        lib/JFlex.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/jflex/jflex.jar
+        lib/jflex-*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/jflex/jflex.jar
     %{l_shtool} install -c -m 644 \
         lib/jflex.vim lib/jflex-mode.el \
         $RPM_BUILD_ROOT%{l_prefix}/share/jflex/
