@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_fontforge 20131126
+%define       V_fontforge 20140126
 %define       V_freetype  2.5.2
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20131209
+Release:      20140126
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_fontforge}.tar.gz
@@ -91,7 +91,8 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
     CPPFLAGS="%{l_cppflags tiff libpng14 .} `pkg-config glib-2.0 --cflags`" \
     LDFLAGS="%{l_ldflags} `pkg-config glib-2.0 --libs-only-L`" \
     LIBS="-ljpeg -lz -lm -liconv -lintl -lexecinfo `pkg-config glib-2.0 --libs-only-l`" \
-    ./configure \
+    CONFIG_SHELL="%{l_bash}" \
+    %{l_bash} ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
@@ -104,9 +105,9 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
         --disable-python-extension \
         --disable-shared
     (   cd plugins
-        %{l_make} %{l_mflags}
+        %{l_make} %{l_mflags} SHELL=%{l_bash}
     ) || exit $?
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} SHELL=%{l_bash}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
