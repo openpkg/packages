@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      20071029
-Release:      20130510
+Version:      0.2.20131203
+Release:      20140126
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libspiro/libspiro_src-%{version}.tar.bz2
+Source0:      https://github.com/fontforge/libspiro/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, automake, autoconf, libtool
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -53,20 +53,22 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libspiro = {
         version   = %{version}
-        url       = http://ftp.gnu.org/gnu/libspiro/
-        regex     = libspiro-(__VER__)\.tar\.gz
+        url       = https://github.com/fontforge/libspiro/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
 
 %build
+    autoreconf -i
+    automake --foreign -Wall
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-shared \
-        --disable-nls
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
