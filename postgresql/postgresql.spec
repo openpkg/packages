@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20131206
+Release:      20140130
 
 #   package options
 %option       with_server       yes
@@ -297,6 +297,8 @@ PreReq:       uuid
         --with-zlib \
 %if "%{with_slony1}" == "yes"
         --enable-thread-safety \
+%else
+        --disable-thread-safety \
 %endif
 %if "%{with_kerberos}" == "yes"
         --with-krb5 \
