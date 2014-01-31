@@ -41,7 +41,7 @@
 %define       V_parse_flex                0.12
 %define       V_c_scan                    0.74
 %define       V_appconfig                 1.66
-%define       V_appconfig_std             1.08
+%define       V_appconfig_std             1.09
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.06
 %define       V_text_csv_xs               1.03
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140128
+Release:      20140131
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
