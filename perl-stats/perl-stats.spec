@@ -26,7 +26,7 @@
 %define       V_statistics_basic             1.6607
 %define       V_statistics_lite              3.2
 %define       V_statistics_maxentropy        0.9
-%define       V_statistics_descriptive       3.0606
+%define       V_statistics_descriptive       3.0607
 %define       V_statistics_distributions     1.02
 %define       V_statistics_ttest             1.1.0
 %define       V_statistics_chisquare         0.6
