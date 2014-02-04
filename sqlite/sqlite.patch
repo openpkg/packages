@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-12-06 16:05:13.000000000 +0100
-+++ Makefile.in	2013-12-07 09:41:51.032198349 +0100
+--- Makefile.in.orig	2014-02-03 15:04:50.000000000 +0100
++++ Makefile.in	2014-02-04 08:12:12.691125095 +0100
 @@ -190,6 +190,21 @@
  #
  LIBOBJ = $(LIBOBJS$(USE_AMALGAMATION))
@@ -42,8 +42,8 @@ Index: Makefile.in
  # Rules to build the 'testfixture' application.
  #
 Index: configure
---- configure.orig	2013-12-06 16:05:13.000000000 +0100
-+++ configure	2013-12-07 09:41:51.032198349 +0100
+--- configure.orig	2014-02-03 15:04:50.000000000 +0100
++++ configure	2014-02-04 08:12:12.691125095 +0100
 @@ -6006,11 +6006,7 @@
  if $ac_preproc_ok; then
    :
@@ -58,8 +58,8 @@ Index: configure
  
  ac_ext=c
 Index: ext/regexp/regexp.c
---- ext/regexp/regexp.c.orig	2013-12-07 09:41:51.032198349 +0100
-+++ ext/regexp/regexp.c	2013-12-07 09:41:51.032198349 +0100
+--- ext/regexp/regexp.c.orig	2014-02-04 08:12:12.701073772 +0100
++++ ext/regexp/regexp.c	2014-02-04 08:12:12.701073772 +0100
 @@ -0,0 +1,147 @@
 +/*
 + * SQLite REGEXP(regex, string) function
@@ -209,8 +209,8 @@ Index: ext/regexp/regexp.c
 +#endif
 +
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2013-12-06 16:05:13.000000000 +0100
-+++ sqlite3.pc.in	2013-12-07 09:41:51.043365790 +0100
+--- sqlite3.pc.in.orig	2014-02-03 15:04:50.000000000 +0100
++++ sqlite3.pc.in	2014-02-04 08:12:12.701073772 +0100
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
@@ -220,9 +220,9 @@ Index: sqlite3.pc.in
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
 Index: src/main.c
---- src/main.c.orig	2013-12-06 16:05:13.000000000 +0100
-+++ src/main.c	2013-12-07 09:41:51.043365790 +0100
-@@ -2625,6 +2625,13 @@
+--- src/main.c.orig	2014-02-04 08:12:12.701073000 +0100
++++ src/main.c	2014-02-04 08:15:25.941088510 +0100
+@@ -2623,6 +2623,13 @@
    }
  #endif
  
@@ -233,6 +233,6 @@ Index: src/main.c
 +  }
 +#endif
 +
-   sqlite3Error(db, rc, 0);
- 
    /* -DSQLITE_DEFAULT_LOCKING_MODE=1 makes EXCLUSIVE the default locking
+   ** mode.  -DSQLITE_DEFAULT_LOCKING_MODE=0 make NORMAL the default locking
+   ** mode.  Doing nothing at all also makes NORMAL the default.
