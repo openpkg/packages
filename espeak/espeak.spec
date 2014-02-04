@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      1.47.11
-Release:      20130504
+Version:      1.48.02
+Release:      20140204
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/espeak/espeak-%{version}-source.zip
@@ -57,11 +57,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -T -c -n espeak-%{version}-source
-    ( cd .. && unzip -q -x %{SOURCE0} ) || exit $?
+    unzip -q -x %{SOURCE0}
+    cd espeak-*-source
     %patch -p0
 
 %build
-    ( cd src
+    ( cd espeak-*-source/src
       %{l_make} %{l_mflags} \
           DATADIR="%{l_prefix}/share/espeak"
     ) || exit $?
@@ -74,16 +75,16 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -s -m 755 \
-        src/espeak $RPM_BUILD_ROOT%{l_prefix}/bin/
+        espeak-*-source/src/espeak $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         %{SOURCE espeak.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    cp -rp espeak-data/* \
+    cp -rp espeak-*-source/espeak-data/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/espeak/
     %{l_shtool} install -c -m 644 \
-        src/speak_lib.h \
+        espeak-*-source/src/speak_lib.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/espeak.hh
     %{l_shtool} install -c -m 644 \
-        src/libespeak.a \
+        espeak-*-source/src/libespeak.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
