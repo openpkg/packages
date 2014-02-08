@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      7.0.50
-Release:      20140109
+Version:      8.0.1
+Release:      20140208
 
 #   list of sources
-Source0:      http://www.apache.org/dist/tomcat/tomcat-7/v%{version}/bin/apache-tomcat-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/tomcat/tomcat-8/v%{version}/bin/apache-tomcat-%{version}.tar.gz
 Source1:      rc.tomcat
 Patch0:       tomcat.patch
 
@@ -50,9 +50,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog tomcat = {
         version   = %{version}
-        url       = http://www.apache.org/dist/tomcat/tomcat-7/
+        url       = http://www.apache.org/dist/tomcat/tomcat-8/
         regex     = (v\d+\.\d+\.\d+)
-        url       = http://www.apache.org/dist/tomcat/tomcat-7/__NEWVER__/bin/
+        url       = http://www.apache.org/dist/tomcat/tomcat-8/__NEWVER__/bin/
         regex     = apache-tomcat-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
@@ -97,6 +97,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/etc/tomcat/Catalina/localhost
 
     #   relocate web application directory
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps/examples
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps \
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/webapps
     ln -s \
