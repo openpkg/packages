@@ -21,64 +21,44 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg 20021208
-%define       V_dist 2002-12-08
-
 #   package information
 Name:         png2ico
 Summary:      PNG to ICON Converter
-URL:          http://www.winterdrache.de/freeware/png2ico/
-Vendor:       Matthias Benkmann
+URL:          http://www.openpkg.org/
+Vendor:       OpenPKG Foundation e.V.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
-License:      GPL
-Version:      %{V_opkg}
-Release:      20080101
+License:      PD
+Version:      20140209
+Release:      20140209
 
 #   list of sources
-Source0:      http://www.winterdrache.de/freeware/png2ico/data/png2ico-src-%{V_dist}.tar.gz
-Patch0:       png2ico.patch
+Source0:      png2ico.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  png, zlib
-PreReq:       png, zlib
 
 %description
-    png2ico converts PNG image files to Windows ICON resource files,
+    png2ico converts PNG image files to Windows ICO(N) resource files,
     i.e., files containing icon images in various resolutions and
     usually with binary transparency.
 
 %track
-    prog png2ico = {
-        version   = %{V_dist}
-        url       = http://www.winterdrache.de/freeware/png2ico/
-        regex     = png2ico-src-(__VER__)\.tar\.gz
-    }
 
 %prep
-    %setup -q -n png2ico
-    %patch -p0
+    %setup -q -T -c
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cxx}" \
-        CFLAGS="%{l_cflags -O}" \
-        CPPFLAGS="%{l_cppflags}" \
-        LDFLAGS="%{l_ldflags}"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 \
-        png2ico $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        doc/png2ico.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE png2ico.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/png2ico
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
