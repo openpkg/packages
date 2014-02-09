@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      BSD
-Version:      2.1.23
-Release:      20101020
+Version:      2.1.26
+Release:      20140209
 
 #   package options
 %option       with_fsl      yes
@@ -115,17 +115,13 @@ PreReq:       KERBEROS
     %patch -p0
 
 %build
-    #   ensure the OpenPKG Berkeley-DB is picked up only
-    %{l_shtool} subst \
-        -e 's;for dbname in db-.*db$;for dbname in db;' \
-        saslauthd/configure configure
-
     #   disable some unwanted configure checks
     %{l_shtool} subst \
         -e 's;\(SASL_DB_UTILS="saslpasswd2 sasldblistusers2\);\1 dbconverter-2;' \
         -e "s;javac;javac-xxx;g" \
         -e "s;javah;javah-xxx;g" \
         -e "s;javadoc;javadoc-xxx;g" \
+        -e "s;-lsqlite\\([^3]\\);-lsqlite3\\1;g" \
         configure
 
     #   fix OpenLDAP support
@@ -182,6 +178,7 @@ PreReq:       KERBEROS
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/sasl \
         --with-configdir=%{l_prefix}/etc/sasl/sasl.d \
         --with-plugindir=%{l_prefix}/lib/sasl \
