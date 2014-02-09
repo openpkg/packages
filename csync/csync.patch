@@ -1,18 +1,18 @@
 Index: client/CMakeLists.txt
---- client/CMakeLists.txt.orig	2012-02-22 18:28:48.000000000 +0100
-+++ client/CMakeLists.txt	2012-05-22 22:53:17.000000000 +0200
-@@ -19,6 +19,7 @@
+--- client/CMakeLists.txt.orig	2012-05-22 23:07:34.000000000 +0200
++++ client/CMakeLists.txt	2014-02-09 17:14:59.560514809 +0100
+@@ -21,6 +21,7 @@
  set(CLIENT_LINK_LIBRARIES
    ${CLIENT_EXECUTABLE}
    ${CSYNC_LIBRARY}
 +  ${CLIENT_LINK_LIBRARIES}
  )
  
- set(client_SRCS
+ if(NOT LINUX)
 Index: cmake/Modules/DefineCompilerFlags.cmake
---- cmake/Modules/DefineCompilerFlags.cmake.orig	2012-02-22 18:28:48.000000000 +0100
-+++ cmake/Modules/DefineCompilerFlags.cmake	2012-05-22 22:53:36.000000000 +0200
-@@ -20,11 +20,6 @@
+--- cmake/Modules/DefineCompilerFlags.cmake.orig	2014-02-09 17:14:59.560514000 +0100
++++ cmake/Modules/DefineCompilerFlags.cmake	2014-02-09 17:15:58.850598122 +0100
+@@ -21,11 +21,6 @@
              set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
          endif (WITH_FPIC)
  
@@ -21,29 +21,13 @@ Index: cmake/Modules/DefineCompilerFlags.cmake
 -            set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fstack-protector")
 -        endif (WITH_STACK_PROTECTOR)
 -
-         check_c_compiler_flag("-D_FORTIFY_SOURCE=2" WITH_FORTIFY_SOURCE)
-         if (WITH_FORTIFY_SOURCE)
-             set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -D_FORTIFY_SOURCE=2")
-Index: src/csync_propagate.c
---- src/csync_propagate.c.orig	2012-02-22 18:28:48.000000000 +0100
-+++ src/csync_propagate.c	2012-05-22 22:53:17.000000000 +0200
-@@ -103,10 +103,12 @@
-   /* Open the source file */
-   ctx->replica = srep;
-   flags = O_RDONLY|O_NOFOLLOW;
-+#if defined(O_NOATIME)
-   /* O_NOATIME can only be set by the owner of the file or the superuser */
-   if (st->uid == ctx->pwd.uid || ctx->pwd.euid == 0) {
-     flags |= O_NOATIME;
-   }
-+#endif
-   sfp = csync_vio_open(ctx, suri, flags, 0);
-   if (sfp == NULL) {
-     if (errno == ENOMEM) {
+         if (CMAKE_BUILD_TYPE)
+             string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWER)
+             if (CMAKE_BUILD_TYPE_LOWER MATCHES "(release|relwithdebinfo|minsizerel)")
 Index: src/std/c_file.c
---- src/std/c_file.c.orig	2012-02-22 18:28:48.000000000 +0100
-+++ src/std/c_file.c	2012-05-22 22:53:17.000000000 +0200
-@@ -93,14 +93,22 @@
+--- src/std/c_file.c.orig	2014-02-09 16:54:34.000000000 +0100
++++ src/std/c_file.c	2014-02-09 17:14:59.570597074 +0100
+@@ -132,14 +132,22 @@
        /* done */
        break;
      } else if (bread < 0) {

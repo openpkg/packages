@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      20120724
-Release:      20120724
+Version:      20140209
+Release:      20140209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/csync/csync-%{version}.tar.bz2
