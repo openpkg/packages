@@ -54,7 +54,7 @@ PreReq:       zlib
     interlacing (a method of progressive display).
 
 %track
-    prog png = {
+    prog png14 = {
         version   = %{version}
         url       = http://sourceforge.net/projects/libpng/files/
         regex     = libpng-(1\.4\.\d+)\.tar\.gz
