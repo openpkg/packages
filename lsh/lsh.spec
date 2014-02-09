@@ -31,18 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSH
 License:      GPL
-Version:      2.0.4
-Release:      20080101
+Version:      2.1
+Release:      20140209
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.lysator.liu.se/pub/security/lsh/lsh-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/lsh/lsh-%{version}.tar.gz
 Source1:      rc.lsh
 Source2:      fsl.lsh
 Source3:      lsh.cfg
-Patch0:       lsh.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, m4
@@ -61,13 +60,12 @@ PreReq:       fsl
 %track
     prog lsh = {
         version   = %{version}
-        url       = ftp://ftp.lysator.liu.se/pub/security/lsh/
+        url       = http://ftp.gnu.org/gnu/lsh/
         regex     = lsh-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure program
