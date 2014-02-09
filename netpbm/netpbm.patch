@@ -1,6 +1,6 @@
 Index: converter/other/jpeg2000/jpeg2ktopam.c
---- converter/other/jpeg2000/jpeg2ktopam.c.orig	2013-01-16 12:15:26.000000000 +0100
-+++ converter/other/jpeg2000/jpeg2ktopam.c	2013-01-16 12:18:26.989293384 +0100
+--- converter/other/jpeg2000/jpeg2ktopam.c.orig	2014-02-09 17:08:37.000000000 +0100
++++ converter/other/jpeg2000/jpeg2ktopam.c	2014-02-09 17:14:36.531352893 +0100
 @@ -10,7 +10,6 @@
  
  #define _BSD_SOURCE 1      /* Make sure strdup() is in string.h */
@@ -9,9 +9,44 @@ Index: converter/other/jpeg2000/jpeg2ktopam.c
  #include <string.h>
  
  #include "pm_c_util.h"
+@@ -61,8 +60,8 @@
+             &debuglevelSpec,      0);
+ 
+     opt.opt_table = option_def;
+-    opt.short_allowed = FALSE;  /* We have no short (old-fashioned) options */
+-    opt.allowNegNum = FALSE;  /* We have no parms that are negative numbers */
++    opt.short_allowed = 0;  /* We have no short (old-fashioned) options */
++    opt.allowNegNum = 0;  /* We have no parms that are negative numbers */
+ 
+     pm_optParseOptions3(&argc, argv, opt, sizeof(opt), 0);
+ 
+@@ -291,7 +290,7 @@
+                        "They will be represented in the PAM output in "
+                        "two's complement.");
+     }
+-    outpamP->plainformat = FALSE;
++    outpamP->plainformat = 0;
+ 
+ 	outpamP->width = jas_image_cmptwidth(jasperP, 0);
+ 	outpamP->height = jas_image_cmptheight(jasperP, 0);
+@@ -355,12 +354,12 @@
+ 
+     MALLOCARRAY(jasperMaxval, outpamP->depth);
+ 
+-    *singleMaxvalP = TRUE;  /* initial assumption */
++    *singleMaxvalP = 1;  /* initial assumption */
+     for (plane = 0; plane < outpamP->depth; ++plane) {
+         jasperMaxval[plane] = 
+             pm_bitstomaxval(jas_image_cmptprec(jasperP, jasperCmpt[plane]));
+         if (jasperMaxval[plane] != jasperMaxval[0])
+-            *singleMaxvalP = FALSE;
++            *singleMaxvalP = 0;
+     }
+     *jasperMaxvalP = jasperMaxval;
+ }
 Index: converter/other/jpeg2000/pamtojpeg2k.c
---- converter/other/jpeg2000/pamtojpeg2k.c.orig	2013-01-16 12:15:26.000000000 +0100
-+++ converter/other/jpeg2000/pamtojpeg2k.c	2013-01-16 12:18:26.989293384 +0100
+--- converter/other/jpeg2000/pamtojpeg2k.c.orig	2014-02-09 17:08:37.000000000 +0100
++++ converter/other/jpeg2000/pamtojpeg2k.c	2014-02-09 17:13:47.810600318 +0100
 @@ -10,7 +10,6 @@
  
  #define _BSD_SOURCE 1    /* Make sure strdup() is in string.h */
@@ -20,9 +55,20 @@ Index: converter/other/jpeg2000/pamtojpeg2k.c
  #include <string.h>
  
  #include "pm_c_util.h"
+@@ -150,8 +149,8 @@
+             &debuglevelSpec,      0);
+ 
+     opt.opt_table = option_def;
+-    opt.short_allowed = FALSE;  /* We have no short (old-fashioned) options */
+-    opt.allowNegNum = FALSE;  /* We have no parms that are negative numbers */
++    opt.short_allowed = 0;  /* We have no short (old-fashioned) options */
++    opt.allowNegNum = 0;  /* We have no parms that are negative numbers */
+ 
+     pm_optParseOptions3(&argc, argv, opt, sizeof(opt), 0);
+ 
 Index: lib/pm_gamma.h
---- lib/pm_gamma.h.orig	2010-01-11 14:42:10.000000000 +0100
-+++ lib/pm_gamma.h	2013-01-16 12:18:26.989293384 +0100
+--- lib/pm_gamma.h.orig	2014-02-09 17:08:37.000000000 +0100
++++ lib/pm_gamma.h	2014-02-09 17:10:17.350579230 +0100
 @@ -12,7 +12,7 @@
  } /* to fake out automatic code indenters */
  #endif

@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT-style
-Version:      10.61.20130116
-Release:      20130116
+Version:      10.65.20140209
+Release:      20140209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/netpbm/netpbm-%{version}.tar.gz
