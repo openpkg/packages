@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_qrencode}
-Release:      20130824
+Release:      20140209
 
 #   list of sources
 Source0:      http://fukuchi.org/works/qrencode/qrencode-%{V_qrencode}.tar.gz
@@ -70,9 +70,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %build
     ( cd qrencode-%{V_qrencode}
-      %{l_shtool} subst \
-          -e 's;libpng12;libpng14;g' \
-          configure
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
