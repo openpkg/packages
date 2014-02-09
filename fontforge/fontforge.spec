@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20140126
+Release:      20140209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_fontforge}.tar.gz
@@ -87,8 +87,8 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
       echo "ac_cv_header_pthread_h=no"
     ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng14 .} `pkg-config glib-2.0 --cflags`" \
-    CPPFLAGS="%{l_cppflags tiff libpng14 .} `pkg-config glib-2.0 --cflags`" \
+    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng16 .} `pkg-config glib-2.0 --cflags`" \
+    CPPFLAGS="%{l_cppflags tiff libpng16 .} `pkg-config glib-2.0 --cflags`" \
     LDFLAGS="%{l_ldflags} `pkg-config glib-2.0 --libs-only-L`" \
     LIBS="-ljpeg -lz -lm -liconv -lintl -lexecinfo `pkg-config glib-2.0 --libs-only-l`" \
     CONFIG_SHELL="%{l_bash}" \
