@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.4.0
-Release:      20110731
+Version:      1.4.4
+Release:      20140209
 
 #   list of sources
-Source0:      ftp://gprolog.univ-paris1.fr/pub/gprolog/gprolog-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/gprolog/gprolog-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog gprolog = {
         version   = %{version}
-        url       = ftp://gprolog.univ-paris1.fr/pub/gprolog/
+        url       = http://ftp.gnu.org/gnu/gprolog/
         regex     = gprolog-(__VER__)\.tar\.gz
     }
 
