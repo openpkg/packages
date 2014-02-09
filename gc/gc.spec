@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   7.2d
-%define       V_dist   7.2d
-%define       V_subdir 7.2
+%define       V_opkg   7.4.0
+%define       V_dist   7.4.0
+%define       V_subdir 7.4.0
 
 #   package information
 Name:         gc
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20130224
+Release:      20140210
 
 #   package version
 %option       with_threads no
@@ -48,6 +48,8 @@ Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-%{V_dist
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libatomicops
+PreReq:       libatomicops
 
 %description
     The Boehm-Demers-Weiser conservative garbage collector can be used
