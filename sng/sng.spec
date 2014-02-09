@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      1.0.5
-Release:      20110717
+Release:      20140209
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sng/sng-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       sng.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  zlib, png
-PreReq:       zlib, png
+BuildPreReq:  zlib, png14
+PreReq:       zlib, png14
 
 %description
     Scriptable Network Graphics (SNG) is a minilanguage designed
@@ -64,9 +64,12 @@ PreReq:       zlib, png
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;-lpng;-lpng14;g' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -Wno-deprecated-declarations" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags libpng14 .}" \
     LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
     ./configure \
