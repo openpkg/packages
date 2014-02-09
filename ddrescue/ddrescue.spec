@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.16
-Release:      20120612
+Version:      1.17
+Release:      20140209
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/ddrescue/ddrescue-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/ddrescue/ddrescue-%{version}.tar.lz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make, lzip
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -50,11 +50,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog ddrescue = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/ddrescue/
-        regex     = ddrescue-(__VER__)\.tar\.gz
+        regex     = ddrescue-(__VER__)\.tar\.(gz|lz)
     }
 
 %prep
-    %setup -q
+    %setup -q -T -c
+    cd ..
+    %{l_prefix}/bin/lzip -d -c %{SOURCE0} | %{l_tar} xf -
 
 %build
     CC="%{l_cc}" \
@@ -65,7 +67,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --infodir=%{l_prefix}/info
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O} \
         CXX="%{l_cxx}"
 
