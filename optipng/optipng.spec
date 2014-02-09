@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      0.7.4
-Release:      20131023
+Release:      20140209
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/optipng/optipng-%{version}.tar.gz
@@ -41,6 +41,8 @@ Patch0:       optipng.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  png, zlib
+PreReq:       png, zlib
 
 %description
     OptiPNG is an advanced PNG format file optimizer that recompresses
@@ -62,7 +64,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
-    CC="%{l_cc} %{l_cflags -O}" ./configure
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        -with-system-libpng \
+        -with-system-zlib
     %{l_make} %{l_mflags -O}
 
 %install
@@ -70,9 +78,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        src/optipng/optipng $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/optipng/optipng \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        doc/optipng.man.txt $RPM_BUILD_ROOT%{l_prefix}/man/man1/optipng.1
+        src/optipng/man/optipng.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
