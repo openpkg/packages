@@ -1,19 +1,19 @@
 Index: PerlMagick/Makefile.PL.in
---- PerlMagick/Makefile.PL.in.orig	2012-12-16 01:06:24.000000000 +0100
-+++ PerlMagick/Makefile.PL.in	2013-01-16 00:01:12.469312802 +0100
+--- PerlMagick/Makefile.PL.in.orig	2014-02-09 10:03:28.521212000 +0100
++++ PerlMagick/Makefile.PL.in	2014-02-09 10:04:30.550612892 +0100
 @@ -162,7 +162,7 @@
  
  # defaults for LIBS & INC & CCFLAGS params that we later pass to Writemakefile
  my $INC_magick = '-I../ -I@top_srcdir@ @CPPFLAGS@ -I"' . $Config{'usrinc'} . '/ImageMagick"';
--my $LIBS_magick = '-L../magick/.libs -lMagickCore-@MAGICK_ABI_SUFFIX@ -lperl @MATH_LIBS@';
+-my $LIBS_magick = '-L../magick/.libs -lMagickCore-@MAGICK_MAJOR_VERSION@.@MAGICK_ABI_SUFFIX@ -lperl @MATH_LIBS@';
 +my $LIBS_magick = '-L../magick/.libs -lMagickCore -lperl @MATH_LIBS@ @LDFLAGS@ -llcms -ltiff -lfreetype -llqr-1 -ljasper -ljpeg -lpng -lglib2 -lgobject2 -lgio2 -lbz2 -lxml2 -lintl -liconv -lz -lm';
  my $CCFLAGS_magick = "$Config{'ccflags'} @CFLAGS@";
- my $LDFLAGS_magick   = "-L../magick/.libs -lMagickCore-@MAGICK_ABI_SUFFIX@ $Config{'ldflags'} @LDFLAGS@";
- my $LDDLFLAGS_magick = "-L../magick/.libs -lMagickCore-@MAGICK_ABI_SUFFIX@ $Config{'lddlflags'} @LDFLAGS@";
+ my $LDFLAGS_magick   = "-L../magick/.libs -lMagickCore-@MAGICK_MAJOR_VERSION@.@MAGICK_ABI_SUFFIX@ $Config{'ldflags'} @LDFLAGS@";
+ my $LDDLFLAGS_magick = "-L../magick/.libs -lMagickCore-@MAGICK_MAJOR_VERSION@.@MAGICK_ABI_SUFFIX@ $Config{'lddlflags'} @LDFLAGS@";
 Index: configure
---- configure.orig	2013-01-05 21:19:57.000000000 +0100
-+++ configure	2013-01-15 23:57:07.509296872 +0100
-@@ -37997,7 +37997,7 @@
+--- configure.orig	2014-02-09 01:43:29.000000000 +0100
++++ configure	2014-02-09 10:03:28.540622327 +0100
+@@ -38722,7 +38722,7 @@
    sed -e '/^func_append ()$/,/^} # func_append /c\
  func_append ()\
  {\
