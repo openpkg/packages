@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      5.8.2
-Release:      20130404
+Version:      5.9.2
+Release:      20140209
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  diffutils
 PreReq:       diffutils
 
