@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         4.9
 %define       V_comp         49
-%define       V_snap         20131124
+%define       V_snap         20140202
 
 #   package information
 Name:         gcc49
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20131201
+Release:      20140210
 
 #   package options
 %option       with_binutils  yes
