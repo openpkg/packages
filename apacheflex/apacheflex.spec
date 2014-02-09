@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Flash
 License:      Apache
-Version:      4.9.0
-Release:      20130114
+Version:      4.11.0
+Release:      20140209
 
 #   list of sources
 Source0:      http://www.us.apache.org/dist/flex/%{version}/binaries/apache-flex-sdk-%{version}-bin.tar.gz
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog apacheflex = {
         version   = %{version}
-        url       = http://flex.apache.org/download.html
+        url       = http://flex.apache.org/download-binaries.html
         regex     = apache-flex-sdk-(4\.\d+\.\d+)-bin\.tar\.gz
     }
 
