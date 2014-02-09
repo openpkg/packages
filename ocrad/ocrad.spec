@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.21
-Release:      20110111
+Version:      0.22
+Release:      20140209
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/ocrad/ocrad-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/ocrad/ocrad-%{version}.tar.lz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, lzip
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -51,11 +51,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog ocrad = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/ocrad/
-        regex     = ocrad-(__VER__)\.tar\.gz
+        regex     = ocrad-(__VER__)\.tar\.(gz|lz)
     }
 
 %prep
-    %setup -q
+    %setup -q -T -c
+    cd ..
+    %{l_prefix}/bin/lzip -d -c %{SOURCE0} | %{l_tar} xf -
 
 %build
     CC="%{l_cc}" \
@@ -65,9 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --infodir=%{l_prefix}/info \
-        --disable-shared \
-        --disable-nls
+        --infodir=%{l_prefix}/info
     %{l_make} %{l_mflags -O}
 
 %install
