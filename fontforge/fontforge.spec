@@ -21,27 +21,22 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_fontforge 20140126
-%define       V_freetype  2.5.2
-
 #   package information
 Name:         fontforge
 Summary:      Font Editor
-URL:          http://fontforge.sourceforge.net/
-Vendor:       Francois Pinard
+URL:          http://fontforge.github.io/
+Vendor:       George Williams, Francois Pinard
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      %{V_fontforge}
+Version:      20140209
 Release:      20140209
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_fontforge}.tar.gz
-Source1:      http://download.savannah.gnu.org/releases/freetype/freetype-%{V_freetype}.tar.gz
-Source2:      fontconvert.sh
+Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{version}.tar.gz
+Source1:      fontconvert.sh
 Patch0:       fontforge.patch
 
 #   build information
@@ -58,25 +53,18 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
     formats, too.
 
 %track
-    prog fontforge:fontforge = {
-        version   = %{V_fontforge}
+    prog fontforge = {
+        version   = %{version}
         url       = http://download.openpkg.org/components/versioned/fontforge/
-        regex     = fontforge-(__VER__)\.tar\.gz
-    }
-    prog fontforge:freetype = {
-        version   = %{V_freetype}
-        url       = http://savannah.nongnu.org/download/freetype/
-        regex     = freetype-(\d+\.\d+(\.\d+)?)\.tar\.gz
+        regex     = fontforge-(\d+)\.tar\.gz
     }
 
 %prep
     %setup -q -n fontforge
-    %setup -q -n fontforge -T -D -a 1
     %patch -p0
-    find . -name CVS -type d -print | xargs rm -rf
 
 %build
-    ./autogen.sh
+    ./bootstrap
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
         -e 's;/usr/pkg;%{l_prefix};g' \
@@ -96,7 +84,8 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-freetype-source=`pwd`/freetype-%{V_freetype} \
+        --disable-freetype-debugger \
+        --disable-gcc-warnings \
         --enable-gb12345 \
         --without-cairo \
         --without-x \

@@ -1,6 +1,6 @@
 Index: fontforge/cvexport.c
---- fontforge/cvexport.c.orig	2013-06-22 15:18:03.000000000 +0200
-+++ fontforge/cvexport.c	2014-01-26 12:36:08.681018610 +0100
+--- fontforge/cvexport.c.orig	2014-02-09 14:09:57.000000000 +0100
++++ fontforge/cvexport.c	2014-02-09 14:27:17.650595818 +0100
 @@ -214,7 +214,7 @@
      fprintf( pdf, "    /CreationDate (D:%04d%02d%02d%02d%02d%02d",
  	    1900+tm->tm_year, tm->tm_mon+1, tm->tm_mday,
@@ -11,9 +11,9 @@ Index: fontforge/cvexport.c
  #else
      tzset();
 Index: fontforge/print.c
---- fontforge/print.c.orig	2014-01-26 12:36:08.681018000 +0100
-+++ fontforge/print.c	2014-01-26 12:50:48.721097609 +0100
-@@ -1147,7 +1147,7 @@
+--- fontforge/print.c.orig	2014-02-09 14:09:57.000000000 +0100
++++ fontforge/print.c	2014-02-09 14:27:17.650595818 +0100
+@@ -1148,7 +1148,7 @@
      tm = localtime(&now);
      fprintf( pi->out, "    /CreationDate (D:%04d%02d%02d%02d%02d%02d",
  	    tm->tm_year+1900, tm->tm_mon+1, tm->tm_mday, tm->tm_hour, tm->tm_min, tm->tm_sec );
@@ -23,8 +23,8 @@ Index: fontforge/print.c
  #else
      if ( timezone==0 )
 Index: fontforge/splinechar.c
---- fontforge/splinechar.c.orig	2014-01-26 12:36:41.000000000 +0100
-+++ fontforge/splinechar.c	2014-01-26 12:36:08.701637340 +0100
+--- fontforge/splinechar.c.orig	2014-02-09 14:09:57.000000000 +0100
++++ fontforge/splinechar.c	2014-02-09 14:27:17.650595818 +0100
 @@ -251,6 +251,7 @@
  	    if ( sp->next==NULL )
  	break;
@@ -34,11 +34,11 @@ Index: fontforge/splinechar.c
  	}
      }
 Index: fontforge/splinesaveafm.c
---- fontforge/splinesaveafm.c.orig	2013-06-22 15:18:03.000000000 +0200
-+++ fontforge/splinesaveafm.c	2014-01-26 12:36:08.701637340 +0100
+--- fontforge/splinesaveafm.c.orig	2014-02-09 14:09:57.000000000 +0100
++++ fontforge/splinesaveafm.c	2014-02-09 14:27:17.650595818 +0100
 @@ -474,6 +474,7 @@
      (*gvbase)->part_cnt = cnt;
-     (*gvbase)->parts = gcalloc(cnt,sizeof(struct gv_part));
+     (*gvbase)->parts = calloc(cnt,sizeof(struct gv_part));
      for ( j=0; j<cnt; ++j ) {
 +    if ( bats[j]!=NULL ) {
  	DBounds b;
@@ -53,11 +53,11 @@ Index: fontforge/splinesaveafm.c
  
  #define BigEndianWord(pt) ((((uint8 *) pt)[0]<<24) | (((uint8 *) pt)[1]<<16) | (((uint8 *) pt)[2]<<8) | (((uint8 *) pt)[3]))
 Index: gutils/gioftp.c
---- gutils/gioftp.c.orig	2013-06-22 15:18:03.000000000 +0200
-+++ gutils/gioftp.c	2014-01-26 12:36:08.701637340 +0100
+--- gutils/gioftp.c.orig	2014-02-09 14:09:57.000000000 +0100
++++ gutils/gioftp.c	2014-02-09 14:27:17.661048817 +0100
 @@ -613,7 +613,9 @@
      } else {
- 	ftp = gcalloc(1,sizeof(struct ftpconnectiondata));
+ 	ftp = calloc(1,sizeof(struct ftpconnectiondata));
  	gc->connectiondata = (struct gio_connectiondata *) ftp;
 +#ifdef HAVE_PTHREAD_H
  	pthread_mutex_lock(&stdfuncs->hostacccess_mutex);
@@ -76,8 +76,8 @@ Index: gutils/gioftp.c
  	setnopipe(ctl);
  	locaddr = addr->addr;
 Index: gutils/gnetwork.c
---- gutils/gnetwork.c.orig	2013-11-25 20:30:55.000000000 +0100
-+++ gutils/gnetwork.c	2014-01-26 12:36:08.701637340 +0100
+--- gutils/gnetwork.c.orig	2014-02-09 14:09:57.000000000 +0100
++++ gutils/gnetwork.c	2014-02-09 14:27:17.661048817 +0100
 @@ -44,6 +44,7 @@
  extern int h_errno;
  #  include <netdb.h>
@@ -87,8 +87,8 @@ Index: gutils/gnetwork.c
  
  #ifdef BUILD_COLLAB
 Index: inc/gfile.h
---- inc/gfile.h.orig	2014-01-26 12:36:41.000000000 +0100
-+++ inc/gfile.h	2014-01-26 12:36:08.701637340 +0100
+--- inc/gfile.h.orig	2014-02-09 14:09:57.000000000 +0100
++++ inc/gfile.h	2014-02-09 14:27:17.661048817 +0100
 @@ -30,6 +30,8 @@
  /* For mode_t */
  #include <sys/types.h>
