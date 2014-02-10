@@ -22,13 +22,10 @@
 ##
 
 #   package versions
-%define       V_real       9.02
-%define       V_comp       902
+%define       V_real       9.10
+%define       V_comp       910
 %define       V_font_std   8.11
 %define       V_font_other 6.0
-%define       V_jpeg       9
-%define       V_png        1.4.8
-%define       V_zlib       1.2.8
 
 #   package information
 Name:         ghostscript
@@ -41,23 +38,22 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20130923
+Release:      20140210
 
 #   package options
 %option       with_a4      yes
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ghostscript/ghostscript-%{V_real}.tar.gz
-Source1:      http://www.ijg.org/files/jpegsrc.v%{V_jpeg}.tar.gz
-Source2:      http://switch.dl.sourceforge.net/sourceforge/libpng/libpng-%{V_png}.tar.gz
-Source3:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
-Source4:      http://switch.dl.sourceforge.net/ghostscript/ghostscript-fonts-std-%{V_font_std}.tar.gz
-Source5:      http://switch.dl.sourceforge.net/ghostscript/ghostscript-fonts-other-%{V_font_other}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/gs-fonts/ghostscript-fonts-std-%{V_font_std}.tar.gz
+Source2:      http://switch.dl.sourceforge.net/gs-fonts/ghostscript-fonts-other-%{V_font_other}.tar.gz
 Patch0:       ghostscript.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libiconv, libidn
+PreReq:       libiconv, libidn
 
 %description
     Ghostscript is an interpreter for the PostScript language, with the
@@ -73,64 +69,34 @@ PreReq:       OpenPKG, openpkg >= 20100101
         url       = http://sourceforge.net/projects/ghostscript/files/
         regex     = ghostscript-(__VER__)\.tar\.gz
     }
-    prog ghostscript:jpegsrc = {
-        version   = v%{V_jpeg}
-        url       = http://www.ijg.org/files/
-        regex     = jpegsrc.(__VER__)\.tar\.gz
-    }
-    prog ghostscript:png = {
-        version   = %{V_png}
-        url       = http://sourceforge.net/projects/libpng/files/
-        regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
-    }
-    prog ghostscript:zlib = {
-        version   = %{V_zlib}
-        url       = http://www.zlib.net/
-        regex     = zlib-(__VER__)\.tar\.gz
-    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %setup -q -T -D -a 3
-    %setup -q -T -D -a 4
-    %setup -q -T -D -a 5
-    mv jpeg-%{V_jpeg}  ghostscript-%{version}/jpeg
-    mv libpng-%{V_png} ghostscript-%{version}/libpng
-    mv zlib-%{V_zlib}  ghostscript-%{version}/zlib
     %patch -p0 -d ghostscript-%{version}
 
 %build
-    mtcflags=""
-    mtldflags=""
-    case "%{l_platform -t}" in
-        *-freebsd* ) mtcflags=""; mtldflags="-lpthread" ;;
-        *-linux*   ) mtcflags=""; mtldflags="-lpthread" ;;
-        *-sunos*   ) mtcflags=""; mtldflags="-lpthread" ;;
-    esac
-    cd ghostscript-%{version}
-%if "%{with_a4}" == "yes"
-    mtcflags="$mtcflags -DA4"
-%endif
-    %{l_shtool} subst \
-         -e "s;^STDLIBS=-lpthread -lm;STDLIBS=$mtldflags -lm;" \
-         -e "s;^EXTRALIBS=.*$;EXTRALIBS=;" \
-         -e "s;^prefix = /usr/local;prefix = %{l_prefix};" \
-         -e "s;CC=gcc;CC=%{l_cc};" \
-         -e "s;GCFLAGS=.*\\(-fno.*\\)\$;GCFLAGS=\$1;" \
-         -e "s;XCFLAGS=.*\$;XCFLAGS=$mtcflags;" \
-         base/unix-gcc.mak
-    %{l_shtool} subst \
-         -e 's;DEVICE_DEVS=.*$;DEVICE_DEVS=;' \
-         base/unix-gcc.mak
-    %{l_make} %{l_mflags} -f base/unix-gcc.mak
+    ( cd ghostscript-%{version}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="-I`pwd`/jpeg -I`pwd`/libpng -I`pwd`/zlib -I`pwd`/openjpeg/libopenjpeg -I`pwd`/freetype/include/freetype %{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --with-fontpath=%{l_prefix}/share/ghostscript/fonts \
+          --disable-cups \
+          --disable-gtk \
+          --with-libiconv=gnu \
+          --with-libidn \
+          --with-drivers=ALL
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
     ( cd ghostscript-%{version}
-      %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
-      %{l_make} %{l_mflags} -f base/unix-gcc.mak install DEVICE_DEVS="" \
-          prefix=$RPM_BUILD_ROOT%{l_prefix}
+      %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
     ) || exit $?
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/ghostscript/fonts

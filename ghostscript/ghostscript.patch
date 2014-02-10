@@ -1,28 +1,7 @@
-Index: base/gsropt.h
---- base/gsropt.h.orig	2011-03-11 06:45:19.000000000 +0100
-+++ base/gsropt.h	2011-04-02 22:59:43.000000000 +0200
-@@ -379,17 +379,6 @@
- 
- #elif defined(__GNUC__) /* Are we using GCC? */
- 
--#ifdef __i386__ /* Are we on an x86? */
--#define GCC_VERSION (__GNUC__ * 10000 + __GNUC_MINOR__ * 100 + __GNUC_PATCHLEVEL__)
--#if GCC_VERSION >= 40300 /* Modern enough to have byteswap intrinsics? */
--
--#include <byteswap.h>
--
--#define ENDIAN_SWAP_INT bswap_32
--
--#endif /* GCC >= 4.3 */
--#endif /* x86 or later */
--
- #endif
- 
- #endif /* gsropt_INCLUDED */
 Index: base/stdint_.h
---- base/stdint_.h.orig	2010-07-30 13:03:27.000000000 +0200
-+++ base/stdint_.h	2011-04-02 22:55:44.000000000 +0200
-@@ -68,6 +68,13 @@
+--- base/stdint_.h.orig	2014-01-19 18:50:30.490909000 +0100
++++ base/stdint_.h	2014-01-19 18:52:25.610827563 +0100
+@@ -70,6 +70,13 @@
     typedef unsigned long long uint64_t;
  #  define STDINT_TYPES_DEFINED
  # endif
@@ -33,6 +12,6 @@ Index: base/stdint_.h
 +#ifdef __FreeBSD__
 +#  define STDINT_TYPES_DEFINED
 +#endif
-    /* other archs may want to add defines here, 
+    /* other archs may want to add defines here,
        or use the fallbacks in std.h */
  #endif
