@@ -42,7 +42,7 @@ Release:      20140210
 Source0:      https://github.com/ivmai/libatomic_ops/archive/libatomic_ops-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, libtool, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
