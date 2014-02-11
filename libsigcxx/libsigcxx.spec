@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libsigcxx        2.2.10
+%define       V_libsigcxx        2.2.11
 %define       V_libsigcxx_major  2.2
 
 #   package information
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_libsigcxx}
-Release:      20120603
+Release:      20140211
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/libsigc++-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/libsigc++-%{version}.tar.xz
 Patch0:       libsigcxx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     libsigc++ implements a typesafe callback system for standard C++. It
