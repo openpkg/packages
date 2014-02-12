@@ -31,17 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typography
 License:      GPL
-Version:      0.97
-Release:      20131109
+Version:      1.00rc1
+Release:      20140212
 
 #   list of sources
 Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/ttfautohint-%{version}.tar.gz
+Patch0:       ttfautohint.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  freetype
-PreReq:       freetype
+BuildPreReq:  freetype, harfbuzz
+PreReq:       freetype, harfbuzz
 
 %description
     ttfautohint's goal is a 99% automated hinting process for web fonts,
@@ -56,6 +57,7 @@ PreReq:       freetype
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

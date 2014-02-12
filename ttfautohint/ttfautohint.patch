@@ -1,0 +1,12 @@
+Index: frontend/Makefile.in
+--- frontend/Makefile.in.orig	2014-02-07 09:12:09.000000000 +0100
++++ frontend/Makefile.in	2014-02-12 21:48:30.144295308 +0100
+@@ -734,7 +734,7 @@
+               -I$(top_srcdir)/gnulib/src \
+               $(FREETYPE_CPPFLAGS)
+ 
+-LDADD = $(top_builddir)/lib/libttfautohint.la \
++LDADD = $(top_builddir)/lib/libttfautohint.la -lharfbuzz \
+         $(top_builddir)/gnulib/src/libgnu.la \
+         $(LTLIBINTL) \
+         $(LTLIBTHREAD) \
