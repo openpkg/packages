@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20140215
+Release:      20140217
 
 #   package options
 %option       with_doc     no
