@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140217
+Release:      20140218
 
 #   list of sources
 Source0:      http://www.ff.iij4u.or.jp/~nrt/freeware/lv%{V_dist}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %track
     prog lv = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.ff.iij4u.or.jp/~nrt/lv/
         regex     = lv(__VER__)\.tar\.gz
     }
