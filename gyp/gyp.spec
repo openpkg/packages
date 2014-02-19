@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      BSD
 Version:      20140107
-Release:      20140107
+Release:      20140219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gyp/gyp-%{version}.tar.bz2
@@ -41,8 +41,8 @@ Patch0:       gyp.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  python
-PreReq:       python
+BuildPreReq:  python, python-setup
+PreReq:       python, python-setup
 
 %description
     Generate Your Project (GYP) is a build system for Unix.
