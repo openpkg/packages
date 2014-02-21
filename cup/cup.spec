@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      Open Source
-Version:      11a
-Release:      20080101
+Version:      11b
+Release:      20140221
 
 #   list of sources
 Source0:      http://www2.cs.tum.edu/projects/cup/java-cup-%{version}.jar
