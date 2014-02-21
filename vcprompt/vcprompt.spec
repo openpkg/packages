@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      1.2
-Release:      20131202
+Version:      1.2.1
+Release:      20140221
 
 #   list of sources
 Source0:      https://bitbucket.org/gward/vcprompt/downloads/vcprompt-%{version}.tar.gz
