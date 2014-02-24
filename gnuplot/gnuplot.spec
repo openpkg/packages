@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Diagram
 License:      GPL
-Version:      4.6.3
-Release:      20130419
+Version:      4.6.5
+Release:      20140224
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
