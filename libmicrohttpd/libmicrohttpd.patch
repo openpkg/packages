@@ -1,22 +1,12 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2013-10-19 16:45:15.000000000 +0200
-+++ src/Makefile.in	2013-10-19 22:57:18.947810103 +0200
-@@ -147,8 +147,7 @@
-   done | $(am__uniquify_input)`
- ETAGS = etags
- CTAGS = ctags
--DIST_SUBDIRS = include microhttpd microspdy spdy2http testspdy \
--	examples testcurl testzzuf .
-+DIST_SUBDIRS = include microhttpd microspdy spdy2http .
- DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
- am__relativize = \
-   dir0=`pwd`; \
-@@ -323,7 +322,7 @@
+--- src/Makefile.in.orig	2014-02-25 08:20:32.609549000 +0100
++++ src/Makefile.in	2014-02-25 20:15:07.399324455 +0100
+@@ -273,7 +273,7 @@
  @ENABLE_SPDY_TRUE@@HAVE_OPENSSL_TRUE@microspdy = microspdy \
  @ENABLE_SPDY_TRUE@@HAVE_OPENSSL_TRUE@	$(am__append_1) testspdy
  #endif
--SUBDIRS = include microhttpd $(microspdy) examples $(curltests) $(zzuftests) . 
-+SUBDIRS = include microhttpd $(microspdy) .
+-SUBDIRS = include platform microhttpd $(microspdy) examples $(curltests) $(zzuftests) .
++SUBDIRS = include platform microhttpd $(microspdy) .
  EXTRA_DIST = \
   datadir/cert-and-key.pem \
   datadir/cert-and-key-for-wireshark.pem \
