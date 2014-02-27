@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_grunt      0.4.2
-%define       V_grunt_snap 20140202
+%define       V_grunt_snap 20140227
 
 #   package information
 Name:         grunt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_grunt}
-Release:      20140202
+Release:      20140227
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/grunt/grunt-%{V_grunt}-%{V_grunt_snap}.tar.gz
