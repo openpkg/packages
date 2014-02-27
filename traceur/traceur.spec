@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_traceur      0.0.20
-%define       V_traceur_snap 20140209
+%define       V_traceur      0.0.25
+%define       V_traceur_snap 20140227
 
 #   package information
 Name:         traceur
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_traceur}
-Release:      20140209
+Release:      20140227
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traceur/traceur-%{V_traceur}-%{V_traceur_snap}.tar.gz
