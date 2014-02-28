@@ -1,7 +1,15 @@
 Index: configure
 --- configure.orig	2012-11-06 20:21:37.000000000 +0100
-+++ configure	2014-02-09 18:59:45.610533905 +0100
-@@ -5015,9 +5015,6 @@
++++ configure	2014-02-28 18:19:29.603893883 +0100
+@@ -4348,7 +4348,6 @@
+ 
+     # first, try -R
+     SAVE_LDFLAGS="${LDFLAGS}"
+-    LDFLAGS="-R /usr/lib"
+     cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -5015,9 +5014,6 @@
  
  fi
  
@@ -11,7 +19,7 @@ Index: configure
  
  
  # Check whether --with-purecov was given.
-@@ -6423,22 +6420,6 @@
+@@ -6423,22 +6419,6 @@
  
  	saved_LIBS=$LIBS
  	    for dbname in ${with_bdb} \
@@ -34,7 +42,7 @@ Index: configure
  	        db
  	      do
  	    LIBS="$saved_LIBS -l$dbname"
-@@ -6543,6 +6524,54 @@
+@@ -6543,6 +6523,54 @@
  rm -f core conftest.err conftest.$ac_objext conftest_ipa8_conftest.oo \
        conftest$ac_exeext conftest.$ac_ext
          fi
@@ -89,7 +97,7 @@ Index: configure
  	LIBS=$saved_LIBS
  
  	LDFLAGS=$BDB_SAVE_LDFLAGS
-@@ -7250,22 +7279,6 @@
+@@ -7250,22 +7278,6 @@
  
  	saved_LIBS=$LIBS
  	    for dbname in ${with_bdb} \
@@ -112,7 +120,7 @@ Index: configure
  	        db
  	      do
  	    LIBS="$saved_LIBS -l$dbname"
-@@ -7370,6 +7383,54 @@
+@@ -7370,6 +7382,54 @@
  rm -f core conftest.err conftest.$ac_objext conftest_ipa8_conftest.oo \
        conftest$ac_exeext conftest.$ac_ext
          fi
@@ -167,9 +175,33 @@ Index: configure
  	LIBS=$saved_LIBS
  
  	LDFLAGS=$BDB_SAVE_LDFLAGS
+@@ -14591,9 +14651,9 @@
+ $as_echo "$as_me: WARNING: SQLite Library not found" >&2;}; true;;
+     *)
+      if test -d ${with_sqlite}/lib; then
+-         LIB_SQLITE="-L${with_sqlite}/lib -R${with_sqlite}/lib"
++         LIB_SQLITE="-L${with_sqlite}/lib"
+      else
+-         LIB_SQLITE="-L${with_sqlite} -R${with_sqlite}"
++         LIB_SQLITE="-L${with_sqlite}"
+      fi
+ 
+      LIB_SQLITE_DIR=$LIB_SQLITE
+@@ -14721,9 +14781,9 @@
+ $as_echo "$as_me: WARNING: SQLite3 Library not found" >&2;}; true;;
+     *)
+      if test -d ${with_sqlite3}/lib; then
+-         LIB_SQLITE3="-L${with_sqlite3}/lib -R${with_sqlite3}/lib"
++         LIB_SQLITE3="-L${with_sqlite3}/lib"
+      else
+-         LIB_SQLITE3="-L${with_sqlite3} -R${with_sqlite3}"
++         LIB_SQLITE3="-L${with_sqlite3}"
+      fi
+ 
+      LIB_SQLITE3_DIR=$LIB_SQLITE3
 Index: lib/server.c
 --- lib/server.c.orig	2012-10-12 16:05:48.000000000 +0200
-+++ lib/server.c	2014-02-09 19:01:48.110471084 +0100
++++ lib/server.c	2014-02-28 18:18:37.974427670 +0100
 @@ -610,16 +610,8 @@
          return SASL_CONTINUE;
      }
@@ -191,7 +223,7 @@ Index: lib/server.c
  
 Index: plugins/sql.c
 --- plugins/sql.c.orig	2012-01-28 00:31:36.000000000 +0100
-+++ plugins/sql.c	2014-02-09 19:03:08.251498606 +0100
++++ plugins/sql.c	2014-02-28 18:18:37.974427670 +0100
 @@ -150,9 +150,15 @@
  	return -1;
      }
@@ -455,7 +487,7 @@ Index: plugins/sql.c
      }
 Index: sample/client.c
 --- sample/client.c.orig	2012-01-28 00:31:36.000000000 +0100
-+++ sample/client.c	2014-02-09 18:57:36.610577278 +0100
++++ sample/client.c	2014-02-28 18:18:37.974427670 +0100
 @@ -138,13 +138,11 @@
      return SASL_OK;
  }
@@ -482,7 +514,7 @@ Index: sample/client.c
  
 Index: sample/sample-client.c
 --- sample/sample-client.c.orig	2012-01-28 00:31:36.000000000 +0100
-+++ sample/sample-client.c	2014-02-09 18:57:36.610577278 +0100
++++ sample/sample-client.c	2014-02-28 18:18:37.974427670 +0100
 @@ -245,13 +245,11 @@
    return SASL_OK;
  }
@@ -518,7 +550,7 @@ Index: sample/sample-client.c
      if (*original)
 Index: saslauthd/Makefile.am
 --- saslauthd/Makefile.am.orig	2012-01-28 00:31:36.000000000 +0100
-+++ saslauthd/Makefile.am	2014-02-09 18:57:36.610577278 +0100
++++ saslauthd/Makefile.am	2014-02-28 18:18:37.974427670 +0100
 @@ -36,4 +36,4 @@
  
  install-data-local: saslauthd.8
@@ -526,8 +558,8 @@ Index: saslauthd/Makefile.am
 -	$(INSTALL_DATA) $(srcdir)/saslauthd.8 $(DESTDIR)$(mandir)/man8/saslauthd.8
 +	$(INSTALL_DATA) $(srcdir)/saslauthd.mdoc $(DESTDIR)$(mandir)/man8/saslauthd.8
 Index: saslauthd/Makefile.in
---- saslauthd/Makefile.in.orig	2014-02-09 18:57:36.610577000 +0100
-+++ saslauthd/Makefile.in	2014-02-09 19:03:45.210744460 +0100
+--- saslauthd/Makefile.in.orig	2012-11-06 20:21:45.000000000 +0100
++++ saslauthd/Makefile.in	2014-02-28 18:18:37.974427670 +0100
 @@ -722,7 +722,7 @@
  
  install-data-local: saslauthd.8
@@ -539,7 +571,7 @@ Index: saslauthd/Makefile.in
  # Otherwise a system limit (for SysV at least) may be exceeded.
 Index: saslauthd/lak.c
 --- saslauthd/lak.c.orig	2012-10-12 16:05:48.000000000 +0200
-+++ saslauthd/lak.c	2014-02-09 18:57:36.610577278 +0100
++++ saslauthd/lak.c	2014-02-28 18:18:37.974427670 +0100
 @@ -47,6 +47,7 @@
  #include <crypt.h>
  #endif
