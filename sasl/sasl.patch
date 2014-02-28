@@ -1,14 +1,6 @@
 Index: configure
 --- configure.orig	2012-11-06 20:21:37.000000000 +0100
 +++ configure	2014-02-28 18:19:29.603893883 +0100
-@@ -4348,7 +4348,6 @@
- 
-     # first, try -R
-     SAVE_LDFLAGS="${LDFLAGS}"
--    LDFLAGS="-R /usr/lib"
-     cat >conftest.$ac_ext <<_ACEOF
- /* confdefs.h.  */
- _ACEOF
 @@ -5015,9 +5014,6 @@
  
  fi
