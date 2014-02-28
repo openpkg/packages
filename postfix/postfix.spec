@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20140116
+Release:      20140228
 
 #   package options
 %option       with_fsl       yes
@@ -196,8 +196,9 @@ Conflicts:    exim, sendmail, ssmtp
     AUXLIBS="$AUXLIBS -lsasl2 -lcrypt"
     if [ -f /usr/lib/libdl.so -o -f /usr/lib/libdl.a ]; then
         AUXLIBS="$AUXLIBS -ldl"
-    fi
-    if [ -f /usr/lib64/libdl.so -o -f /usr/lib64/libdl.a ]; then
+    elif [ -f /usr/lib64/libdl.so -o -f /usr/lib64/libdl.a ]; then
+        AUXLIBS="$AUXLIBS -ldl"
+    elif [ -f /lib/x86_64-linux-gnu/libdl.so.2 -o -f /lib/x86_64-linux-gnu/libdl.a ]; then
         AUXLIBS="$AUXLIBS -ldl"
     fi
 %endif
