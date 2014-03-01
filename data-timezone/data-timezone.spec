@@ -24,18 +24,18 @@
 #   package information
 Name:         data-timezone
 Summary:      Data: Timezones
-URL:          http://www.openpkg.org/
+URL:          http://www.iana.org/time-zones
 Vendor:       OpenPKG
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Data
 License:      Open Source
-Version:      2011h
-Release:      20110731
+Version:      2013i
+Release:      20140301
 
 #   list of sources
-Source0:      ftp://elsie.nci.nih.gov/pub/tzdata%{version}.tar.gz
+Source0:      http://www.iana.org/time-zones/repository/releases/tzdata%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog data-timezone = {
         version   = %{version}
-        url       = ftp://elsie.nci.nih.gov/pub/
+        url       = http://www.iana.org/time-zones
         regex     = tzdata(__VER__)\.tar\.gz
     }
 
