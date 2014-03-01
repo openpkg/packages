@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      5.1
-Release:      20110624
+Version:      5.2
+Release:      20140301
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.kernel.org/pub/software/network/tftp/tftp-hpa-%{version}.tar.gz
+Source0:      http://www.kernel.org/pub/software/network/tftp/tftp-hpa/tftp-hpa-%{version}.tar.gz
 Source1:      tftpd.remap
 Source2:      rc.tftp
 Source3:      fsl.tftp
@@ -61,7 +61,7 @@ PreReq:       fsl
 %track
     prog tftp = {
         version   = %{version}
-        url       = http://www.kernel.org/pub/software/network/tftp/
+        url       = http://www.kernel.org/pub/software/network/tftp/tftp-hpa/
         regex     = tftp-hpa-(__VER__)\.tar\.gz
     }
 
