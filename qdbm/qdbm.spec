@@ -24,15 +24,15 @@
 #   package information
 Name:         qdbm
 Summary:      Quick Database Manager
-URL:          http://qdbm.sourceforge.net/
+URL:          http://fallabs.com/qdbm/
 Vendor:       Mikio Hirabayashi
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      LGPL
-Version:      1.8.77
-Release:      20080101
+Version:      1.8.78
+Release:      20140301
 
 #   package options
 %option       with_ndbm  no
@@ -40,7 +40,7 @@ Release:      20080101
 %option       with_cxx   no
 
 #   list of sources
-Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz
+Source0:      http://fallabs.com/qdbm/qdbm-%{version}.tar.gz
 Patch0:       qdbm.patch
 
 #   build information
@@ -66,7 +66,7 @@ BuildPreReq:  gcc::with_cxx = yes
 %track
     prog qdbm = {
         version   = %{version}
-        url       = http://qdbm.sourceforge.net/
+        url       = http://fallabs.com/qdbm/
         regex     = qdbm-(__VER__)\.tar\.gz
     }
 
