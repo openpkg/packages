@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.37
-%define       V_dist   3.37
-%define       V_subdir 3.37
+%define       V_opkg   3.51
+%define       V_dist   3.51
+%define       V_subdir 3.51
 
 #   package information
 Name:         data-isocodes
@@ -37,14 +37,14 @@ Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20120630
+Release:      20140301
 
 #   list of sources
-Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.orig.tar.bz2
+Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.orig.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     This data collection packages provides data files for:
