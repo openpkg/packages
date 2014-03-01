@@ -25,7 +25,7 @@
 %define       V_new        2.5.38
 %define       V_old        2.5.4a
 %define       V_old_maj    2.5.4
-%define       V_reflex     20100906
+%define       V_reflex     20131209
 
 #   package information
 Name:         flex
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20140213
+Release:      20140301
 
 #   package options
 %option       with_old     no
@@ -105,6 +105,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, m4
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
           --infodir=%{l_prefix}/info \
+          --disable-shared \
           --disable-nls
       cp -p doc/flex.1 doc/flex.1.saved
       %{l_make} %{l_mflags}
