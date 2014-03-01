@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        WHOIS
 License:      GPL
-Version:      5.0.14
-Release:      20111226
+Version:      5.1.1
+Release:      20140301
 
 #   list of sources
-Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, perl
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     A client for querying the WHOIS databases of over 60 top-level domains.
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog whois = {
         version   = %{version}
         url       = http://ftp.debian.org/debian/pool/main/w/whois/
-        regex     = whois_(__VER__)\.tar\.gz
+        regex     = whois_(__VER__)\.tar\.xz
     }
 
 %prep
@@ -59,7 +59,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %build
     %{l_shtool} subst -e "s;perl;%{l_prefix}/bin/perl;" Makefile
-
     ldflags=""
     case "%{l_platform -t}" in
         *-sunos* )
@@ -73,7 +72,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
                 config.h
             ;;
     esac
-
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
