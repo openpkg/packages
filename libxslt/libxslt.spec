@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      1.1.26
-Release:      20090925
+Version:      1.1.28
+Release:      20140301
 
 #   package options
 %option       with_regexp  no
