@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      GPL
-Version:      0.97.8
-Release:      20130423
+Version:      0.98.1
+Release:      20140301
 
 #   package options
 %option       with_milter  no
@@ -111,8 +111,7 @@ PreReq:       milter
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   install default configuration
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/clamav
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/*
     %{l_shtool} install -c -m 644 \
         -e 's;^\(Example\);#\1;' \
         -e 's;^#\(LogFile\) /.*;\1 %{l_prefix}/var/clamav/clamd.log;' \
@@ -122,15 +121,15 @@ PreReq:       milter
         -e 's;^#\(FixStaleSocket.*\);\1;' \
         -e 's;^#\(DatabaseDirectory\).*;\1 %{l_prefix}/share/clamav;' \
         -e 's;^#\(User\).*;\1 %{l_rusr};' \
-        etc/clamd.conf \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/
+        etc/clamd.conf.sample \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/clamd.conf
     %{l_shtool} install -c -m 644 \
         -e 's;^\(Example\);#\1;' \
         -e 's;^#\(DatabaseDirectory\).*;\1 %{l_prefix}/share/clamav;' \
         -e 's;^#\(UpdateLogFile\).*;\1 %{l_prefix}/var/clamav/freshclam.log;' \
         -e 's;^#\(NotifyClamd\).*;\1 %{l_prefix}/etc/clamav/clamd.conf;' \
-        etc/freshclam.conf \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/
+        etc/freshclam.conf.sample \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/freshclam.conf
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
