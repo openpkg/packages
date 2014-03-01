@@ -2,8 +2,8 @@ This patch documents two implemented and classical command
 line options "-v" and "-x". It is derived from Debian GNU/Linux.
 
 Index: doc/bash.1
---- doc/bash.1.orig	2011-01-16 21:31:39.000000000 +0100
-+++ doc/bash.1	2011-02-21 18:56:01.000000000 +0100
+--- doc/bash.1.orig	2014-02-06 15:03:52.000000000 +0100
++++ doc/bash.1	2014-03-01 12:28:01.673970389 +0100
 @@ -117,6 +117,12 @@
  This option allows the positional parameters to be set
  when invoking an interactive shell.
@@ -20,48 +20,11 @@ Index: doc/bash.1
 
 -----------------------------------------------------------------------------
 
-Port to HP-UX 11i and similar less smart platforms.
-
-Index: configure
---- configure.orig	2011-02-07 23:03:22.000000000 +0100
-+++ configure	2011-02-21 18:56:01.000000000 +0100
-@@ -2202,6 +2202,7 @@
- *-beos*)	opt_bash_malloc=no ;;	# they say it's suitable
- *-cygwin*)	opt_bash_malloc=no ;;	# Cygnus's CYGWIN environment
- *-opennt*|*-interix*)	opt_bash_malloc=no ;;	# Interix, now owned by Microsoft
-+*-hpux*)	opt_bash_malloc=no ;;	# HP HP-UX
- esac
- 
- # memory scrambling on free()
-@@ -2270,7 +2271,7 @@
- 
- else
- 	MALLOC_LIB=
--	MALLOC_LIBRARY=
-+	MALLOC_LIBRARY=dummy
- 	MALLOC_LDFLAGS=
- 	MALLOC_DEP=
- fi
-Index: syntax.h
---- syntax.h.orig	2009-01-04 20:32:42.000000000 +0100
-+++ syntax.h	2011-02-21 18:56:01.000000000 +0100
-@@ -21,6 +21,8 @@
- #ifndef _SYNTAX_H_
- #define _SYNTAX_H_
- 
-+#include "config.h"
-+
- /* Defines for use by mksyntax.c */
- 
- #define slashify_in_quotes "\\`$\"\n"
-
------------------------------------------------------------------------------
-
 This adds the OpenPKG packaging brand.
 
 Index: version.c
---- version.c.orig	2011-01-28 17:32:36.000000000 +0100
-+++ version.c	2011-02-21 18:56:01.000000000 +0100
+--- version.c.orig	2013-03-10 18:20:13.000000000 +0100
++++ version.c	2014-03-01 12:28:01.673970389 +0100
 @@ -83,7 +83,7 @@
  show_shell_version (extended)
       int extended;
@@ -77,12 +40,12 @@ Index: version.c
 Ensure that Autoconf and friends are not run.
 
 Index: Makefile.in
---- Makefile.in.orig	2010-12-01 01:22:42.000000000 +0100
-+++ Makefile.in	2011-02-21 18:56:01.000000000 +0100
-@@ -711,7 +711,6 @@
+--- Makefile.in.orig	2014-03-01 12:28:01.673970000 +0100
++++ Makefile.in	2014-03-01 12:28:12.774181498 +0100
+@@ -728,7 +728,6 @@
  
  # comment out for distribution
- $(srcdir)/configure:	$(srcdir)/configure.in $(srcdir)/aclocal.m4 $(srcdir)/config.h.in
+ $(srcdir)/configure:	$(srcdir)/configure.ac $(srcdir)/aclocal.m4 $(srcdir)/config.h.in
 -	cd $(srcdir) && autoconf
  
  # for chet
@@ -94,8 +57,8 @@ Fix Bash getcwd(3) run-time issue seen on Solaris where size argument
 of 0 does not malloc buffer as expected by Bash code.
 
 Index: builtins/common.c
---- builtins/common.c.orig	2011-01-05 23:51:26.000000000 +0100
-+++ builtins/common.c	2011-02-21 18:56:01.000000000 +0100
+--- builtins/common.c.orig	2012-02-15 22:44:07.000000000 +0100
++++ builtins/common.c	2014-03-01 12:28:01.684059100 +0100
 @@ -553,10 +553,11 @@
  
    if (the_current_working_directory == 0)
@@ -116,8 +79,8 @@ Index: builtins/common.c
 Fix building under Linux.
 
 Index: externs.h
---- externs.h.orig	2010-11-30 02:59:20.000000000 +0100
-+++ externs.h	2011-02-21 18:56:01.000000000 +0100
+--- externs.h.orig	2014-01-02 20:58:20.000000000 +0100
++++ externs.h	2014-03-01 12:28:01.684059100 +0100
 @@ -25,6 +25,7 @@
  #  define _EXTERNS_H_
  
