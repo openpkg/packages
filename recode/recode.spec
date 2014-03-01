@@ -32,10 +32,10 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      3.6
-Release:      20110731
+Release:      20140301
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/recode/recode-%{version}.tar.gz
+Source0:      https://github.com/pinard/Recode/archive/v%{version}.tar.gz
 Patch0:       recode.patch
 
 #   build information
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q
+    %setup -q -n Recode-%{version}
     %patch -p0
     %{l_prefix}/bin/config install
 
