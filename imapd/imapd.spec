@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.4.16
-Release:      20120603
+Version:      2.4.17
+Release:      20140301
 
 #   package options
 %option       with_fsl           yes
