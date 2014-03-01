@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2013-06-02 00:01:24.000000000 +0200
-+++ auth1.c	2013-11-09 12:46:31.702452270 +0100
++++ auth1.c	2014-02-01 11:23:56.974724015 +0100
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -50,7 +50,7 @@ Index: auth1.c
  
 Index: auth2.c
 --- auth2.c.orig	2013-06-01 23:41:51.000000000 +0200
-+++ auth2.c	2013-11-09 12:46:31.711707642 +0100
++++ auth2.c	2014-02-01 11:23:56.974724015 +0100
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -99,9 +99,9 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2013-07-20 05:21:53.000000000 +0200
-+++ servconf.c	2013-11-09 12:46:53.581918299 +0100
-@@ -153,6 +153,9 @@
+--- servconf.c.orig	2013-12-07 01:24:02.000000000 +0100
++++ servconf.c	2014-02-01 11:23:56.974724015 +0100
+@@ -154,6 +154,9 @@
  	options->ip_qos_interactive = -1;
  	options->ip_qos_bulk = -1;
  	options->version_addendum = NULL;
@@ -111,7 +111,7 @@ Index: servconf.c
  }
  
  void
-@@ -346,6 +349,9 @@
+@@ -351,6 +354,9 @@
  	sKexAlgorithms, sIPQoS, sVersionAddendum,
  	sAuthorizedKeysCommand, sAuthorizedKeysCommandUser,
  	sAuthenticationMethods, sHostKeyAgent,
@@ -121,7 +121,7 @@ Index: servconf.c
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -476,6 +482,9 @@
+@@ -482,6 +488,9 @@
  	{ "authorizedkeyscommanduser", sAuthorizedKeysCommandUser, SSHCFG_ALL },
  	{ "versionaddendum", sVersionAddendum, SSHCFG_GLOBAL },
  	{ "authenticationmethods", sAuthenticationMethods, SSHCFG_ALL },
@@ -131,7 +131,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1614,6 +1623,26 @@
+@@ -1639,6 +1648,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,9 +159,9 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2013-07-20 05:21:53.000000000 +0200
-+++ servconf.h	2013-11-09 12:46:31.711707642 +0100
-@@ -184,6 +184,14 @@
+--- servconf.h.orig	2013-12-05 04:07:28.000000000 +0100
++++ servconf.h	2014-02-01 11:23:56.974724015 +0100
+@@ -185,6 +185,14 @@
  
  	u_int	num_auth_methods;
  	char   *auth_methods[MAX_AUTH_METHODS];
@@ -177,8 +177,8 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2013-07-20 05:21:53.000000000 +0200
-+++ sshd_config.5	2013-11-09 12:46:31.711707642 +0100
+--- sshd_config.5.orig	2013-12-18 07:47:03.000000000 +0100
++++ sshd_config.5	2014-02-01 11:23:56.974724015 +0100
 @@ -103,6 +103,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
