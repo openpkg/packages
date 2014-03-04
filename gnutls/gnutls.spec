@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  3.2
-%define       V_dist  3.2.9
+%define       V_dist  3.2.12
 
 #   package information
 Name:         gnutls
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      %{V_dist}
-Release:      20140126
+Release:      20140304
 
 #   package options
 %option       with_cxx   no
