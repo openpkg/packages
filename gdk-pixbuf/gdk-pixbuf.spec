@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_major 2.30
-%define       V_minor 5
+%define       V_minor 6
 
 #   package information
 Name:         gdk-pixbuf
@@ -36,14 +36,16 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20140218
+Release:      20140304
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, glib, png, jpeg, tiff, make, gcc
-PreReq:       OpenPKG, openpkg >= 20120101, glib, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  glib, png, jpeg, tiff
+PreReq:       glib, png, jpeg, tiff
 
 %description
     The Gtk/Gdk pixel buffer library for reading images.
@@ -68,9 +70,6 @@ PreReq:       OpenPKG, openpkg >= 20120101, glib, png, jpeg, tiff
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --without-x \
-        --with-glib-prefix=%{l_prefix} \
-        --without-gtk-prefix \
         --disable-gtk-doc \
         --enable-shared
     %{l_shtool} subst \
