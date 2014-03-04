@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.3.0
-%define       V_dist 2.3.0
+%define       V_opkg 2.3.1
+%define       V_dist 2.3.1
 
 #   package information
 Name:         scons
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20130304
+Release:      20140304
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/scons/scons-%{V_dist}.tar.gz
