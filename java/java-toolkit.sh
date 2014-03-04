@@ -40,8 +40,17 @@ determine_variables () {
             JAVA_HOME=`echo ".$entry" | awk '{ print $3; }'`
         fi
     elif [ ".$JAVA_PLATFORM" != . ] && [ ".$JAVA_HOME" != . ]; then
-        #   use user supplied platform
-        :
+        #   use user supplied platform (but optionally extend with version)
+        case "$JAVA_PLATFORM" in
+            *-*-[0-9]* )
+                ;;
+            * )
+                version=`($JAVA_HOME/bin/java -version 2>&1; echo "") 2>/dev/null | \
+                    grep "^java version" | sed -e '1q' | \
+                    sed -e 's;^;X;' -e 's;^X.*"\([0-9][0-9.]*\)".*$;\1;' -e 's;^X.*;0.0.0;'`
+                JAVA_PLATFORM="$JAVA_PLATFORM-$version"
+                ;;
+        esac
     fi
 }
 
