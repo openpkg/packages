@@ -1,7 +1,7 @@
 Index: builds/unix/freetype-config.in
---- builds/unix/freetype-config.in.orig	2013-11-12 13:33:36.000000000 +0100
-+++ builds/unix/freetype-config.in	2013-12-09 19:57:39.152029874 +0100
-@@ -119,20 +119,20 @@
+--- builds/unix/freetype-config.in.orig	2014-03-02 22:47:52.051066000 +0100
++++ builds/unix/freetype-config.in	2014-03-07 20:48:32.016128556 +0100
+@@ -124,20 +124,20 @@
  fi
  
  if test "$echo_ft_version" = "yes" ; then
@@ -27,8 +27,8 @@ Index: builds/unix/freetype-config.in
  fi
  
 Index: builds/unix/freetype2.in
---- builds/unix/freetype2.in.orig	2013-11-12 13:53:44.000000000 +0100
-+++ builds/unix/freetype2.in	2013-12-09 19:58:02.131916193 +0100
+--- builds/unix/freetype2.in.orig	2014-03-02 18:00:45.527427000 +0100
++++ builds/unix/freetype2.in	2014-03-07 20:48:32.016128556 +0100
 @@ -1,7 +1,7 @@
  prefix="%prefix%"
  exec_prefix="%exec_prefix%"
@@ -37,19 +37,20 @@ Index: builds/unix/freetype2.in
 +includedir="%includedir%/freetype"
  
  Name: FreeType 2
- Description: A free, high-quality, and portable font engine.
+ URL: http://freetype.org
 Index: builds/unix/install.mk
---- builds/unix/install.mk.orig	2013-11-13 09:38:30.000000000 +0100
-+++ builds/unix/install.mk	2013-12-09 19:59:01.002083948 +0100
-@@ -31,27 +31,23 @@
+--- builds/unix/install.mk.orig	2014-03-07 20:48:32.016128000 +0100
++++ builds/unix/install.mk	2014-03-07 20:52:02.085945046 +0100
+@@ -31,7 +31,7 @@
  install: $(PROJECT_LIBRARY)
  	$(MKINSTALLDIRS) $(DESTDIR)$(libdir)                      \
                           $(DESTDIR)$(libdir)/pkgconfig            \
 -                         $(DESTDIR)$(includedir)/freetype2/config \
 +                         $(DESTDIR)$(includedir)/freetype/config \
                           $(DESTDIR)$(bindir)                      \
-                          $(DESTDIR)$(datadir)/aclocal
- 	$(LIBTOOL) --mode=install $(INSTALL)                             \
+                          $(DESTDIR)$(datadir)/aclocal             \
+                          $(DESTDIR)$(mandir)/man1
+@@ -39,20 +39,16 @@
                                    $(PROJECT_LIBRARY) $(DESTDIR)$(libdir)
  	-for P in $(PUBLIC_H) ; do                  \
            $(INSTALL_DATA)                           \

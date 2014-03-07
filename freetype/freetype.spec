@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.5.2
-Release:      20131209
+Version:      2.5.3
+Release:      20140307
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
+Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
 Patch0:       freetype.patch
 
 #   build information
@@ -70,6 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --without-png \
         --without-zlib \
         --without-bzip2 \
