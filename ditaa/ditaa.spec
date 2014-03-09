@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 0_8
-%define       V_opkg 0.8
+%define       V_dist 0_9
+%define       V_opkg 0.9
 
 #   package information
 Name:         ditaa
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090411
+Release:      20140309
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ditaa/ditaa%{V_dist}.jar
+Source0:      http://switch.dl.sourceforge.net/ditaa/ditaa%{V_dist}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     }
 
 %prep
-    %setup -q -c -T
+    %setup -q -c
 
 %build
 
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa
     %{l_shtool} install -c -m 644 \
-        %{SOURCE ditaa%{V_dist}.jar} $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa/ditaa.jar
+        ditaa%{V_dist}.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa/ditaa.jar
     ( echo "#!/bin/sh"
       echo "exec %{l_prefix}/bin/java -Vsun-jdk -jar %{l_prefix}/libexec/ditaa/ditaa.jar \"\$@\""
     ) >ditaa
