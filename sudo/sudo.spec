@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
-Version:      1.8.9p5
-Release:      20140205
+Version:      1.8.10
+Release:      20140310
 
 #   package options
 %option       with_fsl    yes
@@ -127,7 +127,7 @@ PreReq:       openldap
         --with-plugindir=%{l_prefix}/libexec/sudo/plugin \
         --with-noexec=%{l_prefix}/libexec/sudo/helper/sudo_noexec.so \
         --with-logpath=%{l_prefix}/var/sudo/sudo.log \
-        --with-timedir=%{l_prefix}/var/sudo \
+        --with-rundir=%{l_prefix}/var/sudo \
         --enable-zlib=%{l_prefix} \
 %if "%{with_fsl}" == "yes"
         --with-logging=syslog \
