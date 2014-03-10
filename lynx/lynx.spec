@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   2.8.8
-%define       V_dist   2.8.8
+%define       V_opkg   2.8.8.2
+%define       V_dist   2.8.8rel.2
 %define       V_subdir 2-8-8
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140215
+Release:      20140310
 
 #   package options
 %option       with_ssl  yes
