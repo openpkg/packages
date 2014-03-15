@@ -20,3 +20,51 @@ Index: autoconf/ExportMap.map
  		__progname;
  		environ;
  
+Index: lib/Transforms/Makefile
+--- lib/Transforms/Makefile.orig	2013-01-28 02:35:51.000000000 +0100
++++ lib/Transforms/Makefile	2014-03-14 20:23:46.766185131 +0100
+@@ -8,7 +8,7 @@
+ ##===----------------------------------------------------------------------===##
+ 
+ LEVEL = ../..
+-PARALLEL_DIRS = Utils Instrumentation Scalar InstCombine IPO Vectorize Hello ObjCARC
++PARALLEL_DIRS = Utils Instrumentation Scalar InstCombine IPO Vectorize ObjCARC
+ 
+ include $(LEVEL)/Makefile.config
+ 
+Index: tools/lto/Makefile
+--- tools/lto/Makefile.orig	2013-11-11 21:08:24.000000000 +0100
++++ tools/lto/Makefile	2014-03-14 22:45:41.087487987 +0100
+@@ -11,8 +11,6 @@
+ LIBRARYNAME := LTO
+ LINK_COMPONENTS := all-targets ipo scalaropts linker bitreader bitwriter \
+                    lto mcdisassembler vectorize
+-LINK_LIBS_IN_SHARED := 1
+-SHARED_LIBRARY := 1
+ 
+ EXPORTED_SYMBOL_FILE = $(PROJ_SRC_DIR)/lto.exports
+ 
+Index: tools/bugpoint-passes/Makefile
+--- tools/bugpoint-passes/Makefile.orig	2011-10-18 21:27:24.000000000 +0200
++++ tools/bugpoint-passes/Makefile	2014-03-14 23:34:58.833373824 +0100
+@@ -9,7 +9,6 @@
+ 
+ LEVEL := ../..
+ LIBRARYNAME := BugpointPasses
+-LOADABLE_MODULE := 1
+ USEDLIBS :=
+ 
+ # If we don't need RTTI or EH, there's no reason to export anything
+Index: tools/clang/tools/libclang/Makefile
+--- tools/clang/tools/libclang/Makefile.orig	2013-10-29 14:01:41.000000000 +0100
++++ tools/clang/tools/libclang/Makefile	2014-03-15 00:41:21.802044624 +0100
+@@ -12,9 +12,6 @@
+ 
+ EXPORTED_SYMBOL_FILE = $(PROJ_SRC_DIR)/libclang.exports
+ 
+-LINK_LIBS_IN_SHARED = 1
+-SHARED_LIBRARY = 1
+-
+ include $(CLANG_LEVEL)/../../Makefile.config
+ LINK_COMPONENTS := $(TARGETS_TO_BUILD) asmparser bitreader support mc option
+ USEDLIBS = clangIndex.a clangFrontend.a clangDriver.a \

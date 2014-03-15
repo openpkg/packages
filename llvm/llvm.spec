@@ -31,16 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      3.0
-Release:      20111203
+Version:      3.4
+Release:      20140315
 
 #   list of sources
-Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tar.gz
-Source1:      http://llvm.org/releases/%{version}/clang-%{version}.tar.gz
+Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.src.tar.gz
+Source1:      http://llvm.org/releases/%{version}/clang-%{version}.src.tar.gz
+Source2:      http://llvm.org/releases/%{version}/compiler-rt-%{version}.src.tar.gz
 Patch0:       llvm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, perl
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libexecinfo
 PreReq:       libexecinfo
@@ -69,9 +70,11 @@ PreReq:       libexecinfo
     }
 
 %prep
-    %setup -q -n llvm-%{version}.src
-    %setup -q -n llvm-%{version}.src -T -D -a 1
-    mv clang-%{version}.src tools/clang
+    %setup -q -n llvm-%{version}
+    %setup -q -n llvm-%{version} -T -D -a 1
+    %setup -q -n llvm-%{version} -T -D -a 2
+    mv clang-%{version} tools/clang
+    mv compiler-rt-%{version} projects/compiler-rt
     %patch -p0
 
 %build
