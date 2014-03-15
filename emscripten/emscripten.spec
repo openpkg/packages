@@ -63,7 +63,7 @@ PreReq:       llvm, node, python
 %build
     #   fix paths to Python
     %{l_shtool} subst \
-        -e 's;#!/usr/bin/env python2;%{l_prefix}/bin/python;' \
+        -e 's;#!/usr/bin/env python2;#!%{l_prefix}/bin/python;' \
         em++ em-config emar emcc emconfigure emlink.py emmake emranlib emscons emscripten.py
 
     #   remove unneccessary parts
