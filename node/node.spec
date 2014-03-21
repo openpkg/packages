@@ -74,6 +74,7 @@ PreReq:       openssl, libexecinfo, v8, zlib
     %patch -p0
 
 %build
+    #   ensure the right Node executable is used
     %{l_shtool} subst \
         -e 's;/usr/bin/env node;%{l_prefix}/bin/node;g' \
         deps/npm/cli.js \
@@ -82,8 +83,8 @@ PreReq:       openssl, libexecinfo, v8, zlib
         deps/npm/node_modules/semver/bin/semver \
         deps/npm/node_modules/which/bin/which \
         deps/npm/node_modules/nopt/bin/nopt.js
-    %{l_shtool} subst %{l_value -s -a} \
-        deps/npm/node_modules/node-gyp/lib/node-gyp.js
+
+    #   configure program
     libs="-lexecinfo"
     case "%{l_platform -t} " in
         *-linux* ) libs="$libs -ldl" ;;
@@ -107,15 +108,22 @@ PreReq:       openssl, libexecinfo, v8, zlib
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   post-installation strip-down
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/dtrace
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/systemtap
+
+    #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
         %{l_gzip} -d -c %{SOURCE0} | %{l_tar} xf -
         mv node-v%{version} %{version}
@@ -123,6 +131,8 @@ PreReq:       openssl, libexecinfo, v8, zlib
         rm -rf deps/npm/node_modules/node-gyp/gyp/test
         echo "9" >installVersion
     ) || exit $?
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
