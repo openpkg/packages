@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_node  0.11.12
+%define       V_npm   1.4.6
+
 #   package information
 Name:         node
 Summary:      Node JavaScript Server
@@ -31,11 +35,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      0.11.12
-Release:      20140314
+Version:      %{V_node}
+Release:      20140321
 
 #   list of sources
-Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
+Source0:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.gz
+Source1:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
 Patch0:       node.patch
 
 #   build information
@@ -50,14 +55,22 @@ PreReq:       openssl, libexecinfo, v8, zlib
     JavaScript virtual machine.
 
 %track
-    prog node = {
-        version   = %{version}
-        url       = http://nodejs.org/
+    prog node:node = {
+        version   = %{V_node}
+        url       = http://nodejs.org/download/
         regex     = node-v(__VER__)\.tar\.gz
+    }
+    prog node:npm = {
+        version   = %{V_npm}
+        url       = https://github.com/npm/npm/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n node-v%{version}
+    %setup -q -n node-v%{V_node}
+    %setup -q -n node-v%{V_node} -T -D -a 1
+    rm -rf deps/npm
+    mv npm-%{V_npm} deps/npm
     %patch -p0
 
 %build
@@ -100,10 +113,9 @@ PreReq:       openssl, libexecinfo, v8, zlib
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/npm/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/npm/man/man3
-    %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/dtrace
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/systemtap
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
         %{l_gzip} -d -c %{SOURCE0} | %{l_tar} xf -
         mv node-v%{version} %{version}
