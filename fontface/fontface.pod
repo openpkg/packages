@@ -38,6 +38,7 @@ B<fontface>
 [B<--fontfixname> I<path-to-fontfixname>]
 [B<--fontmodname> I<path-to-fontmodname>]
 [B<--ttf2eot> I<path-to-ttf2eot>]
+[B<--ttfautohint> I<path-to-ttfautohint>]
 [B<--gzip> I<path-to-gzip>]
 I<input-font>
 
@@ -47,8 +48,8 @@ B<fontface> is a Unix command-line tool (and a small companion
 JavaScript library) for converting an OpenType Font (OTF) or TrueType
 Font (TTF) into appropriate formats for cross-browser use on the Web via
 the CSS C<@font-face> selector. B<fontface> requires the font conversion
-tools B<fontforge>(1), B<font-fixname>(1) and B<ttf2eot>(1)
-and the compression utility B<gzip>(1).
+tools B<fontforge>(1), B<font-fixname>(1), B<ttf2eot>(1)
+and B<ttfautohint>(1) and the compression utility B<gzip>(1).
 
 =head1 OPTIONS
 
@@ -100,7 +101,8 @@ in combination with B<--scale>.
 
 =item B<-h>, B<--autohint>
 
-Throw away any existing hints for the glyphs and guess new ones. 
+Throw away any existing hints for the glyphs and guess new ones
+with the help of B<ttfautohint>(1).
 
 =item B<-i>, B<--autoinst>
 
@@ -227,7 +229,7 @@ Use B<GNU zip> (C<gzip>) found under path I<path-to-gzip>.
 
 =head1 SEE ALSO
 
-fontforge(1), font-fixname(1), font-modify-names(1), ttf2eot(1).
+fontforge(1), font-fixname(1), font-modify-names(1), ttf2eot(1), ttfautohint(1).
 
 =head1 AUTHOR
 

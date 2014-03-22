@@ -37,6 +37,7 @@ my $opt = {
     -fontfixname  => '@l_prefix@/bin/font-fixname',
     -fontmodname  => '@l_prefix@/bin/font-modify-names',
     -ttf2eot      => '@l_prefix@/bin/ttf2eot',
+    -ttfautohint  => '@l_prefix@/bin/ttfautohint',
     -gzip         => '@l_prefix@/bin/gzip'
 };
 my $p = new Getopt::Long::Parser;
@@ -67,6 +68,7 @@ $p->getoptions(
     "fontfixname=s"     => \$opt->{-fontfixname},
     "fontmodname=s"     => \$opt->{-fontmodname},
     "ttf2eot=s"         => \$opt->{-ttf2eot},
+    "ttfautohint=s"     => \$opt->{-ttfautohint},
     "gzip=s"            => \$opt->{-gzip}
 )   or die "option parsing failed";
 my $file = $ARGV[0]
@@ -161,7 +163,6 @@ $script .=
     ($opt->{-simplify} > 0 ? sprintf("Simplify(1|2|4|8|32|64,%d);", $opt->{-simplify}) : "") .
     ($opt->{-round} ? "RoundToInt();" : "") .
     ($opt->{-nokerning} ? "RemoveAllKerns();" : "") .
-    ($opt->{-autohint} ? "AutoHint();" : "") .
     ($opt->{-autoinst} ? "AutoInst();" : "") .
     "Generate(\$2);" .
     "Close()";
@@ -183,6 +184,12 @@ if ($opt->{-family} ne "" or $opt->{-prefix} ne "") {
         $flags .= " --prepend postscript \"" . $opt->{-prefix} . "-\"";
     }
     run("$opt->{-fontmodname} $flags $ttf $ttf.new 2>/dev/null && mv $ttf.new $ttf");
+}
+
+#   optionally autohint for small-size rendering
+if ($opt->{-autohint}) {
+    verbose("autohinting TTF format");
+    run("$opt->{-ttfautohint} -n $ttf $ttf.new && mv $ttf.new $ttf");
 }
 
 #   convert into EOT
