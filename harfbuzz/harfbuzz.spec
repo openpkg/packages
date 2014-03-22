@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      0.9.26
-Release:      20140212
+Version:      0.9.27
+Release:      20140322
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-%{version}.tar.bz2
+Patch0:       harfbuzz.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -55,6 +56,7 @@ PreReq:       freetype, glib, cairo
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
