@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      20140222
-Release:      20140222
+Version:      20140322
+Release:      20140322
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
@@ -60,8 +60,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %build
     %{l_shtool} subst \
-        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        -e 's;/usr/bin/env perl;%{l_prefix}/bin/perl;' \
         src/sem
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl -w;%{l_prefix}/bin/perl;' \
+        src/sql
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
