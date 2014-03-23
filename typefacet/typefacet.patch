@@ -20,6 +20,22 @@ Index: python/src-main/tfs/common/TFSProject.py
 
 -----------------------------------------------------------------------------
 
+Index: dependencies/RoboFab/Lib/robofab/pens/pointPen.py
+--- dependencies/RoboFab/Lib/robofab/pens/pointPen.py.orig	2012-06-23 16:43:25.000000000 +0200
++++ dependencies/RoboFab/Lib/robofab/pens/pointPen.py	2014-03-23 15:15:00.680881767 +0100
+@@ -104,7 +104,8 @@
+ 
+ 		currentSegment = []
+ 		for pt, segmentType, smooth, name, kwargs in points:
+-			currentSegment.append((pt, smooth, name, kwargs))
++			if pt is not None: 
++			    currentSegment.append((pt, smooth, name, kwargs))
+ 			if segmentType is None:
+ 				continue
+ 			segments.append((segmentType, currentSegment))
+
+-----------------------------------------------------------------------------
+
 Patches from RobotFab SVN as of 2014-03-23
 http://code.robofab.com/
 
