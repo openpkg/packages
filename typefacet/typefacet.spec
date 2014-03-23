@@ -37,6 +37,7 @@ Release:      20140323
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typefacet/typefacet-%{version}.zip
 Source1:      typefacet-autokern.sh
+Patch0:       typefacet.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -59,8 +60,12 @@ PreReq:       python
 
 %prep
     %setup -q -n typefacet-master
+    %patch -p0
 
 %build
+    #   finish patching
+    %{l_shtool} subst %{l_value -s -a} \
+        python/src-main/tfs/common/TFSProject.py
 
 %install
     #   create installation hierarchy
