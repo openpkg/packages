@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      BSD-style
-Version:      3.4.4
-Release:      20100405
+Version:      4.0.4
+Release:      20140323
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
