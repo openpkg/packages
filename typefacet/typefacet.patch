@@ -1,0 +1,19 @@
+Index: python/src-main/tfs/common/TFSProject.py
+--- python/src-main/tfs/common/TFSProject.py.orig	2012-06-23 16:43:25.000000000 +0200
++++ python/src-main/tfs/common/TFSProject.py	2014-03-23 13:23:43.700910985 +0100
+@@ -68,14 +68,4 @@
+ import os
+ 
+ def findProjectRootFolder():
+-    folder = os.path.abspath(os.curdir)
+-    while True:
+-        marker = os.path.join(folder, '.projectRoot')
+-        if os.path.exists(marker):
+-            return folder
+-        parent = os.path.abspath(os.path.dirname(folder))
+-        if parent is None:
+-            return None
+-        if parent == folder:
+-            return None
+-        folder = parent
++    return "@l_prefix@/lib/typefacet"
