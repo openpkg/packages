@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   1.15
-%define       V_dist   1.15
-%define       V_subdir 1.15
+%define       V_opkg   1.16
+%define       V_dist   v1.16
+%define       V_subdir v1.16
 
 #   package information
 Name:         sslh
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130728
+Release:      20140324
 
 #   package options
 %option       with_fsl  yes
@@ -75,10 +75,14 @@ PreReq:       fsl
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;/bin/bash;%{l_bash};g' \
+        genver.sh
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
-        LDFLAGS="-L. %{l_ldflags} %{l_fsl_ldflags} %{l_fsl_libs}"
+        CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+        LDFLAGS="-L. %{l_ldflags} %{l_fsl_ldflags}" \
+        LIBS="%{l_fsl_libs}"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
