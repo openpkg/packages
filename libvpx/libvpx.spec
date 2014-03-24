@@ -61,8 +61,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
         configure \
-        build/make/version.sh \
-        examples/gen_example_code.sh
+        tools/gen_authors.sh \
+        tools/author_first_release.sh \
+        build/make/gen_msvs_proj.sh \
+        build/make/gen_msvs_vcxproj.sh \
+        build/make/gen_msvs_def.sh \
+        build/make/gen_msvs_sln.sh \
+        build/make/version.sh
     cd build
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
