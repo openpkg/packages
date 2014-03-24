@@ -23,7 +23,7 @@
 
 #   package information
 Name:         libvpx
-Summary:      VP8 Video Codec
+Summary:      VP8/VP9 Video Codec
 URL:          http://www.webmproject.org/
 Vendor:       Google
 Packager:     OpenPKG Foundation e.V.
@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      20130710
-Release:      20130710
+Version:      20140324
+Release:      20140324
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{version}.tar.gz
@@ -42,9 +42,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, make, yasm
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
-    This is the VP8 codec reference implementation. VP8 is an open
-    video compression format owned by Google and originally created by
-    On2 Technologies to replace its predecessor VP7. In the new WebM
+    This is the VP8/VP9 codec reference implementation. VP8/VP9 is an
+    open video compression format owned by Google and originally created
+    by On2 Technologies to replace its predecessor VP7. In the new WebM
     container format, the VP8 video is used together with Vorbis audio.
 
 %track
