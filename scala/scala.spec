@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.10.3
-%define       V_dist 2.10.3
+%define       V_opkg 2.10.4
+%define       V_dist 2.10.4
 
 #   package information
 Name:         scala
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20131007
+Release:      20140325
 
 #   list of sources
 Source0:      http://www.scala-lang.org/files/archive/scala-%{V_dist}.tgz
