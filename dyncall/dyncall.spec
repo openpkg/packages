@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      MIT
-Version:      0.7
-Release:      20120103
+Version:      0.8
+Release:      20140325
 
 #   list of sources
 Source0:      http://dyncall.org/r%{version}/dyncall-%{version}.tar.gz
@@ -80,7 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install CONFIG_PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
