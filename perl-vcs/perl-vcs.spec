@@ -26,7 +26,7 @@
 %define       V_algorithm_diff  1.1902
 %define       V_algorithm_merge 0.08
 %define       V_vcs             0.16
-%define       V_vcs_lite        0.10
+%define       V_vcs_lite        0.11
 %define       V_vcs_rcs_parser  0.07
 %define       V_vcs_libcvs      1.0002
 %define       V_rcs             1.05
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140223
+Release:      20140325
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/T/TY/TYEMQ/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
