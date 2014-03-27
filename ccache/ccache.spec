@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      3.1.9
-Release:      20130107
+Release:      20140327
 
 #   list of sources
 Source0:      http://samba.org/ftp/ccache/ccache-%{version}.tar.gz
@@ -40,6 +40,8 @@ Source0:      http://samba.org/ftp/ccache/ccache-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  zlib
+PreReq:       zlib
 
 %description
     Ccache is a compiler cache. It acts as a caching pre-processor to
@@ -60,6 +62,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
