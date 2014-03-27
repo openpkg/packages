@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_base        6.5
+%define       V_base        6.6
 %define       V_portable    p1
 %define       V_connect     100
-%define       V_hpn         6.1p1-hpn13v14
+%define       V_hpn         6.5p1-hpnssh14v4
 
 #   package information
 Name:         openssh
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20140301
+Release:      20140327
 
 #   package options
 %option       with_fsl          yes
@@ -74,7 +74,7 @@ Patch3:       openssh.patch.watchdog
 Patch4:       openssh.patch.lpk
 Patch5:       openssh.patch.sftplogging
 Patch6:       openssh.patch.scpbindir
-Patch7:       http://www.psc.edu/networking/projects/hpn-ssh/openssh-%{V_hpn}.diff.gz
+Patch7:       http://switch.dl.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
