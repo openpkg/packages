@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20140217
+Release:      20140327
 
 #   package options
 %option       with_doc     no
@@ -66,13 +66,13 @@ Patch0:       git.patch
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gcc, make, perl-openpkg
-%if "%{with_doc}" == "yes"
-BuildPreReq:  asciidoc, xmlto
-%endif
 BuildPreReq:  bash, perl, diffutils
 PreReq:       bash, perl, diffutils
 BuildPreReq:  zlib, openssl, curl, expat, libiconv, pcre
 PreReq:       zlib, openssl, curl, expat, libiconv, pcre
+%if "%{with_doc}" == "yes"
+BuildPreReq:  asciidoc, xmlto
+%endif
 BuildPreReq:  python
 PreReq:       python
 %if "%{with_tig}" == "yes"
@@ -247,7 +247,8 @@ PreReq:       subversion-perl
       ) || exit $?
 %endif
 %if "%{with_svn}" != "yes"
-      rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn
+      rm -f  $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn
+      rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/perl/vendor_perl/*/Git/SVN
 %endif
     ) || exit $?
 
