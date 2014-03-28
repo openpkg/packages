@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      BSD
-Version:      3.7
-Release:      20140316
+Version:      3.8
+Release:      20140328
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/reposurgeon/reposurgeon-%{version}.tar.gz
