@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      8.0.3
-Release:      20140211
+Version:      8.0.5
+Release:      20140328
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-8/v%{version}/bin/apache-tomcat-%{version}.tar.gz
