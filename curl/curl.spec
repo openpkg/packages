@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
-Version:      7.35.0
-Release:      20140129
+Version:      7.36.0
+Release:      20140329
 
 #   package options
 %option       with_ssl       yes
@@ -167,6 +167,7 @@ PreReq:       openldap, openssl
         --disable-ldap \
         --disable-ldaps \
 %endif
+        --disable-ipv6 \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
