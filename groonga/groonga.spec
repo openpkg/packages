@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      4.0.0
-Release:      20140209
+Version:      4.0.1
+Release:      20140329
 
 #   list of sources
 Source0:      http://packages.groonga.org/source/groonga/groonga-%{version}.tar.gz
