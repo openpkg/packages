@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      4.53
-Release:      20140213
+Version:      4.54
+Release:      20140329
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
@@ -65,9 +65,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/glpk \
-        --disable-iodbc \
+        --without-gmp \
+        --disable-odbc \
         --disable-mysql \
-        --disable-gmp \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
