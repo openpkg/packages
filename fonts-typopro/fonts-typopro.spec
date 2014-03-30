@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Open Source
-Version:      1.3.0
-Release:      20140323
+Version:      1.4.0
+Release:      20140330
 
 #   list of sources
 Source0:      https://github.com/rse/typopro/archive/%{version}.tar.gz
