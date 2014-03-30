@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20140327
+Release:      20140330
 
 #   package options
 %option       with_fsl      yes
@@ -151,9 +151,8 @@ PreReq:       sasl
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   strip down installation
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.exp
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/subversion-1/svn-revision.txt
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/subversion-1/mod_dav_svn.h
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build-1
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
@@ -214,22 +213,24 @@ PreReq:       sasl
 %clean
 
 %post
-    #   create default repository
-    if [ ! -d $RPM_INSTALL_PREFIX/var/subversion/default ]; then
-        su - %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/svnadmin create \
-                $RPM_INSTALL_PREFIX/var/subversion/default"
+    if [ $1 -eq 1 ]; then
+        #   on intial installation, create default repository
+        if [ ! -d $RPM_INSTALL_PREFIX/var/subversion/default ]; then
+            su - %{l_rusr} -c \
+                "$RPM_INSTALL_PREFIX/bin/svnadmin create \
+                    $RPM_INSTALL_PREFIX/var/subversion/default"
+        fi
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} subversion status 2>/dev/null`
+        [ ".$subversion_active" = .yes ] && %{l_rc} subversion restart
     fi
-
-    #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} subversion status 2>/dev/null`
-    [ ".$subversion_active" = .yes ] && %{l_rc} subversion restart
     exit 0
 
 %preun
-    #   before erase, stop service
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} subversion stop 2>/dev/null
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service
+        %{l_rc} subversion stop 2>/dev/null
+    fi
     exit 0
 
