@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.6.17
-%define       V_opkg      1.6.17
+%define       V_dist      1.8.8
+%define       V_opkg      1.8.8
 
 #   package information
 Name:         subversion-perl
@@ -36,18 +36,16 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20110602
+Release:      20140330
 
 #   list of sources
-Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.bz2
-Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.tar.bz2
-Patch0:       subversion-perl.patch
+Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, swig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libiconv, expat
-PreReq:       libiconv, expat
+BuildPreReq:  zlib, libiconv, expat, serf, apr, sqlite
+PreReq:       zlib, libiconv, expat, serf, apr, sqlite
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 
@@ -63,37 +61,36 @@ PreReq:       perl
 
 %prep
     %setup -q -n subversion-%{V_dist}
-    %setup -q -n subversion-%{V_dist} -T -D -b 1
-    %patch -p0
 
-    #   patch: force APR to use own UUID generator to avoid conflicts between OS and OSSP uuid
+    #   patch: adjust path to configuration directory
     %{l_shtool} subst \
-        -e 's;osuuid="1";osuuid="0";' \
-        apr/configure
+        -e 's;/etc/subversion;%{l_prefix}/etc/subversion;g' \
+        subversion/libsvn_subr/config_impl.h \
+        subversion/libsvn_subr/config_file.c
 
 %build
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags} -DSQLITE_THREADSAFE=1" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="`pkg-config serf-1 apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/subversion-perl \
         --mandir=%{l_prefix}/man \
         --without-berkeley-db \
-        --with-sqlite="`pwd`/sqlite-amalgamation/sqlite3.c" \
-        --without-ssl \
-        --without-libxml2 \
-        --without-sasl \
-        --without-gssapi \
-        --without-serf \
-        --without-apxs \
+        --with-sqlite=%{l_prefix} \
+        --with-zlib=%{l_prefix} \
+        --with-apr=%{l_prefix} \
+        --with-apr-util=%{l_prefix} \
+        --with-serf=%{l_prefix} \
         --with-swig=%{l_prefix}/bin/swig \
         --with-perl=%{l_prefix}/bin/perl \
+        --without-sasl \
+        --without-apxs \
         --disable-nls \
-        --disable-threads \
         --enable-shared \
         --disable-static
 
