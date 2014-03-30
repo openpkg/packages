@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20140327
+Release:      20140330
 
 #   package options
 %option       with_doc     no
@@ -246,7 +246,16 @@ PreReq:       subversion-perl
             *.7 $RPM_BUILD_ROOT%{l_prefix}/man/man7/
       ) || exit $?
 %endif
-%if "%{with_svn}" != "yes"
+%if "%{with_svn}" == "yes"
+      mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn \
+          $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn.pl
+      (   echo "#!/bin/sh"
+          echo "LD_LIBRARY_PATH=\"%{l_prefix}/lib/subversion-perl:/usr/lib:/lib\""
+          echo "export LD_LIBRARY_PATH"
+          echo "exec %{l_prefix}/libexec/git/git-svn.pl \"\$@\""
+      ) >$RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn
+      chmod 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn
+%else
       rm -f  $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn
       rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/perl/vendor_perl/*/Git/SVN
 %endif
