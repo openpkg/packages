@@ -76,6 +76,9 @@ PreReq:       perl
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="`pkg-config serf-1 apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
     CONFIG_SHELL="%{l_bash}" \
+    PERL="%{l_prefix}/bin/perl" \
+    RUBY="false" \
+    PYTHON="false" \
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/subversion-perl \
