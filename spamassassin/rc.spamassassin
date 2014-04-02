@@ -58,10 +58,12 @@
 
 %daily -u @l_susr@
     rcService spamassassin enable yes || exit 0
+    su - @l_rusr@ -c "@l_prefix@/bin/sa-update"
     shtool rotate -f \
         -n ${spamassassin_log_numfiles} -s ${spamassassin_log_minsize} -d \
         -z ${spamassassin_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${spamassassin_log_prolog}" \
-        -E "${spamassassin_log_epilog}; rc spamassassin restart" \
+        -E "${spamassassin_log_epilog}" \
         $spamassassin_logfile
+    rc spamassassin restart
 

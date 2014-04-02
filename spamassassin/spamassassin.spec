@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20140305
+Release:      20140403
 
 #   package options
 %option       with_fsl  yes
@@ -145,17 +145,25 @@ PreReq:       fsl
 %clean
 
 %post
-    #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} spamassassin status 2>/dev/null`
-    [ ".$spamassassin_active" = .yes ] && %{l_rc} spamassassin restart
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, once run sa-update(1)
+        ( echo "Initializing Spamassassin rule database"
+        ) | %{l_rpmtool} msg -b -t notice
+        su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/sa-update"
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} spamassassin status 2>/dev/null`
+        [ ".$spamassassin_active" = .yes ] && %{l_rc} spamassassin restart
+    fi
     exit 0
 
 %preun
-    #   before erase, stop service
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} spamassassin stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/spamassassin/*.pid >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/spamassassin/*.log* >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove run-time files
+        %{l_rc} spamassassin stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/spamassassin/[0-9]/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/spamassassin/*.pid   >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/spamassassin/*.log*  >/dev/null 2>&1 || true
+    fi
     exit 0
 
