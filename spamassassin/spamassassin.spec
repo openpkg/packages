@@ -102,7 +102,8 @@ PreReq:       fsl
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin/sa-update-keys
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE local.cf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/spamassassin/
@@ -136,6 +137,7 @@ PreReq:       fsl
         %{l_files_std} \
         '%config %{l_prefix}/etc/fsl/fsl.spamassassin' \
         '%config %{l_prefix}/etc/spamassassin/*' \
+        '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/spamassassin/sa-update-keys' \
         '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/spamassassin' \
         '%attr(4755,%{l_rusr},%{l_mgrp}) %{l_prefix}/bin/spamc' \
         `cat perl-openpkg-files`
