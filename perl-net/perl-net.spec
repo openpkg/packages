@@ -46,7 +46,7 @@
 %define       V_net_packet            3.27
 %define       V_net_xmpp              1.02
 %define       V_net_jabber            2.0
-%define       V_net_patricia          1.15
+%define       V_net_patricia          1.22
 %define       V_net_irc               0.79
 %define       V_ip_country            2.28
 %define       V_io_socket_multicast   1.12
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140128
+Release:      20140403
 
 #   package options
 %option       with_pcap   no
@@ -100,7 +100,7 @@ Source19:     http://www.cpan.org/authors/id/G/GO/GOMOR/Net-Packet-%{V_net_packe
 Source20:     http://www.cpan.org/authors/id/M/MA/MANU/Net-IP-%{V_net_ip}.tar.gz
 Source21:     http://www.cpan.org/authors/id/H/HA/HACKER/Net-XMPP-%{V_net_xmpp}.tar.gz
 Source22:     http://www.cpan.org/authors/id/R/RE/REATMON/Net-Jabber-%{V_net_jabber}.tar.gz
-Source23:     http://www.cpan.org/authors/id/P/PH/PHILIPP/Net-Patricia-%{V_net_patricia}.tar.gz
+Source23:     http://www.cpan.org/authors/id/G/GR/GRUBER/Net-Patricia-%{V_net_patricia}.tar.gz
 Source24:     http://www.cpan.org/authors/id/A/AP/APEIRON/Net-IRC-%{V_net_irc}.tar.gz
 Source25:     http://www.cpan.org/authors/id/N/NW/NWETTERS/IP-Country-%{V_ip_country}.tar.gz
 Source26:     http://www.cpan.org/authors/id/B/BR/BRAMBLE/IO-Socket-Multicast-%{V_io_socket_multicast}.tar.gz
@@ -279,7 +279,7 @@ PreReq:       libpcap
     }
     prog perl-net:Net-Patricia = {
         version   = %{V_net_patricia}
-        url       = http://www.cpan.org/authors/id/P/PH/PHILIPP/
+        url       = http://www.cpan.org/authors/id/G/GR/GRUBER/
         regex     = Net-Patricia-(__VER__)\.tar\.gz
     }
     prog perl-net:Net-IPv4Addr = {
