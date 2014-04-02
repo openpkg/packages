@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.1.3
-Release:      20121221
+Version:      1.4.4
+Release:      20140403
 
 #   list of sources
 Source0:      http://public.nic.cz/files/knot-dns/knot-%{version}.tar.gz
@@ -68,7 +68,7 @@ PreReq:       liburcu, openssl
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --sysconfdir=%{l_prefix}/etc/knot \
+        --sysconfdir=%{l_prefix}/etc \
         --libexecdir=%{l_prefix}/libexec/knot \
         --mandir=%{l_prefix}/man \
         --disable-shared
