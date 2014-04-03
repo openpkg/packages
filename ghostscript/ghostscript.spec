@@ -80,7 +80,7 @@ PreReq:       libiconv, libidn
     ( cd ghostscript-%{version}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="-I`pwd`/jpeg -I`pwd`/libpng -I`pwd`/zlib -I`pwd`/openjpeg/libopenjpeg -I`pwd`/freetype/include/freetype %{l_cppflags}" \
+      CPPFLAGS="-I`pwd`/lcms2/include -I`pwd`/jpeg -I`pwd`/libpng -I`pwd`/zlib -I`pwd`/openjpeg/libopenjpeg -I`pwd`/freetype/include/freetype %{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
