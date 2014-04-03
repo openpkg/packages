@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       9.10
-%define       V_comp       910
+%define       V_real       9.14
+%define       V_comp       914
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 
@@ -38,13 +38,13 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20140210
+Release:      20140403
 
 #   package options
 %option       with_a4      yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ghostscript/ghostscript-%{V_real}.tar.gz
+Source0:      http://downloads.ghostscript.com/public/ghostscript-%{V_real}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/gs-fonts/ghostscript-fonts-std-%{V_font_std}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/gs-fonts/ghostscript-fonts-other-%{V_font_other}.tar.gz
 Patch0:       ghostscript.patch
@@ -66,7 +66,7 @@ PreReq:       libiconv, libidn
 %track
     prog ghostscript = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/ghostscript/files/
+        url       = http://www.ghostscript.com/download/gsdnld.html
         regex     = ghostscript-(__VER__)\.tar\.gz
     }
 
