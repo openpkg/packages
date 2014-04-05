@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20140330
+Release:      20140405
 
 #   package options
 %option       with_fsl      yes
@@ -93,7 +93,7 @@ PreReq:       sasl
 
     #   patch: correctly pass --disable-shared to sub-directories
     %{l_shtool} subst \
-        -e 's;\($ac_abs_srcdir/configure $ac_configure_args\);\1 --disable-shared;' \
+        -e 's;\($0. $ac_configure_args\);\1 --disable-shared;' \
         configure
 
     #   patch: adjust path to configuration directory
