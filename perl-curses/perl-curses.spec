@@ -23,12 +23,12 @@
 
 #   versions of individual parts
 %define       V_perl            5.18
-%define       V_curses          1.28
+%define       V_curses          1.29
 %define       V_curses_ui       0.9609
 %define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
 %define       V_curses_forms    1.997
-%define       V_cdk_perl        20120324
+%define       V_cdk_perl        20130816
 
 #   package information
 Name:         perl-curses
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20130519
+Release:      20140407
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tgz
