@@ -35,7 +35,7 @@ Class:        BASE
 Group:        Perl
 License:      PD
 Version:      %{V_perl}
-Release:      20130519
+Release:      20140410
 
 #   list of sources
 Source0:      perl-openpkg.pl

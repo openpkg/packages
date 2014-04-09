@@ -333,11 +333,11 @@ if (grep { $_ eq "configure" } @steps_run) {
     my $perl_args = '';
     if (-f "Build.PL" and (system("$perlwrap -MModule::Build -e '1;' >/dev/null 2>&1") >> 8) == 0) {
         #   new-style Module::Build "Build.PL"
-        $perl_args .= " installdirs=$CF->{perl_schema}";
+        $perl_args .= " --installdirs=$CF->{perl_schema}";
         $perl_args .= " --install_path libdoc=remove-me-later";
-        $perl_args .= " destdir=$CF->{path_buildroot}";
+        $perl_args .= " --destdir=$CF->{path_buildroot}";
         if ($CF->{path_prefix} ne '' and $CF->{path_prefix} ne '@l_prefix@') {
-            $perl_args .= " install_base=$CF->{path_prefix}";
+            $perl_args .= " --install_base=$CF->{path_prefix}";
         }
         if ($CF->{path_libdir} ne '') {
             $perl_args .= " --install_path lib=$CF->{path_libdir}";
