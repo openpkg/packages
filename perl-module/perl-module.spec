@@ -35,6 +35,7 @@
 %define       V_extutils_xsbuilder       0.28
 %define       V_module_scandeps          1.13
 %define       V_module_build             0.4205
+%define       V_module_build_tiny        0.035
 %define       V_module_corelist          3.09
 %define       V_module_info              0.35
 %define       V_module_locate            1.79
@@ -57,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140402
+Release:      20140410
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
@@ -77,6 +78,7 @@ Source13:     http://www.cpan.org/modules/by-module/CPAN/CPAN-WAIT-%{V_cpan_wait
 Source14:     http://www.cpan.org/authors/id/J/JP/JPEACOCK/version-%{V_version}.tar.gz
 Source15:     http://www.cpan.org/authors/id/G/GR/GRICHTER/ExtUtils-XSBuilder-%{V_extutils_xsbuilder}.tar.gz
 Source16:     http://www.cpan.org/authors/id/A/AD/ADAMK/File-ShareDir-%{V_file_sharedir}.tar.gz
+Source17:     http://www.cpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-%{V_module_build_tiny}.tar.gz
 Patch0:       perl-module.patch
 
 #   build information
@@ -92,6 +94,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     - ExtUtils::XSBuilder (%{V_extutils_xsbuilder})
     - Module::ScanDeps (%{V_module_scandeps})
     - Module::Build (%{V_module_build})
+    - Module::Build::Tiny (%{V_module_build_tiny})
     - Module::CoreList (%{V_module_corelist})
     - Module::Info (%{V_module_info})
     - Module::Locate (%{V_module_locate})
@@ -138,6 +141,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
         version   = %{V_module_build}
         url       = http://www.cpan.org/authors/id/L/LE/LEONT/
         regex     = Module-Build-(__VER__)\.tar\.gz
+    }
+    prog perl-module:Module-Build-Tiny = {
+        version   = %{V_module_build}
+        url       = http://www.cpan.org/authors/id/L/LE/LEONT/
+        regex     = Module-Build-Tiny-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-CoreList = {
         version   = %{V_module_corelist}
@@ -208,6 +216,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     %setup -q -T -D -a 14
     %setup -q -T -D -a 15
     %setup -q -T -D -a 16
+    %setup -q -T -D -a 17
     %patch -p0
 
 %build
@@ -231,6 +240,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE14} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/{cpan,instmodsh}
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/scandeps.pl \
