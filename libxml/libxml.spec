@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      2.9.1
-Release:      20140301
+Release:      20140409
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
@@ -76,6 +76,7 @@ PreReq:       zlib, libiconv
         --mandir=%{l_prefix}/man \
         --with-iconv=%{l_prefix} \
         --with-zlib=%{l_prefix} \
+        --without-lzma \
         --disable-shared \
         --without-threads \
         --without-python
