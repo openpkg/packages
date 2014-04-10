@@ -34,6 +34,8 @@
 %define       V_extutils_makemaker       6.94
 %define       V_extutils_xsbuilder       0.28
 %define       V_extutils_config          0.007
+%define       V_extutils_helpers         0.022
+%define       V_extutils_installpaths    0.010
 %define       V_module_scandeps          1.13
 %define       V_module_build             0.4205
 %define       V_module_build_tiny        0.035
@@ -80,7 +82,9 @@ Source14:     http://www.cpan.org/authors/id/J/JP/JPEACOCK/version-%{V_version}.
 Source15:     http://www.cpan.org/authors/id/G/GR/GRICHTER/ExtUtils-XSBuilder-%{V_extutils_xsbuilder}.tar.gz
 Source16:     http://www.cpan.org/authors/id/A/AD/ADAMK/File-ShareDir-%{V_file_sharedir}.tar.gz
 Source17:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Config-%{V_extutils_config}.tar.gz
-Source18:     http://www.cpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-%{V_module_build_tiny}.tar.gz
+Source18:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Helpers-%{V_extutils_helpers}.tar.gz
+Source19:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-InstallPaths-%{V_extutils_installpaths}.tar.gz
+Source20:     http://www.cpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-%{V_module_build_tiny}.tar.gz
 Patch0:       perl-module.patch
 
 #   build information
@@ -95,6 +99,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     - ExtUtils::MakeMaker (%{V_extutils_makemaker})
     - ExtUtils::XSBuilder (%{V_extutils_xsbuilder})
     - ExtUtils::Config (%{V_extutils_config})
+    - ExtUtils::Helpers (%{V_extutils_helpers})
+    - ExtUtils::InstallPaths (%{V_extutils_installpaths})
     - Module::ScanDeps (%{V_module_scandeps})
     - Module::Build (%{V_module_build})
     - Module::Build::Tiny (%{V_module_build_tiny})
@@ -139,6 +145,16 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
         version   = %{V_extutils_config}
         url       = http://www.cpan.org/authors/id/L/LE/LEONT/
         regex     = ExtUtils-Config-(__VER__)\.tar\.gz
+    }
+    prog perl-module:ExtUtils-Helpers = {
+        version   = %{V_extutils_helpers}
+        url       = http://www.cpan.org/authors/id/L/LE/LEONT/
+        regex     = ExtUtils-Helpers-(__VER__)\.tar\.gz
+    }
+    prog perl-module:ExtUtils-InstallPaths = {
+        version   = %{V_extutils_installpaths}
+        url       = http://www.cpan.org/authors/id/L/LE/LEONT/
+        regex     = ExtUtils-InstallPaths-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-ScanDeps = {
         version   = %{V_module_scandeps}
@@ -226,6 +242,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     %setup -q -T -D -a 16
     %setup -q -T -D -a 17
     %setup -q -T -D -a 18
+    %setup -q -T -D -a 19
+    %setup -q -T -D -a 20
     %patch -p0
 
 %build
@@ -251,6 +269,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/{cpan,instmodsh}
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/scandeps.pl \
