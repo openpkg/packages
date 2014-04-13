@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_openpkg  7.1
-%define       V_freebsd  7.1
-%define       V_linux    7.1
-%define       V_solaris  7.1
-%define       V_macosx   7.1
+%define       V_openpkg  9.0.4
+%define       V_freebsd  9.0r4
+%define       V_linux    9.0r4
+%define       V_solaris  9.0r4
+%define       V_macosx   9.0r4
 
 #   package information
 Name:         prince
@@ -39,12 +39,12 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20120122
+Release:      20140413
 
 #   list of sources
-Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd63.tar.gz
-Source1:      http://www.princexml.com/download/prince-%{V_linux}-linux.tar.gz
-Source2:      http://www.princexml.com/download/prince-%{V_solaris}-sol10x86.tar.gz
+Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd82-static.tar.gz
+Source1:      http://www.princexml.com/download/prince-%{V_linux}-linux-static.tar.gz
+Source2:      http://www.princexml.com/download/prince-%{V_solaris}-sol10x86-opencsw.tar.gz
 Source3:      http://www.princexml.com/download/prince-%{V_macosx}-macosx.tar.gz
 Source4:      prince.sh
 Source5:      prince.txt
