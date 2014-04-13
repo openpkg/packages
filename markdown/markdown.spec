@@ -21,11 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_base  0.4.12
-%define       V_rev   31
-%define       V_git   8f8fc22
-
 #   package information
 Name:         markdown
 Summary:      Markdown Processor
@@ -36,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT/GPL
-Version:      %{V_base}
-Release:      20120713
+Version:      20140413
+Release:      20140413
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/markdown/jgm-peg-markdown-%{V_base}-%{V_rev}-g%{V_git}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/markdown/peg-markdown-%{version}.tar.gz
 Patch0:       markdown.patch
 
 #   build information
@@ -58,13 +53,13 @@ PreReq:       glib
 
 %track
     prog markdown = {
-        version   = %{V_base}-%{V_rev}-g%{V_git}
+        version   = %{version}
         url       = http://download.openpkg.org/components/versioned/markdown/
-        regex     = jgm-peg-markdown-(__VER__)\.tar\.gz
+        regex     = peg-markdown-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n jgm-peg-markdown-%{V_git}
+    %setup -q -n peg-markdown
     %patch -p0
 
 %build

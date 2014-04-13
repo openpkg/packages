@@ -1,15 +1,10 @@
 Index: Makefile
---- Makefile.orig	2012-02-01 00:16:37.000000000 +0100
-+++ Makefile	2012-04-14 13:32:30.000000000 +0200
-@@ -15,18 +15,10 @@
+--- Makefile.orig	2014-04-13 14:36:18.362309000 +0200
++++ Makefile	2014-04-13 14:37:02.277739986 +0200
+@@ -14,13 +14,10 @@
  
- ALL : $(PROGRAM)
+ ALL : $(PROGRAM) library
  
--$(PEGDIR):
--	cp -r $(PEGDIR_ORIG) $(PEGDIR) ; \
--	patch -p1 < peg-memory-fix.patch ; \
--	patch -p1 < peg-exe-ext.patch
--
 -$(LEG): $(PEGDIR)
 -	CC=gcc make -C $(PEGDIR)
 -
@@ -20,4 +15,4 @@ Index: Makefile
 +$(PROGRAM) : markdown.o $(OBJS)
  	$(CC) `$(PKG_CONFIG) --cflags glib-2.0` $(CFLAGS) -o $@ $< $(OBJS) `$(PKG_CONFIG) --libs glib-2.0`
  
- markdown_parser.c : markdown_parser.leg $(LEG) markdown_peg.h parsing_functions.c utility_functions.c
+ library: $(OBJS)
