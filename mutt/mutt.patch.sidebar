@@ -1,7 +1,8 @@
-http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
+http://www.lunar-linux.org/mutt-sidebar/
+http://lunar-linux.org/~tchan/mutt/patch-1.5.23.sidebar.20140412.txt
 
-*** mutt-1.5.21-orig/buffy.c	2010-09-13 12:19:55.000000000 -0500
---- mutt-1.5.21/buffy.c	2012-08-29 12:12:22.000000000 -0500
+*** mutt-1.5.23-orig/buffy.c	2014-03-12 11:03:44.000000000 -0500
+--- mutt-1.5.23/buffy.c	2014-04-12 15:33:54.000000000 -0500
 ***************
 *** 161,166 ****
 --- 161,209 ----
@@ -236,8 +237,25 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   {
     BUFFY *tmp;
 ***************
-*** 444,459 ****
---- 584,602 ----
+*** 444,460 ****
+        {
+        case M_MBOX:
+        case M_MMDF:
+  	if (buffy_mbox_hasnew (tmp, &sb) > 0)
+  	  BuffyCount++;
+  	break;
+  
+        case M_MAILDIR:
+  	if (buffy_maildir_hasnew (tmp) > 0)
+  	  BuffyCount++;
+  	break;
+  
+        case M_MH:
+! 	mh_buffy(tmp);
+  	if (tmp->new)
+  	  BuffyCount++;
+  	break;
+--- 584,603 ----
         {
         case M_MBOX:
         case M_MMDF:
@@ -253,12 +271,13 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	break;
   
         case M_MH:
-+ 	mh_buffy_update (tmp->path, &tmp->msgcount, &tmp->msg_unread, &tmp->msg_flagged, &tmp->sb_last_checked);
-  	if ((tmp->new = mh_buffy (tmp->path)) > 0)
+! 	mh_buffy_update (tmp->path, &tmp->msgcount, &tmp->msg_unread, &tmp->msg_flagged, &tmp->sb_last_checked);
+!         mh_buffy(tmp);
+  	if (tmp->new)
   	  BuffyCount++;
   	break;
-*** mutt-1.5.21-orig/buffy.h	2010-09-13 12:19:55.000000000 -0500
---- mutt-1.5.21/buffy.h	2012-08-29 12:11:20.000000000 -0500
+*** mutt-1.5.23-orig/buffy.h	2014-03-12 11:03:44.000000000 -0500
+--- mutt-1.5.23/buffy.h	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 23,35 ****
 --- 23,41 ----
@@ -281,8 +300,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   }
   BUFFY;
   
-*** mutt-1.5.21-orig/color.c	2009-05-15 12:18:23.000000000 -0500
---- mutt-1.5.21/color.c	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/color.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/color.c	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 93,98 ****
 --- 93,100 ----
@@ -294,8 +313,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     { NULL,		0 }
   };
   
-*** mutt-1.5.21-orig/compose.c	2010-04-14 13:50:19.000000000 -0500
---- mutt-1.5.21/compose.c	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/compose.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/compose.c	2014-04-12 12:15:56.000000000 -0500
 ***************
 *** 72,78 ****
   
@@ -303,7 +322,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   #define TITLE_FMT "%10s" /* Used for Prompts, which are ASCII */
 ! #define W (COLS - HDR_XOFFSET)
   
-  static char *Prompts[] =
+  static const char * const Prompts[] =
   {
 --- 72,78 ----
   
@@ -311,27 +330,27 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   #define TITLE_FMT "%10s" /* Used for Prompts, which are ASCII */
 ! #define W (COLS - HDR_XOFFSET - SidebarWidth)
   
-  static char *Prompts[] =
+  static const char * const Prompts[] =
   {
 ***************
-*** 112,118 ****
-  {
-    int off = 0;
+*** 110,116 ****
   
+  static void redraw_crypt_lines (HEADER *msg)
+  {
 !   mvaddstr (HDR_CRYPT, 0, "Security: ");
   
     if ((WithCrypto & (APPLICATION_PGP | APPLICATION_SMIME)) == 0)
     {
---- 112,118 ----
-  {
-    int off = 0;
+--- 110,116 ----
   
+  static void redraw_crypt_lines (HEADER *msg)
+  {
 !   mvaddstr (HDR_CRYPT, SidebarWidth, "Security: ");
   
     if ((WithCrypto & (APPLICATION_PGP | APPLICATION_SMIME)) == 0)
     {
 ***************
-*** 144,150 ****
+*** 142,148 ****
     }
   
     clrtoeol ();
@@ -339,7 +358,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     clrtoeol ();
   
     if ((WithCrypto & APPLICATION_PGP)
---- 144,150 ----
+--- 142,148 ----
     }
   
     clrtoeol ();
@@ -348,24 +367,24 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
     if ((WithCrypto & APPLICATION_PGP)
 ***************
-*** 161,167 ****
+*** 159,165 ****
         && (msg->security & ENCRYPT)
         && SmimeCryptAlg
         && *SmimeCryptAlg) {
 !       mvprintw (HDR_CRYPTINFO, 40, "%s%s", _("Encrypt with: "),
   		NONULL(SmimeCryptAlg));
-        off = 20;
     }
---- 161,167 ----
+  }
+--- 159,165 ----
         && (msg->security & ENCRYPT)
         && SmimeCryptAlg
         && *SmimeCryptAlg) {
 !       mvprintw (HDR_CRYPTINFO, SidebarWidth + 40, "%s%s", _("Encrypt with: "),
   		NONULL(SmimeCryptAlg));
-        off = 20;
     }
+  }
 ***************
-*** 175,181 ****
+*** 172,178 ****
     int c;
     char *t;
   
@@ -373,7 +392,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
     if (!chain)
     {
---- 175,181 ----
+--- 172,178 ----
     int c;
     char *t;
   
@@ -382,7 +401,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     if (!chain)
     {
 ***************
-*** 190,196 ****
+*** 187,193 ****
       if (t && t[0] == '0' && t[1] == '\0')
         t = "<random>";
       
@@ -390,7 +409,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
         break;
   
       addstr (NONULL(t));
---- 190,196 ----
+--- 187,193 ----
       if (t && t[0] == '0' && t[1] == '\0')
         t = "<random>";
       
@@ -399,7 +418,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
       addstr (NONULL(t));
 ***************
-*** 242,248 ****
+*** 239,245 ****
   
     buf[0] = 0;
     rfc822_write_address (buf, sizeof (buf), addr, 1);
@@ -407,7 +426,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     mutt_paddstr (W, buf);
   }
   
---- 242,248 ----
+--- 239,245 ----
   
     buf[0] = 0;
     rfc822_write_address (buf, sizeof (buf), addr, 1);
@@ -416,7 +435,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   }
   
 ***************
-*** 252,261 ****
+*** 249,258 ****
     draw_envelope_addr (HDR_TO, msg->env->to);
     draw_envelope_addr (HDR_CC, msg->env->cc);
     draw_envelope_addr (HDR_BCC, msg->env->bcc);
@@ -427,7 +446,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     mutt_paddstr (W, fcc);
   
     if (WithCrypto)
---- 252,261 ----
+--- 249,258 ----
     draw_envelope_addr (HDR_TO, msg->env->to);
     draw_envelope_addr (HDR_CC, msg->env->cc);
     draw_envelope_addr (HDR_BCC, msg->env->bcc);
@@ -439,24 +458,24 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
     if (WithCrypto)
 ***************
-*** 266,272 ****
+*** 263,269 ****
   #endif
   
     SETCOLOR (MT_COLOR_STATUS);
 !   mvaddstr (HDR_ATTACH - 1, 0, _("-- Attachments"));
-    BKGDSET (MT_COLOR_STATUS);
     clrtoeol ();
   
---- 266,272 ----
+    NORMAL_COLOR;
+--- 263,269 ----
   #endif
   
     SETCOLOR (MT_COLOR_STATUS);
 !   mvaddstr (HDR_ATTACH - 1, SidebarWidth, _("-- Attachments"));
-    BKGDSET (MT_COLOR_STATUS);
     clrtoeol ();
   
+    NORMAL_COLOR;
 ***************
-*** 304,310 ****
+*** 299,305 ****
     /* redraw the expanded list so the user can see the result */
     buf[0] = 0;
     rfc822_write_address (buf, sizeof (buf), *addr, 1);
@@ -464,7 +483,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     mutt_paddstr (W, buf);
     
     return 0;
---- 304,310 ----
+--- 299,305 ----
     /* redraw the expanded list so the user can see the result */
     buf[0] = 0;
     rfc822_write_address (buf, sizeof (buf), *addr, 1);
@@ -473,24 +492,24 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     
     return 0;
 ***************
-*** 549,555 ****
+*** 544,550 ****
   	if (mutt_get_field ("Subject: ", buf, sizeof (buf), 0) == 0)
   	{
   	  mutt_str_replace (&msg->env->subject, buf);
 ! 	  move (HDR_SUBJECT, HDR_XOFFSET);
-  	  clrtoeol ();
   	  if (msg->env->subject)
   	    mutt_paddstr (W, msg->env->subject);
---- 549,555 ----
+  	  else
+--- 544,550 ----
   	if (mutt_get_field ("Subject: ", buf, sizeof (buf), 0) == 0)
   	{
   	  mutt_str_replace (&msg->env->subject, buf);
 ! 	  move (HDR_SUBJECT, HDR_XOFFSET + SidebarWidth);
-  	  clrtoeol ();
   	  if (msg->env->subject)
   	    mutt_paddstr (W, msg->env->subject);
+  	  else
 ***************
-*** 566,572 ****
+*** 562,568 ****
   	{
   	  strfcpy (fcc, buf, fcclen);
   	  mutt_pretty_mailbox (fcc, fcclen);
@@ -498,7 +517,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	  mutt_paddstr (W, fcc);
   	  fccSet = 1;
   	}
---- 566,572 ----
+--- 562,568 ----
   	{
   	  strfcpy (fcc, buf, fcclen);
   	  mutt_pretty_mailbox (fcc, fcclen);
@@ -506,11 +525,11 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	  mutt_paddstr (W, fcc);
   	  fccSet = 1;
   	}
-*** mutt-1.5.21-orig/configure.ac	2010-08-24 11:34:21.000000000 -0500
---- mutt-1.5.21/configure.ac	2012-08-29 12:10:31.000000000 -0500
+*** mutt-1.5.23-orig/configure.ac	2014-03-12 11:26:40.000000000 -0500
+--- mutt-1.5.23/configure.ac	2014-04-11 10:14:01.000000000 -0500
 ***************
-*** 1289,1294 ****
---- 1289,1296 ----
+*** 1276,1281 ****
+--- 1276,1283 ----
     AC_DEFINE(HAVE_LANGINFO_YESEXPR,1,[ Define if you have <langinfo.h> and nl_langinfo(YESEXPR). ])
   fi
   
@@ -519,8 +538,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   dnl Documentation tools
   have_openjade="no"
   AC_PATH_PROG([OSPCAT], [ospcat], [none])
-*** mutt-1.5.21-orig/curs_main.c	2010-09-13 12:19:55.000000000 -0500
---- mutt-1.5.21/curs_main.c	2012-08-29 12:08:10.000000000 -0500
+*** mutt-1.5.23-orig/curs_main.c	2014-03-12 11:06:17.000000000 -0500
+--- mutt-1.5.23/curs_main.c	2014-04-12 21:45:21.000000000 -0500
 ***************
 *** 26,32 ****
 --- 26,34 ----
@@ -588,23 +607,22 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
       if (menu->menu == MENU_MAIN)
 ***************
-*** 554,563 ****
---- 567,579 ----
+*** 554,562 ****
+--- 567,578 ----
   
         if (menu->redraw & REDRAW_STATUS)
         {
 +         DrawFullLine = 1;
   	menu_status_line (buf, sizeof (buf), menu, NONULL (Status));
 +         DrawFullLine = 0;
-  	CLEARLINE (option (OPTSTATUSONTOP) ? 0 : LINES-2);
+  	move (option (OPTSTATUSONTOP) ? 0 : LINES-2, 0);
   	SETCOLOR (MT_COLOR_STATUS);
-          BKGDSET (MT_COLOR_STATUS);
 +         set_buffystats(Context);
   	mutt_paddstr (COLS, buf);
-  	SETCOLOR (MT_COLOR_NORMAL);
-          BKGDSET (MT_COLOR_NORMAL);
+  	NORMAL_COLOR;
+  	menu->redraw &= ~REDRAW_STATUS;
 ***************
-*** 571,577 ****
+*** 569,575 ****
   	menu->oldcurrent = -1;
   
         if (option (OPTARROWCURSOR))
@@ -612,7 +630,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
         else if (option (OPTBRAILLEFRIENDLY))
   	move (menu->current - menu->top + menu->offset, 0);
         else
---- 587,593 ----
+--- 585,591 ----
   	menu->oldcurrent = -1;
   
         if (option (OPTARROWCURSOR))
@@ -621,8 +639,18 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	move (menu->current - menu->top + menu->offset, 0);
         else
 ***************
-*** 1069,1074 ****
---- 1085,1091 ----
+*** 1011,1016 ****
+--- 1027,1033 ----
+  	  break;
+  
+  	CHECK_MSGCOUNT;
++         CHECK_VISIBLE;
+  	CHECK_READONLY;
+  	{
+  	  int oldvcount = Context->vcount;
+***************
+*** 1070,1075 ****
+--- 1087,1093 ----
   	  menu->redraw = REDRAW_FULL;
   	break;
   
@@ -631,7 +659,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
         case OP_MAIN_NEXT_UNREAD_MAILBOX:
   
 ***************
-*** 1100,1106 ****
+*** 1101,1107 ****
   	{
   	  mutt_buffy (buf, sizeof (buf));
   
@@ -639,7 +667,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	  {
   	    if (menu->menu == MENU_PAGER)
   	    {
---- 1117,1127 ----
+--- 1119,1129 ----
   	{
   	  mutt_buffy (buf, sizeof (buf));
   
@@ -652,8 +680,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	    if (menu->menu == MENU_PAGER)
   	    {
 ***************
-*** 1118,1123 ****
---- 1139,1145 ----
+*** 1119,1124 ****
+--- 1141,1147 ----
   	}
   
   	mutt_expand_path (buf, sizeof (buf));
@@ -662,8 +690,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	{
   	  mutt_error (_("%s is not a mailbox."), buf);
 ***************
-*** 2208,2213 ****
---- 2230,2241 ----
+*** 2209,2214 ****
+--- 2232,2243 ----
   	mutt_what_key();
   	break;
   
@@ -676,8 +704,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
         default:
   	if (menu->menu == MENU_MAIN)
   	  km_error_key (MENU_MAIN);
-*** mutt-1.5.21-orig/flags.c	2009-01-03 17:27:10.000000000 -0600
---- mutt-1.5.21/flags.c	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/flags.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/flags.c	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 22,29 ****
 --- 22,31 ----
@@ -701,8 +729,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   }
   
   void mutt_tag_set_flag (int flag, int bf)
-*** mutt-1.5.21-orig/functions.h	2010-08-24 11:34:21.000000000 -0500
---- mutt-1.5.21/functions.h	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/functions.h	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/functions.h	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 169,174 ****
 --- 169,179 ----
@@ -731,22 +759,23 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     { NULL,		0,				NULL }
   };
   
-*** mutt-1.5.21-orig/globals.h	2009-08-25 14:08:52.000000000 -0500
---- mutt-1.5.21/globals.h	2012-08-29 12:09:02.000000000 -0500
+*** mutt-1.5.23-orig/globals.h	2014-03-12 11:06:17.000000000 -0500
+--- mutt-1.5.23/globals.h	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 117,122 ****
---- 117,124 ----
+--- 117,125 ----
   WHERE char *SendCharset;
   WHERE char *Sendmail;
   WHERE char *Shell;
 + WHERE char *SidebarDelim;
 + WHERE char *SidebarFormat;
++ WHERE char *SidebarIndentStr;
   WHERE char *Signature;
   WHERE char *SimpleSearch;
   #if USE_SMTP
 ***************
-*** 207,212 ****
---- 209,217 ----
+*** 208,213 ****
+--- 211,219 ----
   WHERE short ScoreThresholdRead;
   WHERE short ScoreThresholdFlag;
   
@@ -756,12 +785,12 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   #ifdef USE_IMAP
   WHERE short ImapKeepalive;
   WHERE short ImapPipelineDepth;
-*** mutt-1.5.21-orig/handler.c	2009-08-25 14:08:52.000000000 -0500
---- mutt-1.5.21/handler.c	2012-08-29 12:10:31.000000000 -0500
+*** mutt-1.5.23-orig/handler.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/handler.c	2014-04-11 10:14:01.000000000 -0500
 ***************
-*** 1525,1530 ****
---- 1525,1535 ----
-    char type[STRING];
+*** 1599,1604 ****
+--- 1599,1609 ----
+    size_t tmplength = 0;
     int rc = 0;
   
 + #ifdef HAVE_FMEMOPEN
@@ -773,8 +802,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     
     /* first determine which handler to use to process this part */
 ***************
-*** 1644,1649 ****
---- 1649,1662 ----
+*** 1711,1716 ****
+--- 1716,1729 ----
         {
   	/* decode to a tempfile, saving the original destination */
   	fp = s->fpout;
@@ -790,8 +819,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	if ((s->fpout = safe_fopen (tempfile, "w")) == NULL)
   	{
 ***************
-*** 1651,1656 ****
---- 1664,1670 ----
+*** 1718,1723 ****
+--- 1731,1737 ----
   	  dprint (1, (debugfile, "Can't open %s.\n", tempfile));
   	  goto bail;
   	}
@@ -800,8 +829,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	 * of the "real" values now, and restore them after processing
   	 */
 ***************
-*** 1679,1686 ****
---- 1693,1711 ----
+*** 1746,1753 ****
+--- 1760,1778 ----
   	/* restore final destination and substitute the tempfile for input */
   	s->fpout = fp;
   	fp = s->fpin;
@@ -822,8 +851,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	/* restore the prefix */
   	s->prefix = savePrefix;
 ***************
-*** 1706,1711 ****
---- 1731,1740 ----
+*** 1773,1778 ****
+--- 1798,1807 ----
   
   	/* restore the original source stream */
   	safe_fclose (&s->fpin);
@@ -834,11 +863,11 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	s->fpin = fp;
         }
       }
-*** mutt-1.5.21-orig/init.h	2010-09-15 10:39:31.000000000 -0500
---- mutt-1.5.21/init.h	2012-08-29 12:09:48.000000000 -0500
+*** mutt-1.5.23-orig/init.h	2014-03-12 11:06:17.000000000 -0500
+--- mutt-1.5.23/init.h	2014-04-11 10:14:01.000000000 -0500
 ***************
-*** 1953,1958 ****
---- 1953,2000 ----
+*** 1966,1971 ****
+--- 1966,2019 ----
     ** not used.
     ** (PGP only)
     */
@@ -847,6 +876,12 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
 +   ** .pp
 +   ** This specifies the delimiter between the sidebar (if visible) and 
 +   ** other screens.
++   */
++   {"sidebar_indentstr", DT_STR, R_BOTH, UL &SidebarIndentStr, UL " "},
++   /*
++   ** .pp
++   ** This specifies the string that is used to indent items
++   ** with sidebar_folderindent= yes
 +   */
 +   { "sidebar_visible", DT_BOOL, R_BOTH, OPTSIDEBAR, 0 },
 +   /*
@@ -887,8 +922,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     { "pgp_use_gpg_agent", DT_BOOL, R_NONE, OPTUSEGPGAGENT, 0},
     /*
     ** .pp
-*** mutt-1.5.21-orig/mailbox.h	2009-04-30 12:33:48.000000000 -0500
---- mutt-1.5.21/mailbox.h	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/mailbox.h	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/mailbox.h	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 27,32 ****
 --- 27,33 ----
@@ -899,8 +934,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
   /* mx_open_new_message() */
   #define M_ADD_FROM	1	/* add a From_ line */
-*** mutt-1.5.21-orig/main.c	2010-09-13 12:19:55.000000000 -0500
---- mutt-1.5.21/main.c	2012-08-29 12:13:28.000000000 -0500
+*** mutt-1.5.23-orig/main.c	2014-03-12 11:06:17.000000000 -0500
+--- mutt-1.5.23/main.c	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 50,55 ****
 --- 50,56 ----
@@ -912,7 +947,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
   #ifdef HAVE_GETOPT_H
 ***************
-*** 525,531 ****
+*** 555,561 ****
   
   int main (int argc, char **argv)
   {
@@ -920,7 +955,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     char *subject = NULL;
     char *includeFile = NULL;
     char *draftFile = NULL;
---- 526,532 ----
+--- 556,562 ----
   
   int main (int argc, char **argv)
   {
@@ -929,8 +964,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     char *includeFile = NULL;
     char *draftFile = NULL;
 ***************
-*** 995,1000 ****
---- 996,1008 ----
+*** 1025,1030 ****
+--- 1026,1038 ----
         strfcpy (folder, NONULL(Spoolfile), sizeof (folder));
       mutt_expand_path (folder, sizeof (folder));
   
@@ -945,8 +980,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
       mutt_str_replace (&LastFolder, folder);
   
 ***************
-*** 1017,1022 ****
---- 1025,1031 ----
+*** 1047,1052 ****
+--- 1055,1061 ----
       if((Context = mx_open_mailbox (folder, ((flags & M_RO) || option (OPTREADONLY)) ? M_READONLY : 0, NULL))
          || !explicit_folder)
       {
@@ -954,8 +989,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
         mutt_index_menu ();
         if (Context)
   	FREE (&Context);
-*** mutt-1.5.21-orig/Makefile.am	2010-08-24 11:34:21.000000000 -0500
---- mutt-1.5.21/Makefile.am	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/Makefile.am	2014-03-12 11:03:44.000000000 -0500
+--- mutt-1.5.23/Makefile.am	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 32,37 ****
 --- 32,38 ----
@@ -966,28 +1001,28 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	muttlib.c editmsg.c mbyte.c \
   	url.c ascii.c crypt-mod.c crypt-mod.h safe_asprintf.c
   
-*** mutt-1.5.21-orig/Makefile.in	2010-08-25 11:31:48.000000000 -0500
---- mutt-1.5.21/Makefile.in	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/Makefile.in	2014-03-12 11:26:44.000000000 -0500
+--- mutt-1.5.23/Makefile.in	2014-04-12 12:12:38.000000000 -0500
 ***************
-*** 85,91 ****
+*** 129,135 ****
   	system.$(OBJEXT) thread.$(OBJEXT) charset.$(OBJEXT) \
   	history.$(OBJEXT) lib.$(OBJEXT) muttlib.$(OBJEXT) \
   	editmsg.$(OBJEXT) mbyte.$(OBJEXT) url.$(OBJEXT) \
 ! 	ascii.$(OBJEXT) crypt-mod.$(OBJEXT) safe_asprintf.$(OBJEXT)
   am__objects_1 =
-  am__objects_2 = patchlist.$(OBJEXT) $(am__objects_1)
-  nodist_mutt_OBJECTS = $(am__objects_2)
---- 85,92 ----
+  am__objects_2 = patchlist.$(OBJEXT) conststrings.$(OBJEXT) \
+  	$(am__objects_1)
+--- 129,136 ----
   	system.$(OBJEXT) thread.$(OBJEXT) charset.$(OBJEXT) \
   	history.$(OBJEXT) lib.$(OBJEXT) muttlib.$(OBJEXT) \
   	editmsg.$(OBJEXT) mbyte.$(OBJEXT) url.$(OBJEXT) \
 ! 	ascii.$(OBJEXT) crypt-mod.$(OBJEXT) safe_asprintf.$(OBJEXT) \
 ! 	sidebar.$(OBJEXT)
   am__objects_1 =
-  am__objects_2 = patchlist.$(OBJEXT) $(am__objects_1)
-  nodist_mutt_OBJECTS = $(am__objects_2)
+  am__objects_2 = patchlist.$(OBJEXT) conststrings.$(OBJEXT) \
+  	$(am__objects_1)
 ***************
-*** 359,365 ****
+*** 468,474 ****
   	score.c send.c sendlib.c signal.c sort.c \
   	status.c system.c thread.c charset.c history.c lib.c \
   	muttlib.c editmsg.c mbyte.c \
@@ -995,7 +1030,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
   nodist_mutt_SOURCES = $(BUILT_SOURCES)
   mutt_LDADD = @MUTT_LIB_OBJECTS@ @LIBOBJS@ $(LIBIMAP) $(MUTTLIBS) \
---- 360,367 ----
+--- 469,476 ----
   	score.c send.c sendlib.c signal.c sort.c \
   	status.c system.c thread.c charset.c history.c lib.c \
   	muttlib.c editmsg.c mbyte.c \
@@ -1005,24 +1040,24 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   nodist_mutt_SOURCES = $(BUILT_SOURCES)
   mutt_LDADD = @MUTT_LIB_OBJECTS@ @LIBOBJS@ $(LIBIMAP) $(MUTTLIBS) \
 ***************
-*** 391,397 ****
+*** 500,506 ****
   	README.SSL smime.h group.h \
   	muttbug pgppacket.h depcomp ascii.h BEWARE PATCHES patchlist.sh \
   	ChangeLog mkchangelog.sh mutt_idna.h \
-! 	snprintf.c regex.c crypt-gpgme.h hcachever.sh.in
+! 	snprintf.c regex.c crypt-gpgme.h hcachever.sh.in \
+  	txt2c.c txt2c.sh version.sh check_sec.sh
   
   EXTRA_SCRIPTS = smime_keys
-  mutt_dotlock_SOURCES = mutt_dotlock.c
---- 393,399 ----
+--- 502,508 ----
   	README.SSL smime.h group.h \
   	muttbug pgppacket.h depcomp ascii.h BEWARE PATCHES patchlist.sh \
   	ChangeLog mkchangelog.sh mutt_idna.h \
-! 	snprintf.c regex.c crypt-gpgme.h sidebar.h hcachever.sh.in
+! 	snprintf.c regex.c crypt-gpgme.h sidebar.h hcachever.sh.in \
+  	txt2c.c txt2c.sh version.sh check_sec.sh
   
   EXTRA_SCRIPTS = smime_keys
-  mutt_dotlock_SOURCES = mutt_dotlock.c
-*** mutt-1.5.21-orig/mbox.c	2010-09-13 12:19:55.000000000 -0500
---- mutt-1.5.21/mbox.c	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/mbox.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/mbox.c	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 100,105 ****
 --- 100,106 ----
@@ -1043,8 +1078,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
   #ifdef NFS_ATTRIBUTE_HACK
     if (sb.st_mtime > sb.st_atime)
-*** mutt-1.5.21-orig/menu.c	2010-08-25 11:31:40.000000000 -0500
---- mutt-1.5.21/menu.c	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/menu.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/menu.c	2014-04-12 21:31:16.000000000 -0500
 ***************
 *** 24,29 ****
 --- 24,30 ----
@@ -1053,10 +1088,10 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   #include "mbyte.h"
 + #include "sidebar.h"
   
-  #include <string.h>
-  #include <stdlib.h>
+  extern size_t UngetCount;
+  
 ***************
-*** 156,162 ****
+*** 186,192 ****
   {
     char *scratch = safe_strdup (s);
     int shift = option (OPTARROWCURSOR) ? 3 : 0;
@@ -1064,7 +1099,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
     mutt_format_string (s, n, cols, cols, FMT_LEFT, ' ', scratch, mutt_strlen (scratch), 1);
     s[n - 1] = 0;
---- 157,163 ----
+--- 187,193 ----
   {
     char *scratch = safe_strdup (s);
     int shift = option (OPTARROWCURSOR) ? 3 : 0;
@@ -1073,145 +1108,131 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     mutt_format_string (s, n, cols, cols, FMT_LEFT, ' ', scratch, mutt_strlen (scratch), 1);
     s[n - 1] = 0;
 ***************
-*** 207,212 ****
---- 208,214 ----
-    char buf[LONG_STRING];
-    int i;
+*** 239,244 ****
+--- 240,246 ----
+    int do_color;
+    int attr;
   
 +   draw_sidebar(1);
     for (i = menu->top; i < menu->top + menu->pagelen; i++)
     {
       if (i < menu->max)
 ***************
-*** 217,223 ****
-        if (option (OPTARROWCURSOR))
-        {
-          attrset (menu->color (i));
-! 	CLEARLINE (i - menu->top + menu->offset);
+*** 249,255 ****
+        menu_pad_string (buf, sizeof (buf));
   
-  	if (i == menu->current)
-  	{
---- 219,225 ----
-        if (option (OPTARROWCURSOR))
-        {
-          attrset (menu->color (i));
-! 	CLEARLINE_WIN (i - menu->top + menu->offset);
+        ATTRSET(attr);
+!       move(i - menu->top + menu->offset, 0);
+        do_color = 1;
   
-  	if (i == menu->current)
-  	{
+        if (i == menu->current)
+--- 251,257 ----
+        menu_pad_string (buf, sizeof (buf));
+  
+        ATTRSET(attr);
+!       move(i - menu->top + menu->offset, SidebarWidth);
+        do_color = 1;
+  
+        if (i == menu->current)
 ***************
-*** 246,259 ****
-  	  BKGDSET (MT_COLOR_INDICATOR);
-  	}
-  
-! 	CLEARLINE (i - menu->top + menu->offset);
-  	print_enriched_string (menu->color(i), (unsigned char *) buf, i != menu->current);
-          SETCOLOR (MT_COLOR_NORMAL);
-          BKGDSET (MT_COLOR_NORMAL);
-        }
-      }
+*** 272,278 ****
       else
-!       CLEARLINE (i - menu->top + menu->offset);
+      {
+        NORMAL_COLOR;
+!       CLEARLINE(i - menu->top + menu->offset);
+      }
     }
-    menu->redraw = 0;
-  }
---- 248,261 ----
-  	  BKGDSET (MT_COLOR_INDICATOR);
-  	}
-  
-! 	CLEARLINE_WIN (i - menu->top + menu->offset);
-  	print_enriched_string (menu->color(i), (unsigned char *) buf, i != menu->current);
-          SETCOLOR (MT_COLOR_NORMAL);
-          BKGDSET (MT_COLOR_NORMAL);
-        }
-      }
+    NORMAL_COLOR;
+--- 274,280 ----
       else
+      {
+        NORMAL_COLOR;
 !       CLEARLINE_WIN (i - menu->top + menu->offset);
+      }
     }
-    menu->redraw = 0;
-  }
+    NORMAL_COLOR;
 ***************
-*** 268,274 ****
+*** 289,295 ****
       return;
     }
     
 !   move (menu->oldcurrent + menu->offset - menu->top, 0);
-    SETCOLOR (MT_COLOR_NORMAL);
-    BKGDSET (MT_COLOR_NORMAL);
+    ATTRSET(menu->color (menu->oldcurrent));
   
---- 270,276 ----
+    if (option (OPTARROWCURSOR))
+--- 291,297 ----
       return;
     }
     
 !   move (menu->oldcurrent + menu->offset - menu->top, SidebarWidth);
-    SETCOLOR (MT_COLOR_NORMAL);
-    BKGDSET (MT_COLOR_NORMAL);
+    ATTRSET(menu->color (menu->oldcurrent));
   
+    if (option (OPTARROWCURSOR))
 ***************
-*** 283,295 ****
-        clrtoeol ();
+*** 301,313 ****
+      {
         menu_make_entry (buf, sizeof (buf), menu, menu->oldcurrent);
         menu_pad_string (buf, sizeof (buf));
 !       move (menu->oldcurrent + menu->offset - menu->top, 3);
         print_enriched_string (menu->color(menu->oldcurrent), (unsigned char *) buf, 1);
-        SETCOLOR (MT_COLOR_NORMAL);
       }
   
       /* now draw it in the new location */
-!     move (menu->current + menu->offset - menu->top, 0);
-      attrset (menu->color (menu->current));
-      ADDCOLOR (MT_COLOR_INDICATOR);
-      addstr ("->");
---- 285,297 ----
-        clrtoeol ();
+      SETCOLOR(MT_COLOR_INDICATOR);
+!     mvaddstr(menu->current + menu->offset - menu->top, 0, "->");
+    }
+    else
+    {
+--- 303,315 ----
+      {
         menu_make_entry (buf, sizeof (buf), menu, menu->oldcurrent);
         menu_pad_string (buf, sizeof (buf));
 !       move (menu->oldcurrent + menu->offset - menu->top, SidebarWidth + 3);
         print_enriched_string (menu->color(menu->oldcurrent), (unsigned char *) buf, 1);
-        SETCOLOR (MT_COLOR_NORMAL);
       }
   
       /* now draw it in the new location */
-!     move (menu->current + menu->offset - menu->top, SidebarWidth);
-      attrset (menu->color (menu->current));
-      ADDCOLOR (MT_COLOR_INDICATOR);
-      addstr ("->");
+      SETCOLOR(MT_COLOR_INDICATOR);
+!     mvaddstr(menu->current + menu->offset - menu->top, SidebarWidth, "->");
+    }
+    else
+    {
 ***************
-*** 310,316 ****
-      attrset (menu->color (menu->current));
-      ADDCOLOR (MT_COLOR_INDICATOR);
-      BKGDSET (MT_COLOR_INDICATOR);
-!     CLEARLINE (menu->current - menu->top + menu->offset);
+*** 320,326 ****
+      menu_make_entry (buf, sizeof (buf), menu, menu->current);
+      menu_pad_string (buf, sizeof (buf));
+      SETCOLOR(MT_COLOR_INDICATOR);
+!     move(menu->current - menu->top + menu->offset, 0);
       print_enriched_string (menu->color(menu->current), (unsigned char *) buf, 0);
-      SETCOLOR (MT_COLOR_NORMAL);
-      BKGDSET (MT_COLOR_NORMAL);
---- 312,318 ----
-      attrset (menu->color (menu->current));
-      ADDCOLOR (MT_COLOR_INDICATOR);
-      BKGDSET (MT_COLOR_INDICATOR);
-!     CLEARLINE_WIN (menu->current - menu->top + menu->offset);
+    }
+    menu->redraw &= REDRAW_STATUS;
+--- 322,328 ----
+      menu_make_entry (buf, sizeof (buf), menu, menu->current);
+      menu_pad_string (buf, sizeof (buf));
+      SETCOLOR(MT_COLOR_INDICATOR);
+!     move(menu->current - menu->top + menu->offset, SidebarWidth);
       print_enriched_string (menu->color(menu->current), (unsigned char *) buf, 0);
-      SETCOLOR (MT_COLOR_NORMAL);
-      BKGDSET (MT_COLOR_NORMAL);
+    }
+    menu->redraw &= REDRAW_STATUS;
 ***************
-*** 322,328 ****
-  {
+*** 332,338 ****
     char buf[LONG_STRING];
+    int attr = menu->color (menu->current);
     
 !   move (menu->current + menu->offset - menu->top, 0);
     menu_make_entry (buf, sizeof (buf), menu, menu->current);
     menu_pad_string (buf, sizeof (buf));
   
---- 324,330 ----
-  {
+--- 334,340 ----
     char buf[LONG_STRING];
+    int attr = menu->color (menu->current);
     
 !   move (menu->current + menu->offset - menu->top, SidebarWidth);
     menu_make_entry (buf, sizeof (buf), menu, menu->current);
     menu_pad_string (buf, sizeof (buf));
   
 ***************
-*** 875,881 ****
+*** 872,878 ****
       
       
       if (option (OPTARROWCURSOR))
@@ -1219,7 +1240,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
       else if (option (OPTBRAILLEFRIENDLY))
         move (menu->current - menu->top + menu->offset, 0);
       else
---- 877,883 ----
+--- 874,880 ----
       
       
       if (option (OPTARROWCURSOR))
@@ -1227,34 +1248,12 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
       else if (option (OPTBRAILLEFRIENDLY))
         move (menu->current - menu->top + menu->offset, 0);
       else
-*** mutt-1.5.21-orig/mh.c	2010-08-24 11:34:21.000000000 -0500
---- mutt-1.5.21/mh.c	2012-08-29 12:07:18.000000000 -0500
+*** mutt-1.5.23-orig/mh.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/mh.c	2014-04-11 11:04:59.000000000 -0500
 ***************
-*** 235,247 ****
-  
-    if (mh_read_sequences (&mhs, path) < 0)
-      return 0;
-    for (i = 0; !r && i <= mhs.max; i++)
-!     if (mhs_check (&mhs, i) & MH_SEQ_UNSEEN)
-        r = 1;
+*** 295,300 ****
+--- 295,326 ----
     mhs_free_sequences (&mhs);
-    return r;
-  }
-  
-  static int mh_mkstemp (CONTEXT * dest, FILE ** fp, char **tgt)
-  {
-    int fd;
---- 235,275 ----
-  
-    if (mh_read_sequences (&mhs, path) < 0)
-      return 0;
-+ 
-    for (i = 0; !r && i <= mhs.max; i++)
-!     if (mhs_check (&mhs, i) & MH_SEQ_UNSEEN) {
-        r = 1;
-+     }
-    mhs_free_sequences (&mhs);
-    return r;
   }
   
 + void mh_buffy_update (const char *path, int *msgcount, int *msg_unread, int *msg_flagged, time_t *sb_last_checked)
@@ -1286,8 +1285,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   static int mh_mkstemp (CONTEXT * dest, FILE ** fp, char **tgt)
   {
     int fd;
-*** mutt-1.5.21-orig/mutt_curses.h	2008-03-19 15:07:57.000000000 -0500
---- mutt-1.5.21/mutt_curses.h	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/mutt_curses.h	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/mutt_curses.h	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 64,69 ****
 --- 64,70 ----
@@ -1299,8 +1298,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   #define CENTERLINE(x,y) move(y, (COLS-strlen(x))/2), addstr(x)
   #define BEEP() do { if (option (OPTBEEP)) beep(); } while (0)
 ***************
-*** 126,131 ****
---- 127,134 ----
+*** 120,125 ****
+--- 121,128 ----
     MT_COLOR_BOLD,
     MT_COLOR_UNDERLINE,
     MT_COLOR_INDEX,
@@ -1309,8 +1308,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     MT_COLOR_MAX
   };
   
-*** mutt-1.5.21-orig/mutt_menu.h	2008-12-12 14:33:17.000000000 -0600
---- mutt-1.5.21/mutt_menu.h	2012-08-29 12:08:10.000000000 -0500
+*** mutt-1.5.23-orig/mutt_menu.h	2014-03-12 11:06:17.000000000 -0500
+--- mutt-1.5.23/mutt_menu.h	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 34,39 ****
 --- 34,40 ----
@@ -1321,11 +1320,11 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
   #define M_MODEFMT "-- Mutt: %s"
   
-*** mutt-1.5.21-orig/mutt.h	2010-09-13 12:19:55.000000000 -0500
---- mutt-1.5.21/mutt.h	2012-08-29 12:09:48.000000000 -0500
+*** mutt-1.5.23-orig/mutt.h	2014-03-12 11:06:17.000000000 -0500
+--- mutt-1.5.23/mutt.h	2014-04-11 10:14:01.000000000 -0500
 ***************
-*** 419,424 ****
---- 419,428 ----
+*** 421,426 ****
+--- 421,430 ----
     OPTSAVEEMPTY,
     OPTSAVENAME,
     OPTSCORE,
@@ -1337,8 +1336,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     OPTSIGONTOP,
     OPTSORTRE,
 ***************
-*** 859,864 ****
---- 863,869 ----
+*** 861,866 ****
+--- 865,871 ----
   {
     char *path;
     FILE *fp;
@@ -1347,8 +1346,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     off_t size;
     off_t vsize;
 ***************
-*** 893,898 ****
---- 898,904 ----
+*** 895,900 ****
+--- 900,906 ----
     unsigned int quiet : 1;	/* inhibit status messages? */
     unsigned int collapsed : 1;   /* are all threads collapsed? */
     unsigned int closing : 1;	/* mailbox is being closed */
@@ -1356,11 +1355,11 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
     /* driver hooks */
     void *data;			/* driver specific data */
-*** mutt-1.5.21-orig/muttlib.c	2010-08-25 11:31:40.000000000 -0500
---- mutt-1.5.21/muttlib.c	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/muttlib.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/muttlib.c	2014-04-11 10:14:01.000000000 -0500
 ***************
-*** 1286,1291 ****
---- 1286,1293 ----
+*** 1281,1286 ****
+--- 1281,1288 ----
   	  pl = pw = 1;
   
   	/* see if there's room to add content, else ignore */
@@ -1370,8 +1369,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	{
   	  int pad;
 ***************
-*** 1329,1334 ****
---- 1331,1382 ----
+*** 1324,1329 ****
+--- 1326,1377 ----
   	  col += wid;
   	  src += pl;
   	}
@@ -1424,8 +1423,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	break; /* skip rest of input */
         }
         else if (ch == '|')
-*** mutt-1.5.21-orig/mx.c	2010-09-13 12:19:55.000000000 -0500
---- mutt-1.5.21/mx.c	2012-08-29 12:12:49.000000000 -0500
+*** mutt-1.5.23-orig/mx.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/mx.c	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 580,585 ****
 --- 580,586 ----
@@ -1513,20 +1512,20 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     }
   
     if (read_msgs && quadoption (OPT_MOVE) != M_NO)
-*** mutt-1.5.21-orig/mx.h	2009-08-25 14:08:52.000000000 -0500
---- mutt-1.5.21/mx.h	2012-08-29 12:06:47.000000000 -0500
+*** mutt-1.5.23-orig/mx.h	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/mx.h	2014-04-11 11:11:47.000000000 -0500
 ***************
-*** 58,63 ****
---- 58,64 ----
+*** 57,62 ****
+--- 57,63 ----
+  int mh_read_dir (CONTEXT *, const char *);
   int mh_sync_mailbox (CONTEXT *, int *);
   int mh_check_mailbox (CONTEXT *, int *);
-  int mh_buffy (const char *);
 + void mh_buffy_update (const char *, int *, int *, int *, time_t *);
   int mh_check_empty (const char *);
   
   int maildir_read_dir (CONTEXT *);
-*** mutt-1.5.21-orig/OPS	2010-03-01 11:56:19.000000000 -0600
---- mutt-1.5.21/OPS	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/OPS	2014-03-12 11:03:44.000000000 -0500
+--- mutt-1.5.23/OPS	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 179,181 ****
 --- 179,186 ----
@@ -1538,8 +1537,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
 + OP_SIDEBAR_NEXT "go down to next mailbox"
 + OP_SIDEBAR_PREV "go to previous mailbox"
 + OP_SIDEBAR_OPEN "open hilighted mailbox"
-*** mutt-1.5.21-orig/pager.c	2010-08-25 11:31:40.000000000 -0500
---- mutt-1.5.21/pager.c	2012-08-29 11:36:24.000000000 -0500
+*** mutt-1.5.23-orig/pager.c	2014-03-12 11:06:17.000000000 -0500
+--- mutt-1.5.23/pager.c	2014-04-12 21:53:15.000000000 -0500
 ***************
 *** 29,34 ****
 --- 29,35 ----
@@ -1561,8 +1560,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     if (check_attachment_marker ((char *)buf) == 0)
       wrap_cols = COLS;
 ***************
-*** 1571,1576 ****
---- 1573,1579 ----
+*** 1572,1577 ****
+--- 1574,1580 ----
   
     int bodyoffset = 1;			/* offset of first line of real text */
     int statusoffset = 0; 		/* offset for the status bar */
@@ -1571,7 +1570,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
     int bodylen = LINES - 2 - bodyoffset; /* length of displayable area */
   
 ***************
-*** 1745,1751 ****
+*** 1746,1752 ****
       if ((redraw & REDRAW_BODY) || topline != oldtopline)
       {
         do {
@@ -1579,7 +1578,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	curline = oldtopline = topline;
   	lines = 0;
   	force_redraw = 0;
---- 1748,1754 ----
+--- 1749,1755 ----
       if ((redraw & REDRAW_BODY) || topline != oldtopline)
       {
         do {
@@ -1588,8 +1587,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	lines = 0;
   	force_redraw = 0;
 ***************
-*** 1758,1763 ****
---- 1761,1767 ----
+*** 1759,1764 ****
+--- 1762,1768 ----
   			    &QuoteList, &q_level, &force_redraw, &SearchRE) > 0)
   	    lines++;
   	  curline++;
@@ -1605,25 +1604,21 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	lines++;
 +   	move(lines + bodyoffset, SidebarWidth);
         }
-        /* We are going to update the pager status bar, so it isn't
-         * necessary to reset to normal color now. */
+        NORMAL_COLOR;
+  
 ***************
-*** 1786,1791 ****
---- 1791,1798 ----
+*** 1788,1816 ****
         hfi.ctx = Context;
         hfi.pager_progress = pager_progress_str;
   
-+       statuswidth = COLS - (option(OPTSTATUSONTOP) && PagerIndexLines > 0 ? SidebarWidth : 0);
-+ 
         if (last_pos < sb.st_size - 1)
   	snprintf(pager_progress_str, sizeof(pager_progress_str), OFF_T_FMT "%%", (100 * last_offset / sb.st_size));
         else
-***************
-*** 1794,1815 ****
+  	strfcpy(pager_progress_str, (topline == 0) ? "all" : "end", sizeof(pager_progress_str));
+  
         /* print out the pager status bar */
+!       move (statusoffset, 0);
         SETCOLOR (MT_COLOR_STATUS);
-        BKGDSET (MT_COLOR_STATUS);
-!       CLEARLINE (statusoffset);
   
         if (IsHeader (extra) || IsMsgAttach (extra))
         {
@@ -1639,19 +1634,29 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   	snprintf (bn, sizeof (bn), "%s (%s)", banner, pager_progress_str);
 ! 	mutt_paddstr (COLS, bn);
         }
-        BKGDSET (MT_COLOR_NORMAL);
-        SETCOLOR (MT_COLOR_NORMAL);
+        NORMAL_COLOR;
       }
---- 1801,1829 ----
+  
+--- 1793,1831 ----
+        hfi.ctx = Context;
+        hfi.pager_progress = pager_progress_str;
+  
++       statuswidth = COLS - (option(OPTSTATUSONTOP) && PagerIndexLines > 0 ? SidebarWidth : 0);
++ 
+        if (last_pos < sb.st_size - 1)
+  	snprintf(pager_progress_str, sizeof(pager_progress_str), OFF_T_FMT "%%", (100 * last_offset / sb.st_size));
+        else
+  	strfcpy(pager_progress_str, (topline == 0) ? "all" : "end", sizeof(pager_progress_str));
+  
         /* print out the pager status bar */
+!       move (statusoffset, SidebarWidth);
         SETCOLOR (MT_COLOR_STATUS);
-        BKGDSET (MT_COLOR_STATUS);
-!       if(option(OPTSTATUSONTOP) && PagerIndexLines > 0) {
-!           CLEARLINE_WIN (statusoffset);
-!       } else {
-!           CLEARLINE (statusoffset);
-!           DrawFullLine = 1; /* for mutt_make_string_info */
-!       }
++       if(option(OPTSTATUSONTOP) && PagerIndexLines > 0) {
++           CLEARLINE_WIN (statusoffset);
++       } else {
++           CLEARLINE (statusoffset);
++           DrawFullLine = 1; /* for mutt_make_string_info */
++       }
   
         if (IsHeader (extra) || IsMsgAttach (extra))
         {
@@ -1669,11 +1674,11 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
         }
 +       if(!option(OPTSTATUSONTOP) || PagerIndexLines == 0)
 +           DrawFullLine = 0; /* reset */
-        BKGDSET (MT_COLOR_NORMAL);
-        SETCOLOR (MT_COLOR_NORMAL);
+        NORMAL_COLOR;
       }
+  
 ***************
-*** 1819,1836 ****
+*** 1819,1834 ****
         /* redraw the pager_index indicator, because the
          * flags for this message might have changed. */
         menu_redraw_current (index);
@@ -1683,16 +1688,14 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
    
 !       move (indexoffset + (option (OPTSTATUSONTOP) ? 0 : (indexlen - 1)), 0);
         SETCOLOR (MT_COLOR_STATUS);
-        BKGDSET (MT_COLOR_STATUS);
 !       mutt_paddstr (COLS, buffer);
-        SETCOLOR (MT_COLOR_NORMAL);
-        BKGDSET (MT_COLOR_NORMAL);
+        NORMAL_COLOR;
       }
   
       redraw = 0;
   
       if (option(OPTBRAILLEFRIENDLY)) {
---- 1833,1856 ----
+--- 1834,1855 ----
         /* redraw the pager_index indicator, because the
          * flags for this message might have changed. */
         menu_redraw_current (index);
@@ -1704,10 +1707,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
 !       move (indexoffset + (option (OPTSTATUSONTOP) ? 0 : (indexlen - 1)),
 !           (option(OPTSTATUSONTOP) ? 0: SidebarWidth));
         SETCOLOR (MT_COLOR_STATUS);
-        BKGDSET (MT_COLOR_STATUS);
 !       mutt_paddstr (COLS - (option(OPTSTATUSONTOP) ? 0 : SidebarWidth), buffer);
-        SETCOLOR (MT_COLOR_NORMAL);
-        BKGDSET (MT_COLOR_NORMAL);
+        NORMAL_COLOR;
       }
   
 +     /* if we're not using the index, update every time */
@@ -1718,8 +1719,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
       if (option(OPTBRAILLEFRIENDLY)) {
 ***************
-*** 2756,2761 ****
---- 2776,2788 ----
+*** 2763,2768 ****
+--- 2784,2796 ----
   	mutt_what_key ();
   	break;
   
@@ -1733,8 +1734,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
         default:
   	ch = -1;
   	break;
-*** mutt-1.5.21-orig/pattern.c	2010-08-24 11:34:21.000000000 -0500
---- mutt-1.5.21/pattern.c	2012-08-29 12:10:31.000000000 -0500
+*** mutt-1.5.23-orig/pattern.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/pattern.c	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 154,159 ****
 --- 154,163 ----
@@ -1831,14 +1832,14 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
       }
     }
   
-*** mutt-1.5.21-orig/PATCHES	2008-03-19 15:07:06.000000000 -0500
---- mutt-1.5.21/PATCHES	2012-08-29 13:22:48.000000000 -0500
+*** mutt-1.5.23-orig/PATCHES	2014-03-12 11:03:44.000000000 -0500
+--- mutt-1.5.23/PATCHES	2014-04-12 12:36:35.000000000 -0500
 ***************
 *** 0 ****
 --- 1 ----
-+ patch-1.5.21.sidebar.20120829.txt
-*** mutt-1.5.21-orig/protos.h	2010-08-24 11:34:21.000000000 -0500
---- mutt-1.5.21/protos.h	2012-08-29 12:09:02.000000000 -0500
++ patch-1.5.23.sidebar.20140412.txt
+*** mutt-1.5.23-orig/protos.h	2014-03-12 11:06:17.000000000 -0500
+--- mutt-1.5.23/protos.h	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 36,41 ****
 --- 36,48 ----
@@ -1855,8 +1856,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   void mutt_make_string_info (char *, size_t, const char *, struct hdr_format_info *, format_flag);
   
   int mutt_extract_token (BUFFER *, BUFFER *, int);
-*** mutt-1.5.21-orig/sidebar.c	1969-12-31 18:00:00.000000000 -0600
---- mutt-1.5.21/sidebar.c	2012-08-29 12:16:48.000000000 -0500
+*** mutt-1.5.23-orig/sidebar.c	1969-12-31 18:00:00.000000000 -0600
+--- mutt-1.5.23/sidebar.c	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 0 ****
 --- 1,405 ----
@@ -2172,11 +2173,11 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
 + 		/* calculate depth of current folder and generate its display name with indented spaces */
 + 		int sidebar_folder_depth = 0;
 + 		char *sidebar_folder_name;
-+ 		sidebar_folder_name = mutt_basename(tmp->path);
++ 		sidebar_folder_name = option(OPTSIDEBARSHORTPATH) ? mutt_basename(tmp->path) : tmp->path + maildir_is_prefix*(strlen(Maildir) + 1);
 + 		if ( maildir_is_prefix && option(OPTSIDEBARFOLDERINDENT) ) {
 + 			char *tmp_folder_name;
 + 			int i;
-+ 			tmp_folder_name = tmp->path + strlen(Maildir);
++ 			tmp_folder_name = tmp->path + strlen(Maildir) + 1;
 + 			for (i = 0; i < strlen(tmp->path) - strlen(Maildir); i++) {
 +  				if (tmp_folder_name[i] == '/'  || tmp_folder_name[i] == '.') sidebar_folder_depth++;
 + 			}   
@@ -2184,17 +2185,17 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
 +  				if (option(OPTSIDEBARSHORTPATH)) {
 +  					tmp_folder_name = strrchr(tmp->path, '.');
 +  					if (tmp_folder_name == NULL)
-+  						tmp_folder_name = tmp->path;
++  						tmp_folder_name = mutt_basename(tmp->path);
 +  					else
 + 						tmp_folder_name++;
 +  				}
 +  				else
-+  					tmp_folder_name = tmp->path;
-+  				sidebar_folder_name = malloc(strlen(basename(tmp_folder_name)) + sidebar_folder_depth + 1);
++  					tmp_folder_name = tmp->path + strlen(Maildir) + 1;
++  				sidebar_folder_name = malloc(strlen(tmp_folder_name) + sidebar_folder_depth*strlen(NONULL(SidebarIndentStr)) + 1);
++ 				sidebar_folder_name[0]=0;
 + 				for (i=0; i < sidebar_folder_depth; i++)
-+ 					sidebar_folder_name[i]=' ';
-+ 				sidebar_folder_name[i]=0;
-+ 				strncat(sidebar_folder_name, mutt_basename(tmp_folder_name), strlen(mutt_basename(tmp_folder_name)) + sidebar_folder_depth);
++ 					strncat(sidebar_folder_name, NONULL(SidebarIndentStr), strlen(NONULL(SidebarIndentStr)));
++ 				strncat(sidebar_folder_name, tmp_folder_name, strlen(tmp_folder_name));
 + 			}
 + 		}
 + 		printw( "%.*s", SidebarWidth - delim_len + 1,
@@ -2265,8 +2266,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
 + 	draw_sidebar(menu);
 + }
 + 
-*** mutt-1.5.21-orig/sidebar.h	1969-12-31 18:00:00.000000000 -0600
---- mutt-1.5.21/sidebar.h	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/sidebar.h	1969-12-31 18:00:00.000000000 -0600
+--- mutt-1.5.23/sidebar.h	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 0 ****
 --- 1,36 ----
@@ -2306,8 +2307,8 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
 + void set_buffystats(CONTEXT*);
 + 
 + #endif /* SIDEBAR_H */
-*** mutt-1.5.21-orig/doc/Muttrc	2010-09-15 12:07:19.000000000 -0500
---- mutt-1.5.21/doc/Muttrc	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/doc/Muttrc	2014-03-12 11:27:11.000000000 -0500
+--- mutt-1.5.23/doc/Muttrc	2014-04-11 10:14:01.000000000 -0500
 ***************
 *** 657,662 ****
 --- 657,682 ----
@@ -2337,10 +2338,10 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   # set crypt_autosign=no
   #
   # Name: crypt_autosign
-*** mutt-1.5.21-orig/imap/imap.c	2009-08-25 14:08:52.000000000 -0500
---- mutt-1.5.21/imap/imap.c	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/imap/imap.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/imap/imap.c	2014-04-11 10:14:01.000000000 -0500
 ***************
-*** 1521,1527 ****
+*** 1514,1520 ****
   
       imap_munge_mbox_name (munged, sizeof (munged), name);
       snprintf (command, sizeof (command),
@@ -2348,7 +2349,7 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
       if (imap_exec (idata, command, IMAP_CMD_QUEUE) < 0)
       {
---- 1521,1527 ----
+--- 1514,1520 ----
   
       imap_munge_mbox_name (munged, sizeof (munged), name);
       snprintf (command, sizeof (command),
@@ -2356,11 +2357,11 @@ http://lunar-linux.org/~tchan/mutt/patch-1.5.21.sidebar.20120829.txt
   
       if (imap_exec (idata, command, IMAP_CMD_QUEUE) < 0)
       {
-*** mutt-1.5.21-orig/imap/command.c	2010-09-15 10:39:31.000000000 -0500
---- mutt-1.5.21/imap/command.c	2012-08-29 11:25:04.000000000 -0500
+*** mutt-1.5.23-orig/imap/command.c	2014-03-12 11:03:45.000000000 -0500
+--- mutt-1.5.23/imap/command.c	2014-04-11 10:14:01.000000000 -0500
 ***************
-*** 1011,1016 ****
---- 1011,1023 ----
+*** 1012,1017 ****
+--- 1012,1024 ----
   	     opened */
   	  status->uidnext = oldun;
   
