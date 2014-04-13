@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.5.1
-Release:      20100110
+Version:      1.5.2
+Release:      20140413
 
 #   list of sources
 Source0:      http://pessimization.com/software/orpie/orpie-%{version}.tar.gz
