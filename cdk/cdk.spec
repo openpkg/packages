@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20140301
+Release:      20140415
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
@@ -66,6 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ncurses
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-ncurses=%{l_prefix} \
         --without-x
     %{l_make} %{l_mflags -O}
