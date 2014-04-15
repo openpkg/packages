@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      1.2.4
-Release:      20131004
+Release:      20140415
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/log4c/log4c-%{version}.tar.gz
@@ -63,6 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/log4c \
         --without-expat \
         --disable-shared
