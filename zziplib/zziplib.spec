@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      0.13.61
-Release:      20120311
+Release:      20140415
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2
@@ -68,6 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
