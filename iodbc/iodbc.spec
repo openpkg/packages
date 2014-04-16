@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      LGPL
-Version:      3.52.8
-Release:      20120329
+Version:      3.52.9
+Release:      20140416
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/iodbc/libiodbc-%{version}.tar.gz
