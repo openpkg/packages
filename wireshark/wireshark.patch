@@ -1,0 +1,12 @@
+Index: epan/dissectors/packet-lbm.h
+--- epan/dissectors/packet-lbm.h.orig	2014-04-15 18:42:35.000000000 +0200
++++ epan/dissectors/packet-lbm.h	2014-04-16 09:23:31.152553784 +0200
+@@ -34,6 +34,8 @@
+ #include <epan/wmem/wmem.h>
+ #include <epan/tfs.h>
+ #include <epan/value_string.h>
++#include <sys/types.h>
++#include <netinet/in.h>
+ 
+ typedef guint8 lbm_uint8_t;
+ typedef guint16 lbm_uint16_t;

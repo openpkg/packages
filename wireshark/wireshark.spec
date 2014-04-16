@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.11.2
-Release:      20131119
+Version:      1.11.3
+Release:      20140416
 
 #   list of sources
 Source0:      http://wiresharkdownloads.riverbed.com/wireshark/src/wireshark-%{version}.tar.bz2
+Patch0:       wireshark.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -60,6 +61,7 @@ PreReq:       libpcap, openssl, zlib, geoip, ares
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst -e 's;-Werror;;g' \
