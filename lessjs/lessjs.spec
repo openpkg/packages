@@ -36,6 +36,7 @@ Release:      20140419
 
 #   list of sources
 Source0:      https://github.com/less/less.js/archive/v%{version}.tar.gz
+Patch0:       lessjs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -56,6 +57,7 @@ PreReq:       node
 
 %prep
     %setup -q -n less.js-%{version}
+    %patch -p0
 
 %build
 
