@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_apr       1.5.0
+%define       V_apr       1.5.1
 %define       V_apr_util  1.5.3
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20131117
+Release:      20140421
 
 #   package options
 %option       with_threads  no
