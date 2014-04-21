@@ -46,7 +46,7 @@
 %define       V_module_pluggable_ordered 1.5
 %define       V_class_inspector          1.28
 %define       V_file_sharedir            1.03
-%define       V_cpan                     2.00
+%define       V_cpan                     2.05
 %define       V_cpan_wait                0.27-2
 %define       V_version                  0.9908
 
