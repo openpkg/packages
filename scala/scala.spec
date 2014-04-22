@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.10.4
-%define       V_dist 2.10.4
+%define       V_opkg 2.11.0
+%define       V_dist 2.11.0
 
 #   package information
 Name:         scala
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20140325
+Release:      20140422
 
 #   list of sources
 Source0:      http://www.scala-lang.org/files/archive/scala-%{V_dist}.tgz
@@ -86,7 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         scala $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         man/man1/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    cp -rp bin lib misc \
+    cp -rp bin lib \
         $RPM_BUILD_ROOT%{l_prefix}/lib/scala/
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/scala/bin/*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
