@@ -27,6 +27,7 @@
 %define       V_nginx_ajp       0.3.0
 %define       V_nginx_lua       0.9.7
 %define       V_nginx_redis     0.11
+%define       V_nginx_echo      0.53
 
 #   package information
 Name:         nginx
@@ -47,6 +48,7 @@ Release:      20140426
 %option       with_lua    no
 %option       with_redis  no
 %option       with_spdy   no
+%option       with_echo   no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -54,8 +56,9 @@ Source1:      https://github.com/openresty/headers-more-nginx-module/archive/v%{
 Source2:      https://github.com/yaoweibin/nginx_ajp_module/archive/v%{V_nginx_ajp}.tar.gz
 Source3:      https://github.com/openresty/lua-nginx-module/archive/v%{V_nginx_lua}.tar.gz
 Source4:      https://github.com/openresty/redis2-nginx-module/archive/v%{V_nginx_redis}.tar.gz
-Source5:      nginx.conf
-Source6:      rc.nginx
+Source5:      https://github.com/openresty/echo-nginx-module/archive/v%{V_nginx_echo}.tar.gz
+Source6:      nginx.conf
+Source7:      rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -104,6 +107,11 @@ PreReq:       perl
         url       = https://github.com/openresty/redis2-nginx-module/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog nginx:nginx-echo = {
+        version   = %{V_nginx_echo}
+        url       = https://github.com/openresty/echo-nginx-module/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -121,6 +129,10 @@ PreReq:       perl
 %if "%{with_redis}" == "yes"
     %setup -q -T -D -a 4
     mv redis2-nginx-module-* nginx_redis_module
+%endif
+%if "%{with_echo}" == "yes"
+    %setup -q -T -D -a 5
+    mv echo-nginx-module-* nginx_echo_module
 %endif
 
 %build
@@ -165,6 +177,9 @@ PreReq:       perl
 %endif
 %if "%{with_redis}" == "yes"
         --add-module=`pwd`/nginx_redis_module \
+%endif
+%if "%{with_echo}" == "yes"
+        --add-module=`pwd`/nginx_echo_module \
 %endif
         --with-http_addition_module \
         --with-http_dav_module \
