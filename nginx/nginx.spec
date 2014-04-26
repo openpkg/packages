@@ -24,7 +24,7 @@
 #   package version
 %define       V_nginx           1.6.0
 %define       V_nginx_headmore  20120506
-%define       V_nginx_ajp       20120506
+%define       V_nginx_ajp       0.3.0
 %define       V_nginx_lua       v0.5.0rc25
 %define       V_nginx_redis     v0.08rc4
 
@@ -51,7 +51,7 @@ Release:      20140426
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
 Source1:      http://download.openpkg.org/components/versioned/nginx/nginx_headers_more_module-%{V_nginx_headmore}.tar.gz
-Source2:      http://download.openpkg.org/components/versioned/nginx/nginx_ajp_module-%{V_nginx_ajp}.zip
+Source2:      https://github.com/yaoweibin/nginx_ajp_module/archive/v%{V_nginx_ajp}.tar.gz
 Source3:      http://download.openpkg.org/components/versioned/nginx/nginx_lua_module-%{V_nginx_lua}.tar.gz
 Source4:      http://download.openpkg.org/components/versioned/nginx/nginx_redis_module-%{V_nginx_redis}.tar.gz
 Source5:      nginx.conf
@@ -91,8 +91,8 @@ PreReq:       perl
     }
     prog nginx:nginx-ajp = {
         version   = %{V_nginx_ajp}
-        url       = http://download.openpkg.org/components/versioned/nginx/
-        regex     = nginx_ajp_module-(__VER__)\.zip
+        url       = https://github.com/yaoweibin/nginx_ajp_module/releases
+        regex     = v(__VER__)\.tar\.gz
     }
     prog nginx:nginx-lua = {
         version   = %{V_nginx_lua}
@@ -112,9 +112,7 @@ PreReq:       perl
     mv *headers-more-nginx-module* nginx_headers_more_module
 %if "%{with_ajp}" == "yes"
     %setup -q -T -D -a 2
-    mv *nginx_ajp_module* nginx_ajp_module
-    %{l_patch} -p1 -b <nginx_ajp_module/ajp.patch
-    mv nginx_ajp_module/config_1.1.4+ nginx_ajp_module/config
+    mv nginx_ajp_module-* nginx_ajp_module
 %endif
 %if "%{with_lua}" == "yes"
     %setup -q -T -D -a 3
