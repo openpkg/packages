@@ -61,11 +61,18 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 %prep
     %setup -q -c
     %patch -p0
+
+%build
+    (   cd node_modules/pm2/node_modules/usage
+        export HOME=%{l_tmpdir}
+        npm run-script install
+    ) || exit $?
     rm -rf \
         node_modules/pm2/node_modules/coffee-script/node_modules/mkdirp/test \
         node_modules/pm2/node_modules/cron/tests \
         node_modules/pm2/node_modules/usage/test \
         node_modules/pm2/node_modules/usage/examples \
+        node_modules/pm2/node_modules/usage/src \
         node_modules/pm2/node_modules/usage/.[a-z]* \
         node_modules/pm2/node_modules/cli-table/test \
         node_modules/pm2/node_modules/chokidar/node_modules/recursive-readdir/test \
@@ -73,12 +80,6 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
         node_modules/pm2/test
     find . -name ".npmignore" -print | xargs rm -f
     find . -name ".travis.yml" -print | xargs rm -f
-
-%build
-    (   cd node_modules/pm2/node_modules/usage
-        export HOME=%{l_tmpdir}
-        npm run-script install
-    ) || exit $?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
