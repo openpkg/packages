@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pm2      0.6.5
-%define       V_pm2_snap 20131104
+%define       V_pm2      0.8.1
+%define       V_pm2_snap 20140426
 
 #   package information
 Name:         node-pm2
@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Languages
 License:      MIT
 Version:      %{V_pm2}
-Release:      20131104
+Release:      20140426
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-pm2/node-pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
 Source1:      node-pm2.sh
+Patch0:       node-pm2.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -59,12 +60,12 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
     (   cd node_modules/pm2/node_modules/usage
-        node_gyp="%{l_prefix}/lib/node_modules/npm/bin/node-gyp-bin/node-gyp"
-        $node_gyp clean
-        $node_gyp rebuild
+        export HOME=%{l_tmpdir}
+        npm run-script install
     ) || exit $?
 
 %install
