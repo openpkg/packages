@@ -61,6 +61,18 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 %prep
     %setup -q -c
     %patch -p0
+    rm -rf \
+        node_modules/pm2/node_modules/coffee-script/node_modules/mkdirp/test \
+        node_modules/pm2/node_modules/cron/tests \
+        node_modules/pm2/node_modules/usage/test \
+        node_modules/pm2/node_modules/usage/examples \
+        node_modules/pm2/node_modules/usage/.[a-z]* \
+        node_modules/pm2/node_modules/cli-table/test \
+        node_modules/pm2/node_modules/chokidar/node_modules/recursive-readdir/test \
+        node_modules/pm2/examples \
+        node_modules/pm2/test
+    find . -name ".npmignore" -print | xargs rm -f
+    find . -name ".travis.yml" -print | xargs rm -f
 
 %build
     (   cd node_modules/pm2/node_modules/usage
@@ -71,10 +83,14 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node-pm2
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE node-pm2.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/pm2
+    %{l_shtool} install -c -m 644 \
+        node_modules/pm2/man/pm2.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     cp -rp \
         node_modules/pm2/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node-pm2/
