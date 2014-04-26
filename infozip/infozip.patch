@@ -1,6 +1,56 @@
+Index: unzip60/process.c
+--- unzip60/process.c.orig	2009-03-06 02:25:10.000000000 +0100
++++ unzip60/process.c	2014-04-27 00:31:50.875991158 +0200
+@@ -1729,6 +1729,13 @@
+     else if (uO.L_flag > 1)   /* let -LL force lower case for all names */
+         G.pInfo->lcflag = 1;
+ 
++    /* Handle the PKWare verification bit, bit 2 (0x0004) of internal
++       attributes.  If this is set, then a verification checksum is in the
++       first 3 bytes of the external attributes.  In this case all we can use
++       for setting file attributes is the last external attributes byte. */
++    if (G.crec.internal_file_attributes & 0x0004)
++      G.crec.external_file_attributes &= (ulg)0xff;
++
+     /* do Amigas (AMIGA_) also have volume labels? */
+     if (IS_VOLID(G.crec.external_file_attributes) &&
+         (G.pInfo->hostnum == FS_FAT_ || G.pInfo->hostnum == FS_HPFS_ ||
+@@ -2897,7 +2904,7 @@
+ #ifdef IZ_HAVE_UXUIDGID
+             if (eb_len >= EB_UX3_MINLEN
+                 && z_uidgid != NULL
+-                && (*((EB_HEADSIZE + 0) + ef_buf) == 1)
++                && (*((EB_HEADSIZE + 0) + ef_buf) == 1))
+                     /* only know about version 1 */
+             {
+                 uch uid_size;
+@@ -2909,10 +2916,10 @@
+                 flags &= ~0x0ff;      /* ignore any previous UNIX field */
+ 
+                 if ( read_ux3_value((EB_HEADSIZE + 2) + ef_buf,
+-                                    uid_size, z_uidgid[0])
++                                    uid_size, &z_uidgid[0])
+                     &&
+                      read_ux3_value((EB_HEADSIZE + uid_size + 3) + ef_buf,
+-                                    gid_size, z_uidgid[1]) )
++                                    gid_size, &z_uidgid[1]) )
+                 {
+                     flags |= EB_UX2_VALID;   /* signal success */
+                 }
+Index: unzip60/unix/unxcfg.h
+--- unzip60/unix/unxcfg.h.orig	2009-04-16 20:36:12.000000000 +0200
++++ unzip60/unix/unxcfg.h	2014-04-27 00:31:50.875991158 +0200
+@@ -52,6 +52,7 @@
+ 
+ #include <sys/types.h>          /* off_t, time_t, dev_t, ... */
+ #include <sys/stat.h>
++#include <unistd.h>
+ 
+ #ifdef NO_OFF_T
+   typedef long zoff_t;
 Index: zip30/man/zip.1
 --- zip30/man/zip.1.orig	2008-06-17 02:39:40.000000000 +0200
-+++ zip30/man/zip.1	2014-04-27 00:27:41.285975131 +0200
++++ zip30/man/zip.1	2014-04-27 00:31:50.866250468 +0200
 @@ -13,7 +13,7 @@
  .\" 30 August 2007, 27 April 2008, 25 May 2008, 27 May 2008 by EG,
  .\" 7 June 2008 by SMS and EG; 12 June 2008 by EG)
@@ -70,7 +120,7 @@ Index: zip30/man/zip.1
  .LP
 Index: zip30/unix/configure
 --- zip30/unix/configure.orig	2008-06-20 05:32:20.000000000 +0200
-+++ zip30/unix/configure	2014-04-27 00:27:41.285975131 +0200
++++ zip30/unix/configure	2014-04-27 00:31:50.866250468 +0200
 @@ -18,7 +18,7 @@
  
  CC=${1-cc}
@@ -101,7 +151,7 @@ Index: zip30/unix/configure
  $CPP conftest.c >/dev/null 2>/dev/null || CPP="${CC} -E"
 Index: zip30/zip.c
 --- zip30/zip.c.orig	2008-07-05 18:34:06.000000000 +0200
-+++ zip30/zip.c	2014-04-27 00:27:41.285975131 +0200
++++ zip30/zip.c	2014-04-27 00:31:50.875991158 +0200
 @@ -1028,7 +1028,7 @@
  
    for (i = 0; i < sizeof(text)/sizeof(char *); i++)
@@ -122,7 +172,7 @@ Index: zip30/zip.c
    ++i;  /* crypt support means there IS at least one compilation option */
 Index: zip30/zipnote.c
 --- zip30/zipnote.c.orig	2008-05-08 10:17:08.000000000 +0200
-+++ zip30/zipnote.c	2014-04-27 00:27:41.285975131 +0200
++++ zip30/zipnote.c	2014-04-27 00:31:50.875991158 +0200
 @@ -661,7 +661,7 @@
      if ((r = zipcopy(z)) != ZE_OK)
        ziperr(r, "was copying an entry");
