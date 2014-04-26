@@ -1,0 +1,78 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.node-pm2 -- Run-Commands
+##
+
+%config
+    node_pm2_enable="$openpkg_rc_def"
+    node_pm2_node_flags="--harmony"
+    node_pm2_modify_require="false"
+    node_pm2_graceful_timeout="4000"
+    node_pm2_bind_addr="127.0.0.1"
+    node_pm2_bind_port_api="9615"
+    node_pm2_bind_port_rpc="6666"
+    node_pm2_bind_port_pub="6667"
+    node_pm2_log_prolog="true"
+    node_pm2_log_epilog="true"
+    node_pm2_log_numfiles="10"
+    node_pm2_log_minsize="1M"
+    node_pm2_log_complevel="9"
+
+%common
+    node_pm2_vardir="@l_prefix@/var/node_pm2"
+    node_pm2_pidfile="@l_prefix@/var/node_pm2/pm2.pid"
+    node_pm2_logfile="@l_prefix@/var/node_pm2/pm2.log"
+    node_pm2_signal () {
+        [ -f $node_pm2_pidfile ] && kill -$1 `cat $node_pm2_pidfile`
+    }
+    node_pm2_exec () {
+        (
+            export HOME="$node_pm2_vardir"
+            export PM2_NODE_OPTIONS="$node_pm2_node_flags"
+            export PM2_MODIFY_REQUIRE="$node_pm2_modify_require"
+            export PM2_GRACEFUL_TIMEOUT="$node_pm2_graceful_timeout"
+            export PM2_BIND_ADDR="$node_pm2_bind_addr"
+            export PM2_API_PORT="$node_pm2_bind_port_api"
+            export PM2_RPC_PORT="$node_pm2_bind_port_rpc"
+            export PM2_PUB_PORT="$node_pm2_bind_port_pub"
+            exec @l_prefix@/bin/pm2 ${1+"$@"}
+        )
+    }
+
+%status -u @l_nusr@ -o
+    node_pm2_usable="unknown"
+    node_pm2_active="no"
+    rcService node-pm2 enable yes && \
+        node_pm2_signal 0 && node_pm2_active="yes"
+    echo "node_pm2_enable=\"$node_pm2_enable\""
+    echo "node_pm2_usable=\"$node_pm2_usable\""
+    echo "node_pm2_active=\"$node_pm2_active\""
+
+%start -u @l_nusr@
+    rcService node-pm2 enable yes || exit 0
+    rcService node-pm2 active yes && exit 0
+    node_pm2_exec start all
+
+%stop -u @l_nusr@
+    rcService node-pm2 enable yes || exit 0
+    rcService node-pm2 active no  && exit 0
+    node_pm2_exec stop all
+    sleep 2
+    node_pm2_signal TERM
+    sleep 2
+    rm -f $node_pm2_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_nusr@
+    rcService node-pm2 enable yes || exit 0
+    rcService node-pm2 active no  && exit 0
+    rc node_pm2 stop start
+
+%daily -u @l_susr@
+    rcService node-pm2 enable yes || exit 0
+    shtool rotate -f \
+        -n ${node_pm2_log_numfiles} -s ${node_pm2_log_minsize} -d \
+        -z ${node_pm2_log_complevel} -m 664 -o @l_nusr@ -g @l_ngrp@ \
+        -P "${node_pm2_log_prolog}" \
+        -E "${node_pm2_log_epilog}; rc node_pm2 restart" \
+        $node_pm2_logfile
+

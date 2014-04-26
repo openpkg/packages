@@ -41,6 +41,7 @@ Release:      20140426
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-pm2/node-pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
 Source1:      node-pm2.sh
+Source2:      rc.node-pm2
 Patch0:       node-pm2.patch
 
 #   build information
@@ -48,8 +49,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20120101
 PreReq:       OpenPKG, openpkg >= 20120101, node
 
 %description
-    PM2 is the next generation CLI process manager for Node.js with
-    native clusterization.
+    PM2 is the next-generation CLI process manager for Node.js with
+    native clusterization and load-balancing.
 
 %track
     prog node-pm2 = {
@@ -63,10 +64,13 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     %patch -p0
 
 %build
+    #   build dependency module containing a native binding
     (   cd node_modules/pm2/node_modules/usage
         export HOME=%{l_tmpdir}
         npm run-script install
     ) || exit $?
+
+    #   remove useless content
     rm -rf \
         node_modules/pm2/node_modules/coffee-script/node_modules/mkdirp/test \
         node_modules/pm2/node_modules/cron/tests \
@@ -82,22 +86,54 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     find . -name ".travis.yml" -print | xargs rm -f
 
 %install
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node-pm2
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE node-pm2.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/pm2
-    %{l_shtool} install -c -m 644 \
-        node_modules/pm2/man/pm2.1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node-pm2 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/node-pm2
+
+    #   install program parts
     cp -rp \
         node_modules/pm2/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node-pm2/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install startup wrapper script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE node-pm2.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/pm2
+
+    #   install manual page
+    %{l_shtool} install -c -m 644 \
+        node_modules/pm2/man/pm2.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.node-pm2} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/node-pm2'
 
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} node-pm2 status 2>/dev/null`
+    [ ".$node_pm2_active" = .yes ] && %{l_rc} node-pm2 restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} node-pm2 stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/node-pm2/* >/dev/null 2>&1 || true
+    exit 0
 
