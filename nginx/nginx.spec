@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nginx           1.7.0
+%define       V_nginx           1.6.0
 %define       V_nginx_headmore  20120506
 %define       V_nginx_ajp       20120506
 %define       V_nginx_lua       v0.5.0rc25
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20140425
+Release:      20140426
 
 #   package options
 %option       with_ajp    no
@@ -82,7 +82,7 @@ PreReq:       perl
     prog nginx:nginx = {
         version   = %{V_nginx}
         url       = http://nginx.org/en/download.html
-        regex     = nginx-(__VER__)\.tar\.gz
+        regex     = nginx-(1\.6\.\d+)\.tar\.gz
     }
     prog nginx:nginx-headmore = {
         version   = %{V_nginx_headmore}
