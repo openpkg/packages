@@ -51,14 +51,14 @@
 %start -u @l_nusr@
     rcService node-pm2 enable yes || exit 0
     rcService node-pm2 active yes && exit 0
-    node_pm2_exec start all
+    node_pm2_exec -s resurrect
 
 %stop -u @l_nusr@
     rcService node-pm2 enable yes || exit 0
     rcService node-pm2 active no  && exit 0
-    node_pm2_exec stop all
-    sleep 2
-    node_pm2_signal TERM
+    node_pm2_exec -s dump
+    node_pm2_exec -s delete all
+    node_pm2_exec -s kill
     sleep 2
     rm -f $node_pm2_pidfile >/dev/null 2>&1 || true
 
@@ -66,6 +66,11 @@
     rcService node-pm2 enable yes || exit 0
     rcService node-pm2 active no  && exit 0
     rc node_pm2 stop start
+
+%reload -u @l_nusr@
+    rcService node-pm2 enable yes || exit 0
+    rcService node-pm2 active no  && exit 0
+    node_pm2_exec -s gracefulReload all
 
 %daily -u @l_susr@
     rcService node-pm2 enable yes || exit 0
