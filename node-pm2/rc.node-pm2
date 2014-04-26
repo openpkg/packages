@@ -19,9 +19,9 @@
     node_pm2_log_complevel="9"
 
 %common
-    node_pm2_vardir="@l_prefix@/var/node_pm2"
-    node_pm2_pidfile="@l_prefix@/var/node_pm2/pm2.pid"
-    node_pm2_logfile="@l_prefix@/var/node_pm2/pm2.log"
+    node_pm2_vardir="@l_prefix@/var/node_pm2/run"
+    node_pm2_pidfile="@l_prefix@/var/node_pm2/run/.pm2/pm2.pid"
+    node_pm2_logfile="@l_prefix@/var/node_pm2/run/.pm2/pm2.log"
     node_pm2_signal () {
         [ -f $node_pm2_pidfile ] && kill -$1 `cat $node_pm2_pidfile`
     }
@@ -35,7 +35,7 @@
             export PM2_API_PORT="$node_pm2_bind_port_api"
             export PM2_RPC_PORT="$node_pm2_bind_port_rpc"
             export PM2_PUB_PORT="$node_pm2_bind_port_pub"
-            exec @l_prefix@/bin/pm2 ${1+"$@"}
+            exec @l_prefix@/sbin/pm2 ${1+"$@"}
         )
     }
 

@@ -41,7 +41,8 @@ Release:      20140426
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-pm2/node-pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
 Source1:      node-pm2.sh
-Source2:      rc.node-pm2
+Source2:      node-pm2.c
+Source3:      rc.node-pm2
 Patch0:       node-pm2.patch
 
 #   build information
@@ -64,6 +65,11 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     %patch -p0
 
 %build
+    #   build the setuid wrapper
+    cp %{SOURCE node-pm2.c} .
+    %{l_shtool} subst %{l_value -s -a} node-pm2.c
+    %{l_cc} %{l_cflags} %{l_ldflags} -o node-pm2 node-pm2.c
+
     #   build dependency module containing a native binding
     (   cd node_modules/pm2/node_modules/usage
         export HOME=%{l_tmpdir}
@@ -89,15 +95,22 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node-pm2 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/node-pm2
+        $RPM_BUILD_ROOT%{l_prefix}/var/node-pm2/app \
+        $RPM_BUILD_ROOT%{l_prefix}/var/node-pm2/run
 
     #   install program parts
     cp -rp \
         node_modules/pm2/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node-pm2/
+
+    #   install setuid wrapper script
+    %{l_shtool} install -c -m 755 \
+        node-pm2 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/pm2
 
     #   install startup wrapper script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -117,7 +130,10 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/node-pm2'
+        '%attr(4755,%{l_nusr},%{l_ngrp}) %{l_prefix}/sbin/pm2' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/node-pm2' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/node-pm2/app' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/node-pm2/run'
 
 %files -f files
 
@@ -134,6 +150,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} node-pm2 stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/node-pm2/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/node-pm2/run/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/node-pm2/app/* >/dev/null 2>&1 || true
     exit 0
 
