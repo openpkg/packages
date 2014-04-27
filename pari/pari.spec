@@ -24,7 +24,7 @@
 #   package version
 %define       V_major 2.7
 %define       V_minor 0
-%define       V_perl  2.01080605
+%define       V_perl  2.01080607
 
 #   package information
 Name:         pari
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20140325
+Release:      20140427
 
 #   package options
 %option       with_perl  no
@@ -80,7 +80,7 @@ PreReq:       perl
     %setup -q
     %setup -q -D -T -a 1
     chmod u+w Math-Pari-%{V_perl}/*
-    %patch -p0 -d Math-Pari-%{V_perl}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;^\(install:.*\) install-doc \(.*\);\1 \2;' \
         config/Makefile.SH
