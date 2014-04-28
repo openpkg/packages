@@ -1,7 +1,7 @@
 Index: common.gypi
---- common.gypi.orig	2014-01-29 02:29:56.000000000 +0100
-+++ common.gypi	2014-02-15 17:54:08.118795191 +0100
-@@ -165,7 +165,7 @@
+--- common.gypi.orig	2014-03-11 22:49:48.000000000 +0100
++++ common.gypi	2014-04-27 17:13:31.536293962 +0200
+@@ -162,7 +162,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android"', {
@@ -10,7 +10,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -212,9 +212,6 @@
+@@ -209,9 +209,6 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -21,9 +21,9 @@ Index: common.gypi
            ],
          },
 Index: configure
---- configure.orig	2014-01-29 02:29:56.000000000 +0100
-+++ configure	2014-02-15 17:54:08.118795191 +0100
-@@ -580,9 +580,9 @@
+--- configure.orig	2014-03-11 22:49:48.000000000 +0100
++++ configure	2014-04-27 17:13:31.536293962 +0200
+@@ -585,9 +585,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
    if options.shared_v8_libname:
@@ -36,8 +36,8 @@ Index: configure
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2014-01-29 02:29:56.000000000 +0100
-+++ deps/npm/lib/build.js	2014-02-15 17:54:08.118795191 +0100
+--- deps/npm/lib/build.js.orig	2014-04-16 00:26:29.000000000 +0200
++++ deps/npm/lib/build.js	2014-04-27 17:13:31.536293962 +0200
 @@ -202,7 +202,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
@@ -48,9 +48,9 @@ Index: deps/npm/lib/build.js
    // make sure that the mans are unique.
    // otherwise, if there are dupes, it'll fail with EEXIST
 Index: deps/npm/lib/cache.js
---- deps/npm/lib/cache.js.orig	2014-01-29 02:29:56.000000000 +0100
-+++ deps/npm/lib/cache.js	2014-02-15 17:54:08.128755709 +0100
-@@ -961,12 +961,7 @@
+--- deps/npm/lib/cache.js.orig	2014-04-16 00:26:29.000000000 +0200
++++ deps/npm/lib/cache.js	2014-04-27 17:14:39.986262094 +0200
+@@ -1061,12 +1061,7 @@
        return cb(er, cacheStat)
      }
  
@@ -64,7 +64,7 @@ Index: deps/npm/lib/cache.js
    }
  }
  
-@@ -1100,8 +1095,8 @@
+@@ -1200,8 +1195,8 @@
                  && typeof gid === "number"
                  && parseInt(uid, 10) === uid
                  && parseInt(gid, 10) === gid) {
@@ -75,21 +75,20 @@ Index: deps/npm/lib/cache.js
              } else {
                log.verbose("chown", "skip for invalid uid/gid", [f, uid, gid])
                cb()
-@@ -1153,10 +1148,7 @@
+@@ -1257,10 +1252,7 @@
            // a number, then just move on.  chown would fail anyway.
            if (!cs || isNaN(cs.uid) || isNaN(cs.gid)) return cb()
  
 -          chownr(made || tgz, cs.uid, cs.gid, function (er) {
 -            if (er) return cb(er)
--            addLocalTarball(tgz, name, shasum, cb)
+             addLocalTarball(tgz, name, version, shasum, cb)
 -          })
-+          addLocalTarball(tgz, name, shasum, cb)
          })
        })
      })
 Index: lib/module.js
---- lib/module.js.orig	2014-01-29 02:29:56.000000000 +0100
-+++ lib/module.js	2014-02-15 18:00:26.700013178 +0100
+--- lib/module.js.orig	2014-03-11 22:49:48.000000000 +0100
++++ lib/module.js	2014-04-27 17:13:31.536293962 +0200
 @@ -501,7 +501,10 @@
      var homeDir = process.env.HOME;
    }
@@ -103,9 +102,9 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: tools/install.py
---- tools/install.py.orig	2014-01-29 02:29:56.000000000 +0100
-+++ tools/install.py	2014-02-15 17:54:08.128755709 +0100
-@@ -137,11 +137,6 @@
+--- tools/install.py.orig	2014-03-11 22:49:48.000000000 +0100
++++ tools/install.py	2014-04-27 17:13:31.546913316 +0200
+@@ -135,11 +135,6 @@
    # behave similarly for systemtap
    action(['src/node.stp'], 'share/systemtap/tapset/')
  
