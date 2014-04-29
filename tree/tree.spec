@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      1.5.3
-Release:      20091126
+Version:      1.7.0
+Release:      20140429
 
 #   list of sources
 Source0:      ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -s -m 755 \
         tree $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        man/tree.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/tree.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
