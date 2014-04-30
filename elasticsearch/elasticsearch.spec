@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     prog elasticsearch = {
         version   = %{V_dist}
         url       = http://www.elasticsearch.org/download/
-        regex     = (1\.\d+\.\d+)
+        regex     = elasticsearch-(1\.\d+\.\d+)\.tar\.gz
     }
     prog elasticsearch:httpbasic = {
         version   = %{V_httpbasic}
