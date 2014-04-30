@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        1.0.0
-%define       V_dist        1.0.0
+%define       V_opkg        1.1.1
+%define       V_dist        1.1.1
 %define       V_httpbasic   1.0.3
 %define       V_attachments 1.6.0
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20140213
+Release:      20140430
 
 #   list of sources
 Source0:      http://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-%{V_dist}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     prog elasticsearch = {
         version   = %{V_dist}
         url       = http://www.elasticsearch.org/download/
-        regex     = (0\.\d+\.\d+)
+        regex     = (1\.\d+\.\d+)
     }
     prog elasticsearch:httpbasic = {
         version   = %{V_httpbasic}
