@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      20140327
-Release:      20140327
+Version:      20140502
+Release:      20140502
 
 #   list of sources
 Source0:      fontface.pl

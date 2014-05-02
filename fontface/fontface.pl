@@ -121,21 +121,18 @@ foreach my $format (split(/,/, $opt->{-outputformat})) {
         exit(1);
     }
 }
-if (!$formats->{-ttf}) {
-    print STDERR "$0: ERROR: TTF output format is mandatory\n";
-    exit(1);
-}
-if (!$formats->{-svgz} and $formats->{-css}) {
-    print STDERR "$0: ERROR: CSS output format requires also SVGZ output format\n";
-    exit(1);
-}
-if (!$formats->{-css} and $formats->{-html}) {
+if (not $formats->{-css} and $formats->{-html}) {
     print STDERR "$0: ERROR: HTML output format requires also CSS output format\n";
     exit(1);
 }
 
 #   convert into TTF
-verbose("generating TTF format");
+if ($formats->{-ttf}) {
+    verbose("generating TTF format");
+}
+else {
+    verbose("temporarily generating TTF format");
+}
 my $ttf = outfile($file, "ttf");
 my $script =
     "Open(\$1,1);" .
@@ -217,14 +214,20 @@ my $font_variant = 'normal';
 my $font_svgid   = '';
 
 #   convert into SVGZ
-my $svg;
-if ($formats->{-svgz}) {
-    verbose("generating SVGZ format");
+my $svg = "";
+if ($formats->{-svgz} or $formats->{-css}) {
+    if ($formats->{-svgz}) {
+        verbose("generating SVGZ format");
+    }
+    else {
+        verbose("temporarily generating SVGZ format");
+    }
     $svg = outfile($file, "svg");
     run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $svg 2>/dev/null");
 
     #   determine font family/weight/style/stretch via SVG
     if ($formats->{-css}) {
+        verbose("determine font information via SVGZ format");
         my $xml < io($svg);
         if ($xml =~ m/\s+font-family="(.+?)"/s)  { $font_family  = $1; }
         if ($xml =~ m/\s+font-weight="(.+?)"/s)  { $font_weight  = $1; }
@@ -234,9 +237,16 @@ if ($formats->{-svgz}) {
         if ($xml =~ m/<font\s+id="(.+?)"/s)      { $font_svgid   = $1; }
     }
 
-    #   compress SVG
-    run("$opt->{-gzip} -9 <$svg >${svg}z; rm -f $svg");
-    $svg = $svg . "z";
+    #   post-process results
+    if ($formats->{-svgz}) {
+        #   compress SVG
+        run("$opt->{-gzip} -9 <$svg >${svg}z; rm -f $svg");
+        $svg = $svg . "z";
+    }
+    else {
+        verbose("removing temporarily generated SVGZ format");
+        run("rm -f $svg");
+    }
 }
 
 #   start generating CSS text snippet
@@ -297,10 +307,10 @@ if ($formats->{-css}) {
 
     #   generate CSS text snippet
     verbose("generating CSS text snippet");
-    $woff =~ s/^.*\///;
-    $eot  =~ s/^.*\///;
-    $ttf  =~ s/^.*\///;
-    $svg  =~ s/^.*\///;
+    my $woff_name = $woff; $woff_name =~ s/^.*\///;
+    my $eot_name  = $eot;  $eot_name  =~ s/^.*\///;
+    my $ttf_name  = $ttf;  $ttf_name  =~ s/^.*\///;
+    my $svg_name  = $svg;  $svg_name  =~ s/^.*\///;
     my $txt = "";
     $txt .= "\n" .
             "/* $font_fullname */\n" .
@@ -308,7 +318,7 @@ if ($formats->{-css}) {
             "    font-family:  '$font_family';\n" .
             "    src:          ";
     if ($formats->{-eot}) {
-        $txt .= "url('$eot');\n";
+        $txt .= "url('$eot_name');\n";
         $txt .= "    src:          ";
     }
     if (not $opt->{-nolocal}) {
@@ -317,19 +327,19 @@ if ($formats->{-css}) {
     }
     elsif ($formats->{-eot}) {
         $txt .=                   "local('*'),\n";
-        $txt .= "                  url('$eot?#iefix') format('embedded-opentype')";
+        $txt .= "                  url('$eot_name?#iefix') format('embedded-opentype')";
     }
     if ($formats->{-woff}) {
         $txt .= ",\n                  " if ($txt !~ m/\s+$/);
-        $txt .= "url('$woff') format('woff')";
+        $txt .= "url('$woff_name') format('woff')";
     }
     if ($formats->{-ttf}) {
         $txt .= ",\n                  " if ($txt !~ m/\s+$/);
-        $txt .= "url('$ttf') format('truetype')";
+        $txt .= "url('$ttf_name') format('truetype')";
     }
     if ($formats->{-svgz}) {
         $txt .= ",\n                  " if ($txt !~ m/\s+$/);
-        $txt .= "url('$svg#$font_svgid') format('svg')";
+        $txt .= "url('$svg_name#$font_svgid') format('svg')";
     }
     $txt .= ";\n";
     $txt .=
@@ -360,5 +370,11 @@ if ($formats->{-css}) {
         $html =~ s/\@font-variant\@/$font_variant/sg;
         $html > io($specimen);
     }
+}
+
+#   final post-processing
+if (not $formats->{-ttf}) {
+    verbose("removing temporarily generated TTF format");
+    run("rm -f $ttf");
 }
 
