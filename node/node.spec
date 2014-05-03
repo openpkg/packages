@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_node  0.11.12
+%define       V_node  0.11.13
 %define       V_npm   1.4.9
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_node}
-Release:      20140502
+Release:      20140503
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.gz
@@ -46,8 +46,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl, libexecinfo, v8, zlib
-PreReq:       openssl, libexecinfo, v8, zlib
+BuildPreReq:  openssl, libexecinfo, zlib
+PreReq:       openssl, libexecinfo, zlib
 
 %description
     Node.js provides an easy way to build scalable network servers in
@@ -89,8 +89,12 @@ PreReq:       openssl, libexecinfo, v8, zlib
     case "%{l_platform -t} " in
         *-linux* ) libs="$libs -ldl" ;;
     esac
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
+    includes="-I`pwd`/deps/uv/src"
+    includes="$includes -I`pwd`/deps/v8/src"
+    includes="$includes -I`pwd`/deps/v8/include"
+    includes="$includes -I`pwd`/deps/cares/include"
+    CC="%{l_cc} $includes" \
+    CXX="%{l_cxx} $includes" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated-declarations" \
     CPPFLAGS="%{l_cppflags}" \
@@ -101,10 +105,6 @@ PreReq:       openssl, libexecinfo, v8, zlib
         --openssl-use-sys \
         --openssl-includes=%{l_prefix}/include \
         --openssl-libpath=%{l_prefix}/lib \
-        --shared-v8 \
-        --shared-v8-includes=%{l_prefix}/include \
-        --shared-v8-libpath=%{l_prefix}/lib \
-        --shared-v8-libname=v8 \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib
