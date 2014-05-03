@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      LGPL
-Version:      0.9.34
-Release:      20140226
+Version:      0.9.35
+Release:      20140503
 
 #   package options
 %option       with_ssl  yes
@@ -42,11 +42,11 @@ Source0:      http://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-%{version}.tar.
 Patch0:       libmicrohttpd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_ssl}" == "yes"
-BuildPreReq:  gcrypt
-PreReq:       gcrypt
+BuildPreReq:  gcrypt, gnutls
+PreReq:       gcrypt, gnutls
 %endif
 
 %description
@@ -69,10 +69,16 @@ PreReq:       gcrypt
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS=""
+%if "%{with_ssl}" == "yes"
+    CPPFLAGS="$CPPFLAGS `pkg-config gnutls --cflags`"
+    LDFLAGS="$LDFLAGS `pkg-config gnutls --libs-only-L`"
+    LIBS="$LIBS `pkg-config gnutls --libs-only-l`"
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
@@ -80,6 +86,7 @@ PreReq:       gcrypt
 %if "%{with_ssl}" == "yes"
         --enable-https \
         --with-libgcrypt-prefix=%{l_prefix} \
+        --with-gnutls=%{l_prefix} \
 %else
         --disable-https \
 %endif
