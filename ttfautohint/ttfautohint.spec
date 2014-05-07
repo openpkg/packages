@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typography
 License:      GPL
-Version:      1.00
-Release:      20140322
+Version:      1.1
+Release:      20140507
 
 #   list of sources
 Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/ttfautohint-%{version}.tar.gz
@@ -80,7 +80,7 @@ PreReq:       freetype, harfbuzz
     %{l_shtool} install -c -m 644 \
         frontend/ttfautohint.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
-        doc/ttfautohint.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat5/
+        doc/ttfautohint.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat5/ttfautohint.5
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
