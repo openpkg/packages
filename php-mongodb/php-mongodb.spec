@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      1.5.1
-Release:      20140405
+Version:      1.5.2
+Release:      20140507
 
 #   package options
 %option       with_apache  no
