@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      1.0.0
-Release:      20110409
+Version:      1.1.0
+Release:      20140507
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailservice/mod_sendmail-%{version}.tar.gz
