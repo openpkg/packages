@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      OpenPKG
 Version:      0
-Release:      20100313
+Release:      20140510
 
 #   list of sources
 
@@ -68,39 +68,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
         Liberation/LiberationSerif-BoldItalic.ttf:LiberationSerif-BoldItalic.cufon.js \
         Liberation/LiberationSerif-Italic.ttf:LiberationSerif-Italic.cufon.js \
         Liberation/LiberationSerif-Regular.ttf:LiberationSerif-Regular.cufon.js \
-        Vera/Vera.ttf:VeraSans-Regular.cufon.js \
-        Vera/VeraBI.ttf:VeraSans-BoldItalic.cufon.js \
-        Vera/VeraBd.ttf:VeraSans-Bold.cufon.js \
-        Vera/VeraIt.ttf:VeraSans-Italic.cufon.js \
-        Vera/VeraMoBI.ttf:VeraMono-BoldItalic.cufon.js \
-        Vera/VeraMoBd.ttf:VeraMono-Bold.cufon.js \
-        Vera/VeraMoIt.ttf:VeraMono-Italic.cufon.js \
-        Vera/VeraMono.ttf:VeraMono-Regular.cufon.js \
-        Vera/VeraSe.ttf:VeraSerif-Regular.cufon.js \
-        Vera/VeraSeBd.ttf:VeraSerif-Bold.cufon.js \
-        DejaVu/DejaVuSansMono-Bold.ttf:DejaVuSansMono-Bold.cufon.js \
-        DejaVu/DejaVuSansMono-BoldOblique.ttf:DejaVuSansMono-BoldOblique.cufon.js \
-        DejaVu/DejaVuSansMono-Oblique.ttf:DejaVuSansMono-Oblique.cufon.js \
-        DejaVu/DejaVuSansMono.ttf:DejaVuSansMono-Regular.cufon.js \
-        Lido/LidoSTF.otf:LidoSTF-Regular.cufon.js \
-        Lido/LidoSTFBold.otf:LidoSTF-Bold.cufon.js \
-        Lido/LidoSTFItalic.otf:LidoSTF-Italic.cufon.js \
-        Lido/LidoSTFBoldItalic.otf:LidoSTF-BoldItalic.cufon.js \
-        Lido/LidoSTFCond.otf:LidoSTFCond-Regular.cufon.js \
-        Lido/LidoSTFCondBold.otf:LidoSTFCond-Bold.cufon.js \
-        Komika/KOMTITP_.ttf:KomikaTitle-Bold.cufon.js \
-        Komika/KOMTITBR.ttf:KomikaTitle-BoldReverse.cufon.js \
-        Komika/KOMTXT__.ttf:KomikaText-Regular.cufon.js \
-        Komika/KOMTXTB_.ttf:KomikaText-Bold.cufon.js \
-        Komika/KOMTXTI_.ttf:KomikaText-Italic.cufon.js \
-        Komika/KOMTXTBI.ttf:KomikaText-BoldItalic.cufon.js \
-        Komika/KOMIKAH_.ttf:KomikaHands-Regular.cufon.js \
-        Komika/KOMIKAHB.ttf:KomikaHands-Bold.cufon.js \
-        Komika/KOMIKHI_.ttf:KomikaHands-Italic.cufon.js \
-        Komika/KOMIKHBI.ttf:KomikaHands-BoldItalic.cufon.js \
-        Komika/KMKDSP__.ttf:KomikaDisplay-Regular.cufon.js \
-        Komika/KMKDSPB_.ttf:KomikaDisplay-Bold.cufon.js \
-        Komika/KMKDSPT_.ttf:KomikaDisplay-Condensed.cufon.js \
     ; do
         ttf=`echo "$spec" | sed -e 's;:.*$;;'`
         js=`echo "$spec" | sed -e 's;^.*:;;'`
