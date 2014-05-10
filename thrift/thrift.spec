@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        RPC
 License:      Apache
 Version:      0.9.1
-Release:      20130824
+Release:      20140510
 
 #   package options
 %option       with_java no
@@ -60,7 +60,7 @@ PreReq:       java, JAVA-JDK
 %track
     prog thrift = {
         version   = %{version}
-        url       = http://thrift.apache.org/download/
+        url       = http://thrift.apache.org/download
         regex     = thrift-(__VER__)\.tar\.gz
     }
 
