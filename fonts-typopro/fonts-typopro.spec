@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Open Source
-Version:      2.0.3
+Version:      2.0.4
 Release:      20140510
 
 #   list of sources
@@ -46,7 +46,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
     TypoPRO is a carefully hand-selected collection of freely usable
     professional fonts for use in Desktop Publishing, on Websites
     and especially inside Web-based Desktop or Mobile Applications.
-    Currrently, TypoPRO consists of 253 individual fonts of 46 font
+    Currrently, TypoPRO consists of 525 individual fonts of 73 font
     families. The fonts in total span a very wide range of font types,
     font styles, font weights and font variants. This way TypoPRO
     provides a magnitude of typographic possibilities with just a
