@@ -189,6 +189,8 @@ PreReq:       sqlite
         --without-gssapi \
         --without-lucene \
         --without-vpopmail \
+        --without-lzma \
+        --without-lz4 \
         --enable-shared \
         --disable-static
     %{l_make} %{l_mflags -O}
