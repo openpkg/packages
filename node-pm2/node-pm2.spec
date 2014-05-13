@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pm2      0.8.2
-%define       V_pm2_snap 20140508
+%define       V_pm2      0.8.6
+%define       V_pm2_snap 20140513
 
 #   package information
 Name:         node-pm2
@@ -36,14 +36,13 @@ Class:        EVAL
 Group:        Languages
 License:      MIT
 Version:      %{V_pm2}
-Release:      20140508
+Release:      20140513
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-pm2/node-pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
 Source1:      node-pm2.sh
 Source2:      node-pm2.c
 Source3:      rc.node-pm2
-Patch0:       node-pm2.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -62,7 +61,6 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 
 %prep
     %setup -q -c
-    %patch -p0
 
 %build
     #   build the setuid wrapper
@@ -70,33 +68,35 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     %{l_shtool} subst %{l_value -s -a} node-pm2.c
     %{l_cc} %{l_cflags} %{l_ldflags} -o node-pm2 node-pm2.c
 
-    #   build dependency module containing a native binding
-    (   cd node_modules/pm2/node_modules/usage
-        export HOME=%{l_tmpdir}
-        npm run-script install
-    ) || exit $?
-
     #   remove useless content
     rm -rf \
         node_modules/pm2/node_modules/coffee-script/node_modules/mkdirp/test \
         node_modules/pm2/node_modules/cron/tests \
-        node_modules/pm2/node_modules/usage/test \
-        node_modules/pm2/node_modules/usage/examples \
-        node_modules/pm2/node_modules/usage/src \
-        node_modules/pm2/node_modules/usage/.[a-z]* \
+        node_modules/pm2/node_modules/pidusage/tests \
         node_modules/pm2/node_modules/cli-table/test \
         node_modules/pm2/node_modules/chokidar/node_modules/recursive-readdir/test \
+        node_modules/pm2/node_modules/pm2-interface/example \
+        node_modules/pm2/node_modules/pm2-multimeter/example \
+        node_modules/pm2/node_modules/pm2-multimeter/node_modules/charm/example \
         node_modules/pm2/examples \
         node_modules/pm2/test
     find . -name ".npmignore" -print | xargs rm -f
     find . -name ".travis.yml" -print | xargs rm -f
+    find . -name "Makefile" -print | xargs rm -f
+    find . -name "History*" -print | xargs rm -f
+    find . -name "Readme*" -print | xargs rm -f
+    find . -name "ReadMe*" -print | xargs rm -f
+    find . -name "README*" -print | xargs rm -f
+    find . -name "*LICENSE*" -print | xargs rm -f
+    find . -name "CHANGELOG*" -print | xargs rm -f
+    find . -name "GNU*" -print | xargs rm -f
+    find . -name "CNAME*" -print | xargs rm -f
 
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node-pm2 \
         $RPM_BUILD_ROOT%{l_prefix}/var/node-pm2/app \
@@ -116,11 +116,6 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE node-pm2.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/pm2
-
-    #   install manual page
-    %{l_shtool} install -c -m 644 \
-        node_modules/pm2/man/pm2.1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
