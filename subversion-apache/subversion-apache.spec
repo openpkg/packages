@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.8.8
-%define       V_opkg      1.8.8
+%define       V_dist      1.8.9
+%define       V_opkg      1.8.9
 
 #   package information
 Name:         subversion-apache
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20140221
+Release:      20140515
 
 #   package options
 %option       with_sasl     no
@@ -51,8 +51,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
 PreReq:       openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
-BuildPreReq:  apache
-PreReq:       apache, apache::with_mod_dav = yes
+BuildPreReq:  apache >= 2.2.26
+PreReq:       apache >= 2.2.26, apache::with_mod_dav = yes
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
 PreReq:       sasl
