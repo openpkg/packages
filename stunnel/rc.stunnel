@@ -53,7 +53,7 @@
     rcService stunnel enable yes || exit 0
     shtool rotate -f \
         -n ${stunnel_log_numfiles} -s ${stunnel_log_minsize} -d \
-        -z ${stunnel_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -z ${stunnel_log_complevel} -o @l_nusr@ -g @l_ngrp@ -m 644 \
         -P "${stunnel_log_prolog}" \
         -E "${stunnel_log_epilog}" \
         @l_prefix@/var/stunnel/stunnel.log
