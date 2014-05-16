@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      %{V_dist}
-Release:      20140304
+Release:      20140516
 
 #   package options
 %option       with_cxx   no
@@ -52,8 +52,8 @@ BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
-BuildPreReq:  gcrypt, libtasn1, zlib, getopt, nettle, p11kit, libiconv
-PreReq:       gcrypt, libtasn1, zlib, getopt, nettle, p11kit, libiconv
+BuildPreReq:  gcrypt, libtasn1, zlib, nettle, p11kit, libiconv
+PreReq:       gcrypt, libtasn1, zlib, nettle, p11kit, libiconv
 
 %description
     GnuTLS is a project that aims to develop a library which provides a
@@ -86,7 +86,7 @@ PreReq:       gcrypt, libtasn1, zlib, getopt, nettle, p11kit, libiconv
 %endif
     CPPFLAGS="%{l_cppflags} %{l_cppflags p11-kit-1 libidn .}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="$libs -lgetopt `%{l_prefix}/bin/gpg-error-config --libs` -lz" \
+    LIBS="$libs `%{l_prefix}/bin/gpg-error-config --libs` -lz" \
     GREP="grep" \
     ./configure \
         --cache-file=config.cache \
