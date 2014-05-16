@@ -46,7 +46,7 @@
 %restart -u @l_susr@
     rcService php-fpm enable yes || exit 0
     rcService php-fpm active no  && exit 0
-    rc php_fpm stop start
+    rc php-fpm stop start
 
 %daily -u @l_susr@
     rcService php-fpm enable yes || exit 0
