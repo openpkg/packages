@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mapping
 License:      GPL
 Version:      6.46
-Release:      20140421
+Release:      20140516
 
 #   list of sources
 Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
@@ -41,8 +41,8 @@ Patch0:       nmap.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, bison, flex
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  python, libpcap, openssl, getopt, pcre
-PreReq:       python, libpcap, openssl, getopt, pcre
+BuildPreReq:  python, libpcap, openssl, pcre
+PreReq:       python, libpcap, openssl, pcre
 
 %description
     Nmap is a utility for network exploration or security auditing.
