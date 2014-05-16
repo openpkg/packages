@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20140321
+Release:      20140516
 
 #   package options
 %option       with_server       yes
@@ -84,8 +84,8 @@ Patch0:       postgresql.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison, gzip
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  readline, zlib, openssl, getopt
-PreReq:       readline, zlib, openssl, getopt
+BuildPreReq:  readline, zlib, openssl
+PreReq:       readline, zlib, openssl
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20061013
 PreReq:       perl >= %{V_perl}
