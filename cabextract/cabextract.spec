@@ -32,14 +32,14 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      1.4
-Release:      20110924
+Release:      20140516
 
 #   list of sources
 Source0:      http://www.cabextract.org.uk/cabextract-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, getopt
-PreReq:       OpenPKG, openpkg >= 20100101, getopt
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Cabextract is an extraction tool for Microsoft cabinet (.CAB) files.
@@ -59,7 +59,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, getopt
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lgetopt" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
