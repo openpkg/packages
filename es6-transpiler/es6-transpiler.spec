@@ -24,7 +24,7 @@
 #   package version
 %define       V_es6_transpiler      0.7.13.5
 %define       V_es6_transpiler_dist 0.7.13-5
-%define       V_es6_transpiler_snap 20140426
+%define       V_es6_transpiler_snap 20140517
 
 #   package information
 Name:         es6-transpiler
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_es6_transpiler}
-Release:      20140426
+Release:      20140517
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/es6-transpiler/es6-transpiler-%{V_es6_transpiler_dist}-%{V_es6_transpiler_snap}.tar.gz
