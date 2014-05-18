@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20140508
+Release:      20140518
 
 #   package options
 %option       with_fsl     yes
@@ -165,6 +165,8 @@ PreReq:       openssl
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/ntp/ntpd.stat
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ntp
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \

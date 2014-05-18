@@ -20,7 +20,7 @@
     }
     ntp_once () {
         [ ".$1" != . ] && sleep $1
-        @l_prefix@/bin/ntpd -q -g
+        @l_prefix@/sbin/ntpd -q -g
     }
 
 %status -u @l_susr@ -o
@@ -52,7 +52,7 @@
 
     #   run the NTP daemon for continued synchronization
     if [ ".$ntp_mode" = .daemon ]; then
-        @l_prefix@/bin/ntpd ${ntp_daemon_flags}
+        @l_prefix@/sbin/ntpd ${ntp_daemon_flags}
     fi
 
 %stop -p 800 -u @l_susr@
