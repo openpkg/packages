@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.7.1
-%define       V_dist 0.7.1
+%define       V_opkg 0.8
+%define       V_dist 0.8
 
 #   package information
 Name:         goaccess
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140216
+Release:      20140520
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/goaccess/goaccess-%{V_dist}.tar.gz
+Source0:      http://tar.goaccess.prosoftcorp.com/goaccess-%{V_dist}.tar.gz
 Patch0:       goaccess.patch
 
 #   build information
@@ -73,13 +73,16 @@ PreReq:       ncurses, glib, geoip
     LIBS="`pkg-config --libs-only-l glib-2.0`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/goaccess \
         --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/goaccess/*'
 
 %files -f files
 
