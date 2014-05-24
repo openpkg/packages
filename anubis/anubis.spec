@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      4.1.1
-Release:      20081223
+Version:      4.2
+Release:      20140524
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/anubis/anubis-%{version}.tar.gz
