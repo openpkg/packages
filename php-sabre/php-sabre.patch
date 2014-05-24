@@ -1,6 +1,6 @@
-Index: lib/Sabre/DAV/Locks/Backend/PDO.php
---- lib/Sabre/DAV/Locks/Backend/PDO.php.orig	2013-06-18 00:12:04.000000000 +0200
-+++ lib/Sabre/DAV/Locks/Backend/PDO.php	2013-06-18 07:21:04.761466384 +0200
+Index: lib/DAV/Locks/Backend/PDO.php
+--- lib/DAV/Locks/Backend/PDO.php.orig	2014-05-22 17:50:10.000000000 +0200
++++ lib/DAV/Locks/Backend/PDO.php	2014-05-24 09:46:41.842497601 +0200
 @@ -61,7 +61,7 @@
          // NOTE: the following 10 lines or so could be easily replaced by
          // pure sql. MySQL's non-standard string concatenation prevents us
@@ -10,30 +10,3 @@ Index: lib/Sabre/DAV/Locks/Backend/PDO.php
          $params = array(time(),$uri);
  
          // We need to check locks for every part in the uri.
-Index: lib/Sabre/autoload.php
---- lib/Sabre/autoload.php.orig	2013-06-18 00:12:04.000000000 +0200
-+++ lib/Sabre/autoload.php	2013-06-18 07:21:04.768389664 +0200
-@@ -22,4 +22,4 @@
-  * those cases it's not expected that people will look for this file anyway.
-  */
- 
--require __DIR__ . '/../../vendor/autoload.php';
-+require __DIR__ . '/vendor/autoload.php';
-Index: vendor/composer/autoload_namespaces.php
---- vendor/composer/autoload_namespaces.php.orig	2013-06-18 00:14:46.000000000 +0200
-+++ vendor/composer/autoload_namespaces.php	2013-06-18 15:40:41.160238548 +0200
-@@ -7,9 +7,9 @@
- 
- return array(
-     'Sabre\\VObject' => array($vendorDir . '/sabre/vobject/lib'),
--    'Sabre\\HTTP' => array($baseDir . '/lib'),
--    'Sabre\\DAVACL' => array($baseDir . '/lib'),
--    'Sabre\\DAV' => array($baseDir . '/lib'),
--    'Sabre\\CardDAV' => array($baseDir . '/lib'),
--    'Sabre\\CalDAV' => array($baseDir . '/lib'),
-+    'Sabre\\HTTP' => array($baseDir . '/..'),
-+    'Sabre\\DAVACL' => array($baseDir . '/..'),
-+    'Sabre\\DAV' => array($baseDir . '/..'),
-+    'Sabre\\CardDAV' => array($baseDir . '/..'),
-+    'Sabre\\CalDAV' => array($baseDir . '/..'),
- );

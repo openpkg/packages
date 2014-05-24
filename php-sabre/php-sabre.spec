@@ -24,18 +24,18 @@
 #   package information
 Name:         php-sabre
 Summary:      PHP SabreDAV Library
-URL:          http://code.google.com/p/sabredav/
+URL:          http://sabre.io/
 Vendor:       Rooftop Solutions, FileMobile
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.8.7
-Release:      20131003
+Version:      2.0.0
+Release:      20140524
 
 #   list of sources
-Source0:      http://sabredav.googlecode.com/files/SabreDAV-%{version}.zip
+Source0:      https://github.com/fruux/sabre-dav/releases/download/%{version}/sabredav-%{version}.zip
 Patch0:       php-sabre.patch
 
 #   build information
@@ -54,8 +54,8 @@ PreReq:       apache-php::with_dom = yes
 %track
     prog php-sabre = {
         version   = %{version}
-        url       = http://code.google.com/p/sabredav/downloads/list
-        regex     = SabreDAV-(\d+\.\d+\.\d+)\.zip
+        url       = https://github.com/fruux/sabre-dav/releases
+        regex     = sabredav-(\d+\.\d+\.\d+)\.zip
     }
 
 %prep
@@ -66,8 +66,8 @@ PreReq:       apache-php::with_dom = yes
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/php
-    cp -rp lib/Sabre $RPM_BUILD_ROOT%{l_prefix}/lib/php/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/php/Sabre
+    cp -rp lib $RPM_BUILD_ROOT%{l_prefix}/lib/php/Sabre/
     cp -rp vendor $RPM_BUILD_ROOT%{l_prefix}/lib/php/Sabre/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
