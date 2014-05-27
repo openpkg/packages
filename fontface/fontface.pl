@@ -161,6 +161,7 @@ $script .=
     ($opt->{-round} ? "RoundToInt();" : "") .
     ($opt->{-nokerning} ? "RemoveAllKerns();" : "") .
     ($opt->{-autoinst} ? "AutoInst();" : "") .
+    "SetOS2Value(\"FSType\", 0);" .
     "Generate(\$2);" .
     "Close()";
 run("$opt->{-fontforge} -c '$script' $file $ttf 2>/dev/null");
