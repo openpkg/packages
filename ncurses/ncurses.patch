@@ -83,32 +83,6 @@ Index: progs/Makefile.in
  LDFLAGS_TINFO	= @TINFO_LDFLAGS@ $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_TINFO)
  
  LINT		= @LINT@
-@@ -228,6 +228,7 @@
- DEPS_TIC = \
- 	$(MODEL)/tic$o \
- 	$(MODEL)/dump_entry$o \
-+	$(MODEL)/comp_parse$o \
- 	$(MODEL)/transform$o
- 
- tic$x: $(DEPS_TIC) $(DEPS_CURSES) transform.h
-@@ -253,6 +254,7 @@
- 
- DEPS_TPUT = \
- 	$(MODEL)/tput$o \
-+	$(MODEL)/lib_tparm$o \
- 	$(MODEL)/transform$o
- 
- tput$x: $(DEPS_TPUT) $(DEPS_CURSES) transform.h
-@@ -260,7 +262,8 @@
- 
- DEPS_INFOCMP = \
- 	$(MODEL)/infocmp$o \
--	$(MODEL)/dump_entry$o
-+	$(MODEL)/dump_entry$o \
-+	$(MODEL)/comp_parse$o
- 
- infocmp$x: $(DEPS_INFOCMP) $(DEPS_CURSES)
- 	@ECHO_LD@ $(LINK) $(DEPS_INFOCMP) $(LDFLAGS_TIC) -o $@
 Index: test/Makefile.in
 --- test/Makefile.in.orig	2012-05-29 10:39:26.000000000 +0200
 +++ test/Makefile.in	2012-05-29 10:39:27.000000000 +0200
