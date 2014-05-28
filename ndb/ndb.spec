@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major   5.1
-%define       V_minor   63
+%define       V_minor   73
 %define       V_mysql   %{V_major}.%{V_minor}
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_mysql}
-Release:      20120630
+Release:      20140528
 
 #   list of sources
 Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
