@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball   1.16.2
-%define       V_subdir    1.16.2
+%define       V_tarball   1.17.9
+%define       V_subdir    1.17.9
 
 #   package information
 Name:         dpkg
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_tarball}
-Release:      20120320
+Release:      20140528
 
 #   list of sources
-Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.bz2
+Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.xz
 Patch0:       dpkg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  gettext, libiconv, bzip2, zlib
 PreReq:       gettext, libiconv, bzip2, zlib
 
@@ -57,7 +57,7 @@ PreReq:       gettext, libiconv, bzip2, zlib
     prog dpkg = {
         version   = %{version}
         url       = http://ftp.debian.org/debian/pool/main/d/dpkg/
-        regex     = dpkg_(__VER__)\.tar\.bz2
+        regex     = dpkg_(__VER__)\.tar\.xz
     }
 
 %prep
