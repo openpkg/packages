@@ -31,22 +31,22 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      1.9.0
-Release:      20140430
+Version:      2.0.0
+Release:      20140529
 
 #   package options
 %option       with_doc     no
 %option       with_svn     no
 
 #   list of sources
-Source0:      http://git-core.googlecode.com/files/git-%{version}.tar.gz
+Source0:      https://www.kernel.org/pub/software/scm/git/git-%{version}.tar.gz
 Source1:      rc.git
 Source2:      git-notify
 Patch0:       git.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  gcc, make, perl-openpkg
 BuildPreReq:  bash, perl, diffutils
 PreReq:       bash, perl, diffutils
@@ -72,8 +72,8 @@ PreReq:       subversion-perl
 %track
     prog git = {
         version   = %{version}
-        url       = http://code.google.com/p/git-core/downloads/list
-        regex     = git-(\d+(\.\d+)+)\.tar\.gz
+        url       = http://git-scm.com/downloads
+        regex     = version.>\s*(\d+(\.\d+)+)
     }
 
 %prep
