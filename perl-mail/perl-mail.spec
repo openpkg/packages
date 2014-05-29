@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                    5.18
-%define       V_mail_box                2.114
+%define       V_mail_box                2.115
 %define       V_mail_imapclient         3.35
 %define       V_mail_mbox_messageparser 1.5002
 %define       V_mail_mboxparser         0.55
@@ -37,7 +37,7 @@
 %define       V_mime_types              2.04
 %define       V_user_identity           0.94
 %define       V_email_address           1.903
-%define       V_email_valid             1.193
+%define       V_email_valid             1.194
 %define       V_email_simple            2.203
 %define       V_email_messageid         1.405
 %define       V_email_mime_contenttype  1.017
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140511
+Release:      20140529
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MA/MARKOV/MailTools-%{V_mailtools}.tar.gz
