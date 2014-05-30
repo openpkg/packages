@@ -105,6 +105,7 @@ Source31:     http://downloads.wordpress.org/plugin/twitter-mentions-as-comments
 BuildPreReq:  OpenPKG, openpkg >= 20120101
 PreReq:       OpenPKG, openpkg >= 20120101
 PreReq:       wordpress
+PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_simplexml = yes
 
 %description
