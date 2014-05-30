@@ -47,6 +47,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
 PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache, wget
 PreReq:       apache-php
+PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_sendmail = yes
 PreReq:       apache-extfwd
@@ -83,7 +84,7 @@ PreReq:       apache-extfwd
         $RPM_BUILD_ROOT%{l_prefix}/etc/wordpress \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress \
         $RPM_BUILD_ROOT%{l_prefix}/etc/wordpress \
-        $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/run/wordpress-apache.session \
         $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/tmp
 
@@ -124,6 +125,7 @@ PreReq:       apache-extfwd
         '%config %{l_prefix}/libexec/wordpress/wp-config.php' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wordpress' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wordpress/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wordpress/*/*' \
         '%attr(-,%{l_rusr},%{l_ngrp}) %{l_prefix}/libexec/wordpress/wp-content/uploads' \
         '%attr(-,%{l_rusr},%{l_ngrp}) %{l_prefix}/libexec/wordpress/wp-content/backup-db'
 
