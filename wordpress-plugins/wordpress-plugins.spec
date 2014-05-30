@@ -46,6 +46,7 @@
 %define       V_plugin_buddypress          2.0.1
 %define       V_plugin_bbpress             2.5.3
 %define       V_plugin_jetpack             3.0.1
+%define       V_plugin_jetpackmarkdown     3.0.1
 %define       V_plugin_googlesitemaps      4.0.5
 %define       V_plugin_twitterwidget       1.2.1
 %define       V_plugin_twitterconnect      1.4.61
@@ -91,13 +92,14 @@ Source20:     http://downloads.wordpress.org/plugin/woocommerce.%{V_plugin_wooco
 Source21:     http://downloads.wordpress.org/plugin/buddypress.%{V_plugin_buddypress}.zip
 Source22:     http://downloads.wordpress.org/plugin/bbpress.%{V_plugin_bbpress}.zip
 Source23:     http://downloads.wordpress.org/plugin/jetpack.%{V_plugin_jetpack}.zip
-Source24:     http://downloads.wordpress.org/plugin/google-sitemap-generator.%{V_plugin_googlesitemaps}.zip
-Source25:     http://downloads.wordpress.org/plugin/rapid-twitter-widget.%{V_plugin_twitterwidget}.zip
-Source26:     http://downloads.wordpress.org/plugin/nextend-twitter-connect.%{V_plugin_twitterconnect}.zip
-Source27:     http://downloads.wordpress.org/plugin/twitter-stream.%{V_plugin_twitterstream}.zip
-Source28:     http://downloads.wordpress.org/plugin/cardoza-twitter-box.%{V_plugin_twitterbox}.zip
-Source29:     http://downloads.wordpress.org/plugin/twitter-tools.%{V_plugin_twittertools}.zip
-Source30:     http://downloads.wordpress.org/plugin/twitter-mentions-as-comments.%{V_plugin_twittermentions}.zip
+Source24:     http://downloads.wordpress.org/plugin/jetpack-markdown.%{V_plugin_jetpackmarkdown}.zip
+Source25:     http://downloads.wordpress.org/plugin/google-sitemap-generator.%{V_plugin_googlesitemaps}.zip
+Source26:     http://downloads.wordpress.org/plugin/rapid-twitter-widget.%{V_plugin_twitterwidget}.zip
+Source27:     http://downloads.wordpress.org/plugin/nextend-twitter-connect.%{V_plugin_twitterconnect}.zip
+Source28:     http://downloads.wordpress.org/plugin/twitter-stream.%{V_plugin_twitterstream}.zip
+Source29:     http://downloads.wordpress.org/plugin/cardoza-twitter-box.%{V_plugin_twitterbox}.zip
+Source30:     http://downloads.wordpress.org/plugin/twitter-tools.%{V_plugin_twittertools}.zip
+Source31:     http://downloads.wordpress.org/plugin/twitter-mentions-as-comments.%{V_plugin_twittermentions}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -224,6 +226,11 @@ PreReq:       apache-php::with_simplexml = yes
         url       = http://wordpress.org/plugins/jetpack/
         regex     = jetpack\.(__VER__)\.zip
     }
+    prog wordpress-plugins:plugin-jetpackmarkdown = {
+        version   = %{V_plugin_jetpackmarkdown}
+        url       = http://wordpress.org/plugins/jetpack-markdown/
+        regex     = jetpack-markdown\.(__VER__)\.zip
+    }
     prog wordpress-plugins:plugin-googlesitemaps = {
         version   = %{V_plugin_googlesitemaps}
         url       = http://wordpress.org/plugins/google-sitemap-generator/
@@ -292,6 +299,7 @@ PreReq:       apache-php::with_simplexml = yes
     %setup -q -T -D -a 28
     %setup -q -T -D -a 29
     %setup -q -T -D -a 30
+    %setup -q -T -D -a 31
 
 %build
     mv "download-manager/icon/Box Download.png"       download-manager/icon/Box-Download.png
@@ -328,6 +336,7 @@ PreReq:       apache-php::with_simplexml = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/buddypress \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/bbpress \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/jetpack \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/jetpack-markdown \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/google-sitemap-generator \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-widget \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-connect \
@@ -381,6 +390,8 @@ PreReq:       apache-php::with_simplexml = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/bbpress/
     cp -rp jetpack/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/jetpack/
+    cp -rp jetpack-markdown/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/jetpack-markdown/
     cp -rp google-sitemap-generator/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/google-sitemap-generator/
     cp -rp rapid-twitter-widget/* \
