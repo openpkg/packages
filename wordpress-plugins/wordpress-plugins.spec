@@ -116,6 +116,8 @@ PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_zip = yes
 PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_curl = yes
+PreReq:       apache-php::with_ctype = yes
+PreReq:       apache-php::with_mhash = yes
 
 %description
     This is a collectin of WordPress plugins.
