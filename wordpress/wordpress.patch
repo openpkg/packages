@@ -1,6 +1,6 @@
-Index: wordpress/wp-includes/canonical.php
---- wordpress/wp-includes/canonical.php.orig	2012-05-02 19:39:43.000000000 +0200
-+++ wordpress/wp-includes/canonical.php	2012-06-14 20:00:15.000000000 +0200
+Index: wp-includes/canonical.php
+--- wp-includes/canonical.php.orig	2012-05-02 19:39:43.000000000 +0200
++++ wp-includes/canonical.php	2012-06-14 20:00:15.000000000 +0200
 @@ -315,6 +315,12 @@
  	if ( empty($user_home['path']) )
  		$user_home['path'] = '/';
@@ -14,9 +14,9 @@ Index: wordpress/wp-includes/canonical.php
  	// Handle ports
  	if ( !empty($user_home['port']) )
  		$redirect['port'] = $user_home['port'];
-Index: wordpress/wp-login.php
---- wordpress/wp-login.php.orig	2012-06-08 21:22:11.000000000 +0200
-+++ wordpress/wp-login.php	2012-06-14 20:03:11.000000000 +0200
+Index: wp-login.php
+--- wp-login.php.orig	2012-06-08 21:22:11.000000000 +0200
++++ wp-login.php	2012-06-14 20:03:11.000000000 +0200
 @@ -226,7 +226,7 @@
  		$wpdb->update($wpdb->users, array('user_activation_key' => $key), array('user_login' => $user_login));
  	}
@@ -26,9 +26,9 @@ Index: wordpress/wp-login.php
  	$message .= sprintf(__('Username: %s'), $user_login) . "\r\n\r\n";
  	$message .= __('If this was a mistake, just ignore this email and nothing will happen.') . "\r\n\r\n";
  	$message .= __('To reset your password, visit the following address:') . "\r\n\r\n";
-Index: wordpress/wp-mail.php
---- wordpress/wp-mail.php.orig	2012-05-02 15:32:19.000000000 +0200
-+++ wordpress/wp-mail.php	2012-06-14 20:00:15.000000000 +0200
+Index: wp-mail.php
+--- wp-mail.php.orig	2012-05-02 15:32:19.000000000 +0200
++++ wp-mail.php	2012-06-14 20:00:15.000000000 +0200
 @@ -160,6 +160,7 @@
  		// Author not found in DB, set status to pending. Author already set to admin.
  		$post_status = 'pending';
