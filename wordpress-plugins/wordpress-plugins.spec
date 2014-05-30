@@ -115,6 +115,7 @@ PreReq:       apache-php::with_simplexml = yes
 PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_zip = yes
 PreReq:       apache-php::with_session = yes
+PreReq:       apache-php::with_curl = yes
 
 %description
     This is a collectin of WordPress plugins.
