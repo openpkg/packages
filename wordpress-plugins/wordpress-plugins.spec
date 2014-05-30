@@ -54,6 +54,7 @@
 %define       V_plugin_twitterbox          1.4
 %define       V_plugin_twittertools        3.1
 %define       V_plugin_twittermentions     1.5.6
+%define       V_plugin_posttypesorder      1.6.8
 
 #   package information
 Name:         wordpress-plugins
@@ -100,6 +101,7 @@ Source28:     http://downloads.wordpress.org/plugin/twitter-stream.%{V_plugin_tw
 Source29:     http://downloads.wordpress.org/plugin/cardoza-twitter-box.%{V_plugin_twitterbox}.zip
 Source30:     http://downloads.wordpress.org/plugin/twitter-tools.%{V_plugin_twittertools}.zip
 Source31:     http://downloads.wordpress.org/plugin/twitter-mentions-as-comments.%{V_plugin_twittermentions}.zip
+Source32:     http://downloads.wordpress.org/plugin/post-types-order.%{V_plugin_posttypesorder}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -267,6 +269,11 @@ PreReq:       apache-php::with_simplexml = yes
         url       = http://wordpress.org/plugins/twitter-mentions-as-comments/
         regex     = twitter-mentions-as-comments\.(__VER__)\.zip
     }
+    prog wordpress-plugins:plugin-posttypesorder = {
+        version   = %{V_plugin_posttypesorder}
+        url       = https://wordpress.org/plugins/post-types-order/
+        regex     = post-types-order\.(__VER__)\.zip
+    }
 
 %prep
     %setup -q -T -c
@@ -301,6 +308,7 @@ PreReq:       apache-php::with_simplexml = yes
     %setup -q -T -D -a 29
     %setup -q -T -D -a 30
     %setup -q -T -D -a 31
+    %setup -q -T -D -a 32
 
 %build
     mv "download-manager/icon/Box Download.png"       download-manager/icon/Box-Download.png
@@ -344,7 +352,8 @@ PreReq:       apache-php::with_simplexml = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-stream \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-box \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-tools \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-mentions
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-mentions \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/post-types-order
     cp -rp wp-dbmanager/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wp-dbmanager/
     cp -rp wp-pagenavi/* \
@@ -407,6 +416,8 @@ PreReq:       apache-php::with_simplexml = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-tools/
     cp -rp twitter-mentions-as-comments/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-mentions/
+    cp -rp post-types-order/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/post-types-order/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
