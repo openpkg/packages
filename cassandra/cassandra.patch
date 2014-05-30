@@ -1,7 +1,7 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2013-09-20 12:26:58.000000000 +0200
-+++ bin/cassandra.in.sh	2013-10-23 23:30:45.767806414 +0200
-@@ -15,27 +15,27 @@
+--- bin/cassandra.in.sh.orig	2014-05-21 12:21:34.000000000 +0200
++++ bin/cassandra.in.sh	2014-05-30 09:25:39.374804148 +0200
+@@ -15,28 +15,28 @@
  # limitations under the License.
  
  if [ "x$CASSANDRA_HOME" = "x" ]; then
@@ -35,22 +35,23 @@ Index: bin/cassandra.in.sh
 +for jar in "$CASSANDRA_HOME"/lib/cassandra/*.jar; do
      CLASSPATH="$CLASSPATH:$jar"
  done
-Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2013-09-20 12:26:58.000000000 +0200
-+++ conf/cassandra-env.sh	2013-10-23 23:30:45.767806414 +0200
-@@ -157,7 +157,7 @@
- if [ "$JVM_VENDOR" != "OpenJDK" -o "$JVM_VERSION" \> "1.6.0" ] \
-       || [ "$JVM_VERSION" = "1.6.0" -a "$JVM_PATCH_VERSION" -ge 23 ]
- then
--    JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/jamm-0.2.5.jar"
-+    JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/cassandra/jamm-0.2.5.jar"
- fi
  
- # enable thread priorities, primarily so we can give periodic tasks
+Index: conf/cassandra-env.sh
+--- conf/cassandra-env.sh.orig	2014-05-30 09:25:39.384583000 +0200
++++ conf/cassandra-env.sh	2014-05-30 09:29:19.174887204 +0200
+@@ -168,7 +168,7 @@
+ JVM_OPTS="$JVM_OPTS -ea"
+ 
+ # add the jamm javaagent
+-JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/jamm-0.2.5.jar"
++JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/cassandra/jamm-0.2.5.jar"
+ 
+ # some JVMs will fill up their heap when accessed via JMX, see CASSANDRA-6541
+ JVM_OPTS="$JVM_OPTS -XX:+CMSClassUnloadingEnabled"
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2013-09-20 12:26:58.000000000 +0200
-+++ conf/cassandra.yaml	2013-10-23 23:30:45.767806414 +0200
-@@ -103,10 +103,10 @@
+--- conf/cassandra.yaml.orig	2014-05-21 12:21:34.000000000 +0200
++++ conf/cassandra.yaml	2014-05-30 09:25:39.395082107 +0200
+@@ -94,10 +94,10 @@
  # will spread data evenly across them, subject to the granularity of
  # the configured compaction strategy.
  data_file_directories:
@@ -62,7 +63,7 @@ Index: conf/cassandra.yaml
 +commitlog_directory: @l_prefix@/var/cassandra/db/commitlog
  
  # policy for data disk failures:
- # stop: shut down gossip and Thrift, leaving the node effectively dead, but
+ # stop_paranoid: shut down gossip and Thrift even for single-sstable errors.
 @@ -181,7 +181,7 @@
  # memory_allocator: NativeAllocator
  
@@ -73,8 +74,8 @@ Index: conf/cassandra.yaml
  # commitlog_sync may be either "periodic" or "batch." 
  # When in batch mode, Cassandra won't ack writes until the commit log
 Index: conf/log4j-server.properties
---- conf/log4j-server.properties.orig	2013-09-20 12:26:58.000000000 +0200
-+++ conf/log4j-server.properties	2013-10-23 23:31:24.377991786 +0200
+--- conf/log4j-server.properties.orig	2014-05-21 12:21:34.000000000 +0200
++++ conf/log4j-server.properties	2014-05-30 09:25:39.395082107 +0200
 @@ -32,7 +32,7 @@
  log4j.appender.R.layout=org.apache.log4j.PatternLayout
  log4j.appender.R.layout.ConversionPattern=%5p [%t] %d{ISO8601} %F (line %L) %m%n
