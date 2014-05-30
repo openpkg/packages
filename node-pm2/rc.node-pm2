@@ -19,9 +19,9 @@
     node_pm2_log_complevel="9"
 
 %common
-    node_pm2_vardir="@l_prefix@/var/node_pm2/run"
-    node_pm2_pidfile="@l_prefix@/var/node_pm2/run/.pm2/pm2.pid"
-    node_pm2_logfile="@l_prefix@/var/node_pm2/run/.pm2/pm2.log"
+    node_pm2_vardir="@l_prefix@/var/node-pm2/run"
+    node_pm2_pidfile="@l_prefix@/var/node-pm2/run/.pm2/pm2.pid"
+    node_pm2_logfile="@l_prefix@/var/node-pm2/run/.pm2/pm2.log"
     node_pm2_signal () {
         [ -f $node_pm2_pidfile ] && kill -$1 `cat $node_pm2_pidfile`
     }
@@ -65,7 +65,7 @@
 %restart -u @l_nusr@
     rcService node-pm2 enable yes || exit 0
     rcService node-pm2 active no  && exit 0
-    rc node_pm2 stop start
+    rc node-pm2 stop start
 
 %reload -u @l_nusr@
     rcService node-pm2 enable yes || exit 0
@@ -78,6 +78,6 @@
         -n ${node_pm2_log_numfiles} -s ${node_pm2_log_minsize} -d \
         -z ${node_pm2_log_complevel} -m 664 -o @l_nusr@ -g @l_ngrp@ \
         -P "${node_pm2_log_prolog}" \
-        -E "${node_pm2_log_epilog}; rc node_pm2 restart" \
+        -E "${node_pm2_log_epilog}; rc node-pm2 restart" \
         $node_pm2_logfile
 
