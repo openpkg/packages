@@ -109,8 +109,10 @@ Source33:     http://downloads.wordpress.org/plugin/wordpress-importer.%{V_plugi
 BuildPreReq:  OpenPKG, openpkg >= 20120101
 PreReq:       OpenPKG, openpkg >= 20120101
 PreReq:       wordpress
+PreReq:       apache-php::with_dom = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_simplexml = yes
+PreReq:       apache-php::with_mbstring = yes
 
 %description
     This is a collectin of WordPress plugins.
