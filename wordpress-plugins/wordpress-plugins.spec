@@ -113,6 +113,8 @@ PreReq:       apache-php::with_dom = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_simplexml = yes
 PreReq:       apache-php::with_mbstring = yes
+PreReq:       apache-php::with_zip = yes
+PreReq:       apache-php::with_session = yes
 
 %description
     This is a collectin of WordPress plugins.
