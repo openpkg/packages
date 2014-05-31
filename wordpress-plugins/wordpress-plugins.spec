@@ -68,7 +68,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20140530
+Release:      20140531
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
@@ -283,8 +283,8 @@ PreReq:       apache-php::with_mhash = yes
         url       = http://wordpress.org/plugins/post-types-order/
         regex     = post-types-order\.(__VER__)\.zip
     }
-    prog wordpress-plugins:plugin-posttypesorder = {
-        version   = %{V_plugin_posttypesorder}
+    prog wordpress-plugins:plugin-wordpressimporter = {
+        version   = %{V_plugin_wordpressimporter}
         url       = http://wordpress.org/plugins/wordpress-importer/
         regex     = wordpress-importer\.(__VER__)\.zip
     }
