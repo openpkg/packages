@@ -40,7 +40,7 @@
 %define       V_plugin_tablepress          1.4
 %define       V_plugin_breadcrumbnavxt     5.0.1
 %define       V_plugin_externallinks       5.5.2
-%define       V_plugin_youtube             8.4
+%define       V_plugin_youtube             8.5
 %define       V_plugin_youtubeadvanced     4.9
 %define       V_plugin_woocommerce         2.1.9
 %define       V_plugin_buddypress          2.0.1
@@ -254,7 +254,7 @@ PreReq:       apache-php::with_mhash = yes
         regex     = rapid-twitter-widget\.(__VER__)\.zip
     }
     prog wordpress-plugins:plugin-twitterconnect = {
-        version   = %{V_plugin_twitterwidget}
+        version   = %{V_plugin_twitterconnect}
         url       = http://wordpress.org/plugins/nextend-twitter-connect/
         regex     = nextend-twitter-connect\.(__VER__)\.zip
     }
