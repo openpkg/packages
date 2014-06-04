@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      GPL
-Version:      2.5.8
-Release:      20120309
+Version:      2.5.9
+Release:      20140604
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
@@ -65,6 +65,7 @@ PreReq:       png, zlib
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-png-inc=%{l_prefix}/include \
         --with-png-lib=%{l_prefix}/lib
     %{l_make} %{l_mflags -O}
