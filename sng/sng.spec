@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      1.0.5
-Release:      20140209
+Version:      1.0.6
+Release:      20140605
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sng/sng-%{version}.tar.gz
