@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Patching
 License:      MIT-style
-Version:      1.58
-Release:      20131101
+Version:      1.59
+Release:      20140607
 
 #   list of sources
 Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz
