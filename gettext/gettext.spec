@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Charset
 License:      GPL
-Version:      0.19
-Release:      20140602
+Version:      0.19.1
+Release:      20140610
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
