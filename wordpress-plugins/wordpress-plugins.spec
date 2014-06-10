@@ -38,7 +38,7 @@
 %define       V_plugin_dlmanager           2.6.4
 %define       V_plugin_duplicatepost       2.6
 %define       V_plugin_tablepress          1.4
-%define       V_plugin_breadcrumbnavxt     5.0.1
+%define       V_plugin_breadcrumbnavxt     5.1.0
 %define       V_plugin_externallinks       5.5.2
 %define       V_plugin_youtube             8.5
 %define       V_plugin_youtubeadvanced     4.9
