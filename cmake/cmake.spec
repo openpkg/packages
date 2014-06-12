@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_major  2.8
-%define       V_opkg   2.8.12.2
-%define       V_dist   2.8.12.2
+%define       V_major  3.0
+%define       V_opkg   3.0.0
+%define       V_dist   3.0.0
 
 #   package information
 Name:         cmake
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20140128
+Release:      20140612
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
@@ -90,9 +90,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %install
     bin/cmake -D CMAKE_INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} -P cmake_install.cmake
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 644 Docs/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/cmake/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/cmake/Help
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
