@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
-Version:      1.5.0
-Release:      20130708
+Version:      1.6.0
+Release:      20140613
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
