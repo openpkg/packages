@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.8.8
-%define       V_opkg      1.8.8
+%define       V_dist      1.8.9
+%define       V_opkg      1.8.9
 
 #   package information
 Name:         subversion-perl
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20140330
+Release:      20140617
 
 #   list of sources
 Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, swig
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, swig, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, libiconv, expat, serf, apr, sqlite
 PreReq:       zlib, libiconv, expat, serf, apr, sqlite
