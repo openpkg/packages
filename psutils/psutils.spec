@@ -28,8 +28,8 @@
 #   package information
 Name:         psutils
 Summary:      Postscript Utilities
-URL:          http://www.tardis.ed.ac.uk/~ajcd/psutils/
-Vendor:       Angus Duggan
+URL:          https://github.com/rrthomas/psutils
+Vendor:       Angus Duggan et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
