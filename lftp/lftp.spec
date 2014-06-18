@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      4.4.15
-Release:      20140124
+Version:      4.5.2
+Release:      20140618
 
 #   list of sources
-Source0:      http://ftp.yars.free.net/pub/source/lftp/lftp-%{version}.tar.bz2
+Source0:      http://lftp.yar.ru/ftp/lftp-%{version}.tar.bz2
 Patch0:       lftp.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       readline, libiconv, openssl, ncurses
 %track
     prog lftp = {
         version   = %{version}
-        url       = http://ftp.yars.free.net/pub/source/lftp/
+        url       = http://lftp.yar.ru/get.html
         regex     = lftp-(__VER__)\.tar\.bz2
     }
 
