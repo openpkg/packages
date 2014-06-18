@@ -21,9 +21,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_here 1.17
-%define       V_real p17
+#   package version
+%define       V_psutils 1.23
+%define       V_gnulib  20140618
 
 #   package information
 Name:         psutils
@@ -35,53 +35,56 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
-Version:      %{V_here}
-Release:      20080101
+Version:      %{V_psutils}
+Release:      20140618
 
 #   list of sources
-Source0:      ftp://ftp.knackered.org/pub/psutils/psutils-%{V_real}.tar.gz
+Source0:      https://github.com/rrthomas/psutils/archive/v%{V_psutils}.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/gnulib/gnulib-%{V_gnulib}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20120101, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  perl
+PreReq:       perl
 
 %description
     Various utilties for manipulating Postscript files.
 
 %track
-    prog psutils = {
-        version   = %{V_real}
-        url       = ftp://ftp.knackered.org/pub/psutils/
-        regex     = psutils-(p\d+)\.tar\.gz
+    prog psutils:psutils = {
+        version   = %{V_psutils}
+        url       = https://github.com/rrthomas/psutils/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog psutils:gnulib = {
+        version   = %{V_gnulib}
+        url       = http://download.openpkg.org/components/versioned/gnulib/
+        regex     = gnulib-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n psutils
+    %setup -q -n psutils-%{version}
+    %setup -q -T -D -a 1
 
 %build
-    %{l_make} %{l_mflags} -f Makefile.unix \
-        PERL="%{l_prefix}/bin/perl" \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} -DPAPER=\\\"a4\\\" -DUNIX" \
-        BINDIR="%{l_prefix}/bin" \
-        MANDIR="$RPM_BUILD_ROOT%{l_prefix}/man/man1" \
-        SCRIPTDIR="%{l_prefix}/bin" \
-        INCLUDEDIR="%{l_prefix}/share/psutils"
+    %{l_shtool} subst \
+        -e 's;#!/usr/bin/env perl;%{l_prefix}/bin/perl;g' \
+        extractres includeres psjoin
+    ./bootstrap \
+        --skip-git \
+        --gnulib-srcdir=gnulib
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/man \
-        $RPM_BUILD_ROOT%{l_prefix}/share
-    %{l_shtool} subst -e 's;install ;%{l_shtool} install ;g' Makefile.unix
-    %{l_make} %{l_mflags} -f Makefile.unix \
-        PERL="%{l_prefix}/bin/perl" \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} -DPAPER=\\\"a4\\\" -DUNIX" \
-        BINDIR="$RPM_BUILD_ROOT%{l_prefix}/bin" \
-        MANDIR="$RPM_BUILD_ROOT%{l_prefix}/man/man1" \
-        SCRIPTDIR="$RPM_BUILD_ROOT%{l_prefix}/bin" \
-        INCLUDEDIR="$RPM_BUILD_ROOT%{l_prefix}/share/psutils" \
-        install
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
