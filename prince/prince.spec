@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_openpkg  9.0.4
-%define       V_freebsd  9.0r4
-%define       V_linux    9.0r4
-%define       V_solaris  9.0r4
-%define       V_macosx   9.0r4
+%define       V_openpkg  9.0.5
+%define       V_freebsd  9.0r5
+%define       V_linux    9.0r5
+%define       V_solaris  9.0r5
+%define       V_macosx   9.0r5
 
 #   package information
 Name:         prince
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20140522
+Release:      20140619
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd82-static.tar.gz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fonts-free
     prog prince = {
         version   = %{version}
         url       = http://www.princexml.com/download/
-        regex     = prince-(__VER__)-linux\.tar\.gz
+        regex     = prince-(__VER__)-linux-static\.tar\.gz
     }
 
 %prep
