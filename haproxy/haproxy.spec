@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_major 1.5
-%define       V_minor dev25
+%define       V_minor 0
 
 #   package information
 Name:         haproxy
 Summary:      Hight-Availability TCP Proxy
-URL:          http://haproxy.1wt.eu/
+URL:          http://www.haproxy.org/
 Vendor:       Willy Tarreau
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,14 +36,14 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20140511
+Release:      20140620
 
 #   package options
 %option       with_fsl  yes
 %option       with_ssl  no
 
 #   list of sources
-Source0:      http://haproxy.1wt.eu/download/%{V_major}/src/devel/haproxy-%{V_major}-%{V_minor}.tar.gz
+Source0:      http://www.haproxy.org/download/%{V_major}/src/haproxy-%{V_major}.%{V_minor}.tar.gz
 Source1:      haproxy.cfg
 Source2:      fsl.haproxy
 Source3:      rc.haproxy
@@ -73,12 +73,12 @@ PreReq:       pcre
 %track
     prog haproxy = {
         version   = %{version}
-        url       = http://haproxy.1wt.eu/
+        url       = http://www.haproxy.org/
         regex     = haproxy-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n haproxy-%{V_major}-%{V_minor}
+    %setup -q -n haproxy-%{V_major}.%{V_minor}
 
 %build
     #   build program
