@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      5.9.0
-Release:      20131023
+Version:      5.10.0
+Release:      20140621
 
 #   list of sources
-Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
+Source0:      http://www.apache.org/dist/activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
 Source1:      activemq.txt
 Source2:      activemq-ajax.js
 Source3:      rc.activemq
