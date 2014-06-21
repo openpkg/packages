@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      LGPL
-Version:      1.0.10
-Release:      20080101
+Version:      2.0.2
+Release:      20140621
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
@@ -59,20 +59,18 @@ PreReq:       zlib, jpeg, lcms
     %setup -q -n libmng-%{version}
 
 %build
-    %{l_make} %{l_mflags -O} \
-        -f makefiles/makefile.unix \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} %{l_cppflags} -DMNG_FULL_CMS"
+    CC="%{l_cc}" \
+    CPPFLAGS="%{l_cppflags}" \
+    CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
-    %{l_shtool} install -c -m 644 \
-        libmng.h libmng_conf.h libmng_types.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/
-    %{l_shtool} install -c -m 644 \
-        libmng.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
