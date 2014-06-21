@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.5.1
-Release:      20140322
+Version:      1.6.0
+Release:      20140621
 
 #   list of sources
 Source0:      http://jflex.de/jflex-%{version}.tar.gz
