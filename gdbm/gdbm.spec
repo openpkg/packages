@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      1.11
-Release:      20131227
+Release:      20140621
 
 #   package options
 %option       with_ndbm    yes
@@ -70,6 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %else
         --disable-libgdbm-compat \
 %endif
+        --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
