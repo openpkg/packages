@@ -31,11 +31,10 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      2.4.10
-Release:      20140405
+Version:      2.6.3
+Release:      20140623
 
 #   package options
-%option       with_v8   no
 %option       with_ssl  no
 
 #   list of sources
@@ -45,14 +44,10 @@ Source2:      mongodb.conf
 Patch0:       mongodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, scons
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, scons, python
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libexecinfo, pcre, pcre::with_cxx = yes, snappy
-PreReq:       libexecinfo, pcre, pcre::with_cxx = yes, snappy
-%if "%{with_v8}" == "yes"
-BuildPreReq:  v8
-PreReq:       v8
-%endif
+BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, v8b312
+PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, v8b312
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl, x509
 PreReq:       openssl, x509
@@ -79,7 +74,7 @@ PreReq:       openssl, x509
     %patch -p0
 
 %build
-    #   build program
+    #   patch paths
     %{l_shtool} subst %{l_value -s -a} \
         -e 's;/usr/local/include;%{l_prefix}/include;g' \
         -e 's;/usr/local/lib;%{l_prefix}/lib;g' \
@@ -97,11 +92,23 @@ PreReq:       openssl, x509
         src/mongo/shell/servers_misc.js \
         src/mongo/shell/shardingtest.js \
         src/mongo/shell/utils.js
+
+    #   ensure that our compiler with our flags is really used
+    flags="-I`pwd`/src/third_party/boost %{l_cppflags v8b312 .}"
+    flags="$flags %{l_ldflags v8b312 .}"
+    mkdir tool
+    ( echo "#!/bin/sh"; echo "exec %{l_cc} %{l_cflags} $flags \${1+\"\$@\"}" ) >tool/cc
+    chmod a+x tool/cc; ln tool/cc tool/gcc
+    ( echo "#!/bin/sh"; echo "exec %{l_cxx} %{l_cxxflags} $flags \${1+\"\$@\"}" ) >tool/c++
+    chmod a+x tool/c++; ln tool/c++ tool/g++
+    PATH="`pwd`/tool:$PATH"
+
+    #   build program
     TERM=vt100 scons \
         --prefix=%{l_prefix} \
         --distname="OpenPKG" \
-        --cc="%{l_cc}" \
-        --cxx="%{l_cxx}" \
+        --cc="tool/gcc" \
+        --cxx="tool/g++" \
         --cpppath="%{l_prefix}/include" \
         --libpath="%{l_prefix}/lib" \
         --release \
@@ -109,11 +116,7 @@ PreReq:       openssl, x509
         --allocator=system \
         --use-system-pcre \
         --use-system-snappy \
-%if "%{with_v8}" == "yes"
-        --usev8 \
-%else
-        --usesm \
-%endif
+        --use-system-v8 \
 %if "%{with_ssl}" == "yes"
         --ssl \
 %endif
@@ -125,7 +128,8 @@ PreReq:       openssl, x509
         $RPM_BUILD_ROOT%{l_prefix}/bin
     for prg in \
         bsondump mongo mongobridge mongod mongodump mongoexport mongofiles \
-        mongoimport mongorestore mongos mongosniff mongostat mongotop; do
+        mongoimport mongooplog mongoperf mongorestore mongos mongosniff \
+        mongostat mongotop; do
         if [ -x $prg ]; then
             %{l_shtool} install -c -s -m 755 \
                 $prg $RPM_BUILD_ROOT%{l_prefix}/bin/
@@ -187,12 +191,13 @@ PreReq:       openssl, x509
         ( echo "After initially starting MongoDB with..."
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mongodb start"
           echo "...you should immediately configure an administrator account:"
-          echo "    \$ echo 'db.addUser(\"admin\", \"<admin-password>\");' | \\ "
+          echo "    \$ echo 'db.createUser({ user: \"admin\", pwd: \"<admin-password>\", roles: [ \"dbAdmin\", \"clusterAdmin\" ] });' | \\ "
           echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet admin"
           echo "Later create service account <name> for database <name>:"
-          echo "    \$ echo 'use <name>; db.addUser(\"<name>\", \"<name-password>\");' | \\ "
-          echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet admin \\ "
-          echo "      --username \"admin\" --password \"<admin-password>\""
+          echo "    \$ echo 'use <name>; db.createUser({ user: \"<name>\", pwd: \"<name-password>\", roles: [ \"readWrite\", \"dbAdmin\" ] });' | \\ "
+          echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet \\ "
+          echo "      --username \"admin\" --password \"<admin-password>\" \\ "
+          echo "      admin"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
