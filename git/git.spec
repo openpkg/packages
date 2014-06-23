@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      2.0.0
-Release:      20140529
+Release:      20140623
 
 #   package options
 %option       with_doc     no
@@ -58,7 +58,7 @@ PreReq:       python
 BuildPreReq:  asciidoc, xmlto
 %endif
 %if "%{with_svn}" == "yes"
-PreReq:       subversion-perl
+PreReq:       subversion-perl, perl-sys
 %endif
 
 %description
