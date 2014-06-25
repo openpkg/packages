@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
-Version:      0.99.22.4
-Release:      20130923
+Version:      0.99.23
+Release:      20140625
 
 #   package options
 %option       with_ipv6  yes
@@ -86,6 +86,7 @@ Conflicts:    zebra
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/quagga \
