@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      4.8.1
-Release:      20140522
+Version:      4.9.0
+Release:      20140625
 
 #   list of sources
 Source0:      http://www.apache.org/dist/lucene/solr/%{version}/solr-%{version}.tgz
