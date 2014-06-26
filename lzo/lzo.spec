@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Compression
 License:      GPL
-Version:      2.06
-Release:      20110827
+Version:      2.07
+Release:      20140626
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
