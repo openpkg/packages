@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20140327
+Release:      20140626
 
 #   package options
 %option       with_fsl          yes
@@ -261,7 +261,6 @@ PreReq:       libedit
 %endif
 
 %install
-
     #   perform standard installation procedure of OpenSSH
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
@@ -271,6 +270,12 @@ PreReq:       libedit
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/slogin.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/openssh/* 2>/dev/null || true
+
+    #   install contrib addon
+    %{l_shtool} install -c -m 755 \
+        contrib/ssh-copy-id $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        contrib/ssh-copy-id.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
 %if "%{with_connect}" == "yes"
     #   install proxy connect utility
