@@ -60,7 +60,7 @@
 %define       V_object_realize_later     0.19
 %define       V_object_multitype         0.05
 %define       V_object_lexical           0.02
-%define       V_params_validate          1.10
+%define       V_params_validate          1.11
 %define       V_startup                  0.103
 %define       V_string_divert            0.96
 %define       V_test                     1.25
@@ -87,7 +87,7 @@
 %define       V_params_util              1.07
 %define       V_data_optlist             0.109
 %define       V_sub_uplevel              0.24
-%define       V_sub_install              0.927
+%define       V_sub_install              0.928
 %define       V_sub_exporter             0.987
 %define       V_class_base               0.03
 %define       V_self                     0.34
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140512
+Release:      20140627
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
