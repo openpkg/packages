@@ -77,7 +77,7 @@ PreReq:       libexecinfo
         werror=no \
         component=static_library \
         strictaliasing=off \
-        i16nsupport=off \
+        i18nsupport=off \
         vfp3=off
 
 %install
