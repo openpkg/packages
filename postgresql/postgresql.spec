@@ -37,6 +37,7 @@
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
 %define       V_pgxnode         0.7.2
+%define       V_plv8            1.4.2
 
 #   package information
 Name:         postgresql
@@ -49,7 +50,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20140516
+Release:      20140704
 
 #   package options
 %option       with_server       yes
@@ -65,6 +66,7 @@ Release:      20140516
 %option       with_xml          no
 %option       with_uuid         no
 %option       with_conversion   no
+%option       with_v8           no
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql_dir}/postgresql-%{V_postgresql_dist}.tar.bz2
@@ -76,9 +78,10 @@ Source5:      http://pgfoundry.org/frs/download.php/%{V_pgcluster_dir}/pgcluster
 Source6:      http://pgfoundry.org/frs/download.php/%{V_mysqlcompat_dir}/mysqlcompat-%{V_mysqlcompat}.tar.gz
 Source7:      http://jdbc.postgresql.org/download/postgresql-jdbc-%{V_pgjdbc}.src.tar.gz
 Source8:      http://www.pg-xnode.org/download/pg_xnode-%{V_pgxnode}.tar.gz
-Source9:      rc.postgresql
-Source10:     pg_migrate
-Source11:     pg_passwd
+Source9:      http://api.pgxn.org/dist/plv8/%{V_plv8}/plv8-%{V_plv8}.zip
+Source10:     rc.postgresql
+Source11:     pg_migrate
+Source12:     pg_passwd
 Patch0:       postgresql.patch
 
 #   build information
@@ -109,6 +112,10 @@ PreReq:       libxml, libxslt, zlib
 %if "%{with_uuid}" == "yes"
 BuildPreReq:  uuid
 PreReq:       uuid
+%endif
+%if "%{with_v8}" == "yes"
+BuildPreReq:  v8b316
+PreReq:       v8b316
 %endif
 
 %description
@@ -180,6 +187,11 @@ PreReq:       uuid
         url       = http://www.pg-xnode.org/download.html
         regex     = pg_xnode-(\d+\.\d+\.\d+)\.tar\.gz
     }
+    prog postgresql:plv8 = {
+        version   = %{V_plv8}
+        url       = http://pgxn.org/dist/plv8/
+        regex     = plv8-(\d+\.\d+\.\d+)\.zip
+    }
 
 %prep
     %setup -q
@@ -234,6 +246,10 @@ PreReq:       uuid
       echo "include \$(top_builddir)/src/Makefile.global"
       echo "include \$(top_srcdir)/contrib/contrib-global.mk"
     ) >>contrib/pgxnode/src/Makefile
+%endif
+%if "%{with_v8}" == "yes"
+    %setup -q -T -D -a 9
+    mv plv8-%{V_plv8} contrib/plv8
 %endif
 
     #   adjust source tree
@@ -436,6 +452,15 @@ PreReq:       uuid
     ) || exit $?
 %endif
 
+    #   build PLV8 extension
+%if "%{with_v8}" == "yes"
+    ( cd contrib/plv8
+      flags='CC="%{l_cc}" CPPFLAGS="%{l_cppflags v8b316 .}" LDFLAGS="%{l_ldflags v8b316 .}" DISABLE_DIALECT=1'
+      eval %{l_make} %{l_mflags} $flags
+      eval %{l_make} %{l_mflags} $flags plv8.so
+    ) || exit $?
+%endif
+
     #   rebuild pg_config with hard-coded path to avoid that it provides
     #   dynamically resolved paths which circumvent symlinks, etc.
     ( cd src/bin/pg_config
@@ -582,6 +607,16 @@ PreReq:       uuid
       cp xnode--*.sql xnode.sql
       %{l_shtool} install -c -m 644 \
           xnode.sql xnode.so \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/postgresql/
+    ) || exit $?
+%endif
+
+    #   install V8 extension
+%if "%{with_v8}" == "yes"
+    ( cd contrib/plv8
+      cp plv8--*.sql plv8.sql
+      %{l_shtool} install -c -m 644 \
+          plv8.sql plv8.so \
           $RPM_BUILD_ROOT%{l_prefix}/lib/postgresql/
     ) || exit $?
 %endif
