@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.22.24
-Release:      20131031
+Version:      3.27.34.4
+Release:      20140704
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/v8/v8-%{version}.tar.bz2
+Source0:      https://github.com/v8/v8/archive/%{version}.tar.gz
 Patch0:       v8.patch
 
 #   build information
@@ -54,12 +54,12 @@ PreReq:       libexecinfo
 %track
     prog v8 = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/v8/
-        regex     = v8-(__VER__)\.tar\.bz2
+        url       = https://github.com/v8/v8/releases
+        regex     = v8-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n v8
+    %setup -q
     %patch -p0
 
 %build
@@ -78,15 +78,15 @@ PreReq:       libexecinfo
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
+        $RPM_BUILD_ROOT%{l_prefix}/include/v8 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/v8
     %{l_shtool} install -c -s -m 755 \
         out/native/d8 $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/
+        include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/v8/
     %{l_shtool} install -c -m 644 \
         out/native/obj.target/tools/gyp/libv8_base*.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libv8.a
+        $RPM_BUILD_ROOT%{l_prefix}/lib/v8/libv8.a
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
