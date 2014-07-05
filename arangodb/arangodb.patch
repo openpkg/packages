@@ -1,24 +1,80 @@
-Index: 3rdParty/Makefile.zlib
---- 3rdParty/Makefile.zlib.orig	2013-05-10 19:04:02.327354000 +0200
-+++ 3rdParty/Makefile.zlib	2013-05-14 21:29:53.613979199 +0200
-@@ -20,7 +20,7 @@
- 	@echo
- 
- 	mkdir @top_srcdir@/3rdParty/zlib-1.2.7 || true
--	cd @top_srcdir@/3rdParty/zlib-1.2.7 && ./configure 
-+	cd @top_srcdir@/3rdParty/zlib-1.2.7 && ./configure --disable-shared
- 	cd @top_srcdir@/3rdParty/zlib-1.2.7 && $(MAKE)
- 
- 	@touch @srcdir@/.zlib-build-@TRI_BITS@
 Index: Makefile.in
---- Makefile.in.orig	2013-05-10 19:04:03.709384000 +0200
-+++ Makefile.in	2013-05-14 21:29:40.603538109 +0200
-@@ -944,7 +944,7 @@
+--- Makefile.in.orig	2014-07-01 17:11:59.000000000 +0200
++++ Makefile.in	2014-07-05 09:58:57.382346830 +0200
+@@ -1020,7 +1020,7 @@
  ### @brief libraries
  ################################################################################
  LIBS = @LIBEV_LIBS@ @MATH_LIBS@ @OPENSSL_LIBS@ @ICU_LIBS@ @ZLIB_LIBS@ \
--	@READLINE_LIBS@ $(am__append_4)
-+	@READLINE_LIBS@ $(am__append_4) @LIBS@
+-	@READLINE_LIBS@ $(am__append_2)
++ 	@READLINE_LIBS@ $(am__append_2) @LIBS@
  LN_S = @LN_S@
  LTLIBOBJS = @LTLIBOBJS@
  MAINT = @MAINT@
+Index: lib/BasicsC/operating-system.h
+--- lib/BasicsC/operating-system.h.orig	2014-07-01 17:12:00.000000000 +0200
++++ lib/BasicsC/operating-system.h	2014-07-05 09:58:57.382346830 +0200
+@@ -257,6 +257,7 @@
+ /// @brief available functions
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++#define TRI_HAVE_SC_PHYS_PAGES              1
+ #define TRI_HAVE_GETGRGID                   1
+ #define TRI_HAVE_GETGRNAM                   1
+ #define TRI_HAVE_GETLINE                    1
+Index: lib/JsonParser/json-parser.cpp
+--- lib/JsonParser/json-parser.cpp.orig	2014-07-01 17:12:00.000000000 +0200
++++ lib/JsonParser/json-parser.cpp	2014-07-05 09:58:57.382346830 +0200
+@@ -38,6 +38,7 @@
+ #ifndef __FreeBSD__
+ int fileno(FILE *stream);
+ #endif
++#include <stdio.h>
+ #endif
+ 
+ #define YY_NO_INPUT
+Index: lib/JsonParser/json-parser.ll
+--- lib/JsonParser/json-parser.ll.orig	2014-07-01 17:12:00.000000000 +0200
++++ lib/JsonParser/json-parser.ll	2014-07-05 09:58:57.382346830 +0200
+@@ -38,6 +38,7 @@
+ #ifndef __FreeBSD__
+ int fileno(FILE *stream);
+ #endif
++#include <stdio.h>
+ #endif
+ 
+ #define YY_NO_INPUT
+Index: lib/Rest/InitialiseRest.cpp
+--- lib/Rest/InitialiseRest.cpp.orig	2014-07-01 17:12:00.000000000 +0200
++++ lib/Rest/InitialiseRest.cpp	2014-07-05 09:58:57.382346830 +0200
+@@ -37,7 +37,6 @@
+ #include <openssl/opensslconf.h>
+ 
+ #ifndef OPENSSL_THREADS
+-#error missing thread support for openssl, please recomple OpenSSL with threads
+ #endif
+ 
+ #include "BasicsC/logging.h"
+Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
+--- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2014-07-01 17:12:00.000000000 +0200
++++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2014-07-05 10:10:01.972415603 +0200
+@@ -512,7 +512,7 @@
+ 
+         uint32_t contentLength;
+         try {
+-          contentLength = static_cast<uint32_t>(std::stol(trimmed, nullptr, 16)); // C++11
++          contentLength = static_cast<uint32_t>(strtol(trimmed.c_str(), NULL, 16)); // C++11
+         }
+         catch (...) {
+           setErrorMessage("found invalid content-length", true);
+Index: lib/Statistics/statistics.cpp
+--- lib/Statistics/statistics.cpp.orig	2014-07-01 17:12:00.000000000 +0200
++++ lib/Statistics/statistics.cpp	2014-07-05 09:58:57.382346830 +0200
+@@ -371,7 +371,7 @@
+ 
+ #else
+ 
+-static uint64_t TRI_GetPhysicalMemory () {
++static uint64_t GetPhysicalMemory () {
+   PROCESS_MEMORY_COUNTERS  pmc;
+   memset(&result, 0, sizeof(result));
+   pmc.cb = sizeof(PROCESS_MEMORY_COUNTERS);

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.3.2
-%define       V_dist  1.3.2
+%define       V_opkg     2.2.0b3
+%define       V_tarball  2.2.0-beta3
 
 #   package information
 Name:         arangodb
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20130622
+Release:      20140705
 
 #   list of sources
-Source0:      https://www.arangodb.org/repositories/Source/ArangoDB-%{V_dist}.tar.bz2
+Source0:      https://www.arangodb.org/repositories/Source/ArangoDB-%{V_tarball}.tar.bz2
 Source1:      rc.arangodb
 Source2:      arangod.conf
 Source3:      arangosh.conf
@@ -48,8 +48,8 @@ Patch0:       arangodb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
 PreReq:       OpenPKG, openpkg >= 20120101
-BuildPreReq:  readline, ncurses, openssl, libev, v8, icu
-PreReq:       readline, ncurses, openssl, libev, v8, icu
+BuildPreReq:  readline, ncurses, openssl, libev, v8b316, icu
+PreReq:       readline, ncurses, openssl, libev, v8b316, icu
 
 %description
     ArangoDB is an open-source database with a flexible data model
@@ -65,17 +65,21 @@ PreReq:       readline, ncurses, openssl, libev, v8, icu
     }
 
 %prep
-    %setup -q -n ArangoDB-%{V_dist}
+    %setup -q -n ArangoDB-%{V_tarball}
     %patch -p0
 
 %build
     #   configure program
+    %{l_shtool} subst \
+        -e 's;v8_base;v8;g' \
+        -e 's;v8_nosnapshot;v8;g' \
+        configure
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags ev icu .}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags v8b316 ev icu .}" \
+    LDFLAGS="%{l_ldflags v8b316 .}" \
     LIBS="-lcrypto -lncurses -lexecinfo -lm" \
     AUTOMAKE="true" \
     AUTOCONF="true" \
@@ -89,9 +93,10 @@ PreReq:       readline, ncurses, openssl, libev, v8, icu
         --with-libev=%{l_prefix} \
         --with-v8=%{l_prefix} \
         --with-icu-config=%{l_prefix}/bin/icu-config \
-        --disable-all-in-one-libev \
         --disable-all-in-one-v8 \
-        --disable-all-in-one-icu
+        --disable-all-in-one-libev \
+        --disable-all-in-one-icu \
+        --disable-all-in-one-etcd
 
     #   build program
     %{l_make} %{l_mflags -O}
