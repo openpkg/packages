@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      20120414
-Release:      20120414
+Version:      1.3
+Release:      20140705
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/go/go-%{version}.tar.gz
+Source0:      http://golang.org/dl/go%{version}.src.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison, flex
@@ -48,8 +48,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc
 %track
     prog go = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/go/
-        regex     = go-(__VER__)\.tar\.gz
+        url       = http://golang.org/dl/
+        regex     = go(__VER__)\.src\.tar\.gz
     }
 
 %prep
