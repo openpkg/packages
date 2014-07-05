@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20140426
+Release:      20140705
 
 #   package options
 %option       with_ajp    no
