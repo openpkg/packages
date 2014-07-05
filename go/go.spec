@@ -60,6 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc
     export GOBIN="`pwd`/bin"
     export GOOS=""
     export GOARCH=""
+    export GOROOT_FINAL="%{l_prefix}/lib/go"
     case "%{l_platform -t}" in
         *-freebsd* ) GOOS="freebsd" ;;
         *-linux*   ) GOOS="linux"   ;;
@@ -77,33 +78,16 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc
     %{l_shtool} mkdir -f -p -m 755 $GOBIN
     cd src
     %{l_bash} make.bash
-    ( cd $GOBIN
-      for prog in *; do
-          ( echo "#!/bin/sh"
-            echo "GOROOT=\"%{l_prefix}/lib/go\"; export GOROOT"
-            echo "GOBIN=\"%{l_prefix}/lib/go/bin\"; export GOBIN"
-            echo "GOOS=\"$GOOS\"; export GOOS"
-            echo "GOARCH=\"$GOARCH\"; export GOARCH"
-            echo "exec %{l_prefix}/lib/go/bin/$prog \${1+\"\$@\"}"
-          ) >$prog.sh
-          chmod 755 $prog.sh
-      done
-    ) || exit $?
 
 %install
     rm -f favicon.ico
-    rm -rf doc src misc test
+    rm -rf doc misc test
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/go
-    ( cd bin
-      for prog in *.sh; do
-          %{l_shtool} install -c -m 755 \
-              $prog $RPM_BUILD_ROOT%{l_prefix}/bin/`echo $prog | sed -e 's;\.sh$;;'`
-          rm -f $prog
-      done
-    ) || exit $?
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/lib/go/
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/go/bin/* \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
