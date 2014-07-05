@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_full         4.8.2
-%define       V_comp         482
+%define       V_full         4.8.3
+%define       V_comp         483
 
 #   package information
 Name:         gcc48
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20140422
+Release:      20140705
 
 #   package options
 %option       with_binutils  yes
