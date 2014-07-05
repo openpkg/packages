@@ -3,15 +3,16 @@
 ##
 
 [confd]
-verbose     = true
+verbose       = true
 
-backend     = "etcd"
-etcd_nodes  = [ "http://127.0.0.1:4001" ]
-etcd_scheme = "http"
-client_cert = "@l_prefix@/etc/x509/example-client.crt.pem"
-client_key  = "@l_prefix@/etc/x509/example-client.key.pem"
-prefix      = "/"
+backend       = "etcd"
+etcd_nodes    = [ "http://127.0.0.1:4001" ]
+etcd_scheme   = "http"
+prefix        = "/"
 
-confdir     = "@l_prefix@/etc/confd/confd.d"
-interval    = 600
+# client_cert = "@l_prefix@/etc/x509/example-client.crt.pem"
+# client_key  = "@l_prefix@/etc/x509/example-client.key.pem"
+
+confdir       = "@l_prefix@/etc/confd"
+interval      = 10
 
