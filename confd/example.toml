@@ -1,0 +1,21 @@
+##
+##  example.toml -- example configuration
+##
+
+[template]
+
+src  = "example.conf.tmpl"
+dest = "@l_prefix@/var/confd/out/example.conf"
+
+keys = [
+    "/example/foo",
+    "/example/bar"
+]
+
+owner = "@l_musr@"
+group = "@l_mgrp@"
+mode  = "0644"
+
+# check_cmd  = "exampled -c {{ .src }}"
+# reload_cmd = "@l_prefix@/bin/openpkg rc example reload"
+
