@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_node  0.10.28
-%define       V_npm   1.4.9
+%define       V_node  0.10.29
+%define       V_npm   1.4.19
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_node}
-Release:      20140504
+Release:      20140705
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.gz
@@ -84,17 +84,28 @@ PreReq:       openssl, libexecinfo, zlib
         deps/npm/node_modules/which/bin/which \
         deps/npm/node_modules/nopt/bin/nopt.js
 
+    #   provide local tool wrapper scripts as we cannot
+    #   reliably pass the includes via configure variables
+    includes="-I`pwd`/deps/uv/src"
+    includes="$includes -I`pwd`/deps/v8/src"
+    includes="$includes -I`pwd`/deps/v8/include"
+    includes="$includes -I`pwd`/deps/cares/include"
+    mkdir tool
+    for tool in gcc g++ c%{l_nil}c c++; do
+        ( echo "#!/bin/sh"
+          echo "exec %{l_prefix}/bin/$tool $includes \${1+\"\$@\"}"
+        ) >tool/$tool
+        chmod a+x tool/$tool
+    done
+    PATH="`pwd`/tool:$PATH"
+
     #   configure program
     libs="-lexecinfo"
     case "%{l_platform -t} " in
         *-linux* ) libs="$libs -ldl" ;;
     esac
-    includes="-I`pwd`/deps/uv/src"
-    includes="$includes -I`pwd`/deps/v8/src"
-    includes="$includes -I`pwd`/deps/v8/include"
-    includes="$includes -I`pwd`/deps/cares/include"
-    CC="%{l_cc} $includes" \
-    CXX="%{l_cxx} $includes" \
+    CC="gcc" \
+    CXX="g++" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated-declarations" \
     CPPFLAGS="%{l_cppflags}" \
