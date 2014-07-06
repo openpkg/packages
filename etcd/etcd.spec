@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      0.4.4
-Release:      20140705
+Release:      20140706
 
 #   list of sources
 Source0:      https://github.com/coreos/etcd/archive/v%{version}.tar.gz
@@ -59,12 +59,16 @@ PreReq:       OpenPKG, openpkg >= 20120101
     %setup -q
 
 %build
+    #   patch path to configuration file
     %{l_shtool} subst \
         -e 's;/etc/etcd/etcd.conf;%{l_prefix}/etc/etcd/etcd.conf;' \
         config/config.go
+
+    #   build program
     ./build
 
 %install
+    #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -72,12 +76,20 @@ PreReq:       OpenPKG, openpkg >= 20120101
         $RPM_BUILD_ROOT%{l_prefix}/var/etcd/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/etcd/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/etcd/data
+
+    #   install program
     %{l_shtool} install -c -s -m 755 \
         bin/etcd $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    #   install default configutation
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE etcd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/etcd/
+
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.etcd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/etcd/*'
@@ -85,4 +97,20 @@ PreReq:       OpenPKG, openpkg >= 20120101
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} etcd status 2>/dev/null`
+    [ ".$etcd_active" = .yes ] && %{l_rc} etcd restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} etcd stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/etcd/log/*  >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/etcd/run/*  >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/etcd/data/* >/dev/null 2>&1 || true
+    exit 0
 
