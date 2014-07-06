@@ -32,12 +32,12 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      3.3.4
-Release:      20140626
+Release:      20140706
 
 #   list of sources
 Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.gz
 Source1:      rc.rabbitmq
-Source2:      rabbitmq.conf
+Source2:      rabbitmq-env.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, erlang
@@ -62,7 +62,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, erlang
 %build
 
 %install
-
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
@@ -77,23 +76,16 @@ PreReq:       OpenPKG, openpkg >= 20100101, erlang
 
     #   configure paths
     %{l_shtool} subst \
-        -e 's;/etc/rabbitmq/rabbitmq\.conf;%{l_prefix}/etc/rabbitmq/rabbitmq.conf;g' \
-        -e 's;exec erl;exec %{l_prefix}/bin/erl;' \
-        sbin/rabbitmqctl
-    %{l_shtool} subst \
-        -e 's;^\(NODE_IP_ADDRESS\)=.*;\1=127.0.0.1;' \
-        -e 's;^\(CLUSTER_CONFIG_FILE\)=.*;\1=%{l_prefix}/etc/rabbitmq/rabbitmq_cluster.conf;' \
-        -e 's;^\(LOG_BASE\)=.*;\1=%{l_prefix}/var/rabbitmq/log;' \
-        -e 's;^\(MNESIA_BASE\)=.*;\1=%{l_prefix}/var/rabbitmq/db;' \
-        -e 's;/etc/rabbitmq/rabbitmq\.conf;%{l_prefix}/etc/rabbitmq/rabbitmq.conf;g' \
-        -e 's;exec erl;exec %{l_prefix}/bin/erl;' \
-        sbin/rabbitmq-server
-    %{l_shtool} subst \
-        -e 's;/etc/rabbitmq;%{l_prefix}/etc/rabbitmq;g' \
-        sbin/rabbitmq-env
+        -e 's;^\(CONFIG_FILE\)=.*;\1=%{l_prefix}/etc/rabbitmq/rabbitmq.config;g' \
+        -e 's;^\(CONF_ENV_FILE\)=.*;\1=%{l_prefix}/etc/rabbitmq/rabbitmq-env.conf;g' \
+        -e 's;^\(LOG_BASE\)=.*;\1=%{l_prefix}/var/rabbitmq/log;g' \
+        -e 's;^\(MNESIA_BASE\)=.*;\1=%{l_prefix}/var/rabbitmq/db;g' \
+        -e 's;^\(ENABLED_PLUGINS_FILE\)=.*;\1=%{l_prefix}/etc/rabbitmq/rabbitmq-enabled-plugins;g' \
+        -e 's;^\(ERL_DIR\)=.*;\1=%{l_prefix}/bin/;g' \
+        sbin/rabbitmq-defaults
 
     #   install programs and manpages
-    for prg in rabbitmqctl rabbitmq-server rabbitmq-env; do
+    for prg in rabbitmqctl rabbitmq-server rabbitmq-env rabbitmq-defaults rabbitmq-plugins; do
         ( echo "#!/bin/sh"
           echo "exec %{l_prefix}/libexec/rabbitmq/sbin/$prg \${1+\"\$@\"}"
         ) >$prg
@@ -108,7 +100,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, erlang
         >$RPM_BUILD_ROOT%{l_prefix}/man/man5/rabbitmq-env.conf.5
 
     #   install program components
-    cp -r ebin sbin include \
+    cp -r ebin sbin include plugins \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/rabbitmq/
 
     #   install run-command script
@@ -116,8 +108,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, erlang
         %{SOURCE rc.rabbitmq} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install default configuration
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rabbitmq.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/rabbitmq/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE rabbitmq-env.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rabbitmq/
+    %{l_shtool} install -c -m 644 \
+        etc/rabbitmq/rabbitmq.config.example \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rabbitmq/rabbitmq.config
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
