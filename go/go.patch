@@ -10,7 +10,7 @@ Index: src/pkg/crypto/x509/root_unix.go
 -	"/etc/ssl/ca-bundle.pem",                 // OpenSUSE
 -	"/etc/ssl/cert.pem",                      // OpenBSD
 -	"/usr/local/share/certs/ca-root-nss.crt", // FreeBSD/DragonFly
-+    "@l_prefix@/etc/x509/public-ca.crt.pem"
++    "@l_prefix@/etc/x509/public-ca.crt.pem",
  }
  
  func (c *Certificate) systemVerify(opts *VerifyOptions) (chains [][]*Certificate, err error) {
