@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_opkg}
-Release:      20140705
+Release:      20140706
 
 #   list of sources
 Source0:      https://github.com/kelseyhightower/confd/archive/v%{V_dist}.tar.gz
@@ -66,16 +66,22 @@ PreReq:       OpenPKG, openpkg >= 20120101, etcd
     %setup -q -n confd-%{V_dist}
 
 %build
+    #   patch path to configuration file
     %{l_shtool} subst \
         -e 's;/etc/confd/confd.toml;%{l_prefix}/etc/confd/confd.toml;' \
         confd.go
+
+    #   prepare Go build environment
     mkdir -p Godeps/_workspace/src/github.com/kelseyhightower
     ln -s ../../../../.. Godeps/_workspace/src/github.com/kelseyhightower/confd
     export GOBIN=`pwd`/bin
     export GOPATH=`pwd`/Godeps/_workspace
+
+    #   build program
     go install github.com/kelseyhightower/confd
 
 %install
+    #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -84,21 +90,47 @@ PreReq:       OpenPKG, openpkg >= 20120101, etcd
         $RPM_BUILD_ROOT%{l_prefix}/var/confd/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/confd/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/confd/out
+
+    #   install program
     %{l_shtool} install -c -s -m 755 \
         bin/confd $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    #   install configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE confd.toml} $RPM_BUILD_ROOT%{l_prefix}/etc/confd/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE example.toml} $RPM_BUILD_ROOT%{l_prefix}/etc/confd/conf.d/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE example.conf.tmpl} $RPM_BUILD_ROOT%{l_prefix}/etc/confd/templates/
+
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.confd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/confd/conf.d/*' \
+        '%config %{l_prefix}/etc/confd/templates/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/confd/*'
 
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} confd status 2>/dev/null`
+    [ ".$confd_active" = .yes ] && %{l_rc} confd restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} confd stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/confd/log/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/confd/run/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/confd/out/* >/dev/null 2>&1 || true
+    exit 0
 
