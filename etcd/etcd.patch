@@ -1,0 +1,11 @@
+Index: build
+--- build.orig	2014-06-24 19:56:53.000000000 +0200
++++ build	2014-07-06 12:18:22.592051647 +0200
+@@ -14,5 +14,5 @@
+ 	gofmt -s -w -l $GOFMTPATH
+ fi
+ 
+-go install github.com/coreos/etcd
+-go install github.com/coreos/etcd/bench
++go install -x github.com/coreos/etcd
++

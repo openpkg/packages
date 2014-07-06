@@ -38,6 +38,7 @@ Release:      20140706
 Source0:      https://github.com/coreos/etcd/archive/v%{version}.tar.gz
 Source1:      etcd.conf
 Source2:      rc.etcd
+Patch0:       etcd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, go
@@ -57,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   patch path to configuration file
@@ -92,6 +94,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/etcd/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/etcd/*'
 
 %files -f files
