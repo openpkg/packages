@@ -32,14 +32,15 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      1.3
-Release:      20140705
+Release:      20140706
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
+Patch0:       go.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, gcc, x509
 
 %description
     This is Google's Go, a new experimental concurrent garbage-collected
@@ -54,8 +55,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc
 
 %prep
     %setup -q -n go
+    %patch -p0
 
 %build
+    %{l_shtool} subst %{l_value -s -a} src/pkg/crypto/x509/root_unix.go
     export GOROOT="`pwd`"
     export GOBIN="`pwd`/bin"
     export GOOS=""
