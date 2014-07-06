@@ -1,0 +1,27 @@
+Index: gopath/src/github.com/godbus/dbus/transport_unixcred.go
+--- gopath/src/github.com/godbus/dbus/transport_unixcred.go.orig	2014-07-06 14:44:14.000000000 +0200
++++ gopath/src/github.com/godbus/dbus/transport_unixcred.go	2014-07-06 20:08:08.697040949 +0200
+@@ -2,21 +2,7 @@
+ 
+ package dbus
+ 
+-import (
+-	"io"
+-	"os"
+-	"syscall"
+-)
+-
+ func (t *unixTransport) SendNullByte() error {
+-	ucred := &syscall.Ucred{Pid: int32(os.Getpid()), Uid: uint32(os.Getuid()), Gid: uint32(os.Getgid())}
+-	b := syscall.UnixCredentials(ucred)
+-	_, oobn, err := t.UnixConn.WriteMsgUnix([]byte{0}, b, nil)
+-	if err != nil {
+-		return err
+-	}
+-	if oobn != len(b) {
+-		return io.ErrShortWrite
+-	}
+-	return nil
++	_, err := t.Write([]byte{0})
++	return err
+ }
