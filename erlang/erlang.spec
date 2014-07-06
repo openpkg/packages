@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   R15B03.1
-%define       V_real   R15B03-1
-%define       V_subdir R15B03
+%define       V_opkg   17.1
+%define       V_real   17.1
+%define       V_subdir 17.1
 
 #   package information
 Name:         erlang
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20121208
+Release:      20140707
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
@@ -70,7 +70,7 @@ PreReq:       openssl
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="-I`pwd`/erts/emulator/pcre %{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     JAVAC="false" \
     ./configure \
