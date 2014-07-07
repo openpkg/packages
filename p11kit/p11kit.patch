@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2013-04-04 08:42:03.000000000 +0200
-+++ configure	2013-04-04 20:45:47.764754140 +0200
-@@ -15638,9 +15638,6 @@
+--- configure.orig	2014-07-04 15:58:03.000000000 +0200
++++ configure	2014-07-07 19:16:35.469212020 +0200
+@@ -15825,9 +15825,6 @@
  
  
  
@@ -11,10 +11,31 @@ Index: configure
  
  { $as_echo "$as_me:${as_lineno-$LINENO}: checking for win32" >&5
  $as_echo_n "checking for win32... " >&6; }
+Index: p11-kit/Makefile.in
+--- p11-kit/Makefile.in.orig	2014-07-04 15:58:04.000000000 +0200
++++ p11-kit/Makefile.in	2014-07-07 19:20:54.259114992 +0200
+@@ -455,7 +455,7 @@
+ top_srcdir = @top_srcdir@
+ with_trust_paths = @with_trust_paths@
+ NULL = 
+-SUBDIRS = . tests
++SUBDIRS = . 
+ COMMON = $(top_srcdir)/common
+ AM_CPPFLAGS = \
+ 	-I$(top_srcdir) \
+@@ -561,7 +561,7 @@
+ p11_kit_CFLAGS = \
+ 	$(NULL)
+ 
+-p11_kit_LDADD = \
++p11_kit_LDADD = -static \
+ 	libp11-kit.la \
+ 	$(top_builddir)/common/libp11-tool.la \
+ 	$(top_builddir)/common/libp11-common.la \
 Index: p11-kit/modules.c
---- p11-kit/modules.c.orig	2013-04-04 06:41:16.000000000 +0200
-+++ p11-kit/modules.c	2013-04-04 20:45:47.764754140 +0200
-@@ -60,6 +60,7 @@
+--- p11-kit/modules.c.orig	2014-07-04 15:48:45.000000000 +0200
++++ p11-kit/modules.c	2014-07-07 19:16:35.479225422 +0200
+@@ -67,6 +67,7 @@
  #include <stdlib.h>
  #include <string.h>
  #include <unistd.h>
@@ -22,15 +43,3 @@ Index: p11-kit/modules.c
  
  /**
   * SECTION:p11-kit
-Index: tools/Makefile.in
---- tools/Makefile.in.orig	2013-04-04 08:42:02.000000000 +0200
-+++ tools/Makefile.in	2013-04-04 20:54:46.774687706 +0200
-@@ -403,7 +403,7 @@
- 
- p11_kit_SOURCES = list.c tool.c tool.h $(NULL) $(am__append_3)
- p11_kit_CFLAGS = $(NULL) $(am__append_2)
--p11_kit_LDADD = $(top_builddir)/p11-kit/libp11-kit.la \
-+p11_kit_LDADD = -static $(top_builddir)/p11-kit/libp11-kit.la \
- 	$(top_builddir)/common/libp11-common.la $(LTLIBINTL) $(NULL) \
- 	$(am__append_1)
- @WITH_ASN1_TRUE@externaldir = $(pkgdatadir)

@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      0.18.2
-Release:      20130514
+Version:      0.20.3
+Release:      20140707
 
 #   list of sources
 Source0:      http://p11-glue.freedesktop.org/releases/p11-kit-%{version}.tar.gz
@@ -65,11 +65,12 @@ PreReq:       libtasn1
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lffi" \
     ./configure \
         --prefix=%{l_prefix} \
         --enable-shared \
         --enable-static \
-        --without-system-anchors \
+        --without-libffi \
         --without-trust-paths \
         --disable-nls
     %{l_make} %{l_mflags -O}
