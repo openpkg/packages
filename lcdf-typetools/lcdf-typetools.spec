@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_typetools   2.101
+%define       V_typetools   2.103
 %define       V_t1utils     1.38
 %define       V_autofont    0.96
 %define       V_fontools    20120414
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20140617
+Release:      20140707
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz
@@ -100,7 +100,7 @@ PreReq:       perl
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
-          --with-kpathsea=%{l_prefix}
+          --without-kpathsea
       %{l_make} %{l_mflags -O}
     ) || exit $?
 
