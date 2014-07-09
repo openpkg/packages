@@ -26,7 +26,7 @@
 %define       V_time_date               2.30
 %define       V_time_hires              1.9721
 %define       V_time_local              1.2300
-%define       V_date_manip              6.45
+%define       V_date_manip              6.46
 %define       V_date_calc               6.3
 %define       V_class_date              1.1.10
 %define       V_benchmark_timer         0.7102
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140622
+Release:      20140709
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/TimeDate-%{V_time_date}.tar.gz
