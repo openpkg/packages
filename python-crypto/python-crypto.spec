@@ -23,8 +23,8 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_pycrypto      2.5
-%define       V_pyopenssl     0.11
+%define       V_pycrypto      2.6.1
+%define       V_pyopenssl     0.14
 
 #   package information
 Name:         python-crypto
@@ -37,11 +37,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20120128
+Release:      20140710
 
 #   list of sources
-Source0:      http://ftp.dlitz.net/pub/dlitz/crypto/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
-Source1:      http://launchpad.net/pyopenssl/main/%{V_pyopenssl}/+download/pyOpenSSL-%{V_pyopenssl}.tar.gz
+Source0:      https://pypi.python.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
+Source1:      https://pypi.python.org/packages/source/p/pyOpenSSL/pyOpenSSL-%{V_pyopenssl}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
@@ -55,12 +55,12 @@ PreReq:       openssl, gmp
 %track
     prog python-crypto:pycrypto = {
         version   = %{V_pycrypto}
-        url       = https://www.dlitz.net/software/pycrypto/
+        url       = https://pypi.python.org/pypi/pycrypto
         regex     = pycrypto-(__VER__)\.tar\.gz
     }
     prog python-crypto:pyopenssl = {
         version   = %{V_pyopenssl}
-        url       = https://launchpad.net/pyopenssl/+download
+        url       = https://pypi.python.org/pypi/pyOpenSSL/
         regex     = pyOpenSSL-(__VER__)\.tar\.gz
     }
 
