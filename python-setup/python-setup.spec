@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_python         2.7
-%define       V_setuptools     1.1.7
+%define       V_setuptools     5.4.1
 
 #   package information
 Name:         python-setup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20131029
+Release:      20140710
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -59,11 +59,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 %prep
     %setup -q -n setuptools-%{V_setuptools}
     %patch -p0
-    mv "setuptools/script template.py" "setuptools/script-template.py"
-    mv "setuptools/script template (dev).py" "setuptools/script-template-(dev).py"
 
 %build
     %{l_prefix}/bin/python setup.py build
+    mv "setuptools/script (dev).tmpl" "setuptools/script-dev.tmpl"
 
 %install
     %{l_prefix}/bin/python setup.py install \
