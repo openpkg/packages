@@ -25,6 +25,7 @@
 %define       V_python        2.7
 %define       V_lxml          2.3.2
 %define       V_elementtree   1.2.7-20070827
+%define       V_markupsafe    0.23
 
 #   package information
 Name:         python-xml
@@ -37,11 +38,12 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20111126
+Release:      20140710
 
 #   list of sources
 Source0:      http://lxml.de/files/lxml-%{V_lxml}.tgz
 Source1:      http://effbot.org/media/downloads/elementtree-%{V_elementtree}-preview.zip
+Source2:      http://pypi.python.org/packages/source/M/MarkupSafe/MarkupSafe-%{V_markupsafe}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
@@ -63,10 +65,16 @@ PreReq:       libxml, libxslt
         url       = http://effbot.org/downloads/
         regex     = elementtree-(__VER__)-preview\.zip
     }
+    prog python-xml:markupsafe = {
+        version   = %{V_markupsafe}
+        url       = https://pypi.python.org/pypi/MarkupSafe
+        regex     = MarkupSafe-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
 
@@ -79,6 +87,13 @@ PreReq:       libxml, libxslt
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd elementtree-%{V_elementtree}-preview
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd MarkupSafe-%{V_markupsafe}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
