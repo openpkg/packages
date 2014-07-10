@@ -1,0 +1,92 @@
+##
+##  python-util.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2014 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package versions
+%define       V_python         2.7
+%define       V_zope_interface 4.1.1
+%define       V_six            1.7.3
+
+#   package information
+Name:         python-util
+Summary:      Python Modules for Utility Functionalities
+URL:          http://www.python.org/
+Vendor:       Python Community
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        BASE
+Group:        Language
+License:      GPL
+Version:      %{V_python}
+Release:      20140710
+
+#   list of sources
+Source0:      http://pypi.python.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
+Source1:      http://pypi.python.org/packages/source/s/six/six-%{V_six}.tar.gz
+
+#   build information
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+
+%description
+    This is a set of Python extension modules for utility
+    functionalities.
+
+%track
+    prog python-util:zope_interface = {
+        version   = %{V_zope_interface}
+        url       = https://pypi.python.org/pypi/zope.interface
+        regex     = zope.interface-(__VER__)\.tgz
+    }
+    prog python-util:six = {
+        version   = %{V_six}
+        url       = https://pypi.python.org/pypi/six
+        regex     = six-(__VER__)\.tgz
+    }
+
+%prep
+    %setup -q -c
+    %setup -q -T -D -a 1
+
+%build
+
+%install
+    ( cd zope.interface-%{V_zope_interface}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd six-%{V_six}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+
