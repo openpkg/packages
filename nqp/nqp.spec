@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2014.04
-%define       V_dist  2014.04
+%define       V_opkg  2014.06
+%define       V_dist  2014.06
 
 #   package information
 Name:         nqp
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20140504
+Release:      20140710
 
 #   list of sources
 Source0:      https://github.com/perl6/nqp/archive/%{V_dist}.tar.gz
+Patch0:       nqp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,8 +72,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags}"
     %{l_prefix}/bin/perl Configure.pl \
         --with-parrot=%{l_prefix}/bin/parrot
     %{l_make} %{l_mflags}

@@ -1,0 +1,12 @@
+Index: 3rdparty/dyncall/configure
+--- 3rdparty/dyncall/configure.orig	2014-06-19 13:24:37.000000000 +0200
++++ 3rdparty/dyncall/configure	2014-07-10 08:45:27.862265914 +0200
+@@ -125,6 +125,8 @@
+     ;;
+ esac
+ BLDTOP="$PWD"
++printf "CC=$CC\n" >>$C
++printf "CFLAGS=$CFLAGS\n" >>$C
+ 
+ # get full path
+ case $0 in
