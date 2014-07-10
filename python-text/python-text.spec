@@ -26,6 +26,7 @@
 %define       V_pygments      1.6
 %define       V_configobj     4.7.2
 %define       V_python_gflags 2.0
+%define       V_jinja2        2.7.3
 
 #   package information
 Name:         python-text
@@ -38,12 +39,13 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20130204
+Release:      20140710
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
 Source1:      http://www.voidspace.org.uk/downloads/configobj-%{V_configobj}.zip
 Source2:      http://python-gflags.googlecode.com/files/python-gflags-%{V_python_gflags}.tar.gz
+Source3:      http://pypi.python.org/packages/source/J/Jinja2/Jinja2-%{V_jinja2}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, python-setup
@@ -68,11 +70,17 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = http://code.google.com/p/python-gflags/downloads/list
         regex     = python-gflags-(__VER__)\.tar\.gz
     }
+    prog python-text:jinja2 = {
+        version   = %{V_jinja2}
+        url       = https://pypi.python.org/pypi/Jinja2
+        regex     = Jinja2-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
 
 %build
 
@@ -92,6 +100,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd python-gflags-%{V_python_gflags}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd Jinja2-%{V_jinja2}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
