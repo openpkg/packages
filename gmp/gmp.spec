@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist   6.0.0a
+%define       V_subdir 6.0.0
+
 #   package information
 Name:         gmp
 Summary:      GNU Arbitrary Precision Arithmetic Library
@@ -31,14 +35,14 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Algorithm
 License:      LGPL
-Version:      5.1.3
-Release:      20131001
+Version:      %{V_dist}
+Release:      20140710
 
 #   package options
 %option       with_cxx  no
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.xz
+Source0:      http://ftp.gnu.org/gnu/gmp/gmp-%{V_dist}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -60,13 +64,13 @@ BuildPreReq:  gcc::with_cxx = yes
 
 %track
     prog gmp = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://ftp.gnu.org/gnu/gmp/
         regex     = gmp-(__VER__)\.tar\.xz
     }
 
 %prep
-    %setup -q
+    %setup -q -n gmp-%{V_subdir}
 
 %build
     export CC="%{l_cc} %{l_cflags -O}"
@@ -75,14 +79,10 @@ BuildPreReq:  gcc::with_cxx = yes
     export CXX="%{l_cxx} %{l_cxxflags -O}"
     export CXXFLAGS="%{l_cxxflags -O}"
 %endif
-    case "%{l_platform -p}" in
-        ix86-*         ) export ABI=32 ;;
-        sparc*-*       ) CFLAGS="$CFLAGS -DNO_ASM" ;;
-        amd64-solaris* ) CFLAGS="$CFLAGS -DNO_ASM"; export ABI=32 ;;
-    esac
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
+        --disable-assembly \
 %if "%{with_cxx}" == "yes"
         --enable-cxx \
 %endif
