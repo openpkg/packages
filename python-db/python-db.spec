@@ -26,10 +26,10 @@
 #   package version
 %define       V_python         2.7
 %define       V_pysqlite       2.6.3
-%define       V_psycopg2       2.3.2
-%define       V_mysql_python   1.2.4b4
+%define       V_psycopg2       2.5.3
+%define       V_mysql_python   1.2.5
 %define       V_cx_oracle      5.1.2
-%define       V_sqlobject      0.15.0
+%define       V_sqlobject      1.6.0
 
 #   package information
 Name:         python-db
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20121009
+Release:      20140710
 
 #   package options
 %option       with_sqlite     yes
@@ -52,8 +52,8 @@ Release:      20121009
 
 #   list of sources
 Source0:      http://pysqlite.googlecode.com/files/pysqlite-%{V_pysqlite}.tar.gz
-Source1:      http://initd.org/pub/software/psycopg/psycopg2-%{V_psycopg2}.tar.gz
-Source2:      http://switch.dl.sourceforge.net/mysql-python/MySQL-python-%{V_mysql_python}.tar.gz
+Source1:      http://pypi.python.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
+Source2:      http://pypi.python.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
 Source3:      http://switch.dl.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
 Source4:      http://pypi.python.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
 Patch0:       python-db.patch
@@ -92,12 +92,12 @@ PreReq:       oracle
     }
     prog python-db:psycopg2 = {
         version   = %{V_psycopg2}
-        url       = http://initd.org/pub/software/psycopg/
+        url       = https://pypi.python.org/pypi/psycopg2
         regex     = psycopg2-(__VER__)\.tar\.gz
     }
     prog python-db:mysql-python = {
         version   = %{V_mysql_python}
-        url       = http://sourceforge.net/projects/mysql-python/files/
+        url       = https://pypi.python.org/pypi/MySQL-python
         regex     = MySQL-python-(__VER__)\.tar\.gz
     }
     prog python-db:cx_oracle = {
