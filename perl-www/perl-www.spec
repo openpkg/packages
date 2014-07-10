@@ -27,7 +27,7 @@
 %define       V_lwp_protocol_https                    6.04
 %define       V_uri                                   1.60
 %define       V_uri_fetch                             0.09
-%define       V_uri_find                              20140702
+%define       V_uri_find                              20140709
 %define       V_uri_find_simple                       1.03
 %define       V_cgi                                   3.50
 %define       V_cgi_untaint                           1.26
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140703
+Release:      20140710
 
 #   package options
 %option       with_curl  no
