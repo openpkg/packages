@@ -33,6 +33,8 @@
 %define       V_carrot_c      308587f
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.42
+%define       V_netaddr       0.7.12
+%define       V_autobahn      0.8.10
 
 #   package information
 Name:         python-net
@@ -45,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20140515
+Release:      20140710
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
@@ -55,12 +57,14 @@ Source3:      http://download.github.com/ask-celery-v%{V_celery_v}-0-g%{V_celery
 Source4:      http://download.github.com/ask-carrot-v%{V_carrot_v}-0-g%{V_carrot_c}.tar.gz
 Source5:      http://pypi.python.org/packages/source/g/ghettoq/ghettoq-%{V_ghettoq}.tar.gz
 Source6:      http://c0re.23.nu/c0de/IPy/IPy-%{V_ipy}.tar.gz
+Source7:      http://pypi.python.org/packages/source/n/netaddr/netaddr-%{V_netaddr}.tar.gz
+Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
-BuildPreReq:  python-setup
-PreReq:       python-setup
+BuildPreReq:  python-setup, python-util
+PreReq:       python-setup, python-util
 
 %description
     This is a set of Python extension modules for networking.
@@ -103,6 +107,16 @@ PreReq:       python-setup
         url       = http://c0re.23.nu/c0de/IPy/
         regex     = IPy-(__VER__)\.tar\.gz
     }
+    prog python-net:netaddr = {
+        version   = %{V_netaddr}
+        url       = https://pypi.python.org/pypi/netaddr
+        regex     = netaddr-(__VER__)\.tar\.gz
+    }
+    prog python-net:autobahn = {
+        version   = %{V_autobahn}
+        url       = https://pypi.python.org/pypi/autobahn
+        regex     = autobahn-(__VER__)\.zip
+    }
 
 %prep
     %setup -q -c
@@ -112,6 +126,8 @@ PreReq:       python-setup
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
+    %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
 
 %build
 
@@ -166,6 +182,20 @@ PreReq:       python-setup
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd IPy-%{V_ipy}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd netaddr-%{V_netaddr}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd autobahn-%{V_autobahn}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
