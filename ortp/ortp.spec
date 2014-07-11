@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      LGPL
-Version:      0.22.0
-Release:      20130613
+Version:      0.23.0
+Release:      20140711
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/linphone/ortp/sources/ortp-%{version}.tar.gz
