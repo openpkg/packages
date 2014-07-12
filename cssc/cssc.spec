@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      1.3.0
-Release:      20110515
+Version:      1.4.0
+Release:      20140712
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/cssc/CSSC-%{version}.tar.gz
@@ -66,6 +66,7 @@ Conflicts:    sccs
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
         --mandir=%{l_prefix}/man \
+        --enable-binary \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
