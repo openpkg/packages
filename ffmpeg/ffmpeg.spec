@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 2.2.5
-%define       V_subdir  2.2.5
+%define       V_tarball 2.3
+%define       V_subdir  2.3
 
 #   package information
 Name:         ffmpeg
