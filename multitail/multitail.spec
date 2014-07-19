@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      6.0
-Release:      20131128
+Version:      6.2.1
+Release:      20140719
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -55,7 +55,7 @@ PreReq:       ncurses, libexecinfo
 %track
     prog multitail = {
         version   = %{version}
-        url       = http://www.vanheusden.com/multitail/download.html
+        url       = http://www.vanheusden.com/multitail/download.php
         regex     = multitail-(\d+\.[02468]\.\d+)\.tgz
     }
 
