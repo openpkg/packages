@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_graphviz                     2.38.0
-%define       V_graphviz_perl_base           2.04
+%define       V_graphviz_perl_base           2.15
 %define       V_graphviz_perl_data_structure 0.19
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20140416
+Release:      20140719
 
 #   package options
 %option       with_perl  no
@@ -45,7 +45,7 @@ Release:      20140416
 
 #   list of sources
 Source0:      http://www.graphviz.org/pub/graphviz/stable/SOURCES/graphviz-%{V_graphviz}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-%{V_graphviz_perl_base}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-%{V_graphviz_perl_base}.tgz
 Source2:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-Data-Structure-%{V_graphviz_perl_data_structure}.tar.gz
 Patch0:       graphviz.patch
 
@@ -80,7 +80,7 @@ PreReq:       pango, cairo
     prog graphviz:GraphViz = {
         version   = %{V_graphviz_perl_base}
         url       = http://www.cpan.org/modules/by-module/GraphViz/
-        regex     = GraphViz-(__VER__)\.tar\.gz
+        regex     = GraphViz-(__VER__)\.tgz
     }
     prog graphviz:GraphViz-Data-Structure = {
         version   = %{V_graphviz_perl_data_structure}
