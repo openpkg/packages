@@ -24,7 +24,7 @@
 #   package information
 Name:         ifile
 Summary:      Naive Bayes Email Filter
-URL:          http://people.csail.mit.edu/jrennie/ifile/
+URL:          http://qwone.com/~jason/ifile/
 Vendor:       Jason D. M. Rennie
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.3.8
-Release:      20080101
+Release:      20140719
 
 #   list of sources
-Source0:      http://people.csail.mit.edu/jrennie/ifile/ifile-%{version}.tar.gz
+Source0:      http://qwone.com/~jason/ifile/ifile-%{version}.tar.gz
 Patch0:       ifile.patch
 
 #   build information
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog ifile = {
         version   = %{version}
-        url       = http://people.csail.mit.edu/jrennie/ifile/
+        url       = http://qwone.com/~jason/ifile/
         regex     = ifile-(__VER__)\.tar\.gz
     }
 
