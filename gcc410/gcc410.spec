@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         4.10
 %define       V_comp         410
-%define       V_snap         20140629
+%define       V_snap         20140713
 
 #   package information
 Name:         gcc410
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20140705
+Release:      20140719
 
 #   package options
 %option       with_binutils  yes
