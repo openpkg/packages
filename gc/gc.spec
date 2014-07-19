@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_opkg   7.4.0
-%define       V_dist   7.4.0
-%define       V_subdir 7.4.0
+%define       V_opkg   7.4.2
+%define       V_dist   7.4.2
+%define       V_subdir 7.4.2
 
 #   package information
 Name:         gc
 Summary:      Conservative Garbage Collector Library for C/C++
-URL:          http://www.hpl.hp.com/personal/Hans_Boehm/gc/
+URL:          http://www.hboehm.info/gc/
 Vendor:       Hans Boehm et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,13 +37,13 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20140210
+Release:      20140719
 
 #   package version
 %option       with_threads no
 
 #   list of sources
-Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-%{V_dist}.tar.gz
+Source0:      http://www.hboehm.info/gc/gc_source/gc-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -60,8 +60,8 @@ PreReq:       libatomicops
 %track
     prog gc = {
         version   = %{V_dist}
-        url       = http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/
-        regex     = gc-(\d+\.\d+)\.tar\.gz
+        url       = http://www.hboehm.info/gc/gc_source/
+        regex     = gc-(\d+\.\d+(?:\.\d+)*)\.tar\.gz
     }
 
 %prep
