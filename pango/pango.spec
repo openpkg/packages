@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_glib_major   2.22
-%define       V_pango_major  1.29
-%define       V_pango_minor  4
+%define       V_glib_major   2.38
+%define       V_pango_major  1.36
+%define       V_pango_minor  5
 
 #   package information
 Name:         pango
@@ -37,15 +37,15 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20120713
+Release:      20140719
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.xz
 Patch0:       pango.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  glib >= %{V_glib_major}
 PreReq:       glib >= %{V_glib_major}
 BuildPreReq:  gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
@@ -62,7 +62,7 @@ PreReq:       gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
     prog pango = {
         version   = %{version}
         url       = http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/
-        regex     = pango-(__VER__)\.tar\.(gz|bz2)
+        regex     = pango-(__VER__)\.tar\.(gz|bz2|xz)
     }
 
 %prep
@@ -96,7 +96,7 @@ PreReq:       gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
         --disable-rebuilds \
         --disable-shared \
         --with-pic \
-        --with-included-modules="arabic-fc,basic-fc,basic-x,hangul-fc,hebrew-fc,indic-fc,khmer-fc,syriac-fc,thai-fc,tibetan-fc"
+        --with-included-modules="basic-fc"
 
     %{l_make} %{l_mflags -O}
 
