@@ -24,7 +24,7 @@
 #   package version
 %define       V_major 4
 %define       V_minor 2
-%define       V_micro 7p441
+%define       V_micro 7p453
 
 #   package information
 Name:         ntp
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20140518
+Release:      20140719
 
 #   package options
 %option       with_fsl     yes
