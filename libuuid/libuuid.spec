@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 1.41
-%define       V_minor 14
+%define       V_major 1.42
+%define       V_minor 11
 
 #   package information
 Name:         libuuid
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20101223
+Release:      20140719
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}.%{V_minor}.tar.gz
@@ -63,20 +63,20 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-threads \
+        --disable-nls
     ( cd lib/uuid
-      autoconf
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      GREP="grep" \
-      ./configure \
-          --prefix=%{l_prefix}
-      %{l_make} %{l_mflags} uuid.h
-      %{l_make} %{l_mflags} libuuid.a
+      %{l_make} %{l_mflags} uuid.h libuuid.a
     ) || exit $?
     ( cd misc
-      %{l_cc} %{l_cflags -O} -I../lib \
-          -o uuidgen uuidgen.c ../lib/uuid/libuuid.a
+      %{l_make} %{l_mflags} uuidgen
     ) || exit $?
 
 %install
