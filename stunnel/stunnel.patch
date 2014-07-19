@@ -1,23 +1,23 @@
 Index: configure
---- configure.orig	2011-01-24 22:47:29.000000000 +0100
-+++ configure	2011-02-07 09:26:23.000000000 +0100
-@@ -11773,6 +11773,7 @@
- $as_echo_n "checking for getaddrinfo... " >&6; }
+--- configure.orig	2014-04-08 18:46:24.000000000 +0200
++++ configure	2014-07-19 14:50:30.860956136 +0200
+@@ -3579,6 +3579,7 @@
+ ac_exeext=$EXEEXT
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
 +#include <stdlib.h>
  #include <stdio.h>
- #include <sys/types.h>
- #include <sys/socket.h>
+ int
+ main ()
 Index: tools/Makefile.in
---- tools/Makefile.in.orig	2011-01-24 22:47:28.000000000 +0100
-+++ tools/Makefile.in	2011-02-07 09:26:23.000000000 +0100
-@@ -449,7 +449,7 @@
- 		${INSTALL} -m 600 stunnel.pem $(DESTDIR)$(confdir)/stunnel.pem; \
- 		rm stunnel.pem; \
- 	fi
+--- tools/Makefile.in.orig	2014-07-19 14:50:30.860956000 +0200
++++ tools/Makefile.in	2014-07-19 14:50:48.990407175 +0200
+@@ -479,7 +479,7 @@
+ 
+ 
+ install-data-local:
 -	${INSTALL} -d -m 1770 $(DESTDIR)$(localstatedir)/lib/stunnel
 +	${INSTALL} -d -m 0770 $(DESTDIR)$(localstatedir)/lib/stunnel
  	-chgrp $(DEFAULT_GROUP) $(DESTDIR)$(localstatedir)/lib/stunnel
- 	if uname | grep SunOS; then \
- 		${INSTALL} -d -m 755 $(DESTDIR)$(localstatedir)/lib/stunnel/dev; \
+ 
+ cert:
