@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base       3.03
+%define       V_base       3.04
 %define       V_patchlevel 0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20120623
+Release:      20140719
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
@@ -44,8 +44,8 @@ Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  freetype >= 2.2, t1lib
-PreReq:       freetype >= 2.2, t1lib
+BuildPreReq:  freetype >= 2.2, png
+PreReq:       freetype >= 2.2, png
 
 %description
     Xpdf is an open source viewer for Portable Document Format (PDF)
@@ -71,18 +71,16 @@ PreReq:       freetype >= 2.2, t1lib
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags} `%{l_prefix}/bin/freetype-config --cflags`" \
+    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags} `%{l_prefix}/bin/freetype-config --cflags`" \
     CPPFLAGS="%{l_cppflags} `%{l_prefix}/bin/freetype-config --cflags`" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="`%{l_prefix}/bin/freetype-config --libs`" \
+    LIBS="`%{l_prefix}/bin/freetype-config --libs` -lpng -lz -lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/xpdf \
         --without-x \
-        --with-t1-includes=%{l_prefix}/include \
-        --with-t1-library=%{l_prefix}/lib \
         --with-freetype2-includes=%{l_prefix}/include \
         --with-freetype2-library=%{l_prefix}/lib \
         --enable-a4-paper
