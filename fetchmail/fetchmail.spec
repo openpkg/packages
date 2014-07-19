@@ -32,21 +32,21 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.3.26
-Release:      20130424
+Release:      20140719
 
 #   package options
 %option       with_conf  no
 
 #   list of sources
-Source0:      http://download.berlios.de/fetchmail/fetchmail-%{version}.tar.bz2
+Source0:      http://sourceforge.net/projects/fetchmail/files/branch_6.3/fetchmail-%{version}.tar.xz
 Source1:      rc.fetchmail
 Source2:      fetchmail.master
 Source3:      fetchmail.users
 Patch0:       fetchmail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, config
-PreReq:       OpenPKG, openpkg >= 20100101, sed
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, flex, bison, config
+PreReq:       OpenPKG, openpkg >= 20120101, sed
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_conf}" == "yes"
@@ -64,8 +64,8 @@ PreReq:       python
 %track
     prog fetchmail = {
         version   = %{version}
-        url       = http://developer.berlios.de/project/showfiles.php?group_id=1824
-        regex     = fetchmail-(__VER__(-rc\d+)?)\.tar\.(gz|bz2)
+        url       = http://sourceforge.net/projects/fetchmail/files/branch_6.3/
+        regex     = fetchmail-(__VER__(-rc\d+)?)\.tar\.(gz|bz2|xz)
     }
 
 %prep
