@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_base_real 6.2
-%define       V_base_comp 62
-%define       V_plvl_raw  4
-%define       V_plvl_pad  004
+%define       V_base_real 6.3
+%define       V_base_comp 63
+%define       V_plvl_raw  6
+%define       V_plvl_pad  006
 
 #   package information
 Name:         readline
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20120729
+Release:      20140719
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -48,6 +48,8 @@ Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readli
 Patch2:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-002
 Patch3:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-003
 Patch4:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-004
+Patch5:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-005
+Patch6:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-006
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -75,6 +77,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0 -P 2
     %patch -p0 -P 3
     %patch -p0 -P 4
+    %patch -p0 -P 5
+    %patch -p0 -P 6
 
 %build
     #   configure package
