@@ -31,19 +31,19 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.0.35
-Release:      20120623
+Version:      2.1.0
+Release:      20140719
 
 #   package options
 %option       with_fontconfig  no
 
 #   list of sources
-Source0:      http://libgd.org/releases/gd-%{version}.tar.bz2
+Source0:      https://bitbucket.org/libgd/gd-libgd/downloads/libgd-%{version}.tar.xz
 Patch0:       gd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc
+PreReq:       OpenPKG, openpkg >= 20120101, perl
 BuildPreReq:  png, zlib, jpeg, freetype
 PreReq:       png, zlib, jpeg, freetype
 %if "%{with_fontconfig}" == "yes"
@@ -62,12 +62,12 @@ PreReq:       fontconfig
 %track
     prog gd = {
         version   = %{version}
-        url       = http://www.libgd.org/releases/
-        regex     = gd-(\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://bitbucket.org/libgd/gd-libgd/downloads
+        regex     = gd-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
-    %setup -q
+    %setup -q -n libgd-%{version}
     %patch -p0
     %{l_shtool} subst \
         -e 's;[ \t]*/usr/local/lib${libsuff};;g' \
@@ -87,7 +87,7 @@ PreReq:       fontconfig
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags . libpng}" \
+    CPPFLAGS="%{l_cppflags .}" \
     LDFLAGS="%{l_ldflags}" \
 %if "%{with_fontconfig}" == "yes"
     LIBS="`pkg-config --libs fontconfig` -lm" \
@@ -101,9 +101,8 @@ PreReq:       fontconfig
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --without-x \
-        --without-xpm \
         --with-png=%{l_prefix} \
+        --with-zlib=%{l_prefix} \
         --with-jpeg=%{l_prefix} \
         --with-freetype=%{l_prefix} \
 %if "%{with_fontconfig}" == "yes"
@@ -111,6 +110,11 @@ PreReq:       fontconfig
 %else
         --without-fontconfig \
 %endif
+        --without-libiconv-prefix \
+        --without-vpx \
+        --without-tiff \
+        --without-xpm \
+        --without-x \
         --disable-shared
     %{l_make} %{l_mflags}
     %{l_shtool} subst -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' bdftogd
