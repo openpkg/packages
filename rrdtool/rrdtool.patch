@@ -1,6 +1,6 @@
-Index: RRDTool-OO-0.34/Makefile.PL
---- RRDTool-OO-0.34/Makefile.PL.orig	2010-06-26 05:32:42.000000000 +0200
-+++ RRDTool-OO-0.34/Makefile.PL	2013-05-23 12:09:50.393597788 +0200
+Index: RRDTool-OO-0.35/Makefile.PL
+--- RRDTool-OO-0.35/Makefile.PL.orig	2010-06-26 05:32:42.000000000 +0200
++++ RRDTool-OO-0.35/Makefile.PL	2013-05-23 12:09:50.393597788 +0200
 @@ -10,52 +10,12 @@
      }
  };
@@ -54,9 +54,9 @@ Index: RRDTool-OO-0.34/Makefile.PL
                           RRDs          => 0,
                           }, # e.g., Module::Name => 1.1
      $ExtUtils::MakeMaker::VERSION >= 6.50 ? (%$meta_merge) : (),
-Index: RRDTool-OO-0.34/lib/RRDTool/OO.pm
---- RRDTool-OO-0.34/lib/RRDTool/OO.pm.orig	2012-03-07 17:29:01.000000000 +0100
-+++ RRDTool-OO-0.34/lib/RRDTool/OO.pm	2013-05-23 12:09:50.393597788 +0200
+Index: RRDTool-OO-0.35/lib/RRDTool/OO.pm
+--- RRDTool-OO-0.35/lib/RRDTool/OO.pm.orig	2012-03-07 17:29:01.000000000 +0100
++++ RRDTool-OO-0.35/lib/RRDTool/OO.pm	2013-05-23 12:09:50.393597788 +0200
 @@ -6,7 +6,6 @@
  use Carp;
  use RRDs;
