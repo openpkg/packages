@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      AGPL
-Version:      6.0.0a
-Release:      20140120
+Version:      7.0.0
+Release:      20140723
 
 #   package options
 %option       with_ldap  no
@@ -122,6 +122,7 @@ PreReq:       apache-php::with_openldap = yes
     rm -f "owncloud/3rdparty/phpdocx/Faq and Docs.txt"
     rm -f "owncloud/3rdparty/phpdocx/How to install.txt"
     rm -f "owncloud/3rdparty/PHPExcel/Classes/PHPExcel/Chart/Renderer/PHP Charting Libraries.txt"
+    rm -f "owncloud/3rdparty/rackspace/php-opencloud/docs/changelog/Upgrading to 1.7.0.md"
 
     #   remove empty directories
     rm -rf owncloud/config owncloud/data
