@@ -31,7 +31,7 @@
 %start -u @l_susr@
     rcService haproxy enable yes || exit 0
     rcService haproxy active yes && exit 0
-    @l_prefix@/sbin/haproxy -D -f $haproxy_cfg -p $haproxy_pid
+    @l_prefix@/sbin/haproxy -D -f $haproxy_cfgfile -p $haproxy_pidfile
 
 %stop -u @l_susr@
     rcService haproxy enable yes || exit 0
