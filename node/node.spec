@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_node  0.10.29
-%define       V_npm   1.4.14
+%define       V_npm   1.4.21
 
 #   package information
 Name:         node
