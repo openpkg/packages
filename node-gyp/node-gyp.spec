@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_node_gyp}
-Release:      20140801
+Release:      20140802
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-gyp/node-gyp-%{V_node_gyp}-%{V_node_gyp_snap}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node, python
     with the various differences in build platforms.
 
 %track
-    prog bower = {
+    prog node-gyp = {
         version   = %{version}
         url       = https://github.com/TooTallNate/node-gyp/releases
         regex     = (\d+\.\+d\.\d+)
