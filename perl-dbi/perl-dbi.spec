@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140802
+Release:      20140803
 
 #   package options
 %option       with_sqlite       yes
