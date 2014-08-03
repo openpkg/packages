@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      3.1
-Release:      20140802
+Release:      20140803
 
 #   list of sources
 Source0:      http://mercurial.selenic.com/release/mercurial-%{version}.tar.gz
