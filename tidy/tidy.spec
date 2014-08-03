@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      %{V_tidy}
-Release:      20140719
+Release:      20140803
 
 #   package options
 %option       with_perl  no
