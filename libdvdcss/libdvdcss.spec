@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      GPL
-Version:      1.2.13
-Release:      20130228
+Version:      1.3.0
+Release:      20140805
 
 #   list of sources
 Source0:      http://download.videolan.org/pub/videolan/libdvdcss/%{version}/libdvdcss-%{version}.tar.bz2
