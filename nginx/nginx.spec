@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_nginx           1.6.0
+%define       V_nginx           1.6.1
 %define       V_nginx_headmore  0.25
 %define       V_nginx_ajp       0.3.0
-%define       V_nginx_lua       0.9.7
+%define       V_nginx_lua       0.9.10
 %define       V_nginx_redis     0.11
-%define       V_nginx_echo      0.53
+%define       V_nginx_echo      0.54
 
 #   package information
 Name:         nginx
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20140705
+Release:      20140806
 
 #   package options
 %option       with_ajp    no
