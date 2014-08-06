@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 5.2.3
+%define       V_dist 5.2.3-8810
+
 #   package information
 Name:         youtrack
 Summary:      Agile Issue Tracking
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Ticketing
 License:      Commercial
-Version:      5.2
-Release:      20140523
+Version:      %{V_opkg}
+Release:      20140806
 
 #   list of sources
-Source0:      http://download.jetbrains.com/charisma/youtrack-%{version}.war
+Source0:      http://download.jetbrains.com/charisma/youtrack-%{V_dist}.war
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
@@ -52,7 +56,7 @@ PreReq:       tomcat
 
 %track
     prog youtrack = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.jetbrains.com/youtrack/download/get_youtrack.html
         regex     = youtrack-(__VER__)\.war
     }
