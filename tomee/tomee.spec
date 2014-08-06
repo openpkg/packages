@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      1.6.0
-Release:      20140212
+Version:      1.6.0.2
+Release:      20140806
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomee/tomee-%{version}/apache-tomee-%{version}-plus.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog tomee = {
         version   = %{version}
         url       = http://tomee.apache.org/downloads.html
-        regex     = apache-tomee-(\d+\.\d+\.\d+)-plus\.tar\.gz
+        regex     = apache-tomee-(\d+\.\d+(?:\.\d+)*)-plus\.tar\.gz
     }
 
 %prep
