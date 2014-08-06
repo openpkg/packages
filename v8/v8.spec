@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.27.34.4
-Release:      20140704
+Version:      3.28.57
+Release:      20140806
 
 #   list of sources
 Source0:      https://github.com/v8/v8/archive/%{version}.tar.gz

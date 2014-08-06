@@ -1,6 +1,6 @@
 Index: build/all.gyp
---- build/all.gyp.orig	2014-06-18 16:15:57.000000000 +0200
-+++ build/all.gyp	2014-06-21 15:12:47.069066524 +0200
+--- build/all.gyp.orig	2014-08-05 02:05:55.000000000 +0200
++++ build/all.gyp	2014-08-06 10:58:24.818540359 +0200
 @@ -8,9 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -12,10 +12,10 @@ Index: build/all.gyp
        ],
        'conditions': [
          ['component!="shared_library"', {
-Index: src/platform-freebsd.cc
---- src/platform-freebsd.cc.orig	2014-06-18 16:15:57.000000000 +0200
-+++ src/platform-freebsd.cc	2014-06-21 15:32:48.169229370 +0200
-@@ -130,14 +130,14 @@
+Index: src/base/platform/platform-freebsd.cc
+--- src/base/platform/platform-freebsd.cc.orig	2014-08-05 02:05:55.000000000 +0200
++++ src/base/platform/platform-freebsd.cc	2014-08-06 10:58:24.818540359 +0200
+@@ -131,14 +131,14 @@
      addr_buffer[0] = '0';
      addr_buffer[1] = 'x';
      addr_buffer[10] = 0;
@@ -36,7 +36,7 @@ Index: src/platform-freebsd.cc
      unsigned end = StringToLong(addr_buffer);
      char buffer[MAP_LENGTH];
      int bytes_read = -1;
-@@ -145,8 +145,8 @@
+@@ -146,8 +146,8 @@
        bytes_read++;
        if (bytes_read >= MAP_LENGTH - 1)
          break;
@@ -47,10 +47,34 @@ Index: src/platform-freebsd.cc
      } while (buffer[bytes_read] != '\n');
      buffer[bytes_read] = 0;
      // Ignore mappings that are not executable.
+Index: src/base/platform/platform-posix.cc
+--- src/base/platform/platform-posix.cc.orig	2014-08-05 02:05:55.000000000 +0200
++++ src/base/platform/platform-posix.cc	2014-08-06 11:18:54.939260477 +0200
+@@ -30,6 +30,9 @@
+     defined(__NetBSD__) || defined(__OpenBSD__)
+ #include <sys/sysctl.h>  // NOLINT, for sysctl
+ #endif
++#if defined(__FreeBSD__)
++#include <sys/thr.h>
++#endif
+ 
+ #include <arpa/inet.h>
+ #include <netdb.h>
+@@ -323,6 +326,10 @@
+ int OS::GetCurrentThreadId() {
+ #if defined(ANDROID)
+   return static_cast<int>(syscall(__NR_gettid));
++#elif defined(__FreeBSD__)
++  long lwpid;
++  thr_self(&lwpid);
++  return static_cast<int>(lwpid);
+ #else
+   return static_cast<int>(syscall(SYS_gettid));
+ #endif  // defined(ANDROID)
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2014-06-18 16:15:57.000000000 +0200
-+++ tools/gyp/v8.gyp	2014-06-21 15:12:47.078872824 +0200
-@@ -247,6 +247,9 @@
+--- tools/gyp/v8.gyp.orig	2014-08-05 02:05:55.000000000 +0200
++++ tools/gyp/v8.gyp	2014-08-06 10:58:24.818540359 +0200
+@@ -330,6 +330,9 @@
          '../..',
        ],
        'sources': [  ### gcmole(all) ###
