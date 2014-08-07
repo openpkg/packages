@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2012-09-28 11:17:58.000000000 +0200
-+++ configure	2012-10-06 10:03:51.000000000 +0200
-@@ -14134,6 +14134,7 @@
+--- configure.orig	2014-08-07 10:45:29.000000000 +0200
++++ configure	2014-08-07 20:43:38.276740962 +0200
+@@ -14787,6 +14787,7 @@
  	saved_CPPFLAGS="$CPPFLAGS"
          savedcflags="$CFLAGS"
          savedldflags="$LDFLAGS"
@@ -9,7 +9,7 @@ Index: configure
  	ICONV_CFLAGS=""
  	ICONV_LIBS=""
  
-@@ -14157,7 +14158,8 @@
+@@ -14810,7 +14811,8 @@
  
  
  	CFLAGS="$ICONV_CFLAGS $CFLAGS"
@@ -19,7 +19,7 @@ Index: configure
  
  	{ $as_echo "$as_me:${as_lineno-$LINENO}: checking for libiconv" >&5
  $as_echo_n "checking for libiconv... " >&6; }
-@@ -14199,6 +14201,7 @@
+@@ -14852,6 +14854,7 @@
          else
  	    CFLAGS="$savedcflags"
  	    LDFLAGS="$savedldflags"
@@ -27,3 +27,16 @@ Index: configure
  	    ICONV_LIBS=""
  	    ICONV_CFLAGS=""
  	    if test x"$withval" != x"no"; then
+Index: etc/afpd/afp_dsi.c
+--- etc/afpd/afp_dsi.c.orig	2014-08-06 13:05:06.000000000 +0200
++++ etc/afpd/afp_dsi.c	2014-08-07 23:58:36.726756076 +0200
+@@ -436,6 +436,9 @@
+     }
+ #endif /* DEBUGGING */
+ 
++#if !defined(SIGCLD) && defined(SIGCHLD)
++#define SIGCLD SIGCHLD
++#endif
+     /*  SIGCLD */
+     action.sa_handler = child_handler;
+ #ifdef SA_NOCLDWAIT
