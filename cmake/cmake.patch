@@ -1,0 +1,11 @@
+Index: Source/kwsys/Encoding.h.in
+--- Source/kwsys/Encoding.h.in.orig	2014-07-31 17:03:57.000000000 +0200
++++ Source/kwsys/Encoding.h.in	2014-08-07 11:27:34.486727270 +0200
+@@ -13,6 +13,7 @@
+ #define @KWSYS_NAMESPACE@_Encoding_h
+ 
+ #include <@KWSYS_NAMESPACE@/Configure.h>
++#include <stdlib.h>
+ #include <wchar.h>
+ 
+ /* Redefine all public interface symbol names to be in the proper

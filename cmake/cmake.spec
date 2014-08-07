@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_major  3.0
-%define       V_opkg   3.0.0
-%define       V_dist   3.0.0
+%define       V_opkg   3.0.1
+%define       V_dist   3.0.1
 
 #   package information
 Name:         cmake
@@ -37,10 +37,11 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20140612
+Release:      20140807
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
+Patch0:       cmake.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
@@ -75,6 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n cmake-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
