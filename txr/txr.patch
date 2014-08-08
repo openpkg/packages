@@ -1,17 +1,44 @@
-Index: parser.y
---- parser.y.orig	2014-03-03 07:03:44.000000000 +0100
-+++ parser.y	2014-03-05 23:48:13.766191212 +0100
-@@ -34,6 +34,7 @@
+Index: combi.c
+--- combi.c.orig	2014-08-08 05:03:46.000000000 +0200
++++ combi.c	2014-08-08 15:52:13.606749735 +0200
+@@ -26,6 +26,7 @@
+ 
+ #include <wctype.h>
  #include <setjmp.h>
++#include <stdlib.h>
  #include <wchar.h>
  #include <signal.h>
-+#include <string.h>
  #include "config.h"
- #include "lib.h"
- #include "signal.h"
+Index: configure
+--- configure.orig	2014-08-08 05:03:46.000000000 +0200
++++ configure	2014-08-08 15:52:00.996946233 +0200
+@@ -757,6 +757,7 @@
+ #include <sys/wait.h>
+ #include <time.h>
+ #include <unistd.h>
++#include <stdlib.h>
+ #include <wchar.h>
+ #include <wctype.h>
+ 
+@@ -1141,6 +1142,7 @@
+ 
+ if [ -z "$lit_align" ] ; then
+   cat > conftest.c <<!
++#include <stdlib.h>
+ #include <wchar.h>
+ char SIZEOF_WCHAR_T[sizeof (wchar_t)];
+ char DUMMY;
+@@ -1846,6 +1848,7 @@
+ cat > conftest.c <<!
+ #include "config.h"
+ #include <process.h>
++#include <stdlib.h>
+ #include <wchar.h>
+ 
+ int main(int argc, char **argv)
 Index: lib.c
---- lib.c.orig	2014-03-03 07:03:44.000000000 +0100
-+++ lib.c	2014-03-05 23:50:04.225924895 +0100
+--- lib.c.orig	2014-08-08 05:03:46.000000000 +0200
++++ lib.c	2014-08-08 15:52:00.996946233 +0200
 @@ -37,6 +37,9 @@
  #include <math.h>
  #include <time.h>
@@ -22,9 +49,33 @@ Index: lib.c
  #include <sys/time.h>
  #include <assert.h>
  #include "config.h"
+Index: parser.y
+--- parser.y.orig	2014-08-08 05:03:46.000000000 +0200
++++ parser.y	2014-08-08 15:52:00.996946233 +0200
+@@ -35,6 +35,7 @@
+ #include <setjmp.h>
+ #include <wchar.h>
+ #include <signal.h>
++#include <string.h>
+ #include "config.h"
+ #include "lib.h"
+ #include "signal.h"
+Index: signal.c
+--- signal.c.orig	2014-08-08 05:03:46.000000000 +0200
++++ signal.c	2014-08-08 15:52:01.006746066 +0200
+@@ -32,6 +32,9 @@
+ #include <errno.h>
+ #include <wchar.h>
+ #include <dirent.h>
++#ifdef __FreeBSD__
++#define __XSI_VISIBLE 1
++#endif
+ #include <signal.h>
+ #include "config.h"
+ #if HAVE_SYS_TIME
 Index: stream.c
---- stream.c.orig	2014-03-03 07:03:44.000000000 +0100
-+++ stream.c	2014-03-05 23:51:47.026344204 +0100
+--- stream.c.orig	2014-08-08 05:03:46.000000000 +0200
++++ stream.c	2014-08-08 15:52:01.006746066 +0200
 @@ -35,6 +35,9 @@
  #include <wchar.h>
  #include <signal.h>
@@ -35,7 +86,7 @@ Index: stream.c
  #if HAVE_UNISTD_H
  #include <unistd.h>
  #endif
-@@ -51,6 +54,8 @@
+@@ -54,6 +57,8 @@
  #if HAVE_MAKEDEV
  #include <sys/types.h>
  #endif
@@ -44,16 +95,14 @@ Index: stream.c
  #include "lib.h"
  #include "gc.h"
  #include "signal.h"
-Index: signal.c
---- signal.c.orig	2014-03-03 07:03:44.000000000 +0100
-+++ signal.c	2014-03-05 23:52:46.711678439 +0100
-@@ -32,6 +32,9 @@
- #include <errno.h>
- #include <wchar.h>
+Index: txr.c
+--- txr.c.orig	2014-08-08 05:03:46.000000000 +0200
++++ txr.c	2014-08-08 15:52:01.006746066 +0200
+@@ -31,6 +31,7 @@
  #include <dirent.h>
-+#ifdef __FreeBSD__
-+#define __XSI_VISIBLE 1
-+#endif
+ #include <setjmp.h>
+ #include <stdarg.h>
++#include <stdlib.h>
+ #include <wchar.h>
  #include <signal.h>
  #include "config.h"
- #include "lib.h"
