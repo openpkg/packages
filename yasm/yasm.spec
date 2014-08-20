@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      BSD
-Version:      1.2.0
-Release:      20111031
+Version:      1.3.0
+Release:      20140820
 
 #   list of sources
 Source0:      http://www.tortall.net/projects/yasm/releases/yasm-%{version}.tar.gz
