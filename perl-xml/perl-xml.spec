@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140820
+Release:      20140821
 
 #   package options
 %option       with_libxml            no
