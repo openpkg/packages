@@ -1,6 +1,6 @@
 Index: configure
 --- configure.orig	2014-08-07 10:45:29.000000000 +0200
-+++ configure	2014-08-07 20:43:38.276740962 +0200
++++ configure	2014-08-20 22:45:24.111620989 +0200
 @@ -14787,6 +14787,7 @@
  	saved_CPPFLAGS="$CPPFLAGS"
          savedcflags="$CFLAGS"
@@ -28,15 +28,15 @@ Index: configure
  	    ICONV_CFLAGS=""
  	    if test x"$withval" != x"no"; then
 Index: etc/afpd/afp_dsi.c
---- etc/afpd/afp_dsi.c.orig	2014-08-06 13:05:06.000000000 +0200
-+++ etc/afpd/afp_dsi.c	2014-08-07 23:58:36.726756076 +0200
-@@ -436,6 +436,9 @@
-     }
+--- etc/afpd/afp_dsi.c.orig	2014-08-20 22:45:24.140410000 +0200
++++ etc/afpd/afp_dsi.c	2014-08-21 00:24:40.789524015 +0200
+@@ -437,6 +437,9 @@
  #endif /* DEBUGGING */
  
+     /*  SIGCHLD */
 +#if !defined(SIGCLD) && defined(SIGCHLD)
 +#define SIGCLD SIGCHLD
 +#endif
-     /*  SIGCLD */
      action.sa_handler = child_handler;
  #ifdef SA_NOCLDWAIT
+ /* this enhancement simplifies things for Solaris, it also improves performance */
