@@ -1,61 +1,25 @@
 Index: configure
---- configure.orig	2014-05-28 20:06:01.694691000 +0200
-+++ configure	2014-05-28 20:09:42.394570133 +0200
-@@ -12202,14 +12202,14 @@
- 
- 
- 
--  { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether $CC accepts -Wvla" >&5
--$as_echo_n "checking whether $CC accepts -Wvla... " >&6; }
-+  { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether $CC accepts " >&5
-+$as_echo_n "checking whether $CC accepts ... " >&6; }
- if ${dpkg_cv_cflag__Wvla+:} false; then :
-   $as_echo_n "(cached) " >&6
- else
- 
-     dpkg_save_CFLAGS="$CFLAGS"
--    CFLAGS="-Wvla"
-+    CFLAGS=""
-     ac_ext=c
- ac_cpp='$CPP $CPPFLAGS'
- ac_compile='$CC -c $CFLAGS $CPPFLAGS conftest.$ac_ext >&5'
-@@ -12244,20 +12244,20 @@
- { $as_echo "$as_me:${as_lineno-$LINENO}: result: $dpkg_cv_cflag__Wvla" >&5
- $as_echo "$dpkg_cv_cflag__Wvla" >&6; }
-   if test "x$dpkg_cv_cflag__Wvla" = xyes; then :
--  CWARNFLAGS="$CWARNFLAGS -Wvla"
-+  CWARNFLAGS="$CWARNFLAGS "
+--- configure.orig	2014-08-20 22:34:41.409505000 +0200
++++ configure	2014-08-21 00:26:06.269496160 +0200
+@@ -22292,7 +22292,6 @@
+ { $as_echo "$as_me:${as_lineno-$LINENO}: result: $dpkg_cv_cflags__Wvla" >&5
+ $as_echo "$dpkg_cv_cflags__Wvla" >&6; }
+   if test "x$dpkg_cv_cflags__Wvla" = xyes; then :
+-  as_fn_append COMPILER_CFLAGS " -Wvla"
  fi
  
  
- 
- 
--  { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether $CXX accepts -Wvla" >&5
--$as_echo_n "checking whether $CXX accepts -Wvla... " >&6; }
-+  { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether $CXX accepts " >&5
-+$as_echo_n "checking whether $CXX accepts ... " >&6; }
- if ${dpkg_cv_cxxflag__Wvla+:} false; then :
-   $as_echo_n "(cached) " >&6
- else
- 
-     dpkg_save_CXXFLAGS="$CXXFLAGS"
--    CXXFLAGS="-Wvla"
-+    CXXFLAGS=""
-     ac_ext=cpp
- ac_cpp='$CXXCPP $CPPFLAGS'
- ac_compile='$CXX -c $CXXFLAGS $CPPFLAGS conftest.$ac_ext >&5'
-@@ -12292,7 +12292,7 @@
- { $as_echo "$as_me:${as_lineno-$LINENO}: result: $dpkg_cv_cxxflag__Wvla" >&5
- $as_echo "$dpkg_cv_cxxflag__Wvla" >&6; }
-   if test "x$dpkg_cv_cxxflag__Wvla" = xyes; then :
--  CXXWARNFLAGS="$CXXWARNFLAGS -Wvla"
-+  CXXWARNFLAGS="$CXXWARNFLAGS "
+@@ -23143,7 +23142,6 @@
+ { $as_echo "$as_me:${as_lineno-$LINENO}: result: $dpkg_cv_cxxflags__Wvla" >&5
+ $as_echo "$dpkg_cv_cxxflags__Wvla" >&6; }
+   if test "x$dpkg_cv_cxxflags__Wvla" = xyes; then :
+-  as_fn_append COMPILER_CXXFLAGS " -Wvla"
  fi
  
  
 Index: lib/dpkg/dpkg-db.h
---- lib/dpkg/dpkg-db.h.orig	2014-04-29 14:24:40.000000000 +0200
-+++ lib/dpkg/dpkg-db.h	2014-05-28 20:06:01.704563562 +0200
+--- lib/dpkg/dpkg-db.h.orig	2014-08-17 20:20:18.000000000 +0200
++++ lib/dpkg/dpkg-db.h	2014-08-20 22:34:41.429499716 +0200
 @@ -27,6 +27,7 @@
  
  #include <stdbool.h>
@@ -65,9 +29,9 @@ Index: lib/dpkg/dpkg-db.h
  #include <dpkg/macros.h>
  #include <dpkg/varbuf.h>
 Index: man/Makefile.in
---- man/Makefile.in.orig	2014-04-30 08:01:05.000000000 +0200
-+++ man/Makefile.in	2014-05-28 20:06:01.704563562 +0200
-@@ -663,12 +663,12 @@
+--- man/Makefile.in.orig	2014-08-19 20:15:47.000000000 +0200
++++ man/Makefile.in	2014-08-20 22:34:41.429499716 +0200
+@@ -691,12 +691,12 @@
  
  
  # If the user has not defined it let's use the default.
