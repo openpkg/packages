@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        DNS
 License:      MIT-style
 Version:      1.6.17
-Release:      20140111
+Release:      20140821
 
 #   list of sources
 Source0:      http://www.nlnetlabs.nl/downloads/ldns/ldns-%{version}.tar.gz
@@ -84,6 +84,18 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --with-ssl=%{l_prefix}
       %{l_make} %{l_mflags -O}
     ) || exit $?
+    ( cd examples
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      LIBS="-lssl -lcrypto" \
+      ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --with-ssl=%{l_prefix}
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -91,6 +103,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ( cd drill
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
+    ( cd examples
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
