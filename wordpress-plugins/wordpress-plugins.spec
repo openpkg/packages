@@ -56,6 +56,10 @@
 %define       V_plugin_twittermentions     1.5.6
 %define       V_plugin_posttypesorder      1.6.8
 %define       V_plugin_wordpressimporter   0.6.1
+%define       V_plugin_metaslider          3.0.1
+%define       V_plugin_wpseo               1.5.5.3
+%define       V_plugin_wpsso               2.6.2.2
+%define       V_plugin_contactform7        3.9.1
 
 #   package information
 Name:         wordpress-plugins
@@ -68,7 +72,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20140820
+Release:      20140821
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
@@ -104,6 +108,10 @@ Source30:     http://downloads.wordpress.org/plugin/twitter-tools.%{V_plugin_twi
 Source31:     http://downloads.wordpress.org/plugin/twitter-mentions-as-comments.%{V_plugin_twittermentions}.zip
 Source32:     http://downloads.wordpress.org/plugin/post-types-order.%{V_plugin_posttypesorder}.zip
 Source33:     http://downloads.wordpress.org/plugin/wordpress-importer.%{V_plugin_wordpressimporter}.zip
+Source34:     http://downloads.wordpress.org/plugin/ml-slider.%{V_plugin_metaslider}.zip
+Source35:     http://downloads.wordpress.org/plugin/wordpress-seo.%{V_plugin_wpseo}.zip
+Source36:     http://downloads.wordpress.org/plugin/wpsso.%{V_plugin_wpsso}.zip
+Source37:     http://downloads.wordpress.org/plugin/contact-form-7.%{V_plugin_contactform7}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -288,6 +296,26 @@ PreReq:       apache-php::with_mhash = yes
         url       = http://wordpress.org/plugins/wordpress-importer/
         regex     = wordpress-importer\.(__VER__)\.zip
     }
+    prog wordpress-plugins:plugin-metaslider = {
+        version   = %{V_plugin_metaslider}
+        url       = https://wordpress.org/plugins/ml-slider/
+        regex     = ml-slider\.(__VER__)\.zip
+    }
+    prog wordpress-plugins:plugin-wpseo = {
+        version   = %{V_plugin_wpseo}
+        url       = https://wordpress.org/plugins/wordpress-seo/
+        regex     = wordpress-seo\.(__VER__)\.zip
+    }
+    prog wordpress-plugins:plugin-wpsso = {
+        version   = %{V_plugin_wpsso}
+        url       = https://wordpress.org/plugins/wpsso/
+        regex     = wpsso\.(__VER__)\.zip
+    }
+    prog wordpress-plugins:plugin-contactform7 = {
+        version   = %{V_plugin_contactform7}
+        url       = https://wordpress.org/plugins/contact-form-7/
+        regex     = contact-form-7\.(__VER__)\.zip
+    }
 
 %prep
     %setup -q -T -c
@@ -324,6 +352,10 @@ PreReq:       apache-php::with_mhash = yes
     %setup -q -T -D -a 31
     %setup -q -T -D -a 32
     %setup -q -T -D -a 33
+    %setup -q -T -D -a 34
+    %setup -q -T -D -a 35
+    %setup -q -T -D -a 36
+    %setup -q -T -D -a 37
 
 %build
     mv "download-manager/icon/Box Download.png"       download-manager/icon/Box-Download.png
@@ -369,7 +401,11 @@ PreReq:       apache-php::with_mhash = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-tools \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/twitter-mentions \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/post-types-order \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wordpress-importer
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wordpress-importer \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/ml-slider \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wordpress-seo \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wpsso \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/contact-form-7
     cp -rp wp-dbmanager/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wp-dbmanager/
     cp -rp wp-pagenavi/* \
@@ -436,6 +472,14 @@ PreReq:       apache-php::with_mhash = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/post-types-order/
     cp -rp wordpress-importer/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wordpress-importer/
+    cp -rp ml-slider/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/ml-slider/
+    cp -rp wordpress-seo/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wordpress-seo/
+    cp -rp wpsso/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wpsso/
+    cp -rp contact-form-7/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/contact-form-7/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
