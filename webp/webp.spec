@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.4.0
-%define       V_dist  0.4.0
+%define       V_opkg  0.4.1
+%define       V_dist  0.4.1
 
 #   package information
 Name:         webp
@@ -36,16 +36,16 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      %{V_opkg}
-Release:      20131231
+Release:      20140822
 
 #   list of sources
-Source0:      http://webp.googlecode.com/files/libwebp-%{V_dist}.tar.gz
+Source0:      http://downloads.webmproject.org/releases/webp/libwebp-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  png, jpeg, libvpx
-PreReq:       png, jpeg, libvpx
+BuildPreReq:  png, zlib, jpeg
+PreReq:       png, zlib, jpeg
 
 %description
     This is the Google WebP image format library and conversion tool.
@@ -58,7 +58,7 @@ PreReq:       png, jpeg, libvpx
 %track
     prog webp = {
         version   = %{version}
-        url       = http://code.google.com/p/webp/downloads/list
+        url       = http://downloads.webmproject.org/releases/webp/index.html
         regex     = libwebp-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
@@ -66,11 +66,11 @@ PreReq:       png, jpeg, libvpx
     %setup -q -n libwebp-%{V_dist}
 
 %build
-    ./autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lpng -lz -lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
