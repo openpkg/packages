@@ -1,0 +1,72 @@
+##
+##  etcdenv.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2014 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         etcdenv
+Summary:      High-Availability Distributed Key/Value Store (Client)
+URL:          https://github.com/coreos/etcdenv
+Vendor:       CoreOS Project
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        EVAL
+Group:        Network
+License:      Open Source
+Version:      20140823
+Release:      20140823
+
+#   list of sources
+Source0:      http://download.openpkg.org/components/versioned/etcdenv/etcdenv-%{version}.tar.xz
+
+#   build information
+BuildPreReq:  OpenPKG, openpkg >= 20120101, go
+PreReq:       OpenPKG, openpkg >= 20120101
+
+%description
+    EtcDEnv is an env(3) variant based on EtcD. It can be used in
+    scripts to use configuration variables stored on an EtcD cluster.
+
+%track
+    prog etcdenv = {
+        version   = %{version}
+        url       = http://download.openpkg.org/components/versined/etcdenv/
+        regex     = etcdenv-(__VER__)\.tar\.xz
+    }
+
+%prep
+    %setup -q -n etcdenv
+
+%build
+    export GOPATH=`pwd`/gopath
+    go build -x
+
+%install
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} install -c -s -m 755 \
+        etcdenv $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+
