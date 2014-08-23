@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Security
 License:      MIT
 Version:      1.3.7
-Release:      20140821
+Release:      20140823
 
 #   list of sources
 Source0:      http://www.opendnssec.org/files/source/softhsm-%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       botan, sqlite
     prog softhsm = {
         version   = %{version}
         url       = http://www.opendnssec.org/download/
-        regex     = softhsm-(__VER__)\.tar\.gz
+        regex     = softhsm-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
