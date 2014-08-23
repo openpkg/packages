@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      0.4.4
-Release:      20140706
+Version:      0.4.6
+Release:      20140823
 
 #   list of sources
 Source0:      https://github.com/coreos/etcd/archive/v%{version}.tar.gz
@@ -45,9 +45,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20120101, go
 PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
-    etcd is a highly-available key/value store for shared configuration
-    and service discovery, based on the Raft consensus protocol to
-    manage a highly-available replicated log.
+    EtcD is a highly-available key/value store for shared configuration
+    and service discovery of a cluster, based on the RAFT consensus
+    protocol to manage a highly-available replicated log. EtcD is
+    usually used as the cluster manager for distributed applications.
 
 %track
     prog etcd = {
