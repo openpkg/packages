@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      0.4.4
-Release:      20140705
+Version:      0.4.6
+Release:      20140823
 
 #   list of sources
 Source0:      https://github.com/coreos/etcdctl/archive/v%{version}.tar.gz
@@ -42,8 +42,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20120101, go
 PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
-    etcdctl is a command line client for etcd. It can be used in scripts
-    or for administrators to explore an etcd cluster.
+    EtcDctl is a command line client for EtcD. It can be used in scripts
+    or for administrators to explore an EtcD cluster.
 
 %track
     prog etcdctl = {
