@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      20140722
-Release:      20140722
+Version:      20140822
+Release:      20140823
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
+Patch0:       parallel.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
@@ -57,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
