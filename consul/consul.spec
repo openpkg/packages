@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_consul         0.3.1
+%define       V_consul_gopath  20140823
+
 #   package information
 Name:         consul
 Summary:      Service Discovery, Monitoring and Configuration
@@ -31,12 +35,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MPL
-Version:      0.3.0
-Release:      20140706
+Version:      %{V_consul}
+Release:      20140823
 
 #   list of sources
-Source0:      https://github.com/hashicorp/consul/archive/v%{version}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/consul/consul-gopath-20140706.tar.xz
+Source0:      https://github.com/hashicorp/consul/archive/v%{V_consul}.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/consul/consul-gopath-%{V_consul_gopath}.tar.xz
 Source2:      rc.consul
 Source3:      example-host.json
 Source4:      example-service.json
@@ -49,11 +53,13 @@ PreReq:       OpenPKG, openpkg >= 20120101
     Consul is a tool for service discovery and configuration. Consul
     is distributed, highly available, and extremely scalable. Consul
     provides several key features: Service Discovery, Health Checking,
-    Key/Value Storage and Multi-Datacenter Support.
+    Key/Value Storage and Multi-Datacenter Support. It is internally
+    based on the excellent RAFT consensus protocol and the SWIM
+    gossip/membership protocol.
 
 %track
     prog consul = {
-        version   = %{version}
+        version   = %{V_consul}
         url       = https://github.com/hashicorp/consul/releases
         regex     = v(__VER__)\.tar\.gz
     }
