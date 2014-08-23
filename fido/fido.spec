@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.1.0
-Release:      20131023
+Version:      1.1.2
+Release:      20140823
 
 #   list of sources
-Source0:      http://www.joedog.org/pub/fido/fido-%{version}.tar.gz
+Source0:      http://download.joedog.org/fido/fido-%{version}.tar.gz
 Source1:      fido.conf
 
 #   build information
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog fido = {
         version   = %{version}
-        url       = http://www.joedog.org/fido-home/
+        url       = http://download.joedog.org/fido/
         regex     = fido-(__VER__)\.tar\.gz
     }
 
