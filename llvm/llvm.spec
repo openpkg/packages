@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_llvm      3.4.2
+%define       V_cfe       3.4.2
+%define       V_crt       3.4
+
 #   package information
 Name:         llvm
 Summary:      Low-Level Virtual Machine (LLVM)
@@ -31,18 +36,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      3.4
-Release:      20140315
+Version:      %{V_llvm}
+Release:      20140824
 
 #   list of sources
-Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.src.tar.gz
-Source1:      http://llvm.org/releases/%{version}/clang-%{version}.src.tar.gz
-Source2:      http://llvm.org/releases/%{version}/compiler-rt-%{version}.src.tar.gz
+Source0:      http://llvm.org/releases/%{version}/llvm-%{V_llvm}.src.tar.gz
+Source1:      http://llvm.org/releases/%{version}/cfe-%{V_cfe}.src.tar.gz
+Source2:      http://llvm.org/releases/%{version}/compiler-rt-%{V_crt}.src.tar.gz
 Patch0:       llvm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  libexecinfo
 PreReq:       libexecinfo
 
@@ -64,17 +69,17 @@ PreReq:       libexecinfo
 
 %track
     prog llvm = {
-        version   = %{version}
+        version   = %{V_llvm}
         url       = http://llvm.org/releases/download.html
-        regex     = llvm-(__VER__)\.(?:tar\.gz|tgz)
+        regex     = llvm-(__VER__)\.src\.(?:tar\.gz|tgz)
     }
 
 %prep
-    %setup -q -n llvm-%{version}
-    %setup -q -n llvm-%{version} -T -D -a 1
-    %setup -q -n llvm-%{version} -T -D -a 2
-    mv clang-%{version} tools/clang
-    mv compiler-rt-%{version} projects/compiler-rt
+    %setup -q -n llvm-%{V_llvm}.src
+    %setup -q -n llvm-%{V_llvm}.src -T -D -a 1
+    %setup -q -n llvm-%{V_llvm}.src -T -D -a 2
+    mv cfe-%{V_cfe}.src tools/clang
+    mv compiler-rt-%{V_crt} projects/compiler-rt
     %patch -p0
 
 %build
@@ -90,6 +95,8 @@ PreReq:       libexecinfo
         --with-pic \
         --enable-bindings=none \
         --enable-optimized \
+        --disable-clang-static-analyzer \
+        --disable-clang-arcmt \
         --disable-assertions
     %{l_make} %{l_mflags -O}
 
