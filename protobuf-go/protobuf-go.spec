@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      20140823
-Release:      20140823
+Release:      20140824
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/goprotobuf/goprotobuf-%{version}.tar.gz
@@ -46,7 +46,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     protocol compiler plugin, for Google's protocol buffers.
 
 %track
-    prog etcdenv = {
+    prog protobuf-go = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versined/goprotobuf/
         regex     = goprotobuf-(__VER__)\.tar\.gz
