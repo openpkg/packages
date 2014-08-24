@@ -1,6 +1,6 @@
 ##
 ##  x509-ca.pl -- Regenerate "x509-ca.crt" from Mozilla "certdata.txt"
-##  Copyright (c) 2002-2009 Ralf S. Engelschall <rse@engelschall.com> 
+##  Copyright (c) 2002-2014 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This program is free software; you can redistribute it and/or modify
 ##  it under the terms of the GNU General Public License as published by
@@ -19,14 +19,17 @@
 ##
 
 #   configuration
-my $cvsroot  = ':pserver:anonymous@cvs-mirror.mozilla.org:/cvsroot';
-my $certdata = 'mozilla/security/nss/lib/ckfw/builtins/certdata.txt';
+my $certdata = "https://hg.mozilla.org/releases/mozilla-release/raw-file/tip/security/nss/lib/ckfw/builtins/certdata.txt";
 
 my $date = `date`;
 $date =~ s/\n$//s;
 print <<EOH;
 ##
-##  public-ca.crt -- Certificate Authority (CA) A X.509 Root Certificates
+##  x509-ca.crt -- Certificate Authority (CA) X.509 Root Certificates
+##
+##  This Source Code Form is subject to the terms of the Mozilla Public
+##  License, v. 2.0. If a copy of the MPL was not distributed with this
+##  file, You can obtain one at http://mozilla.org/MPL/2.0/.
 ##
 ##  This is a bundle of X.509 root certificates of public Certificate
 ##  Authorities (CA). These were automatically extracted from Mozilla's
@@ -43,12 +46,15 @@ print <<EOH;
 ##  cert_ctx = X509_STORE_new();
 ##  X509_STORE_set_verify_cb_func(cert_ctx, cb);
 ##  lookup = X509_store_add_lookup(cert_ctx, X509_LOOKUP_file());
-##  X509_LOOKUP_load_file(lookup, "/path/to/public-ca.crt", X509_FILETYPE_PEM);
+##  X509_LOOKUP_load_file(lookup, "/path/to/x509-ca.crt", X509_FILETYPE_PEM);
 ##  X509_verify_cert([...]);
 ##
+##  Source: $certdata
 ##  Last Modified: $date
+##
+
 EOH
-open(IN, "cvs -d $cvsroot co -p $certdata|")
+open(IN, "curl -s -k $certdata|")
     || die "could not check out certdata.txt";
 my $incert = 0;
 while (<IN>) {
@@ -66,8 +72,6 @@ while (<IN>) {
             chomp $b;
             printf(OUT "%c", oct($b)) unless $b eq '';
         }
-    } elsif (/^CVS_ID.*Revision: ([^ ]*).*/) {
-        print "##  Source: \"certdata.txt\" CVS revision $1\n##\n\n";
     }
 }
 close(IN);

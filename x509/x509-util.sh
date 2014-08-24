@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  x509-util.sh -- X.509 Certificate Generation Utility
-##  Copyright (c) 2007-2013 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2007-2014 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This program is free software; you can redistribute it and/or modify
 ##  it under the terms of the GNU General Public License as published by
@@ -131,7 +131,7 @@ idx=0
 echo "-- $tag-ca.key.pem"
 cp csp/$tag/private/ca.key $outdir/$tag-ca.key.pem
 echo "-- $tag-ca.crt.pem"
-cp csp/$tag/ca.crt $outdir/$tag-ca.crt.pem 
+cp csp/$tag/ca.crt $outdir/$tag-ca.crt.pem
 
 #   provide textual presentations
 echo "-- $tag-ca.key.txt"

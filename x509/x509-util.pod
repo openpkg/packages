@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  x509-util.pod -- X.509 Certificate Generation Utility
-##  Copyright (c) 2007-2013 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2007-2014 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This program is free software; you can redistribute it and/or modify
 ##  it under the terms of the GNU General Public License as published by
@@ -64,12 +64,12 @@ The name of the organization.
 Used in the Subject and Issuer fields of the certificates.
 Default: "Snakeoil Corporation"
 
-=item B<--lifetime> (Certificate Lifetime)         
+=item B<--lifetime> (Certificate Lifetime)
 
 The number of days the certificates will be valid.
 Default: "3650"
 
-=item B<--num-server> (Number of Server Certificates) 
+=item B<--num-server> (Number of Server Certificates)
 
 The number of certificates generated for server use.
 Default: "2"

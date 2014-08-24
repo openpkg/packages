@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL/MPL
 Version:      0
-Release:      20130602
+Release:      20140824
 
 #   list of sources
 Source0:      x509-ca.sh
@@ -44,8 +44,8 @@ Source5:      x509-util.sh
 Source6:      x509-util.pod
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, perl
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     This packages provides both example X.509 certificates and a small
