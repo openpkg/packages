@@ -1,7 +1,16 @@
 Index: configure
---- configure.orig	2011-09-21 21:25:28.000000000 +0200
-+++ configure	2011-09-30 01:06:58.000000000 +0200
-@@ -508,7 +508,7 @@
+--- configure.orig	2014-07-20 20:20:34.000000000 +0200
++++ configure	2014-08-24 20:27:43.571374692 +0200
+@@ -293,7 +293,7 @@
+ compiler_style="GNU"
+ opencl="yes"
+ 
+-CFLAGS="$CFLAGS -Wall -I. -I\$(SRCPATH)"
++CFLAGS="$CFLAGS -I. -I\$(SRCPATH)"
+ LDFLAGS="$LDFLAGS"
+ LDFLAGSCLI="$LDFLAGSCLI"
+ ASFLAGS="$ASFLAGS"
+@@ -623,7 +623,7 @@
              ASFLAGS="$ASFLAGS -f elf"
          fi
          ;;
@@ -9,20 +18,10 @@ Index: configure
 +    x86_64 | amd64 )
          ARCH="X86_64"
          AS="yasm"
-         if [ "$SYS" = MACOSX ]; then
-@@ -866,8 +866,7 @@
- fi
- 
- if [ "$strip" = "yes" ]; then
--    CFLAGS="$CFLAGS -s"
--    LDFLAGS="$LDFLAGS -s"
-+    :
- fi
- 
- if [ "$debug" = "yes" ]; then
+         ASFLAGS="$ASFLAGS -DARCH_X86_64=1 -I\$(SRCPATH)/common/x86/"
 Index: encoder/analyse.c
---- encoder/analyse.c.orig	2011-09-21 21:25:28.000000000 +0200
-+++ encoder/analyse.c	2011-09-30 01:06:13.000000000 +0200
+--- encoder/analyse.c.orig	2014-07-20 20:20:34.000000000 +0200
++++ encoder/analyse.c	2014-08-24 20:26:04.141362597 +0200
 @@ -34,6 +34,10 @@
  #include "analyse.h"
  #include "rdo.c"
