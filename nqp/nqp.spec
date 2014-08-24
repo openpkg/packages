@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2014.06
-%define       V_dist  2014.06
+%define       V_opkg  2014.08
+%define       V_dist  2014.08
 
 #   package information
 Name:         nqp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20140710
+Release:      20140824
 
 #   list of sources
 Source0:      https://github.com/perl6/nqp/archive/%{V_dist}.tar.gz
