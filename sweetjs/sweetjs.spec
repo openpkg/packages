@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_sweetjs}
-Release:      20140823
+Release:      20140825
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sweetjs/sweetjs-%{V_sweetjs}-%{V_sweetjs_snap}.tar.gz
@@ -72,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         $RPM_BUILD_ROOT%{l_prefix}/bin/sjs
     (   cd node_modules/sweet.js
         cp -rp \
-            bin lib node_modules package.json \
+            bin lib node_modules package.json macros \
             $RPM_BUILD_ROOT%{l_prefix}/lib/sweetjs/
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
