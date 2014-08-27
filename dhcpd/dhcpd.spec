@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.3.0
-%define       V_dist 4.3.0
+%define       V_opkg 4.3.1
+%define       V_dist 4.3.1
 
 #   package information
 Name:         dhcpd
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
 Version:      %{V_opkg}
-Release:      20140301
+Release:      20140827
 
 #   package options
 %option       with_fsl  yes
@@ -46,7 +46,6 @@ Source0:      ftp://ftp.isc.org/isc/dhcp/%{V_dist}/dhcp-%{V_dist}.tar.gz
 Source1:      dhcpd.conf
 Source2:      rc.dhcpd
 Source3:      fsl.dhcpd
-Patch0:       dhcpd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -70,7 +69,6 @@ PreReq:       fsl
 
 %prep
     %setup -q -n dhcp-%{V_dist}
-    %patch -p0
 
 %build
     #   configure program
@@ -109,6 +107,7 @@ PreReq:       fsl
         $RPM_BUILD_ROOT%{l_prefix}/etc/dhcpd/dhcpd.conf
 
     #   post-adjust and strip down installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/dhcpd/*.example
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dhclient-script
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/dhclient-script.8
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  2>/dev/null || true
