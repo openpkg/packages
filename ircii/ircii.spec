@@ -36,14 +36,15 @@ Release:      20140827
 
 #   list of sources
 Source0:      http://ircii.warped.com/ircii-%{version}.tar.bz2
-Source1:      ircii.pl
-Source2:      openpkg.rc
-Source3:      rse.rc
+Source1:      openpkg.rc
+Source2:      rse.rc
 Patch0:       ircii.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
 PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  openssl
+PreReq:       openssl
 
 %description
     ircII is the classical Unix IRC client.
@@ -74,7 +75,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
     IRCLIB="\${datarootdir}/ircii" \
     ./configure \
         --prefix=%{l_prefix} \
+        --libexecdir=%{l_prefix}/libexec/ircii \
         --mandir=%{l_prefix}/man \
+        --with-openssl=%{l_prefix} \
         --disable-ipv6
 
     #   build program
@@ -86,21 +89,14 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
 
     #   post-adjust installation installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/irc
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/irc-[0-9]* \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/irc
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircII.1 \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ircbug
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircbug.1
     rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/ircii/help/!"
     rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/irci/help/:"
-
-    #   install program wrapper script
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/ircii
-    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/irc-%{version} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/ircii/irc
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE ircii.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/irc
 
     #   install additional run-command scripts
     %{l_shtool} install -c -m 644 \
