@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        InstantMessaging
 License:      BSD
-Version:      20131230
-Release:      20140301
+Version:      20140824
+Release:      20140827
 
 #   list of sources
 Source0:      http://ircii.warped.com/ircii-%{version}.tar.bz2
@@ -61,6 +61,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %build
     #   configure program
+    %{l_shtool} subst \
+        -e 's;-lcrypto -lssl;-lssl -lcrypto;g' \
+        configure
     libs=""
     case "%{l_platform -t}" in
         *-sunos* ) libs="-lsocket -lnsl" ;;
@@ -68,9 +71,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LIBS="$libs" \
-    IRCLIB="\${datadir}/ircii" \
+    IRCLIB="\${datarootdir}/ircii" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-ipv6
 
     #   build program

@@ -1,7 +1,19 @@
+Index: Makefile.in
+--- Makefile.in.orig	2014-08-25 07:36:10.000000000 +0200
++++ Makefile.in	2014-08-27 08:33:57.122067705 +0200
+@@ -64,7 +64,7 @@
+ libdir = $(DESTDIR)@libdir@
+ libexecdir = $(DESTDIR)@libexecdir@
+ # @mandir@ tends to be $datarootdir which already has $DESTDIR.
+-mandir = @mandir@/man1
++mandir = $(DESTDIR)@mandir@/man1
+ 
+ # Where the ircII binary will be installed.
+ # 'make install' will compile and install the program
 Index: include/whois.h
---- include/whois.h.orig	2004-01-06 09:14:08 +0100
-+++ include/whois.h	2009-02-19 23:40:50 +0100
-@@ -42,6 +42,7 @@
+--- include/whois.h.orig	2014-03-17 21:38:50.000000000 +0100
++++ include/whois.h	2014-08-27 08:31:33.911404429 +0200
+@@ -62,6 +62,7 @@
  	void	whois_name(u_char *, u_char **);
  	void	whowas_name(u_char *, u_char **);
  	void	whois_channels(u_char *, u_char **);
@@ -10,9 +22,9 @@ Index: include/whois.h
  	void	whois_oper(u_char *, u_char **);
  	void	whois_lastcom(u_char *, u_char **);
 Index: source/numbers.c
---- source/numbers.c.orig	2004-01-08 00:30:00 +0100
-+++ source/numbers.c	2009-02-19 23:40:50 +0100
-@@ -506,6 +506,10 @@
+--- source/numbers.c.orig	2014-08-14 03:51:25.000000000 +0200
++++ source/numbers.c	2014-08-27 08:31:33.911404429 +0200
+@@ -479,6 +479,10 @@
  		funny_mode(from, ArgList);
  		break;
  
@@ -23,10 +35,43 @@ Index: source/numbers.c
  	case 341:		/* #define RPL_INVITING         341 */
  		invite(from, ArgList);
  		break;
+Index: source/translat.c
+--- source/translat.c.orig	2014-03-17 21:38:52.000000000 +0100
++++ source/translat.c	2014-08-27 08:31:33.911404429 +0200
+@@ -784,17 +784,29 @@
+ u_char *
+ current_irc_encoding(void)
+ {
++#ifdef HAVE_ICONV_OPEN
+ 	return irc_encoding;
++#else
++    return NULL;
++#endif
+ }
+ 
+ u_char *
+ current_display_encoding(void)
+ {
++#ifdef HAVE_ICONV_OPEN
+ 	return display_encoding;
++#else
++    return NULL;
++#endif
+ }
+ 
+ u_char *
+ current_input_encoding(void)
+ {
++#ifdef HAVE_ICONV_OPEN
+ 	return input_encoding;
++#else
++    return NULL;
++#endif
+ }
 Index: source/whois.c
---- source/whois.c.orig	2006-07-22 05:50:10 +0200
-+++ source/whois.c	2009-02-19 23:40:50 +0100
-@@ -541,6 +541,28 @@
+--- source/whois.c.orig	2014-03-17 21:38:52.000000000 +0100
++++ source/whois.c	2014-08-27 08:31:33.911404429 +0200
+@@ -534,6 +534,28 @@
  }
  
  /*
