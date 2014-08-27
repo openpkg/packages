@@ -51,7 +51,7 @@
 %define       V_ip_country            2.28
 %define       V_io_socket_multicast   1.12
 %define       V_net_growlclient       0.02
-%define       V_net_dhcp              0.693
+%define       V_net_dhcp              0.694
 %define       V_net_proxy             0.12
 %define       V_net_stomp             0.42
 %define       V_net_stomp_receipt     0.36
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140718
+Release:      20140827
 
 #   package options
 %option       with_pcap   no
