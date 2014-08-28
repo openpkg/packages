@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_major  8
-%define       V_minor  5
-%define       V_level  13
+%define       V_minor  6
+%define       V_level  2
 
 #   package information
 Name:         tcl
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20121113
+Release:      20140828
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/tcl/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
@@ -58,24 +58,24 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q -c -n tcl-%{V_major}.%{V_minor}.%{V_level}
+    %setup -q -n tcl%{V_major}.%{V_minor}.%{V_level}
 
 %build
     #   build Tcl
-    ( cd tcl%{V_major}.%{V_minor}.%{V_level}/unix
+    ( cd unix
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --prefix=%{l_prefix} \
-          --includedir=%{l_prefix}/include/tcl \
-          --disable-shared
+          --mandir=%{l_prefix}/man \
+          --includedir=%{l_prefix}/include/tcl
       %{l_make} %{l_mflags -O}
     ) || exit $?
 
 %install
 
     #   install Tcl
-    ( cd tcl%{V_major}.%{V_minor}.%{V_level}/unix
+    ( cd unix
       %{l_shtool} subst \
           -e 's;-L[^ ]*;%{l_ldflags};g' \
           -e "s;\\(TCL_BUILD_STUB_LIB_PATH=\\).*;\\1'%{l_prefix}/lib/libtclstub%{V_major}.%{V_minor}\${TCL_DBGX}.a';" \
