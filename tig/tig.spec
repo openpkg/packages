@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      2.0.2
-Release:      20140509
+Version:      2.0.3
+Release:      20140829
 
 #   list of sources
 Source0:      http://jonas.nitro.dk/tig/releases/tig-%{version}.tar.gz
