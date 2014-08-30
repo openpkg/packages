@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      1.0.2
-Release:      20131019
+Version:      1.2.1
+Release:      20140830
 
 #   list of sources
 Source0:      https://github.com/takev/yyast/releases/download/v%{version}/yyast-%{version}.tar.gz
