@@ -36,7 +36,6 @@ Release:      20140830
 
 #   list of sources
 Source0:      http://wiresharkdownloads.riverbed.com/wireshark/src/wireshark-%{version}.tar.bz2
-Patch0:       wireshark.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -61,7 +60,6 @@ PreReq:       libpcap, openssl, zlib, geoip, ares
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_shtool} subst -e 's;-Werror;;g' \
