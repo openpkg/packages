@@ -24,7 +24,7 @@
 #   package information
 Name:         dos2unix
 Summary:      DOS/MAC to UNIX Text File Format Converter
-URL:          http://www.gnu.org/software/recode/
+URL:          http://waterlan.home.xs4all.nl/dos2unix.html
 Vendor:       Benjamin Lin, Erwin Waterlander
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      6.0.6
-Release:      20140804
+Release:      20140830
 
 #   list of sources
-Source0:      http://www.xs4all.nl/~waterlan/dos2unix/dos2unix-%{version}.tar.gz
+Source0:      http://waterlan.home.xs4all.nl/dos2unix/dos2unix-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
