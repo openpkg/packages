@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.7.5
-Release:      20090305
+Version:      0.8.0
+Release:      20140830
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/uriparser/uriparser-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/uriparser/uriparser-%{version}.tar.bz2
+Patch0:       uriparser.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -49,11 +50,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog uriparser = {
         version   = %{version}
         url       = http://sourceforge.net/projects/uriparser/files/
-        regex     = uriparser-(__VER__)\.tar\.gz
+        regex     = uriparser-(__VER__)\.tar\.bz2
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
