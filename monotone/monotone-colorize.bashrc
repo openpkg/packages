@@ -1,6 +1,6 @@
 ##
 ##  monotone-colorize -- colorize output of mtn(1)
-##  Copyright (c) 2007 Ralf S. Engelschall <rse@engelschall.com> 
+##  Copyright (c) 2007 Ralf S. Engelschall <rse@engelschall.com>
 ##
 ##  This program is free software; you can redistribute it and/or modify
 ##  it under the terms of the GNU General Public License as published by
@@ -55,7 +55,7 @@ mtn () {
                     @l_prefix@/bin/mtn list branches ${1+"$@"} |\
                     @l_prefix@/bin/monotone-colorize list-branches
                     ;;
-                * ) 
+                * )
                     @l_prefix@/bin/mtn ${1+"$@"}
                     ;;
             esac
@@ -64,5 +64,5 @@ mtn () {
             @l_prefix@/bin/mtn ${1+"$@"}
             ;;
     esac
-}  
+}
 

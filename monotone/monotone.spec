@@ -31,22 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.47
-Release:      20100417
-
-#   package options
-%option       with_rse  yes
+Version:      1.1
+Release:      20140830
 
 #   list of sources
-Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.gz
+Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.bz2
 Source1:      rc.monotone
 Source3:      monotone-setup.sh
 Source4:      monotone-colorize.pl
 Source5:      monotone-colorize.bashrc
-Source6:      monotone.bashrc
-Source7:      monotone.man
-Patch0:       monotone.patch
-Patch1:       monotone.patch.rse
+Source6:      monotone.man
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, texinfo, pkgconfig
@@ -74,10 +68,6 @@ PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
 
 %prep
     %setup -q
-    %patch -p0 -P 0
-%if "%{with_rse}" == "yes"
-    %patch -p0 -P 1
-%endif
 
 %build
     #   configure program
@@ -93,11 +83,7 @@ PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-%if "%{with_rse}" == "yes"
-    CPPFLAGS="%{l_cppflags} -DRSE" \
-%else
     CPPFLAGS="%{l_cppflags}" \
-%endif
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs" \
     ./configure \
@@ -127,23 +113,12 @@ PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
         $RPM_BUILD_ROOT%{l_prefix}/var/monotone
 
     #   install contrib tools
-    %{l_shtool} install -c -m 755 \
-        -e 's;#! /usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
-        -e 's;\(monotone-notify\)\.pl;\1;g' \
-        contrib/monotone-notify.pl \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-notify
-    %{l_shtool} install -c -m 644 \
-        contrib/monotone.bash_completion \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone/monotone-complete.bashrc
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE monotone-colorize.bashrc} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/monotone/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE monotone-colorize.pl} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-colorize
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE monotone.bashrc} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
