@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_solarium  2.4.0
-%define       V_area      2012/04
-
 #   package information
 Name:         solarium
 Summary:      PHP Solr Client Library
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      %{V_solarium}
-Release:      20120417
+Version:      3.2.0
+Release:      20140830
 
 #   list of sources
-Source0:      http://www.solarium-project.org/wp-content/uploads/%{V_area}/Solarium-%{V_solarium}.zip
+Source0:      https://github.com/basdenooijer/solarium/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -53,13 +49,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog solarium = {
-        version   = %{V_solarium}
-        url       = http://www.solarium-project.org/
-        regex     = Solarium-(\d+\.\d+\.\d+)\.zip
+        version   = %{version}
+        url       = https://github.com/basdenooijer/solarium/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n Solarium-%{V_solarium}
+    %setup -q
 
 %build
 
