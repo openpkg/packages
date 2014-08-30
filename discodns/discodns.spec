@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.0.3rc1
-%define       V_dist  0.0.3-rc1
+%define       V_opkg  0.0.6rc2
+%define       V_dist  0.0.6-rc2
 
 #   package information
 Name:         discodns
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_opkg}
-Release:      20140705
+Release:      20140830
 
 #   list of sources
 Source0:      https://github.com/duedil-ltd/discodns/archive/%{V_dist}.tar.gz
