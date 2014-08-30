@@ -24,7 +24,7 @@
 #   package information
 Name:         rdup
 Summary:      Filesystem Tree Change Discovery Tool
-URL:          http://www.miek.nl/projects/rdup/
+URL:          https://github.com/miekg/rdup
 Vendor:       Miek Gieben
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      1.1.14
-Release:      20130121
+Release:      20140830
 
 #   list of sources
-Source0:      http://www.miek.nl/projects/rdup/rdup-%{version}.tar.bz2
+Source0:      https://github.com/miekg/rdup/archive/%{version}.tar.gz
 Patch0:       rdup.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, autoconf
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib, pcre, libarchive, nettle
 PreReq:       glib, pcre, libarchive, nettle
@@ -58,8 +58,8 @@ PreReq:       glib, pcre, libarchive, nettle
 %track
     prog rdup = {
         version   = %{version}
-        url       = http://www.miek.nl/projects/rdup/
-        regex     = rdup-(__VER__)\.tar\.bz2
+        url       = https://github.com/miekg/rdup/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
@@ -67,6 +67,8 @@ PreReq:       glib, pcre, libarchive, nettle
     %patch -p0
 
 %build
+    autoheader
+    autoconf
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
