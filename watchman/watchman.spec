@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      2.9.5
-Release:      20140328
+Version:      2.9.8
+Release:      20140830
 
 #   list of sources
 Source0:      https://github.com/facebook/watchman/archive/v%{version}.tar.gz
