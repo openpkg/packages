@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_underscore  1.3.3
+%define       V_underscore  1.7.0
 
 #   package information
 Name:         node-underscore
@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_underscore}
-Release:      20120410
+Release:      20140830
 
 #   list of sources
 Source0:      http://registry.npmjs.org/underscore/-/underscore-%{V_underscore}.tgz
@@ -52,8 +52,8 @@ PreReq:       node
 %track
     prog node-underscore:underscore = {
         version   = %{V_underscore}
-        url       = http://search.npmjs.org/#/underscore
-        regex     = uunderscore-(__VER__)\.tgz
+        url       = https://www.npmjs.org/search?q=underscore
+        regex     = underscore-(__VER__)\.tgz
     }
 
 %prep
