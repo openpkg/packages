@@ -24,7 +24,7 @@
 #   package information
 Name:         op
 Summary:      Controlled Operator Privilege Escalation
-URL:          http://swapoff.org/wiki/op
+URL:          https://github.com/dagwieers/op
 Vendor:       T. Christiansen, D. Koblas, H. Owen, A. Thomas.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,15 +32,15 @@ Class:        EVAL
 Group:        ShellUtils
 License:      MIT-style
 Version:      1.32
-Release:      20080101
+Release:      20140830
 
 #   list of sources
-Source0:      http://swapoff.org/files/op/op-%{version}.tar.gz
+Source0:      https://github.com/dagwieers/op/archive/%{version}.tar.gz
 Source1:      op.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     The op(1) tool provides a flexible means for system administrators
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog op = {
         version   = %{version}
-        url       = http://swapoff.org/wiki/op
+        url       = https://github.com/dagwieers/op/releases
         regex     = op-(__VER__)\.tar\.gz
     }
 
