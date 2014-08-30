@@ -24,18 +24,18 @@
 #   package information
 Name:         wcd
 Summary:      Wherever Change Directory
-URL:          http://www.xs4all.nl/~waterlan/
+URL:          http://waterlan.home.xs4all.nl/
 Vendor:       Erwin Waterlander
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      5.2.4
-Release:      20130829
+Version:      5.2.5
+Release:      20140830
 
 #   list of sources
-Source0:      http://www.xs4all.nl/~waterlan/wcd-%{version}-src.tar.gz
+Source0:      http://waterlan.home.xs4all.nl/wcd-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
@@ -71,11 +71,11 @@ PreReq:       ncurses
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
         src/wcd.exe $RPM_BUILD_ROOT%{l_prefix}/bin/wcd
     %{l_shtool} install -c -m 644 \
-        doc/wcd.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat1/wcd.1
+        src/man/man1/wcd.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/wcd.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
