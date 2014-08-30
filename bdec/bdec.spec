@@ -24,18 +24,18 @@
 #   package information
 Name:         bdec
 Summary:      Generator for Binary Decoding
-URL:          http://www.hl.id.au/projects/bdec/
+URL:          http://www.protocollogic.com/
 Vendor:       Henry Ludemann
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      LGPL
-Version:      0.7.2
-Release:      20110711
+Version:      0.8.0
+Release:      20140830
 
 #   list of sources
-Source0:      http://www.hl.id.au/projects/bdec/files/bdec-%{version}.tar.gz
+Source0:      http://www.protocollogic.com/files/bdec-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
 %track
     prog bdec = {
         version   = %{version}
-        url       = http://www.hl.id.au/projects/bdec/
+        url       = http://www.protocollogic.com/
         regex     = bdec-(__VER__)\.tar\.gz
     }
 
