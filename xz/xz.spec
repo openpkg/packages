@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20130824
+Release:      20140830
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog xz = {
         version   = %{V_dist}
         url       = http://tukaani.org/xz/
-        regex     = xz-(__VER__(?:beta)?)\.tar\.gz
+        regex     = xz-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
