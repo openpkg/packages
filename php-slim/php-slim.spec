@@ -21,11 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg    1.6.2
-%define       V_tarball 1.6.2-0-gaa7e919
-%define       V_subdir  3111718
-
 #   package information
 Name:         php-slim
 Summary:      PHP REST Framework
@@ -36,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      %{V_opkg}
-Release:      20120608
+Version:      2.4.3
+Release:      20140830
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/slim/codeguy-Slim-%{V_tarball}.tar.gz
+Source0:      https://github.com/codeguy/Slim/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -60,7 +55,7 @@ PreReq:       apache-php::with_mcrypt = yes
     }
 
 %prep
-    %setup -q -n codeguy-Slim-%{V_subdir}
+    %setup -q -n Slim-%{version}
 
 %build
 
