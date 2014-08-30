@@ -41,9 +41,15 @@
 %define       V_patch15 20140629
 %define       V_patch16 20140705
 %define       V_patch17 20140712
+%define       V_patch18 20140719
+%define       V_patch19 20140726
+%define       V_patch20 20140802
+%define       V_patch21 20140809
+%define       V_patch22 20140816
+%define       V_patch23 20140823
 %define       V_patchB  %{V_patch0}
-%define       V_patchL  %{V_patch17}
-%define       V_patches 17
+%define       V_patchL  %{V_patch23}
+%define       V_patches 23
 
 #   package information
 Name:         ncurses
@@ -56,7 +62,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20140719
+Release:      20140830
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -78,6 +84,12 @@ Patch14:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch15:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch15}.patch.gz
 Patch16:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch16}.patch.gz
 Patch17:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch17}.patch.gz
+Patch18:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch18}.patch.gz
+Patch19:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch19}.patch.gz
+Patch20:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch20}.patch.gz
+Patch21:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch21}.patch.gz
+Patch22:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch22}.patch.gz
+Patch23:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch23}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
