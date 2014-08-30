@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT-style
-Version:      1.4
-Release:      20130119
+Version:      1.8
+Release:      20140830
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/autorevision/autorevision-%{version}.tgz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 755 \
-        autorevision $RPM_BUILD_ROOT%{l_prefix}/bin/
+        autorevision.sh $RPM_BUILD_ROOT%{l_prefix}/bin/autorevision
     %{l_shtool} install -c -m 644 \
         autorevision.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
