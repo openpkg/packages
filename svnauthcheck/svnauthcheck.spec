@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      1.0.14
-Release:      20120705
+Version:      1.0.15
+Release:      20140830
 
 #   list of sources
 Source0:      https://svn.id.ethz.ch/files/svnauthcheck-%{version}.tar.gz
