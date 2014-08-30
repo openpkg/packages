@@ -21,25 +21,21 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_sbt  0.11.0
-%define       V_git  f38f599
-
 #   package information
 Name:         sbt
 Summary:      Simple Build Tool
-URL:          https://github.com/harrah/xsbt/
+URL:          https://github.com/sbt/sbt
 Vendor:       Mark Harrah
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      %{V_sbt}
-Release:      20110925
+Version:      0.13.5
+Release:      20140830
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/sbt/sbt-launch-%{V_sbt}.jar
+Source0:      http://download.openpkg.org/components/versioned/sbt/sbt-launch-%{version}.jar
 Source1:      sbt.sh
 
 #   build information
@@ -52,9 +48,9 @@ PreReq:       java, JAVA-JDK
 
 %track
     prog sbt = {
-        version   = %{V_sbt}
-        url       = https://github.com/harrah/xsbt/downloads
-        regex     = /zipball/v(\d+\.\d+\.\d+)
+        version   = %{version}
+        url       = https://github.com/sbt/sbt/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
@@ -70,7 +66,7 @@ PreReq:       java, JAVA-JDK
         %{SOURCE sbt.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sbt
     %{l_shtool} install -c -m 644 \
-        %{SOURCE sbt-launch-%{V_sbt}.jar} \
+        %{SOURCE sbt-launch-%{version}.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/sbt/sbt.jar
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
