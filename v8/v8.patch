@@ -1,6 +1,6 @@
 Index: build/all.gyp
---- build/all.gyp.orig	2014-08-24 20:23:06.301344000 +0200
-+++ build/all.gyp	2014-08-24 20:28:47.391317727 +0200
+--- build/all.gyp.orig	2014-08-29 02:04:38.000000000 +0200
++++ build/all.gyp	2014-08-30 17:06:23.281581698 +0200
 @@ -8,13 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -17,8 +17,8 @@ Index: build/all.gyp
        'conditions': [
          ['component!="shared_library"', {
 Index: src/base/platform/platform-freebsd.cc
---- src/base/platform/platform-freebsd.cc.orig	2014-08-24 13:34:17.000000000 +0200
-+++ src/base/platform/platform-freebsd.cc	2014-08-24 20:23:06.301344850 +0200
+--- src/base/platform/platform-freebsd.cc.orig	2014-08-29 02:04:38.000000000 +0200
++++ src/base/platform/platform-freebsd.cc	2014-08-30 17:06:23.281581698 +0200
 @@ -131,14 +131,14 @@
      addr_buffer[0] = '0';
      addr_buffer[1] = 'x';
@@ -52,9 +52,9 @@ Index: src/base/platform/platform-freebsd.cc
      buffer[bytes_read] = 0;
      // Ignore mappings that are not executable.
 Index: src/base/platform/platform-posix.cc
---- src/base/platform/platform-posix.cc.orig	2014-08-24 13:34:17.000000000 +0200
-+++ src/base/platform/platform-posix.cc	2014-08-24 20:23:06.301344850 +0200
-@@ -30,6 +30,9 @@
+--- src/base/platform/platform-posix.cc.orig	2014-08-29 02:04:38.000000000 +0200
++++ src/base/platform/platform-posix.cc	2014-08-30 17:09:07.811281486 +0200
+@@ -31,6 +31,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
  #endif
@@ -62,22 +62,22 @@ Index: src/base/platform/platform-posix.cc
 +#include <sys/thr.h>
 +#endif
  
- #include <arpa/inet.h>
- #include <netdb.h>
-@@ -323,6 +326,10 @@
- int OS::GetCurrentThreadId() {
- #if defined(ANDROID)
+ #undef MAP_TYPE
+ 
+@@ -255,6 +258,10 @@
    return static_cast<int>(syscall(__NR_gettid));
+ #elif defined(SYS_gettid)
+   return static_cast<int>(syscall(SYS_gettid));
 +#elif defined(__FreeBSD__)
 +  long lwpid;
 +  thr_self(&lwpid);
 +  return static_cast<int>(lwpid);
  #else
-   return static_cast<int>(syscall(SYS_gettid));
- #endif  // defined(ANDROID)
+   // PNaCL doesn't have a way to get an integral thread ID, but it doesn't
+   // really matter, because we only need it in PerfJitLogger::LogRecordedBuffer.
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2014-08-24 13:34:17.000000000 +0200
-+++ tools/gyp/v8.gyp	2014-08-24 20:23:06.301344850 +0200
+--- tools/gyp/v8.gyp.orig	2014-08-29 02:04:38.000000000 +0200
++++ tools/gyp/v8.gyp	2014-08-30 17:06:23.291303230 +0200
 @@ -297,6 +297,9 @@
          '../..',
        ],
