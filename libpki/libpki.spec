@@ -24,15 +24,15 @@
 #   package information
 Name:         libpki
 Summary:      Public-Key Infrastructure (PKI) Library
-URL:          http://www.openca.org/projects/libpki/
+URL:          https://pki.openca.org/projects/libpki/
 Vendor:       Massimiliano Pala
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      0.8.1
-Release:      20130923
+Version:      0.8.7
+Release:      20140830
 
 #   package options
 %option       with_ldap   no
@@ -46,8 +46,8 @@ Patch0:       libpki.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  openssl, libxml, xmlsec
-PreReq:       openssl, libxml, xmlsec
+BuildPreReq:  openssl, libxml
+PreReq:       openssl, libxml
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
 PreReq:       openldap
@@ -82,7 +82,7 @@ PreReq:       mysql
 %track
     prog libpki = {
         version   = %{version}
-        url       = http://www.openca.org/projects/libpki/sources.shtml
+        url       = https://pki.openca.org/projects/libpki/
         regex     = libpki-(__VER__)\.tar\.gz
     }
 
@@ -103,7 +103,6 @@ PreReq:       mysql
         --enable-openssl-engine \
         --enable-ecdsa \
         --with-xml2-prefix=%{l_prefix} \
-        --with-xmlsec-prefix=%{l_prefix} \
 %if "%{with_ldap}" == "yes"
         --enable-ldap \
         --with-ldap-prefix=%{l_prefix} \
@@ -122,7 +121,6 @@ PreReq:       mysql
 %else
         --disable-pg \
 %endif
-        --disable-p11 \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

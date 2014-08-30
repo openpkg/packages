@@ -1,7 +1,32 @@
 Index: configure
---- configure.orig	2012-02-18 02:04:49.000000000 +0100
-+++ configure	2013-04-28 14:03:16.083622257 +0200
-@@ -13993,6 +13993,11 @@
+--- configure.orig	2014-08-10 00:00:47.000000000 +0200
++++ configure	2014-08-30 16:23:21.741316760 +0200
+@@ -2524,23 +2524,19 @@
+   *i386)
+     mybits="32"
+     ;;
+-  *86_64)
++  *86_64|*amd64*)
+     mybits="64"
+-    mybits_install="64"
+     ;;
+   *sparc*)
+     mybits="64"
+-    mybits_install="64"
+     is_sparc="yes"
+     ;;
+   *aix*)
+     mybits="64"
+-    mybits_install="64"
+     is_aix="yes"
+     ;;
+   *powerpc*)
+     mybits="64"
+-    mybits_install="64"
+     is_aix="yes"
+     ;;
+   *)
+@@ -15256,6 +15252,11 @@
  		enablemysql=no
  	fi
  
@@ -13,7 +38,7 @@ Index: configure
     if ! [ "${enablemysql}" = "no" ] ; then
  
  
-@@ -14161,6 +14166,11 @@
+@@ -15430,6 +15431,11 @@
  		enablepg=no
  	fi
  
@@ -25,18 +50,35 @@ Index: configure
     if ! [ "${enablepg}" = "no" ] ; then
  
  # Check whether --with-pg-prefix was given.
+Index: contrib/libpki.spec
+Index: src/libpki/net/sock.h
+--- src/libpki/net/sock.h.orig	2014-08-10 00:00:47.000000000 +0200
++++ src/libpki/net/sock.h	2014-08-30 16:12:11.561341019 +0200
+@@ -15,12 +15,9 @@
+ #ifndef __OPENCA_SOCK_WRAP_H
+ #define __OPENCA_SOCK_WRAP_H
+ 
+-#ifdef HAVE_SYS_SOCKET_H
+ # include <sys/select.h>
+-#else
+ # include <sys/types.h>
+ # include <sys/socket.h>
+-#endif
+ 
+ #include <netdb.h>
+ 
 Index: src/net/dns.c
---- src/net/dns.c.orig	2012-02-18 02:04:49.000000000 +0100
-+++ src/net/dns.c	2013-04-28 14:05:40.234185594 +0200
-@@ -244,6 +244,7 @@
- 	int ret = -1;
- 	if (!str) return ret;
+--- src/net/dns.c.orig	2014-08-10 00:00:47.000000000 +0200
++++ src/net/dns.c	2014-08-30 16:12:11.561341019 +0200
+@@ -245,6 +245,7 @@
+ 
+ #ifdef HAVE_LIBRESOLV
  
 +#ifdef HAVE_LIBRESOLV
  	if (strncmp_nocase(str, "AAAA", 4) == 0) {
  		ret = T_AAAA;
  	} else if (strncmp_nocase(str, "A", 1) == 0) {
-@@ -262,6 +263,9 @@
+@@ -263,6 +264,9 @@
  		ret = T_CERT;
  	} else if (strncmp_nocase(str, "ANY", 3) == 0) {
  		ret = T_ANY;
