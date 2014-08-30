@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      20110806
-Release:      20111101
+Version:      2.14
+Release:      20140830
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/shellinabox/shellinabox-%{version}.tar.gz
+Source0:      https://shellinabox.googlecode.com/files/shellinabox-%{version}.tar.gz
 Source1:      rc.shellinabox
 Patch0:       shellinabox.patch
 
@@ -54,12 +54,12 @@ PreReq:       openssl, zlib
 %track
     prog shellinabox = {
         version   = %{version}
-        url       = http://code.google.com/p/shellinabox/downloads/list
+        url       = https://code.google.com/p/shellinabox/downloads/list
         regex     = shellinabox-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n shellinabox
+    %setup -q
     %patch -p0
 
 %build
