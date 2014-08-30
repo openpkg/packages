@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      1.7
-Release:      20130116
+Version:      1.9
+Release:      20140830
 
 #   list of sources
-Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.bz2
+Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -49,11 +49,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog ansifilter = {
         version   = %{version}
         url       = http://www.andre-simon.de/zip/download.html
-        regex     = ansifilter-(__VER__)\.tar\.bz2
+        regex     = ansifilter-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n ansifilter
+    %setup -q
 
 %build
     %{l_make} %{l_mflags}
