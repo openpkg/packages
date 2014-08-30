@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      BSD-style
-Version:      1.0
-Release:      20120103
+Version:      1.1
+Release:      20140830
 
 #   list of sources
 Source0:      http://www.w3.org/Tools/eot-utils/eot-utilities-%{version}.tar.gz
