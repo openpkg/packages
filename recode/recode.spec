@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      3.6
-Release:      20140301
+Release:      20140830
 
 #   list of sources
 Source0:      https://github.com/pinard/Recode/archive/v%{version}.tar.gz
@@ -48,8 +48,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog recode = {
         version   = %{version}
-        url       = http://ftp.gnu.org/gnu/recode/
-        regex     = recode-(__VER__)\.tar\.gz
+        url       = https://github.com/pinard/Recode/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
