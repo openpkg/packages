@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Open Source
-Version:      1.2.0
-Release:      20121110
+Version:      1.2.1
+Release:      20140830
 
 #   list of sources
-Source0:      http://cloud.github.com/downloads/SpringSource/rest-shell/rest-shell-%{version}.RELEASE.tar.gz
+Source0:      https://github.com/downloads/spring-projects/rest-shell/rest-shell-%{version}.RELEASE.tar.gz
 Source1:      restshell.sh
 
 #   build information
