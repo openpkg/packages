@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_pydns         2.3.6
-%define       V_dnspython     1.10.0
+%define       V_dnspython     1.11.1
 %define       V_twisted_major 14.0
 %define       V_twisted_minor 0
 %define       V_celery_v      2.0.0
@@ -34,7 +34,7 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.42
 %define       V_netaddr       0.7.12
-%define       V_autobahn      0.8.10
+%define       V_autobahn      0.8.15
 
 #   package information
 Name:         python-net
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20140710
+Release:      20140830
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
