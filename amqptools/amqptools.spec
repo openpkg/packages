@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      20140706
-Release:      20140706
+Release:      20140830
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/amqptools/amqptools-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       rabbitmq-c, openssl
 %track
     prog amqptools = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/ampqtools/
+        url       = http://download.openpkg.org/components/versioned/amqptools/
         regex     = amqptools-(__VER__)\.tar\.gz
     }
 
