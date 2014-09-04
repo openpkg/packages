@@ -24,12 +24,12 @@
 #   package versions
 %define       V_wordpress                  3.9
 %define       V_plugin_dbmanager           2.70
-%define       V_plugin_pagenavi            2.85
+%define       V_plugin_pagenavi            2.86
 %define       V_plugin_polls               2.66
 %define       V_plugin_postviews           1.67
 %define       V_plugin_print               2.53
 %define       V_plugin_relativedate        1.50
-%define       V_plugin_ban                 1.62
+%define       V_plugin_ban                 1.63
 %define       V_plugin_bela                1.5
 %define       V_plugin_stats               1.8.6
 %define       V_plugin_peterantispam       3.2.2
@@ -72,7 +72,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20140903
+Release:      20140904
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
