@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_llvm      3.4.2
-%define       V_cfe       3.4.2
-%define       V_crt       3.4
+%define       V_llvm      3.5.0
+%define       V_cfe       3.5.0
+%define       V_crt       3.5.0
 
 #   package information
 Name:         llvm
@@ -37,12 +37,12 @@ Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
 Version:      %{V_llvm}
-Release:      20140824
+Release:      20140905
 
 #   list of sources
-Source0:      http://llvm.org/releases/%{version}/llvm-%{V_llvm}.src.tar.gz
-Source1:      http://llvm.org/releases/%{version}/cfe-%{V_cfe}.src.tar.gz
-Source2:      http://llvm.org/releases/%{version}/compiler-rt-%{V_crt}.src.tar.gz
+Source0:      http://llvm.org/releases/%{version}/llvm-%{V_llvm}.src.tar.xz
+Source1:      http://llvm.org/releases/%{version}/cfe-%{V_cfe}.src.tar.xz
+Source2:      http://llvm.org/releases/%{version}/compiler-rt-%{V_crt}.src.tar.xz
 Patch0:       llvm.patch
 
 #   build information
@@ -79,7 +79,7 @@ PreReq:       libexecinfo
     %setup -q -n llvm-%{V_llvm}.src -T -D -a 1
     %setup -q -n llvm-%{V_llvm}.src -T -D -a 2
     mv cfe-%{V_cfe}.src tools/clang
-    mv compiler-rt-%{V_crt} projects/compiler-rt
+    mv compiler-rt-%{V_crt}.src projects/compiler-rt
     %patch -p0
 
 %build
