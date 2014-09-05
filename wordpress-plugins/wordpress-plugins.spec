@@ -60,6 +60,7 @@
 %define       V_plugin_wpseo               1.5.5.3
 %define       V_plugin_wpsso               2.6.2.2
 %define       V_plugin_contactform7        3.9.1
+%define       V_plugin_yarpp               4.2.2
 
 #   package information
 Name:         wordpress-plugins
@@ -112,6 +113,7 @@ Source34:     http://downloads.wordpress.org/plugin/ml-slider.%{V_plugin_metasli
 Source35:     http://downloads.wordpress.org/plugin/wordpress-seo.%{V_plugin_wpseo}.zip
 Source36:     http://downloads.wordpress.org/plugin/wpsso.%{V_plugin_wpsso}.zip
 Source37:     http://downloads.wordpress.org/plugin/contact-form-7.%{V_plugin_contactform7}.zip
+Source38:     http://downloads.wordpress.org/plugin/yet-another-related-posts-plugin.%{V_plugin_yarpp}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -316,6 +318,11 @@ PreReq:       apache-php::with_mhash = yes
         url       = https://wordpress.org/plugins/contact-form-7/
         regex     = contact-form-7\.(__VER__)\.zip
     }
+    prog wordpress-plugins:yarpp = {
+        version   = %{V_plugin_yarpp}
+        url       = http://wordpress.org/plugins/yet-another-related-posts-plugin/
+        regex     = yet-another-related-posts-plugin\.(__VER__)\.zip
+    }
 
 %prep
     %setup -q -T -c
@@ -356,6 +363,7 @@ PreReq:       apache-php::with_mhash = yes
     %setup -q -T -D -a 35
     %setup -q -T -D -a 36
     %setup -q -T -D -a 37
+    %setup -q -T -D -a 38
 
 %build
     mv "download-manager/icon/Box Download.png"       download-manager/icon/Box-Download.png
@@ -405,7 +413,8 @@ PreReq:       apache-php::with_mhash = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/ml-slider \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wordpress-seo \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wpsso \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/contact-form-7
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/contact-form-7 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/yet-another-related-posts-plugin
     cp -rp wp-dbmanager/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wp-dbmanager/
     cp -rp wp-pagenavi/* \
@@ -480,6 +489,8 @@ PreReq:       apache-php::with_mhash = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wpsso/
     cp -rp contact-form-7/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/contact-form-7/
+    cp -rp yet-another-related-posts-plugin/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/yet-another-related-posts-plugin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
