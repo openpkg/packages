@@ -1,6 +1,6 @@
-Index: EV-4.15/Makefile.PL
---- EV-4.15/Makefile.PL.orig	2009-02-06 21:17:11 +0100
-+++ EV-4.15/Makefile.PL	2009-02-15 10:11:40 +0100
+Index: EV-4.17/Makefile.PL
+--- EV-4.17/Makefile.PL.orig	2013-08-01 04:08:54.000000000 +0200
++++ EV-4.17/Makefile.PL	2014-09-06 08:36:27.752534901 +0200
 @@ -4,7 +4,9 @@
  use Config;
  use ExtUtils::MakeMaker;
@@ -12,7 +12,7 @@ Index: EV-4.15/Makefile.PL
     print <<EOF;
  
  ***
-@@ -243,10 +245,10 @@
+@@ -284,10 +286,10 @@
                 . "libev/ev.c libev/ev.h libev/ev_epoll.c libev/ev_select.c libev/ev_kqueue.c libev/ev_poll.c "
                 . "libev/ev_vars.h libev/ev_wrap.h",
      },
@@ -24,21 +24,21 @@ Index: EV-4.15/Makefile.PL
 +    LIBS => ["-L../.libs -lev", $LIBS],
      PREREQ_PM => {
         @anyevent,
-     },
-@@ -255,13 +257,13 @@
-     		    'EV.pm'		=> '$(INST_LIBDIR)/EV.pm',
-     		    'EV/EVAPI.h'	=> '$(INST_LIBDIR)/EV/EVAPI.h',
-     		    'EV/MakeMaker.pm'	=> '$(INST_LIBDIR)/EV/MakeMaker.pm',
--    		    'libev/ev.h'	=> '$(INST_LIBDIR)/EV/ev.h',
--    		    'libev/ev.pod'	=> '$(INST_LIBDIR)/EV/libev.pod',
-+    		    '../ev.h'	=> '$(INST_LIBDIR)/EV/ev.h',
-+    		    '../ev.pod'	=> '$(INST_LIBDIR)/EV/libev.pod',
+        "common::sense" => 0,
+@@ -297,13 +299,13 @@
+ 		    'EV.pm'		=> '$(INST_LIB)/EV.pm',
+ 		    'EV/EVAPI.h'	=> '$(INST_LIB)/EV/EVAPI.h',
+ 		    'EV/MakeMaker.pm'	=> '$(INST_LIB)/EV/MakeMaker.pm',
+-		    'libev/ev.h'	=> '$(INST_LIB)/EV/ev.h',
+-		    'libev/ev.pod'	=> '$(INST_LIB)/EV/libev.pod',
++   		    '../ev.h'	=> '$(INST_LIB)/EV/ev.h',
++   		    '../ev.pod'	=> '$(INST_LIB)/EV/libev.pod',
                   },
      MAN3PODS => {
                      'EV.pm'           => '$(INST_MAN3DIR)/EV.$(MAN3EXT)',
                      'EV/MakeMaker.pm' => '$(INST_MAN3DIR)/EV::MakeMaker.$(MAN3EXT)',
 -                    'libev/ev.pod'    => '$(INST_MAN3DIR)/EV::libev.$(MAN3EXT)',
-+                    '../ev.pod'    => '$(INST_MAN3DIR)/EV::libev.$(MAN3EXT)',
++                    '../ev.pod'       => '$(INST_MAN3DIR)/EV::libev.$(MAN3EXT)',
                  },
  );
  
