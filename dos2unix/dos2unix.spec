@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Charset
 License:      GPL
-Version:      6.0.6
-Release:      20140830
+Version:      7.0
+Release:      20140911
 
 #   list of sources
 Source0:      http://waterlan.home.xs4all.nl/dos2unix/dos2unix-%{version}.tar.gz
