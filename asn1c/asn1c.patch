@@ -1,23 +1,23 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-03-26 07:51:51.000000000 +0100
-+++ Makefile.in	2013-03-26 20:40:10.964754763 +0100
-@@ -248,10 +248,10 @@
+--- Makefile.in.orig	2014-09-11 17:42:18.291431000 +0200
++++ Makefile.in	2014-09-11 18:19:41.031222634 +0200
+@@ -254,10 +254,10 @@
  SUBDIRS = \
  	libasn1parser libasn1fix	\
  	libasn1print libasn1compiler	\
--	skeletons examples tests	\
+-	skeletons examples \
 +	skeletons \
  	doc asn1c
  
 -docsdir = $(datadir)/doc/asn1c
 +docsdir = $(datadir)/asn1c/doc
  docs_DATA = README FAQ COPYING ChangeLog BUGS TODO
- EXTRA_DIST = asn1c.spec.in FAQ BUGS MANIFEST
+ EXTRA_DIST = asn1c.spec.in FAQ BUGS MANIFEST tests/
  CLEANFILES = asn1c.spec
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2013-03-26 07:51:50.000000000 +0100
-+++ doc/Makefile.in	2013-03-26 20:40:25.425676849 +0100
-@@ -229,7 +229,7 @@
+--- doc/Makefile.in.orig	2014-09-10 21:08:06.000000000 +0200
++++ doc/Makefile.in	2014-09-11 17:42:18.291431014 +0200
+@@ -235,7 +235,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
  SUBDIRS = docsrc
