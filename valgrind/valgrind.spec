@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_valgrind      3.9.0
-%define       V_valgrind_bsd  3.8.0
+%define       V_valgrind      3.10.0
+%define       V_valgrind_bsd  3.8.1
 
 #   package information
 Name:         valgrind
@@ -36,11 +36,11 @@ Class:        EVAL
 Group:        Debugging
 License:      Development
 Version:      %{V_valgrind}
-Release:      20131101
+Release:      20140912
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{V_valgrind}.tar.bz2
-Source1:      http://cdn.bitbucket.org/stass/valgrind-freebsd/downloads/valgrind-freebsd-%{V_valgrind_bsd}.tar.bz2
+Source1:      http://mirror.shatow.net/freebsd/valgrind/valgrind-freebsd-%{V_valgrind_bsd}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
