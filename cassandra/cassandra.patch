@@ -1,7 +1,7 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2014-05-21 12:21:34.000000000 +0200
-+++ bin/cassandra.in.sh	2014-05-30 09:25:39.374804148 +0200
-@@ -15,28 +15,28 @@
+--- bin/cassandra.in.sh.orig	2014-09-12 19:11:34.302133000 +0200
++++ bin/cassandra.in.sh	2014-09-12 19:21:02.162158346 +0200
+@@ -15,19 +15,19 @@
  # limitations under the License.
  
  if [ "x$CASSANDRA_HOME" = "x" ]; then
@@ -24,7 +24,8 @@ Index: bin/cassandra.in.sh
 +#cassandra_bin="$cassandra_bin:$CASSANDRA_HOME/build/classes/thrift"
  #cassandra_bin="$cassandra_home/build/cassandra.jar"
  
- # JAVA_HOME can optionally be set here
+ # the default location for commitlogs, sstables, and saved caches
+@@ -38,9 +38,9 @@
  #JAVA_HOME=/usr/local/jdk6
  
  # The java classpath (required)
@@ -37,51 +38,58 @@ Index: bin/cassandra.in.sh
  done
  
 Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2014-05-30 09:25:39.384583000 +0200
-+++ conf/cassandra-env.sh	2014-05-30 09:29:19.174887204 +0200
-@@ -168,7 +168,7 @@
+--- conf/cassandra-env.sh.orig	2014-09-12 19:11:34.311307000 +0200
++++ conf/cassandra-env.sh	2014-09-12 19:21:36.581669613 +0200
+@@ -173,7 +173,7 @@
  JVM_OPTS="$JVM_OPTS -ea"
  
  # add the jamm javaagent
--JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/jamm-0.2.5.jar"
-+JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/cassandra/jamm-0.2.5.jar"
+-JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/jamm-0.2.6.jar"
++JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/cassandra/jamm-0.2.6.jar"
  
  # some JVMs will fill up their heap when accessed via JMX, see CASSANDRA-6541
  JVM_OPTS="$JVM_OPTS -XX:+CMSClassUnloadingEnabled"
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2014-05-21 12:21:34.000000000 +0200
-+++ conf/cassandra.yaml	2014-05-30 09:25:39.395082107 +0200
-@@ -94,10 +94,10 @@
+--- conf/cassandra.yaml.orig	2014-09-12 19:11:34.311307000 +0200
++++ conf/cassandra.yaml	2014-09-12 19:33:43.711356436 +0200
+@@ -95,13 +95,13 @@
  # will spread data evenly across them, subject to the granularity of
  # the configured compaction strategy.
- data_file_directories:
--    - /var/lib/cassandra/data
+ # If not set, the default directory is $CASSANDRA_HOME/data/data.
+-# data_file_directories:
+-#     - /var/lib/cassandra/data
++data_file_directories:
 +    - @l_prefix@/var/cassandra/db/data
  
- # commit log
--commitlog_directory: /var/lib/cassandra/commitlog
+ # commit log.  when running on magnetic HDD, this should be a
+ # separate spindle than the data directories.
+ # If not set, the default directory is $CASSANDRA_HOME/data/commitlog.
+-# commitlog_directory: /var/lib/cassandra/commitlog
 +commitlog_directory: @l_prefix@/var/cassandra/db/commitlog
  
  # policy for data disk failures:
  # stop_paranoid: shut down gossip and Thrift even for single-sstable errors.
-@@ -181,7 +181,7 @@
- # memory_allocator: NativeAllocator
+@@ -212,7 +212,7 @@
  
  # saved caches
--saved_caches_directory: /var/lib/cassandra/saved_caches
+ # If not set, the default directory is $CASSANDRA_HOME/data/saved_caches.
+-# saved_caches_directory: /var/lib/cassandra/saved_caches
 +saved_caches_directory: @l_prefix@/var/cassandra/db/saved_caches
  
  # commitlog_sync may be either "periodic" or "batch." 
  # When in batch mode, Cassandra won't ack writes until the commit log
-Index: conf/log4j-server.properties
---- conf/log4j-server.properties.orig	2014-05-21 12:21:34.000000000 +0200
-+++ conf/log4j-server.properties	2014-05-30 09:25:39.395082107 +0200
-@@ -32,7 +32,7 @@
- log4j.appender.R.layout=org.apache.log4j.PatternLayout
- log4j.appender.R.layout.ConversionPattern=%5p [%t] %d{ISO8601} %F (line %L) %m%n
- # Edit the next line to point to your logs directory
--log4j.appender.R.File=/var/log/cassandra/system.log
-+log4j.appender.R.File=@l_prefix@/var/cassandra/log/cassandra.system.log
- 
- # Application logging options
- #log4j.logger.org.apache.cassandra=DEBUG
+Index: conf/logback.xml
+--- conf/logback.xml.orig	2014-09-07 15:29:54.000000000 +0200
++++ conf/logback.xml	2014-09-12 19:12:54.741431182 +0200
+@@ -20,9 +20,9 @@
+ <configuration scan="true">
+   <jmxConfigurator />
+   <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+-    <file>${cassandra.logdir}/system.log</file>
++    <file>@l_prefix@/var/cassandra/log/cassandra.system.log</file>
+     <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+-      <fileNamePattern>${cassandra.logdir}/system.log.%i.zip</fileNamePattern>
++      <fileNamePattern>@l_prefix@/var/cassandra/log/cassandra.system.log.%i.zip</fileNamePattern>
+       <minIndex>1</minIndex>
+       <maxIndex>20</maxIndex>
+     </rollingPolicy>
