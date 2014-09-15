@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.8.4
-%define       V_dist 0.8.4
+%define       V_opkg 0.8.5
+%define       V_dist 0.8.5
 
 #   package information
 Name:         goaccess
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140909
+Release:      20140915
 
 #   list of sources
 Source0:      http://tar.goaccess.prosoftcorp.com/goaccess-%{V_dist}.tar.gz
