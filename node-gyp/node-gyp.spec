@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_node_gyp      1.0.1
-%define       V_node_gyp_snap 20140801
+%define       V_node_gyp      1.0.2
+%define       V_node_gyp_snap 20140915
 
 #   package information
 Name:         node-gyp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_node_gyp}
-Release:      20140802
+Release:      20140915
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-gyp/node-gyp-%{V_node_gyp}-%{V_node_gyp_snap}.tar.gz
