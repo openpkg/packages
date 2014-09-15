@@ -1,19 +1,21 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-06-30 15:17:56.000000000 +0200
-+++ Makefile.in	2013-08-24 14:40:34.499104263 +0200
-@@ -399,7 +399,7 @@
+--- Makefile.in.orig	2014-09-15 08:43:49.596051000 +0200
++++ Makefile.in	2014-09-15 08:45:14.175632077 +0200
+@@ -406,8 +406,8 @@
+ 
  # Use -n to prevent gzip from adding a timestamp to the .gz headers.
  GZIP_ENV = -9n
- DIST_SUBDIRS = lib src po tests debug
+-DIST_SUBDIRS = lib src po tests debug
 -SUBDIRS = $(am__append_1) src po tests
++DIST_SUBDIRS = lib src
 +SUBDIRS = $(am__append_1) src
- dist_doc_DATA = \
- 	AUTHORS \
- 	COPYING \
+ @COND_DOC_TRUE@dist_doc_DATA = \
+ @COND_DOC_TRUE@	AUTHORS \
+ @COND_DOC_TRUE@	COPYING \
 Index: configure
---- configure.orig	2013-06-30 15:17:54.000000000 +0200
-+++ configure	2013-08-24 14:41:02.379058276 +0200
-@@ -18055,27 +18055,7 @@
+--- configure.orig	2014-09-14 18:40:19.000000000 +0200
++++ configure	2014-09-15 08:43:49.596051622 +0200
+@@ -18174,27 +18174,7 @@
  	#     don't seem so useful here; at least the last one gives some
  	#     warnings which are not bugs.
  	for NEW_FLAG in \
