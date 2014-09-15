@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_yo      1.2.0
-%define       V_yo_snap 20140713
+%define       V_yo      1.2.1
+%define       V_yo_snap 20140915
 
 #   package information
 Name:         yo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_yo}
-Release:      20140713
+Release:      20140915
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yeoman/yo-%{V_yo}-%{V_yo_snap}.tar.gz
