@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      Open Source
-Version:      3.72
-Release:      20140901
+Version:      3.73
+Release:      20140915
 
 #   list of sources
 Source0:      http://pwhois.org/dl/index.who?file=lft-%{version}.tar.gz
