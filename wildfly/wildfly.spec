@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20140602
+Release:      20140916
 
 #   list of sources
 Source0:      http://download.jboss.org/wildfly/%{V_dist}/wildfly-%{V_dist}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       java, JAVA-JDK
     prog wildfly = {
         version   = %{V_dist}
         url       = http://wildfly.org/downloads/
-        regex     = wildfly-(__VER__)\.tar\.gz
+        regex     = wildfly-(\d+\.\d+\.\d+(\.Final)?)\.tar\.gz
     }
 
 %prep
