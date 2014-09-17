@@ -1,31 +1,31 @@
 Index: cfssljson/cfssljson.go
---- cfssljson/cfssljson.go.orig	2014-07-12 13:04:59.000000000 +0200
-+++ cfssljson/cfssljson.go	2014-07-12 13:35:04.545997296 +0200
-@@ -51,15 +51,15 @@
+--- cfssljson/cfssljson.go.orig	2014-09-17 22:31:45.049483000 +0200
++++ cfssljson/cfssljson.go	2014-09-17 22:32:44.489527723 +0200
+@@ -84,15 +84,15 @@
  	}
  
  	if contents, ok := input["cert"]; ok {
--		writeFile(baseName+".pem", contents, 0644)
-+		writeFile(baseName+".crt", contents, 0644)
+-		writeFile(baseName+".pem", contents.(string), 0644)
++		writeFile(baseName+".crt", contents.(string), 0644)
  	} else if contents, ok = input["certificate"]; ok {
--		writeFile(baseName+".pem", contents, 0644)
-+		writeFile(baseName+".crt", contents, 0644)
+-		writeFile(baseName+".pem", contents.(string), 0644)
++		writeFile(baseName+".crt", contents.(string), 0644)
  	}
  
  	if contents, ok := input["key"]; ok {
--		writeFile(baseName+"-key.pem", contents, 0600)
-+		writeFile(baseName+".key", contents, 0600)
+-		writeFile(baseName+"-key.pem", contents.(string), 0600)
++		writeFile(baseName+".key", contents.(string), 0600)
  	} else if contents, ok = input["private_key"]; ok {
--		writeFile(baseName+"-key.pem", contents, 0600)
-+		writeFile(baseName+".key", contents, 0600)
+-		writeFile(baseName+"-key.pem", contents.(string), 0600)
++		writeFile(baseName+".key", contents.(string), 0600)
  	}
  
  	if contents, ok := input["csr"]; ok {
-@@ -69,6 +69,6 @@
+@@ -102,6 +102,6 @@
  	}
  
  	if contents, ok := input["bundle"]; ok {
--		writeFile(baseName+"-bundle.pem", contents, 0644)
-+		writeFile(baseName+"-bundle.crt", contents, 0644)
+-		writeFile(baseName+"-bundle.pem", contents.(string), 0644)
++		writeFile(baseName+"-bundle.crt", contents.(string), 0644)
  	}
  }
