@@ -1,7 +1,32 @@
+Index: Makefile.in
+--- Makefile.in.orig	2014-09-17 13:42:41.000000000 +0200
++++ Makefile.in	2014-09-18 13:05:59.280395929 +0200
+@@ -1264,7 +1264,7 @@
+ 	p11-kit/p11-kit.c \
+ 	$(NULL)
+ 
+-p11_kit_p11_kit_LDADD = \
++p11_kit_p11_kit_LDADD = -static \
+ 	libp11-kit.la \
+ 	libp11-tool.la \
+ 	libp11-common.la \
+Index: common/compat.c
+--- common/compat.c.orig	2014-09-17 09:50:07.000000000 +0200
++++ common/compat.c	2014-09-18 13:10:51.500424515 +0200
+@@ -39,6 +39,9 @@
+  * on older pthreads implementations
+  */
+ #define _XOPEN_SOURCE 700
++#ifdef __FreeBSD__
++#define __BSD_VISIBLE 1
++#endif
+ 
+ #include "compat.h"
+ 
 Index: configure
---- configure.orig	2014-07-04 15:58:03.000000000 +0200
-+++ configure	2014-07-07 19:16:35.469212020 +0200
-@@ -15825,9 +15825,6 @@
+--- configure.orig	2014-09-17 13:42:40.000000000 +0200
++++ configure	2014-09-18 13:05:59.280395929 +0200
+@@ -16007,9 +16007,6 @@
  
  
  
@@ -11,31 +36,10 @@ Index: configure
  
  { $as_echo "$as_me:${as_lineno-$LINENO}: checking for win32" >&5
  $as_echo_n "checking for win32... " >&6; }
-Index: p11-kit/Makefile.in
---- p11-kit/Makefile.in.orig	2014-07-04 15:58:04.000000000 +0200
-+++ p11-kit/Makefile.in	2014-07-07 19:20:54.259114992 +0200
-@@ -455,7 +455,7 @@
- top_srcdir = @top_srcdir@
- with_trust_paths = @with_trust_paths@
- NULL = 
--SUBDIRS = . tests
-+SUBDIRS = . 
- COMMON = $(top_srcdir)/common
- AM_CPPFLAGS = \
- 	-I$(top_srcdir) \
-@@ -561,7 +561,7 @@
- p11_kit_CFLAGS = \
- 	$(NULL)
- 
--p11_kit_LDADD = \
-+p11_kit_LDADD = -static \
- 	libp11-kit.la \
- 	$(top_builddir)/common/libp11-tool.la \
- 	$(top_builddir)/common/libp11-common.la \
 Index: p11-kit/modules.c
---- p11-kit/modules.c.orig	2014-07-04 15:48:45.000000000 +0200
-+++ p11-kit/modules.c	2014-07-07 19:16:35.479225422 +0200
-@@ -67,6 +67,7 @@
+--- p11-kit/modules.c.orig	2014-09-17 09:50:08.000000000 +0200
++++ p11-kit/modules.c	2014-09-18 13:05:59.280395929 +0200
+@@ -68,6 +68,7 @@
  #include <stdlib.h>
  #include <string.h>
  #include <unistd.h>
