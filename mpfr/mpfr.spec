@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20140701
+Release:      20140919
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
@@ -50,6 +50,7 @@ Patch6:       http://www.mpfr.org/mpfr-current/patch07
 Patch7:       http://www.mpfr.org/mpfr-current/patch08
 Patch8:       http://www.mpfr.org/mpfr-current/patch09
 Patch9:       http://www.mpfr.org/mpfr-current/patch10
+Patch10:      mpfr.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -91,6 +92,7 @@ PreReq:       gmp
     %patch -p1 -P 7
     %patch -p1 -P 8
     %patch -p1 -P 9
+    %patch -p0 -P 10
 
 %build
     CC="%{l_cc}" \
