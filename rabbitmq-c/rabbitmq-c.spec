@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MIT
-Version:      0.5.1
-Release:      20140830
+Version:      0.5.2
+Release:      20140921
 
 #   list of sources
 Source0:      https://github.com/alanxz/rabbitmq-c/releases/download/v%{version}/rabbitmq-c-%{version}.tar.gz
