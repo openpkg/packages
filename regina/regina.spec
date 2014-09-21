@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.7
-Release:      20120907
+Version:      3.8.2
+Release:      20140921
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
@@ -70,9 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
+        DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
