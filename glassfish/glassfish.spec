@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      CDDL/GPL
-Version:      4.0
-Release:      20130612
+Version:      4.1
+Release:      20140921
 
 #   list of sources
 Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog glassfish = {
         version   = %{version}
-        url       = http://glassfish.java.net/public/downloadsindex.html
+        url       = https://glassfish.java.net/download.html
         regex     = glassfish-(__VER__)\.zip
     }
 
