@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      1.7.8
-Release:      20140821
+Release:      20140921
 
 #   list of sources
 Source0:      http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-community-%{version}.zip
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog orientdb = {
         version   = %{version}
         url       = http://www.orientechnologies.com/download/
-        regex     = orientdb-community-(__VER__)\.zip
+        regex     = orientdb-community-(\d+\.\d+\.\d+)\.zip
     }
 
 %prep
