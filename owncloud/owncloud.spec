@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      7.0.2
-Release:      20140830
+Release:      20140921
 
 #   package options
 %option       with_ldap  no
@@ -79,7 +79,7 @@ PreReq:       apache-php::with_openldap = yes
 %track
     prog owncloud = {
         version   = %{version}
-        url       = http://owncloud.org/
+        url       = http://owncloud.org/install/
         regex     = owncloud-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
