@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  443
+%define       V_pl  453
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20140913
+Release:      20140921
 
 #   package options
 %option       with_features   normal
@@ -497,6 +497,16 @@ Patch540:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.440
 Patch541:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.441
 Patch542:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.442
 Patch543:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.443
+Patch544:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.434
+Patch545:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.435
+Patch546:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.436
+Patch547:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.437
+Patch548:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.438
+Patch549:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.449
+Patch550:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.450
+Patch551:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.451
+Patch552:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.452
+Patch553:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.453
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
