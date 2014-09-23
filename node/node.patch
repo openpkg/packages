@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2014-07-31 19:24:06.000000000 +0200
-+++ common.gypi	2014-07-31 21:53:29.592524149 +0200
+--- common.gypi.orig	2014-09-17 00:47:52.000000000 +0200
++++ common.gypi	2014-09-23 20:51:51.672661321 +0200
 @@ -170,7 +170,7 @@
          ],
        }],
@@ -21,9 +21,9 @@ Index: common.gypi
            ],
          },
 Index: configure
---- configure.orig	2014-07-31 19:24:06.000000000 +0200
-+++ configure	2014-07-31 21:53:29.592524149 +0200
-@@ -599,9 +599,9 @@
+--- configure.orig	2014-09-17 00:47:52.000000000 +0200
++++ configure	2014-09-23 20:51:51.672661321 +0200
+@@ -604,9 +604,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
    if options.shared_v8_libname:
@@ -36,8 +36,8 @@ Index: configure
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2014-07-15 02:28:29.000000000 +0200
-+++ deps/npm/lib/build.js	2014-07-31 21:53:29.592524149 +0200
+--- deps/npm/lib/build.js.orig	2014-09-20 02:03:20.000000000 +0200
++++ deps/npm/lib/build.js	2014-09-23 20:51:51.672661321 +0200
 @@ -201,7 +201,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
@@ -48,27 +48,21 @@ Index: deps/npm/lib/build.js
    // make sure that the mans are unique.
    // otherwise, if there are dupes, it'll fail with EEXIST
 Index: deps/npm/lib/cache/add-local-tarball.js
---- deps/npm/lib/cache/add-local-tarball.js.orig	2014-07-15 02:28:29.000000000 +0200
-+++ deps/npm/lib/cache/add-local-tarball.js	2014-07-31 21:53:29.592524149 +0200
-@@ -195,13 +195,10 @@
+--- deps/npm/lib/cache/add-local-tarball.js.orig	2014-09-23 20:51:51.672661000 +0200
++++ deps/npm/lib/cache/add-local-tarball.js	2014-09-23 20:53:37.603291617 +0200
+@@ -201,7 +201,7 @@
        if (er) return cb(er)
        var read = fs.createReadStream(tgz)
-       var write = fs.createWriteStream(target)
+       var write = writeStream(target, { mode: npm.modes.file })
 -      var fin = cs.uid && cs.gid ? chown : done
 +      var fin = cs.uid && cs.gid ? done : done
        read.on("error", cb).pipe(write).on("error", cb).on("close", fin)
      })
  
--    function chown () {
--      chownr(root, cs.uid, cs.gid, done)
--    }
-   })
- 
-   function done() {
 Index: deps/npm/lib/cache/add-local.js
---- deps/npm/lib/cache/add-local.js.orig	2014-07-15 02:28:29.000000000 +0200
-+++ deps/npm/lib/cache/add-local.js	2014-07-31 21:53:29.602150022 +0200
-@@ -108,9 +108,7 @@
+--- deps/npm/lib/cache/add-local.js.orig	2014-09-20 02:03:20.000000000 +0200
++++ deps/npm/lib/cache/add-local.js	2014-09-23 20:51:51.672661321 +0200
+@@ -96,9 +96,7 @@
              return cb(er)
            }
  
@@ -80,9 +74,9 @@ Index: deps/npm/lib/cache/add-local.js
        })
      })
 Index: deps/npm/lib/cache/add-remote-git.js
---- deps/npm/lib/cache/add-remote-git.js.orig	2014-07-15 02:28:29.000000000 +0200
-+++ deps/npm/lib/cache/add-remote-git.js	2014-07-31 21:53:29.602150022 +0200
-@@ -158,13 +158,7 @@
+--- deps/npm/lib/cache/add-remote-git.js.orig	2014-09-20 02:03:20.000000000 +0200
++++ deps/npm/lib/cache/add-remote-git.js	2014-09-23 20:51:51.682548839 +0200
+@@ -160,13 +160,7 @@
            log.error("Could not get cache stat")
            return cb(er)
          }
@@ -97,9 +91,9 @@ Index: deps/npm/lib/cache/add-remote-git.js
      }
    }
 Index: deps/npm/lib/cache/get-stat.js
---- deps/npm/lib/cache/get-stat.js.orig	2014-07-15 02:28:29.000000000 +0200
-+++ deps/npm/lib/cache/get-stat.js	2014-07-31 21:53:29.602150022 +0200
-@@ -55,9 +55,6 @@
+--- deps/npm/lib/cache/get-stat.js.orig	2014-09-20 02:03:20.000000000 +0200
++++ deps/npm/lib/cache/get-stat.js	2014-09-23 20:51:51.682548839 +0200
+@@ -57,9 +57,6 @@
  
      if (!made) return cb(er, cacheStat)
  
@@ -111,8 +105,8 @@ Index: deps/npm/lib/cache/get-stat.js
    }
  }
 Index: lib/module.js
---- lib/module.js.orig	2014-07-31 19:24:06.000000000 +0200
-+++ lib/module.js	2014-07-31 21:53:29.602150022 +0200
+--- lib/module.js.orig	2014-09-17 00:47:52.000000000 +0200
++++ lib/module.js	2014-09-23 20:51:51.682548839 +0200
 @@ -508,7 +508,10 @@
      var homeDir = process.env.HOME;
    }
@@ -126,8 +120,8 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: tools/install.py
---- tools/install.py.orig	2014-07-31 19:24:06.000000000 +0200
-+++ tools/install.py	2014-07-31 21:53:29.612228316 +0200
+--- tools/install.py.orig	2014-09-17 00:47:52.000000000 +0200
++++ tools/install.py	2014-09-23 20:51:51.682548839 +0200
 @@ -132,11 +132,6 @@
    if 'true' == variables.get('node_use_dtrace'):
      action(['out/Release/node.d'], 'lib/dtrace/node.d')
