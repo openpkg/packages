@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       9.14
-%define       V_comp       914
+%define       V_real       9.15
+%define       V_comp       915
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20140403
+Release:      20140923
 
 #   package options
 %option       with_a4      yes
@@ -80,7 +80,7 @@ PreReq:       libiconv, libidn
     ( cd ghostscript-%{version}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="-I`pwd`/lcms2/include -I`pwd`/jpeg -I`pwd`/libpng -I`pwd`/zlib -I`pwd`/openjpeg/libopenjpeg -I`pwd`/freetype/include/freetype %{l_cppflags}" \
+      CPPFLAGS="-I`pwd`/lcms2/include -I`pwd`/jpeg -I`pwd`/libpng -I`pwd`/zlib -I`pwd`/openjpeg/src/lib/openjp2 -I`pwd`/freetype/include/freetype %{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
