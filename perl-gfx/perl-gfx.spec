@@ -26,7 +26,7 @@
 %define       V_image_info              1.31
 %define       V_image_size              3.232
 %define       V_postscript              0.06
-%define       V_postscript_simple       0.08
+%define       V_postscript_simple       0.09
 %define       V_postscript_simple_table 1.02
 %define       V_graph_easy              0.75
 %define       V_graph_easy_as_svg       0.23
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140621
+Release:      20140924
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SR/SREZIC/Image-Info-%{V_image_info}.tar.gz
