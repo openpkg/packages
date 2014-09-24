@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
-Version:      1.8.10p3
-Release:      20140508
+Version:      1.8.11
+Release:      20140924
 
 #   package options
 %option       with_fsl    yes
