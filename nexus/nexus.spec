@@ -21,24 +21,28 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg   2.9.1
+%define       V_dist   2.9.1-02
+%define       V_subdir 2.9.1-02
+
 #   package information
 Name:         nexus
 Summary:      Java Artifact Repository Manager
-URL:          http://nexus.sonatype.org/
+URL:          http://www.sonatype.org/nexus/
 Vendor:       Sonatype
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      1.9.2.4
-Release:      20111223
+Version:      %{V_opkg}
+Release:      20140925
 
 #   list of sources
-Source0:      http://nexus.sonatype.org/downloads/nexus-oss-webapp-%{version}-bundle.tar.gz
+Source0:      http://www.sonatype.org/downloads/nexus-%{V_dist}-bundle.tar.gz
 Source1:      nexus.sh
 Source2:      rc.nexus
-Source3:      nexus.txt
 Patch0:       nexus.patch
 
 #   build information
@@ -52,25 +56,20 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %track
     prog nexus = {
-        version   = %{version}
-        url       = http://nexus.sonatype.org/downloads/
-        regex     = nexus-oss-webapp-(__VER__)-bundle\.tar\.gz
+        version   = %{V_opkg}
+        url       = http://www.sonatype.org/nexus/archived
+        regex     = Nexus\s+(__VER__)
     }
 
 %prep
-    %setup -q -n nexus-oss-webapp-%{version}
+    %setup -q -n nexus-%{V_subdir}
     %patch -p0
 
 %build
     #   substitute paths
     %{l_shtool} subst %{l_value -s -a} \
-        conf/classworlds.conf \
-        conf/plexus.properties
-
-    #   re-arrange source tree
-    rm -rf conf/examples
-    cp -rp runtime/apps/nexus/conf/* conf/
-    rm -rf runtime/apps/nexus/conf
+        conf/nexus.properties \
+        nexus/WEB-INF/conf/nexus.properties
 
 %install
     #   create installation hierarchy
@@ -79,13 +78,16 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nexus \
         $RPM_BUILD_ROOT%{l_prefix}/lib/nexus \
+        $RPM_BUILD_ROOT%{l_prefix}/share/nexus \
         $RPM_BUILD_ROOT%{l_prefix}/var/nexus/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nexus/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/nexus/tmp \
         $RPM_BUILD_ROOT%{l_prefix}/var/nexus/work
 
     #   install components
     cp -rp conf/* $RPM_BUILD_ROOT%{l_prefix}/etc/nexus/
-    cp -rp runtime/apps/nexus/* $RPM_BUILD_ROOT%{l_prefix}/lib/nexus/
+    cp -rp nexus/* $RPM_BUILD_ROOT%{l_prefix}/share/nexus/
+    cp -rp lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/nexus/
     ln -s %{l_prefix}/etc/nexus $RPM_BUILD_ROOT%{l_prefix}/lib/nexus/conf
 
     #   install startup wrapper script
@@ -95,14 +97,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.nexus} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-
-    #   install more default configuration files (those which would be generated on-the-fly)
-    for name in `grep "^<file" %{SOURCE nexus.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
-        (echo ""; cat %{SOURCE nexus.txt}; echo "") |\
-            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
-        %{l_shtool} install -c -m 644 %{l_value -s -a} \
-            $name $RPM_BUILD_ROOT%{l_prefix}/etc/nexus/
-    done
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -125,7 +119,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
           echo "1. By default, Nexus runs its server process on IPv4 address"
           echo "   127.0.0.1, TCP port 8081. Please change this by editing the"
           echo "   properties in the configuration file:"
-          echo "       $RPM_INSTALL_PREFIX/etc/nexus/plexus.properties"
+          echo "       $RPM_INSTALL_PREFIX/etc/nexus/nexus.properties"
           echo ""
           echo "2. Start the Nexus server by running:"
           echo "       \$ $RPM_INSTALL_PREFIX/bin/openpkg rc nexus start"
@@ -147,6 +141,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         #   before erase, stop service and remove runtime files
         %{l_rc} nexus stop 2>/dev/null
         rm -rf $RPM_INSTALL_PREFIX/var/nexus/run/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/nexus/log/*  >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/nexus/tmp/*  >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/nexus/work/* >/dev/null 2>&1 || true
     fi

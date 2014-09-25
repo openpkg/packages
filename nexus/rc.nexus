@@ -13,7 +13,7 @@
 
 %common
     nexus_pidfile="@l_prefix@/var/nexus/run/nexus.pid"
-    nexus_logfile="@l_prefix@/var/nexus/run/nexus.log"
+    nexus_logfile="@l_prefix@/var/nexus/log/nexus.log"
     nexus_signal () {
         [ -f $nexus_pidfile ] && kill -$1 `cat $nexus_pidfile`
     }
