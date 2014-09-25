@@ -32,7 +32,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.8.11
-Release:      20140924
+Release:      20140925
 
 #   package options
 %option       with_fsl    yes
@@ -47,6 +47,7 @@ Source1:      rc.sudo
 Source2:      fsl.sudo
 Source3:      sudo.conf
 Source4:      sudoers
+Patch0:       sudo.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -88,6 +89,7 @@ PreReq:       openldap
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure

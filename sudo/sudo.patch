@@ -1,0 +1,24 @@
+Index: Makefile.in
+--- Makefile.in.orig	2014-09-23 18:40:15.000000000 +0200
++++ Makefile.in	2014-09-24 22:53:44.472953596 +0200
+@@ -62,7 +62,7 @@
+ SED = @SED@
+ 
+ INSTALL = $(SHELL) $(top_srcdir)/install-sh -c
+-INSTALL_OWNER = -o $(install_uid) -g $(install_gid)
++INSTALL_OWNER =
+ 
+ ECHO_N = @ECHO_N@
+ ECHO_C = @ECHO_C@
+Index: lib/util/Makefile.in
+--- lib/util/Makefile.in.orig	2014-09-23 18:40:16.000000000 +0200
++++ lib/util/Makefile.in	2014-09-24 22:51:22.912908537 +0200
+@@ -50,7 +50,7 @@
+ 
+ # Our install program supports extra flags...
+ INSTALL = $(SHELL) $(top_srcdir)/install-sh -c
+-INSTALL_OWNER = -o $(install_uid) -g $(install_gid)
++INSTALL_OWNER =
+ 
+ # C preprocessor flags
+ CPPFLAGS = -I$(incdir) -I$(top_builddir) -I$(srcdir) -I$(top_srcdir) @CPPFLAGS@
