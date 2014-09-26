@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   2.9.1
-%define       V_dist   2.9.1-02
-%define       V_subdir 2.9.1-02
+%define       V_opkg   2.9.2
+%define       V_dist   2.9.2-01
+%define       V_subdir 2.9.2-01
 
 #   package information
 Name:         nexus
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20140925
+Release:      20140926
 
 #   list of sources
 Source0:      http://www.sonatype.org/downloads/nexus-%{V_dist}-bundle.tar.gz
