@@ -1,7 +1,7 @@
 Index: include/Makefile.in
---- include/Makefile.in.orig	2009-12-29 16:03:39 +0100
-+++ include/Makefile.in	2009-12-30 09:39:54 +0100
-@@ -204,7 +204,7 @@
+--- include/Makefile.in.orig	2014-05-19 15:44:04.000000000 +0200
++++ include/Makefile.in	2014-09-29 09:54:49.826759838 +0200
+@@ -314,7 +314,7 @@
  AUTOMAKE_OPTIONS = foreign
  DISTCLEANFILES = ffitarget.h
  EXTRA_DIST = ffi.h.in ffi_common.h
@@ -11,12 +11,12 @@ Index: include/Makefile.in
  all: all-am
  
 Index: libffi.pc.in
---- libffi.pc.in.orig	2009-12-29 16:02:54 +0100
-+++ libffi.pc.in	2009-12-30 09:40:12 +0100
-@@ -1,7 +1,7 @@
- prefix=@prefix@
+--- libffi.pc.in.orig	2014-09-29 09:54:49.826759000 +0200
++++ libffi.pc.in	2014-09-29 09:55:26.046733341 +0200
+@@ -2,7 +2,7 @@
  exec_prefix=@exec_prefix@
  libdir=@libdir@
+ toolexeclibdir=@toolexeclibdir@
 -includedir=${libdir}/@PACKAGE_NAME@-@PACKAGE_VERSION@/include
 +includedir=@includedir@
  
