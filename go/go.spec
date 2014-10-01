@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.3.2
-Release:      20140926
+Version:      1.3.3
+Release:      20141001
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
