@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2014-09-23 18:40:15.000000000 +0200
-+++ Makefile.in	2014-09-24 22:53:44.472953596 +0200
++++ Makefile.in	2014-09-24 22:53:57.052337401 +0200
 @@ -62,7 +62,7 @@
  SED = @SED@
  
@@ -10,9 +10,21 @@ Index: Makefile.in
  
  ECHO_N = @ECHO_N@
  ECHO_C = @ECHO_C@
+Index: configure
+--- configure.orig	2014-09-24 22:53:57.212401000 +0200
++++ configure	2014-10-01 18:31:43.552832839 +0200
+@@ -21323,7 +21323,7 @@
+ fi
+ done
+ 
+-	if test "$found" = "yes" -a -n "$shadow_libs_optional"; then
++	if test "$found" != "yes" -a -n "$shadow_libs_optional"; then
+ 	    LIBS="$LIBS $shadow_libs_optional"
+ 	    for ac_func in $shadow_funcs
+ do :
 Index: lib/util/Makefile.in
 --- lib/util/Makefile.in.orig	2014-09-23 18:40:16.000000000 +0200
-+++ lib/util/Makefile.in	2014-09-24 22:51:22.912908537 +0200
++++ lib/util/Makefile.in	2014-09-24 22:53:57.052337401 +0200
 @@ -50,7 +50,7 @@
  
  # Our install program supports extra flags...
