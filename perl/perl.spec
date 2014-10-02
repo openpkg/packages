@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
-Version:      5.18.2
-Release:      20140111
+Version:      5.20.1
+Release:      20141003
 
 #   list of sources
 Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
@@ -57,8 +57,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p0
     chmod -R u+w .
+    %patch -p0
 
 %build
     #   configure the Perl package
