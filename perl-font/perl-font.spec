@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                    5.18
+%define       V_perl                    5.20
 %define       V_font_ttf                20130127
 %define       V_font_ttf_scripts        20130127
 %define       V_font_afm                1.20
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20131230
+Release:      20141003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/font-ttf/Font-TTF-%{V_font_ttf}.tar.gz
