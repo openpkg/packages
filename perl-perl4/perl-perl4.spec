@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                 5.18
+%define       V_perl                 5.20
 %define       V_perl4_corelibs       0.003
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20131203
+Release:      20141003
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/Z/ZE/ZEFRAM/Perl4-CoreLibs-%{V_perl4_corelibs}.tar.gz
