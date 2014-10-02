@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                    5.18
+%define       V_perl                    5.20
 %define       V_image_info              1.31
 %define       V_image_size              3.232
 %define       V_postscript              0.06
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20140924
+Release:      20141003
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SR/SREZIC/Image-Info-%{V_image_info}.tar.gz
