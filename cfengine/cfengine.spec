@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      3.6.0
-Release:      20140719
+Version:      3.6.2
+Release:      20141003
 
 #   package options
 %option       with_fsl  yes
@@ -86,7 +86,7 @@ PreReq:       fsl
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags postgresql .}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs} $loclibs" \
+    LIBS="%{l_fsl_libs} -lpcre $loclibs" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
