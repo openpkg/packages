@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     2.2.3
-%define       V_tarball  2.2.3
+%define       V_opkg     2.2.4
+%define       V_tarball  2.2.4
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20140905
+Release:      20141003
 
 #   list of sources
 Source0:      https://www.arangodb.org/repositories/Source/ArangoDB-%{V_tarball}.tar.bz2
