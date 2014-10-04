@@ -122,6 +122,11 @@ PreReq:       OpenPKG, openpkg >= 20120101, gecode
         mzn2fzn $RPM_BUILD_ROOT%{l_prefix}/bin/
     cp -rp lib/minizinc/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/minizinc/
+    ( echo "#!/bin/sh"
+      echo "exec \"%{l_prefix}/bin/fzn-gecode\" \"\${1+\$@}\""
+    ) >flatzinc
+    %{l_shtool} install -c -m 755 \
+        flatzinc $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         doc/man/man1/fzn2xcsp.1 \
         doc/man/man1/fzn2xml.1 \
