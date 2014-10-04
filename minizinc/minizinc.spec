@@ -136,6 +136,8 @@ PreReq:       OpenPKG, openpkg >= 20120101, gecode
         doc/man/man1/solns2dzn.1 \
         doc/man/man1/solns2out.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ln -s ../../share/gecode/mznlib \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/minizinc/gecode
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
