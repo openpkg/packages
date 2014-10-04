@@ -1,6 +1,6 @@
 Index: glob/glob.c
---- glob/glob.c.orig	2009-09-28 08:46:03.000000000 +0200
-+++ glob/glob.c	2010-07-29 14:25:40.000000000 +0200
+--- glob/glob.c.orig	2013-10-06 01:12:18.000000000 +0200
++++ glob/glob.c	2014-10-04 18:45:46.904422293 +0200
 @@ -217,13 +217,13 @@
  #  ifdef HAVE_ALLOCA_H
  #   include <alloca.h>
@@ -17,3 +17,15 @@ Index: glob/glob.c
  #  endif /* sparc or HAVE_ALLOCA_H.  */
  # endif	/* GCC.  */
  
+Index: makeint.h
+--- makeint.h.orig	2013-10-09 06:22:40.000000000 +0200
++++ makeint.h	2014-10-04 18:46:55.144449922 +0200
+@@ -73,7 +73,7 @@
+ #include <stdio.h>
+ #include <ctype.h>
+ 
+-#ifdef HAVE_SYS_TIMEB_H
++#if defined(HAVE_SYS_TIMEB_H) && !defined(__FreeBSD__)
+ /* SCO 3.2 "devsys 4.2" has a prototype for 'ftime' in <time.h> that bombs
+    unless <sys/timeb.h> has been included first.  */
+ # include <sys/timeb.h>

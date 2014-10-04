@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Building
 License:      GPL
 Version:      4.0
-Release:      20131009
+Release:      20141004
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
@@ -71,6 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --mandir=%{l_prefix}/man \
         --without-libiconv-prefix \
         --without-libintl-prefix \
+        --without-guile \
         --disable-nls
 
     #   build package
