@@ -31,15 +31,18 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      MIT-style
-Version:      3.7.1
-Release:      20111011
+Version:      4.3.0
+Release:      20141004
 
 #   list of sources
 Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz
+Patch0:       gecode.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, perl
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  gmp, mpfr
+PreReq:       gmp, mpfr
 
 %description
     Gecode is an open, free, portable, accessible, and efficient C++
@@ -55,19 +58,41 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;-ggdb;;g' \
+        -e 's;-Wall;;g' \
+        -e 's;-Wextra;;g' \
+        configure
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O} -D__USE_ISOC99" \
+    CXXFLAGS="%{l_cxxflags -O} -D__USE_ISOC99" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lmpfr -lgmp -lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-host-os=Linux \
         --with-compiler-vendor=gnu \
+        --with-gmp-include=%{l_prefix}/include \
+        --with-gmp-lib=%{l_prefix}/lib \
+        --with-mpfr-include=%{l_prefix}/include \
+        --with-mpfr-lib=%{l_prefix}/lib \
         --disable-examples \
         --disable-shared \
-        --enable-static
+        --enable-static \
+        --disable-doc-dot \
+        --disable-doc-tagfile \
+        --disable-doc-chm \
+        --enable-driver \
+        --enable-graph \
+        --enable-flatzinc \
+        --enable-sheduling \
+        --enable-minimodel \
+        --enable-search
     %{l_make} %{l_mflags -O}
 
 %install
