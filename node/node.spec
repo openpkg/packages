@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_node  0.10.32
-%define       V_npm   2.0.2
+%define       V_npm   2.1.3
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_node}
-Release:      20141003
+Release:      20141004
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.gz
@@ -44,7 +44,7 @@ Source1:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
 Patch0:       node.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, python, python::with_bzip2 = yes
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, libexecinfo, zlib
 PreReq:       openssl, libexecinfo, zlib
