@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20140617
+Release:      20141005
 
 #   package options
 %option       with_fsl       yes
@@ -151,13 +151,6 @@ Conflicts:    exim, sendmail, ssmtp
 
 %build
     #   configure Postfix (hard-core part I)
-    %{l_shtool} subst \
-        -e 's/var_config_dir, /var_command_dir, /' \
-        src/postfix/postfix.c
-    %{l_shtool} subst \
-        -e 's;config_directory/postfix-script;command_directory/postfix-script;' \
-        -e 's;config_directory/post-install;command_directory/postfix-install;' \
-        conf/postfix-script
     %{l_shtool} subst \
         -e 's;/usr/include;%{l_prefix}/include;g' \
         makedefs
