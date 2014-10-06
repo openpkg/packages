@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/LGPL
 Version:      14.01.1
-Release:      20141004
+Release:      20141006
 
 #   list of sources
 Source0:      http://dl.mercurylang.org/release/mercury-srcdist-%{version}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       readline
     prog mercury = {
         version   = %{version}
         url       = http://dl.mercurylang.org/index.html
-        regex     = mercury-srcdist-(__VER__)\.tar\.gz
+        regex     = mercury-srcdist-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
