@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      1.6
-Release:      20141004
+Release:      20141006
 
 #   list of sources
 Source0:      http://www.minizinc.org/downloads/release-%{version}/minizinc-%{version}-i686-pc-linux-gnu.tar.gz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, gecode
     prog minizinc = {
         version   = %{version}
         url       = http://www.minizinc.org/downloads/
-        regex     = release-(\d+\.\d+)
+        regex     = release-(\d+\.\d+)/
     }
 
 %prep
