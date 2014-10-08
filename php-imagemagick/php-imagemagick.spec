@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg   1.0.9.2
+%define       V_dist   1.0.9-2
+%define       V_subdir 1.0.9
+
 #   package information
 Name:         php-imagemagick
 Summary:      Imagemagick Magicwand API for PHP
@@ -31,14 +36,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      1.0.9
-Release:      20120608
+Version:      %{V_opkg}
+Release:      20141008
 
 #   package options
 %option       with_apache  yes
 
 #   list of sources
-Source0:      http://www.magickwand.org/download/php/MagickWandForPHP-%{version}.tar.bz2
+Source0:      http://www.magickwand.org/download/php/MagickWandForPHP-%{V_dist}.tar.bz2
 Source1:      php-imagemagick.ini
 
 #   build information
@@ -56,13 +61,13 @@ PreReq:       apache, apache-php
 
 %track
     prog php-imagemagick = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.magickwand.org/download/php/
         regex     = MagickWandForPHP-(\d+(\.\d+)+)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n MagickWandForPHP-%{version}
+    %setup -q -n MagickWandForPHP-%{V_subdir}
 
 %build
     #   configure module
