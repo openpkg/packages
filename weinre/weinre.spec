@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.0.0pre20140904
-%define       V_dist  2.0.0-pre-HZO3BMNG
+%define       V_opkg  2.0.0pre20141008
+%define       V_dist  2.0.0-pre-I0Z7U9OV
 
 #   package information
 Name:         weinre
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20140905
+Release:      20141008
 
 #   list of sources
 Source0:      http://people.apache.org/~pmuellr/weinre/builds/%{V_dist}/apache-cordova-weinre-%{V_dist}-bin.tar.gz
