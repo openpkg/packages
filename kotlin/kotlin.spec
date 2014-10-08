@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      0.1.429
-Release:      20120217
+Version:      0.4.297
+Release:      20141008
 
 #   list of sources
 Source0:      https://github.com/downloads/JetBrains/kotlin/kotlin-%{version}.zip
