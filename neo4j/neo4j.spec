@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.1.4
-%define       V_dist  2.1.4
+%define       V_opkg  2.1.5
+%define       V_dist  2.1.5
 
 #   package information
 Name:         neo4j
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Datbase
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20140921
+Release:      20141008
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
@@ -71,8 +71,8 @@ PreReq:       java, JAVA-JDK
 %track
     prog neo4j = {
         version   = %{V_dist}
-        url       = http://neo4j.org/download/
-        regex     = neo4j-community-(\d+\.\d+(?:\.\d+)?(?:\.M\d+)?)-unix\.tar\.gz
+        url       = http://neo4j.com/download/
+        regex     = Neo4j\s(\d+\.\d+\.\d+)
     }
 
 %prep
