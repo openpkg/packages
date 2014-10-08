@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20141007
+Release:      20141008
 
 #   list of sources
 Source0:      http://download.sonatype.com/nexus/oss/nexus-%{V_dist}-bundle.tar.gz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %track
     prog nexus = {
-        version   = %{V_opkg}
+        version   = %{V_dist}
         url       = http://www.sonatype.org/nexus/archived
         regex     = Nexus\s+(__VER__)
     }
