@@ -1,60 +1,19 @@
-Index: build/all.gyp
---- build/all.gyp.orig	2014-08-29 02:04:38.000000000 +0200
-+++ build/all.gyp	2014-08-30 17:06:23.281581698 +0200
-@@ -8,13 +8,7 @@
-       'target_name': 'All',
-       'type': 'none',
-       'dependencies': [
--        '../samples/samples.gyp:*',
--        '../src/d8.gyp:d8',
--        '../test/base-unittests/base-unittests.gyp:*',
--        '../test/cctest/cctest.gyp:*',
--        '../test/compiler-unittests/compiler-unittests.gyp:*',
--        '../test/heap-unittests/heap-unittests.gyp:*',
--        '../test/runtime-unittests/runtime-unittests.gyp:*',
-+        '../src/d8.gyp:d8'
-       ],
-       'conditions': [
-         ['component!="shared_library"', {
 Index: src/base/platform/platform-freebsd.cc
---- src/base/platform/platform-freebsd.cc.orig	2014-08-29 02:04:38.000000000 +0200
-+++ src/base/platform/platform-freebsd.cc	2014-08-30 17:06:23.281581698 +0200
-@@ -131,14 +131,14 @@
-     addr_buffer[0] = '0';
-     addr_buffer[1] = 'x';
-     addr_buffer[10] = 0;
--    int result = read(fd, addr_buffer + 2, 8);
--    if (result < 8) break;
-+    int len = read(fd, addr_buffer + 2, 8);
-+    if (len < 8) break;
-     unsigned start = StringToLong(addr_buffer);
--    result = read(fd, addr_buffer + 2, 1);
--    if (result < 1) break;
-+    len = read(fd, addr_buffer + 2, 1);
-+    if (len < 1) break;
-     if (addr_buffer[2] != '-') break;
--    result = read(fd, addr_buffer + 2, 8);
--    if (result < 8) break;
-+    len = read(fd, addr_buffer + 2, 8);
-+    if (len < 8) break;
+--- src/base/platform/platform-freebsd.cc.orig	2014-09-19 20:04:45.000000000 +0200
++++ src/base/platform/platform-freebsd.cc	2014-09-21 11:46:59.466968313 +0200
+@@ -141,7 +141,7 @@
+     if (bytes_read < 8) break;
      unsigned end = StringToLong(addr_buffer);
      char buffer[MAP_LENGTH];
-     int bytes_read = -1;
-@@ -146,8 +146,8 @@
+-    int bytes_read = -1;
++    bytes_read = -1;
+     do {
        bytes_read++;
        if (bytes_read >= MAP_LENGTH - 1)
-         break;
--      result = read(fd, buffer + bytes_read, 1);
--      if (result < 1) break;
-+      len = read(fd, buffer + bytes_read, 1);
-+      if (len < 1) break;
-     } while (buffer[bytes_read] != '\n');
-     buffer[bytes_read] = 0;
-     // Ignore mappings that are not executable.
 Index: src/base/platform/platform-posix.cc
---- src/base/platform/platform-posix.cc.orig	2014-08-29 02:04:38.000000000 +0200
-+++ src/base/platform/platform-posix.cc	2014-08-30 17:09:07.811281486 +0200
-@@ -31,6 +31,9 @@
+--- src/base/platform/platform-posix.cc.orig	2014-09-19 20:04:45.000000000 +0200
++++ src/base/platform/platform-posix.cc	2014-09-21 11:13:23.746256691 +0200
+@@ -25,6 +25,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
  #endif
@@ -64,7 +23,7 @@ Index: src/base/platform/platform-posix.cc
  
  #undef MAP_TYPE
  
-@@ -255,6 +258,10 @@
+@@ -257,6 +260,10 @@
    return static_cast<int>(syscall(__NR_gettid));
  #elif defined(SYS_gettid)
    return static_cast<int>(syscall(SYS_gettid));
@@ -76,9 +35,9 @@ Index: src/base/platform/platform-posix.cc
    // PNaCL doesn't have a way to get an integral thread ID, but it doesn't
    // really matter, because we only need it in PerfJitLogger::LogRecordedBuffer.
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2014-08-29 02:04:38.000000000 +0200
-+++ tools/gyp/v8.gyp	2014-08-30 17:06:23.291303230 +0200
-@@ -297,6 +297,9 @@
+--- tools/gyp/v8.gyp.orig	2014-09-19 20:04:45.000000000 +0200
++++ tools/gyp/v8.gyp	2014-09-21 11:13:23.746256691 +0200
+@@ -327,6 +327,9 @@
          '../..',
        ],
        'sources': [  ### gcmole(all) ###
