@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
 Version:      %{V_llvm}
-Release:      20140905
+Release:      20141008
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{V_llvm}.src.tar.xz
@@ -71,7 +71,7 @@ PreReq:       libexecinfo
     prog llvm = {
         version   = %{V_llvm}
         url       = http://llvm.org/releases/download.html
-        regex     = llvm-(__VER__)\.src\.(?:tar\.gz|tgz)
+        regex     = llvm-(__VER__)\.src\.tar\.xz
     }
 
 %prep
