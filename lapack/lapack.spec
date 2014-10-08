@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Open Source
 Version:      3.5.0
-Release:      20141005
+Release:      20141008
 
 #   list of sources
 Source0:      http://www.netlib.org/lapack/lapack-%{version}.tgz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog lapack = {
         version   = %{version}
         url       = http://www.netlib.org/lapack/
-        regex     = lapack-(__VER__)\.tar\.gz
+        regex     = lapack-(__VER__)\.tgz
     }
 
 %prep
