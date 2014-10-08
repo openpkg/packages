@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Open Source
 Version:      3.5.0
-Release:      20141005
+Release:      20141008
 
 #   list of sources
 Source0:      http://www.netlib.org/blas/blas.tgz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog blas = {
         version   = %{version}
         url       = http://www.netlib.org/blas/
-        regex     = blas-(__VER__)\.tar\.gz
+        regex     = blas-(__VER__)\.tgz
     }
 
 %prep
