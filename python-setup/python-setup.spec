@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_python         2.7
-%define       V_setuptools     5.7
+%define       V_setuptools     6.0.2
 
 #   package information
 Name:         python-setup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20140830
+Release:      20141008
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
