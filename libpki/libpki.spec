@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.8.7
-Release:      20140830
+Release:      20141008
 
 #   package options
 %option       with_ldap   no
