@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      20140823
-Release:      20140824
+Release:      20141008
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/goprotobuf/goprotobuf-%{version}.tar.gz
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 %track
     prog protobuf-go = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versined/goprotobuf/
+        url       = http://download.openpkg.org/components/versioned/goprotobuf/
         regex     = goprotobuf-(__VER__)\.tar\.gz
     }
 
