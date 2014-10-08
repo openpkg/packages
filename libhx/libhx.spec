@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL/LGPL
-Version:      3.2
-Release:      20091012
+Version:      3.22
+Release:      20141008
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libhx/libHX-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/libhx/libHX-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     libHX is a C library (with some additional C++ bindings available)
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog libhx = {
         version   = %{version}
         url       = http://sourceforge.net/projects/libhx/files/
-        regex     = libHX-(__VER__)\.tar\.bz2
+        regex     = libHX-(__VER__)\.tar\.xz
     }
 
 %prep
