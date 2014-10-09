@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      BSD/CMU-type
-Version:      1.3.2
-Release:      20120603
+Version:      1.4.1
+Release:      20141009
 
 #   list of sources
 Source0:      ftp://ftp.inet.no/pub/socks/dante-%{version}.tar.gz
@@ -64,6 +64,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %build
     #   configure
+    %{l_shtool} subst \
+        -e 's;-Wall;;g' \
+        -e 's;-Werror;;g' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
