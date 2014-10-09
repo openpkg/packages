@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.5
-Release:      20130924
+Version:      1.6
+Release:      20141009
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/lzip/lzlib-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-%{version}.tar.gz
 Patch0:       lzlib.patch
 
 #   build information
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog lzlib = {
         version   = %{version}
-        url       = http://download.savannah.gnu.org/releases/lzip/
+        url       = http://download.savannah.gnu.org/releases/lzip/lzlib/
         regex     = lzlib-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
