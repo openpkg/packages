@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      2.6.4
-Release:      20140821
+Version:      2.6.5
+Release:      20141009
 
 #   package options
 %option       with_ssl  no
