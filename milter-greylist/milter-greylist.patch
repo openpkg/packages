@@ -1,6 +1,6 @@
 Index: acl.c
---- acl.c.orig	2007-11-11 12:57:19 +0100
-+++ acl.c	2008-04-12 18:50:04 +0200
+--- acl.c.orig	2013-09-01 06:59:42.000000000 +0200
++++ acl.c	2014-10-08 23:26:38.646562307 +0200
 @@ -58,7 +58,7 @@
  #include <sys/stat.h>
  #include <netinet/in.h>
@@ -11,8 +11,8 @@ Index: acl.c
  #include "spf.h"
  #include "acl.h"
 Index: acl.h
---- acl.h.orig	2007-11-11 12:57:19 +0100
-+++ acl.h	2008-04-12 18:50:04 +0200
+--- acl.h.orig	2013-08-27 15:50:44.000000000 +0200
++++ acl.h	2014-10-08 23:26:38.646562307 +0200
 @@ -46,7 +46,7 @@
  #include <sys/types.h>
  #include <netinet/in.h>
@@ -20,11 +20,11 @@ Index: acl.h
 -#include <regex.h>
 +#include "pcreposix.h"
  
- typedef enum { A_GREYLIST, A_WHITELIST, A_BLACKLIST, } acl_type_t;
+ typedef enum { A_GREYLIST, A_WHITELIST, A_BLACKLIST, A_CONTINUE, } acl_type_t;
  typedef enum { AS_NONE, AS_RCPT, AS_DATA, AS_ANY, } acl_stage_t;
 Index: list.c
---- list.c.orig	2007-11-06 12:39:33 +0100
-+++ list.c	2008-04-12 18:50:04 +0200
+--- list.c.orig	2013-01-19 17:01:15.000000000 +0100
++++ list.c	2014-10-08 23:26:38.646562307 +0200
 @@ -45,7 +45,7 @@
  #include <errno.h>
  #include <sysexits.h>
@@ -32,11 +32,11 @@ Index: list.c
 -#include <regex.h>
 +#include "pcreposix.h"
  
- #ifdef HAVE_OLD_QUEUE_H 
+ #if defined(HAVE_OLD_QUEUE_H) || !defined(HAVE_SYS_QUEUE_H) 
  #include "queue.h"
 Index: macro.c
---- macro.c.orig	2007-11-06 12:39:33 +0100
-+++ macro.c	2008-04-12 18:50:04 +0200
+--- macro.c.orig	2013-01-19 17:01:15.000000000 +0100
++++ macro.c	2014-10-08 23:26:38.646562307 +0200
 @@ -45,7 +45,7 @@
  #include <syslog.h>
  #include <errno.h>
@@ -44,12 +44,12 @@ Index: macro.c
 -#include <regex.h>
 +#include "pcreposix.h"
  
- #ifdef HAVE_OLD_QUEUE_H 
+ #if defined(HAVE_OLD_QUEUE_H) || !defined(HAVE_SYS_QUEUE_H) 
  #include "queue.h"
 Index: milter-greylist.c
---- milter-greylist.c.orig	2007-12-29 20:06:49 +0100
-+++ milter-greylist.c	2008-04-12 18:53:46 +0200
-@@ -77,7 +77,7 @@
+--- milter-greylist.c.orig	2014-02-07 14:46:46.000000000 +0100
++++ milter-greylist.c	2014-10-09 08:38:41.210186230 +0200
+@@ -78,7 +78,7 @@
  static int check_drac(char *dotted_ip);
  #endif
  
@@ -58,7 +58,15 @@ Index: milter-greylist.c
  
  #include "dump.h"
  #include "spf.h"
-@@ -666,6 +666,10 @@
+@@ -151,6 +151,7 @@
+ #ifdef HAVE_DATA_CALLBACK
+ static sfsistat real_data(SMFICTX *);
+ #endif
++char *local_ipstr(struct mlfi_priv *priv);
+ 
+ struct smfiDesc smfilter =
+ {
+@@ -865,6 +866,10 @@
  	len = strlen(name) + strlen(sep) + strlen(value) + strlen(crlf);
  	priv->priv_msgcount += len;
  
@@ -66,10 +74,10 @@ Index: milter-greylist.c
 +		if ((priv->priv_queueid = smfi_getsymval(ctx, "{i}")) == NULL)
 +			priv->priv_queueid = "(unknown id)";
 +
- 	if (priv->priv_msgcount > conf.c_maxpeek) {
- 		if (conf.c_debug)
- 			mg_log(LOG_DEBUG, 
-@@ -1489,6 +1493,9 @@
+ 	if (priv->priv_maxpeek == 0)
+ 		return SMFIS_CONTINUE;
+ 
+@@ -2068,6 +2073,9 @@
  	 * Here we go!
  	 */
  	conf_release();
@@ -79,8 +87,18 @@ Index: milter-greylist.c
  	exitval = smfi_main();
  	mg_log(LOG_ERR, "smfi_main() returned %d", exitval);
  	
-@@ -2897,6 +2904,8 @@
- 	 * Macro {if_addr} does not exist in Postfix 
+@@ -3735,8 +3743,7 @@
+ }
+ 
+ char *
+-local_ipstr(priv)
+-	struct mlfi_priv *priv;
++local_ipstr(struct mlfi_priv *priv)
+ {
+ 	static int log_missing_if_addr = 1;
+ 	char *ip;
+@@ -3745,6 +3752,8 @@
+ 	 * Macro {if_addr} does not exist in Postfix and CommSuite
  	 */
  	ip = smfi_getsymval(priv->priv_ctx, "{if_addr}");
 +	if (ip == NULL)
@@ -89,8 +107,8 @@ Index: milter-greylist.c
  	/*
  	 * XXX: sendmail doesn't return {if_addr} when connection is
 Index: milter-greylist.h
---- milter-greylist.h.orig	2007-11-11 12:57:19 +0100
-+++ milter-greylist.h	2008-04-12 18:50:04 +0200
+--- milter-greylist.h.orig	2014-02-07 14:46:46.000000000 +0100
++++ milter-greylist.h	2014-10-08 23:26:38.656583635 +0200
 @@ -37,7 +37,7 @@
  #include <arpa/inet.h>
  #include <netdb.h>
@@ -101,8 +119,8 @@ Index: milter-greylist.h
  #include "dump.h"
  
 Index: stat.c
---- stat.c.orig	2007-10-06 01:12:47 +0200
-+++ stat.c	2008-04-12 18:50:04 +0200
+--- stat.c.orig	2013-01-19 17:01:15.000000000 +0100
++++ stat.c	2014-10-08 23:26:38.656583635 +0200
 @@ -52,7 +52,7 @@
  #include <sys/queue.h>
  #endif
