@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.0.3
-%define       V_dist 3.0.3
+%define       V_opkg 4.0.2
+%define       V_dist 4.0.2
 
 #   package information
 Name:         varnish
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20130205
+Release:      20141009
 
 #   list of sources
 Source0:      http://repo.varnish-cache.org/source/varnish-%{V_dist}.tar.gz
@@ -45,7 +45,7 @@ Source2:      varnish.vcl
 Patch0:       varnish.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig, docutils
 PreReq:       OpenPKG, openpkg >= 20100101, gcc
 BuildPreReq:  ncurses, pcre
 PreReq:       ncurses, pcre
@@ -104,8 +104,7 @@ PreReq:       ncurses, pcre
     esac
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --disable-shared
+        --mandir=%{l_prefix}/man
 
     #   build package
     %{l_make} %{l_mflags}
