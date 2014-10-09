@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_jira          6.3.1
-%define       V_jdbc_mysql    5.1.31
+%define       V_jira          6.3.7
+%define       V_jdbc_mysql    5.1.33
 %define       V_jdbc_pgsql    9.3-1102
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_jira}
-Release:      20140806
+Release:      20141009
 
 #   package options
 %option       with_mysql  no
