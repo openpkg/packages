@@ -7,6 +7,8 @@
     jenkins_enable="$openpkg_rc_def"
     jenkins_host="127.0.0.1"
     jenkins_port="8080"
+    jenkins_tmpdir="@l_prefix@/var/jenkins/tmp"
+    jenkins_wrkdir="@l_prefix@/var/jenkins/wrk"
     jenkins_flags=""
     jenkins_log_prolog="true"
     jenkins_log_epilog="true"
@@ -33,7 +35,13 @@
 %start -u @l_rusr@
     rcService jenkins enable yes || exit 0
     rcService jenkins active yes && exit 0
-    cmd="@l_prefix@/bin/jenkins"
+    cmd="HOME=\"$jenkins_tmpdir\";"
+    cmd="$cmd export HOME;"
+    cmd="$cmd exec @l_prefix@/bin/java"
+    cmd="$cmd -Vsun-jdk"
+    cmd="$cmd -Djava.io.tmpdir=\"$jenkins_tmpdir\""
+    cmd="$cmd -DJENKINS_HOME=\"$jenkins_wrkdir\""
+    cmd="$cmd -jar @l_prefix@/lib/jenkins/jenkins.war"
     cmd="$cmd --httpListenAddress=\"$jenkins_host\""
     cmd="$cmd --httpPort=\"$jenkins_port\""
     cmd="$cmd --httpsPort=\"-1\""

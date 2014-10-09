@@ -32,13 +32,12 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      1.583
-Release:      20141003
+Release:      20141009
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jenkins/jenkins-%{version}.war
-Source1:      jenkins.sh
-Source2:      jenkins-cli.sh
-Source3:      rc.jenkins
+Source1:      jenkins-cli.sh
+Source2:      rc.jenkins
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -76,11 +75,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     %{l_shtool} install -c -m 644 \
         WEB-INF/jenkins-cli.jar $RPM_BUILD_ROOT%{l_prefix}/lib/jenkins/
 
-    #   install startup wrapper script
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE jenkins.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/jenkins
-
-    #   install frontend wrapper script
+    #   install wrapper script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE jenkins-cli.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/jenkins-cli
 
