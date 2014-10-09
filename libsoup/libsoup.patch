@@ -1,19 +1,19 @@
 Index: libsoup-2.4.pc.in
---- libsoup-2.4.pc.in.orig	2010-04-27 21:05:54.000000000 +0200
-+++ libsoup-2.4.pc.in	2010-05-26 08:46:37.000000000 +0200
+--- libsoup-2.4.pc.in.orig	2014-06-02 16:22:04.000000000 +0200
++++ libsoup-2.4.pc.in	2014-10-09 14:09:11.882520620 +0200
 @@ -9,4 +9,4 @@
  Requires: glib-2.0 gobject-2.0 gio-2.0
- Requires.private: libxml-2.0 @SSL_REQUIREMENT@
+ Requires.private: libxml-2.0
  Libs: -L${libdir} -lsoup-2.4
 -Cflags: -I${includedir}/libsoup-2.4
 +Cflags: -I${includedir}
 Index: libsoup/Makefile.in
---- libsoup/Makefile.in.orig	2010-05-25 02:00:25.000000000 +0200
-+++ libsoup/Makefile.in	2010-05-26 08:48:00.000000000 +0200
-@@ -360,7 +360,7 @@
- MKENUMS_GENERATED = soup-enum-types.c soup-enum-types.h
- BUILT_SOURCES = $(MARSHAL_GENERATED) $(MKENUMS_GENERATED)
- CLEANFILES = $(MARSHAL_GENERATED) $(MKENUMS_GENERATED) $(am__append_4)
+--- libsoup/Makefile.in.orig	2014-10-09 14:09:11.882520000 +0200
++++ libsoup/Makefile.in	2014-10-09 14:10:49.232550693 +0200
+@@ -456,7 +456,7 @@
+ 	$(XML_CFLAGS)			\
+ 	$(SQLITE_CFLAGS)
+ 
 -libsoupincludedir = $(includedir)/libsoup-2.4/libsoup
 +libsoupincludedir = $(includedir)/libsoup
  soup_headers = \

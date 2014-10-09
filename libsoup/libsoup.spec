@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 2.37
-%define       V_minor 2
+%define       V_major 2.48
+%define       V_minor 0
 
 #   package information
 Name:         libsoup
@@ -36,18 +36,18 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20141009
 
 #   package options
 %option       with_ssl  no
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsoup/%{V_major}/libsoup-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsoup/%{V_major}/libsoup-%{version}.tar.xz
 Patch0:       libsoup.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  glib, libxml
 PreReq:       glib, libxml
 %if "%{with_ssl}" == "yes"
@@ -72,7 +72,7 @@ PreReq:       openssl
         url       = http://ftp.gnome.org/pub/GNOME/sources/libsoup/
         regex     = >(\d+\.\d+)/<
         url       = http://ftp.gnome.org/pub/GNOME/sources/libsoup/__NEWVER__/
-        regex     = libsoup-(__VER__)\.tar\.bz2
+        regex     = libsoup-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -100,6 +100,7 @@ PreReq:       openssl
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
