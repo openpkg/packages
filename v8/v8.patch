@@ -1,6 +1,21 @@
+Index: build/all.gyp
+--- build/all.gyp.orig	2014-10-10 02:05:16.000000000 +0200
++++ build/all.gyp	2014-10-10 21:18:42.285682012 +0200
+@@ -8,10 +8,7 @@
+       'target_name': 'All',
+       'type': 'none',
+       'dependencies': [
+-        '../samples/samples.gyp:*',
+-        '../src/d8.gyp:d8',
+-        '../test/cctest/cctest.gyp:*',
+-        '../test/unittests/unittests.gyp:*',
++        '../src/d8.gyp:d8'
+       ],
+       'conditions': [
+         ['component!="shared_library"', {
 Index: src/base/platform/platform-freebsd.cc
---- src/base/platform/platform-freebsd.cc.orig	2014-09-19 20:04:45.000000000 +0200
-+++ src/base/platform/platform-freebsd.cc	2014-09-21 11:46:59.466968313 +0200
+--- src/base/platform/platform-freebsd.cc.orig	2014-10-10 02:05:16.000000000 +0200
++++ src/base/platform/platform-freebsd.cc	2014-10-10 21:18:42.285682012 +0200
 @@ -141,7 +141,7 @@
      if (bytes_read < 8) break;
      unsigned end = StringToLong(addr_buffer);
@@ -11,8 +26,8 @@ Index: src/base/platform/platform-freebsd.cc
        bytes_read++;
        if (bytes_read >= MAP_LENGTH - 1)
 Index: src/base/platform/platform-posix.cc
---- src/base/platform/platform-posix.cc.orig	2014-09-19 20:04:45.000000000 +0200
-+++ src/base/platform/platform-posix.cc	2014-09-21 11:13:23.746256691 +0200
+--- src/base/platform/platform-posix.cc.orig	2014-10-10 02:05:16.000000000 +0200
++++ src/base/platform/platform-posix.cc	2014-10-10 21:18:42.285682012 +0200
 @@ -25,6 +25,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
@@ -35,8 +50,8 @@ Index: src/base/platform/platform-posix.cc
    // PNaCL doesn't have a way to get an integral thread ID, but it doesn't
    // really matter, because we only need it in PerfJitLogger::LogRecordedBuffer.
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2014-09-19 20:04:45.000000000 +0200
-+++ tools/gyp/v8.gyp	2014-09-21 11:13:23.746256691 +0200
+--- tools/gyp/v8.gyp.orig	2014-10-10 02:05:16.000000000 +0200
++++ tools/gyp/v8.gyp	2014-10-10 21:18:42.285682012 +0200
 @@ -327,6 +327,9 @@
          '../..',
        ],
