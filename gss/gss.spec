@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      1.0.2
-Release:      20120603
+Version:      1.0.3
+Release:      20141010
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gss/gss-%{version}.tar.gz
