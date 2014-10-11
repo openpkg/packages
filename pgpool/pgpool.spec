@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20140906
+Release:      20141011
 
 #   list of sources
 Source0:      http://www.pgpool.net/mediawiki/images/pgpool-II-%{V_pgpool}.tar.gz
@@ -63,7 +63,7 @@ PreReq:       postgresql, openssl, getopt
     prog pgpool = {
         version   = %{V_pgpool}
         url       = http://www.pgpool.net/mediawiki/index.php/Downloads
-        regex     = pgpool-II-(__VER__)\.tar\.gz
+        regex     = pgpool-II-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
