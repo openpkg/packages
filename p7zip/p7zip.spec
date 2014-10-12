@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      LGPL
-Version:      9.13
-Release:      20100530
+Version:      9.20.1
+Release:      20141012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
-Patch0:       p7zip.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -56,16 +55,16 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n p7zip_%{version}
-    %patch -p0
 
 %build
     machine=""
     case "%{l_platform -t}" in
-        *-freebsd*    ) machine="freebsd"              ;;
-        i?86-linux*   ) machine="linux_x86_ppc_alpha"  ;;
-        amd64-linux*  ) machine="linux_amd64"          ;;
-        sun*-solaris* ) machine="solaris_sparc"        ;;
-        i?86-solaris* ) machine="solaris_x86"          ;;
+        *-freebsd*    ) machine="freebsd6"              ;;
+        i?86-linux*   ) machine="linux_x86_asm_gcc_4.X" ;;
+        amd64-linux*  ) machine="linux_amd64"           ;;
+        *-linux*      ) machine="inux_any_cpu_gcc_4.X"  ;;
+        sun*-solaris* ) machine="solaris_sparc_gcc"     ;;
+        i?86-solaris* ) machine="solaris_x86"           ;;
     esac
     if [ ".$machine" != . ]; then
         cp makefile.$machine makefile.machine
