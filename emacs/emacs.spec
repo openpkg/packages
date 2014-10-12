@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_emacs  24.2
-%define       V_subdir 24.2
+%define       V_emacs  24.3
+%define       V_subdir 24.3
 %define       V_leim   21.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20120827
+Release:      20141012
 
 #   package options
 %option       with_leim      no
@@ -45,6 +45,7 @@ Release:      20120827
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/emacs/emacs-%{V_emacs}.tar.gz
 Source1:      http://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
+Patch0:       emacs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, binutils, texinfo
@@ -73,6 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_leim}" == "yes"
     %setup -q -n emacs-%{V_subdir} -T -D -b 1
 %endif
+    %patch -p0
     case "%{l_platform -p}" in
         ix86-fedora[4-7] ) %{l_shtool} subst -e 's;/\* \(#define CANNOT_DUMP\) \*/;\1 1;' src/m/intel386.h ;;
     esac
