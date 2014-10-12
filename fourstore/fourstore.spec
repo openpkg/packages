@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.1.4
-Release:      20120713
+Version:      1.1.5
+Release:      20141012
 
 #   list of sources
 Source0:      http://4store.org/download/4store-v%{version}.tar.gz
@@ -44,8 +44,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pkgconfig, make
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  redland, redland-raptor, redland-rasqal
 PreReq:       redland, redland-raptor, redland-rasqal
-BuildPreReq:  pcre, glib, libxml, zlib
-PreReq:       pcre, glib, libxml, zlib
+BuildPreReq:  pcre, glib, libxml, libxslt, zlib, openssl, curl, libuuid
+PreReq:       pcre, glib, libxml, libxslt, zlib, openssl, curl, libuuid
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
 
@@ -67,29 +67,27 @@ PreReq:       readline, ncurses
     %patch -p0
 
 %build
-    #   build programs
-    %{l_shtool} subst \
-        -e 's;/var/lib/4store;%{l_prefix}/var/fourstore/db;' \
-        src/backend/mhashdump.c \
-        src/common/params.h \
-        src/utilities/4s-cluster-cache \
-        src/utilities/4s-cluster-file-backup \
-        src/utilities/4s-cluster-info \
-        src/utilities/4s-file-backup \
-        src/utilities/Makefile.in
+    #   configure programs
     %{l_shtool} subst \
         -e 's;/var/log/4store;%{l_prefix}/var/fourstore/log;' \
         src/http/httpd.c
-
+    %{l_shtool} subst \
+        -e 's;-Wall;;g' \
+        -e 's;-g;;g' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags redland .}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags redland e2fs .}" \
+    LDFLAGS="%{l_ldflags e2fs .}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --with-storage-path=%{l_prefix}/var/fourstore/db \
+        --with-config-file=%{l_prefix}/fourstore.conf \
+        --disable-shared
 
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags} %{l_cppflags} %{l_ldflags}"
+    #   build programs
+    %{l_make} %{l_mflags -O}
 
 %install
     #   install programs and manual pages
@@ -111,6 +109,7 @@ PreReq:       readline, ncurses
 
     #   create run-time directories
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/fourstore/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/fourstore/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/fourstore/run
 
