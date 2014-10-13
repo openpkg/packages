@@ -40,14 +40,13 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20141008
+Release:      20141013
 
 #   package options
 %option       with_ajp    no
 %option       with_perl   no
 %option       with_lua    no
 %option       with_redis  no
-%option       with_spdy   no
 %option       with_echo   no
 
 #   list of sources
@@ -63,7 +62,7 @@ Patch0:       nginx.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+PreReq:       OpenPKG, openpkg >= 20120101, x509
 BuildPreReq:  zlib, pcre, openssl, geoip
 PreReq:       zlib, pcre, openssl, geoip
 %if "%{with_perl}" == "yes"
@@ -162,9 +161,6 @@ PreReq:       perl
         --user=%{l_nusr} \
         --group=%{l_ngrp} \
         --add-module=`pwd`/nginx_headers_more_module \
-%if "%{with_spdy}" == "yes"
-        --with-http_spdy_module \
-%endif
 %if "%{with_ajp}" == "yes"
         --add-module=`pwd`/nginx_ajp_module \
 %endif
@@ -191,6 +187,7 @@ PreReq:       perl
         --with-http_realip_module \
         --with-http_secure_link_module \
         --with-http_ssl_module \
+        --with-http_spdy_module \
         --with-http_stub_status_module \
         --with-http_sub_module
 
