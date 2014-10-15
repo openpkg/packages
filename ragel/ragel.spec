@@ -24,18 +24,18 @@
 #   package information
 Name:         ragel
 Summary:      Ragel State Machine Compiler
-URL:          http://www.complang.org/ragel/
+URL:          http://www.colm.net/open-source/ragel/
 Vendor:       Adrian Thurston
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      6.8
-Release:      20130214
+Version:      6.9
+Release:      20141015
 
 #   list of sources
-Source0:      http://www.complang.org/ragel/ragel-%{version}.tar.gz
+Source0:      http://www.colm.net/wp-content/uploads/2014/10/ragel-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, gperf
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog ragel = {
         version   = %{version}
-        url       = http://www.complang.org/ragel/
+        url       = http://www.colm.net/open-source/ragel/
         regex     = ragel-(__VER__)\.tar\.gz
     }
 
