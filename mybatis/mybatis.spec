@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_mybatis       3.0.6
+%define       V_mybatis       3.2.8
 %define       V_jdbc_mysql    5.1.33
 %define       V_jdbc_pgsql    9.3-1102
-%define       V_jdbc_h2       2014-08-06
+%define       V_jdbc_h2       2014-10-17
 
 #   package information
 Name:         mybatis
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        RDBMS
 License:      Apache
 Version:      %{V_mybatis}
-Release:      20141008
+Release:      20141018
 
 #   list of sources
-Source0:      http://mybatis.googlecode.com/files/mybatis-%{V_mybatis}-bundle.zip
+Source0:      https://github.com/mybatis/mybatis-3/releases/download/mybatis-%{version}/mybatis-%{V_mybatis}.zip
 Source1:      http://www.h2database.com/h2-%{V_jdbc_h2}.zip
 Source2:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
 Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc4.jar
@@ -67,8 +67,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog mybatis = {
         version   = %{V_mybatis}
-        url       = http://www.mybatis.org/java.html
-        regex     = mybatis-(__VER__)-bundle\.zip
+        url       = https://github.com/mybatis/mybatis-3/releases
+        regex     = mybatis-(__VER__)\.zip
     }
     prog mybatis:jdbc-mysql = {
         version   = %{V_jdbc_mysql}
@@ -106,7 +106,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         mybatis-%{version}.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mybatis/mybatis.jar
     %{l_shtool} install -c -m 644 \
-        optional/*.jar \
+        lib/*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mybatis/optional/
     %{l_shtool} install -c -m 644 \
         h2/bin/h2-*.jar \
