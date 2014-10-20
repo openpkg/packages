@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL
-Version:      2.8
-Release:      20140105
+Version:      2.9
+Release:      20141020
 
 #   list of sources
 Source0:      http://www.msweet.org/files/project3/mxml-%{version}.tar.gz
