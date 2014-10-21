@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.8.0.1
-Release:      20140831
+Version:      0.8.1
+Release:      20141021
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/uriparser/uriparser-%{version}.tar.bz2
