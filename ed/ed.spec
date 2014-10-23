@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 1.9
-%define       V_opkg 1.9
+%define       V_dist 1.10
+%define       V_opkg 1.10
 
 #   package information
 Name:         ed
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_opkg}
-Release:      20130622
+Release:      20141023
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.lz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, lzip
+PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
     ed(1) is a line-oriented text editor. It is used to create, display,
@@ -63,7 +63,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q -n ed-%{V_dist}
+    %setup -q -T -c
+    cd ..
+    %{l_prefix}/bin/lzip -d -c %{SOURCE0} | %{l_tar} xf -
 
 %build
     ./configure \
