@@ -50,7 +50,7 @@
 %define       V_array_window               1.02
 %define       V_array_each                 0.03
 %define       V_array_compare              2.11
-%define       V_scalar_list_utils          1.23_03
+%define       V_scalar_list_utils          1.41
 %define       V_list_moreutils             0.33
 %define       V_heap                       0.80
 %define       V_graph                      0.96
@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141003
+Release:      20141023
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -93,7 +93,7 @@ Source18:     http://www.cpan.org/authors/id/A/AV/AVIF/Tree-Trie-%{V_tree_trie}.
 Source19:     http://www.cpan.org/authors/id/H/HA/HANENKAMP/Tree-BPTree-%{V_tree_bptree}.tar.gz
 Source20:     http://www.cpan.org/authors/id/A/AD/ADAMK/Array-Window-%{V_array_window}.tar.gz
 Source21:     http://www.cpan.org/authors/id/B/BB/BBAXTER/Array-Each-%{V_array_each}.tar.gz
-Source22:     http://www.cpan.org/authors/id/G/GB/GBARR/Scalar-List-Utils-%{V_scalar_list_utils}.tar.gz
+Source22:     http://www.cpan.org/authors/id/P/PE/PEVANS/Scalar-List-Utils-%{V_scalar_list_utils}.tar.gz
 Source23:     http://www.cpan.org/authors/id/A/AD/ADAMK/List-MoreUtils-%{V_list_moreutils}.tar.gz
 Source24:     http://www.cpan.org/authors/id/J/JM/JMM/Heap-%{V_heap}.tar.gz
 Source25:     http://www.cpan.org/authors/id/J/JH/JHI/Graph-%{V_graph}.tar.gz
