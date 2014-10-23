@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20140719
+Release:      20141023
 
 #   package options
 %option       with_binutils  yes
@@ -166,7 +166,9 @@ Provides:     gcc::with_gcc = %{with_gcc}
 
     #   configure the package
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags}" \
+    CXXFLAGS="%{l_cxxflags}" \
 %if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
@@ -190,6 +192,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
         --disable-maintainer-mode \
         --disable-shared \
         --disable-nls \
+        --with-pic \
 %if "%{with_java}" == "yes"
         --with-system-zlib \
 %endif
