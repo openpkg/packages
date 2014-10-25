@@ -25,14 +25,14 @@
 %define       V_perl                 5.20
 %define       V_compress_raw_zlib    2.066
 %define       V_compress_raw_bzip2   2.066
+%define       V_compress_raw_lzma    2.066
 %define       V_compress_lzo         1.08
 %define       V_compress_lzf         3.43
 %define       V_io_compress          2.066
-%define       V_io_compress_bzip2    2.015
-%define       V_io_compress_zlib     2.015
 %define       V_io_compress_lzop     2.066
 %define       V_io_compress_lzf      2.066
-%define       V_compress_bzip2       2.18
+%define       V_io_compress_lzma     2.066
+%define       V_compress_bzip2       2.19
 %define       V_io_zlib              1.10
 
 #   package information
@@ -46,34 +46,38 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141003
+Release:      20141025
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/P/PM/PMQS/Compress-Raw-Zlib-%{V_compress_raw_zlib}.tar.gz
 Source1:      http://www.cpan.org/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-%{V_compress_raw_bzip2}.tar.gz
-Source2:      http://www.cpan.org/authors/id/M/MF/MFX/Compress-LZO-%{V_compress_lzo}.tar.gz
-Source3:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Compress-LZF-%{V_compress_lzf}.tar.gz
-Source4:      http://www.cpan.org/authors/id/P/PM/PMQS/IO-Compress-%{V_io_compress}.tar.gz
-Source5:      http://www.cpan.org/authors/id/P/PM/PMQS/IO-Compress-Lzop-%{V_io_compress_lzop}.tar.gz
-Source6:      http://www.cpan.org/authors/id/P/PM/PMQS/IO-Compress-Lzf-%{V_io_compress_lzf}.tar.gz
-Source7:      http://www.cpan.org/authors/id/R/RU/RURBAN/Compress-Bzip2-%{V_compress_bzip2}.tar.gz
-Source8:      http://www.cpan.org/authors/id/T/TO/TOMHUGHES/IO-Zlib-%{V_io_zlib}.tar.gz
+Source2:      http://www.cpan.org/authors/id/P/PM/PMQS/Compress-Raw-Lzma-%{V_compress_raw_lzma}.tar.gz
+Source3:      http://www.cpan.org/authors/id/M/MF/MFX/Compress-LZO-%{V_compress_lzo}.tar.gz
+Source4:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Compress-LZF-%{V_compress_lzf}.tar.gz
+Source5:      http://www.cpan.org/authors/id/P/PM/PMQS/IO-Compress-%{V_io_compress}.tar.gz
+Source6:      http://www.cpan.org/authors/id/P/PM/PMQS/IO-Compress-Lzop-%{V_io_compress_lzop}.tar.gz
+Source7:      http://www.cpan.org/authors/id/P/PM/PMQS/IO-Compress-Lzf-%{V_io_compress_lzf}.tar.gz
+Source8:      http://www.cpan.org/authors/id/P/PM/PMQS/IO-Compress-Lzma-%{V_io_compress_lzma}.tar.gz
+Source9:      http://www.cpan.org/authors/id/R/RU/RURBAN/Compress-Bzip2-%{V_compress_bzip2}.tar.gz
+Source10:     http://www.cpan.org/authors/id/T/TO/TOMHUGHES/IO-Zlib-%{V_io_zlib}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
-BuildPreReq:  bzip2, zlib, lzo
-PreReq:       bzip2, zlib, lzo
+BuildPreReq:  bzip2, zlib, lzo, xz
+PreReq:       bzip2, zlib, lzo, xz
 
 %description
     Perl modules for use with Compression:
     - Compress::Raw::Zlib (%{V_compress_raw_zlib})
     - Compress::Raw::Bzip2 (%{V_compress_raw_bzip2})
+    - Compress::Raw::Lzma (%{V_compress_raw_lzma})
     - Compress::LZO (%{V_compress_lzo})
     - Compress::LZF (%{V_compress_lzf})
     - IO::Compress (%{V_io_compress})
     - IO::Compress::Lzop (%{V_io_compress_lzop})
     - IO::Compress::Lzf (%{V_io_compress_lzf})
+    - IO::Compress::Lzma (%{V_io_compress_lzma})
     - Compress::Bzip2 (%{V_compress_bzip2})
     - IO::Zlib (%{V_io_zlib})
 
@@ -87,6 +91,11 @@ PreReq:       bzip2, zlib, lzo
         version   = %{V_compress_raw_bzip2}
         url       = http://www.cpan.org/authors/id/P/PM/PMQS/
         regex     = Compress-Raw-Bzip2-(__VER__)\.tar\.gz
+    }
+    prog perl-comp:Compress-Raw-Lzma = {
+        version   = %{V_compress_raw_lzma}
+        url       = http://www.cpan.org/authors/id/P/PM/PMQS/
+        regex     = Compress-Raw-Lzma-(__VER__)\.tar\.gz
     }
     prog perl-comp:Compress-LZO = {
         version   = %{V_compress_lzo}
@@ -113,6 +122,11 @@ PreReq:       bzip2, zlib, lzo
         url       = http://www.cpan.org/authors/id/P/PM/PMQS/
         regex     = IO-Compress-Lzf-(__VER__)\.tar\.gz
     }
+    prog perl-comp:IO-Compress-Lzma = {
+        version   = %{V_io_compress_lzma}
+        url       = http://www.cpan.org/authors/id/P/PM/PMQS/
+        regex     = IO-Compress-Lzma-(__VER__)\.tar\.gz
+    }
     prog perl-comp:Compress-Bzip2 = {
         version   = %{V_compress_bzip2}
         url       = http://www.cpan.org/authors/id/R/RU/RURBAN/
@@ -134,6 +148,8 @@ PreReq:       bzip2, zlib, lzo
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
 
 %build
 
@@ -141,10 +157,9 @@ PreReq:       bzip2, zlib, lzo
     %{l_prefix}/bin/perl-openpkg prepare
 
     #   build XS-based Compress::Raw::Zlib
-    ( echo "BUILD_ZLIB = 0"
-      echo "INCLUDE    = %{l_prefix}/include"
-      echo "LIB        = %{l_prefix}/lib"
-    ) >>Compress-Raw-Zlib-%{V_compress_raw_zlib}/config.in
+    BUILD_ZLIB=0 \
+    ZLIB_INCLUDE=%{l_prefix}/include \
+    ZLIB_LIB=%{l_prefix}/lib \
     %{l_prefix}/bin/perl-openpkg -d Compress-Raw-Zlib-%{V_compress_raw_zlib} \
         configure build install
 
@@ -153,6 +168,13 @@ PreReq:       bzip2, zlib, lzo
     BZIP2_INCLUDE=%{l_prefix}/include \
     BZIP2_LIB=%{l_prefix}/lib \
     %{l_prefix}/bin/perl-openpkg -d Compress-Raw-Bzip2-%{V_compress_raw_bzip2} \
+        configure build install
+
+    #   build XS-based Compress::Raw::Lzma
+    BUILD_LIBLZMA=0 \
+    LIBLZMA_INCLUDE=%{l_prefix}/include \
+    LIBLZMA_LIB=%{l_prefix}/lib \
+    %{l_prefix}/bin/perl-openpkg -d Compress-Raw-Lzma-%{V_compress_raw_lzma} \
         configure build install
 
     #   build XS-based Compress::LZO
@@ -164,12 +186,13 @@ PreReq:       bzip2, zlib, lzo
         configure build install
 
     #   build regular modules
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE5}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE6}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE10}  configure build install
 
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
