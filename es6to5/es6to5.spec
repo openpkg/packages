@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_es6to5      1.5.1
-%define       V_es6to5_dist 1.5.1
-%define       V_es6to5_snap 20141009
+%define       V_es6to5      1.10.3
+%define       V_es6to5_dist 1.10.3
+%define       V_es6to5_snap 20141025
 
 #   package information
 Name:         es6to5
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_es6to5}
-Release:      20141009
+Release:      20141025
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/6to5/6to5-%{V_es6to5}-%{V_es6to5_snap}.tar.gz
