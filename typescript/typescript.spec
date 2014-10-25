@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_typescript       1.0.1
-%define       V_typescript_snap  20140517
+%define       V_opkg             1.1.0
+%define       V_typescript       1.1.0-1
+%define       V_typescript_snap  20141025
 
 #   package information
 Name:         typescript
@@ -35,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      %{V_typescript}
-Release:      20140517
+Version:      %{V_opkg}
+Release:      20141025
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{V_typescript}-%{V_typescript_snap}.tar.gz
