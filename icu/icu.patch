@@ -1,7 +1,7 @@
 Index: source/common/putilimp.h
---- source/common/putilimp.h.orig	2013-10-04 22:49:30.000000000 +0200
-+++ source/common/putilimp.h	2013-10-20 23:14:38.827784230 +0200
-@@ -128,6 +128,8 @@
+--- source/common/putilimp.h.orig	2014-10-03 18:11:20.000000000 +0200
++++ source/common/putilimp.h	2014-10-26 14:21:19.427014111 +0100
+@@ -132,6 +132,8 @@
     /* not defined */
  #elif U_PLATFORM == U_PF_IPHONE
     /* not defined */
@@ -11,10 +11,10 @@ Index: source/common/putilimp.h
  #   define U_TIMEZONE timezone
  #endif
 Index: source/config/Makefile.inc.in
---- source/config/Makefile.inc.in.orig	2013-10-04 22:50:00.000000000 +0200
-+++ source/config/Makefile.inc.in	2013-10-20 23:14:38.827784230 +0200
+--- source/config/Makefile.inc.in.orig	2014-10-03 18:11:56.000000000 +0200
++++ source/config/Makefile.inc.in	2014-10-26 14:21:19.427014111 +0100
 @@ -118,7 +118,7 @@
- ICULIBS_BASE = $(LIBS) -L$(libdir)
+ ICULIBS_BASE = -L$(libdir)
  
  # for icu-config to test with
 -ICULIBS_COMMON_LIB_NAME = ${LIBICU}${COMMON_STUBNAME}${ICULIBSUFFIX}${ICULIBSUFFIX_VERSION}.${SO}
@@ -23,9 +23,9 @@ Index: source/config/Makefile.inc.in
  
  # ICULIBS is the set of libraries your application should link
 Index: source/data/Makefile.in
---- source/data/Makefile.in.orig	2013-10-04 22:54:44.000000000 +0200
-+++ source/data/Makefile.in	2013-10-20 23:14:38.827784230 +0200
-@@ -191,15 +191,15 @@
+--- source/data/Makefile.in.orig	2014-10-26 14:21:19.427014000 +0100
++++ source/data/Makefile.in	2014-10-26 14:22:18.766998673 +0100
+@@ -196,16 +196,16 @@
  install-local: $(PKGDATA_LIST) ./icupkg.inc packagedata $(OS390INSTALL)
  	$(MKINSTALLDIRS) $(TMPDATADIR) $(DESTDIR)$(ICUPKGDATA_DIR)
  ifeq ($(PKGDATA_MODE),files)
@@ -34,6 +34,7 @@ Index: source/data/Makefile.in
 -	$(MKINSTALLDIRS) $(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(LANG_TREE)
 -	$(MKINSTALLDIRS) $(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(REGION_TREE)
 -	$(MKINSTALLDIRS) $(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(ZONE_TREE)
+-	$(MKINSTALLDIRS) $(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(UNIT_TREE)
 -	$(MKINSTALLDIRS) $(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(BREAK_TREE)
 -	$(MKINSTALLDIRS) $(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(COLLATION_TREE)
 -	$(MKINSTALLDIRS) $(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(RBNF_TREE)
@@ -43,6 +44,7 @@ Index: source/data/Makefile.in
 +	$(MKINSTALLDIRS) $(DESTDIR)$(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(LANG_TREE)
 +	$(MKINSTALLDIRS) $(DESTDIR)$(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(REGION_TREE)
 +	$(MKINSTALLDIRS) $(DESTDIR)$(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(ZONE_TREE)
++	$(MKINSTALLDIRS) $(DESTDIR)$(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(UNIT_TREE)
 +	$(MKINSTALLDIRS) $(DESTDIR)$(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(BREAK_TREE)
 +	$(MKINSTALLDIRS) $(DESTDIR)$(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(COLLATION_TREE)
 +	$(MKINSTALLDIRS) $(DESTDIR)$(ICUPKGDATA_DIR)/$(ICUDATA_NAME)/$(RBNF_TREE)
@@ -51,8 +53,8 @@ Index: source/data/Makefile.in
  ifneq ($(ENABLE_STATIC),)
  ifeq ($(PKGDATA_MODE),dll)
 Index: source/icudefs.mk.in
---- source/icudefs.mk.in.orig	2013-10-04 22:54:58.000000000 +0200
-+++ source/icudefs.mk.in	2013-10-20 23:14:38.827784230 +0200
+--- source/icudefs.mk.in.orig	2014-10-03 18:18:36.000000000 +0200
++++ source/icudefs.mk.in	2014-10-26 14:21:19.427014111 +0100
 @@ -149,7 +149,7 @@
  ifeq ($(ENABLE_RPATH),YES)
  RPATHLDFLAGS = $(LD_RPATH)$(LD_RPATH_PRE)$(libdir)
@@ -63,9 +65,9 @@ Index: source/icudefs.mk.in
  # What kind of libraries are we building and linking against?
  ENABLE_STATIC = @ENABLE_STATIC@
 Index: source/runConfigureICU
---- source/runConfigureICU.orig	2013-10-04 22:54:58.000000000 +0200
-+++ source/runConfigureICU	2013-10-20 23:14:38.827784230 +0200
-@@ -366,26 +366,10 @@
+--- source/runConfigureICU.orig	2014-10-26 14:21:19.427014000 +0100
++++ source/runConfigureICU	2014-10-26 14:22:59.927012355 +0100
+@@ -376,26 +376,10 @@
  
  if test $release -eq 1
  then
@@ -79,7 +81,7 @@ Index: source/runConfigureICU
 -    fi
      if test "$RELEASE_CFLAGS" != ""
      then
-         CFLAGS="$CFLAGS $RELEASE_CFLAGS"
+         CFLAGS="$RELEASE_CFLAGS $CFLAGS"
      fi
 -    if test "$RELEASE_CXXFLAGS" = ""
 -    then
@@ -91,4 +93,4 @@ Index: source/runConfigureICU
 -    fi
      if test "$RELEASE_CXXFLAGS" != ""
      then
-         CXXFLAGS="$CXXFLAGS $RELEASE_CXXFLAGS"
+         CXXFLAGS="$RELEASE_CXXFLAGS $CXXFLAGS"
