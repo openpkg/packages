@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major       2.2
-%define       V_minor       14
+%define       V_minor       15
 %define       V_pigeonhole  0.4.3
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20141015
+Release:      20141026
 
 #   package options
 %option       with_fsl          yes
@@ -70,7 +70,7 @@ BuildPreReq:  openldap
 PreReq:       openldap
 %endif
 %if "%{with_sieve}" == "yes"
-BuildPreReq:  gettext, autoconf, automake, libtool
+BuildPreReq:  gettext
 PreReq:       gettext
 %endif
 %if "%{with_pam}" == "yes"
@@ -198,7 +198,6 @@ PreReq:       sqlite
 %if "%{with_sieve}" == "yes"
     #   build optional Dovecot LDA sieve plugin
     ( cd dovecot-*-pigeonhole-*
-      ./autogen.sh
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
