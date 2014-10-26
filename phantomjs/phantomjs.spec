@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.9.7
-Release:      20140215
+Version:      1.9.8
+Release:      20141026
 
 #   list of sources
 Source0:      https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-%{version}-source.zip
