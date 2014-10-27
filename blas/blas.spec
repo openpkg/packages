@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Open Source
 Version:      3.5.0
-Release:      20141008
+Release:      20141027
 
 #   list of sources
 Source0:      http://www.netlib.org/blas/blas.tgz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     %setup -q -n BLAS
 
 %build
-    %{l_make} %{l_mflags -O} PLAT=""
+    %{l_make} %{l_mflags -O} OPTS="-O2 -fPIC" PLAT=""
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
