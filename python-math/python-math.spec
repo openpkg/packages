@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_numpy         1.9.1rc1
+%define       V_numpy         1.9.0
 
 #   package information
 Name:         python-math
