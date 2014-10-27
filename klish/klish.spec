@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      1.6.9
-Release:      20140821
+Version:      1.7.0
+Release:      20141027
 
 #   list of sources
-Source0:      http://libcode.org/attachments/download/45/klish-%{version}.tar.bz2
+Source0:      http://libcode.org/attachments/download/49/klish-%{version}.tar.bz2
 Source1:      rc.klish
 Source2:      klish.xml
 Patch0:       klish.patch
