@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Open Source
 Version:      3.5.0
-Release:      20141008
+Release:      20141027
 
 #   list of sources
 Source0:      http://www.netlib.org/lapack/lapack-%{version}.tgz
@@ -68,6 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_Fortran_COMPILER="gfortran" \
+        -DCMAKE_Fortran_FLAGS="-fPIC" \
         -DBUILD_TESTING="off" \
         .
     %{l_make} %{l_mflags}
