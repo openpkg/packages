@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT
-Version:      1.586
-Release:      20141027
+Version:      1.587
+Release:      20141101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jenkins/jenkins-%{version}.war
