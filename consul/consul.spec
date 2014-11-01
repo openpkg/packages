@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_consul         0.4.0
-%define       V_consul_gopath  20140917
+%define       V_consul         0.4.1
+%define       V_consul_gopath  20141101
 
 #   package information
 Name:         consul
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_consul}
-Release:      20140917
+Release:      20141101
 
 #   list of sources
 Source0:      https://github.com/hashicorp/consul/archive/v%{V_consul}.tar.gz
