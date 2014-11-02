@@ -68,7 +68,9 @@ PreReq:       python-net, python-setup, python-text, python-util, python-sys, py
 %install
     #   build and install program
     ( cd crossbar
-      %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT --prefix=%{l_prefix}
+      %{l_prefix}/bin/python setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
     ) || exit $?
 
     #   install default configuration
@@ -85,6 +87,7 @@ PreReq:       python-net, python-setup, python-text, python-util, python-sys, py
 
     #   create runtime directories
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/crossbar \
         $RPM_BUILD_ROOT%{l_prefix}/var/crossbar/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/crossbar/run
 
