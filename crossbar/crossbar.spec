@@ -46,8 +46,8 @@ Source2:      rc.crossbar
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, config
 PreReq:       OpenPKG, openpkg >= 20120101
-BuildPreReq:  python-net, python-setup, python-text, python-util, python-sys, python-yaml, python-crypto, python-ds
-PreReq:       python-net, python-setup, python-text, python-util, python-sys, python-yaml, python-crypto, python-ds
+BuildPreReq:  python-net, python-setup, python-text, python-util, python-sys, python-yaml, python-crypto, python-ds, python-xml
+PreReq:       python-net, python-setup, python-text, python-util, python-sys, python-yaml, python-crypto, python-ds, python-xml
 
 %description
     Crossbar.io is a unified application router (broker and dealer) for
