@@ -44,10 +44,10 @@ Source1:      config.json
 Source2:      rc.crossbar
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  python-net, python-setup, python-text, python-util, python-sys
-PreReq:       python-net, python-setup, python-text, python-util, python-sys
+BuildPreReq:  OpenPKG, openpkg >= 20120101, config
+PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  python-net, python-setup, python-text, python-util, python-sys, python-yaml, python-crypto, python-ds
+PreReq:       python-net, python-setup, python-text, python-util, python-sys, python-yaml, python-crypto, python-ds
 
 %description
     Crossbar.io is a unified application router (broker and dealer) for
@@ -109,6 +109,7 @@ PreReq:       python-net, python-setup, python-text, python-util, python-sys
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} crossbar stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/crossbar/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/crossbar/log/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/crossbar/run/* >/dev/null 2>&1 || true
     exit 0
 
