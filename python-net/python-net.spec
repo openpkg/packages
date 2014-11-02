@@ -34,7 +34,7 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.42
 %define       V_netaddr       0.7.12
-%define       V_autobahn      0.8.15
+%define       V_autobahn      0.9.2
 
 #   package information
 Name:         python-net
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20140921
+Release:      20141102
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
