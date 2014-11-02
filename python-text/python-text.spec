@@ -27,6 +27,7 @@
 %define       V_configobj     4.7.2
 %define       V_python_gflags 2.0
 %define       V_jinja2        2.7.3
+%define       V_mistune       0.4.1
 
 #   package information
 Name:         python-text
@@ -39,17 +40,18 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20140710
+Release:      20141102
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
 Source1:      http://www.voidspace.org.uk/downloads/configobj-%{V_configobj}.zip
 Source2:      http://python-gflags.googlecode.com/files/python-gflags-%{V_python_gflags}.tar.gz
 Source3:      http://pypi.python.org/packages/source/J/Jinja2/Jinja2-%{V_jinja2}.tar.gz
+Source4:      https://pypi.python.org/packages/source/m/mistune/mistune-%{V_mistune}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, python-setup
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20120101, python >= %{V_python}, python-setup
+PreReq:       OpenPKG, openpkg >= 20120101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for text manipulation.
@@ -75,12 +77,18 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/Jinja2
         regex     = Jinja2-(__VER__)\.tar\.gz
     }
+    prog python-text:mistune = {
+        version   = %{V_mistune}
+        url       = https://pypi.python.org/pypi/mistune
+        regex     = mistune-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
 
 %build
 
@@ -107,6 +115,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd Jinja2-%{V_jinja2}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd mistune-%{V_mistune}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
