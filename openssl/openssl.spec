@@ -36,13 +36,15 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20141016
+Release:      20141103
 
 #   package options
 %option       with_zlib     no
 %option       with_idea     no
 %option       with_threads  no
 %option       with_pic      no
+%option       with_ssl2     no
+%option       with_ssl3     no
 
 #   list of sources
 Source0:      http://www.openssl.org/source/openssl-%{V_openssl}.tar.gz
@@ -122,7 +124,7 @@ PreReq:       zlib
     ) || exit $?
 %endif
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
-    options="no-shared no-dso"
+    options="no-shared no-dso no-unit-test"
 %if "%{with_pic}" == "yes"
     options="$options -fPIC"
     case "%{l_platform -t}" in
@@ -143,6 +145,12 @@ PreReq:       zlib
 %endif
 %if "%{with_idea}" != "yes"
     options="$options no-idea"
+%endif
+%if "%{with_ssl2}" != "yes"
+    options="$options no-ssl2"
+%endif
+%if "%{with_ssl3}" != "yes"
+    options="$options no-ssl3"
 %endif
 %if "%{with_threads}" == "yes"
     options="$options threads"
