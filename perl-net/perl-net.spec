@@ -52,7 +52,7 @@
 %define       V_io_socket_multicast   1.12
 %define       V_net_growlclient       0.02
 %define       V_net_dhcp              0.694
-%define       V_net_proxy             0.12
+%define       V_net_proxy             0.13
 %define       V_net_stomp             0.42
 %define       V_net_stomp_receipt     0.36
 %define       V_net_rabbitmq          0.0.4
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141003
+Release:      20141103
 
 #   package options
 %option       with_pcap   no
