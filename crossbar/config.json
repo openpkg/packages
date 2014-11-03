@@ -1,25 +1,10 @@
 {
     "controller": {
-        "id": "node1",
-        "options": {
-            "title": "MyController"
-        },
-        "transport": {
-            "type": "websocket",
-            "endpoint": {
-                "type": "tcp",
-                "host": "127.0.0.1",
-                "port": 9000
-            }
-        }
     },
     "workers": [
         {
-            "id": "MyWorker",
+            "id": "worker1",
             "type": "router",
-            "options": {
-                "python": "@l_prefix@/bin/python"
-            },
             "realms": [
                 {
                     "name": "realm1",
@@ -41,24 +26,11 @@
             ],
             "transports": [
                 {
-                    "id": "MyTransport1",
-                    "type": "websocket",
-                    "endpoint": {
-                        "type": "tcp",
-                        "host": "127.0.0.1",
-                        "port": 8081
-                    },
-                    "serializers": [ "json", "msgpack" ],
-                    "options": {
-                        "open_handshake_timeout": 3
-                    }
-                },
-                {
-                    "id": "MyTransport2",
+                    "id": "transport1",
                     "type": "web",
                     "endpoint": {
                         "type": "tcp",
-                        "host": "127.0.0.1",
+                        "interface": "127.0.0.1",
                         "port": 8080
                     },
                     "options": {
@@ -73,30 +45,23 @@
                             }
                         },
                         "ws": {
-                            "type": "websocket"
+                            "type": "websocket",
+                            "realm": "realm1",
+                            "role": "anonymous"
+                        },
+                        "lp": {
+                            "type": "longpoll",
+                            "options": {
+                                "debug": true
+                            }
                         },
                         "push": {
                             "type": "pusher",
                             "realm": "realm1",
                             "role": "anonymous",
                             "options": {
+                                "require_ip": [ "127.0.0.1/255.0.0.0" ],
                                 "debug": true
-                            }
-                        },
-                        "pushsigned": {
-                            "type": "pusher",
-                            "realm": "realm1",
-                            "role": "anonymous",
-                            "options": {
-                                "key": "foobar",
-                                "secret": "secret",
-                                "post_body_limit": 8192,
-                                "timestamp_delta_limit": 10,
-                                "require_ip": [
-                                    "10.0.0.0/255.255.0.0",
-                                    "127.0.0.1/255.0.0.0"
-                                ],
-                                "require_tls": false
                             }
                         }
                     }
