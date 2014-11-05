@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      1.3.3
-Release:      20141001
+Release:      20141105
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc, x509
     prog go = {
         version   = %{version}
         url       = http://golang.org/dl/
-        regex     = go(__VER__)\.src\.tar\.gz
+        regex     = go(\d+\.\d+(?:\.\d+)?)\.src\.tar\.gz
     }
 
 %prep
