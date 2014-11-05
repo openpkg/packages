@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_dist}
-Release:      20140710
+Release:      20141105
 
 #   package options
 %option       with_cxx  no
@@ -45,8 +45,8 @@ Release:      20140710
 Source0:      http://ftp.gnu.org/gnu/gmp/gmp-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
