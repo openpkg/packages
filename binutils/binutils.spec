@@ -37,15 +37,15 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20131204
+Release:      20141105
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/binutils/binutils-%{V_base}.tar.bz2
 Patch0:       binutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Binutils is a collection of binary utilities. It includes: ld
