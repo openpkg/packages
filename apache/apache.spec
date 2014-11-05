@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.29
-Release:      20141012
+Release:      20141105
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -82,8 +82,8 @@ Source4:      apache.sh
 Patch0:       apache.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make
+PreReq:       OpenPKG, openpkg >= 20140101, perl
 BuildPreReq:  apr, pcre
 PreReq:       apr, pcre
 %if "%{with_mpm_worker}" == "yes" || "%{with_mpm_event}" == "yes" || "%{with_mod_memcache}" == "yes"
