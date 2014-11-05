@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         5
 %define       V_comp         500
-%define       V_snap         20141019
+%define       V_snap         20141102
 
 #   package information
 Name:         gcc5
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20141024
+Release:      20141105
 
 #   package options
 %option       with_binutils  yes
@@ -56,8 +56,8 @@ Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_fu
 Patch0:       gcc5.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, texinfo
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, flex, bison, texinfo
+PreReq:       OpenPKG, openpkg >= 20140101
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
