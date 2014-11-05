@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20141103
+Release:      20141105
 
 #   package options
 %option       with_zlib     no
@@ -52,8 +52,8 @@ Source1:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Patch0:       openssl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20120101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20140101, perl
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
