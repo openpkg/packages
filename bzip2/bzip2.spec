@@ -32,15 +32,15 @@ Class:        CORE
 Group:        Compression
 License:      MIT
 Version:      1.0.6
-Release:      20100920
+Release:      20141105
 
 #   list of sources
 Source0:      http://www.bzip.org/%{version}/bzip2-%{version}.tar.gz
 Patch0:       bzip2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     BZIP2 is a freely available, patent free, high-quality data
