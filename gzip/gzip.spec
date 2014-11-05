@@ -32,14 +32,14 @@ Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      1.6
-Release:      20130610
+Release:      20141105
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     GNU zip (gzip) is a compression utility designed to be a replacement
