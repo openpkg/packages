@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg           1.9.7.15
-%define       V_phantomjs      1.9.7-15
-%define       V_phantomjs_snap 20140915
+%define       V_opkg           1.9.12
+%define       V_phantomjs      1.9.12
+%define       V_phantomjs_snap 20141106
 
 #   package information
 Name:         node-phantomjs
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Languages
 License:      MIT
 Version:      %{V_opkg}
-Release:      20140915
+Release:      20141106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-phantomjs/node-phantomjs-%{V_phantomjs}-%{V_phantomjs_snap}.tar.gz
@@ -63,6 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20120101, node, phantomjs
     #   remove local (binary-incompatible) PhantomJS implementation copy
     rm -rf node_modules/phantomjs/lib/phantom
     rm -rf node_modules/phantomjs-server/node_modules/phantomjs/lib/phantom
+    rm -rf node_modules/selenium-webdriver/docs
+    find node_modules -name "test" -type d -print | xargs rm -rf
 
     #   remove files with spaces in name
     rm -rf node_modules/selenium-webdriver/node_modules/adm-zip/test
@@ -72,10 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, node, phantomjs
         -e 's;phantom/bin/phantomjs;%{l_prefix}/bin/phantomjs;' \
         node_modules/phantomjs/lib/location.js
     %{l_shtool} subst \
-        -e 's;phantom/bin/phantomjs;%{l_prefix}/bin/phantomjs;' \
-        node_modules/phantomjs-server/node_modules/phantomjs/lib/location.js
-    %{l_shtool} subst \
-        -e 's;\./node_modules/phantomjs/bin/phantomjs;%{l_prefix}/bin/phantomjs;' \
+        -e 's;phantomjs/bin/phantomjs;%{l_prefix}/bin/phantomjs;' \
         node_modules/phantomjs-server/lib/index.js
 
 %install
