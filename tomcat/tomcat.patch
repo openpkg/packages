@@ -1,6 +1,6 @@
 Index: conf/server.xml
---- conf/server.xml.orig	2014-09-24 22:05:51.000000000 +0200
-+++ conf/server.xml	2014-09-30 20:01:59.851988752 +0200
+--- conf/server.xml.orig	2014-11-02 20:28:26.000000000 +0100
++++ conf/server.xml	2014-11-07 17:26:38.830842606 +0100
 @@ -19,7 +19,7 @@
       define subcomponents such as "Valves" at this level.
       Documentation at /docs/config/server.html
@@ -52,12 +52,12 @@ Index: conf/server.xml
                 pattern="%h %l %u %t &quot;%r&quot; %s %b" />
  
 Index: conf/tomcat-users.xml
---- conf/tomcat-users.xml.orig	2014-09-24 22:05:51.000000000 +0200
-+++ conf/tomcat-users.xml	2014-09-30 20:01:29.801335906 +0200
-@@ -16,21 +16,9 @@
-   limitations under the License.
- -->
- <tomcat-users>
+--- conf/tomcat-users.xml.orig	2014-11-07 17:26:38.830842000 +0100
++++ conf/tomcat-users.xml	2014-11-07 17:28:26.112056834 +0100
+@@ -19,21 +19,9 @@
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
+               version="1.0">
 -<!--
 -  NOTE:  By default, no user is included in the "manager-gui" role required
 -  to operate the "/manager/html" web application.  If you wish to use this app,
