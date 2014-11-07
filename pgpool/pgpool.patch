@@ -1,9 +1,9 @@
 Index: Makefile.in
---- Makefile.in.orig	2014-03-24 15:31:51.000000000 +0100
-+++ Makefile.in	2014-03-30 10:55:06.199163710 +0200
-@@ -17,10 +17,10 @@
+--- Makefile.in.orig	2014-11-07 05:10:34.000000000 +0100
++++ Makefile.in	2014-11-07 17:27:35.581376018 +0100
+@@ -15,10 +15,10 @@
  
- 
+ @SET_MAKE@
  VPATH = @srcdir@
 -pkgdatadir = $(datadir)/@PACKAGE@
 -pkgincludedir = $(includedir)/@PACKAGE@
@@ -16,14 +16,36 @@ Index: Makefile.in
  am__cd = CDPATH="$${ZSH_VERSION+.}$(PATH_SEPARATOR)" && cd
  install_sh_DATA = $(install_sh) -c -m 644
  install_sh_PROGRAM = $(install_sh) -c
-Index: watchdog/wd_packet.c
---- watchdog/wd_packet.c.orig	2014-03-24 15:30:01.000000000 +0100
-+++ watchdog/wd_packet.c	2014-03-30 11:02:26.919071378 +0200
-@@ -33,6 +33,7 @@
- #include <sys/un.h>
- #include <sys/types.h>
- #include <sys/socket.h>
-+#include <sys/wait.h>
- #include <netinet/in.h>
- #include <netinet/tcp.h>
- #include <netdb.h>
+Index: src/include/parser/stringinfo.h
+--- src/include/parser/stringinfo.h.orig	2014-10-29 02:43:27.000000000 +0100
++++ src/include/parser/stringinfo.h	2014-11-07 17:31:49.730736382 +0100
+@@ -19,6 +19,7 @@
+ #define STRINGINFO_H
+ 
+ #include <stdio.h>
++#include <stdarg.h>
+ #include "pg_config_manual.h"
+ 
+ /* port.h */
+Index: src/include/utils/palloc.h
+--- src/include/utils/palloc.h.orig	2014-10-29 02:43:27.000000000 +0100
++++ src/include/utils/palloc.h	2014-11-07 17:32:10.991209662 +0100
+@@ -28,6 +28,7 @@
+ #ifndef PALLOC_H
+ #define PALLOC_H
+ 
++#include <stdarg.h>
+ #include "pg_config_manual.h"
+ 
+ /*
+Index: src/parser/copyfuncs.c
+--- src/parser/copyfuncs.c.orig	2014-10-29 02:43:27.000000000 +0100
++++ src/parser/copyfuncs.c	2014-11-07 17:31:22.300896044 +0100
+@@ -23,6 +23,7 @@
+ 
+ #include "pool.h"
+ 
++#include <stdarg.h>
+ #include <string.h>
+ #include <stddef.h>
+ #include "utils/palloc.h"
