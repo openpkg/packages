@@ -58,7 +58,7 @@
 %define       V_error               0.17022
 %define       V_file_fnmatch        0.02
 %define       V_user                1.9
-%define       V_file_rsync          0.43
+%define       V_file_rsync          0.44
 %define       V_storable_amf        1.02
 %define       V_file_next           1.12
 
@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141106
+Release:      20141107
 
 #   package options
 %option       with_pam   no
