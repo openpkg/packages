@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL/GPL
 Version:      1.1
-Release:      20141107
+Release:      20141112
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/npth/npth-%{version}.tar.bz2
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     provide a co-routine based framework.
 
 %track
-    prog pth = {
+    prog npth = {
         version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/npth/
         regex     = npth-(__VER__)\.tar\.bz2
