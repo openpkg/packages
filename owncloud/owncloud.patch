@@ -1,20 +1,19 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2013-12-10 11:53:30.000000000 +0100
-+++ owncloud/config/config.sample.php	2013-12-11 17:58:25.665392112 +0100
-@@ -188,7 +188,9 @@
- /* The directory where the user data is stored, default to data in the owncloud
-  * directory. The sqlite database is also stored here, when sqlite is used.
+--- owncloud/config/config.sample.php.orig	2014-11-10 17:18:34.000000000 +0100
++++ owncloud/config/config.sample.php	2014-11-15 00:44:01.398910682 +0100
+@@ -73,7 +73,8 @@
+  * Where user files are stored; this defaults to ``data/`` in the ownCloud
+  * directory. The SQLite database is also stored here, when you use SQLite.
   */
--// "datadirectory" => "",
-+"datadirectory" => "@l_prefix@/var/owncloud/data",
-+
-+"call_lifespan" => 3600,
+-'datadirectory' => '/var/www/owncloud/data',
++'datadirectory' => '@l_prefix@/var/owncloud/data',
++'call_lifespan' => 3600,
  
- /* Enable maintenance mode to disable ownCloud
-    If you want to prevent users to login to ownCloud before you start doing some maintenance work,
-@@ -205,7 +207,7 @@
-  You must have at least 1 app folder writable or you must set the parameter 'appstoreenabled' to false
- */
+ /**
+  * The current version number of your ownCloud installation. This is set up
+@@ -539,7 +540,7 @@
+  */
+ 'apps_paths' => array(
  	array(
 -		'path'=> '/var/www/owncloud/apps',
 +		'path'=> '@l_prefix@/lib/owncloud/apps',
@@ -22,9 +21,9 @@ Index: owncloud/config/config.sample.php
  		'writable' => true,
  	),
 Index: owncloud/lib/base.php
---- owncloud/lib/base.php.orig	2013-12-10 11:53:41.000000000 +0100
-+++ owncloud/lib/base.php	2013-12-11 17:58:25.665392112 +0100
-@@ -519,6 +519,8 @@
+--- owncloud/lib/base.php.orig	2014-11-10 17:18:34.000000000 +0100
++++ owncloud/lib/base.php	2014-11-15 00:16:22.398603159 +0100
+@@ -534,6 +534,8 @@
  		$sessionLifeTime = self::getSessionLifeTime();
  		@ini_set('gc_maxlifetime', (string)$sessionLifeTime);
  
@@ -34,9 +33,9 @@ Index: owncloud/lib/base.php
  		if (!OC_Config::getValue("installed", false)) {
  			self::$session->set('user_id', '');
 Index: owncloud/lib/private/util.php
---- owncloud/lib/private/util.php.orig	2013-12-10 11:53:41.000000000 +0100
-+++ owncloud/lib/private/util.php	2013-12-11 18:08:17.925340217 +0100
-@@ -679,6 +679,9 @@
+--- owncloud/lib/private/util.php.orig	2014-11-10 17:18:34.000000000 +0100
++++ owncloud/lib/private/util.php	2014-11-15 00:16:22.398603159 +0100
+@@ -909,6 +909,9 @@
  	 * time span coded here has expired.
  	 */
  	public static $callLifespan = 3600; // 3600 secs = 1 hour
@@ -45,4 +44,4 @@ Index: owncloud/lib/private/util.php
 +	}
  
  	/**
- 	 * @brief Register an get/post call. Important to prevent CSRF attacks.
+ 	 * Register an get/post call. Important to prevent CSRF attacks.
