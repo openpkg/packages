@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      X11/MIT
-Version:      1.6.2
-Release:      20120613
+Version:      1.6.3
+Release:      20141115
 
 #   list of sources
 Source0:      http://www.astro.caltech.edu/~mcs/tecla/libtecla-%{version}.tar.gz
