@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20140912
+Release:      20141115
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog cmake = {
         version   = %{V_dist}
         url       = http://www.cmake.org/cmake/resources/software.html
-        regex     = cmake-(__VER__)\.tar\.gz
+        regex     = cmake-(\d+\.\d+(?:\.\d+))\.tar\.gz
     }
 
 %prep
