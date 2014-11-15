@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        RPC
 License:      AFL/GPL
 Version:      1.8.10
-Release:      20141114
+Release:      20141115
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
