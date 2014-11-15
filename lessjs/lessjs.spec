@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      1.7.5
-Release:      20141008
+Version:      2.0.0
+Release:      20141115
 
 #   list of sources
 Source0:      https://github.com/less/less.js/archive/v%{version}.tar.gz
@@ -71,8 +71,8 @@ PreReq:       node
     cp -r lib/less/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/lessjs/
     %{l_shtool} install -c -m 644 \
-        dist/less-%{version}.js \
-        dist/less-%{version}.min.js \
+        dist/less.js \
+        dist/less.min.js \
         $RPM_BUILD_ROOT%{l_prefix}/share/lessjs/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
