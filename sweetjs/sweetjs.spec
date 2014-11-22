@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_sweetjs      0.7.2
-%define       V_sweetjs_snap 20141027
+%define       V_sweetjs_snap 20141122
 
 #   package information
 Name:         sweetjs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_sweetjs}
-Release:      20141027
+Release:      20141122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sweetjs/sweetjs-%{V_sweetjs}-%{V_sweetjs_snap}.tar.gz
