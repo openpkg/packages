@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_full         4.9.1
-%define       V_comp         491
+%define       V_full         4.9.2
+%define       V_comp         492
 
 #   package information
 Name:         gcc49
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20141023
+Release:      20141123
 
 #   package options
 %option       with_binutils  yes
