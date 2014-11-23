@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_full         5
-%define       V_comp         500
+%define       V_comp         5
 %define       V_snap         20141116
 
 #   package information
