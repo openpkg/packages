@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_full         4.9.2
-%define       V_comp         492
+%define       V_comp         49
 
 #   package information
 Name:         gcc49
