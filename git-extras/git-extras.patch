@@ -1,0 +1,12 @@
+Index: Makefile
+--- Makefile.orig	2014-11-18 17:07:03.000000000 +0100
++++ Makefile	2014-12-03 10:15:17.943412691 +0100
+@@ -1,6 +1,6 @@
+ PREFIX ?= /usr/local
+-BINPREFIX ?= "$(PREFIX)/bin"
+-MANPREFIX ?= "$(PREFIX)/share/man/man1"
++BINPREFIX ?= "$(PREFIX)/libexec/git"
++MANPREFIX ?= "$(PREFIX)/man/man1"
+ BINS = $(wildcard bin/git-*)
+ MANS = $(wildcard man/git-*.md)
+ MAN_HTML = $(MANS:.md=.html)
