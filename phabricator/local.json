@@ -1,0 +1,8 @@
+{
+    "phabricator.base-uri": "http://localhost:8081/",
+    "repository.default-local-path": "@l_prefix@/var/phabricator/repo",
+    "mysql.host": "localhost",
+    "mysql.port": null,
+    "mysql.user": "root",
+    "mysql.pass": ""
+}
