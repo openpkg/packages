@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      5.6.3
-Release:      20141114
+Release:      20141205
 
 #   package options
 %option       with_cgi                  no
@@ -86,6 +86,7 @@ Release:      20141114
 %option       with_xslt                 no
 %option       with_zlib                 no
 %option       with_zip                  no
+%option       with_pcntl                no
 
 #   fixing implicit extension dependencies and correlations
 %if "%{with_mm}" == "yes"
@@ -524,6 +525,9 @@ PreReq:       gmp
 %endif
 %if "%{with_opcache}" == "yes"
         --enable-opcache \
+%endif
+%if "%{with_pcntl}" == "yes"
+        --enable-pcntl \
 %endif
 %if "%{with_cgi}" == "yes"
         --enable-cgi \
