@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      20141204
-Release:      20141205
+Version:      20141206
+Release:      20141206
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/phabricator/phabricator-%{version}.tar.gz
@@ -42,6 +42,7 @@ Source3:      phabricator-apache.conf
 Source4:      phabricator-setup.sh
 Source5:      rc.phabricator
 Source6:      local.json
+Patch0:       phabricator.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, rsync
@@ -59,6 +60,7 @@ PreReq:       apache-php::with_curl = yes
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_fileinfo = yes
+PreReq:       apache-php::with_posix = yes
 PreReq:       php
 PreReq:       php::with_json = yes
 PreReq:       php::with_session = yes
@@ -71,6 +73,7 @@ PreReq:       php::with_curl = yes
 PreReq:       php::with_mysql = yes
 PreReq:       php::with_gd = yes
 PreReq:       php::with_fileinfo = yes
+PreReq:       php::with_posix = yes
 PreReq:       php::with_pcntl = yes
 PreReq:       git
 
@@ -102,8 +105,16 @@ PreReq:       git
     %setup -q -n phabricator
     %setup -q -n phabricator -T -D -a 1
     %setup -q -n phabricator -T -D -a 2
+    %patch -p0
 
 %build
+    #   patch sources
+    %{l_shtool} subst %{l_value -s -a} \
+        src/infrastructure/storage/management/workflow/PhabricatorStorageManagementWorkflow.php
+    %{l_shtool} subst \
+        -e 's;#!/usr/bin/env php;#!%{l_prefix}/bin/php;g' \
+        -e '2aset_include_path("%{l_prefix}/lib/phabricator:".get_include_path());' \
+        `find scripts -name "*.php" -print`
 
 %install
     #   create installation hierarchy
@@ -115,7 +126,8 @@ PreReq:       git
         $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/run/session \
-        $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/repo
+        $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/repo \
+        $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/files
 
     #   install program files
     rsync -ra [a-z]* \
@@ -127,8 +139,6 @@ PreReq:       git
     ) || exit $?
 
     #   provide binary wrapper scripts
-    %{l_shtool} subst -e 's;#!/usr/bin/env php;%{l_prefix}/bin/php;g' \
-        `find scripts -name "*.php" -print`
     for bin in `cd bin && echo *`; do
         (   echo "#!/bin/sh"
             echo "PATH=\"%{l_prefix}/bin:\$PATH\"; export PATH"
@@ -140,6 +150,15 @@ PreReq:       git
         %{l_shtool} install -c -m 755 \
             $bin $RPM_BUILD_ROOT%{l_prefix}/sbin/phabricator-$bin
     done
+    (   echo "#!/bin/sh"
+        echo "PATH=\"%{l_prefix}/bin:\$PATH\"; export PATH"
+        echo "%{l_prefix}/bin/php \\%{l_nil}"
+        echo "    -d include_path=\"%{l_prefix}/lib/phabricator:%{l_prefix}/lib/php\" \\%{l_nil}"
+        echo "    %{l_prefix}/lib/phabricator/arcanist/scripts/arcanist.php \\%{l_nil}"
+        echo "    \${1+\"\$@\"}"
+    ) >arc
+    %{l_shtool} install -c -m 755 \
+        arc $RPM_BUILD_ROOT%{l_prefix}/sbin/phabricator-arc
 
     #   provide database setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -197,6 +216,10 @@ PreReq:       git
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc phabricator start"
           echo "   and initialize the Phabricator database by connecting to:"
           echo "     http://127.0.0.1:8081/"
+          echo ""
+          echo "4. You usually want to post-adjust the configuration:"
+          echo "     \$ $RPM_INSTALL_PREFIX/sbin/phabricator-config set \\%{l_nil}"
+          echo "     phabricator.base-uri 'http://phabricator.example.com:8081/'"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         eval `%{l_rc} phabricator status 2>/dev/null`
