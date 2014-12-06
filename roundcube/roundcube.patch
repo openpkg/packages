@@ -1,0 +1,43 @@
+Index: config/defaults.inc.php
+--- config/defaults.inc.php.orig	2014-09-29 08:56:50.000000000 +0200
++++ config/defaults.inc.php	2014-12-06 23:20:22.305025224 +0100
+@@ -24,7 +24,7 @@
+ // Currently supported db_providers: mysql, pgsql, sqlite, mssql or sqlsrv
+ // For examples see http://pear.php.net/manual/en/package.database.mdb2.intro-dsn.php
+ // NOTE: for SQLite use absolute path: 'sqlite:////full/path/to/sqlite.db?mode=0646'
+-$config['db_dsnw'] = 'mysql://roundcube:@localhost/roundcubemail';
++$config['db_dsnw'] = 'pgsql://roundcube:roundcube@localhost/roundcube';
+ 
+ // Database DSN for read-only operations (if empty write database will be used)
+ // useful for database replication
+@@ -215,7 +215,7 @@
+ // %d - domain (http hostname $_SERVER['HTTP_HOST'] without the first part)
+ // %z - IMAP domain (IMAP hostname without the first part)
+ // For example %n = mail.domain.tld, %t = domain.tld
+-$config['smtp_server'] = '';
++$config['smtp_server'] = 'localhost';
+ 
+ // SMTP port (default is 25; use 587 for STARTTLS or 465 for the
+ // deprecated SSL over SMTP (aka SMTPS))
+@@ -309,10 +309,10 @@
+ 
+ // use this folder to store log files (must be writeable for apache user)
+ // This is used by the 'file' log driver.
+-$config['log_dir'] = RCUBE_INSTALL_PATH . 'logs/';
++$config['log_dir'] = '@l_prefix@/var/roundcube/log/';
+ 
+ // use this folder to store temp files (must be writeable for apache user)
+-$config['temp_dir'] = RCUBE_INSTALL_PATH . 'temp/';
++$config['temp_dir'] = '@l_prefix@/var/roundcube/tmp/';
+ 
+ // expire files in temp_dir after 48 hours
+ // possible units: s, m, h, d, w
+@@ -494,7 +494,7 @@
+ // This is used to derive mime-types from the filename extension or vice versa.
+ // Such a file is usually part of the apache webserver. If you don't find a file named mime.types on your system,
+ // download it from http://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types
+-$config['mime_types'] = null;
++$config['mime_types'] = '@l_prefix@/etc/apache/mime.types';
+ 
+ // path to imagemagick identify binary
+ $config['im_identify_path'] = null;

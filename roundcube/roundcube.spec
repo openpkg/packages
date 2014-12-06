@@ -25,12 +25,12 @@
 Name:         roundcube
 Summary:      Mail Frontend
 URL:          http://roundcube.net/
-Vendor:       ?
+Vendor:       Thomas Bruederli et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
-License:      ?
+License:      GPL
 Version:      1.0.3
 Release:      20141206
 
@@ -39,6 +39,7 @@ Source0:      http://switch.dl.sourceforge.net/roundcubemail/roundcubemail-%{ver
 Source1:      roundcube-apache.conf
 Source2:      roundcube-setup.sh
 Source3:      rc.roundcube
+Patch0:       roundcube.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, rsync
@@ -58,14 +59,14 @@ PreReq:       apache-php::with_ssl = yes
 PreReq:       apache-php::with_zip = yes
 PreReq:       apache-php::with_dom = yes
 PreReq:       apache-php::with_xml = yes
+PreReq:       apache-php::with_exif = yes
 PreReq:       apache-php::with_pgsql = yes
 
 %description
-    Roundcube is a collection of web applications which help software
-    companies build better software. Roundcube includes applications
-    for: reviewing and auditing source code; hosting and browsing
-    repositories; assembling a party to venture forth; tracking bugs;
-    hiding stuff from coworkers; and also some other things.
+    Roundcube is a browser-based multilingual IMAP/SMTP client with an
+    application-like user interface. It provides full functionality you
+    expect from an email client, including MIME support, address book,
+    folder manipulation, message searching and spell checking.
 
 %track
     prog roundcube = {
@@ -76,8 +77,17 @@ PreReq:       apache-php::with_pgsql = yes
 
 %prep
     %setup -q -n roundcubemail-%{version}
+    %patch -p0
 
 %build
+    #   patch sources
+    %{l_shtool} subst %{l_value -s -a} \
+        config/defaults.inc.php
+
+    #   remove some useless files
+    rm -f CHANGELOG README.md LICENSE INSTALL UPGRADING
+    rm -f composer.json-dist
+    rmdir temp logs
 
 %install
     #   create installation hierarchy
@@ -89,6 +99,7 @@ PreReq:       apache-php::with_pgsql = yes
         $RPM_BUILD_ROOT%{l_prefix}/var/roundcube/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/roundcube/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/roundcube/run/session \
+        $RPM_BUILD_ROOT%{l_prefix}/var/roundcube/tmp \
         $RPM_BUILD_ROOT%{l_prefix}/var/roundcube/db
 
     #   install program files
@@ -126,8 +137,8 @@ PreReq:       apache-php::with_pgsql = yes
 %clean
 
 %post
-    #   after upgrade, restart service
     if [ $1 -eq 1 ]; then
+        #   on initial installation, give hints about next steps
         ( echo "1. To complete this installation of Roundcube please start PostgreSQL and"
           echo "   initialize the Roundcube database like this:"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
@@ -146,19 +157,21 @@ PreReq:       apache-php::with_pgsql = yes
           echo "     http://127.0.0.1:8081/"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
         eval `%{l_rc} roundcube status 2>/dev/null`
         [ ".$roundcube_active" = .yes ] && %{l_rc} roundcube restart
     fi
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
         %{l_rc} roundcube stop 2>/dev/null
         $RPM_INSTALL_PREFIX/sbin/roundcube-setup uninstall >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/roundcube/log/*     >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/roundcube/run/*/*   >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/roundcube/run/*     >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/roundcube/tmp/*     >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/roundcube/db/*      >/dev/null 2>&1 || true
     fi
     exit 0
