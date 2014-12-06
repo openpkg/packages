@@ -16,6 +16,10 @@ case "$cmd" in
         #   create the database
         @l_prefix@/sbin/phabricator-storage upgrade --force --user "$db_suser" --password "$db_spass"
         ;;
+    upgrade )
+        #   upgrade the database
+        @l_prefix@/sbin/phabricator-storage upgrade --force --user "$db_suser" --password "$db_spass"
+        ;;
     uninstall )
         #   remove the database
         (   for db in \

@@ -42,6 +42,7 @@ Source3:      phabricator-apache.conf
 Source4:      phabricator-setup.sh
 Source5:      rc.phabricator
 Source6:      local.json
+Source7:      preamble.php
 Patch0:       phabricator.patch
 
 #   build information
@@ -177,6 +178,10 @@ PreReq:       git
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE local.json} $RPM_BUILD_ROOT%{l_prefix}/etc/phabricator/local/
 
+    #   install default Phabricator preamble script
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE preamble.php} $RPM_BUILD_ROOT%{l_prefix}/lib/phabricator/support/
+
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.phabricator} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -217,13 +222,16 @@ PreReq:       git
           echo "   and initialize the Phabricator database by connecting to:"
           echo "     http://127.0.0.1:8081/"
           echo ""
-          echo "4. You usually want to post-adjust the configuration:"
+          echo "4. You usually want to post-adjust the configuration, especially"
+          echo "   to finally set hosting URL (which cannot have a path part):"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/phabricator-config set \\%{l_nil}"
-          echo "     phabricator.base-uri 'http://phabricator.example.com:8081/'"
+          echo "     phabricator.base-uri 'http://phabricator.example.com/'"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         eval `%{l_rc} phabricator status 2>/dev/null`
-        [ ".$phabricator_active" = .yes ] && %{l_rc} phabricator restart
+        [ ".$phabricator_active" = .yes ] && %{l_rc} phabricator stop
+        $RPM_INSTALL_PREFIX/sbin/phabricator-setup upgrade
+        [ ".$phabricator_active" = .yes ] && %{l_rc} phabricator start
     fi
     exit 0
 
