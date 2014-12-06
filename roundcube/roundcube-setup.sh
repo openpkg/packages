@@ -1,4 +1,4 @@
-#!@l_bash@
+#!/bin/sh
 ##
 ##  roundcube-setup.sh -- Roundcube RDBMS Setup Utility
 ##
@@ -41,9 +41,11 @@ case "$cmd" in
         fi
         ( echo "CREATE ROLE $db_user LOGIN ENCRYPTED PASSWORD '$db_pass' NOCREATEDB NOCREATEUSER;"
           echo "CREATE TABLESPACE $db_name OWNER $db_user LOCATION '$db_dir';"
-          echo "CREATE DATABASE $db_name OWNER $db_user TABLESPACE $db_name;"
+          echo "CREATE DATABASE $db_name WITH ENCODING 'UTF8' TEMPLATE template0 OWNER $db_user TABLESPACE $db_name;"
           echo "GRANT ALL PRIVILEGES ON DATABASE $db_name TO $db_user;"
         ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d "$db_sname" -f-
+        PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" -f \
+            @l_prefix@/lib/roundcube/SQL/postgres.initial.sql >/dev/null
         ;;
 
     uninstall )

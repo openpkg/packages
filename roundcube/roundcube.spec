@@ -39,7 +39,6 @@ Source0:      http://switch.dl.sourceforge.net/roundcubemail/roundcubemail-%{ver
 Source1:      roundcube-apache.conf
 Source2:      roundcube-setup.sh
 Source3:      rc.roundcube
-# Patch0:       roundcube.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, rsync
@@ -54,11 +53,11 @@ PreReq:       apache-php::with_iconv = yes
 PreReq:       apache-php::with_mhash = yes
 PreReq:       apache-php::with_mcrypt = yes
 PreReq:       apache-php::with_sockets = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_fileinfo = yes
 PreReq:       apache-php::with_ssl = yes
 PreReq:       apache-php::with_zip = yes
-PreReq:       apache-php::with_pdo = yes
+PreReq:       apache-php::with_dom = yes
+PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_pgsql = yes
 
 %description
@@ -77,7 +76,6 @@ PreReq:       apache-php::with_pgsql = yes
 
 %prep
     %setup -q -n roundcubemail-%{version}
-    # %patch -p0
 
 %build
 
