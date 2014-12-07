@@ -36,10 +36,10 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_tarball}
-Release:      20130927
+Release:      20141207
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{V_tarball}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/texinfo/texinfo-%{V_tarball}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl-openpkg
