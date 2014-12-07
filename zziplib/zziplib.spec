@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      LGPL
-Version:      0.13.61
-Release:      20140415
+Version:      0.13.62
+Release:      20141207
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2
