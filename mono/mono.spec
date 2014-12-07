@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_major 2.8
-%define       V_minor 2
+%define       V_major 3.10
+%define       V_minor 0
 
 #   package information
 Name:         mono
 Summary:      Unix .NET Development Framework
-URL:          http://go-mono.com/
+URL:          http://www.mono-project.com/
 Vendor:       The Mono Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,17 +36,17 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20141207
 
 #   list of sources
-Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.bz2
+Source0:      http://download.mono-project.com/sources/mono/mono-%{version}.tar.bz2
 Patch0:       mono.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl, bison, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  glib2, glib::with_threads = yes, gc, gc::with_threads = yes
-PreReq:       glib2, glib::with_threads = yes, gc, gc::with_threads = yes
+BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig, perl, bison, make, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  glib, glib::with_threads = yes, gc, gc::with_threads = yes
+PreReq:       glib, glib::with_threads = yes, gc, gc::with_threads = yes
 Conflicts:    pnet
 
 %description
@@ -60,7 +60,7 @@ Conflicts:    pnet
 %track
     prog mono = {
         version   = %{version}
-        url       = http://go-mono.com/sources-stable/
+        url       = http://download.mono-project.com/sources/mono/
         regex     = mono-(\d+\.\d+(\.\d+)*)\.tar\.bz2
     }
 
@@ -69,42 +69,16 @@ Conflicts:    pnet
     %patch -p0
 
 %build
-    #   trick configure to not use truncl(3)
-    #   because this is not available everywhere,
-    #   although sometimes defined in <math.h>
-    ( echo "ac_cv_header_aio_h=no"
-      echo "ac_cv_func_trunc=no"
-      echo "ac_cv_trunc=no"
-      echo "ac_cv_lib_sunmath_aintl=no"
-    ) >config.cache
-    %{l_shtool} subst \
-        -e 's/trunc;/notexisting;/' \
-        -e 's/-lgc/-lgcthread/g' \
-        configure
-
-    #   workaround Linux-specifics
-    %{l_shtool} subst \
-        -e 's;#!/bin/bash;#!%{l_bash};g' \
-        mono/arch/arm/dpiops.sh \
-        mono/arch/arm/fpaops.sh \
-        mono/arch/arm/vfpops.sh \
-        scripts/mono-find-provides.in \
-        scripts/mono-find-requires.in \
-        web/mono-build-w32.sh \
-        mcs/class/Mono.WebBrowser/build-csproj2k5 \
-        mcs/class/Managed.Windows.Forms/build-csproj \
-        mcs/class/Managed.Windows.Forms/build-csproj2k5 \
-        mcs/class/Mono.Cairo/Samples/gtk/compile.sh \
-        mcs/class/Mono.Cairo/Samples/png/compile.sh \
-        mcs/class/Mono.Cairo/Samples/win32/compile.sh \
-        mcs/class/Mono.Cairo/Samples/x11/compile.sh \
-        mcs/tools/tinderbox/tinderbox.sh
-
     #   configure program
+    %{l_shtool} subst \
+        -e 's/-lgc/-lgcthread/g' \
+        -e 's/isinf (1)/isinf (1.0)/g' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags gc .}" \
     LDFLAGS="%{l_ldflags}" \
+    MONO_SHARED_DIR="`pwd`" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
@@ -112,10 +86,12 @@ Conflicts:    pnet
         --bindir=%{l_prefix}/libexec/mono \
         --with-gc=boehm \
         --with-jit=yes \
-        --disable-shared
+        --without-moonlight \
+        --disable-shared \
+        --disable-dtrace
 
     #   build program
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     #   use a working install to create subdirs
