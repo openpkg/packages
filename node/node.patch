@@ -115,19 +115,6 @@ Index: deps/npm/lib/cache/get-stat.js
 +    return cb(undefined, cacheStat)
    }
  }
-Index: deps/openssl/asm/x64-win32-masm/x86_64cpuid.asm
---- deps/openssl/asm/x64-win32-masm/x86_64cpuid.asm.orig	2014-10-23 19:45:12.000000000 +0200
-+++ deps/openssl/asm/x64-win32-masm/x86_64cpuid.asm	2014-10-23 19:45:12.000000000 +0200
-@@ -1,9 +1,6 @@
- OPTION	DOTNAME
- EXTERN	OPENSSL_cpuid_setup:NEAR
--<<<<<<< HEAD
--=======
- 
-->>>>>>> openssl: regenerate asm files for openssl 1.0.1
- .CRT$XCU	SEGMENT READONLY ALIGN(8)
- 		DQ	OPENSSL_cpuid_setup
- 
 Index: lib/module.js
 --- lib/module.js.orig	2014-10-23 19:45:12.000000000 +0200
 +++ lib/module.js	2014-12-07 00:10:23.325037551 +0100
