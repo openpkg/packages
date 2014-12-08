@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
-Version:      3.1
-Release:      20140929
+Version:      3.2.1
+Release:      20141208
 
 #   list of sources
 Source0:      ftp://sourceware.org/pub/libffi/libffi-%{version}.tar.gz
