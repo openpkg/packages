@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20140719
+Release:      20141208
 
 #   package version
 %option       with_threads no
@@ -46,7 +46,7 @@ Release:      20140719
 Source0:      http://www.hboehm.info/gc/gc_source/gc-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libatomicops
 PreReq:       libatomicops
