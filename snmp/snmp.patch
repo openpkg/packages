@@ -1,17 +1,6 @@
-Index: agent/auto_nlist.c
---- agent/auto_nlist.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ agent/auto_nlist.c	2014-02-27 09:19:19.809481024 +0100
-@@ -56,6 +56,7 @@
-         static char *n_name = NULL;
- #endif
-         *ptr = (struct autonlist *) malloc(sizeof(struct autonlist));
-+	memset(*ptr, 0, sizeof(struct autonlist));
-         it = *ptr;
-         it->left = 0;
-         it->right = 0;
 Index: agent/mibgroup/mibII/tcp.c
---- agent/mibgroup/mibII/tcp.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ agent/mibgroup/mibII/tcp.c	2014-02-27 09:19:19.809481024 +0100
+--- agent/mibgroup/mibII/tcp.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ agent/mibgroup/mibII/tcp.c	2014-12-09 18:18:18.070721565 +0100
 @@ -88,7 +88,7 @@
                   * But only define it under FreeBSD, since it
                   *   breaks other systems (notable AIX)
@@ -22,8 +11,8 @@ Index: agent/mibgroup/mibII/tcp.c
  #endif
  
 Index: agent/mibgroup/mibII/tcpTable.c
---- agent/mibgroup/mibII/tcpTable.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ agent/mibgroup/mibII/tcpTable.c	2014-02-27 09:19:19.809481024 +0100
+--- agent/mibgroup/mibII/tcpTable.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ agent/mibgroup/mibII/tcpTable.c	2014-12-09 18:18:18.070721565 +0100
 @@ -110,6 +110,11 @@
  #define	TCPTABLE_REMOTEPORT	pcb.inp_fport
  #define	TCPTABLE_IS_LINKED_LIST
@@ -36,7 +25,7 @@ Index: agent/mibgroup/mibII/tcpTable.c
  #endif                          /* linux */
  #endif                          /* WIN32 cygwin */
  #endif                          /* solaris2 */
-@@ -895,12 +900,17 @@
+@@ -923,12 +928,17 @@
          nnew = SNMP_MALLOC_TYPEDEF(netsnmp_inpcb);
          if (!nnew)
              break;
@@ -55,9 +44,9 @@ Index: agent/mibgroup/mibII/tcpTable.c
  	if (nnew->pcb.inp_vflag & INP_IPV6)
  	    free(nnew);
 Index: agent/mibgroup/ucd-snmp/diskio.c
---- agent/mibgroup/ucd-snmp/diskio.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ agent/mibgroup/ucd-snmp/diskio.c	2014-02-27 09:19:19.809481024 +0100
-@@ -802,6 +802,20 @@
+--- agent/mibgroup/ucd-snmp/diskio.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ agent/mibgroup/ucd-snmp/diskio.c	2014-12-09 18:18:18.070721565 +0100
+@@ -942,6 +942,20 @@
      case DISKIO_DEVICE:
          *var_len = strlen(stat->dinfo->devices[indx].device_name);
          return (u_char *) stat->dinfo->devices[indx].device_name;
@@ -76,9 +65,9 @@ Index: agent/mibgroup/ucd-snmp/diskio.c
 +        return (u_char *) & long_ret;
 +#else
      case DISKIO_NREAD:
- #if defined(freebsd5) && __FreeBSD_version >= 500107
+ #if HAVE_DEVSTAT_GETDEVS
          long_ret = (signed long) stat->dinfo->devices[indx].bytes[DEVSTAT_READ];
-@@ -859,6 +873,7 @@
+@@ -999,6 +1013,7 @@
      case DISKIO_LA15:
          long_ret = devloads[indx].la15;
          return (u_char *) & long_ret;
@@ -87,16 +76,16 @@ Index: agent/mibgroup/ucd-snmp/diskio.c
      default:
          ERROR_MSG("diskio.c: don't know how to handle this request.");
 Index: agent/mibgroup/ucd-snmp/memory_solaris2.c
---- agent/mibgroup/ucd-snmp/memory_solaris2.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ agent/mibgroup/ucd-snmp/memory_solaris2.c	2014-02-27 09:19:19.809481024 +0100
+--- agent/mibgroup/ucd-snmp/memory_solaris2.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ agent/mibgroup/ucd-snmp/memory_solaris2.c	2014-12-09 18:18:18.070721565 +0100
 @@ -1,3 +1,4 @@
 +#undef _FILE_OFFSET_BITS /* swapctl doesn't support 64bit off_t */
  #include <net-snmp/net-snmp-config.h>   /* local SNMP configuration details */
  #if HAVE_STRING_H
  #include <string.h>
 Index: agent/mibgroup/ucd-snmp/proc.c
---- agent/mibgroup/ucd-snmp/proc.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ agent/mibgroup/ucd-snmp/proc.c	2014-02-27 09:19:19.809481024 +0100
+--- agent/mibgroup/ucd-snmp/proc.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ agent/mibgroup/ucd-snmp/proc.c	2014-12-09 18:18:18.081282290 +0100
 @@ -1,3 +1,6 @@
 +#ifdef solaris2
 +#undef _FILE_OFFSET_BITS /* solaris procfs doesn't support 64bit off_t */
@@ -105,8 +94,8 @@ Index: agent/mibgroup/ucd-snmp/proc.c
  #include <net-snmp/net-snmp-features.h>
  
 Index: agent/mibgroup/util_funcs.c
---- agent/mibgroup/util_funcs.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ agent/mibgroup/util_funcs.c	2014-02-27 09:19:19.819833103 +0100
+--- agent/mibgroup/util_funcs.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ agent/mibgroup/util_funcs.c	2014-12-09 18:18:18.081282290 +0100
 @@ -455,6 +455,9 @@
      int             fd[2][2], i, cnt;
      char            ctmp[STRMAX], *cptr1, *cptr2, argvs[STRMAX], **argv,
@@ -118,9 +107,9 @@ Index: agent/mibgroup/util_funcs.c
       * Setup our pipes 
       */
 Index: agent/snmpd.c
---- agent/snmpd.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ agent/snmpd.c	2014-02-27 09:19:19.819833103 +0100
-@@ -439,7 +439,7 @@
+--- agent/snmpd.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ agent/snmpd.c	2014-12-09 18:18:18.081282290 +0100
+@@ -441,7 +441,7 @@
      int             dont_fork = 0, do_help = 0;
      int             log_set = 0;
      int             agent_mode = -1;
@@ -130,9 +119,9 @@ Index: agent/snmpd.c
  #if HAVE_GETPID
      int fd;
 Index: apps/snmptrapd.c
---- apps/snmptrapd.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ apps/snmptrapd.c	2014-02-27 09:19:19.819833103 +0100
-@@ -721,6 +721,7 @@
+--- apps/snmptrapd.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ apps/snmptrapd.c	2014-12-09 18:18:18.081282290 +0100
+@@ -723,6 +723,7 @@
       */
  #if HAVE_GETPID
      strcat(options, "p:");
@@ -141,8 +130,8 @@ Index: apps/snmptrapd.c
  
  #ifndef NETSNMP_FEATURE_REMOVE_LOGGING_SYSLOG
 Index: include/net-snmp/library/system.h
---- include/net-snmp/library/system.h.orig	2014-02-20 01:36:42.000000000 +0100
-+++ include/net-snmp/library/system.h	2014-02-27 09:19:19.819833103 +0100
+--- include/net-snmp/library/system.h.orig	2014-12-08 21:23:22.000000000 +0100
++++ include/net-snmp/library/system.h	2014-12-09 18:18:18.081282290 +0100
 @@ -155,7 +155,8 @@
  #endif
  #ifndef HAVE_SETENV
@@ -154,9 +143,9 @@ Index: include/net-snmp/library/system.h
  
      NETSNMP_IMPORT
 Index: snmplib/system.c
---- snmplib/system.c.orig	2014-02-20 01:36:42.000000000 +0100
-+++ snmplib/system.c	2014-02-27 09:19:19.819833103 +0100
-@@ -1057,7 +1057,7 @@
+--- snmplib/system.c.orig	2014-12-08 21:23:22.000000000 +0100
++++ snmplib/system.c	2014-12-09 18:18:18.081282290 +0100
+@@ -1068,7 +1068,7 @@
  
  #ifndef HAVE_SETENV
  int
