@@ -1,6 +1,6 @@
 Index: builds/unix/freetype-config.in
---- builds/unix/freetype-config.in.orig	2014-03-02 22:47:52.051066000 +0100
-+++ builds/unix/freetype-config.in	2014-03-07 20:48:32.016128556 +0100
+--- builds/unix/freetype-config.in.orig	2014-11-19 22:36:25.110947000 +0100
++++ builds/unix/freetype-config.in	2014-12-09 18:19:44.180849627 +0100
 @@ -124,20 +124,20 @@
  fi
  
@@ -27,20 +27,20 @@ Index: builds/unix/freetype-config.in
  fi
  
 Index: builds/unix/freetype2.in
---- builds/unix/freetype2.in.orig	2014-03-02 18:00:45.527427000 +0100
-+++ builds/unix/freetype2.in	2014-03-07 20:48:32.016128556 +0100
+--- builds/unix/freetype2.in.orig	2014-12-09 18:19:44.190653000 +0100
++++ builds/unix/freetype2.in	2014-12-09 18:27:25.070725941 +0100
 @@ -1,7 +1,7 @@
- prefix="%prefix%"
- exec_prefix="%exec_prefix%"
- libdir="%libdir%"
--includedir="%includedir%/freetype2"
-+includedir="%includedir%/freetype"
+ prefix=%prefix%
+ exec_prefix=%exec_prefix%
+ libdir=%libdir%
+-includedir=%includedir%/freetype2
++includedir=%includedir%/freetype
  
  Name: FreeType 2
  URL: http://freetype.org
 Index: builds/unix/install.mk
---- builds/unix/install.mk.orig	2014-03-07 20:48:32.016128000 +0100
-+++ builds/unix/install.mk	2014-03-07 20:52:02.085945046 +0100
+--- builds/unix/install.mk.orig	2014-11-19 22:36:25.110947000 +0100
++++ builds/unix/install.mk	2014-12-09 18:19:44.190653490 +0100
 @@ -31,7 +31,7 @@
  install: $(PROJECT_LIBRARY)
  	$(MKINSTALLDIRS) $(DESTDIR)$(libdir)                      \
