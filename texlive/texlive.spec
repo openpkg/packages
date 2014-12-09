@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_base   2009
-%define       V_source 20091107
-%define       V_texmf  20091107
+%define       V_base   2014
+%define       V_source 20140525
+%define       V_texmf  20140525
 
 #   package information
 Name:         texlive
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_base}
-Release:      20120623
+Release:      20141209
 
 #   list of sources
 Source0:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_source}-source.tar.xz
@@ -45,12 +45,12 @@ Source1:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_texmf
 Patch0:       texlive.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, xz, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
-PreReq:       t1utils, psutils, texinfo, lcdf-typetools, dialog
-BuildPreReq:  ncurses, png, zlib, t1lib, freetype, fontconfig, gd, graphite
-PreReq:       ncurses, png, zlib, t1lib, freetype, fontconfig, gd, graphite
-Conflicts:    tetex
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  make, gcc, gcc::with_cxx = yes, flex, bison, pkgconfig
+PreReq:       psutils, texinfo, ghostscript
+BuildPreReq:  ncurses, png, zlib, t1lib, freetype, fontconfig, gd, graphite, poppler, zziplib, cairo, libpixman
+PreReq:       ncurses, png, zlib, t1lib, freetype, fontconfig, gd, graphite, poppler, zziplib, cairo, libpixman
 
 %description
     TeX Live is a complete TeX distribution for Unix compatible systems,
@@ -73,80 +73,61 @@ Conflicts:    tetex
     }
 
 %prep
-    %setup -q -T -c
-    xz -d -c %{SOURCE0} | %{l_tar} xf -
-    cd texlive-%{V_source}-source
+    %setup -q -n texlive-%{V_source}-source
     %patch -p0
 
 %build
+    #   substitute paths
+    %{l_shtool} subst -e 's;texmf-dist;texmf;g' \
+        `find . -name "Makefile.in" -print`
+
     #   configure and build programs
-    ( cd texlive-%{V_source}-source
-      mkdir obj
-      cd obj
-      export CC="%{l_cc}"
-      export CXX="%{l_cxx}"
-      export CFLAGS="%{l_cflags -O}"
-      export CXXFLAGS="%{l_cxxflags -O}"
-      export CPPFLAGS="%{l_cppflags}"
-      export LDFLAGS="%{l_ldflags}"
-      export LIBS="`pkg-config fontconfig --libs`"
-      ../configure \
-          --prefix=%{l_prefix} \
-          --datadir=%{l_prefix}/share \
-          --infodir=%{l_prefix}/info \
-          --mandir=%{l_prefix}/man \
-          --with-tex-banner="TeX Live 2009 (OpenPKG)" \
-          --disable-multiplatform \
-          --disable-compiler-warnings \
-          --disable-shared \
-          --enable-static \
-          --enable-ipc \
-          --enable-fmtutil \
-          --enable-t1lib \
-          --enable-gf \
-          --enable-a4 \
-          --with-ps=gs \
-          --with-web2c \
-          --with-tetex \
-          --without-texinfo \
-          --without-psutils \
-          --without-t1utils \
-          --without-lcdf-typetools \
-          --without-dialog \
-          --without-xindy \
-          --without-xdvik \
-          --without-xdvipdfmx \
-          --without-xdv2pdf \
-          --without-pdfopen \
-          --without-x \
-          --with-system-ncurses \
-          --with-ncurses-libdir=%{l_prefix}/lib \
-          --with-ncurses-include=%{l_prefix}/include \
-          --with-system-pnglib \
-          --with-pnglib-libdir=%{l_prefix}/lib \
-          --with-pnglib-include=%{l_prefix}/include \
-          --with-system-zlib \
-          --with-zlib-libdir=%{l_prefix}/lib \
-          --with-zlib-include=%{l_prefix}/include \
-          --with-system-t1lib \
-          --with-t1lib-libdir=%{l_prefix}/lib \
-          --with-t1lib-include=%{l_prefix}/include \
-          --with-system-graphite \
-          --with-graphite-libdir=%{l_prefix}/lib \
-          --with-graphite-include=%{l_prefix}/include \
-          --with-system-freetype2 \
-          --with-freetype2-libdir=%{l_prefix}/lib \
-          --with-freetype2-include=%{l_prefix}/include \
-          --with-fontconfig=%{l_prefix} \
-          --with-fontconfig-libdir=%{l_prefix}/lib \
-          --with-fontconfig-include=%{l_prefix}/include \
-          --with-system-gd \
-          --with-gd-libdir=%{l_prefix}/lib \
-          --with-gd-include=%{l_prefix}/include \
-          --with-icu-libdir=%{l_prefix}/lib \
-          --with-icu-include=%{l_prefix}/include
-      %{l_make} %{l_mflags}
-    ) || exit $?
+    export CC="%{l_cc}"
+    export CXX="%{l_cxx}"
+    export CFLAGS="%{l_cflags -O}"
+    export CXXFLAGS="%{l_cxxflags -O}"
+    export CPPFLAGS="%{l_cppflags icu .}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS="`pkg-config fontconfig --libs`"
+    ./configure \
+        --enable-build-in-source-tree \
+        --prefix=%{l_prefix} \
+        --datadir=%{l_prefix}/share \
+        --datarootdir=%{l_prefix}/share \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
+        --with-banner-add="(OpenPKG)" \
+        --disable-multiplatform \
+        --disable-compiler-warnings \
+        --disable-shared \
+        --enable-static \
+        --enable-web2c \
+        --enable-pdftex \
+        --disable-t1utils \
+        --disable-texdoctk \
+        --disable-xindy \
+        --disable-xpdfopen \
+        --disable-dump-share \
+        --disable-lcdf-typetools \
+        --disable-debug \
+        --disable-xdvik \
+        --disable-xdvipdfmx \
+        --with-gs=%{l_prefix}/bin/gs \
+        --with-system-cairo \
+        --with-system-pixman \
+        --with-system-poppler \
+        --with-system-ncurses \
+        --with-system-libpng \
+        --with-system-zlib \
+        --with-system-zziplib \
+        --with-system-t1lib \
+        --with-system-gd \
+        --with-system-icu \
+        --with-system-freetype2 \
+        --without-system-graphite2 \
+        --without-mf-x-toolkit \
+        --without-x
+    %{l_make} %{l_mflags}
 
 %install
     #   create installation hierarchy
@@ -158,21 +139,14 @@ Conflicts:    tetex
         $RPM_BUILD_ROOT%{l_prefix}/man/man5
 
     #   install TeX and MetaFont data
-    xz -d -c %{SOURCE1} |\
+    %{l_xz} -d -c %{SOURCE1} |\
         ( umask 0 && cd $RPM_BUILD_ROOT%{l_prefix}/share && %{l_tar} xf - ) || exit $?
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/texlive-%{V_texmf}-texmf/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share/texlive-%{V_texmf}-texmf
 
     #   install program files
-    ( cd texlive-%{V_source}-source/obj
-      %{l_make} %{l_mflags} install \
-          prefix=$RPM_BUILD_ROOT%{l_prefix} \
-          datadir=$RPM_BUILD_ROOT%{l_prefix}/share \
-          infodir=$RPM_BUILD_ROOT%{l_prefix}/info \
-          mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
-          texmf=$RPM_BUILD_ROOT%{l_prefix}/share/texmf
-    ) || exit $?
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
