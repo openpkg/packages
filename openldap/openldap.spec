@@ -32,7 +32,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.4.39
-Release:      20140301
+Release:      20141211
 
 #   package options
 %option       with_server   yes
@@ -102,8 +102,6 @@ PreReq:       ODBC
         configure
 
 %build
-    cp /dev/null config.cache
-
     #   configuration: standard build flags
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
@@ -155,9 +153,10 @@ PreReq:       ODBC
     LDFLAGS="$LDFLAGS `%{l_prefix}/bin/pth-config --ldflags`"
     LIBS="`%{l_prefix}/bin/pth-config --libs` $LIBS"
     ARGS="$ARGS --with-threads=pth"
-    ( echo "ac_cv_header_sys_devpoll_h=no"
-      echo "ac_cv_header_sys_epoll_h=no"
-    ) >>config.cache
+    %{l_shtool} subst \
+        -e 's;ac_cv_header_sys_devpoll_h;ac_cv_NOTEXISTING;' \
+        -e 's;ac_cv_header_sys_epoll_h;ac_cv_NOTEXISTING;' \
+        configure
 %else
 %if "%{with_pthreads}" == "yes"
     ARGS="$ARGS --with-threads=posix"
@@ -174,8 +173,9 @@ PreReq:       ODBC
 
     #   configuration: optional SASL support
 %if "%{with_sasl}" == "yes"
-    ( echo "ac_cv_lib_sasl2_sasl_client_init=yes"
-    ) >>config.cache
+    %{l_shtool} subst \
+        -e ';ac_cv_lib_sasl2_sasl_client_init;ac_cv_NOTEXISTING;' \
+        configure
     CPPFLAGS="%{l_cppflags sasl} $CPPFLAGS"
     ARGS="$ARGS --with-cyrus-sasl --enable-spasswd"
 %else
@@ -210,7 +210,7 @@ PreReq:       ODBC
         configure
 
     #   configuration
-    ./configure --cache-file=./config.cache $ARGS
+    ./configure $ARGS
 
     #   build toolkit
     %{l_make} %{l_mflags} depend
