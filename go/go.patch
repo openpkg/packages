@@ -1,7 +1,7 @@
-Index: src/pkg/crypto/x509/root_unix.go
---- src/pkg/crypto/x509/root_unix.go.orig	2014-06-19 02:26:26.000000000 +0200
-+++ src/pkg/crypto/x509/root_unix.go	2014-07-06 14:53:05.503285615 +0200
-@@ -10,11 +10,7 @@
+Index: src/crypto/x509/root_unix.go
+--- src/crypto/x509/root_unix.go.orig	2014-12-11 07:41:39.258030000 +0100
++++ src/crypto/x509/root_unix.go	2014-12-11 07:42:04.127622076 +0100
+@@ -10,13 +10,7 @@
  
  // Possible certificate files; stop after finding one.
  var certFiles = []string{
@@ -10,7 +10,9 @@ Index: src/pkg/crypto/x509/root_unix.go
 -	"/etc/ssl/ca-bundle.pem",                 // OpenSUSE
 -	"/etc/ssl/cert.pem",                      // OpenBSD
 -	"/usr/local/share/certs/ca-root-nss.crt", // FreeBSD/DragonFly
+-	"/etc/pki/tls/cacert.pem",                // OpenELEC
+-	"/etc/certs/ca-certificates.crt",         // Solaris 11.2+
 +    "@l_prefix@/etc/x509/public-ca.crt.pem",
  }
  
- func (c *Certificate) systemVerify(opts *VerifyOptions) (chains [][]*Certificate, err error) {
+ // Possible directories with certificate files; stop after successfully
