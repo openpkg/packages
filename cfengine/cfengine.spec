@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      3.6.2
-Release:      20141003
+Version:      3.6.3
+Release:      20141211
 
 #   package options
 %option       with_fsl  yes
