@@ -55,7 +55,7 @@
 %define       V_xml_libxslt             1.75
 %define       V_xml_namespacesupport    1.11
 %define       V_xml_nodefilter          0.01
-%define       V_xml_parser              2.42_01
+%define       V_xml_parser              2.43
 %define       V_xml_quote               1.02
 %define       V_xml_regexp              0.04
 %define       V_xml_rss                 1.56
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141209
+Release:      20141211
 
 #   package options
 %option       with_libxml            no
