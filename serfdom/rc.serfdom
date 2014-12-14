@@ -5,7 +5,7 @@
 
 %config
     serfdom_enable="$openpkg_rc_def"
-    serfdom_flags="-bind 127.0.0.1:5000 -rpc-addr=127.0.0.1:7373 -discover cluster1"
+    serfdom_flags=""
     serfdom_log_prolog="true"
     serfdom_log_epilog="true"
     serfdom_log_numfiles="10"
@@ -13,9 +13,10 @@
     serfdom_log_complevel="9"
 
 %common
-    serfdom_cfgdir="@l_prefix@/etc/serfdom"
-    serfdom_pidfile="@l_prefix@/var/serfdom/run/serfdom.pid"
-    serfdom_logfile="@l_prefix@/var/serfdom/log/serfdom.log"
+    serfdom_cfgfile="@l_prefix@/etc/serfdom/serf.json"
+    serfdom_logfile="@l_prefix@/var/serfdom/log/serf.log"
+    serfdom_pidfile="@l_prefix@/var/serfdom/run/serf.pid"
+    serfdom_snpfile="@l_prefix@/var/serfdom/run/serf.snp"
     serfdom_signal () {
         [ -f $serfdom_pidfile ] && kill -$1 `cat $serfdom_pidfile`
     }
@@ -34,7 +35,10 @@
     rcService serfdom active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/sbin/serf agent $serfdom_flags \
+        nohup @l_prefix@/sbin/serf agent \
+            -snapshot "$serfdom_snpfile" \
+            -config-file "$serfdom_cfgfile" \
+            $serfdom_flags \
             </dev/null >>$serfdom_logfile 2>&1 &
         echo $! >$serfdom_pidfile
     ) >/dev/null 2>&1

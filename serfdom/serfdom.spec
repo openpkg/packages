@@ -41,6 +41,8 @@ Release:      20141214
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/serfdom/serfdom-%{V_serfdom_snap}.tar.gz
 Source1:      rc.serfdom
+Source2:      serf.json
+Source3:      serf.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
@@ -84,6 +86,12 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.serfdom} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE serf.json} $RPM_BUILD_ROOT%{l_prefix}/etc/serfdom/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE serf.sh} $RPM_BUILD_ROOT%{l_prefix}/etc/serfdom/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

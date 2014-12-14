@@ -1,0 +1,12 @@
+{
+    "bind": "0.0.0.0:5000",
+    "rpc_addr": "127.0.0.1:7373",
+    "discover": "example-cluster1",
+    "encrypt_key": "ZXhhbXBsZS1jbHVzdGVyMQ==",
+    "tags": {
+        "role": "example-server"
+    },
+    "event_handlers": [
+        "@l_prefix@/etc/serfdom/serf.sh"
+    ]
+}
