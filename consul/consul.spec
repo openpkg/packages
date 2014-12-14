@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_consul         0.4.1
-%define       V_consul_gopath  20141214
+%define       V_consul_base 0.4.1
+%define       V_consul_snap 20141214
 
 #   package information
 Name:         consul
@@ -35,15 +35,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MPL
-Version:      %{V_consul}
+Version:      %{V_consul_base}.%{V_consul_snap}
 Release:      20141214
 
 #   list of sources
-Source0:      https://github.com/hashicorp/consul/archive/v%{V_consul}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/consul/consul-gopath-%{V_consul_gopath}.tar.xz
-Source2:      rc.consul
-Source3:      example-host.json
-Source4:      example-service.json
+Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
+Source1:      rc.consul
+Source2:      example-host.json
+Source3:      example-service.json
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, go
@@ -58,20 +57,25 @@ PreReq:       OpenPKG, openpkg >= 20120101
     gossip/membership protocol.
 
 %track
-    prog consul = {
-        version   = %{V_consul}
+    prog consul:release = {
+        version   = %{V_consul_base}
         url       = https://github.com/hashicorp/consul/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog consul:snapshot = {
+        version   = %{V_consul_snap}
+        url       = http://download.openpkg.org/components/versioned/consul/
+        regex     = consul-(__VER__)\.tar\.xz
+    }
 
 %prep
-    %setup -q
-    %setup -q -T -D -a 1
+    %setup -q -n consul
 
 %build
     #   build program
-    export GOPATH=`pwd`/gopath
-    go build -x
+    export GOPATH=`pwd`
+    cd src/github.com/hashicorp/consul
+    go build -x -o bin/consul
 
 %install
     #   create directory hierarchy
@@ -85,7 +89,8 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        consul-[0-9]* $RPM_BUILD_ROOT%{l_prefix}/sbin/consul
+        src/github.com/hashicorp/consul/bin/consul \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/consul
 
     #   install configuration files
     %{l_shtool} install -c -m 644 \
