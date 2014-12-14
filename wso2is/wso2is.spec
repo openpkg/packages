@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20141213
+Release:      20141214
 
 #   list of sources
 Source0:      http://product-dist.wso2.com/products/identity-server/%{version}/wso2is-%{version}.zip

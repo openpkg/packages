@@ -8,7 +8,7 @@
 
 %common
     wso2is_homedir="@l_prefix@/libexec/wso2is"
-    wso2is_pidfile="@l_prefix@/var/wso2is/run/wso2is.pid"
+    wso2is_pidfile="@l_prefix@/libexec/wso2is/wso2carbon.pid"
     wso2is_signal () {
         [ -f $wso2is_pidfile ] && kill -$1 `cat $wso2is_pidfile`
     }
@@ -16,8 +16,8 @@
         eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
         export CARBON_HOME="$wso2is_homedir"
         (   nohup $wso2is_homedir/bin/wso2server.sh start \
-            # </dev/null >/dev/null 2>&1 &
-        ) # >/dev/null 2>&1
+            </dev/null >/dev/null 2>&1 &
+        ) >/dev/null 2>&1
     }
     wso2is_stop () {
         eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
