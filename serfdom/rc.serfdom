@@ -5,7 +5,7 @@
 
 %config
     serfdom_enable="$openpkg_rc_def"
-    serfdom_flags="-node node1 -bind 127.0.0.1:5000 -rpc-addr=127.0.0.1:7373"
+    serfdom_flags="-bind 127.0.0.1:5000 -rpc-addr=127.0.0.1:7373 -discover cluster1"
     serfdom_log_prolog="true"
     serfdom_log_epilog="true"
     serfdom_log_numfiles="10"
