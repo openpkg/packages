@@ -42,8 +42,6 @@ Patch0:       apache-mono.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, automake, libtool
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  mono
-PreReq:       mono
 
 %description
     Apache Mono adapter is a glue code between the Apache HTTP server
