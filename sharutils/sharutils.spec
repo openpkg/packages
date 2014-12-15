@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      4.13.5
-Release:      20130414
+Version:      4.14
+Release:      20141215
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.xz
+Patch0:       sharutils.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, make
@@ -65,6 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %prep
     %setup -q
+    %patch -p0
     chmod a+rx install-sh
 
 %build

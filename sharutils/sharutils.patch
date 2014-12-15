@@ -1,0 +1,9 @@
+Index: src/scribble.c
+--- src/scribble.c.orig	2013-05-19 16:49:05.000000000 +0200
++++ src/scribble.c	2014-12-15 21:59:36.931525395 +0100
+@@ -1,4 +1,5 @@
+ 
++#include "config.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include "scribble.h"
