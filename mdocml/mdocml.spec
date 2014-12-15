@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.12.3
-%define       V_dist 1.12.3
+%define       V_opkg 1.13.2
+%define       V_dist 1.13.2
 
 #   package information
 Name:         mdocml
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_opkg}
-Release:      20131231
+Release:      20141215
 
 #   list of sources
 Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{V_dist}.tar.gz
 Patch0:       mdocml.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     docml is OpenBSD's suite of tools compiling "-mdoc", the roff macro
@@ -65,11 +65,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    ( echo "CC=\"%{l_cc} %{l_cflags -O}\""
+      echo "PREFIX=%{l_prefix}"
+      echo "EXAMPLEDIR=%{l_prefix}/share/mdocml"
+    ) >configure.local
+    chmod a+x configure.local
+    ./configure
     %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        WFLAGS="%{l_cflags -O}" \
-        PREFIX=%{l_prefix} \
-        EXAMPLEDIR=%{l_prefix}/share/mdocml
+        CC="%{l_cc} %{l_cflags -O}"
 
 %install
     %{l_make} %{l_mflags} install \
