@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      20141214
-Release:      20141214
+Release:      20141215
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mono-xsp/xsp-%{version}.tar.gz
@@ -48,7 +48,7 @@ PreReq:       mono
     This is Mono's ASP.NET hosting server for use with Apache's mod_mono.
 
 %track
-    prog apache-mono = {
+    prog mono-xsp = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/mono-xsp/
         regex     = xsp-(__VER__)\.tar\.gz
