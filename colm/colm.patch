@@ -1,0 +1,24 @@
+Index: src/bytecode.c
+--- src/bytecode.c.orig	2014-12-15 15:47:31.000000000 +0100
++++ src/bytecode.c	2014-12-16 22:33:04.668181671 +0100
+@@ -9,7 +9,7 @@
+ #include <colm/debug.h>
+ #include <colm/config.h>
+ 
+-#include <alloca.h>
++#include <stdlib.h>
+ #include <sys/mman.h>
+ #include <string.h>
+ #include <assert.h>
+Index: src/program.c
+--- src/program.c.orig	2014-12-15 15:47:31.000000000 +0100
++++ src/program.c	2014-12-16 22:33:14.738427281 +0100
+@@ -9,7 +9,7 @@
+ #include <colm/debug.h>
+ #include <colm/config.h>
+ 
+-#include <alloca.h>
++#include <stdlib.h>
+ #include <sys/mman.h>
+ #include <string.h>
+ #include <assert.h>
