@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      4.14
-Release:      20141215
+Release:      20141216
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.xz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog sharutils = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/sharutils/
-        regex     = (\d+\.\d+\.\d+)
+        regex     = sharutils-(\d+\.\d+(?:\.\d+)?)\.tar\.xz
     }
 
 %prep
