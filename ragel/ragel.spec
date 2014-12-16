@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      6.9
-Release:      20141015
+Version:      7.0.0.1
+Release:      20141216
 
 #   list of sources
-Source0:      http://www.colm.net/wp-content/uploads/2014/10/ragel-%{version}.tar.gz
+Source0:      http://www.colm.net/files/ragel/ragel-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, gperf
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, gperf, colm
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -71,20 +71,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
-    %{l_make} %{l_mflags}
-    ( cd doc
-      %{l_make} %{l_mflags}
-    ) || exit $?
+        --mandir=%{l_prefix}/man \
+        --with-colm=%{l_prefix}
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ( cd doc
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
