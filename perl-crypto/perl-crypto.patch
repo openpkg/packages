@@ -24,9 +24,9 @@ Index: Crypt-GOST-1.00/GOST.xs
  
          gost_crypt(self,
                     (unsigned char *)input,
-Index: Data-UUID-1.219/UUID.h
---- Data-UUID-1.219/UUID.h.orig	2013-07-07 03:52:51.000000000 +0200
-+++ Data-UUID-1.219/UUID.h	2013-07-31 19:30:23.930455222 +0200
+Index: Data-UUID-1.220/UUID.h
+--- Data-UUID-1.220/UUID.h.orig	2013-07-07 03:52:51.000000000 +0200
++++ Data-UUID-1.220/UUID.h	2013-07-31 19:30:23.930455222 +0200
 @@ -61,7 +61,11 @@
  #define UUID_NODEID_NV_STORE		_STDIR"/"UUID_NODEID
  #endif
@@ -40,9 +40,9 @@ Index: Data-UUID-1.219/UUID.h
  #ifdef _MSC_VER
  #define I64(C) C##i64
  #else
-Index: Data-UUID-1.219/UUID.pm
---- Data-UUID-1.219/UUID.pm.orig	2013-07-07 04:57:29.000000000 +0200
-+++ Data-UUID-1.219/UUID.pm	2013-07-31 19:30:23.930455222 +0200
+Index: Data-UUID-1.220/UUID.pm
+--- Data-UUID-1.220/UUID.pm.orig	2013-07-07 04:57:29.000000000 +0200
++++ Data-UUID-1.220/UUID.pm	2013-07-31 19:30:23.930455222 +0200
 @@ -80,7 +80,7 @@
     $ug->create_from_name_bin(<namespace>, <name>);
  
@@ -52,9 +52,9 @@ Index: Data-UUID-1.219/UUID.pm
     $ug->create_str();
     $ug->create_from_name_str(<namespace>, <name>);
  
-Index: Data-UUID-1.219/UUID.xs
---- Data-UUID-1.219/UUID.xs.orig	2013-07-07 03:51:00.000000000 +0200
-+++ Data-UUID-1.219/UUID.xs	2013-07-31 19:30:23.930455222 +0200
+Index: Data-UUID-1.220/UUID.xs
+--- Data-UUID-1.220/UUID.xs.orig	2013-07-07 03:51:00.000000000 +0200
++++ Data-UUID-1.220/UUID.xs	2013-07-31 19:30:23.930455222 +0200
 @@ -141,7 +141,7 @@
  }
  
