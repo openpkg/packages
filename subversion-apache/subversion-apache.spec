@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.8.10
-%define       V_opkg      1.8.10
+%define       V_dist      1.8.11
+%define       V_opkg      1.8.11
 
 #   package information
 Name:         subversion-apache
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20140820
+Release:      20141216
 
 #   package options
 %option       with_sasl     no
