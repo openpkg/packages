@@ -24,21 +24,21 @@
 #   package information
 Name:         protobuf
 Summary:      Protocol Buffers
-URL:          http://code.google.com/p/protobuf/
+URL:          https://developers.google.com/protocol-buffers/
 Vendor:       Google Inc. et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD
-Version:      2.5.0
-Release:      20130228
+Version:      2.6.0
+Release:      20141219
 
 #   package options
 %option       with_java  no
 
 #   list of sources
-Source0:      http://protobuf.googlecode.com/files/protobuf-%{version}.tar.bz2
+Source0:      https://protobuf.googlecode.com/svn/rc/protobuf-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -58,8 +58,8 @@ PreReq:       java, JAVA-JDK
 %track
     prog protobuf = {
         version   = %{version}
-        url       = http://code.google.com/p/protobuf/downloads/list
-        regex     = protobuf-(__VER__)\.tar\.bz2
+        url       = https://developers.google.com/protocol-buffers/docs/downloads
+        regex     = protobuf-(__VER__)\.tar\.gz
     }
 
 %prep
