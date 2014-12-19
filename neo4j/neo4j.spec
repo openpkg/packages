@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.1.5
-%define       V_dist  2.1.5
+%define       V_opkg  2.1.6
+%define       V_dist  2.1.6
 
 #   package information
 Name:         neo4j
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Datbase
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20141008
+Release:      20141219
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
