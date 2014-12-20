@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Datbase
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20141219
+Release:      20141220
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
@@ -71,8 +71,8 @@ PreReq:       java, JAVA-JDK
 %track
     prog neo4j = {
         version   = %{V_dist}
-        url       = http://neo4j.com/download/
-        regex     = Neo4j\s(\d+\.\d+\.\d+)
+        url       = http://neo4j.com/download/other-releases/
+        regex     = Neo4j\s(\d+\.\d+\.\d+)[^-]
     }
 
 %prep
