@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 1.6
-%define       V_minor 5
+%define       V_major 1.8
+%define       V_minor 4
 
 #   package information
 Name:         openmpi
@@ -35,12 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD-style
-Version:      %{V_major}.%{V_minor}
-Release:      20130628
+Version:      %{V_major}
+Release:      20141220
 
 #   package options
 %option       with_cxx     yes
-%option       with_fortran yes
 
 #   list of sources
 Source0:      http://www.open-mpi.org/software/ompi/v%{V_major}/downloads/openmpi-%{version}.tar.bz2
@@ -81,16 +80,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/openmpi \
 %if "%{with_cxx}" == "yes"
-        --enable-mpi-cxx \
+        --enable-mpi-cxx
 %else
-        --disable-mpi-cxx \
-%endif
-%if "%{with_fortran}" == "yes"
-        --enable-mpi-f77 \
-        --enable-mpi-f90
-%else
-        --disable-mpi-f77 \
-        --disable-mpi-f90
+        --disable-mpi-cxx
 %endif
     %{l_make} %{l_mflags -O}
 
