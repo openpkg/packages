@@ -1,0 +1,32 @@
+Index: ntpd/ntp_io.c
+--- ntpd/ntp_io.c.orig	2014-12-19 12:56:55.000000000 +0100
++++ ntpd/ntp_io.c	2014-12-22 14:59:10.292515741 +0100
+@@ -3454,15 +3454,28 @@
+ 	if (AF_INET6 == itf->family) {
+ 		DPRINTF(1, ("Got an IPv6 packet, from <%s> (%d) to <%s> (%d)\n",
+ 			stoa(&rb->recv_srcadr),
++#ifdef __FreeBSD__
++			IN6_IS_ADDR_LOOPBACK(&rb->recv_srcadr.sa6.sin6_addr),
++#else
+ 			IN6_IS_ADDR_LOOPBACK(&rb->recv_srcadr),
++#endif
+ 			stoa(&itf->sin),
++#ifdef __FreeBSD__
++			!IN6_IS_ADDR_LOOPBACK(&itf->sin.sa6.sin6_addr)
++#else
+ 			!IN6_IS_ADDR_LOOPBACK(&itf->sin)
++#endif
+ 			));
+ 	}
+ 
+ 	if (   AF_INET6 == itf->family
++#ifdef __FreeBSD__
++	    && IN6_IS_ADDR_LOOPBACK(&rb->recv_srcadr.sa6.sin6_addr)
++	    && !IN6_IS_ADDR_LOOPBACK(&itf->sin.sa6.sin6_addr)
++#else
+ 	    && IN6_IS_ADDR_LOOPBACK(&rb->recv_srcadr)
+ 	    && !IN6_IS_ADDR_LOOPBACK(&itf->sin)
++#endif
+ 	   ) {
+ 		packets_dropped++;
+ 		DPRINTF(1, ("DROPPING that packet\n"));

@@ -24,7 +24,7 @@
 #   package version
 %define       V_major 4
 %define       V_minor 2
-%define       V_micro 7p475
+%define       V_micro 8
 
 #   package information
 Name:         ntp
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20140921
+Release:      20141222
 
 #   package options
 %option       with_fsl     yes
@@ -46,11 +46,12 @@ Release:      20140921
 %option       with_local   yes
 
 #   list of sources
-Source0:      http://www.eecis.udel.edu/~ntp/ntp_spool/ntp%{V_major}/ntp-dev/ntp-dev-%{version}.tar.gz
+Source0:      http://www.eecis.udel.edu/~ntp/ntp_spool/ntp%{V_major}/ntp-%{V_major}.%{V_minor}/ntp-%{version}.tar.gz
 Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
 Source4:      fsl.ntp
+Patch0:       ntp.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -85,8 +86,9 @@ PreReq:       openssl
     }
 
 %prep
-    %setup -q -n ntp-dev-%{version}
-    %setup -q -n ntp-dev-%{version} -T -D -a 1
+    %setup -q -n ntp-%{version}
+    %setup -q -n ntp-%{version} -T -D -a 1
+    %patch -p0
 
 %build
     #   configure program
