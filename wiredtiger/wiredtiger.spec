@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      2.4.1
-Release:      20141218
+Release:      20141222
 
 #   list of sources
 Source0:      https://github.com/wiredtiger/wiredtiger/releases/download/%{version}/wiredtiger-%{version}.tar.bz2
