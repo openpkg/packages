@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        RDBMS
 License:      MPL/EPL
 Version:      %{V_vers}
-Release:      20141219
+Release:      20141222
 
 #   list of sources
 Source0:      http://www.h2database.com/h2-%{V_date}.zip
