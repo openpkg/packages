@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2011-12-20 21:40:44.000000000 +0100
-+++ configure	2011-12-21 20:16:14.000000000 +0100
-@@ -11330,6 +11330,7 @@
+--- configure.orig	2014-12-22 19:41:56.000000000 +0100
++++ configure	2014-12-23 10:19:37.681298844 +0100
+@@ -12778,6 +12778,7 @@
  
  
  for ac_header in  \
@@ -9,41 +9,10 @@ Index: configure
          alloca.h \
  	arpa/inet.h \
  	asm/page.h \
-Index: monit.1
---- monit.1.orig	2011-12-20 21:41:18.000000000 +0100
-+++ monit.1	2011-12-21 20:16:14.000000000 +0100
-@@ -3948,9 +3948,9 @@
- \&\fI~/.monitrc\fR  
-    Default run control file
- .PP
--\&\fI/etc/monitrc\fR
-+\&\fI@l_prefix@/etc/monit/monitrc\fR
-    If the control file is not found in the default 
--   location and /etc contains a \fImonitrc\fR file, this
-+   location and @l_prefix@/etc/monit contains a \fImonitrc\fR file, this
-    file will be used instead.
- .PP
- \&\fI./monitrc\fR  
-@@ -3963,14 +3963,10 @@
-    Lock file to help prevent concurrent runs (non-root
-    mode).
- .PP
--\&\fI/var/run/monit.pid\fR
-+\&\fI@l_prefix@/var/monit/monit.pid\fR
-    Lock file to help prevent concurrent runs (root mode,
-    Linux systems).
- .PP
--\&\fI/etc/monit.pid\fR
--   Lock file to help prevent concurrent runs (root mode,
--   systems without /var/run).
--.PP
- \&\fI~/.monit.state\fR  
-    Monit save its state to this file and utilize 
-    information found in this file to recover from 
 Index: src/file.c
---- src/file.c.orig	2011-12-20 21:40:30.000000000 +0100
-+++ src/file.c	2011-12-21 20:17:52.000000000 +0100
-@@ -104,6 +104,9 @@
+--- src/file.c.orig	2014-12-22 19:41:37.000000000 +0100
++++ src/file.c	2014-12-23 10:19:37.701217284 +0100
+@@ -101,6 +101,9 @@
  
    /* Set the location of monit's state file */
    if(Run.statefile == NULL) {
@@ -51,9 +20,9 @@ Index: src/file.c
 +        snprintf(buf, STRLEN, "%s/%s", MYSTATEDIR, MYSTATEFILE);
 +    else
      snprintf(buf, STRLEN, "%s/.%s", Run.Env.home, MYSTATEFILE);
-     Run.statefile= Str_dup(buf);
+     Run.statefile = Str_dup(buf);
    }
-@@ -174,15 +177,7 @@
+@@ -144,15 +147,7 @@
    if(file_exist(rcfile)) {
      return rcfile;
    }
@@ -71,11 +40,11 @@ Index: src/file.c
      return rcfile;
    }
 Index: src/monit.h
---- src/monit.h.orig	2011-12-20 21:40:30.000000000 +0100
-+++ src/monit.h	2011-12-21 20:16:45.000000000 +0100
-@@ -107,6 +107,7 @@
- /* Set pid file mode: "-rw-r--r--" */
- #define MYPIDMASK          0122
+--- src/monit.h.orig	2014-12-22 19:41:37.000000000 +0100
++++ src/monit.h	2014-12-23 10:19:37.701217284 +0100
+@@ -100,6 +100,7 @@
+ #define ARGMAX             64
+ #define HTTP_CONTENT_MAX   (1024*1000)
  #define MYPIDDIR           PIDDIR
 +#define MYSTATEDIR         PIDDIR
  #define MYPIDFILE          "monit.pid"
