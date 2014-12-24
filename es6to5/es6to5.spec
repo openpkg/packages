@@ -29,7 +29,7 @@
 #   package information
 Name:         es6to5
 Summary:      ECMAScript 6 to ECMAScript 5 Transpiler
-URL:          https://github.com/sebmck/6to5
+URL:          https://6to5.org/
 Vendor:       Sebastian McKenzie
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
