@@ -1,31 +1,42 @@
+Index: lib/x509/rfc2818_hostname.c
+--- lib/x509/rfc2818_hostname.c.orig	2014-09-12 18:31:50.000000000 +0200
++++ lib/x509/rfc2818_hostname.c	2014-12-24 12:33:43.631232032 +0100
+@@ -19,6 +19,7 @@
+  *
+  */
+ 
++#include <netinet/in.h>
+ #include <gnutls_int.h>
+ #include <gnutls_str.h>
+ #include <x509_int.h>
 Index: src/p11tool.c
---- src/p11tool.c.orig	2013-11-10 18:59:14.000000000 +0100
-+++ src/p11tool.c	2014-01-08 20:18:17.966095880 +0100
-@@ -193,7 +193,7 @@
- 	else if (HAVE_OPT(LIST_MECHANISMS))
- 		pkcs11_mechanism_list(outfile, url, login, &cinfo);
- 	else if (HAVE_OPT(GENERATE_RANDOM))
+--- src/p11tool.c.orig	2014-08-08 20:51:23.000000000 +0200
++++ src/p11tool.c	2014-12-24 12:30:59.202108608 +0100
+@@ -248,7 +248,7 @@
+ 	} else if (HAVE_OPT(LIST_MECHANISMS)) {
+ 		pkcs11_mechanism_list(outfile, url, flags, &cinfo);
+ 	} else if (HAVE_OPT(GENERATE_RANDOM)) {
 -		pkcs11_get_random(outfile, url, OPT_VALUE_GENERATE_RANDOM,
 +		xxx_pkcs11_get_random(outfile, url, OPT_VALUE_GENERATE_RANDOM,
  				  &cinfo);
- 	else if (HAVE_OPT(LIST_ALL)) {
- 		pkcs11_type = PKCS11_TYPE_ALL;
+ 	} else if (HAVE_OPT(INFO)) {
+ 		pkcs11_type = PKCS11_TYPE_INFO;
 Index: src/p11tool.h
---- src/p11tool.h.orig	2013-11-10 18:59:14.000000000 +0100
-+++ src/p11tool.h	2014-01-08 20:18:39.566132670 +0100
+--- src/p11tool.h.orig	2014-08-08 20:51:23.000000000 +0200
++++ src/p11tool.h	2014-12-24 12:30:59.202108608 +0100
 @@ -30,7 +30,7 @@
  		 common_info_st *);
  void pkcs11_mechanism_list(FILE * outfile, const char *url,
- 			   unsigned int login, common_info_st *);
+ 			   unsigned int flags, common_info_st *);
 -void pkcs11_get_random(FILE * outfile, const char *url,
 +void xxx_pkcs11_get_random(FILE * outfile, const char *url,
  		       unsigned bytes, common_info_st *);
  void pkcs11_export(FILE * outfile, const char *pkcs11_url,
- 		   unsigned int login, common_info_st *);
+ 		   unsigned int flags, common_info_st *);
 Index: src/pkcs11.c
---- src/pkcs11.c.orig	2013-11-10 18:59:14.000000000 +0100
-+++ src/pkcs11.c	2014-01-08 20:18:26.066259213 +0100
-@@ -818,7 +818,7 @@
+--- src/pkcs11.c.orig	2014-09-15 20:40:54.000000000 +0200
++++ src/pkcs11.c	2014-12-24 12:30:59.202108608 +0100
+@@ -987,7 +987,7 @@
  }
  
  void
