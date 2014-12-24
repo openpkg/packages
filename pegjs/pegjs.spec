@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_version  0.8.x
-%define       V_date     20141214
+%define       V_date     20141224
 
 #   package information
 Name:         pegjs
 Summary:      PEG-based Parser Generator for JavaScript
-URL:          http://pegjs.majda.cz/
+URL:          http://pegjs.org/
 Vendor:       David Majda
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      %{V_version}
-Release:      20141214
+Release:      20141224
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pegjs/pegjs-%{V_date}.zip
