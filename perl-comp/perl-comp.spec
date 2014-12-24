@@ -23,15 +23,15 @@
 
 #   versions of individual parts
 %define       V_perl                 5.20
-%define       V_compress_raw_zlib    2.067
-%define       V_compress_raw_bzip2   2.067
-%define       V_compress_raw_lzma    2.067
+%define       V_compress_raw_zlib    2.068
+%define       V_compress_raw_bzip2   2.068
+%define       V_compress_raw_lzma    2.068
 %define       V_compress_lzo         1.08
 %define       V_compress_lzf         3.43
-%define       V_io_compress          2.067
-%define       V_io_compress_lzop     2.067
-%define       V_io_compress_lzf      2.067
-%define       V_io_compress_lzma     2.067
+%define       V_io_compress          2.068
+%define       V_io_compress_lzop     2.068
+%define       V_io_compress_lzf      2.068
+%define       V_io_compress_lzma     2.068
 %define       V_compress_bzip2       2.19
 %define       V_io_zlib              1.10
 
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141209
+Release:      20141224
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/P/PM/PMQS/Compress-Raw-Zlib-%{V_compress_raw_zlib}.tar.gz
