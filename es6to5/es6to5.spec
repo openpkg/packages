@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         node_modules/6to5/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/es6to5/
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/lib/es6to5/bin/6to5 \${1+\"\$@\"}"
+      echo "exec %{l_prefix}/lib/es6to5/bin/6to5/index.js \${1+\"\$@\"}"
     ) >6to5
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         6to5 $RPM_BUILD_ROOT%{l_prefix}/bin/6to5
@@ -78,6 +78,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     ) >6to5-node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         6to5-node $RPM_BUILD_ROOT%{l_prefix}/bin/6to5-node
+    ( echo "#!/bin/sh"
+      echo "exec %{l_prefix}/lib/es6to5/bin/6to5-runtime \${1+\"\$@\"}"
+    ) >6to5-runtime
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        6to5-runtime $RPM_BUILD_ROOT%{l_prefix}/bin/6to5-runtime
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
