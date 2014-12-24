@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.24
-%define       V_base  2.24
+%define       V_opkg  2.25
+%define       V_base  2.25
 %define       V_patch %nil
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20141105
+Release:      20141224
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/binutils/binutils-%{V_base}.tar.bz2
