@@ -1,6 +1,6 @@
 Index: acl.c
 --- acl.c.orig	2013-09-01 06:59:42.000000000 +0200
-+++ acl.c	2014-10-08 23:26:38.646562307 +0200
++++ acl.c	2014-12-24 10:41:50.516977685 +0100
 @@ -58,7 +58,7 @@
  #include <sys/stat.h>
  #include <netinet/in.h>
@@ -12,7 +12,7 @@ Index: acl.c
  #include "acl.h"
 Index: acl.h
 --- acl.h.orig	2013-08-27 15:50:44.000000000 +0200
-+++ acl.h	2014-10-08 23:26:38.646562307 +0200
++++ acl.h	2014-12-24 10:41:50.516977685 +0100
 @@ -46,7 +46,7 @@
  #include <sys/types.h>
  #include <netinet/in.h>
@@ -22,9 +22,42 @@ Index: acl.h
  
  typedef enum { A_GREYLIST, A_WHITELIST, A_BLACKLIST, A_CONTINUE, } acl_type_t;
  typedef enum { AS_NONE, AS_RCPT, AS_DATA, AS_ANY, } acl_stage_t;
+Index: brokenmfapi.c
+--- brokenmfapi.c.orig	2013-09-01 07:00:16.000000000 +0200
++++ brokenmfapi.c	2014-12-24 10:44:09.906812790 +0100
+@@ -30,7 +30,7 @@
+  */
+ 
+ #include <syslog.h>
+-#include <libmilter/mfapi.h>
++#include <milter/mfapi.h>
+ 
+ #include "milter-greylist.h"
+ 
+Index: configure
+--- configure.orig	2014-02-21 09:11:44.000000000 +0100
++++ configure	2014-12-24 10:42:49.796814750 +0100
+@@ -7939,7 +7939,7 @@
+ /* end confdefs.h.  */
+ 
+ 		#include <pthread.h>
+-		#include <libmilter/mfapi.h>
++		#include <milter/mfapi.h>
+ 
+ int
+ main ()
+@@ -7960,7 +7960,7 @@
+ /* end confdefs.h.  */
+ 
+ 			#include <pthread.h>
+-			#include <libmilter/mfapi.h>
++			#include <milter/mfapi.h>
+ 
+ int
+ main ()
 Index: list.c
 --- list.c.orig	2013-01-19 17:01:15.000000000 +0100
-+++ list.c	2014-10-08 23:26:38.646562307 +0200
++++ list.c	2014-12-24 10:41:50.516977685 +0100
 @@ -45,7 +45,7 @@
  #include <errno.h>
  #include <sysexits.h>
@@ -36,7 +69,7 @@ Index: list.c
  #include "queue.h"
 Index: macro.c
 --- macro.c.orig	2013-01-19 17:01:15.000000000 +0100
-+++ macro.c	2014-10-08 23:26:38.646562307 +0200
++++ macro.c	2014-12-24 10:41:50.516977685 +0100
 @@ -45,7 +45,7 @@
  #include <syslog.h>
  #include <errno.h>
@@ -48,7 +81,7 @@ Index: macro.c
  #include "queue.h"
 Index: milter-greylist.c
 --- milter-greylist.c.orig	2014-02-07 14:46:46.000000000 +0100
-+++ milter-greylist.c	2014-10-09 08:38:41.210186230 +0200
++++ milter-greylist.c	2014-12-24 10:41:50.526947695 +0100
 @@ -78,7 +78,7 @@
  static int check_drac(char *dotted_ip);
  #endif
@@ -108,7 +141,7 @@ Index: milter-greylist.c
  	 * XXX: sendmail doesn't return {if_addr} when connection is
 Index: milter-greylist.h
 --- milter-greylist.h.orig	2014-02-07 14:46:46.000000000 +0100
-+++ milter-greylist.h	2014-10-08 23:26:38.656583635 +0200
++++ milter-greylist.h	2014-12-24 10:41:50.526947695 +0100
 @@ -37,7 +37,7 @@
  #include <arpa/inet.h>
  #include <netdb.h>
@@ -120,7 +153,7 @@ Index: milter-greylist.h
  
 Index: stat.c
 --- stat.c.orig	2013-01-19 17:01:15.000000000 +0100
-+++ stat.c	2014-10-08 23:26:38.656583635 +0200
++++ stat.c	2014-12-24 10:41:50.526947695 +0100
 @@ -52,7 +52,7 @@
  #include <sys/queue.h>
  #endif
