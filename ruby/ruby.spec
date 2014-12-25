@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_dist   2.1.5
-%define       V_subdir 2.1.5
-%define       V_opkg   2.1.5
+%define       V_dist   2.2.0
+%define       V_subdir 2.2.0
+%define       V_opkg   2.2.0
 
 #   package information
 Name:         ruby
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20141114
+Release:      20141225
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.gz
@@ -72,6 +72,7 @@ PreReq:       ncurses, openssl, readline, zlib
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-ldflags="%{l_ldflags}" \
+        --disable-dtrace \
         --disable-shared
     %{l_make} %{l_mflags}
 
