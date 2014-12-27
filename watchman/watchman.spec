@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     ./configure \
         --prefix=%{l_prefix} \
         --enable-conffile=%{l_prefix}/etc/watchman/watchman.conf \
-        --enable-statedir=%{l_prefix}/var/watchman
+        --enable-statedir=%{l_prefix}/var/watchman/sockets
     %{l_make} %{l_mflags -O}
 
 %install
@@ -73,12 +73,14 @@ PreReq:       OpenPKG, openpkg >= 20120101
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/watchman \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/watchman
+        $RPM_BUILD_ROOT%{l_prefix}/var/watchman/sockets
     %{l_shtool} install -c -s -m 755 \
         watchman $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         README.markdown $RPM_BUILD_ROOT%{l_prefix}/man/cat1/watchman.1
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(1777,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/watchman/sockets'
 
 %files -f files
 
