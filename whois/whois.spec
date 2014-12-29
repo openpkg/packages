@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        WHOIS
 License:      GPL
-Version:      5.2.2
-Release:      20141115
+Version:      5.2.3
+Release:      20141229
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.xz
+Patch0:       whois.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, make, perl
@@ -53,9 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;^OPTS[ 	]*:*=.*$;OPTS=;' \
-        Makefile
+    %patch -p0
 
 %build
     %{l_shtool} subst -e "s;perl;%{l_prefix}/bin/perl;" Makefile
@@ -78,10 +77,13 @@ PreReq:       OpenPKG, openpkg >= 20120101
         LDFLAGS="$ldflags"
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -s -c -m 755 whois $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 whois.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -s -c -m 755 \
+        whois $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        whois.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
