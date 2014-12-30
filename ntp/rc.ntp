@@ -20,7 +20,12 @@
     }
     ntp_once () {
         [ ".$1" != . ] && sleep $1
-        @l_prefix@/sbin/ntpd -q -g
+        egrep "^(logfile|pidfile|driftfile|statsdir|server)" \
+            @l_prefix@/etc/ntp/ntp.conf \
+            >@l_prefix@/var/ntp/ntp.conf.once
+        @l_prefix@/sbin/ntpd -q -g \
+            -c @l_prefix@/var/ntp/ntp.conf.once
+        rm -f @l_prefix@/var/ntp/ntp.conf.once
     }
 
 %status -u @l_susr@ -o
