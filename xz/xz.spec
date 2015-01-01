@@ -67,6 +67,13 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %patch -p0
 
 %build
+    (  echo "ac_cv_func_CC_SHA256_Init=no"
+       echo "ac_cv_func_SHA256_Init=no"
+       echo "ac_cv_func_SHA256Init=no"
+       echo "ac_cv_type_CC_SHA256_CTX=no"
+       echo "ac_cv_type_SHA256_CTX=no"
+       echo "ac_cv_type_SHA2_CTX=no"
+    ) >config.cache
     opts=""
     case "%{l_platform -p}" in
         *-macosx* ) opts="--disable-assembler" ;;
@@ -74,6 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --without-libiconv-prefix \
