@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.3.2
-Release:      20131125
+Version:      0.3.3
+Release:      20150101
 
 #   list of sources
 Source0:      http://jwilk.net/pool/hungrycat-%{version}.tar.gz
