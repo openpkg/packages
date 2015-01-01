@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2014-09-15 08:43:49.596051000 +0200
-+++ Makefile.in	2014-09-15 08:45:14.175632077 +0200
-@@ -406,8 +406,8 @@
+--- Makefile.in.orig	2014-12-21 19:50:06.000000000 +0100
++++ Makefile.in	2015-01-01 10:53:49.524272145 +0100
+@@ -407,8 +407,8 @@
  
  # Use -n to prevent gzip from adding a timestamp to the .gz headers.
  GZIP_ENV = -9n
@@ -13,9 +13,9 @@ Index: Makefile.in
  @COND_DOC_TRUE@	AUTHORS \
  @COND_DOC_TRUE@	COPYING \
 Index: configure
---- configure.orig	2014-09-14 18:40:19.000000000 +0200
-+++ configure	2014-09-15 08:43:49.596051622 +0200
-@@ -18174,27 +18174,7 @@
+--- configure.orig	2014-12-21 19:50:04.000000000 +0100
++++ configure	2015-01-01 10:53:49.534035397 +0100
+@@ -19056,27 +19056,7 @@
  	#     don't seem so useful here; at least the last one gives some
  	#     warnings which are not bugs.
  	for NEW_FLAG in \
