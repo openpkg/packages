@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.39.0
-Release:      20141105
+Release:      20150101
 
 #   package options
 %option       with_ssl       yes
