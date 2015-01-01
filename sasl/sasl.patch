@@ -1,7 +1,32 @@
+Index: config/ltconfig
+--- config/ltconfig.orig	2012-10-12 16:05:48.000000000 +0200
++++ config/ltconfig	2015-01-01 20:27:41.374381864 +0100
+@@ -1341,10 +1341,6 @@
+     fix_srcfile_path='`cygpath -w $srcfile`'
+     ;;
+ 
+-  freebsd1*)
+-    ld_shlibs=no
+-    ;;
+-
+   # FreeBSD 2.2.[012] allows us to include c++rt0.o to get C++ constructor
+   # support.  Future versions do this automatically, but an explicit c++rt0.o
+   # does not break anything, and helps significantly (at the cost of a little
+@@ -1902,10 +1898,6 @@
+   lt_cv_dlopen_libs=
+   ;;
+ 
+-freebsd1*)
+-  dynamic_linker=no
+-  ;;
+-  
+ freebsd*)
+   objformat=`test -x /usr/bin/objformat && /usr/bin/objformat || echo aout`
+   version_type=freebsd-$objformat
 Index: configure
 --- configure.orig	2012-11-06 20:21:37.000000000 +0100
-+++ configure	2014-02-28 18:19:29.603893883 +0100
-@@ -5015,9 +5014,6 @@
++++ configure	2015-01-01 20:27:03.994080946 +0100
+@@ -5015,9 +5015,6 @@
  
  fi
  
@@ -11,7 +36,7 @@ Index: configure
  
  
  # Check whether --with-purecov was given.
-@@ -6423,22 +6419,6 @@
+@@ -6423,22 +6420,6 @@
  
  	saved_LIBS=$LIBS
  	    for dbname in ${with_bdb} \
@@ -34,7 +59,7 @@ Index: configure
  	        db
  	      do
  	    LIBS="$saved_LIBS -l$dbname"
-@@ -6543,6 +6523,54 @@
+@@ -6543,6 +6524,54 @@
  rm -f core conftest.err conftest.$ac_objext conftest_ipa8_conftest.oo \
        conftest$ac_exeext conftest.$ac_ext
          fi
@@ -89,7 +114,7 @@ Index: configure
  	LIBS=$saved_LIBS
  
  	LDFLAGS=$BDB_SAVE_LDFLAGS
-@@ -7250,22 +7278,6 @@
+@@ -7250,22 +7279,6 @@
  
  	saved_LIBS=$LIBS
  	    for dbname in ${with_bdb} \
@@ -112,7 +137,7 @@ Index: configure
  	        db
  	      do
  	    LIBS="$saved_LIBS -l$dbname"
-@@ -7370,6 +7382,54 @@
+@@ -7370,6 +7383,54 @@
  rm -f core conftest.err conftest.$ac_objext conftest_ipa8_conftest.oo \
        conftest$ac_exeext conftest.$ac_ext
          fi
@@ -167,7 +192,7 @@ Index: configure
  	LIBS=$saved_LIBS
  
  	LDFLAGS=$BDB_SAVE_LDFLAGS
-@@ -14591,9 +14651,9 @@
+@@ -14591,9 +14652,9 @@
  $as_echo "$as_me: WARNING: SQLite Library not found" >&2;}; true;;
      *)
       if test -d ${with_sqlite}/lib; then
@@ -179,7 +204,7 @@ Index: configure
       fi
  
       LIB_SQLITE_DIR=$LIB_SQLITE
-@@ -14721,9 +14781,9 @@
+@@ -14721,9 +14782,9 @@
  $as_echo "$as_me: WARNING: SQLite3 Library not found" >&2;}; true;;
      *)
       if test -d ${with_sqlite3}/lib; then
@@ -193,7 +218,7 @@ Index: configure
       LIB_SQLITE3_DIR=$LIB_SQLITE3
 Index: lib/server.c
 --- lib/server.c.orig	2012-10-12 16:05:48.000000000 +0200
-+++ lib/server.c	2014-02-28 18:18:37.974427670 +0100
++++ lib/server.c	2015-01-01 20:27:04.004094718 +0100
 @@ -610,16 +610,8 @@
          return SASL_CONTINUE;
      }
@@ -215,7 +240,7 @@ Index: lib/server.c
  
 Index: plugins/sql.c
 --- plugins/sql.c.orig	2012-01-28 00:31:36.000000000 +0100
-+++ plugins/sql.c	2014-02-28 18:18:37.974427670 +0100
++++ plugins/sql.c	2015-01-01 20:27:04.004094718 +0100
 @@ -150,9 +150,15 @@
  	return -1;
      }
@@ -479,7 +504,7 @@ Index: plugins/sql.c
      }
 Index: sample/client.c
 --- sample/client.c.orig	2012-01-28 00:31:36.000000000 +0100
-+++ sample/client.c	2014-02-28 18:18:37.974427670 +0100
++++ sample/client.c	2015-01-01 20:27:04.004094718 +0100
 @@ -138,13 +138,11 @@
      return SASL_OK;
  }
@@ -506,7 +531,7 @@ Index: sample/client.c
  
 Index: sample/sample-client.c
 --- sample/sample-client.c.orig	2012-01-28 00:31:36.000000000 +0100
-+++ sample/sample-client.c	2014-02-28 18:18:37.974427670 +0100
++++ sample/sample-client.c	2015-01-01 20:27:04.014153399 +0100
 @@ -245,13 +245,11 @@
    return SASL_OK;
  }
@@ -542,7 +567,7 @@ Index: sample/sample-client.c
      if (*original)
 Index: saslauthd/Makefile.am
 --- saslauthd/Makefile.am.orig	2012-01-28 00:31:36.000000000 +0100
-+++ saslauthd/Makefile.am	2014-02-28 18:18:37.974427670 +0100
++++ saslauthd/Makefile.am	2015-01-01 20:27:04.014153399 +0100
 @@ -36,4 +36,4 @@
  
  install-data-local: saslauthd.8
@@ -551,7 +576,7 @@ Index: saslauthd/Makefile.am
 +	$(INSTALL_DATA) $(srcdir)/saslauthd.mdoc $(DESTDIR)$(mandir)/man8/saslauthd.8
 Index: saslauthd/Makefile.in
 --- saslauthd/Makefile.in.orig	2012-11-06 20:21:45.000000000 +0100
-+++ saslauthd/Makefile.in	2014-02-28 18:18:37.974427670 +0100
++++ saslauthd/Makefile.in	2015-01-01 20:27:04.014153399 +0100
 @@ -722,7 +722,7 @@
  
  install-data-local: saslauthd.8
@@ -563,7 +588,7 @@ Index: saslauthd/Makefile.in
  # Otherwise a system limit (for SysV at least) may be exceeded.
 Index: saslauthd/lak.c
 --- saslauthd/lak.c.orig	2012-10-12 16:05:48.000000000 +0200
-+++ saslauthd/lak.c	2014-02-28 18:18:37.974427670 +0100
++++ saslauthd/lak.c	2015-01-01 20:27:04.014153399 +0100
 @@ -47,6 +47,7 @@
  #include <crypt.h>
  #endif
