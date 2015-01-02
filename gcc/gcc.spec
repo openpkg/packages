@@ -312,6 +312,8 @@ PreReq:       zlib
 
     #   strip installation tree
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/${triple}
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gcc-*/python >/dev/null 2>&1 || true
+    rmdir  $RPM_BUILD_ROOT%{l_prefix}/share/gcc-*        >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man7   >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.la   >/dev/null 2>&1 || true
