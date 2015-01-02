@@ -24,22 +24,22 @@
 #   package information
 Name:         libjit
 Summary:      Just-In-Time Compiler/Interpreter Library
-URL:          http://www.southern-storm.com.au/libjit.html
+URL:          https://www.gnu.org/software/libjit/
 Vendor:       Rhys Weatherley
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
-Version:      0.1.2
-Release:      20081210
+Version:      20150102
+Release:      20150102
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/dotgnu/libjit/libjit-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/libjit/libjit-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, flex, bison, gcc, autoconf, automake, libtool
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     The libjit library implements Just-In-Time compilation
@@ -54,14 +54,15 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libjit = {
         version   = %{version}
-        url       = http://ftp.gnu.org/gnu/dotgnu/libjit/
+        url       = http://download.openpkg.org/components/versioned/libjit/
         regex     = libjit-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n libjit
 
 %build
+    sh auto_gen.sh
     ( echo "ac_cv_header_tgmath_h=no"
     ) >config.cache
     CC="%{l_cc}" \
