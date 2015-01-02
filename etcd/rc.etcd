@@ -12,6 +12,7 @@
     etcd_log_complevel="9"
 
 %common
+    etcd_cfgfile="@l_prefix@/etc/etcd/etcd.conf"
     etcd_pidfile="@l_prefix@/var/etcd/run/etcd.pid"
     etcd_logfile="@l_prefix@/var/etcd/log/etcd.log"
     etcd_signal () {
@@ -30,8 +31,14 @@
 %start -u @l_rusr@
     rcService etcd enable yes || exit 0
     rcService etcd active yes && exit 0
-    (   nohup @l_prefix@/sbin/etcd \
-        </dev/null >>$etcd_logfile 2>&1 &
+    cmd="@l_prefix@/sbin/etcd"
+    while read line; do
+        case "$line" in
+            --* ) cmd="$cmd $line" ;;
+            * ) ;;
+        esac
+    done <$etcd_cfgfile
+    (   eval "nohup $cmd </dev/null >>$etcd_logfile 2>&1 &"
         echo $! >$etcd_pidfile
     ) >/dev/null 2>&1
 

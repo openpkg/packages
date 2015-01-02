@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0.0rc1
+%define       V_dist 2.0.0-rc.1
+
 #   package information
 Name:         etcd
 Summary:      High-Availability Distributed Key/Value Store
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      0.4.6
-Release:      20140823
+Version:      %{V_opkg}
+Release:      20150102
 
 #   list of sources
-Source0:      https://github.com/coreos/etcd/archive/v%{version}.tar.gz
+Source0:      https://github.com/coreos/etcd/archive/v%{V_dist}.tar.gz
 Source1:      etcd.conf
 Source2:      rc.etcd
 Patch0:       etcd.patch
@@ -52,23 +56,18 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %track
     prog etcd = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/coreos/etcd/releases
         regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n etcd-%{V_dist}
     %patch -p0
 
 %build
-    #   patch path to configuration file
-    %{l_shtool} subst \
-        -e 's;/etc/etcd/etcd.conf;%{l_prefix}/etc/etcd/etcd.conf;' \
-        config/config.go
-
     #   build program
-    ./build
+    %{l_bash} ./build
 
 %install
     #   create directory hierarchy
@@ -82,7 +81,8 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        bin/etcd $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        bin/etcd bin/etcd-migrate bin/etcdctl \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
     %{l_shtool} install -c -m 644 %{l_value -s -a} \

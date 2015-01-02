@@ -1,11 +1,37 @@
 Index: build
---- build.orig	2014-06-24 19:56:53.000000000 +0200
-+++ build	2014-07-06 12:18:22.592051647 +0200
-@@ -14,5 +14,5 @@
- 	gofmt -s -w -l $GOFMTPATH
- fi
+--- build.orig	2014-12-18 19:27:29.000000000 +0100
++++ build	2015-01-02 17:32:40.380058663 +0100
+@@ -11,6 +11,6 @@
  
--go install github.com/coreos/etcd
--go install github.com/coreos/etcd/bench
-+go install -x github.com/coreos/etcd
-+
+ eval $(go env)
+ 
+-go build -o bin/etcd ${REPO_PATH}
+-CGO_ENABLED=0 go build -a -ldflags '-s' -o bin/etcdctl ${REPO_PATH}/etcdctl
+-go build -o bin/etcd-migrate ${REPO_PATH}/migrate/cmd/etcd-migrate
++go build -x -o bin/etcd ${REPO_PATH}
++CGO_ENABLED=0 go build -x -a -ldflags '-s' -o bin/etcdctl ${REPO_PATH}/etcdctl
++go build -x -o bin/etcd-migrate ${REPO_PATH}/migrate/cmd/etcd-migrate
+Index: etcdctl/command/util.go
+--- etcdctl/command/util.go.orig	2014-12-18 19:27:29.000000000 +0100
++++ etcdctl/command/util.go	2015-01-02 17:39:12.190127610 +0100
+@@ -67,7 +67,7 @@
+ 
+ 	// If we still don't have peers, use a default
+ 	if peerstr == "" {
+-		peerstr = "127.0.0.1:4001"
++		peerstr = "127.0.0.1:2379"
+ 	}
+ 
+ 	return strings.Split(peerstr, ",")
+Index: etcdctl/main.go
+--- etcdctl/main.go.orig	2014-12-18 19:27:29.000000000 +0100
++++ etcdctl/main.go	2015-01-02 17:39:19.810090692 +0100
+@@ -34,7 +34,7 @@
+ 		cli.BoolFlag{Name: "debug", Usage: "output cURL commands which can be used to reproduce the request"},
+ 		cli.BoolFlag{Name: "no-sync", Usage: "don't synchronize cluster information before sending request"},
+ 		cli.StringFlag{Name: "output, o", Value: "simple", Usage: "output response in the given format (`simple` or `json`)"},
+-		cli.StringFlag{Name: "peers, C", Value: "", Usage: "a comma-delimited list of machine addresses in the cluster (default: \"127.0.0.1:4001\")"},
++		cli.StringFlag{Name: "peers, C", Value: "", Usage: "a comma-delimited list of machine addresses in the cluster (default: \"127.0.0.1:2379\")"},
+ 		cli.StringFlag{Name: "cert-file", Value: "", Usage: "identify HTTPS client using this SSL certificate file"},
+ 		cli.StringFlag{Name: "key-file", Value: "", Usage: "identify HTTPS client using this SSL key file"},
+ 		cli.StringFlag{Name: "ca-file", Value: "", Usage: "verify certificates of HTTPS-enabled servers using this CA bundle"},
