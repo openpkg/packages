@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20141231
+Release:      20150102
 
 #   package options
 %option       with_binutils  yes
@@ -56,7 +56,9 @@ Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_fu
 Patch0:       gcc5.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, flex, bison, texinfo
+#   (actually also likes "flex", "bison" and "texinfo", but is able
+#   to build without it -- which is also important for bootstrapping)
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make
 PreReq:       OpenPKG, openpkg >= 20140101
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
@@ -123,6 +125,12 @@ Provides:     gcc::with_gcc = %{with_gcc}
         libstdc++-v3/include/ext/codecvt_specializations.h
 
 %build
+    #   support bootstrapping GCC on systems without C++ compiler
+    #   (requires OpenPKG package "gcc-bootstrap")
+    if [ -d %{l_prefix}/libexec/gcc-bootstrap/bin-bootstrap ]; then
+        PATH="%{l_prefix}/libexec/gcc-bootstrap/bin-bootstrap:$PATH"
+    fi
+
     #   create build sub-directory
     %{l_shtool} mkdir -p obj
     cd obj
@@ -142,7 +150,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
 %if "%{with_threads}" == "yes"
     l_enable_threads="posix"
 %else
-    l_enable_threads="single"
+    l_enable_threads="no"
 %endif
 
     #   determine language usage
@@ -253,9 +261,9 @@ Provides:     gcc::with_gcc = %{with_gcc}
     fi
 %endif
     case "%{l_platform -t}" in
-        amd64-*          ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
-        ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
-        sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
+        amd64-*          ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC"; l_libcflags="$l_libcflags -fPIC"; l_libcxxflags="$l_libcxxflags -fPIC" ;;
+        ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC"; l_libcflags="$l_libcflags -fPIC"; l_libcxxflags="$l_libcxxflags -fPIC" ;;
+        sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC"; l_libcflags="$l_libcflags -fPIC"; l_libcxxflags="$l_libcxxflags -fPIC" ;;
     esac
 %if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
     l_cflags="$l_cflags %{l_cppflags}"
@@ -276,6 +284,11 @@ Provides:     gcc::with_gcc = %{with_gcc}
         $maketarget
 
 %install
+    #   support bootstrapping GCC on systems without C++ compiler
+    #   (requires OpenPKG package "gcc-bootstrap")
+    if [ -d %{l_prefix}/libexec/gcc-bootstrap/bin-bootstrap ]; then
+        PATH="%{l_prefix}/libexec/gcc-bootstrap/bin-bootstrap:$PATH"
+    fi
 
     #   fetch GNU platform triple
     triple=`./config.guess`
@@ -313,7 +326,8 @@ Provides:     gcc::with_gcc = %{with_gcc}
 
     #   strip installation tree
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/${triple}
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gcc-*/python
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gcc-*/python >/dev/null 2>&1 || true
+    rmdir  $RPM_BUILD_ROOT%{l_prefix}/share/gcc-*        >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man7   >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.la   >/dev/null 2>&1 || true
