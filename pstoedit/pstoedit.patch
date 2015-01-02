@@ -1,19 +1,19 @@
 Index: configure
---- configure.orig	2009-08-13 10:18:46.000000000 +0200
-+++ configure	2010-05-07 13:57:30.000000000 +0200
-@@ -18160,7 +18160,7 @@
-     { $as_echo "$as_me:$LINENO: result: GNU" >&5
+--- configure.orig	2015-01-02 11:05:14.054140000 +0100
++++ configure	2015-01-02 11:05:44.344635972 +0100
+@@ -17100,7 +17100,7 @@
+     { $as_echo "$as_me:${as_lineno-$LINENO}: result: GNU" >&5
  $as_echo "GNU" >&6; }
  #   need to disable long long warning here because of ImageMagick using it
--    SPECIAL_CXXFLAGS="-DBUGGYGPP -pedantic -Wall -Wwrite-strings -Wcast-qual -Wpointer-arith -Wno-long-long "
-+    SPECIAL_CXXFLAGS="-DBUGGYGPP -Wno-long-long"
+-    SPECIAL_CXXFLAGS="-DBUGGYGPP_NOLONGERNEEDE -pedantic -Wall -Wextra -Wuninitialized -Wswitch-default -Wunused -Wshadow -Wwrite-strings -Wcast-qual -Wpointer-arith -Wno-long-long"
++    SPECIAL_CXXFLAGS="-DBUGGYGPP_NOLONGERNEEDE -Wno-long-long"
    fi
-   CXXFLAGS="-g"
  elif test `echo "$CXX" | egrep -c 'xlC$'` -eq 1; then
+   { $as_echo "$as_me:${as_lineno-$LINENO}: result: AIX xlC" >&5
 Index: src/Makefile.in
---- src/Makefile.in.orig	2009-08-13 10:18:34.000000000 +0200
-+++ src/Makefile.in	2010-05-07 13:57:30.000000000 +0200
-@@ -396,7 +396,7 @@
+--- src/Makefile.in.orig	2014-12-28 21:39:54.000000000 +0100
++++ src/Makefile.in	2015-01-02 11:05:14.094932309 +0100
+@@ -427,7 +427,7 @@
  	genericints.h 				\
  	version.h
  
@@ -21,4 +21,4 @@ Index: src/Makefile.in
 +libpstoedit_la_LIBADD = ${CXX_STD_LIB} ${CXX_RUNTIME_LIB} @LIBLD_LDFLAGS@ -lm
  libpstoedit_la_LDFLAGS = -no-undefined
  pstoedit_SOURCES = cmdmain.cpp
- pstoedit_LDFLAGS = -no-undefined -L. libpstoedit.la ${LIBLD_LDFLAGS}
+ pstoedit_LDADD = libpstoedit.la ${LIBLD_LDFLAGS}
