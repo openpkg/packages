@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20141103
+Release:      20150102
 
 #   package options
 %option       with_fsl          yes
@@ -50,7 +50,7 @@ Release:      20141103
 
 #   list of sources
 Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
-Source1:      http://pigeonhole.dovecot.org/releases/2.2/dovecot-%{V_major}-pigeonhole-%{V_pigeonhole}.tar.gz
+Source1:      http://pigeonhole.dovecot.org/releases/%{V_major}/dovecot-%{V_major}-pigeonhole-%{V_pigeonhole}.tar.gz
 Source2:      fsl.dovecot
 Source3:      rc.dovecot
 Source4:      dovecot.conf
