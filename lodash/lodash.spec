@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_lodash      2.4.2
-%define       V_lodash_snap 20141214
+%define       V_lodash_snap 20150102
 
 #   package information
 Name:         lodash
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Generator
 License:      MIT
 Version:      %{V_lodash}
-Release:      20141214
+Release:      20150102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lodash/lodash-%{V_lodash}-%{V_lodash_snap}.tar.gz
