@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.4.2
-Release:      20141222
+Release:      20150102
 
 #   list of sources
 Source0:      http://www.kokkonen.net/tjko/src/jpegoptim-%{version}.tar.gz
