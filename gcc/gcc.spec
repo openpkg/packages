@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         4.7.4
+%define       V_full         4.9.2
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20141105
+Release:      20150102
 
 #   package options
 %option       with_binutils  yes
@@ -44,7 +44,7 @@ Release:      20141105
 %option       with_objc      no
 %option       with_java      no
 %option       with_fortran   no
-%option       with_optimize  yes
+%option       with_optimize  no
 %option       with_profile   no
 %option       with_threads   yes
 %option       with_multilib  no
@@ -54,6 +54,8 @@ Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar
 Patch0:       gcc.patch
 
 #   build information
+#   (actually also likes "flex", "bison" and "texinfo", but is able
+#   to build without it -- which is also important for bootstrapping)
 BuildPreReq:  OpenPKG, openpkg >= 20140101, make
 PreReq:       OpenPKG, openpkg >= 20140101
 %if "%{with_binutils}" == "yes"
@@ -109,6 +111,12 @@ PreReq:       zlib
         libstdc++-v3/include/ext/codecvt_specializations.h
 
 %build
+    #   support bootstrapping GCC on systems without C++ compiler
+    #   (requires OpenPKG package "gcc-bootstrap")
+    if [ -d %{l_prefix}/libexec/gcc-bootstrap/bin-bootstrap ]; then
+        PATH="%{l_prefix}/libexec/gcc-bootstrap/bin-bootstrap:$PATH"
+    fi
+
     #   create build sub-directory
     %{l_shtool} mkdir -p obj
     cd obj
@@ -128,7 +136,7 @@ PreReq:       zlib
 %if "%{with_threads}" == "yes"
     l_enable_threads="posix"
 %else
-    l_enable_threads="single"
+    l_enable_threads="no"
 %endif
 
     #   determine language usage
@@ -262,6 +270,11 @@ PreReq:       zlib
         $maketarget
 
 %install
+    #   support bootstrapping GCC on systems without C++ compiler
+    #   (requires OpenPKG package "gcc-bootstrap")
+    if [ -d %{l_prefix}/libexec/gcc-bootstrap/bin-bootstrap ]; then
+        PATH="%{l_prefix}/libexec/gcc-bootstrap/bin-bootstrap:$PATH"
+    fi
 
     #   fetch GNU platform triple
     triple=`./config.guess`
@@ -300,14 +313,14 @@ PreReq:       zlib
     #   strip installation tree
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/${triple}
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man7    >/dev/null 2>&1 || true
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.la    >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib64       >/dev/null 2>&1 || true
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-gcc*  >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gcc-* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man7   >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.la   >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libstdc++.a-gdb.py >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib64      >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-gcc* >/dev/null 2>&1 || true
 %if "%{with_cxx}" == "yes"
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-c++   >/dev/null 2>&1 || true
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-g++   >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-c++  >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-g++  >/dev/null 2>&1 || true
 %endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     for prog in cc1 cc1plus collect2 cpp; do
