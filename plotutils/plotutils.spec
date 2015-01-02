@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      2.6
-Release:      20100507
+Release:      20150102
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/plotutils/plotutils-%{version}.tar.gz
+Patch0:       plotutils.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -56,6 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
