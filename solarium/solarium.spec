@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      3.2.0
-Release:      20140830
+Version:      3.3.0
+Release:      20150103
 
 #   list of sources
 Source0:      https://github.com/basdenooijer/solarium/archive/%{version}.tar.gz
