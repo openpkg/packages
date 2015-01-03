@@ -31,18 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      1.2.1
-Release:      20130620
+Version:      1.3.8
+Release:      20150103
 
 #   list of sources
-Source0:      http://serf.googlecode.com/files/serf-%{version}.tar.bz2
+Source0:      http://serf.googlecode.com/svn/src_releases/serf-%{version}.tar.bz2
 Patch0:       serf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  apr, openssl
-PreReq:       apr, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20140101, scons
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  apr, openssl, zlib
+PreReq:       apr, openssl, zlib
 
 %description
     The serf library is a C-based HTTP client library built upon the
@@ -54,7 +54,7 @@ PreReq:       apr, openssl
 %track
     prog serf = {
         version   = %{version}
-        url       = http://serf.googlecode.com/
+        url       = https://code.google.com/p/serf/
         regex     = serf-(__VER__)\.tar\.bz2
     }
 
@@ -63,21 +63,24 @@ PreReq:       apr, openssl
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --with-apr=%{l_prefix} \
-        --with-apr-util=%{l_prefix} \
-        --with-openssl=%{l_prefix} \
-        --disable-shared \
-        --enable-static
-    %{l_make} %{l_mflags -O}
+    #   build program
+    TERM=vt100 scons \
+        PREFIX=%{l_prefix} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        CPPFLAGS="%{l_cppflags}" \
+        LINKFLAGS="%{l_ldflags}" \
+        APR="%{l_prefix}/bin/apr-1-config" \
+        APU="%{l_prefix}/bin/apu-1-config" \
+        APR_STATIC=1 \
+        OPENSSL=%{l_prefix} \
+        ZLIB=%{l_prefix} \
+        .
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    TERM=vt100 scons \
+        install --install-sandbox=$RPM_BUILD_ROOT \
+        PREFIX=%{l_prefix}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libserf*.so* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libserf*.la >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

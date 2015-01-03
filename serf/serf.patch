@@ -1,13 +1,41 @@
-Index: Makefile.in
---- Makefile.in.orig	2010-05-26 23:53:28.000000000 +0200
-+++ Makefile.in	2010-08-28 11:25:27.000000000 +0200
-@@ -21,8 +21,7 @@
+Index: SConstruct
+--- SConstruct.orig	2014-02-04 21:11:10.000000000 +0100
++++ SConstruct	2015-01-03 23:36:17.598607118 +0100
+@@ -295,7 +295,7 @@
+     apr_libs='libapr-1.lib'
+     apu_libs='libaprutil-1.lib'
  
- TARGET_LIB=libserf-$(SERF_MAJOR_VERSION).la
+-  env.Append(LIBS=[apr_libs, apu_libs])
++  env.Append(LIBS=[apu_libs, apr_libs])
+   if not env.get('SOURCE_LAYOUT', None):
+     env.Append(LIBPATH=['$APR/lib', '$APU/lib'],
+                CPPPATH=['$APR/include/apr-1', '$APU/include/apr-1'])
+@@ -338,15 +338,15 @@
+   ### dependency upon gcc. probably ParseConfig doesn't know what to do with
+   ### the apr-1-config output
+   if CALLOUT_OKAY:
++    env.ParseConfig('$APU --ldflags --includes --link-ld --libs')
+     env.ParseConfig('$APR --cflags --cppflags --ldflags --includes'
+                     ' --link-ld --libs')
+-    env.ParseConfig('$APU --ldflags --includes --link-ld --libs')
  
--TEST_OBJECTS = test/serf_get.lo test/serf_response.lo test/serf_request.lo \
--               test/serf_spider.lo test/serf_server.lo test/serf_bwtp.lo
-+TEST_OBJECTS = test/serf_get.lo test/serf_response.lo test/serf_request.lo
+   ### there is probably a better way to run/capture output.
+   ### env.ParseConfig() may be handy for getting this stuff into the build
+   if CALLOUT_OKAY:
+-    apr_libs = os.popen(env.subst('$APR --link-libtool --libs')).read().strip()
+     apu_libs = os.popen(env.subst('$APU --link-libtool --libs')).read().strip()
++    apr_libs = os.popen(env.subst('$APR --link-libtool --libs')).read().strip()
+   else:
+     apr_libs = ''
+     apu_libs = ''
+@@ -428,8 +428,8 @@
  
- TEST_SUITE_OBJECTS = test/CuTest.lo test/test_all.lo test/test_util.lo \
-                      test/test_buckets.lo test/test_context.lo \
+ tenv = env.Clone()
+ 
+-TEST_PROGRAMS = [ 'serf_get', 'serf_response', 'serf_request', 'serf_spider',
+-                  'test_all', 'serf_bwtp' ]
++TEST_PROGRAMS = [ 'serf_get', 'serf_response', 'serf_request',
++                  ]
+ if sys.platform == 'win32':
+   TEST_EXES = [ os.path.join('test', '%s.exe' % (prog)) for prog in TEST_PROGRAMS ]
+ else:
