@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      Apache
-Version:      1.12
-Release:      20140509
+Version:      1.14
+Release:      20150103
 
 #   list of sources
 Source0:      https://github.com/dvorka/hstr/releases/download/%{version}/hh-%{version}-src.tgz
+Patch0:       hh.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -55,6 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %prep
     %setup -q -n hstr
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
