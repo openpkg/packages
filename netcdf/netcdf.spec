@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Open Source
-Version:      4.1.1
-Release:      20100403
+Version:      4.3.2
+Release:      20150103
 
 #   package options
 %option       with_cxx  yes
@@ -46,6 +46,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
+BuildPreReq:  hdf
+PreReq:       hdf
 
 %description
     NetCDF (Network Common Data Form) is an interface for array-oriented
