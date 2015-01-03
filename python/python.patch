@@ -1,7 +1,33 @@
+Index: Makefile.pre.in
+--- Makefile.pre.in.orig	2015-01-03 17:15:50.208771000 +0100
++++ Makefile.pre.in	2015-01-03 17:19:02.398396478 +0100
+@@ -884,22 +884,6 @@
+ #  $(PYTHON) -> python2 -> python$(VERSION))
+ # Also create equivalent chains for other installed files
+ bininstall:	altbininstall
+-	-if test -f $(DESTDIR)$(BINDIR)/$(PYTHON) -o -h $(DESTDIR)$(BINDIR)/$(PYTHON); \
+-	then rm -f $(DESTDIR)$(BINDIR)/$(PYTHON); \
+-	else true; \
+-	fi
+-	(cd $(DESTDIR)$(BINDIR); $(LN) -s python2$(EXE) $(PYTHON))
+-	-rm -f $(DESTDIR)$(BINDIR)/python2$(EXE)
+-	(cd $(DESTDIR)$(BINDIR); $(LN) -s python$(VERSION)$(EXE) python2$(EXE))
+-	-rm -f $(DESTDIR)$(BINDIR)/python2-config
+-	(cd $(DESTDIR)$(BINDIR); $(LN) -s python$(VERSION)-config python2-config)
+-	-rm -f $(DESTDIR)$(BINDIR)/python-config
+-	(cd $(DESTDIR)$(BINDIR); $(LN) -s python2-config python-config)
+-	-test -d $(DESTDIR)$(LIBPC) || $(INSTALL) -d -m $(DIRMODE) $(DESTDIR)$(LIBPC)
+-	-rm -f $(DESTDIR)$(LIBPC)/python2.pc
+-	(cd $(DESTDIR)$(LIBPC); $(LN) -s python-$(VERSION).pc python2.pc)
+-	-rm -f $(DESTDIR)$(LIBPC)/python.pc
+-	(cd $(DESTDIR)$(LIBPC); $(LN) -s python2.pc python.pc)
+ 
+ # Install the interpreter with $(VERSION) affixed
+ # This goes into $(exec_prefix)
 Index: configure
---- configure.orig	2013-11-10 08:36:41.000000000 +0100
-+++ configure	2013-11-11 20:27:13.631685404 +0100
-@@ -4173,9 +4173,9 @@
+--- configure.orig	2014-12-10 17:00:00.000000000 +0100
++++ configure	2015-01-03 17:15:50.228366488 +0100
+@@ -4181,9 +4181,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -13,7 +39,7 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -5944,7 +5944,7 @@
+@@ -5952,7 +5952,7 @@
  		# debug builds.
  		OPT="-g -O0 -Wall $STRICT_PROTO"
  	    else
@@ -22,7 +48,7 @@ Index: configure
  	    fi
  	    ;;
  	*)
-@@ -8387,7 +8387,7 @@
+@@ -8389,7 +8389,7 @@
  		then
  			LINKFORSHARED="-Wl,--export-dynamic"
  		fi;;
@@ -32,9 +58,9 @@ Index: configure
  		    if $CC -Xlinker --help 2>&1 | grep export-dynamic >/dev/null
  		    then
 Index: setup.py
---- setup.py.orig	2013-11-10 08:36:41.000000000 +0100
-+++ setup.py	2013-11-11 20:29:57.332193766 +0100
-@@ -438,8 +438,8 @@
+--- setup.py.orig	2014-12-10 17:00:01.000000000 +0100
++++ setup.py	2015-01-03 17:15:50.228366488 +0100
+@@ -440,8 +440,8 @@
      def detect_modules(self):
          # Ensure that /usr/local is always used
          if not cross_compiling:
@@ -45,7 +71,7 @@ Index: setup.py
          if cross_compiling:
              self.add_gcc_paths()
          self.add_multiarch_paths()
-@@ -785,8 +785,6 @@
+@@ -789,8 +789,6 @@
                                 libraries=math_libs) )
          # Detect SSL support for the socket module (via _ssl)
          search_for_ssl_incs_in = [
@@ -54,7 +80,7 @@ Index: setup.py
                               ]
          ssl_incs = find_file('openssl/ssl.h', inc_dirs,
                               search_for_ssl_incs_in
-@@ -797,8 +795,7 @@
+@@ -801,8 +799,7 @@
              if krb5_h:
                  ssl_incs += krb5_h
          ssl_libs = find_library_file(self.compiler, 'ssl',lib_dirs,
@@ -64,7 +90,7 @@ Index: setup.py
                                       ] )
  
          if (ssl_incs is not None and
-@@ -922,14 +919,8 @@
+@@ -926,14 +923,8 @@
          # top of the normal inc_dirs.
          db_inc_paths = [
              '/usr/include/db4',
@@ -79,7 +105,7 @@ Index: setup.py
          ]
          # 4.x minor number specific paths
          for x in gen_db_minor_ver_nums(4):
-@@ -1888,6 +1879,7 @@
+@@ -1896,6 +1887,7 @@
                  dotversion = dotversion[:-1] + '.' + dotversion[-1]
              tcl_include_sub = []
              tk_include_sub = []
