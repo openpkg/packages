@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.4
-Release:      20091016
+Version:      0.5
+Release:      20150103
 
 #   list of sources
-Source0:      http://stosberg.net/odt2txt/odt2txt-%{version}.tar.gz
+Source0:      https://github.com/dstosberg/odt2txt/archive/v%{version}.tar.gz
 Patch0:       odt2txt.patch
 
 #   build information
@@ -57,8 +57,8 @@ PreReq:       zlib, libiconv
 %track
     prog odt2txt = {
         version   = %{version}
-        url       = http://stosberg.net/odt2txt/
-        regex     = odt2txt-(__VER__)\.tar\.gz
+        url       = https://github.com/dstosberg/odt2txt/releases
+        regex     = v(__VER__)
     }
 
 %prep
