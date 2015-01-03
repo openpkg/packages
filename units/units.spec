@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      2.10
-Release:      20140327
+Version:      2.11
+Release:      20150103
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -59,6 +59,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q
 
 %build
+    %{l_shtool} subst \
+        -e 's;#!/usr/bin/python;#!%{l_prefix}/bin/python;g' \
+        units_cur*
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
