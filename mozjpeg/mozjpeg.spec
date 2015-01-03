@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      2.1
-Release:      20141229
+Version:      3.0
+Release:      20150103
 
 #   list of sources
 Source0:      https://github.com/mozilla/mozjpeg/archive/v%{version}.tar.gz
