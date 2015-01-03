@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.12.1
-Release:      20141008
+Version:      1.12.2
+Release:      20150103
 
 #   list of sources
 Source0:      http://wiresharkdownloads.riverbed.com/wireshark/src/wireshark-%{version}.tar.bz2
