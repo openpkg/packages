@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL/LGPL
-Version:      1.8.130
-Release:      20100110
+Version:      2.0.38c0573
+Release:      20150103
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/portablesigner/PortableSigner-Generic-%{version}.zip
