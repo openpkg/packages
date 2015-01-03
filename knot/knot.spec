@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.5.3
-Release:      20140921
+Version:      1.6.1
+Release:      20150103
 
 #   list of sources
 Source0:      http://public.nic.cz/files/knot-dns/knot-%{version}.tar.gz
