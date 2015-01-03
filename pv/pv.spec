@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.1.4
-Release:      20080306
+Version:      1.5.7
+Release:      20150103
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
