@@ -1,6 +1,7 @@
---- sendmail/conf.c.orig	Tue Oct 16 11:24:13 2001
-+++ sendmail/conf.c	Wed Oct 17 18:49:33 2001
-@@ -504,6 +504,12 @@
+Index: sendmail/conf.c
+--- sendmail/conf.c.orig	2014-11-07 19:01:17.000000000 +0100
++++ sendmail/conf.c	2015-01-03 12:26:40.869964710 +0100
+@@ -524,6 +524,12 @@
  		ndbm_map_lookup, ndbm_map_store);
  #endif /* NDBM */
  
@@ -13,19 +14,20 @@
  #if NIS
  	MAPDEF("nis", NULL, MCF_ALIASOK,
  		map_parseargs, nis_map_open, null_map_close,
-@@ -5675,6 +5681,9 @@
+@@ -5795,6 +5801,9 @@
  #if NDBM
  	"NDBM",
- #endif /* NDBM */
+ #endif
 +#if MYSQLMAP
 +	"MYSQL",
 +#endif /* MYSQLMAP */
  #if NETINET
  	"NETINET",
- #endif /* NETINET */
---- sendmail/map.c.orig	Tue Oct 16 11:22:26 2001
-+++ sendmail/map.c	Thu Oct 18 09:34:53 2001
-@@ -1840,12 +1840,443 @@
+ #endif
+Index: sendmail/map.c
+--- sendmail/map.c.orig	2014-10-21 14:55:53.000000000 +0200
++++ sendmail/map.c	2015-01-03 12:23:54.010131127 +0100
+@@ -1904,12 +1904,443 @@
  }
  
  #endif /* NDBM */
@@ -264,7 +266,7 @@
 +			map->map_valcolnm = value;
 +			value = NULL;
 +			break;
-+
+ 
 +		  default:
 +			syserr("mysql_map_parse_args : illegal option %c map `%s'", *p, map->map_mname);
 +			break;
@@ -295,7 +297,7 @@
 +	p = cs;	
 +
 +	memset(conn, '\0', sizeof(struct mysql_conn));
- 
++
 +	while (p) {
 +		p = parse_delim_arg(p, '=', &key, &value);
 +		if (!p)
