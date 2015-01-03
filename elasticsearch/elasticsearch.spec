@@ -24,8 +24,7 @@
 #   package version
 %define       V_opkg        1.4.2
 %define       V_dist        1.4.2
-%define       V_httpbasic   1.0.3
-%define       V_attachments 1.6.0
+%define       V_httpbasic   1.3.0
 
 #   package information
 Name:         elasticsearch
@@ -38,15 +37,14 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20141217
+Release:      20150103
 
 #   list of sources
 Source0:      http://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-%{V_dist}.tar.gz
-Source1:      http://cloud.github.com/downloads/Asquera/elasticsearch-http-basic/elasticsearch-http-basic-%{V_httpbasic}.jar
-Source2:      http://cloud.github.com/downloads/elasticsearch/elasticsearch-mapper-attachments/elasticsearch-mapper-attachments-%{V_attachments}.zip
-Source3:      rc.elasticsearch
-Source4:      elasticsearch.yml
-Source5:      logging.yml
+Source1:      https://github.com/Asquera/elasticsearch-http-basic/releases/download/v%{V_httpbasic}-security-fix/elasticsearch-http-basic-%{V_httpbasic}.jar
+Source2:      rc.elasticsearch
+Source3:      elasticsearch.yml
+Source4:      logging.yml
 Patch0:       elasticsearch.patch
 
 #   build information
@@ -65,13 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     }
     prog elasticsearch:httpbasic = {
         version   = %{V_httpbasic}
-        url       = https://github.com/Asquera/elasticsearch-http-basic/downloads
+        url       = https://github.com/Asquera/elasticsearch-http-basic/releases
         regex     = elasticsearch-http-basic-(__VER__)\.jar
-    }
-    prog elasticsearch:attachments = {
-        version   = %{V_attachments}
-        url       = https://github.com/elasticsearch/elasticsearch-mapper-attachments/downloads
-        regex     = elasticsearch-mapper-attachments-(__VER__)\.zip
     }
 
 %prep
@@ -114,9 +107,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     %{l_shtool} install -c -m 644 \
         %{SOURCE elasticsearch-http-basic-%{V_httpbasic}.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic/
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/mapper-attachments || exit $?
-      unzip -q %{SOURCE elasticsearch-mapper-attachments-%{V_attachments}.zip}
-    ) || exit $?
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
