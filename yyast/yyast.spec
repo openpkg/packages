@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      1.2.1
-Release:      20140830
+Version:      1.3.0
+Release:      20150103
 
 #   list of sources
-Source0:      https://github.com/takev/yyast/releases/download/v%{version}/yyast-%{version}.tar.gz
+Source0:      https://github.com/takev/yyast/archive/v%{version}.tar.gz
 Patch0:       yyast.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, automake, autoconf, libtool
 PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
@@ -59,6 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     %patch -p0
 
 %build
+    ./autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -67,11 +68,10 @@ PreReq:       OpenPKG, openpkg >= 20120101
         --prefix=%{l_prefix} \
         --disable-doxygen-doc \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
