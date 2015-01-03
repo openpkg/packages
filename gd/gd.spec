@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.0
-Release:      20140719
+Release:      20150103
 
 #   package options
 %option       with_fontconfig  no
