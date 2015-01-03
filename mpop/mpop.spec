@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.0.29
-Release:      20140309
+Version:      1.2.0
+Release:      20150103
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mpop/mpop-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/mpop/mpop-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -58,7 +58,7 @@ PreReq:       openssl, libiconv, libidn, libgsasl
     prog mpop = {
         version   = %{version}
         url       = http://sourceforge.net/projects/mpop/files/
-        regex     = mpop-(__VER__)\.tar\.bz2
+        regex     = mpop-(__VER__)\.tar\.xz
     }
 
 %prep
