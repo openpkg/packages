@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      1.8.0
-Release:      20141008
+Release:      20150103
 
 #   list of sources
 Source0:      http://registry.npmjs.org/coffee-script/-/coffee-script-%{version}.tgz
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 %track
     prog coffeescript = {
         version   = %{version}
-        url       = https://github.com/jashkenas/coffeescript/archive/1.8.0.tar.gz
+        url       = https://github.com/jashkenas/coffeescript/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
