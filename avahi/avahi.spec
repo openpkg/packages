@@ -33,11 +33,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      0.6.30
-Release:      20110404
+Version:      0.6.31
+Release:      20150103
 
 #   package options
-%option       with_dbus  yes
+%option       with_dbus  no
 
 #   list of sources
 Source0:      http://avahi.org/download/avahi-%{version}.tar.gz
