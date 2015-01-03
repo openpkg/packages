@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.4.32
-Release:      20140309
+Version:      1.6.0
+Release:      20150103
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/msmtp/msmtp-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/msmtp/msmtp-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -58,7 +58,7 @@ PreReq:       openssl, libiconv, libidn, libgsasl, gcrypt
     prog msmtp = {
         version   = %{version}
         url       = http://sourceforge.net/projects/msmtp/files/
-        regex     = msmtp-(__VER__)\.tar\.bz2
+        regex     = msmtp-(__VER__)\.tar\.xz
     }
 
 %prep
