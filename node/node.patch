@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2014-10-23 19:45:12.000000000 +0200
-+++ common.gypi	2014-12-07 00:10:23.314934347 +0100
+--- common.gypi.orig	2014-12-22 22:22:32.000000000 +0100
++++ common.gypi	2015-01-03 20:01:40.938290026 +0100
 @@ -170,7 +170,7 @@
          ],
        }],
@@ -21,8 +21,8 @@ Index: common.gypi
            ],
          },
 Index: configure
---- configure.orig	2014-10-23 19:45:12.000000000 +0200
-+++ configure	2014-12-07 00:10:23.314934347 +0100
+--- configure.orig	2014-12-22 22:22:32.000000000 +0100
++++ configure	2015-01-03 20:01:40.938290026 +0100
 @@ -609,9 +609,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
@@ -36,20 +36,20 @@ Index: configure
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2014-12-05 08:41:08.000000000 +0100
-+++ deps/npm/lib/build.js	2014-12-07 00:10:23.314934347 +0100
+--- deps/npm/lib/build.js.orig	2015-01-03 20:01:40.938290000 +0100
++++ deps/npm/lib/build.js	2015-01-03 20:20:31.699544529 +0100
 @@ -211,7 +211,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
  
 -  var manRoot = path.resolve(npm.config.get("prefix"), "share", "man")
 +  var manRoot = path.resolve(npm.config.get("prefix"), "man")
+   log.verbose("linkMans", "man files are", pkg.man, "in", manRoot)
  
    // make sure that the mans are unique.
-   // otherwise, if there are dupes, it'll fail with EEXIST
 Index: deps/npm/lib/cache/add-local-tarball.js
---- deps/npm/lib/cache/add-local-tarball.js.orig	2014-12-05 08:41:08.000000000 +0100
-+++ deps/npm/lib/cache/add-local-tarball.js	2014-12-07 00:10:23.314934347 +0100
+--- deps/npm/lib/cache/add-local-tarball.js.orig	2015-01-02 07:46:11.000000000 +0100
++++ deps/npm/lib/cache/add-local-tarball.js	2015-01-03 20:01:40.938290026 +0100
 @@ -167,7 +167,7 @@
        if (er) return cb(er)
        var read = fs.createReadStream(tgz)
@@ -60,33 +60,41 @@ Index: deps/npm/lib/cache/add-local-tarball.js
      })
  
 Index: deps/npm/lib/cache/add-local.js
---- deps/npm/lib/cache/add-local.js.orig	2014-12-05 08:41:08.000000000 +0100
-+++ deps/npm/lib/cache/add-local.js	2014-12-07 00:10:23.314934347 +0100
-@@ -92,9 +92,7 @@
+--- deps/npm/lib/cache/add-local.js.orig	2015-01-03 20:01:40.948499000 +0100
++++ deps/npm/lib/cache/add-local.js	2015-01-03 20:21:14.710191692 +0100
+@@ -97,9 +97,7 @@
              return cb(er)
            }
  
--          if (!cs || isNaN(cs.uid) || isNaN(cs.gid)) next()
+-          if (!cs || isNaN(cs.uid) || isNaN(cs.gid)) wrapped()
 -
--          chownr(made || tgz, cs.uid, cs.gid, next)
-+          next()
+-          chownr(made || tgz, cs.uid, cs.gid, wrapped)
++          wrapped()
          })
        })
      })
 Index: deps/npm/lib/cache/add-remote-git.js
---- deps/npm/lib/cache/add-remote-git.js.orig	2014-12-05 08:41:08.000000000 +0100
-+++ deps/npm/lib/cache/add-remote-git.js	2014-12-07 00:11:01.194989567 +0100
-@@ -83,9 +83,7 @@
- 
-       // Ensure that both the template and remotes directories have the correct
-       // permissions.
--      chownr(remotes, st.uid, st.gid, function (er) {
-         cb(er, st)
+--- deps/npm/lib/cache/add-remote-git.js.orig	2015-01-02 07:46:11.000000000 +0100
++++ deps/npm/lib/cache/add-remote-git.js	2015-01-03 20:23:15.868387147 +0100
+@@ -69,16 +69,7 @@
+     // the templates, creating it (and setting its permissions) if necessary.
+     mkdir(templates, function (er) {
+       if (er) return cb(er)
+-
+-      // Ensure that both the template and remotes directories have the correct
+-      // permissions.
+-      fs.chown(templates, st.uid, st.gid, function (er) {
+-        if (er) return cb(er)
+-
+-        fs.chown(remotes, st.uid, st.gid, function (er) {
+-          cb(er, st)
+-        })
 -      })
++      cb(undefined, st);
      })
    })
  }
-@@ -165,14 +163,7 @@
+@@ -158,14 +149,7 @@
              return cb(er)
            }
  
@@ -102,8 +110,8 @@ Index: deps/npm/lib/cache/add-remote-git.js
        }
      }
 Index: deps/npm/lib/cache/get-stat.js
---- deps/npm/lib/cache/get-stat.js.orig	2014-12-05 08:41:08.000000000 +0100
-+++ deps/npm/lib/cache/get-stat.js	2014-12-07 00:10:23.314934347 +0100
+--- deps/npm/lib/cache/get-stat.js.orig	2015-01-02 07:46:11.000000000 +0100
++++ deps/npm/lib/cache/get-stat.js	2015-01-03 20:01:40.948499494 +0100
 @@ -58,9 +58,6 @@
  
      if (!made) return cb(er, cacheStat)
@@ -116,8 +124,8 @@ Index: deps/npm/lib/cache/get-stat.js
    }
  }
 Index: lib/module.js
---- lib/module.js.orig	2014-10-23 19:45:12.000000000 +0200
-+++ lib/module.js	2014-12-07 00:10:23.325037551 +0100
+--- lib/module.js.orig	2014-12-22 22:22:32.000000000 +0100
++++ lib/module.js	2015-01-03 20:01:40.948499494 +0100
 @@ -508,7 +508,10 @@
      var homeDir = process.env.HOME;
    }
@@ -131,8 +139,8 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: tools/install.py
---- tools/install.py.orig	2014-10-23 19:45:12.000000000 +0200
-+++ tools/install.py	2014-12-07 00:10:23.325037551 +0100
+--- tools/install.py.orig	2014-12-22 22:22:32.000000000 +0100
++++ tools/install.py	2015-01-03 20:01:40.948499494 +0100
 @@ -132,11 +132,6 @@
    if 'true' == variables.get('node_use_dtrace'):
      action(['out/Release/node.d'], 'lib/dtrace/node.d')
