@@ -31,17 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.7.1
-Release:      20131129
+Version:      2.8.1
+Release:      20150103
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/courier/maildrop-%{version}.tar.bz2
+Patch0:       maildrop.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20120101
-BuildPreReq:  pcre, db, libidn, libiconv
-PreReq:       pcre, db, libidn, libiconv
+BuildPreReq:  pcre, db, libidn, libiconv, libunicode
+PreReq:       pcre, db, libidn, libiconv, libunicode
 
 %description
     Maildrop is the mail filter/mail delivery agent that's used by the
@@ -60,6 +61,7 @@ PreReq:       pcre, db, libidn, libiconv
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -81,6 +83,7 @@ PreReq:       pcre, db, libidn, libiconv
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/maildrop
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
