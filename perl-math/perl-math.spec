@@ -37,7 +37,7 @@
 %define       V_math_interpolate             1.06
 %define       V_math_derivative              0.01
 %define       V_math_spline                  0.01
-%define       V_math_round                   0.06
+%define       V_math_round                   0.07
 
 #   package information
 Name:         perl-math
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141003
+Release:      20150103
 
 #   package options
 %option       with_gmp    no
