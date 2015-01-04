@@ -21,25 +21,29 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_opkg  8px
+%define       V_dist  8px_v69
+
 #   package information
 Name:         paq
 Summary:      Lossless Data Compression Archiver
-URL:          http://www.cs.fit.edu/~mmahoney/compression/
+URL:          http://mattmahoney.net/dc/
 Vendor:       Matt Mahoney et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      8p
-Release:      20080829
+Version:      %{V_opkg}
+Release:      20150104
 
 #   list of sources
-Source0:      http://www.cs.fit.edu/~mmahoney/compression/paq%{version}.zip
+Source0:      http://dhost.info/paq8/paq%{V_dist}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     PAQ is a series of data compression archivers that have evolved
@@ -49,31 +53,18 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog paq = {
-        version   = %{version}
-        url       = http://www.cs.fit.edu/~mmahoney/compression/
-        regex     = paq(8[l-z])\.zip
+        version   = %{V_dist}
+        url       = http://dhost.info/paq8/
+        regex     = paq(8px_v\d+)\.zip
     }
 
 %prep
-    %setup -q -T -c
-    %{l_prefix}/bin/unzip -x %{SOURCE0}
-    %{l_shtool} subst \
-        -e 's;^\(#define PROGNAME "paq\)%{version}\(".*\)$;\1\2;' \
-        paq%{version}.cpp
+    %setup -q -c
 
 %build
-    opt="-DUNIX -DNOASM"
-    obj=""
-    case "%{l_platform -t}" in
-       i[3-6]86-linux* | i[3-6]86-sunos* )
-           if %{l_shtool} path -s nasm; then
-              nasm -f elf -o paq7asm.o paq7asm.asm
-              opt=`echo "x$opt" | sed -e 's;^x;;' -e 's;-DNOASM;;'`
-              obj="paq7asm.o"
-           fi
-           ;;
-    esac
-    %{l_cxx} %{l_cflags -O} $opt -o paq paq%{version}.cpp $obj
+    %{l_cxx} %{l_cxxflags -O} \
+        -DUNIX -DNOASM \
+        -o paq paq%{V_dist}.cpp
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
