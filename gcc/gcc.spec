@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20150102
+Release:      20150104
 
 #   package options
 %option       with_binutils  yes
@@ -171,7 +171,7 @@ PreReq:       zlib
     CONFIG_SHELL="%{l_bash}" \
     ../configure \
         --with-bugurl="http://openpkg.org/" \
-        --with-pkgversion="%{l_openpkg_release -F "OpenPKG-%%t"}" \
+        --with-pkgversion="GCC %{l_openpkg_release -F "OpenPKG-%%t"}" \
         --cache-file=./config.cache \
         --srcdir=`pwd`/.. \
         --prefix=%{l_prefix} \
