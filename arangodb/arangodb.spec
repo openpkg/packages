@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     2.2.6
-%define       V_tarball  2.2.6
+%define       V_opkg     2.3.4
+%define       V_tarball  2.3.4
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20141023
+Release:      20150104
 
 #   list of sources
 Source0:      https://www.arangodb.org/repositories/Source/ArangoDB-%{V_tarball}.tar.bz2
@@ -46,7 +46,7 @@ Source3:      arangosh.conf
 Patch0:       arangodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  readline, ncurses, openssl, libev, v8b316, icu
 PreReq:       readline, ncurses, openssl, libev, v8b316, icu
