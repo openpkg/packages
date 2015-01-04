@@ -1,26 +1,15 @@
-Index: client.cxx
---- client.cxx.orig	2005-08-14 02:43:10 +0200
-+++ client.cxx	2005-11-16 10:28:17 +0100
-@@ -178,13 +178,13 @@
-                retval[nic] = 0x02;
-                break;
-             case StunTypeDependentFilter:
--               cout << "Independedt Mapping, Address Dependendent Filter";
-+               cout << "Independedt Mapping, Address Dependent Filter";
-                if ( presPort ) cout << ", preserves ports"; else cout << ", random port";
-                if ( hairpin  ) cout << ", will hairpin"; else cout << ", no hairpin";
-                retval[nic] = 0x04;
-                break;
-             case StunTypePortDependedFilter:
--               cout << "Indepndent Mapping, Port Dependent Filter";
-+               cout << "Independent Mapping, Port Dependent Filter";
-                if ( presPort ) cout << ", preserves ports"; else cout << ", random port";
-                if ( hairpin  ) cout << ", will hairpin"; else cout << ", no hairpin";
-                retval[nic] = 0x06;
 Index: server.cxx
---- server.cxx.orig	2005-08-13 22:19:29 +0200
-+++ server.cxx	2005-11-16 10:33:51 +0100
-@@ -23,7 +23,7 @@
+--- server.cxx.orig	2012-01-26 12:02:46.000000000 +0100
++++ server.cxx	2015-01-04 13:26:19.058471708 +0100
+@@ -2,6 +2,7 @@
+ #include <cstring>
+ #include <iostream>
+ #include <cstdlib>   
++#include <cstdio>   
+ 
+ #ifndef WIN32
+ #include <sys/time.h>
+@@ -23,7 +24,7 @@
  usage()
  {
     cerr << "Usage: " << endl
@@ -29,7 +18,7 @@ Index: server.cxx
          << " " << endl
          << " If the IP addresses of your NIC are 10.0.1.150 and 10.0.1.151, run this program with" << endl
          << "    ./server -v  -h 10.0.1.150 -a 10.0.1.151" << endl
-@@ -32,7 +32,7 @@
+@@ -32,7 +33,7 @@
          << "  -a sets the secondary IP" << endl
          << "  -p sets the primary port and defaults to 3478" << endl
          << "  -o sets the secondary port and defaults to 3479" << endl
@@ -38,7 +27,7 @@ Index: server.cxx
          << "  -m sets up a STERN server starting at port m" << endl
          << "  -v runs in verbose mode" << endl
        // in makefile too
-@@ -55,6 +55,7 @@
+@@ -55,6 +56,7 @@
     StunAddress4 altAddr;
     bool verbose=false;
     bool background=false;
@@ -46,7 +35,7 @@ Index: server.cxx
     
     myAddr.addr = 0;
     altAddr.addr = 0;
-@@ -135,6 +136,16 @@
+@@ -135,6 +137,16 @@
           }
           myMediaPort = UInt16(strtol( argv[arg], NULL, 10));
        }
@@ -63,7 +52,7 @@ Index: server.cxx
        else
        {
           usage();
-@@ -213,6 +224,19 @@
+@@ -213,6 +225,19 @@
  
     if (pid == 0) //child or not using background
     {
@@ -83,3 +72,15 @@ Index: server.cxx
        StunServerInfo info;
        bool ok = stunInitServer(info, myAddr, altAddr, myMediaPort, verbose);
        
+Index: stun.cxx
+--- stun.cxx.orig	2012-01-26 12:02:46.000000000 +0100
++++ stun.cxx	2015-01-04 13:27:02.559527010 +0100
+@@ -673,7 +673,7 @@
+       asm("rdtsc" : "=A" (tick));
+ #elif defined (__SUNPRO_CC) || defined( __sparc__ )	
+       tick = gethrtime();
+-#elif defined(__MACH__)  || defined(__linux)
++#elif defined(__MACH__)  || defined(__linux) || defined(__FreeBSD__)
+       int fd=open("/dev/random",O_RDONLY);
+       read(fd,&tick,sizeof(tick));
+       closesocket(fd);

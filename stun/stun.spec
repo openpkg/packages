@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  0.96_Aug13
-%define       V_opkg  0.96
+%define       V_dist  0.97
+%define       V_opkg  0.97
 
 #   package information
 Name:         stun
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        VoIP
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20150104
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/stun/stund_%{V_dist}.tgz
+Source0:      http://switch.dl.sourceforge.net/stun/stund-%{V_dist}.tgz
 Source1:      rc.stun
 Patch0:       stun.patch
 
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog stun = {
         version   = %{V_dist}
         url       = http://sourceforge.net/projects/stun/files/
-        regex     = stund_(.+?)\.tgz
+        regex     = stund-(.+?)\.tgz
     }
 
 %prep
