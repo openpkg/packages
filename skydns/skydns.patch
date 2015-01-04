@@ -1,6 +1,6 @@
-Index: gopath/src/github.com/godbus/dbus/transport_unixcred.go
---- gopath/src/github.com/godbus/dbus/transport_unixcred.go.orig	2014-07-06 14:44:14.000000000 +0200
-+++ gopath/src/github.com/godbus/dbus/transport_unixcred.go	2014-07-06 20:08:08.697040949 +0200
+Index: src/github.com/godbus/dbus/transport_unixcred_linux.go
+--- src/github.com/godbus/dbus/transport_unixcred_linux.go.orig	2014-07-06 14:44:14.000000000 +0200
++++ src/github.com/godbus/dbus/transport_unixcred_linux.go	2014-07-06 20:08:08.697040949 +0200
 @@ -2,21 +2,7 @@
  
  package dbus

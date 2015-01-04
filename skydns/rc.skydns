@@ -6,7 +6,7 @@
 %config
     skydns_enable="$openpkg_rc_def"
     skydns_listen="127.0.0.1:53"
-    skydns_etcd_peers="127.0.0.1:4001"
+    skydns_etcd_peers="127.0.0.1:2379"
     skydns_flags=""
     skydns_log_prolog="true"
     skydns_log_epilog="true"
