@@ -69,7 +69,7 @@ $(T_ALIASES).db: $(T_ALIASES) $(MAKEFILE)
 	$(POSTALIAS) hash:$(T_ALIASES)
 
 #   cleanup target
-clean: 
+clean:
 	-rm -f $(TABLES)
 	-rm -f $(TIMESTAMP)
 
@@ -150,6 +150,7 @@ myorigin                      = $myhostname
 #   smtp daemon
 #smtpd_banner                 = $myhostname ESMTP $mail_name
 inet_interfaces               = 127.0.0.1
+inet_protocols                = ipv4
 
 #   smtp client
 smtp_bind_address             = 127.0.0.1
@@ -157,9 +158,9 @@ smtp_bind_address             = 127.0.0.1
 #   relaying
 mynetworks                    = 127.0.0.0/8
 #mydestination                = $myhostname, localhost.$mydomain
-#relay_domains                = $mydestination, 
+#relay_domains                = $mydestination,
 #                               hash:@l_prefix@/etc/postfix/access
-#smtpd_recipient_restrictions = permit_mynetworks, 
+#smtpd_recipient_restrictions = permit_mynetworks,
 #                               check_client_access hash:@l_prefix@/etc/postfix/access,
 #                               reject_unauth_destination
 
@@ -222,7 +223,7 @@ mailbox_command               = @l_prefix@/bin/procmail -a "$EXTENSION"
 #   | user@domain  address, address, ...
 #   | user         address, address, ...
 #   | @domain      address, address, ...
-#   
+#
 #   Examples:
 #   | @example.com               john@example.com
 #   | postmaster@example.com     postmaster
