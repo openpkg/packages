@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Games
 License:      GPL
-Version:      6.0.3
-Release:      20130311
+Version:      6.2.1
+Release:      20150105
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/chess/gnuchess-%{version}.tar.gz
@@ -63,7 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
