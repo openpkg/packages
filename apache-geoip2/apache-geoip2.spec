@@ -24,7 +24,7 @@
 #   package information
 Name:         apache-geoip2
 Summary:      Apache Extension: GeoIP2
-URL:          http://www.maxmind.com/app/mod_geoip
+URL:          http://maxmind.github.io/mod_maxminddb/
 Vendor:       MaxMind
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
