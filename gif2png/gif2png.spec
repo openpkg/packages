@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      2.5.10
-Release:      20150103
+Release:      20150106
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
