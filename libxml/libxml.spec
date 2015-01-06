@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      2.9.2
-Release:      20150103
+Release:      20150106
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
