@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.0.0
-Release:      20150106
+Release:      20150107
 
 #   list of sources
 Source0:      https://github.com/maxmind/mod_maxminddb/releases/download/%{version}/mod_maxminddb-%{version}.tar.gz
@@ -48,7 +48,7 @@ PreReq:       geoip2
     This is the GeoIP2 extension module for the Apache HTTP webserver.
 
 %track
-    prog apache-geoip = {
+    prog apache-geoip2 = {
         version   = %{version}
         url       = https://github.com/maxmind/mod_maxminddb/releases
         regex     = mod_maxminddb-(\d+\.\d+\.\d+)\.tar\.gz
