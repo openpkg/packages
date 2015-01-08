@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      3.8
-Release:      20141214
+Release:      20150108
 
 #   list of sources
 Source0:      https://github.com/mono/mod_mono/archive/%{version}.tar.gz
@@ -42,6 +42,8 @@ Patch0:       apache-mono.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, automake, libtool
 PreReq:       OpenPKG, openpkg >= 20140101, mono-xsp
+BuildPreReq:  apache, apr
+PreReq:       apache, apr
 
 %description
     Apache Mono adapter is a glue code between the Apache HTTP server
