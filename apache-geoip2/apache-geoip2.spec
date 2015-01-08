@@ -32,17 +32,17 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.0.0
-Release:      20150107
+Release:      20150108
 
 #   list of sources
 Source0:      https://github.com/maxmind/mod_maxminddb/releases/download/%{version}/mod_maxminddb-%{version}.tar.gz
 Source1:      apache-geoip2.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, apache, make
-PreReq:       OpenPKG, openpkg >= 20140101, apache
-BuildPreReq:  geoip2
-PreReq:       geoip2
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  apache, apr, geoip2
+PreReq:       apache, apr, geoip2
 
 %description
     This is the GeoIP2 extension module for the Apache HTTP webserver.
