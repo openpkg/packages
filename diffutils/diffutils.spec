@@ -32,14 +32,14 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      3.3
-Release:      20130404
+Release:      20150110
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.xz
 Patch0:       diffutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, texinfo, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20120101, texinfo, make, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20120101
 
 %description
@@ -57,6 +57,9 @@ PreReq:       OpenPKG, openpkg >= 20120101
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        man/help2man
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
