@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_opkg   3.2.4
-%define       V_dist   3.2.4
-%define       V_subdir 3.2.4
+%define       V_opkg   4.1.0rc1
+%define       V_dist   4.1.0-rc1
+%define       V_subdir 4.1.0
 
 #   package information
 Name:         zmq
 Summary:      Zero Message Queue
-URL:          http://www.zeromq.org/
+URL:          http://zeromq.org/
 Vendor:       FastMQ Inc et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20130921
+Release:      20150111
 
 #   package options
 %option       with_pgm no
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog zmq = {
         version   = %{V_dist}
-        url       = http://www.zeromq.org/area:download
+        url       = http://zeromq.org/area:download
         regex     = zeromq-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
