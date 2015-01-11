@@ -22,14 +22,14 @@
 ##
 
 #   package versions
-%define       V_memcached       1.4.15
-%define       V_libmemcached    1.0.15
+%define       V_memcached       1.4.22
+%define       V_libmemcached    1.0.18
 %define       V_cache_memcached 1.28
 
 #   package information
 Name:         memcached
 Summary:      Memory Caching Daemon
-URL:          http://memcached.org/
+URL:          http://www.memcached.org/
 Vendor:       Brad Fitzpatrick
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20121218
+Release:      20150111
 
 #   list of sources
-Source0:      http://memcached.googlecode.com/files/memcached-%{V_memcached}.tar.gz
+Source0:      http://www.memcached.org/files/memcached-%{V_memcached}.tar.gz
 Source1:      http://launchpad.net/libmemcached/1.0/%{V_libmemcached}/+download/libmemcached-%{V_libmemcached}.tar.gz
 Source2:      http://www.cpan.org/authors/id/B/BR/BRADFITZ/Cache-Memcached-%{V_cache_memcached}.tar.gz
 Source3:      rc.memcached
@@ -61,7 +61,7 @@ PreReq:       libevent, sasl, libexecinfo
 %track
     prog memcached:memcached = {
         version   = %{V_memcached}
-        url       = http://code.google.com/p/memcached/downloads/list
+        url       = http://www.memcached.org/
         regex     = memcached-(\d+(\.\d+)+)\.tar\.gz
     }
     prog memcached:cache-memcached = {
@@ -117,6 +117,7 @@ PreReq:       libevent, sasl, libexecinfo
           --enable-sasl \
           --with-libsasl2-prefix=%{l_prefix} \
           --without-libinnodb-prefix \
+          --enable-libmemcachedprotocol \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
