@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_libevent     2.0.21
+%define       V_libevent     2.0.22
 %define       V_libeventxx   1.0.1
 
 #   package information
 Name:         libevent
 Summary:      Asynchronous Event Notification Library
-URL:          http://monkey.org/~provos/libevent/
+URL:          http://libevent.org/
 Vendor:       Niels Provos
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,15 +36,14 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_libevent}
-Release:      20121120
+Release:      20150111
 
 #   list of sources
-Source0:      https://github.com/downloads/libevent/libevent/libevent-%{V_libevent}-stable.tar.gz
-Source1:      http://www.llucax.com.ar/~luca/eventxx/releases/eventxx-%{V_libeventxx}.tar.gz
+Source0:      https://github.com/libevent/libevent/archive/release-%{V_libevent}-stable.tar.gz
 Patch0:       libevent.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, automake, autoconf, libtool
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -55,21 +54,16 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libevent = {
         version   = %{V_libevent}
-        url       = http://monkey.org/~provos/libevent/
+        url       = http://libevent.org/
         regex     = libevent-(\d+(?:\.\d+)+)-stable\.tar\.gz
-    }
-    prog libevent:libeventxx = {
-        version   = %{V_libeventxx}
-        url       = http://www.llucax.com.ar/~luca/eventxx/releases/
-        regex     = eventxx-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n libevent-%{V_libevent}-stable
-    %setup -q -n libevent-%{V_libevent}-stable -T -D -a 1
+    %setup -q -n libevent-release-%{V_libevent}-stable
     %patch -p0
 
 %build
+    sh autogen.sh
     %{l_shtool} subst \
         -e 's;\(ACLOCAL\)=.*;\1=true;' \
         -e 's;\(AUTOCONF\)=.*;\1=true;' \
@@ -90,7 +84,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    %{l_shtool} install -c -m 644 eventxx-*/eventxx $RPM_BUILD_ROOT%{l_prefix}/include/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/event_rpcgen.py
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
