@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      7.0.4
-Release:      20141211
+Release:      20150111
 
 #   package options
 %option       with_ldap  no
@@ -72,7 +72,7 @@ PreReq:       apache-php::with_openldap = yes
     implemented WebDAV standard, providing a platform to easily view
     and sync contacts, calendars and bookmarks across devices while
     supporting sharing, viewing and editing via the web interface.
-    Installation has minimal server requirements, doesn’t need special
+    Installation has minimal server requirements, doesn't need special
     permissions and is quick. ownCloud is extendable via a simple,
     powerful API for applications.
 
