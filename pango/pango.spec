@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20140923
+Release:      20150111
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.xz
@@ -48,8 +48,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  glib >= %{V_glib_major}
 PreReq:       glib >= %{V_glib_major}
-BuildPreReq:  gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
-PreReq:       gettext, libiconv, freetype, fontconfig, cairo >= 1.7.4
+BuildPreReq:  gettext, libiconv, freetype, fontconfig, cairo, harfbuzz
+PreReq:       gettext, libiconv, freetype, fontconfig, cairo, harfbuzz
 
 %description
     Pango is a library for layout and rendering of text, with an
