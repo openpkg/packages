@@ -1,6 +1,6 @@
 Index: lib/c-stack.c
 --- lib/c-stack.c.orig	2013-03-22 05:20:49.000000000 +0100
-+++ lib/c-stack.c	2013-04-04 08:53:14.204719267 +0200
++++ lib/c-stack.c	2015-01-11 10:35:05.606368849 +0100
 @@ -35,6 +35,10 @@
  
  #include <config.h>
@@ -12,9 +12,32 @@ Index: lib/c-stack.c
  #ifndef __attribute__
  # if __GNUC__ < 3
  #  define __attribute__(x)
+Index: man/Makefile.in
+--- man/Makefile.in.orig	2013-03-24 18:55:42.000000000 +0100
++++ man/Makefile.in	2015-01-11 10:35:34.766851956 +0100
+@@ -1298,19 +1298,6 @@
+ 	pdf-am ps ps-am tags-am uninstall uninstall-am uninstall-man \
+ 	uninstall-man1
+ 
+-cmp.1: $S/cmp.c cmp.x
+-diff.1: $S/diff.c diff.x
+-diff3.1: $S/diff3.c diff3.x
+-sdiff.1: $S/sdiff.c sdiff.x
+-
+-# Depend on the former to get version number changes.
+-$(dist_man1_MANS): $(SRC_VERSION_C) help2man
+-	$(AM_V_GEN)base=`expr $@ : '\(.*\).1'`				\
+-	  && (echo '[NAME]' && sed 's@/\* *@@; s/-/\\-/; q' $S/$$base.c) \
+-	     | PATH=..$(PATH_SEPARATOR)$$PATH				\
+-	       $(srcdir)/help2man -i - -i $(srcdir)/$$base.x		\
+-		 -S '$(PACKAGE) $(VERSION)' $$base > $@-t && mv $@-t $@
+-
+ # Tell versions [3.59,3.63) of GNU make to not export all variables.
+ # Otherwise a system limit (for SysV at least) may be exceeded.
+ .NOEXPORT:
 Index: man/diff3.1
 --- man/diff3.1.orig	2013-03-24 19:05:09.000000000 +0100
-+++ man/diff3.1	2013-04-04 08:53:14.204719267 +0200
++++ man/diff3.1	2015-01-11 10:35:05.606368849 +0100
 @@ -39,6 +39,9 @@
  \fB\-a\fR, \fB\-\-text\fR
  treat all files as text
@@ -27,7 +50,7 @@ Index: man/diff3.1
  .TP
 Index: src/diff3.c
 --- src/diff3.c.orig	2013-02-02 05:39:05.000000000 +0100
-+++ src/diff3.c	2013-04-04 08:53:39.534754014 +0200
++++ src/diff3.c	2015-01-11 10:35:05.606368849 +0100
 @@ -158,6 +158,9 @@
  /* If nonzero, show information for DIFF_2ND diffs.  */
  static bool show_2nd;
