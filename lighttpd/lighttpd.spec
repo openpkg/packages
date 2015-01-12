@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      1.4.35
-Release:      20140312
+Release:      20150112
 
 #   package options
 %option       with_fsl    yes
@@ -50,7 +50,6 @@ Source0:      http://download.lighttpd.net/lighttpd/releases-1.4.x/lighttpd-%{ve
 Source1:      lighttpd.conf
 Source2:      rc.lighttpd
 Source3:      fsl.lighttpd
-Patch0:       lighttpd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -86,8 +85,8 @@ BuildPreReq:  openssl
 PreReq:       openssl
 %endif
 %if "%{with_lua}" == "yes"
-BuildPreReq:  lua
-PreReq:       lua
+BuildPreReq:  lua51
+PreReq:       lua51
 %endif
 
 %description
@@ -109,7 +108,6 @@ PreReq:       lua
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;\(/etc/lighttpd/lighttpd.conf\);%{l_prefix}\1;' \
         doc/lighttpd.1
@@ -118,8 +116,17 @@ PreReq:       lua
     #   configure program
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
+%if "%{with_lua}" == "yes"
+    export CPPFLAGS="%{l_cppflags lua51 lua51/lua .}"
+%else
+    export CPPFLAGS="%{l_cppflags}"
+%endif
     export CXXFLAGS="%{l_cxxflags -O}"
+%if "%{with_lua}" == "yes"
+    export LDFLAGS="%{l_ldflags lua51 .} %{l_fsl_ldflags}"
+%else
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+%endif
     export LIBS="%{l_fsl_libs}"
 %if "%{with_ldap}" == "yes"
     LIBS="$LIBS -lldap -llber -lssl -lcrypto"
