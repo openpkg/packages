@@ -22,14 +22,13 @@
 ##
 
 #   package version
-%define       V_lua    5.1
-%define       V_posix  5.1.4
-%define       V_subdir 3572
+%define       V_lua    5.3
+%define       V_posix  33.2.1
 
 #   package information
 Name:         lua-posix
 Summary:      Lua Extension: POSIX API
-URL:          http://luaforge.net/projects/luaposix/
+URL:          http://github.com/luaposix/luaposix/
 Vendor:       Leo Razoumov, Natanael Copa
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_posix}
-Release:      20080719
+Release:      20150112
 
 #   list of sources
-Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/luaposix-%{V_posix}.tar.gz
+Source0:      https://github.com/luaposix/luaposix/archive/release-v%{V_posix}.tar.gz
 Patch0:       lua-posix.patch
 
 #   build information
@@ -55,29 +54,26 @@ PreReq:       lua
 %track
     prog lua-posix = {
         version   = %{V_posix}
-        url       = http://luaforge.net/frs/?group_id=344
-        regex     = luaposix-(__VER__)\.tar\.gz
-    }
-    prog lua-posix:subdir = {
-        version   = %{V_subdir}
-        url       = http://luaforge.net/frs/?group_id=344
-        regex     = download\.php/(\d+)/luaposix-(__VER__)\.tar\.gz
+        url       = https://github.com/luaposix/luaposix/releases
+        regex     = luaposix-v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n luaposix-%{V_posix}
+    %setup -q -n luaposix-release-v%{V_posix}
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" \
-        PREFIX="%{l_prefix}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags lua .}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}
-    %{l_shtool} install -c -m 644 \
-        posix.so $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
