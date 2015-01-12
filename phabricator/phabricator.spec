@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      20150102
-Release:      20150102
+Version:      20150112
+Release:      20150112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/phabricator/phabricator-%{version}.tar.gz
