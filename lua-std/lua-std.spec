@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_lua    5.1
-%define       V_std    19
-%define       V_subdir 4799
+%define       V_lua    5.3
+%define       V_std    22
 
 #   package information
 Name:         lua-std
@@ -37,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_std}
-Release:      20110227
+Release:      20150112
 
 #   list of sources
-Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/stdlib-%{V_std}.tar.gz
+Source0:      http://files.luaforge.net/releases/stdlib/stdlib/release%{V_std}/stdlib-%{V_std}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -54,13 +53,8 @@ PreReq:       lua, lua-regex
 %track
     prog lua-std = {
         version   = %{V_std}
-        url       = http://luaforge.net/frs/?group_id=174
-        regex     = stdlib-(__VER__)\.tar\.gz
-    }
-    prog lua-std:subdir = {
-        version   = %{V_subdir}
-        url       = http://luaforge.net/frs/?group_id=174
-        regex     = download\.php/(\d+)/stdlib-(__VER__)\.tar\.gz
+        url       = http://files.luaforge.net/releases/stdlib/stdlib
+        regex     = release\s+(__VER__)
     }
 
 %prep
@@ -72,7 +66,7 @@ PreReq:       lua, lua-regex
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/lua/%{V_lua}
     %{l_shtool} install -c -m 644 \
-        modules/* $RPM_BUILD_ROOT%{l_prefix}/share/lua/%{V_lua}/
+        modules/*.lua $RPM_BUILD_ROOT%{l_prefix}/share/lua/%{V_lua}/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
