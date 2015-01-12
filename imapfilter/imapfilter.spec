@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      X11/MIT
 Version:      2.2.2
-Release:      20100124
+Release:      20150112
 
 #   list of sources
 Source0:      http://imapfilter.hellug.gr/source/imapfilter-%{version}.tar.bz2
@@ -40,8 +40,8 @@ Source0:      http://imapfilter.hellug.gr/source/imapfilter-%{version}.tar.bz2
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  lua, pcre, openssl
-PreReq:       lua, pcre, openssl
+BuildPreReq:  lua51, pcre, openssl
+PreReq:       lua51, pcre, openssl
 
 %description
     IMAPFilter is a mail filtering utility. It connects to remote mail
@@ -63,8 +63,8 @@ PreReq:       lua, pcre, openssl
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags lua .}" \
-    LDFLAGS="%{l_ldflags}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags lua51/lua .}" \
+    LDFLAGS="%{l_ldflags lua51 .}" \
     ./configure \
         -p %{l_prefix} \
         -b %{l_prefix}/bin \
