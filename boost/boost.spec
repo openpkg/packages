@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20150103
+Release:      20150112
 
 #   package options
 %option       with_debug     yes
@@ -50,8 +50,8 @@ Source0:      http://switch.dl.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
 Patch0:       boost.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20140101
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -86,6 +86,12 @@ PreReq:       bzip2
     %patch -p0
 
 %build
+    #   set compiler
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CXX="%{l_cxx}"
+    export CXXFLAGS="%{l_cxxflags -O}"
+
     #   bootstrap bjam(1), the boost build system
     ./bootstrap.sh \
         --prefix=%{l_prefix} \
