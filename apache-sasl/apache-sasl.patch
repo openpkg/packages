@@ -1,6 +1,6 @@
 Index: configure
 --- configure.orig	2011-01-28 06:55:29.000000000 +0100
-+++ configure	2015-01-12 19:11:10.226350713 +0100
++++ configure	2015-01-12 21:47:06.937460715 +0100
 @@ -8573,10 +8573,6 @@
        hardcode_shlibpath_var=no
        ;;
@@ -23,7 +23,15 @@ Index: configure
  freebsd* | dragonfly*)
    # DragonFly does not have aout.  When/if they implement a new
    # versioning mechanism, adjust this.
-@@ -10696,7 +10688,7 @@
+@@ -9459,7 +9451,6 @@
+     objformat=`/usr/bin/objformat`
+   else
+     case $host_os in
+-    freebsd[123]*) objformat=aout ;;
+     *) objformat=elf ;;
+     esac
+   fi
+@@ -10696,7 +10687,7 @@
  
  
  	ap_httpd="`$APXS -q SBINDIR`/`$APXS -q TARGET`"
