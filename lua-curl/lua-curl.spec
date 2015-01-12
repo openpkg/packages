@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_lua    5.1
-%define       V_curl   0.3.0
-%define       V_subdir 3788
+%define       V_lua    5.3
+%define       V_curl   1.2.1
 
 #   package information
 Name:         lua-curl
@@ -37,15 +36,15 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_curl}
-Release:      20100208
+Release:      20150112
 
 #   list of sources
-Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/lua-curl_%{V_curl}.orig.tar.gz
+Source0:      http://files.luaforge.net/releases/luacurl/luacurl/luacurl-%{V_curl}/luacurl-%{V_curl}.zip
 Patch0:       lua-curl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  lua, curl
 PreReq:       lua, curl
 
@@ -55,35 +54,34 @@ PreReq:       lua, curl
 %track
     prog lua-curl = {
         version   = %{V_curl}
-        url       = http://luaforge.net/frs/?group_id=117
+        url       = http://files.luaforge.net/releases/luacurl/luacurl
         regex     = luacurl-(__VER__)\.tar\.gz
-    }
-    prog lua-curl:subdir = {
-        version   = %{V_subdir}
-        url       = http://luaforge.net/frs/?group_id=117
-        regex     = download\.php/(\d+)/luacurl-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n lua-curl-%{V_curl}
+    %setup -q -n luacurl-%{V_curl}
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" \
-        PREFIX="%{l_prefix}"
+    %{l_shtool} subst %{l_value -s -a} CMakeLists.txt
+    DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags lua .}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags lua .}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        .
+    %{l_make} %{l_mflags}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/curl
+        $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}
     %{l_shtool} install -c -m 644 \
-        curl.so $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/
-    %{l_shtool} install -c -m 644 \
-        doc/* $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/curl/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%doc %{l_prefix}/share/lua/doc/curl/*'
+        libProject.so $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/curl.so
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
