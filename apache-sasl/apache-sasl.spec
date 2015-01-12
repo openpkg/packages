@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.2
-Release:      20111022
+Release:      20150112
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mod-authn-sasl/mod_authn_sasl-%{version}.tar.bz2
@@ -71,7 +71,9 @@ PreReq:       apache, apr
         --with-apxs=%{l_prefix}/sbin/apxs \
         --with-sasl2=%{l_prefix} \
         --with-sasl2-lib=%{l_prefix}/lib \
-        --with-sasl2-includes=%{l_prefix}/include
+        --with-sasl2-includes=%{l_prefix}/include \
+        --enable-shared \
+        --disable-static
 
     #   build module
     %{l_make} %{l_mflags}
