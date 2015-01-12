@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      MIT
-Version:      5.1.5
-Release:      20130116
+Version:      5.3.0
+Release:      20150112
 
 #   package options
 %option       with_readline  no
@@ -78,7 +78,7 @@ PreReq:       readline
     platform="posix"
     case "%{l_platform -t}" in
         *-linux*   ) platform="linux"   ;;
-        *-freebsd* ) platform="bsd"     ;;
+        *-freebsd* ) platform="freebsd" ;;
         *-sunos*   ) platform="solaris" ;;
     esac
     export MYCFLAGS=""
