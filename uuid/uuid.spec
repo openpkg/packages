@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT/X11-style
 Version:      1.6.2
-Release:      20080717
+Release:      20150112
 
 #   package options
 %option       with_dce   no
