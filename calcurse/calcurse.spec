@@ -24,22 +24,22 @@
 #   package information
 Name:         calcurse
 Summary:      Full-Screen Calendar and Appointment Application
-URL:          http://culot.org/calcurse/
+URL:          http://calcurse.org/
 Vendor:       Frederic Culot
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Calendar
 License:      GPL
-Version:      2.8
-Release:      20100529
+Version:      3.2.1
+Release:      20150112
 
 #   list of sources
-Source0:      http://culot.org/cgi-bin/get.cgi?calcurse-%{version}.tar.gz
+Source0:      http://calcurse.org/files/calcurse-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 
@@ -53,7 +53,7 @@ PreReq:       ncurses
 %track
     prog calcurse = {
         version   = %{version}
-        url       = http://culot.org/calcurse/download.html
+        url       = http://calcurse.org/
         regex     = calcurse-(__VER__)\.tar\.gz
     }
 
@@ -67,12 +67,14 @@ PreReq:       ncurses
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
