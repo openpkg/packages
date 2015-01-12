@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      4.1
-Release:      20141219
+Release:      20150112
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{version}.tar.gz
