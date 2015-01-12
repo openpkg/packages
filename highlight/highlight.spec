@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20141203
+Release:      20150112
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
@@ -47,8 +47,8 @@ Patch0:       highlight.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  boost, lua
-PreReq:       boost, lua
+BuildPreReq:  boost, lua51
+PreReq:       boost, lua51
 
 %description
     Highlight is a utility for applying syntax highlighting to a myriad
@@ -69,8 +69,8 @@ PreReq:       boost, lua
 %build
     %{l_make} %{l_mflags} \
         CXX="%{l_cxx}" \
-        CFLAGS="%{l_cxxflags} %{l_cppflags lua .}" \
-        LDFLAGS="%{l_ldflags}" \
+        CFLAGS="%{l_cxxflags} %{l_cppflags lua51/lua lua51 .}" \
+        LDFLAGS="%{l_ldflags lua51 .}" \
         data_dir=%{l_prefix}/share/highlight/ \
         conf_dir=%{l_prefix}/etc/highlight/
 
