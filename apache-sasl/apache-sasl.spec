@@ -79,7 +79,6 @@ PreReq:       apache, apr
     %{l_make} %{l_mflags}
 
 %install
-
     #   install module
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
