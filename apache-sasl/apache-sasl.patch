@@ -1,6 +1,6 @@
 Index: configure
 --- configure.orig	2011-01-28 06:55:29.000000000 +0100
-+++ configure	2015-01-12 18:43:36.416502395 +0100
++++ configure	2015-01-12 19:11:10.226350713 +0100
 @@ -8573,10 +8573,6 @@
        hardcode_shlibpath_var=no
        ;;
@@ -12,7 +12,18 @@ Index: configure
      # FreeBSD 2.2.[012] allows us to include c++rt0.o to get C++ constructor
      # support.  Future versions do this automatically, but an explicit c++rt0.o
      # does not break anything, and helps significantly (at the cost of a little
-@@ -10696,7 +10692,7 @@
+@@ -9448,10 +9444,6 @@
+   shlibpath_var=LD_LIBRARY_PATH
+   ;;
+ 
+-freebsd1*)
+-  dynamic_linker=no
+-  ;;
+-
+ freebsd* | dragonfly*)
+   # DragonFly does not have aout.  When/if they implement a new
+   # versioning mechanism, adjust this.
+@@ -10696,7 +10688,7 @@
  
  
  	ap_httpd="`$APXS -q SBINDIR`/`$APXS -q TARGET`"
