@@ -24,23 +24,22 @@
 #   package information
 Name:         siege
 Summary:      HTTP/HTTPS Stress Tester
-URL:          http://www.joedog.org/siege/
+URL:          http://www.joedog.org/siege-home/
 Vendor:       Jeffrey Fulmer
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Benchmark
 License:      GPL
-Version:      2.70
-Release:      20100809
+Version:      3.0.9
+Release:      20150112
 
 #   list of sources
-Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
-Patch0:       siege.patch
+Source0:      http://download.joedog.org/siege/siege-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl
 PreReq:       openssl
 
@@ -55,13 +54,12 @@ PreReq:       openssl
 %track
     prog siege = {
         version   = %{version}
-        url       = ftp://ftp.joedog.org/pub/siege/
+        url       = http://www.joedog.org/siege-home/
         regex     = siege-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -69,6 +67,7 @@ PreReq:       openssl
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/siege \
         --disable-shared \
         --with-ssl=%{l_prefix}
@@ -80,12 +79,15 @@ PreReq:       openssl
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
         sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/siege
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/siege2csv.pl
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/siege/*'
 
 %files -f files
 
