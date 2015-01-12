@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      0.84
-Release:      20130309
+Version:      0.86
+Release:      20150112
 
 #   list of sources
 Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
@@ -78,10 +78,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, ncurses
     esac
     ./configure -C \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-dependency-tracking \
-        --without-x \
-        --without-gtk \
-        --disable-gtk2
+        --without-gtk
     %{l_shtool} subst \
         -e 's;^AUTOCONF =.*;AUTOCONF = true;' \
         -e 's;^AUTOMAKE =.*;AUTOMAKE = true;' \

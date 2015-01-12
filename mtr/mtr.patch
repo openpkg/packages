@@ -1,21 +1,19 @@
 Index: dns.c
---- dns.c.orig	2008-08-19 19:07:33 +0200
-+++ dns.c	2008-08-20 09:09:56 +0200
-@@ -35,6 +35,11 @@
- 
- #define BIND_8_COMPAT
- #include <arpa/nameser.h>
-+
+--- dns.c.orig	2015-01-12 11:52:44.766370000 +0100
++++ dns.c	2015-01-12 11:53:03.856367798 +0100
+@@ -40,6 +40,9 @@
+ #ifdef HAVE_ARPA_NAMESER_COMPAT_H
+ #include <arpa/nameser_compat.h>
+ #endif
 +#ifdef NEED_NAMESER8_COMPAT
 +#include <arpa/nameser8_compat.h>
 +#endif
-+
  #include <netdb.h>
  #include <resolv.h>
  #include <unistd.h>
 Index: getopt.c
---- getopt.c.orig	2008-08-19 18:55:48 +0200
-+++ getopt.c	2008-08-20 09:09:56 +0200
+--- getopt.c.orig	2014-12-09 12:19:43.000000000 +0100
++++ getopt.c	2015-01-12 11:52:44.777618334 +0100
 @@ -49,7 +49,6 @@
     program understand `configure --with-gnu-libc' and omit the object files,
     it is simpler to just do this in the source for each such file.  */
@@ -33,9 +31,9 @@ Index: getopt.c
  #ifdef TEST
  
 Index: getopt1.c
---- getopt1.c.orig	2008-08-19 18:55:48 +0200
-+++ getopt1.c	2008-08-20 09:09:56 +0200
-@@ -40,7 +40,6 @@
+--- getopt1.c.orig	2014-12-09 12:19:43.000000000 +0100
++++ getopt1.c	2015-01-12 11:52:44.777618334 +0100
+@@ -39,7 +39,6 @@
     program understand `configure --with-gnu-libc' and omit the object files,
     it is simpler to just do this in the source for each such file.  */
  
@@ -43,7 +41,7 @@ Index: getopt1.c
  
  
  /* This needs to come after some library #include
-@@ -83,7 +82,6 @@
+@@ -82,7 +81,6 @@
  }
  
  
