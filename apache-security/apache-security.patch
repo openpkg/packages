@@ -1,11 +1,11 @@
 Index: apache2/modsecurity.h
---- apache2/modsecurity.h.orig	2007-04-11 16:58:26 +0200
-+++ apache2/modsecurity.h	2007-07-30 13:45:19 +0200
-@@ -16,6 +16,7 @@
+--- apache2/modsecurity.h.orig	2014-09-21 10:32:15.270436000 +0200
++++ apache2/modsecurity.h	2014-09-21 10:32:34.980453810 +0200
+@@ -17,6 +17,7 @@
+ 
  #include <stdio.h>
  #include <stdlib.h>
- #include <limits.h>
 +#include <time.h>
  
- typedef struct rule_exception rule_exception;
- typedef struct modsec_rec modsec_rec;
+ #include <limits.h>
+ #include <libxml/tree.h>

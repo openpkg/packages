@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_major  2.5
-%define       V_minor  12
-%define       V_rules  1.6.1
+%define       V_major  2.8
+%define       V_minor  0
+%define       V_rules  2.2.9
 
 #   package information
 Name:         apache-security
@@ -37,19 +37,19 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20100206
+Release:      20150112
 
 #   list of sources
-Source0:      http://www.modsecurity.org/download/modsecurity-apache_%{V_major}.%{V_minor}.tar.gz
-Source1:      http://www.modsecurity.org/download/modsecurity-core-rules_%{V_major}-%{V_rules}.tar.gz
+Source0:      https://github.com/SpiderLabs/ModSecurity/releases/download/v%{V_major}.%{V_minor}/modsecurity-%{V_major}.%{V_minor}.tar.gz
+Source1:      https://github.com/SpiderLabs/owasp-modsecurity-crs/archive/%{V_rules}.tar.gz
 Source2:      apache-security.conf
 Patch0:       apache-security.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  apache, apr, libxml, pcre, curl, lua
-PreReq:       apache, apr, libxml, pcre, curl, lua
+BuildPreReq:  apache, apr, libxml, pcre, curl, lua51
+PreReq:       apache, apr, libxml, pcre, curl, lua51
 
 %description
     This is the Security extension module for the Apache HTTP webserver.
@@ -57,45 +57,38 @@ PreReq:       apache, apr, libxml, pcre, curl, lua
 %track
     prog apache-security:module = {
         version   = %{V_major}.%{V_minor}
-        url       = http://www.modsecurity.org/download/direct.html
-        regex     = modsecurity-apache_(%{V_major}(\.\d+)+)\.tar\.gz
+        url       = https://github.com/SpiderLabs/ModSecurity/releases
+        regex     = modsecurity-(%{V_major}(\.\d+)+)\.tar\.gz
     }
     prog apache-security:rules = {
         version   = %{V_rules}
-        url       = http://www.modsecurity.org/download/direct.html
-        regex     = modsecurity-core-rules_%{V_major}-(\d+(\.\d+)+)\.tar\.gz
+        url       = https://github.com/SpiderLabs/owasp-modsecurity-crs/releases
+        regex     = (\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n modsecurity-apache_%{V_major}.%{V_minor}
-    ( cd rules
-      %{l_gzip} -dc %{SOURCE modsecurity-core-rules_%{V_major}-%{V_rules}.tar.gz} | %{l_tar} xf -
-
-      #   remove config rule set of the ModSecurity core rule set as
-      #   we handle those setting in our default configuration file
-      #   'apache-security.conf' already
-      rm -f modsecurity_crs_10_config.conf
-    ) || exit $?
+    %setup -q -n modsecurity-%{V_major}.%{V_minor}
+    %setup -q -n modsecurity-%{V_major}.%{V_minor} -T -D -a 1
+    mv owasp-modsecurity-crs-2.2.9 rules
     %patch -p0
 
 %build
     #   build module
-    ( cd apache2
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --with-apxs=%{l_prefix}/sbin/apxs \
-          --with-pcre=%{l_prefix} \
-          --with-apr=%{l_prefix} \
-          --with-apu=%{l_prefix} \
-          --with-libxml=%{l_prefix} \
-          --with-lua=%{l_prefix} \
-          --with-curl=%{l_prefix}
-      %{l_make} %{l_mflags}
-    ) || exit $?
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags lua51/lua .}" \
+    LDFLAGS="%{l_ldflags lua51/lua .}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --with-apxs=%{l_prefix}/sbin/apxs \
+        --with-pcre=%{l_prefix} \
+        --with-apr=%{l_prefix} \
+        --with-apu=%{l_prefix} \
+        --with-libxml=%{l_prefix} \
+        --with-lua=%{l_prefix} \
+        --with-curl=%{l_prefix} \
+        --disable-mlogc
+    %{l_make} %{l_mflags}
 
 %install
     #   install module
@@ -112,8 +105,7 @@ PreReq:       apache, apr, libxml, pcre, curl, lua
     #   install core rule sets
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache-security
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        rules/modsecurity_crs_*.conf \
+    cp -rp rules/[a-z]*rules* \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache-security/
 
     #   create directories for logs and data storages
