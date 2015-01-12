@@ -1,0 +1,10 @@
+prefix=@l_prefix@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: LUA
+Description: LUA Programming Language
+Version: @version@
+Cflags: -I${includedir}/lua
+Libs: -L${libdir} @libs@
