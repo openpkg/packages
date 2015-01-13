@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.0rc1
-%define       V_dist 2.0.0-rc.1
+%define       V_opkg   2.0.0rc1
+%define       V_dist   2.0.0-rc.1
+%define       V_backup 20150113
 
 #   package information
 Name:         etcd
@@ -40,13 +41,14 @@ Release:      20150113
 
 #   list of sources
 Source0:      https://github.com/coreos/etcd/archive/v%{V_dist}.tar.gz
-Source1:      etcd.conf
-Source2:      rc.etcd
+Source1:      http://download.openpkg.org/components/versioned/etcd-backup/etcd-backup-%{V_backup}.tar.xz
+Source2:      etcd.conf
+Source3:      rc.etcd
 Patch0:       etcd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, go
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, go
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     EtcD is a highly-available key/value store for shared configuration
@@ -63,11 +65,18 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %prep
     %setup -q -n etcd-%{V_dist}
+    %setup -q -n etcd-%{V_dist} -T -D -a 1
     %patch -p0
 
 %build
     #   build program
     %{l_bash} ./build
+
+    #   build extra program
+    (   cd etcd-backup
+        export GOPATH=`pwd`/gopath
+        go build -x
+    ) || exit $?
 
 %install
     #   create directory hierarchy
@@ -81,7 +90,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        bin/etcd bin/etcd-migrate bin/etcdctl \
+        bin/etcd bin/etcd-migrate bin/etcdctl etcd-backup/etcd-backup \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
