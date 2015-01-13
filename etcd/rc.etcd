@@ -5,6 +5,7 @@
 
 %config
     etcd_enable="$openpkg_rc_def"
+    etcd_daemon="yes"
     etcd_log_prolog="true"
     etcd_log_epilog="true"
     etcd_log_numfiles="10"
@@ -31,6 +32,7 @@
 %start -u @l_rusr@
     rcService etcd enable yes || exit 0
     rcService etcd active yes && exit 0
+    rcVarIsYes etcd_daemon || exit 0
     cmd="@l_prefix@/sbin/etcd"
     while read line; do
         case "$line" in
@@ -45,6 +47,7 @@
 %stop -u @l_rusr@
     rcService etcd enable yes || exit 0
     rcService etcd active no  && exit 0
+    rcVarIsYes etcd_daemon || exit 0
     etcd_signal TERM
     sleep 2
     rm -f $etcd_pidfile >/dev/null 2>&1 || true
@@ -52,10 +55,12 @@
 %restart -u @l_rusr@
     rcService etcd enable yes || exit 0
     rcService etcd active no  && exit 0
+    rcVarIsYes etcd_daemon || exit 0
     rc etcd stop start
 
 %daily -u @l_susr@
     rcService etcd enable yes || exit 0
+    rcVarIsYes etcd_daemon || exit 0
     shtool rotate -f \
         -n ${etcd_log_numfiles} -s ${etcd_log_minsize} -d \
         -z ${etcd_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
