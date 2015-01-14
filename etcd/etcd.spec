@@ -24,7 +24,6 @@
 #   package version
 %define       V_opkg   2.0.0rc1
 %define       V_dist   2.0.0-rc.1
-%define       V_backup 20150113
 
 #   package information
 Name:         etcd
@@ -37,13 +36,12 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_opkg}
-Release:      20150113
+Release:      20150114
 
 #   list of sources
 Source0:      https://github.com/coreos/etcd/archive/v%{V_dist}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/etcd-backup/etcd-backup-%{V_backup}.tar.xz
-Source2:      etcd.conf
-Source3:      rc.etcd
+Source1:      etcd.conf
+Source2:      rc.etcd
 Patch0:       etcd.patch
 
 #   build information
@@ -72,12 +70,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   build program
     %{l_bash} ./build
 
-    #   build extra program
-    (   cd etcd-backup
-        export GOPATH=`pwd`/gopath
-        go build -x
-    ) || exit $?
-
 %install
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -90,7 +82,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        bin/etcd bin/etcd-migrate bin/etcdctl etcd-backup/etcd-backup \
+        bin/etcd bin/etcd-migrate bin/etcdctl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
