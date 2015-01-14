@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20141214
-%define       V_dist  20141214
+%define       V_opkg  20150114
+%define       V_dist  20150114
 
 #   package information
 Name:         cfssl
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_opkg}
-Release:      20141214
+Release:      20150114
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.xz
 Source1:      rc.cfssl
 Source2:      ca.json
 Source3:      cfssl-initca.sh
@@ -72,18 +72,15 @@ PreReq:       OpenPKG, openpkg >= 20120101
         -e 's;/etc/cfssl/ca-bundle.crt.metadata;%{l_prefix}/var/cfssl/dat/ca-bundle.crt.metadata;g' \
         -e 's;/etc/cfssl/int-bundle\.crt;%{l_prefix}/var/cfssl/dat/int-bundle.crt;g' \
         -e 's;/etc/cfssl/intermediates;%{l_prefix}/var/cfssl/dat/int.d;g' \
-        cfssl.go
+        src/github.com/cloudflare/cfssl/cfssl.go
 
     #   prepare Go build environment
-    rm -rf gopath
-    mkdir -p gopath/src/github.com/cloudflare
-    ln -s ../../../.. gopath/src/github.com/cloudflare/cfssl
-    export GOPATH=`pwd`/gopath
+    export GOPATH=`pwd`
 
     #   build program
-    go build -x
-    go build -x -o cfssl-mkbundle mkbundle/mkbundle.go
-    go build -x -o cfssl-json cfssljson/cfssljson.go
+    go build -x -o cfssl src/github.com/cloudflare/cfssl/*.go
+    go build -x -o cfssl-mkbundle src/github.com/cloudflare/cfssl/mkbundle/mkbundle.go
+    go build -x -o cfssl-json src/github.com/cloudflare/cfssl/cfssljson/cfssljson.go
 
 %install
     #   create directory hierarchy
@@ -97,7 +94,8 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        cfssl cfssl-mkbundle cfssl-json $RPM_BUILD_ROOT%{l_prefix}/bin/
+        cfssl cfssl-mkbundle cfssl-json \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cfssl-initca.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/cfssl-initca
 
