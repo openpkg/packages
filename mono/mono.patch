@@ -1,6 +1,6 @@
 Index: eglib/src/gmisc-unix.c
---- eglib/src/gmisc-unix.c.orig	2014-09-22 15:23:05.000000000 +0200
-+++ eglib/src/gmisc-unix.c	2014-12-07 14:01:54.934943012 +0100
+--- eglib/src/gmisc-unix.c.orig	2014-10-30 23:01:12.000000000 +0100
++++ eglib/src/gmisc-unix.c	2015-01-14 11:05:33.756460051 +0100
 @@ -93,24 +93,27 @@
  		pthread_mutex_unlock (&pw_lock);
  		return;
@@ -41,8 +41,8 @@ Index: eglib/src/gmisc-unix.c
  g_get_home_dir (void)
  {
 Index: eglib/src/gunicode.c
---- eglib/src/gunicode.c.orig	2014-09-22 15:23:05.000000000 +0200
-+++ eglib/src/gunicode.c	2014-12-07 14:01:54.934943012 +0100
+--- eglib/src/gunicode.c.orig	2014-10-30 23:11:01.000000000 +0100
++++ eglib/src/gunicode.c	2015-01-14 11:05:33.766512655 +0100
 @@ -219,10 +219,10 @@
  		is_utf8 = FALSE;
  #else
@@ -58,31 +58,31 @@ Index: eglib/src/gunicode.c
  		my_charset = "UTF-8";
  #endif
 Index: mono/Makefile.in
---- mono/Makefile.in.orig	2014-10-04 11:28:59.000000000 +0200
-+++ mono/Makefile.in	2014-12-07 14:01:54.916050459 +0100
+--- mono/Makefile.in.orig	2015-01-14 11:05:33.766512000 +0100
++++ mono/Makefile.in	2015-01-14 11:15:28.247004799 +0100
 @@ -380,7 +380,7 @@
  top_build_prefix = @top_build_prefix@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
--@CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_FALSE@SUBDIRS = arch utils io-layer cil metadata $(interpreter_dir) mini dis monograph tests unit-tests benchmark profiler
-+@CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_FALSE@SUBDIRS = arch utils io-layer cil metadata $(interpreter_dir) mini dis monograph profiler
+-@CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_FALSE@SUBDIRS = arch utils io-layer cil metadata mini dis monograph tests unit-tests benchmark profiler
++@CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_FALSE@SUBDIRS = arch utils io-layer cil metadata mini dis monograph profiler
  @CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_TRUE@SUBDIRS = utils io-layer metadata arch mini profiler
- @CROSS_COMPILING_TRUE@SUBDIRS = arch utils io-layer cil metadata $(interpreter_dir) mini dis profiler
- DIST_SUBDIRS = arch utils io-layer cil metadata interpreter mini dis monograph tests unit-tests benchmark profiler
+ @CROSS_COMPILING_TRUE@SUBDIRS = arch utils io-layer cil metadata mini dis profiler
+ DIST_SUBDIRS = arch utils io-layer cil metadata mini dis monograph tests unit-tests benchmark profiler
 Index: mono/io-layer/processes.h
---- mono/io-layer/processes.h.orig	2014-09-22 15:23:09.000000000 +0200
-+++ mono/io-layer/processes.h	2014-12-07 14:01:54.916050459 +0100
-@@ -11,6 +11,7 @@
- #define _WAPI_PROCESSES_H_
- 
+--- mono/io-layer/processes.h.orig	2014-12-03 12:25:48.000000000 +0100
++++ mono/io-layer/processes.h	2015-01-14 11:05:33.766512655 +0100
+@@ -14,6 +14,7 @@
+ #include <unistd.h>
+ #endif
  #include <glib.h>
 +#include <sys/types.h>
  
  #include <mono/io-layer/handles.h>
  #include <mono/io-layer/access.h>
 Index: mono/mini/ldscript.mono
---- mono/mini/ldscript.mono.orig	2014-09-22 15:23:09.000000000 +0200
-+++ mono/mini/ldscript.mono	2014-12-07 14:01:54.934943012 +0100
+--- mono/mini/ldscript.mono.orig	2014-12-03 12:25:48.000000000 +0100
++++ mono/mini/ldscript.mono	2015-01-14 11:05:33.766512655 +0100
 @@ -7,6 +7,4 @@
                gc_thread_vtable;
                mini_type_is_vtype;
@@ -91,8 +91,8 @@ Index: mono/mini/ldscript.mono
 -              *;
  };
 Index: mono/mini/mini-x86.c
---- mono/mini/mini-x86.c.orig	2014-10-04 11:27:43.000000000 +0200
-+++ mono/mini/mini-x86.c	2014-12-07 14:01:54.916050459 +0100
+--- mono/mini/mini-x86.c.orig	2015-01-12 18:15:08.000000000 +0100
++++ mono/mini/mini-x86.c	2015-01-14 11:05:33.776654866 +0100
 @@ -621,6 +621,34 @@
  	return get_call_info_internal (gsctx, cinfo, sig);
  }
@@ -129,8 +129,8 @@ Index: mono/mini/mini-x86.c
   * mono_arch_get_argument_info:
   * @csig:  a method signature
 Index: mono/utils/mono-codeman.c
---- mono/utils/mono-codeman.c.orig	2014-09-22 15:23:09.000000000 +0200
-+++ mono/utils/mono-codeman.c	2014-12-07 14:01:54.925376402 +0100
+--- mono/utils/mono-codeman.c.orig	2014-12-03 12:25:48.000000000 +0100
++++ mono/utils/mono-codeman.c	2015-01-14 11:05:33.776654866 +0100
 @@ -68,7 +68,7 @@
  #define MAX_WASTAGE 32
  #define MIN_BSIZE 32
@@ -141,8 +141,8 @@ Index: mono/utils/mono-codeman.c
  #else
  #define ARCH_MAP_FLAGS 0
 Index: mono/utils/mono-proclib.c
---- mono/utils/mono-proclib.c.orig	2014-09-22 15:23:09.000000000 +0200
-+++ mono/utils/mono-proclib.c	2014-12-07 14:01:54.925376402 +0100
+--- mono/utils/mono-proclib.c.orig	2015-01-12 18:15:08.000000000 +0100
++++ mono/utils/mono-proclib.c	2015-01-14 11:05:33.776654866 +0100
 @@ -23,6 +23,7 @@
  #include <sys/param.h>
  #include <sys/types.h>
@@ -151,20 +151,9 @@ Index: mono/utils/mono-proclib.c
  #include <sys/proc.h>
  #if defined(__APPLE__)
  #include <mach/mach.h>
-Index: mono/utils/mono-threads-freebsd.c
---- mono/utils/mono-threads-freebsd.c.orig	2014-09-22 15:23:09.000000000 +0200
-+++ mono/utils/mono-threads-freebsd.c	2014-12-07 14:01:54.925376402 +0100
-@@ -2,6 +2,7 @@
- 
- #if defined(__FreeBSD__)
- 
-+#include <mono/utils/mono-threads.h>
- #include <pthread.h>
- #include <pthread_np.h>
- 
 Index: support/stdio.c
---- support/stdio.c.orig	2014-09-22 15:23:09.000000000 +0200
-+++ support/stdio.c	2014-12-07 14:01:54.934943012 +0100
+--- support/stdio.c.orig	2014-12-03 12:25:48.000000000 +0100
++++ support/stdio.c	2015-01-14 11:13:18.396497821 +0100
 @@ -146,13 +146,13 @@
  Mono_Posix_Stdlib_setvbuf (void* stream, void *buf, int mode, mph_size_t size)
  {
