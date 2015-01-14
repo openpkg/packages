@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.2.1
-Release:      20150105
+Version:      1.2.2
+Release:      20150114
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mpop/mpop-%{version}.tar.xz
