@@ -1,7 +1,7 @@
 Index: src/color.c
---- src/color.c.orig	2011-10-28 23:01:16.000000000 +0200
-+++ src/color.c	2012-03-12 20:30:40.000000000 +0100
-@@ -68,7 +68,7 @@
+--- src/color.c.orig	2014-05-13 20:26:40.000000000 +0200
++++ src/color.c	2015-01-14 23:02:12.726500096 +0100
+@@ -62,7 +62,7 @@
  
  
  void
@@ -11,9 +11,9 @@ Index: src/color.c
    /* initialize global palette */
    sm_palette.colorFormulae = 37;  /* const */
 Index: src/color.h
---- src/color.h.orig	2011-10-08 02:07:41.000000000 +0200
-+++ src/color.h	2012-03-12 20:30:40.000000000 +0100
-@@ -214,7 +214,7 @@
+--- src/color.h.orig	2013-10-22 00:31:59.000000000 +0200
++++ src/color.h	2015-01-14 23:02:12.726500096 +0100
+@@ -217,7 +217,7 @@
  /* ROUTINES */
  
  
@@ -22,15 +22,36 @@ Index: src/color.h
  
  
  /*
-Index: src/plot.c
---- src/plot.c.orig	2012-03-02 21:00:04.000000000 +0100
-+++ src/plot.c	2012-03-12 20:31:54.000000000 +0100
-@@ -532,7 +532,7 @@
- 	 * would set them to. Since the axis variables aren't in
- 	 * initialized arrays any more, this is now necessary... */
- 	reset_command();
--	init_color();		/* Initialization of color  */
-+	gnuplot_init_color();		/* Initialization of color  */
- 	load_rcfile(0);		/* System-wide gnuplotrc if configured */
- 	load_rcfile(1);		/* ./.gnuplot if configured */
- 	init_fit();		/* Initialization of fitting module */
+Index: src/set.c
+--- src/set.c.orig	2014-11-23 19:29:17.000000000 +0100
++++ src/set.c	2015-01-14 23:02:12.736361894 +0100
+@@ -3101,7 +3101,7 @@
+     free_at(sm_palette.Afunc.at);
+     free_at(sm_palette.Bfunc.at);
+     free_at(sm_palette.Cfunc.at);
+-    init_color();
++    gnuplot_init_color();
+     pm3d_last_set_palette_mode = SMPAL_COLOR_MODE_NONE;
+ }
+ 
+Index: term/lua.trm
+--- term/lua.trm.orig	2014-10-29 04:28:24.000000000 +0100
++++ term/lua.trm	2015-01-14 23:13:07.266385682 +0100
+@@ -251,7 +251,7 @@
+       msg = luaL_checkstring(L, 1);
+       break;
+     case 2:
+-      t_num = luaL_checkint(L, 1);
++      t_num = luaL_checkinteger(L, 1);
+       msg  = luaL_checkstring(L, 2);
+       break;
+     default:
+@@ -285,7 +285,7 @@
+       msg = luaL_checkstring(L, 1);
+       break;
+     case 2:
+-      t_num = luaL_checkint(L, 1);
++      t_num = luaL_checkinteger(L, 1);
+       msg = luaL_checkstring(L, 2);
+       break;
+     default:
