@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      1.4
-Release:      20141211
+Release:      20150114
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc, x509
     %patch -p0
 
 %build
-    %{l_shtool} subst %{l_value -s -a} src/pkg/crypto/x509/root_unix.go
+    %{l_shtool} subst %{l_value -s -a} src/crypto/x509/root_unix.go
     export GOROOT="`pwd`"
     export GOBIN="`pwd`/bin"
     export GOOS=""
