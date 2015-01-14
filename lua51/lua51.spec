@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      5.1.5
-Release:      20150112
+Release:      20150114
 
 #   package options
 %option       with_readline  no
@@ -64,7 +64,7 @@ PreReq:       readline
     prog lua51 = {
         version   = %{version}
         url       = http://www.lua.org/ftp/
-        regex     = lua-(__VER__)\.tar\.gz
+        regex     = lua-(5\.\1.\d+)\.tar\.gz
     }
 
 %prep
