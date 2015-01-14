@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_llvm      3.5.0
-%define       V_cfe       3.5.0
-%define       V_crt       3.5.0
+%define       V_llvm      3.5.1
+%define       V_cfe       3.5.1
+%define       V_crt       3.5.1
 
 #   package information
 Name:         llvm
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
 Version:      %{V_llvm}
-Release:      20141008
+Release:      20150114
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{V_llvm}.src.tar.xz
