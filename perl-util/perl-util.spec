@@ -31,7 +31,7 @@
 %define       V_class_factory_util       1.7
 %define       V_class_loader             2.03
 %define       V_class_makemethods        1.01
-%define       V_class_methodmaker        2.21
+%define       V_class_methodmaker        2.22
 %define       V_class_returnvalue        0.55
 %define       V_class_xpath              1.4
 %define       V_class_autouse            2.01
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150109
+Release:      20150115
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
