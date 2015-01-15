@@ -5,6 +5,7 @@
 
 %config
     influxdb_enable="$openpkg_rc_def"
+    influxdb_cluster="http://127.0.0.1:8086"
     influxdb_flags=""
     influxdb_log_prolog="true"
     influxdb_log_epilog="true"
@@ -35,6 +36,7 @@
     (   nohup @l_prefix@/sbin/influxdb run \
            -config "$influxdb_cfgfile" \
            -pidfile "$influxdb_pidfile" \
+           -join "$influxdb_cluster" \
            $influxdb_flags \
         </dev/null >>$influxdb_logfile 2>&1 &
         echo $! >$influxdb_pidfile
