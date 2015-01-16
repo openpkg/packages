@@ -1,68 +1,19 @@
-Index: bin/named/unix/os.c
---- bin/named/unix/os.c.orig	2014-01-27 19:58:24.000000000 +0100
-+++ bin/named/unix/os.c	2014-07-21 21:24:26.737595347 +0200
-@@ -280,6 +280,13 @@
- 	SET_CAP(CAP_SETGID);
+Index: bin/Makefile.in
+--- bin/Makefile.in.orig	2015-01-16 23:48:01.645701000 +0100
++++ bin/Makefile.in	2015-01-16 23:55:57.665542117 +0100
+@@ -19,7 +19,7 @@
+ VPATH =		@srcdir@
+ top_srcdir =	@top_srcdir@
  
- 	/*
-+	 * Since we call chown, we need this.
-+	 */
-+#if defined(CAP_CHOWN)
-+	SET_CAP(CAP_CHOWN);
-+#endif
-+
-+	/*
- 	 * Without this, we run into problems reading a configuration file
- 	 * owned by a non-root user and non-world-readable on startup.
- 	 */
-
------------------------------------------------------------------------------
-
-As mentionned in http://groups.google.com/group/comp.protocols.dns.bind/browse_thread/thread/5a6cb9a54b56b199
-"Assertion debug information" without this patch BIND+dlz crashes when
-doing zone transfer request ("host -la domain server")
-
-Index: bin/named/xfrout.c
---- bin/named/xfrout.c.orig	2014-01-27 19:58:24.000000000 +0100
-+++ bin/named/xfrout.c	2014-07-21 21:24:26.737595347 +0200
-@@ -1579,6 +1579,7 @@
- 		sendstream(xfr);
- 	} else {
- 		/* End of zone transfer stream. */
-+               if (xfr->zone != NULL)
- 		inc_stats(xfr->zone, dns_nsstatscounter_xfrdone);
- 		xfrout_log(xfr, ISC_LOG_INFO, "%s ended", xfr->mnemonic);
- 		ns_client_next(xfr->client, ISC_R_SUCCESS);
-
------------------------------------------------------------------------------
-
-OpenPKG intentionally uses a reused "rdnc.key" and a "rdnc.conf"
-and hence we don't want to see those warning messages.
-
-Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2014-01-27 19:58:24.000000000 +0100
-+++ bin/rndc/rndc.c	2014-07-21 21:24:26.737595347 +0200
-@@ -500,9 +500,11 @@
- 			      admin_conffile, admin_keyfile);
- 		key_only = ISC_TRUE;
- 	} else if (! c_flag && isc_file_exists(admin_keyfile)) {
-+		/*
- 		fprintf(stderr, "WARNING: key file (%s) exists, but using "
- 			"default configuration file (%s)\n",
- 			admin_keyfile, admin_conffile);
-+		*/
- 	}
+-SUBDIRS =	named rndc dig delv dnssec tools tests nsupdate \
++SUBDIRS =	named rndc dig delv dnssec tools nsupdate \
+ 		check confgen @PYTHON_TOOLS@ @PKCS11_TOOLS@
+ TARGETS =
  
- 	DO("create parser", cfg_parser_create(mctx, log, pctxp));
-
------------------------------------------------------------------------------
-
-Users disliked advertisements in syslog messages.
-
 Index: bin/named/main.c
---- bin/named/main.c.orig	2014-01-27 19:58:24.000000000 +0100
-+++ bin/named/main.c	2014-07-21 21:25:18.507061529 +0200
-@@ -838,25 +838,6 @@
+--- bin/named/main.c.orig	2014-11-21 00:56:37.000000000 +0100
++++ bin/named/main.c	2015-01-16 23:48:01.645701537 +0100
+@@ -932,25 +932,6 @@
  	isc_log_write(ns_g_lctx, NS_LOGCATEGORY_GENERAL, NS_LOGMODULE_MAIN,
  		      ISC_LOG_NOTICE, "built with %s", ns_g_configargs);
  
@@ -88,19 +39,46 @@ Index: bin/named/main.c
  	dump_symboltable();
  
  	/*
-
------------------------------------------------------------------------------
-
-Index: bin/Makefile.in
---- bin/Makefile.in.orig	2014-01-27 19:58:24.000000000 +0100
-+++ bin/Makefile.in	2014-07-21 21:24:26.737595347 +0200
-@@ -19,7 +19,7 @@
- VPATH =		@srcdir@
- top_srcdir =	@top_srcdir@
+Index: bin/named/unix/os.c
+--- bin/named/unix/os.c.orig	2014-11-21 00:56:37.000000000 +0100
++++ bin/named/unix/os.c	2015-01-16 23:48:01.645701537 +0100
+@@ -280,6 +280,13 @@
+ 	SET_CAP(CAP_SETGID);
  
--SUBDIRS =	named rndc dig dnssec tools tests nsupdate \
-+SUBDIRS =	named rndc dig dnssec tools nsupdate \
- 		check confgen @PYTHON_TOOLS@ @PKCS11_TOOLS@
- TARGETS =
+ 	/*
++	 * Since we call chown, we need this.
++	 */
++#if defined(CAP_CHOWN)
++	SET_CAP(CAP_CHOWN);
++#endif
++
++	/*
+ 	 * Without this, we run into problems reading a configuration file
+ 	 * owned by a non-root user and non-world-readable on startup.
+ 	 */
+Index: bin/named/xfrout.c
+--- bin/named/xfrout.c.orig	2014-11-21 00:56:37.000000000 +0100
++++ bin/named/xfrout.c	2015-01-16 23:48:01.645701537 +0100
+@@ -1621,6 +1621,7 @@
+ 		sendstream(xfr);
+ 	} else {
+ 		/* End of zone transfer stream. */
++               if (xfr->zone != NULL)
+ 		inc_stats(xfr->zone, dns_nsstatscounter_xfrdone);
+ 		xfrout_log(xfr, ISC_LOG_INFO, "%s ended", xfr->mnemonic);
+ 		ns_client_next(xfr->client, ISC_R_SUCCESS);
+Index: bin/rndc/rndc.c
+--- bin/rndc/rndc.c.orig	2014-11-21 00:56:37.000000000 +0100
++++ bin/rndc/rndc.c	2015-01-16 23:48:01.645701537 +0100
+@@ -506,9 +506,11 @@
+ 			      admin_conffile, admin_keyfile);
+ 		key_only = ISC_TRUE;
+ 	} else if (! c_flag && isc_file_exists(admin_keyfile)) {
++		/*
+ 		fprintf(stderr, "WARNING: key file (%s) exists, but using "
+ 			"default configuration file (%s)\n",
+ 			admin_keyfile, admin_conffile);
++		*/
+ 	}
  
-
+ 	DO("create parser", cfg_parser_create(mctx, log, pctxp));
