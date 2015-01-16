@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      20150112
-Release:      20150112
+Version:      20150116
+Release:      20150116
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/phabricator/phabricator-%{version}.tar.gz
@@ -43,7 +43,6 @@ Source4:      phabricator-setup.sh
 Source5:      rc.phabricator
 Source6:      local.json
 Source7:      preamble.php
-Patch0:       phabricator.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, rsync
@@ -106,7 +105,6 @@ PreReq:       git
     %setup -q -n phabricator
     %setup -q -n phabricator -T -D -a 1
     %setup -q -n phabricator -T -D -a 2
-    %patch -p0
 
 %build
     #   patch sources
