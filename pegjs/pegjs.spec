@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_version  0.8.x
-%define       V_date     20150102
+%define       V_date     20150116
 
 #   package information
 Name:         pegjs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      %{V_version}
-Release:      20150102
+Release:      20150116
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pegjs/pegjs-%{V_date}.zip
