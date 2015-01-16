@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.4.1
-Release:      20091001
+Version:      1.4.2
+Release:      20150117
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gengen/gengen-%{version}.tar.gz
