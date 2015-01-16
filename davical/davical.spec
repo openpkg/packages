@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_opkg    1.1.1
-%define       V_davical 1.1.1
-%define       V_awl     0.53
+%define       V_opkg    1.1.3.1
+%define       V_davical 1.1.3.1
+%define       V_awl     0.55
 
 #   package information
 Name:         davical
 Summary:      CalDAV Server
-URL:          http://rscds.sourceforge.net/
+URL:          http://www.davical.org/
 Vendor:       Andrew McMillan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120711
+Release:      20150116
 
 #   package options
 %define       with_ssl  no
 
 #   list of sources
-Source0:      http://debian.mcmillan.net.nz/packages/davical/davical-%{V_davical}.tar.gz
-Source1:      http://debian.mcmillan.net.nz/packages/awl/awl-%{V_awl}.tar.gz
+Source0:      https://gitlab.com/davical-project/davical/repository/davical-%{V_davical}.tar.gz
+Source1:      https://gitlab.com/davical-project/awl/repository/awl-%{V_awl}.tar.gz
 Source2:      davical-config.php
 Source3:      davical-apache.conf
 Source4:      davical-setup.sh
@@ -52,8 +52,8 @@ Source5:      rc.davical
 Patch0:       davical.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
 %if "%{with_ssl}" == "yes"
@@ -72,12 +72,12 @@ PreReq:       postgresql
 %track
     prog davical:davical = {
         version   = %{V_davical}
-        url       = http://debian.mcmillan.net.nz/packages/davical/
+        url       = https://gitlab.com/davical-project/davical/tags
         regex     = davical-(__VER__)\.tar\.gz
     }
     prog davical:awl = {
         version   = %{V_awl}
-        url       = http://debian.mcmillan.net.nz/packages/awl/
+        url       = https://gitlab.com/davical-project/awl/tags
         regex     = awl-(__VER__)\.tar\.gz
     }
 
@@ -87,8 +87,8 @@ PreReq:       postgresql
     %patch -p0
 
 %build
-    ln -s awl-%{V_awl} awl
-    ( cd davical-%{V_davical}
+    ln -s awl.git awl
+    ( cd davical.git
       %{l_shtool} subst %{l_value -s -a} inc/always.php.in
       %{l_make} %{l_mflags} htdocs/always.php
     ) || exit $?
@@ -108,13 +108,13 @@ PreReq:       postgresql
     #   install program components
     find . -name "*.orig" -print | xargs rm -f
     cp -r \
-        awl-%{V_awl}/dba \
-        awl-%{V_awl}/inc \
+        awl.git/dba \
+        awl.git/inc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/davical/awl/
     cp -r \
-        davical-%{V_davical}/dba \
-        davical-%{V_davical}/inc \
-        davical-%{V_davical}/htdocs \
+        davical.git/dba \
+        davical.git/inc \
+        davical.git/htdocs \
         $RPM_BUILD_ROOT%{l_prefix}/lib/davical/davical/
 
     #   install DAViCal application configuration file
