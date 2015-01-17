@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.9.35
-Release:      20120606
+Release:      20150117
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
@@ -65,7 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tailor \
         $RPM_BUILD_ROOT%{l_prefix}/lib/tailor \
-        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat7
     %{l_shtool} subst \
         -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python;g' \
         tailor
@@ -82,7 +83,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
     ) >$RPM_BUILD_ROOT%{l_prefix}/bin/tailor
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/tailor
     %{l_shtool} install -c -m 644 \
-        README.rst $RPM_BUILD_ROOT%{l_prefix}/man/cat1/tailor.1
+        tailor.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/tailor.1
+    %{l_shtool} install -c -m 644 \
+        README.rst $RPM_BUILD_ROOT%{l_prefix}/man/cat7/tailor.7
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
