@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.8.7
-Release:      20141008
+Release:      20150117
 
 #   package options
 %option       with_ldap   no
@@ -82,7 +82,7 @@ PreReq:       mysql
 %track
     prog libpki = {
         version   = %{version}
-        url       = https://pki.openca.org/projects/libpki/
+        url       = https://pki.openca.org/projects/libpki/sources.shtml
         regex     = libpki-(__VER__)\.tar\.gz
     }
 
