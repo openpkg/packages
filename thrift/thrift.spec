@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        RPC
 License:      Apache
 Version:      0.9.2
-Release:      20141115
+Release:      20150117
 
 #   package options
 %option       with_java no
@@ -86,6 +86,9 @@ PreReq:       java, JAVA-JDK
 %else
         --without-java \
 %endif
+        --without-qt4 \
+        --without-nodejs \
+        --without-lua \
         --without-c_glib \
         --without-csharp \
         --without-erlang \
@@ -94,6 +97,8 @@ PreReq:       java, JAVA-JDK
         --without-php \
         --without-php_extension \
         --without-ruby \
+        --without-go \
+        --without-d \
         --without-haskell \
         --disable-shared \
         --disable-nls
