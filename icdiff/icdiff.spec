@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg   20140830
-%define       V_github 4667dc49162998254394b5a476fa1097bb5af17c
-
 #   package information
 Name:         icdiff
 Summary:      Improved Colored Difference Tool
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      PSF
-Version:      %{V_opkg}
-Release:      20141207
+Version:      1.7.2
+Release:      20150117
 
 #   list of sources
-Source0:      https://github.com/jeffkaufman/icdiff/archive/%{V_github}.zip
+Source0:      https://github.com/jeffkaufman/icdiff/archive/release-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
@@ -50,13 +46,13 @@ PreReq:       OpenPKG, openpkg >= 20140101, python, git
 
 %track
     prog icdiff = {
-        version   = %{V_github}
+        version   = %{version}
         url       = https://github.com/jeffkaufman/icdiff/releases
-        regex     = v(__VER__)\.zip
+        regex     = release-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n icdiff-%{V_github}
+    %setup -q -n icdiff-release-%{version}
 
 %build
 
