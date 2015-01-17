@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 4.13
-%define       V_minor b
-
 #   package information
 Name:         a2ps
 Summary:      Any to Postscript Conversion Tool
@@ -35,16 +31,15 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
-Version:      %{V_major}%{V_minor}
-Release:      20080101
+Version:      4.14
+Release:      20150117
 
 #   list of sources
-Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{V_major}%{V_minor}.tar.gz
-Patch0:       a2ps.patch
+Source0:      http://ftp.gnu.org/gnu/a2ps/a2ps-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, psutils, flex, bison, config
-PreReq:       OpenPKG, openpkg >= 20100101, psutils
+BuildPreReq:  OpenPKG, openpkg >= 20140101, psutils, flex, bison
+PreReq:       OpenPKG, openpkg >= 20140101, psutils
 
 %description
     a2ps is an Any to PostScript filter. It started as a Text to
@@ -56,23 +51,20 @@ PreReq:       OpenPKG, openpkg >= 20100101, psutils
 %track
     prog a2ps = {
         version   = %{version}
-        url       = ftp://ftp.enst.fr/pub/unix/a2ps/
+        url       = http://ftp.gnu.org/gnu/a2ps/
         regex     = a2ps-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n a2ps-%{V_major}
-    %patch -p0
-    %{l_prefix}/bin/config install auxdir
+    %setup -q
 
 %build
-    ( echo "ac_cv_c_inline=no"
-    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --sysconfdir=%{l_prefix}/etc/a2ps \
         --disable-shared \
         --disable-nls
@@ -81,7 +73,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, psutils
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
