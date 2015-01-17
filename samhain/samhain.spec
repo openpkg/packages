@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
-Version:      3.0.9
-Release:      20121229
+Version:      3.1.3
+Release:      20150117
 
 #   package options
 %option       with_fsl  yes
@@ -89,8 +89,9 @@ PreReq:       fsl
         --with-data-file=%{l_prefix}/var/samhain/samhain.data \
         --with-pid-file=%{l_prefix}/var/samhain/samhain.pid \
         --with-log-file=%{l_prefix}/var/samhain/samhain.log \
-        --enable-login-watch \
+        --disable-login-watch \
         --disable-khide \
+        --disable-asm \
         --enable-suidcheck \
         --with-trusted=0,%{l_muid} \
         $enable_static
