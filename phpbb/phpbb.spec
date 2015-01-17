@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      3.0.7
-Release:      20100715
+Version:      3.0.12
+Release:      20150117
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/phpbb/phpBB-%{version}.tar.bz2
