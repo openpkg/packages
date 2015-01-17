@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      BSD
-Version:      6.1.5
-Release:      20090418
+Version:      6.2
+Release:      20150117
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -71,19 +71,19 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
 %prep
     %setup -q -n am-utils-%{version}
     %patch -p0
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
+
+%build
     %{l_shtool} subst \
         -e 's;/etc/amd.conf;%{l_prefix}/etc/amd/amd.conf;g' \
         amd/get_args.c
-
-%build
     #   disable system LDAP support because it makes trouble (at least under Solaris 9)
     ( echo "ac_cv_func_ldap_open=\${ac_cv_func_ldap_open='no'}"
       echo "ac_cv_header_ldap_h=\${ac_cv_header_ldap_h='no'}"
       echo "ac_cv_lib_ldap_ldap_open=\${ac_cv_lib_ldap_ldap_open='no'}"
       echo "ac_cv_map_ldap=\${ac_cv_map_ldap='no'}"
+      echo "ac_cv_fs_udf=\${ac_cv_fs_udf='yes'}"
+      echo "ac_cv_mnttab_type_udf=\${ac_cv_mnttab_type_udf='\"udf\"'}"
+      echo "ac_cv_mount_type_udf=\${ac_cv_mount_type_udf='\"udf\"'}"
     ) >config.cache
     ACLOCAL=true \
     AUTOCONF=true \
@@ -96,7 +96,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
     CFLAGS="%{l_cflags -O}" \
     PERL="%{l_prefix}/bin/perl" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --sysconfdir=%{l_prefix}/etc/amd \
         --disable-debug \
         --disable-shared \
