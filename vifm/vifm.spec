@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_opkg   0.7.7
-%define       V_dist   0.7.7
-%define       V_subdir 0.7.7
+%define       V_opkg   0.7.8
+%define       V_dist   0.7.8
+%define       V_subdir 0.7.8
 
 #   package information
 Name:         vifm
 Summary:      Vi File Manager
-URL:          http://vifm.sourceforge.net/
+URL:          http://vifm.info/
 Vendor:       Ken Steen et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140517
+Release:      20150118
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/vifm/vifm-%{V_dist}.tar.bz2
@@ -57,7 +57,7 @@ PreReq:       file, ncurses
 %track
     prog vifm = {
         version   = %{V_dist}
-        url       = http://vifm.sourceforge.net/downloads.html
+        url       = http://vifm.info/downloads.shtml
         regex     = vifm-(__VER__)\.tar\.bz2
     }
 
