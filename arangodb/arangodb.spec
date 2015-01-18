@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     2.3.4
-%define       V_tarball  2.3.4
+%define       V_opkg     2.4.0
+%define       V_tarball  2.4.0
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20150104
+Release:      20150118
 
 #   list of sources
 Source0:      https://www.arangodb.org/repositories/Source/ArangoDB-%{V_tarball}.tar.bz2
@@ -46,10 +46,10 @@ Source3:      arangosh.conf
 Patch0:       arangodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20120101
-BuildPreReq:  readline, ncurses, openssl, libev, v8b316, icu
-PreReq:       readline, ncurses, openssl, libev, v8b316, icu
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  readline, ncurses, openssl, icu, libexecinfo
+PreReq:       readline, ncurses, openssl, icu, libexecinfo
 
 %description
     ArangoDB is an open-source database with a flexible data model
@@ -60,8 +60,8 @@ PreReq:       readline, ncurses, openssl, libev, v8b316, icu
 %track
     prog arangodb = {
         version   = %{version}
-        url       = http://www.arangodb.org/repositories/
-        regex     = (\d+\.\d+\.\d+)
+        url       = https://github.com/triAGENS/ArangoDB/releases
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
@@ -69,17 +69,36 @@ PreReq:       readline, ncurses, openssl, libev, v8b316, icu
     %patch -p0
 
 %build
-    #   configure program
+    #   do not use -ldl on non-Linux platforms
+    case "%{l_platform -t}" in
+        *-linux* ) ;;
+        *        ) %{l_shtool} subst -e 's;-ldl;;g' configure m4/external.openssl ;;
+    esac
+
+    #   patch sources
     %{l_shtool} subst \
-        -e 's;v8_base;v8;g' \
-        -e 's;v8_nosnapshot;v8;g' \
-        configure
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags v8b316 ev icu .}" \
-    LDFLAGS="%{l_ldflags v8b316 .}" \
+        -e 's;/bin/bash;%{l_bash};g' \
+        3rdParty/V8-*/build/gyp/gyp
+
+    #   provide tools as it is too hard to pass the correct flags
+    #   to all sub-directory build processes of ArangoDB
+    mkdir tool
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/bin/cc %{l_cflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
+    ) >tool/cc
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/bin/c++ %{l_cxxflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
+    ) >tool/c++
+    chmod a+x tool/*
+    PATH=`pwd`/tool:$PATH
+
+    #   configure program
+    CC="cc" \
+    CXX="c++" \
+    CFLAGS="" \
+    CXXFLAGS="" \
+    CPPFLAGS="" \
+    LDFLAGS="" \
     LIBS="-lcrypto -lncurses -lexecinfo -lm" \
     AUTOMAKE="true" \
     AUTOCONF="true" \
@@ -90,12 +109,6 @@ PreReq:       readline, ncurses, openssl, libev, v8b316, icu
         --with-readline=%{l_prefix} \
         --with-openssl-inc=%{l_prefix}/include \
         --with-openssl-lib=%{l_prefix}/lib \
-        --with-libev=%{l_prefix} \
-        --with-v8=%{l_prefix} \
-        --with-icu-config=%{l_prefix}/bin/icu-config \
-        --disable-all-in-one-v8 \
-        --disable-all-in-one-libev \
-        --disable-all-in-one-icu \
         --disable-all-in-one-etcd
 
     #   build program
