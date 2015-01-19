@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 05.20120617
-%define       V_dist 05_20120617
+%define       V_opkg 05.20150118
+%define       V_dist 05_20150118
 
 #   package information
 Name:         seed7
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20120623
+Release:      20150119
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/seed7/seed7_%{V_dist}.tgz
@@ -73,14 +73,18 @@ PreReq:       ncurses
         CFLAGS="%{l_cflags} %{l_cppflags}" \
         LFLAGS="%{l_ldflags}" \
         SEED7_LIBRARY="%{l_prefix}/lib/seed7" \
-        depend hi
+        depend
+    %{l_make} %{l_mflags} \
+        CFLAGS="%{l_cflags} %{l_cppflags}" \
+        LFLAGS="%{l_ldflags}" \
+        SEED7_LIBRARY="%{l_prefix}/lib/seed7"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/seed7
     %{l_shtool} install -c -s -m 755 \
-        bin/hi $RPM_BUILD_ROOT%{l_prefix}/bin/hi
+        bin/s7 $RPM_BUILD_ROOT%{l_prefix}/bin/s7
     %{l_shtool} install -c -m 644 \
         lib/*.s7i $RPM_BUILD_ROOT%{l_prefix}/lib/seed7/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

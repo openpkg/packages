@@ -1,6 +1,31 @@
+Index: src/config.h
+--- src/config.h.orig	2014-12-24 10:18:03.000000000 +0100
++++ src/config.h	2015-01-19 12:20:19.815730888 +0100
+@@ -31,7 +31,7 @@
+ 
+ #define WITH_FLOAT
+ #define WITH_REFERENCE
+-#define WITH_DRAW
++#undef  WITH_DRAW
+ #undef  WITH_STATISTIC
+ #define WITH_COMPILATION_INFO
+ #define WITH_TYPE_CHECK
+Index: src/heaputl.c
+--- src/heaputl.c.orig	2014-12-23 22:56:45.000000000 +0100
++++ src/heaputl.c	2015-01-19 12:20:19.815730888 +0100
+@@ -34,7 +34,8 @@
+ #include "stdlib.h"
+ #include "stdio.h"
+ #if defined HAS_GETRLIMIT && defined STACK_SIZE
+-#include "sys/resource.h"
++#include <sys/types.h>
++#include <sys/resource.h>
+ #endif
+ 
+ #include "common.h"
 Index: src/makefile
---- src/makefile.orig	2012-04-09 11:42:43.000000000 +0200
-+++ src/makefile	2012-06-22 23:48:20.000000000 +0200
+--- src/makefile.orig	2015-01-18 13:53:16.000000000 +0100
++++ src/makefile	2015-01-19 12:20:19.815730888 +0100
 @@ -4,7 +4,7 @@
  #   make
  # If you are under windows you should use MinGW with mk_mingw.mak, mk_nmake.mak or mk_msys.mak instead.
@@ -10,17 +35,26 @@ Index: src/makefile
  # CFLAGS = -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -fomit-frame-pointer -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -Wall -Wextra -Wswitch-default -Wswitch-enum -Wcast-qual -Waggregate-return -Wwrite-strings -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith -Wmissing-noreturn -Wno-multichar -Wc++-compat
-@@ -12,7 +12,7 @@
- # CFLAGS = -O2 -fomit-frame-pointer -Wall -Wextra -Wswitch-default -Wcast-qual -Waggregate-return -Wwrite-strings -Winline -Wconversion -Wshadow -Wpointer-arith -Wmissing-noreturn -Wno-multichar
+@@ -13,7 +13,7 @@
  # CFLAGS = -O2 -g -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith -ftrapv
  # CFLAGS = -O2 -g -x c++ -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
--CFLAGS = -O2 -g -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
-+# CFLAGS = -O2 -g -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
- # CFLAGS = -O2 -g -std=c99 -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
+ # CFLAGS = -O2 -g -ffunction-sections -fdata-sections -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith -ftrapv
+-CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
++CFLAGS = -O2 -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS)
+ # CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
+ # CFLAGS = -O2 -g -std=c99 -D_POSIX_SOURCE -ffunction-sections -fdata-sections -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
- # CFLAGS = -O2 -g -Wall
-@@ -26,17 +26,17 @@
- # SYSTEM_LIBS = -lm -lgmp
+@@ -21,24 +21,24 @@
+ # CFLAGS = -O2 -g -pg -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
+ # CFLAGS = -O2 -fomit-frame-pointer -funroll-loops -Wall
+ # CFLAGS = -O2 -funroll-loops -Wall -pg
+-LDFLAGS = -Wl,--gc-sections
++LDFLAGS =
+ # LDFLAGS = -pg
+ # LDFLAGS = -pg -lc_p
+-SYSTEM_LIBS = -lm -ldl
++SYSTEM_LIBS = -lm
+ # SYSTEM_LIBS = -lm -ldl -lgmp
  # SYSTEM_LIBS = -lm_p -lc_p
  SYSTEM_CONSOLE_LIBS = -lncurses
 -SYSTEM_DRAW_LIBS = -lX11
@@ -40,45 +74,25 @@ Index: src/makefile
  # CC = g++
  CC = gcc
  GET_CC_VERSION_INFO = $(CC) --version >
-@@ -87,7 +87,7 @@
- DOBJ1 = $(BIGINT_LIB).o cmd_unx.o fil_unx.o pol_unx.o tim_unx.o
- OBJ = $(MOBJ1)
- SEED7_LIB_OBJ = $(ROBJ1) $(ROBJ2) $(ROBJ3) $(DOBJ1)
+@@ -90,7 +90,7 @@
+ DOBJ = $(BIGINT_LIB).o cmd_unx.o dll_unx.o fil_unx.o pcs_unx.o pol_unx.o tim_unx.o
+ OBJ = $(MOBJ)
+ SEED7_LIB_OBJ = $(ROBJ) $(DOBJ)
 -DRAW_LIB_OBJ = gkb_rtl.o drw_x11.o gkb_x11.o
 +DRAW_LIB_OBJ =
  COMP_DATA_LIB_OBJ = typ_data.o rfl_data.o ref_data.o listutl.o flistutl.o typeutl.o datautl.o
- COMPILER_LIB_OBJ = $(POBJ1) $(LOBJ1) $(LOBJ2) $(LOBJ3) $(EOBJ1) $(AOBJ1) $(AOBJ2) $(AOBJ3) $(GOBJ1) $(GOBJ2)
+ COMPILER_LIB_OBJ = $(POBJ) $(LOBJ) $(EOBJ) $(AOBJ) $(GOBJ)
  
-@@ -108,7 +108,7 @@
- DSRC1 = $(BIGINT_LIB).c cmd_unx.c fil_unx.c pol_unx.c tim_unx.c
- SRC = $(MSRC1)
- SEED7_LIB_SRC = $(RSRC1) $(RSRC2) $(RSRC3) $(DSRC1)
--DRAW_LIB_SRC = gkb_rtl.c drw_x11.c gkb_x11.c
-+DRAW_LIB_SRC =
- COMP_DATA_LIB_SRC = typ_data.c rfl_data.c ref_data.c listutl.c flistutl.c typeutl.c datautl.c
- COMPILER_LIB_SRC = $(PSRC1) $(LSRC1) $(LSRC2) $(LSRC3) $(ESRC1) $(ASRC1) $(ASRC2) $(ASRC3) $(GSRC1) $(GSRC2)
- 
-@@ -116,7 +116,7 @@
- 	../bin/hi level
- 
- ../bin/hi: $(OBJ) $(ALL_S7_LIBS)
--	$(CC) $(LDFLAGS) $(OBJ) $(ALL_S7_LIBS) $(SYSTEM_DRAW_LIBS) $(SYSTEM_CONSOLE_LIBS) $(SYSTEM_LIBS) -o ../bin/hi
-+	$(CC) $(LDFLAGS) $(OBJ) $(ALL_S7_LIBS) $(SYSTEM_CONSOLE_LIBS) $(SYSTEM_LIBS) -o ../bin/hi
- 
- ../prg/hi:
- 	ln -s ../bin/hi ../prg
-@@ -185,13 +185,12 @@
- 	echo "#define COMP_DATA_LIB \"$(COMP_DATA_LIB)\"" >> version.h
- 	echo "#define COMPILER_LIB \"$(COMPILER_LIB)\"" >> version.h
- 	cd ../bin; echo "#define S7_LIB_DIR \"`pwd`\"" >> ../src/version.h; cd ../src
--	cd ../lib; echo "#define SEED7_LIBRARY \"`pwd`\"" >> ../src/version.h; cd ../src
-+	cd ../lib; echo "#define SEED7_LIBRARY \"$(SEED7_LIBRARY)\"" >> ../src/version.h; cd ../src
- 
- depend: version.h
- 	$(CC) $(CFLAGS) -M $(SRC) > depend
- 	$(CC) $(CFLAGS) -M $(SEED7_LIB_SRC) >> depend
- 	$(CC) $(CFLAGS) -M $(CONSOLE_LIB_SRC) >> depend
--	$(CC) $(CFLAGS) -M $(DRAW_LIB_SRC) >> depend
- 	$(CC) $(CFLAGS) -M $(COMP_DATA_LIB_SRC) >> depend
- 	$(CC) $(CFLAGS) -M $(COMPILER_LIB_SRC) >> depend
- 
+Index: src/objutl.c
+--- src/objutl.c.orig	2014-11-18 23:54:26.000000000 +0100
++++ src/objutl.c	2015-01-19 12:20:35.165673758 +0100
+@@ -741,7 +741,9 @@
+         if (object->value.winValue != NULL) {
+           object->value.winValue->usage_count--;
+           if (object->value.winValue->usage_count == 0) {
++#ifdef WITH_DRAW
+             drwFree(object->value.winValue);
++#endif
+           } /* if */
+         } /* if */
+         SET_UNUSED_FLAG(object);
