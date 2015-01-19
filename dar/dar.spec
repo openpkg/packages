@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      2.4.2
-Release:      20110907
+Version:      2.4.16
+Release:      20150119
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dar/dar-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       dar.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  getopt, bzip2, zlib
-PreReq:       getopt, bzip2, zlib
+BuildPreReq:  getopt, bzip2, zlib, gcrypt, gpg-error, lzo
+PreReq:       getopt, bzip2, zlib, gcrypt, gpg-error, lzo
 
 %description
     dar(1) is a shell command that backups directory trees and files.
@@ -76,6 +76,7 @@ PreReq:       getopt, bzip2, zlib
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgetopt" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \

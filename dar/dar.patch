@@ -1,53 +1,72 @@
 Index: configure
---- configure.orig	2007-08-06 09:30:06 +0200
-+++ configure	2007-08-06 09:32:42 +0200
-@@ -29720,23 +29720,7 @@
- }
- _ACEOF
- rm -f conftest.$ac_objext conftest$ac_exeext
--if { (ac_try="$ac_link"
--case "(($ac_try" in
--  *\"* | *\`* | *\\*) ac_try_echo=\$ac_try;;
--  *) ac_try_echo=$ac_try;;
--esac
--eval "echo \"\$as_me:$LINENO: $ac_try_echo\"") >&5
--  (eval "$ac_link") 2>conftest.er1
--  ac_status=$?
--  grep -v '^ *+' conftest.er1 >conftest.err
--  rm -f conftest.er1
--  cat conftest.err >&5
--  echo "$as_me:$LINENO: \$? = $ac_status" >&5
--  (exit $ac_status); } && {
--	 test -z "$ac_cxx_werror_flag" ||
--	 test ! -s conftest.err
--       } && test -s conftest$ac_exeext &&
--       $as_test_x conftest$ac_exeext; then
-+if true; then
+--- configure.orig	2015-01-18 17:47:26.000000000 +0100
++++ configure	2015-01-19 11:33:45.425664902 +0100
+@@ -21140,6 +21140,7 @@
+                                     #if HAVE_UNISTD_H
+                                     #include <unistd.h>
+                                     #endif
++                                    #include <getopt.h>
+                                     }
+ int
+ main ()
+@@ -21172,6 +21173,7 @@
+                                     #if HAVE_UNISTD_H
+                                     #include <unistd.h>
+                                     #endif
++                                    #include <getopt.h>
+                                     }
+ int
+ main ()
+@@ -22183,13 +22185,10 @@
+ 		                   #if HAVE_STDIO_H
+ 				   #include <stdio.h>
+ 				   #endif
+-                                   #if HAVE_GETOPT_H
+-                                   #include <getopt.h>
+-                                   #else
+                                    #if HAVE_UNISTD_H
+                                    #include <unistd.h>
+                                    #endif
+-                                   #endif
++                                   #include "getopt.h"
+                                    }
+ int
+ main ()
+@@ -22219,13 +22218,10 @@
+ 		                   #if HAVE_STDIO_H
+ 				   #include <stdio.h>
+ 				   #endif
+-                                   #if HAVE_GETOPT_H
+-                                   #include <getopt.h>
+-                                   #else
+                                    #if HAVE_UNISTD_H
+                                    #include <unistd.h>
+                                    #endif
+-                                   #endif
++                                   #include "getopt.h"
+                                    }
+ int
+ main ()
+Index: src/dar_suite/getopt_decision.h
+--- src/dar_suite/getopt_decision.h.orig	2013-08-25 19:09:49.000000000 +0200
++++ src/dar_suite/getopt_decision.h	2015-01-19 11:37:34.487195977 +0100
+@@ -29,18 +29,7 @@
  
- 		    { echo "$as_me:$LINENO: result: ok" >&5
- echo "${ECHO_T}ok" >&6; }
-@@ -29779,23 +29763,7 @@
- }
- _ACEOF
- rm -f conftest.$ac_objext conftest$ac_exeext
--if { (ac_try="$ac_link"
--case "(($ac_try" in
--  *\"* | *\`* | *\\*) ac_try_echo=\$ac_try;;
--  *) ac_try_echo=$ac_try;;
--esac
--eval "echo \"\$as_me:$LINENO: $ac_try_echo\"") >&5
--  (eval "$ac_link") 2>conftest.er1
--  ac_status=$?
--  grep -v '^ *+' conftest.er1 >conftest.err
--  rm -f conftest.er1
--  cat conftest.err >&5
--  echo "$as_me:$LINENO: \$? = $ac_status" >&5
--  (exit $ac_status); } && {
--	 test -z "$ac_cxx_werror_flag" ||
--	 test ! -s conftest.err
--       } && test -s conftest$ac_exeext &&
--       $as_test_x conftest$ac_exeext; then
-+if true; then
+ #include "../my_config.h"
  
- 		    local_have_getopt_long="yes"
+-#if HAVE_GETOPT_LONG
+- #if HAVE_GETOPT_IN_UNISTD_H
+-  #if HAVE_GETOPT_LONG_IN_UNISTD_H
+-    // we do not need to include <getopt.h>
+-  #else // we miss getopt_long but have getopt
+-    #include "my_getopt_long.h"
+-  #endif
+- #else // no getopt() in unistd.h
+-    // we assume that if unistd.h does not know getopt() it does nor know getopt_long()
+-  #include <getopt.h>
+- #endif
+-#endif
++#include "getopt.h"
  
+ #ifndef EOF
+ #define EOF -1
