@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_antlr}
-Release:      20140717
+Release:      20150119
 
 #   list of sources
 Source0:      http://www.antlr.org/download/antlr-%{V_antlr}-complete.jar
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog antlr = {
         version   = %{V_antlr}
         url       = http://www.antlr.org/download.html
-        regex     = antlr-(__VER__)-complete\.jar
+        regex     = antlr-(\d+\.\d+(?:\.\d+)?)-complete\.jar
     }
     prog antlr:antrlworks = {
         version   = %{V_antlrworks}
