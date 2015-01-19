@@ -32,7 +32,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      5.9.3
-Release:      20141005
+Release:      20150119
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       diffutils
     prog rcs = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/rcs/
-        regex     = rcs-(__VER__)\.tar\.gz
+        regex     = rcs-(__VER__)\.tar\.xz
     }
 
 %prep
