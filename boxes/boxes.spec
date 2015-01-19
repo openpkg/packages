@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
-Version:      1.1.1
-Release:      20121020
+Version:      1.1.2
+Release:      20150119
 
 #   list of sources
-Source0:      http://boxes.thomasjensen.com/download/boxes-%{version}.src.tar.gz
+Source0:      https://github.com/ascii-boxes/boxes/archive/v%{version}.tar.gz
 Patch0:       boxes.patch
 
 #   build information
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog boxes = {
         version   = %{version}
-        url       = http://boxes.thomasjensen.com/download.shtml
-        regex     = boxes-(__VER__)\.src\.tar.gz
+        url       = https://github.com/ascii-boxes/boxes/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
