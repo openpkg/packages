@@ -39,8 +39,8 @@ Source0:      http://switch.dl.sourceforge.net/dar/dar-%{version}.tar.gz
 Patch0:       dar.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  getopt, bzip2, zlib, gcrypt, gpg-error, lzo
 PreReq:       getopt, bzip2, zlib, gcrypt, gpg-error, lzo
 
@@ -80,6 +80,7 @@ PreReq:       getopt, bzip2, zlib, gcrypt, gpg-error, lzo
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/dar \
         --mandir=%{l_prefix}/man \
         --disable-thread-safe \
         --disable-dar-static \
@@ -91,7 +92,9 @@ PreReq:       getopt, bzip2, zlib, gcrypt, gpg-error, lzo
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/dar >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/dar/*'
 
 %files -f files
 
