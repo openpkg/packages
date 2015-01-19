@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      1.3.4
-Release:      20150118
+Release:      20150119
 
 #   list of sources
 Source0:      http://www.ginac.de/CLN/cln-%{version}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       gmp
     prog cln = {
         version   = %{version}
         url       = http://www.ginac.de/CLN/
-        regex     = cln-(__VER__)\.tar\.gz
+        regex     = cln-(__VER__)\.tar\.bz2
     }
 
 %prep
