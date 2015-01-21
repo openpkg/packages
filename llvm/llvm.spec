@@ -21,11 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_llvm      3.5.1
-%define       V_cfe       3.5.1
-%define       V_crt       3.5.1
-
 #   package information
 Name:         llvm
 Summary:      Low-Level Virtual Machine (LLVM)
@@ -36,18 +31,19 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      %{V_llvm}
-Release:      20150114
+Version:      3.5.1
+Release:      20150121
 
 #   list of sources
-Source0:      http://llvm.org/releases/%{version}/llvm-%{V_llvm}.src.tar.xz
-Source1:      http://llvm.org/releases/%{version}/cfe-%{V_cfe}.src.tar.xz
-Source2:      http://llvm.org/releases/%{version}/compiler-rt-%{V_crt}.src.tar.xz
+Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.src.tar.xz
+Source1:      http://llvm.org/releases/%{version}/cfe-%{version}.src.tar.xz
+Source2:      http://llvm.org/releases/%{version}/compiler-rt-%{version}.src.tar.xz
+Source3:      http://llvm.org/releases/%{version}/libcxx-%{version}.src.tar.xz
 Patch0:       llvm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  libexecinfo
 PreReq:       libexecinfo
 
@@ -69,17 +65,19 @@ PreReq:       libexecinfo
 
 %track
     prog llvm = {
-        version   = %{V_llvm}
+        version   = %{version}
         url       = http://llvm.org/releases/download.html
         regex     = llvm-(__VER__)\.src\.tar\.xz
     }
 
 %prep
-    %setup -q -n llvm-%{V_llvm}.src
-    %setup -q -n llvm-%{V_llvm}.src -T -D -a 1
-    %setup -q -n llvm-%{V_llvm}.src -T -D -a 2
-    mv cfe-%{V_cfe}.src tools/clang
-    mv compiler-rt-%{V_crt}.src projects/compiler-rt
+    %setup -q -n llvm-%{version}.src
+    %setup -q -n llvm-%{version}.src -T -D -a 1
+    %setup -q -n llvm-%{version}.src -T -D -a 2
+    %setup -q -n llvm-%{version}.src -T -D -a 3
+    mv cfe-%{version}.src tools/clang
+    mv compiler-rt-%{version}.src projects/compiler-rt
+    mv libcxx-%{version}.src projects/libcxx
     %patch -p0
 
 %build
