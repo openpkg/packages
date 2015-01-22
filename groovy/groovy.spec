@@ -22,8 +22,8 @@
 ##
 
 #   packaqge version
-%define       V_groovy 2.2.1
-%define       V_gant   1.8.1
+%define       V_groovy 2.4.0
+%define       V_gant   1.9.10
 
 #   package information
 Name:         groovy
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      BSD-style
 Version:      %{V_groovy}
-Release:      20131127
+Release:      20150122
 
 #   list of sources
-Source0:      http://dist.codehaus.org/groovy/distributions/groovy-binary-%{V_groovy}.zip
+Source0:      http://dl.bintray.com/groovy/maven/groovy-binary-%{V_groovy}.zip
 Source1:      http://dist.codehaus.org/gant/distributions/gant-%{V_gant}.zip
 
 #   build information
@@ -57,13 +57,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog groovy = {
         version   = %{V_groovy}
-        url       = http://dist.codehaus.org/groovy/distributions/
-        regex     = groovy-binary-(\d+\.\d+(\.\d+)*)\.(?:zip|tar\.gz)
+        url       = http://groovy.codehaus.org/Download
+        regex     = groovy-binary-(\d+\.\d+(\.\d+)*)\.zip
     }
     prog groovy:gant = {
         version   = %{V_gant}
-        url       = http://dist.codehaus.org/gant/distributions/
-        regex     = gant-(\d+\.\d+(\.\d+)*)_groovy-(\d+\.\d+(\.\d+)*)\.(?:zip|tar\.gz)
+        url       = http://gant.codehaus.org/Prepackaged+Distributions
+        regex     = gant-(\d+\.\d+\.\d+)\.zip
     }
 
 %prep
