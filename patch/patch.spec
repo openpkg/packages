@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Patching
 License:      GPL
-Version:      2.7.2
-Release:      20150121
+Version:      2.7.3
+Release:      20150123
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
