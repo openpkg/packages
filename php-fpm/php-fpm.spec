@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      PHP
-Version:      5.6.4
-Release:      20141222
+Version:      5.6.5
+Release:      20150123
 
 #   package options
 %option       with_bc                   no
@@ -122,6 +122,7 @@ Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar
 Source1:      php-fpm.conf
 Source2:      php-fpm.ini
 Source3:      rc.php-fpm
+Patch0:       php-fpm.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
@@ -263,6 +264,7 @@ PreReq:       tidy
 
 %prep
     %setup -q -n php-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;-i -a -n php5;-i -n php5;' \
         configure
