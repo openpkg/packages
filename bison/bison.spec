@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_ng       3.0.3
-%define       V_new      2.7.1
-%define       V_old      1.35
+%define       V_new       3.0.4
+%define       V_old1      2.7.1
+%define       V_old2      1.35
 
 #   package information
 Name:         bison
@@ -37,21 +37,20 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20150115
+Release:      20150124
 
 #   package options
-%option       with_ng    no
 %option       with_old   no
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
-Source1:      http://ftp.gnu.org/gnu/bison/bison-%{V_ng}.tar.gz
-Source2:      http://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
+Source1:      http://ftp.gnu.org/gnu/bison/bison-%{V_old1}.tar.gz
+Source2:      http://ftp.gnu.org/gnu/bison/bison-%{V_old2}.tar.gz
 Patch0:       bison.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, m4, make
-PreReq:       OpenPKG, openpkg >= 20100101, m4
+BuildPreReq:  OpenPKG, openpkg >= 20140101, m4, make
+PreReq:       OpenPKG, openpkg >= 20140101, m4
 Conflicts:    yacc
 
 %description
@@ -68,36 +67,51 @@ Conflicts:    yacc
     prog bison:new = {
         version   = %{V_new}
         url       = http://ftp.gnu.org/gnu/bison/
-        regex     = bison-(2.\d+(.\d+)*[a-z]?)\.tar\.gz
-    }
-    prog bison:ng = {
-        version   = %{V_ng}
-        url       = http://ftp.gnu.org/gnu/bison/
         regex     = bison-(3.\d+(.\d+)*[a-z]?)\.tar\.gz
     }
-    prog bison:old = {
-        version   = %{V_old}
+    prog bison:old1 = {
+        version   = %{V_old1}
+        url       = http://ftp.gnu.org/gnu/bison/
+        regex     = bison-(2.\d+(.\d+)*[a-z]?)\.tar\.gz
+    }
+    prog bison:old2 = {
+        version   = %{V_old2}
         url       = http://ftp.gnu.org/gnu/bison/
         regex     = bison-(1\.3\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -c -n bison-%{V_new}
+    %setup -q -c
     %patch -p0 -d bison-%{V_new}
+%if "%{with_old}" == "yes"
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %{l_shtool} subst \
         -e 's;ac_config_files.*etc/bench\.pl";;' \
-        bison-%{V_new}/configure
+        bison-%{V_old1}/configure
     %{l_shtool} subst \
         -e 's;^\( *SUBDIRS = .*\) examples\(.*\)$;\1\2;' \
         -e 's;^\( *SUBDIRS = .*\) tests\(.*\)$;\1\2;' \
         -e 's;^\( *SUBDIRS = .*\) etc\(.*\)$;\1\2;' \
-        bison-%{V_new}/Makefile.in
-    touch bison-%{V_new}/doc/bison.1
+        bison-%{V_old1}/Makefile.in
+    touch bison-%{V_old1}/doc/bison.1
+%endif
 
 %build
     ( cd bison-%{V_new}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      GREP="grep" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --infodir=%{l_prefix}/info \
+          --datadir=%{l_prefix}/share/bison \
+          --disable-nls
+      %{l_make} -f Makefile %{l_mflags}
+    ) || exit $?
+%if "%{with_old}" == "yes"
+    ( cd bison-%{V_old1}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CONFIG_SHELL="%{l_bash}" \
@@ -106,11 +120,11 @@ Conflicts:    yacc
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
           --infodir=%{l_prefix}/info \
+          --datadir=%{l_prefix}/share/bison/old \
           --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?
-%if "%{with_ng}" == "yes"
-    ( cd bison-%{V_ng}
+    ( cd bison-%{V_old2}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       GREP="grep" \
@@ -118,47 +132,36 @@ Conflicts:    yacc
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
           --infodir=%{l_prefix}/info \
-          --disable-nls
-      %{l_make} -f Makefile %{l_mflags}
-    ) || exit $?
-%endif
-%if "%{with_old}" == "yes"
-    ( cd bison-%{V_old}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      GREP="grep" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --mandir=%{l_prefix}/man \
-          --infodir=%{l_prefix}/info \
+          --datadir=%{l_prefix}/share/bison/old2 \
           --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?
 %endif
 
 %install
-%if "%{with_ng}" == "yes"
-    ( cd bison-%{V_ng}
-      %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-      mv $RPM_BUILD_ROOT%{l_prefix}/bin/bison \
-         $RPM_BUILD_ROOT%{l_prefix}/bin/bison-ng
-      mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison.1 \
-         $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison-ng.1
-    ) || exit $?
-%endif
 %if "%{with_old}" == "yes"
-    ( cd bison-%{V_old}
+    ( cd bison-%{V_old1}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       mv $RPM_BUILD_ROOT%{l_prefix}/bin/bison \
          $RPM_BUILD_ROOT%{l_prefix}/bin/bison-old
       mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison.1 \
          $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison-old.1
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/info/*
+    ) || exit $?
+    ( cd bison-%{V_old2}
+      %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+      mv $RPM_BUILD_ROOT%{l_prefix}/bin/bison \
+         $RPM_BUILD_ROOT%{l_prefix}/bin/bison-old2
+      mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison.1 \
+         $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison-old2.1
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/info/*
     ) || exit $?
 %endif
     ( cd bison-%{V_new}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
