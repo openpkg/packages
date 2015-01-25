@@ -72,7 +72,7 @@ PreReq:       apache-php::with_pgsql = yes
     prog roundcube = {
         version   = %{version}
         url       = http://roundcube.net/download/
-        regex     = roundcubemail-(__VER__)\.tar\.gz
+        regex     = roundcubemail-(\d+\.\d+(?:\.\d+)*)\.tar\.gz
     }
 
 %prep
