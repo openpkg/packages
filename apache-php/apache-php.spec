@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      5.6.5
-Release:      20150123
+Release:      20150126
 
 #   package options
 %option       with_bc                   no
@@ -70,6 +70,7 @@ Release:      20150123
 %option       with_openldapsasl         no
 %option       with_pear                 no
 %option       with_pgsql                no
+%option       with_phar                 no
 %option       with_posix                no
 %option       with_sendmail             no
 %option       with_session              no
@@ -496,6 +497,11 @@ PreReq:       gmp
         --with-pear=%{l_prefix}/lib/php \
 %else
         --without-pear \
+%endif
+%if "%{with_phar}" == "yes"
+        --enable-phar \
+%else
+        --disable-phar \
 %endif
 %if "%{with_sockets}" == "yes"
         --enable-sockets \
