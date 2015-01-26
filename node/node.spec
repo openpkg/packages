@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_node  0.10.35
+%define       V_node  0.10.36
 %define       V_npm   2.3.0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_node}
-Release:      20150122
+Release:      20150126
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.gz
