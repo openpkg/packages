@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   2.0.0rc1
-%define       V_dist   2.0.0-rc.1
+%define       V_opkg   2.0.0
+%define       V_dist   2.0.0
 
 #   package information
 Name:         etcd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_opkg}
-Release:      20150114
+Release:      20150204
 
 #   list of sources
 Source0:      https://github.com/coreos/etcd/archive/v%{V_dist}.tar.gz
@@ -63,7 +63,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %prep
     %setup -q -n etcd-%{V_dist}
-    %setup -q -n etcd-%{V_dist} -T -D -a 1
     %patch -p0
 
 %build
@@ -82,7 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        bin/etcd bin/etcd-migrate bin/etcdctl \
+        bin/etcd bin/etcd-migrate bin/etcdctl bin/etcd-dump-logs \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
