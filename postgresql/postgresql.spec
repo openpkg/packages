@@ -37,7 +37,7 @@
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
 %define       V_pgxnode         0.7.2
-%define       V_plv8            1.4.2
+%define       V_plv8            1.4.3
 
 #   package information
 Name:         postgresql
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20141219
+Release:      20150204
 
 #   package options
 %option       with_server       yes
