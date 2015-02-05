@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      5.10.1
-Release:      20150122
+Version:      5.11.0
+Release:      20150205
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
