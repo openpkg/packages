@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      1.9a
-Release:      20140223
+Release:      20150206
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/tmux/tmux-%{version}.tar.gz
+Source1:      tmux.conf
 Patch0:       tmux.patch
 
 #   build information
@@ -63,23 +64,30 @@ PreReq:       libevent
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -Wno-pointer-sign" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/tmux
     %{l_make} %{l_mflags -O} \
         PREFIX="%{l_prefix}"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tmux \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
         tmux $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE tmux.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/tmux/
     %{l_shtool} install -c -m 644 \
+        -e 's;@SYSCONFDIR@;%{l_prefix}/etc/tmux;g' \
         tmux.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/tmux/*'
 
 %files -f files
 
