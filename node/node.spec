@@ -142,7 +142,7 @@ PreReq:       openssl, libexecinfo, zlib
         cd %{version}
         rm -rf deps/npm/node_modules/node-gyp/gyp/test
         find . ! \( -name "*.h" -o -name "*.gypi" \) -type f -print | xargs rm -f >/dev/null 2>&1 || true
-        find . -type d -print | xargs rmdir >/dev/null 2>&1 || true
+        find . -type d -depth -print | xargs rmdir >/dev/null 2>&1 || true
         echo "9" >installVersion
     ) || exit $?
 
