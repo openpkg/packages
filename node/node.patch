@@ -1,6 +1,6 @@
 Index: common.gypi
 --- common.gypi.orig	2015-02-06 21:04:23.000000000 +0100
-+++ common.gypi	2015-02-07 10:09:21.364034826 +0100
++++ common.gypi	2015-02-07 14:26:23.684559711 +0100
 @@ -172,7 +172,7 @@
          'ldflags': [ '-pthread' ],
        }],
@@ -22,7 +22,7 @@ Index: common.gypi
          },
 Index: configure
 --- configure.orig	2015-02-06 21:04:23.000000000 +0100
-+++ configure	2015-02-07 10:09:21.374027018 +0100
++++ configure	2015-02-07 14:26:23.684559711 +0100
 @@ -657,9 +657,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
@@ -37,7 +37,7 @@ Index: configure
  
 Index: deps/npm/lib/build.js
 --- deps/npm/lib/build.js.orig	2015-01-16 08:01:13.000000000 +0100
-+++ deps/npm/lib/build.js	2015-02-07 10:09:21.374027018 +0100
++++ deps/npm/lib/build.js	2015-02-07 14:26:23.684559711 +0100
 @@ -211,7 +211,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
@@ -49,7 +49,7 @@ Index: deps/npm/lib/build.js
    // make sure that the mans are unique.
 Index: deps/npm/lib/cache/add-local-tarball.js
 --- deps/npm/lib/cache/add-local-tarball.js.orig	2015-01-16 08:01:13.000000000 +0100
-+++ deps/npm/lib/cache/add-local-tarball.js	2015-02-07 10:09:21.374027018 +0100
++++ deps/npm/lib/cache/add-local-tarball.js	2015-02-07 14:26:23.684559711 +0100
 @@ -167,7 +167,7 @@
        if (er) return cb(er)
        var read = fs.createReadStream(tgz)
@@ -61,7 +61,7 @@ Index: deps/npm/lib/cache/add-local-tarball.js
  
 Index: deps/npm/lib/cache/add-local.js
 --- deps/npm/lib/cache/add-local.js.orig	2015-01-16 08:01:13.000000000 +0100
-+++ deps/npm/lib/cache/add-local.js	2015-02-07 10:09:21.374027018 +0100
++++ deps/npm/lib/cache/add-local.js	2015-02-07 14:26:23.684559711 +0100
 @@ -97,9 +97,7 @@
              return cb(er)
            }
@@ -75,7 +75,7 @@ Index: deps/npm/lib/cache/add-local.js
      })
 Index: deps/npm/lib/cache/add-remote-git.js
 --- deps/npm/lib/cache/add-remote-git.js.orig	2015-01-16 08:01:13.000000000 +0100
-+++ deps/npm/lib/cache/add-remote-git.js	2015-02-07 10:09:21.374027018 +0100
++++ deps/npm/lib/cache/add-remote-git.js	2015-02-07 14:26:23.684559711 +0100
 @@ -70,16 +70,7 @@
      // the templates, creating it (and setting its permissions) if necessary.
      mkdir(templates, function (er) {
@@ -111,7 +111,7 @@ Index: deps/npm/lib/cache/add-remote-git.js
      }
 Index: deps/npm/lib/cache/get-stat.js
 --- deps/npm/lib/cache/get-stat.js.orig	2015-01-16 08:01:13.000000000 +0100
-+++ deps/npm/lib/cache/get-stat.js	2015-02-07 10:09:21.374027018 +0100
++++ deps/npm/lib/cache/get-stat.js	2015-02-07 14:26:23.693857750 +0100
 @@ -66,9 +66,6 @@
  
      if (!made) return cb(er, cacheStat)
@@ -125,7 +125,7 @@ Index: deps/npm/lib/cache/get-stat.js
  }
 Index: deps/v8/src/base/platform/platform-freebsd.cc
 --- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-02-06 21:04:23.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2015-02-07 10:28:35.995630532 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2015-02-07 14:27:36.073864357 +0100
 @@ -122,10 +122,10 @@
  
  
@@ -152,10 +152,37 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  }
  
  
+@@ -188,7 +188,7 @@
+   void* reservation = mmap(OS::GetRandomMmapAddr(),
+                            request_size,
+                            PROT_NONE,
+-                           MAP_PRIVATE | MAP_ANON | MAP_NORESERVE,
++                           MAP_PRIVATE | MAP_ANON,
+                            kMmapFd,
+                            kMmapFdOffset);
+   if (reservation == MAP_FAILED) return;
+@@ -260,7 +260,7 @@
+   void* result = mmap(OS::GetRandomMmapAddr(),
+                       size,
+                       PROT_NONE,
+-                      MAP_PRIVATE | MAP_ANON | MAP_NORESERVE,
++                      MAP_PRIVATE | MAP_ANON,
+                       kMmapFd,
+                       kMmapFdOffset);
+ 
+@@ -288,7 +288,7 @@
+   return mmap(base,
+               size,
+               PROT_NONE,
+-              MAP_PRIVATE | MAP_ANON | MAP_NORESERVE | MAP_FIXED,
++              MAP_PRIVATE | MAP_ANON | MAP_FIXED,
+               kMmapFd,
+               kMmapFdOffset) != MAP_FAILED;
+ }
 Index: deps/v8/src/base/platform/platform-posix.cc
 --- deps/v8/src/base/platform/platform-posix.cc.orig	2015-02-06 21:04:23.000000000 +0100
-+++ deps/v8/src/base/platform/platform-posix.cc	2015-02-07 10:30:55.193848392 +0100
-@@ -328,7 +332,7 @@
++++ deps/v8/src/base/platform/platform-posix.cc	2015-02-07 14:26:23.693857750 +0100
+@@ -328,7 +328,7 @@
  #elif V8_OS_ANDROID
    return static_cast<int>(gettid());
  #else
@@ -166,7 +193,7 @@ Index: deps/v8/src/base/platform/platform-posix.cc
  
 Index: lib/module.js
 --- lib/module.js.orig	2015-02-06 21:04:23.000000000 +0100
-+++ lib/module.js	2015-02-07 10:09:21.374027018 +0100
++++ lib/module.js	2015-02-07 14:26:23.693857750 +0100
 @@ -512,7 +512,10 @@
      var homeDir = process.env.HOME;
    }
@@ -181,7 +208,7 @@ Index: lib/module.js
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: tools/install.py
 --- tools/install.py.orig	2015-02-06 21:04:23.000000000 +0100
-+++ tools/install.py	2015-02-07 10:09:21.374027018 +0100
++++ tools/install.py	2015-02-07 14:26:23.693857750 +0100
 @@ -135,11 +135,6 @@
    # behave similarly for systemtap
    action(['src/node.stp'], 'share/systemtap/tapset/')
@@ -194,3 +221,31 @@ Index: tools/install.py
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
    action([
+Index: deps/v8/build/toolchain.gypi
+--- deps/v8/build/toolchain.gypi.orig	2015-02-06 21:04:23.000000000 +0100
++++ deps/v8/build/toolchain.gypi	2015-02-07 14:47:46.864261321 +0100
+@@ -538,12 +538,6 @@
+       ['OS=="solaris"', {
+         'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
+       }],
+-      ['OS=="freebsd" or OS=="openbsd"', {
+-        'cflags': [ '-I/usr/local/include' ],
+-      }],
+-      ['OS=="netbsd"', {
+-        'cflags': [ '-I/usr/pkg/include' ],
+-      }],
+     ],  # conditions
+     'configurations': {
+       # Abstract configuration for v8_optimized_debug == 0.
+Index: src/node_internals.h
+--- src/node_internals.h.orig	2015-02-06 21:04:23.000000000 +0100
++++ src/node_internals.h	2015-02-07 14:50:40.647221585 +0100
+@@ -112,6 +112,8 @@
+ # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
+ #endif
+ 
++# undef MUST_USE_RESULT
++# undef NO_RETURN
+ #if defined(__GNUC__) && __GNUC__ >= 4
+ # define MUST_USE_RESULT __attribute__((warn_unused_result))
+ # define NO_RETURN __attribute__((noreturn))
