@@ -130,17 +130,19 @@ PreReq:       openssl, libexecinfo, zlib
 
     #   post-installation strip-down
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/dtrace
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/systemtap
 
     #   provide an unpacked verson of the Node sources
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
         %{l_gzip} -d -c %{SOURCE0} | %{l_tar} xf -
         mv node-v%{version} %{version}
         cd %{version}
         rm -rf deps/npm/node_modules/node-gyp/gyp/test
+        find . ! \( -name "*.h" -o -name "*.gypi" \) -type f -print | xargs rm -f >/dev/null 2>&1 || true
+        find . -type d -print | xargs rmdir >/dev/null 2>&1 || true
         echo "9" >installVersion
     ) || exit $?
 
