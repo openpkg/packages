@@ -31,17 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      AGPL
-Version:      2.0.8
-Release:      20140727
+Version:      2.0.12
+Release:      20150207
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/burp/burp-%{version}.tar.bz2
+Patch0:       burp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  zlib, librsync, ncurses, libiconv
-PreReq:       zlib, librsync, ncurses, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  zlib, librsync, ncurses, libiconv, uthash
+PreReq:       zlib, librsync, ncurses, libiconv, uthash
 
 %description
     Burp is a network backup and restore program. It uses librsyncync
@@ -57,8 +58,12 @@ PreReq:       zlib, librsync, ncurses, libiconv
 
 %prep
     %setup -q -n burp
+    %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;#!/bin/bash;#!%{l_bash};' \
+        configs/install
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
