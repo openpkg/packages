@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_node  0.10.36
+%define       V_node  0.12.0
 %define       V_npm   2.3.0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_node}
-Release:      20150126
+Release:      20150207
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.gz
@@ -87,6 +87,7 @@ PreReq:       openssl, libexecinfo, zlib
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
     includes="-I`pwd`/deps/uv/src"
+    includes="$includes -I`pwd`/deps/v8"
     includes="$includes -I`pwd`/deps/v8/src"
     includes="$includes -I`pwd`/deps/v8/include"
     includes="$includes -I`pwd`/deps/cares/include"
