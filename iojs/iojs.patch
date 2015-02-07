@@ -1,7 +1,7 @@
 Index: common.gypi
---- common.gypi.orig	2015-01-14 05:31:29.000000000 +0100
-+++ common.gypi	2015-01-14 13:48:57.916215480 +0100
-@@ -190,7 +190,7 @@
+--- common.gypi.orig	2015-02-03 23:13:21.000000000 +0100
++++ common.gypi	2015-02-07 10:12:46.384408784 +0100
+@@ -197,7 +197,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android"', {
@@ -10,7 +10,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++0x' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -241,9 +241,6 @@
+@@ -248,9 +248,6 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -21,9 +21,9 @@ Index: common.gypi
            ],
          },
 Index: configure
---- configure.orig	2015-01-14 05:31:29.000000000 +0100
-+++ configure	2015-01-14 13:48:57.916215480 +0100
-@@ -571,9 +571,9 @@
+--- configure.orig	2015-02-03 23:13:21.000000000 +0100
++++ configure	2015-02-07 10:12:46.394521522 +0100
+@@ -616,9 +616,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
    if options.shared_v8_libname:
@@ -36,8 +36,8 @@ Index: configure
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2015-01-02 07:46:11.000000000 +0100
-+++ deps/npm/lib/build.js	2015-01-14 13:48:57.916215480 +0100
+--- deps/npm/lib/build.js.orig	2015-02-06 10:00:27.000000000 +0100
++++ deps/npm/lib/build.js	2015-02-07 10:12:46.394521522 +0100
 @@ -211,7 +211,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
@@ -48,8 +48,8 @@ Index: deps/npm/lib/build.js
  
    // make sure that the mans are unique.
 Index: deps/npm/lib/cache/add-local-tarball.js
---- deps/npm/lib/cache/add-local-tarball.js.orig	2015-01-02 07:46:11.000000000 +0100
-+++ deps/npm/lib/cache/add-local-tarball.js	2015-01-14 13:48:57.926367608 +0100
+--- deps/npm/lib/cache/add-local-tarball.js.orig	2015-02-06 10:00:27.000000000 +0100
++++ deps/npm/lib/cache/add-local-tarball.js	2015-02-07 10:12:46.394521522 +0100
 @@ -167,7 +167,7 @@
        if (er) return cb(er)
        var read = fs.createReadStream(tgz)
@@ -60,8 +60,8 @@ Index: deps/npm/lib/cache/add-local-tarball.js
      })
  
 Index: deps/npm/lib/cache/add-local.js
---- deps/npm/lib/cache/add-local.js.orig	2015-01-02 07:46:11.000000000 +0100
-+++ deps/npm/lib/cache/add-local.js	2015-01-14 13:48:57.926367608 +0100
+--- deps/npm/lib/cache/add-local.js.orig	2015-02-06 10:00:27.000000000 +0100
++++ deps/npm/lib/cache/add-local.js	2015-02-07 10:12:46.404035371 +0100
 @@ -97,9 +97,7 @@
              return cb(er)
            }
@@ -74,9 +74,9 @@ Index: deps/npm/lib/cache/add-local.js
        })
      })
 Index: deps/npm/lib/cache/add-remote-git.js
---- deps/npm/lib/cache/add-remote-git.js.orig	2015-01-02 07:46:11.000000000 +0100
-+++ deps/npm/lib/cache/add-remote-git.js	2015-01-14 13:48:57.926367608 +0100
-@@ -69,16 +69,7 @@
+--- deps/npm/lib/cache/add-remote-git.js.orig	2015-02-06 10:00:27.000000000 +0100
++++ deps/npm/lib/cache/add-remote-git.js	2015-02-07 10:12:46.404035371 +0100
+@@ -70,16 +70,7 @@
      // the templates, creating it (and setting its permissions) if necessary.
      mkdir(templates, function (er) {
        if (er) return cb(er)
@@ -94,7 +94,7 @@ Index: deps/npm/lib/cache/add-remote-git.js
      })
    })
  }
-@@ -158,14 +149,7 @@
+@@ -159,14 +150,7 @@
              return cb(er)
            }
  
@@ -110,9 +110,9 @@ Index: deps/npm/lib/cache/add-remote-git.js
        }
      }
 Index: deps/npm/lib/cache/get-stat.js
---- deps/npm/lib/cache/get-stat.js.orig	2015-01-02 07:46:11.000000000 +0100
-+++ deps/npm/lib/cache/get-stat.js	2015-01-14 13:48:57.926367608 +0100
-@@ -58,9 +58,6 @@
+--- deps/npm/lib/cache/get-stat.js.orig	2015-02-06 10:00:27.000000000 +0100
++++ deps/npm/lib/cache/get-stat.js	2015-02-07 10:12:46.404035371 +0100
+@@ -66,9 +66,6 @@
  
      if (!made) return cb(er, cacheStat)
  
@@ -124,8 +124,8 @@ Index: deps/npm/lib/cache/get-stat.js
    }
  }
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-01-14 05:31:29.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2015-01-14 14:30:17.886451781 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-02-03 23:13:21.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2015-02-07 10:12:46.404035371 +0100
 @@ -26,6 +26,7 @@
  #include <strings.h>    // index
  
@@ -135,8 +135,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: lib/module.js
---- lib/module.js.orig	2015-01-14 05:31:29.000000000 +0100
-+++ lib/module.js	2015-01-14 13:48:57.926367608 +0100
+--- lib/module.js.orig	2015-02-03 23:13:21.000000000 +0100
++++ lib/module.js	2015-02-07 10:12:46.404035371 +0100
 @@ -498,7 +498,10 @@
      var homeDir = process.env.HOME;
    }
@@ -150,8 +150,8 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: tools/install.py
---- tools/install.py.orig	2015-01-14 05:31:29.000000000 +0100
-+++ tools/install.py	2015-01-14 13:48:57.926367608 +0100
+--- tools/install.py.orig	2015-02-03 23:13:21.000000000 +0100
++++ tools/install.py	2015-02-07 10:12:46.404035371 +0100
 @@ -149,10 +149,7 @@
    # behave similarly for systemtap
    action(['src/node.stp'], 'share/systemtap/tapset/')

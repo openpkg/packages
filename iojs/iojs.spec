@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_iojs  1.1.0
-%define       V_npm   2.3.0
+%define       V_npm   2.5.1
 
 #   package information
 Name:         iojs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_iojs}
-Release:      20150205
+Release:      20150207
 
 #   list of sources
 Source0:      https://iojs.org/dist/v%{V_iojs}/iojs-v%{V_iojs}.tar.xz
