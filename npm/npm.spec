@@ -45,7 +45,7 @@ Patch0:       npm.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+PreReq:       OpenPKG, openpkg >= 20140101, node, python
 
 %description
     NPM is the package manager for Node.js and IO.js.
