@@ -1,6 +1,6 @@
 Index: common.gypi
 --- common.gypi.orig	2015-02-03 23:13:21.000000000 +0100
-+++ common.gypi	2015-02-07 10:12:46.384408784 +0100
++++ common.gypi	2015-02-08 11:22:26.996694795 +0100
 @@ -197,7 +197,7 @@
          'ldflags': [ '-pthread' ],
        }],
@@ -22,7 +22,7 @@ Index: common.gypi
          },
 Index: configure
 --- configure.orig	2015-02-03 23:13:21.000000000 +0100
-+++ configure	2015-02-07 10:12:46.394521522 +0100
++++ configure	2015-02-08 11:22:26.996694795 +0100
 @@ -616,9 +616,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
@@ -35,97 +35,25 @@ Index: configure
    if options.shared_v8_includes:
      o['include_dirs'] += [options.shared_v8_includes]
  
-Index: deps/npm/lib/build.js
---- deps/npm/lib/build.js.orig	2015-02-06 10:00:27.000000000 +0100
-+++ deps/npm/lib/build.js	2015-02-07 10:12:46.394521522 +0100
-@@ -211,7 +211,7 @@
- function linkMans (pkg, folder, parent, gtop, cb) {
-   if (!pkg.man || !gtop || process.platform === "win32") return cb()
- 
--  var manRoot = path.resolve(npm.config.get("prefix"), "share", "man")
-+  var manRoot = path.resolve(npm.config.get("prefix"), "man")
-   log.verbose("linkMans", "man files are", pkg.man, "in", manRoot)
- 
-   // make sure that the mans are unique.
-Index: deps/npm/lib/cache/add-local-tarball.js
---- deps/npm/lib/cache/add-local-tarball.js.orig	2015-02-06 10:00:27.000000000 +0100
-+++ deps/npm/lib/cache/add-local-tarball.js	2015-02-07 10:12:46.394521522 +0100
-@@ -167,7 +167,7 @@
-       if (er) return cb(er)
-       var read = fs.createReadStream(tgz)
-       var write = writeStream(target, { mode: npm.modes.file })
--      var fin = cs.uid && cs.gid ? chown : done
-+      var fin = cs.uid && cs.gid ? done : done
-       read.on("error", cb).pipe(write).on("error", cb).on("close", fin)
-     })
- 
-Index: deps/npm/lib/cache/add-local.js
---- deps/npm/lib/cache/add-local.js.orig	2015-02-06 10:00:27.000000000 +0100
-+++ deps/npm/lib/cache/add-local.js	2015-02-07 10:12:46.404035371 +0100
-@@ -97,9 +97,7 @@
-             return cb(er)
-           }
- 
--          if (!cs || isNaN(cs.uid) || isNaN(cs.gid)) wrapped()
--
--          chownr(made || tgz, cs.uid, cs.gid, wrapped)
-+          wrapped()
-         })
-       })
-     })
-Index: deps/npm/lib/cache/add-remote-git.js
---- deps/npm/lib/cache/add-remote-git.js.orig	2015-02-06 10:00:27.000000000 +0100
-+++ deps/npm/lib/cache/add-remote-git.js	2015-02-07 10:12:46.404035371 +0100
-@@ -70,16 +70,7 @@
-     // the templates, creating it (and setting its permissions) if necessary.
-     mkdir(templates, function (er) {
-       if (er) return cb(er)
--
--      // Ensure that both the template and remotes directories have the correct
--      // permissions.
--      fs.chown(templates, st.uid, st.gid, function (er) {
--        if (er) return cb(er)
--
--        fs.chown(remotes, st.uid, st.gid, function (er) {
--          cb(er, st)
--        })
--      })
-+      cb(undefined, st);
-     })
-   })
- }
-@@ -159,14 +150,7 @@
-             return cb(er)
-           }
- 
--          chownr(p, cs.uid, cs.gid, function (er) {
--            if (er) {
--              log.error("Failed to change folder ownership under npm cache for %s", p)
--              return cb(er)
--            }
--
-             resolveHead(p, u, co, origUrl, cb)
--          })
-         })
-       }
-     }
-Index: deps/npm/lib/cache/get-stat.js
---- deps/npm/lib/cache/get-stat.js.orig	2015-02-06 10:00:27.000000000 +0100
-+++ deps/npm/lib/cache/get-stat.js	2015-02-07 10:12:46.404035371 +0100
-@@ -66,9 +66,6 @@
- 
-     if (!made) return cb(er, cacheStat)
- 
--    // ensure that the ownership is correct.
--    chownr(made, cacheStat.uid, cacheStat.gid, function (er) {
--      return cb(er, cacheStat)
--    })
-+    return cb(undefined, cacheStat)
-   }
- }
+Index: deps/v8/build/toolchain.gypi
+--- deps/v8/build/toolchain.gypi.orig	2015-02-03 23:13:21.000000000 +0100
++++ deps/v8/build/toolchain.gypi	2015-02-08 11:22:27.005816695 +0100
+@@ -857,12 +857,6 @@
+       ['OS=="solaris"', {
+         'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
+       }],
+-      ['OS=="freebsd" or OS=="openbsd"', {
+-        'cflags': [ '-I/usr/local/include' ],
+-      }],
+-      ['OS=="netbsd"', {
+-        'cflags': [ '-I/usr/pkg/include' ],
+-      }],
+     ],  # conditions
+     'configurations': {
+       # Abstract configuration for v8_optimized_debug == 0.
 Index: deps/v8/src/base/platform/platform-freebsd.cc
 --- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-02-03 23:13:21.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2015-02-07 10:12:46.404035371 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2015-02-08 11:22:27.005816695 +0100
 @@ -26,6 +26,7 @@
  #include <strings.h>    // index
  
@@ -134,24 +62,107 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  
  #undef MAP_TYPE
  
+Index: lib/dns.js
+--- lib/dns.js.orig	2015-02-03 23:13:21.000000000 +0100
++++ lib/dns.js	2015-02-08 11:22:27.005816695 +0100
+@@ -137,6 +137,10 @@
+   req.hostname = hostname;
+   req.oncomplete = onlookup;
+ 
++  /*  FreeBSD getaddrinfo(3) knows AI_V4MAPPED, but dislikes it  */
++  if (process.platform === "freebsd")
++      hints &= ~(exports.V4MAPPED);
++
+   var err = cares.getaddrinfo(req, hostname, family, hints);
+   if (err) {
+     callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
 --- lib/module.js.orig	2015-02-03 23:13:21.000000000 +0100
-+++ lib/module.js	2015-02-07 10:12:46.404035371 +0100
++++ lib/module.js	2015-02-08 11:22:27.005816695 +0100
 @@ -498,7 +498,10 @@
      var homeDir = process.env.HOME;
    }
  
 -  var paths = [path.resolve(process.execPath, '..', '..', 'lib', 'node')];
 +  var paths = [
-+      path.resolve(process.execPath, '..', '..', 'lib', 'node_modules'),
-+      path.resolve(process.execPath, '..', '..', 'lib', 'node')
++      path.resolve(process.execPath, '..', '..', 'lib', 'node', 'usr', 'node_modules'),
++      path.resolve(process.execPath, '..', '..', 'lib', 'node', 'pkg', 'node_modules')
 +  ];
  
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
+Index: src/node_internals.h
+--- src/node_internals.h.orig	2015-02-03 23:13:21.000000000 +0100
++++ src/node_internals.h	2015-02-08 11:22:27.005816695 +0100
+@@ -90,6 +90,8 @@
+ # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
+ #endif
+ 
++# undef MUST_USE_RESULT
++# undef NO_RETURN
+ #if defined(__GNUC__) && __GNUC__ >= 4
+ # define MUST_USE_RESULT __attribute__((warn_unused_result))
+ # define NO_RETURN __attribute__((noreturn))
+Index: src/util.h
+--- src/util.h.orig	2015-02-03 23:13:21.000000000 +0100
++++ src/util.h	2015-02-08 11:23:17.945685728 +0100
+@@ -9,15 +9,19 @@
+ 
+ namespace node {
+ 
++#undef  FIXED_ONE_BYTE_STRING
+ #define FIXED_ONE_BYTE_STRING(isolate, string)                                \
+   (node::OneByteString((isolate), (string), sizeof(string) - 1))
+ 
++#undef DISALLOW_COPY_AND_ASSIGN
+ #define DISALLOW_COPY_AND_ASSIGN(TypeName)                                    \
+   void operator=(const TypeName&) = delete;                                   \
+   void operator=(TypeName&&) = delete;                                        \
+   TypeName(const TypeName&) = delete;                                         \
+   TypeName(TypeName&&) = delete
+ 
++#undef ASSERT
++#undef CHECK
+ #if defined(NDEBUG)
+ # define ASSERT(expression)
+ # define CHECK(expression)                                                    \
+@@ -29,6 +33,12 @@
+ # define CHECK(expression)   assert(expression)
+ #endif
+ 
++#undef ASSERT_EQ
++#undef ASSERT_GE
++#undef ASSERT_GT
++#undef ASSERT_LE
++#undef ASSERT_LT
++#undef ASSERT_NE
+ #define ASSERT_EQ(a, b) ASSERT((a) == (b))
+ #define ASSERT_GE(a, b) ASSERT((a) >= (b))
+ #define ASSERT_GT(a, b) ASSERT((a) > (b))
+@@ -36,13 +46,20 @@
+ #define ASSERT_LT(a, b) ASSERT((a) < (b))
+ #define ASSERT_NE(a, b) ASSERT((a) != (b))
+ 
++#undef  CHECK_EQ
+ #define CHECK_EQ(a, b) CHECK((a) == (b))
++#undef  CHECK_GE
+ #define CHECK_GE(a, b) CHECK((a) >= (b))
++#undef  CHECK_GT
+ #define CHECK_GT(a, b) CHECK((a) > (b))
++#undef  CHECK_LE
+ #define CHECK_LE(a, b) CHECK((a) <= (b))
++#undef  CHECK_LT
+ #define CHECK_LT(a, b) CHECK((a) < (b))
++#undef  CHECK_NE
+ #define CHECK_NE(a, b) CHECK((a) != (b))
+ 
++#undef  UNREACHABLE
+ #define UNREACHABLE() abort()
+ 
+ // The helper is for doing safe downcasts from base types to derived types.
 Index: tools/install.py
 --- tools/install.py.orig	2015-02-03 23:13:21.000000000 +0100
-+++ tools/install.py	2015-02-07 10:12:46.404035371 +0100
++++ tools/install.py	2015-02-08 11:22:27.015511851 +0100
 @@ -149,10 +149,7 @@
    # behave similarly for systemtap
    action(['src/node.stp'], 'share/systemtap/tapset/')

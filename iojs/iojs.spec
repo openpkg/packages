@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_iojs  1.1.0
-%define       V_npm   2.5.1
-
 #   package information
 Name:         iojs
 Summary:      IO.js JavaScript Server
@@ -35,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      %{V_iojs}
-Release:      20150207
+Version:      1.1.0
+Release:      20150208
 
 #   list of sources
-Source0:      https://iojs.org/dist/v%{V_iojs}/iojs-v%{V_iojs}.tar.xz
-Source1:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
+Source0:      https://iojs.org/dist/v%{version}/iojs-v%{version}.tar.xz
 Patch0:       iojs.patch
 
 #   build information
@@ -58,35 +53,17 @@ Provides:     node
     development process.
 
 %track
-    prog iojs:iojs = {
-        version   = %{V_iojs}
+    prog iojs = {
+        version   = %{version}
         url       = https://iojs.org/dist/
         regex     = v(__VER__)/
     }
-    prog iojs:npm = {
-        version   = %{V_npm}
-        url       = https://github.com/npm/npm/releases
-        regex     = v(__VER__)\.tar\.gz
-    }
 
 %prep
-    %setup -q -n iojs-v%{V_iojs}
-    %setup -q -n iojs-v%{V_iojs} -T -D -a 1
-    rm -rf deps/npm
-    mv npm-%{V_npm} deps/npm
+    %setup -q -n iojs-v%{version}
     %patch -p0
 
 %build
-    #   ensure the right Node executable is used
-    %{l_shtool} subst \
-        -e 's;/usr/bin/env node;%{l_prefix}/bin/node;g' \
-        deps/npm/cli.js \
-        deps/npm/bin/npm-cli.js \
-        deps/npm/scripts/index-build.js \
-        deps/npm/node_modules/semver/bin/semver \
-        deps/npm/node_modules/which/bin/which \
-        deps/npm/node_modules/nopt/bin/nopt.js
-
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
     includes="-I`pwd`/deps/uv/src"
@@ -122,7 +99,8 @@ Provides:     node
         --openssl-libpath=%{l_prefix}/lib \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
-        --shared-zlib-libpath=%{l_prefix}/lib
+        --shared-zlib-libpath=%{l_prefix}/lib \
+        --without-npm
 
     #   build program
     %{l_make} %{l_mflags -O}
@@ -135,6 +113,9 @@ Provides:     node
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/dtrace
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/systemtap
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/node
+    mv  $RPM_BUILD_ROOT%{l_prefix}/include/node \
+        $RPM_BUILD_ROOT%{l_prefix}/include/iojs
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
