@@ -33,7 +33,7 @@
 %start -u @l_susr@
     rcService influxdb enable yes || exit 0
     rcService influxdb active yes && exit 0
-    (   nohup @l_prefix@/sbin/influxdb run \
+    (   nohup @l_prefix@/sbin/influxd run \
            -config "$influxdb_cfgfile" \
            -pidfile "$influxdb_pidfile" \
            -join "$influxdb_cluster" \

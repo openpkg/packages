@@ -22,9 +22,8 @@
 ##
 
 #   package information
-%define       V_influxdb_base      0.8.8
-%define       V_influxdb_snap      20150115
-%define       V_influxdb_cli_snap  20150115
+%define       V_influxdb_base  0.9.0rc1
+%define       V_influxdb_snap  20150208
 
 #   package information
 Name:         influxdb
@@ -37,14 +36,13 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_base}
-Release:      20150115
+Release:      20150208
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-%{V_influxdb_snap}.tar.xz
-Source1:      http://download.openpkg.org/components/versioned/influxdb/influxdb-cli-%{V_influxdb_cli_snap}.tar.xz
-Source2:      rc.influxdb
-Source3:      influxdb.conf
-Source4:      influxdb.pem
+Source1:      rc.influxdb
+Source2:      influxdb.conf
+Source3:      influxdb.pem
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
@@ -55,36 +53,22 @@ PreReq:       OpenPKG, openpkg >= 20140101
     Analytics Database based the RAFT consensus algorithm.
 
 %track
-    prog influxdb:influxdb = {
+    prog influxdb = {
         version   = %{V_influxdb_snap}
         url       = http://influxdb.com/download/
         regex     = influx-(__VER__)\.src\.tar\.gz
     }
-    prog influxdb:influxdb-cli = {
-        version   = %{V_influxdb_cli_snap}
-        url       = https://github.com/Dieterbe/influx-cli/releases
-        regex     = influx-cli-(__VER__)\.tar\.gz
-    }
 
 %prep
     %setup -q -n influxdb
-    %setup -q -n influxdb -T -D -a 1
 
 %build
     #   build program
-    %{l_shtool} subst \
-        -e 's;/etc/influxdb.conf;%{l_prefix}/etc/influxdb/influxdb.conf;' \
-        src/github.com/influxdb/influxdb/cmd/influxd/main.go
     (   rm -f src/github.com/influxdb/influxdb/cmd/influxd/profile.go
         export GOPATH=`pwd`
         cd $GOPATH/src/github.com/influxdb/influxdb
-        go build -x -o influxdb cmd/influxd/*.go
-        go build -x -o influxdb-benchmark cmd/benchmark/*.go
-    ) || exit $?
-    (   cd influxdb-cli
-        export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/Dieterbe/influx-cli
-        go build -x -o influxdb-cli *.go
+        go build -x -o influxd cmd/influxd/*.go
+        go build -x -o influx  cmd/influx/*.go
     ) || exit $?
 
 %install
@@ -97,17 +81,14 @@ PreReq:       OpenPKG, openpkg >= 20140101
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/data \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/raft \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/state \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/wal
+        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/raft
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/influxdb/influxdb/influxdb \
+        src/github.com/influxdb/influxdb/influxd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/influxdb/influxdb/influxdb-benchmark \
-        influxdb-cli/src/github.com/Dieterbe/influx-cli/influxdb-cli \
+        src/github.com/influxdb/influxdb/influx \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install run-command script
