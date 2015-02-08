@@ -66,7 +66,7 @@
 %define       V_soap_payload                          1.02
 %define       V_www_curl                              4.17
 %define       V_www_mechanize                         1.66
-%define       V_www_mechanize_cached                  1.44
+%define       V_www_mechanize_cached                  1.45
 %define       V_www_mechanize_formfi                  0.11
 %define       V_www_mechanize_shell                   0.53
 %define       V_www_mechanize_sleepy                  0.7
@@ -87,14 +87,14 @@
 %define       V_net_openid_consumer                   1.12
 %define       V_net_openid_server                     1.02
 %define       V_www_scraper                           3.05
-%define       V_web_scraper                           0.37
+%define       V_web_scraper                           0.38
 %define       V_net_oauth                             0.28
 %define       V_net_oauth_simple                      1.5
 %define       V_http_message                          6.06
 %define       V_http_negotiate                        6.01
 %define       V_http_date                             6.02
 %define       V_lwp_mediatypes                        6.02
-%define       V_http_body                             1.19
+%define       V_http_body                             1.22
 
 #   package information
 Name:         perl-www
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141003
+Release:      20150208
 
 #   package options
 %option       with_curl  no
