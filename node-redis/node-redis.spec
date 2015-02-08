@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0
-Release:      20120312
+Release:      20150208
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis/node-hiredis-%{V_hiredis_tgz}.tar.gz
@@ -46,8 +46,8 @@ Source1:      http://download.openpkg.org/components/versioned/redis/node-redis-
 Patch0:       node-redis.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, npm
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  node, redis-libs
 PreReq:       node, redis-libs
 
