@@ -34,6 +34,9 @@ License:      MIT/BSD
 Version:      1.1.0
 Release:      20150208
 
+#   package options
+%option       with_node  no
+
 #   list of sources
 Source0:      https://iojs.org/dist/v%{version}/iojs-v%{version}.tar.xz
 Patch0:       iojs.patch
@@ -43,7 +46,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, pyth
 PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl, libexecinfo, zlib
 PreReq:       openssl, libexecinfo, zlib
+%if "%{with_node}" == "yes"
 Provides:     node
+%endif
 
 %description
     IO.js provides an easy way to build scalable network servers in
@@ -116,6 +121,13 @@ Provides:     node
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/node
     mv  $RPM_BUILD_ROOT%{l_prefix}/include/node \
         $RPM_BUILD_ROOT%{l_prefix}/include/iojs
+
+%if "%{with_node}" == "yes"
+    #   shim as Node
+    ln -s iojs $RPM_BUILD_ROOT%{l_prefix}/bin/node
+    ln -s iojs $RPM_BUILD_ROOT%{l_prefix}/include/node
+    ln -s iojs.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/node.1
+%endif
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
