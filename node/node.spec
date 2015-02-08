@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_node  0.12.0
-%define       V_npm   2.5.1
-
 #   package information
 Name:         node
 Summary:      Node JavaScript Server
@@ -35,17 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      %{V_node}
-Release:      20150207
+Version:      0.12.0
+Release:      20150208
 
 #   list of sources
-Source0:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.gz
-Source1:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
+Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
+Source1:      node.c
 Patch0:       node.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, python
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, python
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl, libexecinfo, zlib
 PreReq:       openssl, libexecinfo, zlib
 
@@ -55,35 +51,17 @@ PreReq:       openssl, libexecinfo, zlib
     JavaScript virtual machine.
 
 %track
-    prog node:node = {
-        version   = %{V_node}
+    prog node = {
+        version   = %{version}
         url       = http://nodejs.org/download/
         regex     = node-v(__VER__)\.tar\.gz
     }
-    prog node:npm = {
-        version   = %{V_npm}
-        url       = https://github.com/npm/npm/releases
-        regex     = v(__VER__)\.tar\.gz
-    }
 
 %prep
-    %setup -q -n node-v%{V_node}
-    %setup -q -n node-v%{V_node} -T -D -a 1
-    rm -rf deps/npm
-    mv npm-%{V_npm} deps/npm
+    %setup -q -n node-v%{version}
     %patch -p0
 
 %build
-    #   ensure the right Node executable is used
-    %{l_shtool} subst \
-        -e 's;/usr/bin/env node;%{l_prefix}/bin/node;g' \
-        deps/npm/cli.js \
-        deps/npm/bin/npm-cli.js \
-        deps/npm/scripts/index-build.js \
-        deps/npm/node_modules/semver/bin/semver \
-        deps/npm/node_modules/which/bin/which \
-        deps/npm/node_modules/nopt/bin/nopt.js
-
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
     includes="-I`pwd`/deps/uv/src"
@@ -119,32 +97,37 @@ PreReq:       openssl, libexecinfo, zlib
         --openssl-libpath=%{l_prefix}/lib \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
-        --shared-zlib-libpath=%{l_prefix}/lib
+        --shared-zlib-libpath=%{l_prefix}/lib \
+        --without-npm
 
     #   build program
     %{l_make} %{l_mflags -O}
 
+    #   build wrapper
+    %{l_cc} %{l_cflags -O} %{l_cppflags} -DPREFIX="\"%{l_prefix}\"" %{l_ldflags} \
+        -o node-wrapper %{SOURCE node.c}
+
 %install
     #   install program
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   install wrapper
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/node
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/node \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/node/node
+    %{l_shtool} install -c -s -m 755 \
+        node-wrapper $RPM_BUILD_ROOT%{l_prefix}/bin/node
 
     #   post-installation strip-down
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/dtrace
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/systemtap
 
-    #   provide an unpacked verson of the Node sources
+    #   create NPM package installation areas
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
-    (   cd $RPM_BUILD_ROOT%{l_prefix}/share/node/node-gyp
-        %{l_gzip} -d -c %{SOURCE0} | %{l_tar} xf -
-        mv node-v%{version} %{version}
-        cd %{version}
-        rm -rf deps/npm/node_modules/node-gyp/gyp/test
-        find . ! \( -name "*.h" -o -name "*.gypi" \) -type f -print | xargs rm -f >/dev/null 2>&1 || true
-        find . -type d -depth -print | xargs rmdir >/dev/null 2>&1 || true
-        echo "9" >installVersion
-    ) || exit $?
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/usr \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
