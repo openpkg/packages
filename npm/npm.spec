@@ -103,6 +103,17 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     %{l_shtool} install -c -m 755 \
         npm.sh $RPM_BUILD_ROOT%{l_prefix}/bin/npm
 
+    #   install node-gyp wrapper
+    (   echo "#!/bin/sh"
+        echo "NODE_GYP=\"%{l_prefix}/share/npm/node-gyp\""
+        echo "export NODE_GYP"
+        echo "exec %{l_prefix}/bin/node \\%{l_nil}"
+        echo "    %{l_prefix}/lib/node/pkg/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js \\%{l_nil}"
+        echo "    \${1+\"\$@\"}"
+    ) >npm-node-gyp.sh
+    %{l_shtool} install -c -m 755 \
+        npm-node-gyp.sh $RPM_BUILD_ROOT%{l_prefix}/bin/npm-node-gyp
+
     #   install NPM sources
     rm -f bin/npm.cmd bin/npm
     rm -rf test
