@@ -22,29 +22,29 @@
 ##
 
 #   package version
-%define       V_npm_check_updates      1.3.0
-%define       V_npm_check_updates_snap 20150102
+%define       V_npm_check_updates      1.5.1
+%define       V_npm_check_updates_snap 20150208
 
 #   package information
 Name:         npm-check-updates
 Summary:      Node Package Update Checking Tool
 URL:          https://github.com/tjunnone/npm-check-updates
-Vendor:       ?
+Vendor:       Tomas Junnonen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm_check_updates}
-Release:      20150102
+Release:      20150208
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/npm-check-updates/npm-check-updates-%{V_npm_check_updates}-%{V_npm_check_updates_snap}.tar.gz
 Source1:      npm-check-updates.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
     npm-check-updates is a tool that allows you to find the latest
