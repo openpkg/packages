@@ -48,7 +48,7 @@ PreReq:       openssl, libexecinfo, zlib
 %description
     Node.js provides an easy way to build scalable network servers in
     JavaScript. It is an event-driven I/O environment based on Google V8
-    JavaScript virtual machine.
+    JavaScript virtual machine version 3.28.73.
 
 %track
     prog node = {
