@@ -11,7 +11,7 @@ int main(int argn, char **argv)
 {
     if ((argv[0] = getenv("NODE")) == NULL)
         argv[0] = NODE;
-    if (execv(argv[0], argv) == -1) {
+    if (execvp(argv[0], argv) == -1) {
         fprintf(stderr, "node: ERROR: failed to execute \"%s\": %s\n", argv[0], strerror(errno));
         exit(1);
     }
