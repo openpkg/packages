@@ -53,9 +53,9 @@ Provides:     node
 %description
     IO.js provides an easy way to build scalable network servers in
     JavaScript. It is an event-driven I/O environment based on Google
-    V8 JavaScript virtual machine. IO.js is a fork of Node.js, focusing
-    on a more modern V8 engine and a faster and more open community
-    development process.
+    V8 JavaScript virtual machine version 4.1.0.14. IO.js is a fork of
+    Node.js, focusing on a more modern V8 engine and a faster and more
+    open community development process.
 
 %track
     prog iojs = {
