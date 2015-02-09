@@ -162,7 +162,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/ispell/american*
 
     #   install German dictionaries
     ( cd hk-deutsch
