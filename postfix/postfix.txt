@@ -162,6 +162,7 @@ inet_protocols                = ipv4
 
 #   smtp client
 smtp_bind_address             = 127.0.0.1
+smtputf8_enable               = no
 
 SSL:#   SSL/TLS support
 SSL:smtpd_tls_CAfile             = @l_prefix@/etc/x509/example-ca.crt.pem
