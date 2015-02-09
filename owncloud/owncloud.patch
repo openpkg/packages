@@ -1,17 +1,16 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2014-11-10 17:18:34.000000000 +0100
-+++ owncloud/config/config.sample.php	2014-11-15 00:44:01.398910682 +0100
-@@ -73,7 +73,8 @@
-  * Where user files are stored; this defaults to ``data/`` in the ownCloud
-  * directory. The SQLite database is also stored here, when you use SQLite.
+--- owncloud/config/config.sample.php.orig	2015-02-07 03:31:54.000000000 +0100
++++ owncloud/config/config.sample.php	2015-02-09 22:01:26.455522657 +0100
+@@ -83,7 +83,7 @@
+  * directory. The SQLite database is also stored here, when you use SQLite. (SQLite is
+  * available only in ownCloud Community Edition)
   */
 -'datadirectory' => '/var/www/owncloud/data',
 +'datadirectory' => '@l_prefix@/var/owncloud/data',
-+'call_lifespan' => 3600,
  
  /**
   * The current version number of your ownCloud installation. This is set up
-@@ -539,7 +540,7 @@
+@@ -574,7 +574,7 @@
   */
  'apps_paths' => array(
  	array(
@@ -20,28 +19,3 @@ Index: owncloud/config/config.sample.php
  		'url' => '/apps',
  		'writable' => true,
  	),
-Index: owncloud/lib/base.php
---- owncloud/lib/base.php.orig	2014-11-10 17:18:34.000000000 +0100
-+++ owncloud/lib/base.php	2014-11-15 00:16:22.398603159 +0100
-@@ -534,6 +534,8 @@
- 		$sessionLifeTime = self::getSessionLifeTime();
- 		@ini_set('gc_maxlifetime', (string)$sessionLifeTime);
- 
-+		OC_Util::setCallLifespan();
-+
- 		// User and Groups
- 		if (!OC_Config::getValue("installed", false)) {
- 			self::$session->set('user_id', '');
-Index: owncloud/lib/private/util.php
---- owncloud/lib/private/util.php.orig	2014-11-10 17:18:34.000000000 +0100
-+++ owncloud/lib/private/util.php	2014-11-15 00:16:22.398603159 +0100
-@@ -909,6 +909,9 @@
- 	 * time span coded here has expired.
- 	 */
- 	public static $callLifespan = 3600; // 3600 secs = 1 hour
-+	public static function setCallLifespan() {
-+		self::$callLifespan = OC_Config::getValue('call_lifespan', 3600);
-+	}
- 
- 	/**
- 	 * Register an get/post call. Important to prevent CSRF attacks.
