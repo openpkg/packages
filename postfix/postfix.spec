@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_postfix      2.11.3
+%define       V_postfix      3.0.0
 %define       V_pflogsumm    1.1.5
 %define       V_whoson       2.4.0
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20150105
+Release:      20150209
 
 #   package options
 %option       with_fsl       yes
@@ -272,6 +272,18 @@ Conflicts:    exim, sendmail, ssmtp
         %{l_shtool} install -c -m 644 %{l_value -s -a} \
             $name $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/
     done
+    %{l_shtool} subst \
+%if "%{with_ssl}" == "yes"
+        -e 's/^SSL://' \
+%else
+        -e '/^SSL:/d' \
+%endif
+%if "%{with_sasl}" == "yes"
+        -e 's/^SASL://' \
+%else
+        -e '/^SASL:/d' \
+%endif
+        $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/main.cf
 
     #   pre-create variable stuff
     ( cd $RPM_BUILD_ROOT%{l_prefix}/var/postfix

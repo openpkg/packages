@@ -22,6 +22,8 @@ T_VIRTUAL    = virtual
 T_RELOCATED  = relocated
 T_TRANSPORT  = transport
 T_ALIASES    = aliases
+T_RECIPIENT  = recipient
+T_RELAY      = relay
 
 #   dependency tracking
 TIMESTAMP    = .up-to-date
@@ -37,7 +39,9 @@ TABLES = \
     $(T_VIRTUAL).db   \
     $(T_RELOCATED).db \
     $(T_TRANSPORT).db \
-    $(T_ALIASES).db
+    $(T_ALIASES).db   \
+    $(T_RECIPIENT).db \
+    $(T_RELAY).db
 
 #   default target
 all: $(TABLES) $(TIMESTAMP)
@@ -67,6 +71,10 @@ $(T_TRANSPORT).db: $(T_TRANSPORT) $(MAKEFILE)
 	$(POSTMAP) hash:$(T_TRANSPORT)
 $(T_ALIASES).db: $(T_ALIASES) $(MAKEFILE)
 	$(POSTALIAS) hash:$(T_ALIASES)
+$(T_RECIPIENT).db: $(T_RECIPIENT) $(MAKEFILE)
+	$(POSTMAP) hash:$(T_RECIPIENT)
+$(T_RELAY).db: $(T_RELAY) $(MAKEFILE)
+	$(POSTMAP) hash:$(T_RELAY)
 
 #   cleanup target
 clean:
@@ -148,45 +156,119 @@ mydomain                      = example.com
 myorigin                      = $myhostname
 
 #   smtp daemon
-#smtpd_banner                 = $myhostname ESMTP $mail_name
+smtpd_banner                  = $myhostname ESMTP $mail_name
 inet_interfaces               = 127.0.0.1
 inet_protocols                = ipv4
 
 #   smtp client
 smtp_bind_address             = 127.0.0.1
 
-#   relaying
-mynetworks                    = 127.0.0.0/8
-#mydestination                = $myhostname, localhost.$mydomain
-#relay_domains                = $mydestination,
-#                               hash:@l_prefix@/etc/postfix/access
-#smtpd_recipient_restrictions = permit_mynetworks,
-#                               check_client_access hash:@l_prefix@/etc/postfix/access,
-#                               reject_unauth_destination
+SSL:#   SSL/TLS support
+SSL:smtpd_tls_CAfile             = @l_prefix@/etc/x509/example-ca.crt.pem
+SSL:smtpd_tls_cert_file          = @l_prefix@/etc/x509/example-server.crt.pem
+SSL:smtpd_tls_key_file           = @l_prefix@/etc/x509/example-server.key.pem
+SSL:smtpd_tls_fingerprint_digest = sha1
+SSL:smtpd_tls_security_level     = may
+SSL:smtpd_tls_ask_ccert          = no
+SSL:smtpd_tls_auth_only          = yes
+SSL:
+SASL:#   SASL AUTH support
+SASL:smtpd_sasl_auth_enable       = yes
+SASL:smtpd_sasl_type              = dovecot
+SASL:smtpd_sasl_path              = @l_prefix@/var/dovecot/run/auth-client
+SASL:smtpd_sasl_local_domain      = $myhostname
+SASL:smtpd_sasl_security_options  = noanonymous
+SASL:
+#   smtp standard restrictions
+strict_rfc821_envelopes       = yes
+disable_vrfy_command          = yes
+smtpd_client_restrictions     = permit_mynetworks,
+SSL:                                permit_tls_clientcerts,
+SASL:                                permit_sasl_authenticated,
+                                check_client_access hash:@l_prefix@/etc/postfix/access,
+                                reject_unknown_reverse_client_hostname,
+                                sleep 1, reject_unauth_pipelining,
+                                permit
+smtpd_helo_required           = yes
+smtpd_helo_restrictions       = permit_mynetworks,
+SSL:                                permit_tls_clientcerts,
+SASL:                                permit_sasl_authenticated,
+                                check_client_access hash:@l_prefix@/etc/postfix/access,
+                                reject_invalid_helo_hostname,
+                                reject_non_fqdn_helo_hostname,
+                                reject_unknown_helo_hostname,
+                                permit
+smtpd_sender_restrictions     = permit_mynetworks,
+SSL:                                permit_tls_clientcerts,
+SASL:                                permit_sasl_authenticated,
+                                check_client_access hash:@l_prefix@/etc/postfix/access,
+                                check_sender_access hash:@l_prefix@/etc/postfix/access,
+                                reject_unknown_sender_domain,
+                                permit
+smtpd_relay_restrictions      = permit_mynetworks,
+SSL:                                permit_tls_clientcerts,
+SASL:                                permit_sasl_authenticated,
+                                check_client_access hash:@l_prefix@/etc/postfix/access,
+                                reject_unauth_destination,
+                                permit
+smtpd_recipient_restrictions  = permit_mynetworks,
+SSL:                                permit_tls_clientcerts,
+SASL:                                permit_sasl_authenticated,
+                                check_client_access hash:@l_prefix@/etc/postfix/access,
+                                check_recipient_access hash:@l_prefix@/etc/postfix/recipient,
+                                reject_unauth_destination,
+                                permit
+smtpd_data_restrictions       = permit_mynetworks,
+SSL:                                permit_tls_clientcerts,
+SASL:                                permit_sasl_authenticated,
+                                check_client_access hash:@l_prefix@/etc/postfix/access,
+                                permit
 
-#   maps
-#canonical_maps               = hash:@l_prefix@/etc/postfix/canonical
-#smtp_generic_maps            = hash:@l_prefix@/etc/postfix/generic
-#virtual_alias_maps           = hash:@l_prefix@/etc/postfix/virtual
-#relocated_maps               = hash:@l_prefix@/etc/postfix/relocated
-#transport_maps               = hash:@l_prefix@/etc/postfix/transport
+#   smtp custom restrictions
+#   (optionally used from within "recipient" map)
+#smtpd_restriction_classes    = RESTRICT_GREY RESTRICT_RBL
+#RESTRICT_GREY                = check_policy_service unix:@l_prefix@/var/postgrey/postgrey.socket
+#RESTRICT_RBL                 = reject_rbl_client dul.dnsbl.sorbs.net,
+#                               reject_rbl_client smtp.dnsbl.sorbs.net,
+#                               reject_rbl_client spam.dnsbl.sorbs.net,
+#                               reject_rbl_client noserver.dnsbl.sorbs.net,
+#                               reject_rbl_client nomail.rhsbl.sorbs.net,
+#                               reject_rbl_client dialups.mail-abuse.org,
+#                               reject_rbl_client relays.mail-abuse.org,
+#                               reject_rbl_client sbl.spamhaus.org,
+#                               reject_rbl_client pbl.spamhaus.org,
+#                               reject_rbl_client xbl.spamhaus.org,
+#                               reject_rbl_client bl.spamcop.net
+
+#   receiving and relaying
+mynetworks                    = 127.0.0.0/8
+mydestination                 = $myhostname, localhost.$mydomain
+relay_domains                 = $mydestination,
+                                hash:@l_prefix@/etc/postfix/relay
+
+#   mapping
+canonical_maps                = hash:@l_prefix@/etc/postfix/canonical
+smtp_generic_maps             = hash:@l_prefix@/etc/postfix/generic
+virtual_alias_maps            = hash:@l_prefix@/etc/postfix/virtual
+relocated_maps                = hash:@l_prefix@/etc/postfix/relocated
+transport_maps                = hash:@l_prefix@/etc/postfix/transport
 alias_maps                    = hash:@l_prefix@/etc/postfix/aliases
 alias_database                = hash:@l_prefix@/etc/postfix/aliases
 
 #   local delivery
-#local_recipient_maps         = proxy:unix:passwd.byname $alias_maps
+local_recipient_maps          = proxy:unix:passwd.byname $alias_maps
 recipient_delimiter           = +
 mailbox_command               = @l_prefix@/bin/procmail -a "$EXTENSION"
+message_size_limit            = 32000000
 
 </file>
 <file name="access">
 ##
-##  @l_prefix@/etc/postfix/access -- access control for relaying
+##  @l_prefix@/etc/postfix/access -- client list to short-circuit access restrictions
 ##
-##  Searched for both the client (hostname, parent domains, IP address,
+##  Searched for the client (hostname, parent domains, IP address,
 ##  networks obtained by stripping least significant octets from IP
-##  address) and destination address (resolved destination address,
-##  parent domain, or localpart@) in order to allow relaying. Rejects
+##  address) in order to short-circuit various restriction. Rejects
 ##  the request if the result is REJECT or "[45]XX text". Permits the
 ##  request if the result is OK or RELAY or all-numerical.
 ##
@@ -208,6 +290,41 @@ mailbox_command               = @l_prefix@/bin/procmail -a "$EXTENSION"
 #   | 192.168.0.1      OK
 #   | 192.168          REJECT
 #   | postmaster@      OK
+
+</file>
+<file name="recipient">
+##
+##  @l_prefix@/etc/postfix/recipient -- recipient list to apply custom restrictions
+##
+##  Searched for the recipient (SMTP "RCPT TO") (address, domain, parent
+##  domains, or user) in order to apply additional recipient-specific
+##  custom SMTP restrictions like RESTRICT_RBL or RESTRICT_GREY.
+##
+
+#   Syntax (see access(5)):
+#   | user@domain        action
+#   | domain             action
+#   | user@              action
+#   where "action" is one of:
+#   "[45]NN text", "REJECT", "OK", "RESTRICT_XXX"
+#
+#   Examples:
+#   | postmaster@example.com  OK
+#   | example.com             RESTRICT_RBL RESTRICT_GREY
+
+</file>
+<file name="relay">
+##
+##  @l_prefix@/etc/postfix/relay -- recipient domain list to allow relaying
+##
+##  Searched for recipient domains which are allowed to be relayed.
+##
+
+#   Syntax (see postconf(5) "relay_domains"):
+#   | domain OK
+#
+#   Examples:
+#   | example.com OK
 
 </file>
 <file name="virtual">
