@@ -34,11 +34,11 @@ URL:          http://bazaar-vcs.org/
 Vendor:       Canonical Ltd
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr_full}
-Release:      20140830
+Release:      20150210
 
 #   list of sources
 Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_full}/+download/bzr-%{V_bzr_full}.tar.gz
