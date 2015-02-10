@@ -35,11 +35,11 @@ URL:          http://ant.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Building
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20141228
+Release:      20150210
 
 #   package options
 %option       with_docs  no
