@@ -28,11 +28,11 @@ URL:          http://nodejs.org/
 Vendor:       Joyent, Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      0.12.0
-Release:      20150208
+Release:      20150210
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
