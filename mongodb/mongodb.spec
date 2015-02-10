@@ -28,11 +28,11 @@ URL:          http://www.mongodb.org/
 Vendor:       10gen, Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      2.6.7
-Release:      20150114
+Release:      20150210
 
 #   package options
 %option       with_ssl  no
