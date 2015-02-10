@@ -28,11 +28,11 @@ URL:          http://selenic.com/mercurial/
 Vendor:       Matt Mackall et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      3.3
-Release:      20150202
+Release:      20150210
 
 #   list of sources
 Source0:      http://mercurial.selenic.com/release/mercurial-%{version}.tar.gz
