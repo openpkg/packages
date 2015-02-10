@@ -32,11 +32,11 @@ URL:          http://www.boost.org/
 Vendor:       Boost Community
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20150112
+Release:      20150210
 
 #   package options
 %option       with_debug     yes
