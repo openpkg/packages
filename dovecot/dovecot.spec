@@ -33,11 +33,11 @@ URL:          http://www.dovecot.org/
 Vendor:       Timo Sirainen et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150102
+Release:      20150210
 
 #   package options
 %option       with_fsl          yes
