@@ -33,11 +33,11 @@ URL:          http://www.cmake.org/
 Vendor:       Kitware Inc., Insight Consortium
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20150207
+Release:      20150210
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
