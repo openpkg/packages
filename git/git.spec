@@ -28,11 +28,11 @@ URL:          http://git-scm.com/
 Vendor:       Linus Torvalds, Junio C Hamano
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      2.3.0
-Release:      20150206
+Release:      20150210
 
 #   package options
 %option       with_doc     no
