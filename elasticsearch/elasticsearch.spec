@@ -33,11 +33,11 @@ URL:          http://www.elasticsearch.org/
 Vendor:       Shay Banon
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20150103
+Release:      20150210
 
 #   list of sources
 Source0:      http://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-%{V_dist}.tar.gz
