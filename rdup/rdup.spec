@@ -28,11 +28,11 @@ URL:          https://github.com/miekg/rdup
 Vendor:       Miek Gieben
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      1.1.14
-Release:      20140830
+Release:      20150210
 
 #   list of sources
 Source0:      https://github.com/miekg/rdup/archive/%{version}.tar.gz
