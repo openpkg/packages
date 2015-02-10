@@ -1,6 +1,6 @@
 {
     "phabricator.base-uri": "http://localhost.example.com:8081/",
-    "phd.pid-directory": "@l_prefix@/var/phabricator/run",
+    "phd.pid-directory": "@l_prefix@/var/phabricator/pid",
     "phd.log-directory": "@l_prefix@/var/phabricator/log",
     "repository.default-local-path": "@l_prefix@/var/phabricator/repo",
     "storage.local-disk.path": "@l_prefix@/var/phabricator/files",

@@ -123,6 +123,7 @@ PreReq:       git
         $RPM_BUILD_ROOT%{l_prefix}/etc/phabricator/local \
         $RPM_BUILD_ROOT%{l_prefix}/lib/phabricator \
         $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/pid \
         $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/run/session \
         $RPM_BUILD_ROOT%{l_prefix}/var/phabricator/repo \
@@ -215,7 +216,7 @@ PreReq:       git
           echo "   \"Listen 127.0.0.1:8081\" directives in the configuration file"
           echo "   $RPM_INSTALL_PREFIX/etc/phabricator/phabricator-apache.conf"
           echo ""
-          echo "3. After this postinstallation, start Phabricator by running"
+          echo "3. After these post-installation steps, start Phabricator by running"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc phabricator start"
           echo "   and initialize the Phabricator database by connecting to:"
           echo "     http://127.0.0.1:8081/"
@@ -241,6 +242,7 @@ PreReq:       git
         rm -f  $RPM_INSTALL_PREFIX/var/phabricator/log/*     >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/phabricator/run/*/*   >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/phabricator/run/*     >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/phabricator/pid/*     >/dev/null 2>&1 || true
     fi
     exit 0
 
