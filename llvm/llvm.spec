@@ -28,11 +28,11 @@ URL:          http://llvm.org/
 Vendor:       University of Illinois
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Compiler
 License:      University of Illinois Open Source License
 Version:      3.5.1
-Release:      20150121
+Release:      20150210
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.src.tar.xz
