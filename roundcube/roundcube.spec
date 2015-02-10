@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.0.5
-Release:      20150125
+Version:      1.1.0
+Release:      20150210
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/roundcubemail/roundcubemail-%{version}.tar.gz
