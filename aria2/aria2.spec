@@ -28,11 +28,11 @@ URL:          http://aria2.sourceforge.net/
 Vendor:       Tatsuhiro Tsujikawa, Ross Smith II
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.18.9
-Release:      20150202
+Release:      20150210
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
