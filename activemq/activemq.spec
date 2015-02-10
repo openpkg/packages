@@ -28,11 +28,11 @@ URL:          http://activemq.apache.org/
 Vendor:       Apache Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      Apache
 Version:      5.11.0
-Release:      20150205
+Release:      20150210
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
