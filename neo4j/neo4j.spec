@@ -32,11 +32,11 @@ URL:          http://neo4j.org/
 Vendor:       Neo Technology
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Datbase
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20150204
+Release:      20150210
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
