@@ -33,11 +33,11 @@ URL:          http://www.erlang.org/
 Vendor:       Ericsson Computer Science Laboratory
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20141212
+Release:      20150210
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
