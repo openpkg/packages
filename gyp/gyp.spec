@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      BSD
-Version:      20141214
-Release:      20141214
+Version:      20150211
+Release:      20150211
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/gyp/gyp-%{version}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/gyp/gyp-%{version}.tar.xz
 Patch0:       gyp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  python, python-setup
 PreReq:       python, python-setup
 
@@ -51,7 +51,7 @@ PreReq:       python, python-setup
     prog gyp = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/gyp
-        regex     = gyp-(__VER__)\.tar\.bz2
+        regex     = gyp-(__VER__)\.tar\.xz
     }
 
 %prep
