@@ -23,7 +23,7 @@
 
 #   package information
 Name:         iojs
-Summary:      IO.js JavaScript Server
+Summary:      JavaScript Run-Time
 URL:          http://iojs.org/
 Vendor:       IO.js Community
 Packager:     OpenPKG Foundation e.V.
@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      1.1.0
-Release:      20150208
+Version:      1.2.0
+Release:      20150211
 
 #   package options
 %option       with_node  no
@@ -51,9 +51,9 @@ Provides:     node
 %endif
 
 %description
-    IO.js provides an easy way to build scalable network servers in
+    io.js provides an easy way to build scalable network servers in
     JavaScript. It is an event-driven I/O environment based on Google
-    V8 JavaScript virtual machine version 4.1.0.14. IO.js is a fork of
+    V8 JavaScript virtual machine version 4.1.0.14. io.js is a fork of
     Node.js, focusing on a more modern V8 engine and a faster and more
     open community development process.
 
