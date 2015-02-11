@@ -1,0 +1,25 @@
+Index: src/github.com/prometheus/prometheus/Makefile.INCLUDE
+--- src/github.com/prometheus/prometheus/Makefile.INCLUDE.orig	2015-02-10 23:46:55.000000000 +0100
++++ src/github.com/prometheus/prometheus/Makefile.INCLUDE	2015-02-11 08:51:57.395504479 +0100
+@@ -15,7 +15,7 @@
+ 
+ .SUFFIXES:
+ 
+-VERSION=$(shell cat `git rev-parse --show-toplevel`/VERSION)
++VERSION=
+ 
+ OS=$(shell uname)
+ ARCH=$(shell uname -m)
+@@ -62,9 +62,9 @@
+ 
+ GO_GET := $(GO) get -u -v -x
+ 
+-REV        := $(shell git rev-parse --short HEAD)
+-BRANCH     := $(shell git rev-parse --abbrev-ref HEAD)
+-HOSTNAME   := $(shell hostname -f)
++REV        :=
++BRANCH     :=
++HOSTNAME   :=
+ BUILD_DATE := $(shell date +%Y%m%d-%H:%M:%S)
+ BUILDFLAGS := -ldflags \
+ 	      " -X main.buildVersion $(VERSION)\
