@@ -28,11 +28,11 @@ URL:          http://www.libarchive.org/
 Vendor:       Tim Kientzle
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Archiver
 License:      MIT-style
 Version:      3.1.2
-Release:      20130420
+Release:      20150212
 
 #   package options
 %option       with_xz   yes
