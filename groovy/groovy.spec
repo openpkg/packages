@@ -32,11 +32,11 @@ URL:          http://groovy.codehaus.org/
 Vendor:       Codehaus
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      BSD-style
 Version:      %{V_groovy}
-Release:      20150122
+Release:      20150212
 
 #   list of sources
 Source0:      http://dl.bintray.com/groovy/maven/groovy-binary-%{V_groovy}.zip
