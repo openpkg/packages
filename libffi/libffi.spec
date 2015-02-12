@@ -28,11 +28,11 @@ URL:          http://sourceware.org/libffi/
 Vendor:       GNU, RedHat
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Compiler
 License:      LGPL
 Version:      3.2.1
-Release:      20141208
+Release:      20150212
 
 #   list of sources
 Source0:      ftp://sourceware.org/pub/libffi/libffi-%{version}.tar.gz
