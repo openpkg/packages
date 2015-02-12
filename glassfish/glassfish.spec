@@ -28,11 +28,11 @@ URL:          http://glassfish.java.net/
 Vendor:       ORACLE
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      CDDL/GPL
 Version:      4.1
-Release:      20140921
+Release:      20150212
 
 #   list of sources
 Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
