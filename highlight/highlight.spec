@@ -33,16 +33,15 @@ URL:          http://www.andre-simon.de/
 Vendor:       Andre Simon
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150203
+Release:      20150212
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
 Source1:      rse.theme
-Patch0:       highlight.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, pkgconfig
@@ -64,7 +63,6 @@ PreReq:       boost, lua51
 
 %prep
     %setup -q -n highlight-%{V_subdir}
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
