@@ -28,11 +28,11 @@ URL:          http://waterlan.home.xs4all.nl/
 Vendor:       Erwin Waterlander
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      5.2.5
-Release:      20140830
+Release:      20150212
 
 #   list of sources
 Source0:      http://waterlan.home.xs4all.nl/wcd-%{version}.tar.gz
