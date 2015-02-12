@@ -28,11 +28,11 @@ URL:          http://www.gnu.org/software/wdiff/
 Vendor:       Francois Pinard
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Patching
 License:      GPL
 Version:      1.2.2
-Release:      20140415
+Release:      20150212
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wdiff/wdiff-%{version}.tar.gz
