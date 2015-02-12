@@ -28,11 +28,11 @@ URL:          http://klish.libcode.org/
 Vendor:       Serj Kalichev, Graeme McKerrell et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      1.7.0
-Release:      20141027
+Release:      20150212
 
 #   list of sources
 Source0:      http://libcode.org/attachments/download/49/klish-%{version}.tar.bz2
