@@ -28,11 +28,11 @@ URL:          http://svnweb.freebsd.org/ports/head/devel/libexecinfo/
 Vendor:       Maxim Sobolev
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      BSD
 Version:      1.1
-Release:      20150114
+Release:      20150212
 
 #   list of sources
 Source0:      http://distcache.FreeBSD.org/local-distfiles/itetcu/libexecinfo-%{version}.tar.bz2
