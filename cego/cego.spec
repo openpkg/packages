@@ -36,11 +36,11 @@ URL:          http://www.lemke-it.com/opensource.html
 Vendor:       Björn Lemke
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20150114
+Release:      20150212
 
 #   package options
 %option       with_jdbc   no
