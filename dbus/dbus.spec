@@ -28,11 +28,11 @@ URL:          http://www.freedesktop.org/Software/dbus
 Vendor:       Freedesktop Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        RPC
 License:      AFL/GPL
 Version:      1.8.16
-Release:      20150210
+Release:      20150212
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
