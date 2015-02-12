@@ -28,11 +28,11 @@ URL:          http://mpop.sourceforge.net/
 Vendor:       Martin Lambers
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.2.2
-Release:      20150114
+Release:      20150212
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mpop/mpop-%{version}.tar.xz
