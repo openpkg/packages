@@ -28,11 +28,11 @@ URL:          http://lucene.apache.org/solr/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      4.10.3
-Release:      20141222
+Release:      20150212
 
 #   list of sources
 Source0:      http://www.apache.org/dist/lucene/solr/%{version}/solr-%{version}.tgz
