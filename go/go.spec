@@ -28,11 +28,11 @@ URL:          http://golang.org/
 Vendor:       Robert Griesemer, Rob Pike, Ken Thompson
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.4.1
-Release:      20150116
+Release:      20150212
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
