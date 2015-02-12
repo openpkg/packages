@@ -28,11 +28,11 @@ URL:          http://wput.sourceforge.net/
 Vendor:       Hagen Fritsch
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.6.2
-Release:      20100110
+Release:      20150212
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/wput/wput-%{version}.tgz
