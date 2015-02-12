@@ -28,11 +28,11 @@ URL:          http://mama.indstate.edu/users/ice/tree/
 Vendor:       Steve Baker
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        ShellUtils
 License:      GPL
 Version:      1.7.0
-Release:      20140429
+Release:      20150212
 
 #   list of sources
 Source0:      ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
