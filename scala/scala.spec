@@ -32,11 +32,11 @@ URL:          http://www.scala-lang.org/
 Vendor:       Martin Odersky et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20150115
+Release:      20150212
 
 #   list of sources
 Source0:      http://www.scala-lang.org/files/archive/scala-%{V_dist}.tgz
