@@ -28,11 +28,11 @@ URL:          http://poppler.freedesktop.org/
 Vendor:       Adobe
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Postscript
 License:      Open Source
 Version:      0.4.7
-Release:      20140820
+Release:      20150212
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-data-%{version}.tar.gz
