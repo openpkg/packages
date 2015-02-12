@@ -32,11 +32,11 @@ URL:          http://www.gnu.org/software/ed/ed.html
 Vendor:       Andrew L. Moore, Antonio Diaz Diaz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_opkg}
-Release:      20141023
+Release:      20150212
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.lz
