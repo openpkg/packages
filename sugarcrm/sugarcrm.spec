@@ -28,11 +28,11 @@ URL:          http://www.sugarcrm.com/
 Vendor:       SugarCRM
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      AGPL
-Version:      6.5.5
-Release:      20120920
+Version:      6.5.20
+Release:      20150212
 
 #   package options
 %option       with_ldap  yes
