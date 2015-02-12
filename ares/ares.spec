@@ -28,11 +28,11 @@ URL:          http://c-ares.haxx.se/
 Vendor:       Greg Hudson, Daniel Stenberg
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        DNS
 License:      MIT
 Version:      1.10.0
-Release:      20130513
+Release:      20150212
 
 #   list of sources
 Source0:      http://c-ares.haxx.se/download/c-ares-%{version}.tar.gz
