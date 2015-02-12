@@ -32,11 +32,11 @@ URL:          http://www.fossil-scm.org/
 Vendor:       D. Richard Hipp
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150120
+Release:      20150212
 
 #   list of sources
 Source0:      http://www.fossil-scm.org/download/fossil-src-%{V_dist}.tar.gz
