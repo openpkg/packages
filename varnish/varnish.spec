@@ -32,11 +32,11 @@ URL:          http://www.varnish-cache.org/
 Vendor:       Poul-Henning Kamp et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20141009
+Release:      20150212
 
 #   list of sources
 Source0:      http://repo.varnish-cache.org/source/varnish-%{V_dist}.tar.gz
