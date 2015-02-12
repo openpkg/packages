@@ -28,11 +28,11 @@ URL:          http://owncloud.org/
 Vendor:       ownCloud Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      AGPL
 Version:      8.0.0
-Release:      20150209
+Release:      20150212
 
 #   package options
 %option       with_ldap  no
