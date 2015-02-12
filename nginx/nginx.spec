@@ -36,11 +36,11 @@ URL:          http://nginx.org/
 Vendor:       Igor Sysoev
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20150103
+Release:      20150212
 
 #   package options
 %option       with_ajp    no
