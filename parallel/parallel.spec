@@ -28,11 +28,11 @@ URL:          http://www.gnu.org/software/parallel/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        ShellUtils
 License:      GPL
 Version:      20150122
-Release:      20150122
+Release:      20150212
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
