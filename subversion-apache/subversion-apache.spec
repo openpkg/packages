@@ -32,11 +32,11 @@ URL:          http://subversion.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20141216
+Release:      20150212
 
 #   package options
 %option       with_sasl     no
