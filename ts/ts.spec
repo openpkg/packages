@@ -28,11 +28,11 @@ URL:          http://vicerveza.homeunix.net/~viric/soft/ts/
 Vendor:       Lluís Batlle i Rossell
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        ShellUtils
 License:      GPL
 Version:      0.7.4
-Release:      20131111
+Release:      20150212
 
 #   list of sources
 Source0:      http://vicerveza.homeunix.net/~viric/soft/ts/ts-%{version}.tar.gz
