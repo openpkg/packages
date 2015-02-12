@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_discount               2.1.6
+%define       V_discount               2.1.7
 %define       V_text_markdown          1.000031
 %define       V_text_markdown_discount 0.11
 
@@ -33,11 +33,11 @@ URL:          http://www.pell.portland.or.us/~orc/Code/discount/
 Vendor:       David Loren Parsons
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Print
 License:      BSD
 Version:      %{V_discount}
-Release:      20131116
+Release:      20150212
 
 #   package options
 %option       with_perl  no
