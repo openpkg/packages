@@ -32,11 +32,11 @@ URL:          http://tukaani.org/xz/
 Vendor:       Igor Pavlov, Lasse Collin
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20150101
+Release:      20150212
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
