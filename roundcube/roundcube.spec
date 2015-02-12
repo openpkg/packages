@@ -28,11 +28,11 @@ URL:          http://roundcube.net/
 Vendor:       Thomas Bruederli et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.1.0
-Release:      20150210
+Release:      20150212
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/roundcubemail/roundcubemail-%{version}.tar.gz
