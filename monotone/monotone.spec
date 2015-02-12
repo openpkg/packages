@@ -28,11 +28,11 @@ URL:          http://monotone.ca/
 Vendor:       Graydon Hoare et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      1.1
-Release:      20140830
+Release:      20150212
 
 #   list of sources
 Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.bz2
