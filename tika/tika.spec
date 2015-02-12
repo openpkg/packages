@@ -28,11 +28,11 @@ URL:          http://tika.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      ASL
 Version:      1.7
-Release:      20150116
+Release:      20150212
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tika/tika-app-%{version}.jar
