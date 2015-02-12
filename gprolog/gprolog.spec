@@ -28,11 +28,11 @@ URL:          http://www.gprolog.org/
 Vendor:       Daniel Diaz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.4.4
-Release:      20140209
+Release:      20150212
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gprolog/gprolog-%{version}.tar.gz
