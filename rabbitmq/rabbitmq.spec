@@ -28,7 +28,7 @@ URL:          http://www.rabbitmq.com/
 Vendor:       Rabbit Technologies Ltd.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Networking
 License:      MPL
 Version:      3.4.4
