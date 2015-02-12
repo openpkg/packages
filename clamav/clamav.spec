@@ -28,11 +28,11 @@ URL:          http://www.clamav.net/
 Vendor:       Tomasz Kojm
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        AntiVirus
 License:      GPL
 Version:      0.98.6
-Release:      20150130
+Release:      20150212
 
 #   package options
 %option       with_milter  no
