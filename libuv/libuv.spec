@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      BSD
-Version:      1.2.1
-Release:      20150117
+Version:      1.4.0
+Release:      20150212
 
 #   list of sources
 Source0:      http://libuv.org/dist/v%{version}/libuv-v%{version}.tar.gz
