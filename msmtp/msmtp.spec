@@ -28,11 +28,11 @@ URL:          http://msmtp.sourceforge.net/
 Vendor:       Martin Lambers
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.6.1
-Release:      20150105
+Release:      20150212
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/msmtp/msmtp-%{version}.tar.xz
