@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      3.5.24
-Release:      20110307
+Version:      3.5.27
+Release:      20150213
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/djvu/djvulibre-%{version}.tar.gz
-Patch0:       djvulibre.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
@@ -65,7 +64,6 @@ PreReq:       libiconv, jpeg, tiff, zlib
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
