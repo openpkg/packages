@@ -78,6 +78,10 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   strip down files
     rm -rf src/github.com/grafana/grafana/src/test
 
+    #   move frontend config into place
+    mv  src/github.com/grafana/grafana/src/config.sample.js \
+        src/github.com/grafana/grafana/src/config.js
+
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
