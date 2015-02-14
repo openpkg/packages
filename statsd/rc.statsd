@@ -1,0 +1,60 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.statsd -- Run-Commands
+##
+
+%config
+    statsd_enable="$openpkg_rc_def"
+    statsd_flags=""
+    statsd_log_prolog="true"
+    statsd_log_epilog="true"
+    statsd_log_numfiles="10"
+    statsd_log_minsize="1M"
+    statsd_log_complevel="9"
+
+%common
+    statsd_cfgfile="@l_prefix@/etc/statsd/statsd.conf"
+    statsd_pidfile="@l_prefix@/var/statsd/run/statsd.pid"
+    statsd_logfile="@l_prefix@/var/statsd/log/statsd.log"
+    statsd_signal () {
+        [ -f $statsd_pidfile ] && kill -$1 `cat $statsd_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    statsd_usable="unknown"
+    statsd_active="no"
+    rcService statsd enable yes && \
+        statsd_signal 0 && statsd_active="yes"
+    echo "statsd_enable=\"$statsd_enable\""
+    echo "statsd_usable=\"$statsd_usable\""
+    echo "statsd_active=\"$statsd_active\""
+
+%start -u @l_rusr@
+    rcService statsd enable yes || exit 0
+    rcService statsd active yes && exit 0
+    (   nohup @l_prefix@/sbin/statsd "$statsd_cfgfile" $statsd_flags \
+        </dev/null >>$statsd_logfile 2>&1 &
+        echo $! >$statsd_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService statsd enable yes || exit 0
+    rcService statsd active no  && exit 0
+    statsd_signal TERM
+    sleep 2
+    rm -f $statsd_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService statsd enable yes || exit 0
+    rcService statsd active no  && exit 0
+    rc statsd stop start
+
+%daily -u @l_rusr@
+    rcService statsd enable yes || exit 0
+    shtool rotate -f \
+        -n ${statsd_log_numfiles} -s ${statsd_log_minsize} -d \
+        -z ${statsd_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${statsd_log_prolog}" \
+        -E "${statsd_log_epilog}; rc statsd restart" \
+        $statsd_logfile
+
