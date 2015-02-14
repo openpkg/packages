@@ -45,7 +45,7 @@ Source2:      influxdb.conf
 Source3:      influxdb.pem
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
+BuildPreReq:  OpenPKG, openpkg >= 20140101, go, rsync
 PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
