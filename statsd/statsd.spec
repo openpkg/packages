@@ -143,3 +143,18 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, socat
 
 %clean
 
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} statsd status 2>/dev/null`
+    [ ".$statsd_active" = .yes ] && %{l_rc} statsd restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} statsd stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/statsd/log/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/statsd/run/* >/dev/null 2>&1 || true
+    exit 0
+
