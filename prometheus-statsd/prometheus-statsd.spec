@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_prometheus_statsd_base}.%{V_prometheus_statsd_snap}
-Release:      20150214
+Release:      20150215
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/prometheus/prometheus-statsd-%{V_prometheus_statsd_snap}.tar.xz
@@ -52,12 +52,12 @@ PreReq:       OpenPKG, openpkg >= 20140101
     metrics and exports them as Prometheus metrics service.
 
 %track
-    prog prometheus:release = {
+    prog prometheus-statsd:release = {
         version   = %{V_prometheus_statsd_base}
         url       = https://github.com/prometheus/statsd_bridge/releases
         regex     = (__VER__)\.tar\.gz
     }
-    prog prometheus:snapshot = {
+    prog prometheus-statsd:snapshot = {
         version   = %{V_prometheus_statsd_snap}
         url       = http://download.openpkg.org/components/versioned/prometheus/
         regex     = prometheus-statsd-(__VER__)\.tar\.xz
