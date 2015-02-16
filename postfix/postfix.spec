@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20150209
+Release:      20150216
 
 #   package options
 %option       with_fsl       yes
@@ -230,7 +230,6 @@ Conflicts:    exim, sendmail, ssmtp
     %{l_make} %{l_mflags}
 
 %install
-
     #   perform standard installation procedure
     %{l_shtool} subst -e "s;chown;true;" postfix-install
     sh postfix-install -non-interactive \
@@ -261,7 +260,7 @@ Conflicts:    exim, sendmail, ssmtp
     for cfg in \
         *LICENSE makedefs.out bounce.cf.default access aliases \
         canonical header_checks relocated transport virtual \
-        main.cf master.cf main.cf.default; do
+        main.cf main.cf.proto master.cf master.cf.proto main.cf.default; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/$cfg
     done
 
