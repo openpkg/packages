@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_grafana_base 2.0.0alpha
-%define       V_grafana_snap 20150214
+%define       V_grafana_snap 20150217
 
 #   package information
 Name:         grafana
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_grafana_base}.%{V_grafana_snap}
-Release:      20150214
+Release:      20150217
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/grafana/grafana-%{V_grafana_snap}.tar.xz
