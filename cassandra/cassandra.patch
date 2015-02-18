@@ -1,6 +1,6 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2014-11-06 02:56:04.000000000 +0100
-+++ bin/cassandra.in.sh	2014-11-14 11:18:08.317148969 +0100
+--- bin/cassandra.in.sh.orig	2015-02-11 15:15:28.000000000 +0100
++++ bin/cassandra.in.sh	2015-02-18 09:37:47.675747752 +0100
 @@ -15,19 +15,19 @@
  # limitations under the License.
  
@@ -38,21 +38,21 @@ Index: bin/cassandra.in.sh
  done
  
 Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2014-11-14 11:18:08.317148000 +0100
-+++ conf/cassandra-env.sh	2014-11-14 11:25:22.746981987 +0100
+--- conf/cassandra-env.sh.orig	2015-02-18 09:37:47.675747000 +0100
++++ conf/cassandra-env.sh	2015-02-18 09:41:10.325624413 +0100
 @@ -173,7 +173,7 @@
  JVM_OPTS="$JVM_OPTS -ea"
  
  # add the jamm javaagent
--JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/jamm-0.2.8.jar"
-+JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/cassandra/jamm-0.2.8.jar"
+-JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/jamm-0.3.0.jar"
++JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/cassandra/jamm-0.3.0.jar"
  
  # some JVMs will fill up their heap when accessed via JMX, see CASSANDRA-6541
  JVM_OPTS="$JVM_OPTS -XX:+CMSClassUnloadingEnabled"
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2014-11-06 02:56:04.000000000 +0100
-+++ conf/cassandra.yaml	2014-11-14 11:18:08.327105651 +0100
-@@ -95,13 +95,13 @@
+--- conf/cassandra.yaml.orig	2015-02-11 15:15:28.000000000 +0100
++++ conf/cassandra.yaml	2015-02-18 09:37:47.685785062 +0100
+@@ -103,13 +103,13 @@
  # will spread data evenly across them, subject to the granularity of
  # the configured compaction strategy.
  # If not set, the default directory is $CASSANDRA_HOME/data/data.
@@ -69,7 +69,7 @@ Index: conf/cassandra.yaml
  
  # policy for data disk failures:
  # die: shut down gossip and Thrift and kill the JVM for any fs errors or
-@@ -215,7 +215,7 @@
+@@ -223,7 +223,7 @@
  
  # saved caches
  # If not set, the default directory is $CASSANDRA_HOME/data/saved_caches.
@@ -79,8 +79,8 @@ Index: conf/cassandra.yaml
  # commitlog_sync may be either "periodic" or "batch." 
  # When in batch mode, Cassandra won't ack writes until the commit log
 Index: conf/logback.xml
---- conf/logback.xml.orig	2014-11-06 02:56:04.000000000 +0100
-+++ conf/logback.xml	2014-11-14 11:18:08.327105651 +0100
+--- conf/logback.xml.orig	2015-02-11 15:15:28.000000000 +0100
++++ conf/logback.xml	2015-02-18 09:37:47.685785062 +0100
 @@ -20,9 +20,9 @@
  <configuration scan="true">
    <jmxConfigurator />
