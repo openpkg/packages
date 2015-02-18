@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20150114
-%define       V_dist  20150114
+%define       V_opkg  20150218
+%define       V_dist  20150218
 
 #   package information
 Name:         cfssl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_opkg}
-Release:      20150114
+Release:      20150218
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.xz
@@ -72,15 +72,15 @@ PreReq:       OpenPKG, openpkg >= 20120101
         -e 's;/etc/cfssl/ca-bundle.crt.metadata;%{l_prefix}/var/cfssl/dat/ca-bundle.crt.metadata;g' \
         -e 's;/etc/cfssl/int-bundle\.crt;%{l_prefix}/var/cfssl/dat/int-bundle.crt;g' \
         -e 's;/etc/cfssl/intermediates;%{l_prefix}/var/cfssl/dat/int.d;g' \
-        src/github.com/cloudflare/cfssl/cfssl.go
+        src/github.com/cloudflare/cfssl/cli/cli.go
 
     #   prepare Go build environment
     export GOPATH=`pwd`
 
     #   build program
-    go build -x -o cfssl src/github.com/cloudflare/cfssl/*.go
-    go build -x -o cfssl-mkbundle src/github.com/cloudflare/cfssl/mkbundle/mkbundle.go
-    go build -x -o cfssl-json src/github.com/cloudflare/cfssl/cfssljson/cfssljson.go
+    go build -x -o cfssl src/github.com/cloudflare/cfssl/cmd/cfssl/cfssl.go
+    go build -x -o cfssl-mkbundle src/github.com/cloudflare/cfssl/cmd/mkbundle/mkbundle.go
+    go build -x -o cfssl-json src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
 
 %install
     #   create directory hierarchy
