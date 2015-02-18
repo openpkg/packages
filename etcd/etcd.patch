@@ -1,21 +1,21 @@
 Index: build
---- build.orig	2015-02-04 14:15:32.914346000 +0100
-+++ build	2015-02-04 14:16:13.313791370 +0100
+--- build.orig	2015-02-18 13:45:52.225997000 +0100
++++ build	2015-02-18 13:54:24.195672211 +0100
 @@ -12,7 +12,7 @@
  eval $(go env)
  
  # Static compilation is useful when etcd is run in a container
--CGO_ENABLED=0 go build -a -ldflags '-s' -o bin/etcd ${REPO_PATH}
--CGO_ENABLED=0 go build -a -ldflags '-s' -o bin/etcdctl ${REPO_PATH}/etcdctl
+-CGO_ENABLED=0 go build -a -installsuffix cgo -ldflags '-s' -o bin/etcd ${REPO_PATH}
+-CGO_ENABLED=0 go build -a -installsuffix cgo -ldflags '-s' -o bin/etcdctl ${REPO_PATH}/etcdctl
 -go build -o bin/etcd-migrate ${REPO_PATH}/tools/etcd-migrate
 -go build -o bin/etcd-dump-logs ${REPO_PATH}/tools/etcd-dump-logs
-+CGO_ENABLED=0 go build -x -a -ldflags '-s' -o bin/etcd ${REPO_PATH}
-+CGO_ENABLED=0 go build -x -a -ldflags '-s' -o bin/etcdctl ${REPO_PATH}/etcdctl
++CGO_ENABLED=0 go build -x -a -installsuffix cgo -ldflags '-s' -o bin/etcd ${REPO_PATH}
++CGO_ENABLED=0 go build -x -a -installsuffix cgo -ldflags '-s' -o bin/etcdctl ${REPO_PATH}/etcdctl
 +go build -x -o bin/etcd-migrate ${REPO_PATH}/tools/etcd-migrate
 +go build -x -o bin/etcd-dump-logs ${REPO_PATH}/tools/etcd-dump-logs
 Index: etcdctl/command/util.go
---- etcdctl/command/util.go.orig	2015-01-28 08:08:58.000000000 +0100
-+++ etcdctl/command/util.go	2015-02-04 14:15:32.914346469 +0100
+--- etcdctl/command/util.go.orig	2015-02-14 00:27:24.000000000 +0100
++++ etcdctl/command/util.go	2015-02-18 13:45:52.225997993 +0100
 @@ -65,7 +65,7 @@
  
  	// If we still don't have peers, use a default
@@ -26,8 +26,8 @@ Index: etcdctl/command/util.go
  
  	return strings.Split(peerstr, ",")
 Index: etcdctl/main.go
---- etcdctl/main.go.orig	2015-01-28 08:08:58.000000000 +0100
-+++ etcdctl/main.go	2015-02-04 14:15:32.914346469 +0100
+--- etcdctl/main.go.orig	2015-02-14 00:27:24.000000000 +0100
++++ etcdctl/main.go	2015-02-18 13:45:52.225997993 +0100
 @@ -32,7 +32,7 @@
  		cli.BoolFlag{Name: "debug", Usage: "output cURL commands which can be used to reproduce the request"},
  		cli.BoolFlag{Name: "no-sync", Usage: "don't synchronize cluster information before sending request"},
