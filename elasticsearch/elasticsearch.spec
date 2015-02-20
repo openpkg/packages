@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        1.4.3
-%define       V_dist        1.4.3
+%define       V_opkg        1.4.4
+%define       V_dist        1.4.4
 %define       V_httpbasic   1.3.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20150212
+Release:      20150220
 
 #   list of sources
 Source0:      http://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-%{V_dist}.tar.gz
