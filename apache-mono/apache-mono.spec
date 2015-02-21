@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      3.8
-Release:      20150108
+Version:      3.12
+Release:      20150221
 
 #   list of sources
 Source0:      https://github.com/mono/mod_mono/archive/%{version}.tar.gz
