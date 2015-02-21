@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      2.0.2
-Release:      20150210
+Version:      2.0.3
+Release:      20150221
 
 #   list of sources
-Source0:      http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-community-%{version}.tar.gz
+Source0:      http://www.orientechnologies.com/downloads/orientdb-community-%{version}.tar.gz
 Source1:      orientdb-console.sh
 Source2:      orientdb-server.sh
 Source3:      rc.orientdb
