@@ -36,12 +36,13 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20150104
+Release:      20150223
 
 #   package options
 %option       with_binutils  yes
 %option       with_cxx       yes
 %option       with_objc      no
+%option       with_go        no
 %option       with_java      no
 %option       with_fortran   no
 %option       with_optimize  no
@@ -146,6 +147,9 @@ PreReq:       zlib
 %endif
 %if "%{with_objc}" == "yes"
     l_enable_languages="${l_enable_languages},objc"
+%endif
+%if "%{with_go}" == "yes"
+    l_enable_languages="${l_enable_languages},go"
 %endif
 %if "%{with_java}" == "yes"
     l_enable_languages="${l_enable_languages},java"
