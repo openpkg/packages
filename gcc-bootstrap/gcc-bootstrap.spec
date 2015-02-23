@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      4.7.4
-Release:      20150102
+Release:      20150223
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
@@ -108,8 +108,7 @@ PreReq:       libiconv
     l_enable_threads="no"
 
     #   determine language usage
-    l_enable_languages="c"
-    l_enable_languages="${l_enable_languages},c++"
+    l_enable_languages="c,c++"
 
     #   disable GNU iconv usage
     ( echo "am_cv_func_iconv=no"
