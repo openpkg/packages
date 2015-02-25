@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    2.2.7
-%define       V_subdir  2.2.7
-%define       V_tarball 2.2.7
+%define       V_opkg    2.3.1
+%define       V_subdir  2.3.1
+%define       V_tarball 2.3.1
 
 #   package information
 Name:         php-xdebug
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      XDebug/PHP
 Version:      %{V_opkg}
-Release:      20150122
+Release:      20150225
 
 #   package options
 %option       with_apache  yes
