@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2014-12-22 19:41:56.000000000 +0100
-+++ configure	2014-12-23 10:19:37.681298844 +0100
-@@ -12778,6 +12778,7 @@
+--- configure.orig	2015-02-24 16:34:07.000000000 +0100
++++ configure	2015-02-26 18:47:53.822421400 +0100
+@@ -12369,6 +12369,7 @@
  
  
  for ac_header in  \
@@ -10,39 +10,43 @@ Index: configure
  	arpa/inet.h \
  	asm/page.h \
 Index: src/file.c
---- src/file.c.orig	2014-12-22 19:41:37.000000000 +0100
-+++ src/file.c	2014-12-23 10:19:37.701217284 +0100
-@@ -101,6 +101,9 @@
+--- src/file.c.orig	2015-02-26 18:47:53.833056000 +0100
++++ src/file.c	2015-02-26 18:52:10.732705947 +0100
+@@ -105,6 +105,9 @@
  
-   /* Set the location of monit's state file */
-   if(Run.statefile == NULL) {
-+    if(!getuid())
-+        snprintf(buf, STRLEN, "%s/%s", MYSTATEDIR, MYSTATEFILE);
-+    else
-     snprintf(buf, STRLEN, "%s/.%s", Run.Env.home, MYSTATEFILE);
-     Run.statefile = Str_dup(buf);
-   }
-@@ -144,15 +147,7 @@
-   if(file_exist(rcfile)) {
-     return rcfile;
-   }
--  snprintf(rcfile, STRLEN, "/etc/%s", MONITRC);
--  if(file_exist(rcfile)) {
--    return rcfile;
--  }
--  snprintf(rcfile, STRLEN, "%s/%s", SYSCONFDIR, MONITRC);
--  if(file_exist(rcfile)) {
--    return rcfile;
--  }
--  snprintf(rcfile, STRLEN, "/usr/local/etc/%s", MONITRC);
-+  snprintf(rcfile, STRLEN, "@l_prefix@/etc/monit/%s", MONITRC);
-   if(file_exist(rcfile)) {
-     return rcfile;
-   }
+         /* Set the location of monit's state file */
+         if (Run.statefile == NULL) {
++                if (!getuid())
++                    snprintf(buf, STRLEN, "%s/%s", MYSTATEDIR, MYSTATEFILE);
++                else
+                 snprintf(buf, STRLEN, "%s/.%s", Run.Env.home, MYSTATEFILE);
+                 Run.statefile = Str_dup(buf);
+         }
+@@ -144,19 +147,7 @@
+ 
+         char *rcfile = CALLOC(sizeof(char), STRLEN + 1);
+ 
+-        snprintf(rcfile, STRLEN, "%s/.%s", Run.Env.home, MONITRC);
+-        if (File_exist(rcfile)) {
+-                return rcfile;
+-        }
+-        snprintf(rcfile, STRLEN, "/etc/%s", MONITRC);
+-        if (File_exist(rcfile)) {
+-                return rcfile;
+-        }
+-        snprintf(rcfile, STRLEN, "%s/%s", SYSCONFDIR, MONITRC);
+-        if (File_exist(rcfile)) {
+-                return rcfile;
+-        }
+-        snprintf(rcfile, STRLEN, "/usr/local/etc/%s", MONITRC);
++        snprintf(rcfile, STRLEN, "@l_prefix@/etc/monit/%s", MONITRC);
+         if (File_exist(rcfile)) {
+                 return rcfile;
+         }
 Index: src/monit.h
---- src/monit.h.orig	2014-12-22 19:41:37.000000000 +0100
-+++ src/monit.h	2014-12-23 10:19:37.701217284 +0100
-@@ -100,6 +100,7 @@
+--- src/monit.h.orig	2015-02-24 16:30:54.000000000 +0100
++++ src/monit.h	2015-02-26 18:47:53.852684673 +0100
+@@ -131,6 +131,7 @@
  #define ARGMAX             64
  #define HTTP_CONTENT_MAX   (1024*1000)
  #define MYPIDDIR           PIDDIR
