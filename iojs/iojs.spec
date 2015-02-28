@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      1.3.0
-Release:      20150220
+Version:      1.4.1
+Release:      20150228
 
 #   package options
 %option       with_node  no
