@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      10.6.0
-Release:      20140409
+Version:      10.6.2
+Release:      20150228
 
 #   list of sources
 Source0:      http://www.newlisp.org/downloads/newlisp-%{version}.tgz
 Patch0:       newlisp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     newLISP is a Lisp-like, general-purpose scripting language. It has
@@ -60,6 +60,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;-DREADLINE;;' \
+        -e 's;-m64;;' \
+        makefile*
     ./configure
     case "%{l_platform -t}" in
         amd64-*bsd*    ) makefile="makefile_bsdLP64"   ;;
