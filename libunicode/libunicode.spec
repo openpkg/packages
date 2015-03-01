@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      1.1
-Release:      20150103
+Version:      1.1.20150228
+Release:      20150301
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/courier/courier-unicode-%{version}.tar.bz2
