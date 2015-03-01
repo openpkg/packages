@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
-Version:      5.20.1
-Release:      20141105
+Version:      5.20.2
+Release:      20150301
 
 #   list of sources
 Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog perl = {
         version   = %{version}
         url       = http://www.cpan.org/src/
-        regex     = perl-(5\.(?:[02468]|1[02468])\.\d+)\.tar\.gz
+        regex     = perl-(5\.(?:[02468]|[12][02468])\.\d+)\.tar\.gz
     }
 
 %prep
