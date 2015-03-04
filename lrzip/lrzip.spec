@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      0.616
-Release:      20130909
+Version:      0.620
+Release:      20150304
 
 #   list of sources
 Source0:      http://ck.kolivas.org/apps/lrzip/lrzip-%{version}.tar.bz2
