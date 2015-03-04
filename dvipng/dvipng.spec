@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      1.14
-Release:      20101215
+Version:      1.15
+Release:      20150304
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/dvipng/dvipng-%{version}.tar.gz
