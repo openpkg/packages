@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_dist   2.2.0
-%define       V_subdir 2.2.0
-%define       V_opkg   2.2.0
+%define       V_dist   2.2.1
+%define       V_subdir 2.2.1
+%define       V_opkg   2.2.1
 
 #   package information
 Name:         ruby
@@ -37,14 +37,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20141225
+Release:      20150304
 
 #   list of sources
-Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.gz
+Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  ncurses, openssl, readline, zlib
 PreReq:       ncurses, openssl, readline, zlib
 
