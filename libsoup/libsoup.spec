@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2.49
-%define       V_minor 1
+%define       V_minor 91.1
 
 #   package information
 Name:         libsoup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20141125
+Release:      20150304
 
 #   package options
 %option       with_ssl  no
