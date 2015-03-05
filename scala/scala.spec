@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.11.5
-%define       V_dist 2.11.5
+%define       V_opkg 2.11.6
+%define       V_dist 2.11.6
 
 #   package information
 Name:         scala
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20150212
+Release:      20150305
 
 #   list of sources
 Source0:      http://www.scala-lang.org/files/archive/scala-%{V_dist}.tgz
