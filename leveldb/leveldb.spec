@@ -24,23 +24,23 @@
 #   package information
 Name:         leveldb
 Summary:      Key-Value Store
-URL:          http://code.google.com/p/leveldb/
+URL:          https://github.com/google/leveldb
 Vendor:       Google
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.15.0
-Release:      20131211
+Version:      1.18
+Release:      20150307
 
 #   list of sources
-Source0:      http://leveldb.googlecode.com/files/leveldb-%{version}.tar.gz
+Source0:      https://github.com/google/leveldb/archive/v%{version}.tar.gz
 Patch0:       leveldb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  snappy
 PreReq:       snappy
 
@@ -51,8 +51,8 @@ PreReq:       snappy
 %track
     prog leveldb = {
         version   = %{version}
-        url       = http://code.google.com/p/leveldb/downloads/list
-        regex     = leveldb-(__VER__)\.tar\.gz
+        url       = https://github.com/google/leveldb/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
