@@ -26,7 +26,7 @@
 %define       V_ant   1.9.4
 %define       V_ivy   2.4.0
 %define       V_maven 2.1.3
-%define       V_junit 4.8.1
+%define       V_junit 4.10
 
 #   package information
 Name:         ant
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Building
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20150210
+Release:      20150307
 
 #   package options
 %option       with_docs  no
