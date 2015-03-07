@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      5.88
-Release:      20150112
+Version:      5.90
+Release:      20150307
 
 #   list of sources
-Source0:      https://launchpadlibrarian.net/194361050/byobu_%{version}.orig.tar.gz
+Source0:      https://launchpad.net/byobu/trunk/%{version}/+download/byobu_%{version}.orig.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
