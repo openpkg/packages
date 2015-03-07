@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
-Version:      0.99.23.1
-Release:      20140826
+Version:      0.99.24.1
+Release:      20150307
 
 #   package options
 %option       with_ipv6  yes
@@ -77,6 +77,7 @@ Conflicts:    zebra
 
 %build
     #   configure package
+    autoreconf
     ISISD=""
     case "%{l_platform -t}" in
         *-netbsd* ) ISISD="--disable-isisd" ;;
@@ -93,10 +94,8 @@ Conflicts:    zebra
         --localstatedir=%{l_prefix}/var/quagga \
         --enable-vtysh \
 %if "%{with_ipv6}" == "yes"
-        --enable-ipv6 \
         --enable-ospf6d \
 %else
-        --disable-ipv6 \
         --disable-ospf6d \
 %endif
         --disable-ripngd \
