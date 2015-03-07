@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_discount               2.1.7
+%define       V_discount               2.1.8
 %define       V_text_markdown          1.000031
 %define       V_text_markdown_discount 0.11
 
@@ -37,13 +37,13 @@ Class:        PLUS
 Group:        Print
 License:      BSD
 Version:      %{V_discount}
-Release:      20150212
+Release:      20150307
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://www.pell.portland.or.us/~orc/Code/discount/discount-%{V_discount}.tar.bz2
+Source0:      http://www.pell.portland.or.us/~orc/Code/discount/discount-%{V_discount}.tar.gz
 Source1:      http://www.cpan.org/authors/id/B/BO/BOBTFISH/Text-Markdown-%{V_text_markdown}.tar.gz
 Source2:      http://www.cpan.org/authors/id/S/SE/SEKIMURA/Text-Markdown-Discount-%{V_text_markdown_discount}.tar.gz
 Patch0:       discount.patch
