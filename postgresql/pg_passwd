@@ -73,7 +73,7 @@ if [ ".$username" = . ]; then
     fi
 fi
 if [ ".$database" = . ]; then
-    if [ ".$username" = ".$superuser_username" ]; then 
+    if [ ".$username" = ".$superuser_username" ]; then
         database="$superuser_database"
     else
         database="$username"

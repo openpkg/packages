@@ -77,7 +77,7 @@ case $cmd in
             epilog=reload
         else
             echo "++ temporarily starting database engine"
-            $l_prefix/bin/openpkg rc postgresql start 
+            $l_prefix/bin/openpkg rc postgresql start
             sleep 4
             epilog=stop
         fi
@@ -120,7 +120,7 @@ case $cmd in
             sleep 2
         else
             echo "++ stopping temporarily started database engine"
-            $l_prefix/bin/openpkg rc postgresql stop 
+            $l_prefix/bin/openpkg rc postgresql stop
             sleep 4
         fi
         ;;
@@ -208,7 +208,7 @@ case $cmd in
             sleep 2
         else
             echo "++ stopping temporarily started database engine"
-            $l_prefix/bin/openpkg rc postgresql stop 
+            $l_prefix/bin/openpkg rc postgresql stop
             sleep 4
         fi
         ;;
