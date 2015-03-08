@@ -29,10 +29,10 @@ Vendor:       Rainer Gerhards
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Libaries
+Group:        Libraries
 License:      LGPL
 Version:      0.1.10
-Release:      20141211
+Release:      20150308
 
 #   list of sources
 Source0:      http://libestr.adiscon.com/files/download/libestr-%{version}.tar.gz
