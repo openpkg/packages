@@ -29,10 +29,10 @@ Vendor:       Lluís Batlle i Rossell
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        ShellUtils
+Group:        Process
 License:      GPL
 Version:      0.7.5
-Release:      20150307
+Release:      20150308
 
 #   list of sources
 Source0:      http://vicerveza.homeunix.net/~viric/soft/ts/ts-%{version}.tar.gz
