@@ -35,10 +35,10 @@ Vendor:       C. Begin, B. Goodin, L. Meadors, N. Maves, J. Butler, K. Grabfelde
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        RDBMS
+Group:        Database
 License:      Apache
 Version:      %{V_mybatis}
-Release:      20150302
+Release:      20150308
 
 #   list of sources
 Source0:      https://github.com/mybatis/mybatis-3/releases/download/mybatis-%{version}/mybatis-%{V_mybatis}.zip
