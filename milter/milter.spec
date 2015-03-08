@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD/Artistic
 Version:      %{V_libmilter}
-Release:      20150103
+Release:      20150308
 
 #   package options
 %option       with_perl  no
@@ -118,7 +118,6 @@ PreReq:       perl
 %endif
 
 %install
-
     #   install C API
     ( cd sendmail-%{V_libmilter}
       %{l_shtool} mkdir -f -p -m 755 \
