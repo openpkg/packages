@@ -29,10 +29,10 @@ Vendor:       Miloslav Trmac
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Fileystem
+Group:        Filesystem
 License:      GPL
 Version:      0.26
-Release:      20120922
+Release:      20150308
 
 #   list of sources
 Source0:      https://fedorahosted.org/releases/m/l/mlocate/mlocate-%{version}.tar.xz
