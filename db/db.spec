@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20091002
+Release:      20150308
 
 #   package options
 %option       with_pthreads no
@@ -83,6 +83,7 @@ BuildPreReq:  gcc::with_cxx = yes
 
 %prep
     %setup -q -n db-%{V_version}
+    chmod -R u+rw .
     %patch -p0 -P 0
     %patch -p0 -P 1
     %patch -p0 -P 2
