@@ -29,10 +29,10 @@ Vendor:       Werner Lemberg
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Typography
+Group:        Typesetting
 License:      GPL
 Version:      1.3
-Release:      20150108
+Release:      20150308
 
 #   list of sources
 Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/ttfautohint-%{version}.tar.gz
