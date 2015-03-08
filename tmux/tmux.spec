@@ -32,11 +32,13 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      1.9a
-Release:      20150206
+Release:      20150308
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/tmux/tmux-%{version}.tar.gz
 Source1:      tmux.conf
+Source2:      tmux-session.sh
+Source3:      tmux-session.1
 Patch0:       tmux.patch
 
 #   build information
@@ -82,6 +84,10 @@ PreReq:       libevent
         tmux $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE tmux.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/tmux/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE tmux-session.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/tmux-session
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE tmux-session.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
         -e 's;@SYSCONFDIR@;%{l_prefix}/etc/tmux;g' \
         tmux.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
