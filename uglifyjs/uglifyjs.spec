@@ -33,10 +33,10 @@ Vendor:       Mihai Bazon
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Languages
+Group:        Language
 License:      BSD
 Version:      %{V_uglifyjs}
-Release:      20150304
+Release:      20150308
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/uglifyjs/uglifyjs-%{V_uglifyjs}-%{V_uglifyjs_snap}.tar.gz
