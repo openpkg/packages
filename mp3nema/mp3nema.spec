@@ -33,10 +33,10 @@ Vendor:       Matt Davis
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Steganography
+Group:        Cryptography
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090409
+Release:      20150308
 
 #   list of sources
 Source0:      http://www.757labs.com/projects/mp3nema/releases/mp3nema-v%{V_dist}.tar.gz
