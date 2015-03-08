@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_geoipupdate   2.1.0
+%define       V_geoipupdate   2.2.1
 %define       V_libmaxminddb  1.0.4
 
 #   package information
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      CC-BY-SA/GPL/Apache
-Version:      20150106
-Release:      20150106
+Version:      20150308
+Release:      20150308
 
 #   list of sources
 Source0:      https://github.com/maxmind/geoipupdate/releases/download/v%{V_geoipupdate}/geoipupdate-%{V_geoipupdate}.tar.gz
