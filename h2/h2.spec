@@ -33,10 +33,10 @@ Vendor:       H2 Group
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        RDBMS
+Group:        Database
 License:      MPL/EPL
 Version:      %{V_vers}
-Release:      20150302
+Release:      20150308
 
 #   list of sources
 Source0:      http://www.h2database.com/h2-%{V_date}.zip
