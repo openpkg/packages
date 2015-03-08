@@ -33,10 +33,10 @@ Vendor:       Matthew Dillon
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        System
+Group:        Process
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120701
+Release:      20150308
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
