@@ -33,10 +33,10 @@ Vendor:       UnitTech
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Languages
+Group:        Language
 License:      MIT
 Version:      %{V_mocha}
-Release:      20150102
+Release:      20150308
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mocha/mocha-%{V_mocha}-%{V_mocha_snap}.tar.gz
