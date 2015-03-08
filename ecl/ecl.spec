@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      13.5.1
-Release:      20131026
+Version:      15.3.7
+Release:      20150308
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ecls/ecl-%{version}.tgz
