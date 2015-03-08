@@ -29,10 +29,10 @@ Vendor:       Chirok Han
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        DTP
+Group:        Typography
 License:      GPL
 Version:      0.7.1
-Release:      20090222
+Release:      20150308
 
 #   list of sources
 Source0:      http://homes.eco.auckland.ac.nz/chan079/fig2pstricks/fig2pstricks-%{version}.tar.gz
