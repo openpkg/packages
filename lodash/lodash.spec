@@ -33,10 +33,10 @@ Vendor:       John-David Dalton et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Generator
+Group:        CompilerCompiler
 License:      MIT
 Version:      %{V_lodash}
-Release:      20150207
+Release:      20150308
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lodash/lodash-%{V_lodash}-%{V_lodash_snap}.tar.gz
