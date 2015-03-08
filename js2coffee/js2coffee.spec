@@ -33,10 +33,10 @@ Vendor:       CoffeeScript Community
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Languages
+Group:        Language
 License:      BSD
 Version:      %{V_zip}
-Release:      20120915
+Release:      20150308
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/js2coffee/js2coffee-%{V_zip}.zip
