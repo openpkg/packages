@@ -35,10 +35,10 @@ Vendor:       Scott Gray
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        RDBMS
+Group:        Database
 License:      GPL
 Version:      %{V_jsqsh}
-Release:      20150302
+Release:      20150308
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/jsqsh/jsqsh-%{V_jsqsh}-bin.zip
