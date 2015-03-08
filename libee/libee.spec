@@ -29,10 +29,10 @@ Vendor:       Rainer Gerhards
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Libaries
+Group:        Libraries
 License:      LGPL
 Version:      0.4.1
-Release:      20120417
+Release:      20150308
 
 #   list of sources
 Source0:      http://www.libee.org/files/download/libee-%{version}.tar.gz
