@@ -34,10 +34,10 @@ Vendor:       Dan Pupius
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Languages
+Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20150304
+Release:      20150308
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-phantomjs/node-phantomjs-%{V_phantomjs}-%{V_phantomjs_snap}.tar.gz
