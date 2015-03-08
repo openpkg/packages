@@ -29,7 +29,7 @@ Vendor:       Chirok Han
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Typography
+Group:        Typesetting
 License:      GPL
 Version:      0.7.1
 Release:      20150308
