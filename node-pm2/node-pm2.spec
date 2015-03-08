@@ -33,10 +33,10 @@ Vendor:       UnitTech
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Languages
+Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20150304
+Release:      20150308
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-pm2/node-pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
