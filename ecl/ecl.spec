@@ -38,8 +38,8 @@ Release:      20150308
 Source0:      http://switch.dl.sourceforge.net/ecls/ecl-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  libffi, gc, gc::with_threads = yes, gmp
 PreReq:       libffi, gc, gc::with_threads = yes, gmp
 
@@ -70,10 +70,12 @@ PreReq:       libffi, gc, gc::with_threads = yes, gmp
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --enable-boehm=system \
         --with-system-gmp \
         --with-gmp-prefix=%{l_prefix} \
-        --without-x
+        --without-x \
+        --disable-shared
     %{l_make} %{l_mflags}
 
 %install
