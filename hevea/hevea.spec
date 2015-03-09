@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        HTML
 License:      QPL
-Version:      2.22
-Release:      20150223
+Version:      2.23
+Release:      20150309
 
 #   list of sources
 Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.gz
