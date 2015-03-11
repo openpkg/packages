@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.13.2
-%define       V_dist 1.13.2
+%define       V_opkg 1.13.3rc1
+%define       V_dist 1.13.3rc1
 
 #   package information
 Name:         mdocml
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_opkg}
-Release:      20141215
+Release:      20150311
 
 #   list of sources
 Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{V_dist}.tar.gz
