@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      2.0.3
-Release:      20140829
+Version:      2.1
+Release:      20150312
 
 #   list of sources
 Source0:      http://jonas.nitro.dk/tig/releases/tig-%{version}.tar.gz
-Patch0:       tig.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -59,7 +58,6 @@ PreReq:       ncurses, libiconv, readline
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
