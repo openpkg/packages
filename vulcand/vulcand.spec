@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_vulcand_base 0.8.0b2
-%define       V_vulcand_snap 20150228
+%define       V_vulcand_snap 20150313
 
 #   package information
 Name:         vulcand
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_vulcand_base}.%{V_vulcand_snap}
-Release:      20150228
+Release:      20150313
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vulcand/vulcand-%{V_vulcand_snap}.tar.xz
