@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      LGPL
-Version:      0.7.0.2
-Release:      20120126
+Version:      0.9.0.0
+Release:      20150313
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/myjit/myjit-%{version}.tar.gz
