@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      LGPL
-Version:      0.5
-Release:      20150310
+Version:      0.6
+Release:      20150318
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gcab/%{version}/gcab-%{version}.tar.xz
