@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      AGPL
-Version:      2.6.8
-Release:      20150228
+Version:      3.0.1
+Release:      20150320
 
 #   package options
 %option       with_ssl  no
@@ -104,6 +104,7 @@ PreReq:       openssl, x509
     PATH="`pwd`/tool:$PATH"
 
     #   build program
+    LIBDEPS_v8_SYSLIBDEP="-lv8" \
     TERM=vt100 scons \
         --prefix=%{l_prefix} \
         --distname="OpenPKG" \
@@ -117,6 +118,8 @@ PreReq:       openssl, x509
         --use-system-pcre \
         --use-system-snappy \
         --use-system-v8 \
+        --dbg=off \
+        --opt=on \
 %if "%{with_ssl}" == "yes"
         --ssl \
 %endif
@@ -191,10 +194,12 @@ PreReq:       openssl, x509
         ( echo "After initially starting MongoDB with..."
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mongodb start"
           echo "...you should immediately configure an administrator account:"
-          echo "    \$ echo 'db.createUser({ user: \"admin\", pwd: \"<admin-password>\", roles: [ \"dbAdmin\", \"clusterAdmin\" ] });' | \\ "
+          echo "    \$ echo 'db.createUser({ user: \"admin\", pwd: \"<admin-password>\", \\ "
+          echo "      roles: [ \"dbAdmin\", \"clusterAdmin\" ] });' | \\ "
           echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet admin"
           echo "Later create service account <name> for database <name>:"
-          echo "    \$ echo 'use <name>; db.createUser({ user: \"<name>\", pwd: \"<name-password>\", roles: [ \"readWrite\", \"dbAdmin\" ] });' | \\ "
+          echo "    \$ echo 'use <name>; db.createUser({ user: \"<name>\", \\ "
+          echo "      pwd: \"<name-password>\", roles: [ \"readWrite\", \"dbAdmin\" ] });' | \\ "
           echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet \\ "
           echo "      --username \"admin\" --password \"<admin-password>\" \\ "
           echo "      admin"
