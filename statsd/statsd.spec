@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_statsd_base}
-Release:      20150313
+Release:      20150321
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/statsd/statsd-%{V_statsd_base}-%{V_statsd_snap}.tar.gz
@@ -47,7 +47,7 @@ Source4:      rc.statsd
 Patch0:       statsd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, node, npm
 PreReq:       OpenPKG, openpkg >= 20140101, node, socat
 
 %description
