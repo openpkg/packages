@@ -10,18 +10,6 @@ Index: Makefile.in
  LTLIBOBJS = @LTLIBOBJS@
  MAKEINFO = @MAKEINFO@
  MKDIR_P = @MKDIR_P@
-Index: commons.h
---- commons.h.orig	2013-07-14 02:35:17.000000000 +0200
-+++ commons.h	2013-07-14 18:36:57.561689774 +0200
-@@ -22,6 +22,8 @@
- #include <config.h>
- #endif
- 
-+#include <time.h>
-+
- #ifndef COMMONS_H_INCLUDED
- #define COMMONS_H_INCLUDED
- 
 Index: configure
 --- configure.orig	2013-07-12 15:35:12.000000000 +0200
 +++ configure	2013-07-14 18:36:32.605154684 +0200
