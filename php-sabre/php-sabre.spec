@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      2.0.4
-Release:      20140830
+Version:      2.1.3
+Release:      20150323
 
 #   list of sources
 Source0:      https://github.com/fruux/sabre-dav/releases/download/%{version}/sabredav-%{version}.zip
@@ -67,7 +67,6 @@ PreReq:       apache-php::with_dom = yes
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/php/Sabre
-    cp -rp lib $RPM_BUILD_ROOT%{l_prefix}/lib/php/Sabre/
     cp -rp vendor $RPM_BUILD_ROOT%{l_prefix}/lib/php/Sabre/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
