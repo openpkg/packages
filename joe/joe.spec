@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      GPL
-Version:      3.7
-Release:      20090327
+Version:      4.0
+Release:      20150323
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
 Patch0:       joe.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  ncurses, libiconv, libutf8
 PreReq:       ncurses, libiconv, libutf8
 
@@ -74,6 +74,7 @@ PreReq:       ncurses, libiconv, libutf8
     LIBS="-liconv -lutf8" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/joe
     %{l_make} %{l_mflags -O}
 
@@ -81,6 +82,7 @@ PreReq:       ncurses, libiconv, libutf8
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/ru
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/joe/*'
 
