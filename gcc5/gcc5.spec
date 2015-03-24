@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         5
 %define       V_comp         5
-%define       V_snap         20150222
+%define       V_snap         20150322
 
 #   package information
 Name:         gcc5
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20150223
+Release:      20150324
 
 #   package options
 %option       with_binutils  yes
