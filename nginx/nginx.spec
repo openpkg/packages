@@ -28,6 +28,7 @@
 %define       V_nginx_lua       0.9.13
 %define       V_nginx_redis     0.11
 %define       V_nginx_echo      0.57
+%define       V_nginx_davext    0.0.3
 
 #   package information
 Name:         nginx
@@ -40,7 +41,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20150225
+Release:      20150324
 
 #   package options
 %option       with_ajp    no
@@ -48,6 +49,7 @@ Release:      20150225
 %option       with_lua    no
 %option       with_redis  no
 %option       with_echo   no
+%option       with_davext no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -56,8 +58,9 @@ Source2:      https://github.com/yaoweibin/nginx_ajp_module/archive/v%{V_nginx_a
 Source3:      https://github.com/openresty/lua-nginx-module/archive/v%{V_nginx_lua}.tar.gz
 Source4:      https://github.com/openresty/redis2-nginx-module/archive/v%{V_nginx_redis}.tar.gz
 Source5:      https://github.com/openresty/echo-nginx-module/archive/v%{V_nginx_echo}.tar.gz
-Source6:      nginx.conf
-Source7:      rc.nginx
+Source6:      https://github.com/arut/nginx-dav-ext-module/archive/v%{V_nginx_davext}.tar.gz
+Source7:      nginx.conf
+Source8:      rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -111,6 +114,11 @@ PreReq:       perl
         url       = https://github.com/openresty/echo-nginx-module/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog nginx:nginx-davext = {
+        version   = %{V_nginx_davext}
+        url       = https://github.com/arut/nginx-dav-ext-module/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -132,6 +140,10 @@ PreReq:       perl
 %if "%{with_echo}" == "yes"
     %setup -q -T -D -a 5
     mv echo-nginx-module-* nginx_echo_module
+%endif
+%if "%{with_davext}" == "yes"
+    %setup -q -T -D -a 6
+    mv nginx-dav-ext-module-* nginx_davext_module
 %endif
 
 %build
@@ -176,6 +188,9 @@ PreReq:       perl
 %endif
 %if "%{with_echo}" == "yes"
         --add-module=`pwd`/nginx_echo_module \
+%endif
+%if "%{with_davext}" == "yes"
+        --add-module=`pwd`/nginx_davext_module \
 %endif
         --with-http_addition_module \
         --with-http_dav_module \
