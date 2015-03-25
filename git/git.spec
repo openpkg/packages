@@ -32,7 +32,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      2.3.4
-Release:      20150324
+Release:      20150325
 
 #   package options
 %option       with_doc     no
@@ -42,6 +42,7 @@ Release:      20150324
 Source0:      https://www.kernel.org/pub/software/scm/git/git-%{version}.tar.gz
 Source1:      rc.git
 Source2:      git-notify
+Source3:      gitconfig
 Patch0:       git.patch
 
 #   build information
@@ -190,6 +191,10 @@ PreReq:       subversion-perl, perl-sys
     %{l_shtool} install -c -m 644 \
         contrib/completion/git-completion.bash \
         $RPM_BUILD_ROOT%{l_prefix}/etc/git/git.bashrc
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE gitconfig} $RPM_BUILD_ROOT%{l_prefix}/etc/git/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
