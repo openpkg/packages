@@ -38,7 +38,7 @@
 %define       V_user_identity           0.94
 %define       V_email_address           1.907
 %define       V_email_valid             1.196
-%define       V_email_simple            2.203
+%define       V_email_simple            2.204
 %define       V_email_messageid         1.405
 %define       V_email_mime_contenttype  1.017
 %define       V_email_mime_encodings    1.315
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150228
+Release:      20150326
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MA/MARKOV/MailTools-%{V_mailtools}.tar.gz
