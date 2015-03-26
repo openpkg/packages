@@ -22,7 +22,7 @@
 ##
 
 #   packaqge version
-%define       V_groovy 2.4.0
+%define       V_groovy 2.4.3
 %define       V_gant   1.9.10
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD-style
 Version:      %{V_groovy}
-Release:      20150212
+Release:      20150326
 
 #   list of sources
 Source0:      http://dl.bintray.com/groovy/maven/groovy-binary-%{V_groovy}.zip
