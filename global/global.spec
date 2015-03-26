@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      6.3.2
-Release:      20141005
+Version:      6.4
+Release:      20150326
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
 %track
     prog global = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/pub/gnu/global/
+        url       = http://ftp.gnu.org/pub/gnu/global/
         regex     = global-(__VER__)\.tar\.gz
     }
 
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
