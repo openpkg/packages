@@ -23,19 +23,19 @@
 
 #   package information
 Name:         which
-Summary:      Locate Programs
-URL:          http://www.xs4all.nl/~carlo17/which/
+Summary:      GNU Locate Programs
+URL:          http://www.gnu.org/software/which/
 Vendor:       Carlo Wood
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      GPL
-Version:      2.20
-Release:      20080807
+Version:      2.21
+Release:      20150326
 
 #   list of sources
-Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/which/which-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog which = {
         version   = %{version}
-        url       = http://www.xs4all.nl/~carlo17/which/
+        url       = http://ftp.gnu.org/gnu/which/
         regex     = which-(__VER__)\.tar\.gz
     }
 
