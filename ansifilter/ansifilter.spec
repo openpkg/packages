@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      1.11
-Release:      20141021
+Version:      1.12
+Release:      20150326
 
 #   list of sources
-Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.gz
+Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
