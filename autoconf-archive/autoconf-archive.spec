@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20140228
-%define       V_dist 2014.02.28
+%define       V_opkg 20150224
+%define       V_dist 2015.02.24
 
 #   package information
 Name:         autoconf-archive
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140302
+Release:      20150326
 
 #   list of sources
-Source0:      http://ftp.halifax.rwth-aachen.de/gnu/autoconf-archive/autoconf-archive-%{V_dist}.tar.bz2
+Source0:      http://ftp.halifax.rwth-aachen.de/gnu/autoconf-archive/autoconf-archive-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, autoconf
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, autoconf
 
 %description
     The Autoconf Macro Archive aims to provide a collection of reusable
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, autoconf
     prog autoconf-archive = {
         version   = %{V_dist}
         url       = http://ftp.halifax.rwth-aachen.de/gnu/autoconf-archive/
-        regex     = autoconf-archive-(__VER__)\.tar\.bz2
+        regex     = autoconf-archive-(__VER__)\.tar\.xz
     }
 
 %prep
