@@ -115,7 +115,7 @@ Index: deps/v8/src/base/platform/platform-posix.cc
    return static_cast<int>(gettid());
  #else
 -  return static_cast<int>(pthread_self());
-+  return static_cast<int>((long)pthread_self());
++  return static_cast<int>(reinterpret_cast<intptr_t>(pthread_self()));
  #endif
  }
  

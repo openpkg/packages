@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      0.12.1
-Release:      20150324
+Release:      20150329
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
