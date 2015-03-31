@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20150324
+Release:      20150331
 
 #   package options
 %option       with_ajp    no
@@ -71,6 +71,10 @@ PreReq:       zlib, pcre, openssl, geoip
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl
+%endif
+%if "%{with_davext}" == "yes"
+BuildPreReq:  expat
+PreReq:       expat
 %endif
 
 %description
