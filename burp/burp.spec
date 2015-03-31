@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      AGPL
-Version:      2.0.14
-Release:      20150304
+Version:      2.0.16
+Release:      20150331
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/burp/burp-%{version}.tar.bz2
-Patch0:       burp.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
@@ -57,8 +56,7 @@ PreReq:       zlib, librsync, ncurses, libiconv, uthash
     }
 
 %prep
-    %setup -q -n burp
-    %patch -p0
+    %setup -q
 
 %build
     %{l_shtool} subst \
