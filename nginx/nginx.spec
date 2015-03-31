@@ -31,6 +31,7 @@
 %define       V_nginx_davext     0.0.3
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.3.5
+%define       V_nginx_geoip2     1.0
 
 #   package information
 Name:         nginx
@@ -54,6 +55,7 @@ Release:      20150331
 %option       with_davext     no
 %option       with_digest     no
 %option       with_fancyindex no
+%option       with_geoip2     no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -65,8 +67,9 @@ Source5:      https://github.com/openresty/echo-nginx-module/archive/v%{V_nginx_
 Source6:      https://github.com/arut/nginx-dav-ext-module/archive/v%{V_nginx_davext}.tar.gz
 Source7:      http://download.openpkg.org/components/versioned/nginx/nginx-http-auth-digest-%{V_nginx_digest}.tar.gz
 Source8:      https://github.com/aperezdc/ngx-fancyindex/archive/v%{V_nginx_fancyindex}.tar.gz
-Source9:      nginx.conf
-Source10:     rc.nginx
+Source9:      https://github.com/leev/ngx_http_geoip2_module/archive/%{V_nginx_geoip2}.tar.gz
+Source10:     nginx.conf
+Source11:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -81,6 +84,10 @@ PreReq:       perl
 %if "%{with_davext}" == "yes"
 BuildPreReq:  expat
 PreReq:       expat
+%endif
+%if "%{with_geoip2}" == "yes"
+BuildPreReq:  geoip2
+PreReq:       geoip2
 %endif
 
 %description
@@ -139,6 +146,11 @@ PreReq:       expat
         url       = https://github.com/aperezdc/ngx-fancyindex/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog nginx:nginx-geoip2 = {
+        version   = %{V_nginx_geoip2}
+        url       = https://github.com/leev/ngx_http_geoip2_module/releases
+        regex     = (__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -172,6 +184,10 @@ PreReq:       expat
 %if "%{with_fancyindex}" == "yes"
     %setup -q -T -D -a 8
     mv ngx-fancyindex-* nginx_fancyindex_module
+%endif
+%if "%{with_geoip2}" == "yes"
+    %setup -q -T -D -a 9
+    mv ngx_http_geoip2_module-* ngx_http_geoip2_module
 %endif
 
 %build
@@ -225,6 +241,9 @@ PreReq:       expat
 %endif
 %if "%{with_fancyindex}" == "yes"
         --add-module=`pwd`/nginx_fancyindex_module \
+%endif
+%if "%{with_geoip2}" == "yes"
+        --add-module=`pwd`/ngx_http_geoip2_module \
 %endif
         --with-http_addition_module \
         --with-http_auth_request_module \
