@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.8.11
-%define       V_opkg      1.8.11
+%define       V_dist      1.8.13
+%define       V_opkg      1.8.13
 %define       V_book_html 20140327
 %define       V_book_pdf  20140327
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20141216
+Release:      20150401
 
 #   package options
 %option       with_fsl      yes
