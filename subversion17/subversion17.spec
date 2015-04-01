@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.7.19
-%define       V_opkg      1.7.19
+%define       V_dist      1.7.20
+%define       V_opkg      1.7.20
 %define       V_book_html 20130601
 %define       V_book_pdf  20130601
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20141216
+Release:      20150401
 
 #   package options
 %option       with_fsl      yes
@@ -110,14 +110,14 @@ Conflicts:    subversion
     CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
 %if "%{with_sasl}" == "yes" && "%{with_db}" == "yes"
     LDFLAGS="%{l_ldflags} `pkg-config db sasl --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config db sasl --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config db sasl --libs-only-l` -lz %{l_fsl_libs} -lssl -lcrypto" \
 %else
 %if "%{with_sasl}" == "yes"
     LDFLAGS="%{l_ldflags} `pkg-config sasl --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lssl -lcrypto" \
 %else
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lssl -lcrypto" \
 %endif
 %endif
     CONFIG_SHELL="%{l_bash}" \
