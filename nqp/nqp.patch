@@ -1,6 +1,6 @@
 Index: 3rdparty/dyncall/configure
 --- 3rdparty/dyncall/configure.orig	2015-03-19 23:32:24.000000000 +0100
-+++ 3rdparty/dyncall/configure	2015-04-05 18:53:08.291001634 +0200
++++ 3rdparty/dyncall/configure	2015-04-05 20:19:52.180483886 +0200
 @@ -140,6 +140,8 @@
      ;;
  esac
@@ -10,9 +10,64 @@ Index: 3rdparty/dyncall/configure
  
  # get full path
  case $0 in
+Index: src/vm/moar/HLL/Backend.nqp
+--- src/vm/moar/HLL/Backend.nqp.orig	2015-03-19 23:32:24.000000000 +0100
++++ src/vm/moar/HLL/Backend.nqp	2015-04-05 20:20:24.320429396 +0200
+@@ -137,7 +137,7 @@
+         # Insert it into a template and write it.
+         my $template := try slurp('src/vm/moar/profiler/template.html');
+         unless $template {
+-            $template := slurp(nqp::backendconfig()<prefix> ~ '/languages/nqp/lib/profiler/template.html');
++            $template := slurp(nqp::backendconfig()<prefix> ~ '/lib/nqp/profiler/template.html');
+         }
+         my $results  := subst($template, /'{{{PROFIELR_OUTPUT}}}'/, $json);
+         if nqp::defined($filename) {
+Index: src/vm/parrot/ModuleLoader.nqp
+--- src/vm/parrot/ModuleLoader.nqp.orig	2015-03-19 23:32:24.000000000 +0100
++++ src/vm/parrot/ModuleLoader.nqp	2015-04-05 20:20:47.690404979 +0200
+@@ -26,7 +26,7 @@
+         # Add NQP langauge directory.
+         my %conf := nqp::backendconfig();
+         nqp::push(@search_paths, %conf<libdir> ~ %conf<versiondir> ~
+-            '/languages/nqp/lib');
++            '/lib/nqp');
+     
+         @search_paths
+     }
+Index: src/vm/parrot/stage0/ModuleLoader-s0.pir
+--- src/vm/parrot/stage0/ModuleLoader-s0.pir.orig	2015-03-19 23:32:24.000000000 +0100
++++ src/vm/parrot/stage0/ModuleLoader-s0.pir	2015-04-05 20:21:09.780915994 +0200
+@@ -635,7 +635,7 @@
+   vivi_5084:
+     set $S5005, $P5039
+     concat $S5003, $S5004, $S5005
+-    concat $S5002, $S5003, "/languages/nqp/lib"
++    concat $S5002, $S5003, "/lib/nqp"
+     box $P5041, $S5002
+     push $P101, $P5041
+     .return ($P101) 
+@@ -1376,4 +1376,4 @@
+     .const 'Sub' $P5001 = "cuid_5_1382959237.06684" 
+     $P5002 = $P5001(ARGS :flat)
+     .return ($P5002) 
+-.end
+\ No newline at end of file
++.end
+Index: tools/build/Makefile-Parrot.in
+--- tools/build/Makefile-Parrot.in.orig	2015-03-19 23:32:24.000000000 +0100
++++ tools/build/Makefile-Parrot.in	2015-04-05 20:21:50.110495382 +0200
+@@ -12,7 +12,7 @@
+ PARROT_LIB_DIR     = @@libdir@@$(PARROT_VERSION)
+ PARROT_SRC_DIR     = @@srcdir@@$(PARROT_VERSION)
+ PARROT_LIBRARY_DIR = $(PARROT_LIB_DIR)/library
+-P_NQP_LANG_DIR     = $(PARROT_LIB_DIR)/languages/nqp
++P_NQP_LANG_DIR     = $(PARROT_LIB_DIR)/lib/nqp
+ HAS_ICU            = @has_icu@
+ BAT                = @bat@
+ P_RUNNER           = ./nqp-p
 Index: tools/build/Makefile-common.in
 --- tools/build/Makefile-common.in.orig	2015-03-19 23:32:24.000000000 +0100
-+++ tools/build/Makefile-common.in	2015-04-05 18:55:33.780440236 +0200
++++ tools/build/Makefile-common.in	2015-04-05 20:19:52.180483886 +0200
 @@ -99,8 +99,8 @@
  
  PREFIX          = @prefix@
@@ -26,7 +81,7 @@ Index: tools/build/Makefile-common.in
  # nqp::makefile <-- tells NQP::Configure to treat this file as a makefile,
 Index: tools/build/install-moar-runner.pl
 --- tools/build/install-moar-runner.pl.orig	2015-03-19 23:32:24.000000000 +0100
-+++ tools/build/install-moar-runner.pl	2015-04-05 18:56:13.721479739 +0200
++++ tools/build/install-moar-runner.pl	2015-04-05 20:19:52.180483886 +0200
 @@ -13,8 +13,8 @@
      $prefix = File::Spec->rel2abs($prefix);
  }
