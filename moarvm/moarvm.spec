@@ -73,8 +73,9 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl Configure.pl \
         --prefix=%{l_prefix} \
         --compiler=gcc \
-        --cc="%{l_cc}"
-    %{l_make} %{l_mflags}
+        --cc="%{l_cc}" \
+        --static
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
