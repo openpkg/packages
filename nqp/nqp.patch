@@ -1,7 +1,7 @@
 Index: 3rdparty/dyncall/configure
---- 3rdparty/dyncall/configure.orig	2014-06-19 13:24:37.000000000 +0200
-+++ 3rdparty/dyncall/configure	2014-07-10 08:45:27.862265914 +0200
-@@ -125,6 +125,8 @@
+--- 3rdparty/dyncall/configure.orig	2015-03-19 23:32:24.000000000 +0100
++++ 3rdparty/dyncall/configure	2015-04-05 18:53:08.291001634 +0200
+@@ -140,6 +140,8 @@
      ;;
  esac
  BLDTOP="$PWD"
@@ -10,3 +10,31 @@ Index: 3rdparty/dyncall/configure
  
  # get full path
  case $0 in
+Index: tools/build/Makefile-common.in
+--- tools/build/Makefile-common.in.orig	2015-03-19 23:32:24.000000000 +0100
++++ tools/build/Makefile-common.in	2015-04-05 18:55:33.780440236 +0200
+@@ -99,8 +99,8 @@
+ 
+ PREFIX          = @prefix@
+ BIN_DIR         = $(PREFIX)/bin
+-NQP_LANG_DIR    = $(PREFIX)/languages/nqp
+-NQP_LIB_DIR     = $(NQP_LANG_DIR)/lib
++NQP_LANG_DIR    = $(PREFIX)/share/nqp/languages
++NQP_LIB_DIR     = $(PREFIX)/lib/nqp/
+ PROVE           = prove
+ 
+ # nqp::makefile <-- tells NQP::Configure to treat this file as a makefile,
+Index: tools/build/install-moar-runner.pl
+--- tools/build/install-moar-runner.pl.orig	2015-03-19 23:32:24.000000000 +0100
++++ tools/build/install-moar-runner.pl	2015-04-05 18:56:13.721479739 +0200
+@@ -13,8 +13,8 @@
+     $prefix = File::Spec->rel2abs($prefix);
+ }
+ 
+-my $lib_dir = File::Spec->catfile($prefix, 'languages', 'nqp', 'lib');
+-my $nqp_mvm = File::Spec->catfile($prefix, 'languages', 'nqp', 'lib', 'nqp.moarvm');
++my $lib_dir = File::Spec->catfile($prefix, 'lib', 'nqp');
++my $nqp_mvm = File::Spec->catfile($prefix, 'lib', 'nqp', 'nqp.moarvm');
+ 
+ if ($^O eq 'MSWin32') {
+     my $install_to = File::Spec->catfile($realpath, 'bin', 'nqp-m.bat');
