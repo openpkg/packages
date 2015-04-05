@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.7.1
-%define       V_dist  0.7.1
+%define       V_opkg  0.8.0
+%define       V_dist  0.8.0
 
 #   package information
 Name:         confd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_opkg}
-Release:      20150102
+Release:      20150405
 
 #   list of sources
 Source0:      https://github.com/kelseyhightower/confd/archive/v%{V_dist}.tar.gz
