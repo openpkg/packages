@@ -34,7 +34,7 @@
     rcService gogs active yes && exit 0
     (   cd @l_prefix@/share/gogs
         PATH=@l_prefix@/bin:$PATH; export PATH
-        HOME=@l_prefix@/var/gogs/tmp; export HOME
+        HOME=@l_prefix@/var/gogs/home; export HOME
         nohup @l_prefix@/share/gogs/gogs web --config "$gogs_cfgfile" $gogs_flags \
         </dev/null >>$gogs_logfile 2>&1 &
         echo $! >$gogs_pidfile

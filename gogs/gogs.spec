@@ -100,7 +100,7 @@ PreReq:       git
         $RPM_BUILD_ROOT%{l_prefix}/share/gogs/custom/conf \
         $RPM_BUILD_ROOT%{l_prefix}/var/gogs/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/gogs/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/gogs/tmp \
+        $RPM_BUILD_ROOT%{l_prefix}/var/gogs/home \
         $RPM_BUILD_ROOT%{l_prefix}/var/gogs/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/gogs/data \
         $RPM_BUILD_ROOT%{l_prefix}/var/gogs/repo
@@ -165,7 +165,7 @@ PreReq:       git
     %{l_rc} gogs stop 2>/dev/null
     rm -rf $RPM_INSTALL_PREFIX/var/gogs/log/*  >/dev/null 2>&1 || true
     rm -rf $RPM_INSTALL_PREFIX/var/gogs/run/*  >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/gogs/tmp/*  >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/gogs/home/* >/dev/null 2>&1 || true
     rm -rf $RPM_INSTALL_PREFIX/var/gogs/db/*   >/dev/null 2>&1 || true
     rm -rf $RPM_INSTALL_PREFIX/var/gogs/repo/* >/dev/null 2>&1 || true
     rm -rf $RPM_INSTALL_PREFIX/var/gogs/data/* >/dev/null 2>&1 || true
