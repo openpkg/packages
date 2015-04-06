@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_npm  2.7.5
-%define       V_node 0.12.1
+%define       V_npm  2.7.6
+%define       V_node 0.12.2
 
 #   package information
 Name:         npm
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20150331
+Release:      20150405
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -135,6 +135,8 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
     find . -name License -type f -print | xargs rm -f
     find . -name AUTHORS -type f -print | xargs rm -f
     find . -name CONTRIBUTING.md -type f -print | xargs rm -f
+    rm -f node_modules/columnify/node_modules/.bin/strip-ansi
+    rm -f node_modules/request/node_modules/har-validator/node_modules/chalk/node_modules/.bin/strip-ansi
     cp -rp * \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/npm/
 

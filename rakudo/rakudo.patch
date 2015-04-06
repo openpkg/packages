@@ -1,0 +1,51 @@
+Index: src/core/Inc.pm
+--- src/core/Inc.pm.orig	2015-03-20 01:19:53.000000000 +0100
++++ src/core/Inc.pm	2015-04-05 20:45:48.810556982 +0200
+@@ -94,7 +94,7 @@
+         }
+ #?endif
+ 
+-        my $prefix  := $*VM.prefix ~ '/languages/perl6';
++        my $prefix  := $*VM.prefix ~ '/lib/perl6';
+         my $abspath := "$prefix/share/libraries.json";
+         if IO::Path.new-from-absolute-path($abspath).e {
+             my $config = from-json( slurp $abspath );
+Index: src/vm/moar/ModuleLoaderVMConfig.nqp
+--- src/vm/moar/ModuleLoaderVMConfig.nqp.orig	2015-03-20 01:19:53.000000000 +0100
++++ src/vm/moar/ModuleLoaderVMConfig.nqp	2015-04-05 20:45:48.810556982 +0200
+@@ -1,9 +1,9 @@
+ role Perl6::ModuleLoaderVMConfig {
+     method vm_search_paths() {
+         my @search_paths;
+-        @search_paths.push(nqp::backendconfig<prefix> ~ '/languages/perl6/lib');
++        @search_paths.push(nqp::backendconfig<prefix> ~ '/lib/perl6');
+         # XXX CHEAT: Goes away when we implement :from<nqp>.
+-        @search_paths.push(nqp::backendconfig<prefix> ~ '/languages/nqp/lib');
++        @search_paths.push(nqp::backendconfig<prefix> ~ '/lib/nqp');
+         @search_paths
+     }
+     
+Index: tools/build/Makefile-Moar.in
+--- tools/build/Makefile-Moar.in.orig	2015-03-20 01:19:53.000000000 +0100
++++ tools/build/Makefile-Moar.in	2015-04-05 20:48:58.530891759 +0200
+@@ -7,7 +7,7 @@
+ 
+ MOAR   = $(PREFIX)@slash@bin@slash@moar@exe@
+ M_NQP  = $(PREFIX)@slash@bin@slash@nqp-m@runner_suffix@
+-M_LIBPATH = $(PREFIX)@slash@languages@slash@nqp@slash@lib
++M_LIBPATH = $(PREFIX)@slash@lib@slash@nqp@slash@
+ 
+ M_RUN_PERL6 = $(MOAR) --libpath="$(M_LIBPATH)" perl6.moarvm
+ 
+Index: tools/build/Makefile-common.in
+--- tools/build/Makefile-common.in.orig	2015-03-20 01:19:53.000000000 +0100
++++ tools/build/Makefile-common.in	2015-04-05 20:45:48.810556982 +0200
+@@ -9,7 +9,7 @@
+ RM_RF   = $(PERL) -MExtUtils::Command -e rm_rf
+ 
+ PREFIX = @prefix@
+-PERL6_LANG_DIR = $(PREFIX)/languages/perl6
++PERL6_LANG_DIR = $(PREFIX)/lib/perl6
+ 
+ BOOTSTRAP_SOURCES = \
+   src/Perl6/Metamodel/BOOTSTRAP.nqp \

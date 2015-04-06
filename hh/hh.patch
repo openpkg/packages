@@ -1,24 +1,24 @@
 Index: src/hstr.c
---- src/hstr.c.orig	2014-11-22 11:43:54.000000000 +0100
-+++ src/hstr.c	2015-01-03 19:43:32.988306997 +0100
-@@ -11,7 +11,7 @@
- 
- #include <getopt.h>
- #include <locale.h>
+--- src/hstr.c.orig	2015-04-05 11:17:28.210990000 +0200
++++ src/hstr.c	2015-04-05 11:17:54.250505217 +0200
+@@ -14,7 +14,7 @@
+ #ifdef __APPLE__
+ #include <curses.h>
+ #else
 -#include <ncursesw/curses.h>
 +#include <ncurses/curses.h>
+ #endif
  #include <readline/chardefs.h>
  #include <regex.h>
- #include <signal.h>
 Index: src/include/hstr_curses.h
---- src/include/hstr_curses.h.orig	2014-11-22 11:43:54.000000000 +0100
-+++ src/include/hstr_curses.h	2015-01-03 19:43:16.288471124 +0100
-@@ -10,7 +10,7 @@
- #ifndef _HSTR_CURSES_H
- #define _HSTR_CURSES_H
- 
+--- src/include/hstr_curses.h.orig	2015-04-05 11:17:28.210990000 +0200
++++ src/include/hstr_curses.h	2015-04-05 11:18:09.110751282 +0200
+@@ -13,7 +13,7 @@
+ #ifdef __APPLE__
+ #include <curses.h>
+ #else
 -#include <ncursesw/curses.h>
 +#include <ncurses/curses.h>
+ #endif
  
  #define color_attr_on(C) if(terminal_has_colors()) { attron(C); }
- #define color_attr_off(C) if(terminal_has_colors()) { attroff(C); }

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.10.2
-%define       V_dist 0.10.2
+%define       V_opkg 0.10.3
+%define       V_dist 0.10.3
 
 #   package information
 Name:         crossbar
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20150307
+Release:      20150405
 
 #   list of sources
 Source0:      https://github.com/crossbario/crossbar/archive/v%{V_dist}.tar.gz
@@ -67,11 +67,9 @@ PreReq:       python-net, python-setup, python-text, python-util, python-sys, py
 
 %install
     #   build and install program
-    ( cd crossbar
-      %{l_prefix}/bin/python setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
+    %{l_prefix}/bin/python setup.py install \
+        --root=$RPM_BUILD_ROOT \
+        --prefix=%{l_prefix}
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \

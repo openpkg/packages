@@ -1,6 +1,6 @@
 Index: Makefile.config.in
---- Makefile.config.in.orig	2014-07-16 18:50:34.000000000 +0200
-+++ Makefile.config.in	2014-09-04 18:17:06.931551830 +0200
+--- Makefile.config.in.orig	2014-11-05 01:35:15.000000000 +0100
++++ Makefile.config.in	2015-04-05 11:58:46.750717954 +0200
 @@ -105,7 +105,7 @@
  PROJ_etcdir     := $(PROJ_prefix)/etc/llvm
  PROJ_includedir := $(PROJ_prefix)/include
@@ -12,7 +12,7 @@ Index: Makefile.config.in
  LLVM_ON_UNIX:=@LLVM_ON_UNIX@
 Index: autoconf/ExportMap.map
 --- autoconf/ExportMap.map.orig	2010-02-24 23:33:41.000000000 +0100
-+++ autoconf/ExportMap.map	2014-09-04 18:17:06.931551830 +0200
++++ autoconf/ExportMap.map	2015-04-05 11:58:46.750717954 +0200
 @@ -1,5 +1,5 @@
  {
 -	global: main;
@@ -22,7 +22,7 @@ Index: autoconf/ExportMap.map
  
 Index: lib/Transforms/Makefile
 --- lib/Transforms/Makefile.orig	2013-01-28 02:35:51.000000000 +0100
-+++ lib/Transforms/Makefile	2014-09-04 18:17:06.931551830 +0200
++++ lib/Transforms/Makefile	2015-04-05 11:58:46.750717954 +0200
 @@ -8,7 +8,7 @@
  ##===----------------------------------------------------------------------===##
  
@@ -34,7 +34,7 @@ Index: lib/Transforms/Makefile
  
 Index: tools/bugpoint-passes/Makefile
 --- tools/bugpoint-passes/Makefile.orig	2011-10-18 21:27:24.000000000 +0200
-+++ tools/bugpoint-passes/Makefile	2014-09-04 18:17:06.931551830 +0200
++++ tools/bugpoint-passes/Makefile	2015-04-05 11:58:46.750717954 +0200
 @@ -9,7 +9,6 @@
  
  LEVEL := ../..
@@ -45,7 +45,7 @@ Index: tools/bugpoint-passes/Makefile
  # If we don't need RTTI or EH, there's no reason to export anything
 Index: tools/clang/Makefile
 --- tools/clang/Makefile.orig	2014-01-08 14:00:32.000000000 +0100
-+++ tools/clang/Makefile	2014-09-04 18:17:06.931551830 +0200
++++ tools/clang/Makefile	2015-04-05 11:58:46.750717954 +0200
 @@ -14,7 +14,7 @@
  
  IS_TOP_LEVEL := 1
@@ -55,9 +55,21 @@ Index: tools/clang/Makefile
  
  PARALLEL_DIRS :=
  
+Index: tools/clang/lib/Driver/MSVCToolChain.cpp
+--- tools/clang/lib/Driver/MSVCToolChain.cpp.orig	2014-12-04 22:46:50.000000000 +0100
++++ tools/clang/lib/Driver/MSVCToolChain.cpp	2015-04-05 19:00:40.280561480 +0200
+@@ -22,6 +22,8 @@
+ #include "llvm/Support/FileSystem.h"
+ #include "llvm/Support/Process.h"
+ 
++#include <cstdio>
++
+ // Include the necessary headers to interface with the Windows registry and
+ // environment.
+ #if defined(LLVM_ON_WIN32)
 Index: tools/clang/tools/libclang/Makefile
---- tools/clang/tools/libclang/Makefile.orig	2014-07-16 18:48:33.000000000 +0200
-+++ tools/clang/tools/libclang/Makefile	2014-09-04 18:17:06.931551830 +0200
+--- tools/clang/tools/libclang/Makefile.orig	2014-10-29 19:55:09.000000000 +0100
++++ tools/clang/tools/libclang/Makefile	2015-04-05 11:58:46.750717954 +0200
 @@ -12,9 +12,6 @@
  
  EXPORTED_SYMBOL_FILE = $(PROJ_SRC_DIR)/libclang.exports
@@ -66,11 +78,11 @@ Index: tools/clang/tools/libclang/Makefile
 -SHARED_LIBRARY = 1
 -
  include $(CLANG_LEVEL)/../../Makefile.config
- LINK_COMPONENTS := $(TARGETS_TO_BUILD) asmparser bitreader support mc option
+ LINK_COMPONENTS := AsmParser BitReader Core MC MCParser Option Support
  USEDLIBS = clangIndex.a clangARCMigrate.a \
 Index: tools/lto/Makefile
---- tools/lto/Makefile.orig	2014-09-04 18:17:06.941275000 +0200
-+++ tools/lto/Makefile	2014-09-04 18:17:40.491405534 +0200
+--- tools/lto/Makefile.orig	2014-09-26 23:53:12.000000000 +0200
++++ tools/lto/Makefile	2015-04-05 11:58:46.750717954 +0200
 @@ -10,8 +10,6 @@
  LEVEL := ../..
  LIBRARYNAME := LTO

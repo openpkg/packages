@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2014.12
-%define       V_dist  2014.12
+%define       V_opkg  2015.03
+%define       V_dist  2015.03
 
 #   package information
 Name:         rakudo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20150103
+Release:      20150405
 
 #   list of sources
 Source0:      https://github.com/rakudo/rakudo/archive/%{V_dist}.tar.gz
@@ -47,13 +47,13 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, bison
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot >= 5.10.0, nqp >= 2013.12, gmp, libffi
-PreReq:       parrot >= 5.10.0, nqp >= 2013.12, gmp, libffi
+BuildPreReq:  moarvm, nqp, gmp, libffi
+PreReq:       moarvm, nqp, gmp, libffi
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Rakudo is the Perl 6 implementation based on the Parrot virtual
+    Rakudo is the Perl 6 implementation based on the MoarVM virtual
     machine.
 
 %track
@@ -69,7 +69,6 @@ AutoReqProv:  no
 
 %build
     %{l_prefix}/bin/perl Configure.pl \
-        --backends=parrot \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 

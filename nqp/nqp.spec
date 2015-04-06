@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2014.12
-%define       V_dist  2014.12
+%define       V_opkg  2015.03
+%define       V_dist  2015.03
 
 #   package information
 Name:         nqp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20150103
+Release:      20150405
 
 #   list of sources
 Source0:      https://github.com/perl6/nqp/archive/%{V_dist}.tar.gz
@@ -45,10 +45,10 @@ Patch0:       nqp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
-PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  parrot >= 5.10.0
-PreReq:       parrot >= 5.10.0
+BuildPreReq:  OpenPKG, openpkg >= 20140101, perl
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  parrot, moarvm
+PreReq:       parrot, moarvm
 AutoReq:      no
 AutoReqProv:  no
 
@@ -78,12 +78,14 @@ AutoReqProv:  no
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags}"
     %{l_prefix}/bin/perl Configure.pl \
-        --with-parrot=%{l_prefix}/bin/parrot
-    %{l_make} %{l_mflags}
+        --prefix=%{l_prefix} \
+        --with-parrot=%{l_prefix}/bin/parrot \
+        --with-moar=%{l_prefix}/bin/moar \
+        --backends=moar,parrot
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

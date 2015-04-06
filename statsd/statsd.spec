@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_statsd_base  0.7.2
-%define       V_statsd_snap  20150313
+%define       V_statsd_snap  20150405
 
 #   package information
 Name:         statsd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_statsd_base}
-Release:      20150321
+Release:      20150405
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/statsd/statsd-%{V_statsd_base}-%{V_statsd_snap}.tar.gz
