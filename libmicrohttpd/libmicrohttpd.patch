@@ -1,12 +1,12 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2014-05-03 11:12:44.630275000 +0200
-+++ src/Makefile.in	2014-05-03 11:23:53.059982855 +0200
-@@ -293,8 +293,7 @@
+--- src/Makefile.in.orig	2015-04-07 08:56:02.890535000 +0200
++++ src/Makefile.in	2015-04-07 08:57:50.990550663 +0200
+@@ -355,8 +355,7 @@
  @ENABLE_SPDY_TRUE@@HAVE_OPENSSL_TRUE@microspdy = microspdy \
  @ENABLE_SPDY_TRUE@@HAVE_OPENSSL_TRUE@	$(am__append_1) testspdy
  #endif
--SUBDIRS = include platform microhttpd $(microspdy) examples \
--	$(curltests) $(zzuftests) . $(am__append_2)
+-SUBDIRS = include platform microhttpd $(microspdy) $(curltests) \
+-	$(zzuftests) . $(am__append_2)
 +SUBDIRS = include platform microhttpd $(microspdy) .
  EXTRA_DIST = \
   datadir/cert-and-key.pem \
