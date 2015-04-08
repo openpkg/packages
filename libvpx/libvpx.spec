@@ -31,27 +31,28 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      20140324
-Release:      20140324
+Version:      20150408
+Release:      20150408
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, yasm
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, yasm
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     This is the VP8/VP9 codec reference implementation. VP8/VP9 is an
     open video compression format owned by Google and originally created
     by On2 Technologies to replace its predecessor VP7. In the new WebM
-    container format, the VP8 video is used together with Vorbis audio.
+    container format, the VP8 video is used together with Vorbis audio
+    and in later versions VP9 video is used together with Opus audio.
 
 %track
     prog libvpx = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/libvpx/
-        regex     = libvpx-(__VER__)\.tar\.bz2
+        regex     = libvpx-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -79,7 +80,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --enable-postproc \
         --disable-examples \
         --disable-optimizations
-    %{l_make} %{l_mflags} vp8_asm_enc_offsets.asm
     %{l_make} %{l_mflags}
 
 %install
