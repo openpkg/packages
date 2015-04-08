@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  3.3
-%define       V_dist  3.3.11
+%define       V_base  3.4
+%define       V_dist  3.4.0
 
 #   package information
 Name:         gnutls
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      %{V_dist}
-Release:      20150103
+Release:      20150408
 
 #   package options
 %option       with_cxx   no
@@ -46,8 +46,8 @@ Source0:      ftp://ftp.gnutls.org/gcrypt/gnutls/v%{V_base}/gnutls-%{version}.ta
 Patch0:       gnutls.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
@@ -93,7 +93,6 @@ PreReq:       gcrypt, libtasn1, zlib, nettle, p11kit, libiconv
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
-        --with-libtasn1-prefix=%{l_prefix} \
         --with-libz-prefix=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
         --with-zlib \
@@ -103,6 +102,7 @@ PreReq:       gcrypt, libtasn1, zlib, nettle, p11kit, libiconv
         --disable-cxx \
 %endif
         --disable-guile \
+        --disable-tests \
         --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
