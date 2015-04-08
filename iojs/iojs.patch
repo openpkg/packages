@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2015-02-03 23:13:21.000000000 +0100
-+++ common.gypi	2015-02-08 11:22:26.996694795 +0100
+--- common.gypi.orig	2015-04-06 16:40:20.000000000 +0200
++++ common.gypi	2015-04-08 19:47:00.459840223 +0200
 @@ -197,7 +197,7 @@
          'ldflags': [ '-pthread' ],
        }],
@@ -21,23 +21,23 @@ Index: common.gypi
            ],
          },
 Index: configure
---- configure.orig	2015-02-03 23:13:21.000000000 +0100
-+++ configure	2015-02-08 11:22:26.996694795 +0100
-@@ -616,9 +616,9 @@
+--- configure.orig	2015-04-08 19:47:00.459840000 +0200
++++ configure	2015-04-08 19:48:29.088408589 +0200
+@@ -667,9 +667,9 @@
    if options.shared_v8_libpath:
      o['libraries'] += ['-L%s' % options.shared_v8_libpath]
    if options.shared_v8_libname:
 -    o['libraries'] += ['-l%s' % options.shared_v8_libname]
 +    o['libraries'] += ['-l%s -lexecinfo' % options.shared_v8_libname]
    elif options.shared_v8:
--    o['libraries'] += ['-lv8']
-+    o['libraries'] += ['-lv8 -lexecinfo']
+-    o['libraries'] += ['-lv8', '-lv8_platform']
++    o['libraries'] += ['-lv8', '-lv8_platform', '-lexecinfo']
    if options.shared_v8_includes:
      o['include_dirs'] += [options.shared_v8_includes]
  
 Index: deps/v8/build/toolchain.gypi
---- deps/v8/build/toolchain.gypi.orig	2015-02-03 23:13:21.000000000 +0100
-+++ deps/v8/build/toolchain.gypi	2015-02-08 11:22:27.005816695 +0100
+--- deps/v8/build/toolchain.gypi.orig	2015-04-06 16:40:22.000000000 +0200
++++ deps/v8/build/toolchain.gypi	2015-04-08 19:47:00.468510319 +0200
 @@ -857,12 +857,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -52,8 +52,8 @@ Index: deps/v8/build/toolchain.gypi
      'configurations': {
        # Abstract configuration for v8_optimized_debug == 0.
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-02-03 23:13:21.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2015-02-08 11:22:27.005816695 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-04-06 16:40:22.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2015-04-08 19:47:00.468510319 +0200
 @@ -26,6 +26,7 @@
  #include <strings.h>    // index
  
@@ -63,11 +63,11 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: lib/dns.js
---- lib/dns.js.orig	2015-02-03 23:13:21.000000000 +0100
-+++ lib/dns.js	2015-02-08 11:22:27.005816695 +0100
-@@ -137,6 +137,10 @@
+--- lib/dns.js.orig	2015-04-06 16:40:24.000000000 +0200
++++ lib/dns.js	2015-04-08 19:47:00.478058251 +0200
+@@ -165,6 +165,10 @@
    req.hostname = hostname;
-   req.oncomplete = onlookup;
+   req.oncomplete = all ? onlookupall : onlookup;
  
 +  /*  FreeBSD getaddrinfo(3) knows AI_V4MAPPED, but dislikes it  */
 +  if (process.platform === "freebsd")
@@ -77,9 +77,9 @@ Index: lib/dns.js
    if (err) {
      callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
---- lib/module.js.orig	2015-02-03 23:13:21.000000000 +0100
-+++ lib/module.js	2015-02-08 11:22:27.005816695 +0100
-@@ -498,7 +498,10 @@
+--- lib/module.js.orig	2015-04-06 16:40:24.000000000 +0200
++++ lib/module.js	2015-04-08 19:47:00.478058251 +0200
+@@ -462,7 +462,10 @@
      var homeDir = process.env.HOME;
    }
  
@@ -92,8 +92,8 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/node_internals.h
---- src/node_internals.h.orig	2015-02-03 23:13:21.000000000 +0100
-+++ src/node_internals.h	2015-02-08 11:22:27.005816695 +0100
+--- src/node_internals.h.orig	2015-04-06 16:40:24.000000000 +0200
++++ src/node_internals.h	2015-04-08 19:47:00.478058251 +0200
 @@ -90,6 +90,8 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
@@ -104,8 +104,8 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  # define NO_RETURN __attribute__((noreturn))
 Index: src/util.h
---- src/util.h.orig	2015-02-03 23:13:21.000000000 +0100
-+++ src/util.h	2015-02-08 11:23:17.945685728 +0100
+--- src/util.h.orig	2015-04-06 16:40:24.000000000 +0200
++++ src/util.h	2015-04-08 19:47:00.478058251 +0200
 @@ -9,15 +9,19 @@
  
  namespace node {
@@ -159,10 +159,10 @@ Index: src/util.h
 +#undef  UNREACHABLE
  #define UNREACHABLE() abort()
  
- // The helper is for doing safe downcasts from base types to derived types.
+ // TAILQ-style intrusive list node.
 Index: tools/install.py
---- tools/install.py.orig	2015-02-03 23:13:21.000000000 +0100
-+++ tools/install.py	2015-02-08 11:22:27.015511851 +0100
+--- tools/install.py.orig	2015-04-06 16:40:25.000000000 +0200
++++ tools/install.py	2015-04-08 19:47:00.478058251 +0200
 @@ -149,10 +149,7 @@
    # behave similarly for systemtap
    action(['src/node.stp'], 'share/systemtap/tapset/')
