@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_api    0.142
-%define       V_date   20141128
-%define       V_subdir HEAD-24e4fed
+%define       V_api    0.146
+%define       V_date   20150408
 
 #   package information
 Name:         x264
@@ -37,16 +36,16 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_api}.%{V_date}
-Release:      20141128
+Release:      20150408
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/x264/x264-%{V_date}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/x264/x264-%{V_date}.tar.xz
 Source1:      x264.1
 Patch0:       x264.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, yasm, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, yasm, make
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     x264 is a free C library for encoding H.264 (MPEG-4 AVC) video
@@ -56,11 +55,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog x264 = {
         version   = %{V_date}
         url       = http://download.openpkg.org/components/versioned/x264/
-        regex     = x264-(\d+)\.tar\.gz
+        regex     = x264-(\d+)\.tar\.xz
     }
 
 %prep
-    %setup -q -n x264-%{V_subdir}
+    %setup -q -n x264
     %patch -p0
 
 %build
