@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist    1.4
-%define       V_subdir  5e604833c5aa
+%define       V_dist    1.6
+%define       V_subdir  cbeb7d8a4880
 
 #   package information
 Name:         x265
@@ -36,25 +36,25 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_dist}
-Release:      20141128
+Release:      20150408
 
 #   list of sources
-Source0:      https://bitbucket.org/multicoreware/x265/get/%{V_dist}.tar.bz2
+Source0:      https://bitbucket.org/multicoreware/x265/get/%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, yasm, cmake, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, yasm, cmake, make
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     x265 is an open-source project and free application library for
-    encoding video streams into the H.265/High Efficiency Video Coding
-    (HEVC) format
+    encoding video streams into the H.265 / High Efficiency Video Coding
+    (HEVC) format.
 
 %track
     prog x265 = {
         version   = %{V_dist}
         url       = https://bitbucket.org/multicoreware/x265/downloads
-        regex     = (\d+\.\d+)\.tar\.bz2
+        regex     = (\d+\.\d+)\.tar\.gz
     }
 
 %prep
