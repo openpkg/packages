@@ -1,0 +1,11 @@
+##
+##  git-lfs-server.cf
+##
+
+LFS_LISTEN="tcp://127.0.0.1:1234"
+LFS_HOST="localhost:1234"
+LFS_METADB="@l_prefix@/var/git-lfs/data/lfs.db"
+LFS_CONTENTPATH="@l_prefix@/var/git-lfs/data/lfs-content"
+#LFS_ADMINUSER="admin"
+#LFS_ADMINPASS="admin"
+
