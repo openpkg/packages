@@ -1,41 +1,24 @@
-Index: agent/genkey.c
---- agent/genkey.c.orig	2011-08-04 11:59:33.000000000 +0200
-+++ agent/genkey.c	2011-12-11 12:25:38.000000000 +0100
-@@ -190,11 +190,9 @@
-         return gpg_error (GPG_ERR_INV_PASSPHRASE);
+Index: common/t-support.c
+--- common/t-support.c.orig	2015-04-05 19:43:32.000000000 +0200
++++ common/t-support.c	2015-04-12 10:03:34.102525790 +0200
+@@ -40,6 +40,7 @@
+ 
+ /* Replacements for the malloc functions as used here. */
  
-       desc = xtryasprintf
--        ( ngettext ("Warning: You have entered an insecure passphrase.%%0A"
-+        (           "Warning: You have entered an insecure passphrase.%%0A"
-                     "A passphrase should be at least %u character long.",
--                    "Warning: You have entered an insecure passphrase.%%0A"
--                    "A passphrase should be at least %u characters long.",
--                    minlen), minlen );
-+                    minlen);
-       if (!desc)
-         return gpg_error_from_syserror ();
-       err = take_this_one_anyway (ctrl, desc);
-@@ -211,13 +209,10 @@
-         return gpg_error (GPG_ERR_INV_PASSPHRASE);
- 
-       desc = xtryasprintf
--        ( ngettext ("Warning: You have entered an insecure passphrase.%%0A"
-+        (           "Warning: You have entered an insecure passphrase.%%0A"
-                     "A passphrase should contain at least %u digit or%%0A"
-                     "special character.",
--                    "Warning: You have entered an insecure passphrase.%%0A"
--                    "A passphrase should contain at least %u digits or%%0A"
--                    "special characters.",
--                    minnonalpha), minnonalpha );
-+                    minnonalpha);
-       if (!desc)
-         return gpg_error_from_syserror ();
-       err = take_this_one_anyway (ctrl, desc);
++#if 0
+ static void
+ out_of_memory (void)
+ {
+@@ -153,3 +154,4 @@
+   return -1;
+ }
+ #endif /*GPG_ERROR_H*/
++#endif
 Index: configure
---- configure.orig	2011-08-04 16:27:00.000000000 +0200
-+++ configure	2011-12-11 12:26:25.000000000 +0100
-@@ -7908,13 +7908,13 @@
- # Check wether it is necessary to link against libdl.
+--- configure.orig	2015-04-11 13:17:22.000000000 +0200
++++ configure	2015-04-12 10:00:35.149109364 +0200
+@@ -8648,13 +8648,13 @@
+ # (For example to load libpcsclite)
  #
  gnupg_dlopen_save_libs="$LIBS"
 -LIBS=""

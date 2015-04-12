@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        PGP
 License:      GPL
-Version:      2.0.26
-Release:      20140830
+Version:      2.1.3
+Release:      20150412
 
 #   package options
 %option       with_setuid yes
@@ -48,8 +48,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101, pinentry
 BuildPreReq:  gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 2.0.0, gpg-error >= 1.11
 PreReq:       gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 2.0.0, gpg-error >= 1.11
-BuildPreReq:  zlib, bzip2, readline, pth, libiconv
-PreReq:       zlib, bzip2, readline, pth, libiconv
+BuildPreReq:  zlib, bzip2, readline, npth, libiconv
+PreReq:       zlib, bzip2, readline, npth, libiconv
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl, openssl
 PreReq:       curl, openssl
@@ -77,7 +77,6 @@ PreReq:       openldap, openssl
 %prep
     %setup -q -n gnupg-%{version}
     %patch -p0
-    chmod a+rx scripts/install-sh
     %{l_shtool} subst \
         -e 's;PRINTABLE_OS_NAME;"%{l_openpkg_release}";g' \
         g10/armor.c
@@ -114,10 +113,11 @@ PreReq:       openldap, openssl
         --with-libgcrypt-prefix=%{l_prefix} \
         --with-libassuan-prefix=%{l_prefix} \
         --with-ksba-prefix=%{l_prefix} \
-        --with-pth-prefix=%{l_prefix} \
+        --with-npth-prefix=%{l_prefix} \
         --with-agent-pgm=%{l_prefix}/bin/gpg-agent \
         --with-pinentry-pgm=%{l_prefix}/bin/pinentry \
         --with-dirmngr-pgm=%{l_prefix}/bin/dirmngr \
+        --disable-dirmngr \
 %if "%{with_curl}" == "yes"
         --with-libcurl=%{l_prefix} \
 %else
