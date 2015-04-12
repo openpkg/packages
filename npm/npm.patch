@@ -1,7 +1,7 @@
 Index: lib/build.js
---- lib/build.js.orig	2015-03-06 09:41:47.000000000 +0100
-+++ lib/build.js	2015-03-06 20:05:36.098447191 +0100
-@@ -211,7 +211,7 @@
+--- lib/build.js.orig	2015-04-10 14:29:37.000000000 +0200
++++ lib/build.js	2015-04-12 16:22:18.649028557 +0200
+@@ -217,7 +217,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === "win32") return cb()
  
@@ -11,8 +11,8 @@ Index: lib/build.js
  
    // make sure that the mans are unique.
 Index: lib/cache/add-local-tarball.js
---- lib/cache/add-local-tarball.js.orig	2015-03-06 09:41:47.000000000 +0100
-+++ lib/cache/add-local-tarball.js	2015-03-06 20:05:36.098447191 +0100
+--- lib/cache/add-local-tarball.js.orig	2015-04-10 14:29:37.000000000 +0200
++++ lib/cache/add-local-tarball.js	2015-04-12 16:22:18.659790749 +0200
 @@ -167,7 +167,7 @@
        if (er) return cb(er)
        var read = fs.createReadStream(tgz)
@@ -23,8 +23,8 @@ Index: lib/cache/add-local-tarball.js
      })
  
 Index: lib/cache/add-local.js
---- lib/cache/add-local.js.orig	2015-03-06 09:41:47.000000000 +0100
-+++ lib/cache/add-local.js	2015-03-06 20:05:36.098447191 +0100
+--- lib/cache/add-local.js.orig	2015-04-10 14:29:37.000000000 +0200
++++ lib/cache/add-local.js	2015-04-12 16:22:18.659790749 +0200
 @@ -97,9 +97,7 @@
              return cb(er)
            }
@@ -37,29 +37,29 @@ Index: lib/cache/add-local.js
        })
      })
 Index: lib/cache/add-remote-git.js
---- lib/cache/add-remote-git.js.orig	2015-03-06 20:05:36.098447000 +0100
-+++ lib/cache/add-remote-git.js	2015-03-06 20:17:29.128931094 +0100
-@@ -161,19 +161,7 @@
-           return cb(er)
-         }
+--- lib/cache/add-remote-git.js.orig	2015-04-10 14:29:37.000000000 +0200
++++ lib/cache/add-remote-git.js	2015-04-12 16:23:25.529241196 +0200
+@@ -227,19 +227,7 @@
+         return cb(er)
+       }
  
--        chownr(cachedRemote, cs.uid, cs.gid, function (er) {
--          if (er) {
--            log.error(
--              'addRemoteGit',
--              'Failed to change folder ownership under npm cache for',
--              cachedRemote
--            )
--            return cb(er)
--          }
+-      chownr(cachedRemote, cs.uid, cs.gid, function (er) {
+-        if (er) {
+-          log.error(
+-            'setPermissions',
+-            'Failed to change git repository ownership under npm cache for',
+-            cachedRemote
+-          )
+-          return cb(er)
+-        }
 -
--          log.verbose('addRemoteGit', 'set permissions on', cachedRemote)
-           resolveHead(cb)
--        })
-       })
-     }
+-        log.verbose('setPermissions', from, 'set permissions on', cachedRemote)
+         resolveHead(from, cloneURL, treeish, cachedRemote, cb)
+-      })
+     })
    }
-@@ -315,15 +303,7 @@
+ }
+@@ -378,15 +366,7 @@
      mkdir(templates, function (er) {
        if (er) return cb(er)
  
@@ -77,8 +77,8 @@ Index: lib/cache/add-remote-git.js
    })
  }
 Index: lib/cache/get-stat.js
---- lib/cache/get-stat.js.orig	2015-03-06 09:41:47.000000000 +0100
-+++ lib/cache/get-stat.js	2015-03-06 20:05:36.119462921 +0100
+--- lib/cache/get-stat.js.orig	2015-04-10 14:29:37.000000000 +0200
++++ lib/cache/get-stat.js	2015-04-12 16:22:18.659790749 +0200
 @@ -66,9 +66,6 @@
  
      if (!made) return cb(er, cacheStat)
@@ -91,8 +91,8 @@ Index: lib/cache/get-stat.js
    }
  }
 Index: lib/npm.js
---- lib/npm.js.orig	2015-03-06 09:41:47.000000000 +0100
-+++ lib/npm.js	2015-03-06 20:05:36.119462921 +0100
+--- lib/npm.js.orig	2015-04-10 14:29:37.000000000 +0200
++++ lib/npm.js	2015-04-12 16:22:18.659790749 +0200
 @@ -416,7 +416,7 @@
  Object.defineProperty(npm, "globalDir",
    { get : function () {
@@ -103,8 +103,8 @@ Index: lib/npm.js
      }
    , enumerable : true
 Index: node_modules/node-gyp/lib/node-gyp.js
---- node_modules/node-gyp/lib/node-gyp.js.orig	2015-03-06 09:41:47.000000000 +0100
-+++ node_modules/node-gyp/lib/node-gyp.js	2015-03-06 20:05:36.119462921 +0100
+--- node_modules/node-gyp/lib/node-gyp.js.orig	2015-04-10 14:29:37.000000000 +0200
++++ node_modules/node-gyp/lib/node-gyp.js	2015-04-12 16:22:18.659790749 +0200
 @@ -49,6 +49,10 @@
    // set the dir where node-gyp dev files get installed
    // TODO: make this *more* configurable?
