@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      1.6.4
-Release:      20150408
+Release:      20150413
 
 #   package options
 %option       with_node  no
@@ -53,7 +53,7 @@ Provides:     node
 %description
     io.js provides an easy way to build scalable network servers in
     JavaScript. It is an event-driven I/O environment based on Google
-    V8 JavaScript virtual machine version 4.1.0.25. io.js is a fork of
+    V8 JavaScript virtual machine version 4.1.0.27. io.js is a fork of
     Node.js, focusing on a more modern V8 engine and a faster and more
     open community development process.
 
