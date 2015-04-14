@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                      5.20
-%define       V_config_inifiles           2.85
+%define       V_config_inifiles           2.86
 %define       V_config_general            2.56
 %define       V_config_simple             4.59
 %define       V_config_context            0.10
