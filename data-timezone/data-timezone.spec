@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Data
 License:      Open Source
-Version:      2015b
-Release:      20150322
+Version:      2015c
+Release:      20150414
 
 #   list of sources
 Source0:      http://www.iana.org/time-zones/repository/releases/tzdata%{version}.tar.gz
