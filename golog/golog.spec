@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_golog_base  20150327
-%define       V_golog_snap  20150327
+%define       V_golog_base  20150417
+%define       V_golog_snap  20150417
 
 #   package information
 Name:         golog
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_golog_base}
-Release:      20150327
+Release:      20150417
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/golog/golog-%{V_golog_snap}.tar.xz
