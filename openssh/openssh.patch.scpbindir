@@ -1,7 +1,7 @@
 Index: session.c
---- session.c.orig	2014-07-18 06:11:26.000000000 +0200
-+++ session.c	2015-01-03 11:28:48.410117997 +0100
-@@ -108,6 +108,10 @@
+--- session.c.orig	2015-03-17 06:49:20.000000000 +0100
++++ session.c	2015-04-18 14:35:38.659073247 +0200
+@@ -109,6 +109,10 @@
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == ' ' || \
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == '\t'))
  
@@ -12,7 +12,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -779,6 +783,20 @@
+@@ -780,6 +784,20 @@
  	int ret;
  	const char *forced = NULL;
  	char session_type[1024], *tty = NULL;
@@ -33,12 +33,12 @@ Index: session.c
  
  	if (options.adm_forced_command) {
  		original_command = command;
-@@ -838,6 +856,8 @@
+@@ -839,6 +857,8 @@
  		ret = do_exec_no_pty(s, command);
  
  	original_command = NULL;
 +	if (scp_command != NULL)
-+		(scp_command);
++		free(scp_command);
  
  	/*
  	 * Clear loginmsg: it's the child's responsibility to display

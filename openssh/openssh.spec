@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_base        6.7
+%define       V_base        6.8
 %define       V_portable    p1
 %define       V_connect     100
 %define       V_hpn         6.6p1-hpnssh14v5
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20150103
+Release:      20150418
 
 #   package options
 %option       with_fsl          yes
@@ -48,7 +48,6 @@ Release:      20150103
 %option       with_ldap         no
 %option       with_pam          no
 %option       with_kerberos     no
-%option       with_sftplogging  no
 %option       with_skey         no
 %option       with_watchdog     no
 %option       with_wrap         no
@@ -72,9 +71,8 @@ Patch1:       openssh.patch.chroot
 Patch2:       openssh.patch.alias
 Patch3:       openssh.patch.watchdog
 Patch4:       openssh.patch.lpk
-Patch5:       openssh.patch.sftplogging
-Patch6:       openssh.patch.scpbindir
-Patch7:       http://switch.dl.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
+Patch5:       openssh.patch.scpbindir
+Patch6:       http://switch.dl.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
@@ -129,7 +127,7 @@ PreReq:       libedit
     }
     prog openssh:hpn = {
         version   = %{V_hpn}
-        url       = http://www.psc.edu/networking/projects/hpn-ssh/
+        url       = http://www.psc.edu/index.php/hpn-ssh
         regex     = openssh-(__VER__-hpn__VER__)\.diff\.gz
     }
 
@@ -151,9 +149,6 @@ PreReq:       libedit
 %endif
 %if "%{with_ldap}" == "yes"
     %patch -p0 -P 4
-%endif
-%if "%{with_sftplogging}" == "yes"
-    %patch -p0 -P 5
 %endif
 %if "%{with_hpn}" == "yes"
     %{l_gzip} -d -c %{SOURCE openssh-%{V_hpn}.diff.gz} |\

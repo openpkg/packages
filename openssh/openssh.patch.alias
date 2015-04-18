@@ -1,7 +1,7 @@
 Index: auth1.c
---- auth1.c.orig	2014-07-18 06:11:25.000000000 +0200
-+++ auth1.c	2015-01-03 11:25:29.529969473 +0100
-@@ -41,6 +41,9 @@
+--- auth1.c.orig	2015-03-17 06:49:20.000000000 +0100
++++ auth1.c	2015-04-18 12:33:34.589114216 +0200
+@@ -43,6 +43,9 @@
  #endif
  #include "monitor_wrap.h"
  #include "buffer.h"
@@ -11,7 +11,7 @@ Index: auth1.c
  
  /* import */
  extern ServerOptions options;
-@@ -382,6 +385,10 @@
+@@ -384,6 +387,10 @@
  {
  	u_int ulen;
  	char *user, *style = NULL;
@@ -22,7 +22,7 @@ Index: auth1.c
  
  	/* Get the name of the user that we wish to log in as. */
  	packet_read_expect(SSH_CMSG_USER);
-@@ -393,6 +400,25 @@
+@@ -395,6 +402,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = '\0';
  
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2014-07-18 06:11:25.000000000 +0200
-+++ auth2.c	2015-01-03 11:25:29.529969473 +0100
+--- auth2.c.orig	2015-03-17 06:49:20.000000000 +0100
++++ auth2.c	2015-04-18 12:33:34.589114216 +0200
 @@ -50,6 +50,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -61,7 +61,7 @@ Index: auth2.c
  
  #ifdef GSSAPI
  #include "ssh-gss.h"
-@@ -217,6 +220,10 @@
+@@ -216,6 +219,10 @@
  	Authmethod *m = NULL;
  	char *user, *service, *method, *style = NULL;
  	int authenticated = 0;
@@ -72,7 +72,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -230,6 +237,25 @@
+@@ -229,6 +236,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -99,39 +99,39 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2014-07-18 06:11:26.000000000 +0200
-+++ servconf.c	2015-01-03 11:25:58.600092352 +0100
-@@ -157,6 +157,9 @@
- 	options->ip_qos_interactive = -1;
+--- servconf.c.orig	2015-03-17 06:49:20.000000000 +0100
++++ servconf.c	2015-04-18 14:32:47.989211155 +0200
+@@ -163,6 +163,9 @@
  	options->ip_qos_bulk = -1;
  	options->version_addendum = NULL;
+ 	options->fingerprint_hash = -1;
 +#ifdef USE_ALIAS
 + 	options->num_alias = 0;
 +#endif
  }
  
- void
-@@ -362,6 +365,9 @@
+ /* Returns 1 if a string option is unset or set to "none" or 0 otherwise. */
+@@ -401,6 +404,9 @@
  	sAuthenticationMethods, sHostKeyAgent, sPermitUserRC,
  	sStreamLocalBindMask, sStreamLocalBindUnlink,
- 	sAllowStreamLocalForwarding,
+ 	sAllowStreamLocalForwarding, sFingerprintHash,
 +#ifdef USE_ALIAS
 +	sAlias,
 +#endif
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -492,6 +498,9 @@
- 	{ "streamlocalbindmask", sStreamLocalBindMask, SSHCFG_ALL },
+@@ -534,6 +540,9 @@
  	{ "streamlocalbindunlink", sStreamLocalBindUnlink, SSHCFG_ALL },
  	{ "allowstreamlocalforwarding", sAllowStreamLocalForwarding, SSHCFG_ALL },
+ 	{ "fingerprinthash", sFingerprintHash, SSHCFG_GLOBAL },
 +#ifdef USE_ALIAS
 + 	{ "alias", sAlias },
 +#endif
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1670,6 +1679,26 @@
+@@ -1750,6 +1759,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,12 +159,12 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2014-07-18 06:11:26.000000000 +0200
-+++ servconf.h	2015-01-03 11:25:29.540151284 +0100
-@@ -185,6 +185,14 @@
- 
- 	u_int	num_auth_methods;
+--- servconf.h.orig	2015-04-18 12:33:34.599163000 +0200
++++ servconf.h	2015-04-18 14:33:11.699116814 +0200
+@@ -189,6 +189,14 @@
  	char   *auth_methods[MAX_AUTH_METHODS];
+ 
+ 	int	fingerprint_hash;
 +#ifdef USE_ALIAS
 +#define MAX_ALIAS 256
 +	u_int num_alias;
@@ -177,8 +177,8 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2014-10-03 01:24:57.000000000 +0200
-+++ sshd_config.5	2015-01-03 11:25:29.540151284 +0100
+--- sshd_config.5.orig	2015-03-17 06:49:20.000000000 +0100
++++ sshd_config.5	2015-04-18 12:33:34.599163957 +0200
 @@ -103,6 +103,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
