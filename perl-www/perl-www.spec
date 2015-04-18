@@ -66,7 +66,7 @@
 %define       V_soap_payload                          1.02
 %define       V_www_curl                              4.17
 %define       V_www_mechanize                         1.66
-%define       V_www_mechanize_cached                  1.47
+%define       V_www_mechanize_cached                  1.48
 %define       V_www_mechanize_formfi                  0.11
 %define       V_www_mechanize_shell                   0.53
 %define       V_www_mechanize_sleepy                  0.7
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150304
+Release:      20150418
 
 #   package options
 %option       with_curl  no
