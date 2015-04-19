@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      1.6.4
-Release:      20150413
+Version:      1.7.1
+Release:      20150419
 
 #   package options
 %option       with_node  no
@@ -86,7 +86,7 @@ Provides:     node
     PATH="`pwd`/tool:$PATH"
 
     #   configure program
-    libs="-lexecinfo"
+    libs="-lexecinfo -lz"
     case "%{l_platform -t} " in
         *-linux* ) libs="$libs -ldl" ;;
     esac
@@ -99,12 +99,14 @@ Provides:     node
     LIBS="$libs" \
     %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
-        --openssl-use-sys \
-        --openssl-includes=%{l_prefix}/include \
-        --openssl-libpath=%{l_prefix}/lib \
+        --shared-openssl \
+        --shared-openssl-includes=%{l_prefix}/include \
+        --shared-openssl-libpath=%{l_prefix}/lib \
+        --shared-openssl-libname="ssl,crypto" \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
+        --shared-zlib-libname="z" \
         --without-npm
 
     #   build program
