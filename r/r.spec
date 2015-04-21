@@ -31,15 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      2.15.3
-Release:      20130302
+Version:      3.2.0
+Release:      20150421
 
 #   list of sources
-Source0:      http://cran.r-project.org/src/base/R-2/R-%{version}.tar.gz
+Source0:      http://cran.r-project.org/src/base/R-3/R-%{version}.tar.gz
+Patch0:       r.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_fortran = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_fortran = yes, make
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  readline, png, jpeg, zlib, bzip2, pcre
 PreReq:       readline, png, jpeg, zlib, bzip2, pcre
 
@@ -67,6 +68,7 @@ PreReq:       readline, png, jpeg, zlib, bzip2, pcre
 
 %prep
     %setup -q -n R-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
