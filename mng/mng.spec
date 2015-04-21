@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      LGPL
-Version:      2.0.2
-Release:      20140621
+Version:      2.0.3
+Release:      20150421
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
