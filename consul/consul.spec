@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_base 0.5.0
-%define       V_consul_snap 20150420
+%define       V_consul_snap 20150422
 
 #   package information
 Name:         consul
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_consul_base}.%{V_consul_snap}
-Release:      20150420
+Release:      20150422
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
@@ -45,8 +45,8 @@ Source2:      example-host.json
 Source3:      example-service.json
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, go
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, go
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Consul is a tool for service discovery and configuration. Consul
