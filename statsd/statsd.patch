@@ -1,6 +1,6 @@
 Index: node_modules/statsd/node_modules/hashring/binding.gyp
 --- node_modules/statsd/node_modules/hashring/binding.gyp.orig	2013-02-27 09:20:41.000000000 +0100
-+++ node_modules/statsd/node_modules/hashring/binding.gyp	2015-02-14 10:24:25.515723100 +0100
++++ node_modules/statsd/node_modules/hashring/binding.gyp	2015-04-22 12:23:21.791773495 +0200
 @@ -2,6 +2,7 @@
    "targets": [
      {
@@ -11,7 +11,7 @@ Index: node_modules/statsd/node_modules/hashring/binding.gyp
    ]
 Index: node_modules/statsd/node_modules/hashring/src/hashvalue.cc
 --- node_modules/statsd/node_modules/hashring/src/hashvalue.cc.orig	2013-02-27 09:20:41.000000000 +0100
-+++ node_modules/statsd/node_modules/hashring/src/hashvalue.cc	2015-02-14 10:18:38.465932344 +0100
++++ node_modules/statsd/node_modules/hashring/src/hashvalue.cc	2015-04-22 12:23:21.791773495 +0200
 @@ -1,23 +1,22 @@
 -#include <v8.h> 
 -#include <node.h>
@@ -43,15 +43,15 @@ Index: node_modules/statsd/node_modules/hashring/src/hashvalue.cc
  }
  
 Index: node_modules/statsd/node_modules/hashring/src/hashvalue.h
---- node_modules/statsd/node_modules/hashring/src/hashvalue.h.orig	2015-02-14 10:19:23.725958618 +0100
-+++ node_modules/statsd/node_modules/hashring/src/hashvalue.h	2015-02-14 10:19:11.195655884 +0100
+--- node_modules/statsd/node_modules/hashring/src/hashvalue.h.orig	2015-04-22 12:23:21.791773495 +0200
++++ node_modules/statsd/node_modules/hashring/src/hashvalue.h	2015-04-22 12:23:21.791773495 +0200
 @@ -0,0 +1,3 @@
 +#include <nan.h>
 +
 +NAN_METHOD(Hasher);
 Index: node_modules/statsd/node_modules/hashring/src/nan.h
---- node_modules/statsd/node_modules/hashring/src/nan.h.orig	2015-02-14 10:24:39.975850364 +0100
-+++ node_modules/statsd/node_modules/hashring/src/nan.h	2015-02-06 19:24:15.000000000 +0100
+--- node_modules/statsd/node_modules/hashring/src/nan.h.orig	2015-04-22 12:23:21.801750322 +0200
++++ node_modules/statsd/node_modules/hashring/src/nan.h	2015-04-22 12:23:21.791773495 +0200
 @@ -0,0 +1,2174 @@
 +/*********************************************************************
 + * NAN - Native Abstractions for Node.js
@@ -2228,8 +2228,8 @@ Index: node_modules/statsd/node_modules/hashring/src/nan.h
 +
 +#endif  // NAN_H_
 Index: node_modules/statsd/node_modules/hashring/src/nan_implementation_12_inl.h
---- node_modules/statsd/node_modules/hashring/src/nan_implementation_12_inl.h.orig	2015-02-14 10:24:46.715835195 +0100
-+++ node_modules/statsd/node_modules/hashring/src/nan_implementation_12_inl.h	2015-02-06 08:06:27.000000000 +0100
+--- node_modules/statsd/node_modules/hashring/src/nan_implementation_12_inl.h.orig	2015-04-22 12:23:21.801750322 +0200
++++ node_modules/statsd/node_modules/hashring/src/nan_implementation_12_inl.h	2015-04-22 12:23:21.801750322 +0200
 @@ -0,0 +1,262 @@
 +/*********************************************************************
 + * NAN - Native Abstractions for Node.js
@@ -2494,8 +2494,8 @@ Index: node_modules/statsd/node_modules/hashring/src/nan_implementation_12_inl.h
 +
 +#endif  // NAN_IMPLEMENTATION_12_INL_H_
 Index: node_modules/statsd/node_modules/hashring/src/nan_implementation_pre_12_inl.h
---- node_modules/statsd/node_modules/hashring/src/nan_implementation_pre_12_inl.h.orig	2015-02-14 10:24:51.805843771 +0100
-+++ node_modules/statsd/node_modules/hashring/src/nan_implementation_pre_12_inl.h	2015-02-06 08:06:27.000000000 +0100
+--- node_modules/statsd/node_modules/hashring/src/nan_implementation_pre_12_inl.h.orig	2015-04-22 12:23:21.801750322 +0200
++++ node_modules/statsd/node_modules/hashring/src/nan_implementation_pre_12_inl.h	2015-04-22 12:23:21.801750322 +0200
 @@ -0,0 +1,268 @@
 +/*********************************************************************
 + * NAN - Native Abstractions for Node.js
@@ -2766,8 +2766,8 @@ Index: node_modules/statsd/node_modules/hashring/src/nan_implementation_pre_12_i
 +
 +#endif  // NAN_IMPLEMENTATION_PRE_12_INL_H_
 Index: node_modules/statsd/node_modules/hashring/src/nan_new.h
---- node_modules/statsd/node_modules/hashring/src/nan_new.h.orig	2015-02-14 10:24:56.045792634 +0100
-+++ node_modules/statsd/node_modules/hashring/src/nan_new.h	2015-02-06 08:06:27.000000000 +0100
+--- node_modules/statsd/node_modules/hashring/src/nan_new.h.orig	2015-04-22 12:23:21.801750322 +0200
++++ node_modules/statsd/node_modules/hashring/src/nan_new.h	2015-04-22 12:23:21.801750322 +0200
 @@ -0,0 +1,329 @@
 +/*********************************************************************
 + * NAN - Native Abstractions for Node.js
@@ -3099,8 +3099,8 @@ Index: node_modules/statsd/node_modules/hashring/src/nan_new.h
 +
 +#endif  // NAN_NEW_H_
 Index: node_modules/statsd/node_modules/hashring/src/nan_string_bytes.h
---- node_modules/statsd/node_modules/hashring/src/nan_string_bytes.h.orig	2015-02-14 10:25:03.217636401 +0100
-+++ node_modules/statsd/node_modules/hashring/src/nan_string_bytes.h	2015-02-14 10:25:03.223336000 +0100
+--- node_modules/statsd/node_modules/hashring/src/nan_string_bytes.h.orig	2015-04-22 12:23:21.801750322 +0200
++++ node_modules/statsd/node_modules/hashring/src/nan_string_bytes.h	2015-04-22 12:23:21.801750322 +0200
 @@ -0,0 +1,312 @@
 +// Copyright Joyent, Inc. and other Node contributors.
 +//
@@ -3415,8 +3415,8 @@ Index: node_modules/statsd/node_modules/hashring/src/nan_string_bytes.h
 +
 +#endif  // NAN_STRING_BYTES_H_
 Index: node_modules/statsd/node_modules/node-syslog/compat-inl.h
---- node_modules/statsd/node_modules/node-syslog/compat-inl.h.orig	2015-02-14 10:14:07.566548763 +0100
-+++ node_modules/statsd/node_modules/node-syslog/compat-inl.h	2015-02-14 10:14:07.566548763 +0100
+--- node_modules/statsd/node_modules/node-syslog/compat-inl.h.orig	2015-04-22 12:23:21.801750322 +0200
++++ node_modules/statsd/node_modules/node-syslog/compat-inl.h	2015-04-22 12:23:21.801750322 +0200
 @@ -0,0 +1,251 @@
 +// Copyright (c) 2014, StrongLoop Inc.
 +//
@@ -3670,8 +3670,8 @@ Index: node_modules/statsd/node_modules/node-syslog/compat-inl.h
 +
 +#endif  // COMPAT_INL_H_  // NOLINT(build/header_guard)
 Index: node_modules/statsd/node_modules/node-syslog/compat.h
---- node_modules/statsd/node_modules/node-syslog/compat.h.orig	2015-02-14 10:14:07.566548763 +0100
-+++ node_modules/statsd/node_modules/node-syslog/compat.h	2015-02-14 10:14:07.566548763 +0100
+--- node_modules/statsd/node_modules/node-syslog/compat.h.orig	2015-04-22 12:23:21.801750322 +0200
++++ node_modules/statsd/node_modules/node-syslog/compat.h	2015-04-22 12:23:21.801750322 +0200
 @@ -0,0 +1,140 @@
 +// Copyright (c) 2014, StrongLoop Inc.
 +//
@@ -3815,7 +3815,7 @@ Index: node_modules/statsd/node_modules/node-syslog/compat.h
 +#endif  // COMPAT_H_  // NOLINT(build/header_guard)
 Index: node_modules/statsd/node_modules/node-syslog/node-syslog.h
 --- node_modules/statsd/node_modules/node-syslog/node-syslog.h.orig	2012-07-09 18:17:44.000000000 +0200
-+++ node_modules/statsd/node_modules/node-syslog/node-syslog.h	2015-02-14 10:14:07.566548763 +0100
++++ node_modules/statsd/node_modules/node-syslog/node-syslog.h	2015-04-22 12:23:21.801750322 +0200
 @@ -10,32 +10,26 @@
  #include <string.h>
  #include <uv.h>
@@ -3860,7 +3860,7 @@ Index: node_modules/statsd/node_modules/node-syslog/node-syslog.h
  #endif // syslog_h
 Index: node_modules/statsd/node_modules/node-syslog/node-syslog.js
 --- node_modules/statsd/node_modules/node-syslog/node-syslog.js.orig	2013-01-02 14:25:25.000000000 +0100
-+++ node_modules/statsd/node_modules/node-syslog/node-syslog.js	2015-02-14 10:14:07.566548763 +0100
++++ node_modules/statsd/node_modules/node-syslog/node-syslog.js	2015-04-22 12:23:21.801750322 +0200
 @@ -1,6 +1,4 @@
 -(function(){
 -
@@ -3891,9 +3891,9 @@ Index: node_modules/statsd/node_modules/node-syslog/node-syslog.js
 -
 -})();
 Index: node_modules/statsd/node_modules/node-syslog/package.json
---- node_modules/statsd/node_modules/node-syslog/package.json.orig	2015-02-14 09:39:55.000000000 +0100
-+++ node_modules/statsd/node_modules/node-syslog/package.json	2015-02-14 10:14:07.566548763 +0100
-@@ -1,59 +1,31 @@
+--- node_modules/statsd/node_modules/node-syslog/package.json.orig	2015-04-22 12:23:21.801750000 +0200
++++ node_modules/statsd/node_modules/node-syslog/package.json	2015-04-22 13:21:50.231667951 +0200
+@@ -1,57 +1,29 @@
  {
 -  "name": "node-syslog",
 -  "version": "1.1.7",
@@ -3915,6 +3915,41 @@ Index: node_modules/statsd/node_modules/node-syslog/package.json
 -    "url": "https://github.com/schamane/node-syslog/issues"
 -  },
 -  "licenses": [
+-    {
+-      "type": "Simplified BSD License",
+-      "url": "http://en.wikipedia.org/wiki/BSD_licenses"
+-    }
+-  ],
+-  "tags": [
+-    "syslog",
+-    "system",
+-    "log",
+-    "logging"
+-  ],
+-  "scripts": {
+-    "install": "node-gyp rebuild"
+-  },
+-  "gypfile": true,
+-  "_id": "node-syslog@1.1.7",
+-  "dist": {
+-    "shasum": "f2b1dfce095c39f5a6d056659862ca134a08a4cb",
+-    "tarball": "http://registry.npmjs.org/node-syslog/-/node-syslog-1.1.7.tgz"
+-  },
+-  "_npmVersion": "1.1.64",
+-  "_npmUser": {
+-    "name": "schamane",
+-    "email": "nasar.kulyk@googlemail.com"
+-  },
+-  "maintainers": [
+-    {
+-      "name": "schamane",
+-      "email": "nasar.kulyk@googlemail.com"
+-    }
+-  ],
+-  "directories": {},
+-  "_shasum": "f2b1dfce095c39f5a6d056659862ca134a08a4cb",
+-  "_resolved": "https://registry.npmjs.org/node-syslog/-/node-syslog-1.1.7.tgz",
+-  "_from": "node-syslog@1.1.7"
 +    "name": "node-syslog",
 +    "version": "1.1.7",
 +    "main": "./node-syslog",
@@ -3930,51 +3965,14 @@ Index: node_modules/statsd/node_modules/node-syslog/package.json
 +    "description": "Node module to support sending messages to syslog daemon",
 +    "author": "Nazar Kulyk <nasar.kulyk@googlemail.com>",
 +    "homepage": "http://github.com/schamane/node-syslog",
-+    "repository" :
-     {
--      "type": "Simplified BSD License",
--      "url": "http://en.wikipedia.org/wiki/BSD_licenses"
--    }
--  ],
--  "tags": [
--    "syslog",
--    "system",
--    "log",
--    "logging"
--  ],
--  "scripts": {
--    "install": "node-gyp rebuild"
--  },
--  "gypfile": true,
--  "readme": "# Node-Syslog\n\nv1.1.7\n\nThis is an node module (add-on) to work with system log daemon on unix systems.\nModule is tested with node.js v0.8.16 (also dev version v0.9.3) and metalog, syslog-ng 3.1.1.\n\nRead Wiki \"setMask\" page for more information about how to use \"setMask\" functionality.\n\n\nCurrent version is compatible to node 0.8.x and higher versions. For older nodejs versions please use node-syslog v1.0.3\n\nNode-syslog doesn't support Darwin OS and MS Windows, but should work fine with this OSes.\n\n## Authors\n\n*   Nazar Kulyk\n*   Jeremy Childs\n\n## Installation\n\n### npm\n\n      npm install node-syslog\n\n### manual\n\n      git clone\n      node-gyp configure build\n\n## Usage\n\nFor more inforamtion about how to use module check test.js\n\n     var Syslog = require('node-syslog');\n     \n     Syslog.init(\"node-syslog\", Syslog.LOG_PID | Syslog.LOG_ODELAY, Syslog.LOG_LOCAL0);\n     Syslog.log(Syslog.LOG_INFO, \"Node Syslog Module output \" + new Date());\n     Syslog.close();\n     \nCheck your /var/log/messages (syslog, syslog-ng), or /var/log/everything/current (metalog) file for any test entry.\n",
--  "readmeFilename": "README.md",
--  "_id": "node-syslog@1.1.7",
--  "dist": {
--    "shasum": "f2b1dfce095c39f5a6d056659862ca134a08a4cb",
--    "tarball": "http://registry.npmjs.org/node-syslog/-/node-syslog-1.1.7.tgz"
--  },
--  "_npmVersion": "1.1.64",
--  "_npmUser": {
--    "name": "schamane",
--    "email": "nasar.kulyk@googlemail.com"
--  },
--  "maintainers": [
++    "repository" : {
 +        "type" : "git",
 +        "url" : "git@github.com:schamane/node-syslog.git"
 +    },
 +    "bugs": {
 +        "url": "https://github.com/schamane/node-syslog/issues"
 +    },
-+    "licenses": [
-     {
--      "name": "schamane",
--      "email": "nasar.kulyk@googlemail.com"
--    }
--  ],
--  "directories": {},
--  "_shasum": "f2b1dfce095c39f5a6d056659862ca134a08a4cb",
--  "_resolved": "https://registry.npmjs.org/node-syslog/-/node-syslog-1.1.7.tgz",
--  "_from": "node-syslog@1.1.7"
++    "licenses": [{
 +        "type": "Simplified BSD License",
 +        "url": "http://en.wikipedia.org/wiki/BSD_licenses"
 +    }],
@@ -3982,7 +3980,7 @@ Index: node_modules/statsd/node_modules/node-syslog/package.json
  }
 Index: node_modules/statsd/node_modules/node-syslog/syslog.cc
 --- node_modules/statsd/node_modules/node-syslog/syslog.cc.orig	2013-01-02 14:13:49.000000000 +0100
-+++ node_modules/statsd/node_modules/node-syslog/syslog.cc	2015-02-14 10:14:07.575741342 +0100
++++ node_modules/statsd/node_modules/node-syslog/syslog.cc	2015-04-22 12:23:21.811844272 +0200
 @@ -1,117 +1,115 @@
  #include "node-syslog.h"
 +#include "compat-inl.h"
