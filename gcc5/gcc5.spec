@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_full         5
+%define       V_full         5.1.0
 %define       V_comp         5
-%define       V_snap         20150322
 
 #   package information
 Name:         gcc5
@@ -36,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      %{V_full}s%{V_snap}
-Release:      20150324
+Version:      %{V_full}
+Release:      20150422
 
 #   package options
 %option       with_binutils  yes
@@ -53,7 +52,7 @@ Release:      20150324
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_full}-%{V_snap}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc5.patch
 
 #   build information
@@ -90,20 +89,21 @@ Provides:     gcc::with_gcc = %{with_gcc}
 %endif
 
 %description
-    The GNU Compiler Collection (GCC) provides a standard conforming and
-    highly portable ISO C and ISO C++ compiler.
+    The GNU Compiler Collection (GCC) provides standard conforming and
+    highly portable compilers for the ISO C, ISO C++, Objective-C,
+    Fortran, Java and Go languages.
 
 %track
     prog gcc5 = {
-        version   = %{V_full}-%{V_snap}
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (%{V_full}-\d{8})
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
-        regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
+        version   = %{V_full}
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        regex     = gcc-(5\.\d+\.\d+)
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
+        regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n gcc-%{V_full}-%{V_snap}
+    %setup -q -n gcc-%{V_full}
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
