@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_rrdtool          1.4.9
+%define       V_rrdtool          1.5.2
 %define       V_rrdtool_oo       0.35
 %define       V_rrdtool_creator  1.0
 %define       V_rrd_simple       1.44
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20140930
+Release:      20150424
 
 #   package options
 %option       with_perl        no
@@ -52,8 +52,8 @@ Source3:      http://www.cpan.org/authors/id/N/NI/NICOLAW/RRD-Simple-%{V_rrd_sim
 Patch0:       rrdtool.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126, perl-module, intltool
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126, perl-module, intltool
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  png, zlib, freetype, pango, cairo, libxml
 PreReq:       png, zlib, freetype, pango, cairo, libxml
 %if "%{with_perl}" == "yes"
@@ -110,7 +110,7 @@ PreReq:       python
     #   configure package
     echo "ac_cv_path_PERL=no" >config.cache
     CC="%{l_cc}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags cairo .}" \
     CFLAGS="%{l_cflags -O}" \
     LDLAGS="%{l_ldflags}" \
     LIBS="`pkg-config pangocairo --libs`" \

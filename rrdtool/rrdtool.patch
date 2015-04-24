@@ -1,6 +1,6 @@
 Index: RRDTool-OO-0.35/Makefile.PL
 --- RRDTool-OO-0.35/Makefile.PL.orig	2014-05-07 08:37:16.000000000 +0200
-+++ RRDTool-OO-0.35/Makefile.PL	2014-09-30 19:55:14.941354077 +0200
++++ RRDTool-OO-0.35/Makefile.PL	2015-04-18 10:21:44.569099661 +0200
 @@ -10,52 +10,12 @@
      }
  };
@@ -56,7 +56,7 @@ Index: RRDTool-OO-0.35/Makefile.PL
                           }, # e.g., Module::Name => 1.1
 Index: RRDTool-OO-0.35/lib/RRDTool/OO.pm
 --- RRDTool-OO-0.35/lib/RRDTool/OO.pm.orig	2014-07-20 09:08:45.000000000 +0200
-+++ RRDTool-OO-0.35/lib/RRDTool/OO.pm	2014-09-30 19:55:14.941354077 +0200
++++ RRDTool-OO-0.35/lib/RRDTool/OO.pm	2015-04-18 10:21:44.579116297 +0200
 @@ -7,7 +7,6 @@
  use RRDs;
  use Storable;
@@ -84,12 +84,15 @@ Index: RRDTool-OO-0.35/lib/RRDTool/OO.pm
              }
          }
 Index: bindings/perl-shared/Makefile.PL
---- bindings/perl-shared/Makefile.PL.orig	2014-09-30 00:46:22.000000000 +0200
-+++ bindings/perl-shared/Makefile.PL	2014-09-30 19:55:14.941354077 +0200
-@@ -20,32 +20,7 @@
+--- bindings/perl-shared/Makefile.PL.orig	2015-04-18 10:21:44.579116000 +0200
++++ bindings/perl-shared/Makefile.PL	2015-04-18 10:48:14.329021313 +0200
+@@ -27,35 +27,7 @@
  		) : ()
  	);
  }else{
+-	my $TOP_SRCDIR = $ENV{'ABS_TOP_SRCDIR'} || '../../..';
+-	my $TOP_BUILDDIR = $ENV{'ABS_TOP_BUILDDIR'} || '../../..';
+-	my $SRCDIR = $ENV{'ABS_SRCDIR'} || '.';
 -	# if the last argument when calling Makefile.PL is RPATH=/... and ... is the
 -	# path to librrd.so then the Makefile will be written such that RRDs.so knows
 -	# where to find librrd.so later on ... 
@@ -101,7 +104,7 @@ Index: bindings/perl-shared/Makefile.PL
 -			/linux/   && do{ $R = "-Wl,--rpath -Wl,$rp"};
 -			/hpux/    && do{ $R = "+b$rp"};
 -			/solaris/ && do{ $R = "-R$rp"};
--			/bsd/     && do{ $R = "-R$rp"};
+-			/bsd/     && do{ $R = "-Wl,--rpath -Wl,$rp"};
 -			/aix/     && do{ $R = "-blibpath:$rp"};
 -		}
 -	}
@@ -114,28 +117,28 @@ Index: bindings/perl-shared/Makefile.PL
 -	if ($^O eq 'darwin'){
 -        $librrd = '-lrrd';
 -	} else {
--		$librrd = "-L../../src/.libs/ $R -lrrd";
+-		$librrd = "-L${TOP_BUILDDIR}/src/.libs/ $R -lrrd";
 -	}
 +    my $librrd = "-L../../src/.libs/ -lrrd -L$Config{prefix}/lib -lcairo -lpangocairo -lpixman-1 -lpango -lpangoft2 -lfreetype -lpng -lgobject -lgio -lgmodule -lglib -lfontconfig -lfreetype -lxml2 -lexpat -lpcre -lz -liconv -lintl";
  
  	WriteMakefile(
  		'NAME'         => 'RRDs',
 Index: bindings/python/setup.py
---- bindings/python/setup.py.orig	2014-09-30 00:46:22.000000000 +0200
-+++ bindings/python/setup.py	2014-09-30 19:55:14.941354077 +0200
-@@ -47,7 +47,7 @@
+--- bindings/python/setup.py.orig	2015-04-18 10:21:44.579116000 +0200
++++ bindings/python/setup.py	2015-04-18 10:48:30.839781200 +0200
+@@ -51,7 +51,7 @@
            Extension(
              "rrdtoolmodule",
              ["rrdtoolmodule.c"],
 -            libraries=['rrd'],
 +            libraries=['rrd', 'freetype', 'art_lgpl', 'png', 'z'],
-             library_dirs=[library_dir],
-             include_dirs=[include_dir],
-           )
+             library_dirs=[ os.path.join(TOP_BUILDDIR, 'src', '.libs') ],
+             include_dirs=[ os.path.join(TOP_BUILDDIR, 'src'),
+                            os.path.join(TOP_SRCDIR, 'src') ],
 Index: configure
---- configure.orig	2014-09-30 00:46:41.000000000 +0200
-+++ configure	2014-09-30 20:33:24.501870883 +0200
-@@ -18366,7 +18366,7 @@
+--- configure.orig	2015-04-16 18:03:57.000000000 +0200
++++ configure	2015-04-18 10:49:08.059089241 +0200
+@@ -19353,7 +19353,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -144,7 +147,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -18400,7 +18400,7 @@
+@@ -19387,7 +19387,7 @@
  
      ac_fn_c_check_header_mongrel "$LINENO" "glib.h" "ac_cv_header_glib_h" "$ac_includes_default"
  if test "x$ac_cv_header_glib_h" = xyes; then :
@@ -153,7 +156,7 @@ Index: configure
  fi
  
  
-@@ -18464,7 +18464,7 @@
+@@ -19450,7 +19450,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -162,16 +165,16 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -19545,7 +19545,7 @@
+@@ -19857,7 +19857,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
 -LIBS="-lpangocairo-1.0  $LIBS"
-+LIBS="-lpangocairo  $LIBS"
++LIBS="-lpangocairo $LIBS"
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -19579,7 +19579,7 @@
+@@ -19891,7 +19891,7 @@
  
      ac_fn_c_check_header_mongrel "$LINENO" "pango/pango.h" "ac_cv_header_pango_pango_h" "$ac_includes_default"
  if test "x$ac_cv_header_pango_pango_h" = xyes; then :
@@ -180,7 +183,7 @@ Index: configure
  fi
  
  
-@@ -19643,7 +19643,7 @@
+@@ -19954,7 +19954,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -189,7 +192,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -21262,9 +21262,9 @@
+@@ -21587,9 +21587,9 @@
  $as_echo_n "checking for headers required to compile python extensions... " >&6; }
  py_prefix=`$PYTHON -c "import sys; print sys.prefix"`
  py_exec_prefix=`$PYTHON -c "import sys; print sys.exec_prefix"`
@@ -202,9 +205,9 @@ Index: configure
  
  save_CPPFLAGS="$CPPFLAGS"
 Index: src/rrd_open.c
---- src/rrd_open.c.orig	2014-09-30 00:46:22.000000000 +0200
-+++ src/rrd_open.c	2014-09-30 19:55:14.961692610 +0200
-@@ -302,7 +302,7 @@
+--- src/rrd_open.c.orig	2015-04-16 18:41:14.000000000 +0200
++++ src/rrd_open.c	2015-04-18 10:21:44.609137222 +0200
+@@ -361,7 +361,7 @@
  #endif
      if (rdwr & RRD_CREAT)
          goto out_done;
@@ -212,53 +215,8 @@ Index: src/rrd_open.c
 +#if defined(USE_MADVISE) && defined(MADV_WILLNEED) && defined(MADV_SEQUENTIAL) && defined(MADV_RANDOM)
      if (rdwr & RRD_COPY) {
          /* We will read everything in a moment (copying) */
-         madvise(data, rrd_file->file_len, MADV_WILLNEED );
-@@ -337,7 +337,7 @@
-                       rrd->stat_head->version);
-         goto out_nullify_head;
-     }
--#if defined USE_MADVISE
-+#if defined(USE_MADVISE) && defined(MADV_WILLNEED)
-     /* the ds_def will be needed soonish, so hint accordingly */
-     madvise(data + PAGE_START(offset),
-             sizeof(ds_def_t) * rrd->stat_head->ds_cnt, MADV_WILLNEED);
-@@ -345,7 +345,7 @@
-     __rrd_read(rrd->ds_def, ds_def_t,
-                rrd->stat_head->ds_cnt);
- 
--#if defined USE_MADVISE
-+#if defined(USE_MADVISE) && defined(MADV_WILLNEED)
-     /* the rra_def will be needed soonish, so hint accordingly */
-     madvise(data + PAGE_START(offset),
-             sizeof(rra_def_t) * rrd->stat_head->rra_cnt, MADV_WILLNEED);
-@@ -360,7 +360,7 @@
-             rrd_set_error("live_head_t malloc");
-             goto out_close;
-         }
--#if defined USE_MADVISE
-+#if defined(USE_MADVISE) && defined(MADV_WILLNEED)
-         /* the live_head will be needed soonish, so hint accordingly */
-         madvise(data + PAGE_START(offset), sizeof(time_t), MADV_WILLNEED);
- #endif
-@@ -370,7 +370,7 @@
-         rrd->live_head->last_up = *rrd->legacy_last_up;
-         rrd->live_head->last_up_usec = 0;
-     } else {
--#if defined USE_MADVISE
-+#if defined(USE_MADVISE) && defined(MADV_WILLNEED)
-         /* the live_head will be needed soonish, so hint accordingly */
-         madvise(data + PAGE_START(offset),
-                 sizeof(live_head_t), MADV_WILLNEED);
-@@ -541,7 +541,7 @@
-                        + rrd->rra_ptr[i].cur_row
-                        * rrd->stat_head->ds_cnt * sizeof(rrd_value_t));
-         if (active_block > dontneed_start) {
--#ifdef USE_MADVISE
-+#if defined(USE_MADVISE) && defined(MADV_DONTNEED)
-             madvise(rrd_simple_file->file_start + dontneed_start,
-                     active_block - dontneed_start - 1, MADV_DONTNEED);
- #endif
-@@ -566,7 +566,7 @@
+         madvise(data, rrd_file->file_len, MADV_SEQUENTIAL );
+@@ -634,7 +634,7 @@
      }
  
      if (dontneed_start < rrd_file->file_len) {
@@ -266,4 +224,4 @@ Index: src/rrd_open.c
 +#if defined(USE_MADVISE) && defined(MADV_DONTNEED)
  	    madvise(rrd_simple_file->file_start + dontneed_start,
  		    rrd_file->file_len - dontneed_start, MADV_DONTNEED);
- #endif
+ #else
