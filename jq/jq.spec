@@ -31,15 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      1.4
-Release:      20140615
+Version:      1.5rc1
+Release:      20150425
 
 #   list of sources
-Source0:      http://stedolan.github.io/jq/download/source/jq-%{version}.tar.gz
+Source0:      https://github.com/stedolan/jq/releases/download/jq-%{version}/jq-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  onig
+PreReq:       onig
 
 %description
     JQ is like sed(1) for JSON data -– you can use it to slice and
@@ -65,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --disable-shared
+    cp -p jq.1 jq.1.prebuilt
     %{l_make} %{l_mflags -O}
 
 %install
