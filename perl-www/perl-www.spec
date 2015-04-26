@@ -68,7 +68,7 @@
 %define       V_www_mechanize                         1.66
 %define       V_www_mechanize_cached                  1.48
 %define       V_www_mechanize_formfi                  0.11
-%define       V_www_mechanize_shell                   0.54
+%define       V_www_mechanize_shell                   0.55
 %define       V_www_mechanize_sleepy                  0.7
 %define       V_www_mechanize_timed                   0.44
 %define       V_www_search                            2.513
