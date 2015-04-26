@@ -25,7 +25,7 @@
 %define       V_perl                                  5.20
 %define       V_libwww_perl                           6.05
 %define       V_lwp_protocol_https                    6.04
-%define       V_uri                                   1.60
+%define       V_uri                                   1.67
 %define       V_uri_fetch                             0.09
 %define       V_uri_find                              20140709
 %define       V_uri_find_simple                       1.03
@@ -113,7 +113,7 @@ Release:      20150426
 %option       with_curl  no
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/G/GA/GAAS/URI-%{V_uri}.tar.gz
+Source0:      http://www.cpan.org/authors/id/E/ET/ETHER/URI-%{V_uri}.tar.gz
 Source1:      http://www.cpan.org/authors/id/G/GA/GAAS/libwww-perl-%{V_libwww_perl}.tar.gz
 Source2:      http://www.cpan.org/authors/id/L/LD/LDS/CGI.pm-%{V_cgi}.tar.gz
 Source3:      http://www.cpan.org/authors/id/T/TM/TMTM/CGI-Untaint-%{V_cgi_untaint}.tar.gz
@@ -446,7 +446,7 @@ PreReq:       curl
     }
     prog perl-www:URI = {
         version   = %{V_uri}
-        url       = http://www.cpan.org/authors/id/G/GA/GAAS/
+        url       = http://www.cpan.org/authors/id/E/ET/ETHER/
         regex     = URI-(__VER__)\.tar\.gz
     }
     prog perl-www:URI-Fetch = {
