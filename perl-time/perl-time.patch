@@ -1,6 +1,26 @@
+Index: Benchmark-Timer-0.7106/inc/Module/Install/Bugtracker.pm
+--- Benchmark-Timer-0.7106/inc/Module/Install/Bugtracker.pm.orig	2015-04-20 06:14:48.000000000 +0200
++++ Benchmark-Timer-0.7106/inc/Module/Install/Bugtracker.pm	2015-04-26 14:32:38.972203325 +0200
+@@ -3,7 +3,6 @@
+ use 5.006;
+ use strict;
+ use warnings;
+-use URI::Escape;
+ our $VERSION = '0.02';
+ use base qw(Module::Install::Base);
+ 
+@@ -12,7 +11,7 @@
+     if ($self->name) {
+         $self->bugtracker(
+             sprintf 'http://rt.cpan.org/Public/Dist/Display.html?Name=%s',
+-            uri_escape($self->name),
++            $self->name,
+         );
+     } else {
+         warn "can't set bugtracker if 'name' is not set\n";
 Index: Time-Duration-1.1/Makefile.PL
---- Time-Duration-1.1/Makefile.PL.orig	2007-08-19 02:29:54 +0200
-+++ Time-Duration-1.1/Makefile.PL	2008-04-08 18:44:31 +0200
+--- Time-Duration-1.1/Makefile.PL.orig	2013-03-27 18:05:02.000000000 +0100
++++ Time-Duration-1.1/Makefile.PL	2015-04-26 14:32:08.551972192 +0200
 @@ -3,8 +3,5 @@
  name 'Time-Duration';
  all_from 'Duration.pm';
