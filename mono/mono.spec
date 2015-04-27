@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 3.12
+%define       V_major 4.0
 %define       V_minor 1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150307
+Release:      20150427
 
 #   list of sources
 Source0:      http://download.mono-project.com/sources/mono/mono-%{version}.tar.bz2
