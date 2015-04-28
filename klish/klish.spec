@@ -31,18 +31,18 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Shell
 License:      GPL
-Version:      1.7.0
-Release:      20150212
+Version:      2.0.4
+Release:      20150428
 
 #   list of sources
-Source0:      http://libcode.org/attachments/download/49/klish-%{version}.tar.bz2
+Source0:      http://libcode.org/attachments/download/55/klish-%{version}.tar.xz
 Source1:      rc.klish
 Source2:      klish.xml
 Patch0:       klish.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  pcre, expat
 PreReq:       pcre, expat
 
