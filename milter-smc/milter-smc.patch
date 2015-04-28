@@ -1,16 +1,36 @@
 Index: configure
---- configure.orig	2008-06-29 16:18:15 +0200
-+++ configure	2008-07-01 21:15:59 +0200
-@@ -2198,7 +2198,7 @@
+--- configure.orig	2015-04-20 04:26:29.000000000 +0200
++++ configure	2015-04-28 19:59:59.152158450 +0200
+@@ -2906,8 +2906,8 @@
  
  
- CFLAGS="-O2 -Wall -D_GNU_SOURCE -D_REENTRANT -Wextra"
+ 
+-CFLAGS="-O2 -Wall -D_GNU_SOURCE -D_REENTRANT"
 -LIBS="-pthread"
++CFLAGS="$CFLAGS -D_GNU_SOURCE -D_REENTRANT"
 +LIBS="$LIBS -pthread"
  
  # Checks for programs.
  ac_ext=c
-@@ -7410,13 +7410,13 @@
+@@ -5083,7 +5083,7 @@
+   $as_echo_n "(cached) " >&6
+ else
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-lpthread  $LIBS"
++LIBS="$LIBS -lpthread"
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -5118,7 +5118,7 @@
+ #define HAVE_LIBPTHREAD 1
+ _ACEOF
+ 
+-  LIBS="-lpthread $LIBS"
++  LIBS="$LIBS -lpthread"
+ 
+ else
+   as_fn_error $? "POSIX thread support not installed" "$LINENO" 5
+@@ -6018,13 +6018,13 @@
  
  
  if test "$prefix" = "NONE"; then prefix=""; fi

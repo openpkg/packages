@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.1
-Release:      20080705
+Version:      2.2
+Release:      20150428
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/milter/smc-milter-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/milter/smc-milter-%{version}.tar.gz
 Source1:      rc.milter-smc
 Source2:      fsl.milter-smc
 Source3:      milter-smc.conf
@@ -75,7 +75,7 @@ PreReq:       fsl
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="-lcrypto %{l_fsl_libs}" \
+    LIBS="-lssl -lcrypto %{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/milter-smc \
