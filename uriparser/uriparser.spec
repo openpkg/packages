@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.8.1
-Release:      20141021
+Version:      0.8.2
+Release:      20150428
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/uriparser/uriparser-%{version}.tar.bz2
+Source0:      http://vorboss.dl.sourceforge.net/uriparser/uriparser-%{version}.tar.bz2
 Patch0:       uriparser.patch
 
 #   build information
