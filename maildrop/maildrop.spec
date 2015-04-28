@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.8.1
-Release:      20150103
+Version:      2.8.2
+Release:      20150428
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/courier/maildrop-%{version}.tar.bz2
+Source0:      http://vorboss.dl.sourceforge.net/courier/maildrop-%{version}.tar.bz2
 Patch0:       maildrop.patch
 
 #   build information
