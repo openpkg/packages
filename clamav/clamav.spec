@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        AntiVirus
 License:      GPL
-Version:      0.98.6
-Release:      20150212
+Version:      0.98.7
+Release:      20150429
 
 #   package options
 %option       with_milter  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/clamav/clamav-%{version}.tar.gz
 Source1:      rc.clamav
 Patch0:       clamav.patch
 
