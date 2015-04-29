@@ -1,10 +1,10 @@
 Index: configure
---- configure.orig	2012-10-26 02:57:40.012595000 +0200
-+++ configure	2012-10-31 10:26:20.000000000 +0100
-@@ -6495,7 +6495,7 @@
- TEST_CFLAGS=""
+--- configure.orig	2015-04-29 08:55:04.411682000 +0200
++++ configure	2015-04-29 08:56:40.781700750 +0200
+@@ -6922,7 +6922,7 @@
  TEST_CXXFLAGS=""
  NO_STRICT_ALIASING_CFLAGS=""
+ NO_FLOAT_EQUAL_CFLAGS=""
 -if test "$GCC" = "yes"; then
 +if false; then
  
