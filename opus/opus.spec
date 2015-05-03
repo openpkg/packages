@@ -23,7 +23,7 @@
 
 #   package information
 Name:         opus
-Summary:      Audio Codec
+Summary:      Audio Codec Library
 URL:          http://opus-codec.org/
 Vendor:       J.M. Valin, K. Vos, T. Terriberry, K.V. Sorensen, S.S. Jensen, G. Maxwell
 Packager:     OpenPKG Foundation e.V.
@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Audio
 License:      BSD
 Version:      1.1
-Release:      20140116
+Release:      20150503
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/opus/opus-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Opus is a totally open, royalty-free, highly versatile audio codec.
