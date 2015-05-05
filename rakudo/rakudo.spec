@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2015.03
-%define       V_dist  2015.03
+%define       V_opkg  2015.04
+%define       V_dist  2015.04
 
 #   package information
 Name:         rakudo
@@ -36,17 +36,16 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20150405
+Release:      20150505
 
 #   list of sources
 Source0:      https://github.com/rakudo/rakudo/archive/%{V_dist}.tar.gz
-Patch0:       rakudo.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, bison
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, bison
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  moarvm, nqp, gmp, libffi
 PreReq:       moarvm, nqp, gmp, libffi
 AutoReq:      no
@@ -65,7 +64,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n rakudo-%{V_dist}
-    %patch -p0
 
 %build
     %{l_prefix}/bin/perl Configure.pl \
