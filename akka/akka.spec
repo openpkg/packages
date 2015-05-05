@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      2.3.9
-Release:      20150307
+Version:      2.3.10
+Release:      20150505
 
 #   list of sources
 Source0:      http://downloads.typesafe.com/akka/akka_2.11-%{version}.zip
@@ -41,8 +41,8 @@ Source2:      akka.sh
 Source3:      akka.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK
 
 %description
     Akka is a powerful toolkit and runtime for building highly
