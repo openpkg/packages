@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      AGPL
-Version:      2.0.16
-Release:      20150331
+Version:      2.0.18
+Release:      20150506
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/burp/burp-%{version}.tar.bz2
+Source0:      http://downloads.sourceforge.net/burp/burp-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
