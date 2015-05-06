@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gogs_base  0.6.1
-%define       V_gogs_snap  20150503
+%define       V_gogs_snap  20150506
 
 #   package information
 Name:         gogs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gogs_base}
-Release:      20150503
+Release:      20150506
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gogs/gogs-%{V_gogs_snap}.tar.xz
