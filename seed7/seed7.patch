@@ -1,6 +1,6 @@
 Index: src/config.h
---- src/config.h.orig	2014-12-24 10:18:03.000000000 +0100
-+++ src/config.h	2015-01-19 12:20:19.815730888 +0100
+--- src/config.h.orig	2015-05-01 19:01:50.000000000 +0200
++++ src/config.h	2015-05-06 11:59:40.701646597 +0200
 @@ -31,7 +31,7 @@
  
  #define WITH_FLOAT
@@ -11,12 +11,12 @@ Index: src/config.h
  #define WITH_COMPILATION_INFO
  #define WITH_TYPE_CHECK
 Index: src/heaputl.c
---- src/heaputl.c.orig	2014-12-23 22:56:45.000000000 +0100
-+++ src/heaputl.c	2015-01-19 12:20:19.815730888 +0100
+--- src/heaputl.c.orig	2015-05-06 11:59:40.701646000 +0200
++++ src/heaputl.c	2015-05-06 11:59:59.201740953 +0200
 @@ -34,7 +34,8 @@
  #include "stdlib.h"
  #include "stdio.h"
- #if defined HAS_GETRLIMIT && defined STACK_SIZE
+ #if HAS_GETRLIMIT && defined STACK_SIZE
 -#include "sys/resource.h"
 +#include <sys/types.h>
 +#include <sys/resource.h>
@@ -24,8 +24,8 @@ Index: src/heaputl.c
  
  #include "common.h"
 Index: src/makefile
---- src/makefile.orig	2015-01-18 13:53:16.000000000 +0100
-+++ src/makefile	2015-01-19 12:20:19.815730888 +0100
+--- src/makefile.orig	2015-02-08 17:06:16.000000000 +0100
++++ src/makefile	2015-05-06 11:59:40.701646597 +0200
 @@ -4,7 +4,7 @@
  #   make
  # If you are under windows you should use MinGW with mk_mingw.mak, mk_nmake.mak or mk_msys.mak instead.
@@ -84,9 +84,9 @@ Index: src/makefile
  COMPILER_LIB_OBJ = $(POBJ) $(LOBJ) $(EOBJ) $(AOBJ) $(GOBJ)
  
 Index: src/objutl.c
---- src/objutl.c.orig	2014-11-18 23:54:26.000000000 +0100
-+++ src/objutl.c	2015-01-19 12:20:35.165673758 +0100
-@@ -741,7 +741,9 @@
+--- src/objutl.c.orig	2015-03-18 09:18:42.000000000 +0100
++++ src/objutl.c	2015-05-06 11:59:40.701646597 +0200
+@@ -760,7 +760,9 @@
          if (object->value.winValue != NULL) {
            object->value.winValue->usage_count--;
            if (object->value.winValue->usage_count == 0) {
