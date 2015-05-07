@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      BSD
-Version:      1.9a
-Release:      20150308
+Version:      2.0
+Release:      20150507
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/tmux/tmux-%{version}.tar.gz
