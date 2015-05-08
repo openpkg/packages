@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_babel      5.2.15
-%define       V_babel_dist 5.2.15
-%define       V_babel_snap 20150506
+%define       V_babel      5.2.17
+%define       V_babel_dist 5.2.17
+%define       V_babel_snap 20150508
 
 #   package information
 Name:         babel
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_babel}
-Release:      20150506
+Release:      20150508
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/babel/babel-%{V_babel}-%{V_babel_snap}.tar.gz
