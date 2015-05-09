@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_major 4.0
-%define       V_minor 1
+%define       V_opkg   4.0.1.28
+%define       V_dist   4.0.1.28
+%define       V_subdir 4.0.1
 
 #   package information
 Name:         mono
@@ -35,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20150427
+Version:      %{V_opkg}
+Release:      20150509
 
 #   list of sources
-Source0:      http://download.mono-project.com/sources/mono/mono-%{version}.tar.bz2
+Source0:      http://download.mono-project.com/sources/mono/mono-%{V_dist}.tar.bz2
 Patch0:       mono.patch
 
 #   build information
@@ -59,13 +60,13 @@ Conflicts:    pnet
 
 %track
     prog mono = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://download.mono-project.com/sources/mono/
         regex     = mono-(\d+\.\d+(\.\d+)*)\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n mono-%{V_subdir}
     %patch -p0
 
 %build
