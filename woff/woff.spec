@@ -25,6 +25,7 @@
 %define       V_opkg       20120103
 %define       V_woffcode   20091004
 %define       V_wofftools  20140101
+%define       V_woff2      20150509
 
 #   package information
 Name:         woff
@@ -37,16 +38,17 @@ Class:        EVAL
 Group:        Graphics
 License:      MPL/GPL
 Version:      %{V_opkg}
-Release:      20140101
+Release:      20150509
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/woff/woff-code-%{V_woffcode}.zip
 Source1:      http://download.openpkg.org/components/versioned/woff/wofftools-%{V_wofftools}.tar.gz
+Source2:      http://download.openpkg.org/components/versioned/woff/woff2-%{V_woff2}.tar.gz
 Patch0:       woff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  zlib, python, fonttools
 PreReq:       zlib, python, fonttools
 
@@ -66,10 +68,16 @@ PreReq:       zlib, python, fonttools
         url       = http://download.openpkg.org/components/versioned/woff/
         regex     = wofftools-(__VER__)\.tar\.gz
     }
+    prog woff:woff2 = {
+        version   = %{V_woff2}
+        url       = http://download.openpkg.org/components/versioned/woff/
+        regex     = woff2-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -c -T -D -a 1
+    %setup -q -c -T -D -a 2
     %patch -p0
 
 %build
@@ -79,6 +87,11 @@ PreReq:       zlib, python, fonttools
         LDFLAGS="%{l_ldflags}"
     ( cd wofftools
       %{l_prefix}/bin/python setup.py build
+    ) || exit $?
+    ( cd woff2
+      %{l_make} %{l_mflags} \
+          CC="%{l_cc} %{l_cflags -O}" \
+          CXX="%{l_cxx} %{l_cxxflags -O}"
     ) || exit $?
 
 %install
@@ -93,6 +106,9 @@ PreReq:       zlib, python, fonttools
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
+    %{l_shtool} install -c -s -m 755 \
+        woff2/woff2_compress woff2/woff2_decompress \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
