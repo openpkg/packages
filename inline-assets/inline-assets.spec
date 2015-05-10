@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_inline_assets      0.9.1
+%define       V_inline_assets      0.9.2
 %define       V_inline_assets_snap 20150510
 
 #   package information
