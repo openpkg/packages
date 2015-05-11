@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      BSD
-Version:      2.10.1
-Release:      20150204
+Version:      2.10.2
+Release:      20150511
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/opendkim/opendkim-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/opendkim/opendkim-%{version}.tar.gz
 Source1:      fsl.opendkim
 Source2:      rc.opendkim
 Patch0:       opendkim.patch
