@@ -1,6 +1,6 @@
 Index: 3rdParty/V8-3.31.74.1/build/all.gyp
---- 3rdParty/V8-3.31.74.1/build/all.gyp.orig	2015-03-19 23:34:37.000000000 +0100
-+++ 3rdParty/V8-3.31.74.1/build/all.gyp	2015-04-05 11:11:51.630687824 +0200
+--- 3rdParty/V8-3.31.74.1/build/all.gyp.orig	2015-04-30 15:18:21.000000000 +0200
++++ 3rdParty/V8-3.31.74.1/build/all.gyp	2015-05-12 07:32:03.559538600 +0200
 @@ -8,10 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -14,8 +14,8 @@ Index: 3rdParty/V8-3.31.74.1/build/all.gyp
        'conditions': [
          ['component!="shared_library"', {
 Index: 3rdParty/V8-3.31.74.1/src/base/platform/platform-freebsd.cc
---- 3rdParty/V8-3.31.74.1/src/base/platform/platform-freebsd.cc.orig	2015-03-19 23:34:37.000000000 +0100
-+++ 3rdParty/V8-3.31.74.1/src/base/platform/platform-freebsd.cc	2015-04-05 11:11:51.630687824 +0200
+--- 3rdParty/V8-3.31.74.1/src/base/platform/platform-freebsd.cc.orig	2015-04-30 15:18:21.000000000 +0200
++++ 3rdParty/V8-3.31.74.1/src/base/platform/platform-freebsd.cc	2015-05-12 07:32:03.559538600 +0200
 @@ -8,6 +8,7 @@
  #include <pthread.h>
  #include <semaphore.h>
@@ -34,8 +34,8 @@ Index: 3rdParty/V8-3.31.74.1/src/base/platform/platform-freebsd.cc
        bytes_read++;
        if (bytes_read >= MAP_LENGTH - 1)
 Index: 3rdParty/V8-3.31.74.1/src/base/platform/platform-posix.cc
---- 3rdParty/V8-3.31.74.1/src/base/platform/platform-posix.cc.orig	2015-03-19 23:34:37.000000000 +0100
-+++ 3rdParty/V8-3.31.74.1/src/base/platform/platform-posix.cc	2015-04-05 11:11:51.630687824 +0200
+--- 3rdParty/V8-3.31.74.1/src/base/platform/platform-posix.cc.orig	2015-04-30 15:18:21.000000000 +0200
++++ 3rdParty/V8-3.31.74.1/src/base/platform/platform-posix.cc	2015-05-12 07:32:03.559538600 +0200
 @@ -26,6 +26,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
@@ -64,8 +64,8 @@ Index: 3rdParty/V8-3.31.74.1/src/base/platform/platform-posix.cc
  }
  
 Index: 3rdParty/V8-3.31.74.1/tools/gyp/v8.gyp
---- 3rdParty/V8-3.31.74.1/tools/gyp/v8.gyp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ 3rdParty/V8-3.31.74.1/tools/gyp/v8.gyp	2015-04-05 11:11:51.630687824 +0200
+--- 3rdParty/V8-3.31.74.1/tools/gyp/v8.gyp.orig	2015-04-30 15:18:24.000000000 +0200
++++ 3rdParty/V8-3.31.74.1/tools/gyp/v8.gyp	2015-05-12 07:32:03.559538600 +0200
 @@ -341,6 +341,9 @@
          '../..',
        ],
@@ -77,9 +77,9 @@ Index: 3rdParty/V8-3.31.74.1/tools/gyp/v8.gyp
          '../../src/accessors.h',
          '../../src/allocation.cc',
 Index: Makefile.in
---- Makefile.in.orig	2015-03-19 23:34:41.000000000 +0100
-+++ Makefile.in	2015-04-05 11:11:51.651904976 +0200
-@@ -1007,7 +1007,7 @@
+--- Makefile.in.orig	2015-04-30 15:18:24.000000000 +0200
++++ Makefile.in	2015-05-12 07:32:03.569505440 +0200
+@@ -1006,7 +1006,7 @@
  ### @brief libraries
  ################################################################################
  LIBS = @RT_LIBS@ @LIBEV_LIBS@ @MATH_LIBS@ @OPENSSL_LIBS@ @ICU_LIBS@ \
@@ -89,8 +89,8 @@ Index: Makefile.in
  LTLIBOBJS = @LTLIBOBJS@
  MAINT = @MAINT@
 Index: arangod/Aql/AqlValue.cpp
---- arangod/Aql/AqlValue.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangod/Aql/AqlValue.cpp	2015-04-05 11:11:51.670700172 +0200
+--- arangod/Aql/AqlValue.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangod/Aql/AqlValue.cpp	2015-05-12 07:32:03.569505440 +0200
 @@ -36,6 +36,15 @@
  using Json = triagens::basics::Json;
  using JsonHelper = triagens::basics::JsonHelper;
@@ -107,7 +107,7 @@ Index: arangod/Aql/AqlValue.cpp
  ////////////////////////////////////////////////////////////////////////////////
  /// @brief a quick method to decide whether a value is true
  ////////////////////////////////////////////////////////////////////////////////
-@@ -559,7 +568,7 @@
+@@ -633,7 +642,7 @@
        id.push_back('/');
        id.append(key);
        json(TRI_VOC_ATTRIBUTE_ID, Json(id));
@@ -117,8 +117,8 @@ Index: arangod/Aql/AqlValue.cpp
  
        if (TRI_IS_EDGE_MARKER(_marker)) {
 Index: arangod/Aql/AstNode.cpp
---- arangod/Aql/AstNode.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangod/Aql/AstNode.cpp	2015-04-05 11:11:51.670700172 +0200
+--- arangod/Aql/AstNode.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangod/Aql/AstNode.cpp	2015-05-12 07:32:03.569505440 +0200
 @@ -914,7 +914,7 @@
        case VALUE_TYPE_STRING:
          try {
@@ -129,9 +129,9 @@ Index: arangod/Aql/AstNode.cpp
          }
          catch (...) {
 Index: arangod/Aql/ExecutionBlock.cpp
---- arangod/Aql/ExecutionBlock.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangod/Aql/ExecutionBlock.cpp	2015-04-05 11:11:51.670700172 +0200
-@@ -47,6 +47,15 @@
+--- arangod/Aql/ExecutionBlock.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangod/Aql/ExecutionBlock.cpp	2015-05-12 07:32:03.579600787 +0200
+@@ -49,6 +49,15 @@
  using JsonHelper = triagens::basics::JsonHelper;
  using StringBuffer = triagens::basics::StringBuffer;
  
@@ -147,7 +147,7 @@ Index: arangod/Aql/ExecutionBlock.cpp
  // uncomment the following to get some debugging information
  #if 0
  #define ENTER_BLOCK try { (void) 0;
-@@ -5492,7 +5501,7 @@
+@@ -5727,7 +5736,7 @@
  std::string DistributeBlock::createKey () const {
    ClusterInfo* ci = ClusterInfo::instance();
    uint64_t uid = ci->uniqid();
@@ -156,7 +156,7 @@ Index: arangod/Aql/ExecutionBlock.cpp
  }
  
  // -----------------------------------------------------------------------------
-@@ -5723,7 +5732,7 @@
+@@ -5960,7 +5969,7 @@
    std::unique_ptr<ClusterCommResult> res;
    res.reset(sendRequest(rest::HttpRequest::HTTP_REQUEST_PUT,
                          "/_api/aql/shutdown/",
@@ -166,8 +166,8 @@ Index: arangod/Aql/ExecutionBlock.cpp
      // artificially ignore error in case query was not found during shutdown
      return TRI_ERROR_NO_ERROR;
 Index: arangod/Aql/ExecutionNode.cpp
---- arangod/Aql/ExecutionNode.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangod/Aql/ExecutionNode.cpp	2015-04-05 11:11:51.680429342 +0200
+--- arangod/Aql/ExecutionNode.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangod/Aql/ExecutionNode.cpp	2015-05-12 07:32:03.579600787 +0200
 @@ -38,6 +38,15 @@
  
  const static bool Optional = true;
@@ -184,7 +184,7 @@ Index: arangod/Aql/ExecutionNode.cpp
  // -----------------------------------------------------------------------------
  // --SECTION--                                             static initialization
  // -----------------------------------------------------------------------------
-@@ -2175,7 +2184,7 @@
+@@ -2179,7 +2188,7 @@
      else {
        // use variable only. note that we cannot use the variable's name as it is not
        // necessarily unique in one query (yes, COLLECT, you are to blame!)
@@ -194,8 +194,8 @@ Index: arangod/Aql/ExecutionNode.cpp
    }
  
 Index: arangod/Aql/ExecutionPlan.cpp
---- arangod/Aql/ExecutionPlan.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangod/Aql/ExecutionPlan.cpp	2015-04-05 11:11:51.680429342 +0200
+--- arangod/Aql/ExecutionPlan.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangod/Aql/ExecutionPlan.cpp	2015-05-12 07:32:03.579600787 +0200
 @@ -44,6 +44,15 @@
  using namespace triagens::basics;
  using JsonHelper = triagens::basics::JsonHelper;
@@ -222,8 +222,8 @@ Index: arangod/Aql/ExecutionPlan.cpp
    THROW_ARANGO_EXCEPTION_MESSAGE(TRI_ERROR_INTERNAL, msg);
  }
 Index: arangod/Aql/Expression.cpp
---- arangod/Aql/Expression.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangod/Aql/Expression.cpp	2015-04-05 11:11:51.690484041 +0200
+--- arangod/Aql/Expression.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangod/Aql/Expression.cpp	2015-05-12 07:32:03.579600787 +0200
 @@ -44,6 +44,15 @@
  using Json = triagens::basics::Json;
  using JsonHelper = triagens::basics::JsonHelper;
@@ -259,11 +259,11 @@ Index: arangod/Aql/Expression.cpp
          indexResult.destroy();
          result.destroy();
 Index: arangod/Aql/Functions.cpp
---- arangod/Aql/Functions.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangod/Aql/Functions.cpp	2015-04-05 11:11:51.690484041 +0200
-@@ -32,6 +32,15 @@
+--- arangod/Aql/Functions.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangod/Aql/Functions.cpp	2015-05-12 07:32:03.579600787 +0200
+@@ -33,6 +33,15 @@
  #include "Basics/JsonHelper.h"
- #include "Utils/Exception.h"
+ #include "Basics/StringBuffer.h"
  
 +#include <string>
 +#include <sstream>
@@ -278,8 +278,8 @@ Index: arangod/Aql/Functions.cpp
  using Json = triagens::basics::Json;
  
 Index: arangod/Aql/VariableGenerator.cpp
---- arangod/Aql/VariableGenerator.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangod/Aql/VariableGenerator.cpp	2015-04-05 11:11:51.690484041 +0200
+--- arangod/Aql/VariableGenerator.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangod/Aql/VariableGenerator.cpp	2015-05-12 07:32:03.579600787 +0200
 @@ -33,6 +33,15 @@
  using namespace triagens::aql;
  using Json = triagens::basics::Json;
@@ -306,8 +306,8 @@ Index: arangod/Aql/VariableGenerator.cpp
  
  ////////////////////////////////////////////////////////////////////////////////
 Index: arangosh/V8Client/ImportHelper.cpp
---- arangosh/V8Client/ImportHelper.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ arangosh/V8Client/ImportHelper.cpp	2015-04-05 11:11:51.690484041 +0200
+--- arangosh/V8Client/ImportHelper.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ arangosh/V8Client/ImportHelper.cpp	2015-05-12 07:32:03.579600787 +0200
 @@ -533,7 +533,7 @@
          try {
            if (fieldLength > 8) {
@@ -318,8 +318,8 @@ Index: arangosh/V8Client/ImportHelper.cpp
  
            int64_t num = StringUtils::int64(field, fieldLength);
 Index: lib/Basics/JsonHelper.cpp
---- lib/Basics/JsonHelper.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/Basics/JsonHelper.cpp	2015-04-05 11:11:51.690484041 +0200
+--- lib/Basics/JsonHelper.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ lib/Basics/JsonHelper.cpp	2015-05-12 07:32:03.590028509 +0200
 @@ -128,7 +128,7 @@
        if (isString(k) && isString(v)) {
          std::string const key = std::string(k->_value._string.data, k->_value._string.length - 1);
@@ -330,8 +330,8 @@ Index: lib/Basics/JsonHelper.cpp
      }
    }
 Index: lib/Basics/json.cpp
---- lib/Basics/json.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/Basics/json.cpp	2015-04-05 11:11:51.700515484 +0200
+--- lib/Basics/json.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ lib/Basics/json.cpp	2015-05-12 07:32:03.590028509 +0200
 @@ -1144,7 +1144,7 @@
      case TRI_JSON_STRING_REFERENCE:
        try {
@@ -351,9 +351,9 @@ Index: lib/Basics/json.cpp
        }
        catch (...) {
 Index: lib/Basics/operating-system.h
---- lib/Basics/operating-system.h.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/Basics/operating-system.h	2015-04-05 11:11:51.700515484 +0200
-@@ -293,6 +293,7 @@
+--- lib/Basics/operating-system.h.orig	2015-04-30 15:18:24.000000000 +0200
++++ lib/Basics/operating-system.h	2015-05-12 07:32:03.590028509 +0200
+@@ -299,6 +299,7 @@
  
  #define TRI_GCC_THREAD_LOCAL_STORAGE        1
  
@@ -362,8 +362,8 @@ Index: lib/Basics/operating-system.h
  #define TRI_HAVE_LINUX_SOCKETS              1
  #define TRI_HAVE_POSIX_SPIN                 1
 Index: lib/Basics/tri-zip.cpp
---- lib/Basics/tri-zip.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/Basics/tri-zip.cpp	2015-04-05 13:12:02.080555405 +0200
+--- lib/Basics/tri-zip.cpp.orig	2015-04-30 15:18:24.000000000 +0200
++++ lib/Basics/tri-zip.cpp	2015-05-12 07:32:03.590028509 +0200
 @@ -39,6 +39,15 @@
  #include "Zip/iowin32.h"
  #endif
@@ -417,8 +417,8 @@ Index: lib/Basics/tri-zip.cpp
          break;
        }
 Index: lib/JsonParser/json-parser.cpp
---- lib/JsonParser/json-parser.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/JsonParser/json-parser.cpp	2015-04-05 11:11:51.700515484 +0200
+--- lib/JsonParser/json-parser.cpp.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/JsonParser/json-parser.cpp	2015-05-12 07:32:03.590028509 +0200
 @@ -38,6 +38,7 @@
  #ifndef __FreeBSD__
  int fileno(FILE *stream);
@@ -428,8 +428,8 @@ Index: lib/JsonParser/json-parser.cpp
  
  #define YY_NO_INPUT
 Index: lib/JsonParser/json-parser.ll
---- lib/JsonParser/json-parser.ll.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/JsonParser/json-parser.ll	2015-04-05 11:11:51.710496571 +0200
+--- lib/JsonParser/json-parser.ll.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/JsonParser/json-parser.ll	2015-05-12 07:32:03.599517494 +0200
 @@ -38,6 +38,7 @@
  #ifndef __FreeBSD__
  int fileno(FILE *stream);
@@ -439,8 +439,8 @@ Index: lib/JsonParser/json-parser.ll
  
  #define YY_NO_INPUT
 Index: lib/ProgramOptions/program-options.cpp
---- lib/ProgramOptions/program-options.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/ProgramOptions/program-options.cpp	2015-04-05 11:11:51.710496571 +0200
+--- lib/ProgramOptions/program-options.cpp.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/ProgramOptions/program-options.cpp	2015-05-12 07:32:03.599517494 +0200
 @@ -199,7 +199,7 @@
    for (size_t i = 0;  i < options->_items._length;  ++i) {
      TRI_PO_item_t const* item = static_cast<TRI_PO_item_t const*>(TRI_AtVector(&options->_items, i));
@@ -451,8 +451,8 @@ Index: lib/ProgramOptions/program-options.cpp
  
    if (! distances.empty()) {
 Index: lib/Rest/InitialiseRest.cpp
---- lib/Rest/InitialiseRest.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/Rest/InitialiseRest.cpp	2015-04-05 11:11:51.710496571 +0200
+--- lib/Rest/InitialiseRest.cpp.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/Rest/InitialiseRest.cpp	2015-05-12 07:32:03.599517494 +0200
 @@ -37,7 +37,6 @@
  #include <openssl/opensslconf.h>
  
@@ -462,8 +462,8 @@ Index: lib/Rest/InitialiseRest.cpp
  
  #include "Basics/logging.h"
 Index: lib/SimpleHttpClient/ClientConnection.cpp
---- lib/SimpleHttpClient/ClientConnection.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/SimpleHttpClient/ClientConnection.cpp	2015-04-05 13:46:01.100579598 +0200
+--- lib/SimpleHttpClient/ClientConnection.cpp.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/SimpleHttpClient/ClientConnection.cpp	2015-05-12 07:32:03.599517494 +0200
 @@ -58,6 +58,15 @@
  #define STR_ERROR() strerror(errno)
  #endif
@@ -490,8 +490,8 @@ Index: lib/SimpleHttpClient/ClientConnection.cpp
      TRI_set_errno(errno);
    }
 Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
---- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2015-04-05 11:11:51.710496571 +0200
+--- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2015-05-12 07:32:03.599517494 +0200
 @@ -698,7 +698,7 @@
        uint32_t contentLength;
  
@@ -502,8 +502,8 @@ Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
        catch (...) {
          setErrorMessage("found invalid content-length", true);
 Index: lib/SimpleHttpClient/SslClientConnection.cpp
---- lib/SimpleHttpClient/SslClientConnection.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/SimpleHttpClient/SslClientConnection.cpp	2015-04-05 14:00:06.170535207 +0200
+--- lib/SimpleHttpClient/SslClientConnection.cpp.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/SimpleHttpClient/SslClientConnection.cpp	2015-05-12 07:32:03.599517494 +0200
 @@ -65,6 +65,14 @@
  #define STR_ERROR() strerror(errno)
  #endif
@@ -556,8 +556,8 @@ Index: lib/SimpleHttpClient/SslClientConnection.cpp
  
          /* unexpected */
 Index: lib/Statistics/statistics.cpp
---- lib/Statistics/statistics.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/Statistics/statistics.cpp	2015-04-05 11:11:51.720615594 +0200
+--- lib/Statistics/statistics.cpp.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/Statistics/statistics.cpp	2015-05-12 07:32:03.599517494 +0200
 @@ -391,7 +391,7 @@
  
  #else
@@ -568,8 +568,8 @@ Index: lib/Statistics/statistics.cpp
    memset(&result, 0, sizeof(result));
    pmc.cb = sizeof(PROCESS_MEMORY_COUNTERS);
 Index: lib/V8/v8-utils.cpp
---- lib/V8/v8-utils.cpp.orig	2015-03-19 23:34:41.000000000 +0100
-+++ lib/V8/v8-utils.cpp	2015-04-05 13:44:50.350470855 +0200
+--- lib/V8/v8-utils.cpp.orig	2015-04-30 15:18:25.000000000 +0200
++++ lib/V8/v8-utils.cpp	2015-05-12 20:33:43.959484541 +0200
 @@ -63,6 +63,15 @@
  
  #include "3rdParty/valgrind/valgrind.h"
@@ -586,7 +586,7 @@ Index: lib/V8/v8-utils.cpp
  using namespace std;
  using namespace triagens::arango;
  using namespace triagens::basics;
-@@ -1928,7 +1937,7 @@
+@@ -1989,7 +1998,7 @@
        "] to [" +
        destination +
        " ] : " + 
@@ -595,3 +595,21 @@ Index: lib/V8/v8-utils.cpp
        ": " + 
        systemErrorStr;
      TRI_V8_THROW_EXCEPTION_MESSAGE(res, errMsg);
+@@ -2045,7 +2054,7 @@
+       "] to [" +
+       destination +
+       " ] : " + 
+-      std::to_string(errorNo) + 
++      my_to_string(errorNo) + 
+       " - Unable to create target directory: " + 
+       systemErrorStr;
+     TRI_V8_THROW_EXCEPTION_MESSAGE(res, errMsg);
+@@ -2057,7 +2066,7 @@
+       "] to [" +
+       destination +
+       " ] : " + 
+-      std::to_string(errorNo) + 
++      my_to_string(errorNo) + 
+       ": " + 
+       systemErrorStr;
+     TRI_V8_THROW_EXCEPTION_MESSAGE(TRI_ERROR_BAD_PARAMETER, errMsg);
