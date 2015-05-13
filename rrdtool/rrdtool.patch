@@ -1,6 +1,6 @@
-Index: RRDTool-OO-0.35/Makefile.PL
---- RRDTool-OO-0.35/Makefile.PL.orig	2014-05-07 08:37:16.000000000 +0200
-+++ RRDTool-OO-0.35/Makefile.PL	2015-04-18 10:21:44.569099661 +0200
+Index: RRDTool-OO-0.36/Makefile.PL
+--- RRDTool-OO-0.36/Makefile.PL.orig	2014-05-07 08:37:16.000000000 +0200
++++ RRDTool-OO-0.36/Makefile.PL	2015-04-18 10:21:44.569099661 +0200
 @@ -10,52 +10,12 @@
      }
  };
@@ -54,16 +54,16 @@ Index: RRDTool-OO-0.35/Makefile.PL
                           RRDs          => 0,
                           Storable      => 0,
                           }, # e.g., Module::Name => 1.1
-Index: RRDTool-OO-0.35/lib/RRDTool/OO.pm
---- RRDTool-OO-0.35/lib/RRDTool/OO.pm.orig	2014-07-20 09:08:45.000000000 +0200
-+++ RRDTool-OO-0.35/lib/RRDTool/OO.pm	2015-04-18 10:21:44.579116297 +0200
+Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
+--- RRDTool-OO-0.36/lib/RRDTool/OO.pm.orig	2014-07-20 09:08:45.000000000 +0200
++++ RRDTool-OO-0.36/lib/RRDTool/OO.pm	2015-04-18 10:21:44.579116297 +0200
 @@ -7,7 +7,6 @@
  use RRDs;
  use Storable;
  use Data::Dumper;
 -use Log::Log4perl qw(:easy);
  
- our $VERSION = '0.35';
+ our $VERSION = '0.36';
  
 @@ -205,7 +204,7 @@
          # Check if we got all mandatory parameters
