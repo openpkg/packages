@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      2.0.4
-Release:      20120724
+Version:      2.1.11
+Release:      20150514
 
 #   list of sources
-Source0:      http://hamsterdb.com/public/dl/hamsterdb-%{version}.tar.gz
+Source0:      http://files.hamsterdb.com/dl/hamsterdb-%{version}.tar.gz
 Patch0:       hamsterdb.patch
 
 #   build information
@@ -68,6 +68,8 @@ PreReq:       boost
     LIBS="-lstdc++" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-remote \
+        --disable-java \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
