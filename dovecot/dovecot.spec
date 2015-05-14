@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major       2.2
-%define       V_minor       16
+%define       V_minor       17
 %define       V_pigeonhole  0.4.7
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150321
+Release:      20150514
 
 #   package options
 %option       with_fsl          yes
@@ -191,6 +191,7 @@ PreReq:       sqlite
         --without-vpopmail \
         --without-lzma \
         --without-lz4 \
+        --without-icu \
         --enable-shared \
         --disable-static
     %{l_make} %{l_mflags -O}
