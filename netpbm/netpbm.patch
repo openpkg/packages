@@ -1,15 +1,21 @@
 Index: converter/other/jpeg2000/jpeg2ktopam.c
---- converter/other/jpeg2000/jpeg2ktopam.c.orig	2014-02-09 17:08:37.000000000 +0100
-+++ converter/other/jpeg2000/jpeg2ktopam.c	2014-02-09 17:14:36.531352893 +0100
-@@ -10,7 +10,6 @@
+--- converter/other/jpeg2000/jpeg2ktopam.c.orig	2015-05-15 17:02:00.000000000 +0200
++++ converter/other/jpeg2000/jpeg2ktopam.c	2015-05-15 17:04:49.485125415 +0200
+@@ -9,13 +9,6 @@
+ *****************************************************************************/
  
  #define _BSD_SOURCE 1      /* Make sure strdup() is in string.h */
- /* Make sure strdup() is in string.h and int_fast32_t is in inttypes.h */
--#define _XOPEN_SOURCE 600
+-#define _XOPEN_SOURCE 500 /* Make sure strdup() is in string.h */
+-    /* In 2014.09, this was _XOPEN_SOURCE 600, with a comment saying it was
+-       necessary to make <inttypes.h> define int_fast32_t, etc. on AIX.
+-       <jasper/jasper.h> does use int_fast32_t and does include <inttypes.h>,
+-       but plenty of source files of libjasper do to0, and they did not have
+-       _XOPEN_SOURCE 600, so it would seem to be superfluous here too.
+-    */
  #include <string.h>
  
- #include "pm_c_util.h"
-@@ -61,8 +60,8 @@
+ #include <jasper/jasper.h>
+@@ -67,8 +60,8 @@
              &debuglevelSpec,      0);
  
      opt.opt_table = option_def;
@@ -20,7 +26,7 @@ Index: converter/other/jpeg2000/jpeg2ktopam.c
  
      pm_optParseOptions3(&argc, argv, opt, sizeof(opt), 0);
  
-@@ -291,7 +290,7 @@
+@@ -297,7 +290,7 @@
                         "They will be represented in the PAM output in "
                         "two's complement.");
      }
@@ -29,7 +35,7 @@ Index: converter/other/jpeg2000/jpeg2ktopam.c
  
  	outpamP->width = jas_image_cmptwidth(jasperP, 0);
  	outpamP->height = jas_image_cmptheight(jasperP, 0);
-@@ -355,12 +354,12 @@
+@@ -361,12 +354,12 @@
  
      MALLOCARRAY(jasperMaxval, outpamP->depth);
  
@@ -45,17 +51,24 @@ Index: converter/other/jpeg2000/jpeg2ktopam.c
      *jasperMaxvalP = jasperMaxval;
  }
 Index: converter/other/jpeg2000/pamtojpeg2k.c
---- converter/other/jpeg2000/pamtojpeg2k.c.orig	2014-02-09 17:08:37.000000000 +0100
-+++ converter/other/jpeg2000/pamtojpeg2k.c	2014-02-09 17:13:47.810600318 +0100
-@@ -10,7 +10,6 @@
+--- converter/other/jpeg2000/pamtojpeg2k.c.orig	2015-05-15 17:02:00.000000000 +0200
++++ converter/other/jpeg2000/pamtojpeg2k.c	2015-05-15 17:05:02.635248196 +0200
+@@ -9,14 +9,6 @@
+ *****************************************************************************/
  
  #define _BSD_SOURCE 1    /* Make sure strdup() is in string.h */
- /* Make sure strdup() is in string.h and int_fast32_t is in inttypes.h */
--#define _XOPEN_SOURCE 600
+-#define _XOPEN_SOURCE 500 /* Make sure strdup() is in string.h */
+-    /* In 2014.09, this was _XOPEN_SOURCE 600, with a comment saying it was
+-       necessary to make <inttypes.h> define int_fast32_t, etc. on AIX.
+-       <jasper/jasper.h> does use int_fast32_t and does include <inttypes.h>,
+-       but plenty of source files of libjasper do too, and they did not have
+-       _XOPEN_SOURCE 600, so it would seem to be superfluous here too.
+-    */
+-
  #include <string.h>
  
- #include "pm_c_util.h"
-@@ -150,8 +149,8 @@
+ #include <jasper/jasper.h>
+@@ -157,8 +149,8 @@
              &debuglevelSpec,      0);
  
      opt.opt_table = option_def;
@@ -68,7 +81,7 @@ Index: converter/other/jpeg2000/pamtojpeg2k.c
  
 Index: lib/pm_gamma.h
 --- lib/pm_gamma.h.orig	2014-02-09 17:08:37.000000000 +0100
-+++ lib/pm_gamma.h	2014-02-09 17:10:17.350579230 +0100
++++ lib/pm_gamma.h	2015-05-15 17:03:53.905152401 +0200
 @@ -12,7 +12,7 @@
  } /* to fake out automatic code indenters */
  #endif
