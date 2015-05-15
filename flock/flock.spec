@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      BSD
 Version:      2.19
-Release:      20150215
+Release:      20150515
 
 #   list of sources
 Source0:      http://www.zonov.org/flock/flock-%{version}.tar.gz
@@ -49,8 +49,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog flock = {
         version   = %{version}
-        url       = http://example.com/template/
-        regex     = template-(__VER__)\.tar\.gz
+        url       = http://www.zonov.org/flock/
+        regex     = flock-(__VER__)\.tar\.gz
     }
 
 %prep
