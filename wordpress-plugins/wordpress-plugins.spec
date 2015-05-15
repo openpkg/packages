@@ -22,45 +22,45 @@
 ##
 
 #   package versions
-%define       V_wordpress                  4.1
-%define       V_plugin_dbmanager           2.75
+%define       V_wordpress                  4.2
+%define       V_plugin_dbmanager           2.77
 %define       V_plugin_pagenavi            2.87
-%define       V_plugin_polls               2.68
-%define       V_plugin_postviews           1.69
-%define       V_plugin_print               2.55
+%define       V_plugin_polls               2.69
+%define       V_plugin_postviews           1.70
+%define       V_plugin_print               2.56
 %define       V_plugin_relativedate        1.51
 %define       V_plugin_ban                 1.65
 %define       V_plugin_bela                1.5
 %define       V_plugin_stats               1.8.6
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
-%define       V_plugin_optimize            1.8.9.7
-%define       V_plugin_dlmanager           2.7.83
+%define       V_plugin_optimize            1.8.9.10
+%define       V_plugin_dlmanager           2.7.92
 %define       V_plugin_duplicatepost       2.6
-%define       V_plugin_tablepress          1.5.1
+%define       V_plugin_tablepress          1.6
 %define       V_plugin_breadcrumbnavxt     5.2.0
-%define       V_plugin_externallinks       6.4.1
-%define       V_plugin_youtube             9.3
-%define       V_plugin_youtubeadvanced     5.1
-%define       V_plugin_woocommerce         2.2.10
-%define       V_plugin_buddypress          2.1.1
-%define       V_plugin_bbpress             2.5.4
-%define       V_plugin_jetpack             3.3
-%define       V_plugin_jetpackmarkdown     3.2.1
+%define       V_plugin_externallinks       6.5
+%define       V_plugin_youtube             9.8
+%define       V_plugin_youtubeadvanced     5.3
+%define       V_plugin_woocommerce         2.3.8
+%define       V_plugin_buddypress          2.2.3.1
+%define       V_plugin_bbpress             2.5.7
+%define       V_plugin_jetpack             3.5.3
+%define       V_plugin_jetpackmarkdown     3.5.3
 %define       V_plugin_googlesitemaps      4.0.8
 %define       V_plugin_twitterwidget       1.2.1
 %define       V_plugin_twitterconnect      1.5.1
-%define       V_plugin_twitterstream       2.6.2
-%define       V_plugin_twitterbox          1.4
+%define       V_plugin_twitterstream       2.7
+%define       V_plugin_twitterbox          1.6
 %define       V_plugin_twittertools        3.1
 %define       V_plugin_twittermentions     1.5.6
-%define       V_plugin_posttypesorder      1.7.4
+%define       V_plugin_posttypesorder      1.7.9
 %define       V_plugin_wordpressimporter   0.6.1
-%define       V_plugin_metaslider          3.2.1
-%define       V_plugin_wpseo               1.7.1
-%define       V_plugin_wpsso               2.7.4
-%define       V_plugin_contactform7        4.0.3
-%define       V_plugin_yarpp               4.2.4
+%define       V_plugin_metaslider          3.3.2
+%define       V_plugin_wpseo               2.1.1
+%define       V_plugin_wpsso               3.2
+%define       V_plugin_contactform7        4.1.2
+%define       V_plugin_yarpp               4.2.5
 
 #   package information
 Name:         wordpress-plugins
@@ -73,7 +73,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20150112
+Release:      20150515
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
