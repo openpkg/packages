@@ -1,21 +1,7 @@
-Index: doc/manpages/Makefile.in
---- doc/manpages/Makefile.in.orig	2015-04-08 08:08:30.000000000 +0200
-+++ doc/manpages/Makefile.in	2015-04-08 13:18:12.160922521 +0200
-@@ -1275,11 +1275,8 @@
- 	gnutls_certificate_get_peers_subkey_id.3 \
- 	gnutls_certificate_get_trust_list.3 \
- 	gnutls_certificate_get_verify_flags.3 \
--	gnutls_certificate_get_verify_flags.3 \
--	gnutls_certificate_get_x509_crt.3 \
- 	gnutls_certificate_get_x509_crt.3 \
- 	gnutls_certificate_get_x509_key.3 \
--	gnutls_certificate_get_x509_key.3 \
- 	gnutls_certificate_send_x509_rdn_sequence.3 \
- 	gnutls_certificate_server_set_request.3 \
- 	gnutls_certificate_set_dh_params.3 \
+Index: doc/doxygen/Doxyfile
 Index: src/p11tool.c
 --- src/p11tool.c.orig	2015-04-04 09:35:44.000000000 +0200
-+++ src/p11tool.c	2015-04-08 13:09:45.560601810 +0200
++++ src/p11tool.c	2015-05-15 17:25:03.405152890 +0200
 @@ -244,7 +244,7 @@
  	} else if (HAVE_OPT(LIST_MECHANISMS)) {
  		pkcs11_mechanism_list(outfile, url, flags, &cinfo);
@@ -27,7 +13,7 @@ Index: src/p11tool.c
  		pkcs11_type = PKCS11_TYPE_INFO;
 Index: src/p11tool.h
 --- src/p11tool.h.orig	2015-04-01 20:09:54.000000000 +0200
-+++ src/p11tool.h	2015-04-08 13:09:45.560601810 +0200
++++ src/p11tool.h	2015-05-15 17:25:03.405152890 +0200
 @@ -30,7 +30,7 @@
  		 common_info_st *);
  void pkcs11_mechanism_list(FILE * outfile, const char *url,
@@ -39,7 +25,7 @@ Index: src/p11tool.h
  		   unsigned int flags, common_info_st *);
 Index: src/pkcs11.c
 --- src/pkcs11.c.orig	2015-04-04 09:36:11.000000000 +0200
-+++ src/pkcs11.c	2015-04-08 13:09:45.560601810 +0200
++++ src/pkcs11.c	2015-05-15 17:25:03.405152890 +0200
 @@ -1117,7 +1117,7 @@
  }
  
