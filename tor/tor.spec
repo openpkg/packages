@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  0.2.4.23
-%define       V_opkg  0.2.4.23
+%define       V_dist  0.2.6.7
+%define       V_opkg  0.2.6.7
 
 #   package information
 Name:         tor
@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20140830
+Release:      20150515
 
 #   list of sources
-Source0:      http://www.torproject.org/dist/tor-%{V_dist}.tar.gz
+Source0:      https://dist.torproject.org/tor-%{V_dist}.tar.gz
 Source1:      rc.tor
 Source2:      torrc
 
@@ -66,7 +66,7 @@ PreReq:       openssl, openssl::with_threads = yes, libevent, zlib
 %track
     prog tor = {
         version   = %{V_dist}
-        url       = http://www.torproject.org/dist/
+        url       = https://dist.torproject.org/
         regex     = tor-(\d+\.\d+(\.\d+)*(-(alpha|beta|rc))?)\.tar\.gz
     }
 
