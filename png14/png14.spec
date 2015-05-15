@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      BSD
-Version:      1.4.13
-Release:      20140719
+Version:      1.4.16
+Release:      20150515
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
 Patch0:       png14.patch
 
 #   build information
