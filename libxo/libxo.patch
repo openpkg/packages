@@ -1,19 +1,19 @@
 Index: configure.ac
---- configure.ac.orig	2015-01-15 22:14:25.000000000 +0100
-+++ configure.ac	2015-02-21 14:45:49.505762519 +0100
+--- configure.ac.orig	2015-05-15 19:46:48.345186000 +0200
++++ configure.ac	2015-05-15 19:48:51.195119212 +0200
 @@ -13,7 +13,7 @@
  
  AC_PREREQ(2.2)
- AC_INIT([libxo], [0.2.0], [phil@juniper.net])
+ AC_INIT([libxo], [0.3.4], [phil@juniper.net])
 -AM_INIT_AUTOMAKE([-Wall -Werror foreign -Wno-portability])
 +AM_INIT_AUTOMAKE([foreign])
  
  # Support silent build rules.  Requires at least automake-1.11.
  # Disable with "configure --disable-silent-rules" or "make V=1"
 Index: libxo/Makefile.am
---- libxo/Makefile.am.orig	2014-10-21 03:33:31.000000000 +0200
-+++ libxo/Makefile.am	2015-02-21 14:45:49.505762519 +0100
-@@ -26,24 +26,4 @@
+--- libxo/Makefile.am.orig	2015-05-15 19:46:48.345186000 +0200
++++ libxo/Makefile.am	2015-05-15 19:49:05.215317240 +0200
+@@ -26,27 +26,5 @@
  libxo_la_SOURCES = \
      libxo.c
  
@@ -29,21 +29,24 @@ Index: libxo/Makefile.am
 -    xo_no_setlocale.3 \
 -    xo_open_container.3 \
 -    xo_open_list.3 \
+-    xo_open_marker.3 \
 -    xo_parse_args.3 \
 -    xo_set_allocator.3 \
 -    xo_set_flags.3 \
 -    xo_set_info.3 \
 -    xo_set_options.3 \
 -    xo_set_style.3 \
+-    xo_set_version.3 \
 -    xo_set_writer.3
 -
- EXTRA_DIST =
+ EXTRA_DIST = ${man_MANS}
+ 
 Index: libxo/xo.h
---- libxo/xo.h.orig	2015-01-15 22:12:53.000000000 +0100
-+++ libxo/xo.h	2015-02-21 14:46:52.005747433 +0100
-@@ -17,6 +17,8 @@
- #ifndef INCLUDE_XO_H
- #define INCLUDE_XO_H
+--- libxo/xo.h.orig	2015-05-11 19:37:01.000000000 +0200
++++ libxo/xo.h	2015-05-15 19:46:48.345186330 +0200
+@@ -39,6 +39,8 @@
+ #define PRINTFLIKE(_x, _y)
+ #endif /* NO_PRINTFLIKE */
  
 +#include <stdarg.h>
 +
@@ -52,7 +55,7 @@ Index: libxo/xo.h
  #define XO_STYLE_TEXT	0	/** Generate text output */
 Index: warnings.mk
 --- warnings.mk.orig	2014-08-30 04:46:54.000000000 +0200
-+++ warnings.mk	2015-02-21 14:45:49.505762519 +0100
++++ warnings.mk	2015-05-15 19:46:48.345186330 +0200
 @@ -11,12 +11,9 @@
  # Commonly used sets of warnings
  #
