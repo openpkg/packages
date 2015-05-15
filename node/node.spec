@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      MIT/BSD
-Version:      0.12.2
-Release:      20150401
+Version:      0.12.3
+Release:      20150515
 
 #   list of sources
 Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
