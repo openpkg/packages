@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      0.8.7
-Release:      20150117
+Version:      0.8.8
+Release:      20150515
 
 #   package options
 %option       with_ldap   no
@@ -40,7 +40,7 @@ Release:      20150117
 %option       with_mysql  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/openca/libpki/libpki-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/openca/libpki/libpki-%{version}.tar.gz
 Patch0:       libpki.patch
 
 #   build information
@@ -95,6 +95,7 @@ PreReq:       mysql
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lssl -lcrypto" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
