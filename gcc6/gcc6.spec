@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         6
 %define       V_comp         6
-%define       V_snap         20150419
+%define       V_snap         20150510
 
 #   package information
 Name:         gcc6
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20150422
+Release:      20150515
 
 #   package options
 %option       with_binutils  yes
