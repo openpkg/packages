@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      Apache-style
-Version:      3.1.0
-Release:      20150117
+Version:      3.1.1
+Release:      20150515
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/openca/openca-ocspd-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/openca/openca-ocspd-%{version}.tar.gz
 Source1:      ocspd.xml
 Source2:      rc.ocspd
 Patch0:       ocspd.patch
