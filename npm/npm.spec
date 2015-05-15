@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_npm  2.10.1
-%define       V_node 0.12.2
+%define       V_node 0.12.3
 
 #   package information
 Name:         npm
