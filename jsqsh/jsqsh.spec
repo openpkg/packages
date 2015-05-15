@@ -24,7 +24,7 @@
 #   package versions
 %define       V_jsqsh         2.1.0
 %define       V_jdbc_mysql    5.1.35
-%define       V_jdbc_pgsql    9.3-1102
+%define       V_jdbc_pgsql    9.4-1201
 %define       V_jdbc_h2       2015-04-10
 
 #   package information
@@ -44,7 +44,7 @@ Release:      20150515
 Source0:      https://github.com/scgray/jsqsh/releases/download/jsqsh-%{V_jsqsh}/jsqsh-%{V_jsqsh}-bin.zip
 Source1:      http://www.h2database.com/h2-%{V_jdbc_h2}.zip
 Source2:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
-Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc4.jar
+Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc41.jar
 Source4:      jsqsh.sh
 
 #   build information
