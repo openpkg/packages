@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-10-15 21:14:50.000000000 +0200
-+++ Makefile.in	2013-10-20 10:29:53.907825969 +0200
-@@ -820,7 +820,7 @@
+--- Makefile.in.orig	2015-04-30 19:43:32.000000000 +0200
++++ Makefile.in	2015-05-15 16:51:26.225254956 +0200
+@@ -836,7 +836,7 @@
  
  @ENABLE_INSTALLED_TESTS_TRUE@installed_test_meta_DATA = $(installed_testcases:=.test)
  ACLOCAL_AMFLAGS = -I m4macros ${ACLOCAL_FLAGS}
@@ -11,32 +11,21 @@ Index: Makefile.in
  bin_SCRIPTS = glib-gettextize
  AM_CPPFLAGS = \
 Index: gio/Makefile.in
---- gio/Makefile.in.orig	2013-10-15 21:14:51.000000000 +0200
-+++ gio/Makefile.in	2013-10-20 10:30:46.597786355 +0200
-@@ -800,7 +800,7 @@
-       b='$*';; \
-   esac
- DIST_SUBDIRS = gdbus-2.0/codegen xdgmime inotify kqueue fen win32 . \
--	tests fam
-+	fam
- DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
- am__relativize = \
-   dir0=`pwd`; \
-@@ -1173,8 +1173,8 @@
- @ENABLE_INSTALLED_TESTS_TRUE@                      $(dist_test_scripts) $(dist_installed_test_scripts)
+--- gio/Makefile.in.orig	2015-05-15 16:51:26.225254000 +0200
++++ gio/Makefile.in	2015-05-15 16:52:32.415438415 +0200
+@@ -1214,7 +1214,7 @@
  
  @ENABLE_INSTALLED_TESTS_TRUE@installed_test_meta_DATA = $(installed_testcases:=.test)
--SUBDIRS = gdbus-2.0/codegen $(am__append_15) $(am__append_19) \
--	$(am__append_22) $(am__append_26) $(am__append_29) . tests \
-+SUBDIRS = $(am__append_15) $(am__append_19) \
-+	$(am__append_22) $(am__append_26) $(am__append_29) . \
- 	$(am__append_32)
+ SUBDIRS = gdbus-2.0/codegen $(am__append_15) $(am__append_19) \
+-	$(am__append_22) $(am__append_25) . tests $(am__append_28)
++	$(am__append_22) $(am__append_25) . $(am__append_28)
  @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@install_ms_lib_cmd = $(INSTALL) gio-2.0.lib $(DESTDIR)$(libdir)
  @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@uninstall_ms_lib_cmd = -rm $(DESTDIR)$(libdir)/gio-2.0.lib
+ AM_CPPFLAGS = \
 Index: gio/glib-compile-schemas.c
---- gio/glib-compile-schemas.c.orig	2013-08-08 12:00:40.000000000 +0200
-+++ gio/glib-compile-schemas.c	2013-10-20 10:29:04.017821164 +0200
-@@ -1534,7 +1534,7 @@
+--- gio/glib-compile-schemas.c.orig	2015-04-09 23:23:55.000000000 +0200
++++ gio/glib-compile-schemas.c	2015-05-15 16:51:26.245133460 +0200
+@@ -1559,7 +1559,7 @@
  }
  /* Text {{{2 */
  static void
@@ -45,7 +34,7 @@ Index: gio/glib-compile-schemas.c
        const gchar          *text,
        gsize                 text_len,
        gpointer              user_data,
-@@ -1699,7 +1699,7 @@
+@@ -1724,7 +1724,7 @@
  parse_gschema_files (gchar    **files,
                       gboolean   strict)
  {
@@ -55,9 +44,9 @@ Index: gio/glib-compile-schemas.c
    const gchar *filename;
    GError *error = NULL;
 Index: gio/tests/gdbus-peer.c
---- gio/tests/gdbus-peer.c.orig	2013-10-15 21:07:46.000000000 +0200
-+++ gio/tests/gdbus-peer.c	2013-10-20 10:31:04.238696024 +0200
-@@ -29,6 +29,7 @@
+--- gio/tests/gdbus-peer.c.orig	2014-12-19 22:49:48.000000000 +0100
++++ gio/tests/gdbus-peer.c	2015-05-15 16:51:26.245133460 +0200
+@@ -27,6 +27,7 @@
  /* for open(2) */
  #include <sys/types.h>
  #include <sys/stat.h>
@@ -65,10 +54,11 @@ Index: gio/tests/gdbus-peer.c
  #include <fcntl.h>
  #include <string.h>
  
+Index: gio/tests/org.gtk.test.gschema.xml
 Index: gio/xdgmime/xdgmimecache.h
---- gio/xdgmime/xdgmimecache.h.orig	2013-05-07 20:26:07.000000000 +0200
-+++ gio/xdgmime/xdgmimecache.h	2013-10-20 10:29:04.017821164 +0200
-@@ -46,6 +46,9 @@
+--- gio/xdgmime/xdgmimecache.h.orig	2014-12-19 22:49:48.000000000 +0100
++++ gio/xdgmime/xdgmimecache.h	2015-05-15 16:51:26.255186135 +0200
+@@ -44,6 +44,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
  #define _xdg_mime_cache_glob_dump                     XDG_RESERVED_ENTRY(cache_glob_dump)
@@ -79,9 +69,9 @@ Index: gio/xdgmime/xdgmimecache.h
  
  extern XdgMimeCache **_caches;
 Index: glib/gatomic.c
---- glib/gatomic.c.orig	2013-08-08 12:00:40.000000000 +0200
-+++ glib/gatomic.c	2013-10-20 10:29:04.017821164 +0200
-@@ -21,6 +21,7 @@
+--- glib/gatomic.c.orig	2015-04-07 22:13:22.000000000 +0200
++++ glib/gatomic.c	2015-05-15 16:51:26.255186135 +0200
+@@ -19,6 +19,7 @@
  
  #include "config.h"
  
@@ -90,9 +80,9 @@ Index: glib/gatomic.c
  
  /**
 Index: gmodule/gmodule-dl.c
---- gmodule/gmodule-dl.c.orig	2013-08-08 12:00:40.000000000 +0200
-+++ gmodule/gmodule-dl.c	2013-10-20 10:29:04.017821164 +0200
-@@ -107,6 +107,7 @@
+--- gmodule/gmodule-dl.c.orig	2014-12-19 22:49:48.000000000 +0100
++++ gmodule/gmodule-dl.c	2015-05-15 16:51:26.255186135 +0200
+@@ -105,6 +105,7 @@
  static gpointer
  _g_module_self (void)
  {
@@ -100,7 +90,7 @@ Index: gmodule/gmodule-dl.c
    gpointer handle;
    
    /* to query symbols from the program itself, special link options
-@@ -122,6 +123,9 @@
+@@ -120,6 +121,9 @@
      g_module_set_error (fetch_dlerror (TRUE));
    
    return handle;
