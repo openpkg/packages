@@ -1,23 +1,7 @@
-Index: common/t-support.c
---- common/t-support.c.orig	2015-04-05 19:43:32.000000000 +0200
-+++ common/t-support.c	2015-04-12 10:03:34.102525790 +0200
-@@ -40,6 +40,7 @@
- 
- /* Replacements for the malloc functions as used here. */
- 
-+#if 0
- static void
- out_of_memory (void)
- {
-@@ -153,3 +154,4 @@
-   return -1;
- }
- #endif /*GPG_ERROR_H*/
-+#endif
 Index: configure
---- configure.orig	2015-04-11 13:17:22.000000000 +0200
-+++ configure	2015-04-12 10:00:35.149109364 +0200
-@@ -8648,13 +8648,13 @@
+--- configure.orig	2015-05-12 15:09:19.000000000 +0200
++++ configure	2015-05-15 17:32:40.275212632 +0200
+@@ -8646,13 +8646,13 @@
  # (For example to load libpcsclite)
  #
  gnupg_dlopen_save_libs="$LIBS"
