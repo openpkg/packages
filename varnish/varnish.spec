@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.0.2
-%define       V_dist 4.0.2
+%define       V_opkg 4.0.3
+%define       V_dist 4.0.3
 
 #   package information
 Name:         varnish
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20150212
+Release:      20150515
 
 #   list of sources
 Source0:      http://repo.varnish-cache.org/source/varnish-%{V_dist}.tar.gz
