@@ -22,15 +22,15 @@
 ##
 
 #   package versions
-%define       V_jsqsh         1.4
-%define       V_jdbc_mysql    5.1.33
+%define       V_jsqsh         2.1.0
+%define       V_jdbc_mysql    5.1.35
 %define       V_jdbc_pgsql    9.3-1102
 %define       V_jdbc_h2       2015-04-10
 
 #   package information
 Name:         jsqsh
 Summary:      JDBC Driver Command Line Interface
-URL:          http://jsqsh.sourceforge.net/
+URL:          https://github.com/scgray/jsqsh/
 Vendor:       Scott Gray
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_jsqsh}
-Release:      20150411
+Release:      20150515
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/jsqsh/jsqsh-%{V_jsqsh}-bin.zip
+Source0:      https://github.com/scgray/jsqsh/releases/download/jsqsh-%{V_jsqsh}/jsqsh-%{V_jsqsh}-bin.zip
 Source1:      http://www.h2database.com/h2-%{V_jdbc_h2}.zip
 Source2:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
 Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc4.jar
@@ -57,8 +57,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog jsqsh = {
         version   = %{V_jsqsh}
-        url       = http://sourceforge.net/projects/jsqsh/files
-        regex     = jsqsh-(__VER__)-bundle\.zip
+        url       = https://github.com/scgray/jsqsh/releases
+        regex     = jsqsh-(__VER__)-bin\.zip
     }
     prog jsqsh:jdbc-mysql = {
         version   = %{V_jdbc_mysql}
@@ -91,7 +91,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         %{SOURCE jsqsh.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/jsqsh
     %{l_shtool} install -c -m 644 \
-        share/*.jar \
+        share/jsqsh/*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jsqsh/
     %{l_shtool} install -c -m 644 \
         h2/bin/h2-*.jar \
