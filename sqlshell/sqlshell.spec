@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_sqlshell      0.8.1
-%define       V_jdbc_mysql    5.1.33
-%define       V_jdbc_pgsql    9.3-1102
+%define       V_jdbc_mysql    5.1.35
+%define       V_jdbc_pgsql    9.4-1201
 %define       V_jdbc_h2       2015-04-10
 
 #   package information
@@ -38,13 +38,13 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_sqlshell}
-Release:      20150411
+Release:      20150515
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/bmc/sqlshell/sqlshell-%{V_sqlshell}-installer.jar
 Source1:      http://www.h2database.com/h2-%{V_jdbc_h2}.zip
 Source2:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
-Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc4.jar
+Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc41.jar
 Source4:      auto-install.xml
 Source5:      sqlshell.sh
 Source6:      sqlshell.cfg
