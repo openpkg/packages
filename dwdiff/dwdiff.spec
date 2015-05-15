@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Patching
 License:      GPL
-Version:      2.0.9
-Release:      20140106
+Version:      2.0.10
+Release:      20150515
 
 #   list of sources
-Source0:      http://os.ghalkes.nl/dist/dwdiff-%{version}.tgz
+Source0:      http://os.ghalkes.nl/dist/dwdiff-%{version}.tar.bz2
 Patch0:       dwdiff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, diffutils
-PreReq:       OpenPKG, openpkg >= 20100101, diffutils
+BuildPreReq:  OpenPKG, openpkg >= 20140101, diffutils
+PreReq:       OpenPKG, openpkg >= 20140101, diffutils
 
 %description
     dwdiff(1) is a front-end for the diff(1) program that operates at

@@ -1,11 +1,11 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-09-12 11:04:46.000000000 +0200
-+++ Makefile.in	2013-09-12 19:38:55.529070466 +0200
+--- Makefile.in.orig	2015-05-15 18:07:36.925127000 +0200
++++ Makefile.in	2015-05-15 18:08:35.665111209 +0200
 @@ -54,8 +54,8 @@
  
  # Miscelaneous install paths
  bindir=$(prefix)/bin
--docdir=$(prefix)/share/doc/dwdiff-2.0.9
+-docdir=$(prefix)/share/doc/dwdiff-2.0.10
 -mandir=$(prefix)/share/man
 +docdir=$(prefix)/share/dwdiff
 +mandir=$(prefix)/man
