@@ -23,8 +23,8 @@
 
 #   package versions
 %define       V_mybatis       3.2.8
-%define       V_jdbc_mysql    5.1.33
-%define       V_jdbc_pgsql    9.3-1102
+%define       V_jdbc_mysql    5.1.35
+%define       V_jdbc_pgsql    9.4-1201
 %define       V_jdbc_h2       2015-04-10
 
 #   package information
@@ -38,13 +38,13 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_mybatis}
-Release:      20150411
+Release:      20150515
 
 #   list of sources
 Source0:      https://github.com/mybatis/mybatis-3/releases/download/mybatis-%{version}/mybatis-%{V_mybatis}.zip
 Source1:      http://www.h2database.com/h2-%{V_jdbc_h2}.zip
 Source2:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
-Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc4.jar
+Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc41.jar
 Source4:      mybatis.sh
 
 #   build information
