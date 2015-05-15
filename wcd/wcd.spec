@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      5.2.5
-Release:      20150212
+Version:      5.2.7
+Release:      20150515
 
 #   list of sources
-Source0:      http://waterlan.home.xs4all.nl/wcd-%{version}.tar.gz
+Source0:      http://waterlan.home.xs4all.nl/wcd/wcd-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
