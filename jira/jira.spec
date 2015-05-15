@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_jira          6.3.15
-%define       V_jdbc_mysql    5.1.33
-%define       V_jdbc_pgsql    9.3-1102
+%define       V_jira          6.4.4
+%define       V_jdbc_mysql    5.1.35
+%define       V_jdbc_pgsql    9.4-1201
 
 #   package information
 Name:         jira
@@ -34,10 +34,10 @@ Vendor:       Atlassian
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Web
+Group:        Ticketing
 License:      Commercial
 Version:      %{V_jira}
-Release:      20150213
+Release:      20150515
 
 #   package options
 %option       with_mysql  no
@@ -46,7 +46,7 @@ Release:      20150213
 #   package source
 Source0:      http://www.atlassian.com/software/jira/downloads/binary/atlassian-jira-%{V_jira}.tar.gz
 Source1:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
-Source2:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc4.jar
+Source2:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc41.jar
 Source3:      rc.jira
 Source4:      jira-setup.sh
 
@@ -82,7 +82,7 @@ PreReq:       postgresql
     prog jira:jdbc-pgsql = {
         version   = %{V_jdbc_pgsql}
         url       = http://jdbc.postgresql.org/download.html
-        regex     = postgresql-(\d+\.\d+-\d+)\.jdbc4\.jar
+        regex     = postgresql-(\d+\.\d+-\d+)\.jdbc41\.jar
     }
 
 %prep
@@ -156,7 +156,7 @@ PreReq:       postgresql
 %endif
 %if "%{with_pgsql}" == "yes"
     %{l_shtool} install -c -m 644 \
-        %{SOURCE postgresql-%{V_jdbc_pgsql}.jdbc4.jar} \
+        %{SOURCE postgresql-%{V_jdbc_pgsql}.jdbc41.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/jira/lib/
 %endif
 
