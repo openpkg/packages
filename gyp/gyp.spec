@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      BSD
-Version:      20150501
-Release:      20150501
+Version:      20150515
+Release:      20150515
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gyp/gyp-%{version}.tar.xz
