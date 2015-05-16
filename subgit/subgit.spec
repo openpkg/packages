@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_subgit}
-Release:      20140921
+Release:      20150516
 
 #   list of sources
 Source0:      http://subgit.com/download/subgit-%{V_dist}.zip
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog subgit = {
         version   = %{V_dist}
-        url       = http://subgit.com/download/
+        url       = http://www.subgit.com/download.html
         regex     = subgit-(__VER__).zip
     }
 
