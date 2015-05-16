@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.8.2
-Release:      20140921
+Version:      3.9.1
+Release:      20150516
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
