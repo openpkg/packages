@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      3.0.0
-Release:      20141227
+Version:      3.1
+Release:      20150516
 
 #   list of sources
 Source0:      https://github.com/facebook/watchman/archive/v%{version}.tar.gz
+Patch0:       watchman.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, autoconf, automake
@@ -55,6 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     sh autogen.sh

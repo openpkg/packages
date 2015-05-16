@@ -1,0 +1,12 @@
+Index: configure.ac
+--- configure.ac.orig	2015-04-06 04:33:53.000000000 +0200
++++ configure.ac	2015-05-16 10:13:53.145206861 +0200
+@@ -209,7 +209,7 @@
+ fi
+ IRONMANCFLAGS=""
+ if test -n "$GCC" -a "$lenient" = "no" ; then
+-  IRONMANCFLAGS="-Werror"
++  IRONMANCFLAGS=""
+ fi
+ AC_SUBST(IRONMANCFLAGS)
+ 
