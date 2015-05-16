@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20150401
+Release:      20150516
 
 #   list of sources
 Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       perl
 %track
     prog subversion-perl = {
         version   = %{V_dist}
-        url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
+        url       = http://subversion.apache.org/download/
         regex     = subversion-(\d+\.\d+.\d+)\.tar\.bz2
     }
 
