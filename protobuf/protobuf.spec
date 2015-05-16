@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD
-Version:      2.6.0
-Release:      20141219
+Version:      2.6.1
+Release:      20150516
 
 #   package options
 %option       with_java  no
 
 #   list of sources
-Source0:      https://protobuf.googlecode.com/svn/rc/protobuf-%{version}.tar.gz
+Source0:      https://github.com/google/protobuf/releases/download/v%{version}/protobuf-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
