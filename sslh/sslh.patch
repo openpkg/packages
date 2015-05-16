@@ -1,13 +1,13 @@
 Index: Makefile
---- Makefile.orig	2014-02-11 22:06:01.000000000 +0100
-+++ Makefile	2014-03-24 20:12:24.848041897 +0100
+--- Makefile.orig	2015-03-09 21:51:39.000000000 +0100
++++ Makefile	2015-05-16 09:42:59.895726620 +0200
 @@ -1,13 +1,13 @@
  # Configuration
  
  VERSION=$(shell ./genver.sh -r)
 -USELIBCONFIG=1	# Use libconfig? (necessary to use configuration files)
 +USELIBCONFIG=	# Use libconfig? (necessary to use configuration files)
- USELIBWRAP=	# Use libwrap?
+ USELIBWRAP?=	# Use libwrap?
  USELIBCAP=	# Use libcap?
  COV_TEST= 	# Perform test coverage?
  PREFIX=/usr/local
@@ -35,19 +35,28 @@ Index: Makefile
  # Create release: export clean tree and tag current
  # configuration
 Index: genver.sh
---- genver.sh.orig	2014-02-11 22:06:01.000000000 +0100
-+++ genver.sh	2014-03-24 20:12:41.918208546 +0100
-@@ -7,28 +7,7 @@
+--- genver.sh.orig	2015-05-16 09:41:02.025108000 +0200
++++ genver.sh	2015-05-16 09:43:42.785150276 +0200
+@@ -7,37 +7,7 @@
  	QUIET=0
  fi
  
 -if ! `(git status | grep -q "On branch") 2> /dev/null`; then
 -        # If we don't have git, we can't work out what
 -        # version this is. It must have been downloaded as a
--        # zip file. Github creates the zip file with all
--        # files dated from the last change: use the
--        # Makefile's modification time as a release number
--	release=zip-`stat -c "%y" Makefile | sed 's/ .*//'`
+-        # zip file. 
+-        
+-        # If downloaded from the release page, the directory
+-        # has the version number.
+-        release=`pwd | sed s/.*sslh-// | grep "[[:digit:]]"`
+-        
+-        if [ "x$release" = "x" ]; then
+-            # If downloaded from the head, Github creates the
+-            # zip file with all files dated from the last
+-            # change: use the Makefile's modification time as a
+-            # release number
+-            release=head-`perl -MPOSIX -e 'print strftime "%Y-%m-%d",localtime((stat "Makefile")[9])'`
+-        fi
 -fi
 -
 -if head=`git rev-parse --verify HEAD 2>/dev/null`; then
@@ -63,7 +72,7 @@ Index: genver.sh
 -	fi
 -fi
 -
-+release="1.6"
++release="1.17"
  
  if [ $QUIET -ne 1 ]; then
  	printf "#ifndef _VERSION_H_ \n"

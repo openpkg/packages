@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   1.16
-%define       V_dist   v1.16
-%define       V_subdir v1.16
+%define       V_opkg   1.17
+%define       V_dist   v1.17
+%define       V_subdir v1.17
 
 #   package information
 Name:         sslh
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140324
+Release:      20150516
 
 #   package options
 %option       with_fsl  yes
