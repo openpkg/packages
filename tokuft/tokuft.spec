@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      7.5.4
-Release:      20150114
+Version:      7.5.7
+Release:      20150516
 
 #   list of sources
 Source0:      https://github.com/Tokutek/ft-index/archive/tokudb-%{version}.tar.gz
