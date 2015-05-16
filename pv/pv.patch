@@ -1,7 +1,7 @@
 Index: src/include/pv-internal.h
---- src/include/pv-internal.h.orig	2014-01-23 23:57:16.000000000 +0100
-+++ src/include/pv-internal.h	2015-01-03 20:34:14.198619900 +0100
-@@ -210,8 +210,8 @@
+--- src/include/pv-internal.h.orig	2015-03-15 01:18:03.000000000 +0100
++++ src/include/pv-internal.h	2015-05-16 09:31:36.785282485 +0200
+@@ -212,8 +212,8 @@
  	char file_fd[4096];		 /* path to /proc fd symlink  */
  	char file_fdpath[4096];		 /* path to file that was opened */
  	char display_name[512];		 /* name to show on progress bar */
@@ -13,9 +13,9 @@ Index: src/include/pv-internal.h
  	long long position;		 /* position last seen at */
  	struct timeval start_time;	 /* time we started watching the fd */
 Index: src/pv/file.c
---- src/pv/file.c.orig	2014-08-27 00:44:24.000000000 +0200
-+++ src/pv/file.c	2015-01-03 20:33:12.298413449 +0100
-@@ -33,7 +33,7 @@
+--- src/pv/file.c.orig	2015-03-15 01:37:18.000000000 +0100
++++ src/pv/file.c	2015-05-16 09:32:03.135175418 +0200
+@@ -31,7 +31,7 @@
  unsigned long long pv_calc_total_size(pvstate_t state)
  {
  	unsigned long long total;
@@ -24,7 +24,7 @@ Index: src/pv/file.c
  	int rc, i, j, fd;
  
  	total = 0;
-@@ -43,20 +43,20 @@
+@@ -41,20 +41,20 @@
  	 * No files specified - check stdin.
  	 */
  	if (state->input_file_count < 1) {
@@ -48,7 +48,7 @@ Index: src/pv/file.c
  			if (0 == rc)
  				rc = access(state->input_files[i], R_OK);
  		}
-@@ -81,13 +81,13 @@
+@@ -78,13 +78,13 @@
  			 * them and seeking to the end.
  			 */
  			if (0 == strcmp(state->input_files[i], "-")) {
@@ -64,8 +64,8 @@ Index: src/pv/file.c
 +				total += lseek(fd, 0, SEEK_END);
  				close(fd);
  			} else {
- 				fprintf(stderr, "%s: %s: %s\n",
-@@ -112,11 +112,11 @@
+ 				pv_error(state, "%s: %s",
+@@ -108,11 +108,11 @@
  	 * and that we can seek back to the start after getting the size.
  	 */
  	if (total <= 0) {
@@ -77,10 +77,10 @@ Index: src/pv/file.c
 -			if (lseek64(STDOUT_FILENO, 0, SEEK_SET) != 0) {
 +			total = lseek(STDOUT_FILENO, 0, SEEK_END);
 +			if (lseek(STDOUT_FILENO, 0, SEEK_SET) != 0) {
- 				fprintf(stderr, "%s: %s: %s: %s\n",
- 					state->program_name, "(stdout)",
- 					_
-@@ -148,19 +148,19 @@
+ 				pv_error(state, "%s: %s: %s", "(stdout)",
+ 					 _
+ 					 ("failed to seek to start of output"),
+@@ -143,19 +143,19 @@
  		fd = -1;
  
  		if (0 == strcmp(state->input_files[i], "-")) {
@@ -103,7 +103,7 @@ Index: src/pv/file.c
  		}
  
  		if (fd < 0) {
-@@ -194,7 +194,7 @@
+@@ -186,7 +186,7 @@
  			}
  		}
  
@@ -112,7 +112,7 @@ Index: src/pv/file.c
  		close(fd);
  	}
  
-@@ -212,8 +212,8 @@
+@@ -204,8 +204,8 @@
   */
  int pv_next_file(pvstate_t state, int filenum, int oldfd)
  {
@@ -123,37 +123,37 @@ Index: src/pv/file.c
  	int fd, input_file_is_stdout;
  
  	if (oldfd > 0) {
-@@ -240,7 +240,7 @@
+@@ -231,7 +231,7 @@
  	if (0 == strcmp(state->input_files[filenum], "-")) {
  		fd = STDIN_FILENO;
  	} else {
 -		fd = open64(state->input_files[filenum], O_RDONLY);
 +		fd = open(state->input_files[filenum], O_RDONLY);
  		if (fd < 0) {
- 			fprintf(stderr, "%s: %s: %s: %s\n",
- 				state->program_name,
-@@ -252,7 +252,7 @@
+ 			pv_error(state, "%s: %s: %s",
+ 				 _("failed to read file"),
+@@ -242,7 +242,7 @@
  		}
  	}
  
 -	if (fstat64(fd, &isb)) {
 +	if (fstat(fd, &isb)) {
- 		fprintf(stderr, "%s: %s: %s: %s\n",
- 			state->program_name,
- 			_("failed to stat file"),
-@@ -262,7 +262,7 @@
+ 		pv_error(state, "%s: %s: %s",
+ 			 _("failed to stat file"),
+ 			 state->input_files[filenum], strerror(errno));
+@@ -251,7 +251,7 @@
  		return -1;
  	}
  
 -	if (fstat64(STDOUT_FILENO, &osb)) {
 +	if (fstat(STDOUT_FILENO, &osb)) {
- 		fprintf(stderr, "%s: %s: %s\n",
- 			state->program_name,
- 			_("failed to stat output file"), strerror(errno));
+ 		pv_error(state, "%s: %s",
+ 			 _("failed to stat output file"), strerror(errno));
+ 		close(fd);
 Index: src/pv/loop.c
---- src/pv/loop.c.orig	2014-08-27 00:44:24.000000000 +0200
-+++ src/pv/loop.c	2015-01-03 20:33:12.298413449 +0100
-@@ -55,7 +55,7 @@
+--- src/pv/loop.c.orig	2015-03-15 01:37:18.000000000 +0100
++++ src/pv/loop.c	2015-05-16 09:31:36.785282485 +0200
+@@ -53,7 +53,7 @@
  	struct timeval start_time, next_update, next_ratecheck, cur_time;
  	struct timeval init_time, next_remotecheck;
  	long double elapsed;
@@ -162,7 +162,7 @@ Index: src/pv/loop.c
  	int fd, n;
  
  	/*
-@@ -111,7 +111,7 @@
+@@ -116,7 +116,7 @@
  	 * Set target buffer size if the initial file's block size can be
  	 * read and we weren't given a target buffer size.
  	 */
@@ -172,9 +172,9 @@ Index: src/pv/loop.c
  		sz = sb.st_blksize * 32;
  		if (sz > BUFFER_SIZE_MAX)
 Index: src/pv/watchpid.c
---- src/pv/watchpid.c.orig	2014-08-27 00:44:24.000000000 +0200
-+++ src/pv/watchpid.c	2015-01-03 20:34:00.038423073 +0100
-@@ -73,8 +73,8 @@
+--- src/pv/watchpid.c.orig	2015-03-15 01:37:18.000000000 +0100
++++ src/pv/watchpid.c	2015-05-16 09:31:36.795141489 +0200
+@@ -69,8 +69,8 @@
  		return 2;
  	}
  
@@ -183,9 +183,9 @@ Index: src/pv/watchpid.c
 +	if (!((0 == stat(info->file_fd, &(info->sb_fd)))
 +	      && (0 == lstat(info->file_fd, &(info->sb_fd_link))))) {
  		if (!automatic)
- 			fprintf(stderr, "%s: %s %u: %s %d: %s: %s\n",
- 				state->program_name,
-@@ -95,9 +95,9 @@
+ 			pv_error(state, "%s %u: %s %d: %s: %s",
+ 				 _("pid"),
+@@ -90,9 +90,9 @@
  		 * Get the size of block devices by opening
  		 * them and seeking to the end.
  		 */
@@ -197,7 +197,7 @@ Index: src/pv/watchpid.c
  			close(fd);
  		} else {
  			info->size = 0;
-@@ -129,10 +129,10 @@
+@@ -123,10 +123,10 @@
   */
  int pv_watchfd_changed(pvwatchfd_t info)
  {

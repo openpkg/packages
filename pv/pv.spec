@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.5.7
-Release:      20150103
+Version:      1.6.0
+Release:      20150516
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
 Patch0:       pv.patch
 
 #   build information
