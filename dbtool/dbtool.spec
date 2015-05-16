@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      1.7
-Release:      20090625
+Version:      1.9.1
+Release:      20150516
 
 #   package option
 %option       with_db  no
