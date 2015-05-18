@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      LGPL
-Version:      1.5
-Release:      20090309
+Version:      1.6
+Release:      20150518
 
 #   list of sources
 Source0:      http://grammatica.percederberg.net/download/stable/%{version}/grammatica-%{version}.zip
