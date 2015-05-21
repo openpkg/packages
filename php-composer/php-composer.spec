@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20150520
+Release:      20150521
 
 #   list of sources
 Source0:      https://getcomposer.org/download/%{V_dist}/composer.phar
@@ -56,7 +56,7 @@ PreReq:       apache-php::with_hash = yes
     install them in your project for you.
 
 %track
-    prog php-slim = {
+    prog php-composer = {
         version   = %{V_dist}
         url       = https://getcomposer.org/download/
         regex     = download/(__VER__)/composer\.phar
