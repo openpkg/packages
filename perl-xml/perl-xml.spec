@@ -38,7 +38,7 @@
 %define       V_html_prototype_useful   0.05
 %define       V_html_selector_xpath     0.07
 %define       V_html_element_extended   1.18
-%define       V_html_tableextract       2.12
+%define       V_html_tableextract       2.13
 %define       V_html_tableparser        0.40
 %define       V_css                     1.09
 %define       V_css_tiny                1.19
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150412
+Release:      20150522
 
 #   package options
 %option       with_libxml            no
