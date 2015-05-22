@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_openpkg  9.0.5
-%define       V_freebsd  9.0r5
-%define       V_linux    9.0r5
-%define       V_solaris  9.0r5
-%define       V_macosx   9.0r5
+%define       V_openpkg  10r2
+%define       V_freebsd  10r2
+%define       V_linux    10
+%define       V_solaris  10
+%define       V_macosx   10
 
 #   package information
 Name:         prince
@@ -39,19 +39,19 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20141008
+Release:      20150522
 
 #   list of sources
-Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd82-static.tar.gz
-Source1:      http://www.princexml.com/download/prince-%{V_linux}-linux-static.tar.gz
-Source2:      http://www.princexml.com/download/prince-%{V_solaris}-sol10x86-opencsw.tar.gz
+Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd10.1-amd64-static.tar.gz
+Source1:      http://www.princexml.com/download/prince-%{V_linux}-debian8.0-amd64.tar.gz
+Source2:      http://www.princexml.com/download/prince-%{V_solaris}-sol11x86.tar.gz
 Source3:      http://www.princexml.com/download/prince-%{V_macosx}-macosx.tar.gz
 Source4:      prince.sh
 Source5:      prince.txt
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, fonts-free
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, fonts-free
 
 %description
     Prince is a commercial program that converts XML and HTML into PDF
