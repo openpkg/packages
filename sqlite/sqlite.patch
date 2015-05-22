@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2014-02-03 15:04:50.000000000 +0100
-+++ Makefile.in	2014-02-04 08:12:12.691125095 +0100
-@@ -190,6 +190,21 @@
+--- Makefile.in.orig	2015-05-20 20:28:07.000000000 +0200
++++ Makefile.in	2015-05-22 18:47:31.905151536 +0200
+@@ -194,6 +194,21 @@
  #
  LIBOBJ = $(LIBOBJS$(USE_AMALGAMATION))
  
@@ -23,7 +23,7 @@ Index: Makefile.in
  
  # All of the source code files.
  #
-@@ -328,6 +343,8 @@
+@@ -339,6 +354,8 @@
  SRC += \
    $(TOP)/ext/rtree/rtree.h \
    $(TOP)/ext/rtree/rtree.c
@@ -32,7 +32,7 @@ Index: Makefile.in
  
  
  # Generated source code files
-@@ -889,6 +906,8 @@
+@@ -933,6 +950,8 @@
  rtree.lo:	$(TOP)/ext/rtree/rtree.c $(HDR) $(EXTHDR)
  	$(LTCOMPILE) -DSQLITE_CORE -c $(TOP)/ext/rtree/rtree.c
  
@@ -42,24 +42,23 @@ Index: Makefile.in
  # Rules to build the 'testfixture' application.
  #
 Index: configure
---- configure.orig	2014-02-03 15:04:50.000000000 +0100
-+++ configure	2014-02-04 08:12:12.691125095 +0100
-@@ -6006,11 +6006,7 @@
- if $ac_preproc_ok; then
-   :
+--- configure.orig	2015-05-22 18:47:31.915147000 +0200
++++ configure	2015-05-22 18:48:28.755133098 +0200
+@@ -5995,10 +5995,7 @@
+ if $ac_preproc_ok; then :
+ 
  else
--  { { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&5
--$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details." >&2;}
--   { (exit 1); exit 1; }; }
-+  :
+-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details" "$LINENO" 5; }
++    :
  fi
  
  ac_ext=c
 Index: ext/regexp/regexp.c
---- ext/regexp/regexp.c.orig	2014-02-04 08:12:12.701073772 +0100
-+++ ext/regexp/regexp.c	2014-02-04 08:12:12.701073772 +0100
+--- ext/regexp/regexp.c.orig	2015-05-22 18:47:31.935479832 +0200
++++ ext/regexp/regexp.c	2015-05-22 18:47:31.935479832 +0200
 @@ -0,0 +1,147 @@
 +/*
 + * SQLite REGEXP(regex, string) function
@@ -209,8 +208,8 @@ Index: ext/regexp/regexp.c
 +#endif
 +
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2014-02-03 15:04:50.000000000 +0100
-+++ sqlite3.pc.in	2014-02-04 08:12:12.701073772 +0100
+--- sqlite3.pc.in.orig	2015-05-20 20:28:07.000000000 +0200
++++ sqlite3.pc.in	2015-05-22 18:47:31.935479832 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
@@ -220,9 +219,9 @@ Index: sqlite3.pc.in
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
 Index: src/main.c
---- src/main.c.orig	2014-02-04 08:12:12.701073000 +0100
-+++ src/main.c	2014-02-04 08:15:25.941088510 +0100
-@@ -2623,6 +2623,13 @@
+--- src/main.c.orig	2015-05-20 20:28:07.000000000 +0200
++++ src/main.c	2015-05-22 18:47:31.945140348 +0200
+@@ -2883,6 +2883,13 @@
    }
  #endif
  
