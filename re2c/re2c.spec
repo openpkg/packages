@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      MIT/PD
-Version:      0.14.2
-Release:      20150412
+Version:      0.14.3
+Release:      20150522
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/re2c/re2c-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison
