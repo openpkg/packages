@@ -1,17 +1,21 @@
 Index: build
---- build.orig	2015-04-23 00:21:38.000000000 +0200
-+++ build	2015-05-01 11:47:59.391732534 +0200
-@@ -12,5 +12,5 @@
+--- build.orig	2015-05-15 22:54:32.000000000 +0200
++++ build	2015-05-23 09:40:00.295115063 +0200
+@@ -11,8 +11,8 @@
+ 
  eval $(go env)
  
+-GIT_SHA=`git rev-parse --short HEAD`
++GIT_SHA="000000"
+ 
  # Static compilation is useful when etcd is run in a container
--CGO_ENABLED=0 go build -a -installsuffix cgo -ldflags '-s' -o bin/etcd ${REPO_PATH}
--CGO_ENABLED=0 go build -a -installsuffix cgo -ldflags '-s' -o bin/etcdctl ${REPO_PATH}/etcdctl
-+CGO_ENABLED=0 go build -x -a -installsuffix cgo -ldflags '-s' -o bin/etcd ${REPO_PATH}
-+CGO_ENABLED=0 go build -x -a -installsuffix cgo -ldflags '-s' -o bin/etcdctl ${REPO_PATH}/etcdctl
+-CGO_ENABLED=0 go build -a -installsuffix cgo -ldflags "-s -X ${REPO_PATH}/version.GitSHA ${GIT_SHA}" -o bin/etcd ${REPO_PATH}
+-CGO_ENABLED=0 go build -a -installsuffix cgo -ldflags "-s" -o bin/etcdctl ${REPO_PATH}/etcdctl
++CGO_ENABLED=0 go build -x -a -installsuffix cgo -ldflags "-s -X ${REPO_PATH}/version.GitSHA ${GIT_SHA}" -o bin/etcd ${REPO_PATH}
++CGO_ENABLED=0 go build -x -a -installsuffix cgo -ldflags "-s" -o bin/etcdctl ${REPO_PATH}/etcdctl
 Index: etcdctl/main.go
---- etcdctl/main.go.orig	2015-05-01 11:47:59.391732000 +0200
-+++ etcdctl/main.go	2015-05-01 11:48:29.201780040 +0200
+--- etcdctl/main.go.orig	2015-05-15 22:54:32.000000000 +0200
++++ etcdctl/main.go	2015-05-23 09:38:36.685461322 +0200
 @@ -32,7 +32,7 @@
  		cli.BoolFlag{Name: "debug", Usage: "output cURL commands which can be used to reproduce the request"},
  		cli.BoolFlag{Name: "no-sync", Usage: "don't synchronize cluster information before sending request"},
