@@ -1,6 +1,6 @@
 Index: conf/server.xml
---- conf/server.xml.orig	2014-05-06 15:25:59.000000000 +0200
-+++ conf/server.xml	2014-08-06 16:44:32.721416115 +0200
+--- conf/server.xml.orig	2015-05-18 00:17:41.000000000 +0200
++++ conf/server.xml	2015-05-24 10:45:30.096844833 +0200
 @@ -19,7 +19,7 @@
       define subcomponents such as "Valves" at this level.
       Documentation at /docs/config/server.html
@@ -9,15 +9,15 @@ Index: conf/server.xml
 +<Server address="127.0.0.1" port="8005" shutdown="SHUTDOWN">
    <!-- TomEE plugin for Tomcat -->
    <Listener className="org.apache.tomee.catalina.ServerListener" />
-   <!-- Security listener. Documentation at /docs/config/listeners.html
-@@ -69,13 +69,13 @@
+   <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
+@@ -70,13 +70,13 @@
           APR (HTTP/AJP) Connector: /docs/apr.html
           Define a non-SSL HTTP/1.1 Connector on port 8080
      -->
 -    <Connector port="8080" protocol="HTTP/1.1"
 +    <Connector address="127.0.0.1" port="8080" protocol="HTTP/1.1"
                 connectionTimeout="20000"
-                redirectPort="8443" />
+                redirectPort="8443" xpoweredBy="false" server="Apache TomEE" />
      <!-- A "Connector" using the shared thread pool-->
      <!--
      <Connector executor="tomcatThreadPool"
@@ -26,14 +26,14 @@ Index: conf/server.xml
                 connectionTimeout="20000"
                 redirectPort="8443" />
      -->
-@@ -85,13 +85,13 @@
+@@ -86,13 +86,13 @@
           OpenSSL style configuration is required as described in the APR/native
           documentation -->
      <!--
 -    <Connector port="8443" protocol="org.apache.coyote.http11.Http11Protocol"
 +    <Connector address="127.0.0.1" port="8443" protocol="org.apache.coyote.http11.Http11Protocol"
                 maxThreads="150" SSLEnabled="true" scheme="https" secure="true"
-                clientAuth="false" sslProtocol="TLS" />
+                clientAuth="false" sslProtocol="TLS" xpoweredBy="false" server="Apache TomEE" />
      -->
  
      <!-- Define an AJP 1.3 Connector on port 8009 -->
@@ -42,7 +42,7 @@ Index: conf/server.xml
  
  
      <!-- An Engine represents the entry point (within Catalina) that processes
-@@ -135,7 +135,7 @@
+@@ -136,7 +136,7 @@
          <!-- Access log processes all example.
               Documentation at: /docs/config/valve.html
               Note: The pattern used is equivalent to using pattern="common" -->
@@ -52,8 +52,8 @@ Index: conf/server.xml
                 pattern="%h %l %u %t &quot;%r&quot; %s %b" />
  
 Index: conf/tomcat-users.xml
---- conf/tomcat-users.xml.orig	2014-05-06 15:26:00.000000000 +0200
-+++ conf/tomcat-users.xml	2014-08-06 16:43:07.451544980 +0200
+--- conf/tomcat-users.xml.orig	2015-05-18 00:17:41.000000000 +0200
++++ conf/tomcat-users.xml	2015-05-24 10:12:41.697099753 +0200
 @@ -16,27 +16,10 @@
    limitations under the License.
  -->
