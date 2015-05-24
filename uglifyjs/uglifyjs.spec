@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_uglifyjs      2.4.20
-%define       V_uglifyjs_snap 20150503
+%define       V_uglifyjs      2.4.23
+%define       V_uglifyjs_snap 20150524
 
 #   package information
 Name:         uglifyjs
@@ -36,12 +36,11 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_uglifyjs}
-Release:      20150503
+Release:      20150524
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/uglifyjs/uglifyjs-%{V_uglifyjs}-%{V_uglifyjs_snap}.tar.gz
 Source1:      uglifyjs.sh
-Patch0:       uglifyjs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, discount, w3m
@@ -60,7 +59,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 
 %prep
     %setup -q -c
-    %patch -p0
 
 %build
     (   cd node_modules/uglify-js
