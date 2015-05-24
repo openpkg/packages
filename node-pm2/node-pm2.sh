@@ -21,7 +21,7 @@ pm2_cmd () {
 if [ $# -ge 1 ]; then
     cmd="$1"
     case "$cmd" in
-        deploy | undeploy )
+        local-deploy | local-undeploy )
             if [ ".`id -u`" != .@l_nuid@ ]; then
                 echo "$0: ERROR: command \"$cmd\" can only be used under UID @l_nuid@" 1>&2
                 exit 1
@@ -40,7 +40,7 @@ if [ $# -ge 1 ]; then
                 deploy )
                     if [ $# -ne 3 ]; then
                         echo "$0: ERROR: invalid number of arguments for command \"undeploy\"" 1>&2
-                        echo "$0: USAGE: $0 deploy <name> <artifact>" 1>&2
+                        echo "$0: USAGE: $0 local-deploy <name> <artifact>" 1>&2
                         exit 1
                     fi
                     if [ -d "$appdir/$name" ]; then
@@ -70,7 +70,7 @@ if [ $# -ge 1 ]; then
                 undeploy )
                     if [ $# -ne 2 ]; then
                         echo "$0: ERROR: invalid number of arguments for command \"undeploy\"" 1>&2
-                        echo "$0: USAGE: $0 undeploy <name>" 1>&2
+                        echo "$0: USAGE: $0 local-undeploy <name>" 1>&2
                         exit 1
                     fi
                     if [ ! -d "$appdir/$name" ]; then
