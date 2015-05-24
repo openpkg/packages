@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_inspector      0.5.0
-%define       V_inspector_snap 20130928
+%define       V_inspector      0.10.1
+%define       V_inspector_snap 20150524
 
 #   package information
 Name:         node-inspector
@@ -33,10 +33,10 @@ Vendor:       Danny Coates et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Languages
+Group:        Language
 License:      MIT
 Version:      %{V_inspector}
-Release:      20130928
+Release:      20150524
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-inspector/node-inspector-%{V_inspector}-%{V_inspector_snap}.tar.gz
@@ -44,8 +44,8 @@ Source1:      node-inspector.sh
 Source2:      node-debugger.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
     This is a variant of Google Chrome's Web Inspector for debugging
@@ -62,6 +62,13 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
     %setup -q -c
 
 %build
+    export NODE_GYP="%{l_prefix}/share/npm/node-gyp"
+    node_gyp="%{l_prefix}/lib/node/pkg/node_modules/npm/bin/node-gyp-bin/node-gyp"
+    for dir in `find . -name package.json -print | xargs grep '"install":' | sed -e 's;/package\.json:.*;;'`; do
+        (   cd $dir
+            npm run-script install
+        ) || exit $?
+    done
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
