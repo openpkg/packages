@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_grafana_base 2.0.0alpha
-%define       V_grafana_snap 20150228
+%define       V_grafana_base 2.0.2
+%define       V_grafana_snap 20150525
 
 #   package information
 Name:         grafana
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_grafana_base}.%{V_grafana_snap}
-Release:      20150228
+Release:      20150525
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/grafana/grafana-%{V_grafana_snap}.tar.xz
@@ -75,13 +75,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
         go build -x -o grafana .
     ) || exit $?
 
-    #   strip down files
-    rm -rf src/github.com/grafana/grafana/src/test
-
-    #   move frontend config into place
-    mv  src/github.com/grafana/grafana/src/config.sample.js \
-        src/github.com/grafana/grafana/src/config.js
-
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -94,7 +87,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
         $RPM_BUILD_ROOT%{l_prefix}/var/grafana/db
 
     #   install frontend files
-    rsync -ra src/github.com/grafana/grafana/src/* \
+    rsync -ra src/github.com/grafana/grafana/public/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/grafana/
 
     #   install backend program

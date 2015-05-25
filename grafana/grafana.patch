@@ -1,22 +1,12 @@
 Index: src/github.com/grafana/grafana/pkg/setting/setting.go
---- src/github.com/grafana/grafana/pkg/setting/setting.go.orig	2015-02-14 15:51:30.000000000 +0100
-+++ src/github.com/grafana/grafana/pkg/setting/setting.go	2015-02-14 16:31:19.256102183 +0100
-@@ -106,17 +106,7 @@
- 	ConfRootPath = path.Join(WorkDir, "conf")
- 	filenames := make([]string, 0)
+--- src/github.com/grafana/grafana/pkg/setting/setting.go.orig	2015-05-25 11:44:21.486831000 +0200
++++ src/github.com/grafana/grafana/pkg/setting/setting.go	2015-05-25 11:52:13.656924951 +0200
+@@ -277,7 +277,7 @@
+ 	var err error
  
--	configFile := path.Join(ConfRootPath, "grafana.ini")
--	if com.IsFile(configFile) {
--		filenames = append(filenames, configFile)
--	}
--
--	configFile = path.Join(ConfRootPath, "grafana.dev.ini")
--	if com.IsFile(configFile) {
--		filenames = append(filenames, configFile)
--	}
--
--	configFile = path.Join(ConfRootPath, "grafana.custom.ini")
-+	configFile := path.Join("@l_prefix@/etc/grafana", "grafana.ini")
- 	if com.IsFile(configFile) {
- 		filenames = append(filenames, configFile)
- 	}
+ 	// load config defaults
+-	defaultConfigFile := path.Join(HomePath, "conf/defaults.ini")
++	defaultConfigFile := path.Join("@l_prefix@/etc/grafana", "grafana.ini")
+ 	configFiles = append(configFiles, defaultConfigFile)
+ 
+ 	Cfg, err = ini.Load(defaultConfigFile)
