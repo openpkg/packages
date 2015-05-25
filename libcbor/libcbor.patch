@@ -1,0 +1,41 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig	2015-05-22 00:46:42.000000000 +0200
++++ CMakeLists.txt	2015-05-25 12:07:38.046917603 +0200
+@@ -22,11 +22,11 @@
+ include(CPack)
+ 
+ set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0 -Wall -pedantic -g -ggdb -DDEBUG=true")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -pedantic -DNDEBUG")
++set(CMAKE_C_FLAGS_RELEASE "-O2 -DNDEBUG")
+ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=c99")
+ 
+ set(CMAKE_EXE_LINKER_FLAGS_DEBUG "-g")
+-set(CMAKE_EXE_LINKER_FLAGS_RELEASE "-flto")
++set(CMAKE_EXE_LINKER_FLAGS_RELEASE "")
+ 
+ 
+ include(CheckTypeSize)
+@@ -84,5 +84,3 @@
+ 
+ 
+ subdirs(src)
+-subdirs(test)
+-subdirs(examples)
+Index: src/CMakeLists.txt
+--- src/CMakeLists.txt.orig	2015-05-22 00:46:42.000000000 +0200
++++ src/CMakeLists.txt	2015-05-25 12:07:56.488319583 +0200
+@@ -12,13 +12,10 @@
+ endif()
+ 
+ add_library(cbor ${SOURCES})
+-add_library(cbor_shared SHARED ${SOURCES})
+-
+-set_target_properties(cbor_shared PROPERTIES OUTPUT_NAME cbor)
+ 
+ #http://www.cmake.org/Wiki/CMake:Install_Commands
+ 
+-install(TARGETS cbor cbor_shared
++install(TARGETS cbor
+ 	ARCHIVE DESTINATION lib
+ 	LIBRARY DESTINATION lib
+ 	RUNTIME DESTINATION bin)
