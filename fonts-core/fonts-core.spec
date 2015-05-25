@@ -35,9 +35,30 @@ Version:      20020815
 Release:      20150525
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/corefonts/corefonts-%{version}.tar.xz
-Source1:      fonts-core.conf
-Source2:      fonts-core.txt
+Source0:      fonts-core.conf
+Source1:      fonts-core.txt
+Source2:      http://downloads.sourceforge.net/corefonts/andale32.exe
+Source3:      http://downloads.sourceforge.net/corefonts/arial32.exe
+Source4:      http://downloads.sourceforge.net/corefonts/arialb32.exe
+Source5:      http://downloads.sourceforge.net/corefonts/comic32.exe
+Source6:      http://downloads.sourceforge.net/corefonts/courie32.exe
+Source7:      http://downloads.sourceforge.net/corefonts/georgi32.exe
+Source8:      http://downloads.sourceforge.net/corefonts/impact32.exe
+Source9:      http://downloads.sourceforge.net/corefonts/times32.exe
+Source10:     http://downloads.sourceforge.net/corefonts/trebuc32.exe
+Source11:     http://downloads.sourceforge.net/corefonts/verdan32.exe
+Source12:     http://downloads.sourceforge.net/corefonts/webdin32.exe
+%NoSource     2
+%NoSource     3
+%NoSource     4
+%NoSource     5
+%NoSource     6
+%NoSource     7
+%NoSource     8
+%NoSource     9
+%NoSource     10
+%NoSource     11
+%NoSource     12
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, cabextract
@@ -50,17 +71,14 @@ PreReq:       OpenPKG, openpkg >= 20140101
     shown under https://www.microsoft.com/typography/fonts/web.aspx
 
 %track
-    prog fonts-core = {
-        version   = %{version}
-        url       = http://downloads.openpkg.org/components/versioned/corefonts/
-        regex     = corefonts-(__VER__)\.tar\.xz
-    }
 
 %prep
-    %setup -q -n corefonts
+    %setup -q -c -T
 
 %build
-    cabextract *.exe
+    cabextract \
+        %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} %{SOURCE6} %{SOURCE7} \
+        %{SOURCE8} %{SOURCE9} %{SOURCE10} %{SOURCE11} %{SOURCE12}
     OIFS="$IFS"; IFS="
 "
     for map in `cat %{SOURCE fonts-core.txt}`; do
@@ -78,8 +96,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   provide license and manifest information
     %{l_shtool} install -c -m 644 \
         %{SOURCE fonts-core.txt} $RPM_BUILD_ROOT%{l_prefix}/share/fonts-core/MANIFEST.txt
-    %{l_shtool} install -c -m 644 \
-        EULA.txt $RPM_BUILD_ROOT%{l_prefix}/share/fonts-core/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
