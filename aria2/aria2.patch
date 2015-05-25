@@ -1,6 +1,6 @@
 Index: src/BitfieldMan.h
---- src/BitfieldMan.h.orig	2013-09-10 14:21:50.000000000 +0200
-+++ src/BitfieldMan.h	2013-09-11 11:44:20.399024054 +0200
+--- src/BitfieldMan.h.orig	2015-05-24 11:51:12.000000000 +0200
++++ src/BitfieldMan.h	2015-05-25 10:34:34.876933290 +0200
 @@ -38,6 +38,7 @@
  #include "common.h"
  
@@ -10,8 +10,8 @@ Index: src/BitfieldMan.h
  namespace aria2 {
  
 Index: src/BtRuntime.h
---- src/BtRuntime.h.orig	2013-09-10 14:21:50.000000000 +0200
-+++ src/BtRuntime.h	2013-09-11 11:44:20.399024054 +0200
+--- src/BtRuntime.h.orig	2015-05-24 11:51:12.000000000 +0200
++++ src/BtRuntime.h	2015-05-25 10:34:34.876933290 +0200
 @@ -36,6 +36,7 @@
  #define D_BT_RUNTIME_H
  
@@ -21,8 +21,8 @@ Index: src/BtRuntime.h
  namespace aria2 {
  
 Index: src/SocketRecvBuffer.cc
---- src/SocketRecvBuffer.cc.orig	2013-09-10 14:21:50.000000000 +0200
-+++ src/SocketRecvBuffer.cc	2013-09-11 11:46:08.319059233 +0200
+--- src/SocketRecvBuffer.cc.orig	2015-05-24 11:51:12.000000000 +0200
++++ src/SocketRecvBuffer.cc	2015-05-25 10:34:34.886841253 +0200
 @@ -36,6 +36,7 @@
  
  #include <cstring>
@@ -31,30 +31,30 @@ Index: src/SocketRecvBuffer.cc
  
  #include "SocketCore.h"
  #include "LogFactory.h"
-@@ -56,7 +57,7 @@
-   delete [] buf_;
- }
+@@ -49,7 +50,7 @@
+ SocketRecvBuffer::~SocketRecvBuffer()
+ {}
  
 -ssize_t SocketRecvBuffer::recv()
 +size_t SocketRecvBuffer::recv()
  {
-   size_t len = capacity_-bufLen_;
-   if(len > 0) {
+   size_t n = std::end(buf_) - last_;
+   if (n == 0) {
 Index: src/SocketRecvBuffer.h
---- src/SocketRecvBuffer.h.orig	2013-09-10 14:21:50.000000000 +0200
-+++ src/SocketRecvBuffer.h	2013-09-11 11:44:20.399024054 +0200
-@@ -51,7 +51,7 @@
+--- src/SocketRecvBuffer.h.orig	2015-05-25 10:34:34.886841000 +0200
++++ src/SocketRecvBuffer.h	2015-05-25 10:56:02.786860669 +0200
+@@ -50,7 +50,7 @@
    ~SocketRecvBuffer();
    // Reads data from socket as much as capacity allows. Returns the
    // number of bytes read.
 -  ssize_t recv();
 +  size_t recv();
-   // Shifts buffer by offset bytes. offset must satisfy offset <=
-   // getBufferLength().
-   void shiftBuffer(size_t offset);
+   // Truncates the contents of buffer to 0.
+   void truncateBuffer();
+   // Drains first n bytes of data from buffer.  It is an programmer's
 Index: test/FileTest.cc
---- test/FileTest.cc.orig	2013-09-10 14:21:50.000000000 +0200
-+++ test/FileTest.cc	2013-09-11 11:44:20.399024054 +0200
+--- test/FileTest.cc.orig	2015-05-24 11:51:12.000000000 +0200
++++ test/FileTest.cc	2015-05-25 10:34:34.886841253 +0200
 @@ -151,18 +151,6 @@
  void FileTest::testGetDirname()
  {

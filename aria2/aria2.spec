@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      1.18.10
-Release:      20150224
+Version:      1.19.0
+Release:      20150525
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
+Source0:      http://downloads.sourceforge.net/aria2/aria2-%{version}.tar.bz2
 Patch0:       aria2.patch
 
 #   build information
