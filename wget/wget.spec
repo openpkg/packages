@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      1.16.1
-Release:      20141209
+Version:      1.16.3
+Release:      20150527
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
@@ -67,6 +67,9 @@ PreReq:       openssl
         doc/sample.wgetrc \
         doc/sample.wgetrc.munged_for_texi_inclusion \
         doc/wget.texi
+    (   echo "ac_cv_header_uuid_uuid_h=no"
+        echo "ac_cv_header_uuid_h=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -74,6 +77,7 @@ PreReq:       openssl
     GREP="grep" \
     MAKEINFO="%{l_prefix}/bin/makeinfo" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
         --mandir=%{l_prefix}/man \
