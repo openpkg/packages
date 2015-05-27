@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      3.6.0
-Release:      20150405
+Version:      3.6.1
+Release:      20150527
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.src.tar.xz
