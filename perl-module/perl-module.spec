@@ -50,6 +50,7 @@
 %define       V_cpan                     2.10
 %define       V_cpan_wait                0.27-2
 %define       V_version                  0.9912
+%define       V_devel_checklib           1.03
 
 #   package information
 Name:         perl-module
@@ -62,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150527
+Release:      20150528
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
@@ -87,6 +88,7 @@ Source18:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Helpers-%{V_ext
 Source19:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-InstallPaths-%{V_extutils_installpaths}.tar.gz
 Source20:     http://www.cpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-%{V_module_build_tiny}.tar.gz
 Source21:     http://www.cpan.org/authors/id/B/BI/BINGOS/Module-Install-%{V_module_install}.tar.gz
+Source22:     http://www.cpan.org/authors/id/M/MA/MATTN/Devel-CheckLib-%{V_devel_checklib}.tar.gz
 Patch0:       perl-module.patch
 
 #   build information
@@ -117,6 +119,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     - CPAN (%{V_cpan})
     - CPAN::WAIT (%{V_cpan_wait})
     - version (%{V_version})
+    - Devel::CheckLib (%{V_devel_checklib})
 
 %track
     prog perl-module:ExtUtils-Depends = {
@@ -229,6 +232,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
         url       = http://www.cpan.org/authors/id/J/JP/JPEACOCK/
         regex     = version-(__VER__)\.tar\.gz
     }
+    prog perl-module:Devel-CheckLib = {
+        version   = %{V_devel_checklib}
+        url       = http://www.cpan.org/authors/id/M/MA/MATTN/
+        regex     = Devel-CheckLib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -253,6 +261,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     %setup -q -T -D -a 19
     %setup -q -T -D -a 20
     %setup -q -T -D -a 21
+    %setup -q -T -D -a 22
     %patch -p0
 
 %build
@@ -281,6 +290,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/{cpan,instmodsh}
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/scandeps.pl \
