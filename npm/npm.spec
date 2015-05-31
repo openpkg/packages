@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_npm  2.10.1
+%define       V_npm  2.11.0
 %define       V_node 0.12.4
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20150523
+Release:      20150531
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -97,6 +97,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
     #   install startup wrapper
     (   echo "#!/bin/sh"
         echo "exec %{l_prefix}/bin/node \\%{l_nil}"
+        echo "    --max-old-space-size=4096 \\%{l_nil}"
         echo "    %{l_prefix}/lib/node/pkg/node_modules/npm/bin/npm-cli.js \\%{l_nil}"
         echo "    \${1+\"\$@\"}"
     ) >npm.sh
@@ -108,6 +109,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
         echo "NODE_GYP=\"%{l_prefix}/share/npm/node-gyp\""
         echo "export NODE_GYP"
         echo "exec %{l_prefix}/bin/node \\%{l_nil}"
+        echo "    --max-old-space-size=4096 \\%{l_nil}"
         echo "    %{l_prefix}/lib/node/pkg/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js \\%{l_nil}"
         echo "    \${1+\"\$@\"}"
     ) >npm-node-gyp.sh
