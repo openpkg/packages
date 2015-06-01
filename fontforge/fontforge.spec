@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_fontforge  20150601
+%define       V_gnulib     20150601
+
 #   package information
 Name:         fontforge
 Summary:      Font Editor
@@ -31,19 +35,20 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      20140209
-Release:      20140209
+Version:      %{V_fontforge}
+Release:      20150601
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{version}.tar.gz
-Source1:      fontconvert.sh
+Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_fontforge}.tar.xz
+Source1:      http://download.openpkg.org/components/versioned/gnulib/gnulib-%{V_gnulib}.tar.xz
+Source2:      fontconvert.sh
 Patch0:       fontforge.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config, autoconf, libtool, automake, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro
-PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro
+BuildPreReq:  OpenPKG, openpkg >= 20140101, config, autoconf, libtool, automake, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro, python
+PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro, python
 
 %description
     An outline font editor that lets you create your own postscript,
@@ -53,18 +58,25 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
     formats, too.
 
 %track
-    prog fontforge = {
-        version   = %{version}
+    prog fontforge:fontforge = {
+        version   = %{V_fontforge}
         url       = http://download.openpkg.org/components/versioned/fontforge/
-        regex     = fontforge-(\d+)\.tar\.gz
+        regex     = fontforge-(\d+)\.tar\.xz
+    }
+    prog fontforge:gnulib = {
+        version   = %{V_gnulib}
+        url       = http://download.openpkg.org/components/versioned/fontforge/
+        regex     = gnulib-(\d+)\.tar\.xz
     }
 
 %prep
     %setup -q -n fontforge
+    %setup -q -n fontforge -T -D -a 1
     %patch -p0
 
 %build
-    ./bootstrap
+    ./bootstrap \
+        --gnulib-srcdir=`pwd`/gnulib
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
         -e 's;/usr/pkg;%{l_prefix};g' \
@@ -75,8 +87,8 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
       echo "ac_cv_header_pthread_h=no"
     ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng16 .} `pkg-config glib-2.0 --cflags`" \
-    CPPFLAGS="%{l_cppflags tiff libpng16 .} `pkg-config glib-2.0 --cflags`" \
+    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng16 python .} `pkg-config glib-2.0 --cflags`" \
+    CPPFLAGS="%{l_cppflags tiff libpng16 python .} `pkg-config glib-2.0 --cflags`" \
     LDFLAGS="%{l_ldflags} `pkg-config glib-2.0 --libs-only-L`" \
     LIBS="-ljpeg -lz -lm -liconv -lintl -lexecinfo `pkg-config glib-2.0 --libs-only-l`" \
     CONFIG_SHELL="%{l_bash}" \
@@ -89,9 +101,6 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
         --enable-gb12345 \
         --without-cairo \
         --without-x \
-        --without-iconv \
-        --disable-python-scripting \
-        --disable-python-extension \
         --disable-shared
     (   cd plugins
         %{l_make} %{l_mflags} SHELL=%{l_bash}
