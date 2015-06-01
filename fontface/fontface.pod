@@ -1,6 +1,6 @@
 ##
 ##  fontface -- Font Preparation for Web usage via CSS @font-face
-##  Copyright (c) 2010-2014 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2010-2015 Ralf S. Engelschall <rse@engelschall.com>
 ##  Licensed under GPL <http://www.gnu.org/licenses/gpl.txt>
 ##  fontface.pod: Tool Manual Page (language: Perl/POD)
 ##
@@ -39,6 +39,7 @@ B<fontface>
 [B<--fontmodname> I<path-to-fontmodname>]
 [B<--ttf2eot> I<path-to-ttf2eot>]
 [B<--ttfautohint> I<path-to-ttfautohint>]
+[B<--woff2compress> I<path-to-woff2compress>]
 [B<--gzip> I<path-to-gzip>]
 I<input-font>
 
@@ -48,8 +49,8 @@ B<fontface> is a Unix command-line tool (and a small companion
 JavaScript library) for converting an OpenType Font (OTF) or TrueType
 Font (TTF) into appropriate formats for cross-browser use on the Web via
 the CSS C<@font-face> selector. B<fontface> requires the font conversion
-tools B<fontforge>(1), B<font-fixname>(1), B<ttf2eot>(1)
-and B<ttfautohint>(1) and the compression utility B<gzip>(1).
+tools B<fontforge>(1), B<font-fixname>(1), B<ttf2eot>(1),
+B<ttfautohint>(1), B<woff2_compress>(1) and the compression utility B<gzip>(1).
 
 =head1 OPTIONS
 
@@ -194,6 +195,14 @@ Use B<font-optimizer>'s C<font-modify-names> under path I<path-to-fontmodname>.
 
 Use B<TTF2EOT> (C<ttf2eot>) found under path I<path-to-ttf2eot>.
 
+=item B<--ttfautohint> I<path-to-ttfautohint>
+
+Use TTFAutoHint (C<ttfautohint> found under path I<path-to-ttfautohint>.
+
+=item B<--woff2compress> I<path-to-woff2compress>
+
+Use WOFF2-Compress (C<woff2_compress> found under path I<path-to-woff2compress>.
+
 =item B<--gzip> I<path-to-gzip>
 
 Use B<GNU zip> (C<gzip>) found under path I<path-to-gzip>.
@@ -229,7 +238,7 @@ Use B<GNU zip> (C<gzip>) found under path I<path-to-gzip>.
 
 =head1 SEE ALSO
 
-fontforge(1), font-fixname(1), font-modify-names(1), ttf2eot(1), ttfautohint(1).
+fontforge(1), font-fixname(1), font-modify-names(1), ttf2eot(1), ttfautohint(1), woff2_compress(1).
 
 =head1 AUTHOR
 

@@ -1,7 +1,7 @@
 #!@l_prefix@/bin/perl
 ##
 ##  fontface -- Font Conversion Utility for Web usage via CSS @font-face
-##  Copyright (c) 2010-2014 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2010-2015 Ralf S. Engelschall <rse@engelschall.com>
 ##  Licensed under GPL <http://www.gnu.org/licenses/gpl.txt>
 ##  fontface.pl: Tool Implementation (language: Perl/5)
 ##
@@ -13,32 +13,33 @@ use POSIX;
 
 #   parse command line arguments
 my $opt = {
-    -trace        => 0,
-    -verbose      => 0,
-    -outputdir    => ".",
-    -outputformat => "ttf,eot,woff,svgz,css,html",
-    -unicode      => "0000-00FF",
-    -scale        => 0,
-    -simplify     => 0,
-    -round        => 0,
-    -autohint     => 0,
-    -autoinst     => 0,
-    -nokerning    => 0,
-    -nolocal      => 0,
-    -family       => "",
-    -fullfamily   => 0,
-    -prefix       => "",
-    -forceweight  => "",
-    -forcestyle   => "",
-    -forcestretch => "",
-    -forcevariant => "",
-    -specimen     => '@l_prefix@/share/fontface/fontface.html',
-    -fontforge    => '@l_prefix@/bin/fontforge',
-    -fontfixname  => '@l_prefix@/bin/font-fixname',
-    -fontmodname  => '@l_prefix@/bin/font-modify-names',
-    -ttf2eot      => '@l_prefix@/bin/ttf2eot',
-    -ttfautohint  => '@l_prefix@/bin/ttfautohint',
-    -gzip         => '@l_prefix@/bin/gzip'
+    -trace         => 0,
+    -verbose       => 0,
+    -outputdir     => ".",
+    -outputformat  => "ttf,eot,woff,svgz,css,html",
+    -unicode       => "0000-00FF",
+    -scale         => 0,
+    -simplify      => 0,
+    -round         => 0,
+    -autohint      => 0,
+    -autoinst      => 0,
+    -nokerning     => 0,
+    -nolocal       => 0,
+    -family        => "",
+    -fullfamily    => 0,
+    -prefix        => "",
+    -forceweight   => "",
+    -forcestyle    => "",
+    -forcestretch  => "",
+    -forcevariant  => "",
+    -specimen      => '@l_prefix@/share/fontface/fontface.html',
+    -fontforge     => '@l_prefix@/bin/fontforge',
+    -fontfixname   => '@l_prefix@/bin/font-fixname',
+    -fontmodname   => '@l_prefix@/bin/font-modify-names',
+    -ttf2eot       => '@l_prefix@/bin/ttf2eot',
+    -ttfautohint   => '@l_prefix@/bin/ttfautohint',
+    -woff2compress => '@l_prefix@/bin/woff2_compress',
+    -gzip          => '@l_prefix@/bin/gzip'
 };
 my $p = new Getopt::Long::Parser;
 $p->configure("bundling");
@@ -69,6 +70,7 @@ $p->getoptions(
     "fontmodname=s"     => \$opt->{-fontmodname},
     "ttf2eot=s"         => \$opt->{-ttf2eot},
     "ttfautohint=s"     => \$opt->{-ttfautohint},
+    "woff2compress=s"   => \$opt->{-woff2compress},
     "gzip=s"            => \$opt->{-gzip}
 )   or die "option parsing failed";
 my $file = $ARGV[0]
@@ -111,9 +113,9 @@ sub outfile ($$) {
 }
 
 #   determine output formats
-my $formats = { -ttf => 0, -eot => 0, -woff => 0, -svgz => 0, -css => 0, -html => 0 };
+my $formats = { -ttf => 0, -eot => 0, -woff => 0, -woff2 => 0, -svgz => 0, -css => 0, -html => 0 };
 foreach my $format (split(/,/, $opt->{-outputformat})) {
-    if ($format =~ m/^(?:ttf|eot|woff|svgz|css|html)$/) {
+    if ($format =~ m/^(?:ttf|eot|woff|woff2|svgz|css|html)$/) {
         $formats->{"-$format"} = 1;
     }
     else {
@@ -204,6 +206,14 @@ if ($formats->{-woff}) {
     verbose("generating WOFF format");
     $woff = outfile($file, "woff");
     run("$opt->{-fontforge} -c 'Open(\$1);Generate(\$2);Close()' $ttf $woff 2>/dev/null");
+}
+
+#   convert into WOFF2
+my $woff2;
+if ($formats->{-woff2}) {
+    verbose("generating WOFF2 format");
+    $woff2 = outfile($file, "woff2");
+    run("$opt->{-woff2compress} $ttf $woff2 >/dev/null");
 }
 
 #   generate corresponding CSS snippet
@@ -308,10 +318,11 @@ if ($formats->{-css}) {
 
     #   generate CSS text snippet
     verbose("generating CSS text snippet");
-    my $woff_name = $woff; $woff_name =~ s/^.*\///;
-    my $eot_name  = $eot;  $eot_name  =~ s/^.*\///;
-    my $ttf_name  = $ttf;  $ttf_name  =~ s/^.*\///;
-    my $svg_name  = $svg;  $svg_name  =~ s/^.*\///;
+    my $woff_name  = $woff;  $woff_name  =~ s/^.*\///;
+    my $woff2_name = $woff2; $woff2_name =~ s/^.*\///;
+    my $eot_name   = $eot;   $eot_name   =~ s/^.*\///;
+    my $ttf_name   = $ttf;   $ttf_name   =~ s/^.*\///;
+    my $svg_name   = $svg;   $svg_name   =~ s/^.*\///;
     my $txt = "";
     $txt .= "\n" .
             "/* $font_fullname */\n" .
@@ -329,6 +340,10 @@ if ($formats->{-css}) {
     elsif ($formats->{-eot}) {
         $txt .=                   "local('*'),\n";
         $txt .= "                  url('$eot_name?#iefix') format('embedded-opentype')";
+    }
+    if ($formats->{-woff2}) {
+        $txt .= ",\n                  " if ($txt !~ m/\s+$/);
+        $txt .= "url('$woff2_name') format('woff2')";
     }
     if ($formats->{-woff}) {
         $txt .= ",\n                  " if ($txt !~ m/\s+$/);
