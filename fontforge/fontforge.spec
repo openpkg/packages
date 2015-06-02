@@ -36,7 +36,10 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20150601
+Release:      20150602
+
+#   package options
+%option       with_python no
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_fontforge}.tar.xz
@@ -47,8 +50,12 @@ Patch0:       fontforge.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, config, autoconf, libtool, automake, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro, python
-PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro, python
+BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro
+PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro
+%if "%{with_python}" == "yes"
+BuildPreReq:  python
+PreReq:       python
+%endif
 
 %description
     An outline font editor that lets you create your own postscript,
@@ -87,8 +94,13 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
       echo "ac_cv_header_pthread_h=no"
     ) >config.cache
     CC="%{l_cc}" \
+%if "%{with_python}" == "yes"
     CFLAGS="%{l_cflags} %{l_cppflags tiff libpng16 python .} `pkg-config glib-2.0 --cflags`" \
     CPPFLAGS="%{l_cppflags tiff libpng16 python .} `pkg-config glib-2.0 --cflags`" \
+%else
+    CFLAGS="%{l_cflags} %{l_cppflags tiff libpng16 .} `pkg-config glib-2.0 --cflags`" \
+    CPPFLAGS="%{l_cppflags tiff libpng16 .} `pkg-config glib-2.0 --cflags`" \
+%endif
     LDFLAGS="%{l_ldflags} `pkg-config glib-2.0 --libs-only-L`" \
     LIBS="-ljpeg -lz -lm -liconv -lintl -lexecinfo `pkg-config glib-2.0 --libs-only-l`" \
     CONFIG_SHELL="%{l_bash}" \
@@ -101,6 +113,13 @@ PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexe
         --enable-gb12345 \
         --without-cairo \
         --without-x \
+%if "%{with_python}" == "yes"
+        --enable-python-scripting \
+        --enable-python-extension \
+%else
+        --disable-python-scripting \
+        --disable-python-extension \
+%endif
         --disable-shared
     (   cd plugins
         %{l_make} %{l_mflags} SHELL=%{l_bash}
