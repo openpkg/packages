@@ -51,7 +51,7 @@
 %define       V_array_each                 0.03
 %define       V_array_compare              2.11
 %define       V_scalar_list_utils          1.41
-%define       V_list_moreutils             0.33
+%define       V_list_moreutils             0.412
 %define       V_heap                       0.80
 %define       V_graph                      0.96
 %define       V_algorithm_permute          0.12
@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150603
+Release:      20150604
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -94,7 +94,7 @@ Source19:     http://www.cpan.org/authors/id/H/HA/HANENKAMP/Tree-BPTree-%{V_tree
 Source20:     http://www.cpan.org/authors/id/A/AD/ADAMK/Array-Window-%{V_array_window}.tar.gz
 Source21:     http://www.cpan.org/authors/id/B/BB/BBAXTER/Array-Each-%{V_array_each}.tar.gz
 Source22:     http://www.cpan.org/authors/id/P/PE/PEVANS/Scalar-List-Utils-%{V_scalar_list_utils}.tar.gz
-Source23:     http://www.cpan.org/authors/id/A/AD/ADAMK/List-MoreUtils-%{V_list_moreutils}.tar.gz
+Source23:     http://www.cpan.org/authors/id/R/RE/REHSACK/List-MoreUtils-%{V_list_moreutils}.tar.gz
 Source24:     http://www.cpan.org/authors/id/J/JM/JMM/Heap-%{V_heap}.tar.gz
 Source25:     http://www.cpan.org/authors/id/J/JH/JHI/Graph-%{V_graph}.tar.gz
 Source26:     http://www.cpan.org/authors/id/S/ST/STEVAN/Tree-Simple-View-%{V_tree_simple_view}.tar.gz
@@ -288,7 +288,7 @@ PreReq:       perl-module
     }
     prog perl-ds:List-MoreUtils = {
         version   = %{V_list_moreutils}
-        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
+        url       = http://www.cpan.org/authors/id/R/RE/REHSACK/
         regex     = List-MoreUtils-(__VER__)\.tar\.gz
     }
     prog perl-ds:Heap = {
