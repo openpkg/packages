@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                    5.20
+%define       V_perl                    5.22
 %define       V_time_date               2.30
 %define       V_time_hires              1.9721
 %define       V_time_local              1.2300

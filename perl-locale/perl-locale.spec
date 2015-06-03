@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                         5.20
+%define       V_perl                         5.22
 %define       V_i18n_langtags                0.35
 %define       V_encode                       2.73
 %define       V_encode_newlines              0.04

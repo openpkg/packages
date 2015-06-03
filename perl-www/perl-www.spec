@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                                  5.20
+%define       V_perl                                  5.22
 %define       V_libwww_perl                           6.05
 %define       V_lwp_protocol_https                    6.04
 %define       V_uri                                   1.67
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150502
+Release:      20150603
 
 #   package options
 %option       with_curl  no
