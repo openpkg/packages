@@ -4,9 +4,9 @@ the "vendor" area, so make sure it is created the same way the "site"
 area is.
 
 Index: installperl
---- installperl.orig	2014-09-14 13:31:02.000000000 +0200
-+++ installperl	2014-10-02 23:54:34.415111003 +0200
-@@ -192,6 +192,8 @@
+--- installperl.orig	2015-05-13 22:19:29.000000000 +0200
++++ installperl	2015-06-02 23:37:36.418328694 +0200
+@@ -191,6 +191,8 @@
  my $installarchlib = "$opts{destdir}$Config{installarchlib}";
  my $installsitelib = "$opts{destdir}$Config{installsitelib}";
  my $installsitearch = "$opts{destdir}$Config{installsitearch}";
@@ -15,7 +15,7 @@ Index: installperl
  my $installman1dir = "$opts{destdir}$Config{installman1dir}";
  my $man1ext = $Config{man1ext};
  my $libperl = $Config{libperl};
-@@ -333,6 +335,8 @@
+@@ -328,6 +330,8 @@
  mkpath($installarchlib);
  mkpath($installsitelib, $opts{verbose}, 0777) if ($installsitelib);
  mkpath($installsitearch, $opts{verbose}, 0777) if ($installsitearch);
@@ -41,9 +41,9 @@ Port to [Open]Darwin 6.6.2:
    related to the non-standard "__private_extern__" attribute.
 
 Index: hints/darwin.sh
---- hints/darwin.sh.orig	2014-09-14 13:31:02.000000000 +0200
-+++ hints/darwin.sh	2014-10-02 23:54:34.415111003 +0200
-@@ -185,6 +185,20 @@
+--- hints/darwin.sh.orig	2015-05-13 22:19:29.000000000 +0200
++++ hints/darwin.sh	2015-06-02 23:37:36.418328694 +0200
+@@ -200,6 +200,20 @@
     ldflags="${ldflags} -flat_namespace"
     lddlflags="${ldflags} -bundle -undefined suppress"
     ;;
@@ -62,9 +62,9 @@ Index: hints/darwin.sh
 +   esac
 +   ;;
  *) 
-    lddlflags="${ldflags} -bundle -undefined dynamic_lookup"
-    case "$ld" in
-@@ -195,8 +209,7 @@
+    # MACOSX_DEPLOYMENT_TARGET selects the minimum OS level we want to support
+    # https://developer.apple.com/library/mac/documentation/DeveloperTools/Conceptual/cross_development/Configuring/configuring.html
+@@ -212,8 +226,7 @@
  esac
  ldlibpthname='DYLD_LIBRARY_PATH';
  
@@ -74,7 +74,7 @@ Index: hints/darwin.sh
  
  cat > UU/archname.cbu <<'EOCBU'
  # This script UU/archname.cbu will get 'called-back' by Configure 
-@@ -330,3 +343,6 @@
+@@ -352,3 +365,6 @@
  # makefile in the same place.  Since Darwin uses GNU make, this dodges
  # the problem.
  firstmakefile=GNUmakefile;
@@ -82,9 +82,9 @@ Index: hints/darwin.sh
 +usenm='false'
 +
 Index: ext/DynaLoader/dl_dyld.xs
---- ext/DynaLoader/dl_dyld.xs.orig	2014-09-14 13:31:01.000000000 +0200
-+++ ext/DynaLoader/dl_dyld.xs	2014-10-02 23:54:34.415111003 +0200
-@@ -47,7 +47,13 @@
+--- ext/DynaLoader/dl_dyld.xs.orig	2015-05-13 22:19:29.000000000 +0200
++++ ext/DynaLoader/dl_dyld.xs	2015-06-02 23:37:36.418328694 +0200
+@@ -48,7 +48,13 @@
  
  #undef environ
  #undef bool
@@ -110,8 +110,8 @@ really don't need any more optimization because we are already happy if
 it works at all.
 
 Index: hints/dec_osf.sh
---- hints/dec_osf.sh.orig	2012-05-07 15:40:34.000000000 +0200
-+++ hints/dec_osf.sh	2014-10-02 23:54:34.415111003 +0200
+--- hints/dec_osf.sh.orig	2015-05-13 22:19:29.000000000 +0200
++++ hints/dec_osf.sh	2015-06-02 23:37:36.418328694 +0200
 @@ -73,15 +73,6 @@
  *)            if $test "X$optimize" = "X$undef"; then
                        lddlflags="$lddlflags -msym"
@@ -148,32 +148,12 @@ Index: Configure
 
 -----------------------------------------------------------------------------
 
-Security Fix (CVE-2005-3962, OpenPKG-SA-2005.025-perl)
-
-Index: sv.c
---- sv.c.orig	2014-09-14 13:31:05.000000000 +0200
-+++ sv.c	2014-10-02 23:54:34.475509979 +0200
-@@ -10859,7 +10859,10 @@
- 	if ( (width = expect_number(&q)) ) {
- 	    if (*q == '$') {
- 		++q;
--		efix = width;
-+		if (width > PERL_INT_MAX)
-+		    efix = PERL_INT_MAX;
-+		else
-+		    efix = width;
- 	    } else {
- 		goto gotwidth;
- 	    }
-
------------------------------------------------------------------------------
-
 Do not use -fstack-protector as it causes too much portability issues.
 
 Index: Configure
---- Configure.orig	2014-09-14 13:30:59.000000000 +0200
-+++ Configure	2014-10-02 23:57:28.814228661 +0200
-@@ -5358,17 +5358,6 @@
+--- Configure.orig	2015-06-02 23:37:36.458336000 +0200
++++ Configure	2015-06-02 23:39:18.748316375 +0200
+@@ -5439,24 +5439,6 @@
  		;;
  	esac
  
@@ -184,19 +164,32 @@ Index: Configure
 -	# as that way the compiler can do the right implementation dependant
 -	# thing. (NWC)
 -	case "$gccversion" in
--	?*)	set stack-protector -fstack-protector
+-	?*)	set stack-protector-strong -fstack-protector-strong
 -		eval $checkccflag
+-		case "$dflt" in
+-		*-fstack-protector-strong*) ;; # It got added.
+-		*) # Try the plain/older -fstack-protector.
+-		   set stack-protector -fstack-protector
+-		   eval $checkccflag
+-		   ;;
+-		esac
 -		;;
 -	esac
  	;;
  esac
  
-@@ -5507,15 +5496,6 @@
+@@ -5595,21 +5577,6 @@
  	;;
  *) dflt="$ldflags";;
  esac
 -# See note above about -fstack-protector
 -case "$ccflags" in
+-*-fstack-protector-strong*)
+-	case "$dflt" in
+-	*-fstack-protector-strong*) ;; # Don't add it again
+-	*) dflt="$dflt -fstack-protector-strong" ;;
+-	esac
+-	;;
 -*-fstack-protector*)
 -	case "$dflt" in
 -	*-fstack-protector*) ;; # Don't add it again
@@ -207,11 +200,17 @@ Index: Configure
  
  : Try to guess additional flags to pick up local libraries.
  for thislibdir in $libpth; do
-@@ -8292,15 +8272,6 @@
+@@ -8495,21 +8462,6 @@
  	    ''|' ') dflt='none' ;;
  	esac
  
 -	case "$ldflags" in
+-	    *-fstack-protector-strong*)
+-		case "$dflt" in
+-		    *-fstack-protector-strong*) ;; # Don't add it again
+-		    *) dflt="$dflt -fstack-protector-strong" ;;
+-		esac
+-		;;
 -	    *-fstack-protector*)
 -		case "$dflt" in
 -		    *-fstack-protector*) ;; # Don't add it again
@@ -229,9 +228,9 @@ Index: Configure
 Make sure we install into <prefix>/lib/perl/ and not <prefix>/lib/perl5/
 
 Index: Configure
---- Configure.orig	2014-09-14 13:30:59.000000000 +0200
-+++ Configure	2014-10-02 23:57:28.814228661 +0200
-@@ -1793,7 +1793,7 @@
+--- Configure.orig	2015-06-02 23:37:36.458336000 +0200
++++ Configure	2015-06-02 23:39:18.748316375 +0200
+@@ -1860,7 +1860,7 @@
  touch posthint.sh
  
  : set package name
@@ -242,33 +241,13 @@ Index: Configure
  case "`echo AbyZ | tr '[:lower:]' '[:upper:]' 2>/dev/null`" in
 
 -----------------------------------------------------------------------------
- 
-http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0976
-    Multiple scripts in the perl package in Trustix Secure Linux 1.5
-    through 2.1, and possibly other operating systems, allows local
-    users to overwrite files via a symlink attack on temporary files.
-
-Index: cpan/CGI/lib/CGI/Cookie.pm
---- cpan/CGI/lib/CGI/Cookie.pm.orig	2014-09-14 13:31:00.000000000 +0200
-+++ cpan/CGI/lib/CGI/Cookie.pm	2014-10-02 23:54:34.564955702 +0200
-@@ -465,7 +465,7 @@
- You may also retrieve cookies that were stored in some external
- form using the parse() class method:
- 
--       $COOKIES = `cat /usr/tmp/Cookie_stash`;
-+       $COOKIES = `cat /var/run/www/Cookie_stash`;
-        %cookies = CGI::Cookie->parse($COOKIES);
- 
- If you are in a mod_perl environment, you can save some overhead by
-
------------------------------------------------------------------------------
 
 Linking against just libgdbm_compat under at least SUSE fails
 because it also needs libgdbm (which Perl doesn't pick up, too)
 
 Index: hints/linux.sh
---- hints/linux.sh.orig	2014-10-02 23:54:34.574592000 +0200
-+++ hints/linux.sh	2014-10-02 23:58:42.604366653 +0200
+--- hints/linux.sh.orig	2015-05-13 22:19:29.000000000 +0200
++++ hints/linux.sh	2015-06-02 23:37:40.338319434 +0200
 @@ -61,7 +61,9 @@
  echo $libs
  if echo " $libswanted " | grep -q ' gdbm '; then
