@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                     5.20
+%define       V_perl                     5.22
 %define       V_apache_authcookie        3.22
 %define       V_apache_authcookiedbi     2.17
 %define       V_apache_admin_config      0.94
@@ -49,7 +49,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20141003
+Release:      20150603
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MS/MSCHOUT/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
