@@ -1,6 +1,6 @@
 #!/bin/sh
 
-if [ -f $HOME/.foprc ] ; then 
+if [ -f $HOME/.foprc ] ; then
     . $HOME/.foprc
 fi
 

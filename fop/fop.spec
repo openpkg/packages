@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      1.1
-Release:      20121021
+Version:      2.0
+Release:      20150603
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xmlgraphics/fop/binaries/fop-%{version}-bin.tar.gz
@@ -68,14 +68,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/fop \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fop/conf \
-        $RPM_BUILD_ROOT%{l_prefix}/share/fop/conf
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fop/conf
     %{l_shtool} install -c -m 644 \
         build/*.jar lib/*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/fop/
-    %{l_shtool} install -c -m 644 \
-        docs/*.pdf \
-        $RPM_BUILD_ROOT%{l_prefix}/share/fop/
     %{l_shtool} install -c -m 644 \
         conf/* $RPM_BUILD_ROOT%{l_prefix}/etc/fop/conf/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -83,8 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/bin/fop
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/fop/conf/*' \
-        '%doc %{l_prefix}/share/fop/*.pdf'
+        '%config %{l_prefix}/etc/fop/conf/*'
 
 %files -f files
 
