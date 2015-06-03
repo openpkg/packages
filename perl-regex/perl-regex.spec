@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                     5.20
+%define       V_perl                     5.22
 %define       V_re_engine_plugin         0.05
 %define       V_re_engine_posix          0.05
 %define       V_re_engine_pcre           0.17
