@@ -1,16 +1,16 @@
 Index: pango.pc.in
---- pango.pc.in.orig	2011-11-22 20:02:36.000000000 +0100
-+++ pango.pc.in	2013-10-20 10:56:20.507847061 +0200
-@@ -11,4 +11,4 @@
+--- pango.pc.in.orig	2015-06-04 23:57:44.631124000 +0200
++++ pango.pc.in	2015-06-04 23:58:04.181254405 +0200
+@@ -9,4 +9,4 @@
  Requires: glib-2.0 gobject-2.0
- Requires.private: gmodule-no-export-2.0
- Libs: -L${libdir} -lpango-@PANGO_API_VERSION@ @PKGCONFIG_MATH_LIBS@
+ Libs: -L${libdir} -lpango-@PANGO_API_VERSION@
+ Libs.private: -lm
 -Cflags: -I${includedir}/pango-1.0
 +Cflags: -I${includedir}/pango-1.0 -I${includedir}
 Index: pango/Makefile.in
---- pango/Makefile.in.orig	2013-09-23 12:42:19.000000000 +0200
-+++ pango/Makefile.in	2013-10-20 10:56:20.507847061 +0200
-@@ -806,7 +806,7 @@
+--- pango/Makefile.in.orig	2015-05-27 20:07:49.000000000 +0200
++++ pango/Makefile.in	2015-06-04 23:58:40.511137672 +0200
+@@ -794,7 +794,7 @@
  	$(X_CFLAGS)
  
  BUILT_SOURCES = pango-enum-types.h pango-enum-types.c pango-features.h
@@ -19,13 +19,12 @@ Index: pango/Makefile.in
  @OS_WIN32_FALSE@libm = -lm
  
  # ------------------- libpango -------------------
-@@ -950,12 +950,7 @@
+@@ -936,11 +936,7 @@
  	$(am__append_12)
  libpangoxft_1_0_la_LIBADD = \
  	libpangoft2-$(PANGO_API_VERSION).la	\
 -	libpango-$(PANGO_API_VERSION).la	\
 -	$(GLIB_LIBS)				\
--	$(X_LIBS)				\
 -	$(XFT_LIBS)				\
 -	$(FREETYPE_LIBS)			\
 -	$(libm)
@@ -33,20 +32,9 @@ Index: pango/Makefile.in
  
  libpangoxft_1_0_la_DEPENDENCIES = libpangoft2-$(PANGO_API_VERSION).la \
  	libpango-$(PANGO_API_VERSION).la $(am__append_13)
-Index: pango/querymodules.c
---- pango/querymodules.c.orig	2013-01-08 03:06:51.000000000 +0100
-+++ pango/querymodules.c	2013-10-20 10:56:20.517876687 +0200
-@@ -259,7 +259,6 @@
- 	path = pango_config_key_get ("Pango/ModulesPath");
-       if (!path)
- 	path = g_build_filename (pango_get_lib_subdirectory (),
--				 MODULE_VERSION,
- 				 "modules",
- 				 NULL);
- 
 Index: pangoft2.pc.in
---- pangoft2.pc.in.orig	2012-09-15 00:15:25.000000000 +0200
-+++ pangoft2.pc.in	2013-10-20 10:56:20.517876687 +0200
+--- pangoft2.pc.in.orig	2015-05-27 18:28:18.000000000 +0200
++++ pangoft2.pc.in	2015-06-04 23:57:44.631124360 +0200
 @@ -9,4 +9,4 @@
  Requires: pango freetype2 fontconfig
  Requires.private: harfbuzz
@@ -54,8 +42,8 @@ Index: pangoft2.pc.in
 -Cflags: -I${includedir}/pango-1.0
 +Cflags: -I${includedir}/pango-1.0 -I${includedir}
 Index: pangoxft.pc.in
---- pangoxft.pc.in.orig	2011-08-16 03:11:08.000000000 +0200
-+++ pangoxft.pc.in	2013-10-20 10:56:20.517876687 +0200
+--- pangoxft.pc.in.orig	2015-05-27 18:28:18.000000000 +0200
++++ pangoxft.pc.in	2015-06-04 23:57:44.631124360 +0200
 @@ -8,4 +8,4 @@
  Version: @VERSION@
  Requires: pango pangoft2 xft
