@@ -24,7 +24,7 @@
 #   package information
 Name:         tmux
 Summary:      Terminal Multiplexer
-URL:          http://tmux.sourceforge.net/
+URL:          https://github.com/tmux/tmux
 Vendor:       Nicholas Marriott
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,18 +32,18 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      2.0
-Release:      20150507
+Release:      20150604
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/tmux/tmux-%{version}.tar.gz
+Source0:      https://github.com/tmux/tmux/archive/%{version}.tar.gz
 Source1:      tmux.conf
 Source2:      tmux-session.sh
 Source3:      tmux-session.1
 Patch0:       tmux.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  libevent
 PreReq:       libevent
 
@@ -56,8 +56,8 @@ PreReq:       libevent
 %track
     prog tmux = {
         version   = %{version}
-        url       = http://tmux.sourceforge.net/
-        regex     = tmux-(__VER__)\.tar\.gz
+        url       = https://github.com/tmux/tmux/releases
+        regex     = (\d+(?:\.\d+)+)\.tar\.gz
     }
 
 %prep
@@ -65,6 +65,7 @@ PreReq:       libevent
     %patch -p0
 
 %build
+    sh autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -Wno-pointer-sign" \
     CPPFLAGS="%{l_cppflags}" \
