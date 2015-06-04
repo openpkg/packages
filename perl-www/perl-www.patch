@@ -1,6 +1,30 @@
+Index: CGI-Application-Plugin-DBH-4.01/Build.PL
+--- CGI-Application-Plugin-DBH-4.01/Build.PL.orig	2013-01-19 04:44:56.000000000 +0100
++++ CGI-Application-Plugin-DBH-4.01/Build.PL	2015-06-04 20:40:04.241560114 +0200
+@@ -6,8 +6,7 @@
+     requires => {
+         'parent'           => 0,
+         'CGI::Application' => 0,
+-        'DBI'              => 0,
+-        'Test::MockObject' => 1.20120301,
++        'DBI'              => 0
+     },
+     configure_requires => { 'Module::Build' => 0.40 },
+     create_makefile_pl => 'traditional',
+Index: CGI-Application-Plugin-DBH-4.01/Makefile.PL
+--- CGI-Application-Plugin-DBH-4.01/Makefile.PL.orig	2013-01-19 04:44:56.000000000 +0100
++++ CGI-Application-Plugin-DBH-4.01/Makefile.PL	2015-06-04 20:40:04.241560114 +0200
+@@ -8,7 +8,6 @@
+   'EXE_FILES' => [],
+   'VERSION_FROM' => 'lib/CGI/Application/Plugin/DBH.pm',
+   'PREREQ_PM' => {
+-                   'Test::MockObject' => '1.20120301',
+                    'CGI::Application' => 0,
+                    'parent' => 0,
+                    'DBI' => 0
 Index: CGI-GuruMeditation-1.10/GuruMeditation.pm
 --- CGI-GuruMeditation-1.10/GuruMeditation.pm.orig	2006-09-20 14:58:22.000000000 +0200
-+++ CGI-GuruMeditation-1.10/GuruMeditation.pm	2011-02-18 18:24:50.000000000 +0100
++++ CGI-GuruMeditation-1.10/GuruMeditation.pm	2015-06-04 20:40:04.241560114 +0200
 @@ -369,14 +369,13 @@
              }
              if (not $r->bytes_sent) {
@@ -20,7 +44,7 @@ Index: CGI-GuruMeditation-1.10/GuruMeditation.pm
                  $r->exit();
 Index: Embperl-2.3.0/Makefile.PL
 --- Embperl-2.3.0/Makefile.PL.orig	2007-09-29 13:05:56.000000000 +0200
-+++ Embperl-2.3.0/Makefile.PL	2011-02-18 18:23:45.000000000 +0100
++++ Embperl-2.3.0/Makefile.PL	2015-06-04 20:40:04.241560114 +0200
 @@ -625,7 +625,7 @@
  $base = $ENV{'ProgramFiles'} if ($win32) ;
  
@@ -41,7 +65,7 @@ Index: Embperl-2.3.0/Makefile.PL
      'dist'         => { COMPRESS => 'gzip', SUFFIX => 'gz'},
 Index: Embperl-2.3.0/driver/epxalan.MAKEPL
 --- Embperl-2.3.0/driver/epxalan.MAKEPL.orig	2005-10-26 00:16:36.000000000 +0200
-+++ Embperl-2.3.0/driver/epxalan.MAKEPL	2011-02-18 18:23:45.000000000 +0100
++++ Embperl-2.3.0/driver/epxalan.MAKEPL	2015-06-04 20:40:04.241560114 +0200
 @@ -8,7 +8,7 @@
  
  if (!$win32)
@@ -51,27 +75,15 @@ Index: Embperl-2.3.0/driver/epxalan.MAKEPL
  
      if (!$path || $path eq '.')
          {
-Index: CGI-Application-Plugin-DBH-4.01/Makefile.PL
---- CGI-Application-Plugin-DBH-4.01/Makefile.PL.orig	2013-01-19 04:44:56.000000000 +0100
-+++ CGI-Application-Plugin-DBH-4.01/Makefile.PL	2013-03-12 23:12:09.425676110 +0100
-@@ -8,7 +8,6 @@
-   'EXE_FILES' => [],
-   'VERSION_FROM' => 'lib/CGI/Application/Plugin/DBH.pm',
-   'PREREQ_PM' => {
--                   'Test::MockObject' => '1.20120301',
-                    'CGI::Application' => 0,
-                    'parent' => 0,
-                    'DBI' => 0
-Index: CGI-Application-Plugin-DBH-4.01/Build.PL
---- CGI-Application-Plugin-DBH-4.01/Build.PL.orig	2013-03-12 23:13:32.744996169 +0100
-+++ CGI-Application-Plugin-DBH-4.01/Build.PL	2013-03-12 23:14:17.870634514 +0100
-@@ -6,8 +6,7 @@
-     requires => {
-         'parent'           => 0,
-         'CGI::Application' => 0,
--        'DBI'              => 0,
--        'Test::MockObject' => 1.20120301,
-+        'DBI'              => 0
-     },
-     configure_requires => { 'Module::Build' => 0.40 },
-     create_makefile_pl => 'traditional',
+Index: Embperl-2.3.0/epnames.h
+--- Embperl-2.3.0/epnames.h.orig	2006-04-08 14:28:15.000000000 +0200
++++ Embperl-2.3.0/epnames.h	2015-06-04 20:40:56.281090278 +0200
+@@ -325,7 +325,7 @@
+ #define sv_count PL_sv_count
+ #endif
+ #ifndef sv_objcount
+-#define sv_objcount PL_sv_objcount
++#define sv_objcount 0
+ #endif
+ #ifndef op_mask
+ #define op_mask PL_op_mask
