@@ -35,14 +35,14 @@ Version:      2.0
 Release:      20150604
 
 #   list of sources
-Source0:      https://github.com/tmux/tmux/archive/%{version}.tar.gz
+Source0:      https://github.com/tmux/tmux/releases/download/%{version}/tmux-%{version}.tar.gz
 Source1:      tmux.conf
 Source2:      tmux-session.sh
 Source3:      tmux-session.1
 Patch0:       tmux.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, automake, autoconf, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
 PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  libevent
 PreReq:       libevent
@@ -65,7 +65,6 @@ PreReq:       libevent
     %patch -p0
 
 %build
-    sh autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -Wno-pointer-sign" \
     CPPFLAGS="%{l_cppflags}" \
