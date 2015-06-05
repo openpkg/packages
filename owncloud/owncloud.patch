@@ -1,6 +1,6 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2015-02-07 03:31:54.000000000 +0100
-+++ owncloud/config/config.sample.php	2015-02-09 22:01:26.455522657 +0100
+--- owncloud/config/config.sample.php.orig	2015-04-23 21:57:47.000000000 +0200
++++ owncloud/config/config.sample.php	2015-06-05 11:42:42.485118957 +0200
 @@ -83,7 +83,7 @@
   * directory. The SQLite database is also stored here, when you use SQLite. (SQLite is
   * available only in ownCloud Community Edition)
@@ -10,7 +10,16 @@ Index: owncloud/config/config.sample.php
  
  /**
   * The current version number of your ownCloud installation. This is set up
-@@ -574,7 +574,7 @@
+@@ -141,7 +141,7 @@
+  * encryption in MySQL.
+  */
+ 'dbdriveroptions' => array(
+-	PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem',
++    /* PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem', */
+ ),
+ 
+ /**
+@@ -575,7 +575,7 @@
   */
  'apps_paths' => array(
  	array(
