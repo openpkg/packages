@@ -40,6 +40,7 @@
 %define       V_file_temp           0.23
 %define       V_file_remove         1.52
 %define       V_file_rename         0.20
+%define       V_file_slurp          9999.19
 %define       V_freezethaw          0.5001
 %define       V_authen_sasl         2.15
 %define       V_authen_pam          0.16
@@ -73,7 +74,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150603
+Release:      20150605
 
 #   package options
 %option       with_pam   no
@@ -117,6 +118,7 @@ Source34:     http://www.cpan.org/authors/id/R/RM/RMBARKER/File-Rename-%{V_file_
 Source35:     http://www.cpan.org/authors/id/L/LE/LEAKIN/File-Rsync-%{V_file_rsync}.tar.gz
 Source36:     http://www.cpan.org/authors/id/G/GR/GRIAN/Storable-AMF-%{V_storable_amf}.tar.gz
 Source37:     http://www.cpan.org/authors/id/P/PE/PETDANCE/File-Next-%{V_file_next}.tar.gz
+Source38:     http://www.cpan.org/authors/id/U/UR/URI/File-Slurp-%{V_file_slurp}.tar.gz
 Patch0:       perl-sys.patch
 
 #   build information
@@ -169,6 +171,7 @@ PreReq:       PAM
     - File::Rsync (%{V_file_rsync})
     - Storable::AMF (%{V_storable_amf})
     - File::Next (%{V_file_next})
+    - File::Slurp (%{V_file_slurp})
 
 %track
     prog perl-sys:Archive-Tar = {
@@ -361,6 +364,11 @@ PreReq:       PAM
         url       = http://www.cpan.org/authors/id/P/PE/PETDANCE/
         regex     = File-Next-(__VER__)\.tar\.gz
     }
+    prog perl-sys:File-Slurp = {
+        version   = %{V_file_slurp}
+        url       = http://www.cpan.org/authors/id/U/UR/URI/
+        regex     = File-Slurp-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -401,13 +409,14 @@ PreReq:       PAM
     %setup -q -T -D -a 35
     %setup -q -T -D -a 36
     %setup -q -T -D -a 37
+    %setup -q -T -D -a 38
     %patch -p0
 
 %build
     %{l_shtool} subst \
+        -e 's;/usr/local/bin/ssh;%{l_prefix}/bin/ssh;' \
         -e 's;/usr/local/bin/rsync;%{l_prefix}/bin/rsync;' \
-        -e 's;<STDIN>;"";' \
-        File-Rsync-*/makepm.PL
+        File-Rsync-*/Rsync.pm
 
 %install
     %{l_prefix}/bin/perl-openpkg prepare
@@ -455,6 +464,7 @@ PreReq:       PAM
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE36} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE37} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE38} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
