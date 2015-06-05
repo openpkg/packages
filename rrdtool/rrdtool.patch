@@ -1,6 +1,6 @@
 Index: RRDTool-OO-0.36/Makefile.PL
 --- RRDTool-OO-0.36/Makefile.PL.orig	2014-05-07 08:37:16.000000000 +0200
-+++ RRDTool-OO-0.36/Makefile.PL	2015-04-18 10:21:44.569099661 +0200
++++ RRDTool-OO-0.36/Makefile.PL	2015-06-05 10:22:52.711155410 +0200
 @@ -10,52 +10,12 @@
      }
  };
@@ -55,8 +55,8 @@ Index: RRDTool-OO-0.36/Makefile.PL
                           Storable      => 0,
                           }, # e.g., Module::Name => 1.1
 Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
---- RRDTool-OO-0.36/lib/RRDTool/OO.pm.orig	2014-07-20 09:08:45.000000000 +0200
-+++ RRDTool-OO-0.36/lib/RRDTool/OO.pm	2015-04-18 10:21:44.579116297 +0200
+--- RRDTool-OO-0.36/lib/RRDTool/OO.pm.orig	2015-05-13 08:21:50.000000000 +0200
++++ RRDTool-OO-0.36/lib/RRDTool/OO.pm	2015-06-05 10:22:52.711155410 +0200
 @@ -7,7 +7,6 @@
  use RRDs;
  use Storable;
@@ -65,7 +65,7 @@ Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
  
  our $VERSION = '0.36';
  
-@@ -205,7 +204,7 @@
+@@ -209,7 +208,7 @@
          # Check if we got all mandatory parameters
      for(@{$ref->{mandatory}}) {
          if(! exists $options_hash{$_}) {
@@ -74,7 +74,7 @@ Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
                  "Mandatory parameter '$_' not set " .
                  "in $method() (@{[%mandatory]}) (@$options)");
          }
-@@ -217,7 +216,7 @@
+@@ -221,7 +220,7 @@
          for(keys %options_hash) {
              if(! exists $optional{$_} and
                 ! exists $mandatory{$_}) {
@@ -84,9 +84,9 @@ Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
              }
          }
 Index: bindings/perl-shared/Makefile.PL
---- bindings/perl-shared/Makefile.PL.orig	2015-04-18 10:21:44.579116000 +0200
-+++ bindings/perl-shared/Makefile.PL	2015-04-18 10:48:14.329021313 +0200
-@@ -27,35 +27,7 @@
+--- bindings/perl-shared/Makefile.PL.orig	2015-04-20 16:12:18.000000000 +0200
++++ bindings/perl-shared/Makefile.PL	2015-06-05 10:23:44.971339036 +0200
+@@ -27,47 +27,19 @@
  		) : ()
  	);
  }else{
@@ -123,9 +123,24 @@ Index: bindings/perl-shared/Makefile.PL
  
  	WriteMakefile(
  		'NAME'         => 'RRDs',
+ 		'VERSION_FROM' => 'RRDs.pm', # finds $VERSION
+ 		'DEFINE'	   => "-DPERLPATCHLEVEL=$Config{PATCHLEVEL}",
+-		'INC'          => "-I${TOP_BUILDDIR}/src -I${TOP_SRCDIR}/src",
++		'INC'          => "-I$ENV{TOP_BUILDDIR}/src -I$ENV{TOP_SRCDIR}/src",
+ 		# Perl will figure out which one is valid
+ 		#'dynamic_lib'  => {'OTHERLDFLAGS' => "$librrd -lm"},
+-		'depend'       => {'RRDs.c' => "${TOP_BUILDDIR}/src/librrd.la"},
++		'depend'       => {'RRDs.c' => "$ENV{TOP_BUILDDIR}/src/librrd.la"},
+ 		'LDFROM'       => '$(OBJECT) '.$librrd, 
+ 		'realclean'    => {FILES => 't/demo?.rrd t/demo?.png' },
+-		($^O eq 'darwin') ? ( 'LDDLFLAGS'    => "-L${TOP_BUILDDIR}/src/.libs/ $Config{lddlflags}" ) : ()
++		($^O eq 'darwin') ? ( 'LDDLFLAGS'    => "-L$ENV{TOP_BUILDDIR}/src/.libs/ $Config{lddlflags}" ) : ()
+ 	);
+ }
+ 
 Index: bindings/python/setup.py
---- bindings/python/setup.py.orig	2015-04-18 10:21:44.579116000 +0200
-+++ bindings/python/setup.py	2015-04-18 10:48:30.839781200 +0200
+--- bindings/python/setup.py.orig	2015-04-20 16:12:18.000000000 +0200
++++ bindings/python/setup.py	2015-06-05 10:22:52.711155410 +0200
 @@ -51,7 +51,7 @@
            Extension(
              "rrdtoolmodule",
@@ -136,8 +151,8 @@ Index: bindings/python/setup.py
              include_dirs=[ os.path.join(TOP_BUILDDIR, 'src'),
                             os.path.join(TOP_SRCDIR, 'src') ],
 Index: configure
---- configure.orig	2015-04-16 18:03:57.000000000 +0200
-+++ configure	2015-04-18 10:49:08.059089241 +0200
+--- configure.orig	2015-04-30 10:15:16.000000000 +0200
++++ configure	2015-06-05 10:22:52.721118059 +0200
 @@ -19353,7 +19353,7 @@
    $as_echo_n "(cached) " >&6
  else
@@ -205,8 +220,8 @@ Index: configure
  
  save_CPPFLAGS="$CPPFLAGS"
 Index: src/rrd_open.c
---- src/rrd_open.c.orig	2015-04-16 18:41:14.000000000 +0200
-+++ src/rrd_open.c	2015-04-18 10:21:44.609137222 +0200
+--- src/rrd_open.c.orig	2015-05-01 10:45:47.000000000 +0200
++++ src/rrd_open.c	2015-06-05 10:22:52.721118059 +0200
 @@ -361,7 +361,7 @@
  #endif
      if (rdwr & RRD_CREAT)

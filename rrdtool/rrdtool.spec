@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20150517
+Release:      20150605
 
 #   package options
 %option       with_perl        no
@@ -134,6 +134,8 @@ PreReq:       python
 
     #   build Perl part
 %if "%{with_perl}" == "yes"
+    export TOP_SRCDIR=`pwd`
+    export TOP_BUILDDIR=`pwd`
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-piped  configure build
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-shared configure build
@@ -153,6 +155,8 @@ PreReq:       python
 
     #   install Perl part
 %if "%{with_perl}" == "yes"
+    export TOP_SRCDIR=`pwd`
+    export TOP_BUILDDIR=`pwd`
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-piped  install
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-shared install
     %{l_prefix}/bin/perl-openpkg -d RRDTool-OO-%{V_rrdtool_oo} install
