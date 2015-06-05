@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      20141214
-Release:      20141214
+Version:      20150605
+Release:      20150605
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/csync/csync-%{version}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/csync/csync-%{version}.tar.xz
 Patch0:       csync.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  log4c, check, sqlite, iniparser, libsmbclient, argp, libssh2
 PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp, libssh2
 
