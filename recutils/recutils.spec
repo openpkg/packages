@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.7
-Release:      20140327
+Release:      20150606
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/recutils/recutils-%{version}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog recutils = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/recutils/
-        regex     = (\d+\.\d+\.\d+)
+        regex     = recutil-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
