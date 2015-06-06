@@ -32,12 +32,13 @@ Class:        BASE
 Group:        Web
 License:      Artistic/GPL
 Version:      2.0.8
-Release:      20130520
+Release:      20150606
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/P/PH/PHRED/mod_perl-%{version}.tar.gz
 Source1:      apache-perl.pl
 Source2:      apache-perl.conf
+Patch0:       apache-perl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
@@ -69,6 +70,7 @@ PreReq:       apache, perl
 
 %prep
     %setup -q -n mod_perl-%{version}
+    %patch -p0
 
 %build
     #   configure toolkit
