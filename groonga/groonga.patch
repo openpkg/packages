@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2015-04-29 08:55:04.411682000 +0200
-+++ configure	2015-04-29 08:56:40.781700750 +0200
-@@ -6922,7 +6922,7 @@
+--- configure.orig	2015-05-28 19:39:24.243573000 +0200
++++ configure	2015-06-06 20:10:18.475113560 +0200
+@@ -6923,7 +6923,7 @@
  TEST_CXXFLAGS=""
  NO_STRICT_ALIASING_CFLAGS=""
  NO_FLOAT_EQUAL_CFLAGS=""
@@ -10,3 +10,16 @@ Index: configure
  
  
  
+Index: src/groonga_benchmark.c
+--- src/groonga_benchmark.c.orig	2015-05-25 03:18:03.478907000 +0200
++++ src/groonga_benchmark.c	2015-06-06 20:17:28.055111088 +0200
+@@ -33,9 +33,7 @@
+ #ifdef HAVE_SYS_SOCKET_H
+ #include <sys/socket.h>
+ #endif /* HAVE_SYS_SOCKET_H */
+-#ifdef HAVE_NETINET_IN_H
+ #include <netinet/in.h>
+-#endif /* HAVE_NETINET_IN_H */
+ 
+ #include <grn_str.h>
+ #include <grn_com.h>
