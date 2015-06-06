@@ -29,7 +29,7 @@
 %define       V_uri_fetch                             0.09
 %define       V_uri_find                              20140709
 %define       V_uri_find_simple                       1.03
-%define       V_cgi                                   3.50
+%define       V_cgi                                   4.20
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
 %define       V_cgi_simple                            1.113
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150604
+Release:      20150606
 
 #   package options
 %option       with_curl  no
@@ -115,7 +115,7 @@ Release:      20150604
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/E/ET/ETHER/URI-%{V_uri}.tar.gz
 Source1:      http://www.cpan.org/authors/id/G/GA/GAAS/libwww-perl-%{V_libwww_perl}.tar.gz
-Source2:      http://www.cpan.org/authors/id/L/LD/LDS/CGI.pm-%{V_cgi}.tar.gz
+Source2:      http://www.cpan.org/authors/id/L/LE/LEEJO/CGI-%{V_cgi}.tar.gz
 Source3:      http://www.cpan.org/authors/id/T/TM/TMTM/CGI-Untaint-%{V_cgi_untaint}.tar.gz
 Source4:      http://www.cpan.org/authors/id/C/CC/CCWALLACE/CGI-Auth-%{V_cgi_auth}.tar.gz
 Source5:      http://www.cpan.org/authors/id/A/AN/ANDYA/CGI-Simple-%{V_cgi_simple}.tar.gz
@@ -409,10 +409,10 @@ PreReq:       curl
         url       = http://www.cpan.org/authors/id/L/LE/LEOCHARRE/
         regex     = CGI-PathRequest-(__VER__)\.tar\.gz
     }
-    prog perl-www:CGI.pm = {
+    prog perl-www:CGI = {
         version   = %{V_cgi}
-        url       = http://www.cpan.org/authors/id/L/LD/LDS/
-        regex     = CGI.pm-(3\.\d\d)\.tar\.gz
+        url       = http://www.cpan.org/authors/id/L/LE/LEEJO/
+        regex     = CGI-(\d+\.\d+)\.tar\.gz
     }
     prog perl-www:FCGI = {
         version   = %{V_fcgi}
