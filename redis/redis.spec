@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.0.1
-%define       V_dist 3.0.1
+%define       V_opkg 3.0.2
+%define       V_dist 3.0.2
 
 #   package information
 Name:         redis
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20150506
+Release:      20150606
 
 #   list of sources
 Source0:      http://download.redis.io/releases/redis-%{V_dist}.tar.gz
