@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist    1.6
-%define       V_subdir  cbeb7d8a4880
+%define       V_dist    1.7
+%define       V_subdir  8425278def1e
 
 #   package information
 Name:         x265
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_dist}
-Release:      20150408
+Release:      20150607
 
 #   list of sources
 Source0:      https://bitbucket.org/multicoreware/x265/get/%{V_dist}.tar.gz
