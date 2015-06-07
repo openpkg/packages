@@ -21,30 +21,25 @@
 ##  SUCH DAMAGE.
 ##
 
-#   packaqge version
-%define       V_groovy 2.4.3
-%define       V_gant   1.9.10
-
 #   package information
 Name:         groovy
 Summary:      Groovy Java Scripting Language
-URL:          http://groovy.codehaus.org/
+URL:          http://www.groovy-lang.org/
 Vendor:       Codehaus
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD-style
-Version:      %{V_groovy}
-Release:      20150326
+Version:      2.4.3
+Release:      20150607
 
 #   list of sources
-Source0:      http://dl.bintray.com/groovy/maven/groovy-binary-%{V_groovy}.zip
-Source1:      http://dist.codehaus.org/gant/distributions/gant-%{V_gant}.zip
+Source0:      http://dl.bintray.com/groovy/maven/groovy-binary-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20140101, infozip
+PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK
 
 %description
     Groovy is an agile and dynamic scripting language for the Java
@@ -56,14 +51,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %track
     prog groovy = {
-        version   = %{V_groovy}
-        url       = http://groovy.codehaus.org/Download
+        version   = %{version}
+        url       = http://www.groovy-lang.org/download.html
         regex     = groovy-binary-(\d+\.\d+(\.\d+)*)\.zip
-    }
-    prog groovy:gant = {
-        version   = %{V_gant}
-        url       = http://gant.codehaus.org/Prepackaged+Distributions
-        regex     = gant-(\d+\.\d+\.\d+)\.zip
     }
 
 %prep
@@ -71,7 +61,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     ( cd ..
     %{l_prefix}/bin/unzip -q -x %{SOURCE0}
     ) || exit $?
-    %{l_prefix}/bin/unzip -q -x %{SOURCE1}
 
 %build
 
@@ -79,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/groovy
-    for program in grok groovy groovyConsole groovyc groovysh java2groovy gant; do
+    for program in grok groovy groovyConsole groovyc groovysh java2groovy; do
         ( echo "#!/bin/sh"
           echo "eval \`JAVA_PLATFORM=\"sun-jdk\" %{l_prefix}/bin/java-toolkit -e\`"
           echo "GROOVY_HOME=\"%{l_prefix}/libexec/groovy\"; export GROOVY_HOME"
@@ -91,10 +80,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     rm -f bin/*.bat bin/*cygwin*
     cp -rp bin conf embeddable lib \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/groovy/
-    %{l_shtool} install -c -m 755 \
-        gant-*/bin/gant $RPM_BUILD_ROOT%{l_prefix}/libexec/groovy/bin/
-    %{l_shtool} install -c -m 644 \
-        gant-*/lib/* $RPM_BUILD_ROOT%{l_prefix}/libexec/groovy/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
