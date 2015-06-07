@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.57.0
-%define       V_dist       1_57_0
+%define       V_openpkg    1.58.0
+%define       V_dist       1_58_0
 
 #   package information
 Name:         boost
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20150210
+Release:      20150607
 
 #   package options
 %option       with_debug     yes
@@ -46,7 +46,7 @@ Release:      20150210
 %option       with_bzip2     yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
+Source0:      http://download.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
 Patch0:       boost.patch
 
 #   build information
