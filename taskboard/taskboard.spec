@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      0.2.7
-Release:      20150111
+Version:      0.3.0
+Release:      20150607
 
 #   list of sources
 Source0:      https://github.com/kiswa/TaskBoard/archive/v%{version}.tar.gz
