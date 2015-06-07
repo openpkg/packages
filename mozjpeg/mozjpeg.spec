@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      3.0
-Release:      20150103
+Version:      3.1
+Release:      20150607
 
 #   list of sources
-Source0:      https://github.com/mozilla/mozjpeg/archive/v%{version}.tar.gz
+Source0:      https://github.com/mozilla/mozjpeg/releases/download/v%{version}/mozjpeg-%{version}-release-source.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, nasm, automake, autoconf, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, nasm
 PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
@@ -51,14 +51,13 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog mozjpeg = {
         version   = %{version}
         url       = https://github.com/mozilla/mozjpeg/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = mozjpeg-(__VER__)-release-source\.tar\.gz
     }
 
 %prep
-    %setup -q -n mozjpeg-%{version}
+    %setup -q -n mozjpeg
 
 %build
-    autoreconf -fiv
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
