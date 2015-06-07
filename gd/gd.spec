@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.1.0
-Release:      20150103
+Version:      2.1.1
+Release:      20150607
 
 #   package options
 %option       with_fontconfig  no
