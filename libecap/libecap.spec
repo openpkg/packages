@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      1.0.0
-Release:      20130920
+Version:      1.0.1
+Release:      20150611
 
 #   list of sources
 Source0:      http://www.measurement-factory.com/tmp/ecap/libecap-%{version}.tar.gz
