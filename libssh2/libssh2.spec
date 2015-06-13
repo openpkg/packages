@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libssh2    1.5.0
+%define       V_libssh2    1.6.0
 %define       V_libssh_dir 0.5
 %define       V_libssh     0.5.3
 
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20150311
+Release:      20150613
 
 #   package options
 %option       with_perl  no
