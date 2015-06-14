@@ -31,36 +31,35 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Open Source
-Version:      2.4.1
-Release:      20150515
+Version:      3.0.5
+Release:      20150614
 
 #   list of sources
-Source0:      https://github.com/rse/typopro/archive/%{version}.tar.gz
+Source0:      https://github.com/rse/typopro-dtp/archive/%{version}.tar.gz
 Source1:      fonts-typopro.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, fontconfig
 
 %description
     TypoPRO is a carefully hand-selected collection of freely usable
     professional fonts for use in Desktop Publishing, on Websites
     and especially inside Web-based Desktop or Mobile Applications.
-    Currrently, TypoPRO consists of 525 individual fonts of 73 font
-    families. The fonts in total span a very wide range of font types,
-    font styles, font weights and font variants. This way TypoPRO
-    provides a magnitude of typographic possibilities with just a
-    minimum number of font families.
+    The fonts in total span a very wide range of font types, font
+    styles, font weights and font variants. This way TypoPRO provides a
+    magnitude of typographic possibilities with just a minimum number of
+    font families.
 
 %track
     prog fonts-typopro = {
         version   = %{version}
-        url       = https://github.com/rse/typopro/releases
+        url       = https://github.com/rse/typopro-dtp/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n typopro-%{version}
+    %setup -q -n typopro-dtp-%{version}
 
 %build
 
@@ -70,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-typopro
 
     #   install fonts
-    cp -rp dtp web \
+    cp -rp dtp/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-typopro/
 
     #   hook into fontconfig(1)
