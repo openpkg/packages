@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      1.4.2
-Release:      20130104
+Version:      1.4.3
+Release:      20150616
 
 #   list of sources
 Source0:      http://punbb.informer.com/download/punbb-%{version}.tar.gz
