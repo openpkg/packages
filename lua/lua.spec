@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      MIT
-Version:      5.3.0
-Release:      20150112
+Version:      5.3.1
+Release:      20150618
 
 #   package options
 %option       with_readline  no
