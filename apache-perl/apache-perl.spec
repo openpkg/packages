@@ -31,14 +31,13 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      Artistic/GPL
-Version:      2.0.8
-Release:      20150606
+Version:      2.0.9
+Release:      20150619
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/P/PH/PHRED/mod_perl-%{version}.tar.gz
+Source0:      http://www.cpan.org/authors/id/S/SH/SHAY/mod_perl-%{version}.tar.gz
 Source1:      apache-perl.pl
 Source2:      apache-perl.conf
-Patch0:       apache-perl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
@@ -70,7 +69,6 @@ PreReq:       apache, perl
 
 %prep
     %setup -q -n mod_perl-%{version}
-    %patch -p0
 
 %build
     #   configure toolkit
