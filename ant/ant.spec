@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Building
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20150606
+Release:      20150620
 
 #   package options
 %option       with_docs  no
@@ -105,28 +105,36 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ant \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/etc \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man5
     %{l_shtool} install -c -m 755 \
         -e 's;/etc/ant.conf;%{l_prefix}/etc/ant/ant.conf;' \
-        -e 's;^\(ANT_LIB="\)[^"]*\("\);\1%{l_prefix}/libexec/ant\2;' \
-        bin/ant $RPM_BUILD_ROOT%{l_prefix}/bin/
+        bin/ant $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/bin/
+    ( echo "#!/bin/sh"
+      echo "exec %{l_prefix}/libexec/ant/bin/ant \${1+\"\$@\"}"
+    ) >ant.sh
+    %{l_shtool} install -c -m 755 \
+        ant.sh $RPM_BUILD_ROOT%{l_prefix}/bin/ant
     %{l_shtool} install -c -m 644 \
-        lib/*.jar etc/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/
+        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/
     %{l_shtool} install -c -m 644 \
-        apache-ivy-*/ivy-%{V_ivy}.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/ivy.jar
+        etc/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/etc/
+    %{l_shtool} install -c -m 644 \
+        apache-ivy-*/ivy-%{V_ivy}.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/ivy.jar
     ( cd apache-ivy-*/lib
       for jar in commons-codec-*.jar commons-httpclient-*.jar \
                  commons-logging-*.jar commons-vfs-*.jar jsch-*.jar oro-*.jar; do
           newjar="ivy-`echo $jar | sed -e 's;-[0-9].*$;;'`.jar"
           %{l_shtool} install -c -m 644 \
-              $jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/$newjar
+              $jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/$newjar
       done
     ) || exit $?
     ( echo "#!/bin/sh"
-      echo "CP=\"%{l_prefix}/libexec/ant/ivy.jar\""
-      echo "for jar in %{l_prefix}/libexec/ant/ivy-*.jar; do"
+      echo "CP=\"%{l_prefix}/libexec/ant/lib/ivy.jar\""
+      echo "for jar in %{l_prefix}/libexec/ant/lib/ivy-*.jar; do"
       echo "    CP=\"\${CP}:\${jar}\""
       echo "done"
       echo "%{l_prefix}/bin/java -Djava.awt.headless=true -cp \$CP org.apache.ivy.Main \${1+\"\$@\"}"
