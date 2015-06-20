@@ -1,29 +1,43 @@
 Index: common.gypi
---- common.gypi.orig	2015-05-04 23:48:49.000000000 +0200
-+++ common.gypi	2015-05-05 19:28:32.421699428 +0200
-@@ -197,7 +197,7 @@
+--- common.gypi.orig	2015-06-13 06:28:37.000000000 +0200
++++ common.gypi	2015-06-20 20:18:01.595101243 +0200
+@@ -202,7 +202,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android"', {
 -        'cflags': [ '-Wall', '-Wextra', '-Wno-unused-parameter', ],
-+        'cflags': [ '-Wno-unused-parameter', ],
++        'cflags': [ '-Wno-unused-parameter' ],
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++0x' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -248,9 +248,6 @@
+@@ -253,10 +253,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
 -            '-Wall',
 -            '-Wendif-labels',
 -            '-W',
-             '-Wno-unused-parameter',
+-            '-Wno-unused-parameter',
++            '-Wno-unused-parameter'
            ],
          },
+         'target_conditions': [
+Index: configure
+--- configure.orig	2015-06-13 06:28:37.000000000 +0200
++++ configure	2015-06-20 20:18:11.515316242 +0200
+@@ -711,7 +711,7 @@
+       # (libpath on the other hand can)
+       output['libraries'] += libs.split()
+     if cflags:
+-      output['include_dirs'] += [cflags]
++      output['include_dirs'] += cflags
+ 
+ 
+ def configure_v8(o):
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2015-05-04 23:48:52.000000000 +0200
-+++ deps/uv/uv.gyp	2015-05-05 19:28:32.431918045 +0200
-@@ -152,7 +152,7 @@
+--- deps/uv/uv.gyp.orig	2015-06-13 06:28:39.000000000 +0200
++++ deps/uv/uv.gyp	2015-06-20 20:18:01.605323911 +0200
+@@ -153,7 +153,7 @@
              'src/unix/udp.c',
            ],
            'link_settings': {
@@ -33,8 +47,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/build/toolchain.gypi
---- deps/v8/build/toolchain.gypi.orig	2015-05-04 23:48:52.000000000 +0200
-+++ deps/v8/build/toolchain.gypi	2015-05-05 19:29:24.251803813 +0200
+--- deps/v8/build/toolchain.gypi.orig	2015-06-13 06:28:39.000000000 +0200
++++ deps/v8/build/toolchain.gypi	2015-06-20 20:18:01.605323911 +0200
 @@ -978,12 +978,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -49,8 +63,8 @@ Index: deps/v8/build/toolchain.gypi
          'defines': [
            # Support for malloc(0)
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-05-04 23:48:53.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2015-05-05 19:28:49.631707473 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-06-13 06:28:39.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2015-06-20 20:18:01.605323911 +0200
 @@ -26,6 +26,7 @@
  #include <strings.h>    // index
  
@@ -60,8 +74,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/tools/gyp/v8.gyp
---- deps/v8/tools/gyp/v8.gyp.orig	2015-05-04 23:48:58.000000000 +0200
-+++ deps/v8/tools/gyp/v8.gyp	2015-05-05 19:28:49.631707473 +0200
+--- deps/v8/tools/gyp/v8.gyp.orig	2015-06-13 06:28:41.000000000 +0200
++++ deps/v8/tools/gyp/v8.gyp	2015-06-20 20:18:01.605323911 +0200
 @@ -1466,7 +1466,7 @@
          ['OS=="freebsd"', {
              'link_settings': {
@@ -90,9 +104,9 @@ Index: deps/v8/tools/gyp/v8.gyp
              'sources': [
                '../../src/base/platform/platform-openbsd.cc',
 Index: lib/dns.js
---- lib/dns.js.orig	2015-05-04 23:48:59.000000000 +0200
-+++ lib/dns.js	2015-05-05 19:28:49.641635900 +0200
-@@ -167,6 +167,10 @@
+--- lib/dns.js.orig	2015-06-13 06:28:41.000000000 +0200
++++ lib/dns.js	2015-06-20 20:18:01.605323911 +0200
+@@ -166,6 +166,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
  
@@ -104,9 +118,9 @@ Index: lib/dns.js
    if (err) {
      callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
---- lib/module.js.orig	2015-05-04 23:48:59.000000000 +0200
-+++ lib/module.js	2015-05-05 19:28:49.641635900 +0200
-@@ -483,7 +483,10 @@
+--- lib/module.js.orig	2015-06-13 06:28:41.000000000 +0200
++++ lib/module.js	2015-06-20 20:18:01.605323911 +0200
+@@ -478,7 +478,10 @@
      var homeDir = process.env.HOME;
    }
  
@@ -119,8 +133,8 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/node_internals.h
---- src/node_internals.h.orig	2015-05-04 23:48:59.000000000 +0200
-+++ src/node_internals.h	2015-05-05 19:28:49.641635900 +0200
+--- src/node_internals.h.orig	2015-06-13 06:28:41.000000000 +0200
++++ src/node_internals.h	2015-06-20 20:18:01.605323911 +0200
 @@ -90,6 +90,8 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
@@ -131,8 +145,8 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  # define NO_RETURN __attribute__((noreturn))
 Index: src/util.h
---- src/util.h.orig	2015-05-04 23:48:59.000000000 +0200
-+++ src/util.h	2015-05-05 19:28:49.641635900 +0200
+--- src/util.h.orig	2015-06-13 06:28:41.000000000 +0200
++++ src/util.h	2015-06-20 20:18:01.605323911 +0200
 @@ -9,15 +9,19 @@
  
  namespace node {
@@ -188,8 +202,8 @@ Index: src/util.h
  
  // TAILQ-style intrusive list node.
 Index: tools/install.py
---- tools/install.py.orig	2015-05-04 23:49:00.000000000 +0200
-+++ tools/install.py	2015-05-05 19:28:49.641635900 +0200
+--- tools/install.py.orig	2015-06-13 06:28:42.000000000 +0200
++++ tools/install.py	2015-06-20 20:18:01.605323911 +0200
 @@ -149,10 +149,7 @@
    # behave similarly for systemtap
    action(['src/node.stp'], 'share/systemtap/tapset/')
