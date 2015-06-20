@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.9.3
-%define       V_dist 3_9_3
+%define       V_opkg 3.10.1
+%define       V_dist 3_10_1
 
 #   package information
 Name:         openfire
@@ -36,16 +36,16 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140507
+Release:      20150620
 
 #   list of sources
-Source0:      http://download.igniterealtime.org/openfire/openfire_src_%{V_dist}.tar.gz
+Source0:      http://download.igniterealtime.org/openfire/openfire_%{V_dist}.tar.gz
 Source1:      openfire.xml
 Source2:      rc.openfire
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK, ant
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK
 
 %description
     Openfire is a real-time collaboration (RTC) and instant messaging
@@ -59,16 +59,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     }
 
 %prep
-    %setup -q -n openfire_src
+    %setup -q -n openfire
 
 %build
-    ( cd build
-      %{l_prefix}/bin/ant openfire
-      %{l_prefix}/bin/ant plugins
-    ) || exit $?
-    rm -rf target/openfire/resources/database/upgrade/[0-9]/
-    rm -rf target/openfire/resources/database/upgrade/1[0-9]/
-    rm -rf target/openfire/resources/nativeAuth/*
+    rm -rf resources/database/upgrade/[0-9]/
+    rm -rf resources/database/upgrade/1[0-9]/
+    rm -rf resources/nativeAuth/*
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -78,10 +74,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/var/openfire/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/openfire/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/openfire/db
-    ( cd target/openfire
-      cp -r lib plugins resources \
-          $RPM_BUILD_ROOT%{l_prefix}/lib/openfire/
-    ) || exit $?
+    cp -r lib plugins resources \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/openfire/
     ln -s \
         ../../var/openfire/log \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openfire/logs
