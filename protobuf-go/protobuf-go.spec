@@ -24,7 +24,7 @@
 #   package information
 Name:         protobuf-go
 Summary:      Protocol Buffers for Go
-URL:          https://github.com/golang/protobuf
+URL:          https://github.com/gogo/protobuf
 Vendor:       Go Community
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -57,13 +57,13 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %build
     export GOPATH=`pwd`
-    go build -x -o protoc-gen-go src/github.com/golang/protobuf/protoc-gen-go/main.go
+    go build -x -o protoc-gen-gogo src/github.com/gogo/protobuf/protoc-gen-gogo/main.go
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        protoc-gen-go $RPM_BUILD_ROOT%{l_prefix}/bin/
+        protoc-gen-gogo $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
