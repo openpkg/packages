@@ -24,22 +24,22 @@
 #   package information
 Name:         protobuf-go
 Summary:      Protocol Buffers for Go
-URL:          https://code.google.com/p/goprotobuf/
+URL:          https://github.com/golang/protobuf
 Vendor:       Go Community
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      BSD
-Version:      20140823
-Release:      20141008
+Version:      20150621
+Release:      20150621
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/goprotobuf/goprotobuf-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/goprotobuf/goprotobuf-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, go
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, go
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     This package provides Go support, in the form of a library and
@@ -49,29 +49,21 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog protobuf-go = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/goprotobuf/
-        regex     = goprotobuf-(__VER__)\.tar\.gz
+        regex     = goprotobuf-(__VER__)\.tar\.xz
     }
 
 %prep
     %setup -q -n goprotobuf
 
 %build
-    #   prepare Go build environment
-    mkdir -p gopath/src/code.google.com/p/goprotobuf
-    ln -s ../../../../../proto gopath/src/code.google.com/p/goprotobuf/proto
-    ln -s ../../../../../protoc-gen-go gopath/src/code.google.com/p/goprotobuf/protoc-gen-go
-    export GOBIN=`pwd`/bin
-    export GOPATH=`pwd`/gopath
-
-    #   build program
-    (cd proto && go build -v -x) || exit $?
-    (cd protoc-gen-go && go build -v -x) || exit $?
+    export GOPATH=`pwd`
+    go build -x -o protoc-gen-go src/github.com/golang/protobuf/protoc-gen-go/main.go
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        protoc-gen-go/protoc-gen-go $RPM_BUILD_ROOT%{l_prefix}/bin/
+        protoc-gen-go $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
