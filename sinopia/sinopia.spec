@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_sinopia_base  1.3.0
-%define       V_sinopia_snap  20150515
+%define       V_sinopia_base  1.4.0
+%define       V_sinopia_snap  20150621
 
 #   package information
 Name:         sinopia
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      WTFPL
 Version:      %{V_sinopia_base}
-Release:      20150515
+Release:      20150621
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sinopia/sinopia-%{V_sinopia_base}-%{V_sinopia_snap}.tar.xz
