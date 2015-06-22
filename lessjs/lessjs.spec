@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      2.5.1
-Release:      20150607
+Release:      20150622
 
 #   list of sources
 Source0:      https://github.com/less/less.js/archive/v%{version}.tar.gz
@@ -65,10 +65,11 @@ PreReq:       node
         $RPM_BUILD_ROOT%{l_prefix}/lib/lessjs \
         $RPM_BUILD_ROOT%{l_prefix}/share/lessjs
     %{l_shtool} install -c -m 755 \
-        -e 's;../lib/less;%{l_prefix}/lib/lessjs;g' \
+        -e 's;\.\./lib/less-node;%{l_prefix}/lib/lessjs/less-node;g' \
+        -e 's;\.\./lib/less;%{l_prefix}/lib/lessjs/less;g' \
         -e 's;/usr/bin/env node;%{l_prefix}/bin/node;' \
         bin/lessc $RPM_BUILD_ROOT%{l_prefix}/bin/
-    cp -r lib/less/* \
+    cp -r lib/less lib/less-node \
         $RPM_BUILD_ROOT%{l_prefix}/lib/lessjs/
     %{l_shtool} install -c -m 644 \
         dist/less.js \
