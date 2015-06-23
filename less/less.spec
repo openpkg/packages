@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      471
-Release:      20141215
+Version:      478
+Release:      20150623
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -74,7 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
-    ./configure \
+    %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
