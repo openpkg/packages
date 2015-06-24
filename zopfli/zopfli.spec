@@ -24,7 +24,7 @@
 #   package information
 Name:         zopfli
 Summary:      Compression Library
-URL:          https://code.google.com/p/zopfli/
+URL:          https://github.com/google/zopfli
 Vendor:       Lode Vandevenne, Jyrki Alakuijala
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Compression
 License:      Apache
 Version:      1.0.0
-Release:      20141001
+Release:      20150624
 
 #   list of sources
-Source0:      https://zopfli.googlecode.com/files/zopfli-%{version}.zip
+Source0:      https://github.com/google/zopfli/archive/zopfli-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Zopfli Compression Algorithm is a new zlib (gzip, deflate)
@@ -50,12 +50,12 @@ PreReq:       OpenPKG, openpkg >= 20120101
 %track
     prog zopfli = {
         version   = %{version}
-        url       = https://code.google.com/p/zopfli/downloads/list
-        regex     = zopfli-(__VER__)\.zip
+        url       = https://github.com/google/zopfli/releases
+        regex     = zopfli-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n zopfli-zopfli-%{version}
 
 %build
     %{l_cc} %{l_cflags -O} -I. -Isrc/zopfli %{l_ldflags} -o zopfli src/zopfli/*.c -lm
