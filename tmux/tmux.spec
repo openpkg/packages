@@ -67,7 +67,7 @@ PreReq:       libevent, ncurses
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -Wno-pointer-sign" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
