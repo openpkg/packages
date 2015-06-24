@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL/GPL
-Version:      1.1
-Release:      20141112
+Version:      1.2
+Release:      20150624
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/npth/npth-%{version}.tar.bz2
