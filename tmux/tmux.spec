@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      2.0
-Release:      20150604
+Release:      20150624
 
 #   list of sources
 Source0:      https://github.com/tmux/tmux/releases/download/%{version}/tmux-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       tmux.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  libevent
-PreReq:       libevent
+BuildPreReq:  libevent, ncurses
+PreReq:       libevent, ncurses
 
 %description
     TMUX is a "terminal multiplexer", it enables a number of terminals
