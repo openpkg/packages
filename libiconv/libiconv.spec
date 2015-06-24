@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Charset
 License:      LGPL
 Version:      1.14
-Release:      20110807
+Release:      20150624
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
