@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2014-06-12 18:28:22.000000000 +0200
-+++ configure	2014-07-19 12:59:59.610394619 +0200
-@@ -3329,7 +3329,7 @@
+--- configure.orig	2015-06-10 19:53:53.000000000 +0200
++++ configure	2015-06-24 08:12:40.533961713 +0200
+@@ -3330,7 +3330,7 @@
  fi
  
  
@@ -11,9 +11,9 @@ Index: configure
  
   if test x$fsect = x5; then
 Index: src/apprentice.c
---- src/apprentice.c.orig	2014-06-03 21:01:34.000000000 +0200
-+++ src/apprentice.c	2014-07-19 12:59:59.610394619 +0200
-@@ -1162,7 +1162,7 @@
+--- src/apprentice.c.orig	2015-06-10 19:44:58.000000000 +0200
++++ src/apprentice.c	2015-06-24 08:12:40.533961713 +0200
+@@ -1239,7 +1239,7 @@
  	for (i = 0; i < nme; i++)
  		mentrycount += me[i].cont_count;
  
@@ -23,9 +23,9 @@ Index: src/apprentice.c
  		file_oomem(ms, slen);
  		return -1;
 Index: src/compress.c
---- src/compress.c.orig	2014-01-05 16:55:21.000000000 +0100
-+++ src/compress.c	2014-07-19 12:59:59.610394619 +0200
-@@ -167,7 +167,7 @@
+--- src/compress.c.orig	2015-06-03 21:49:20.000000000 +0200
++++ src/compress.c	2015-06-24 08:12:40.533961713 +0200
+@@ -183,7 +183,7 @@
   * `safe' read for sockets and pipes.
   */
  protected ssize_t
@@ -34,7 +34,7 @@ Index: src/compress.c
  {
  	ssize_t rv;
  #ifdef FIONREAD
-@@ -266,7 +266,7 @@
+@@ -282,7 +282,7 @@
  	if (swrite(tfd, startbuf, nbytes) != (ssize_t)nbytes)
  		r = 1;
  	else {
@@ -43,8 +43,8 @@ Index: src/compress.c
  			if (swrite(tfd, buf, (size_t)r) != r)
  				break;
  	}
-@@ -473,7 +473,7 @@
- 			n = 0;
+@@ -499,7 +499,7 @@
+ 			n = NODATA;
  			goto err;
  		}
 -		if ((r = sread(fdout[0], *newch, HOWMANY, 0)) <= 0) {
@@ -53,9 +53,9 @@ Index: src/compress.c
  			(void)fprintf(stderr, "Read failed (%s)\n",
  			    strerror(errno));
 Index: src/file.h
---- src/file.h.orig	2014-06-03 21:01:34.000000000 +0200
-+++ src/file.h	2014-07-19 12:59:59.610394619 +0200
-@@ -458,7 +458,7 @@
+--- src/file.h.orig	2015-04-09 22:01:41.000000000 +0200
++++ src/file.h	2015-06-24 08:12:40.533961713 +0200
+@@ -477,7 +477,7 @@
  protected void file_showstr(FILE *, const char *, size_t);
  protected size_t file_mbswidth(const char *);
  protected const char *file_getbuffer(struct magic_set *);
@@ -64,7 +64,7 @@ Index: src/file.h
  protected int file_check_mem(struct magic_set *, unsigned int);
  protected int file_looks_utf8(const unsigned char *, size_t, unichar *,
      size_t *);
-@@ -502,9 +502,11 @@
+@@ -541,9 +541,11 @@
  ssize_t pread(int, void *, size_t, off_t);
  #endif
  #ifndef HAVE_VASPRINTF
@@ -77,8 +77,8 @@ Index: src/file.h
  #endif
  
 Index: src/funcs.c
---- src/funcs.c.orig	2014-05-15 01:15:42.000000000 +0200
-+++ src/funcs.c	2014-07-19 12:59:59.610394619 +0200
+--- src/funcs.c.orig	2015-06-10 02:43:47.000000000 +0200
++++ src/funcs.c	2015-06-24 08:12:40.533961713 +0200
 @@ -35,6 +35,7 @@
  #include <stdarg.h>
  #include <stdlib.h>
@@ -87,9 +87,9 @@ Index: src/funcs.c
  #include <ctype.h>
  #if defined(HAVE_WCHAR_H)
  #include <wchar.h>
-@@ -491,3 +492,108 @@
- 	file_magerror(ms, "regex error %d for `%s', (%s)", rc, rx->pat,
- 	    errmsg);
+@@ -572,3 +573,108 @@
+ 	*ptr = '\0';
+ 	return buf;
  }
 +
 +/*
@@ -197,8 +197,8 @@ Index: src/funcs.c
 +#endif
 +
 Index: src/getopt_long.h
---- src/getopt_long.h.orig	2014-07-19 12:59:59.610394619 +0200
-+++ src/getopt_long.h	2014-07-19 12:59:59.610394619 +0200
+--- src/getopt_long.h.orig	2015-06-24 08:12:40.533961713 +0200
++++ src/getopt_long.h	2015-06-24 08:12:40.533961713 +0200
 @@ -0,0 +1,14 @@
 +#ifndef __GETOPT_LONG_H
 +#define __GETOPT_LONG_H 1
@@ -215,23 +215,27 @@ Index: src/getopt_long.h
 +
 +#endif
 Index: src/magic.c
---- src/magic.c.orig	2014-05-15 01:15:42.000000000 +0200
-+++ src/magic.c	2014-07-19 12:59:59.610394619 +0200
-@@ -180,11 +180,11 @@
- 		if (strlen(dllpath) > 3 &&
- 		    stricmp(&dllpath[strlen(dllpath) - 3], "bin") == 0) {
- 			if (asprintf(&tmppath,
--			    "%s/../share/misc/magic.mgc", dllpath) >= 0)
-+			    "%s/../share/file/magic.mgc", dllpath) >= 0)
- 				APPENDPATH();
- 		} else {
- 			if (asprintf(&tmppath,
--			    "%s/share/misc/magic.mgc", dllpath) >= 0)
-+			    "%s/share/file/magic.mgc", dllpath) >= 0)
- 				APPENDPATH();
- 			else if (asprintf(&tmppath,
- 			    "%s/magic.mgc", dllpath) >= 0)
-@@ -425,7 +425,7 @@
+--- src/magic.c.orig	2015-04-16 01:47:58.000000000 +0200
++++ src/magic.c	2015-06-24 08:13:59.753979760 +0200
+@@ -124,7 +124,7 @@
+ _w32_get_magic_relative_to(char **hmagicpath, HINSTANCE module)
+ {
+ 	static const char *trypaths[] = {
+-		"%s/share/misc/magic.mgc",
++		"%s/share/file/magic.mgc",
+ 		"%s/magic.mgc",
+ 	};
+ 	LPSTR dllpath;
+@@ -140,7 +140,7 @@
+ 	sp = strlen(dllpath);
+ 	if (sp > 3 && stricmp(&dllpath[sp - 3], "bin") == 0) {
+ 		_w32_append_path(hmagicpath,
+-		    "%s/../share/misc/magic.mgc", dllpath);
++		    "%s/../share/file/magic.mgc", dllpath);
+ 		goto out;
+ 	}
+ 
+@@ -478,7 +478,7 @@
  	if (ispipe) {
  		ssize_t r = 0;
  
