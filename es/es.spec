@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Shell
 License:      Public Domain
 Version:      0.9
-Release:      20150623
+Release:      20150624
 
 #   list of sources
 Source0:      https://github.com/wryun/es-shell/archive/v%{version}.tar.gz
@@ -40,6 +40,8 @@ Source0:      https://github.com/wryun/es-shell/archive/v%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, libtool, autoconf
 PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  readline
+PreReq:       readline
 
 %description
     Es is an extensible shell. The language was derived from the
