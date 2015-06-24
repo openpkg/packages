@@ -13,9 +13,9 @@
     docker_distribution_log_complevel="9"
 
 %common
-    docker_distribution_cfgfile="@l_prefix@/etc/docker_distribution/docker-registry.yml"
-    docker_distribution_pidfile="@l_prefix@/var/docker_distribution/run/docker-registry.pid"
-    docker_distribution_logfile="@l_prefix@/var/docker_distribution/log/docker-registry.log"
+    docker_distribution_cfgfile="@l_prefix@/etc/docker-distribution/docker-registry.yml"
+    docker_distribution_pidfile="@l_prefix@/var/docker-distribution/run/docker-registry.pid"
+    docker_distribution_logfile="@l_prefix@/var/docker-distribution/log/docker-registry.log"
     docker_distribution_signal () {
         [ -f $docker_distribution_pidfile ] && kill -$1 `cat $docker_distribution_pidfile`
     }
@@ -34,7 +34,7 @@
     rcService docker-distribution active yes && exit 0
     (   nohup @l_prefix@/sbin/docker-registry \
            $docker_distribution_flags \
-           $docker_distribution_cfgfile
+           $docker_distribution_cfgfile \
         </dev/null >>$docker_distribution_logfile 2>&1 &
         echo $! >$docker_distribution_pidfile
     ) >/dev/null 2>&1
