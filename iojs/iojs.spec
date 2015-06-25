@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      2.3.1
-Release:      20150624
+Release:      20150625
 
 #   package options
 %option       with_node  no
@@ -76,6 +76,7 @@ Provides:     node
     includes="$includes -I`pwd`/deps/v8/src"
     includes="$includes -I`pwd`/deps/v8/include"
     includes="$includes -I`pwd`/deps/cares/include"
+    includes="$includes %{l_cppflags}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
