@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      %{V_jira}
-Release:      20150515
+Release:      20150626
 
 #   package options
 %option       with_mysql  no
