@@ -61,6 +61,8 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     %setup -q -c
 
 %build
+    find . -name "README.md" -print | xargs rm -f
+    find . -name ".npmignore" -print | xargs rm -f
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
