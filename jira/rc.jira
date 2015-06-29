@@ -38,6 +38,7 @@
     CATALINA_HOME="$jira_home"; export CATALINA_HOME
     CATALINA_PID="$jira_pidfile"; export CATALINA_PID
     CATALINA_OUT="$jira_logfile"; export CATALINA_OUT
+    CATALINA_OPTS="$jira_flags"; export CATALINA_OPTS
     (cd $CATALINA_HOME && $CATALINA_HOME/bin/catalina.sh start)
 
 %stop -u @l_rusr@
@@ -48,6 +49,7 @@
     CATALINA_HOME="$jira_home"; export CATALINA_HOME
     CATALINA_PID="$jira_pidfile"; export CATALINA_PID
     CATALINA_OUT="$jira_logfile"; export CATALINA_OUT
+    CATALINA_OPTS="$jira_flags"; export CATALINA_OPTS
     (cd $CATALINA_HOME && $CATALINA_HOME/bin/catalina.sh stop 20 -force)
     rm -f $jira_pidfile 2>/dev/null || true
 
