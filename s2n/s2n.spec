@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 755 \
         bin/s2nc bin/s2nd $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         api/s2n.h $RPM_BUILD_ROOT%{l_prefix}/include/
