@@ -24,7 +24,7 @@
 #   package version
 %define       V_cdb       0.75
 %define       V_tinycdb   0.77
-%define       V_cdb_file  0.97
+%define       V_cdb_file  0.98
 
 #   package information
 Name:         cdb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Public Domain
 Version:      %{V_cdb}
-Release:      20110406
+Release:      20150701
 
 #   package options
 %option       with_perl   no
