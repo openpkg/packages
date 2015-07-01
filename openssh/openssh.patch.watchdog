@@ -1,6 +1,6 @@
 Index: clientloop.c
---- clientloop.c.orig	2015-03-17 06:49:20.000000000 +0100
-+++ clientloop.c	2015-04-18 14:36:32.439236438 +0200
+--- clientloop.c.orig	2015-07-01 04:35:31.000000000 +0200
++++ clientloop.c	2015-07-01 20:38:46.522468772 +0200
 @@ -161,6 +161,7 @@
  static u_int buffer_high;	/* Soft max buffer size. */
  static int connection_in;	/* Connection to server (input). */
@@ -8,8 +8,8 @@ Index: clientloop.c
 +static time_t idle_time_last; /* Last time of packet transmission. */
  static int need_rekeying;	/* Set to non-zero if rekeying is requested. */
  static int session_closed;	/* In SSH2: login session closed. */
- static int x11_refuse_time;	/* If >0, refuse x11 opens after this time. */
-@@ -646,8 +647,11 @@
+ static u_int x11_refuse_time;	/* If >0, refuse x11 opens after this time. */
+@@ -659,8 +660,11 @@
  	}
  	if (minwait_secs != 0)
  		timeout_secs = MIN(timeout_secs, (int)minwait_secs);
@@ -23,7 +23,7 @@ Index: clientloop.c
  	else {
  		tv.tv_sec = timeout_secs;
  		tv.tv_usec = 0;
-@@ -681,6 +685,38 @@
+@@ -694,6 +698,38 @@
  			server_alive_check();
  	}
  
@@ -62,7 +62,7 @@ Index: clientloop.c
  }
  
  static void
-@@ -1477,6 +1513,7 @@
+@@ -1490,6 +1526,7 @@
  	debug("Entering interactive session.");
  
  	start_time = get_current_time();
@@ -71,8 +71,8 @@ Index: clientloop.c
  	/* Initialize variables. */
  	escape_pending1 = 0;
 Index: readconf.c
---- readconf.c.orig	2015-03-17 06:49:20.000000000 +0100
-+++ readconf.c	2015-04-18 14:36:32.439236438 +0200
+--- readconf.c.orig	2015-07-01 04:35:31.000000000 +0200
++++ readconf.c	2015-07-01 20:38:46.532339719 +0200
 @@ -138,7 +138,7 @@
  	oUser, oEscapeChar, oRhostsRSAAuthentication, oProxyCommand,
  	oGlobalKnownHostsFile, oUserKnownHostsFile, oConnectionAttempts,
@@ -119,8 +119,8 @@ Index: readconf.c
  		options->compression_level = 6;
  	if (options->port == -1)
 Index: readconf.h
---- readconf.h.orig	2015-03-17 06:49:20.000000000 +0100
-+++ readconf.h	2015-04-18 14:36:32.439236438 +0200
+--- readconf.h.orig	2015-07-01 04:35:31.000000000 +0200
++++ readconf.h	2015-07-01 20:38:46.532339719 +0200
 @@ -59,6 +59,9 @@
  	int     tcp_keep_alive;	/* Set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
@@ -132,9 +132,9 @@ Index: readconf.h
  
  	int     port;		/* Port to connect. */
 Index: servconf.c
---- servconf.c.orig	2015-03-17 06:49:20.000000000 +0100
-+++ servconf.c	2015-04-18 14:36:32.449076515 +0200
-@@ -100,6 +100,8 @@
+--- servconf.c.orig	2015-07-01 04:35:31.000000000 +0200
++++ servconf.c	2015-07-01 20:38:46.532339719 +0200
+@@ -101,6 +101,8 @@
  	options->xauth_location = NULL;
  	options->strict_modes = -1;
  	options->tcp_keep_alive = -1;
@@ -143,7 +143,7 @@ Index: servconf.c
  	options->log_facility = SYSLOG_FACILITY_NOT_SET;
  	options->log_level = SYSLOG_LEVEL_NOT_SET;
  	options->rhosts_rsa_authentication = -1;
-@@ -241,6 +243,10 @@
+@@ -247,6 +249,10 @@
  		options->strict_modes = 1;
  	if (options->tcp_keep_alive == -1)
  		options->tcp_keep_alive = 1;
@@ -154,7 +154,7 @@ Index: servconf.c
  	if (options->log_facility == SYSLOG_FACILITY_NOT_SET)
  		options->log_facility = SYSLOG_FACILITY_AUTH;
  	if (options->log_level == SYSLOG_LEVEL_NOT_SET)
-@@ -382,7 +388,7 @@
+@@ -391,7 +397,7 @@
  	sListenAddress, sAddressFamily,
  	sPrintMotd, sPrintLastLog, sIgnoreRhosts,
  	sX11Forwarding, sX11DisplayOffset, sX11UseLocalhost,
@@ -163,7 +163,7 @@ Index: servconf.c
  	sPermitUserEnvironment, sUseLogin, sAllowTcpForwarding, sCompression,
  	sRekeyLimit, sAllowUsers, sDenyUsers, sAllowGroups, sDenyGroups,
  	sIgnoreUserKnownHosts, sCiphers, sMacs, sProtocol, sPidFile,
-@@ -489,6 +495,8 @@
+@@ -502,6 +508,8 @@
  	{ "rekeylimit", sRekeyLimit, SSHCFG_ALL },
  	{ "tcpkeepalive", sTCPKeepAlive, SSHCFG_GLOBAL },
  	{ "keepalive", sTCPKeepAlive, SSHCFG_GLOBAL },	/* obsolete alias */
@@ -172,7 +172,7 @@ Index: servconf.c
  	{ "allowtcpforwarding", sAllowTcpForwarding, SSHCFG_ALL },
  	{ "allowagentforwarding", sAllowAgentForwarding, SSHCFG_ALL },
  	{ "allowusers", sAllowUsers, SSHCFG_ALL },
-@@ -1222,6 +1230,14 @@
+@@ -1274,6 +1282,14 @@
  		intptr = &options->tcp_keep_alive;
  		goto parse_flag;
  
@@ -188,9 +188,9 @@ Index: servconf.c
  		intptr = &options->permit_empty_passwd;
  		goto parse_flag;
 Index: servconf.h
---- servconf.h.orig	2015-03-17 06:49:20.000000000 +0100
-+++ servconf.h	2015-04-18 14:36:32.449076515 +0200
-@@ -88,6 +88,10 @@
+--- servconf.h.orig	2015-07-01 04:35:31.000000000 +0200
++++ servconf.h	2015-07-01 20:38:46.532339719 +0200
+@@ -90,6 +90,10 @@
  	int     tcp_keep_alive;	/* If true, set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
  	int	ip_qos_bulk;		/* IP ToS/DSCP/class for bulk traffic */
@@ -202,8 +202,8 @@ Index: servconf.h
  	char   *macs;		/* Supported SSH2 macs. */
  	char   *kex_algorithms;	/* SSH2 kex methods in order of preference. */
 Index: serverloop.c
---- serverloop.c.orig	2015-03-17 06:49:20.000000000 +0100
-+++ serverloop.c	2015-04-18 14:36:32.449076515 +0200
+--- serverloop.c.orig	2015-07-01 04:35:31.000000000 +0200
++++ serverloop.c	2015-07-01 20:38:46.532339719 +0200
 @@ -107,6 +107,8 @@
  static int connection_closed = 0;	/* Connection to client closed. */
  static u_int buffer_high;	/* "Soft" max buffer size. */
@@ -374,8 +374,8 @@ Index: serverloop.c
  		if (!rekeying) {
  			channel_after_select(readset, writeset);
 Index: ssh.1
---- ssh.1.orig	2015-03-17 06:49:20.000000000 +0100
-+++ ssh.1	2015-04-18 14:36:32.449076515 +0200
+--- ssh.1.orig	2015-07-01 04:35:31.000000000 +0200
++++ ssh.1	2015-07-01 20:38:46.532339719 +0200
 @@ -443,6 +443,7 @@
  .It GSSAPIAuthentication
  .It GSSAPIDelegateCredentials
@@ -385,9 +385,9 @@ Index: ssh.1
  .It HostbasedAuthentication
  .It HostbasedKeyTypes
 Index: ssh_config.5
---- ssh_config.5.orig	2015-03-17 06:49:20.000000000 +0100
-+++ ssh_config.5	2015-04-18 14:36:32.449076515 +0200
-@@ -765,6 +765,23 @@
+--- ssh_config.5.orig	2015-07-01 04:35:31.000000000 +0200
++++ ssh_config.5	2015-07-01 20:38:46.532339719 +0200
+@@ -766,6 +766,23 @@
  will not be converted automatically,
  but may be manually hashed using
  .Xr ssh-keygen 1 .
@@ -412,9 +412,9 @@ Index: ssh_config.5
  Specifies whether to try rhosts based authentication with public key
  authentication.
 Index: sshd_config.5
---- sshd_config.5.orig	2015-03-17 06:49:20.000000000 +0100
-+++ sshd_config.5	2015-04-18 14:36:32.449076515 +0200
-@@ -1451,6 +1451,30 @@
+--- sshd_config.5.orig	2015-07-01 04:35:31.000000000 +0200
++++ sshd_config.5	2015-07-01 20:38:46.532339719 +0200
+@@ -1521,6 +1521,30 @@
  sent by the server upon connection.
  The default is
  .Dq none .
