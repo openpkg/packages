@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Diagram
 License:      GPL
-Version:      5.0.0
-Release:      20150114
+Version:      5.0.1
+Release:      20150702
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
 Patch0:       gnuplot.patch
 
 #   build information
