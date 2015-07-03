@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.9.5
-%define       V_ant   1.9.5
+%define       V_opkg  1.9.6
+%define       V_ant   1.9.6
 %define       V_ivy   2.4.0
 %define       V_maven 2.1.3
 %define       V_junit 4.10
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Building
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20150620
+Release:      20150703
 
 #   package options
 %option       with_docs  no
