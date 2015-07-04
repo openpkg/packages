@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      BSD
-Version:      1.5.0
-Release:      20150515
+Version:      1.6.1
+Release:      20150705
 
 #   list of sources
-Source0:      http://libuv.org/dist/v%{version}/libuv-v%{version}.tar.gz
+Source0:      http://dist.libuv.org/dist/v%{version}/libuv-v%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, automake, autoconf, libtool
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog libuv = {
         version   = %{version}
-        url       = http://libuv.org/dist/
+        url       = http://dist.libuv.org/dist/
         regex     = v(\d+\.\+d\.\d+)
     }
 
