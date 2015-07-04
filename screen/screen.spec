@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Terminal
 License:      GPL
-Version:      4.0.3
-Release:      20140301
+Version:      4.3.1
+Release:      20150704
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/screen/screen-%{version}.tar.gz
@@ -82,10 +82,11 @@ PreReq:       ncurses
     LIBS="-lncurses" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --with-sys-screenrc=%{l_prefix}/etc/screen/screenrc \
         --enable-colors256 \
-        --disable-socket-dir \
-        --disable-locale
+        --disable-socket-dir
 
     #   build package
     %{l_make} %{l_mflags -O}
@@ -101,6 +102,7 @@ PreReq:       ncurses
 
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/info
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/screen
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/screen-%{version} \
        $RPM_BUILD_ROOT%{l_prefix}/bin/screen

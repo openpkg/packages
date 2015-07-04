@@ -1,7 +1,8 @@
 #!/bin/sh
 ##
 ##  screen-multiuser -- easy screen(1) multi-user session management
-##  Copyright (c) 2004-2009 Ralf S. Engelschall <rse@engelschall.com> 
+##  Copyright (c) 2004-2009 Ralf S. Engelschall <rse@engelschall.com>
+##  Licensed under General Public License (GPL)
 ##
 
 #   usage

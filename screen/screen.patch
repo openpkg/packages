@@ -1,25 +1,123 @@
-+---------------------------------------------------------------------------
-| Security Bugfix
-| http://www.securityfocus.com/archive/1/345844/2003-11-24/2003-11-30/0
-+---------------------------------------------------------------------------
-Index: ansi.c
---- ansi.c.orig	2003-12-05 14:57:05 +0100
-+++ ansi.c	2006-07-13 17:08:06 +0200
-@@ -559,7 +559,7 @@
- 	    {
- 	    case '0': case '1': case '2': case '3': case '4':
- 	    case '5': case '6': case '7': case '8': case '9':
--	      if (curr->w_NumArgs < MAXARGS)
-+	      if (curr->w_NumArgs >= 0 && curr->w_NumArgs < MAXARGS)
- 		{
- 		  if (curr->w_args[curr->w_NumArgs] < 100000000)
- 		    curr->w_args[curr->w_NumArgs] =
+Index: attacher.c
+--- attacher.c.orig	2015-06-28 23:22:55.000000000 +0200
++++ attacher.c	2015-07-04 09:51:06.932376586 +0200
+@@ -721,7 +721,7 @@
+   printf("\n");
+ 
+   prg = getenv("LOCKPRG");
+-  if (prg && strcmp(prg, "builtin") && !access(prg, X_OK))
++  if (prg && (strcmp(prg, "builtin") || strcmp(prg,"builtin-passwd")) && !access(prg, X_OK))
+     {
+       signal(SIGCHLD, SIG_DFL);
+       debug1("lockterminal: '%s' seems executable, execl it!\n", prg);
+@@ -738,7 +738,11 @@
+             Panic(errno, "setuid");
+ #endif
+           closeallfiles(0);	/* important: /etc/shadow may be open */
+-          execl(prg, "SCREEN-LOCK", NULL);
++          if (strcmp(prg,"builtin-passwd"))
++            /* use system passsword for lock */
++            execl(prg, "SCREEN-LOCK", "-p", "-n", NULL);
++          else
++            execl(prg, "SCREEN-LOCK", NULL);
+           exit(errno);
+         }
+       if (pid == -1)
+Index: configure
+--- configure.orig	2015-06-28 23:42:40.000000000 +0200
++++ configure	2015-07-04 09:51:06.932376586 +0200
+@@ -5020,7 +5020,8 @@
+ 
+ main()
+ {
+- exit(strcmp(tgoto("%p1%d", 0, 1), "1") ? 0 : 1);
++ char *tgoto(const char *, int, int);
++ exit(strcmp(tgoto("%d%d", 0, 1), "1") ? 0 : 1);
+ }
+ _ACEOF
+ if ac_fn_c_try_run "$LINENO"; then :
+@@ -5067,7 +5068,7 @@
+ { $as_echo "$as_me:${as_lineno-$LINENO}: checking for SVR4 ptys..." >&5
+ $as_echo "$as_me: checking for SVR4 ptys..." >&6;}
+ sysvr4ptys=
+-if test -c /dev/ptmx ; then
++if test -c /nonexistent ; then
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -5178,19 +5179,16 @@
+ fi
+ rm -f conftest*
+ 
+-if test "$ptys" != "$pdir/pty??" ; then
+-p0=`echo $ptys | tr ' ' '\012' | sed -e 's/^.*\(.\).$/\1/g' | sort -u | tr -d '\012'`
+-p1=`echo $ptys | tr ' ' '\012' | sed -e 's/^.*\(.\)$/\1/g'  | sort -u | tr -d '\012'`
++# XXX: hardcoded to be devfs and various setups independent
++
+ cat >>confdefs.h <<_ACEOF
+-#define PTYRANGE0 "$p0"
++#define PTYRANGE0 "pqrsPQRSlmnoLMNO"
+ _ACEOF
+ 
+ cat >>confdefs.h <<_ACEOF
+-#define PTYRANGE1 "$p1"
++#define PTYRANGE1 "0123456789abcdefghijklmnopqrstuv"
+ _ACEOF
+ 
+-fi
+-
+ 
+ # Check whether --with-pty-mode was given.
+ if test "${with_pty_mode+set}" = set; then :
+@@ -5417,6 +5415,8 @@
+ #if defined(SVR4) && !defined(DGUX)
+ #include <utmpx.h>
+ #define utmp utmpx
++#define pututline pututxline
++#define getutent getutxent
+ #else
+ #include <utmp.h>
+ #endif
+@@ -5485,6 +5485,10 @@
+ #if defined(SVR4) && !defined(DGUX)
+ #include <utmpx.h>
+ #define utmp utmpx
++#define pututline pututxline
++#define getutent getutxent
++#define pututline pututxline
++#define getutent getutxent
+ #else
+ #include <utmp.h>
+ #endif
+Index: os.h
+--- os.h.orig	2015-06-28 23:22:56.000000000 +0200
++++ os.h	2015-07-04 09:51:06.932376586 +0200
+@@ -525,6 +525,6 @@
+ /* Changing those you won't be able to attach to your old sessions
+  * when changing those values in official tree don't forget to bump
+  * MSG_VERSION */
+-#define MAXTERMLEN	32
++#define MAXTERMLEN	63
+ #define MAXLOGINLEN	256
+ 
+Index: osdef.h.in
+--- osdef.h.in.orig	2015-06-28 23:22:56.000000000 +0200
++++ osdef.h.in	2015-07-04 09:51:06.932376586 +0200
+@@ -111,7 +111,7 @@
+ extern int   setpgid __P((int, int));
+ extern int   tcsetpgrp __P((int, int));
+ #endif
+-extern int   ioctl __P((int, int, char *));
++extern int   ioctl __P((int, unsigned long, ...));
+ 
+ extern int   kill __P((int, int));
+ 
 Index: resize.c
---- resize.c.orig	2003-09-08 16:26:31 +0200
-+++ resize.c	2006-07-13 17:08:06 +0200
-@@ -682,6 +682,17 @@
-   if (wi == 0)
-     he = hi = 0;
+--- resize.c.orig	2015-06-28 23:22:56.000000000 +0200
++++ resize.c	2015-07-04 09:51:06.922353175 +0200
+@@ -683,6 +683,17 @@
+       he = MAXWIDTH;
+     }
  
 +  if (wi > 1000)
 +    {
@@ -35,666 +133,161 @@ Index: resize.c
    if (p->w_width == wi && p->w_height == he && p->w_histheight == hi)
      {
        debug("ChangeWindowSize: No change.\n");
-
-+---------------------------------------------------------------------------
-| In Solaris 10, the setenv() function has been added.
-+---------------------------------------------------------------------------
-Index: misc.c
---- misc.c.orig	2003-12-05 14:45:41 +0100
-+++ misc.c	2006-07-13 18:00:46 +0200
-@@ -613,7 +613,7 @@
-    */
- # endif /* NEEDSETENV */
- #else /* USESETENV */
--# if defined(linux) || defined(__convex__) || (BSD >= 199103)
-+# if defined(linux) || defined(__convex__) || (BSD >= 199103) || defined(__sun) || defined(_AIX)
-   setenv(var, value, 1);
- # else
-   setenv(var, value);
-
-+---------------------------------------------------------------------------
-| Mainly NetBSD specific patches taken from pkgsrc, partly relevant to
-| FreeBSD and Solaris as well
-+---------------------------------------------------------------------------
-Index: config.h.in
---- config.h.in.orig	2003-12-05 14:59:39 +0100
-+++ config.h.in	2006-07-13 17:42:35 +0200
-@@ -431,6 +431,11 @@
- #undef HAVE_DIRENT_H
- 
- /*
-+ * Define HAVE_SYS_STROPTS_H if your system has <sys/stropts.h>
-+ */
-+#undef HAVE_SYS_STROPTS_H
-+
-+/*
-  * If your system has getutent(), pututline(), etc. to write to the
-  * utmp file, define GETUTENT.
-  */
-@@ -514,6 +519,15 @@
-  */
- #undef USEVARARGS
- 
-+#ifdef __NetBSD__
-+/*
-+ * XXX gcc 3.3 on some NetBSD platforms fails the configure test for this
-+ * so force it on anyway.
-+ */
-+#undef USEVARARGS
-+#define USEVARARGS 1
-+#endif
-+
- /*
-  * If your system has strerror() define this.
-  */
-Index: configure
---- configure.orig	2003-12-05 14:46:53.000000000 +0100
-+++ configure	2011-02-17 20:26:22.000000000 +0100
-@@ -3911,7 +3911,7 @@
- cat confdefs.h >>conftest.$ac_ext
- cat >>conftest.$ac_ext <<_ACEOF
- /* end confdefs.h.  */
--#if defined(SVR4) && defined(sun)
-+#if defined(__SVR4) && defined(__sun)
-   yes
- #endif
- 
-@@ -4042,7 +4042,7 @@
- main ()
- {
- 
--#if defined(linux) || defined(NeXT) || defined(_AUX_SOURCE) || defined(AUX) || defined(ultrix) || (defined(sun) && defined(SVR4)) || defined(ISC) || defined(sony_news)
-+#if defined(linux) || defined(NeXT) || defined(_AUX_SOURCE) || defined(AUX) || defined(ultrix) || (defined(__sun) && defined(__SVR4)) || defined(ISC) || defined(sony_news)
- seteuid_is_broken(0);
- #else
- seteuid(0);
-@@ -5572,15 +5572,25 @@
- 
- #include <time.h> /* to get time_t on SCO */
- #include <sys/types.h>
--#if defined(SVR4) && !defined(DGUX)
-+#include <sys/param.h>
-+#if defined(__SVR4) && !defined(DGUX) \
-+ || (defined(__NetBSD_Version__) && (__NetBSD_Version__ >= 106050000))
- #include <utmpx.h>
- #define utmp utmpx
-+# ifdef __NetBSD__
-+#  define pututline pututxline
-+#  define getutent  getutxent
-+# endif
- #else
- #include <utmp.h>
- #endif
- #ifdef __hpux
- #define pututline _pututline
- #endif
-+#ifdef __APPLE__
-+#define pututline pututxline
-+#define getutent getutxent
-+#endif
- 
- int
- main ()
-@@ -5624,7 +5634,7 @@
- 
- #include <time.h>
- #include <sys/types.h>
--#if defined(SVR4) && !defined(DGUX)
-+#if (defined(__SVR4) || defined(__APPLE__)) && !defined(DGUX)
- #include <utmpx.h>
- #define utmp utmpx
- #else
-@@ -5633,6 +5643,10 @@
- #ifdef __hpux
- #define pututline _pututline
- #endif
-+#ifdef __APPLE__
-+#define pututline pututxline
-+#define getutent getutxent
-+#endif
- 
- int
- main ()
-@@ -5680,7 +5694,7 @@
- 
- #include <time.h>
- #include <sys/types.h>
--#if defined(SVR4) && !defined(DGUX)
-+#if (defined(__SVR4) || defined(__APPLE__)) && !defined(DGUX)
- #include <utmpx.h>
- #define utmp utmpx
- #else
-@@ -6316,7 +6330,7 @@
- 
- _CUT_HERE_
- 
--#if !defined(LOADAV_GETLOADAVG) && ((defined(hp300) && !defined(__hpux)) || defined(sun) || (defined(ultrix) && defined(mips)) || defined(_SEQUENT_) || defined(sgi) || (defined(SVR4) && !defined(__hpux)) || defined(sony_news) || (!defined(__osf__) && defined(__alpha)) || defined(_IBMR2) || defined(_AUX_SOURCE) || defined(AUX) || defined(m88k))
-+#if !defined(LOADAV_GETLOADAVG) && ((defined(hp300) && !defined(__hpux)) || defined(__sun) || (defined(ultrix) && defined(mips)) || defined(_SEQUENT_) || defined(sgi) || (defined(__SVR4) && !defined(__hpux)) || defined(sony_news) || (!defined(__osf__) && defined(__alpha)) || defined(_IBMR2) || defined(_AUX_SOURCE) || defined(AUX) || defined(m88k))
- loadtype=long
- # if defined(apollo) || defined(_IBMR2) || defined(_AUX_SOURCE) || defined(AUX)
- loadscale=65536
-@@ -6329,7 +6343,7 @@
- loadtype=int
- loadscale=1024
- #   else
--#    if defined(MIPS) || defined(SVR4) || defined(m88k)
-+#    if defined(MIPS) || defined(__SVR4) || defined(m88k)
- loadscale=256
- #    else /* not MIPS */
- loadscale=1000 	/* our default value */
-@@ -7501,6 +7515,147 @@
- 
- fi
- 
-+for ac_header in sys/stropts.h
-+do
-+as_ac_Header=`echo "ac_cv_header_$ac_header" | $as_tr_sh`
-+if eval "test \"\${$as_ac_Header+set}\" = set"; then
-+  echo "$as_me:$LINENO: checking for $ac_header" >&5
-+echo $ECHO_N "checking for $ac_header... $ECHO_C" >&6
-+if eval "test \"\${$as_ac_Header+set}\" = set"; then
-+  echo $ECHO_N "(cached) $ECHO_C" >&6
-+fi
-+echo "$as_me:$LINENO: result: `eval echo '${'$as_ac_Header'}'`" >&5
-+echo "${ECHO_T}`eval echo '${'$as_ac_Header'}'`" >&6
-+else
-+  # Is the header compilable?
-+echo "$as_me:$LINENO: checking $ac_header usability" >&5
-+echo $ECHO_N "checking $ac_header usability... $ECHO_C" >&6
-+cat >conftest.$ac_ext <<_ACEOF
-+#line $LINENO "configure"
-+/* confdefs.h.  */
-+_ACEOF
-+cat confdefs.h >>conftest.$ac_ext
-+cat >>conftest.$ac_ext <<_ACEOF
-+/* end confdefs.h.  */
-+$ac_includes_default
-+#include <$ac_header>
-+_ACEOF
-+rm -f conftest.$ac_objext
-+if { (eval echo "$as_me:$LINENO: \"$ac_compile\"") >&5
-+  (eval $ac_compile) 2>&5
-+  ac_status=$?
-+  echo "$as_me:$LINENO: \$? = $ac_status" >&5
-+  (exit $ac_status); } &&
-+         { ac_try='test -s conftest.$ac_objext'
-+  { (eval echo "$as_me:$LINENO: \"$ac_try\"") >&5
-+  (eval $ac_try) 2>&5
-+  ac_status=$?
-+  echo "$as_me:$LINENO: \$? = $ac_status" >&5
-+  (exit $ac_status); }; }; then
-+  ac_header_compiler=yes
-+else
-+  echo "$as_me: failed program was:" >&5
-+sed 's/^/| /' conftest.$ac_ext >&5
-+
-+ac_header_compiler=no
-+fi
-+rm -f conftest.$ac_objext conftest.$ac_ext
-+echo "$as_me:$LINENO: result: $ac_header_compiler" >&5
-+echo "${ECHO_T}$ac_header_compiler" >&6
-+
-+# Is the header present?
-+echo "$as_me:$LINENO: checking $ac_header presence" >&5
-+echo $ECHO_N "checking $ac_header presence... $ECHO_C" >&6
-+cat >conftest.$ac_ext <<_ACEOF
-+#line $LINENO "configure"
-+/* confdefs.h.  */
-+_ACEOF
-+cat confdefs.h >>conftest.$ac_ext
-+cat >>conftest.$ac_ext <<_ACEOF
-+/* end confdefs.h.  */
-+#include <$ac_header>
-+_ACEOF
-+if { (eval echo "$as_me:$LINENO: \"$ac_cpp conftest.$ac_ext\"") >&5
-+  (eval $ac_cpp conftest.$ac_ext) 2>conftest.er1
-+  ac_status=$?
-+  grep -v '^ *+' conftest.er1 >conftest.err
-+  rm -f conftest.er1
-+  cat conftest.err >&5
-+  echo "$as_me:$LINENO: \$? = $ac_status" >&5
-+  (exit $ac_status); } >/dev/null; then
-+  if test -s conftest.err; then
-+    ac_cpp_err=$ac_c_preproc_warn_flag
-+  else
-+    ac_cpp_err=
-+  fi
-+else
-+  ac_cpp_err=yes
-+fi
-+if test -z "$ac_cpp_err"; then
-+  ac_header_preproc=yes
-+else
-+  echo "$as_me: failed program was:" >&5
-+sed 's/^/| /' conftest.$ac_ext >&5
-+
-+  ac_header_preproc=no
-+fi
-+rm -f conftest.err conftest.$ac_ext
-+echo "$as_me:$LINENO: result: $ac_header_preproc" >&5
-+echo "${ECHO_T}$ac_header_preproc" >&6
-+
-+# So?  What about this header?
-+case $ac_header_compiler:$ac_header_preproc in
-+  yes:no )
-+    { echo "$as_me:$LINENO: WARNING: $ac_header: accepted by the compiler, rejected by the preprocessor!" >&5
-+echo "$as_me: WARNING: $ac_header: accepted by the compiler, rejected by the preprocessor!" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: $ac_header: proceeding with the preprocessor's result" >&5
-+echo "$as_me: WARNING: $ac_header: proceeding with the preprocessor's result" >&2;}
-+    (
-+      cat <<\_ASBOX
-+## ------------------------------------ ##
-+## Report this to bug-autoconf@gnu.org. ##
-+## ------------------------------------ ##
-+_ASBOX
-+    ) |
-+      sed "s/^/$as_me: WARNING:     /" >&2
-+    ;;
-+  no:yes )
-+    { echo "$as_me:$LINENO: WARNING: $ac_header: present but cannot be compiled" >&5
-+echo "$as_me: WARNING: $ac_header: present but cannot be compiled" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: $ac_header: check for missing prerequisite headers?" >&5
-+echo "$as_me: WARNING: $ac_header: check for missing prerequisite headers?" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: $ac_header: proceeding with the preprocessor's result" >&5
-+echo "$as_me: WARNING: $ac_header: proceeding with the preprocessor's result" >&2;}
-+    (
-+      cat <<\_ASBOX
-+## ------------------------------------ ##
-+## Report this to bug-autoconf@gnu.org. ##
-+## ------------------------------------ ##
-+_ASBOX
-+    ) |
-+      sed "s/^/$as_me: WARNING:     /" >&2
-+    ;;
-+esac
-+echo "$as_me:$LINENO: checking for $ac_header" >&5
-+echo $ECHO_N "checking for $ac_header... $ECHO_C" >&6
-+if eval "test \"\${$as_ac_Header+set}\" = set"; then
-+  echo $ECHO_N "(cached) $ECHO_C" >&6
-+else
-+  eval "$as_ac_Header=$ac_header_preproc"
-+fi
-+echo "$as_me:$LINENO: result: `eval echo '${'$as_ac_Header'}'`" >&5
-+echo "${ECHO_T}`eval echo '${'$as_ac_Header'}'`" >&6
-+
-+fi
-+if test `eval echo '${'$as_ac_Header'}'` = yes; then
-+  cat >>confdefs.h <<_ACEOF
-+#define `echo "HAVE_$ac_header" | $as_tr_cpp` 1
-+_ACEOF
-+
-+fi
-+
-+done
-+
- 
- echo "$as_me:$LINENO: checking for setenv" >&5
- echo $ECHO_N "checking for setenv... $ECHO_C" >&6
-Index: configure.in
---- configure.in.orig	2003-06-03 13:58:24.000000000 +0200
-+++ configure.in	2011-02-17 20:25:20.000000000 +0100
-@@ -206,7 +206,7 @@
- 
- AC_CHECKING(for Solaris 2.x)
- AC_EGREP_CPP(yes,
--[#if defined(SVR4) && defined(sun)
-+[#if defined(__SVR4) && defined(__sun)
-   yes
- #endif
- ], LIBS="$LIBS -lsocket -lnsl -lkstat")
-@@ -270,7 +270,7 @@
- dnl     multiuser screen sessions
- AC_CHECKING(seteuid)
- AC_TRY_LINK(,[
--#if defined(linux) || defined(NeXT) || defined(_AUX_SOURCE) || defined(AUX) || defined(ultrix) || (defined(sun) && defined(SVR4)) || defined(ISC) || defined(sony_news)
-+#if defined(linux) || defined(NeXT) || defined(_AUX_SOURCE) || defined(AUX) || defined(ultrix) || (defined(__sun) && defined(__SVR4)) || defined(ISC) || defined(sony_news)
- seteuid_is_broken(0);
- #else
- seteuid(0);
-@@ -815,15 +815,25 @@
- AC_TRY_LINK([
- #include <time.h> /* to get time_t on SCO */
- #include <sys/types.h>
--#if defined(SVR4) && !defined(DGUX)
-+#include <sys/param.h>
-+#if defined(__SVR4) && !defined(DGUX) \
-+ || (defined(__NetBSD_Version__) && (__NetBSD_Version__ >= 106050000))
- #include <utmpx.h>
- #define utmp utmpx
-+# ifdef __NetBSD__
-+#  define pututline pututxline
-+#  define getutent  getutxent
-+# endif
- #else
- #include <utmp.h>
- #endif
- #ifdef __hpux
- #define pututline _pututline
- #endif
-+#ifdef __APPLE__
-+#define pututline pututxline
-+#define getutent getutxent
-+#endif
- ],
- [int x = DEAD_PROCESS; pututline((struct utmp *)0); getutent();], AC_DEFINE(GETUTENT),
- olibs="$LIBS"
-@@ -832,7 +842,7 @@
- AC_TRY_LINK([
- #include <time.h>
- #include <sys/types.h>
--#if defined(SVR4) && !defined(DGUX)
-+#if (defined(__SVR4) || defined(__APPLE__)) && !defined(DGUX)
- #include <utmpx.h>
- #define utmp utmpx
- #else
-@@ -841,6 +851,10 @@
- #ifdef __hpux
- #define pututline _pututline
- #endif
-+#ifdef __APPLE__
-+#define pututline pututxline
-+#define getutent getutxent
-+#endif
- ],
- [int x = DEAD_PROCESS; pututline((struct utmp *)0); getutent();], AC_DEFINE(GETUTENT), LIBS="$olibs")
- )
-@@ -848,7 +862,7 @@
- AC_TRY_COMPILE([
- #include <time.h>
- #include <sys/types.h>
--#if defined(SVR4) && !defined(DGUX)
-+#if (defined(__SVR4) || defined(__APPLE__)) && !defined(DGUX)
- #include <utmpx.h>
- #define utmp utmpx
- #else
-@@ -979,7 +993,7 @@
- #include <sys/types.h>
- #include <sys/param.h>
- ],[
--#if !defined(LOADAV_GETLOADAVG) && ((defined(hp300) && !defined(__hpux)) || defined(sun) || (defined(ultrix) && defined(mips)) || defined(_SEQUENT_) || defined(sgi) || (defined(SVR4) && !defined(__hpux)) || defined(sony_news) || (!defined(__osf__) && defined(__alpha)) || defined(_IBMR2) || defined(_AUX_SOURCE) || defined(AUX) || defined(m88k))
-+#if !defined(LOADAV_GETLOADAVG) && ((defined(hp300) && !defined(__hpux)) || defined(__sun) || (defined(ultrix) && defined(mips)) || defined(_SEQUENT_) || defined(sgi) || (defined(__SVR4) && !defined(__hpux)) || defined(sony_news) || (!defined(__osf__) && defined(__alpha)) || defined(_IBMR2) || defined(_AUX_SOURCE) || defined(AUX) || defined(m88k))
- loadtype=long
- # if defined(apollo) || defined(_IBMR2) || defined(_AUX_SOURCE) || defined(AUX)
- loadscale=65536
-@@ -992,7 +1006,7 @@
- loadtype=int
- loadscale=1024
- #   else
--#    if defined(MIPS) || defined(SVR4) || defined(m88k)
-+#    if defined(MIPS) || defined(__SVR4) || defined(m88k)
- loadscale=256
- #    else /* not MIPS */
- loadscale=1000 	/* our default value */
-@@ -1209,6 +1223,7 @@
- AC_TRY_LINK(,[vsprintf(0,0,0);], AC_MSG_RESULT(yes);AC_DEFINE(USEVARARGS), AC_MSG_RESULT(no))
- 
- AC_HEADER_DIRENT
-+AC_CHECK_HEADERS(sys/stropts.h)
- 
- AC_MSG_CHECKING(for setenv)
- AC_TRY_LINK(,[setenv((char *)0,(char *)0);unsetenv((char *)0);], AC_MSG_RESULT(yes);AC_DEFINE(USESETENV),
-Index: os.h
---- os.h.orig	2002-01-08 16:42:33 +0100
-+++ os.h	2006-07-13 17:37:58 +0200
-@@ -25,6 +25,7 @@
- #include <stdio.h>
- #include <errno.h>
- 
-+#include <string.h>
- #include <sys/param.h>
- 
- /* In strict ANSI mode, HP-UX machines define __hpux but not hpux */
-@@ -161,7 +162,7 @@
- # define setregid(rgid, egid) setresgid(rgid, egid, -1)
- #endif
- 
--#if defined(HAVE_SETEUID) || defined(HAVE_SETREUID)
-+#if (defined(HAVE_SETEUID) || defined(HAVE_SETREUID)) && __FreeBSD_version < 500000
- # define USE_SETEUID
- #endif
- 
-@@ -260,9 +261,15 @@
- #endif
- 
- #if defined(UTMPOK) || defined(BUGGYGETLOGIN)
--# if defined(SVR4) && !defined(DGUX) && !defined(__hpux) && !defined(linux)
-+# if defined(SVR4) && !defined(DGUX) && !defined(__hpux) && !defined(linux) \
-+  || (defined(__NetBSD_Version__) && (__NetBSD_Version__ >= 106050000))
- #  include <utmpx.h>
--#  define UTMPFILE	UTMPX_FILE
-+#  ifdef __NetBSD__
-+#   define UTMPFILE	_PATH_UTMPX
-+#   define NetBSD_UTMP
-+#  else
-+#   define UTMPFILE	UTMPX_FILE
-+#  endif
- #  define utmp		utmpx
- #  define getutent	getutxent
- #  define getutid	getutxid
-Index: process.c
---- process.c.orig	2003-09-18 14:53:54 +0200
-+++ process.c	2006-07-13 17:43:26 +0200
-@@ -5466,7 +5466,7 @@
-       *buf = 0;
-       return;
-     }
--  act.nr = (int)data;
-+  act.nr = (int)(long)data;
-   act.args = noargs;
-   act.argl = 0;
-   DoAction(&act, -1);
-Index: pty.c
---- pty.c.orig	2003-09-08 16:26:18 +0200
-+++ pty.c	2006-07-13 17:41:29 +0200
-@@ -33,10 +33,12 @@
- # include <sys/ioctl.h>
- #endif
+Index: screen.c
+--- screen.c.orig	2015-06-28 23:22:56.000000000 +0200
++++ screen.c	2015-07-04 09:51:06.932376586 +0200
+@@ -2278,7 +2278,7 @@
+   r = winmsg_numrend;
+   while (p >= buf)
+     {
+-      if (r && *p != 127 && p - buf == winmsg_rendpos[r - 1])
++      if (r && p - buf == winmsg_rendpos[r - 1])
+ 	{
+ 	  winmsg_rendpos[--r] = pn - buf;
+ 	  continue;
+Index: termcap.c
+--- termcap.c.orig	2015-06-28 23:22:56.000000000 +0200
++++ termcap.c	2015-07-04 09:51:06.932376586 +0200
+@@ -360,11 +360,7 @@
+   if (D_CG0)
+     {
+       if (D_CS0 == 0)
+-#ifdef TERMINFO
+-        D_CS0 = "\033(%p1%c";
+-#else
+-        D_CS0 = "\033(%.";
+-#endif
++	D_CS0 = "\033(%p1%c"; /* Old ncurses can't handle %. */
+       if (D_CE0 == 0)
+         D_CE0 = "\033(B";
+       D_AC = 0;
+Index: terminfo/checktc.c
+--- terminfo/checktc.c.orig	2014-04-25 21:08:40.000000000 +0200
++++ terminfo/checktc.c	2015-07-04 09:51:06.932376586 +0200
+@@ -171,6 +171,7 @@
+   fflush(stdout);
+ }
  
 +#ifndef __FreeBSD__
- /* for solaris 2.1, Unixware (SVR4.2) and possibly others */
--#ifdef HAVE_SVR4_PTYS
-+#ifdef HAVE_SYS_STROPTS_H
- # include <sys/stropts.h>
- #endif
-+#endif
+ void CPutStr(s, c)
+ char *s;
+ int c;
+@@ -178,6 +179,7 @@
+   tputs(tgoto(s, 0, c), 1, putcha);
+   fflush(stdout);
+ }
++#endif /* __FreeBSD__ */
  
- #if defined(sun) && defined(LOCKPTY) && !defined(TIOCEXCL)
- # include <sys/ttold.h>
-@@ -332,6 +334,46 @@
- 
- /***************************************************************/
- 
-+#if defined(__NetBSD__) && !defined(PTY_DONE)
-+#define PTY_DONE
-+
-+#include <sys/param.h>
-+#include <string.h>
-+
-+int
-+OpenPTY(ttyn)
-+char **ttyn;
-+{
-+  int m, s, f;
-+  char *t;
-+
-+  do
-+    {
-+      if (openpty(&m, &s, TtyName, NULL, NULL) < 0)
-+        return -1;
-+      close(m);
-+      close(s);
-+
-+      strcpy(PtyName, TtyName);
-+      t = strrchr(PtyName, '/');
-+      if ((t == NULL ) || (*++t != 't'))
-+        return -1;
-+      *t = 'p';
-+
-+      f = open(PtyName, O_RDWR | O_NOCTTY);
-+    }
-+  while (f < 0);
-+
-+  initmaster(f);
-+  *ttyn = TtyName;
-+
-+  return f;
-+}
-+#endif
-+
-+/***************************************************************/
-+
-+
- #ifndef PTY_DONE
- int
- OpenPTY(ttyn)
-Index: utmp-netbsd.c
---- utmp-netbsd.c.orig	1970-01-01 01:00:00 +0100
-+++ utmp-netbsd.c	2006-07-13 17:57:44 +0200
-@@ -0,0 +1,80 @@
-+#include <sys/param.h>
-+#if defined(__NetBSD_Version__) && (__NetBSD_Version__ >= 106050000)
-+
-+#include <sys/types.h>
-+#include <sys/time.h>
-+#include <sys/wait.h>
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <time.h>
-+#include <ttyent.h>
-+#include <unistd.h>
-+#include <util.h>
-+#include <utmp.h>
-+
-+static struct utmp saved_utmp;
-+static int saved_utmp_ok = 0;
-+
-+int
-+lineslot(line)
-+char *line;
-+{
-+	int slot;
-+	struct ttyent *ttyp;
-+
-+	setttyent();
-+	for (slot = 1; (ttyp = getttyent()) != NULL; ++slot)
-+		if (!strcmp(ttyp->ty_name, line)) {
-+			endttyent();
-+			return(slot);
-+		}
-+	endttyent();
-+	return(0);
-+}
-+
-+void
-+utmp_login(line)
-+char *line;
-+{
-+	int fd;
-+	int tty;
-+
-+	if (!saved_utmp_ok)
-+		return;
-+
-+	tty = lineslot(line);
-+	if (tty > 0 && (fd = open(_PATH_UTMP, O_WRONLY|O_CREAT, 0644)) >= 0) {
-+		(void)lseek(fd, (off_t)(tty * sizeof(struct utmp)), SEEK_SET);
-+		(void)write(fd, &saved_utmp, sizeof(struct utmp));
-+		(void)close(fd);
-+	}
-+}
-+
-+void
-+utmp_logout(const char *line)
-+{
-+	int fd;
-+	struct utmp ut;
-+
-+	if ((fd = open(_PATH_UTMP, O_RDWR, 0)) < 0)
-+		return;
-+	while (read(fd, &ut, sizeof(ut)) == sizeof(ut)) {
-+		if (!ut.ut_name[0] || strncmp(ut.ut_line, line, UT_LINESIZE))
-+			continue;
-+		memcpy(&saved_utmp, &ut, sizeof(ut));
-+		saved_utmp_ok = 1;
-+		memset(ut.ut_name, 0, UT_NAMESIZE);
-+		memset(ut.ut_host, 0, UT_HOSTSIZE);
-+		(void)time(&ut.ut_time);
-+		(void)lseek(fd, -(off_t)sizeof(ut), SEEK_CUR);
-+		(void)write(fd, &ut, sizeof(ut));
-+	}
-+	(void)close(fd);
-+}
-+
-+#endif
-+
+ void CCPutStr(s, x, y)
+ char *s;
 Index: utmp.c
---- utmp.c.orig	2003-09-08 16:27:17 +0200
-+++ utmp.c	2006-07-13 17:11:46 +0200
-@@ -42,6 +42,11 @@
- extern char *LoginName;
- extern int real_uid, eff_uid;
+--- utmp.c.orig	2015-06-28 23:37:40.000000000 +0200
++++ utmp.c	2015-07-04 09:51:06.922353175 +0200
+@@ -26,6 +26,7 @@
+  ****************************************************************
+  */
  
-+#ifdef NetBSD_UTMP
-+extern void utmp_login __P((char *));
-+extern void utmp_logout __P((char *));
-+#endif
-+
++#include <sys/param.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <fcntl.h>
+@@ -409,12 +410,6 @@
+   register slot_t slot;
+   struct utmp u;
+   int saved_ut;
+-#ifdef UTHOST
+-  char *p;
+-  char host[sizeof(D_loginhost) + 15];
+-#else
+-  char *host = 0;
+-#endif /* UTHOST */
  
- /*
-  *  UTNOKEEP: A (ugly) hack for apollo that does two things:
-@@ -310,6 +315,9 @@
+   wi->w_slot = (slot_t)0;
+   if (!utmpok || wi->w_type != W_TYPE_PTY)
+@@ -435,51 +430,12 @@
+     makeuser(&u, stripdev(wi->w_tty), LoginName, wi->w_pid);
  
-   ASSERT(display);
-   debug("RemoveLoginSlot: removing your logintty\n");
-+#ifdef NetBSD_UTMP
-+  utmp_logout(stripdev(D_usertty));
-+#endif
-   D_loginslot = TtyNameSlot(D_usertty);
-   if (D_loginslot == (slot_t)0 || D_loginslot == (slot_t)-1)
-     return;
-@@ -374,6 +382,9 @@
+ #ifdef UTHOST
+-  host[sizeof(host) - 15] = '\0';
+-  if (display)
+-    {
+-      strncpy(host, D_loginhost, sizeof(host) - 15);
+-      if (D_loginslot != (slot_t)0 && D_loginslot != (slot_t)-1 && host[0] != '\0')
+-	{
+-	  /*
+-	   * we want to set our ut_host field to something like
+-	   * ":ttyhf:s.0" or
+-	   * "faui45:s.0" or
+-	   * "132.199.81.4:s.0" (even this may hurt..), but not
+-	   * "faui45.informati"......:s.0
+-	   * HPUX uses host:0.0, so chop at "." and ":" (Eric Backus)
+-	   */
+-	  for (p = host; *p; p++)
+-	    if ((*p < '0' || *p > '9') && (*p != '.'))
+-	      break;
+-	  if (*p)
+-	    {
+-	      for (p = host; *p; p++)
+-		if (*p == '.' || (*p == ':' && p != host))
+-		  {
+-		    *p = '\0';
+-		    break;
+-		  }
+-	    }
+-	}
+-      else
+-	{
+-	  strncpy(host + 1, stripdev(D_usertty), sizeof(host) - 15 - 1);
+-	  host[0] = ':';
+-	}
+-    }
+-  else
+-    strncpy(host, "local", sizeof(host) - 15);
+-
+-  sprintf(host + strlen(host), ":S.%d", wi->w_number);
+-  debug1("rlogin hostname: '%s'\n", host);
+-
+ # if !defined(_SEQUENT_) && !defined(sequent)
+-  strncpy(u.ut_host, host, sizeof(u.ut_host));
++  strncpy(u.ut_host, D_loginhost, sizeof(u.ut_host));
+ # endif
+ #endif /* UTHOST */
  
-   debug("RestoreLoginSlot()\n");
-   ASSERT(display);
-+#ifdef NetBSD_UTMP
-+  utmp_login(stripdev(D_usertty));
-+#endif
-   if (utmpok && D_loginslot != (slot_t)0 && D_loginslot != (slot_t)-1)
+-  if (pututslot(slot, &u, host, wi) == 0)
++  if (pututslot(slot, &u, D_loginhost, wi) == 0)
      {
-       debug1(" logging you in again (slot %#x)\n", (int)D_loginslot);
-@@ -604,6 +615,7 @@
- char *line, *user;
- int pid;
+       Msg(errno,"Could not write %s", UtmpName);
+       UT_CLOSE;
+@@ -598,7 +554,7 @@
+ struct utmp *u;
  {
-+  time_t temp;
-   u->ut_type = USER_PROCESS;
-   strncpy(u->ut_user, user, sizeof(u->ut_user));
-   /* Now the tricky part... guess ut_id */
-@@ -618,7 +630,8 @@
- #endif /* sgi */
-   strncpy(u->ut_line, line, sizeof(u->ut_line));
-   u->ut_pid = pid;
--  (void)time((time_t *)&u->ut_time);
-+  (void)time(&temp);
-+  u->ut_time = temp;
+   u->ut_type = DEAD_PROCESS;
+-#if (!defined(linux) || defined(EMPTY)) && !defined(__CYGWIN__)
++#if (!defined(linux) || defined(EMPTY)) && !defined(__CYGWIN__) && !defined(__FreeBSD__)
+   u->ut_exit.e_termination = 0;
+   u->ut_exit.e_exit = 0;
+ #endif
+@@ -631,7 +587,11 @@
+   /* must use temp variable because of NetBSD/sparc64, where
+    * ut_xtime is long(64) but time_t is int(32) */
+   (void)time(&now);
++#if defined(__FreeBSD_version) && __FreeBSD_version < 900000
++  u->ut_time =  now;
++#else
+   u->ut_tv.tv_sec = now;
++#endif
  }
  
  static slot_t
-@@ -726,9 +739,12 @@
- char *line, *user;
- int pid;
- {
-+  time_t temp;
-+
+@@ -743,7 +703,11 @@
    strncpy(u->ut_line, line, sizeof(u->ut_line));
    strncpy(u->ut_name, user, sizeof(u->ut_name));
--  (void)time((time_t *)&u->ut_time);
-+  (void)time(&temp);
-+  u->ut_time = temp;
+   (void)time(&now);
++#if defined(__FreeBSD_version) && __FreeBSD_version < 900000
++  u->ut_time =  now;
++#else
+   u->ut_tv.tv_sec = now;
++#endif
  }
  
  static slot_t
