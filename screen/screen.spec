@@ -41,8 +41,8 @@ Source2:      screen-multiuser.1
 Patch0:       screen.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 
@@ -66,13 +66,6 @@ PreReq:       ncurses
 %prep
     %setup -q
     %patch -p0
-    case "%{l_platform -t}" in
-        *-netbsd* )
-            %{l_shtool} subst \
-                -e 's;^\(.* nethack.[co] encoding.\([co]\).*\)$;\1 utmp-netbsd.\2;'\
-                Makefile.in
-            ;;
-    esac
 
 %build
     #   configure package
@@ -102,7 +95,6 @@ PreReq:       ncurses
 
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/info
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/screen
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/screen-%{version} \
        $RPM_BUILD_ROOT%{l_prefix}/bin/screen
