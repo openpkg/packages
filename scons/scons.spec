@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.3.4
-%define       V_dist 2.3.4
+%define       V_opkg 2.3.5
+%define       V_dist 2.3.5
 
 #   package information
 Name:         scons
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20140928
+Release:      20150705
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/scons/scons-%{V_dist}.tar.gz
+Source0:      http://downloads.sourceforge.net/scons/scons-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python
