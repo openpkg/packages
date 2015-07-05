@@ -39,8 +39,10 @@ Release:      20150705
 
 #   list of sources
 Source0:      http://download.owncloud.org/community/owncloud-%{version}.tar.bz2
-Source1:      owncloud-apache.conf
-Source2:      rc.owncloud
+Source1:      https://apps.owncloud.com/CONTENT/content-files/168708-contacts.zip
+Source2:      https://apps.owncloud.com/CONTENT/content-files/168707-calendar.zip
+Source3:      owncloud-apache.conf
+Source4:      rc.owncloud
 Patch0:       owncloud.patch
 
 #   build information
@@ -85,7 +87,11 @@ PreReq:       apache-php::with_openldap = yes
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     %patch -p0
+    mv calendar owncloud/apps/
+    mv contacts owncloud/apps/
 
 %build
 
