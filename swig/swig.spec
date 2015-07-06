@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
-Version:      3.0.5
-Release:      20150201
+Version:      3.0.6
+Release:      20150706
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/swig/swig-%{version}.tar.gz
 Patch0:       swig.patch
 
 #   build information
