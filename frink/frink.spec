@@ -42,8 +42,8 @@ Source0:      http://download.openpkg.org/components/versioned/frink/frink-%{ver
 Source1:      frink.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
 %if "%{with_gcj}" == "yes"
