@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_fzf_base  0.9.13
-%define       V_fzf_snap  20150621
+%define       V_fzf_snap  20150711
 
 #   package information
 Name:         fzf
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_fzf_base}
-Release:      20150621
+Release:      20150711
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fzf/fzf-%{V_fzf_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go, rsync
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, go
+PreReq:       OpenPKG, openpkg >= 20140101, rsync
 
 %description
     fzf(1) is a general-purpose command-line fuzzy finder.
