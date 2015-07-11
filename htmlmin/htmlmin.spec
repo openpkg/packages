@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_htmlmin      0.7.2
-%define       V_htmlmin_snap 20150628
+%define       V_htmlmin_snap 20150711
 
 #   package information
 Name:         htmlmin
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_htmlmin}
-Release:      20150628
+Release:      20150711
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/htmlmin/htmlmin-%{V_htmlmin}-%{V_htmlmin_snap}.tar.gz
