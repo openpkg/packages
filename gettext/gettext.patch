@@ -1,19 +1,7 @@
-Index: gettext-runtime/intl/plural-exp.c
---- gettext-runtime/intl/plural-exp.c.orig	2009-06-28 21:44:04.000000000 +0200
-+++ gettext-runtime/intl/plural-exp.c	2010-05-10 08:51:14.000000000 +0200
-@@ -27,7 +27,7 @@
- 
- #include "plural-exp.h"
- 
--#if (defined __GNUC__ && !(__APPLE_CC__ > 1) && !defined __cplusplus) \
-+#if (defined __GNUC__ && !(__APPLE_CC__+0 > 1) && !defined __cplusplus) \
-     || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 199901L)
- 
- /* These structs are the constant expression for the germanic plural
 Index: gettext-tools/gnulib-lib/execute.c
---- gettext-tools/gnulib-lib/execute.c.orig	2010-02-16 22:32:17.000000000 +0100
-+++ gettext-tools/gnulib-lib/execute.c	2010-05-10 20:22:18.000000000 +0200
-@@ -200,6 +200,9 @@
+--- gettext-tools/gnulib-lib/execute.c.orig	2015-07-10 08:38:35.000000000 +0200
++++ gettext-tools/gnulib-lib/execute.c	2015-07-11 08:38:46.622368094 +0200
+@@ -202,6 +202,9 @@
       subprocess to exit with return code 127.  It is implementation
       dependent which error is reported which way.  We treat both cases as
       equivalent.  */
