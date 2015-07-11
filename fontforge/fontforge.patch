@@ -1,6 +1,17 @@
+Index: bootstrap.conf
+--- bootstrap.conf.orig	2015-07-11 09:57:33.000000000 +0200
++++ bootstrap.conf	2015-07-11 10:09:04.595899643 +0200
+@@ -28,7 +28,6 @@
+ 
+ # Build prerequisites
+ buildreq='
+-        git        1.5.5   http://git-scm.com
+         perl       5.5     http://perl.com
+         tar        -       http://www.gnu.org/s/tar
+ '
 Index: fontforge/cvexport.c
---- fontforge/cvexport.c.orig	2015-05-01 12:16:09.000000000 +0200
-+++ fontforge/cvexport.c	2015-06-01 09:35:57.528418041 +0200
+--- fontforge/cvexport.c.orig	2015-06-04 09:14:23.000000000 +0200
++++ fontforge/cvexport.c	2015-07-11 10:07:52.755691320 +0200
 @@ -213,7 +213,7 @@
      fprintf( pdf, "    /CreationDate (D:%04d%02d%02d%02d%02d%02d",
  	    1900+tm->tm_year, tm->tm_mon+1, tm->tm_mday,
@@ -11,8 +22,8 @@ Index: fontforge/cvexport.c
  #else
      tzset();
 Index: fontforge/print.c
---- fontforge/print.c.orig	2014-07-19 09:33:40.000000000 +0200
-+++ fontforge/print.c	2015-06-01 09:37:32.768348955 +0200
+--- fontforge/print.c.orig	2015-06-04 09:14:23.000000000 +0200
++++ fontforge/print.c	2015-07-11 10:07:52.755691320 +0200
 @@ -1148,7 +1148,7 @@
      tm = localtime(&now);
      fprintf( pi->out, "    /CreationDate (D:%04d%02d%02d%02d%02d%02d",
@@ -24,7 +35,7 @@ Index: fontforge/print.c
      if ( timezone==0 )
 Index: fontforge/splinechar.c
 --- fontforge/splinechar.c.orig	2014-10-12 13:49:14.000000000 +0200
-+++ fontforge/splinechar.c	2015-06-01 09:21:51.488332500 +0200
++++ fontforge/splinechar.c	2015-07-11 10:07:52.755691320 +0200
 @@ -252,6 +252,7 @@
  	    if ( sp->next==NULL )
  	break;
@@ -35,7 +46,7 @@ Index: fontforge/splinechar.c
      }
 Index: fontforge/splinesaveafm.c
 --- fontforge/splinesaveafm.c.orig	2015-05-01 12:16:09.000000000 +0200
-+++ fontforge/splinesaveafm.c	2015-06-01 09:21:51.498354654 +0200
++++ fontforge/splinesaveafm.c	2015-07-11 10:07:52.755691320 +0200
 @@ -474,6 +474,7 @@
      (*gvbase)->part_cnt = cnt;
      (*gvbase)->parts = calloc(cnt,sizeof(struct gv_part));
@@ -54,7 +65,7 @@ Index: fontforge/splinesaveafm.c
  #define BigEndianWord(pt) ((((uint8 *) pt)[0]<<24) | (((uint8 *) pt)[1]<<16) | (((uint8 *) pt)[2]<<8) | (((uint8 *) pt)[3]))
 Index: gutils/gioftp.c
 --- gutils/gioftp.c.orig	2014-07-19 09:33:40.000000000 +0200
-+++ gutils/gioftp.c	2015-06-01 09:21:51.498354654 +0200
++++ gutils/gioftp.c	2015-07-11 10:07:52.755691320 +0200
 @@ -613,7 +613,9 @@
      } else {
  	ftp = calloc(1,sizeof(struct ftpconnectiondata));
@@ -77,7 +88,7 @@ Index: gutils/gioftp.c
  	locaddr = addr->addr;
 Index: gutils/gnetwork.c
 --- gutils/gnetwork.c.orig	2014-12-14 10:17:29.000000000 +0100
-+++ gutils/gnetwork.c	2015-06-01 09:21:51.498354654 +0200
++++ gutils/gnetwork.c	2015-07-11 10:07:52.755691320 +0200
 @@ -35,6 +35,7 @@
  
  #include <sys/types.h>
@@ -88,7 +99,7 @@ Index: gutils/gnetwork.c
  #include <stdio.h>
 Index: inc/gfile.h
 --- inc/gfile.h.orig	2014-12-14 10:17:29.000000000 +0100
-+++ inc/gfile.h	2015-06-01 09:21:51.498354654 +0200
++++ inc/gfile.h	2015-07-11 10:07:52.755691320 +0200
 @@ -30,6 +30,8 @@
  /* For mode_t */
  #include <sys/types.h>

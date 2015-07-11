@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_fontforge  20150621
-%define       V_gnulib     20150621
+%define       V_fontforge  20150711
+%define       V_gnulib     20150711
 
 #   package information
 Name:         fontforge
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20150621
+Release:      20150711
 
 #   package options
 %option       with_python no
@@ -83,7 +83,8 @@ PreReq:       python
 
 %build
     ./bootstrap \
-        --gnulib-srcdir=`pwd`/gnulib
+        --gnulib-srcdir=`pwd`/gnulib \
+        --skip-git
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
         -e 's;/usr/pkg;%{l_prefix};g' \
