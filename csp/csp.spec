@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      0.34
-Release:      20080101
+Release:      20150712
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz
