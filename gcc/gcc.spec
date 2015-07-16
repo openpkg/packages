@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         4.9.2
+%define       V_full         4.9.3
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20150223
+Release:      20150716
 
 #   package options
 %option       with_binutils  yes
@@ -77,7 +77,7 @@ PreReq:       zlib
 %description
     The GNU Compiler Collection (GCC) provides standard conforming and
     highly portable compilers for the ISO C, ISO C++, Objective-C,
-    Fortran and Java languages.
+    Fortran, Java and Go languages.
 
 %track
     prog gcc = {
