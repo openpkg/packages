@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD-style
-Version:      2.4.3
-Release:      20150607
+Version:      2.4.4
+Release:      20150717
 
 #   list of sources
-Source0:      http://dl.bintray.com/groovy/maven/groovy-binary-%{version}.zip
+Source0:      http://dl.bintray.com/groovy/maven/apache-groovy-binary-%{version}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, infozip
