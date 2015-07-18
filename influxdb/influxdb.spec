@@ -112,8 +112,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %clean
 
 %post
-    #   after upgrade, restart service
     if [ $1 -eq 1 ]; then
+        #   give hint on initial installation
         ( echo "To complete your InfluxDB installation, please start the server:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc influxdb start"
           echo "Then initially setup your administrator account,"
@@ -142,14 +142,15 @@ PreReq:       OpenPKG, openpkg >= 20140101
           echo "      -execute \"SELECT * FROM load WHERE host = 'server1'\""
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
         eval `%{l_rc} influxdb status 2>/dev/null`
         [ ".$influxdb_active" = .yes ] && %{l_rc} influxdb restart
     fi
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
         %{l_rc} influxdb stop 2>/dev/null
         rm -rf $RPM_INSTALL_PREFIX/var/influxdb/log/*  >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/influxdb/run/*  >/dev/null 2>&1 || true
