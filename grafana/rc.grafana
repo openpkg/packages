@@ -12,8 +12,10 @@
     grafana_log_complevel="9"
 
 %common
+    grafana_cfgfile="@l_prefix@/etc/grafana/grafana.ini"
     grafana_pidfile="@l_prefix@/var/grafana/run/grafana.pid"
     grafana_logfile="@l_prefix@/var/grafana/log/grafana.log"
+    grafana_logdir="@l_prefix@/var/grafana/log"
     grafana_signal () {
         [ -f $grafana_pidfile ] && kill -$1 `cat $grafana_pidfile`
     }
@@ -32,7 +34,9 @@
     rcService grafana active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/sbin/grafana web \
+        nohup @l_prefix@/sbin/grafana \
+            -config="$grafana_cfgfile" \
+            -homepath="$grafana_logdir" \
         </dev/null >>$grafana_logfile 2>&1 &
         echo $! >$grafana_pidfile
     ) >/dev/null 2>&1

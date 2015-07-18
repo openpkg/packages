@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_grafana_base 2.0.2
-%define       V_grafana_snap 20150711
+%define       V_grafana_snap 20150718
 
 #   package information
 Name:         grafana
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_grafana_base}.%{V_grafana_snap}
-Release:      20150711
+Release:      20150718
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/grafana/grafana-%{V_grafana_snap}.tar.xz
@@ -115,7 +115,14 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %clean
 
 %post
-    if [ $1 -eq 2 ]; then
+    if [ $1 -eq 1 ]; then
+        #   give hint on initial installation
+        ( echo "To complete your Grafana installation, please start the server:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc grafana start"
+          echo "Then connect to Grafana with username \"admin\" and password \"admin\":"
+          echo "    http://localhost:3000/"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} grafana status 2>/dev/null`
         [ ".$grafana_active" = .yes ] && %{l_rc} grafana restart
