@@ -126,7 +126,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
           echo "You can connect to InfluxDB also via its Web interface:"
           echo "    http://localhost:8083/"
         ) | %{l_rpmtool} msg -b -t notice
-    elif [ $1 -eq 2 ] || exit 0
+    elif [ $1 -eq 2 ]; then
         eval `%{l_rc} influxdb status 2>/dev/null`
         [ ".$influxdb_active" = .yes ] && %{l_rc} influxdb restart
     fi
