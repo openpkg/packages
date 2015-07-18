@@ -28,7 +28,7 @@
 #   package information
 Name:         vulcand
 Summary:      Reverse Proxy Based on EtcD
-URL:          https://github.com/mailgun/vulcand/
+URL:          https://vulcand.io/
 Vendor:       Mailgun
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
