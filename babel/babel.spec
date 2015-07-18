@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_babel      5.6.14
-%define       V_babel_dist 5.6.14
-%define       V_babel_snap 20150628
+%define       V_babel      5.6.23
+%define       V_babel_dist 5.6.23
+%define       V_babel_snap 20150718
 
 #   package information
 Name:         babel
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_babel}
-Release:      20150628
+Release:      20150718
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/babel/babel-%{V_babel}-%{V_babel_snap}.tar.gz
@@ -61,6 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     %setup -q -c
 
 %build
+    rm -rf node_modules/babel/test
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
