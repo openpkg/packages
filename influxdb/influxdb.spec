@@ -113,17 +113,32 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %post
     #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} influxdb status 2>/dev/null`
-    [ ".$influxdb_active" = .yes ] && %{l_rc} influxdb restart
+    if [ $1 -eq 1 ]; then
+        ( echo "To complete your InfluxDB installation, please start the server:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc influxdb start"
+          echo "Then initially setup your administrator account,"
+          echo "create a first database and a database user:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/influx"
+          echo "    \> CREATE USER admin WITH PASSWORD 'admin' WITH ALL PRIVILEGES"
+          echo "    \> CREATE DATABASE example"
+          echo "    \> CREATE USER example WITH PASSWORD 'example'"
+          echo "    \> GRANT ALL ON example TO example"
+          echo "You can connect to InfluxDB also via its Web interface:"
+          echo "    http://localhost:8083/"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ] || exit 0
+        eval `%{l_rc} influxdb status 2>/dev/null`
+        [ ".$influxdb_active" = .yes ] && %{l_rc} influxdb restart
+    fi
     exit 0
 
 %preun
     #   before erase, stop service and remove log files
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} influxdb stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/influxdb/log/*  >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/influxdb/run/*  >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/influxdb/db/*/* >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        %{l_rc} influxdb stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/run/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/db/*/* >/dev/null 2>&1 || true
+    fi
     exit 0
 
