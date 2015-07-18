@@ -1,0 +1,84 @@
+##
+##  gb.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2015 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+%define       V_gb_base  20150718
+%define       V_gb_snap  20150718
+
+#   package information
+Name:         gb
+Summary:      Go Build Tool
+URL:          http://getgb.io/
+Vendor:       constabulary
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        EVAL
+Group:        Language
+License:      MIT
+Version:      %{V_gb_base}
+Release:      20150718
+
+#   list of sources
+Source0:      http://download.openpkg.org/components/versioned/gb/gb-%{V_gb_snap}.tar.xz
+
+#   build information
+BuildPreReq:  OpenPKG, openpkg >= 20140101, go
+PreReq:       OpenPKG, openpkg >= 20140101
+
+%description
+    A project based build tool for the Go programming language.
+
+%track
+    prog gb = {
+        version   = %{V_gb_snap}
+        url       = http://download.openpkg.org/components/versioned/gb/
+        regex     = gb-(__VER__)\.tar\.xz
+    }
+
+%prep
+    %setup -q -n gb
+
+%build
+    #   build program
+    (   export GOPATH=`pwd`
+        cd $GOPATH/src/github.com/constabulary/gb
+        go build -x -o gb
+    ) || exit $?
+
+%install
+    #   create directory hierarchy
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+
+    #   install program
+    %{l_shtool} install -c -s -m 755 \
+        src/github.com/constabulary/gb/gb \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+
