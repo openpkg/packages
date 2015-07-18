@@ -33,7 +33,9 @@
 %start -u @l_rusr@
     rcService influxdb enable yes || exit 0
     rcService influxdb active yes && exit 0
-    (   nohup @l_prefix@/sbin/influxd run \
+    (   GOMAXPROCS=32
+        export GOMAXPROCS
+        nohup @l_prefix@/sbin/influxd run \
            -config "$influxdb_cfgfile" \
            -pidfile "$influxdb_pidfile" \
            -join "$influxdb_cluster" \
