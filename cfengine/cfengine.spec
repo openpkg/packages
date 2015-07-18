@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      3.6.5
-Release:      20150324
+Version:      3.7.0
+Release:      20150718
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      https://s3.amazonaws.com/cfengine.package-repos/tarballs/cfengine-%{version}.tar.gz
+Source0:      https://s3.amazonaws.com/cfengine-package-repos/tarballs/cfengine-%{version}.tar.gz
 Source1:      rc.cfengine
 Source2:      fsl.cfengine
 Patch0:       cfengine.patch
@@ -66,7 +66,7 @@ PreReq:       fsl
 %track
     prog cfengine = {
         version   = %{version}
-        url       = http://cfengine.com/source-code
+        url       = http://cfengine.com/product/community/source-code/
         regex     = \bcfengine-(\d+.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
