@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_influxdb_base  0.9.1
+%define       V_influxdb_base  0.9.2rc1
 %define       V_influxdb_snap  20150718
 
 #   package information
@@ -42,7 +42,6 @@ Release:      20150718
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-%{V_influxdb_snap}.tar.xz
 Source1:      rc.influxdb
 Source2:      influxdb.conf
-Source3:      influxdb.pem
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
@@ -50,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     InfluxDB is a distributed Time-Series, Metrics and Real-Time
-    Analytics Database based the RAFT consensus algorithm.
+    Analytics Database based on the RAFT consensus algorithm.
 
 %track
     prog influxdb = {
@@ -80,8 +79,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
         $RPM_BUILD_ROOT%{l_prefix}/etc/influxdb \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/meta \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/data \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/raft
+        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/hint
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
@@ -98,7 +98,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE influxdb.conf} \
-        %{SOURCE influxdb.pem} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/influxdb/
 
     #   determine installation files
