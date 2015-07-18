@@ -120,6 +120,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
           echo "create a first database and a database user:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/influx"
           echo "    %{l_nil}> CREATE USER admin WITH PASSWORD 'admin' WITH ALL PRIVILEGES"
+          echo "    %{l_nil}> AUTH admin admin"
           echo "    %{l_nil}> CREATE DATABASE example"
           echo "    %{l_nil}> CREATE USER example WITH PASSWORD 'example'"
           echo "    %{l_nil}> GRANT ALL ON example TO example"
