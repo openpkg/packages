@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gogs_base  0.6.1
-%define       V_gogs_snap  20150711
+%define       V_gogs_snap  20150718
 
 #   package information
 Name:         gogs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gogs_base}
-Release:      20150711
+Release:      20150718
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gogs/gogs-%{V_gogs_snap}.tar.xz
@@ -86,8 +86,14 @@ PreReq:       git
         mv "GPL v3"                             GPL-3.0
     ) || exit $?
     (   cd src/github.com/gogits/gogs/conf/gitignore
-        mv "C Sharp"   "C-Sharp"
-        mv "Google Go" "Google-Go"
+        mv "C Sharp"           "C-Sharp"
+        mv "Google Go"         "Google-Go"
+        mv "PHP Symfony"       "PHP-Symfony"
+        mv "PHP Yii"           "PHP-Yii"
+        mv "PHP Laravel"       "PHP-Laravel"
+        mv "PHP ZendFramework" "PHP-ZendFramework"
+        mv "PHP CakePHP"       "PHP-CakePHP"
+        mv "PHP FuelPHP"       "PHP-FuelPHP"
     ) || exit $?
 
 %install
