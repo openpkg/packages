@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20150716
+Release:      20150719
 
 #   package options
 %option       with_binutils  yes
@@ -172,10 +172,16 @@ Provides:     gcc::with_gcc = %{with_gcc}
     l_enable_languages="${l_enable_languages},f95"
 %endif
 
+    #   disable GNU gettext usage
+    ( echo "ac_cv_header_libintl_h=no"
+      echo "ac_cv_search_gettext=no"
+    ) >config.cache
+%if "%{with_cxx}" != "yes"
     #   disable GNU iconv usage
     ( echo "am_cv_func_iconv=no"
       echo "am_cv_lib_iconv=no"
-    ) >config.cache
+    ) >>config.cache
+%endif
 
     #   configure the package
     CC="%{l_cc}" \
@@ -189,7 +195,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
     CONFIG_SHELL="%{l_bash}" \
     ../configure \
         --with-bugurl="http://openpkg.org/" \
-        --with-pkgversion="%{l_openpkg_release -F "OpenPKG-%%t"}" \
+        --with-pkgversion="GCC %{l_openpkg_release -F "OpenPKG-%%t"}" \
         --cache-file=./config.cache \
         --srcdir=`pwd`/.. \
         --prefix=%{l_prefix} \
