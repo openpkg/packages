@@ -176,6 +176,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
     ( echo "ac_cv_header_libintl_h=no"
       echo "ac_cv_search_gettext=no"
     ) >config.cache
+
 %if "%{with_cxx}" != "yes"
     #   disable GNU iconv usage
     ( echo "am_cv_func_iconv=no"
