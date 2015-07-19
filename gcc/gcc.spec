@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20150716
+Release:      20150719
 
 #   package options
 %option       with_binutils  yes
@@ -158,10 +158,16 @@ PreReq:       zlib
     l_enable_languages="${l_enable_languages},f95"
 %endif
 
+    #   disable GNU gettext usage
+    ( echo "ac_cv_header_libintl_h=no"
+      echo "ac_cv_search_gettext=no"
+    ) >config.cache
+%if "%{with_cxx}" != "yes"
     #   disable GNU iconv usage
     ( echo "am_cv_func_iconv=no"
       echo "am_cv_lib_iconv=no"
-    ) >config.cache
+    ) >>config.cache
+%endif
 
     #   configure the package
     CC="%{l_cc}" \
