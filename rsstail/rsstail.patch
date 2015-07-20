@@ -1,17 +1,17 @@
 Index: Makefile
---- Makefile.orig	2007-12-13 20:32:31 +0100
-+++ Makefile	2007-12-15 11:26:36 +0100
-@@ -1,17 +1,17 @@
- VERSION=1.4
+--- Makefile.orig	2015-07-20 08:05:40.779470000 +0200
++++ Makefile	2015-07-20 08:06:43.049473412 +0200
+@@ -1,15 +1,17 @@
+ VERSION=2.0
  
 -DEBUG=-g
--LDFLAGS=-lmrss $(DEBUG)
+-LDFLAGS=-liconv -lmrss $(DEBUG)
 -CFLAGS=-O2 -Wall -DVERSION=\"$(VERSION)\" $(DEBUG)
 +DEF=-DVERSION=\"$(VERSION)\"
 +CFLAGS=
 +CPPFLAGS=
 +LDFLAGS=
-+LIBS=-lmrss
++LIBS=-lmrss -liconv
  
  OBJS=r2t.o
  
@@ -19,8 +19,6 @@ Index: Makefile
  
 -rsstail: $(OBJS)
 -	$(CC) -Wall -W $(OBJS) $(LDFLAGS) -o rsstail
--	#
--	# Oh, blatant plug: http://keetweej.vanheusden.com/wishlist.html
 +rsstail:
 +	$(CC) $(CPPFLAGS) $(DEF) $(CFLAGS) r2t.c -o rsstail $(LDFLAGS) $(LIBS)
  

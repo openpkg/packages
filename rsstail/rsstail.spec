@@ -31,18 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      1.8
-Release:      20121111
+Version:      2.0
+Release:      20150720
 
 #   list of sources
 Source0:      http://www.vanheusden.com/rsstail/rsstail-%{version}.tgz
 Patch0:       rsstail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libmrss, libnxml, curl
-PreReq:       libmrss, libnxml, curl
+BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  libmrss, libnxml, curl, libiconv
+PreReq:       libmrss, libnxml, curl, libiconv
 
 %description
     RSSTail is more or less an RSS reader: it monitors an RSS feed and
@@ -65,7 +65,7 @@ PreReq:       libmrss, libnxml, curl
         CFLAGS="%{l_cflags -O} `pkg-config nxml mrss --cflags-only-other` `curl-config --cflags`" \
         CPPFLAGS="%{l_cppflags} `pkg-config nxml mrss --cflags-only-I`" \
         LDFLAGS="%{l_ldflags} `pkg-config nxml mrss --libs-only-other`" \
-        LIBS="`pkg-config nxml mrss --libs-only-l` `curl-config --libs`"
+        LIBS="`pkg-config nxml mrss --libs-only-l` `curl-config --libs` -liconv"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
