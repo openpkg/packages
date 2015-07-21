@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.5.1
-Release:      20150112
+Version:      1.6.0
+Release:      20150721
 
 #   list of sources
 Source0:      http://tsung.erlang-projects.org/dist/tsung-%{version}.tar.gz
