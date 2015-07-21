@@ -1,6 +1,6 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2015-02-11 15:15:28.000000000 +0100
-+++ bin/cassandra.in.sh	2015-02-18 09:37:47.675747752 +0100
+--- bin/cassandra.in.sh.orig	2015-07-17 19:54:38.000000000 +0200
++++ bin/cassandra.in.sh	2015-07-21 23:41:41.289410884 +0200
 @@ -15,19 +15,19 @@
  # limitations under the License.
  
@@ -22,7 +22,7 @@ Index: bin/cassandra.in.sh
 -cassandra_bin="$cassandra_bin:$CASSANDRA_HOME/build/classes/thrift"
 +#cassandra_bin="$CASSANDRA_HOME/build/classes/main"
 +#cassandra_bin="$cassandra_bin:$CASSANDRA_HOME/build/classes/thrift"
- #cassandra_bin="$cassandra_home/build/cassandra.jar"
+ #cassandra_bin="$CASSANDRA_HOME/build/cassandra.jar"
  
  # the default location for commitlogs, sstables, and saved caches
 @@ -38,9 +38,9 @@
@@ -38,9 +38,9 @@ Index: bin/cassandra.in.sh
  done
  
 Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2015-02-18 09:37:47.675747000 +0100
-+++ conf/cassandra-env.sh	2015-02-18 09:41:10.325624413 +0100
-@@ -173,7 +173,7 @@
+--- conf/cassandra-env.sh.orig	2015-07-17 19:54:38.000000000 +0200
++++ conf/cassandra-env.sh	2015-07-21 23:40:52.359452188 +0200
+@@ -222,7 +222,7 @@
  JVM_OPTS="$JVM_OPTS -ea"
  
  # add the jamm javaagent
@@ -50,9 +50,9 @@ Index: conf/cassandra-env.sh
  # some JVMs will fill up their heap when accessed via JMX, see CASSANDRA-6541
  JVM_OPTS="$JVM_OPTS -XX:+CMSClassUnloadingEnabled"
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2015-02-11 15:15:28.000000000 +0100
-+++ conf/cassandra.yaml	2015-02-18 09:37:47.685785062 +0100
-@@ -103,13 +103,13 @@
+--- conf/cassandra.yaml.orig	2015-07-17 19:54:38.000000000 +0200
++++ conf/cassandra.yaml	2015-07-21 23:40:52.359452188 +0200
+@@ -131,13 +131,13 @@
  # will spread data evenly across them, subject to the granularity of
  # the configured compaction strategy.
  # If not set, the default directory is $CASSANDRA_HOME/data/data.
@@ -68,8 +68,8 @@ Index: conf/cassandra.yaml
 +commitlog_directory: @l_prefix@/var/cassandra/db/commitlog
  
  # policy for data disk failures:
- # die: shut down gossip and Thrift and kill the JVM for any fs errors or
-@@ -223,7 +223,7 @@
+ # die: shut down gossip and client transports and kill the JVM for any fs errors or
+@@ -262,7 +262,7 @@
  
  # saved caches
  # If not set, the default directory is $CASSANDRA_HOME/data/saved_caches.
@@ -77,10 +77,10 @@ Index: conf/cassandra.yaml
 +saved_caches_directory: @l_prefix@/var/cassandra/db/saved_caches
  
  # commitlog_sync may be either "periodic" or "batch." 
- # When in batch mode, Cassandra won't ack writes until the commit log
+ # 
 Index: conf/logback.xml
---- conf/logback.xml.orig	2015-02-11 15:15:28.000000000 +0100
-+++ conf/logback.xml	2015-02-18 09:37:47.685785062 +0100
+--- conf/logback.xml.orig	2015-07-17 19:54:38.000000000 +0200
++++ conf/logback.xml	2015-07-21 23:40:52.359452188 +0200
 @@ -20,9 +20,9 @@
  <configuration scan="true">
    <jmxConfigurator />
