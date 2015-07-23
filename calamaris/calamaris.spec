@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Logfile
 License:      GPL
-Version:      2.99.4.2
-Release:      20150704
+Version:      2.99.4.5
+Release:      20150723
 
 #   list of sources
-Source0:      http://cord.de/sites/cord.de/files/calamaris-%{version}.tar.gz
+Source0:      http://cord.de/sites/cord.de/files/calamaris/calamaris-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
