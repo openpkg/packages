@@ -1,10 +1,10 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-04-08 12:38:12.410635000 +0200
-+++ Makefile.in	2015-04-08 12:45:33.050702018 +0200
-@@ -15,10 +15,10 @@
- 
- @SET_MAKE@
- VPATH = @srcdir@
+--- Makefile.in.orig	2015-07-24 18:21:10.099488000 +0200
++++ Makefile.in	2015-07-24 20:17:01.900907097 +0200
+@@ -59,10 +59,10 @@
+   test $$has_opt = yes
+ am__make_dryrun = (target_option=n; $(am__make_running_with_option))
+ am__make_keepgoing = (target_option=k; $(am__make_running_with_option))
 -pkgdatadir = $(datadir)/@PACKAGE@
 -pkgincludedir = $(includedir)/@PACKAGE@
 -pkglibdir = $(libdir)/@PACKAGE@
@@ -17,8 +17,8 @@ Index: Makefile.in
  install_sh_DATA = $(install_sh) -c -m 644
  install_sh_PROGRAM = $(install_sh) -c
 Index: src/include/parser/stringinfo.h
---- src/include/parser/stringinfo.h.orig	2015-04-08 09:28:03.000000000 +0200
-+++ src/include/parser/stringinfo.h	2015-04-08 12:38:12.420406478 +0200
+--- src/include/parser/stringinfo.h.orig	2015-07-24 07:47:49.000000000 +0200
++++ src/include/parser/stringinfo.h	2015-07-24 18:21:10.099488341 +0200
 @@ -19,6 +19,7 @@
  #define STRINGINFO_H
  
@@ -26,10 +26,10 @@ Index: src/include/parser/stringinfo.h
 +#include <stdarg.h>
  #include "pg_config_manual.h"
  
- /* port.h */
+ #ifdef USE_REPL_SNPRINTF
 Index: src/include/utils/palloc.h
---- src/include/utils/palloc.h.orig	2015-04-08 09:28:03.000000000 +0200
-+++ src/include/utils/palloc.h	2015-04-08 12:38:12.420406478 +0200
+--- src/include/utils/palloc.h.orig	2015-07-24 07:47:49.000000000 +0200
++++ src/include/utils/palloc.h	2015-07-24 18:21:10.099488341 +0200
 @@ -28,6 +28,7 @@
  #ifndef PALLOC_H
  #define PALLOC_H
@@ -39,8 +39,8 @@ Index: src/include/utils/palloc.h
  
  /*
 Index: src/parser/copyfuncs.c
---- src/parser/copyfuncs.c.orig	2015-04-08 09:28:03.000000000 +0200
-+++ src/parser/copyfuncs.c	2015-04-08 12:38:12.420406478 +0200
+--- src/parser/copyfuncs.c.orig	2015-07-24 07:47:49.000000000 +0200
++++ src/parser/copyfuncs.c	2015-07-24 18:21:10.099488341 +0200
 @@ -23,6 +23,7 @@
  
  #include "pool.h"
