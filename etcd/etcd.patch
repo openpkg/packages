@@ -1,6 +1,6 @@
 Index: build
---- build.orig	2015-06-21 09:33:26.945122000 +0200
-+++ build	2015-06-21 09:33:57.645138745 +0200
+--- build.orig	2015-07-21 19:41:26.000000000 +0200
++++ build	2015-07-24 21:19:46.799405928 +0200
 @@ -11,8 +11,8 @@
  
  eval $(go env)
@@ -13,15 +13,3 @@ Index: build
 -CGO_ENABLED=0 go build -a -installsuffix cgo -ldflags "-s" -o bin/etcdctl ${REPO_PATH}/etcdctl
 +CGO_ENABLED=0 go build -x -a -installsuffix cgo -ldflags "-s -X ${REPO_PATH}/version.GitSHA ${GIT_SHA}" -o bin/etcd ${REPO_PATH}
 +CGO_ENABLED=0 go build -x -a -installsuffix cgo -ldflags "-s" -o bin/etcdctl ${REPO_PATH}/etcdctl
-Index: etcdctl/main.go
---- etcdctl/main.go.orig	2015-06-16 23:19:37.000000000 +0200
-+++ etcdctl/main.go	2015-06-21 09:33:26.945122542 +0200
-@@ -32,7 +32,7 @@
- 		cli.BoolFlag{Name: "debug", Usage: "output cURL commands which can be used to reproduce the request"},
- 		cli.BoolFlag{Name: "no-sync", Usage: "don't synchronize cluster information before sending request"},
- 		cli.StringFlag{Name: "output, o", Value: "simple", Usage: "output response in the given format (`simple`, `extended` or `json`)"},
--		cli.StringFlag{Name: "peers, C", Value: "", Usage: "a comma-delimited list of machine addresses in the cluster (default: \"127.0.0.1:4001\")"},
-+		cli.StringFlag{Name: "peers, C", Value: "", Usage: "a comma-delimited list of machine addresses in the cluster (default: \"127.0.0.1:2379\")"},
- 		cli.StringFlag{Name: "cert-file", Value: "", Usage: "identify HTTPS client using this SSL certificate file"},
- 		cli.StringFlag{Name: "key-file", Value: "", Usage: "identify HTTPS client using this SSL key file"},
- 		cli.StringFlag{Name: "ca-file", Value: "", Usage: "verify certificates of HTTPS-enabled servers using this CA bundle"},
