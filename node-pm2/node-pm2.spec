@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pm2      0.14.3
-%define       V_pm2_snap 20150711
+%define       V_pm2      0.14.5
+%define       V_pm2_snap 20150726
 
 #   package information
 Name:         node-pm2
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20150711
+Release:      20150726
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-pm2/node-pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
@@ -78,6 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
         node_modules/pm2/node_modules/pm2-interface/example \
         node_modules/pm2/node_modules/pm2-multimeter/example \
         node_modules/pm2/node_modules/pm2-multimeter/node_modules/charm/example \
+        node_modules/pm2/node_modules/babel/test \
         node_modules/pm2/examples \
         node_modules/pm2/test
     find . -name ".npmignore" -print | xargs rm -f
