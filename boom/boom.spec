@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_boom_base  20150711
-%define       V_boom_snap  20150711
+%define       V_boom_base  20150726
+%define       V_boom_snap  20150726
 
 #   package information
 Name:         boom
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_boom_base}
-Release:      20150711
+Release:      20150726
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/boom/boom-%{V_boom_snap}.tar.xz
