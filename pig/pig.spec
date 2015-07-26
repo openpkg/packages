@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      20150718
-Release:      20150718
+Version:      20150726
+Release:      20150726
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pig/pig-%{version}.tar.xz
