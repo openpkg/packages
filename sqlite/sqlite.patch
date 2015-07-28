@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-05-20 20:28:07.000000000 +0200
-+++ Makefile.in	2015-05-22 18:47:31.905151536 +0200
-@@ -194,6 +194,21 @@
+--- Makefile.in.orig	2015-07-27 16:59:56.000000000 +0200
++++ Makefile.in	2015-07-28 18:54:17.026406761 +0200
+@@ -196,6 +196,21 @@
  #
  LIBOBJ = $(LIBOBJS$(USE_AMALGAMATION))
  
@@ -23,27 +23,27 @@ Index: Makefile.in
  
  # All of the source code files.
  #
-@@ -339,6 +354,8 @@
+@@ -347,6 +362,8 @@
  SRC += \
-   $(TOP)/ext/rtree/rtree.h \
-   $(TOP)/ext/rtree/rtree.c
+   $(TOP)/ext/rbu/sqlite3rbu.h \
+   $(TOP)/ext/rbu/sqlite3rbu.c
 +SRC += \
 +  $(TOP)/ext/regexp/regexp.c
  
  
  # Generated source code files
-@@ -933,6 +950,8 @@
- rtree.lo:	$(TOP)/ext/rtree/rtree.c $(HDR) $(EXTHDR)
- 	$(LTCOMPILE) -DSQLITE_CORE -c $(TOP)/ext/rtree/rtree.c
+@@ -910,6 +927,8 @@
+ 	./mkkeywordhash$(BEXE) >keywordhash.h
+ 
  
 +regexp.lo: $(TOP)/ext/regexp/regexp.c $(HDR) $(EXTHDR)
 +	$(LTCOMPILE) -DSQLITE_CORE -c $(TOP)/ext/regexp/regexp.c
  
- # Rules to build the 'testfixture' application.
+ # Rules to build the extension objects.
  #
 Index: configure
---- configure.orig	2015-05-22 18:47:31.915147000 +0200
-+++ configure	2015-05-22 18:48:28.755133098 +0200
+--- configure.orig	2015-07-27 16:59:56.000000000 +0200
++++ configure	2015-07-28 18:52:17.986431918 +0200
 @@ -5995,10 +5995,7 @@
  if $ac_preproc_ok; then :
  
@@ -57,8 +57,8 @@ Index: configure
  
  ac_ext=c
 Index: ext/regexp/regexp.c
---- ext/regexp/regexp.c.orig	2015-05-22 18:47:31.935479832 +0200
-+++ ext/regexp/regexp.c	2015-05-22 18:47:31.935479832 +0200
+--- ext/regexp/regexp.c.orig	2015-07-28 18:52:17.986431918 +0200
++++ ext/regexp/regexp.c	2015-07-28 18:52:17.986431918 +0200
 @@ -0,0 +1,147 @@
 +/*
 + * SQLite REGEXP(regex, string) function
@@ -208,8 +208,8 @@ Index: ext/regexp/regexp.c
 +#endif
 +
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2015-05-20 20:28:07.000000000 +0200
-+++ sqlite3.pc.in	2015-05-22 18:47:31.935479832 +0200
+--- sqlite3.pc.in.orig	2015-07-27 16:59:56.000000000 +0200
++++ sqlite3.pc.in	2015-07-28 18:52:17.986431918 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
@@ -219,9 +219,9 @@ Index: sqlite3.pc.in
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
 Index: src/main.c
---- src/main.c.orig	2015-05-20 20:28:07.000000000 +0200
-+++ src/main.c	2015-05-22 18:47:31.945140348 +0200
-@@ -2883,6 +2883,13 @@
+--- src/main.c.orig	2015-07-27 16:59:55.000000000 +0200
++++ src/main.c	2015-07-28 18:52:17.986431918 +0200
+@@ -2889,6 +2889,13 @@
    }
  #endif
  
