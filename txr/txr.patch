@@ -1,6 +1,6 @@
 Index: combi.c
---- combi.c.orig	2015-01-13 15:06:36.000000000 +0100
-+++ combi.c	2015-01-14 21:01:08.746370499 +0100
+--- combi.c.orig	2015-07-26 04:03:17.000000000 +0200
++++ combi.c	2015-07-29 20:28:07.906378513 +0200
 @@ -26,6 +26,7 @@
  
  #include <wctype.h>
@@ -10,9 +10,9 @@ Index: combi.c
  #include <signal.h>
  #include "config.h"
 Index: configure
---- configure.orig	2015-01-13 15:06:36.000000000 +0100
-+++ configure	2015-01-14 21:01:08.756365344 +0100
-@@ -793,6 +793,7 @@
+--- configure.orig	2015-07-26 04:03:17.000000000 +0200
++++ configure	2015-07-29 20:30:24.316430350 +0200
+@@ -800,6 +800,7 @@
  #include <sys/wait.h>
  #include <time.h>
  #include <unistd.h>
@@ -20,7 +20,21 @@ Index: configure
  #include <wchar.h>
  #include <wctype.h>
  
-@@ -1870,6 +1871,7 @@
+@@ -977,13 +978,6 @@
+ broken128=
+ output=$($make conftest.ccver)
+ set -- $output
+-if [ "$1" = "gcc" ] ; then
+-  gcc_version=$3
+-  save_ifs=$IFS ; IFS=. ; set -- $gcc_version ; IFS=$save_ifs
+-  if [ $1 -lt 4 ] || [ $1 -eq 4 -a $2 -le 3 ] ; then
+-    broken128=y
+-  fi
+-fi
+ 
+ superlong=
+ 
+@@ -1935,6 +1929,7 @@
  cat > conftest.c <<!
  #include "config.h"
  #include <process.h>
@@ -29,8 +43,8 @@ Index: configure
  
  int main(int argc, char **argv)
 Index: lib.c
---- lib.c.orig	2015-01-13 15:06:36.000000000 +0100
-+++ lib.c	2015-01-14 21:01:08.756365344 +0100
+--- lib.c.orig	2015-07-26 04:03:17.000000000 +0200
++++ lib.c	2015-07-29 20:28:07.906378513 +0200
 @@ -37,6 +37,9 @@
  #include <math.h>
  #include <time.h>
@@ -42,8 +56,8 @@ Index: lib.c
  #include <assert.h>
  #include "config.h"
 Index: parser.y
---- parser.y.orig	2015-01-13 15:06:36.000000000 +0100
-+++ parser.y	2015-01-14 21:01:08.756365344 +0100
+--- parser.y.orig	2015-07-26 04:03:17.000000000 +0200
++++ parser.y	2015-07-29 20:28:07.916377130 +0200
 @@ -35,6 +35,7 @@
  #include <setjmp.h>
  #include <wchar.h>
@@ -53,8 +67,8 @@ Index: parser.y
  #include "lib.h"
  #include "signal.h"
 Index: signal.c
---- signal.c.orig	2015-01-13 15:06:36.000000000 +0100
-+++ signal.c	2015-01-14 21:01:08.756365344 +0100
+--- signal.c.orig	2015-07-26 04:03:17.000000000 +0200
++++ signal.c	2015-07-29 20:28:07.916377130 +0200
 @@ -32,6 +32,9 @@
  #include <errno.h>
  #include <wchar.h>
@@ -66,8 +80,8 @@ Index: signal.c
  #include "config.h"
  #if HAVE_SYS_TIME
 Index: stream.c
---- stream.c.orig	2015-01-13 15:06:36.000000000 +0100
-+++ stream.c	2015-01-14 21:01:08.756365344 +0100
+--- stream.c.orig	2015-07-26 04:03:17.000000000 +0200
++++ stream.c	2015-07-29 20:28:07.916377130 +0200
 @@ -35,6 +35,9 @@
  #include <wchar.h>
  #include <signal.h>
@@ -88,8 +102,8 @@ Index: stream.c
  #include "gc.h"
  #include "signal.h"
 Index: sysif.c
---- sysif.c.orig	2015-01-13 15:06:36.000000000 +0100
-+++ sysif.c	2015-01-14 21:01:08.756365344 +0100
+--- sysif.c.orig	2015-07-26 04:03:17.000000000 +0200
++++ sysif.c	2015-07-29 20:28:07.916377130 +0200
 @@ -26,6 +26,7 @@
  
  #include <stdio.h>
@@ -99,8 +113,8 @@ Index: sysif.c
  #include <setjmp.h>
  #include <wchar.h>
 Index: txr.c
---- txr.c.orig	2015-01-13 15:06:36.000000000 +0100
-+++ txr.c	2015-01-14 21:01:08.756365344 +0100
+--- txr.c.orig	2015-07-26 04:03:17.000000000 +0200
++++ txr.c	2015-07-29 20:28:07.916377130 +0200
 @@ -31,6 +31,7 @@
  #include <dirent.h>
  #include <setjmp.h>
