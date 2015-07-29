@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     2.5.4
-%define       V_tarball  2.5.4
+%define       V_opkg     2.6.3
+%define       V_tarball  2.6.3
 
 #   package information
 Name:         arangodb
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20150516
+Release:      20150729
 
 #   list of sources
-Source0:      https://www.arangodb.org/repositories/Source/ArangoDB-%{V_tarball}.tar.bz2
+Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
 Source1:      rc.arangodb
 Source2:      arangod.conf
 Source3:      arangosh.conf
@@ -60,12 +60,12 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
 %track
     prog arangodb = {
         version   = %{version}
-        url       = https://github.com/triAGENS/ArangoDB/releases
+        url       = https://github.com/arangodb/arangodb/releases
         regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
-    %setup -q -n ArangoDB-%{V_tarball}
+    %setup -q -n arangodb-%{V_tarball}
     %patch -p0
 
 %build
