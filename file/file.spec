@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_api_c   5.23
+%define       V_api_c   5.24
 %define       V_api_pl  0.96
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      %{V_api_c}
-Release:      20150624
+Release:      20150731
 
 #   package options
 %option       with_perl  no
