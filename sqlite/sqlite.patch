@@ -1,13 +1,13 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-07-27 16:59:56.000000000 +0200
-+++ Makefile.in	2015-07-28 18:54:17.026406761 +0200
+--- Makefile.in.orig	2015-07-29 22:06:55.000000000 +0200
++++ Makefile.in	2015-08-01 00:41:44.043143664 +0200
 @@ -196,6 +196,21 @@
  #
  LIBOBJ = $(LIBOBJS$(USE_AMALGAMATION))
  
 +# FTS3 support
 +ifdef FTS3
-+TCC    += -DSQLITE_ENABLE_FTS3 -DSQLITE_ENABLE_FTS3_PARENTHESIS -I$(TOP)/ext/fts3
++TCC    += -DSQLITE_ENABLE_FTS3
 +endif
 +
 +# RTREE support
@@ -42,8 +42,8 @@ Index: Makefile.in
  # Rules to build the extension objects.
  #
 Index: configure
---- configure.orig	2015-07-27 16:59:56.000000000 +0200
-+++ configure	2015-07-28 18:52:17.986431918 +0200
+--- configure.orig	2015-07-29 22:06:55.000000000 +0200
++++ configure	2015-08-01 00:41:22.793221537 +0200
 @@ -5995,10 +5995,7 @@
  if $ac_preproc_ok; then :
  
@@ -57,8 +57,8 @@ Index: configure
  
  ac_ext=c
 Index: ext/regexp/regexp.c
---- ext/regexp/regexp.c.orig	2015-07-28 18:52:17.986431918 +0200
-+++ ext/regexp/regexp.c	2015-07-28 18:52:17.986431918 +0200
+--- ext/regexp/regexp.c.orig	2015-08-01 00:41:22.793221537 +0200
++++ ext/regexp/regexp.c	2015-08-01 00:41:22.793221537 +0200
 @@ -0,0 +1,147 @@
 +/*
 + * SQLite REGEXP(regex, string) function
@@ -208,8 +208,8 @@ Index: ext/regexp/regexp.c
 +#endif
 +
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2015-07-27 16:59:56.000000000 +0200
-+++ sqlite3.pc.in	2015-07-28 18:52:17.986431918 +0200
+--- sqlite3.pc.in.orig	2015-07-29 22:06:55.000000000 +0200
++++ sqlite3.pc.in	2015-08-01 00:41:22.793221537 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
@@ -219,8 +219,8 @@ Index: sqlite3.pc.in
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
 Index: src/main.c
---- src/main.c.orig	2015-07-27 16:59:55.000000000 +0200
-+++ src/main.c	2015-07-28 18:52:17.986431918 +0200
+--- src/main.c.orig	2015-07-29 22:06:55.000000000 +0200
++++ src/main.c	2015-08-01 00:41:22.793221537 +0200
 @@ -2889,6 +2889,13 @@
    }
  #endif
