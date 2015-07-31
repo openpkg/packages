@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Compiler
 License:      MIT
 Version:      0.8
-Release:      20140325
+Release:      20150731
 
 #   list of sources
 Source0:      http://dyncall.org/r%{version}/dyncall-%{version}.tar.gz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog dyncall = {
         version   = %{version}
-        url       = http://dyncall.org/download.shtml
+        url       = http://www.dyncall.org/download
         regex     = dyncall-(__VER__)\.tar\.gz
     }
 
