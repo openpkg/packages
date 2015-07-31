@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      BSD
-Version:      10.10
-Release:      20150308
+Version:      10.20
+Release:      20150731
 
 #   package options
 %option       with_utf8  yes
