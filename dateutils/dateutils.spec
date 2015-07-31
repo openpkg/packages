@@ -24,18 +24,18 @@
 #   package information
 Name:         dateutils
 Summary:      Date Calculation Utilities
-URL:          http://hroptatyr.github.com/dateutils
+URL:          http://www.fresse.org/dateutils/
 Vendor:       Sebastian Freundt
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      BSD
-Version:      0.1.8
-Release:      20120115
+Version:      0.3.3
+Release:      20150731
 
 #   list of sources
-Source0:      http://cloud.github.com/downloads/hroptatyr/dateutils/dateutils-%{version}.tar.xz
+Source0:      https://bitbucket.org/hroptatyr/dateutils/downloads/dateutils-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 %track
     prog dateutils = {
         version   = %{version}
-        url       = https://github.com/hroptatyr/dateutils/downloads
+        url       = https://bitbucket.org/hroptatyr/dateutils/downloads
         regex     = dateutils-(__VER__)\.tar\.xz
     }
 
@@ -67,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
