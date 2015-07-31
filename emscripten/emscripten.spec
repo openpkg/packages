@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.34.1
-Release:      20150714
+Version:      1.34.3
+Release:      20150731
 
 #   list of sources
 Source0:      https://github.com/kripken/emscripten/archive/%{version}.tar.gz
@@ -69,6 +69,7 @@ PreReq:       llvm, node, python
     #   remove unneccessary parts
     rm -rf third_party/websockify/Windows
     rm -rf tests
+    rm -f system/include/libc/bits
     rm -f "site/source/_themes/emscripten_sphinx_rtd_theme/static/css/theme - prior to centering.css"
 
 %install
