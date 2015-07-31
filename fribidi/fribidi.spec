@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Charset
 License:      LGPL
-Version:      0.19.2
-Release:      20090328
+Version:      0.19.6
+Release:      20150731
 
 #   list of sources
-Source0:      http://fribidi.org/download/fribidi-%{version}.tar.gz
+Source0:      http://fribidi.org/download/fribidi-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog fribidi = {
         version   = %{version}
         url       = http://fribidi.org/
-        regex     = fribidi-(__VER__)\.tar\.gz
+        regex     = fribidi-(__VER__)\.tar\.bz2
     }
 
 %prep
