@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      AGPL
-Version:      3.0.4
-Release:      20150620
+Version:      3.0.5
+Release:      20150801
 
 #   package options
 %option       with_ssl  no
@@ -44,8 +44,8 @@ Source2:      mongodb.conf
 Patch0:       mongodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, scons, python
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, scons, python
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, v8b312
 PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, v8b312
 %if "%{with_ssl}" == "yes"
@@ -81,12 +81,11 @@ PreReq:       openssl, x509
         SConstruct
     %{l_shtool} subst \
         -e 's;/data/db;%{l_prefix}/var/mongo/db;g' \
+        buildscripts/smoke/mongodb_programs.py \
         buildscripts/cleanbb.py \
         buildscripts/emr/emr.java \
         buildscripts/smoke.py \
-        src/mongo/db/flushtest.cpp \
-        src/mongo/db/pdfile.cpp \
-        src/mongo/dbtests/perf/perftest.cpp \
+        src/mongo/db/storage_options.cpp \
         src/mongo/shell/replsettest.js \
         src/mongo/shell/servers.js \
         src/mongo/shell/servers_misc.js \
@@ -99,7 +98,7 @@ PreReq:       openssl, x509
     mkdir tool
     ( echo "#!/bin/sh"; echo "exec %{l_cc} %{l_cflags} $flags \${1+\"\$@\"}" ) >tool/cc
     chmod a+x tool/cc; ln tool/cc tool/gcc
-    ( echo "#!/bin/sh"; echo "exec %{l_cxx} %{l_cxxflags} $flags \${1+\"\$@\"}" ) >tool/c++
+    ( echo "#!/bin/sh"; echo "exec %{l_cxx} -std=c++11 %{l_cxxflags} $flags \${1+\"\$@\"}" ) >tool/c++
     chmod a+x tool/c++; ln tool/c++ tool/g++
     PATH="`pwd`/tool:$PATH"
 

@@ -1,7 +1,7 @@
 Index: SConstruct
---- SConstruct.orig	2015-03-16 16:08:50.000000000 +0100
-+++ SConstruct	2015-03-20 18:28:31.960496823 +0100
-@@ -1007,9 +1007,7 @@
+--- SConstruct.orig	2015-07-27 19:11:58.000000000 +0200
++++ SConstruct	2015-08-01 00:15:04.233121440 +0200
+@@ -1074,9 +1074,7 @@
      # -Winvalid-pch Warn if a precompiled header (see Precompiled Headers) is found in the search path but can't be used.
      env.Append( CCFLAGS=["-fPIC",
                           "-fno-strict-aliasing",
@@ -11,10 +11,19 @@ Index: SConstruct
                           "-Wsign-compare",
                           "-Wno-unknown-pragmas",
                           "-Winvalid-pch"] )
+@@ -1120,7 +1118,7 @@
+         env.Append( LINKFLAGS=" -fprofile-arcs -ftest-coverage " )
+ 
+     if optBuild:
+-        env.Append( CCFLAGS=["-O3"] )
++        env.Append( CCFLAGS=["-O2"] )
+     else:
+         env.Append( CCFLAGS=["-O0"] )
+ 
 Index: src/mongo/SConscript
---- src/mongo/SConscript.orig	2015-03-16 16:08:50.000000000 +0100
-+++ src/mongo/SConscript	2015-03-20 18:27:52.681083028 +0100
-@@ -42,7 +42,6 @@
+--- src/mongo/SConscript.orig	2015-07-27 19:11:58.000000000 +0200
++++ src/mongo/SConscript	2015-08-01 00:15:04.233121440 +0200
+@@ -46,7 +46,6 @@
                  'db/storage/rocks/SConscript',
                  'db/storage/wiredtiger/SConscript',
                  'db/SConscript',
@@ -23,8 +32,8 @@ Index: src/mongo/SConscript
                  'platform/SConscript',
                  's/SConscript',
 Index: src/mongo/crypto/SConscript
---- src/mongo/crypto/SConscript.orig	2015-03-16 16:08:50.000000000 +0100
-+++ src/mongo/crypto/SConscript	2015-03-20 18:27:52.681083028 +0100
+--- src/mongo/crypto/SConscript.orig	2015-07-27 19:11:58.000000000 +0200
++++ src/mongo/crypto/SConscript	2015-08-01 00:15:04.233121440 +0200
 @@ -1,13 +1,15 @@
  # -*- mode: python -*-
  
@@ -48,8 +57,8 @@ Index: src/mongo/crypto/SConscript
  env.Library('scramauth',
              ['mechanism_scram.cpp'],
 Index: src/third_party/SConscript
---- src/third_party/SConscript.orig	2015-03-16 16:08:50.000000000 +0100
-+++ src/third_party/SConscript	2015-03-20 18:27:52.681083028 +0100
+--- src/third_party/SConscript.orig	2015-07-27 19:11:58.000000000 +0200
++++ src/third_party/SConscript	2015-08-01 00:15:04.233121440 +0200
 @@ -74,8 +74,8 @@
  if use_system_version_of_library("pcre"):
      pcreEnv = env.Clone(
