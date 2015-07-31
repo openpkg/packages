@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_subgit      2.0.3
-%define       V_dist        2.0.3
+%define       V_subgit      3.0.0
+%define       V_dist        3.0.0
 
 #   package information
 Name:         subgit
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_subgit}
-Release:      20150516
+Release:      20150731
 
 #   list of sources
-Source0:      http://subgit.com/download/subgit-%{V_dist}.zip
+Source0:      http://old.subgit.com/download/subgit-%{V_dist}.zip
 Source1:      subgit.sh
 Source2:      subgit.properties
 
