@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL/LGPL
-Version:      0.9.14
-Release:      20140727
+Version:      0.10.0
+Release:      20150803
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/check/check-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/check/check-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
