@@ -32,15 +32,29 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      5.0.6
-Release:      20150728
+Release:      20150803
+
+#   package options
+%option       with_zlib     no
+%option       with_msgpack  no
 
 #   list of sources
 Source0:      http://packages.groonga.org/source/groonga/groonga-%{version}.tar.gz
 Patch0:       groonga.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  glib
+PreReq:       glib
+%if "%{with_zlib}" == "yes"
+BuildPreReq:  zlib
+PreReq:       zlib
+%endif
+%if "%{with_msgpack}" == "yes"
+BuildPreReq:  msgpack
+PreReq:       msgpack
+%endif
 
 %description
     Groonga is an open-source fulltext search engine and column store.
@@ -59,6 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -66,17 +81,48 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+%if "%{with_zlib}" == "yes"
+        --with-zlib=%{l_prefix} \
+%else
+        --without-zlib \
+%endif
+%if "%{with_msgpack}" == "yes"
+        --enable-message-pack \
+        --with-message-pack=%{l_prefix} \
+%else
+        --disable-message-pack \
+        --without-message-pack \
+%endif
+        --without-lz4 \
         --disable-groonga-httpd \
-        --disable-shared \
+        --enable-shared \
+        --enable-static \
         --disable-nls
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   post-adjust installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libgroonga.so*
+    %{l_shtool} subst \
+        -e 's;^\(dlname=.\).*\(.\)$;\1\2;' \
+        -e 's;^\(library_names=.\).*\(.\)$;\1\2;' \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libgroonga.la
+
+    #   strip-down installation
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/groonga/windows_event_log
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/groonga/plugins/*/*.a
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/groonga
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/groonga/httpd
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/ja
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/groonga/*'

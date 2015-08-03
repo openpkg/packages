@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2015-07-28 18:52:13.346457000 +0200
-+++ configure	2015-07-28 18:55:15.356420632 +0200
+--- configure.orig	2015-07-28 09:14:04.000000000 +0200
++++ configure	2015-08-03 12:45:30.393177388 +0200
 @@ -6925,7 +6925,7 @@
  NO_STRICT_ALIASING_CFLAGS=""
  NO_FLOAT_EQUAL_CFLAGS=""
@@ -10,3 +10,53 @@ Index: configure
  
  
  
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2015-07-28 09:14:06.000000000 +0200
++++ src/Makefile.in	2015-08-03 12:55:53.433152231 +0200
+@@ -520,8 +520,9 @@
+ 
+ nodist_EXTRA_groonga_SOURCES = $(NONEXISTENT_CXX_SOURCE)
+ groonga_CFLAGS = $(AM_CFLAGS) $(LIBEDIT_CFLAGS)
+-groonga_LDADD = \
++groonga_LDADD = -static \
+ 	$(top_builddir)/lib/libgroonga.la	\
++	$(top_builddir)/vendor/onigmo-source/libonig.la \
+ 	$(LIBEDIT_LIBS)				\
+ 	$(MESSAGE_PACK_LIBS)
+ 
+@@ -529,16 +530,18 @@
+ 	grnslap.c
+ 
+ nodist_EXTRA_grnslap_SOURCES = $(NONEXISTENT_CXX_SOURCE)
+-grnslap_LDADD = \
++grnslap_LDADD = -static \
+ 	$(top_builddir)/lib/libgroonga.la	\
++	$(top_builddir)/vendor/onigmo-source/libonig.la \
+ 	$(MESSAGE_PACK_LIBS)
+ 
+ groonga_benchmark_SOURCES = \
+ 	groonga_benchmark.c
+ 
+ nodist_EXTRA_groonga_benchmark_SOURCES = $(NONEXISTENT_CXX_SOURCE)
+-groonga_benchmark_LDADD = \
++groonga_benchmark_LDADD = -static \
+ 	$(top_builddir)/lib/libgroonga.la	\
++	$(top_builddir)/vendor/onigmo-source/libonig.la \
+ 	$(MESSAGE_PACK_LIBS)
+ 
+ grndb_SOURCES = \
+Index: src/suggest/Makefile.in
+--- src/suggest/Makefile.in.orig	2015-07-28 09:14:06.000000000 +0200
++++ src/suggest/Makefile.in	2015-08-03 12:56:09.463170920 +0200
+@@ -527,8 +527,9 @@
+ groonga_suggest_create_dataset_CFLAGS = \
+ 	$(AM_CFLAGS)
+ 
+-groonga_suggest_create_dataset_LDADD = \
+-	$(top_builddir)/lib/libgroonga.la
++groonga_suggest_create_dataset_LDADD = -static \
++	$(top_builddir)/lib/libgroonga.la \
++	$(top_builddir)/vendor/onigmo-source/libonig.la
+ 
+ libutil_la_SOURCES = \
+ 	util.c					\
