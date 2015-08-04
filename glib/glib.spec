@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  2.45
-%define       V_minor  3
+%define       V_minor  4
 
 #   package information
 Name:         glib
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150623
+Release:      20150804
 
 #   package options
 %option       with_threads  yes
@@ -128,6 +128,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
         --mandir=%{l_prefix}/man \
         --with-libiconv=gnu \
         --with-pcre=system \
+        --with-python=true \
 %if "%{with_threads}" == "yes"
         --with-threads=posix \
 %endif
