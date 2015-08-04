@@ -69,13 +69,16 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %patch -p0
 
 %build
+    #   build program
     %{l_shtool} subst \
         -e 's;/var/run/redis\.pid;%{l_prefix}/var/redis/run/redis.pid;' \
         src/redis.h
     %{l_make} %{l_mflags -O} \
-        CC="%{l_cc} %{l_cflags -O}"
+        CC="%{l_cc} %{l_cflags -O}" \
+        DEBUG=""
 
 %install
+    #   create installation directories
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -83,13 +86,26 @@ PreReq:       OpenPKG, openpkg >= 20140101
         $RPM_BUILD_ROOT%{l_prefix}/var/redis/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/redis/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/redis/db
+
+    #   install programs
     %{l_shtool} install -c -s -m 755 \
-        src/redis-server src/redis-cli src/redis-benchmark \
+        src/redis-server \
+        src/redis-cli \
+        src/redis-benchmark \
+        src/redis-sentinel \
+        src/redis-check-aof \
+        src/redis-check-dump \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.redis} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE redis.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/redis/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/redis/*' \
@@ -98,4 +114,22 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    if [ $1 -eq 2 ]; then
+        eval `%{l_rc} redis status 2>/dev/null`
+        [ ".$redis_active" = .yes ] && %{l_rc} redis restart
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    if [ $1 -eq 0 ]; then
+        %{l_rc} redis stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/redis/run/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/redis/log/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/redis/db/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
 
