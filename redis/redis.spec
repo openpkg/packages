@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20150718
+Release:      20150804
 
 #   list of sources
 Source0:      http://download.redis.io/releases/redis-%{V_dist}.tar.gz
@@ -45,8 +45,8 @@ Source2:      redis.conf
 Patch0:       redis.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, config
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Redis is an advanced key-value store. It is similar to memcached
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     %{l_shtool} subst \
         -e 's;/var/run/redis\.pid;%{l_prefix}/var/redis/run/redis.pid;' \
-        src/redis.c
+        src/redis.h
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc} %{l_cflags -O}"
 
