@@ -24,23 +24,25 @@
 #   package information
 Name:         patchutils
 Summary:      Patch Utilities
-URL:          http://cyberelk.net/tim/patchutils/
+URL:          http://cyberelk.net/tim/software/patchutils/
 Vendor:       Tim Waugh
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
-Version:      0.3.2
-Release:      20110211
+Version:      0.3.4
+Release:      20150805
 
 #   list of sources
-Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
+Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.xz
 Patch0:       patchutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, patch, diffutils, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, patch, diffutils, perl, mktemp
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  patch, diffutils
+PreReq:       patch, diffutils, perl, mktemp
 
 %description
     Patchutils is a small collection of programs that operate on
@@ -68,21 +70,21 @@ PreReq:       OpenPKG, openpkg >= 20100101, patch, diffutils, perl, mktemp
     prog patchutils = {
         version   = %{version}
         url       = http://cyberelk.net/tim/data/patchutils/stable/
-        regex     = patchutils-(\d+\.\d+\.\d+)\.tar\.bz2
+        regex     = patchutils-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
     %setup -q
     %patch -p0
-    rm -f gendiff.in.orig
 
 %build
+    rm -f gendiff.in.orig
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
-        editdiff.in espdiff.in gendiff.in tests/combine[23]/run-test
+        scripts/editdiff.in scripts/espdiff.in scripts/gendiff.in tests/combine[23]/run-test
     %{l_shtool} subst \
         -e 's;diff;%{l_prefix}/bin/diff;g' \
-        gendiff.in tests/combine[23]/run-test
+        scripts/gendiff.in tests/combine[23]/run-test
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     PERL="%{l_prefix}/bin/perl" \
@@ -90,16 +92,16 @@ PreReq:       OpenPKG, openpkg >= 20100101, patch, diffutils, perl, mktemp
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-diff=%{l_prefix}/bin/diff \
-        --with-patch=%{l_prefix}/bin/patch \
-        --disable-nls
+        --with-patch=%{l_prefix}/bin/patch
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -m 644 \
+        doc/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
