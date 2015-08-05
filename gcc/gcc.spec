@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         4.9.3
+%define       V_full         5.2.0
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20150719
+Release:      20150805
 
 #   package options
 %option       with_binutils  yes
@@ -83,7 +83,7 @@ PreReq:       zlib
     prog gcc = {
         version   = %{V_full}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = gcc-(4\.\d+\.\d+)
+        regex     = gcc-(5\.\d+\.\d+)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
     }
