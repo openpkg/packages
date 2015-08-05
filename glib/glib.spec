@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150804
+Release:      20150805
 
 #   package options
 %option       with_threads  yes
@@ -46,8 +46,8 @@ Source0:      http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/glib-%{vers
 Patch0:       glib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, make
-PreReq:       OpenPKG, openpkg >= 20120101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make
+PreReq:       OpenPKG, openpkg >= 20140101, perl
 BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 
@@ -118,7 +118,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
     LIBS="$libs" \
     LIBFFI_CFLAGS="%{l_cppflags}" \
     LIBFFI_LIBS="%{l_ldflags} -lffi" \
-    PCRE_CFLAGS="%{l_cppflags pcre .}" \
+    PCRE_CFLAGS="%{l_cppflags}" \
     PCRE_LIBS="%{l_ldflags} -lpcre" \
     PERL="%{l_prefix}/bin/perl" \
     PERL_PATH="%{l_prefix}/bin/perl" \
