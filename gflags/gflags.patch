@@ -1,0 +1,11 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig	2015-03-24 17:19:41.000000000 +0100
++++ CMakeLists.txt	2015-08-05 23:11:45.487768101 +0200
+@@ -368,7 +368,6 @@
+ # support direct use of build tree
+ set (INSTALL_PREFIX_REL2CONFIG_DIR .)
+ export (TARGETS ${TARGETS} FILE "${PROJECT_BINARY_DIR}/${PACKAGE_NAME}-export.cmake")
+-export (PACKAGE gflags)
+ configure_file (cmake/config.cmake.in "${PROJECT_BINARY_DIR}/${PACKAGE_NAME}-config.cmake" @ONLY)
+ 
+ # ----------------------------------------------------------------------------
