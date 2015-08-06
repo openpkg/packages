@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.4.2
-Release:      20150218
+Release:      20150806
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -89,8 +89,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc, x509
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/go
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/lib/go/
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/go/bin/* \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+    for prg in go gofmt; do
+        ( echo "#!/bin/sh"
+          echo "exec %{l_prefix}/lib/go/bin/$prg \${1+\"\$@\"}"
+        ) >$prg
+        %{l_shtool} install -c -m 755 \
+            $prg $RPM_BUILD_ROOT%{l_prefix}/bin/$prg
+    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
