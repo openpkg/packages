@@ -76,7 +76,6 @@ PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
     export GOOS=""
     export GOARCH=""
     export GOROOT_FINAL="%{l_prefix}/lib/go"
-
     case "%{l_platform -t}" in
         *-freebsd* ) GOOS="freebsd" ;;
         *-linux*   ) GOOS="linux"   ;;
