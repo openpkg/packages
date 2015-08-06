@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Charset
 License:      LGPL
-Version:      0.19.6
-Release:      20150731
+Version:      0.19.7
+Release:      20150806
 
 #   list of sources
 Source0:      http://fribidi.org/download/fribidi-%{version}.tar.bz2
