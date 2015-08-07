@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      1.5rc1
-Release:      20150806
+Release:      20150807
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -73,17 +73,17 @@ PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
     #   configure package
     export GOROOT="`pwd`"
     export GOBIN="`pwd`/bin"
-    export GOOS=""
-    export GOARCH=""
     export GOROOT_FINAL="%{l_prefix}/lib/go15"
     export GOROOT_BOOTSTRAP="%{l_prefix}/lib/go"
+    export GOOS=""
+    export GOARCH=""
     case "%{l_platform -t}" in
         *-freebsd* ) GOOS="freebsd" ;;
         *-linux*   ) GOOS="linux"   ;;
         *-macosx*  ) GOOS="darwin"  ;;
     esac
     case "%{l_platform -t}" in
-        ix86-*  ) GOARCH="386" ;;
+        ix86-*  ) GOARCH="386"   ;;
         amd64-* ) GOARCH="amd64" ;;
     esac
     if [ ".$GOOS" = . -o ".$GOARCH" = . ]; then
@@ -109,7 +109,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
     #   cleanup source tree
     rm -rf bin-tmp
     rm -f favicon.ico
-    rm -rf doc misc test
+    rm -rf [A-R]* doc misc test
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
