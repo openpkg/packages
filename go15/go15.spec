@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      1.5rc1
-Release:      20150807
+Release:      20150808
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
 Patch0:       go15.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex, go
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex, go, go-cc
 PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
 
 %description
@@ -91,14 +91,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
         exit 1
     fi
 
-    #   provide a C compiler wrapper
-    #   (Go does not like flags to be passed in $CC)
-    mkdir bin-tmp
-    ( echo "#!/bin/sh"
-      echo "exec %{l_cc} %{l_cflags -O} \${1+\"\$@\"}"
-    ) >bin-tmp/cc
-    chmod a+x bin-tmp/cc
-    export CC="`pwd`/bin-tmp/cc"
+    #   provide the dedicated C compiler wrapper
+    #   (which is also available later for Go to compile)
+    export CC="%{l_prefix}/bin/go-cc"
 
     #   build program
     %{l_shtool} mkdir -f -p -m 755 $GOBIN
