@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_psutils 1.23
-%define       V_gnulib  20141214
+%define       V_gnulib  20150803
 
 #   package information
 Name:         psutils
@@ -36,11 +36,11 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_psutils}
-Release:      20141216
+Release:      20150808
 
 #   list of sources
 Source0:      https://github.com/rrthomas/psutils/archive/v%{V_psutils}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/gnulib/gnulib-%{V_gnulib}.tar.bz2
+Source1:      http://download.openpkg.org/components/versioned/gnulib/gnulib-%{V_gnulib}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, automake, autoconf, libtool
@@ -70,7 +70,7 @@ PreReq:       perl
 %build
     %{l_shtool} subst \
         -e 's;#!/usr/bin/env perl;%{l_prefix}/bin/perl;g' \
-        extractres includeres psjoin
+        extractres psjoin
     ./bootstrap \
         --skip-git \
         --gnulib-srcdir=gnulib
