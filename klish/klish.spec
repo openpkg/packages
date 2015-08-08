@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      2.0.4
-Release:      20150428
+Release:      20150808
 
 #   list of sources
 Source0:      http://libcode.org/attachments/download/55/klish-%{version}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       pcre, expat
     prog klish = {
         version   = %{version}
         url       = http://libcode.org/projects/klish/files
-        regex     = klish-(__VER__)\.tar\.bz2
+        regex     = klish-(__VER__)\.tar\.xz
     }
 
 %prep
