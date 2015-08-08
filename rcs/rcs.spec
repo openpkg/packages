@@ -32,10 +32,11 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      5.9.4
-Release:      20150123
+Release:      20150808
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.xz
+Patch0:       rcs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, make
@@ -59,6 +60,7 @@ PreReq:       diffutils
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
