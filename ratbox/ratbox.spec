@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_server   2.2.9
+%define       V_server   3.0.8
 %define       V_services 1.2.4
 %define       V_respond  1.0
 
 #   package information
 Name:         ratbox
 Summary:      Internet Relay Chat (IRC) Server
-URL:          http://www.ircd-ratbox.org/
+URL:          http://www.ratbox.org/
 Vendor:       A. Sethman, L. Hardy, E. Brocklesby et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,12 +37,12 @@ Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20100423
+Release:      20150809
 
 #   list of sources
-Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tar.bz2
-Source1:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/ratbox-services-%{V_services}.tgz
-Source2:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-respond/ratbox-respond-%{V_respond}.tgz
+Source0:      http://www.ratbox.org/download/ircd-ratbox-%{V_server}.tar.bz2
+Source1:      http://services.ratbox.org/download/ratbox-services-%{V_services}.tgz
+Source2:      http://respond.ircd-ratbox.org/download/ratbox-respond-%{V_respond}.tgz
 Source3:      rc.ratbox
 Source4:      ratbox-server.conf
 Source5:      ratbox-services.conf
@@ -50,8 +50,8 @@ Source6:      ratbox-resv.conf
 Patch0:       ratbox.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, bison, flex, flex::with_old = yes
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl, zlib, sqlite
 PreReq:       openssl, zlib, sqlite
 
@@ -64,17 +64,17 @@ PreReq:       openssl, zlib, sqlite
 %track
     prog ratbox = {
         version   = %{V_server}
-        url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/
+        url       = http://www.ratbox.org/download.php
         regex     = ircd-ratbox-(__VER__)\.tar\.bz2
     }
     prog ratbox:services = {
         version   = %{V_services}
-        url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/
+        url       = http://services.ratbox.org/download.php
         regex     = ratbox-services-(__VER__)\.tgz
     }
     prog ratbox:respond = {
         version   = %{V_respond}
-        url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-respond/
+        url       = http://respond.ratbox.org/download.php
         regex     = ratbox-respond-(__VER__)\.tgz
     }
 
@@ -127,6 +127,7 @@ PreReq:       openssl, zlib, sqlite
       CPPFLAGS="%{l_cppflags} `pkg-config sqlite3 --cflags-only-I`" \
       LDFLAGS="%{l_ldflags} `pkg-config sqlite3 --libs-only-other`" \
       LIBS="%{l_ldflags} `pkg-config sqlite3 --libs-only-l`" \
+      LEX="flex-old" \
       ./configure \
           --prefix=%{l_prefix} \
           --sbindir=%{l_prefix}/bin \
@@ -160,7 +161,6 @@ PreReq:       openssl, zlib, sqlite
     ) || exit $?
 
 %install
-
     #   install IRC server
     ( cd ircd-ratbox-%{V_server}
       %{l_shtool} subst \
