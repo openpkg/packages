@@ -1263,3 +1263,92 @@ uPhAKMaKajZbyj+0I1/qgweZPjr/XpdJ/ylEIbpUstpHOHg5SzSoHffCtg4w7ZLd
 WhMjd4drj25aYt3Sfk2aDyNqGFLMcsPguiG2FIX3MP8JJC7NGP0=
 -----END RSA PRIVATE KEY-----
 </file>
+<file name="example-server.dhp.pem">
+    DH Parameters: (2048 bit)
+        prime:
+            00:da:32:d2:32:8a:7c:6d:6f:6f:f3:0f:78:5d:fa:
+            a0:a3:2f:4e:e3:94:dc:e6:1e:81:6b:98:ce:1d:60:
+            a8:94:d3:0c:b5:0d:c4:d2:f2:d5:af:81:d2:89:cb:
+            e1:9f:b1:a3:52:d2:36:f9:5f:99:ab:3f:c1:8f:af:
+            25:11:66:27:80:4f:d1:09:6e:18:cb:91:1a:31:88:
+            df:7e:cf:9a:e1:84:13:d1:d5:bc:e5:30:75:cd:3d:
+            82:64:15:fd:f9:60:39:f9:df:9e:c0:41:fa:ee:a5:
+            21:14:00:f3:33:c6:9b:46:94:09:46:be:3b:1e:07:
+            ff:a2:b8:c8:59:13:66:8c:fb:d7:22:a9:da:ec:c7:
+            97:92:ce:e8:bc:01:79:22:e1:7e:b3:b2:de:81:70:
+            de:68:fa:5c:25:3f:b4:79:ff:17:5b:ca:2d:f8:83:
+            89:67:15:8f:34:d5:25:99:db:f0:44:a2:d9:19:27:
+            cc:1a:a5:ae:33:f6:bf:52:85:71:f0:71:fc:37:29:
+            f6:81:cb:7f:f1:d0:2a:39:b2:24:51:67:04:4d:1a:
+            35:da:64:9b:5a:06:ff:ee:b6:7a:44:32:20:31:d6:
+            80:94:01:71:0d:1d:b7:65:aa:d3:53:22:20:37:d0:
+            37:9c:b0:03:aa:78:2b:63:a6:79:1c:b0:73:86:fb:
+            dd:33
+        generator: 2 (0x2)
+-----BEGIN DH PARAMETERS-----
+MIIBCAKCAQEA2jLSMop8bW9v8w94Xfqgoy9O45Tc5h6Ba5jOHWColNMMtQ3E0vLV
+r4HSicvhn7GjUtI2+V+Zqz/Bj68lEWYngE/RCW4Yy5EaMYjffs+a4YQT0dW85TB1
+zT2CZBX9+WA5+d+ewEH67qUhFADzM8abRpQJRr47Hgf/orjIWRNmjPvXIqna7MeX
+ks7ovAF5IuF+s7LegXDeaPpcJT+0ef8XW8ot+IOJZxWPNNUlmdvwRKLZGSfMGqWu
+M/a/UoVx8HH8Nyn2gct/8dAqObIkUWcETRo12mSbWgb/7rZ6RDIgMdaAlAFxDR23
+ZarTUyIgN9A3nLADqngrY6Z5HLBzhvvdMwIBAg==
+-----END DH PARAMETERS-----
+</file>
+<file name="example-server.dsa.pem">
+    P:   
+        00:99:3e:a4:c9:ae:a4:4c:c1:76:e7:86:48:65:c1:
+        2a:d7:47:30:e8:03:be:01:5f:5c:43:1c:cd:0d:05:
+        db:fa:d6:50:53:c9:e4:32:74:34:ce:a7:44:34:84:
+        a8:9e:9c:21:ad:8a:94:99:13:d5:f1:25:ac:14:3d:
+        f8:ce:68:63:04:3c:2f:bf:cd:49:b8:79:0e:62:ff:
+        3f:31:04:57:4a:1d:dd:66:e4:3e:20:2d:5f:be:b5:
+        84:b1:44:d7:9f:2f:79:4a:a3:d1:8c:ef:a6:d2:5c:
+        37:b1:34:9f:2b:49:3a:1c:79:f7:55:59:72:80:55:
+        6f:1e:72:b0:91:3f:2b:c7:08:1c:6e:36:b6:59:65:
+        dc:e3:c6:2d:ec:6d:38:be:f8:80:77:7f:87:de:d3:
+        7e:3c:3b:81:70:77:1d:99:96:bf:75:00:51:f7:32:
+        a8:52:f6:77:b7:26:a7:5b:de:79:31:ff:c0:03:89:
+        33:9f:58:e3:09:2f:07:e5:42:31:de:fe:58:3c:37:
+        7d:ce:75:28:0a:07:13:0b:8b:a9:c2:8a:14:a8:e7:
+        a4:b7:bb:62:c9:fc:40:32:65:e8:4c:2c:4c:e1:7a:
+        5a:86:96:ee:69:f4:1b:76:38:ba:a3:f1:68:59:b7:
+        14:7e:dc:fe:4a:23:46:b2:59:3f:a3:99:89:86:52:
+        c1:bf
+    Q:   
+        00:c3:1a:ae:ea:4e:7a:f7:6d:38:d0:58:c6:78:fc:
+        f5:c9:7d:56:73:d7:64:8a:02:3b:cd:12:25:c4:bd:
+        c7:4f:15
+    G:   
+        3c:1d:f4:4e:11:15:e9:73:f5:6b:13:c1:99:2d:8a:
+        98:c0:b9:09:57:41:02:2c:3d:0d:bd:a0:f0:e2:b9:
+        42:db:97:ec:da:44:03:32:0c:c2:5a:0c:c2:c2:5f:
+        35:74:0c:a2:bf:47:25:70:a8:51:c3:9b:42:f7:cc:
+        bf:9a:5b:2f:a3:45:24:d8:6d:b4:90:20:04:33:92:
+        05:08:49:be:dc:1b:2c:8e:a4:73:b8:c3:a2:65:57:
+        09:35:7b:db:8c:e3:2d:8c:8b:a1:5c:35:41:b3:2d:
+        b0:0b:1a:68:84:1e:b8:33:5f:46:e9:50:2a:f2:16:
+        2e:25:6d:5d:de:90:70:b5:14:ec:2b:39:7b:c5:40:
+        6e:a4:5e:e7:79:36:b3:07:63:fa:f7:c4:2b:7a:1c:
+        e9:e0:34:0b:5e:e2:ad:79:88:68:83:d4:82:11:9f:
+        63:38:1c:76:04:c8:c4:d9:68:dc:13:a2:71:2e:95:
+        69:9f:7b:4d:0a:3a:44:5d:24:4e:23:1a:8c:75:96:
+        11:6c:c6:cc:6a:2c:dc:cc:5c:cf:c2:c0:73:4a:44:
+        26:9f:48:78:c5:4d:39:20:f2:e2:92:33:c0:f5:ed:
+        29:11:14:c0:d5:04:86:93:88:99:e5:19:a3:be:4c:
+        9e:c3:78:2d:fe:33:65:95:92:b4:c1:46:bc:2b:3a:
+        b9
+-----BEGIN DSA PARAMETERS-----
+MIICLAKCAQEAmT6kya6kTMF254ZIZcEq10cw6AO+AV9cQxzNDQXb+tZQU8nkMnQ0
+zqdENISonpwhrYqUmRPV8SWsFD34zmhjBDwvv81JuHkOYv8/MQRXSh3dZuQ+IC1f
+vrWEsUTXny95SqPRjO+m0lw3sTSfK0k6HHn3VVlygFVvHnKwkT8rxwgcbja2WWXc
+48Yt7G04vviAd3+H3tN+PDuBcHcdmZa/dQBR9zKoUvZ3tyanW955Mf/AA4kzn1jj
+CS8H5UIx3v5YPDd9znUoCgcTC4upwooUqOekt7tiyfxAMmXoTCxM4XpahpbuafQb
+dji6o/FoWbcUftz+SiNGslk/o5mJhlLBvwIhAMMarupOevdtONBYxnj89cl9VnPX
+ZIoCO80SJcS9x08VAoIBADwd9E4RFelz9WsTwZktipjAuQlXQQIsPQ29oPDiuULb
+l+zaRAMyDMJaDMLCXzV0DKK/RyVwqFHDm0L3zL+aWy+jRSTYbbSQIAQzkgUISb7c
+GyyOpHO4w6JlVwk1e9uM4y2Mi6FcNUGzLbALGmiEHrgzX0bpUCryFi4lbV3ekHC1
+FOwrOXvFQG6kXud5NrMHY/r3xCt6HOngNAte4q15iGiD1IIRn2M4HHYEyMTZaNwT
+onEulWmfe00KOkRdJE4jGox1lhFsxsxqLNzMXM/CwHNKRCafSHjFTTkg8uKSM8D1
+7SkRFMDVBIaTiJnlGaO+TJ7DeC3+M2WVkrTBRrwrOrk=
+-----END DSA PARAMETERS-----
+</file>
