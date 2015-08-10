@@ -32,15 +32,17 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.4.2
-Release:      20150808
+Release:      20150810
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
 Patch0:       go.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex, go-cc
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex
 PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
+BuildPreReq:  go-cc
+PreReq:       go-cc
 
 %description
     Go is a concurrent garbage-collected system programming language,
