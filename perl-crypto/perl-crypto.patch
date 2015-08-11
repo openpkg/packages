@@ -1,6 +1,6 @@
 Index: Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm
 --- Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm.orig	2005-06-11 08:16:43.000000000 +0200
-+++ Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm	2013-07-31 19:30:23.930455222 +0200
++++ Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm	2015-08-11 08:11:21.483183560 +0200
 @@ -21,7 +21,7 @@
  # ExtUtils::AutoInstall Bootstrap Code, version 7.
  AUTO:{my$p='ExtUtils::AutoInstall';my$v=0.49;$p->VERSION||0>=$v
@@ -12,7 +12,7 @@ Index: Crypt-DH-0.06/inc/Module/Install/AutoInstall.pm
  "AN? [Y/n] "and<STDIN>!~/^n/i and print"*** Installing $p\n"and
 Index: Crypt-GOST-1.00/GOST.xs
 --- Crypt-GOST-1.00/GOST.xs.orig	2001-05-13 16:11:35.000000000 +0200
-+++ Crypt-GOST-1.00/GOST.xs	2013-07-31 19:30:23.930455222 +0200
++++ Crypt-GOST-1.00/GOST.xs	2015-08-11 08:11:21.483183560 +0200
 @@ -54,8 +54,9 @@
              output = sv_newmortal();
          outlen = 8;
@@ -24,9 +24,9 @@ Index: Crypt-GOST-1.00/GOST.xs
  
          gost_crypt(self,
                     (unsigned char *)input,
-Index: Data-UUID-1.220/UUID.h
---- Data-UUID-1.220/UUID.h.orig	2013-07-07 03:52:51.000000000 +0200
-+++ Data-UUID-1.220/UUID.h	2013-07-31 19:30:23.930455222 +0200
+Index: Data-UUID-1.221/UUID.h
+--- Data-UUID-1.221/UUID.h.orig	2014-12-16 01:01:11.000000000 +0100
++++ Data-UUID-1.221/UUID.h	2015-08-11 08:11:21.483183560 +0200
 @@ -61,7 +61,11 @@
  #define UUID_NODEID_NV_STORE		_STDIR"/"UUID_NODEID
  #endif
@@ -40,21 +40,29 @@ Index: Data-UUID-1.220/UUID.h
  #ifdef _MSC_VER
  #define I64(C) C##i64
  #else
-Index: Data-UUID-1.220/UUID.pm
---- Data-UUID-1.220/UUID.pm.orig	2013-07-07 04:57:29.000000000 +0200
-+++ Data-UUID-1.220/UUID.pm	2013-07-31 19:30:23.930455222 +0200
-@@ -80,7 +80,7 @@
+Index: Data-UUID-1.221/UUID.pm
+--- Data-UUID-1.221/UUID.pm.orig	2015-08-11 08:11:21.483183000 +0200
++++ Data-UUID-1.221/UUID.pm	2015-08-11 08:12:28.123223914 +0200
+@@ -80,14 +80,12 @@
     $ug->create_from_name_bin(<namespace>, <name>);
  
     # creates UUID string, using conventional UUID string format,
 -   # such as: 4162F712-1DD2-11B2-B17E-C09EFE1DC403
+-   # Note that digits A-F are capitalized, which is contrary to rfc4122
 +   # such as: 4162f712-1dd2-11b2-b17e-c09efe1dc403
     $ug->create_str();
     $ug->create_from_name_str(<namespace>, <name>);
  
-Index: Data-UUID-1.220/UUID.xs
---- Data-UUID-1.220/UUID.xs.orig	2013-07-07 03:51:00.000000000 +0200
-+++ Data-UUID-1.220/UUID.xs	2013-07-31 19:30:23.930455222 +0200
+    # creates UUID string as a hex string,
+-   # such as: 0x4162F7121DD211B2B17EC09EFE1DC403
+-   # Note that digits A-F are capitalized, which is contrary to rfc4122
++   # such as: 0X4162f7121dd211b2b17ec09efe1dc403
+    $ug->create_hex();
+    $ug->create_from_name_hex(<namespace>, <name>);
+ 
+Index: Data-UUID-1.221/UUID.xs
+--- Data-UUID-1.221/UUID.xs.orig	2014-12-16 01:01:11.000000000 +0100
++++ Data-UUID-1.221/UUID.xs	2015-08-11 08:11:21.483183560 +0200
 @@ -141,7 +141,7 @@
  }
  
