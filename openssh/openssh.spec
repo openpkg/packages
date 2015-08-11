@@ -54,6 +54,7 @@ Release:      20150811
 %option       with_trysetpath   no
 %option       with_libedit      no
 %option       with_hpn          no
+%option       with_ssh1         no
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -203,6 +204,11 @@ PreReq:       libedit
         --with-ssl-dir=%{l_prefix} \
 %if "%{with_skey}" == "yes"
         --with-skey=%{l_prefix} \
+%endif
+%if "%{with_ssh1}" == "yes"
+        --with-ssh1 \
+%else
+        --without-ssh1 \
 %endif
 %if "%{with_pam}" == "yes"
         --with-pam \
