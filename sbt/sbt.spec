@@ -24,18 +24,18 @@
 #   package information
 Name:         sbt
 Summary:      Simple Build Tool
-URL:          https://github.com/sbt/sbt
+URL:          http://www.scala-sbt.org/
 Vendor:       Mark Harrah
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      0.13.5
-Release:      20140830
+Version:      0.13.9
+Release:      20150812
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/sbt/sbt-launch-%{version}.jar
+Source0:      https://dl.bintray.com/sbt/native-packages/sbt/%{version}/sbt-%{version}.tgz
 Source1:      sbt.sh
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       java, JAVA-JDK
     }
 
 %prep
-    %setup -q -T -c
+    %setup -q -n sbt
 
 %build
 
@@ -66,7 +66,7 @@ PreReq:       java, JAVA-JDK
         %{SOURCE sbt.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sbt
     %{l_shtool} install -c -m 644 \
-        %{SOURCE sbt-launch-%{version}.jar} \
+        bin/sbt-launch.jar \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/sbt/sbt.jar
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
