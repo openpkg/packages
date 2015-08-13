@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      1.11.2
-Release:      20140211
+Version:      1.11.4
+Release:      20150813
 
 #   list of sources
 Source0:      http://cairographics.org/releases/cairomm-%{version}.tar.gz
@@ -69,13 +69,13 @@ PreReq:       cairo >= 1.6.0, libsigcxx >= 2.0
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-docs \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/devhelp
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
