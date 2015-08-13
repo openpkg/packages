@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-09-23 22:02:04.000000000 +0200
-+++ Makefile.in	2014-02-11 18:57:08.614504026 +0100
-@@ -328,7 +328,7 @@
+--- Makefile.in.orig	2015-07-18 10:36:42.000000000 +0200
++++ Makefile.in	2015-08-13 10:14:50.133113152 +0200
+@@ -391,7 +391,7 @@
  ACLOCAL_AMFLAGS = -I build ${ACLOCAL_FLAGS}
  @ENABLE_DOCUMENTATION_FALSE@doc_subdirs = 
  @ENABLE_DOCUMENTATION_TRUE@doc_subdirs = docs
@@ -10,35 +10,3 @@ Index: Makefile.in
  sigc_configdir = $(libdir)/$(SIGCXX_MODULE_NAME)/include
  nodist_sigc_config_HEADERS = sigc++config.h
  pkgconfigdir = $(libdir)/pkgconfig
-Index: sigc++.pc.in
---- sigc++.pc.in.orig	2012-07-09 21:35:53.000000000 +0200
-+++ sigc++.pc.in	2014-02-11 18:57:08.614504026 +0100
-@@ -14,5 +14,5 @@
- Description: Typesafe signal and callback system for C++
- Version: @PACKAGE_VERSION@
- URL: http://libsigc.sourceforge.net/
--Libs: -L${libdir} -lsigc-@SIGCXX_API_VERSION@
--Cflags: -I${includedir}/sigc++-@SIGCXX_API_VERSION@ -I${libdir}/sigc++-@SIGCXX_API_VERSION@/include
-+Libs: -L${libdir} -lsigc
-+Cflags: -I${includedir}/sigc++
-Index: sigc++/Makefile.in
---- sigc++/Makefile.in.orig	2012-09-23 22:02:04.000000000 +0200
-+++ sigc++/Makefile.in	2014-02-11 18:58:31.694718741 +0100
-@@ -365,7 +365,7 @@
- dist_noinst_DATA = $(sigc_m4)
- library_includedir = $(includedir)/$(SIGCXX_MODULE_NAME)/sigc++
- nobase_library_include_HEADERS = sigc++.h $(sigc_public_h) $(sigc_built_h)
--lib_LTLIBRARIES = libsigc-@SIGCXX_API_VERSION@.la
-+lib_LTLIBRARIES = libsigc.la
- libsigc_@SIGCXX_API_VERSION@_la_SOURCES = \
- 	signal.cc				\
- 	signal_base.cc				\
-@@ -470,7 +470,7 @@
- 	@: > adaptors/lambda/$(DEPDIR)/$(am__dirstamp)
- adaptors/lambda/lambda.lo: adaptors/lambda/$(am__dirstamp) \
- 	adaptors/lambda/$(DEPDIR)/$(am__dirstamp)
--libsigc-@SIGCXX_API_VERSION@.la: $(libsigc_@SIGCXX_API_VERSION@_la_OBJECTS) $(libsigc_@SIGCXX_API_VERSION@_la_DEPENDENCIES) $(EXTRA_libsigc_@SIGCXX_API_VERSION@_la_DEPENDENCIES) 
-+libsigc.la: $(libsigc_@SIGCXX_API_VERSION@_la_OBJECTS) $(libsigc_@SIGCXX_API_VERSION@_la_DEPENDENCIES) $(EXTRA_libsigc_@SIGCXX_API_VERSION@_la_DEPENDENCIES) 
- 	$(AM_V_CXXLD)$(libsigc_@SIGCXX_API_VERSION@_la_LINK) -rpath $(libdir) $(libsigc_@SIGCXX_API_VERSION@_la_OBJECTS) $(libsigc_@SIGCXX_API_VERSION@_la_LIBADD) $(LIBS)
- 
- mostlyclean-compile:
