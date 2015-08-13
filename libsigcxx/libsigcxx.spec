@@ -57,8 +57,8 @@ PreReq:       OpenPKG, openpkg >= 20120101
 %track
     prog libsigcxx = {
         version   = %{version}
-        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/
-        regex     = libsigc\+\+-(__VER__)\.tar\.bz2
+        url       = http://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/
+        regex     = libsigc\+\+-(__VER__)\.tar\.xz
     }
 
 %prep
