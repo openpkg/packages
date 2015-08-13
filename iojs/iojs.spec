@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      3.0.0
-Release:      20150812
+Release:      20150813
 
 #   package options
 %option       with_node  no
+%option       with_icu   no
 
 #   list of sources
 Source0:      https://iojs.org/dist/v%{version}/iojs-v%{version}.tar.xz
@@ -44,8 +45,12 @@ Patch0:       iojs.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  openssl, libexecinfo, zlib, icu
-PreReq:       openssl, libexecinfo, zlib, icu
+BuildPreReq:  openssl, libexecinfo, zlib
+PreReq:       openssl, libexecinfo, zlib
+%if "%{with_icu}" == "yes"
+BuildPreReq:  icu
+PreReq:       icu
+%endif
 %if "%{with_node}" == "yes"
 Provides:     node
 %endif
@@ -108,7 +113,9 @@ Provides:     node
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
         --shared-zlib-libname="z" \
+%if "%{with_icu}" == "yes"
         --with-intl=system-icu \
+%endif
         --without-npm
 
     #   build program
