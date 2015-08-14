@@ -31,14 +31,13 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      Apache
-Version:      5.11.1
-Release:      20150218
+Version:      5.11.2
+Release:      20150814
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
 Source1:      activemq.txt
-Source2:      activemq-ajax.js
-Source3:      rc.activemq
+Source2:      rc.activemq
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -107,9 +106,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
                 $name $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/
         fi
     done
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE activemq-ajax.js} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/activemq/service/ajax.js
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
