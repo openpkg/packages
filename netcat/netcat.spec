@@ -24,23 +24,23 @@
 #   package information
 Name:         netcat
 Summary:      TCP/IP Swiss Army Knife
-URL:          http://www.vulnwatch.org/netcat/
-Vendor:       @stake Research
+URL:          https://en.wikipedia.org/wiki/Netcat
+Vendor:       "Hobbit", OpenBSD
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
-License:      no restrictions
-Version:      1.10
-Release:      20080101
+License:      BSD
+Version:      20150814
+Release:      20150814
 
 #   list of sources
-Source0:      http://www.vulnwatch.org/netcat/nc110.tgz
-Source1:      nc.1
+Source0:      http://download.openpkg.org/components/versioned/netcat/netcat-%{version}.tar.xz
+Patch0:       netcat.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     A simple Unix utility which reads and writes data across network
@@ -49,37 +49,30 @@ PreReq:       OpenPKG, openpkg >= 20100101
     by other programs and scripts. At the same time it is a feature-rich
     network debugging and exploration tool, since it can create almost
     any kind of connection you would need and has several interesting
-    built-in capabilities.
+    built-in capabilities. This is the version from OpenBSD 5.7.
 
 %track
     prog netcat = {
-        version   = 110
-        url       = http://www.vulnwatch.org/netcat/
-        regex     = nc(__VER__)\.tgz
+        version   = %{version}
+        url       = http://download.openpkg.org/components/versioned/netcat/
+        regex     = netcat-(__VER__)\.tar\.xz
     }
 
 %prep
-    %setup -q -c /netcat-%{version}
-    %{l_shtool} subst -e 's;#define HAVE_BIND;#undef HAVE_BIND;g' netcat.c
-    %{l_shtool} subst -e 's;STATIC=[^ ]*;;' Makefile
+    %setup -q -n netcat
+    %patch -p0
 
 %build
-    os=generic
-    case "%{l_platform -t}" in
-        *-sunos*   ) os=solaris ;;
-        *-linux*   ) os=linux   ;;
-        *-freebsd* ) os=freebsd ;;
-        *-netbsd*  ) os=netbsd  ;;
-    esac
-    %{l_make} %{l_mflags} $os
+    %{l_cc} %{l_cflags -O} -I. -o nc *.c %{l_ldflags}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 nc $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 %{SOURCE nc.1} \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -s -m 755 \
+        nc $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        nc.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
