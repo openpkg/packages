@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_glibmm         2.20.2
-%define       V_glibmm_major   2.20
+%define       V_glibmm         2.45.41
+%define       V_glibmm_major   2.45
 
 #   package information
 Name:         glibmm
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_glibmm}
-Release:      20120713
+Release:      20150815
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.xz
 Patch0:       glibmm.patch
 
 #   build information
@@ -55,7 +55,7 @@ PreReq:       libsigcxx, glib
     prog glibmm = {
         version   = %{version}
         url       = http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/
-        regex     = glibmm-(__VER__)\.tar\.bz2
+        regex     = glibmm-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -75,7 +75,6 @@ PreReq:       libsigcxx, glib
         --sysconfdir=%{l_prefix}/etc/glibmm \
         --localstatedir=%{l_prefix}/var/glibmm \
         --disable-maintainer-mode \
-        --disable-fulldocs \
         --disable-deprecated-api \
         --disable-shared
     %{l_make} %{l_mflags -O}
