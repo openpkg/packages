@@ -1,6 +1,6 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig	2015-08-15 20:52:06.000000000 +0200
-+++ CMakeLists.txt	2015-08-15 21:01:23.953182104 +0200
++++ CMakeLists.txt	2015-08-15 21:08:41.233118171 +0200
 @@ -431,25 +431,6 @@
  	list(APPEND LWS_LIBRARIES websockets_shared)
  endif()
@@ -35,3 +35,16 @@ Index: CMakeLists.txt
  
  # Generate the config file for the build-tree.
  set(LWS__INCLUDE_DIRS 
+Index: lws_config.h.in
+--- lws_config.h.in.orig	2015-08-15 20:52:06.000000000 +0200
++++ lws_config.h.in	2015-08-15 21:09:08.053154097 +0200
+@@ -148,9 +148,6 @@
+    */
+ #undef LT_OBJDIR // We're not using libtool
+ 
+-/* Version number of package */
+-#cmakedefine VERSION
+-
+ /* Define to rpl_malloc if the replacement function should be used. */
+ #cmakedefine malloc
+ 
