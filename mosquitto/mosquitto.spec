@@ -36,10 +36,14 @@ Release:      20150815
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
+Source1:      mosquitto.conf
+Source2:      mosquitto-acl.txt
+Source3:      mosquitto-pwd.txt
+Source4:      rc.mosquitto
 Patch0:       mosquitto.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -64,7 +68,9 @@ PreReq:       openssl
     %patch -p0
 
 %build
-    %{l_shtool} subst %{l_value -s -a} CMakeLists.txt
+    #   configure program
+    %{l_shtool} subst %{l_value -s -a} \
+        CMakeLists.txt
     DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
     cmake \
         -DCMAKE_BUILD_TYPE="Release" \
@@ -76,15 +82,66 @@ PreReq:       openssl
         -DWITH_TLS=ON \
         -DWITH_TLS_PSK=ON \
         .
+
+    #   build program
     %{l_make} %{l_mflags}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   strip down program
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/mosquitto/*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install default configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mosquitto
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE mosquitto.conf} \
+        %{SOURCE mosquitto-acl.txt} \
+        %{SOURCE mosquitto-pwd.txt} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mosquitto/
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.mosquitto} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install run-time directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mosquitto/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mosquitto/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mosquitto/db
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/mosquitto/*' \
+        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/mosquitto' \
+        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/mosquitto/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} mosquitto status 2>/dev/null`
+        [ ".$mosquitto_active" = .yes ] && %{l_rc} influxdb restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} mosquitto stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/mosquitto/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/mosquitto/run/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/mosquitto/db/*/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 

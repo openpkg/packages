@@ -1,0 +1,14 @@
+##
+##  mosquitto-acl.txt -- Access Control List
+##
+
+#   this affects access control for clients with no username.
+topic   read $SYS/#
+
+#   this only affects clients with username "example".
+user    example
+topic   example/foo/bar
+
+#   this affects all clients.
+pattern write $SYS/broker/connection/%c/state
+

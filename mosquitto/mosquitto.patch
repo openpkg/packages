@@ -1,6 +1,6 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
-+++ CMakeLists.txt	2015-08-15 19:58:36.263158092 +0200
++++ CMakeLists.txt	2015-08-15 20:13:32.353298180 +0200
 @@ -13,6 +13,9 @@
  
  set (VERSION 1.4.2)
@@ -20,9 +20,19 @@ Index: CMakeLists.txt
  	set (SHAREDIR ${DATAROOTDIR}/mosquitto)
  endif (WIN32)
  
+@@ -58,7 +61,8 @@
+ option(WITH_EC
+ 	"Include Elliptic Curve support (requires WITH_TLS)?" ON)
+ if (${WITH_TLS} STREQUAL ON)
+-	find_package(OpenSSL REQUIRED)
++	set(OPENSSL_INCLUDE_DIR "@l_prefix@/include")
++	set(OPENSSL_LIBRARIES "-lssl -lcrypto")
+ 	add_definitions("-DWITH_TLS")
+ 
+ 	if (${WITH_TLS_PSK} STREQUAL ON)
 Index: client/CMakeLists.txt
 --- client/CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
-+++ client/CMakeLists.txt	2015-08-15 19:58:36.263158092 +0200
++++ client/CMakeLists.txt	2015-08-15 20:11:09.293148427 +0200
 @@ -14,5 +14,5 @@
  target_link_libraries(mosquitto_pub libmosquitto)
  target_link_libraries(mosquitto_sub libmosquitto)
@@ -33,7 +43,7 @@ Index: client/CMakeLists.txt
 +install(TARGETS mosquitto_sub RUNTIME DESTINATION ${BINDIR} ARCHIVE DESTINATION ${LIBDIR})
 Index: config.mk
 --- config.mk.orig	2015-05-07 15:21:22.000000000 +0200
-+++ config.mk	2015-08-15 19:58:36.263158092 +0200
++++ config.mk	2015-08-15 20:11:09.293148427 +0200
 @@ -241,7 +241,7 @@
  endif
  
@@ -47,7 +57,7 @@ Index: config.mk
  STRIP?=strip
 Index: lib/CMakeLists.txt
 --- lib/CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
-+++ lib/CMakeLists.txt	2015-08-15 19:58:36.263158092 +0200
++++ lib/CMakeLists.txt	2015-08-15 20:11:09.293148427 +0200
 @@ -20,7 +20,7 @@
  			${OPENSSL_INCLUDE_DIR} ${PTHREAD_INCLUDE_DIR})
  link_directories(${mosquitto_SOURCE_DIR}/lib)
@@ -70,7 +80,7 @@ Index: lib/CMakeLists.txt
 -endif (UNIX)
 Index: lib/cpp/CMakeLists.txt
 --- lib/cpp/CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
-+++ lib/cpp/CMakeLists.txt	2015-08-15 19:58:36.263158092 +0200
++++ lib/cpp/CMakeLists.txt	2015-08-15 20:11:09.293148427 +0200
 @@ -2,7 +2,7 @@
  			${STDBOOL_H_PATH} ${STDINT_H_PATH})
  link_directories(${mosquitto_BINARY_DIR}/lib)
@@ -93,7 +103,7 @@ Index: lib/cpp/CMakeLists.txt
 -endif (UNIX)
 Index: lib/tls_mosq.c
 --- lib/tls_mosq.c.orig	2015-05-07 15:21:22.000000000 +0200
-+++ lib/tls_mosq.c	2015-08-15 19:58:36.263158092 +0200
++++ lib/tls_mosq.c	2015-08-15 20:11:09.293148427 +0200
 @@ -21,6 +21,8 @@
  #  include <ws2tcpip.h>
  #else
@@ -105,7 +115,7 @@ Index: lib/tls_mosq.c
  #include <string.h>
 Index: lib/tls_mosq.h
 --- lib/tls_mosq.h.orig	2015-05-07 15:21:22.000000000 +0200
-+++ lib/tls_mosq.h	2015-08-15 19:58:36.263158092 +0200
++++ lib/tls_mosq.h	2015-08-15 20:11:09.293148427 +0200
 @@ -20,8 +20,9 @@
  #ifdef WITH_TLS
  
@@ -119,7 +129,7 @@ Index: lib/tls_mosq.h
  #    warning "TLS-PSK not supported, openssl too old."
 Index: src/CMakeLists.txt
 --- src/CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
-+++ src/CMakeLists.txt	2015-08-15 19:59:41.998837348 +0200
++++ src/CMakeLists.txt	2015-08-15 20:11:09.293148427 +0200
 @@ -86,7 +86,11 @@
  	if (APPLE)
  		set (MOSQ_LIBS ${MOSQ_LIBS} dl m)
