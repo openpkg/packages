@@ -1,0 +1,37 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig	2015-08-15 20:52:06.000000000 +0200
++++ CMakeLists.txt	2015-08-15 21:01:23.953182104 +0200
+@@ -431,25 +431,6 @@
+ 	list(APPEND LWS_LIBRARIES websockets_shared)
+ endif()
+ 
+-if (WIN32)
+-	if (LWS_WITH_SHARED)
+-		# Compile as DLL (export function declarations)
+-		set_property(
+-			TARGET websockets_shared
+-			PROPERTY COMPILE_DEFINITIONS
+-			LWS_DLL
+-			LWS_INTERNAL)
+-	endif()
+-elseif(APPLE)
+-	if (LWS_WITH_SHARED)
+-		set_property(TARGET websockets_shared PROPERTY MACOSX_RPATH YES)
+-	endif()
+-else()
+-	set_target_properties(websockets_shared
+-	PROPERTIES
+-	OUTPUT_NAME websockets)
+-endif()
+-
+ # Set the so version of the lib.
+ # Equivalent to LDFLAGS=-version-info x:x:x
+ if(CMAKE_COMPILER_IS_GNUCC OR CMAKE_COMPILER_IS_GNUCXX)
+@@ -851,7 +832,6 @@
+ # Export targets (This is used for other CMake projects to easily find the libraries and include files).
+ export(TARGETS ${LWS_LIBRARIES}
+         FILE "${PROJECT_BINARY_DIR}/LibwebsocketsTargets.cmake")
+-export(PACKAGE libwebsockets)
+ 
+ # Generate the config file for the build-tree.
+ set(LWS__INCLUDE_DIRS 

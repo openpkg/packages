@@ -1,0 +1,89 @@
+##
+##  libwebsockets.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2015 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         libwebsockets
+Summary:      WebSockets Library
+URL:          http://libwebsockets.org/
+Vendor:       Andy Green
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        EVAL
+Group:        Networking
+License:      LGPL
+Version:      20150815
+Release:      20150815
+
+#   list of sources
+Source0:      http://download.openpkg.org/components/versioned/libwebsockets/libwebsockets-%{version}.tar.xz
+Patch0:       libwebsockets.patch
+
+#   build information
+BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  openssl, zlib
+PreReq:       openssl, zlib
+
+%description
+    Libwebsockets is a lightweight C library to support the WebSockets
+    network protocol.
+
+%track
+    prog libwebsockets = {
+        version   = %{version}
+        url       = http://download.openpkg.org/components/versioned/libwebsockets/
+        regex     = libwebsockets-(__VER__)\.tar\.xz
+    }
+
+%prep
+    %setup -q -n libwebsockets
+    %patch -p0
+
+%build
+    #   configure program
+    DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DLWS_WITH_SHARED=OFF \
+        -DLWS_WITH_STATIC=ON \
+        -DLWS_WITHOUT_TESTAPPS=ON \
+        .
+
+    #   build program
+    %{l_make} %{l_mflags}
+
+%install
+    #   install program
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+
