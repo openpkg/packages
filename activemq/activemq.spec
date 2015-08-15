@@ -40,8 +40,8 @@ Source1:      activemq.txt
 Source2:      rc.activemq
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20140101, x509, openssl
+PreReq:       OpenPKG, openpkg >= 20140101, x509, java
 
 %description
     ActiveMQ is the most popular and powerful Open-Source Enterprise
@@ -106,6 +106,38 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
                 $name $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/
         fi
     done
+
+    #   install example Java trust and key store
+    keytool \
+        -importcert \
+        -noprompt \
+        -alias example \
+        -keystore example-server.ts \
+        -file %{l_prefix}/etc/x509/example-server.crt.pem \
+        -deststorepass example \
+        -destkeypass example
+    openssl pkcs12 \
+        -export \
+        -in %{l_prefix}/etc/x509/example-server.crt.pem \
+        -inkey %{l_prefix}/etc/x509/example-server.key.pem \
+        -CAfile %{l_prefix}/etc/x509/example-ca.crt.pem \
+        -chain \
+        -caname example-ca \
+        -out example-server.p12 \
+        -name example \
+        -passout pass:example
+    keytool \
+        -importkeystore \
+        -srckeystore example-server.p12 \
+        -srcstoretype PKCS12 \
+        -srcstorepass example \
+        -destkeystore example-server.ks \
+        -deststorepass example \
+        -destkeypass example \
+        -alias example
+    %{l_shtool} install -c -m 644 \
+        example-server.ks example-server.ts \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
