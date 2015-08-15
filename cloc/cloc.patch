@@ -1,6 +1,6 @@
 Index: cloc
---- cloc.orig	2015-08-13 11:34:30.473185633 +0200
-+++ cloc	2015-08-13 11:35:26.433114968 +0200
+--- cloc.orig	2015-08-15 14:29:02.033206382 +0200
++++ cloc	2015-08-15 14:30:26.863119471 +0200
 @@ -1175,8 +1175,8 @@
                  $not_Filters_by_Language_Lang_LR = 1;
              }
@@ -12,6 +12,15 @@ Index: cloc
                  $not_Filters_by_Language_Lang_LR = 1;
              }
          }
+@@ -1507,7 +1507,7 @@
+         $Ignored{$file} = "--exclude-lang=$Language{$file}";
+         next;
+     }
+-    my $Filters_by_Language_Language_file = !defined @{$Filters_by_Language{$Language{$file}} };
++    my $Filters_by_Language_Language_file = ! @{$Filters_by_Language{$Language{$file}} };
+     if ($Filters_by_Language_Language_file) {
+         if ($Language{$file} eq "(unknown)") {
+             $Ignored{$file} = "language unknown (#1)";
 @@ -1642,7 +1642,7 @@
                      if ($PERL_516) {
                          next unless         @{$rhaa_Filters_by_Language->{$1}};
@@ -21,6 +30,49 @@ Index: cloc
                      }
                      # above test necessary to avoid trying to sum reports
                      # of reports (which have no language breakdown).
+@@ -2857,7 +2857,7 @@
+ } # 1}}}
+ sub print_language_filters {                 # {{{1
+     my ($language,) = @_;
+-    if (!defined @{$Filters_by_Language{$language}}) {
++    if (! @{$Filters_by_Language{$language}}) {
+         warn "Unknown language: $language\n";
+         warn "Use --show-lang to list all defined languages.\n";
+         return;
+@@ -4180,7 +4180,7 @@
+ 
+   open (FILE, $file);
+   while (<FILE>) {
+-    if (m/^\\begin{code}/) { close FILE; return 2; }
++    if (m/^\\begin\{code\}/) { close FILE; return 2; }
+     if (m/^>\s/) { close FILE; return 1; }
+   }
+ 
+@@ -4209,9 +4209,9 @@
+             if (!s/^>//) { s/.*//; }
+         } elsif ($literate == 2) {
+             if ($inlitblock) {
+-                if (m/^\\end{code}/) { s/.*//; $inlitblock = 0; }
++                if (m/^\\end\{code\}/) { s/.*//; $inlitblock = 0; }
+             } elsif (!$inlitblock) {
+-                if (m/^\\begin{code}/) { s/.*//; $inlitblock = 1; }
++                if (m/^\\begin\{code\}/) { s/.*//; $inlitblock = 1; }
+                 else { s/.*//; }
+             }
+         }
+@@ -4222,9 +4222,9 @@
+         }
+         if (!$incomment) {
+             s/--.*//;
+-            s!{-[^#].*?-}!!g;
+-            if (m/{-/ && (!m/{-#/)) {
+-              s/{-.*//;
++            s!\{-[^#].*?-\}!!g;
++            if (m/{-/ && (!m/\{-#/)) {
++              s/\{-.*//;
+               $incomment = 1;
+             }
+         }
 @@ -6318,7 +6318,7 @@
       from_to   => [['<?_c', '_c?>']],
      },
