@@ -42,6 +42,7 @@ Release:      20150815
 %option       with_ares      no
 %option       with_kerberos  no
 %option       with_ldap      no
+%option       with_http2     no
 
 #   package option dependencies
 %if "%{with_ldap}" == "yes" && "%{with_ssl}" == "no"
@@ -83,6 +84,10 @@ PreReq:       libssh2
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
+%endif
+%if "%{with_http2}" == "yes"
+BuildPreReq:  nghttp2
+PreReq:       nghttp2
 %endif
 
 %description
@@ -167,8 +172,12 @@ PreReq:       openldap, openssl
         --disable-ldap \
         --disable-ldaps \
 %endif
-        --disable-ipv6 \
+%if "%{with_http2}" == "yes"
+        --with-nghttp2 \
+%else
         --without-nghttp2 \
+%endif
+        --disable-ipv6 \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
