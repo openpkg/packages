@@ -23,7 +23,8 @@
 
 #   package version
 %define       V_discodns_base 0.0.7
-%define       V_discodns_snap 20150729
+%define       V_discodns_snap 20150815
+
 #   package information
 Name:         discodns
 Summary:      Authoritative DNS Server
@@ -35,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_discodns_base}.%{V_discodns_snap}
-Release:      20150729
+Release:      20150815
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/discodns/discodns-%{V_discodns_snap}.tar.xz
