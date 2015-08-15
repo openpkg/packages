@@ -30,7 +30,7 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
-License:      BSD
+License:      EPL
 Version:      1.4.2
 Release:      20150815
 
@@ -39,8 +39,8 @@ Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
 Patch0:       mosquitto.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl
 PreReq:       openssl
 
@@ -80,8 +80,8 @@ PreReq:       openssl
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
