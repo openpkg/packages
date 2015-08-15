@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      CC-BY-SA/GPL/Apache
-Version:      20150308
-Release:      20150731
+Version:      20150815
+Release:      20150815
 
 #   list of sources
 Source0:      https://github.com/maxmind/geoipupdate/releases/download/v%{V_geoipupdate}/geoipupdate-%{V_geoipupdate}.tar.gz
