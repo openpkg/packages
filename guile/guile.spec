@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      2.0.11
-Release:      20140321
+Release:      20150816
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       guile.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, texinfo, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  gmp, libtool
-PreReq:       gmp, libtool
+BuildPreReq:  gmp, libtool, libiconv
+PreReq:       gmp, libtool, libiconv
 
 %description
     Guile is an interpreter for the Scheme programming language,
@@ -74,6 +74,7 @@ PreReq:       gmp, libtool
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
+        --with-libiconv-prefix=%{l_prefix} \
         --disable-error-on-warning \
         --disable-shared \
         --without-threads \
