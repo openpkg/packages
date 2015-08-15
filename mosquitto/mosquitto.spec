@@ -45,8 +45,8 @@ Patch0:       mosquitto.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, libwebsockets
+PreReq:       openssl, libwebsockets
 
 %description
     Mosquitto is a message broker that implements the MQ Telemetry
@@ -79,6 +79,7 @@ PreReq:       openssl
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DBUILD_SHARED_LIBS=OFF \
+        -DWITH_WEBSOCKETS=ON \
         -DWITH_TLS=ON \
         -DWITH_TLS_PSK=ON \
         .
