@@ -1,6 +1,6 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig	2015-08-15 20:52:06.000000000 +0200
-+++ CMakeLists.txt	2015-08-15 21:08:41.233118171 +0200
++++ CMakeLists.txt	2015-08-15 21:11:41.553417678 +0200
 @@ -431,25 +431,6 @@
  	list(APPEND LWS_LIBRARIES websockets_shared)
  endif()
@@ -27,6 +27,15 @@ Index: CMakeLists.txt
  # Set the so version of the lib.
  # Equivalent to LDFLAGS=-version-info x:x:x
  if(CMAKE_COMPILER_IS_GNUCC OR CMAKE_COMPILER_IS_GNUCXX)
+@@ -828,7 +809,7 @@
+ Description: Websockets server and client library
+ Version: ${CPACK_PACKAGE_VERSION_MAJOR}.${CPACK_PACKAGE_VERSION_MINOR}
+ 
+-Libs: -L\${libdir} -lwebsockets
++Libs: -L\${libdir} -lwebsockets -lssl -lcrypto -lz
+ Cflags: -I\${includedir}"
+ )
+ 
 @@ -851,7 +832,6 @@
  # Export targets (This is used for other CMake projects to easily find the libraries and include files).
  export(TARGETS ${LWS_LIBRARIES}
@@ -37,7 +46,7 @@ Index: CMakeLists.txt
  set(LWS__INCLUDE_DIRS 
 Index: lws_config.h.in
 --- lws_config.h.in.orig	2015-08-15 20:52:06.000000000 +0200
-+++ lws_config.h.in	2015-08-15 21:09:08.053154097 +0200
++++ lws_config.h.in	2015-08-15 21:10:23.464374867 +0200
 @@ -148,9 +148,6 @@
     */
  #undef LT_OBJDIR // We're not using libtool
