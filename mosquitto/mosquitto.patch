@@ -1,0 +1,154 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
++++ CMakeLists.txt	2015-08-15 19:58:36.263158092 +0200
+@@ -13,6 +13,9 @@
+ 
+ set (VERSION 1.4.2)
+ 
++include_directories(@l_prefix@/include)
++link_directories(@l_prefix@/lib)
++
+ if (WIN32)
+ 	execute_process(COMMAND cmd /c echo %DATE% %TIME% OUTPUT_VARIABLE TIMESTAMP
+ 			OUTPUT_STRIP_TRAILING_WHITESPACE)
+@@ -47,7 +50,7 @@
+ 	set (CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/${LIBDIR}")
+ 	set (INCLUDEDIR include)
+ 	set (DATAROOTDIR share)
+-	set (MANDIR ${DATAROOTDIR}/man)
++	set (MANDIR man)
+ 	set (SHAREDIR ${DATAROOTDIR}/mosquitto)
+ endif (WIN32)
+ 
+Index: client/CMakeLists.txt
+--- client/CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
++++ client/CMakeLists.txt	2015-08-15 19:58:36.263158092 +0200
+@@ -14,5 +14,5 @@
+ target_link_libraries(mosquitto_pub libmosquitto)
+ target_link_libraries(mosquitto_sub libmosquitto)
+ 
+-install(TARGETS mosquitto_pub RUNTIME DESTINATION ${BINDIR} LIBRARY DESTINATION ${LIBDIR})
+-install(TARGETS mosquitto_sub RUNTIME DESTINATION ${BINDIR} LIBRARY DESTINATION ${LIBDIR})
++install(TARGETS mosquitto_pub RUNTIME DESTINATION ${BINDIR} ARCHIVE DESTINATION ${LIBDIR})
++install(TARGETS mosquitto_sub RUNTIME DESTINATION ${BINDIR} ARCHIVE DESTINATION ${LIBDIR})
+Index: config.mk
+--- config.mk.orig	2015-05-07 15:21:22.000000000 +0200
++++ config.mk	2015-08-15 19:58:36.263158092 +0200
+@@ -241,7 +241,7 @@
+ endif
+ 
+ INSTALL?=install
+-prefix=/usr/local
+-mandir=${prefix}/share/man
+-localedir=${prefix}/share/locale
++prefix=${PREFIX}
++mandir=${PREFIX}/man
++localedir=${PREFIX}/share/locale
+ STRIP?=strip
+Index: lib/CMakeLists.txt
+--- lib/CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
++++ lib/CMakeLists.txt	2015-08-15 19:58:36.263158092 +0200
+@@ -20,7 +20,7 @@
+ 			${OPENSSL_INCLUDE_DIR} ${PTHREAD_INCLUDE_DIR})
+ link_directories(${mosquitto_SOURCE_DIR}/lib)
+ 
+-add_library(libmosquitto SHARED
++add_library(libmosquitto STATIC
+ 	logging_mosq.c logging_mosq.h
+ 	memory_mosq.c memory_mosq.h
+ 	messages_mosq.c messages_mosq.h
+@@ -70,9 +70,6 @@
+ 	SOVERSION 1
+ )
+ 
+-install(TARGETS libmosquitto RUNTIME DESTINATION ${BINDIR} LIBRARY DESTINATION ${LIBDIR})
++install(TARGETS libmosquitto RUNTIME DESTINATION ${BINDIR} ARCHIVE DESTINATION ${LIBDIR})
+ install(FILES mosquitto.h DESTINATION ${INCLUDEDIR})
+ 
+-if (UNIX)
+-	install(CODE "EXEC_PROGRAM(/sbin/ldconfig)")
+-endif (UNIX)
+Index: lib/cpp/CMakeLists.txt
+--- lib/cpp/CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
++++ lib/cpp/CMakeLists.txt	2015-08-15 19:58:36.263158092 +0200
+@@ -2,7 +2,7 @@
+ 			${STDBOOL_H_PATH} ${STDINT_H_PATH})
+ link_directories(${mosquitto_BINARY_DIR}/lib)
+ 
+-add_library(mosquittopp SHARED
++add_library(mosquittopp STATIC
+ 	mosquittopp.cpp mosquittopp.h)
+ 
+ target_link_libraries(mosquittopp libmosquitto)
+@@ -10,9 +10,6 @@
+ 	VERSION ${VERSION}
+ 	SOVERSION 1
+ )
+-install(TARGETS mosquittopp RUNTIME DESTINATION ${BINDIR} LIBRARY DESTINATION ${LIBDIR})
++install(TARGETS mosquittopp RUNTIME DESTINATION ${BINDIR} ARCHIVE DESTINATION ${LIBDIR})
+ install(FILES mosquittopp.h DESTINATION ${INCLUDEDIR})
+ 
+-if (UNIX)
+-	install(CODE "EXEC_PROGRAM(/sbin/ldconfig)")
+-endif (UNIX)
+Index: lib/tls_mosq.c
+--- lib/tls_mosq.c.orig	2015-05-07 15:21:22.000000000 +0200
++++ lib/tls_mosq.c	2015-08-15 19:58:36.263158092 +0200
+@@ -21,6 +21,8 @@
+ #  include <ws2tcpip.h>
+ #else
+ #  include <arpa/inet.h>
++#  include <sys/socket.h>
++#  include <netinet/in.h>
+ #endif
+ 
+ #include <string.h>
+Index: lib/tls_mosq.h
+--- lib/tls_mosq.h.orig	2015-05-07 15:21:22.000000000 +0200
++++ lib/tls_mosq.h	2015-08-15 19:58:36.263158092 +0200
+@@ -20,8 +20,9 @@
+ #ifdef WITH_TLS
+ 
+ #include <openssl/ssl.h>
++#include <sys/socket.h>
+ #ifdef WITH_TLS_PSK
+-#  if OPENSSL_VERSION_NUMBER >= 0x10000000
++#  if OPENSSL_VERSION_NUMBER >= 0x10000000 && !defined(OPENSSL_NO_PSK)
+ #    define REAL_WITH_TLS_PSK
+ #  else
+ #    warning "TLS-PSK not supported, openssl too old."
+Index: src/CMakeLists.txt
+--- src/CMakeLists.txt.orig	2015-05-07 15:21:22.000000000 +0200
++++ src/CMakeLists.txt	2015-08-15 19:59:41.998837348 +0200
+@@ -86,7 +86,11 @@
+ 	if (APPLE)
+ 		set (MOSQ_LIBS ${MOSQ_LIBS} dl m)
+ 	else (APPLE)
+-		set (MOSQ_LIBS ${MOSQ_LIBS} rt dl m)
++        if ("${CMAKE_SYSTEM}" MATCHES "Linux")
++		    set (MOSQ_LIBS ${MOSQ_LIBS} rt dl m)
++        else ("${CMAKE_SYSTEM}" MATCHES "Linux")
++		    set (MOSQ_LIBS ${MOSQ_LIBS} m)
++        endif ("${CMAKE_SYSTEM}" MATCHES "Linux")
+ 	endif (APPLE)
+ endif (UNIX)
+ 
+@@ -117,16 +121,12 @@
+ 	endif (APPLE)
+ endif (UNIX)
+ 
+-install(TARGETS mosquitto RUNTIME DESTINATION ${SBINDIR} LIBRARY DESTINATION ${LIBDIR})
++install(TARGETS mosquitto RUNTIME DESTINATION ${SBINDIR} ARCHIVE DESTINATION ${LIBDIR})
+ install(FILES mosquitto_plugin.h DESTINATION ${INCLUDEDIR})
+ 
+ if (${WITH_TLS} STREQUAL ON)
+ 	add_executable(mosquitto_passwd mosquitto_passwd.c)
+ 	target_link_libraries(mosquitto_passwd ${OPENSSL_LIBRARIES})
+-	install(TARGETS mosquitto_passwd RUNTIME DESTINATION ${BINDIR} LIBRARY DESTINATION ${LIBDIR})
++    install(TARGETS mosquitto_passwd RUNTIME DESTINATION ${BINDIR} ARCHIVE DESTINATION ${LIBDIR})
+ endif (${WITH_TLS} STREQUAL ON)
+ 
+-if (UNIX)
+-	install(CODE "EXEC_PROGRAM(/sbin/ldconfig)")
+-endif (UNIX)
+-
