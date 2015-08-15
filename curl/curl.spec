@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.44.0
-Release:      20150812
+Release:      20150815
 
 #   package options
 %option       with_ssl       yes
@@ -168,6 +168,7 @@ PreReq:       openldap, openssl
         --disable-ldaps \
 %endif
         --disable-ipv6 \
+        --without-nghttp2 \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
