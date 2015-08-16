@@ -44,7 +44,6 @@ Release:      20150816
 %option       with_threads      no
 %option       with_kerberos     no
 %option       with_ldap         no
-%option       with_xml          no
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql_dir}/postgresql-%{V_postgresql_dist}.tar.bz2
@@ -65,10 +64,6 @@ PreReq:       KERBEROS
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
 PreReq:       openldap
-%endif
-%if "%{with_xml}" == "yes"
-BuildPreReq:  libxml, libxslt, zlib
-PreReq:       libxml, libxslt, zlib
 %endif
 
 %description
@@ -128,9 +123,6 @@ PreReq:       libxml, libxslt, zlib
 %if "%{with_ldap}" == "yes"
     LIBS="$LIBS -lldap -llber -lssl -lcrypto"
 %endif
-%if "%{with_xml}" == "yes"
-    LIBS="$LIBS -liconv"
-%endif
     export TAR="%{l_tar}"
     export YACC="bison -y"
     ./configure \
@@ -153,10 +145,6 @@ PreReq:       libxml, libxslt, zlib
 %endif
 %if "%{with_ldap}" == "yes"
         --with-ldap \
-%endif
-%if "%{with_xml}" == "yes"
-        --with-libxml \
-        --with-libxslt \
 %endif
         --disable-shared
 
