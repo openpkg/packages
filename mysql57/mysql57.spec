@@ -109,7 +109,7 @@ Provides:     mysql = %{version}-%{release}
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DFORCE_UNSUPPORTED_COMPILER=ON \
         -DSYSCONFDIR="%{l_prefix}/etc/mysql" \
-        -DINSTALL_MYSQLDATADIR="%{l_prefix}/var/mysql" \
+        -DINSTALL_MYSQLDATADIR="%{l_prefix}/var/mysql/data" \
         -DINSTALL_MYSQLSHAREDIR="%{l_prefix}/share/mysql" \
         -DINSTALL_PLUGINDIR="%{l_prefix}/libexec/mysql/plugin" \
         -DINSTALL_SHAREDIR="%{l_prefix}/share/mysql" \
@@ -202,7 +202,9 @@ Provides:     mysql = %{version}-%{release}
 
     #   make sure the database directory exists
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/mysql
+        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/data \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/run
 
     #   directory for temporary tables
     %{l_shtool} mkdir -f -p -m 700 \
@@ -235,7 +237,7 @@ Provides:     mysql = %{version}-%{release}
         '%config %attr(644,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.cnf' \
         '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.pwd' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/tmp'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/*'
 %else
         %{l_files_std}
 %endif
@@ -257,8 +259,12 @@ Provides:     mysql = %{version}-%{release}
 %if "%{with_server}" == "yes"
     if [ $1 -eq 1 ]; then
         #   after install, create initial database
-        $RPM_INSTALL_PREFIX/bin/mysql_install_db \
-            --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf >/dev/null 2>&1
+        $RPM_INSTALL_PREFIX/bin/mysqld \
+            --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf \
+            --datadir=$RPM_INSTALL_PREFIX/var/mysql/data \
+            --initialize-insecure \
+            --user=%{l_rusr} \
+            >/dev/null 2>&1
         chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/*
         ( echo "An initial MySQL DB was created. The owner of the database"
           echo "is the DB user 'root'. Its initial password is empty."
@@ -292,8 +298,8 @@ Provides:     mysql = %{version}-%{release}
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} mysql stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/mysql/*.log* >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/mysql/*.err* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/mysql/log/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/mysql/run/* >/dev/null 2>&1 || true
 %endif
     exit 0
 

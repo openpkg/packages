@@ -19,9 +19,9 @@
     mysql_err_complevel="9"
 
 %common
-    mysql_pid_file=@l_prefix@/var/mysql/mysqld.pid
-    mysql_err_log=@l_prefix@/var/mysql/mysqld.err
-    mysql_common_log=@l_prefix@/var/mysql/common.log
+    mysql_pid_file=@l_prefix@/var/mysql/run/mysqld.pid
+    mysql_err_log=@l_prefix@/var/mysql/log/error.log
+    mysql_common_log=@l_prefix@/var/mysql/log/common.log
     mysql_flush_logs () {
         HOME=@l_prefix@/etc/mysql @l_prefix@/bin/mysqladmin \
             --defaults-extra-file=${mysql_pwd_file} \
