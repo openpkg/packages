@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      1.5rc1
-Release:      20150425
+Version:      1.5
+Release:      20150816
 
 #   list of sources
 Source0:      https://github.com/stedolan/jq/releases/download/jq-%{version}/jq-%{version}.tar.gz
