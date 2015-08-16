@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_hiredis_tgz        20111210
-%define       V_hiredis_dir        95e8338
+%define       V_hiredis_tgz        0.13.1
+%define       V_hiredis_dir        0.13.1
 %define       V_jedis              2.0.0
 %define       V_scala_redis        bdf2d79
 %define       V_perl_redis         1.961
@@ -42,13 +42,13 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20130403
+Release:      20150816
 
 #   package options
 %option       with_perl  yes
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/redis/hiredis-%{V_hiredis_tgz}.tar.gz
+Source0:      https://github.com/redis/hiredis/archive/v%{V_hiredis_tgz}.tar.gz
 Source1:      http://cloud.github.com/downloads/xetorthio/jedis/jedis-%{V_jedis}.jar
 Source2:      http://download.github.com/acrosa-scala-redis-%{V_scala_redis}.tar.gz
 Source3:      http://www.cpan.org/authors/id/M/ME/MELO/Redis-%{V_perl_redis}.tar.gz
@@ -70,8 +70,8 @@ PreReq:       perl
 %track
     prog redis-libs:hiredis = {
         version   = %{V_hiredis_tgz}
-        url       = http://download.openpkg.org/components/versioned/redis/
-        regex     = hiredis-(__VER__)\.tar\.gz
+        url       = https://github.com/redis/hiredis/releases
+        regex     = v(__VER__)\.tar\.gz
     }
     prog redis-libs:jedis = {
         version   = %{V_jedis}
@@ -109,7 +109,7 @@ PreReq:       perl
     %setup -q -T -D -a 5
 
 %build
-    ( cd antirez-hiredis-%{V_hiredis_dir}
+    ( cd hiredis-%{V_hiredis_dir}
       %{l_make} %{l_mflags} \
           CC="%{l_cc} %{l_cflags -O}" DEBUG="" \
           libhiredis.a
@@ -130,10 +130,10 @@ PreReq:       perl
         $RPM_BUILD_ROOT%{l_prefix}/include/redis \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis
     %{l_shtool} install -c -s -m 755 \
-        antirez-hiredis-%{V_hiredis_dir}/libhiredis.a \
+        hiredis-%{V_hiredis_dir}/libhiredis.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/
     %{l_shtool} install -c -m 644 \
-        antirez-hiredis-%{V_hiredis_dir}/hiredis.h \
+        hiredis-%{V_hiredis_dir}/hiredis.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/redis/
     %{l_shtool} install -c -m 644 \
         %{SOURCE jedis-%{V_jedis}.jar} \
