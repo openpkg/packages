@@ -56,6 +56,7 @@ Source2:      http://download.github.com/acrosa-scala-redis-%{V_scala_redis}.tar
 Source3:      http://www.cpan.org/authors/id/M/ME/MELO/Redis-%{V_perl_redis}.tar.gz
 Source4:      http://www.cpan.org/authors/id/N/NE/NEOPHENIX/Redis-hiredis-%{V_perl_redis_hiredis}.tar.gz
 Source5:      http://download.github.com/nrk-predis-%{V_predis_tgz}.tar.gz
+Patch0:       redis-libs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -103,12 +104,17 @@ PreReq:       perl
 
 %prep
     %setup -q -c
+%if "%{with_java}" == "yes"
     %setup -q -T -D -a 2
+%endif
 %if "%{with_perl}" == "yes"
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
 %endif
+%if "%{with_php}" == "yes"
     %setup -q -T -D -a 5
+%endif
+    %patch -p0
 
 %build
     ( cd hiredis-%{V_hiredis_dir}
@@ -131,7 +137,7 @@ PreReq:       perl
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/redis \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis
-    %{l_shtool} install -c -s -m 755 \
+    %{l_shtool} install -c -m 755 \
         hiredis-%{V_hiredis_dir}/libhiredis.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/
     %{l_shtool} install -c -m 644 \
