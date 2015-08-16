@@ -1,6 +1,26 @@
+Index: Makefile
+--- Makefile.orig	2015-08-15 12:55:42.000000000 +0200
++++ Makefile	2015-08-16 01:38:33.373102442 +0200
+@@ -243,14 +243,13 @@
+ NACL_ARCHES = nacl_ia32 nacl_x64
+ 
+ # List of files that trigger Makefile regeneration:
+-GYPFILES = third_party/icu/icu.gypi third_party/icu/icu.gyp \
++GYPFILES = \
+ 	   build/shim_headers.gypi build/features.gypi build/standalone.gypi \
+ 	   build/toolchain.gypi build/all.gyp build/mac/asan.gyp \
+ 	   test/cctest/cctest.gyp \
+ 	   test/unittests/unittests.gyp tools/gyp/v8.gyp \
+ 	   tools/parser-shell.gyp testing/gmock.gyp testing/gtest.gyp \
+-	   buildtools/third_party/libc++abi/libc++abi.gyp \
+-	   buildtools/third_party/libc++/libc++.gyp samples/samples.gyp \
++	   samples/samples.gyp \
+ 	   src/third_party/vtune/v8vtune.gyp src/d8.gyp
+ 
+ # If vtunejit=on, the v8vtune.gyp will be appended.
 Index: build/all.gyp
---- build/all.gyp.orig	2014-10-10 02:05:16.000000000 +0200
-+++ build/all.gyp	2014-10-10 21:18:42.285682012 +0200
+--- build/all.gyp.orig	2015-08-15 12:55:42.000000000 +0200
++++ build/all.gyp	2015-08-16 01:38:33.373102442 +0200
 @@ -8,10 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -13,22 +33,33 @@ Index: build/all.gyp
        ],
        'conditions': [
          ['component!="shared_library"', {
+Index: build/standalone.gypi
+--- build/standalone.gypi.orig	2015-08-15 12:55:42.000000000 +0200
++++ build/standalone.gypi	2015-08-16 01:39:01.503383595 +0200
+@@ -403,7 +403,7 @@
+         # (defines are passed via the command line, and build systems rebuild
+         # things when their commandline changes). Nothing should ever read this
+         # define.
+-        'defines': ['CR_CLANG_REVISION=<!(<(DEPTH)/tools/clang/scripts/update.sh --print-revision)'],
++        'defines': ['CR_CLANG_REVISION=0'],
+         'cflags+': [
+           '-Wno-format-pedantic',
+         ],
 Index: src/base/platform/platform-freebsd.cc
---- src/base/platform/platform-freebsd.cc.orig	2014-10-10 02:05:16.000000000 +0200
-+++ src/base/platform/platform-freebsd.cc	2014-10-10 21:18:42.285682012 +0200
-@@ -141,7 +141,7 @@
-     if (bytes_read < 8) break;
-     unsigned end = StringToLong(addr_buffer);
-     char buffer[MAP_LENGTH];
--    int bytes_read = -1;
-+    bytes_read = -1;
-     do {
-       bytes_read++;
-       if (bytes_read >= MAP_LENGTH - 1)
+--- src/base/platform/platform-freebsd.cc.orig	2015-08-15 12:55:42.000000000 +0200
++++ src/base/platform/platform-freebsd.cc	2015-08-16 01:38:33.373102442 +0200
+@@ -8,6 +8,7 @@
+ #include <pthread.h>
+ #include <semaphore.h>
+ #include <signal.h>
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <sys/resource.h>
+ #include <sys/time.h>
 Index: src/base/platform/platform-posix.cc
---- src/base/platform/platform-posix.cc.orig	2014-10-10 02:05:16.000000000 +0200
-+++ src/base/platform/platform-posix.cc	2014-10-10 21:18:42.285682012 +0200
-@@ -25,6 +25,9 @@
+--- src/base/platform/platform-posix.cc.orig	2015-08-15 12:55:42.000000000 +0200
++++ src/base/platform/platform-posix.cc	2015-08-16 01:38:33.373102442 +0200
+@@ -26,6 +26,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
  #endif
@@ -38,27 +69,24 @@ Index: src/base/platform/platform-posix.cc
  
  #undef MAP_TYPE
  
-@@ -257,6 +260,10 @@
-   return static_cast<int>(syscall(__NR_gettid));
- #elif defined(SYS_gettid)
-   return static_cast<int>(syscall(SYS_gettid));
-+#elif defined(__FreeBSD__)
-+  long lwpid;
-+  thr_self(&lwpid);
-+  return static_cast<int>(lwpid);
- #else
-   // PNaCL doesn't have a way to get an integral thread ID, but it doesn't
-   // really matter, because we only need it in PerfJitLogger::LogRecordedBuffer.
+@@ -36,6 +39,7 @@
+ 
+ #include <cmath>
+ #include <cstdlib>
++#include <cstdio>
+ 
+ #include "src/base/lazy-instance.h"
+ #include "src/base/macros.h"
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2014-10-10 02:05:16.000000000 +0200
-+++ tools/gyp/v8.gyp	2014-10-10 21:18:42.285682012 +0200
-@@ -327,6 +327,9 @@
-         '../..',
-       ],
-       'sources': [  ### gcmole(all) ###
+--- tools/gyp/v8.gyp.orig	2015-08-15 12:55:42.000000000 +0200
++++ tools/gyp/v8.gyp	2015-08-16 01:38:33.373102442 +0200
+@@ -379,6 +379,9 @@
+         '../../include/v8-version.h',
+         '../../include/v8.h',
+         '../../include/v8config.h',
 +        '<(SHARED_INTERMEDIATE_DIR)/libraries.cc',
 +        '<(SHARED_INTERMEDIATE_DIR)/experimental-libraries.cc',
-+        '../../src/snapshot-empty.cc',
++        '../../src/snapshot/snapshot-empty.cc',
          '../../src/accessors.cc',
          '../../src/accessors.h',
          '../../src/allocation.cc',

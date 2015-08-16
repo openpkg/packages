@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.30.7
-Release:      20141010
+Version:      4.5.103.21
+Release:      20150816
 
 #   list of sources
-Source0:      https://github.com/v8/v8/archive/%{version}.tar.gz
+Source0:      https://github.com/v8/v8-git-mirror/archive/%{version}.tar.gz
 Patch0:       v8.patch
 
 #   build information
@@ -54,12 +54,12 @@ PreReq:       libexecinfo
 %track
     prog v8 = {
         version   = %{version}
-        url       = https://github.com/v8/v8/releases
+        url       = https://github.com/v8/v8-git-mirror/releases
         regex     = v8-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n v8-git-mirror-%{version}
     %patch -p0
 
 %build
