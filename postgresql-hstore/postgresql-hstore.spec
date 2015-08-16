@@ -47,7 +47,7 @@ PreReq:       postgresql
     This is a PostgreSQL extension providing the HSTORE storage engine.
 
 %track
-    prog postgresql-uuid = {
+    prog postgresql-hstore = {
         version   = %{version}
         url       = http://www.postgresql.org/ftp/source/
         regex     = v(\d+(\.\d+)+)
