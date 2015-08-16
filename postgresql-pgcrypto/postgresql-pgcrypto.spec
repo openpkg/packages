@@ -47,7 +47,7 @@ PreReq:       postgresql, openssl, zlib
     This is a PostgreSQL extension providing Cryptography functions.
 
 %track
-    prog postgresql-uuid = {
+    prog postgresql-pgcrypto = {
         version   = %{version}
         url       = http://www.postgresql.org/ftp/source/
         regex     = v(\d+(\.\d+)+)
