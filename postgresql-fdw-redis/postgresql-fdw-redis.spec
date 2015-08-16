@@ -35,7 +35,7 @@ Version:      9.4.20150816
 Release:      20150816
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/redis/redis_fdw-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/postgresql/redis_fdw-%{version}.tar.gz
 Patch0:       postgresql-fdw-redis.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       postgresql, redis-libs
 %track
     prog postgresql-fdw-redis = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/redis/
+        url       = http://download.openpkg.org/components/versioned/postgresql/
         regex     = redis_fdw-(__VER__)\.tar\.gz
     }
 
