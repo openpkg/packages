@@ -50,7 +50,7 @@ PreReq:       postgresql, unixodbc
     prog postgresql-odbc = {
         version   = %{version}
         url       = http://www.postgresql.org/ftp/odbc/versions/src/
-        regex     = psqlodbc-(__VER__)\.tar\.gz
+        regex     = psqlodbc-(\d\d\.\d\d\.\d+)\.tar\.gz
     }
 
 %prep
