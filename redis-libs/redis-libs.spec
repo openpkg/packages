@@ -135,7 +135,7 @@ PreReq:       perl
         hiredis-%{V_hiredis_dir}/libhiredis.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/
     %{l_shtool} install -c -m 644 \
-        hiredis-%{V_hiredis_dir}/hiredis.h \
+        hiredis-%{V_hiredis_dir}/*.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/redis/
 %if "%{with_java}" == "yes"
     %{l_shtool} install -c -m 644 \
