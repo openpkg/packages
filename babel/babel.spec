@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_babel}
-Release:      20150810
+Release:      20150816
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/babel/babel-%{V_babel}-%{V_babel_snap}.tar.gz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         node_modules/babel/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/babel/
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/lib/babel/bin/babel/index.js \${1+\"\$@\"}"
+      echo "exec %{l_prefix}/lib/babel/bin/babel.js \${1+\"\$@\"}"
     ) >babel
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         babel $RPM_BUILD_ROOT%{l_prefix}/bin/babel
