@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_consul_template_base}.%{V_consul_template_snap}
-Release:      20150815
+Release:      20150816
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-template-%{V_consul_template_snap}.tar.xz
@@ -55,12 +55,12 @@ PreReq:       OpenPKG, openpkg >= 20140101, consul
     and creates configuration files based on template files.
 
 %track
-    prog consul:release = {
+    prog consul-template:release = {
         version   = %{V_consul_template_base}
         url       = https://github.com/hashicorp/consul-template/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog consul:snapshot = {
+    prog consul-template:snapshot = {
         version   = %{V_consul_template_snap}
         url       = http://download.openpkg.org/components/versioned/consul/
         regex     = consul-template-(__VER__)\.tar\.xz
