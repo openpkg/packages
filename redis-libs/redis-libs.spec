@@ -45,7 +45,9 @@ Version:      0
 Release:      20150816
 
 #   package options
-%option       with_perl  yes
+%option       with_perl  no
+%option       with_php   no
+%option       with_java  no
 
 #   list of sources
 Source0:      https://github.com/redis/hiredis/archive/v%{V_hiredis_tgz}.tar.gz
@@ -135,12 +137,14 @@ PreReq:       perl
     %{l_shtool} install -c -m 644 \
         hiredis-%{V_hiredis_dir}/hiredis.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/redis/
+%if "%{with_java}" == "yes"
     %{l_shtool} install -c -m 644 \
         %{SOURCE jedis-%{V_jedis}.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/redis-java.jar
     %{l_shtool} install -c -m 644 \
         acrosa-scala-redis-*/target/redisclient-*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/redis-scala.jar
+%endif
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d Redis-%{V_perl_redis} install
     %{l_prefix}/bin/perl-openpkg -d Redis-hiredis-%{V_perl_redis_hiredis} install
@@ -148,8 +152,10 @@ PreReq:       perl
 %else
     >perl-openpkg-files
 %endif
+%if "%{with_php}" == "yes"
     cp -r nrk-predis-%{V_predis_dir}/lib/Predis \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
