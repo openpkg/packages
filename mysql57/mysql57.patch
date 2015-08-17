@@ -1,6 +1,6 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig	2015-07-20 14:25:08.000000000 +0200
-+++ CMakeLists.txt	2015-08-16 22:58:07.123170813 +0200
++++ CMakeLists.txt	2015-08-17 13:46:11.383207771 +0200
 @@ -524,12 +524,10 @@
  ENDIF()
  
@@ -49,7 +49,7 @@ Index: CMakeLists.txt
  
 Index: cmake/boost.cmake
 --- cmake/boost.cmake.orig	2015-07-20 14:25:07.000000000 +0200
-+++ cmake/boost.cmake	2015-08-16 20:28:41.803218348 +0200
++++ cmake/boost.cmake	2015-08-17 13:46:11.383207771 +0200
 @@ -252,9 +252,9 @@
    COULD_NOT_FIND_BOOST()
  ENDIF()
@@ -64,7 +64,7 @@ Index: cmake/boost.cmake
  ENDIF()
 Index: cmake/plugin.cmake
 --- cmake/plugin.cmake.orig	2015-07-20 14:25:07.000000000 +0200
-+++ cmake/plugin.cmake	2015-08-16 20:28:41.803218348 +0200
++++ cmake/plugin.cmake	2015-08-17 13:46:11.383207771 +0200
 @@ -236,9 +236,6 @@
      MYSQL_INSTALL_TARGETS(${target}
        DESTINATION ${INSTALL_PLUGINDIR}
@@ -77,7 +77,7 @@ Index: cmake/plugin.cmake
              "%attr(755, root, root) %{_prefix}/${INSTALL_PLUGINDIR}/${ARG_MODULE_OUTPUT_NAME}.so\n"
 Index: include/my_compare.h
 --- include/my_compare.h.orig	2015-07-20 14:25:08.000000000 +0200
-+++ include/my_compare.h	2015-08-16 20:28:41.803218348 +0200
++++ include/my_compare.h	2015-08-17 13:46:11.383207771 +0200
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -89,7 +89,7 @@ Index: include/my_compare.h
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/myisam.h
 --- include/myisam.h.orig	2015-07-20 14:25:08.000000000 +0200
-+++ include/myisam.h	2015-08-16 20:28:41.803218348 +0200
++++ include/myisam.h	2015-08-17 13:46:11.383207771 +0200
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -101,7 +101,7 @@ Index: include/myisam.h
  #define MI_MAX_KEY_BUFF  (MI_MAX_KEY_LENGTH+MI_MAX_KEY_SEG*6+8+8)
 Index: man/CMakeLists.txt
 --- man/CMakeLists.txt.orig	2015-07-20 14:25:10.000000000 +0200
-+++ man/CMakeLists.txt	2015-08-16 20:28:41.803218348 +0200
++++ man/CMakeLists.txt	2015-08-17 13:46:11.393133474 +0200
 @@ -15,8 +15,6 @@
  
  # Copy man pages
@@ -113,7 +113,7 @@ Index: man/CMakeLists.txt
  IF(MAN1_FILES)
 Index: mysys_ssl/my_default.cc
 --- mysys_ssl/my_default.cc.orig	2015-07-20 14:25:08.000000000 +0200
-+++ mysys_ssl/my_default.cc	2015-08-16 20:28:41.803218348 +0200
++++ mysys_ssl/my_default.cc	2015-08-17 13:46:11.393133474 +0200
 @@ -122,7 +122,7 @@
  
  /* Which directories are searched for options (and in which order) */
@@ -134,7 +134,7 @@ Index: mysys_ssl/my_default.cc
      by current user.
 Index: plugin/password_validation/validate_password.cc
 --- plugin/password_validation/validate_password.cc.orig	2015-07-20 14:25:08.000000000 +0200
-+++ plugin/password_validation/validate_password.cc	2015-08-16 20:28:41.803218348 +0200
++++ plugin/password_validation/validate_password.cc	2015-08-17 13:46:11.393133474 +0200
 @@ -18,6 +18,8 @@
  #include <mysql/plugin_validate_password.h>
  #include <mysql/service_my_plugin_log.h>
@@ -144,9 +144,43 @@ Index: plugin/password_validation/validate_password.cc
  #include <set>
  #include <iostream>
  #include <fstream>
+Index: sql/share/CMakeLists.txt
+--- sql/share/CMakeLists.txt.orig	2015-07-20 14:25:10.000000000 +0200
++++ sql/share/CMakeLists.txt	2015-08-17 13:46:38.434121923 +0200
+@@ -14,30 +14,7 @@
+ # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
+ 
+ SET (dirs 
+-danish
+-german 
+-slovak
+-dutch
+-greek
+-norwegian
+-spanish
+ english
+-hungarian
+-norwegian-ny
+-swedish
+-italian
+-polish
+-ukrainian
+-japanese
+-portuguese
+-romanian
+-estonian 
+-korean
+-russian
+-czech
+-french
+-serbian
+-bulgarian
+ )
+ 
+ SET(files 
 Index: sql/sql_view.cc
 --- sql/sql_view.cc.orig	2015-07-20 14:25:10.000000000 +0200
-+++ sql/sql_view.cc	2015-08-16 20:28:41.803218348 +0200
++++ sql/sql_view.cc	2015-08-17 13:46:11.393133474 +0200
 @@ -794,46 +794,46 @@
  */
  static File_option view_parameters[]=
@@ -210,7 +244,7 @@ Index: sql/sql_view.cc
    FILE_OPTIONS_STRING}
 Index: sql/sys_vars.cc
 --- sql/sys_vars.cc.orig	2015-07-20 14:25:09.000000000 +0200
-+++ sql/sys_vars.cc	2015-08-16 20:28:41.803218348 +0200
++++ sql/sys_vars.cc	2015-08-17 13:46:11.393133474 +0200
 @@ -1684,7 +1684,7 @@
         "connection before closing it",
         SESSION_VAR(net_interactive_timeout),

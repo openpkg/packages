@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150816
+Release:      20150817
 
 #   package options
 %option       with_server      yes
@@ -109,10 +109,10 @@ Provides:     mysql = %{version}-%{release}
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DFORCE_UNSUPPORTED_COMPILER=ON \
         -DSYSCONFDIR="%{l_prefix}/etc/mysql" \
-        -DINSTALL_MYSQLDATADIR="%{l_prefix}/var/mysql/data" \
-        -DINSTALL_MYSQLSHAREDIR="%{l_prefix}/share/mysql" \
-        -DINSTALL_PLUGINDIR="%{l_prefix}/libexec/mysql/plugin" \
-        -DINSTALL_SHAREDIR="%{l_prefix}/share/mysql" \
+        -DINSTALL_MYSQLDATADIR="var/mysql/db" \
+        -DINSTALL_MYSQLSHAREDIR="share/mysql" \
+        -DINSTALL_PLUGINDIR="libexec/mysql/plugin" \
+        -DINSTALL_SHAREDIR="share/mysql" \
         -DMYSQL_UNIX_ADDR="%{l_prefix}/var/mysql/run/mysql.sock" \
         -DDISABLE_SHARED=ON \
         -DWITH_UNIT_TESTS=OFF \
@@ -123,24 +123,38 @@ Provides:     mysql = %{version}-%{release}
         -DLIBEVENT_LIB_PATHS="%{l_prefix}/lib" \
 %if "%{with_innobase}" == "yes"
         -DWITH_INNOBASE_STORAGE_ENGINE=ON \
+%else
+        -DWITH_INNOBASE_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_archive}" == "yes"
         -DWITH_ARCHIVE_STORAGE_ENGINE=ON \
+%else
+        -DWITH_ARCHIVE_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_blackhole}" == "yes"
         -DWITH_BLACKHOLE_STORAGE_ENGINE=ON \
+%else
+        -DWITH_BLACKHOLE_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_federated}" == "yes"
         -DWITH_FEDERATED_STORAGE_ENGINE=ON \
+%else
+        -DWITH_FEDERATED_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_heap}" == "yes"
         -DWITH_HEAP_STORAGE_ENGINE=ON \
+%else
+        -DWITH_HEAP_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_ndb}" == "yes"
-        -DWITH_NDB_STORAGE_ENGINE=ON \
+        -DWITH_NDBCLUSTER_STORAGE_ENGINE=ON \
+%else
+        -DWITH_NDBCLUSTER_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_partition}" == "yes"
         -DWITH_PARTITION_STORAGE_ENGINE=ON \
+%else
+        -DWITH_PARTITION_STORAGE_ENGINE=OFF \
 %endif
         -DDEFAULT_CHARSET="%{with_charset}" \
         -DDEFAULT_COLLATION="%{with_collation}" \
@@ -180,14 +194,8 @@ Provides:     mysql = %{version}-%{release}
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
-    sed <%{SOURCE my.cnf} >my.cnf \
-%if "%{with_innobase}" == "yes"
-        -e '/<\/\{0,1\}with_innobase>/d'
-%else
-        -e '/<with_innobase>/,/<\/with_innobase>/d'
-%endif
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        my.cnf \
+        %{SOURCE my.cnf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
     %{l_shtool} install -c -m 600 \
         %{SOURCE my.pwd} \
@@ -202,7 +210,7 @@ Provides:     mysql = %{version}-%{release}
 
     #   make sure the database directory exists
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/data \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/mysql/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/mysql/run
 
@@ -261,7 +269,7 @@ Provides:     mysql = %{version}-%{release}
         #   after install, create initial database
         $RPM_INSTALL_PREFIX/bin/mysqld \
             --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf \
-            --datadir=$RPM_INSTALL_PREFIX/var/mysql/data \
+            --datadir=$RPM_INSTALL_PREFIX/var/mysql/db \
             --initialize-insecure \
             --user=%{l_rusr} \
             >/dev/null 2>&1
