@@ -61,7 +61,7 @@ Patch0:       mysql57.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101, perl
+PreReq:       OpenPKG, openpkg >= 20140101, perl, x509
 BuildPreReq:  zlib, readline, ncurses, boost, libevent
 PreReq:       zlib, readline, ncurses, boost, libevent
 Provides:     mysql = %{version}-%{release}
