@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.1.2
-%define       V_dist   4.1.2
-%define       V_subdir 4.1.2
+%define       V_opkg   4.1.3
+%define       V_dist   4.1.3
+%define       V_subdir 4.1.3
 
 #   package information
 Name:         zmq
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20150616
+Release:      20150818
 
 #   package options
 %option       with_pgm no
