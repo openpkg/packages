@@ -47,7 +47,7 @@ Release:      20150818
 %option       with_blackhole   no
 %option       with_federated   no
 %option       with_heap        no
-%option       with_ndb         no
+%option       with_ndbcluster  no
 %option       with_partition   no
 %option       with_charset     utf8
 %option       with_collation   utf8_unicode_ci
@@ -146,7 +146,7 @@ Provides:     mysql = %{version}-%{release}
 %else
         -DWITH_HEAP_STORAGE_ENGINE=OFF \
 %endif
-%if "%{with_ndb}" == "yes"
+%if "%{with_ndbcluster}" == "yes"
         -DWITH_NDBCLUSTER_STORAGE_ENGINE=ON \
 %else
         -DWITH_NDBCLUSTER_STORAGE_ENGINE=OFF \
