@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD
-Version:      1.4.2
-Release:      20150810
+Version:      1.5
+Release:      20150819
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
 Patch0:       go.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex, go14
 PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
 BuildPreReq:  go-cc
 PreReq:       go-cc
@@ -76,6 +76,7 @@ PreReq:       go-cc
     export GOROOT="`pwd`"
     export GOBIN="`pwd`/bin"
     export GOROOT_FINAL="%{l_prefix}/lib/go"
+    export GOROOT_BOOTSTRAP="%{l_prefix}/lib/go14"
     export GOOS=""
     export GOARCH=""
     case "%{l_platform -t}" in
@@ -104,8 +105,8 @@ PreReq:       go-cc
 %install
     #   cleanup source tree
     rm -rf bin-tmp
-    rm -f [A-R]* favicon.ico robots.txt
-    rm -rf doc misc test
+    rm -f favicon.ico
+    rm -rf [A-R]* doc misc test
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
