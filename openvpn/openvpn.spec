@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150808
+Release:      20150819
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ Source3:      openvpn.conf
 Patch0:       openvpn.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, perl
 BuildPreReq:  openssl, lzo >= 1.08
 PreReq:       openssl, lzo >= 1.08
 %if "%{with_fsl}" == "yes"
@@ -84,6 +84,7 @@ PreReq:       fsl >= 1.3.0
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --disable-plugin-auth-pam \
         --enable-ssl \
         --enable-lzo
 
