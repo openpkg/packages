@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      4.15
-Release:      20140117
+Version:      4.16
+Release:      20150820
 
 #   list of sources
 Source0:      http://cade.datamax.bg/vfu/vfu-%{version}.tar.gz
+Patch0:       vfu.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -56,6 +57,7 @@ PreReq:       ncurses, pcre
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ( cd vslib
