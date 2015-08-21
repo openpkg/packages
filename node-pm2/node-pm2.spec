@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_pm2      0.14.7
-%define       V_pm2_snap 20150818
+%define       V_pm2_snap 20150821
 
 #   package information
 Name:         node-pm2
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20150818
+Release:      20150821
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-pm2/node-pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
