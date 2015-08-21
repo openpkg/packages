@@ -1,7 +1,7 @@
 Index: src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
---- src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go.orig	2014-09-17 22:31:45.049483000 +0200
-+++ src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go	2014-09-17 22:32:44.489527723 +0200
-@@ -84,15 +84,15 @@
+--- src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go.orig	2015-08-21 10:28:49.000000000 +0200
++++ src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go	2015-08-21 10:38:02.023111641 +0200
+@@ -85,15 +85,15 @@
  	}
  
  	if contents, ok := input["cert"]; ok {
@@ -21,7 +21,7 @@ Index: src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
  	}
  
  	if contents, ok := input["csr"]; ok {
-@@ -102,6 +102,6 @@
+@@ -103,6 +103,6 @@
  	}
  
  	if contents, ok := input["bundle"]; ok {
@@ -29,3 +29,16 @@ Index: src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
 +		writeFile(baseName+"-bundle.crt", contents.(string), 0644)
  	}
  }
+Index: src/github.com/miekg/pkcs11/pkcs11.go
+--- src/github.com/miekg/pkcs11/pkcs11.go.orig	2015-08-21 10:28:51.000000000 +0200
++++ src/github.com/miekg/pkcs11/pkcs11.go	2015-08-21 10:38:31.443373015 +0200
+@@ -11,7 +11,8 @@
+ // * CK_ULONG never overflows an Go int
+ 
+ /*
+-#cgo LDFLAGS: -lltdl
++#cgo CFLAGS: -I@l_prefix@/include
++#cgo LDFLAGS: -L@l_prefix@/lib -lltdl
+ #define CK_PTR *
+ #ifndef NULL_PTR
+ #define NULL_PTR 0

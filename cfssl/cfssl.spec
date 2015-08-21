@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20150815
-%define       V_dist  20150815
+%define       V_opkg  20150821
+%define       V_dist  20150821
 
 #   package information
 Name:         cfssl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_opkg}
-Release:      20150815
+Release:      20150821
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.xz
@@ -48,6 +48,8 @@ Patch0:       cfssl.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
 PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  libtool
+PreReq:       libtool
 
 %description
     CF-SSL is CloudFlare's SSL/TLS/X.509 swiss army knife. It is both a
@@ -75,11 +77,14 @@ PreReq:       OpenPKG, openpkg >= 20140101
         src/github.com/cloudflare/cfssl/scan/broad.go \
         src/github.com/cloudflare/cfssl/cli/config.go
 
+    #   patch prefix
+    %{l_shtool} subst %{l_value -s -a} \
+        src/github.com/miekg/pkcs11/pkcs11.go
+
     #   prepare Go build environment
     export GOPATH=`pwd`
 
     #   build program
-    export CC="%{l_cc} %{l_cflags} %{l_cppflags} %{l_ldflags}"
     go build -x -o cfssl src/github.com/cloudflare/cfssl/cmd/cfssl/cfssl.go
     go build -x -o cfssl-mkbundle src/github.com/cloudflare/cfssl/cmd/mkbundle/mkbundle.go
     go build -x -o cfssl-json src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
