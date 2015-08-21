@@ -1,2 +1,2 @@
 #!/bin/sh
-exec @CC@ @CFLAGS@ ${1+"$@"}
+exec @CC@ @CFLAGS@ @CPPFLAGS@ @LDFLAGS@ ${1+"$@"}

@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Languages
 License:      PD
 Version:      0
-Release:      20150808
+Release:      20150821
 
 #   list of sources
 Source0:      go-cc.sh
@@ -58,6 +58,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;@CC@;%{l_cc};g' \
         -e 's;@CFLAGS@;%{l_cflags -O};g' \
+        -e 's;@CPPFLAGS@;%{l_cppflags};g' \
+        -e 's;@LDFLAGS@;%{l_ldflags};g' \
         %{SOURCE go-cc.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/go-cc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
