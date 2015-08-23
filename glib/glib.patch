@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-04-30 19:43:32.000000000 +0200
-+++ Makefile.in	2015-05-15 16:51:26.225254956 +0200
-@@ -836,7 +836,7 @@
+--- Makefile.in.orig	2015-08-19 22:25:02.000000000 +0200
++++ Makefile.in	2015-08-23 23:04:02.633207886 +0200
+@@ -837,7 +837,7 @@
  
  @ENABLE_INSTALLED_TESTS_TRUE@installed_test_meta_DATA = $(installed_testcases:=.test)
  ACLOCAL_AMFLAGS = -I m4macros ${ACLOCAL_FLAGS}
@@ -11,9 +11,9 @@ Index: Makefile.in
  bin_SCRIPTS = glib-gettextize
  AM_CPPFLAGS = \
 Index: gio/Makefile.in
---- gio/Makefile.in.orig	2015-05-15 16:51:26.225254000 +0200
-+++ gio/Makefile.in	2015-05-15 16:52:32.415438415 +0200
-@@ -1214,7 +1214,7 @@
+--- gio/Makefile.in.orig	2015-08-19 22:25:03.000000000 +0200
++++ gio/Makefile.in	2015-08-23 23:04:02.633207886 +0200
+@@ -1222,7 +1222,7 @@
  
  @ENABLE_INSTALLED_TESTS_TRUE@installed_test_meta_DATA = $(installed_testcases:=.test)
  SUBDIRS = gdbus-2.0/codegen $(am__append_15) $(am__append_19) \
@@ -23,9 +23,9 @@ Index: gio/Makefile.in
  @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@uninstall_ms_lib_cmd = -rm $(DESTDIR)$(libdir)/gio-2.0.lib
  AM_CPPFLAGS = \
 Index: gio/glib-compile-schemas.c
---- gio/glib-compile-schemas.c.orig	2015-04-09 23:23:55.000000000 +0200
-+++ gio/glib-compile-schemas.c	2015-05-15 16:51:26.245133460 +0200
-@@ -1559,7 +1559,7 @@
+--- gio/glib-compile-schemas.c.orig	2015-08-19 05:35:30.000000000 +0200
++++ gio/glib-compile-schemas.c	2015-08-23 23:04:02.633207886 +0200
+@@ -1566,7 +1566,7 @@
  }
  /* Text {{{2 */
  static void
@@ -34,7 +34,7 @@ Index: gio/glib-compile-schemas.c
        const gchar          *text,
        gsize                 text_len,
        gpointer              user_data,
-@@ -1724,7 +1724,7 @@
+@@ -1731,7 +1731,7 @@
  parse_gschema_files (gchar    **files,
                       gboolean   strict)
  {
@@ -44,8 +44,8 @@ Index: gio/glib-compile-schemas.c
    const gchar *filename;
    GError *error = NULL;
 Index: gio/tests/gdbus-peer.c
---- gio/tests/gdbus-peer.c.orig	2014-12-19 22:49:48.000000000 +0100
-+++ gio/tests/gdbus-peer.c	2015-05-15 16:51:26.245133460 +0200
+--- gio/tests/gdbus-peer.c.orig	2015-08-19 05:35:30.000000000 +0200
++++ gio/tests/gdbus-peer.c	2015-08-23 23:04:02.633207886 +0200
 @@ -27,6 +27,7 @@
  /* for open(2) */
  #include <sys/types.h>
@@ -57,7 +57,7 @@ Index: gio/tests/gdbus-peer.c
 Index: gio/tests/org.gtk.test.gschema.xml
 Index: gio/xdgmime/xdgmimecache.h
 --- gio/xdgmime/xdgmimecache.h.orig	2014-12-19 22:49:48.000000000 +0100
-+++ gio/xdgmime/xdgmimecache.h	2015-05-15 16:51:26.255186135 +0200
++++ gio/xdgmime/xdgmimecache.h	2015-08-23 23:04:02.643173119 +0200
 @@ -44,6 +44,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -69,8 +69,8 @@ Index: gio/xdgmime/xdgmimecache.h
  
  extern XdgMimeCache **_caches;
 Index: glib/gatomic.c
---- glib/gatomic.c.orig	2015-04-07 22:13:22.000000000 +0200
-+++ glib/gatomic.c	2015-05-15 16:51:26.255186135 +0200
+--- glib/gatomic.c.orig	2015-08-19 05:35:30.000000000 +0200
++++ glib/gatomic.c	2015-08-23 23:04:02.643173119 +0200
 @@ -19,6 +19,7 @@
  
  #include "config.h"
@@ -79,9 +79,41 @@ Index: glib/gatomic.c
  #include "gatomic.h"
  
  /**
+Index: glib/gmem.c
+--- glib/gmem.c.orig	2015-08-19 05:35:30.000000000 +0200
++++ glib/gmem.c	2015-08-23 23:04:02.643173119 +0200
+@@ -38,6 +38,7 @@
+ #include "gbacktrace.h"
+ #include "gtestutils.h"
+ #include "gthread.h"
++#include "gthreadprivate.h"
+ #include "glib_trace.h"
+ 
+ /* notes on macros:
+Index: glib/gthread-posix.c
+--- glib/gthread-posix.c.orig	2015-08-19 05:35:30.000000000 +0200
++++ glib/gthread-posix.c	2015-08-23 23:04:02.643173119 +0200
+@@ -98,7 +98,7 @@
+   if G_UNLIKELY (mutex == NULL)
+     g_thread_abort (errno, "malloc");
+ 
+-#ifdef PTHREAD_ADAPTIVE_MUTEX_INITIALIZER_NP
++#if defined(PTHREAD_ADAPTIVE_MUTEX_INITIALIZER_NP) && !defined(__FreeBSD__)
+   pthread_mutexattr_init (&attr);
+   pthread_mutexattr_settype (&attr, PTHREAD_MUTEX_ADAPTIVE_NP);
+   pattr = &attr;
+@@ -107,7 +107,7 @@
+   if G_UNLIKELY ((status = pthread_mutex_init (mutex, pattr)) != 0)
+     g_thread_abort (status, "pthread_mutex_init");
+ 
+-#ifdef PTHREAD_ADAPTIVE_MUTEX_NP
++#if defined(PTHREAD_ADAPTIVE_MUTEX_NP) && !defined(__FreeBSD__)
+   pthread_mutexattr_destroy (&attr);
+ #endif
+ 
 Index: gmodule/gmodule-dl.c
 --- gmodule/gmodule-dl.c.orig	2014-12-19 22:49:48.000000000 +0100
-+++ gmodule/gmodule-dl.c	2015-05-15 16:51:26.255186135 +0200
++++ gmodule/gmodule-dl.c	2015-08-23 23:04:02.643173119 +0200
 @@ -105,6 +105,7 @@
  static gpointer
  _g_module_self (void)
