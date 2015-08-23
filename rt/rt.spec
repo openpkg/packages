@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_rt                         3.8.8
-%define       V_log_dispatch               2.48
+%define       V_log_dispatch               2.49
 %define       V_html_mason                 1.54
 %define       V_mldbm                      2.01
 %define       V_html_format                2.04
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20150808
+Release:      20150823
 
 #   package options
 %option       with_db_sqlite       no
