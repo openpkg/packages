@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_emacs  24.3
-%define       V_subdir 24.3
+%define       V_emacs  24.5
+%define       V_subdir 24.5
 %define       V_leim   21.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20141012
+Release:      20150823
 
 #   package options
 %option       with_leim      no
@@ -48,8 +48,8 @@ Source1:      http://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
 Patch0:       emacs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, binutils, texinfo
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, binutils, texinfo
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     The popular GNU Emacs text editor, an extensible, customizable,
@@ -75,9 +75,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q -n emacs-%{V_subdir} -T -D -b 1
 %endif
     %patch -p0
-    case "%{l_platform -p}" in
-        ix86-fedora[4-7] ) %{l_shtool} subst -e 's;/\* \(#define CANNOT_DUMP\) \*/;\1 1;' src/m/intel386.h ;;
-    esac
 
 %build
     #   configure program
@@ -100,6 +97,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
         --with-x-toolkit=no \
+        --without-file-notification \
+        --without-compress-install \
+        --without-dbus \
+        --without-xml2 \
+        --without-gnutls \
+        --without-zlib \
         --without-x
 
     #   build program
@@ -121,6 +124,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/[ce]tags.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/b2m
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/icons
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/applications
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/emacs/* >/dev/null 2>&1 || true
 
