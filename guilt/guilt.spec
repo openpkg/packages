@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.35
-Release:      20150124
+Version:      0.36
+Release:      20150825
 
 #   list of sources
 Source0:      http://guilt.31bits.net/src/guilt-%{version}.tar.gz
