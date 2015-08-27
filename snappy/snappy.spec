@@ -24,23 +24,23 @@
 #   package information
 Name:         snappy
 Summary:      Google Compression Library
-URL:          http://code.google.com/p/snappy/
+URL:          https://github.com/google/snappy
 Vendor:       Google Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      MIT-style
-Version:      1.1.1
-Release:      20131016
+Version:      1.1.3
+Release:      20150827
 
 #   list of sources
-Source0:      http://snappy.googlecode.com/files/snappy-%{version}.tar.gz
+Source0:      https://github.com/google/snappy/releases/download/%{version}/snappy-%{version}.tar.gz
 Patch0:       snappy.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Snappy is a compression/decompression library. It does not aim for
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog snappy = {
         version   = %{version}
-        url       = http://code.google.com/p/snappy/downloads/list
+        url       = https://github.com/google/snappy/releases
         regex     = snappy-(__VER__)\.tar\.gz
     }
 
