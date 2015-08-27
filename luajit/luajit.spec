@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      2.0.4
-Release:      20150731
+Release:      20150827
 
 #   list of sources
 Source0:      http://luajit.org/download/LuaJIT-%{version}.tar.gz
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog luajit = {
         version   = %{version}
         url       = http://luajit.org/download.html
-        regex     = LuaJIT-(__VER__)\.tar\.gz
+        regex     = LuaJIT-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
