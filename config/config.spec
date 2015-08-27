@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Building
 License:      GPL
-Version:      20150810
-Release:      20150810
+Version:      20150827
+Release:      20150827
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/config/config-%{version}.tar.gz
