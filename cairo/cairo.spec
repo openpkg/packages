@@ -32,12 +32,13 @@ Class:        PLUS
 Group:        Graphics
 License:      MIT-style
 Version:      1.14.2
-Release:      20150311
+Release:      20150828
 
 #   package options
 %option       with_pdf      yes
 %option       with_ps       yes
 %option       with_png      yes
+%option       with_svg      yes
 %option       with_threads  no
 
 #   list of sources
@@ -49,6 +50,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20120101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  libpixman >= 0.12, fontconfig, freetype
 PreReq:       libpixman >= 0.12, fontconfig, freetype
+%if "%{with_svg}" == "yes"
+BuildPreReq:  librsvg, png, zlib
+PreReq:       librsvg, png, zlib
+%endif
 %if "%{with_png}" == "yes"
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
@@ -100,6 +105,12 @@ PreReq:       zlib
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+%if "%{with_svg}" == "yes"
+        --enable-svg \
+        --enable-png \
+%else
+        --disable-svg \
+%endif
 %if "%{with_png}" == "yes"
         --enable-png \
 %else
