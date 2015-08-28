@@ -45,8 +45,8 @@ Patch0:       pdflib.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, coreutils, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  png, zlib, jpeg
-PreReq:       png, zlib, jpeg
+BuildPreReq:  png14, zlib, jpeg
+PreReq:       png14, zlib, jpeg
 
 %description
     PDFlib is the premier software component if you want to generate PDF
