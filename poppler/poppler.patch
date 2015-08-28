@@ -18,7 +18,7 @@ Index: poppler.pc.in
 -Libs: -L${libdir} -lpoppler
 +Libs: -L${libdir} -lpoppler -ltiff -ljpeg -lopenjpeg -llcms2 -lz
  Cflags: -I${includedir}/poppler
-+Requires: fontconfig freetype2 lcms
++Requires: fontconfig freetype2 lcms libcurl
 Index: poppler/Lexer.cc
 --- poppler/Lexer.cc.orig	2013-05-16 21:26:18.000000000 +0200
 +++ poppler/Lexer.cc	2013-07-02 21:00:12.945187672 +0200
