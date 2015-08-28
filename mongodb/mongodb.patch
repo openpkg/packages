@@ -1,28 +1,57 @@
 Index: SConstruct
---- SConstruct.orig	2015-07-27 19:11:58.000000000 +0200
-+++ SConstruct	2015-08-01 00:15:04.233121440 +0200
-@@ -1074,9 +1074,7 @@
-     # -Winvalid-pch Warn if a precompiled header (see Precompiled Headers) is found in the search path but can't be used.
-     env.Append( CCFLAGS=["-fPIC",
-                          "-fno-strict-aliasing",
--                         "-ggdb",
-                          "-pthread",
--                         "-Wall",
-                          "-Wsign-compare",
-                          "-Wno-unknown-pragmas",
-                          "-Winvalid-pch"] )
-@@ -1120,7 +1118,7 @@
+--- SConstruct.orig	2015-08-24 02:39:52.000000000 +0200
++++ SConstruct	2015-08-28 11:43:37.995711717 +0200
+@@ -601,7 +601,7 @@
+         return ["default"]
+ 
+ tools = decide_platform_tools() + [
+-    "gch", "jsheader", "mergelib", "mongo_unittest", "textfile", "distsrc", "gziptool"
++    "gch", "jsheader", "mergelib", "mongo_unittest", "textfile", "gziptool"
+ ]
+ 
+ # We defer building the env until we have determined whether we want certain values. Some values
+@@ -1120,7 +1120,7 @@
          env.Append( LINKFLAGS=" -fprofile-arcs -ftest-coverage " )
  
      if optBuild:
 -        env.Append( CCFLAGS=["-O3"] )
-+        env.Append( CCFLAGS=["-O2"] )
++        env.Append( CCFLAGS=["-O1"] )
      else:
          env.Append( CCFLAGS=["-O0"] )
  
+@@ -2421,8 +2421,6 @@
+             )
+         )
+ 
+-env.AddDistSrcCallback(add_version_to_distsrc)
+-
+ if has_option('distname'):
+     distName = GetOption( "distname" )
+ else:
+@@ -2540,14 +2538,6 @@
+     thisEnv.AppendUnique(CPPPATH=['$BUILD_DIR'])
+ env.AddMethod(injectMongoIncludePaths, 'InjectMongoIncludePaths')
+ 
+-env.Alias("distsrc-tar", env.DistSrc("mongodb-src-${MONGO_VERSION}.tar"))
+-env.Alias("distsrc-tgz", env.GZip(
+-    target="mongodb-src-${MONGO_VERSION}.tgz",
+-    source=["mongodb-src-${MONGO_VERSION}.tar"])
+-)
+-env.Alias("distsrc-zip", env.DistSrc("mongodb-src-${MONGO_VERSION}.zip"))
+-env.Alias("distsrc", "distsrc-tgz")
+-
+ env.SConscript('src/SConscript', variant_dir='$BUILD_DIR', duplicate=False)
+ 
+ def clean_old_dist_builds(env, target, source):
+@@ -2565,4 +2555,4 @@
+ env.Alias("dist_clean", [], [clean_old_dist_builds])
+ env.AlwaysBuild("dist_clean")
+ 
+-env.Alias('all', ['core', 'tools', 'dbtest', 'unittests', 'file_allocator_bench'])
++env.Alias('all', ['core', 'tools'])
 Index: src/mongo/SConscript
---- src/mongo/SConscript.orig	2015-07-27 19:11:58.000000000 +0200
-+++ src/mongo/SConscript	2015-08-01 00:15:04.233121440 +0200
+--- src/mongo/SConscript.orig	2015-08-24 02:39:52.000000000 +0200
++++ src/mongo/SConscript	2015-08-28 11:43:20.135699830 +0200
 @@ -46,7 +46,6 @@
                  'db/storage/rocks/SConscript',
                  'db/storage/wiredtiger/SConscript',
@@ -32,8 +61,8 @@ Index: src/mongo/SConscript
                  'platform/SConscript',
                  's/SConscript',
 Index: src/mongo/crypto/SConscript
---- src/mongo/crypto/SConscript.orig	2015-07-27 19:11:58.000000000 +0200
-+++ src/mongo/crypto/SConscript	2015-08-01 00:15:04.233121440 +0200
+--- src/mongo/crypto/SConscript.orig	2015-08-24 02:39:52.000000000 +0200
++++ src/mongo/crypto/SConscript	2015-08-28 11:43:20.135699830 +0200
 @@ -1,13 +1,15 @@
  # -*- mode: python -*-
  
@@ -57,8 +86,8 @@ Index: src/mongo/crypto/SConscript
  env.Library('scramauth',
              ['mechanism_scram.cpp'],
 Index: src/third_party/SConscript
---- src/third_party/SConscript.orig	2015-07-27 19:11:58.000000000 +0200
-+++ src/third_party/SConscript	2015-08-01 00:15:04.233121440 +0200
+--- src/third_party/SConscript.orig	2015-08-24 02:39:52.000000000 +0200
++++ src/third_party/SConscript	2015-08-28 11:43:20.135699830 +0200
 @@ -74,8 +74,8 @@
  if use_system_version_of_library("pcre"):
      pcreEnv = env.Clone(
