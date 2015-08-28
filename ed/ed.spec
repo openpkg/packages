@@ -42,8 +42,8 @@ Release:      20150828
 Source0:      http://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.lz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, lzip
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, lzip
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     ed(1) is a line-oriented text editor. It is used to create, display,
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog ed = {
         version   = %{V_dist}
         url       = http://ftp.gnu.org/gnu/ed/
-        regex     = ed-(__VER__)\.tar\.gz
+        regex     = ed-(__VER__)\.tar\.lz
     }
 
 %prep
