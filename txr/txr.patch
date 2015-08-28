@@ -1,6 +1,17 @@
+Index: args.c
+--- args.c.orig	2015-08-14 16:21:28.000000000 +0200
++++ args.c	2015-08-28 09:29:05.825686826 +0200
+@@ -31,7 +31,6 @@
+ #include "lib.h"
+ #include "signal.h"
+ #include "unwind.h"
+-#include ALLOCA_H
+ #include "args.h"
+ 
+ val args_cons_list(struct args *args);
 Index: combi.c
---- combi.c.orig	2015-07-26 04:03:17.000000000 +0200
-+++ combi.c	2015-07-29 20:28:07.906378513 +0200
+--- combi.c.orig	2015-08-14 16:21:28.000000000 +0200
++++ combi.c	2015-08-28 09:27:37.895757743 +0200
 @@ -26,6 +26,7 @@
  
  #include <wctype.h>
@@ -10,9 +21,9 @@ Index: combi.c
  #include <signal.h>
  #include "config.h"
 Index: configure
---- configure.orig	2015-07-26 04:03:17.000000000 +0200
-+++ configure	2015-07-29 20:30:24.316430350 +0200
-@@ -800,6 +800,7 @@
+--- configure.orig	2015-08-14 16:21:28.000000000 +0200
++++ configure	2015-08-28 09:27:37.895757743 +0200
+@@ -816,6 +816,7 @@
  #include <sys/wait.h>
  #include <time.h>
  #include <unistd.h>
@@ -20,7 +31,7 @@ Index: configure
  #include <wchar.h>
  #include <wctype.h>
  
-@@ -977,13 +978,6 @@
+@@ -993,13 +994,6 @@
  broken128=
  output=$($make conftest.ccver)
  set -- $output
@@ -34,7 +45,7 @@ Index: configure
  
  superlong=
  
-@@ -1935,6 +1929,7 @@
+@@ -1951,6 +1945,7 @@
  cat > conftest.c <<!
  #include "config.h"
  #include <process.h>
@@ -43,8 +54,8 @@ Index: configure
  
  int main(int argc, char **argv)
 Index: lib.c
---- lib.c.orig	2015-07-26 04:03:17.000000000 +0200
-+++ lib.c	2015-07-29 20:28:07.906378513 +0200
+--- lib.c.orig	2015-08-14 16:21:28.000000000 +0200
++++ lib.c	2015-08-28 09:27:37.895757743 +0200
 @@ -37,6 +37,9 @@
  #include <math.h>
  #include <time.h>
@@ -56,8 +67,8 @@ Index: lib.c
  #include <assert.h>
  #include "config.h"
 Index: parser.y
---- parser.y.orig	2015-07-26 04:03:17.000000000 +0200
-+++ parser.y	2015-07-29 20:28:07.916377130 +0200
+--- parser.y.orig	2015-08-14 16:21:28.000000000 +0200
++++ parser.y	2015-08-28 09:27:37.895757743 +0200
 @@ -35,6 +35,7 @@
  #include <setjmp.h>
  #include <wchar.h>
@@ -67,8 +78,8 @@ Index: parser.y
  #include "lib.h"
  #include "signal.h"
 Index: signal.c
---- signal.c.orig	2015-07-26 04:03:17.000000000 +0200
-+++ signal.c	2015-07-29 20:28:07.916377130 +0200
+--- signal.c.orig	2015-08-14 16:21:28.000000000 +0200
++++ signal.c	2015-08-28 09:27:37.895757743 +0200
 @@ -32,6 +32,9 @@
  #include <errno.h>
  #include <wchar.h>
@@ -80,10 +91,10 @@ Index: signal.c
  #include "config.h"
  #if HAVE_SYS_TIME
 Index: stream.c
---- stream.c.orig	2015-07-26 04:03:17.000000000 +0200
-+++ stream.c	2015-07-29 20:28:07.916377130 +0200
-@@ -35,6 +35,9 @@
- #include <wchar.h>
+--- stream.c.orig	2015-08-14 16:21:28.000000000 +0200
++++ stream.c	2015-08-28 09:28:40.335708631 +0200
+@@ -37,6 +37,9 @@
+ #include <wctype.h>
  #include <signal.h>
  #include "config.h"
 +#ifdef __FreeBSD__
@@ -92,7 +103,7 @@ Index: stream.c
  #if HAVE_UNISTD_H
  #include <unistd.h>
  #endif
-@@ -48,6 +51,8 @@
+@@ -50,11 +53,12 @@
  #if HAVE_WINDOWS_H
  #include <windows.h>
  #endif
@@ -101,9 +112,14 @@ Index: stream.c
  #include "lib.h"
  #include "gc.h"
  #include "signal.h"
+ #include "unwind.h"
+-#include ALLOCA_H
+ #include "args.h"
+ #include "stream.h"
+ #include "utf8.h"
 Index: sysif.c
---- sysif.c.orig	2015-07-26 04:03:17.000000000 +0200
-+++ sysif.c	2015-07-29 20:28:07.916377130 +0200
+--- sysif.c.orig	2015-08-14 16:21:28.000000000 +0200
++++ sysif.c	2015-08-28 09:27:37.895757743 +0200
 @@ -26,6 +26,7 @@
  
  #include <stdio.h>
@@ -113,8 +129,8 @@ Index: sysif.c
  #include <setjmp.h>
  #include <wchar.h>
 Index: txr.c
---- txr.c.orig	2015-07-26 04:03:17.000000000 +0200
-+++ txr.c	2015-07-29 20:28:07.916377130 +0200
+--- txr.c.orig	2015-08-14 16:21:28.000000000 +0200
++++ txr.c	2015-08-28 09:27:37.895757743 +0200
 @@ -31,6 +31,7 @@
  #include <dirent.h>
  #include <setjmp.h>
