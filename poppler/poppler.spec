@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      0.35.0
-Release:      20150810
+Release:      20150828
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.xz
@@ -81,6 +81,7 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms
         --enable-splash-output \
         --enable-cairo-output \
         --enable-poppler-glib \
+        --enable-xpdf-headers \
         --disable-gtk-doc \
         --disable-poppler-qt4 \
         --enable-cms \
