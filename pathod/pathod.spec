@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      0.12.0
-Release:      20150526
+Version:      0.13
+Release:      20150828
 
 #   list of sources
 Source0:      http://mitmproxy.org/download/pathod-%{version}.tar.gz
