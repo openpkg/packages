@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_spread                      4.1.0
+%define       V_spread                      4.4.0
 %define       V_spread_perl                 3.17.4.4
 %define       V_spread_perl_client_constant 0.02
 %define       V_spread_perl_client          0.03_02
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        RPC
 License:      BSD-style
 Version:      %{V_spread}
-Release:      20091003
+Release:      20150828
 
 #   package options
 %option       with_perl   no
@@ -50,6 +50,7 @@ Source1:      http://www.cpan.org/authors/id/J/JE/JESUS/Spread-%{V_spread_perl}.
 Source2:      http://www.cpan.org/authors/id/M/MB/MBAILEY/Spread-Client-Constant-%{V_spread_perl_client_constant}.tar.gz
 Source3:      http://www.cpan.org/authors/id/M/MB/MBAILEY/Spread-Client-%{V_spread_perl_client}.tar.gz
 Source4:      rc.spread
+Patch0:       spread.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison, sed, perl, groff
@@ -89,6 +90,7 @@ PreReq:       java
     %setup -q -n spread-src-%{version} -D -T -a 2
     %setup -q -n spread-src-%{version} -D -T -a 3
 %endif
+    %patch -p0
 
     #   adjust paths in toolkit
     %{l_shtool} subst \
