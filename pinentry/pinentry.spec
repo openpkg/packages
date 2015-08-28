@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      0.8.1
-Release:      20120623
+Version:      0.9.5
+Release:      20150828
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/gcrypt/pinentry/pinentry-%{version}.tar.gz
+Source0:      ftp://ftp.gnupg.org/gcrypt/pinentry/pinentry-%{version}.tar.bz2
 Patch0:       pinentry.patch
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       ncurses, libiconv
     prog pinentry = {
         version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/pinentry/
-        regex     = pinentry-(__VER__)\.tar\.gz
+        regex     = pinentry-(__VER__)\.tar\.bz2
     }
 
 %prep
