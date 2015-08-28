@@ -25,7 +25,7 @@
 %define       V_sqlite   3.8.11.1
 %define       V_dist     3081101
 %define       V_year     2015
-%define       V_odbc     0.9991
+%define       V_odbc     0.9992
 %define       V_jdbc     20150419
 
 #   package information
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20150801
+Release:      20150828
 
 #   package options
 %option       with_debug           no
@@ -167,7 +167,7 @@ PreReq:       java, JAVA-JDK
       export CFLAGS="%{l_cflags -O}"
       export CPPFLAGS=""
       export LDFLAGS=""
-      CPPFLAGS="$CPPFLAGS -I.."
+      CPPFLAGS="$CPPFLAGS -I.. -I../src"
       LDFLAGS="$LDFLAGS -L../.libs"
       ./configure \
           --prefix=%{l_prefix} \
