@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major   2.18
-%define       V_minor   2
+%define       V_major   2.40
+%define       V_minor   10
 
 #   package information
 Name:         librsvg
@@ -36,17 +36,17 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20150828
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.xz
 Patch0:       librsvg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libxml, cairo, libcroco, libgsf, glib >= 2.11.0, pango, popt
-PreReq:       libxml, cairo, libcroco, libgsf, glib >= 2.11.0, pango, popt
+BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  libxml, cairo, libcroco, libgsf, glib, pango, popt, gdk-pixbuf
+PreReq:       libxml, cairo, libcroco, libgsf, glib, pango, popt, gdk-pixbuf
 
 %description
     LibRSVG is a rendering library for Scalable Vector Graphics (SVG).
@@ -57,7 +57,7 @@ PreReq:       libxml, cairo, libcroco, libgsf, glib >= 2.11.0, pango, popt
         url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/
         regex     = (\d+\.\d+)/
         url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/__NEWVER__/
-        regex     = librsvg-(__VER__)\.tar\.bz2
+        regex     = librsvg-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -73,11 +73,10 @@ PreReq:       libxml, cairo, libcroco, libgsf, glib >= 2.11.0, pango, popt
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-svgz \
-        --with-croco \
-        --disable-gtk-theme \
+        --disable-tools \
         --disable-pixbuf-loader \
-        --disable-mozilla-plugin \
+        --disable-gtk-doc \
+        --disable-introspection \
         --disable-shared
     %{l_make} %{l_mflags}
 
