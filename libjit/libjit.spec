@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
-Version:      20150102
-Release:      20150102
+Version:      20150828
+Release:      20150828
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libjit/libjit-%{version}.tar.gz
