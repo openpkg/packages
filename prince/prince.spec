@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_openpkg  10r3
-%define       V_freebsd  10r3
-%define       V_linux    10r3
-%define       V_solaris  10r3
-%define       V_macosx   10r3
+%define       V_openpkg  10r4
+%define       V_freebsd  10r4
+%define       V_linux    10r4
+%define       V_solaris  10r4
+%define       V_macosx   10r4
 
 #   package information
 Name:         prince
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20150728
+Release:      20150828
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd10.1-amd64-static.tar.gz
