@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      BSD
-Version:      1.0.36
-Release:      20140719
+Version:      1.0.42
+Release:      20150828
 
 #   package options
 %option       with_fsl        yes
@@ -50,8 +50,10 @@ Source2:      fsl.pureftpd
 Patch0:       pureftpd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  libsodium
+PreReq:       libsodium
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -98,14 +100,15 @@ PreReq:       postgresql
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
 %if "%{with_pam}" == "yes"
-    CPPFLAGS="-I`%{l_rc} --query pam_incdir`" \
-    LDFLAGS="-L`%{l_rc} --query pam_libdir` ${LDFLAGS}" \
+    CPPFLAGS="-I`%{l_rc} --query pam_incdir` %{l_cppflags}" \
+    LDFLAGS="-L`%{l_rc} --query pam_libdir` %{l_ldflags}" \
 %endif
 %if "%{with_ldap}" == "yes"
-    LIBS="${LIBS} -lldap -llber -lssl -lcrypto" \
+    LIBS="%{l_fsl_libs} -lldap -llber -lssl -lcrypto" \
 %endif
     ./configure \
         --prefix=%{l_prefix} \
