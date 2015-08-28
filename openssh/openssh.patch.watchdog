@@ -1,6 +1,6 @@
 Index: clientloop.c
---- clientloop.c.orig	2015-08-11 10:57:29.000000000 +0200
-+++ clientloop.c	2015-08-11 17:16:06.454527542 +0200
+--- clientloop.c.orig	2015-08-21 06:49:03.000000000 +0200
++++ clientloop.c	2015-08-28 10:11:47.256234424 +0200
 @@ -162,6 +162,7 @@
  static u_int buffer_high;	/* Soft max buffer size. */
  static int connection_in;	/* Connection to server (input). */
@@ -71,8 +71,8 @@ Index: clientloop.c
  	/* Initialize variables. */
  	escape_pending1 = 0;
 Index: readconf.c
---- readconf.c.orig	2015-08-11 10:57:29.000000000 +0200
-+++ readconf.c	2015-08-11 17:16:06.454527542 +0200
+--- readconf.c.orig	2015-08-21 06:49:03.000000000 +0200
++++ readconf.c	2015-08-28 10:11:47.256234424 +0200
 @@ -138,7 +138,7 @@
  	oUser, oEscapeChar, oRhostsRSAAuthentication, oProxyCommand,
  	oGlobalKnownHostsFile, oUserKnownHostsFile, oConnectionAttempts,
@@ -119,8 +119,8 @@ Index: readconf.c
  		options->compression_level = 6;
  	if (options->port == -1)
 Index: readconf.h
---- readconf.h.orig	2015-08-11 10:57:29.000000000 +0200
-+++ readconf.h	2015-08-11 17:16:06.454527542 +0200
+--- readconf.h.orig	2015-08-21 06:49:03.000000000 +0200
++++ readconf.h	2015-08-28 10:11:47.256234424 +0200
 @@ -59,6 +59,9 @@
  	int     tcp_keep_alive;	/* Set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
@@ -132,8 +132,8 @@ Index: readconf.h
  
  	int     port;		/* Port to connect. */
 Index: servconf.c
---- servconf.c.orig	2015-08-11 10:57:29.000000000 +0200
-+++ servconf.c	2015-08-11 17:16:06.463190026 +0200
+--- servconf.c.orig	2015-08-21 06:49:03.000000000 +0200
++++ servconf.c	2015-08-28 10:11:47.256234424 +0200
 @@ -102,6 +102,8 @@
  	options->xauth_location = NULL;
  	options->strict_modes = -1;
@@ -188,8 +188,8 @@ Index: servconf.c
  		intptr = &options->permit_empty_passwd;
  		goto parse_flag;
 Index: servconf.h
---- servconf.h.orig	2015-08-11 10:57:29.000000000 +0200
-+++ servconf.h	2015-08-11 17:16:06.463190026 +0200
+--- servconf.h.orig	2015-08-21 06:49:03.000000000 +0200
++++ servconf.h	2015-08-28 10:11:47.256234424 +0200
 @@ -90,6 +90,10 @@
  	int     tcp_keep_alive;	/* If true, set SO_KEEPALIVE. */
  	int	ip_qos_interactive;	/* IP ToS/DSCP/class for interactive */
@@ -202,8 +202,8 @@ Index: servconf.h
  	char   *macs;		/* Supported SSH2 macs. */
  	char   *kex_algorithms;	/* SSH2 kex methods in order of preference. */
 Index: serverloop.c
---- serverloop.c.orig	2015-08-11 10:57:29.000000000 +0200
-+++ serverloop.c	2015-08-11 17:16:06.463190026 +0200
+--- serverloop.c.orig	2015-08-21 06:49:03.000000000 +0200
++++ serverloop.c	2015-08-28 10:11:47.265719219 +0200
 @@ -107,6 +107,8 @@
  static int connection_closed = 0;	/* Connection to client closed. */
  static u_int buffer_high;	/* "Soft" max buffer size. */
@@ -374,8 +374,8 @@ Index: serverloop.c
  		if (!rekeying) {
  			channel_after_select(readset, writeset);
 Index: ssh.1
---- ssh.1.orig	2015-08-11 10:57:29.000000000 +0200
-+++ ssh.1	2015-08-11 17:16:06.463190026 +0200
+--- ssh.1.orig	2015-08-21 06:49:03.000000000 +0200
++++ ssh.1	2015-08-28 10:11:47.265719219 +0200
 @@ -493,6 +493,7 @@
  .It GSSAPIAuthentication
  .It GSSAPIDelegateCredentials
@@ -385,8 +385,8 @@ Index: ssh.1
  .It HostbasedAuthentication
  .It HostbasedKeyTypes
 Index: ssh_config.5
---- ssh_config.5.orig	2015-08-11 10:57:29.000000000 +0200
-+++ ssh_config.5	2015-08-11 17:16:06.463190026 +0200
+--- ssh_config.5.orig	2015-08-21 06:49:03.000000000 +0200
++++ ssh_config.5	2015-08-28 10:11:47.265719219 +0200
 @@ -771,6 +771,23 @@
  will not be converted automatically,
  but may be manually hashed using
@@ -412,8 +412,8 @@ Index: ssh_config.5
  Specifies whether to try rhosts based authentication with public key
  authentication.
 Index: sshd_config.5
---- sshd_config.5.orig	2015-08-11 10:57:29.000000000 +0200
-+++ sshd_config.5	2015-08-11 17:16:06.463190026 +0200
+--- sshd_config.5.orig	2015-08-21 06:49:03.000000000 +0200
++++ sshd_config.5	2015-08-28 10:11:47.265719219 +0200
 @@ -1597,6 +1597,30 @@
  sent by the server upon connection.
  The default is
