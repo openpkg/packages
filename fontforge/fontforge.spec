@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20150827
+Release:      20150828
 
 #   package options
 %option       with_python no
@@ -121,6 +121,7 @@ PreReq:       python
         --disable-python-scripting \
         --disable-python-extension \
 %endif
+        --without-libreadline \
         --disable-shared
     (   cd plugins
         %{l_make} %{l_mflags} SHELL=%{l_bash}
