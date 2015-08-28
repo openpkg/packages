@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150819
+Release:      20150828
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.xz
@@ -71,6 +71,7 @@ PreReq:       glib, png, jpeg, tiff
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --disable-gtk-doc \
+        --enable-static \
         --enable-shared
     %{l_shtool} subst \
         -e 's;^\(GLIB_LIBS[^=]=\).*;\1;' \
@@ -79,8 +80,8 @@ PreReq:       glib, png, jpeg, tiff
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gdk-pixbuf/loaders/*.la
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gdk-pixbuf/loaders/*.a
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gdk-pixbuf*/*/loaders/*.la
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gdk-pixbuf*/*/loaders/*.a
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gnome*
