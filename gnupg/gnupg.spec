@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        PGP
 License:      GPL
-Version:      2.1.4
-Release:      20150515
+Version:      2.1.7
+Release:      20150828
 
 #   package options
 %option       with_setuid yes
@@ -166,10 +166,6 @@ PreReq:       openldap, openssl
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/gnupg/* 2>/dev/null || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/scdaemon.1
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/gpgsm-gencert.sh \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/gpgsm-gencert
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpgsm-gencert.sh.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpgsm-gencert.1
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
