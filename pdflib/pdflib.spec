@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_long 7.0.5
+%define       V_long 7.0.5p3
 %define       V_comp 705
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20100804
+Release:      20150828
 
 #   list of sources
 Source0:      http://www.pdflib.com/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz
@@ -76,11 +76,11 @@ PreReq:       png, zlib, jpeg
 
 %build
     ECHO="%{l_prefix}/bin/gecho" \
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CC="%{l_cc} %{l_cppflags libpng14 .}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags libpng14 .}" \
     INSTALL="%{l_shtool} install -c" \
-    PNGLIBINC="%{l_cppflags libpng .}" \
-    PNGLIBLINK="%{l_prefix}/lib/libpng.a" \
+    PNGLIBINC="%{l_cppflags libpng14 .}" \
+    PNGLIBLINK="%{l_prefix}/lib/libpng14.a" \
     JPEGLIBINC="%{l_cppflags}" \
     JPEGLIBLINK="%{l_prefix}/lib/libjpeg.a" \
     FLATELIBINC="%{l_cppflags}" \
