@@ -24,18 +24,18 @@
 #   package information
 Name:         ecl
 Summary:      Embedded Common Lisp
-URL:          http://ecls.sourceforge.net/
+URL:          https://common-lisp.net/project/ecl/
 Vendor:       J. Ripoll, G. Attardi, T. Yuasa, M. Hagiya
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      15.3.7
-Release:      20150308
+Version:      16.0.0
+Release:      20150829
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ecls/ecl-%{version}.tgz
+Source0:      https://common-lisp.net/project/ecl/files/ecl-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
@@ -53,7 +53,7 @@ PreReq:       libffi, gc, gc::with_threads = yes, gmp
 %track
     prog ecl = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/ecls/files/
+        url       = https://common-lisp.net/project/ecl/
         regex     = ecl-(__VER__)\.tgz
     }
 
