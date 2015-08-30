@@ -24,7 +24,7 @@
 #   package information
 Name:         conman
 Summary:      Console Manager
-URL:          http://code.google.com/p/conman/
+URL:          http://dun.github.io/conman/
 Vendor:       Chris Dunlap
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,16 +32,16 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.2.7
-Release:      20110423
+Release:      20150830
 
 #   list of sources
-Source0:      http://conman.googlecode.com/files/conman-%{version}.tar.bz2
+Source0:      https://github.com/dun/conman/releases/download/conman-%{version}/conman-%{version}.tar.bz2
 Source1:      rc.conman
 Source2:      conman.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     ConMan is a serial console management program designed to support a
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog conman = {
         version   = %{version}
-        url       = http://code.google.com/p/conman/downloads/list
+        url       = https://github.com/dun/conman/releases/tag/conman-0.2.7
         regex     = conman-(\d+\.\d+\.\d+(\.d\d+)?)\.tar\.bz2
     }
 
