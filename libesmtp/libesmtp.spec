@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      LGPL
 Version:      1.0.6
-Release:      20100810
+Release:      20150830
 
 #   list of sources
 Source0:      http://www.stafford.uklinux.net/libesmtp/libesmtp-%{version}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       openssl
     prog libesmtp = {
         version   = %{version}
         url       = http://www.stafford.uklinux.net/libesmtp/download.html
-        regex     = libesmtp-(__VER__)\.tar\.bz2
+        regex     = libesmtp-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
