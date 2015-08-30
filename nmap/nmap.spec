@@ -24,7 +24,7 @@
 #   package information
 Name:         nmap
 Summary:      Network Mapping Tool
-URL:          http://nmap.org/
+URL:          https://nmap.org/
 Vendor:       Fyodor
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,15 +32,15 @@ Class:        BASE
 Group:        Mapping
 License:      GPL
 Version:      6.47
-Release:      20140823
+Release:      20150830
 
 #   list of sources
 Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
 Patch0:       nmap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, bison, flex
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  python, libpcap, openssl, pcre
 PreReq:       python, libpcap, openssl, pcre
 
@@ -58,7 +58,7 @@ PreReq:       python, libpcap, openssl, pcre
 %track
     prog nmap = {
         version   = %{version}
-        url       = http://nmap.org/dist/
+        url       = https://nmap.org/dist/
         regex     = nmap-(\d+\.\d+)\.(?:tgz|tar\.bz2)
     }
 
