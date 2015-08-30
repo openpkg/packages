@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_hiredis_tgz        0.13.1
-%define       V_hiredis_dir        0.13.1
+%define       V_hiredis_tgz        0.13.2
+%define       V_hiredis_dir        0.13.2
 %define       V_jedis              2.0.0
 %define       V_scala_redis        bdf2d79
 %define       V_perl_redis         1.961
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20150816
+Release:      20150830
 
 #   package options
 %option       with_perl  no
