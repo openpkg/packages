@@ -32,6 +32,7 @@
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.3.5
 %define       V_nginx_geoip2     1.0
+%define       V_nginx_http2      v3_1.9.4
 
 #   package information
 Name:         nginx
@@ -44,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20150828
+Release:      20150830
 
 #   package options
 %option       with_ajp        no
@@ -56,6 +57,7 @@ Release:      20150828
 %option       with_digest     no
 %option       with_fancyindex no
 %option       with_geoip2     no
+%option       with_http2      no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -68,8 +70,9 @@ Source6:      https://github.com/arut/nginx-dav-ext-module/archive/v%{V_nginx_da
 Source7:      http://download.openpkg.org/components/versioned/nginx/nginx-http-auth-digest-%{V_nginx_digest}.tar.gz
 Source8:      https://github.com/aperezdc/ngx-fancyindex/archive/v%{V_nginx_fancyindex}.tar.gz
 Source9:      https://github.com/leev/ngx_http_geoip2_module/archive/%{V_nginx_geoip2}.tar.gz
-Source10:     nginx.conf
-Source11:     rc.nginx
+Source10:     http://nginx.org/patches/http2/patch.http2-%{V_nginx_http2}.txt
+Source11:     nginx.conf
+Source12:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -151,6 +154,11 @@ PreReq:       geoip2
         url       = https://github.com/leev/ngx_http_geoip2_module/releases
         regex     = (__VER__)\.tar\.gz
     }
+    prog nginx:nginx-http2 = {
+        version   = %{V_nginx_http2}
+        url       = http://nginx.org/patches/http2/
+        regex     = patch\.http2-(v\d+_\d+\.\d+\.\d+)\.txt
+    }
 
 %prep
     %setup -q
@@ -188,6 +196,9 @@ PreReq:       geoip2
 %if "%{with_geoip2}" == "yes"
     %setup -q -T -D -a 9
     mv ngx_http_geoip2_module-* ngx_http_geoip2_module
+%endif
+%if "%{with_http2}" == "yes"
+    %{l_patch} -p1 <%{SOURCE patch.http2-%{V_nginx_http2}.txt}
 %endif
 
 %build
@@ -256,8 +267,12 @@ PreReq:       geoip2
         --with-http_random_index_module \
         --with-http_realip_module \
         --with-http_secure_link_module \
-        --with-http_spdy_module \
         --with-http_ssl_module \
+%if "%{with_http2}" == "yes"
+        --with-http_v2_module \
+%else
+        --with-http_spdy_module \
+%endif
         --with-http_stub_status_module \
         --with-http_sub_module
 
