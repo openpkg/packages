@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      20150805
-Release:      20150805
+Version:      20150830
+Release:      20150830
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/z3/z3-%{version}.tar.xz
@@ -47,8 +47,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog z3 = {
         version   = %{version}
-        url       = http://example.com/template/
-        regex     = template-(__VER__)\.tar\.gz
+        url       = http://download.openpkg.org/components/versioned/z3/
+        regex     = z3-(__VER__)\.tar\.xz
     }
 
 %prep
