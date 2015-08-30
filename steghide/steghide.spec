@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.5.1
-Release:      20080101
+Release:      20150830
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/steghide/steghide-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/steghide/steghide-%{version}.tar.gz
 Patch0:       steghide.patch
 
 #   build information
