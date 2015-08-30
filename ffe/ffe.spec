@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      0.3.4
-Release:      20140327
+Version:      0.3.5
+Release:      20150830
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ff-extractor/ffe-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/ff-extractor/ffe-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
