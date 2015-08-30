@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_tslint      2.4.2
-%define       V_tslint_snap 20150726
+%define       V_tslint      2.4.5
+%define       V_tslint_snap 20150830
 
 #   package information
 Name:         tslint
 Summary:      JavaScript Linting Tool
-URL:          https://github.com/nzakas/tslint
+URL:          https://github.com/palantir/tslint
 Vendor:       ESlint
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_tslint}
-Release:      20150726
+Release:      20150830
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tslint/tslint-%{V_tslint}-%{V_tslint_snap}.tar.gz
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 %track
     prog tslint = {
         version   = %{version}
-        url       = https://github.com/bzakas/tslint/tags
-        regex     = (\d+\.\d+\.d+)
+        url       = https://github.com/palantir/tslint/releases
+        regex     = v(\d+\.\d+\.d+)
     }
 
 %prep
