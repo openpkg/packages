@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      2.4.17
-Release:      20150201
+Version:      2.4.18
+Release:      20150831
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/dar/dar-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/dar/dar-%{version}.tar.gz
 Patch0:       dar.patch
 
 #   build information
