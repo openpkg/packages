@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL (with exceptions)
-Version:      3.0
-Release:      20141008
+Version:      3.1
+Release:      20150901
 
 #   package options
 %option       with_sqlite         yes
@@ -77,6 +77,9 @@ PreReq:       openssl, postgresql
 
 %build
     libs=""
+%if "%{with_sqlite}" == "yes"
+    libs="$libs -lsqlite3"
+%endif
 %if "%{with_pgsql}" == "yes"
     libs="$libs -lssl -lcrypto -lcrypt"
 %endif
