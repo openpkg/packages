@@ -24,18 +24,18 @@
 #   package information
 Name:         closurecompiler
 Summary:      JavaScript to JavaScript Compiler
-URL:          http://code.google.com/closure/compiler/
+URL:          https://developers.google.com/closure/compiler/
 Vendor:       Google Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      20131014
-Release:      20131017
+Version:      20150729
+Release:      20150901
 
 #   list of sources
-Source0:      http://closure-compiler.googlecode.com/files/compiler-%{version}.tar.gz
+Source0:      http://dl.google.com/closure-compiler/compiler-%{version}.tar.gz
 Source1:      closurecompiler.sh
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog closurecompiler = {
         version   = %{version}
-        url       = http://code.google.com/p/closure-compiler/downloads/list
+        url       = https://github.com/google/closure-compiler/wiki/Binary-Downloads
         regex     = compiler-(__VER__)\.tar\.gz
     }
 
