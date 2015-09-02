@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      3.6.2
-Release:      20150714
+Version:      3.7.0
+Release:      20150902
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.src.tar.xz
@@ -81,13 +81,15 @@ PreReq:       libexecinfo
     %patch -p0
 
 %build
+    mkdir build
+    cd build
     CC="%{l_cc} %{l_cppflags}" \
     CXX="%{l_cxx} %{l_cppflags}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    ./configure \
+    ../configure \
         --prefix=%{l_prefix} \
         --enable-pic \
         --with-pic \
@@ -99,7 +101,9 @@ PreReq:       libexecinfo
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    (   cd build
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
     find $RPM_BUILD_ROOT%{l_prefix} -name ".dir" -type f -print | xargs rm -f
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
