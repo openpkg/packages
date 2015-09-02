@@ -42,7 +42,7 @@
 %define       V_datetime_format_w3cdtf  0.05
 %define       V_time_piece              1.20
 %define       V_time_duration           1.1
-%define       V_time_progress           1.10
+%define       V_time_progress           2.0
 
 #   package information
 Name:         perl-time
