@@ -24,7 +24,7 @@
 #   package information
 Name:         iftop
 Summary:      Display Network Interface Activity
-URL:          http://www.ex-parrot.com/~pdw/iftop
+URL:          http://www.ex-parrot.com/pdw/iftop/
 Vendor:       Paul Warren & Chris Lightfoot
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Capturing
 License:      GPL
 Version:      1.0pre4
-Release:      20150112
+Release:      20150904
 
 #   list of sources
 Source0:      http://www.ex-parrot.com/~pdw/iftop/download/iftop-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       libpcap, ncurses
 %track
     prog iftop = {
         version   = %{version}
-        url       = http://www.ex-parrot.com/~pdw/iftop/download/
+        url       = http://www.ex-parrot.com/pdw/iftop/download/
         regex     = iftop-(__VER__)\.tar\.gz
     }
 
