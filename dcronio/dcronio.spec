@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      20150827
-Release:      20150827
+Version:      20150904
+Release:      20150904
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dcron/dcron-%{version}.tar.xz
