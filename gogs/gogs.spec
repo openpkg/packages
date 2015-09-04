@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gogs_base  0.6.5
-%define       V_gogs_snap  20150827
+%define       V_gogs_snap  20150904
 
 #   package information
 Name:         gogs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gogs_base}
-Release:      20150828
+Release:      20150904
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gogs/gogs-%{V_gogs_snap}.tar.xz
@@ -70,30 +70,47 @@ PreReq:       git
 
     #   remove spaces from filenames
     (   cd src/github.com/gogits/gogs/conf/license
-        mv "Mozilla Public License Version 2.0" MPL-2.0
-        mv "CC0 1.0 Universal"                  CC0-1.0
-        mv "MIT License"                        MIT
-        mv "BSD license"                        BSD
-        mv "GPL v2"                             GPL-2.0
-        mv "Eclipse Public License v1.0"        EPL-1.0
-        mv "Affero GPL"                         AGPL-3.0
-        mv "LGPL v2.1"                          LGPL-2.1
-        mv "Apache v2 License"                  Apache-2.0
-        mv "LGPL v3"                            LGPL-3.0
-        mv "BSD (3-Clause) License"             BSD-3C
-        mv "ISC license"                        ISC
-        mv "Artistic License 2.0"               Artistic-2.0
-        mv "GPL v3"                             GPL-3.0
+        mv "Affero General Public License v1.0"      AGPL-1.0
+        mv "Apache License 1.0"                      Apache-1.0
+        mv "Apache License 1.1"                      Apache-1.1
+        mv "Apache License 2.0"                      Apache-2.0
+        mv "Artistic License 1.0"                    Artistic-1.0
+        mv "Artistic License 2.0"                    Artistic-2.0
+        mv "BSD 2-clause License"                    BSD-2C
+        mv "BSD 3-clause License"                    BSD-3C
+        mv "BSD 4-clause License"                    BSD-4C
+        mv "BSD license"                             BSD
+        mv "Creative Commons CC0 1.0 Universal"      CC0-1.0
+        mv "Eclipse Public License 1.0"              EPL-1.0
+        mv "GNU Affero General Public License v3.0"  AGPL-3.0
+        mv "GNU Free Documentation License v1.1"     FDL-1.1
+        mv "GNU Free Documentation License v1.2"     FDL-1.2
+        mv "GNU Free Documentation License v1.3"     FDL-1.3
+        mv "GNU General Public License v1.0"         GPL-1.0
+        mv "GNU General Public License v2.0"         GPL-2.0
+        mv "GNU General Public License v3.0"         GPL-3.0
+        mv "GNU Lesser General Public License v2.1"  LGPL-2.1
+        mv "GNU Lesser General Public License v3.0"  LGPL-3.0
+        mv "GNU Library General Public License v2.0" LGPL-2.0
+        mv "ISC license"                             ISC
+        mv "MIT License"                             MIT
+        mv "Mozilla Public License 1.0"              MPL-1.0
+        mv "Mozilla Public License 1.1"              MPL-1.1
+        mv "Mozilla Public License 2.0"              MPL-2.0
+        rm -f "Abstyles License"
+        rm -f "Academic Free License v1.1"
+        rm -f "Academic Free License v1.2"
+        rm -f "Academic Free License v2.0"
+        rm -f "Academic Free License v2.1"
+        rm -f "Academic Free License v3.0"
+        rm -f "Creative Commons Zero v1.0 Universal"
+        rm -f "Educational Community License v1.0"
+        rm -f "Educational Community License v2.0"
     ) || exit $?
     (   cd src/github.com/gogits/gogs/conf/gitignore
-        mv "C Sharp"           "C-Sharp"
-        mv "Google Go"         "Google-Go"
-        mv "PHP Symfony"       "PHP-Symfony"
-        mv "PHP Yii"           "PHP-Yii"
-        mv "PHP Laravel"       "PHP-Laravel"
-        mv "PHP ZendFramework" "PHP-ZendFramework"
-        mv "PHP CakePHP"       "PHP-CakePHP"
-        mv "PHP FuelPHP"       "PHP-FuelPHP"
+        rm -f Clojure.gitignore
+        rm -f Fortran.gitignore
+        mv "C Sharp" "C-Sharp.gitignore"
     ) || exit $?
 
 %install
