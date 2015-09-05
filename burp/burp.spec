@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      AGPL
-Version:      2.0.20
-Release:      20150531
+Version:      2.0.22
+Release:      20150905
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/burp/burp-%{version}.tar.bz2
