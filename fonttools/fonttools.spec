@@ -24,22 +24,22 @@
 #   package information
 Name:         fonttools
 Summary:      Font Manipulations Tools
-URL:          http://fonttools.sourceforge.net/
+URL:          https://github.com/behdad/fonttools/
 Vendor:       Just van Rossum
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      BSD
-Version:      2.4
-Release:      20130622
+Version:      3.0
+Release:      20150905
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/fonttools/fonttools-%{version}.tar.gz
+Source0:      https://github.com/behdad/fonttools/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  python, python-math
 PreReq:       python, python-math
 
@@ -52,8 +52,8 @@ PreReq:       python, python-math
 %track
     prog fonttools = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/fonttools/files/
-        regex     = fonttools-(__VER__)\.tar\.gz
+        url       = https://github.com/behdad/fonttools/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
