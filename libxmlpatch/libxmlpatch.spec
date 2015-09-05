@@ -31,16 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL
-Version:      0.3.3
-Release:      20120713
+Version:      0.4.0
+Release:      20150905
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/xmlpatch/libxmlpatch-%{version}.tar.gz
-Patch0:       libxmlpatch.patch
+Source0:      http://downloads.sourceforge.net/xmlpatch/libxmlpatch_%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  libxml, glib, check
 PreReq:       libxml, glib, check
 
@@ -62,8 +61,7 @@ PreReq:       libxml, glib, check
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n libxmlpatch
 
 %build
     CC="%{l_cc}" \
@@ -72,11 +70,13 @@ PreReq:       libxml, glib, check
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/tests
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
