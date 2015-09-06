@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mosca      0.31.1
-%define       V_mosca_snap 20150815
+%define       V_mosca      0.32.0
+%define       V_mosca_snap 20150906
 
 #   package information
 Name:         mosca
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mosca}
-Release:      20150815
+Release:      20150906
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosca/mosca-%{V_mosca}-%{V_mosca_snap}.tar.gz
@@ -48,6 +48,8 @@ Patch0:       mosca.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, node, npm
 PreReq:       OpenPKG, openpkg >= 20140101, node, x509, redis
+BuildPreReq:  zmq
+PreReq:       zmq
 
 %description
     Mosca is a MQTT broker, which can be used standalone or embedded.
