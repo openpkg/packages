@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.9.3
-%define       V_dist 0.9.3
+%define       V_opkg 0.9.4
+%define       V_dist 0.9.4
 
 #   package information
 Name:         goaccess
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150827
+Release:      20150908
 
 #   list of sources
 Source0:      http://tar.goaccess.prosoftcorp.com/goaccess-%{V_dist}.tar.gz
 Patch0:       goaccess.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  ncurses, glib, geoip
 PreReq:       ncurses, glib, geoip
 
