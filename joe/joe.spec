@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      GPL
-Version:      4.0
-Release:      20150323
+Version:      4.1
+Release:      20150908
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
 Patch0:       joe.patch
 
 #   build information
