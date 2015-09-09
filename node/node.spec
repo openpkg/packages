@@ -21,21 +21,28 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  4.0.0
+%define       V_dist  4.0.0
+
 #   package information
 Name:         node
-Summary:      Node JavaScript Server
+Summary:      Node JavaScript Run-Time
 URL:          http://nodejs.org/
-Vendor:       Joyent, Inc.
+Vendor:       Node Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      MIT/BSD
-Version:      0.12.7
-Release:      20150710
+Version:      %{V_opkg}
+Release:      20150909
+
+#   package options
+%option       with_icu   no
 
 #   list of sources
-Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
+Source0:      https://nodejs.org/download/release/v%{V_dist}/node-v%{V_dist}.tar.xz
 Source1:      node.c
 Patch0:       node.patch
 
@@ -44,21 +51,25 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, pyth
 PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl, libexecinfo, zlib
 PreReq:       openssl, libexecinfo, zlib
+%if "%{with_icu}" == "yes"
+BuildPreReq:  icu
+PreReq:       icu
+%endif
 
 %description
     Node.js provides an easy way to build scalable network servers in
     JavaScript. It is an event-driven I/O environment based on Google V8
-    JavaScript virtual machine version 3.28.73.
+    JavaScript virtual machine version 4.5.103.30.
 
 %track
-    prog node = {
-        version   = %{version}
-        url       = http://nodejs.org/download/
-        regex     = node-v(__VER__)\.tar\.gz
+    prog node4 = {
+        version   = %{V_dist}
+        url       = https://nodejs.org/download/rc/
+        regex     = v(__VER__)/
     }
 
 %prep
-    %setup -q -n node-v%{version}
+    %setup -q -n node-v%{V_dist}
     %patch -p0
 
 %build
@@ -69,6 +80,7 @@ PreReq:       openssl, libexecinfo, zlib
     includes="$includes -I`pwd`/deps/v8/src"
     includes="$includes -I`pwd`/deps/v8/include"
     includes="$includes -I`pwd`/deps/cares/include"
+    includes="$includes %{l_cppflags}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
@@ -79,7 +91,7 @@ PreReq:       openssl, libexecinfo, zlib
     PATH="`pwd`/tool:$PATH"
 
     #   configure program
-    libs="-lexecinfo"
+    libs="-lexecinfo -lz"
     case "%{l_platform -t} " in
         *-linux* ) libs="$libs -ldl" ;;
     esac
@@ -92,12 +104,17 @@ PreReq:       openssl, libexecinfo, zlib
     LIBS="$libs" \
     %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
-        --openssl-use-sys \
-        --openssl-includes=%{l_prefix}/include \
-        --openssl-libpath=%{l_prefix}/lib \
+        --shared-openssl \
+        --shared-openssl-includes=%{l_prefix}/include \
+        --shared-openssl-libpath=%{l_prefix}/lib \
+        --shared-openssl-libname="ssl,crypto" \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
+        --shared-zlib-libname="z" \
+%if "%{with_icu}" == "yes"
+        --with-intl=system-icu \
+%endif
         --without-npm
 
     #   build program
@@ -123,6 +140,7 @@ PreReq:       openssl, libexecinfo, zlib
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/dtrace
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/systemtap
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
 
     #   create NPM package installation areas
     %{l_shtool} mkdir -f -p -m 755 \

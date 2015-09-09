@@ -1,44 +1,43 @@
 Index: common.gypi
---- common.gypi.orig	2015-05-14 02:30:45.000000000 +0200
-+++ common.gypi	2015-05-15 16:28:57.495109086 +0200
-@@ -172,7 +172,7 @@
+--- common.gypi.orig	2015-09-05 09:46:50.000000000 +0200
++++ common.gypi	2015-09-05 12:17:29.505702831 +0200
+@@ -222,7 +222,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android"', {
 -        'cflags': [ '-Wall', '-Wextra', '-Wno-unused-parameter', ],
-+        'cflags': [ '-Wno-unused-parameter', ],
-         'cflags_cc': [ '-fno-rtti', '-fno-exceptions' ],
++        'cflags': [ '-Wno-unused-parameter' ],
+         'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++0x' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -219,9 +219,6 @@
+@@ -281,10 +281,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
 -            '-Wall',
 -            '-Wendif-labels',
 -            '-W',
-             '-Wno-unused-parameter',
+-            '-Wno-unused-parameter',
++            '-Wno-unused-parameter'
            ],
          },
-Index: configure
---- configure.orig	2015-05-14 02:30:45.000000000 +0200
-+++ configure	2015-05-15 16:28:57.495109086 +0200
-@@ -657,9 +657,9 @@
-   if options.shared_v8_libpath:
-     o['libraries'] += ['-L%s' % options.shared_v8_libpath]
-   if options.shared_v8_libname:
--    o['libraries'] += ['-l%s' % options.shared_v8_libname]
-+    o['libraries'] += ['-l%s -lexecinfo' % options.shared_v8_libname]
-   elif options.shared_v8:
--    o['libraries'] += ['-lv8']
-+    o['libraries'] += ['-lv8 -lexecinfo']
-   if options.shared_v8_includes:
-     o['include_dirs'] += [options.shared_v8_includes]
- 
+         'target_conditions': [
+Index: deps/uv/uv.gyp
+--- deps/uv/uv.gyp.orig	2015-09-05 09:46:52.000000000 +0200
++++ deps/uv/uv.gyp	2015-09-05 12:17:29.505702831 +0200
+@@ -153,7 +153,7 @@
+             'src/unix/udp.c',
+           ],
+           'link_settings': {
+-            'libraries': [ '-lm' ],
++            'libraries': [ '-lz', '-lm' ],
+             'conditions': [
+               ['OS=="solaris"', {
+                 'ldflags': [ '-pthreads' ],
 Index: deps/v8/build/toolchain.gypi
---- deps/v8/build/toolchain.gypi.orig	2015-05-14 02:30:45.000000000 +0200
-+++ deps/v8/build/toolchain.gypi	2015-05-15 16:28:57.505152262 +0200
-@@ -538,12 +538,6 @@
+--- deps/v8/build/toolchain.gypi.orig	2015-09-05 09:46:52.000000000 +0200
++++ deps/v8/build/toolchain.gypi	2015-09-05 12:17:29.505702831 +0200
+@@ -965,12 +965,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
        }],
@@ -48,83 +47,56 @@ Index: deps/v8/build/toolchain.gypi
 -      ['OS=="netbsd"', {
 -        'cflags': [ '-I/usr/pkg/include' ],
 -      }],
-     ],  # conditions
-     'configurations': {
-       # Abstract configuration for v8_optimized_debug == 0.
+       ['OS=="aix"', {
+         'defines': [
+           # Support for malloc(0)
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-05-14 02:30:45.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2015-05-15 16:28:57.505152262 +0200
-@@ -122,10 +122,10 @@
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-09-05 09:46:53.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2015-09-05 12:17:29.505702831 +0200
+@@ -26,6 +26,7 @@
+ #include <strings.h>    // index
  
+ #include <cmath>
++#include <cstdio>
  
- std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
--  std::vector<SharedLibraryAddress> result;
-+  std::vector<SharedLibraryAddress> resultv;
-   static const int MAP_LENGTH = 1024;
-   int fd = open("/proc/self/maps", O_RDONLY);
--  if (fd < 0) return result;
-+  if (fd < 0) return resultv;
-   while (true) {
-     char addr_buffer[11];
-     addr_buffer[0] = '0';
-@@ -156,10 +156,10 @@
-     // There may be no filename in this line.  Skip to next.
-     if (start_of_path == NULL) continue;
-     buffer[bytes_read] = 0;
--    result.push_back(SharedLibraryAddress(start_of_path, start, end));
-+    resultv.push_back(SharedLibraryAddress(start_of_path, start, end));
-   }
-   close(fd);
--  return result;
-+  return resultv;
- }
+ #undef MAP_TYPE
  
- 
-@@ -188,7 +188,7 @@
-   void* reservation = mmap(OS::GetRandomMmapAddr(),
-                            request_size,
-                            PROT_NONE,
--                           MAP_PRIVATE | MAP_ANON | MAP_NORESERVE,
-+                           MAP_PRIVATE | MAP_ANON,
-                            kMmapFd,
-                            kMmapFdOffset);
-   if (reservation == MAP_FAILED) return;
-@@ -260,7 +260,7 @@
-   void* result = mmap(OS::GetRandomMmapAddr(),
-                       size,
-                       PROT_NONE,
--                      MAP_PRIVATE | MAP_ANON | MAP_NORESERVE,
-+                      MAP_PRIVATE | MAP_ANON,
-                       kMmapFd,
-                       kMmapFdOffset);
- 
-@@ -288,7 +288,7 @@
-   return mmap(base,
-               size,
-               PROT_NONE,
--              MAP_PRIVATE | MAP_ANON | MAP_NORESERVE | MAP_FIXED,
-+              MAP_PRIVATE | MAP_ANON | MAP_FIXED,
-               kMmapFd,
-               kMmapFdOffset) != MAP_FAILED;
- }
-Index: deps/v8/src/base/platform/platform-posix.cc
---- deps/v8/src/base/platform/platform-posix.cc.orig	2015-05-14 02:30:45.000000000 +0200
-+++ deps/v8/src/base/platform/platform-posix.cc	2015-05-15 16:28:57.505152262 +0200
-@@ -327,7 +327,7 @@
- #elif V8_OS_ANDROID
-   return static_cast<int>(gettid());
- #else
--  return static_cast<int>(pthread_self());
-+  return static_cast<int>(reinterpret_cast<intptr_t>(pthread_self()));
- #endif
- }
- 
+Index: deps/v8/tools/gyp/v8.gyp
+--- deps/v8/tools/gyp/v8.gyp.orig	2015-09-05 09:46:55.000000000 +0200
++++ deps/v8/tools/gyp/v8.gyp	2015-09-05 12:17:29.505702831 +0200
+@@ -1544,7 +1544,7 @@
+         ['OS=="freebsd"', {
+             'link_settings': {
+               'libraries': [
+-                '-L/usr/local/lib -lexecinfo',
++                '-lexecinfo',
+             ]},
+             'sources': [
+               '../../src/base/platform/platform-freebsd.cc',
+@@ -1555,7 +1555,7 @@
+         ['OS=="openbsd"', {
+             'link_settings': {
+               'libraries': [
+-                '-L/usr/local/lib -lexecinfo',
++                '-lexecinfo',
+             ]},
+             'sources': [
+               '../../src/base/platform/platform-openbsd.cc',
+@@ -1566,7 +1566,7 @@
+         ['OS=="netbsd"', {
+             'link_settings': {
+               'libraries': [
+-                '-L/usr/pkg/lib -Wl,-R/usr/pkg/lib -lexecinfo',
++                '-lexecinfo',
+             ]},
+             'sources': [
+               '../../src/base/platform/platform-openbsd.cc',
 Index: lib/dns.js
---- lib/dns.js.orig	2015-05-14 02:30:45.000000000 +0200
-+++ lib/dns.js	2015-05-15 16:28:57.505152262 +0200
-@@ -151,6 +151,10 @@
+--- lib/dns.js.orig	2015-09-05 09:46:56.000000000 +0200
++++ lib/dns.js	2015-09-05 12:17:29.505702831 +0200
+@@ -161,6 +161,10 @@
    req.hostname = hostname;
-   req.oncomplete = onlookup;
+   req.oncomplete = all ? onlookupall : onlookup;
  
 +  /*  FreeBSD getaddrinfo(3) knows AI_V4MAPPED, but dislikes it  */
 +  if (process.platform === "freebsd")
@@ -134,9 +106,9 @@ Index: lib/dns.js
    if (err) {
      callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
---- lib/module.js.orig	2015-05-14 02:30:45.000000000 +0200
-+++ lib/module.js	2015-05-15 16:28:57.505152262 +0200
-@@ -512,7 +512,10 @@
+--- lib/module.js.orig	2015-09-05 09:46:56.000000000 +0200
++++ lib/module.js	2015-09-05 12:17:29.505702831 +0200
+@@ -486,7 +486,10 @@
      var homeDir = process.env.HOME;
    }
  
@@ -149,9 +121,9 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/node_internals.h
---- src/node_internals.h.orig	2015-05-14 02:30:45.000000000 +0200
-+++ src/node_internals.h	2015-05-15 16:28:57.515075031 +0200
-@@ -112,6 +112,8 @@
+--- src/node_internals.h.orig	2015-09-05 09:46:56.000000000 +0200
++++ src/node_internals.h	2015-09-05 12:17:29.505702831 +0200
+@@ -123,6 +123,8 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
  
@@ -161,29 +133,44 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  # define NO_RETURN __attribute__((noreturn))
 Index: src/util.h
---- src/util.h.orig	2015-05-14 02:30:45.000000000 +0200
-+++ src/util.h	2015-05-15 16:28:57.515075031 +0200
-@@ -30,13 +30,17 @@
+--- src/util.h.orig	2015-09-05 09:46:56.000000000 +0200
++++ src/util.h	2015-09-05 12:17:29.505702831 +0200
+@@ -9,15 +9,19 @@
  
  namespace node {
  
-+#undef FIXED_ONE_BYTE_STRING
++#undef  FIXED_ONE_BYTE_STRING
  #define FIXED_ONE_BYTE_STRING(isolate, string)                                \
    (node::OneByteString((isolate), (string), sizeof(string) - 1))
  
 +#undef DISALLOW_COPY_AND_ASSIGN
  #define DISALLOW_COPY_AND_ASSIGN(TypeName)                                    \
-   void operator=(const TypeName&);                                            \
-   TypeName(const TypeName&)
+   void operator=(const TypeName&) = delete;                                   \
+   void operator=(TypeName&&) = delete;                                        \
+   TypeName(const TypeName&) = delete;                                         \
+   TypeName(TypeName&&) = delete
  
 +#undef ASSERT
 +#undef CHECK
  #if defined(NDEBUG)
  # define ASSERT(expression)
  # define CHECK(expression)                                                    \
-@@ -48,13 +52,20 @@
+@@ -29,6 +33,12 @@
  # define CHECK(expression)   assert(expression)
  #endif
+ 
++#undef ASSERT_EQ
++#undef ASSERT_GE
++#undef ASSERT_GT
++#undef ASSERT_LE
++#undef ASSERT_LT
++#undef ASSERT_NE
+ #define ASSERT_EQ(a, b) ASSERT((a) == (b))
+ #define ASSERT_GE(a, b) ASSERT((a) >= (b))
+ #define ASSERT_GT(a, b) ASSERT((a) > (b))
+@@ -36,13 +46,20 @@
+ #define ASSERT_LT(a, b) ASSERT((a) < (b))
+ #define ASSERT_NE(a, b) ASSERT((a) != (b))
  
 +#undef  CHECK_EQ
  #define CHECK_EQ(a, b) CHECK((a) == (b))
@@ -201,19 +188,19 @@ Index: src/util.h
 +#undef  UNREACHABLE
  #define UNREACHABLE() abort()
  
- // The helper is for doing safe downcasts from base types to derived types.
+ // TAILQ-style intrusive list node.
 Index: tools/install.py
---- tools/install.py.orig	2015-05-14 02:30:45.000000000 +0200
-+++ tools/install.py	2015-05-15 16:28:57.515075031 +0200
-@@ -135,11 +135,6 @@
-   # behave similarly for systemtap
-   action(['src/node.stp'], 'share/systemtap/tapset/')
+--- tools/install.py.orig	2015-09-05 12:17:29.505702000 +0200
++++ tools/install.py	2015-09-05 12:17:55.205728044 +0200
+@@ -140,10 +140,7 @@
+ 
+   action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
  
 -  if 'freebsd' in sys.platform or 'openbsd' in sys.platform:
 -    action(['doc/node.1'], 'man/man1/')
 -  else:
 -    action(['doc/node.1'], 'share/man/man1/')
--
++  action(['doc/node.1'], 'man/man1/')
+ 
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
-   action([
