@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.0.0rc1
-%define       V_dist  4.0.0-rc.1
+%define       V_opkg  4.0.0
+%define       V_dist  4.0.0
 
 #   package information
 Name:         node4
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20150905
+Release:      20150909
 
 #   package options
 %option       with_node  no
 %option       with_icu   no
 
 #   list of sources
-Source0:      https://nodejs.org/download/rc/v%{V_dist}/node-v%{V_dist}.tar.xz
+Source0:      https://nodejs.org/download/release/v%{V_dist}/node-v%{V_dist}.tar.xz
 Patch0:       node4.patch
 
 #   build information
