@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_npm  3.3.2
-%define       V_node 0.12.7
+%define       V_node 4.0.0
 
 #   package information
 Name:         npm3
@@ -36,11 +36,11 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20150905
+Release:      20150909
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
-Source1:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.gz
+Source1:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.xz
 Patch0:       npm3.patch
 
 #   build information
@@ -144,7 +144,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
 
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm3/node-gyp
-        %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
+        %{l_xz} -d -c %{SOURCE1} | %{l_tar} xf -
         mv node-v%{V_node} %{V_node}
         cd %{V_node}
         rm -rf deps/npm/node_modules/node-gyp/gyp/test
