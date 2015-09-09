@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Languages
 License:      PD
 Version:      0
-Release:      20150821
+Release:      20150909
 
 #   list of sources
-Source0:      go-cc.sh
+Source0:      go-cc.pl
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, perl
 
 %description
     This small package just provides a go-cc(1) executable which wraps
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
         -e 's;@CFLAGS@;%{l_cflags -O};g' \
         -e 's;@CPPFLAGS@;%{l_cppflags};g' \
         -e 's;@LDFLAGS@;%{l_ldflags};g' \
-        %{SOURCE go-cc.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/go-cc
+        %{SOURCE go-cc.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/go-cc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
