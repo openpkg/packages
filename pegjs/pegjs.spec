@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_version  0.8.x
-%define       V_date     20150420
-
 #   package information
 Name:         pegjs
 Summary:      PEG-based Parser Generator for JavaScript
@@ -35,17 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      %{V_version}
-Release:      20150420
+Version:      0.9.0
+Release:      20150910
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/pegjs/pegjs-%{V_date}.zip
+Source0:      https://github.com/pegjs/pegjs/archive/v%{version}.tar.gz
 Source1:      pegjs.sh
-Patch0:       pegjs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
     PEG.js is a parser generator for JavaScript based on the parsing
@@ -56,14 +51,13 @@ PreReq:       OpenPKG, openpkg >= 20120101, node
 
 %track
     prog pegjs = {
-        version   = %{V_date}
-        url       = http://download.openpkg.org/components/versioned/pegjs/
-        regex     = pegjs-(__VER__)\.zip
+        version   = %{version}
+        url       = https://github.com/pegjs/pegjs/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n pegjs-master
-    %patch -p0
+    %setup -q
 
 %build
 
