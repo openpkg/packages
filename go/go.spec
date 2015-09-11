@@ -32,17 +32,18 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.5.1
-Release:      20150909
+Release:      20150911
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
 Patch0:       go.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex, go14
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex, GO
 PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
 BuildPreReq:  go-cc
 PreReq:       go-cc
+Provides:     GO
 
 %description
     Go is a concurrent garbage-collected system programming language,
@@ -76,7 +77,17 @@ PreReq:       go-cc
     export GOROOT="`pwd`"
     export GOBIN="`pwd`/bin"
     export GOROOT_FINAL="%{l_prefix}/lib/go"
-    export GOROOT_BOOTSTRAP="%{l_prefix}/lib/go14"
+    if [ -x %{l_prefix}/lib/go/bin/go ]; then
+        export GOROOT_BOOTSTRAP="%{l_prefix}/lib/go"
+    elif [ -x %{l_prefix}/lib/go-bootstrap/bin/go ]; then
+        export GOROOT_BOOTSTRAP="%{l_prefix}/lib/go-bootstrap"
+    else
+        ( echo "ATTENTION! Because Go version 1.5 and higher is written in Go itself"
+          echo "you either need an already (older) installed \"go\" package or you have"
+          echo "to install at least once the \"go-bootstap\" package for bootstrapping."
+        ) | %{l_rpmtool} msg -b -t error
+        exit 1
+    fi
     export GOOS=""
     export GOARCH=""
     case "%{l_platform -t}" in
