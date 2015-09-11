@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2015-01-10 05:21:15.000000000 +0100
-+++ configure	2015-01-10 12:30:44.717455667 +0100
-@@ -4863,7 +4863,7 @@
+--- configure.orig	2015-09-09 03:17:44.000000000 +0200
++++ configure	2015-09-11 09:05:24.795892484 +0200
+@@ -5235,7 +5235,7 @@
  enabled libfreetype       && require_libfreetype
  enabled libfribidi        && require_pkg_config fribidi fribidi.h fribidi_version_info
  enabled libgme            && require  libgme gme/gme.h gme_new_emu -lgme -lstdc++
@@ -10,29 +10,44 @@ Index: configure
                                     check_lib "${gsm_hdr}" gsm_create -lgsm && break;
                                 done || die "ERROR: libgsm not found"; }
  enabled libilbc           && require libilbc ilbc.h WebRtcIlbcfix_InitDecode -lilbc
-@@ -4902,12 +4902,12 @@
- enabled libvo_amrwbenc    && require libvo_amrwbenc vo-amrwbenc/enc_if.h E_IF_init -lvo-amrwbenc
- enabled libvorbis         && require libvorbis vorbis/vorbisenc.h vorbis_info_init -lvorbisenc -lvorbis -logg
+@@ -5280,23 +5280,23 @@
+ 
  enabled libvpx            && {
--    enabled libvpx_vp8_decoder && { check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
-+    enabled libvpx_vp8_decoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
-                                     die "ERROR: libvpx decoder version must be >=0.9.1"; }
--    enabled libvpx_vp8_encoder && { check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VP8E_SET_MAX_INTRA_BITRATE_PCT" -lvpx ||
-+    enabled libvpx_vp8_encoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VP8E_SET_MAX_INTRA_BITRATE_PCT" -lvpx ||
-                                     die "ERROR: libvpx encoder version must be >=0.9.7"; }
--    enabled libvpx_vp9_decoder && { check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_vp9_dx" -lvpx || disable libvpx_vp9_decoder; }
--    enabled libvpx_vp9_encoder && { check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_vp9_cx VP9E_SET_AQ_MODE" -lvpx || disable libvpx_vp9_encoder; } }
-+    enabled libvpx_vp9_decoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_vp9_dx" -lvpx || disable libvpx_vp9_decoder; }
-+    enabled libvpx_vp9_encoder && { check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_vp9_cx VP9E_SET_AQ_MODE" -lvpx || disable libvpx_vp9_encoder; } }
- enabled libwavpack        && require libwavpack wavpack/wavpack.h WavpackOpenFileOutput  -lwavpack
- enabled libwebp           && require_pkg_config "libwebp >= 0.2.0" webp/encode.h WebPGetEncoderVersion
- enabled libx264           && { use_pkg_config x264 "stdint.h x264.h" x264_encoder_encode ||
+     enabled libvpx_vp8_decoder && {
+-        use_pkg_config "vpx >= 0.9.1" "vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_vp8_dx ||
+-            check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
++        use_pkg_config "vpx >= 0.9.1" "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_vp8_dx ||
++            check_lib2 "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_dec_init_ver -lvpx ||
+                 die "ERROR: libvpx decoder version must be >=0.9.1";
+     }
+     enabled libvpx_vp8_encoder && {
+-        use_pkg_config "vpx >= 0.9.7" "vpx/vpx_encoder.h vpx/vp8cx.h" vpx_codec_vp8_cx ||
+-            check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VP8E_SET_MAX_INTRA_BITRATE_PCT" -lvpx ||
++        use_pkg_config "vpx >= 0.9.7" "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" vpx_codec_vp8_cx ||
++            check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_enc_init_ver VP8E_SET_MAX_INTRA_BITRATE_PCT" -lvpx ||
+                 die "ERROR: libvpx encoder version must be >=0.9.7";
+     }
+     enabled libvpx_vp9_decoder && {
+-        use_pkg_config "vpx >= 1.3.0" "vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_vp9_dx ||
+-            check_lib2 "vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_vp9_dx" -lvpx ||
++        use_pkg_config "vpx >= 1.3.0" "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" vpx_codec_vp9_dx ||
++            check_lib2 "vpx/vpx_integer.h vpx/vpx_decoder.h vpx/vp8dx.h" "vpx_codec_vp9_dx" -lvpx ||
+                 disable libvpx_vp9_decoder;
+     }
+     enabled libvpx_vp9_encoder && {
+-        use_pkg_config "vpx >= 1.3.0" "vpx/vpx_encoder.h vpx/vp8cx.h" vpx_codec_vp9_cx ||
+-            check_lib2 "vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_vp9_cx VP9E_SET_AQ_MODE" -lvpx ||
++        use_pkg_config "vpx >= 1.3.0" "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" vpx_codec_vp9_cx ||
++            check_lib2 "vpx/vpx_integer.h vpx/vpx_encoder.h vpx/vp8cx.h" "vpx_codec_vp9_cx VP9E_SET_AQ_MODE" -lvpx ||
+                 disable libvpx_vp9_encoder;
+     }
+     if disabled_all libvpx_vp8_decoder libvpx_vp9_decoder libvpx_vp8_encoder libvpx_vp9_encoder; then
 Index: libavformat/allformats.c
---- libavformat/allformats.c.orig	2015-01-10 05:21:06.000000000 +0100
-+++ libavformat/allformats.c	2015-01-10 12:31:26.217805712 +0100
-@@ -373,7 +373,9 @@
-     REGISTER_PROTOCOL(TCP,              tcp);
-     REGISTER_PROTOCOL(TLS,              tls);
+--- libavformat/allformats.c.orig	2015-09-09 03:17:46.000000000 +0200
++++ libavformat/allformats.c	2015-09-11 09:01:56.405742967 +0200
+@@ -387,7 +387,9 @@
+     REGISTER_PROTOCOL(TLS_GNUTLS,       tls_gnutls);
+     REGISTER_PROTOCOL(TLS_OPENSSL,      tls_openssl);
      REGISTER_PROTOCOL(UDP,              udp);
 +#if 0
      REGISTER_PROTOCOL(UDPLITE,          udplite);
@@ -41,9 +56,9 @@ Index: libavformat/allformats.c
  
      /* external libraries */
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2015-01-10 05:21:06.000000000 +0100
-+++ libavformat/tcp.c	2015-01-10 12:30:44.717455667 +0100
-@@ -30,6 +30,7 @@
+--- libavformat/tcp.c.orig	2015-09-09 03:17:47.000000000 +0200
++++ libavformat/tcp.c	2015-09-11 09:01:56.405742967 +0200
+@@ -31,6 +31,7 @@
  #if HAVE_POLL_H
  #include <poll.h>
  #endif
@@ -52,9 +67,9 @@ Index: libavformat/tcp.c
  typedef struct TCPContext {
      const AVClass *class;
 Index: libavutil/common.h
---- libavutil/common.h.orig	2015-01-06 19:58:59.000000000 +0100
-+++ libavutil/common.h	2015-01-10 12:30:44.717455667 +0100
-@@ -70,6 +70,10 @@
+--- libavutil/common.h.orig	2015-09-09 03:17:47.000000000 +0200
++++ libavutil/common.h	2015-09-11 09:01:56.405742967 +0200
+@@ -85,6 +85,10 @@
  #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
  #define FFALIGN(x, a) (((x)+(a)-1)&~((a)-1))
  
