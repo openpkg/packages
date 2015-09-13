@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.1.2
-Release:      20100322
+Version:      3.5.0
+Release:      20150913
 
 #   package options
 %option       with_readline      no
@@ -46,7 +46,7 @@ Release:      20100322
 %option       with_ssl           no
 
 #   list of sources
-Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tar.bz2
+Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tgz
 Patch0:       python3.patch
 
 #   build information
@@ -112,6 +112,8 @@ Provides:     python = %{version}-%{release}
 %prep
     %setup -q -n Python-%{version}
     %patch -p0
+
+%build
     %{l_shtool} subst \
         -e 's;altinstall bininstall maninstall;altinstall maninstall;' \
         -e 's;python$(VERSION);python;g' \
@@ -126,8 +128,6 @@ Provides:     python = %{version}-%{release}
     %{l_shtool} subst \
         -e 's;python\$py_version_short;python;g' \
         Lib/distutils/command/install.py
-
-%build
     echo "" >config.cache
 %if "%{with_readline}" == "yes"
     ( echo "readline readline.c %{l_cppflags} %{l_ldflags} -lreadline -ltermcap"
@@ -191,8 +191,8 @@ Provides:     python = %{version}-%{release}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ln $RPM_BUILD_ROOT%{l_prefix}/lib/python/config/libpython*.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/python/config/libpython.a
+    ln $RPM_BUILD_ROOT%{l_prefix}/lib/libpython*.a \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/libpython.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/smtpd.py
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/idle
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python/test
