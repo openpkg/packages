@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Languages
 License:      PD
 Version:      0
-Release:      20150909
+Release:      20150913
 
 #   list of sources
 Source0:      go-cc.pl
@@ -43,7 +43,10 @@ PreReq:       OpenPKG, openpkg >= 20140101, perl
 
 %description
     This small package just provides a go-cc(1) executable which wraps
-    CC and CFLAGS into a standalone command, as Go dislikes CFLAGS.
+    CC, CFLAGS, CPPFLAGS and LDFLAGS into a standalone command -- as one
+    cannot easily pass-through those flags via the "go build" process.
+    Additionally, it carefully handles -I and -L options to avoid a
+    conflict between GC's and Go's "gc.h" include file.
 
 %track
 
