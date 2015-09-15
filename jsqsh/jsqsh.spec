@@ -25,7 +25,7 @@
 %define       V_jsqsh         2.1.0
 %define       V_jdbc_mysql    5.1.35
 %define       V_jdbc_pgsql    9.4-1201
-%define       V_jdbc_h2       2015-08-01
+%define       V_jdbc_h2       2015-09-13
 
 #   package information
 Name:         jsqsh
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_jsqsh}
-Release:      20150802
+Release:      20150915
 
 #   list of sources
 Source0:      https://github.com/scgray/jsqsh/releases/download/jsqsh-%{V_jsqsh}/jsqsh-%{V_jsqsh}-bin.zip
