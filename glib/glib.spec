@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  2.45
-%define       V_minor  7
+%define       V_minor  8
 
 #   package information
 Name:         glib
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150904
+Release:      20150916
 
 #   package options
 %option       with_threads  yes
