@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      LGPL
-Version:      0.8.4
-Release:      20141008
+Version:      0.8.8
+Release:      20150917
 
 #   list of sources
 Source0:      http://lttng.org/files/urcu/userspace-rcu-%{version}.tar.bz2
+Patch0:       liburcu.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -58,6 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n userspace-rcu-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -69,6 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
