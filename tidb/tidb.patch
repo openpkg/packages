@@ -1,0 +1,67 @@
+Index: src/github.com/pingcap/tidb/Makefile
+--- src/github.com/pingcap/tidb/Makefile.orig	2015-09-18 23:37:14.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2015-09-19 00:03:14.577278846 +0200
+@@ -7,7 +7,7 @@
+ GO=godep go
+ 
+ LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBBuildTS=$(shell date -u '+%Y-%m-%d %I:%M:%S')"
+-LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitHash=$(shell git rev-parse HEAD)"
++LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitHash=000000"
+ 
+ TARGET = ""
+ 
+@@ -16,17 +16,14 @@
+ all: godep parser build test check
+ 
+ godep:
+-	go get github.com/tools/godep
+ 
+ build:
+-	$(GO) build
++	$(GO) build -x
+ 
+ install:
+ 	$(GO) install ./...
+ 
+ parser:
+-	go get github.com/qiuyesuifeng/goyacc
+-	go get github.com/qiuyesuifeng/golex
+ 	a=`mktemp temp.XXXXXX`; \
+ 	goyacc -o /dev/null -xegen $$a parser/parser.y; \
+ 	goyacc -o parser/parser.go -xe $$a parser/parser.y; \
+@@ -45,14 +42,6 @@
+ 	golex -o parser/scanner.go parser/scanner.l
+ 
+ check:
+-	@echo "vet"
+-	@ go tool vet . 2>&1 | grep -vE 'Godeps|parser/scanner.*unreachable code' | awk '{print} END{if(NR>0) {exit 1}}'
+-	@echo "vet --shadow"
+-	@ go tool vet --shadow . 2>&1 | grep -vE 'Godeps' | awk '{print} END{if(NR>0) {exit 1}}'
+-	@echo "golint"
+-	@ golint ./... 2>&1 | grep -vE 'LastInsertId|NewLexer' | awk '{print} END{if(NR>0) {exit 1}}'
+-	@echo "gofmt (simplify)"
+-	@ gofmt -s -l . 2>&1 | grep -vE 'Godeps|parser/parser.go|parser/scanner.go' | awk '{print} END{if(NR>0) {exit 1}}'
+ 
+ deps:
+ 	go list -f '{{range .Deps}}{{printf "%s\n" .}}{{end}}{{range .TestImports}}{{printf "%s\n" .}}{{end}}' ./... | \
+@@ -75,17 +64,15 @@
+ test: gotest 
+ 
+ gotest:
+-	$(GO) test -cover ./...
+ 
+ race:
+-	$(GO) test --race -cover ./...
+ 
+ interpreter:
+-	@cd interpreter && $(GO) build -ldflags '$(LDFLAGS)'
++	@cd interpreter && $(GO) build -x -ldflags '$(LDFLAGS)'
+ 
+ server:
+ ifeq ($(TARGET), "")
+-	@cd tidb-server && $(GO) build -ldflags '$(LDFLAGS)'
++	@cd tidb-server && $(GO) build -x -ldflags '$(LDFLAGS)'
+ else
+-	@cd tidb-server && $(GO) build -ldflags '$(LDFLAGS)' -o '$(TARGET)'
++	@cd tidb-server && $(GO) build -x -ldflags '$(LDFLAGS)' -o '$(TARGET)'
+ endif
