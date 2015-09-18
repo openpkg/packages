@@ -1,16 +1,16 @@
 Index: common.gypi
---- common.gypi.orig	2015-09-05 09:46:50.000000000 +0200
-+++ common.gypi	2015-09-05 12:17:29.505702831 +0200
-@@ -222,7 +222,7 @@
+--- common.gypi.orig	2015-09-17 06:33:55.000000000 +0200
++++ common.gypi	2015-09-18 20:59:24.316536839 +0200
+@@ -226,7 +226,7 @@
          'ldflags': [ '-pthread' ],
        }],
-       [ 'OS in "linux freebsd openbsd solaris android"', {
+       [ 'OS in "linux freebsd openbsd solaris android aix"', {
 -        'cflags': [ '-Wall', '-Wextra', '-Wno-unused-parameter', ],
-+        'cflags': [ '-Wno-unused-parameter' ],
++        'cflags': [ '-Wno-unused-parameter', ],
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++0x' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -281,10 +281,7 @@
+@@ -297,10 +297,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -23,8 +23,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2015-09-05 09:46:52.000000000 +0200
-+++ deps/uv/uv.gyp	2015-09-05 12:17:29.505702831 +0200
+--- deps/uv/uv.gyp.orig	2015-09-17 06:33:57.000000000 +0200
++++ deps/uv/uv.gyp	2015-09-18 20:58:35.476577011 +0200
 @@ -153,7 +153,7 @@
              'src/unix/udp.c',
            ],
@@ -35,8 +35,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/build/toolchain.gypi
---- deps/v8/build/toolchain.gypi.orig	2015-09-05 09:46:52.000000000 +0200
-+++ deps/v8/build/toolchain.gypi	2015-09-05 12:17:29.505702831 +0200
+--- deps/v8/build/toolchain.gypi.orig	2015-09-17 06:33:57.000000000 +0200
++++ deps/v8/build/toolchain.gypi	2015-09-18 20:58:35.476577011 +0200
 @@ -965,12 +965,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -51,8 +51,8 @@ Index: deps/v8/build/toolchain.gypi
          'defines': [
            # Support for malloc(0)
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-09-05 09:46:53.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2015-09-05 12:17:29.505702831 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-09-17 06:33:57.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2015-09-18 20:58:35.476577011 +0200
 @@ -26,6 +26,7 @@
  #include <strings.h>    // index
  
@@ -62,8 +62,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/tools/gyp/v8.gyp
---- deps/v8/tools/gyp/v8.gyp.orig	2015-09-05 09:46:55.000000000 +0200
-+++ deps/v8/tools/gyp/v8.gyp	2015-09-05 12:17:29.505702831 +0200
+--- deps/v8/tools/gyp/v8.gyp.orig	2015-09-17 06:34:01.000000000 +0200
++++ deps/v8/tools/gyp/v8.gyp	2015-09-18 20:58:35.476577011 +0200
 @@ -1544,7 +1544,7 @@
          ['OS=="freebsd"', {
              'link_settings': {
@@ -92,8 +92,8 @@ Index: deps/v8/tools/gyp/v8.gyp
              'sources': [
                '../../src/base/platform/platform-openbsd.cc',
 Index: lib/dns.js
---- lib/dns.js.orig	2015-09-05 09:46:56.000000000 +0200
-+++ lib/dns.js	2015-09-05 12:17:29.505702831 +0200
+--- lib/dns.js.orig	2015-09-17 06:34:03.000000000 +0200
++++ lib/dns.js	2015-09-18 20:58:35.476577011 +0200
 @@ -161,6 +161,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -106,8 +106,8 @@ Index: lib/dns.js
    if (err) {
      callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
---- lib/module.js.orig	2015-09-05 09:46:56.000000000 +0200
-+++ lib/module.js	2015-09-05 12:17:29.505702831 +0200
+--- lib/module.js.orig	2015-09-17 06:34:03.000000000 +0200
++++ lib/module.js	2015-09-18 20:58:35.476577011 +0200
 @@ -486,7 +486,10 @@
      var homeDir = process.env.HOME;
    }
@@ -121,8 +121,8 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/node_internals.h
---- src/node_internals.h.orig	2015-09-05 09:46:56.000000000 +0200
-+++ src/node_internals.h	2015-09-05 12:17:29.505702831 +0200
+--- src/node_internals.h.orig	2015-09-17 06:34:03.000000000 +0200
++++ src/node_internals.h	2015-09-18 20:58:35.476577011 +0200
 @@ -123,6 +123,8 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
@@ -133,8 +133,8 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  # define NO_RETURN __attribute__((noreturn))
 Index: src/util.h
---- src/util.h.orig	2015-09-05 09:46:56.000000000 +0200
-+++ src/util.h	2015-09-05 12:17:29.505702831 +0200
+--- src/util.h.orig	2015-09-17 06:34:04.000000000 +0200
++++ src/util.h	2015-09-18 20:58:35.476577011 +0200
 @@ -9,15 +9,19 @@
  
  namespace node {
@@ -190,8 +190,8 @@ Index: src/util.h
  
  // TAILQ-style intrusive list node.
 Index: tools/install.py
---- tools/install.py.orig	2015-09-05 12:17:29.505702000 +0200
-+++ tools/install.py	2015-09-05 12:17:55.205728044 +0200
+--- tools/install.py.orig	2015-09-17 06:34:08.000000000 +0200
++++ tools/install.py	2015-09-18 20:58:35.476577011 +0200
 @@ -140,10 +140,7 @@
  
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
