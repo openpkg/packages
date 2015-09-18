@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      GPL
 Version:      1.3
-Release:      20080921
+Release:      20150918
 
 #   package options
 %option       with_fsl  yes
@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     autoheader
     autoconf
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -std=c89" \
     AUTOMAKE="true" \
     AUTOCONF="true" \
     AUTOHEADER="true" \
