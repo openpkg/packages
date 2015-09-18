@@ -27,7 +27,7 @@
 
 #   package information
 Name:         tidb
-Summary:      Distributed SQL Database Compatible with MySQL Protocol
+Summary:      Distributed SQL Database Speaking MySQL Network Protocol
 URL:          https://github.com/pingcap/tidb
 Vendor:       PingCAP
 Packager:     OpenPKG Foundation e.V.
@@ -48,7 +48,12 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101, go, godep, golex, goyacc
 PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
-    TiDB is a distributed SQL database with MySQL protocol.
+    TiDB is a distributed SQL database speaking the MySQL network
+    protocol. It is inspired by the design of Google F1 and supports
+    the best features of both traditional RDBMS and NoSQL. It provides:
+    Horizontal Scalability, Asynchronous Schema Changes, Consistent
+    Distributed Transactions, MySQL Protocol Compatibility, Multiple
+    Storage Engines.
 
 %track
     prog tidb = {
