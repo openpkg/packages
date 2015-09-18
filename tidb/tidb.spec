@@ -118,9 +118,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} tidb stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/tidb/log/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/tidb/run/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/tidb/db/*/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/tidb/log/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/tidb/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/tidb/db/*  >/dev/null 2>&1 || true
     fi
     exit 0
 
