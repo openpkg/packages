@@ -1,0 +1,113 @@
+Index: src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh
+--- src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh.orig	2015-09-11 20:51:08.000000000 +0200
++++ src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh	2015-09-11 21:56:20.576386231 +0200
+@@ -200,13 +200,6 @@
+   fail "Unsupported system: $(uname)"
+ fi
+ 
+-# Statically link libgcc and libstdc++.
+-# -s to produce stripped binary.
+-# And they don't work under Mac.
+-if [[ "$OS" != osx ]]; then
+-  LDFLAGS="$LDFLAGS -static-libgcc -static-libstdc++ -s"
+-fi
+-
+ export CXXFLAGS LDFLAGS
+ 
+ TARGET_FILE=target/protoc.exe
+Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh
+--- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2015-09-11 20:51:11.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2015-09-11 22:11:39.215822598 +0200
+@@ -119,7 +119,7 @@
+ EXEC_LDFLAGS+=" $LIBUNWIND"
+ EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
+ 
+-PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lgcc -lstdc++"
++PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lstdc++"
+ 
+ EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $GFLAGS_LIBS"
+ 
+Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
+--- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2015-09-11 20:51:11.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2015-09-11 21:56:20.576386231 +0200
+@@ -18,14 +18,14 @@
+     #define PLATFORM_IS_LITTLE_ENDIAN \
+         (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
+   #endif
+-#elif defined(OS_SOLARIS)
++#elif defined(OS_SOLARIS) || defined(__sun)
+   #include <sys/isa_defs.h>
+   #ifdef _LITTLE_ENDIAN
+     #define PLATFORM_IS_LITTLE_ENDIAN true
+   #else
+     #define PLATFORM_IS_LITTLE_ENDIAN false
+   #endif
+-#elif defined(OS_FREEBSD)
++#elif defined(OS_FREEBSD) || defined(__FreeBSD__)
+   #include <sys/endian.h>
+   #include <sys/types.h>
+   #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
+Index: src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2015-09-11 20:51:11.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2015-09-11 21:56:20.576386231 +0200
+@@ -74,6 +74,11 @@
+ #define POSIX_FADV_DONTNEED 4 /* [MC1] dont need these pages */
+ #endif
+ 
++#if defined(OS_FREEBSD) || defined(__FreeBSD__)
++#define fdatasync      fsync
++#define fread_unlocked fread
++#endif
++
+ // This is only set from db_stress.cc and for testing only.
+ // If non-zero, kill at various points in source code with probability 1/this
+ int rocksdb_kill_odds = 0;
+Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2015-09-11 20:51:11.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2015-09-11 21:56:20.576386231 +0200
+@@ -75,7 +75,7 @@
+ 
+ uint64_t ParseUint64(const std::string& value) {
+   size_t endchar;
+-#ifndef CYGWIN
++#if 0
+   uint64_t num = std::stoull(value.c_str(), &endchar);
+ #else
+   char* endptr;
+@@ -113,7 +113,7 @@
+ 
+ int ParseInt(const std::string& value) {
+   size_t endchar;
+-#ifndef CYGWIN
++#if 0
+   int num = std::stoi(value.c_str(), &endchar);
+ #else
+   char* endptr;
+@@ -135,7 +135,7 @@
+ }
+ 
+ double ParseDouble(const std::string& value) {
+-#ifndef CYGWIN
++#if 0
+   return std::stod(value);
+ #else
+   return std::strtod(value.c_str(), 0);
+Index: src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2015-09-11 20:51:11.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2015-09-11 21:56:20.576386231 +0200
+@@ -14,15 +14,9 @@
+ 
+ template <typename T>
+ inline std::string ToString(T value) {
+-#if !(defined OS_ANDROID) && !(defined CYGWIN)
+-  return std::to_string(value);
+-#else
+-  // Andorid or cygwin doesn't support all of C++11, std::to_string() being
+-  // one of the not supported features.
+   std::ostringstream os;
+   os << value;
+   return os.str();
+-#endif
+ }
+ 
+ }  // namespace rocksdb
