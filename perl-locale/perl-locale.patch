@@ -1,6 +1,6 @@
-Index: gettext-1.05/Makefile.PL
---- gettext-1.05/Makefile.PL.orig	2005-01-31 00:30:22 +0100
-+++ gettext-1.05/Makefile.PL	2005-02-06 13:09:56 +0100
+Index: gettext-1.06/Makefile.PL
+--- gettext-1.06/Makefile.PL.orig	2015-09-18 19:06:07.000000000 +0200
++++ gettext-1.06/Makefile.PL	2015-09-19 10:03:02.535767144 +0200
 @@ -7,6 +7,7 @@
  } else {
  	$cc = $Config{'cc'};
@@ -16,12 +16,12 @@ Index: gettext-1.05/Makefile.PL
 +    INC  => ($inc eq '') ? "" : "$incs",
      LIBS => ($libs eq '') ? [] : [$libs],
      VERSION_FROM => 'gettext.pm', 
- );
-@@ -50,7 +52,7 @@
+     META_MERGE => {
+@@ -59,7 +61,7 @@
  	close TEST;
  	open(SAVE, ">&STDERR");
  	open(STDERR, ">/dev/null");
--	system($cc . " -o conftest " . $libs . " conftest.c");
+-	system($cc . " -o conftest " . " conftest.c " . $libs);
 +	system("$cc $incs -o conftest conftest.c $libs");
  	my $exitstatus = $?;
  	open(STDERR, ">&SAVE");
