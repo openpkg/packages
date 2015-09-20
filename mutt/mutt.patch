@@ -1,7 +1,22 @@
+Index: Makefile.in
+--- Makefile.in.orig	2015-08-30 19:24:26.000000000 +0200
++++ Makefile.in	2015-09-20 17:36:36.687271799 +0200
+@@ -1338,11 +1338,6 @@
+ 		rm -f $(DESTDIR)$(bindir)/mutt.dotlock ;		\
+ 		ln -sf $(DESTDIR)$(bindir)/mutt_dotlock $(DESTDIR)$(bindir)/mutt.dotlock ; \
+ 	fi
+-	if test -f $(DESTDIR)$(bindir)/mutt_dotlock && test x$(DOTLOCK_GROUP) != x ; then \
+-		chgrp $(DOTLOCK_GROUP) $(DESTDIR)$(bindir)/mutt_dotlock && \
+-		chmod $(DOTLOCK_PERMISSION) $(DESTDIR)$(bindir)/mutt_dotlock || \
+-		{ echo "Can't fix mutt_dotlock's permissions!  This is required to lock mailboxes in the mail spool directory." >&2 ; exit 1 ; } \
+-	fi
+ 
+ install-data-local:
+ 	$(MKDIR_P) $(DESTDIR)$(sysconfdir)
 Index: configure
---- configure.orig	2013-10-18 07:52:47.000000000 +0200
-+++ configure	2014-03-01 11:05:49.223957813 +0100
-@@ -9859,7 +9859,7 @@
+--- configure.orig	2015-08-30 19:24:26.000000000 +0200
++++ configure	2015-09-20 17:33:59.015688609 +0200
+@@ -10305,7 +10305,7 @@
            fi
  
            saved_LIBS="$LIBS"
@@ -11,8 +26,8 @@ Index: configure
            # OpenSolaris provides a SASL2 interface in libsasl
            sasl_libs="sasl2 sasl"
 Index: imap/message.c
---- imap/message.c.orig	2013-10-18 06:48:24.000000000 +0200
-+++ imap/message.c	2014-03-01 11:05:49.214204334 +0100
+--- imap/message.c.orig	2015-08-30 19:06:38.000000000 +0200
++++ imap/message.c	2015-09-20 17:33:59.015688609 +0200
 @@ -288,7 +288,7 @@
          continue;
        }

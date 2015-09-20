@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mutt                  1.5.23
-%define       V_mutt_patches          1.5.23
+%define       V_mutt          1.5.24
+%define       V_mutt_patches  1.5.24
 
 #   package information
 Name:         mutt
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20140413
+Release:      20150920
 
 #   build options
 %option       with_pop       yes
@@ -53,13 +53,13 @@ Release:      20140413
 %option       with_sidebar   no
 
 #   list of sources
-Source0:      ftp://ftp.mutt.org/mutt/devel/mutt-%{V_mutt}.tar.gz
+Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}.tar.gz
 Source1:      mailcap
 Source2:      muttrc
-Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.rr.compressed.gz
-Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.gz
-Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
-Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
+Patch0:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.rr.compressed.gz
+Patch1:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.gz
+Patch2:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
+Patch3:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
 Patch4:       mutt.patch.sidebar
 Patch5:       mutt.patch
 
@@ -96,35 +96,35 @@ PreReq:       slang
 %track
     prog mutt = {
         version   = %{V_mutt}
-        url       = ftp://ftp.mutt.org/mutt/devel/
+        url       = http://www.mutt.org/download.html
         regex     = mutt-(__VER__)\.tar\.gz
     }
     prog mutt:patch_rr_compressed = {
         version   = %{V_mutt_patches}
-        url       = ftp://ftp.mutt.org.ua/pub/mutt/
+        url       = http://mutt.org.ua/download/
         regex     = mutt-(1\.5(\.\d+)+)
-        url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
+        url       = http://mutt.org.ua/download/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.rr\.compressed\.gz
     }
     prog mutt:patch_vvv_initials = {
         version   = %{V_mutt_patches}
-        url       = ftp://ftp.mutt.org.ua/pub/mutt/
+        url       = http://mutt.org.ua/download/
         regex     = mutt-(1\.5(\.\d+)+)
-        url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
+        url       = http://mutt.org.ua/download/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.initials\.gz
     }
     prog mutt:patch_vvv_nntp = {
         version   = %{V_mutt_patches}
-        url       = ftp://ftp.mutt.org.ua/pub/mutt/
+        url       = http://mutt.org.ua/download/
         regex     = mutt-(1\.5(\.\d+)+)
-        url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
+        url       = http://mutt.org.ua/download/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.nntp\.gz
     }
     prog mutt:patch_vvv_quote = {
         version   = %{V_mutt_patches}
-        url       = ftp://ftp.mutt.org.ua/pub/mutt/
+        url       = http://mutt.org.ua/download/
         regex     = mutt-(1\.5(\.\d+)+)
-        url       = ftp://ftp.mutt.org.ua/pub/mutt/mutt-__NEWVER__/
+        url       = http://mutt.org.ua/download/mutt-__NEWVER__/
         regex     = patch-(__VER__)\.vvv\.quote\.gz
     }
 
