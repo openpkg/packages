@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20150918
+Release:      20150920
 
 #   package options
 %option       with_icu   no
@@ -64,7 +64,7 @@ PreReq:       icu
 %track
     prog node = {
         version   = %{V_dist}
-        url       = https://nodejs.org/download/rc/
+        url       = https://nodejs.org/download/release/
         regex     = v(__VER__)/
     }
 
