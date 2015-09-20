@@ -24,7 +24,7 @@
 #   package information
 Name:         serf
 Summary:      APR HTTP Client Library
-URL:          http://serf.googlecode.com/
+URL:          http://serf.apache.org/
 Vendor:       Justin Erenkrantz, Greg Stein
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.3.8
-Release:      20150103
+Release:      20150920
 
 #   list of sources
-Source0:      http://serf.googlecode.com/svn/src_releases/serf-%{version}.tar.bz2
+Source0:      https://archive.apache.org/dist/serf/serf-%{version}.tar.bz2
 Patch0:       serf.patch
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       apr, openssl, zlib
 %track
     prog serf = {
         version   = %{version}
-        url       = https://code.google.com/p/serf/
+        url       = http://serf.apache.org/download
         regex     = serf-(__VER__)\.tar\.bz2
     }
 
