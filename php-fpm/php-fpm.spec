@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      5.6.13
-Release:      20150905
+Release:      20150920
 
 #   package options
 %option       with_bc                   no
@@ -44,11 +44,13 @@ Release:      20150905
 %option       with_debug                no
 %option       with_dom                  no
 %option       with_exif                 no
+%option       with_fileinfo             no
 %option       with_freetype             no
 %option       with_ftp                  no
 %option       with_gd                   no
 %option       with_gdbm                 no
 %option       with_gettext              no
+%option       with_gmp                  no
 %option       with_iconv                no
 %option       with_imap                 no
 %option       with_json                 no
@@ -74,6 +76,7 @@ Release:      20150905
 %option       with_simplexml            no
 %option       with_snmp                 no
 %option       with_soap                 no
+%option       with_sockets              no
 %option       with_sqlite               no
 %option       with_ssl                  no
 %option       with_tidy                 no
@@ -83,6 +86,7 @@ Release:      20150905
 %option       with_xslt                 no
 %option       with_zlib                 no
 %option       with_zip                  no
+%option       with_pcntl                no
 
 #   fixing implicit extension dependencies and correlations
 %if "%{with_mm}" == "yes"
@@ -126,8 +130,8 @@ Source3:      rc.php-fpm
 Patch0:       php-fpm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  pcre
 PreReq:       pcre
 %if "%{with_sqlite}" == "yes"
@@ -245,6 +249,10 @@ PreReq:       libxml
 BuildPreReq:  tidy
 PreReq:       tidy
 %endif
+%if "%{with_gmp}" == "yes"
+BuildPreReq:  gmp
+PreReq:       gmp
+%endif
 
 %description
     PHP is an HTML-embedded scripting language. Much of its syntax is
@@ -327,10 +335,14 @@ PreReq:       tidy
         --localstatedir=%{l_prefix}/var/php-fpm \
         --with-config-file-path=%{l_prefix}/etc/php-fpm \
         --libdir=%{l_prefix}/lib/php \
+        --mandir=%{l_prefix}/man \
         --disable-all \
         --enable-pdo \
         --enable-filter \
         --with-pcre-regex=%{l_prefix} \
+%if "%{with_fileinfo}" == "yes"
+        --enable-fileinfo \
+%endif
 %if "%{with_calendar}" == "yes"
         --enable-calendar \
 %endif
@@ -338,6 +350,7 @@ PreReq:       tidy
         --with-sqlite3=%{l_prefix} \
         --with-pdo-sqlite=%{l_prefix} \
 %else
+        --without-sqlite3 \
         --without-pdo-sqlite \
 %endif
 %if "%{with_mysql}" == "yes" || "%{with_mysqlnd}" == "yes"
@@ -367,6 +380,9 @@ PreReq:       tidy
         --with-gd=yes \
         --with-jpeg-dir=%{l_prefix} \
         --with-png-dir=%{l_prefix} \
+%endif
+%if "%{with_gmp}" == "yes"
+        --with-gmp=%{l_prefix} \
 %endif
 %if "%{with_freetype}" == "yes"
         --enable-gd-native-ttf \
@@ -425,6 +441,7 @@ PreReq:       tidy
 %if "%{with_xml}" == "yes"
         --enable-xml \
         --enable-xmlreader \
+        --enable-xmlwriter \
         --enable-libxml \
         --with-libxml-dir=%{l_prefix} \
 %else
@@ -477,6 +494,9 @@ PreReq:       tidy
 %else
         --disable-phar \
 %endif
+%if "%{with_sockets}" == "yes"
+        --enable-sockets \
+%endif
 %if "%{with_simplexml}" == "yes"
         --enable-simplexml \
         --enable-libxml \
@@ -514,6 +534,9 @@ PreReq:       tidy
 %endif
 %if "%{with_opcache}" == "yes"
         --enable-opcache \
+%endif
+%if "%{with_pcntl}" == "yes"
+        --enable-pcntl \
 %endif
         --enable-fpm \
         --with-fpm-user=%{l_nusr} \
