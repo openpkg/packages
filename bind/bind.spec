@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.10.2p3
-%define       V_dist  9.10.2-P3
+%define       V_opkg  9.10.3
+%define       V_dist  9.10.3
 
 #   package information
 Name:         bind
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20150731
+Release:      20150920
 
 #   package options
 %option       with_dnssec    yes
@@ -47,6 +47,7 @@ Release:      20150731
 %option       with_bdb       no
 %option       with_fs        no
 %option       with_ldap      no
+%option       with_readline  no
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
@@ -80,6 +81,10 @@ PreReq:       db
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
+%endif
+%if "%{with_readline}" == "yes"
+BuildPreReq:  readline
+PreReq:       readline
 %endif
 Conflicts:    powerdns
 
@@ -118,6 +123,9 @@ Conflicts:    powerdns
 %if "%{with_dnssec}" == "yes"
     LIBS="$LIBS `pkg-config openssl --libs`"
 %endif
+%if "%{with_readline}" == "yes"
+    LIBS="$LIBS `pkg-config readline --libs`"
+%endif
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -151,6 +159,11 @@ Conflicts:    powerdns
 %endif
 %if "%{with_ldap}" == "yes"
         --with-dlz-ldap=%{l_prefix} \
+%endif
+%if "%{with_readline}" == "yes"
+        --with-readline \
+%else
+        --without-readline \
 %endif
         --disable-libbind \
         --without-libxml2 \
