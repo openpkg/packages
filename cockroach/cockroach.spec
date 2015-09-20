@@ -103,6 +103,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/cockroach/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/cockroach' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/cockroach/*'
 
 %files -f files
@@ -110,18 +111,34 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %clean
 
 %post
-    #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} cockroach status 2>/dev/null`
-    [ ".$cockroach_active" = .yes ] && %{l_rc} cockroach restart
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, create database and certs/keys
+        echo "Initializating Cockroach Database" | %{l_rpmtool} msg -b -t notice
+        su - %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/sbin/cockroach init \
+                --stores=ssd=$RPM_INSTALL_PREFIX/var/cockroach/db >/dev/null"
+        echo "Generating Certificates/Keys" | %{l_rpmtool} msg -b -t notice
+        su - %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/sbin/cockroach cert create-ca \
+                --certs=$RPM_INSTALL_PREFIX/etc/cockroach"
+        su - %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/sbin/cockroach cert create-node \
+                --certs=$RPM_INSTALL_PREFIX/etc/cockroach 127.0.0.1 localhost"
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} cockroach status 2>/dev/null`
+        [ ".$cockroach_active" = .yes ] && %{l_rc} cockroach restart
+    fi
     exit 0
 
 %preun
     #   before erase, stop service and remove log files
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} cockroach stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/cockroach/log/* >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/cockroach/run/* >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/cockroach/db/*  >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        %{l_rc} cockroach stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/etc/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/log/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/cockroach/db/*  >/dev/null 2>&1 || true
+    fi
     exit 0
 
