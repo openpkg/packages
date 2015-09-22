@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20150921
-%define       V_cockroach_snap 20150921
+%define       V_cockroach_base 20150922
+%define       V_cockroach_snap 20150922
 
 #   package information
 Name:         cockroach
