@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_valgrind      3.10.1
-%define       V_valgrind_bsd  3.8.1
+%define       V_valgrind            3.11.0
+%define       V_valgrind_bsd        3.10.0.20150126
+%define       V_valgrind_bsd_subdir 963c4a777573
 
 #   package information
 Name:         valgrind
@@ -36,11 +37,11 @@ Class:        EVAL
 Group:        Debugging
 License:      Development
 Version:      %{V_valgrind}
-Release:      20141126
+Release:      20150924
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{V_valgrind}.tar.bz2
-Source1:      http://mirror.shatow.net/freebsd/valgrind/valgrind-freebsd-%{V_valgrind_bsd}.tar.bz2
+Source1:      http://mirror.shatow.net/freebsd/valgrind/valgrind-freebsd-%{V_valgrind_bsd}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
@@ -81,10 +82,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
     case "%{l_platform -t}" in
         *-freebsd* )
             CC="/usr/bin/cc"
-            subdir="valgrind-freebsd-%{V_valgrind_bsd}"
+            CFLAGS="-O"
+            subdir="stass-valgrind-freebsd-%{V_valgrind_bsd_subdir}"
             ;;
     esac
     cd $subdir
+    if [ ! -f ./configure ]; then
+        sh autogen.sh
+    fi
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
@@ -93,7 +98,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     subdir="valgrind-%{V_valgrind}"
     case "%{l_platform -t}" in
         *-freebsd* )
-            subdir="valgrind-freebsd-%{V_valgrind_bsd}"
+            subdir="stass-valgrind-freebsd-%{V_valgrind_bsd_subdir}"
             ;;
     esac
     ( cd $subdir
