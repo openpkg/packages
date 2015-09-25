@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.0.4.1
-%define       V_dist   4.0.4.1
-%define       V_subdir 4.0.4
+%define       V_opkg   4.2.1.36
+%define       V_dist   4.2.1.36
+%define       V_subdir 4.2.1
 
 #   package information
 Name:         mono
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150826
+Release:      20150925
 
 #   list of sources
 Source0:      http://download.mono-project.com/sources/mono/mono-%{V_dist}.tar.bz2
@@ -116,6 +116,7 @@ Conflicts:    pnet
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libgc-mono
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
