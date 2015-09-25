@@ -33,6 +33,7 @@
 %define       V_nginx_fancyindex 0.3.5
 %define       V_nginx_geoip2     1.0
 %define       V_nginx_http2      v6_1.9.4
+%define       V_nginx_njs        11d4d66851ed
 
 #   package information
 Name:         nginx
@@ -45,7 +46,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20150912
+Release:      20150925
 
 #   package options
 %option       with_ajp        no
@@ -58,6 +59,7 @@ Release:      20150912
 %option       with_fancyindex no
 %option       with_geoip2     no
 %option       with_http2      no
+%option       with_njs        no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -71,8 +73,9 @@ Source7:      http://download.openpkg.org/components/versioned/nginx/nginx-http-
 Source8:      https://github.com/aperezdc/ngx-fancyindex/archive/v%{V_nginx_fancyindex}.tar.gz
 Source9:      https://github.com/leev/ngx_http_geoip2_module/archive/%{V_nginx_geoip2}.tar.gz
 Source10:     http://nginx.org/patches/http2/patch.http2-%{V_nginx_http2}.txt
-Source11:     nginx.conf
-Source12:     rc.nginx
+Source11:     http://hg.nginx.org/njs/archive/%{V_nginx_njs}.tar.gz
+Source12:     nginx.conf
+Source13:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -159,6 +162,11 @@ PreReq:       geoip2
         url       = http://nginx.org/patches/http2/
         regex     = patch\.http2-(v\d+_\d+\.\d+\.\d+)\.txt
     }
+    prog nginx:nginx-njs = {
+        version   = %{V_nginx_njs}
+        url       = http://hg.nginx.org/njs/
+        regex     = (__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -199,6 +207,10 @@ PreReq:       geoip2
 %endif
 %if "%{with_http2}" == "yes"
     %{l_patch} -p1 <%{SOURCE patch.http2-%{V_nginx_http2}.txt}
+%endif
+%if "%{with_njs}" == "yes"
+    %setup -q -T -D -a 11
+    mv njs-* ngx_njs_module
 %endif
 
 %build
@@ -255,6 +267,9 @@ PreReq:       geoip2
 %endif
 %if "%{with_geoip2}" == "yes"
         --add-module=`pwd`/ngx_http_geoip2_module \
+%endif
+%if "%{with_njs}" == "yes"
+        --add-module=`pwd`/ngx_njs_module/nginx \
 %endif
         --with-http_addition_module \
         --with-http_auth_request_module \
