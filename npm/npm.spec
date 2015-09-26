@@ -48,7 +48,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101
 PreReq:       OpenPKG, openpkg >= 20140101, node, python
 
 %description
-    NPM is the package manager for Node.js and IO.js.
+    NPM is the package manager for Node.js.
 
 %track
     prog npm:npm = {
