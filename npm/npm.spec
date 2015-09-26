@@ -40,7 +40,7 @@ Release:      20150926
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
-Source1:      http://nodejs.org/dist/v%{V_node}/node-v%{V_node}.tar.xz
+Source1:      http://nodejs.org/download/release/v%{V_node}/node-v%{V_node}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -144,14 +144,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
 
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm/node-gyp
-        %{l_xz} -d -c %{SOURCE1} | %{l_tar} xf -
+        %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
         mv node-v%{V_node} %{V_node}
-        cd %{V_node}
-        rm -rf deps/npm/node_modules/node-gyp/gyp/test
-        rm -rf tools
-        find . ! \( -name "*.h" -o -name "*.gypi" \) -type f -print | xargs rm -f >/dev/null 2>&1 || true
-        find . -type d -depth -print | xargs rmdir >/dev/null 2>&1 || true
-        echo "9" >installVersion
+        echo "9" >%{V_node}/installVersion
     ) || exit $?
 
     #   determine installation files
