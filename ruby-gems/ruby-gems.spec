@@ -21,11 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_rubygem          1.8.25
-%define       V_rubygem_area_id  126
-%define       V_rubygem_file_id  76729
-
 #   package information
 Name:         ruby-gems
 Summary:      Ruby Packaging Facility
@@ -36,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      %{V_rubygem}
-Release:      20130126
+Version:      2.4.8
+Release:      20150926
 
 #   list of sources
-Source0:      http://rubyforge.org/frs/download.php/%{V_rubygem_file_id}/rubygems-%{V_rubygem}.tgz
+Source0:      https://rubygems.org/rubygems/rubygems-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ruby
-PreReq:       OpenPKG, openpkg >= 20100101, ruby
+BuildPreReq:  OpenPKG, openpkg >= 20140101, ruby
+PreReq:       OpenPKG, openpkg >= 20140101, ruby
 
 %description
     RubyGems is the premier Ruby packaging system for publishing and
@@ -52,10 +47,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
 
 %track
     prog ruby-gems = {
-        version   = %{V_rubygem}.%{V_rubygem_file_id}
-        url       = http://rubyforge.org/frs/?group_id=%{V_rubygem_area_id}
-        regex     = /(\d+/rubygems-__VER__)\.tgz
-        transform = "s/^(\\d+)\/rubygems-(.+)$/$2.$1/; $_"
+        version   = %{version}
+        url       = https://rubygems.org/pages/download
+        regex     = rubygems-(__VER__)\.tgz
     }
 
 %prep
