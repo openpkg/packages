@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      7.0.0.1
-Release:      20141216
+Version:      6.9
+Release:      20150927
 
 #   list of sources
 Source0:      http://www.colm.net/files/ragel/ragel-%{version}.tar.gz
+Patch0:       ragel.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, gperf, colm
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, gperf
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -63,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -71,8 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --with-colm=%{l_prefix}
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
