@@ -24,7 +24,7 @@
 #   package information
 Name:         kelbt
 Summary:      Backtracking LALR(1) Parser Generator
-URL:          http://www.complang.org/kelbt/
+URL:          http://www.colm.net/open-source/kelbt/
 Vendor:       Adrian Thurston
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      0.15
-Release:      20120123
+Release:      20150927
 
 #   list of sources
-Source0:      http://www.complang.org/kelbt/kelbt-%{version}.tar.gz
+Source0:      http://www.colm.net/files/kelbt/kelbt-%{version}.tar.gz
+Patch0:       kelbt.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -72,10 +73,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
+    CC="%{l_cc} %{l_cflags -O}" \
+    CXX="%{l_cxx} %{l_cxxflags -O}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -88,6 +90,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -m 644 \
+        kelbt.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
