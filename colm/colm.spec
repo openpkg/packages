@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.13.0.1
-Release:      20141216
+Version:      0.13.0.2
+Release:      20150927
 
 #   list of sources
 Source0:      http://www.colm.net/files/colm/colm-%{version}.tar.gz
@@ -65,7 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
     CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install

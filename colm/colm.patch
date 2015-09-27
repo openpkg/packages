@@ -1,21 +1,23 @@
 Index: src/bytecode.c
---- src/bytecode.c.orig	2014-12-15 15:47:31.000000000 +0100
-+++ src/bytecode.c	2014-12-16 22:33:04.668181671 +0100
-@@ -9,7 +9,7 @@
- #include <colm/debug.h>
+--- src/bytecode.c.orig	2015-06-21 23:36:27.000000000 +0200
++++ src/bytecode.c	2015-09-27 11:45:12.435855602 +0200
+@@ -27,8 +27,9 @@
  #include <colm/config.h>
+ #include <colm/struct.h>
  
 -#include <alloca.h>
 +#include <stdlib.h>
  #include <sys/mman.h>
++#include <sys/wait.h>
  #include <string.h>
  #include <assert.h>
+ #include <stdlib.h>
 Index: src/program.c
---- src/program.c.orig	2014-12-15 15:47:31.000000000 +0100
-+++ src/program.c	2014-12-16 22:33:14.738427281 +0100
-@@ -9,7 +9,7 @@
- #include <colm/debug.h>
+--- src/program.c.orig	2015-05-22 19:53:03.000000000 +0200
++++ src/program.c	2015-09-27 09:03:02.765700876 +0200
+@@ -27,7 +27,7 @@
  #include <colm/config.h>
+ #include <colm/struct.h>
  
 -#include <alloca.h>
 +#include <stdlib.h>
