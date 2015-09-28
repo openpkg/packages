@@ -32,15 +32,15 @@ Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      6.9
-Release:      20150927
+Release:      20150928
 
 #   list of sources
 Source0:      http://www.colm.net/files/ragel/ragel-%{version}.tar.gz
 Patch0:       ragel.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, gperf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, flex, bison, gperf
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Ragel compiles finite state machines from regular languages into
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog ragel = {
         version   = %{version}
         url       = http://www.colm.net/open-source/ragel/
-        regex     = ragel-(__VER__)\.tar\.gz
+        regex     = ragel-(6.\d+\.\d+)\.tar\.gz
     }
 
 %prep
