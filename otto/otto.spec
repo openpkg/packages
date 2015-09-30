@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20150929
+Release:      20150930
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/otto/otto-%{V_dist}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %track
     prog otto = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/otto/
         regex     = otto-(__VER__)\.tar\.xz
     }
