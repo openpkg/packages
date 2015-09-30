@@ -30,16 +30,16 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
-License:      Non-Profit
+License:      ISC
 Version:      4.18.6
-Release:      20081220
+Release:      20150930
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Glimpse is a very powerful indexing and query system for UNIX that
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q
 
 %build
-    CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags}" \
+    CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags} -Wno-implicit-function-declaration" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
