@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_jscs      2.1.0
-%define       V_jscs_snap 20150815
+%define       V_jscs      2.2.1
+%define       V_jscs_snap 20151004
 
 #   package information
 Name:         jscs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jscs}
-Release:      20150815
+Release:      20151004
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jscs/jscs-%{V_jscs}-%{V_jscs_snap}.tar.gz
