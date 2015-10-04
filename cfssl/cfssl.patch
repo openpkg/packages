@@ -1,37 +1,36 @@
 Index: src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
---- src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go.orig	2015-08-21 10:28:49.000000000 +0200
-+++ src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go	2015-08-21 10:38:02.023111641 +0200
-@@ -85,15 +85,15 @@
+--- src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go.orig	2015-10-04 09:24:07.695696000 +0200
++++ src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go	2015-10-04 09:26:32.635951188 +0200
+@@ -104,7 +104,7 @@
  	}
- 
- 	if contents, ok := input["cert"]; ok {
--		writeFile(baseName+".pem", contents.(string), 0644)
-+		writeFile(baseName+".crt", contents.(string), 0644)
- 	} else if contents, ok = input["certificate"]; ok {
--		writeFile(baseName+".pem", contents.(string), 0644)
-+		writeFile(baseName+".crt", contents.(string), 0644)
+ 	if cert != "" {
+ 		outs = append(outs, outputFile{
+-			Filename: baseName + ".pem",
++			Filename: baseName + ".crt",
+ 			Contents: cert,
+ 			Perms:    0664,
+ 		})
+@@ -117,7 +117,7 @@
  	}
- 
- 	if contents, ok := input["key"]; ok {
--		writeFile(baseName+"-key.pem", contents.(string), 0600)
-+		writeFile(baseName+".key", contents.(string), 0600)
- 	} else if contents, ok = input["private_key"]; ok {
--		writeFile(baseName+"-key.pem", contents.(string), 0600)
-+		writeFile(baseName+".key", contents.(string), 0600)
- 	}
- 
- 	if contents, ok := input["csr"]; ok {
-@@ -103,6 +103,6 @@
- 	}
+ 	if key != "" {
+ 		outs = append(outs, outputFile{
+-			Filename: baseName + "-key.pem",
++			Filename: baseName + ".key",
+ 			Contents: key,
+ 			Perms:    0600,
+ 		})
+@@ -138,7 +138,7 @@
  
  	if contents, ok := input["bundle"]; ok {
--		writeFile(baseName+"-bundle.pem", contents.(string), 0644)
-+		writeFile(baseName+"-bundle.crt", contents.(string), 0644)
- 	}
- }
+ 		outs = append(outs, outputFile{
+-			Filename: baseName + "-bundle.pem",
++			Filename: baseName + "-bundle.crt",
+ 			Contents: contents.(string),
+ 			Perms:    0644,
+ 		})
 Index: src/github.com/miekg/pkcs11/pkcs11.go
---- src/github.com/miekg/pkcs11/pkcs11.go.orig	2015-08-21 10:28:51.000000000 +0200
-+++ src/github.com/miekg/pkcs11/pkcs11.go	2015-08-21 10:38:31.443373015 +0200
+--- src/github.com/miekg/pkcs11/pkcs11.go.orig	2015-10-04 09:22:32.000000000 +0200
++++ src/github.com/miekg/pkcs11/pkcs11.go	2015-10-04 09:24:07.695696282 +0200
 @@ -11,7 +11,8 @@
  // * CK_ULONG never overflows an Go int
  
