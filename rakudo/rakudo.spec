@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20150920
+Release:      20151005
 
 #   list of sources
-Source0:      https://github.com/rakudo/rakudo/archive/%{V_dist}.tar.gz
-Patch0:       rakudo.patch
+Source0:      http://rakudo.org/downloads/star/rakudo-star-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,13 +58,12 @@ AutoReqProv:  no
 %track
     prog rakudo = {
         version   = %{V_dist}
-        url       = https://github.com/rakudo/rakudo/releases
-        regex     = rakudo-(__VER__)\.tar\.gz
+        url       = http://rakudo.org/downloads/star/
+        regex     = rakudo-star-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n rakudo-%{V_dist}
-    %patch -p0
+    %setup -q -n rakudo-star-%{V_dist}
 
 %build
     %{l_prefix}/bin/perl Configure.pl \
