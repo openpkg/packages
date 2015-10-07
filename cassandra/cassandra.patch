@@ -1,6 +1,6 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2015-07-17 19:54:38.000000000 +0200
-+++ bin/cassandra.in.sh	2015-07-21 23:41:41.289410884 +0200
+--- bin/cassandra.in.sh.orig	2015-10-01 16:20:05.000000000 +0200
++++ bin/cassandra.in.sh	2015-10-07 18:27:28.915761040 +0200
 @@ -15,19 +15,19 @@
  # limitations under the License.
  
@@ -38,8 +38,8 @@ Index: bin/cassandra.in.sh
  done
  
 Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2015-07-17 19:54:38.000000000 +0200
-+++ conf/cassandra-env.sh	2015-07-21 23:40:52.359452188 +0200
+--- conf/cassandra-env.sh.orig	2015-10-01 16:20:05.000000000 +0200
++++ conf/cassandra-env.sh	2015-10-07 18:27:28.915761040 +0200
 @@ -222,7 +222,7 @@
  JVM_OPTS="$JVM_OPTS -ea"
  
@@ -50,8 +50,8 @@ Index: conf/cassandra-env.sh
  # some JVMs will fill up their heap when accessed via JMX, see CASSANDRA-6541
  JVM_OPTS="$JVM_OPTS -XX:+CMSClassUnloadingEnabled"
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2015-07-17 19:54:38.000000000 +0200
-+++ conf/cassandra.yaml	2015-07-21 23:40:52.359452188 +0200
+--- conf/cassandra.yaml.orig	2015-10-01 16:20:05.000000000 +0200
++++ conf/cassandra.yaml	2015-10-07 18:27:28.915761040 +0200
 @@ -131,13 +131,13 @@
  # will spread data evenly across them, subject to the granularity of
  # the configured compaction strategy.
@@ -79,12 +79,12 @@ Index: conf/cassandra.yaml
  # commitlog_sync may be either "periodic" or "batch." 
  # 
 Index: conf/logback.xml
---- conf/logback.xml.orig	2015-07-17 19:54:38.000000000 +0200
-+++ conf/logback.xml	2015-07-21 23:40:52.359452188 +0200
-@@ -20,9 +20,9 @@
- <configuration scan="true">
-   <jmxConfigurator />
-   <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+--- conf/logback.xml.orig	2015-10-07 18:27:28.915761000 +0200
++++ conf/logback.xml	2015-10-07 18:34:32.455704175 +0200
+@@ -32,9 +32,9 @@
+     <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+       <level>INFO</level>
+     </filter>
 -    <file>${cassandra.logdir}/system.log</file>
 +    <file>@l_prefix@/var/cassandra/log/cassandra.system.log</file>
      <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
