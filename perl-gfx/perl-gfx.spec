@@ -36,7 +36,7 @@
 %define       V_pdf_extract             3.04b
 %define       V_pdf_create              1.06
 %define       V_pdf_reuse               0.35
-%define       V_pdf_table               0.9.3
+%define       V_pdf_table               0.9.10
 
 #   package information
 Name:         perl-gfx
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150603
+Release:      20151010
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SR/SREZIC/Image-Info-%{V_image_info}.tar.gz
@@ -66,7 +66,6 @@ Source10:     http://www.cpan.org/authors/id/M/MA/MARKUSB/PDF-Create-%{V_pdf_cre
 Source11:     http://www.cpan.org/authors/id/L/LA/LARSLUND/PDF-Reuse-%{V_pdf_reuse}.tar.gz
 Source12:     http://www.cpan.org/authors/id/O/OM/OMEGA/PDF-Table-%{V_pdf_table}.tar.gz
 Source13:     http://www.cpan.org/authors/id/O/OT/OTTO/PDF-API3-%{V_pdf_api3}.tar.gz
-Patch0:       perl-gfx.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -178,7 +177,6 @@ PreReq:       perl-ds, perl-comp, perl-crypto
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
-    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
         PostScript-Simple-%{V_postscript_simple}/lib/PostScript/Simple.pm \
