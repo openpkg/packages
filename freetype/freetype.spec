@@ -39,8 +39,8 @@ Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/freetype
 Patch0:       freetype.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, grep
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, grep
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     FreeType is a software font engine that is designed to be small,
@@ -66,6 +66,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    ( echo "#!/bin/sh"
+      echo "%{l_shtool} install \"\$@\""
+    ) >install-sh
+    chmod a+x install-sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
