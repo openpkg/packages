@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.8.3
-Release:      20151005
+Version:      0.8.4
+Release:      20151013
 
 #   list of sources
 Source0:      http://vorboss.dl.sourceforge.net/uriparser/uriparser-%{version}.tar.bz2
