@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 2.50
-%define       V_minor 0
+%define       V_major 2.52
+%define       V_minor 1
 
 #   package information
 Name:         libsoup
@@ -36,10 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150324
-
-#   package options
-%option       with_ssl  no
+Release:      20151013
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsoup/%{V_major}/libsoup-%{version}.tar.xz
@@ -50,10 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20120101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20120101
 BuildPreReq:  glib, libxml
 PreReq:       glib, libxml
-%if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
-%endif
 
 %description
     Libsoup is an HTTP client/server library. It uses GObjects and the
@@ -86,12 +81,8 @@ PreReq:       openssl
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-%if "%{with_ssl}" == "yes"
-        --enable-ssl \
-%else
-        --disable-ssl \
-%endif
         --without-gnome \
+        --disable-vala \
         --disable-gtk-doc \
         --disable-tls-check \
         --disable-shared
