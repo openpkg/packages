@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      4.5.103.34
-Release:      20150920
+Version:      4.5.103.35
+Release:      20151013
 
 #   list of sources
 Source0:      https://github.com/v8/v8-git-mirror/archive/%{version}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       libexecinfo
     }
 
 %prep
-    %setup -q -n v8-git-mirror-%{version}
+    %setup -q -n v8-%{version}
     %patch -p0
 
 %build
