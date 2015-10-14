@@ -32,13 +32,13 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      0.12.7
-Release:      20150909
+Release:      20151014
 
 #   package options
 %option       with_node  no
 
 #   list of sources
-Source0:      http://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
+Source0:      http://nodejs.org/download/release/v%{version}/node-v%{version}.tar.gz
 Patch0:       node012.patch
 
 #   build information
@@ -55,7 +55,7 @@ PreReq:       openssl, libexecinfo, zlib
 %track
     prog node012 = {
         version   = %{version}
-        url       = http://nodejs.org/download/
+        url       = http://nodejs.org/download/release/
         regex     = node-v(0\.12\.\d+)\.tar\.gz
     }
 
