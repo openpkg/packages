@@ -205,3 +205,24 @@ Index: tools/install.py
  
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
+Index: src/node_crypto.cc
+--- src/node_crypto.cc.orig	2015-10-12 19:56:08.000000000 +0200
++++ src/node_crypto.cc	2015-10-14 11:33:16.706015362 +0200
+@@ -23,6 +23,8 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include <cmath>
++
+ #if defined(_MSC_VER)
+ #define strcasecmp _stricmp
+ #endif
+@@ -4816,7 +4818,7 @@
+   }
+ 
+   keylen = args[3]->NumberValue();
+-  if (keylen < 0 || isnan(keylen) || isinf(keylen)) {
++  if (keylen < 0 || std::isnan(keylen) || std::isinf(keylen)) {
+     type_error = "Bad key length";
+     goto err;
+   }
