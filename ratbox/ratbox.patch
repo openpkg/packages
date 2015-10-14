@@ -57,3 +57,15 @@ Index: ratbox-services-1.2.4/include/tools.h
  
  #ifndef HAVE_STRLCAT
  extern size_t strlcat(char *dst, const char *src, size_t siz);
+Index: ircd-ratbox-3.0.9/contrib/Makefile.in
+--- ircd-ratbox-3.0.9/contrib/Makefile.in.orig	2015-10-13 17:00:04.000000000 +0200
++++ ircd-ratbox-3.0.9/contrib/Makefile.in	2015-10-14 10:31:45.615924862 +0200
+@@ -296,7 +296,7 @@
+ servicesdir = @moduledir@/autoload
+ libmodulesdir = @moduledir@
+ contribdir = @moduledir@/contrib
+-INCLUDES = -I../include -I../libratbox/include $(INCLTDL)
++INCLUDES = $(CPPFLAGS) -I../include -I../libratbox/include $(INCLTDL)
+ AM_CFLAGS = $(WARNFLAGS)
+ SRCS = \
+ example_module.c        \
