@@ -19,6 +19,7 @@ PidFile                  @l_prefix@/var/openssh/openssh.pid
 SyslogFacility           AUTH
 LogLevel                 INFO
 
+PubkeyAcceptedKeyTypes   ssh-rsa,ssh-dss,ssh-rsa-cert-v01@openssh.com,ssh-dss-cert-v01@openssh.com
 PubkeyAuthentication     yes
 RSAAuthentication        yes
 PasswordAuthentication   yes
