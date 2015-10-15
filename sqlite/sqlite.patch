@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-07-29 22:06:55.000000000 +0200
-+++ Makefile.in	2015-08-01 00:41:44.043143664 +0200
+--- Makefile.in.orig	2015-10-14 14:53:26.000000000 +0200
++++ Makefile.in	2015-10-15 08:46:06.825694745 +0200
 @@ -196,6 +196,21 @@
  #
  LIBOBJ = $(LIBOBJS$(USE_AMALGAMATION))
@@ -23,16 +23,17 @@ Index: Makefile.in
  
  # All of the source code files.
  #
-@@ -347,6 +362,8 @@
- SRC += \
-   $(TOP)/ext/rbu/sqlite3rbu.h \
+@@ -349,7 +364,8 @@
    $(TOP)/ext/rbu/sqlite3rbu.c
+ SRC += \
+   $(TOP)/ext/misc/json1.c
+-
 +SRC += \
 +  $(TOP)/ext/regexp/regexp.c
  
  
  # Generated source code files
-@@ -910,6 +927,8 @@
+@@ -927,6 +943,8 @@
  	./mkkeywordhash$(BEXE) >keywordhash.h
  
  
@@ -42,9 +43,9 @@ Index: Makefile.in
  # Rules to build the extension objects.
  #
 Index: configure
---- configure.orig	2015-07-29 22:06:55.000000000 +0200
-+++ configure	2015-08-01 00:41:22.793221537 +0200
-@@ -5995,10 +5995,7 @@
+--- configure.orig	2015-10-14 14:53:26.000000000 +0200
++++ configure	2015-10-15 08:45:25.225834847 +0200
+@@ -6005,10 +6005,7 @@
  if $ac_preproc_ok; then :
  
  else
@@ -57,8 +58,8 @@ Index: configure
  
  ac_ext=c
 Index: ext/regexp/regexp.c
---- ext/regexp/regexp.c.orig	2015-08-01 00:41:22.793221537 +0200
-+++ ext/regexp/regexp.c	2015-08-01 00:41:22.793221537 +0200
+--- ext/regexp/regexp.c.orig	2015-10-15 08:45:25.225834847 +0200
++++ ext/regexp/regexp.c	2015-10-15 08:45:25.225834847 +0200
 @@ -0,0 +1,147 @@
 +/*
 + * SQLite REGEXP(regex, string) function
@@ -208,8 +209,8 @@ Index: ext/regexp/regexp.c
 +#endif
 +
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2015-07-29 22:06:55.000000000 +0200
-+++ sqlite3.pc.in	2015-08-01 00:41:22.793221537 +0200
+--- sqlite3.pc.in.orig	2015-10-14 14:53:26.000000000 +0200
++++ sqlite3.pc.in	2015-10-15 08:45:25.225834847 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
@@ -219,9 +220,9 @@ Index: sqlite3.pc.in
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
 Index: src/main.c
---- src/main.c.orig	2015-07-29 22:06:55.000000000 +0200
-+++ src/main.c	2015-08-01 00:41:22.793221537 +0200
-@@ -2889,6 +2889,13 @@
+--- src/main.c.orig	2015-10-14 14:53:26.000000000 +0200
++++ src/main.c	2015-10-15 08:45:25.225834847 +0200
+@@ -2914,6 +2914,13 @@
    }
  #endif
  
