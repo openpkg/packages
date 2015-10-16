@@ -23,7 +23,7 @@
 
 #   package information
 Name:         php
-Summary:      Personal HomePage (PHP)
+Summary:      PHP Scripting Language
 URL:          http://www.php.net/
 Vendor:       The PHP Project
 Packager:     OpenPKG Foundation e.V.
@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      5.6.14
-Release:      20151002
+Release:      20151016
 
 #   package options
 %option       with_cgi                  no
@@ -54,6 +54,7 @@ Release:      20151002
 %option       with_gmp                  no
 %option       with_iconv                no
 %option       with_imap                 no
+%option       with_intl                 no
 %option       with_json                 no
 %option       with_tokenizer            no
 %option       with_mbregex              no
@@ -196,6 +197,10 @@ PreReq:       libiconv
 BuildPreReq:  imap, openssl
 PreReq:       imap, openssl
 %endif
+%if "%{with_intl}" == "yes"
+BuildPreReq:  icu
+PreReq:       icu
+%endif
 %if "%{with_xml}" == "yes"
 BuildPreReq:  libxml
 PreReq:       libxml
@@ -276,6 +281,9 @@ PreReq:       gmp
     %setup -q
     %patch -p0
     %{l_shtool} subst \
+        -e 's;-i -a -n php5;-i -n php5;' \
+        configure
+    %{l_shtool} subst \
         -e 's;\(/include/freetype\)2;\1;' \
         configure \
         ext/gd/config.m4
@@ -290,7 +298,7 @@ PreReq:       gmp
     ldflags="%{l_ldflags}"
     libs=""
 %if "%{with_freetype}" == "yes"
-    cppflags="%{l_cppflags freetype .}"
+    cppflags="%{l_cppflags freetype .} $cppflags"
 %endif
 %if "%{with_gdbm}" == "yes"
     libs="$libs -lndbm -lgdbm"
@@ -306,6 +314,9 @@ PreReq:       gmp
 %endif
 %if "%{with_imap}" == "yes"
     libs="$libs -lssl -lcrypto"
+%endif
+%if "%{with_intl}" == "yes"
+    cppflags="%{l_cppflags icu .} $cppflags"
 %endif
 %if "%{with_bdb}" == "yes"
     libs="$libs -ldb"
@@ -347,7 +358,6 @@ PreReq:       gmp
         --with-sqlite3=%{l_prefix} \
         --with-pdo-sqlite=%{l_prefix} \
 %else
-        --without-sqlite3 \
         --without-pdo-sqlite \
 %endif
 %if "%{with_mysql}" == "yes" || "%{with_mysqlnd}" == "yes"
@@ -424,6 +434,10 @@ PreReq:       gmp
 %if "%{with_imap}" == "yes"
         --with-imap=%{l_prefix} \
         --with-imap-ssl=%{l_prefix} \
+%endif
+%if "%{with_intl}" == "yes"
+        --enable-intl \
+        --with-icu-dir=%{l_prefix} \
 %endif
 %if "%{with_json}" == "yes"
         --enable-json \
