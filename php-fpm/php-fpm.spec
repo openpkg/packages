@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      5.6.14
-Release:      20151002
+Release:      20151016
 
 #   package options
 %option       with_bc                   no
@@ -53,6 +53,7 @@ Release:      20151002
 %option       with_gmp                  no
 %option       with_iconv                no
 %option       with_imap                 no
+%option       with_intl                 no
 %option       with_json                 no
 %option       with_tokenizer            no
 %option       with_mbregex              no
@@ -197,6 +198,10 @@ PreReq:       libiconv
 BuildPreReq:  imap, openssl
 PreReq:       imap, openssl
 %endif
+%if "%{with_intl}" == "yes"
+BuildPreReq:  icu
+PreReq:       icu
+%endif
 %if "%{with_xml}" == "yes"
 BuildPreReq:  libxml
 PreReq:       libxml
@@ -292,7 +297,7 @@ PreReq:       gmp
     ldflags="%{l_ldflags}"
     libs=""
 %if "%{with_freetype}" == "yes"
-    cppflags="%{l_cppflags freetype .}"
+    cppflags="%{l_cppflags freetype .} $cppflags"
 %endif
 %if "%{with_gdbm}" == "yes"
     libs="$libs -lndbm -lgdbm"
@@ -308,6 +313,9 @@ PreReq:       gmp
 %endif
 %if "%{with_imap}" == "yes"
     libs="$libs -lssl -lcrypto"
+%endif
+%if "%{with_intl}" == "yes"
+    cppflags="%{l_cppflags icu .} $cppflags"
 %endif
 %if "%{with_bdb}" == "yes"
     libs="$libs -ldb"
@@ -350,7 +358,6 @@ PreReq:       gmp
         --with-sqlite3=%{l_prefix} \
         --with-pdo-sqlite=%{l_prefix} \
 %else
-        --without-sqlite3 \
         --without-pdo-sqlite \
 %endif
 %if "%{with_mysql}" == "yes" || "%{with_mysqlnd}" == "yes"
@@ -427,6 +434,10 @@ PreReq:       gmp
 %if "%{with_imap}" == "yes"
         --with-imap=%{l_prefix} \
         --with-imap-ssl=%{l_prefix} \
+%endif
+%if "%{with_intl}" == "yes"
+        --enable-intl \
+        --with-icu-dir=%{l_prefix} \
 %endif
 %if "%{with_json}" == "yes"
         --enable-json \
