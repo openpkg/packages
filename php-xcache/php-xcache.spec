@@ -36,10 +36,11 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_opkg}
-Release:      20140919
+Release:      20151016
 
 #   package options
 %option       with_apache  yes
+%option       with_fpm     yes
 
 #   list of sources
 Source0:      http://xcache.lighttpd.net/pub/Releases/%{V_dist}/xcache-%{V_dist}.tar.gz
@@ -52,6 +53,9 @@ BuildPreReq:  php
 PreReq:       php
 %if "%{with_apache}" == "yes"
 PreReq:       apache, apache-php
+%endif
+%if "%{with_fpm}" == "yes"
+PreReq:       php-fpm
 %endif
 
 %description
@@ -129,6 +133,15 @@ PreReq:       apache, apache-php
                 -a -i "$RPM_INSTALL_PREFIX:php-xcache" -p ";" $phpini
         fi
 %endif
+%if "%{with_fpm}" == "yes"
+        #   add hook to PHP-FPM configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/php-fpm/php-fpm.ini"
+        if [ -f $phpini ]; then
+            cat $RPM_INSTALL_PREFIX/share/php-xcache/php-xcache.ini |\
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:php-xcache" -p ";" $phpini
+        fi
+%endif
     fi
 
 %postun
@@ -142,6 +155,14 @@ PreReq:       apache, apache-php
 %if "%{with_apache}" == "yes"
         #   remove hook from Apache/PHP configuration
         phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
+        if [ -f $phpini ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:php-xcache" -p ";" $phpini
+        fi
+%endif
+%if "%{with_fpm}" == "yes"
+        #   remove hook from Apache/PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/php-fpm/php-fpm.ini"
         if [ -f $phpini ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:php-xcache" -p ";" $phpini
