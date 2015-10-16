@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      1.5.1
-Release:      20141209
+Version:      1.5.5
+Release:      20151016
 
 #   list of sources
 Source0:      http://unbound.net/downloads/unbound-%{version}.tar.gz
@@ -73,6 +73,7 @@ PreReq:       openssl, expat
         --mandir=%{l_prefix}/man \
         --with-ssl=%{l_prefix} \
         --with-libexpat=%{l_prefix} \
+        --disable-flto \
         --disable-shared
 
     #   build program
