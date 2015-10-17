@@ -36,11 +36,11 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_opkg}
-Release:      20151016
+Release:      20151017
 
 #   package options
-%option       with_apache  yes
-%option       with_fpm     yes
+%option       with_apache  no
+%option       with_fpm     no
 
 #   list of sources
 Source0:      http://xcache.lighttpd.net/pub/Releases/%{V_dist}/xcache-%{V_dist}.tar.gz
