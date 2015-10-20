@@ -1,25 +1,16 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2015-04-23 21:57:47.000000000 +0200
-+++ owncloud/config/config.sample.php	2015-06-05 11:42:42.485118957 +0200
-@@ -83,7 +83,7 @@
-  * directory. The SQLite database is also stored here, when you use SQLite. (SQLite is
-  * available only in ownCloud Community Edition)
+--- owncloud/config/config.sample.php.orig	2015-10-19 15:21:54.000000000 +0200
++++ owncloud/config/config.sample.php	2015-10-20 20:41:59.535661843 +0200
+@@ -71,7 +71,7 @@
+  * directory. The SQLite database is also stored here, when you use SQLite.
+  * (SQLite is not available in ownCloud Enterprise Edition)
   */
 -'datadirectory' => '/var/www/owncloud/data',
 +'datadirectory' => '@l_prefix@/var/owncloud/data',
  
  /**
   * The current version number of your ownCloud installation. This is set up
-@@ -141,7 +141,7 @@
-  * encryption in MySQL.
-  */
- 'dbdriveroptions' => array(
--	PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem',
-+    /* PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem', */
- ),
- 
- /**
-@@ -575,7 +575,7 @@
+@@ -644,7 +644,7 @@
   */
  'apps_paths' => array(
  	array(
@@ -28,3 +19,12 @@ Index: owncloud/config/config.sample.php
  		'url' => '/apps',
  		'writable' => true,
  	),
+@@ -953,7 +953,7 @@
+  * encryption in MySQL.
+  */
+ 'dbdriveroptions' => array(
+-	PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem',
++    /* PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem', */
+ ),
+ 
+ /**
