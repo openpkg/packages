@@ -122,6 +122,7 @@ PreReq:       apache-php::with_openldap = yes
     #   remove nasty files (containing whitespaces)
     rm -f "owncloud/apps/calendar/img/Icon License"
     rm -f "owncloud/apps/files_texteditor/css/DroidSansMono/Google Android License.txt"
+    rm -rf "owncloud/apps/gallery/build/documentation/reports/code coverage"
     rm -f "owncloud/settings/img/log Icon License"
     rm -f "owncloud/core/skeleton/photos/san francisco.jpg"
     rm -f "owncloud/3rdparty/LICENSE INFO"
