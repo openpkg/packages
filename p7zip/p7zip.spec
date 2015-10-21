@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      LGPL
-Version:      9.20.1
-Release:      20141012
+Version:      15.09
+Release:      20151021
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
+Source0:      http://download.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
