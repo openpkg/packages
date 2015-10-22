@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.2.1
-Release:      20120713
+Version:      0.2.3
+Release:      20151022
 
 #   list of sources
 Source0:      pdf2svg.c
