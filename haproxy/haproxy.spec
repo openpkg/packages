@@ -27,7 +27,7 @@
 
 #   package information
 Name:         haproxy
-Summary:      Hight-Availability TCP Proxy
+Summary:      High-Availability TCP Proxy
 URL:          http://www.haproxy.org/
 Vendor:       Willy Tarreau
 Packager:     OpenPKG Foundation e.V.
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20151021
+Release:      20151026
 
 #   package options
 %option       with_fsl  yes
