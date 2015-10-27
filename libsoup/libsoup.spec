@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 2.52
+%define       V_major 2.53
 %define       V_minor 1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20151013
+Release:      20151027
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsoup/%{V_major}/libsoup-%{version}.tar.xz
