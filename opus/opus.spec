@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      BSD
-Version:      1.1
-Release:      20150503
+Version:      1.1.1
+Release:      20151028
 
 #   list of sources
-Source0:      http://downloads.xiph.org/releases/opus/opus-%{version}.tar.gz
+Source0:      http://downloads.xiph.org/releases/opus/opus-%{version}-rc.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     }
 
 %prep
-    %setup -q
+    %setup -q -n opus-%{version}-rc
 
 %build
     CC="%{l_cc}" \
