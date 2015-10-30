@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        1.7.2
-%define       V_dist        1.7.2
+%define       V_opkg        2.0.0
+%define       V_dist        2.0.0
 %define       V_httpbasic   1.5.1
 
 #   package information
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20150920
+Release:      20151030
 
 #   list of sources
-Source0:      http://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-%{V_dist}.tar.gz
+Source0:      https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/%{V_dist}/elasticsearch-%{V_dist}.tar.gz
 Source1:      https://github.com/Asquera/elasticsearch-http-basic/releases/download/v%{V_httpbasic}/elasticsearch-http-basic-%{V_httpbasic}.jar
 Source2:      rc.elasticsearch
 Source3:      elasticsearch.yml
