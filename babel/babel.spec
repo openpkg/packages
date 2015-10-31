@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_babel      5.8.29
-%define       V_babel_dist 5.8.29
-%define       V_babel_snap 20151028
+%define       V_babel      6.0.14
+%define       V_babel_dist 6.0.14
+%define       V_babel_snap 20151031
 
 #   package information
 Name:         babel
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_babel}
-Release:      20151028
+Release:      20151031
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/babel/babel-%{V_babel}-%{V_babel_snap}.tar.gz
@@ -61,22 +61,38 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     %setup -q -c
 
 %build
-    rm -rf node_modules/babel/test
+    find . -name example -type d -print | xargs rm -rf
+    find . -name test -type d -print | xargs rm -rf
+    find . -name .npmignore -type f -print | xargs rm -f
+    find . -name LICENCE -type f -print | xargs rm -f
+    find . -name LICENSE -type f -print | xargs rm -f
+    find . -name LICENSE.txt -type f -print | xargs rm -f
+    find . -name LICENSE.md -type f -print | xargs rm -f
+    find . -name license.md -type f -print | xargs rm -f
+    find . -name license -type f -print | xargs rm -f
+    find . -name CHANGELOG.md -type f -print | xargs rm -f
+    find . -name README -type f -print | xargs rm -f
+    find . -name README.md -type f -print | xargs rm -f
+    find . -name readme.md -type f -print | xargs rm -f
+    find . -name .travis.yml -type f -print | xargs rm -f
+    find . -name .jshintrc -type f -print | xargs rm -f
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/babel
     cp -rp \
-        node_modules/babel/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/babel/
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/lib/babel/bin/babel.js \${1+\"\$@\"}"
+      echo "NODE_PATH=%{l_prefix}/lib/babel; export NODE_PATH"
+      echo "exec %{l_prefix}/lib/babel/babel-cli/bin/babel.js \${1+\"\$@\"}"
     ) >babel
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         babel $RPM_BUILD_ROOT%{l_prefix}/bin/babel
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/lib/babel/bin/babel-node.js \${1+\"\$@\"}"
+      echo "NODE_PATH=%{l_prefix}/lib/babel; export NODE_PATH"
+      echo "exec %{l_prefix}/lib/babel/babel-cli/bin/babel-node.js \${1+\"\$@\"}"
     ) >babel-node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         babel-node $RPM_BUILD_ROOT%{l_prefix}/bin/babel-node
