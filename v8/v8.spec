@@ -39,8 +39,8 @@ Source0:      https://github.com/v8/v8-git-mirror/archive/%{version}.tar.gz
 Patch0:       v8.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, gyp
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, gyp
+PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  libexecinfo
 PreReq:       libexecinfo
 
