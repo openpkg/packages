@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2015-10-29 22:32:55.000000000 +0100
-+++ Makefile	2015-10-31 12:04:03.378973713 +0100
-@@ -249,14 +249,13 @@
+--- Makefile.orig	2015-10-29 22:19:32.000000000 +0100
++++ Makefile	2015-10-31 18:44:59.810071309 +0100
+@@ -253,14 +253,13 @@
  NACL_ARCHES = nacl_ia32 nacl_x64
  
  # List of files that trigger Makefile regeneration:
@@ -19,8 +19,8 @@ Index: Makefile
  
  # If vtunejit=on, the v8vtune.gyp will be appended.
 Index: build/all.gyp
---- build/all.gyp.orig	2015-10-29 22:32:55.000000000 +0100
-+++ build/all.gyp	2015-10-31 12:04:03.378973713 +0100
+--- build/all.gyp.orig	2015-10-29 22:19:32.000000000 +0100
++++ build/all.gyp	2015-10-31 18:44:59.810071309 +0100
 @@ -8,10 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -34,20 +34,20 @@ Index: build/all.gyp
        'conditions': [
          ['component!="shared_library"', {
 Index: build/standalone.gypi
---- build/standalone.gypi.orig	2015-10-29 22:32:55.000000000 +0100
-+++ build/standalone.gypi	2015-10-31 12:04:03.378973713 +0100
-@@ -398,7 +398,7 @@
+--- build/standalone.gypi.orig	2015-10-29 22:19:32.000000000 +0100
++++ build/standalone.gypi	2015-10-31 18:44:59.810071309 +0100
+@@ -411,7 +411,7 @@
          # (defines are passed via the command line, and build systems rebuild
          # things when their commandline changes). Nothing should ever read this
          # define.
 -        'defines': ['CR_CLANG_REVISION=<!(<(DEPTH)/tools/clang/scripts/update.sh --print-revision)'],
 +        'defines': ['CR_CLANG_REVISION=0'],
-         'cflags+': [
-           '-Wno-format-pedantic',
-         ],
+         'conditions': [
+           ['host_clang==1', {
+             'target_conditions': [
 Index: src/base/platform/platform-freebsd.cc
---- src/base/platform/platform-freebsd.cc.orig	2015-10-29 22:32:55.000000000 +0100
-+++ src/base/platform/platform-freebsd.cc	2015-10-31 12:04:03.378973713 +0100
+--- src/base/platform/platform-freebsd.cc.orig	2015-10-29 22:19:32.000000000 +0100
++++ src/base/platform/platform-freebsd.cc	2015-10-31 18:44:59.810071309 +0100
 @@ -8,6 +8,7 @@
  #include <pthread.h>
  #include <semaphore.h>
@@ -57,8 +57,8 @@ Index: src/base/platform/platform-freebsd.cc
  #include <sys/resource.h>
  #include <sys/time.h>
 Index: src/base/platform/platform-posix.cc
---- src/base/platform/platform-posix.cc.orig	2015-10-29 22:32:55.000000000 +0100
-+++ src/base/platform/platform-posix.cc	2015-10-31 12:04:03.378973713 +0100
+--- src/base/platform/platform-posix.cc.orig	2015-10-29 22:19:32.000000000 +0100
++++ src/base/platform/platform-posix.cc	2015-10-31 18:44:59.810071309 +0100
 @@ -26,6 +26,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
@@ -78,8 +78,8 @@ Index: src/base/platform/platform-posix.cc
  #include "src/base/lazy-instance.h"
  #include "src/base/macros.h"
 Index: src/log-utils.cc
---- src/log-utils.cc.orig	2015-10-29 22:32:55.000000000 +0100
-+++ src/log-utils.cc	2015-10-31 12:04:03.378973713 +0100
+--- src/log-utils.cc.orig	2015-10-29 22:19:32.000000000 +0100
++++ src/log-utils.cc	2015-10-31 18:44:59.810071309 +0100
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -91,8 +91,8 @@ Index: src/log-utils.cc
  
  #include "src/assert-scope.h"
 Index: src/log-utils.h
---- src/log-utils.h.orig	2015-10-29 22:32:55.000000000 +0100
-+++ src/log-utils.h	2015-10-31 12:04:03.378973713 +0100
+--- src/log-utils.h.orig	2015-10-29 22:19:32.000000000 +0100
++++ src/log-utils.h	2015-10-31 18:44:59.810071309 +0100
 @@ -5,6 +5,7 @@
  #ifndef V8_LOG_UTILS_H_
  #define V8_LOG_UTILS_H_
@@ -102,15 +102,15 @@ Index: src/log-utils.h
  #include "src/base/platform/mutex.h"
  #include "src/flags.h"
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2015-10-29 22:32:55.000000000 +0100
-+++ tools/gyp/v8.gyp	2015-10-31 12:04:03.378973713 +0100
-@@ -379,6 +379,9 @@
-         '../../include/v8-version.h',
-         '../../include/v8.h',
-         '../../include/v8config.h',
+--- tools/gyp/v8.gyp.orig	2015-10-29 22:19:32.000000000 +0100
++++ tools/gyp/v8.gyp	2015-10-31 18:44:59.810071309 +0100
+@@ -375,6 +375,9 @@
+         'V8_IMMINENT_DEPRECATION_WARNINGS',
+       ],
+       'sources': [  ### gcmole(all) ###
 +        '<(SHARED_INTERMEDIATE_DIR)/libraries.cc',
 +        '<(SHARED_INTERMEDIATE_DIR)/experimental-libraries.cc',
 +        '../../src/snapshot/snapshot-empty.cc',
-         '../../src/accessors.cc',
-         '../../src/accessors.h',
-         '../../src/allocation.cc',
+         '../../include/v8-debug.h',
+         '../../include/v8-platform.h',
+         '../../include/v8-profiler.h',
