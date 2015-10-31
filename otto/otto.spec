@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.1.1
-%define       V_dist  20150929
+%define       V_opkg  0.1.2
+%define       V_dist  20151031
 
 #   package information
 Name:         otto
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        Building
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20150930
+Release:      20151031
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/otto/otto-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
+BuildPreReq:  OpenPKG, openpkg >= 20140101, go, go-bindata
 PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
@@ -66,6 +66,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
     export GOPATH=`pwd`
     cd src/github.com/hashicorp/otto
     rm -f config_windows.go
+    for dir in `grep -r go:generate builtin helper | sed -e 's;/[^/]*://.*;;' | sort -u`; do
+        ( cd $dir && go generate -x ) || exit $?
+    done
     go build -x -o otto.exe *.go
 
 %install
