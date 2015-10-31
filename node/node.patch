@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2015-09-23 02:32:11.000000000 +0200
-+++ common.gypi	2015-09-25 23:29:09.615759688 +0200
+--- common.gypi.orig	2015-10-29 13:22:02.000000000 +0100
++++ common.gypi	2015-10-31 12:06:41.499792211 +0100
 @@ -226,7 +226,7 @@
          'ldflags': [ '-pthread' ],
        }],
@@ -23,8 +23,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2015-09-23 02:32:23.000000000 +0200
-+++ deps/uv/uv.gyp	2015-09-25 23:29:09.615759688 +0200
+--- deps/uv/uv.gyp.orig	2015-10-29 13:22:04.000000000 +0100
++++ deps/uv/uv.gyp	2015-10-31 12:06:41.499792211 +0100
 @@ -153,7 +153,7 @@
              'src/unix/udp.c',
            ],
@@ -35,8 +35,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/build/toolchain.gypi
---- deps/v8/build/toolchain.gypi.orig	2015-09-23 02:32:23.000000000 +0200
-+++ deps/v8/build/toolchain.gypi	2015-09-25 23:29:09.615759688 +0200
+--- deps/v8/build/toolchain.gypi.orig	2015-10-29 13:22:04.000000000 +0100
++++ deps/v8/build/toolchain.gypi	2015-10-31 12:06:41.499792211 +0100
 @@ -965,12 +965,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -51,8 +51,8 @@ Index: deps/v8/build/toolchain.gypi
          'defines': [
            # Support for malloc(0)
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-09-23 02:32:23.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2015-09-25 23:29:09.625805517 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2015-10-29 13:22:04.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2015-10-31 12:06:41.499792211 +0100
 @@ -26,6 +26,7 @@
  #include <strings.h>    // index
  
@@ -61,10 +61,34 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  
  #undef MAP_TYPE
  
+Index: deps/v8/src/log-utils.cc
+--- deps/v8/src/log-utils.cc.orig	2015-10-29 13:22:04.000000000 +0100
++++ deps/v8/src/log-utils.cc	2015-10-31 12:06:41.508875209 +0100
+@@ -2,6 +2,9 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++#include <stdio.h>
++#include <stdlib.h>
++
+ #include "src/log-utils.h"
+ 
+ #include "src/assert-scope.h"
+Index: deps/v8/src/log-utils.h
+--- deps/v8/src/log-utils.h.orig	2015-10-29 13:22:04.000000000 +0100
++++ deps/v8/src/log-utils.h	2015-10-31 12:06:41.508875209 +0100
+@@ -5,6 +5,7 @@
+ #ifndef V8_LOG_UTILS_H_
+ #define V8_LOG_UTILS_H_
+ 
++#include <stdarg.h>
+ #include "src/allocation.h"
+ #include "src/base/platform/mutex.h"
+ #include "src/flags.h"
 Index: deps/v8/tools/gyp/v8.gyp
---- deps/v8/tools/gyp/v8.gyp.orig	2015-09-23 02:32:39.000000000 +0200
-+++ deps/v8/tools/gyp/v8.gyp	2015-09-25 23:29:09.625805517 +0200
-@@ -1544,7 +1544,7 @@
+--- deps/v8/tools/gyp/v8.gyp.orig	2015-10-29 13:22:06.000000000 +0100
++++ deps/v8/tools/gyp/v8.gyp	2015-10-31 12:06:41.499792211 +0100
+@@ -1570,7 +1570,7 @@
          ['OS=="freebsd"', {
              'link_settings': {
                'libraries': [
@@ -73,7 +97,7 @@ Index: deps/v8/tools/gyp/v8.gyp
              ]},
              'sources': [
                '../../src/base/platform/platform-freebsd.cc',
-@@ -1555,7 +1555,7 @@
+@@ -1581,7 +1581,7 @@
          ['OS=="openbsd"', {
              'link_settings': {
                'libraries': [
@@ -82,7 +106,7 @@ Index: deps/v8/tools/gyp/v8.gyp
              ]},
              'sources': [
                '../../src/base/platform/platform-openbsd.cc',
-@@ -1566,7 +1566,7 @@
+@@ -1592,7 +1592,7 @@
          ['OS=="netbsd"', {
              'link_settings': {
                'libraries': [
@@ -92,9 +116,9 @@ Index: deps/v8/tools/gyp/v8.gyp
              'sources': [
                '../../src/base/platform/platform-openbsd.cc',
 Index: lib/dns.js
---- lib/dns.js.orig	2015-09-23 02:32:42.000000000 +0200
-+++ lib/dns.js	2015-09-25 23:29:09.625805517 +0200
-@@ -161,6 +161,10 @@
+--- lib/dns.js.orig	2015-10-29 13:22:06.000000000 +0100
++++ lib/dns.js	2015-10-31 12:06:41.499792211 +0100
+@@ -162,6 +162,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
  
@@ -106,9 +130,9 @@ Index: lib/dns.js
    if (err) {
      callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
---- lib/module.js.orig	2015-09-23 02:32:43.000000000 +0200
-+++ lib/module.js	2015-09-25 23:29:09.625805517 +0200
-@@ -486,7 +486,10 @@
+--- lib/module.js.orig	2015-10-29 13:22:06.000000000 +0100
++++ lib/module.js	2015-10-31 12:06:41.499792211 +0100
+@@ -468,7 +468,10 @@
      var homeDir = process.env.HOME;
    }
  
@@ -120,9 +144,30 @@ Index: lib/module.js
  
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
+Index: src/node_crypto.cc
+--- src/node_crypto.cc.orig	2015-10-29 13:22:06.000000000 +0100
++++ src/node_crypto.cc	2015-10-31 12:06:41.508875209 +0100
+@@ -23,6 +23,8 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include <cmath>
++
+ #if defined(_MSC_VER)
+ #define strcasecmp _stricmp
+ #endif
+@@ -4977,7 +4979,7 @@
+   }
+ 
+   keylen = args[3]->NumberValue();
+-  if (keylen < 0 || isnan(keylen) || isinf(keylen)) {
++  if (keylen < 0 || std::isnan(keylen) || std::isinf(keylen)) {
+     type_error = "Bad key length";
+     goto err;
+   }
 Index: src/node_internals.h
---- src/node_internals.h.orig	2015-09-23 02:32:43.000000000 +0200
-+++ src/node_internals.h	2015-09-25 23:29:09.625805517 +0200
+--- src/node_internals.h.orig	2015-10-29 13:22:06.000000000 +0100
++++ src/node_internals.h	2015-10-31 12:06:41.499792211 +0100
 @@ -123,6 +123,8 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
@@ -133,9 +178,9 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  # define NO_RETURN __attribute__((noreturn))
 Index: src/util.h
---- src/util.h.orig	2015-09-23 02:32:43.000000000 +0200
-+++ src/util.h	2015-09-25 23:30:44.905829375 +0200
-@@ -9,9 +9,11 @@
+--- src/util.h.orig	2015-10-29 13:22:06.000000000 +0100
++++ src/util.h	2015-10-31 12:06:41.499792211 +0100
+@@ -10,9 +10,11 @@
  
  namespace node {
  
@@ -147,7 +192,7 @@ Index: src/util.h
  #define DISALLOW_COPY_AND_ASSIGN(TypeName)                                    \
    void operator=(const TypeName&) = delete;                                   \
    void operator=(TypeName&&) = delete;                                        \
-@@ -25,6 +27,8 @@
+@@ -26,6 +28,8 @@
  #define ABORT() abort()
  #endif
  
@@ -156,7 +201,7 @@ Index: src/util.h
  #if defined(NDEBUG)
  # define ASSERT(expression)
  # define CHECK(expression)                                                    \
-@@ -36,6 +40,12 @@
+@@ -37,6 +41,12 @@
  # define CHECK(expression)   assert(expression)
  #endif
  
@@ -169,7 +214,7 @@ Index: src/util.h
  #define ASSERT_EQ(a, b) ASSERT((a) == (b))
  #define ASSERT_GE(a, b) ASSERT((a) >= (b))
  #define ASSERT_GT(a, b) ASSERT((a) > (b))
-@@ -43,13 +53,20 @@
+@@ -44,13 +54,20 @@
  #define ASSERT_LT(a, b) ASSERT((a) < (b))
  #define ASSERT_NE(a, b) ASSERT((a) != (b))
  
@@ -191,8 +236,8 @@ Index: src/util.h
  
  // TAILQ-style intrusive list node.
 Index: tools/install.py
---- tools/install.py.orig	2015-09-23 02:32:54.000000000 +0200
-+++ tools/install.py	2015-09-25 23:29:09.625805517 +0200
+--- tools/install.py.orig	2015-10-29 13:22:07.000000000 +0100
++++ tools/install.py	2015-10-31 12:06:41.499792211 +0100
 @@ -140,10 +140,7 @@
  
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
@@ -205,24 +250,3 @@ Index: tools/install.py
  
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
-Index: src/node_crypto.cc
---- src/node_crypto.cc.orig	2015-10-12 19:56:08.000000000 +0200
-+++ src/node_crypto.cc	2015-10-14 11:33:16.706015362 +0200
-@@ -23,6 +23,8 @@
- #include <stdlib.h>
- #include <string.h>
- 
-+#include <cmath>
-+
- #if defined(_MSC_VER)
- #define strcasecmp _stricmp
- #endif
-@@ -4816,7 +4818,7 @@
-   }
- 
-   keylen = args[3]->NumberValue();
--  if (keylen < 0 || isnan(keylen) || isinf(keylen)) {
-+  if (keylen < 0 || std::isnan(keylen) || std::isinf(keylen)) {
-     type_error = "Bad key length";
-     goto err;
-   }

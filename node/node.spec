@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.2.1
-%define       V_dist  4.2.1
+%define       V_opkg  5.0.0
+%define       V_dist  5.0.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20151014
+Release:      20151031
 
 #   package options
 %option       with_icu   no
@@ -59,7 +59,7 @@ PreReq:       icu
 %description
     Node.js provides an easy way to build scalable network servers in
     JavaScript. It is an event-driven I/O environment based on Google V8
-    JavaScript virtual machine version 4.5.103.33.
+    JavaScript virtual machine version 4.6.85.31.
 
 %track
     prog node = {
@@ -77,7 +77,6 @@ PreReq:       icu
     #   reliably pass the includes via configure variables
     includes="-I`pwd`/deps/uv/src"
     includes="$includes -I`pwd`/deps/v8"
-    includes="$includes -I`pwd`/deps/v8/src"
     includes="$includes -I`pwd`/deps/v8/include"
     includes="$includes -I`pwd`/deps/cares/include"
     includes="$includes %{l_cppflags}"
