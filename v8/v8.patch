@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2015-08-15 12:55:42.000000000 +0200
-+++ Makefile	2015-08-16 01:38:33.373102442 +0200
-@@ -243,14 +243,13 @@
+--- Makefile.orig	2015-10-29 22:32:55.000000000 +0100
++++ Makefile	2015-10-31 12:04:03.378973713 +0100
+@@ -249,14 +249,13 @@
  NACL_ARCHES = nacl_ia32 nacl_x64
  
  # List of files that trigger Makefile regeneration:
@@ -19,8 +19,8 @@ Index: Makefile
  
  # If vtunejit=on, the v8vtune.gyp will be appended.
 Index: build/all.gyp
---- build/all.gyp.orig	2015-08-15 12:55:42.000000000 +0200
-+++ build/all.gyp	2015-08-16 01:38:33.373102442 +0200
+--- build/all.gyp.orig	2015-10-29 22:32:55.000000000 +0100
++++ build/all.gyp	2015-10-31 12:04:03.378973713 +0100
 @@ -8,10 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -34,9 +34,9 @@ Index: build/all.gyp
        'conditions': [
          ['component!="shared_library"', {
 Index: build/standalone.gypi
---- build/standalone.gypi.orig	2015-08-15 12:55:42.000000000 +0200
-+++ build/standalone.gypi	2015-08-16 01:39:01.503383595 +0200
-@@ -403,7 +403,7 @@
+--- build/standalone.gypi.orig	2015-10-29 22:32:55.000000000 +0100
++++ build/standalone.gypi	2015-10-31 12:04:03.378973713 +0100
+@@ -398,7 +398,7 @@
          # (defines are passed via the command line, and build systems rebuild
          # things when their commandline changes). Nothing should ever read this
          # define.
@@ -46,8 +46,8 @@ Index: build/standalone.gypi
            '-Wno-format-pedantic',
          ],
 Index: src/base/platform/platform-freebsd.cc
---- src/base/platform/platform-freebsd.cc.orig	2015-08-15 12:55:42.000000000 +0200
-+++ src/base/platform/platform-freebsd.cc	2015-08-16 01:38:33.373102442 +0200
+--- src/base/platform/platform-freebsd.cc.orig	2015-10-29 22:32:55.000000000 +0100
++++ src/base/platform/platform-freebsd.cc	2015-10-31 12:04:03.378973713 +0100
 @@ -8,6 +8,7 @@
  #include <pthread.h>
  #include <semaphore.h>
@@ -57,8 +57,8 @@ Index: src/base/platform/platform-freebsd.cc
  #include <sys/resource.h>
  #include <sys/time.h>
 Index: src/base/platform/platform-posix.cc
---- src/base/platform/platform-posix.cc.orig	2015-08-15 12:55:42.000000000 +0200
-+++ src/base/platform/platform-posix.cc	2015-08-16 01:38:33.373102442 +0200
+--- src/base/platform/platform-posix.cc.orig	2015-10-29 22:32:55.000000000 +0100
++++ src/base/platform/platform-posix.cc	2015-10-31 12:04:03.378973713 +0100
 @@ -26,6 +26,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
@@ -77,9 +77,33 @@ Index: src/base/platform/platform-posix.cc
  
  #include "src/base/lazy-instance.h"
  #include "src/base/macros.h"
+Index: src/log-utils.cc
+--- src/log-utils.cc.orig	2015-10-29 22:32:55.000000000 +0100
++++ src/log-utils.cc	2015-10-31 12:04:03.378973713 +0100
+@@ -2,6 +2,9 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++#include <stdio.h>
++#include <stdlib.h>
++
+ #include "src/log-utils.h"
+ 
+ #include "src/assert-scope.h"
+Index: src/log-utils.h
+--- src/log-utils.h.orig	2015-10-29 22:32:55.000000000 +0100
++++ src/log-utils.h	2015-10-31 12:04:03.378973713 +0100
+@@ -5,6 +5,7 @@
+ #ifndef V8_LOG_UTILS_H_
+ #define V8_LOG_UTILS_H_
+ 
++#include <stdarg.h>
+ #include "src/allocation.h"
+ #include "src/base/platform/mutex.h"
+ #include "src/flags.h"
 Index: tools/gyp/v8.gyp
---- tools/gyp/v8.gyp.orig	2015-08-15 12:55:42.000000000 +0200
-+++ tools/gyp/v8.gyp	2015-08-16 01:38:33.373102442 +0200
+--- tools/gyp/v8.gyp.orig	2015-10-29 22:32:55.000000000 +0100
++++ tools/gyp/v8.gyp	2015-10-31 12:04:03.378973713 +0100
 @@ -379,6 +379,9 @@
          '../../include/v8-version.h',
          '../../include/v8.h',

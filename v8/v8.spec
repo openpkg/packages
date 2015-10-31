@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      4.5.103.35
-Release:      20151013
+Version:      4.6.85.31
+Release:      20151031
 
 #   list of sources
 Source0:      https://github.com/v8/v8-git-mirror/archive/%{version}.tar.gz
@@ -64,8 +64,8 @@ PreReq:       libexecinfo
 
 %build
     %{l_shtool} subst -e 's;build/gyp/gyp;gyp;g' Makefile
-    CC="%{l_cc} %{l_cflags -O} -I`pwd`/src %{l_cppflags}" \
-    CXX="%{l_cxx} %{l_cxxflags -O} -I`pwd`/src %{l_cppflags}" \
+    CC="%{l_cc} %{l_cflags -O} -I`pwd` %{l_cppflags}" \
+    CXX="%{l_cxx} %{l_cxxflags -O} -I`pwd` %{l_cppflags}" \
     %{l_make} %{l_mflags} \
         native \
         snapshot=off \
