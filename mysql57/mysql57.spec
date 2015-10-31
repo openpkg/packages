@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   5.7
-%define       V_minor   8
+%define       V_minor   9
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150818
+Release:      20151031
 
 #   package options
 %option       with_server      yes
@@ -53,7 +53,7 @@ Release:      20150818
 %option       with_collation   utf8_unicode_ci
 
 #   list of sources
-Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}-rc.tar.gz
+Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
 Source1:      my.cnf
 Source2:      my.pwd
 Source3:      rc.mysql
@@ -83,7 +83,7 @@ Provides:     mysql = %{version}-%{release}
     }
 
 %prep
-    %setup -q -n mysql-%{V_mysql}-rc
+    %setup -q -n mysql-%{V_mysql}
     %patch -p0
 
 %build
@@ -104,7 +104,7 @@ Provides:     mysql = %{version}-%{release}
         -DCMAKE_C_COMPILER="%{l_cc}" \
         -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/../include -I`pwd`/../extra/yassl/include %{l_cppflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/../extra/yassl/include %{l_cppflags}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/../extra/yassl/include -I`pwd`/include %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DFORCE_UNSUPPORTED_COMPILER=ON \

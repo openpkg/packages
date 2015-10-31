@@ -1,11 +1,11 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2015-07-20 14:25:08.000000000 +0200
-+++ CMakeLists.txt	2015-08-17 13:46:11.383207771 +0200
-@@ -524,12 +524,10 @@
+--- CMakeLists.txt.orig	2015-10-12 08:21:33.000000000 +0200
++++ CMakeLists.txt	2015-10-28 23:44:39.778892567 +0100
+@@ -577,12 +577,10 @@
  ENDIF()
  
  IF(NOT WITHOUT_SERVER)
--  ADD_SUBDIRECTORY(tests)
+-  ADD_SUBDIRECTORY(testclients)
    ADD_SUBDIRECTORY(sql)
    OPTION (WITH_EMBEDDED_SERVER "Compile MySQL with embedded server" OFF)
    IF(WITH_EMBEDDED_SERVER) 
@@ -14,7 +14,7 @@ Index: CMakeLists.txt
    ENDIF(WITH_EMBEDDED_SERVER)
  ENDIF()
  
-@@ -538,16 +536,9 @@
+@@ -591,16 +589,9 @@
  ADD_SUBDIRECTORY(scripts)
  
  IF(NOT WITHOUT_SERVER)
@@ -31,7 +31,7 @@ Index: CMakeLists.txt
  ENDIF()
  
  INCLUDE(cmake/abi_check.cmake)
-@@ -594,6 +585,7 @@
+@@ -647,6 +638,7 @@
  #
  # RPM installs documentation directly from the source tree
  #
@@ -39,7 +39,7 @@ Index: CMakeLists.txt
  IF(NOT INSTALL_LAYOUT MATCHES "RPM")
    INSTALL(FILES COPYING LICENSE.mysql 
    DESTINATION ${INSTALL_DOCREADMEDIR} 
-@@ -620,6 +612,7 @@
+@@ -673,6 +665,7 @@
      PATTERN "sp-imp-spec.txt" EXCLUDE
    )
  ENDIF()
@@ -47,24 +47,9 @@ Index: CMakeLists.txt
  
  INCLUDE(CPack)
  
-Index: cmake/boost.cmake
---- cmake/boost.cmake.orig	2015-07-20 14:25:07.000000000 +0200
-+++ cmake/boost.cmake	2015-08-17 13:46:11.383207771 +0200
-@@ -252,9 +252,9 @@
-   COULD_NOT_FIND_BOOST()
- ENDIF()
- 
--IF(NOT BOOST_MINOR_VERSION EQUAL 58)
-+IF(NOT BOOST_MINOR_VERSION EQUAL 59)
-   MESSAGE(WARNING "Boost minor version found is ${BOOST_MINOR_VERSION} "
--    "we need 58"
-+    "we need 59"
-     )
-   COULD_NOT_FIND_BOOST()
- ENDIF()
 Index: cmake/plugin.cmake
---- cmake/plugin.cmake.orig	2015-07-20 14:25:07.000000000 +0200
-+++ cmake/plugin.cmake	2015-08-17 13:46:11.383207771 +0200
+--- cmake/plugin.cmake.orig	2015-10-12 08:21:33.000000000 +0200
++++ cmake/plugin.cmake	2015-10-28 23:44:09.448983388 +0100
 @@ -236,9 +236,6 @@
      MYSQL_INSTALL_TARGETS(${target}
        DESTINATION ${INSTALL_PLUGINDIR}
@@ -76,8 +61,8 @@ Index: cmake/plugin.cmake
      FILE(APPEND ${CMAKE_BINARY_DIR}/support-files/plugins.files
              "%attr(755, root, root) %{_prefix}/${INSTALL_PLUGINDIR}/${ARG_MODULE_OUTPUT_NAME}.so\n"
 Index: include/my_compare.h
---- include/my_compare.h.orig	2015-07-20 14:25:08.000000000 +0200
-+++ include/my_compare.h	2015-08-17 13:46:11.383207771 +0200
+--- include/my_compare.h.orig	2015-10-12 08:21:33.000000000 +0200
++++ include/my_compare.h	2015-10-28 23:44:09.448983388 +0100
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -88,8 +73,8 @@ Index: include/my_compare.h
  
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/myisam.h
---- include/myisam.h.orig	2015-07-20 14:25:08.000000000 +0200
-+++ include/myisam.h	2015-08-17 13:46:11.383207771 +0200
+--- include/myisam.h.orig	2015-10-12 08:21:33.000000000 +0200
++++ include/myisam.h	2015-10-28 23:44:09.448983388 +0100
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -100,8 +85,8 @@ Index: include/myisam.h
  
  #define MI_MAX_KEY_BUFF  (MI_MAX_KEY_LENGTH+MI_MAX_KEY_SEG*6+8+8)
 Index: man/CMakeLists.txt
---- man/CMakeLists.txt.orig	2015-07-20 14:25:10.000000000 +0200
-+++ man/CMakeLists.txt	2015-08-17 13:46:11.393133474 +0200
+--- man/CMakeLists.txt.orig	2015-10-12 08:21:33.000000000 +0200
++++ man/CMakeLists.txt	2015-10-28 23:44:09.448983388 +0100
 @@ -15,8 +15,6 @@
  
  # Copy man pages
@@ -112,8 +97,8 @@ Index: man/CMakeLists.txt
  FILE(GLOB MAN8_NDB ndb*.8)
  IF(MAN1_FILES)
 Index: mysys_ssl/my_default.cc
---- mysys_ssl/my_default.cc.orig	2015-07-20 14:25:08.000000000 +0200
-+++ mysys_ssl/my_default.cc	2015-08-17 13:46:11.393133474 +0200
+--- mysys_ssl/my_default.cc.orig	2015-10-12 08:21:33.000000000 +0200
++++ mysys_ssl/my_default.cc	2015-10-28 23:44:09.448983388 +0100
 @@ -122,7 +122,7 @@
  
  /* Which directories are searched for options (and in which order) */
@@ -133,8 +118,8 @@ Index: mysys_ssl/my_default.cc
      Ignore .mylogin.cnf file if not exclusively readable/writable
      by current user.
 Index: plugin/password_validation/validate_password.cc
---- plugin/password_validation/validate_password.cc.orig	2015-07-20 14:25:08.000000000 +0200
-+++ plugin/password_validation/validate_password.cc	2015-08-17 13:46:11.393133474 +0200
+--- plugin/password_validation/validate_password.cc.orig	2015-10-12 08:21:33.000000000 +0200
++++ plugin/password_validation/validate_password.cc	2015-10-28 23:44:09.448983388 +0100
 @@ -18,6 +18,8 @@
  #include <mysql/plugin_validate_password.h>
  #include <mysql/service_my_plugin_log.h>
@@ -145,8 +130,8 @@ Index: plugin/password_validation/validate_password.cc
  #include <iostream>
  #include <fstream>
 Index: sql/share/CMakeLists.txt
---- sql/share/CMakeLists.txt.orig	2015-07-20 14:25:10.000000000 +0200
-+++ sql/share/CMakeLists.txt	2015-08-17 13:46:38.434121923 +0200
+--- sql/share/CMakeLists.txt.orig	2015-10-12 08:21:35.000000000 +0200
++++ sql/share/CMakeLists.txt	2015-10-28 23:44:09.448983388 +0100
 @@ -14,30 +14,7 @@
  # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
  
@@ -179,9 +164,9 @@ Index: sql/share/CMakeLists.txt
  
  SET(files 
 Index: sql/sql_view.cc
---- sql/sql_view.cc.orig	2015-07-20 14:25:10.000000000 +0200
-+++ sql/sql_view.cc	2015-08-17 13:46:11.393133474 +0200
-@@ -794,46 +794,46 @@
+--- sql/sql_view.cc.orig	2015-10-12 08:21:35.000000000 +0200
++++ sql/sql_view.cc	2015-10-28 23:44:09.448983388 +0100
+@@ -768,46 +768,46 @@
  */
  static File_option view_parameters[]=
  {{{ C_STRING_WITH_LEN("query")},
@@ -243,9 +228,9 @@ Index: sql/sql_view.cc
   {{NullS, 0},			0,
    FILE_OPTIONS_STRING}
 Index: sql/sys_vars.cc
---- sql/sys_vars.cc.orig	2015-07-20 14:25:09.000000000 +0200
-+++ sql/sys_vars.cc	2015-08-17 13:46:11.393133474 +0200
-@@ -1684,7 +1684,7 @@
+--- sql/sys_vars.cc.orig	2015-10-12 08:21:35.000000000 +0200
++++ sql/sys_vars.cc	2015-10-28 23:44:09.448983388 +0100
+@@ -1734,7 +1734,7 @@
         "connection before closing it",
         SESSION_VAR(net_interactive_timeout),
         CMD_LINE(REQUIRED_ARG),
@@ -254,7 +239,7 @@ Index: sql/sys_vars.cc
  
  static Sys_var_ulong Sys_join_buffer_size(
         "join_buffer_size",
-@@ -2512,7 +2512,7 @@
+@@ -2562,7 +2562,7 @@
         "Number of seconds to wait for more data from a connection before "
         "aborting the read",
         SESSION_VAR(net_read_timeout), CMD_LINE(REQUIRED_ARG),
@@ -263,7 +248,7 @@ Index: sql/sys_vars.cc
         NO_MUTEX_GUARD, NOT_IN_BINLOG, ON_CHECK(0),
         ON_UPDATE(fix_net_read_timeout));
  
-@@ -2528,7 +2528,7 @@
+@@ -2578,7 +2578,7 @@
         "Number of seconds to wait for a block to be written to a connection "
         "before aborting the write",
         SESSION_VAR(net_write_timeout), CMD_LINE(REQUIRED_ARG),
@@ -272,7 +257,7 @@ Index: sql/sys_vars.cc
         NO_MUTEX_GUARD, NOT_IN_BINLOG, ON_CHECK(0),
         ON_UPDATE(fix_net_write_timeout));
  
-@@ -3957,7 +3957,7 @@
+@@ -4021,7 +4021,7 @@
         "The number of seconds the server waits for activity on a "
         "connection before closing it",
         SESSION_VAR(net_wait_timeout), CMD_LINE(REQUIRED_ARG),
@@ -281,3 +266,54 @@ Index: sql/sys_vars.cc
         DEFAULT(NET_WAIT_TIMEOUT), BLOCK_SIZE(1));
  
  static Sys_var_plugin Sys_default_storage_engine(
+Index: include/my_global.h
+--- include/my_global.h.orig	2015-10-12 08:21:33.000000000 +0200
++++ include/my_global.h	2015-10-28 23:50:41.839027933 +0100
+@@ -662,7 +662,7 @@
+ }
+ #endif /* _WIN32 */
+ 
+-#ifndef HAVE_STRUCT_TIMESPEC /* Windows before VS2015 */
++#if !defined(HAVE_STRUCT_TIMESPEC) && !defined(__FreeBSD__) /* Windows before VS2015 */
+ /*
+   Declare a union to make sure FILETIME is properly aligned
+   so it can be used directly as a 64 bit value. The value
+@@ -687,7 +687,7 @@
+ 
+ static inline void set_timespec_nsec(struct timespec *abstime, ulonglong nsec)
+ {
+-#ifdef HAVE_STRUCT_TIMESPEC
++#if defined(HAVE_STRUCT_TIMESPEC) || defined(__FreeBSD__)
+   ulonglong now= my_getsystime() + (nsec / 100);
+   ulonglong tv_sec= now / 10000000ULL;
+ #if SIZEOF_TIME_T < SIZEOF_LONG_LONG
+@@ -723,7 +723,7 @@
+ */
+ static inline int cmp_timespec(struct timespec *ts1, struct timespec *ts2)
+ {
+-#ifdef HAVE_STRUCT_TIMESPEC
++#if defined(HAVE_STRUCT_TIMESPEC) || defined(__FreeBSD__)
+   if (ts1->tv_sec > ts2->tv_sec ||
+       (ts1->tv_sec == ts2->tv_sec && ts1->tv_nsec > ts2->tv_nsec))
+     return 1;
+@@ -741,7 +741,7 @@
+ 
+ static inline ulonglong diff_timespec(struct timespec *ts1, struct timespec *ts2)
+ {
+-#ifdef HAVE_STRUCT_TIMESPEC
++#if defined(HAVE_STRUCT_TIMESPEC) || defined(__FreeBSD__)
+   return (ts1->tv_sec - ts2->tv_sec) * 1000000000ULL +
+     ts1->tv_nsec - ts2->tv_nsec;
+ #else
+Index: include/my_thread_os_id.h
+--- include/my_thread_os_id.h.orig	2015-10-12 08:21:33.000000000 +0200
++++ include/my_thread_os_id.h	2015-10-31 17:31:03.541293434 +0100
+@@ -76,7 +76,7 @@
+ #else
+ #ifdef HAVE_INTEGER_PTHREAD_SELF
+   /* Unknown platform, fallback. */
+-  return pthread_self();
++  return (my_thread_os_id_t)pthread_self();
+ #else
+   /* Feature not available. */
+   return 0;
