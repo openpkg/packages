@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     2.6.7
-%define       V_tarball  2.6.7
+%define       V_opkg     2.7.0
+%define       V_tarball  2.7.0
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20150827
+Release:      20151031
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -84,10 +84,10 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
     #   to all sub-directory build processes of ArangoDB
     mkdir tool
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/cc %{l_cflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/cc -std=gnu11 %{l_cflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
     ) >tool/cc
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/c++ %{l_cxxflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/c++ -std=gnu++14 %{l_cxxflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
     ) >tool/c++
     chmod a+x tool/*
     PATH=`pwd`/tool:$PATH
