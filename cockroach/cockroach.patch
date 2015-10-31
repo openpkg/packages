@@ -1,6 +1,6 @@
 Index: src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh
---- src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh.orig	2015-09-11 20:51:08.000000000 +0200
-+++ src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh	2015-09-11 21:56:20.576386231 +0200
+--- src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh.orig	2015-10-31 20:41:39.000000000 +0100
++++ src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh	2015-10-31 23:27:03.398958374 +0100
 @@ -200,13 +200,6 @@
    fail "Unsupported system: $(uname)"
  fi
@@ -16,21 +16,21 @@ Index: src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-pro
  
  TARGET_FILE=target/protoc.exe
 Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh
---- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2015-09-11 20:51:11.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2015-09-11 22:11:39.215822598 +0200
-@@ -119,7 +119,7 @@
+--- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2015-10-31 20:41:43.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2015-10-31 23:27:03.398958374 +0100
+@@ -124,7 +124,7 @@
  EXEC_LDFLAGS+=" $LIBUNWIND"
  EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
  
 -PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lgcc -lstdc++"
 +PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lstdc++"
  
- EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $GFLAGS_LIBS"
+ EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
  
 Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
---- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2015-09-11 20:51:11.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2015-09-11 21:56:20.576386231 +0200
-@@ -18,14 +18,14 @@
+--- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2015-10-31 20:41:43.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2015-10-31 23:27:03.398958374 +0100
+@@ -25,14 +25,14 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
    #endif
@@ -48,24 +48,24 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2015-09-11 20:51:11.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2015-09-11 21:56:20.576386231 +0200
-@@ -74,6 +74,11 @@
- #define POSIX_FADV_DONTNEED 4 /* [MC1] dont need these pages */
- #endif
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2015-10-31 23:27:03.398958000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2015-10-31 23:28:05.899064812 +0100
+@@ -45,6 +45,11 @@
+ #include "util/thread_status_updater.h"
+ #include "util/thread_status_util.h"
  
 +#if defined(OS_FREEBSD) || defined(__FreeBSD__)
 +#define fdatasync      fsync
 +#define fread_unlocked fread
 +#endif
 +
- // This is only set from db_stress.cc and for testing only.
- // If non-zero, kill at various points in source code with probability 1/this
- int rocksdb_kill_odds = 0;
+ // Get nano time includes
+ #if defined(OS_LINUX) || defined(OS_FREEBSD)
+ #elif defined(__MACH__)
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2015-09-11 20:51:11.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2015-09-11 21:56:20.576386231 +0200
-@@ -75,7 +75,7 @@
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2015-10-31 20:41:43.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2015-10-31 23:27:03.398958374 +0100
+@@ -78,7 +78,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
    size_t endchar;
@@ -74,7 +74,7 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
    uint64_t num = std::stoull(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -113,7 +113,7 @@
+@@ -116,7 +116,7 @@
  
  int ParseInt(const std::string& value) {
    size_t endchar;
@@ -83,7 +83,7 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
    int num = std::stoi(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -135,7 +135,7 @@
+@@ -138,7 +138,7 @@
  }
  
  double ParseDouble(const std::string& value) {
@@ -93,9 +93,9 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
---- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2015-09-11 20:51:11.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2015-09-11 21:56:20.576386231 +0200
-@@ -14,15 +14,9 @@
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2015-10-31 20:41:43.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2015-10-31 23:27:03.398958374 +0100
+@@ -16,15 +16,9 @@
  
  template <typename T>
  inline std::string ToString(T value) {
