@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20151031
+Release:      20151101
 
 #   package options
 %option       with_icu   no
@@ -66,7 +66,7 @@ Provides:     node = %{version}
     JavaScript virtual machine version 4.5.103.35.
 
 %track
-    prog node = {
+    prog node4 = {
         version   = %{V_dist}
         url       = https://nodejs.org/download/release/
         regex     = v(__VER__)/
