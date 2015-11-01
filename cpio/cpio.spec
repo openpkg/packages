@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      2.11
-Release:      20130105
+Version:      2.12
+Release:      20151101
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
+Source0:      http://ftp.gnu.org/gnu/cpio/cpio-%{version}.tar.gz
 Patch0:       cpio.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog cpio = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/pub/gnu/cpio/
+        url       = http://ftp.gnu.org/gnu/cpio/
         regex     = cpio-(__VER__)\.tar\.gz
     }
 
@@ -74,8 +74,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/locale
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/mt.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/rmt.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/cpio/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
