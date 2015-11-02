@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_real  6.4.3
-%define       V_dist  643
+%define       V_real  6.4.4
+%define       V_dist  644
 
 #   package information
 Name:         spin
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Freeware
 Version:      %{V_real}
-Release:      20141217
+Release:      20151102
 
 #   list of sources
 Source0:      http://spinroot.com/spin/Src/spin%{V_dist}.tar.gz
