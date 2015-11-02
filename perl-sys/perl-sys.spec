@@ -26,7 +26,7 @@
 %define       V_unix_syslog         1.1
 %define       V_archive_tar         2.04
 %define       V_archive_zip         1.31_04
-%define       V_archive_cpio        0.09
+%define       V_archive_cpio        0.10
 %define       V_expect              1.21
 %define       V_storable            2.51
 %define       V_ipc_sharelite       0.17
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150922
+Release:      20151102
 
 #   package options
 %option       with_pam   no
