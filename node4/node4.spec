@@ -48,7 +48,7 @@ Source1:      node.c
 Patch0:       node4.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, python
+BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc >= 5.2, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl, libexecinfo, zlib
 PreReq:       openssl, libexecinfo, zlib
