@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20151106
+Release:      20151107
 
 #   package options
 %option       with_icu   no
@@ -49,8 +49,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc >= 5.2, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  openssl, libexecinfo, zlib
-PreReq:       openssl, libexecinfo, zlib
+BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib
+PreReq:       openssl >= 1.0.2, libexecinfo, zlib
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
