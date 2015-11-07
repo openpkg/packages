@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150520
+Release:      20151107
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}.%{V_minor}.tar.gz
 Patch0:       libuuid.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, make
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     This is a library for generating DCE 1.1 compliant Universally
@@ -84,6 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/include/e2fs/uuid \
         $RPM_BUILD_ROOT%{l_prefix}/lib/e2fs \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
     %{l_shtool} install -c -s -m 755 \
@@ -97,6 +98,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
         lib/uuid/uuid.h $RPM_BUILD_ROOT%{l_prefix}/include/e2fs/uuid/
     %{l_shtool} install -c -m 644 \
         lib/uuid/libuuid.a $RPM_BUILD_ROOT%{l_prefix}/lib/e2fs/
+    %{l_shtool} install -c -m 644 \
+        lib/uuid/uuid.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/libuuid.pc
     for man in lib/uuid/*.3.in; do
         basename=`echo $man | sed -e 's;^.*/\([^/]*\)\.in$;\1;'`
         %{l_shtool} install -c -m 644 \

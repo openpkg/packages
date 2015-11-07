@@ -9,3 +9,16 @@ Index: lib/uuid/gen_uuid.c
  #include <sys/types.h>
  #ifdef HAVE_SYS_TIME_H
  #include <sys/time.h>
+Index: lib/uuid/uuid.pc.in
+--- lib/uuid/uuid.pc.in.orig	2014-06-25 21:19:40.000000000 +0200
++++ lib/uuid/uuid.pc.in	2015-11-07 23:03:12.919859817 +0100
+@@ -1,7 +1,7 @@
+ prefix=@prefix@
+ exec_prefix=@exec_prefix@
+-libdir=@libdir@
+-includedir=@includedir@
++libdir=@libdir@/e2fs
++includedir=@includedir@/e2fs
+ 
+ Name: uuid
+ Description: Universally unique id library
