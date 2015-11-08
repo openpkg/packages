@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      1.6.1
-Release:      20151107
+Release:      20151108
 
 #   list of sources
 Source0:      http://znc.in/releases/znc-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       openssl, zlib, icu
     prog znc = {
         version   = %{version}
         url       = http://wiki.znc.in/ZNC
-        regex     = znc-(__VER__)\.tar\.gz
+        regex     = znc-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
