@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL/LGPL
 Version:      0.94
-Release:      20151107
+Release:      20151108
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/msitools/%{version}/msitools-%{version}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       libuuid, glib, gcab
     prog msitools = {
         version   = %{version}
         url       = http://ftp.gnome.org/pub/GNOME/sources/msitools/
-        regex     = (\d+.\d+)/
+        regex     = ([01]\.\d\d)/
     }
 
 %prep
