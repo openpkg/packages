@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE npm-check-updates.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/npm-check-updates
     cp -rp \
-        node_modules/npm-check-updates/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/npm-check-updates/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
