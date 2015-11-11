@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_svgicons2svgfont      2.0.2
-%define       V_svgicons2svgfont_snap 20150611
+%define       V_svgicons2svgfont      3.2.0
+%define       V_svgicons2svgfont_snap 20151111
 
 #   package information
 Name:         svgicons2svgfont
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svgicons2svgfont}
-Release:      20150611
+Release:      20151111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svgicons2svgfont/svgicons2svgfont-%{V_svgicons2svgfont}-%{V_svgicons2svgfont_snap}.tar.xz
