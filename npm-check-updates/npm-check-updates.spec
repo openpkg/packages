@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_npm_check_updates      2.3.4
-%define       V_npm_check_updates_snap 20151108
+%define       V_npm_check_updates      2.4.1
+%define       V_npm_check_updates_snap 20151111
 
 #   package information
 Name:         npm-check-updates
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm_check_updates}
-Release:      20151108
+Release:      20151111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/npm-check-updates/npm-check-updates-%{V_npm_check_updates}-%{V_npm_check_updates_snap}.tar.gz
