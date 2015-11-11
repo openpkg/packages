@@ -1,6 +1,6 @@
 Index: RRDTool-OO-0.36/Makefile.PL
 --- RRDTool-OO-0.36/Makefile.PL.orig	2014-05-07 08:37:16.000000000 +0200
-+++ RRDTool-OO-0.36/Makefile.PL	2015-06-05 10:22:52.711155410 +0200
++++ RRDTool-OO-0.36/Makefile.PL	2015-11-11 08:47:18.368897880 +0100
 @@ -10,52 +10,12 @@
      }
  };
@@ -56,7 +56,7 @@ Index: RRDTool-OO-0.36/Makefile.PL
                           }, # e.g., Module::Name => 1.1
 Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
 --- RRDTool-OO-0.36/lib/RRDTool/OO.pm.orig	2015-05-13 08:21:50.000000000 +0200
-+++ RRDTool-OO-0.36/lib/RRDTool/OO.pm	2015-06-05 10:22:52.711155410 +0200
++++ RRDTool-OO-0.36/lib/RRDTool/OO.pm	2015-11-11 08:47:18.368897880 +0100
 @@ -7,7 +7,6 @@
  use RRDs;
  use Storable;
@@ -84,14 +84,14 @@ Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
              }
          }
 Index: bindings/perl-shared/Makefile.PL
---- bindings/perl-shared/Makefile.PL.orig	2015-04-20 16:12:18.000000000 +0200
-+++ bindings/perl-shared/Makefile.PL	2015-06-05 10:23:44.971339036 +0200
+--- bindings/perl-shared/Makefile.PL.orig	2015-11-11 08:47:18.368897000 +0100
++++ bindings/perl-shared/Makefile.PL	2015-11-11 08:48:51.119396407 +0100
 @@ -27,47 +27,19 @@
  		) : ()
  	);
  }else{
--	my $TOP_SRCDIR = $ENV{'ABS_TOP_SRCDIR'} || '../../..';
--	my $TOP_BUILDDIR = $ENV{'ABS_TOP_BUILDDIR'} || '../../..';
+-	my $TOP_SRCDIR = $ENV{'ABS_TOP_SRCDIR'} || '../..';
+-	my $TOP_BUILDDIR = $ENV{'ABS_TOP_BUILDDIR'} || '../..';
 -	my $SRCDIR = $ENV{'ABS_SRCDIR'} || '.';
 -	# if the last argument when calling Makefile.PL is RPATH=/... and ... is the
 -	# path to librrd.so then the Makefile will be written such that RRDs.so knows
@@ -139,11 +139,11 @@ Index: bindings/perl-shared/Makefile.PL
  }
  
 Index: bindings/python/setup.py
---- bindings/python/setup.py.orig	2015-04-20 16:12:18.000000000 +0200
-+++ bindings/python/setup.py	2015-06-05 10:22:52.711155410 +0200
+--- bindings/python/setup.py.orig	2015-11-10 16:07:11.000000000 +0100
++++ bindings/python/setup.py	2015-11-11 08:47:18.368897880 +0100
 @@ -51,7 +51,7 @@
            Extension(
-             "rrdtoolmodule",
+             "rrdtool",
              ["rrdtoolmodule.c"],
 -            libraries=['rrd'],
 +            libraries=['rrd', 'freetype', 'art_lgpl', 'png', 'z'],
@@ -151,9 +151,9 @@ Index: bindings/python/setup.py
              include_dirs=[ os.path.join(TOP_BUILDDIR, 'src'),
                             os.path.join(TOP_SRCDIR, 'src') ],
 Index: configure
---- configure.orig	2015-04-30 10:15:16.000000000 +0200
-+++ configure	2015-06-05 10:22:52.721118059 +0200
-@@ -19353,7 +19353,7 @@
+--- configure.orig	2015-11-10 17:59:23.000000000 +0100
++++ configure	2015-11-11 08:47:18.378899221 +0100
+@@ -19448,7 +19448,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -162,7 +162,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -19387,7 +19387,7 @@
+@@ -19482,7 +19482,7 @@
  
      ac_fn_c_check_header_mongrel "$LINENO" "glib.h" "ac_cv_header_glib_h" "$ac_includes_default"
  if test "x$ac_cv_header_glib_h" = xyes; then :
@@ -171,7 +171,7 @@ Index: configure
  fi
  
  
-@@ -19450,7 +19450,7 @@
+@@ -19545,7 +19545,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -180,7 +180,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -19857,7 +19857,7 @@
+@@ -20186,7 +20186,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -189,7 +189,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -19891,7 +19891,7 @@
+@@ -20220,7 +20220,7 @@
  
      ac_fn_c_check_header_mongrel "$LINENO" "pango/pango.h" "ac_cv_header_pango_pango_h" "$ac_includes_default"
  if test "x$ac_cv_header_pango_pango_h" = xyes; then :
@@ -198,7 +198,7 @@ Index: configure
  fi
  
  
-@@ -19954,7 +19954,7 @@
+@@ -20283,7 +20283,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -207,7 +207,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -21587,9 +21587,9 @@
+@@ -21925,9 +21925,9 @@
  $as_echo_n "checking for headers required to compile python extensions... " >&6; }
  py_prefix=`$PYTHON -c "import sys; print sys.prefix"`
  py_exec_prefix=`$PYTHON -c "import sys; print sys.exec_prefix"`
@@ -220,8 +220,8 @@ Index: configure
  
  save_CPPFLAGS="$CPPFLAGS"
 Index: src/rrd_open.c
---- src/rrd_open.c.orig	2015-05-01 10:45:47.000000000 +0200
-+++ src/rrd_open.c	2015-06-05 10:22:52.721118059 +0200
+--- src/rrd_open.c.orig	2015-11-10 18:15:19.000000000 +0100
++++ src/rrd_open.c	2015-11-11 08:47:18.378899221 +0100
 @@ -361,7 +361,7 @@
  #endif
      if (rdwr & RRD_CREAT)
