@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20151023
-%define       V_dist  20151023
+%define       V_opkg  20151114
+%define       V_dist  20151114
 
 #   package information
 Name:         asciinema
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      %{V_opkg}
-Release:      20151023
+Release:      20151114
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/asciinema/asciinema-%{V_dist}.tar.xz
