@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      0.9.0
-Release:      20150910
+Release:      20151114
 
 #   list of sources
 Source0:      https://github.com/pegjs/pegjs/archive/v%{version}.tar.gz
