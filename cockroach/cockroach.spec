@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20151113
-%define       V_cockroach_snap 20151113
+%define       V_cockroach_base 20151115
+%define       V_cockroach_snap 20151115
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_cockroach_base}
-Release:      20151114
+Release:      20151115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     transactional and consistent key/value store. The primary design
     goals are support for ACID transactions, horizontal scalability,
     and survivability, hence the name. CockroachDB implements a
-    Raft consensus algorithm for consistency. It aims to tolerate
+    RAFT consensus algorithm for consistency. It aims to tolerate
     disk, machine, rack, and even datacenter failures with minimal
     latency disruption and no manual intervention. CockroachDB nodes
     (RoachNodes) are symmetric; a design goal is homogenous deployment
@@ -75,6 +75,17 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %patch -p0
 
 %build
+    #   silence warnings
+    flags="-Wno-deprecated-declarations"
+    mkdir tool
+    for tool in gcc g++ c%{l_nil}c c++; do
+        ( echo "#!/bin/sh"
+          echo "exec %{l_prefix}/bin/$tool $flags \${1+\"\$@\"}"
+        ) >tool/$tool
+        chmod a+x tool/$tool
+    done
+    PATH="`pwd`/tool:$PATH"
+
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/cockroachdb/cockroach
