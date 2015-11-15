@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  0.13.0
-%define       V_snap  20151114
+%define       V_snap  20151115
 
 #   package information
 Name:         emqttd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20151114
+Release:      20151115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/emqttd/emqttd-%{V_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %track
     prog emqttd = {
-        version   = %{version}
+        version   = %{V_snap}
         url       = http://download.openpkg.org/components/versioned/emqttd/
         regex     = emqttd-(__VER__)\.tar\.xz
     }
