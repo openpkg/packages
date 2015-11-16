@@ -25,6 +25,7 @@
 %define       V_opkg        2.0.0
 %define       V_dist        2.0.0
 %define       V_httpbasic   1.5.1
+%define       V_sql         2.0.1
 
 #   package information
 Name:         elasticsearch
@@ -37,19 +38,20 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20151030
+Release:      20151116
 
 #   list of sources
 Source0:      https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/%{V_dist}/elasticsearch-%{V_dist}.tar.gz
 Source1:      https://github.com/Asquera/elasticsearch-http-basic/releases/download/v%{V_httpbasic}/elasticsearch-http-basic-%{V_httpbasic}.jar
-Source2:      rc.elasticsearch
-Source3:      elasticsearch.yml
-Source4:      logging.yml
+Source2:      https://github.com/NLPchina/elasticsearch-sql/releases/download/%{V_sql}/elasticsearch-sql-%{V_sql}.zip
+Source3:      rc.elasticsearch
+Source4:      elasticsearch.yml
+Source5:      logging.yml
 Patch0:       elasticsearch.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
+BuildPreReq:  OpenPKG, openpkg >= 20140101, infozip
+PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, apg, curl
 
 %description
     Elasticsearch is a powerful distributed RESTful Indexing and Search
@@ -65,6 +67,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
         version   = %{V_httpbasic}
         url       = https://github.com/Asquera/elasticsearch-http-basic/releases
         regex     = elasticsearch-http-basic-(__VER__)\.jar
+    }
+    prog elasticsearch:sql = {
+        version   = %{V_sql}
+        url       = https://github.com/NLPchina/elasticsearch-sql/releases
+        regex     = elasticsearch-sql-(__VER__)\.zip
     }
 
 %prep
@@ -85,6 +92,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
         $RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/mapper-attachments \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/log \
@@ -107,6 +115,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
     %{l_shtool} install -c -m 644 \
         %{SOURCE elasticsearch-http-basic-%{V_httpbasic}.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE elasticsearch-sql-%{V_sql}.zip} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
