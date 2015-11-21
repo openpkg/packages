@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      6.47
-Release:      20150830
+Version:      7.00
+Release:      20151121
 
 #   list of sources
 Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
@@ -82,8 +82,8 @@ PreReq:       python, libpcap, openssl, pcre
     ) >config.cache
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O} $cppflags" \
-    CXXFLAGS="%{l_cxxflags -O} $cppflags" \
+    CFLAGS="%{l_cflags -O} -Wno-sign-compare $cppflags" \
+    CXXFLAGS="%{l_cxxflags -O} -Wno-sign-compare $cppflags" \
     CPPFLAGS="$cppflags" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
