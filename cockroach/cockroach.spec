@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20151115
-%define       V_cockroach_snap 20151115
+%define       V_cockroach_base 20151121
+%define       V_cockroach_snap 20151121
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_cockroach_base}
-Release:      20151115
+Release:      20151122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
