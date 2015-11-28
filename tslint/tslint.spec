@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tslint      2.5.1
-%define       V_tslint_snap 20151031
+%define       V_tslint      3.0.0
+%define       V_tslint_snap 20151128
 
 #   package information
 Name:         tslint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_tslint}
-Release:      20151031
+Release:      20151128
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tslint/tslint-%{V_tslint}-%{V_tslint_snap}.tar.gz
@@ -70,11 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE tslint.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/tslint
     rm -rf node_modules/tslint/node_modules/optimist/test
+    rm -rf node_modules/tslint/.tscache
     cp -rp \
-        node_modules/tslint/package.json \
-        node_modules/tslint/bin \
-        node_modules/tslint/lib \
-        node_modules/tslint/node_modules \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/tslint/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
