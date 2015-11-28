@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.1.2
-%define       V_dist  20151111
+%define       V_dist  20151128
 
 #   package information
 Name:         otto
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20151111
+Release:      20151128
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/otto/otto-%{V_dist}.tar.xz
