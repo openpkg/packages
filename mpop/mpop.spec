@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.2.2
-Release:      20150212
+Version:      1.2.3
+Release:      20151128
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mpop/mpop-%{version}.tar.xz
+Source0:      http://download.sourceforge.net/mpop/mpop-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
