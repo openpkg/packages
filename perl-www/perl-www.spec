@@ -89,7 +89,7 @@
 %define       V_www_scraper                           3.05
 %define       V_web_scraper                           0.38
 %define       V_net_oauth                             0.28
-%define       V_net_oauth_simple                      1.5
+%define       V_net_oauth_simple                      1.7
 %define       V_http_message                          6.06
 %define       V_http_negotiate                        6.01
 %define       V_http_date                             6.02
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20151017
+Release:      20151201
 
 #   package options
 %option       with_curl  no
