@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL/LGPL
-Version:      0.94
-Release:      20151108
+Version:      0.95
+Release:      20151202
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/msitools/%{version}/msitools-%{version}.tar.xz
