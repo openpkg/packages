@@ -1,13 +1,12 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2015-04-07 08:56:02.890535000 +0200
-+++ src/Makefile.in	2015-04-07 08:57:50.990550663 +0200
-@@ -355,8 +355,7 @@
- @ENABLE_SPDY_TRUE@@HAVE_OPENSSL_TRUE@microspdy = microspdy \
- @ENABLE_SPDY_TRUE@@HAVE_OPENSSL_TRUE@	$(am__append_1) testspdy
- #endif
--SUBDIRS = include platform microhttpd $(microspdy) $(curltests) \
--	$(zzuftests) . $(am__append_2)
-+SUBDIRS = include platform microhttpd $(microspdy) .
+--- src/Makefile.in.orig	2015-12-05 10:00:17.718963000 +0100
++++ src/Makefile.in	2015-12-05 10:00:53.888899003 +0100
+@@ -351,7 +351,7 @@
+ # This Makefile.am is in the public domain
+ @HAVE_CURL_TRUE@curltests = testcurl
+ @HAVE_CURL_TRUE@@HAVE_SOCAT_TRUE@@HAVE_ZZUF_TRUE@zzuftests = testzzuf
+-SUBDIRS = include platform microhttpd $(curltests) $(zzuftests) . \
++SUBDIRS = include platform microhttpd . \
+ 	$(am__append_1)
  EXTRA_DIST = \
   datadir/cert-and-key.pem \
-  datadir/cert-and-key-for-wireshark.pem \
