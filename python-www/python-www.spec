@@ -30,6 +30,7 @@
 %define       V_django_major  1.3
 %define       V_django        1.3
 %define       V_meld3         0.6.5
+%define       V_requests      2.8.1
 
 #   package information
 Name:         python-www
@@ -42,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20130316
+Release:      20151206
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
@@ -51,6 +52,7 @@ Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.gz
 Source3:      http://html5lib.googlecode.com/files/html5lib-%{V_html5lib}.zip
 Source4:      http://media.djangoproject.com/releases/%{V_django_major}/Django-%{V_django}.tar.gz
 Source5:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
+Source6:      https://pypi.python.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, infozip
@@ -90,6 +92,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = http://www.plope.com/software/meld3/
         regex     = meld3-(__VER__)\.tar\.gz
     }
+    prog python-www:requests = {
+        version   = %{V_requests}
+        url       = https://pypi.python.org/pypi/requests
+        regex     = requests-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -98,6 +105,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
     unzip -q -o -x %{SOURCE3}
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
 
 %build
 
@@ -138,6 +146,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd meld3-%{V_meld3}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd requests-%{V_requests}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
