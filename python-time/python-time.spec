@@ -24,6 +24,8 @@
 #   package versions
 %define       V_python        2.7
 %define       V_pytz          2015.7
+%define       V_pyRFC3339     1.0
+%define       V_parsedatetime 1.5
 
 #   package information
 Name:         python-time
@@ -40,6 +42,8 @@ Release:      20151206
 
 #   list of sources
 Source0:      https://pypi.python.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
+Source1:      https://pypi.python.org/packages/source/p/pyRFC3339/pyRFC3339-%{V_pyRFC3339}.tar.gz
+Source2:      https://pypi.python.org/packages/source/p/parsedatetime/parsedatetime-%{V_parsedatetime}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
@@ -54,14 +58,40 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/pytz
         regex     = pytz-(__VER__)\.tar\.gz
     }
+    prog python-time:pyRFC3339 = {
+        version   = %{V_pyRFC3339}
+        url       = https://pypi.python.org/pypi/pyRFC3339
+        regex     = pyRFC3339-(__VER__)\.tar\.gz
+    }
+    prog python-time:parsedatetime = {
+        version   = %{V_parsedatetime}
+        url       = https://pypi.python.org/pypi/parsedatetime
+        regex     = parsedatetime-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
 
 %install
     ( cd pytz-%{V_pytz}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd pyRFC3339-%{V_pyRFC3339}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd parsedatetime-%{V_parsedatetime}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
