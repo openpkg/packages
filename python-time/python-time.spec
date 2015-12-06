@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
     This is a set of Python extension modules for time.
 
 %track
-    prog python-www:pytz = {
+    prog python-time:pytz = {
         version   = %{V_pytz}
         url       = https://pypi.python.org/pypi/pytz
         regex     = pytz-(__VER__)\.tar\.gz
