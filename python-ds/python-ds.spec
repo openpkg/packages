@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20141102
+Release:      20151206
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20120101, python >= %{V_python}
     This is a set of Python extension modules for data structures.
 
 %track
-    prog python-text:pytrie = {
+    prog python-ds:pytrie = {
         version   = %{V_pytrie}
         url       = https://pypi.python.org/pypi/PyTrie
         regex     = PyTrie-(__VER__)\.tar\.gz
