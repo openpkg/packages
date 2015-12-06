@@ -31,6 +31,7 @@
 %define       V_django        1.3
 %define       V_meld3         0.6.5
 %define       V_requests      2.8.1
+%define       V_werkzeug      0.11.2
 
 #   package information
 Name:         python-www
@@ -53,10 +54,11 @@ Source3:      http://html5lib.googlecode.com/files/html5lib-%{V_html5lib}.zip
 Source4:      http://media.djangoproject.com/releases/%{V_django_major}/Django-%{V_django}.tar.gz
 Source5:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
 Source6:      https://pypi.python.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
+Source7:      https://pypi.python.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for WWW.
@@ -97,15 +99,21 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/requests
         regex     = requests-(__VER__)\.tar\.gz
     }
+    prog python-www:werkzeug = {
+        version   = %{V_werkzeug}
+        url       = https://pypi.python.org/pypi/Werkzeug
+        regex     = Werkzeug-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    unzip -q -o -x %{SOURCE3}
+    %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
+    %setup -q -T -D -a 7
 
 %build
 
@@ -153,6 +161,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd requests-%{V_requests}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd Werkzeug-%{V_werkzeug}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
