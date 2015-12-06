@@ -25,6 +25,7 @@
 %define       V_python        2.7
 %define       V_pycrypto      2.6.1
 %define       V_pyopenssl     0.14
+%define       V_cryptography  1.1.1
 
 #   package information
 Name:         python-crypto
@@ -37,17 +38,18 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20140710
+Release:      20151206
 
 #   list of sources
 Source0:      https://pypi.python.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
 Source1:      https://pypi.python.org/packages/source/p/pyOpenSSL/pyOpenSSL-%{V_pyopenssl}.tar.gz
+Source2:      https://pypi.python.org/packages/source/c/cryptography/cryptography-%{V_cryptography}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
-BuildPreReq:  openssl, gmp
-PreReq:       openssl, gmp
+BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
+BuildPreReq:  openssl, gmp, python-sys, python-parse
+PreReq:       openssl, gmp, python-sys, python-parse
 
 %description
     This is a set of Python extension modules for cryptography.
@@ -63,26 +65,44 @@ PreReq:       openssl, gmp
         url       = https://pypi.python.org/pypi/pyOpenSSL/
         regex     = pyOpenSSL-(__VER__)\.tar\.gz
     }
+    prog python-crypto:cryptography = {
+        version   = %{V_cryptography}
+        url       = https://pypi.python.org/pypi/cryptography/
+        regex     = cryptography-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
 
 %install
     ( cd pycrypto-%{V_pycrypto}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python setup.py build_ext \
           %{l_cppflags openssl .} %{l_ldflags}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd pyOpenSSL-%{V_pyopenssl}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python setup.py build_ext \
           %{l_cppflags openssl .} %{l_ldflags}
-      %{l_prefix}/bin/python setup.py build
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd cryptography-%{V_cryptography}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python setup.py build_ext \
+          %{l_cppflags openssl .} %{l_ldflags}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
