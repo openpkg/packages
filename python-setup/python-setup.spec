@@ -24,6 +24,7 @@
 #   package version
 %define       V_python         2.7
 %define       V_setuptools     18.7.1
+%define       V_pip            7.1.2
 
 #   package information
 Name:         python-setup
@@ -40,6 +41,7 @@ Release:      20151206
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
+Source1:      http://pypi.python.org/packages/source/p/pip/pip-%{V_pip}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -50,25 +52,44 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
     This packages provides the Python setup tools.
 
 %track
-    prog python-setup = {
+    prog python-setup:setuptools = {
         version   = %{V_setuptools}
         url       = http://pypi.python.org/pypi/setuptools/
         regex     = setuptools-(__VER__)\.tar\.gz
     }
+    prog python-setup:pip = {
+        version   = %{V_pip}
+        url       = http://pypi.python.org/pypi/pip/
+        regex     = pip-(__VER__)\.tar\.gz
+    }
 
 %prep
-    %setup -q -n setuptools-%{V_setuptools}
+    %setup -q -c
+    %setup -q -T -D -a 1
     %patch -p0
 
 %build
-    %{l_prefix}/bin/python setup.py build
-    mv "setuptools/script (dev).tmpl" "setuptools/script-dev.tmpl"
+    (   cd setuptools-%{V_setuptools}
+        %{l_prefix}/bin/python setup.py build
+        mv "setuptools/script (dev).tmpl" "setuptools/script-dev.tmpl"
+    ) || exit $?
+    (   cd pip-%{V_pip}
+        %{l_prefix}/bin/python setup.py build
+    ) || exit $?
 
 %install
-    %{l_prefix}/bin/python setup.py install \
-        --skip-build \
-        --root=$RPM_BUILD_ROOT \
-        --prefix=%{l_prefix}
+    (   cd setuptools-%{V_setuptools}
+        %{l_prefix}/bin/python setup.py install \
+            --skip-build \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
+    (   cd pip-%{V_pip}
+        %{l_prefix}/bin/python setup.py install \
+            --skip-build \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
