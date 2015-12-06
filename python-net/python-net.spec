@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20151129
+Release:      20151206
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
@@ -61,8 +61,8 @@ Source7:      http://pypi.python.org/packages/source/n/netaddr/netaddr-%{V_netad
 Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
 BuildPreReq:  python-setup, python-util
 PreReq:       python-setup, python-util
 
@@ -147,13 +147,6 @@ PreReq:       python-setup, python-util
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd Twisted-%{V_twisted_major}.%{V_twisted_minor}
-      ( cd zope.interface-*
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-        %{l_prefix}/bin/python \
-            setup.py install \
-            --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix}
-      ) || exit $?
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
