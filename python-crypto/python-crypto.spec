@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_pycrypto      2.6.1
-%define       V_pyopenssl     0.14
+%define       V_pyopenssl     0.15.1
 %define       V_cryptography  1.1.1
 %define       V_pyasn1        0.1.9
 
