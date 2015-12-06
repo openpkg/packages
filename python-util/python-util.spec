@@ -26,7 +26,7 @@
 %define       V_zope_component 4.2.2
 %define       V_zope_interface 4.1.3
 %define       V_zope_event     4.1.0
-%define       V_six            1.7.3
+%define       V_six            1.10.0
 
 #   package information
 Name:         python-util
