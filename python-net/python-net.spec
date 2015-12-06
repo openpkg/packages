@@ -36,6 +36,7 @@
 %define       V_netaddr       0.7.12
 %define       V_autobahn      0.9.2
 %define       V_ipaddress     1.0.15
+%define       V_idna          2.0
 
 #   package information
 Name:         python-net
@@ -61,6 +62,7 @@ Source6:      http://c0re.23.nu/c0de/IPy/IPy-%{V_ipy}.tar.gz
 Source7:      http://pypi.python.org/packages/source/n/netaddr/netaddr-%{V_netaddr}.tar.gz
 Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.zip
 Source9:      http://pypi.python.org/packages/source/i/ipaddress/ipaddress-%{V_ipaddress}.tar.gz
+Source10:     http://pypi.python.org/packages/source/i/idna/idna-%{V_idna}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
@@ -124,6 +126,11 @@ PreReq:       python-setup, python-util
         url       = https://pypi.python.org/pypi/ipaddress
         regex     = ipaddress-(__VER__)\.tar\.gz
     }
+    prog python-net:idna = {
+        version   = %{V_idna}
+        url       = https://pypi.python.org/pypi/idna
+        regex     = idna-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -136,6 +143,7 @@ PreReq:       python-setup, python-util
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
 
 %build
 
@@ -204,6 +212,13 @@ PreReq:       python-setup, python-util
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd ipaddress-%{V_ipaddress}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd idna-%{V_idna}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
