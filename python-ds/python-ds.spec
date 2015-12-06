@@ -24,6 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_pytrie        0.2
+%define       V_enum34        1.1.1
 
 #   package information
 Name:         python-ds
@@ -40,6 +41,7 @@ Release:      20151206
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
+Source1:      http://pypi.python.org/packages/source/e/enum34/enum34-%{V_enum34}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, python >= %{V_python}, python-setup
@@ -54,14 +56,27 @@ PreReq:       OpenPKG, openpkg >= 20120101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/PyTrie
         regex     = PyTrie-(__VER__)\.tar\.gz
     }
+    prog python-ds:enum34 = {
+        version   = %{V_enum34}
+        url       = https://pypi.python.org/pypi/enum34
+        regex     = enum34-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
 
 %install
     ( cd PyTrie-%{V_pytrie}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd enum34-%{V_enum34}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
