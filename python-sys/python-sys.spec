@@ -26,7 +26,6 @@
 %define       V_psutil         2.1.1
 %define       V_setproctitle   1.1.8
 %define       V_cffi           1.3.1
-%define       V_pycparser      2.14
 
 #   package information
 Name:         python-sys
@@ -45,7 +44,6 @@ Release:      20151206
 Source0:      http://pypi.python.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
 Source1:      http://pypi.python.org/packages/source/s/setproctitle/setproctitle-%{V_setproctitle}.tar.gz
 Source2:      http://pypi.python.org/packages/source/c/cffi/cffi-%{V_cffi}.tar.gz
-Source3:      http://pypi.python.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
@@ -71,17 +69,11 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/cffi
         regex     = cffi-(__VER__)\.tgz
     }
-    prog python-util:pycparser = {
-        version   = %{V_pycparser}
-        url       = https://pypi.python.org/pypi/pycparser
-        regex     = pycparser-(__VER__)\.tgz
-    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %setup -q -T -D -a 3
 
 %build
 
@@ -101,13 +93,6 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd cffi-%{V_cffi}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd pycparser-%{V_pycparser}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
