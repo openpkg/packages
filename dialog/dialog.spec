@@ -23,7 +23,7 @@
 
 #   version information
 %define       V_maj 1.2
-%define       V_min 20150528
+%define       V_min 20150920
 
 #   package information
 Name:         dialog
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Terminal
 License:      LGPL
 Version:      %{V_maj}.%{V_min}
-Release:      20150731
+Release:      20151206
 
 #   list of sources
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
