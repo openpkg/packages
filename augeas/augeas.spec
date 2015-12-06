@@ -77,10 +77,7 @@ PreReq:       readline, ncurses, libxml
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.la
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/vim
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libfa.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libaugeas_fa.a
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
