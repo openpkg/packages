@@ -31,18 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      LGPL
-Version:      0.8.1
-Release:      20110416
+Version:      1.4.0
+Release:      20151206
 
 #   list of sources
-Source0:      http://augeas.net/download/augeas-%{version}.tar.gz
+Source0:      http://download.augeas.net/augeas-%{version}.tar.gz
 Patch0:       augeas.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison, flex, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  readline, ncurses
-PreReq:       readline, ncurses
+BuildPreReq:  readline, ncurses, libxml
+PreReq:       readline, ncurses, libxml
 
 %description
     Augeas is a configuration editing tool. It parses configuration
@@ -78,6 +78,7 @@ PreReq:       readline, ncurses
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.la
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/vim
     mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libfa.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libaugeas_fa.a
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

@@ -1,10 +1,30 @@
 Index: augeas.pc.in
---- augeas.pc.in.orig	2008-10-03 03:11:29 +0200
-+++ augeas.pc.in	2008-12-30 22:37:48 +0100
+--- augeas.pc.in.orig	2015-05-22 20:46:09.000000000 +0200
++++ augeas.pc.in	2015-12-06 12:38:12.138901653 +0100
 @@ -7,5 +7,5 @@
  Version: @VERSION@
  Description: Augeas configuration editing library
- Requires:
+ Requires.private: libxml-2.0
 -Libs: -L${libdir} -laugeas @LIBS@
 +Libs: -L${libdir} -laugeas -laugeas_fa @LIBS@
  Cflags: -I${includedir}
+Index: src/augtool.c
+--- src/augtool.c.orig	2015-06-02 00:03:07.000000000 +0200
++++ src/augtool.c	2015-12-06 12:39:59.749725305 +0100
+@@ -62,7 +62,7 @@
+  */
+ 
+ /* Not static, since prototype is in internal.h */
+-int xasprintf(char **strp, const char *format, ...) {
++int my_xasprintf(char **strp, const char *format, ...) {
+   va_list args;
+   int result;
+ 
+@@ -73,6 +73,7 @@
+       *strp = NULL;
+   return result;
+ }
++#define xasprintf my_xasprintf
+ 
+ static int child_count(const char *path) {
+     char *pat = NULL;
