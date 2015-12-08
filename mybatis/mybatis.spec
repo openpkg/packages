@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_mybatis       3.2.8
-%define       V_jdbc_mysql    5.1.37
+%define       V_jdbc_mysql    5.1.38
 %define       V_jdbc_pgsql    9.4-1201
 %define       V_jdbc_h2       2015-10-11
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_mybatis}
-Release:      20151022
+Release:      20151208
 
 #   list of sources
 Source0:      https://github.com/mybatis/mybatis-3/releases/download/mybatis-%{version}/mybatis-%{V_mybatis}.zip
