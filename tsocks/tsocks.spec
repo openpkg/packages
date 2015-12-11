@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20151211
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/tsocks/tsocks-%{V_dist}.tar.gz
+Source0:      http://download.sourceforge.net/tsocks/tsocks-%{V_dist}.tar.gz
 Source1:      tsocks.conf
 Patch0:       tsocks.patch
 
@@ -69,9 +69,15 @@ PreReq:       OpenPKG, openpkg >= 20100101
         tsocks
 
 %build
-    if [ ! -f /lib/libdl.so ] && [ ! -f /usr/lib/libdl.so ]; then
+    if  [ ! -f /lib/libdl.so ] && \
+        [ ! -f /usr/lib/libdl.so ] && \
+        [ ! -f /lib/i386-linux-gnu/libdl.so.2 ] && \
+        [ ! -f /usr/lib/i386-linux-gnu/libdl.so.2 ] && \
+        [ ! -f /lib/x86_64-linux-gnu/libdl.so.2 ] && \
+        [ ! -f /usr/lib/x86_64-linux-gnu/libdl.so.2 ]; then
         %{l_shtool} subst -e 's;-ldl;-lc;' configure
     fi
+    %{l_shtool} subst -e 's;-Wall;;' configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
