@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  0.2.7.5
-%define       V_opkg  0.2.7.5
+%define       V_dist  0.2.7.6
+%define       V_opkg  0.2.7.6
 
 #   package information
 Name:         tor
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20151129
+Release:      20151211
 
 #   list of sources
 Source0:      https://dist.torproject.org/tor-%{V_dist}.tar.gz
@@ -46,8 +46,8 @@ Source2:      torrc
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
 PreReq:       OpenPKG, openpkg >= 20100101, tsocks
-BuildPreReq:  openssl, openssl::with_threads = yes, libevent, zlib
-PreReq:       openssl, openssl::with_threads = yes, libevent, zlib
+BuildPreReq:  openssl, openssl::with_threads = no, libevent, zlib
+PreReq:       openssl, openssl::with_threads = no, libevent, zlib
 
 %description
    Tor is a toolset for a wide range of organizations and people
