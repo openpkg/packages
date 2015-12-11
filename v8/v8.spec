@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      4.9.90
-Release:      20151128
+Version:      4.9.177.1
+Release:      20151211
 
 #   list of sources
 Source0:      https://github.com/v8/v8-git-mirror/archive/%{version}.tar.gz
