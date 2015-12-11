@@ -1,7 +1,7 @@
 Index: wp-includes/canonical.php
---- wp-includes/canonical.php.orig	2012-05-02 19:39:43.000000000 +0200
-+++ wp-includes/canonical.php	2012-06-14 20:00:15.000000000 +0200
-@@ -315,6 +315,12 @@
+--- wp-includes/canonical.php.orig	2015-12-05 00:11:26.000000000 +0100
++++ wp-includes/canonical.php	2015-12-11 22:42:19.738875861 +0100
+@@ -374,6 +374,12 @@
  	if ( empty($user_home['path']) )
  		$user_home['path'] = '/';
  
@@ -15,21 +15,21 @@ Index: wp-includes/canonical.php
  	if ( !empty($user_home['port']) )
  		$redirect['port'] = $user_home['port'];
 Index: wp-login.php
---- wp-login.php.orig	2012-06-08 21:22:11.000000000 +0200
-+++ wp-login.php	2012-06-14 20:03:11.000000000 +0200
-@@ -226,7 +226,7 @@
- 		$wpdb->update($wpdb->users, array('user_activation_key' => $key), array('user_login' => $user_login));
+--- wp-login.php.orig	2015-12-11 22:42:19.738875000 +0100
++++ wp-login.php	2015-12-11 22:43:17.518949306 +0100
+@@ -320,7 +320,7 @@
  	}
- 	$message = __('Someone requested that the password be reset for the following account:') . "\r\n\r\n";
+ 
+ 	$message = __('Someone has requested a password reset for the following account:') . "\r\n\r\n";
 -	$message .= network_home_url( '/' ) . "\r\n\r\n";
 +	$message .= sprintf(__('Website:  %s'), network_home_url( '/' )) . "\r\n\r\n";
  	$message .= sprintf(__('Username: %s'), $user_login) . "\r\n\r\n";
  	$message .= __('If this was a mistake, just ignore this email and nothing will happen.') . "\r\n\r\n";
  	$message .= __('To reset your password, visit the following address:') . "\r\n\r\n";
 Index: wp-mail.php
---- wp-mail.php.orig	2012-05-02 15:32:19.000000000 +0200
-+++ wp-mail.php	2012-06-14 20:00:15.000000000 +0200
-@@ -160,6 +160,7 @@
+--- wp-mail.php.orig	2015-10-06 16:07:24.000000000 +0200
++++ wp-mail.php	2015-12-11 22:42:19.738875861 +0100
+@@ -146,6 +146,7 @@
  		// Author not found in DB, set status to pending. Author already set to admin.
  		$post_status = 'pending';
  	}
