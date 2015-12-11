@@ -44,10 +44,10 @@ Source1:      rc.tor
 Source2:      torrc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, tsocks
-BuildPreReq:  openssl, openssl::with_threads = no, libevent, zlib
-PreReq:       openssl, openssl::with_threads = no, libevent, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
+PreReq:       OpenPKG, openpkg >= 20140101, tsocks
+BuildPreReq:  openssl, openssl::with_threads = yes, libevent, zlib
+PreReq:       openssl, openssl::with_threads = yes, libevent, zlib
 
 %description
    Tor is a toolset for a wide range of organizations and people
