@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_pm2      0.15.10
-%define       V_pm2_snap 20151128
+%define       V_pm2_snap 20151212
 
 #   package information
 Name:         pm2
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20151128
+Release:      20151212
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pm2/pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
