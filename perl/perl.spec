@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
-Version:      5.22.0
-Release:      20150603
+Version:      5.22.1
+Release:      20151214
 
 #   list of sources
 Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
