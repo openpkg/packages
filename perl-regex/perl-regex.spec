@@ -32,7 +32,7 @@
 %define       V_re_engine_onig           0.04
 %define       V_re_engine_re2            0.13
 %define       V_regexp_bind              0.05
-%define       V_regexp_common            2013031301
+%define       V_regexp_common            2015121601
 %define       V_regexp_copy              0.06
 %define       V_regexp_extended          0.01
 %define       V_regexp_keep              0.02
@@ -42,7 +42,7 @@
 %define       V_regexp_wildcards         1.05
 %define       V_regexp_compare           0.24
 %define       V_regexp_english           1.01
-%define       V_regexp_grammars          1.043
+%define       V_regexp_grammars          1.044
 
 #   package information
 Name:         perl-regex
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20151214
+Release:      20151216
 
 #   package options
 %option       with_posix  no
