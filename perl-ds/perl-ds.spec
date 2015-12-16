@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150923
+Release:      20151216
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -351,6 +351,7 @@ PreReq:       perl-module
     %setup -q -T -D -a 30
     %setup -q -T -D -a 31
     %setup -q -T -D -a 32
+    chmod a+w */Makefile.PL
     %patch -p0
 
 %build
