@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg   4.8.271.9
+%define       V_opkg   4.8.271.10
 %define       V_branch 4.8
 %define       V_comp   48
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20151211
+Release:      20151219
 
 #   list of sources
 Source0:      https://github.com/v8/v8-git-mirror/archive/%{V_opkg}.tar.gz
