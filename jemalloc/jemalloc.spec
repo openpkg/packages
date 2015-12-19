@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      4.0.1
-Release:      20150920
+Version:      4.0.4
+Release:      20151219
 
 #   list of sources
 Source0:      http://www.canonware.com/download/jemalloc/jemalloc-%{version}.tar.bz2
