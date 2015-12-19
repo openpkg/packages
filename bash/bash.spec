@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20150828
+Release:      20151219
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -224,7 +224,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/bashbug.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/bashbug
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/bash || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/sahre/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
 
     #   install global configuration files
     %{l_shtool} mkdir -f -p -m 755 \
