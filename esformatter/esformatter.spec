@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_esformatter      0.7.3
-%define       V_esformatter_dist 0.7.3
-%define       V_esformatter_snap 20151004
+%define       V_esformatter      0.8.1
+%define       V_esformatter_dist 0.8.1
+%define       V_esformatter_snap 20151219
 
 #   package information
 Name:         esformatter
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_esformatter}
-Release:      20151004
+Release:      20151219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/esformatter/esformatter-%{V_esformatter_dist}-%{V_esformatter_snap}.tar.gz
