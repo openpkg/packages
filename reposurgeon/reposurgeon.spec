@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      BSD
-Version:      3.28
-Release:      20150706
+Version:      3.29
+Release:      20151219
 
 #   list of sources
-Source0:      http://www.catb.org/~esr/reposurgeon/reposurgeon-%{version}.tar.gz
+Source0:      http://www.catb.org/~esr/reposurgeon/reposurgeon-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     Reposurgeon enables risky operations that version-control systems
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog reposurgeon = {
         version   = %{version}
         url       = http://www.catb.org/~esr/reposurgeon/
-        regex     = reposurgeon-(__VER__)\.tar\.gz
+        regex     = reposurgeon-(__VER__)\.tar\.xz
     }
 
 %prep
