@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist    1.7
-%define       V_subdir  8425278def1e
+%define       V_dist    1.8
+%define       V_subdir  11047
 
 #   package information
 Name:         x265
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_dist}
-Release:      20150607
+Release:      20151219
 
 #   list of sources
-Source0:      https://bitbucket.org/multicoreware/x265/get/%{V_dist}.tar.gz
+Source0:      https://bitbucket.org/multicoreware/x265/downloads/x265_%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, yasm, cmake, make
@@ -54,11 +54,11 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog x265 = {
         version   = %{V_dist}
         url       = https://bitbucket.org/multicoreware/x265/downloads
-        regex     = (\d+\.\d+)\.tar\.gz
+        regex     = x265_(\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n multicoreware-x265-%{V_subdir}
+    %setup -q -n x265_%{V_subdir}
 
 %build
     cd build
