@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      0.12.7
-Release:      20151014
+Version:      0.12.9
+Release:      20151219
 
 #   package options
 %option       with_node  no
@@ -46,6 +46,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, pyth
 PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  openssl, libexecinfo, zlib
 PreReq:       openssl, libexecinfo, zlib
+%if "%{with_node}" == "yes"
+Provides:     node = %{version}
+%endif
 
 %description
     Node.js provides an easy way to build scalable network servers in
