@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD-style
-Version:      0.9.16
-Release:      20150830
+Version:      0.9.17
+Release:      20151219
 
 #   list of sources
 Source0:      https://github.com/LMDB/lmdb/archive/LMDB_%{version}.tar.gz
-Patch0:       lmdb.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
@@ -59,7 +58,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %prep
     %setup -q -n lmdb-LMDB_%{version}
-    %patch -p0
 
 %build
     cd libraries/liblmdb/
