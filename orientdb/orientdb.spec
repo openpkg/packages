@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      2.1.7
-Release:      20151209
+Version:      2.1.8
+Release:      20151219
 
 #   list of sources
 Source0:      http://www.orientechnologies.com/downloads/orientdb-community-%{version}.zip
