@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         5.2.0
+%define       V_full         5.3.0
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20150805
+Release:      20151219
 
 #   package options
 %option       with_binutils  yes
