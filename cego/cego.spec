@@ -24,9 +24,9 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_cego     2.20.22
-%define       V_lfcbase  1.5.10
-%define       V_lfcxml   1.1.7
+%define       V_cego     2.27.4
+%define       V_lfcbase  1.6.7
+%define       V_lfcxml   1.1.8
 %define       V_jdbc     1.5.4
 
 #   package information
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20150228
+Release:      20151219
 
 #   package options
 %option       with_jdbc   no
@@ -74,22 +74,22 @@ PreReq:       java, JAVA-JDK
 %track
     prog cego:lfcbase = {
         version   = %{V_lfcbase}
-        url       = http://www.lemke-it.com/litexec?request=pubdownlfc&user=&lang=en
+        url       = http://www.lemke-it.com/litexec?request=pubcego&user=&lang=en
         regex     = lfcbase-(__VER__)\.tar\.gz
     }
     prog cego:lfcxml = {
         version   = %{V_lfcxml}
-        url       = http://www.lemke-it.com/litexec?request=pubdownlfcxml&user=&lang=en
+        url       = http://www.lemke-it.com/litexec?request=pubcego&user=&lang=en
         regex     = lfcxml-(__VER__)\.tar\.gz
     }
     prog cego:cego = {
         version   = %{V_cego}
-        url       = http://www.lemke-it.com/litexec?request=pubdowncego&user=&lang=en
+        url       = http://www.lemke-it.com/litexec?request=pubcego&user=&lang=en
         regex     = cego-(__VER__)\.tar\.gz
     }
     prog cego:jdbc = {
         version   = %{V_jdbc}
-        url       = http://www.lemke-it.com/litexec?request=pubdowncegojdbc&user=&lang=en
+        url       = http://www.lemke-it.com/litexec?request=pubcego&user=&lang=en
         regex     = cegojdbc-(__VER__)\.jar
     }
 
