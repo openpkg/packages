@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      2.4.0
-Release:      20151026
+Version:      2.4.1
+Release:      20151219
 
 #   list of sources
 Source0:      http://downloads.typesafe.com/akka/akka_2.11-%{version}.zip
