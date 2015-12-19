@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      5.2.7
-Release:      20150515
+Version:      5.3.1
+Release:      20151219
 
 #   list of sources
 Source0:      http://waterlan.home.xs4all.nl/wcd/wcd-%{version}.tar.gz
