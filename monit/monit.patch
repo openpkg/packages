@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2015-02-24 16:34:07.000000000 +0100
-+++ configure	2015-02-26 18:47:53.822421400 +0100
+--- configure.orig	2015-10-22 15:45:22.000000000 +0200
++++ configure	2015-12-19 15:00:03.068951512 +0100
 @@ -12369,6 +12369,7 @@
  
  
@@ -10,17 +10,17 @@ Index: configure
  	arpa/inet.h \
  	asm/page.h \
 Index: src/file.c
---- src/file.c.orig	2015-02-26 18:47:53.833056000 +0100
-+++ src/file.c	2015-02-26 18:52:10.732705947 +0100
+--- src/file.c.orig	2015-10-22 15:44:25.000000000 +0200
++++ src/file.c	2015-12-19 15:01:25.058899047 +0100
 @@ -105,6 +105,9 @@
  
          /* Set the location of monit's state file */
-         if (Run.statefile == NULL) {
+         if (Run.files.state == NULL) {
 +                if (!getuid())
 +                    snprintf(buf, STRLEN, "%s/%s", MYSTATEDIR, MYSTATEFILE);
 +                else
                  snprintf(buf, STRLEN, "%s/.%s", Run.Env.home, MYSTATEFILE);
-                 Run.statefile = Str_dup(buf);
+                 Run.files.state = Str_dup(buf);
          }
 @@ -144,19 +147,7 @@
  
@@ -44,11 +44,11 @@ Index: src/file.c
                  return rcfile;
          }
 Index: src/monit.h
---- src/monit.h.orig	2015-02-24 16:30:54.000000000 +0100
-+++ src/monit.h	2015-02-26 18:47:53.852684673 +0100
-@@ -131,6 +131,7 @@
+--- src/monit.h.orig	2015-10-22 15:44:25.000000000 +0200
++++ src/monit.h	2015-12-19 15:00:03.089021590 +0100
+@@ -134,6 +134,7 @@
+ 
  #define ARGMAX             64
- #define HTTP_CONTENT_MAX   (1024*1000)
  #define MYPIDDIR           PIDDIR
 +#define MYSTATEDIR         PIDDIR
  #define MYPIDFILE          "monit.pid"
