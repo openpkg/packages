@@ -24,18 +24,18 @@
 #   package information
 Name:         mercurial
 Summary:      Disributed Version Control System
-URL:          http://selenic.com/mercurial/
+URL:          http://www.mercurial-scm.org/
 Vendor:       Matt Mackall et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SCM
 License:      GPL
-Version:      3.5
-Release:      20150805
+Version:      3.6.2
+Release:      20151219
 
 #   list of sources
-Source0:      http://mercurial.selenic.com/release/mercurial-%{version}.tar.gz
+Source0:      https://www.mercurial-scm.org/release/mercurial-%{version}.tar.gz
 Source1:      hgweb.cgi
 Source2:      hgweb.cfg
 
@@ -53,7 +53,7 @@ PreReq:       python, python::with_bzip2 = yes
 %track
     prog mercurial = {
         version   = %{version}
-        url       = http://mercurial.selenic.com/release/
+        url       = https://www.mercurial-scm.org/release/
         regex     = mercurial-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
 
