@@ -22,17 +22,17 @@
 ##
 
 #   package version
-%define       V_nginx            1.9.7
-%define       V_nginx_headmore   0.261
+%define       V_nginx            1.9.9
+%define       V_nginx_headmore   0.28
 %define       V_nginx_ajp        0.3.0
-%define       V_nginx_lua        0.9.16
+%define       V_nginx_lua        0.9.19
 %define       V_nginx_redis      0.12
 %define       V_nginx_echo       0.58
 %define       V_nginx_davext     0.0.3
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.3.5
 %define       V_nginx_geoip2     1.0
-%define       V_nginx_njs        caff46ad4be4
+%define       V_nginx_njs        4bc91ff0b98f
 
 #   package information
 Name:         nginx
@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20151121
+Release:      20151219
 
 #   package options
 %option       with_ajp        no
@@ -91,6 +91,10 @@ PreReq:       expat
 %if "%{with_geoip2}" == "yes"
 BuildPreReq:  geoip2
 PreReq:       geoip2
+%endif
+%if "%{with_lua}" == "yes"
+BuildPreReq:  lua51
+PreReq:       lua51
 %endif
 
 %description
@@ -211,8 +215,8 @@ PreReq:       geoip2
     CFLAGS="%{l_cflags -O} %{l_cppflags openssl .}" \
     LDFLAGS="%{l_ldflags}" \
 %if "%{with_lua}" == "yes"
-    LUA_INC=%{l_prefix}/include/lua \
-    LUA_LIB=%{l_prefix}/lib \
+    LUA_INC=%{l_prefix}/include/lua51/lua \
+    LUA_LIB=%{l_prefix}/lib/lua51 \
 %endif
     ./configure \
         --prefix=%{l_prefix} \
