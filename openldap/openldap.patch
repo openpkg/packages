@@ -1,6 +1,6 @@
 Index: include/ac/fdset.h
---- include/ac/fdset.h.orig	2011-11-25 19:52:29.000000000 +0100
-+++ include/ac/fdset.h	2011-12-11 14:01:59.000000000 +0100
+--- include/ac/fdset.h.orig	2015-11-30 18:02:00.000000000 +0100
++++ include/ac/fdset.h	2015-12-19 15:07:21.709790780 +0100
 @@ -22,6 +22,13 @@
  #ifndef _AC_FDSET_H
  #define _AC_FDSET_H
@@ -16,8 +16,8 @@ Index: include/ac/fdset.h
  #  define OPENLDAP_FD_SETSIZE 4096
  #endif
 Index: include/ldap_int_thread.h
---- include/ldap_int_thread.h.orig	2011-11-25 19:52:29.000000000 +0100
-+++ include/ldap_int_thread.h	2011-12-11 14:01:59.000000000 +0100
+--- include/ldap_int_thread.h.orig	2015-11-30 18:02:00.000000000 +0100
++++ include/ldap_int_thread.h	2015-12-19 15:07:21.709790780 +0100
 @@ -110,6 +110,7 @@
   *                                 *
   ***********************************/
@@ -27,9 +27,9 @@ Index: include/ldap_int_thread.h
  #include <pth.h>
  
 Index: libraries/libldap_r/tpool.c
---- libraries/libldap_r/tpool.c.orig	2011-11-25 19:52:29.000000000 +0100
-+++ libraries/libldap_r/tpool.c	2011-12-11 14:01:59.000000000 +0100
-@@ -968,6 +968,6 @@
+--- libraries/libldap_r/tpool.c.orig	2015-11-30 18:02:00.000000000 +0100
++++ libraries/libldap_r/tpool.c	2015-12-19 15:07:21.709790780 +0100
+@@ -1027,6 +1027,6 @@
  {
  	ldap_int_thread_userctx_t *ctx = vctx;
  
@@ -37,25 +37,9 @@ Index: libraries/libldap_r/tpool.c
 +	return ctx != NULL ? ctx->ltu_id : 0;
  }
  #endif /* LDAP_THREAD_HAVE_TPOOL */
-Index: libraries/liblmdb/mdb.c
---- libraries/liblmdb/mdb.c.orig	2011-11-25 19:52:29.000000000 +0100
-+++ libraries/liblmdb/mdb.c	2011-12-11 14:01:59.000000000 +0100
-@@ -198,7 +198,11 @@
-  * Otherwise compile with the less efficient -DMDB_DSYNC=O_SYNC.
-  */
- #ifndef MDB_DSYNC
--# define MDB_DSYNC	O_DSYNC
-+# ifdef O_DSYNC
-+#  define MDB_DSYNC O_DSYNC
-+# else
-+#  define MDB_DSYNC	O_SYNC
-+# endif
- #endif
- #endif
- 
 Index: servers/slapd/back-perl/config.c
---- servers/slapd/back-perl/config.c.orig	2011-11-25 19:52:29.000000000 +0100
-+++ servers/slapd/back-perl/config.c	2011-12-11 14:02:56.000000000 +0100
+--- servers/slapd/back-perl/config.c.orig	2015-11-30 18:02:00.000000000 +0100
++++ servers/slapd/back-perl/config.c	2015-12-19 15:07:21.718902483 +0100
 @@ -173,6 +173,9 @@
  	} else {
  		switch( c->type ) {
