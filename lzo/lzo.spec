@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Compression
 License:      GPL
 Version:      2.09
-Release:      20150207
+Release:      20151219
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
@@ -73,6 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
        $RPM_BUILD_ROOT%{l_prefix}/lib/liblzo.a
     ln $RPM_BUILD_ROOT%{l_prefix}/lib/liblzo2.la \
        $RPM_BUILD_ROOT%{l_prefix}/lib/liblzo.la
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
