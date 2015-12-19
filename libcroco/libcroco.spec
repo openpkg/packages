@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20151215
+Release:      20151219
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroco-%{version}.tar.xz
@@ -80,6 +80,7 @@ PreReq:       libxml, glib
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/csslint-* $RPM_BUILD_ROOT%{l_prefix}/bin/csslint
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std}
