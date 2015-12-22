@@ -76,7 +76,7 @@
 %define       V_www_search_yahoo                      2.415
 %define       V_www_search_lycos                      2.223
 %define       V_www_search_alltheweb                  1.5
-%define       V_www_wikipedia                         2.01
+%define       V_www_wikipedia                         2.02
 %define       V_http_daemon_ssl                       1.05_01
 %define       V_http_proxy                            0.304
 %define       V_http_request_params                   1.01
