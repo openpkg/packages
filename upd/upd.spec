@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %track
     prog upd = {
-        version   = %{version}
+        version   = %{V_upd}-%{V_upd_snap}
         url       = http://download.openpkg.org/components/versioned/upd/
         regex     = upd-(__VER__)\.tar\.gz
     }
