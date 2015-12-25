@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20151201
+Release:      20151225
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{V_typescript}-%{V_typescript_snap}.tar.gz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE tsc.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/tsc
     cp -rp \
-        node_modules/typescript/bin/* \
+        node_modules/typescript/lib/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/typescript/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
