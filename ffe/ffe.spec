@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      0.3.5
-Release:      20150830
+Version:      0.3.6
+Release:      20151230
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/ff-extractor/ffe-%{version}.tar.gz
