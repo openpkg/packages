@@ -1,23 +1,41 @@
-Index: src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh
---- src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh.orig	2015-10-31 20:41:39.000000000 +0100
-+++ src/github.com/cockroachdb/c-protobuf/internal/protoc-artifacts/build-protoc.sh	2015-10-31 23:27:03.398958374 +0100
-@@ -200,13 +200,6 @@
-   fail "Unsupported system: $(uname)"
+Index: src/github.com/cockroachdb/c-rocksdb/cgo_flags.go
+--- src/github.com/cockroachdb/c-rocksdb/cgo_flags.go.orig	2015-12-30 10:19:13.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/cgo_flags.go	2015-12-30 12:41:26.576880372 +0100
+@@ -19,9 +19,6 @@
+ // #cgo dragonfly CPPFLAGS: -DOS_DRAGONFLY
+ // #cgo CXXFLAGS: -W -Wextra -Wall -Wsign-compare -Wshadow -Wno-unused-parameter
+ // #cgo CXXFLAGS: -std=c++11 -fno-omit-frame-pointer -momit-leaf-frame-pointer
+-// #cgo darwin CXXFLAGS: -Wshorten-64-to-32
+-// #cgo freebsd CXXFLAGS: -Wshorten-64-to-32
+-// #cgo dragonfly CXXFLAGS: -Wshorten-64-to-32
+ // #cgo darwin LDFLAGS: -Wl,-undefined -Wl,dynamic_lookup
+ // #cgo !darwin LDFLAGS: -Wl,-unresolved-symbols=ignore-all
+ import "C"
+Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform
+--- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform.orig	2015-12-30 10:19:13.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform	2015-12-30 12:42:00.105551125 +0100
+@@ -322,18 +322,6 @@
+     fi
  fi
  
--# Statically link libgcc and libstdc++.
--# -s to produce stripped binary.
--# And they don't work under Mac.
--if [[ "$OS" != osx ]]; then
--  LDFLAGS="$LDFLAGS -static-libgcc -static-libstdc++ -s"
+-# TODO(tec): Fix -Wshorten-64-to-32 errors on FreeBSD and enable the warning.
+-# -Wshorten-64-to-32 breaks compilation on FreeBSD i386
+-if ! [ "$TARGET_OS" = FreeBSD -a "$TARGET_ARCHITECTURE" = i386 ]; then
+-  # Test whether -Wshorten-64-to-32 is available
+-  $CXX $CFLAGS -x c++ - -o /dev/null -Wshorten-64-to-32 2>/dev/null  <<EOF
+-    int main() {}
+-EOF
+-  if [ "$?" = 0 ]; then
+-    COMMON_FLAGS="$COMMON_FLAGS -Wshorten-64-to-32"
+-  fi
 -fi
 -
- export CXXFLAGS LDFLAGS
+ # shall we use HDFS?
  
- TARGET_FILE=target/protoc.exe
+ if test "$USE_HDFS"; then
 Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh
---- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2015-10-31 20:41:43.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2015-10-31 23:27:03.398958374 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2015-12-30 10:19:13.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2015-12-30 12:35:17.885622126 +0100
 @@ -124,7 +124,7 @@
  EXEC_LDFLAGS+=" $LIBUNWIND"
  EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
@@ -28,8 +46,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.s
  EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
  
 Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
---- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2015-10-31 20:41:43.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2015-10-31 23:27:03.398958374 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2015-12-30 10:19:13.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2015-12-30 12:35:17.885622126 +0100
 @@ -25,14 +25,14 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -48,8 +66,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2015-10-31 23:27:03.398958000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2015-10-31 23:28:05.899064812 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2015-12-30 10:19:13.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2015-12-30 12:35:17.885622126 +0100
 @@ -45,6 +45,11 @@
  #include "util/thread_status_updater.h"
  #include "util/thread_status_util.h"
@@ -63,8 +81,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
  #if defined(OS_LINUX) || defined(OS_FREEBSD)
  #elif defined(__MACH__)
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2015-10-31 20:41:43.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2015-10-31 23:27:03.398958374 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2015-12-30 10:19:13.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2015-12-30 12:35:17.885622126 +0100
 @@ -78,7 +78,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -93,8 +111,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
---- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2015-10-31 20:41:43.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2015-10-31 23:27:03.398958374 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2015-12-30 10:19:13.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2015-12-30 12:35:17.885622126 +0100
 @@ -16,15 +16,9 @@
  
  template <typename T>
@@ -111,3 +129,15 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
  }
  
  }  // namespace rocksdb
+Index: src/github.com/cockroachdb/cockroach/Makefile
+--- src/github.com/cockroachdb/cockroach/Makefile.orig	2015-12-30 10:19:03.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/Makefile	2015-12-30 12:35:17.885622126 +0100
+@@ -42,7 +42,7 @@
+ # `-v` so warnings from the linker aren't suppressed.
+ GOFLAGS += -v
+ # TODO(peter): Allow this only when `go env CC` reports "gcc".
+-LDFLAGS += -extldflags "-static-libgcc -static-libstdc++"
++LDFLAGS +=
+ endif
+ 
+ .PHONY: all
