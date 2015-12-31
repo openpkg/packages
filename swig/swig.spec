@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
-Version:      3.0.7
-Release:      20150804
+Version:      3.0.8
+Release:      20151231
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/swig/swig-%{version}.tar.gz
