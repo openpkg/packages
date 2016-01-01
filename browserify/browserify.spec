@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_browserify      12.0.1
-%define       V_browserify_snap 20151219
+%define       V_browserify_snap 20160101
 
 #   package information
 Name:         browserify
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_browserify}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browserify/browserify-%{V_browserify}-%{V_browserify_snap}.tar.gz
 Source1:      browserify.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
     Browserify is a transpiler for JavaScript files from the CommonJS
@@ -72,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE browserify.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/browserify
     cp -rp \
-        node_modules/browserify/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/browserify/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
