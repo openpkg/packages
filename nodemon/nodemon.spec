@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_nodemon      1.8.1
-%define       V_nodemon_snap 20151219
+%define       V_nodemon_snap 20160101
 
 #   package information
 Name:         nodemon
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_nodemon}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nodemon/nodemon-%{V_nodemon}-%{V_nodemon_snap}.tar.gz
 Source1:      nodemon.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
    Nodemon is a utility that will monitor for any changes in your source
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE nodemon.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/nodemon
     cp -rp \
-        node_modules/nodemon/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/nodemon/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
