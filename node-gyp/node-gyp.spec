@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_node_gyp      3.2.1
-%define       V_node_gyp_snap 20151219
+%define       V_node_gyp_snap 20160101
 
 #   package information
 Name:         node-gyp
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_node_gyp}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-gyp/node-gyp-%{V_node_gyp}-%{V_node_gyp_snap}.tar.gz
 Source1:      node-gyp.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node, python
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node, python
 
 %description
     node-gyp is a cross-platform command-line tool written in Node.js
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node, python
         %{SOURCE node-gyp.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/node-gyp
     cp -rp \
-        node_modules/node-gyp/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node-gyp/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
