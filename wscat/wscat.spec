@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_wscat      1.0.1
-%define       V_wscat_snap 20151219
+%define       V_wscat_snap 20160101
 
 #   package information
 Name:         wscat
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_wscat}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wscat/wscat-%{V_wscat}-%{V_wscat_snap}.tar.gz
@@ -81,11 +81,11 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     find . -name "doc" -type d -print | xargs rm -rf
 
     #   rebuild native Node modules
-    (   cd node_modules/wscat/node_modules/ws/node_modules/utf-8-validate
+    (   cd node_modules/utf-8-validate
         npm-node-gyp clean
         npm-node-gyp rebuild
     ) || exit $?
-    (   cd node_modules/wscat/node_modules/ws/node_modules/bufferutil
+    (   cd node_modules/bufferutil
         npm-node-gyp clean
         npm-node-gyp rebuild
     ) || exit $?
@@ -98,7 +98,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE wscat.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/wscat
     cp -rp \
-        node_modules/wscat/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/wscat/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
