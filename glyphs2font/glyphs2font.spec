@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_glyphs2font      1.0.3
-%define       V_glyphs2font_snap 20150829
+%define       V_glyphs2font      1.0.5
+%define       V_glyphs2font_snap 20160101
 
 #   package information
 Name:         glyphs2font
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_glyphs2font}
-Release:      20150829
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/glyphs2font/glyphs2font-%{V_glyphs2font}-%{V_glyphs2font_snap}.tar.xz
@@ -75,7 +75,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE glyphs2font.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/glyphs2font
     cp -rp \
-        node_modules/glyphs2font/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/glyphs2font/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
