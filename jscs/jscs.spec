@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jscs      2.7.0
-%define       V_jscs_snap 20151219
+%define       V_jscs_snap 20160101
 
 #   package information
 Name:         jscs
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jscs}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jscs/jscs-%{V_jscs}-%{V_jscs_snap}.tar.gz
 Source1:      jscs.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
     JSCS (JavaScript Code Style) is a code style checker. You can
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE jscs.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/jscs
     cp -rp \
-        node_modules/jscs/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jscs/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
