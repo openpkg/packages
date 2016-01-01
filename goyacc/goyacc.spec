@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20151115
-%define       V_dist  20151115
+%define       V_opkg  20160101
+%define       V_dist  20160101
 
 #   package information
 Name:         goyacc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_opkg}
-Release:      20151115
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/goyacc/goyacc-%{V_dist}.tar.xz
