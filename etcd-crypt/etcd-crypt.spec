@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MIT
-Version:      20151219
-Release:      20151219
+Version:      20160101
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd-crypt/etcd-crypt-%{version}.tar.xz
