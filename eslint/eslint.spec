@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_eslint      1.10.3
-%define       V_eslint_snap 20151219
+%define       V_eslint_snap 20160101
 
 #   package information
 Name:         eslint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_eslint}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/eslint/eslint-%{V_eslint}-%{V_eslint_snap}.tar.gz
@@ -69,14 +69,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE eslint.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/eslint
-    rm -rf node_modules/eslint/node_modules/jshint/node_modules/shelljs/test
-    rm -rf node_modules/eslint/node_modules/optimist/test
+    rm -rf node_modules/shelljs/test
+    rm -rf node_modules/optimist/test
     cp -rp \
-        node_modules/eslint/package.json \
-        node_modules/eslint/bin \
-        node_modules/eslint/conf \
-        node_modules/eslint/lib \
-        node_modules/eslint/node_modules \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/eslint/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
