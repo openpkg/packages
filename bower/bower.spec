@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_bower      1.7.1
-%define       V_bower_snap 20151223
+%define       V_bower      1.7.2
+%define       V_bower_snap 20160101
 
 #   package information
 Name:         bower
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_bower}
-Release:      20151223
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
@@ -77,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node, git
         %{SOURCE bower.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/bower
     cp -rp \
-        node_modules/bower/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/bower/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
