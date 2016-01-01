@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_ttf2svg      0.0.7
-%define       V_ttf2svg_snap 20150829
+%define       V_ttf2svg_snap 20160101
 
 #   package information
 Name:         ttf2svg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_ttf2svg}
-Release:      20150829
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ttf2svg/ttf2svg-%{V_ttf2svg}-%{V_ttf2svg_snap}.tar.xz
@@ -75,7 +75,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE ttf2svg.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/ttf2svg
     cp -rp \
-        node_modules/ttf2svg/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/ttf2svg/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
