@@ -24,7 +24,7 @@
 #   package version
 %define       V_esformatter      0.8.1
 %define       V_esformatter_dist 0.8.1
-%define       V_esformatter_snap 20151219
+%define       V_esformatter_snap 20160101
 
 #   package information
 Name:         esformatter
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_esformatter}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/esformatter/esformatter-%{V_esformatter_dist}-%{V_esformatter_snap}.tar.gz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE esformatter.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/esformatter
     cp -rp \
-        node_modules/esformatter/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/esformatter/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
