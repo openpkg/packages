@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_serfdom_base  0.6.4
-%define       V_serfdom_snap  20151219
+%define       V_serfdom_snap  20160101
 
 #   package information
 Name:         serfdom
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_serfdom_snap}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/serfdom/serfdom-%{V_serfdom_snap}.tar.gz
