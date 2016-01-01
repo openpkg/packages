@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cleancss      3.4.8
-%define       V_cleancss_snap 20151219
+%define       V_cleancss_snap 20160101
 
 #   package information
 Name:         cleancss
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_cleancss}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cleancss/cleancss-%{V_cleancss}-%{V_cleancss_snap}.tar.gz
@@ -70,11 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE cleancss.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/cleancss
     cp -rp \
-        node_modules/clean-css/package.json \
-        node_modules/clean-css/index.js \
-        node_modules/clean-css/bin \
-        node_modules/clean-css/lib \
-        node_modules/clean-css/node_modules \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/cleancss/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
