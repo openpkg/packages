@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jsonlint      1.6.2
-%define       V_jsonlint_snap 20151219
+%define       V_jsonlint_snap 20160101
 
 #   package information
 Name:         jsonlint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jsonlint}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jsonlint/jsonlint-%{V_jsonlint}-%{V_jsonlint_snap}.tar.gz
@@ -70,9 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE jsonlint.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/jsonlint
     cp -rp \
-        node_modules/jsonlint/package.json \
-        node_modules/jsonlint/lib \
-        node_modules/jsonlint/node_modules \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jsonlint/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
