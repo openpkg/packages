@@ -1,2 +1,2 @@
 #!/bin/sh
-exec @l_prefix@/lib/mocha/bin/mocha ${1+"$@"}
+exec @l_prefix@/lib/mocha/mocha/bin/mocha ${1+"$@"}

@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_mocha      2.3.4
-%define       V_mocha_snap 20151128
+%define       V_mocha_snap 20160101
 
 #   package information
 Name:         mocha
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_mocha}
-Release:      20151128
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mocha/mocha-%{V_mocha}-%{V_mocha_snap}.tar.gz
@@ -72,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE mocha.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/mocha
     cp -rp \
-        node_modules/mocha/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mocha/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
