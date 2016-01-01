@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_chalk      2.0.0
-%define       V_chalk_snap 20151219
+%define       V_chalk_snap 20160101
 
 #   package information
 Name:         chalk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_chalk}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/chalk/chalk-%{V_chalk}-%{V_chalk_snap}.tar.gz
@@ -73,10 +73,11 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/chalk
     cp -rp \
-        node_modules/chalk-cli/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/chalk/
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/lib/chalk/cli.js \${1+\"\$@\"}"
+      echo "NODE_PATH=%{l_prefix}/lib/chalk; export NODE_PATH"
+      echo "exec %{l_prefix}/lib/chalk/chalk-cli/cli.js \${1+\"\$@\"}"
     ) >chalk
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         chalk $RPM_BUILD_ROOT%{l_prefix}/bin/chalk
