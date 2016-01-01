@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_yo      1.5.0
-%define       V_yo_snap 20151219
+%define       V_yo      1.5.1
+%define       V_yo_snap 20160101
 
 #   package information
 Name:         yo
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_yo}
-Release:      20151219
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yeoman/yo-%{V_yo}-%{V_yo_snap}.tar.gz
 Source1:      yo.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
     Yo is the JavaScript scaffolding tool of the Yeoman project.
@@ -60,8 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %setup -q -c
 
 %build
-    mv  "node_modules/yo/node_modules/yeoman-doctor/node_modules/twig/docs/release checklist.md" \
-        "node_modules/yo/node_modules/yeoman-doctor/node_modules/twig/docs/release-checklist.md"
+    mv  "node_modules/twig/docs/release checklist.md" \
+        "node_modules/twig/docs/release-checklist.md"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     find . -name "readme.md" -type f -print | xargs rm -f
     find . -name "README.md" -type f -print | xargs rm -f
     cp -rp \
-        node_modules/yo/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/yo/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
