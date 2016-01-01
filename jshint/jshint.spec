@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jshint      2.8.0
-%define       V_jshint_snap 20151212
+%define       V_jshint_snap 20160101
 
 #   package information
 Name:         jshint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jshint}
-Release:      20151212
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jshint/jshint-%{V_jshint}-%{V_jshint_snap}.tar.gz
@@ -44,8 +44,8 @@ Source1:      jshint.sh
 Source2:      jshint.txt
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
     JSHint is a JavaScript program that looks for problems in JavaScript
@@ -76,11 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1/jshint.1
     rm -rf node_modules/jshint/node_modules/shelljs/test
     cp -rp \
-        node_modules/jshint/package.json \
-        node_modules/jshint/bin \
-        node_modules/jshint/src \
-        node_modules/jshint/data \
-        node_modules/jshint/node_modules \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jshint/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
