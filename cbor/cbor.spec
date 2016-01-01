@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cbor      1.0.1
-%define       V_cbor_snap 20151226
+%define       V_cbor_snap 20160101
 
 #   package information
 Name:         cbor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT
 Version:      %{V_cbor}
-Release:      20151226
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cbor/cbor-%{V_cbor}-%{V_cbor_snap}.tar.gz
@@ -83,13 +83,14 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, git
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/cbor
     cp -rp \
-        node_modules/cbor/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/cbor/
     for prg in node_modules/cbor/bin/*; do
         name=`echo $prg | sed -e 's;.*/;;'`
         echo "$name"
         (   echo "#!/bin/sh"
-            echo "exec %{l_prefix}/lib/cbor/bin/$name \${1+\"\$@\"}"
+            echo "NODE_PATH=%{l_prefix}/lib/cbor; export NODE_PATH"
+            echo "exec %{l_prefix}/lib/cbor/cbor/bin/$name \${1+\"\$@\"}"
         ) >$name.sh
         %{l_shtool} install -c -m 755 \
             $name.sh $RPM_BUILD_ROOT%{l_prefix}/bin/$name
