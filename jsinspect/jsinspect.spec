@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jsinspect      0.7.2
-%define       V_jsinspect_snap 20151212
+%define       V_jsinspect_snap 20160101
 
 #   package information
 Name:         jsinspect
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jsinspect}
-Release:      20151212
+Release:      20160101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jsinspect/jsinspect-%{V_jsinspect}-%{V_jsinspect_snap}.tar.gz
 Source1:      jsinspect.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %description
     Detect copy-pasted and structurally similar code. The inspector
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
         %{SOURCE jsinspect.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/jsinspect
     cp -rp \
-        node_modules/jsinspect/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jsinspect/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
