@@ -34,7 +34,7 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
-License:      Freeware
+License:      BSD
 Version:      %{V_real}
 Release:      20160102
 
