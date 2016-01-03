@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_browsersync      2.10.1
-%define       V_browsersync_snap 20151219
+%define       V_browsersync_snap 20160103
 
 #   package information
 Name:         browsersync
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_browsersync}
-Release:      20151219
+Release:      20160103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browsersync/browsersync-%{V_browsersync}-%{V_browsersync_snap}.tar.xz
@@ -44,7 +44,7 @@ Source1:      browsersync.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+PreReq:       OpenPKG, openpkg >= 20140101, node, npm
 
 %description
     BrowserSync keeps multiple browsers and devices in sync when
@@ -62,22 +62,28 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %build
     #   rebuild native Node modules
-    (   cd node_modules/browser-sync/node_modules/socket.io/node_modules/engine.io/node_modules/ws/node_modules/utf-8-validate
+    (   cd node_modules/utf-8-validate
         npm-node-gyp clean
         npm-node-gyp rebuild
     ) || exit $?
-    (   cd node_modules/browser-sync/node_modules/socket.io/node_modules/engine.io/node_modules/ws/node_modules/bufferutil
+    (   cd node_modules/bufferutil
         npm-node-gyp clean
         npm-node-gyp rebuild
     ) || exit $?
-    (   cd node_modules/browser-sync/node_modules/socket.io/node_modules/socket.io-client/node_modules/engine.io-client/node_modules/ws/node_modules/utf-8-validate
-        npm-node-gyp clean
-        npm-node-gyp rebuild
-    ) || exit $?
-    (   cd node_modules/browser-sync/node_modules/socket.io/node_modules/socket.io-client/node_modules/engine.io-client/node_modules/ws/node_modules/bufferutil
-        npm-node-gyp clean
-        npm-node-gyp rebuild
-    ) || exit $?
+
+    #   remove useless files
+    find . -name ".npmignore" -print | xargs rm -f
+    find . -name ".travis.yml" -print | xargs rm -f
+    find . -name "Makefile" -print | xargs rm -f
+    find . -name "History*" -print | xargs rm -f
+    find . -name "readme*" -print | xargs rm -f
+    find . -name "Readme*" -print | xargs rm -f
+    find . -name "ReadMe*" -print | xargs rm -f
+    find . -name "README*" -print | xargs rm -f
+    find . -name "*LICENSE*" -print | xargs rm -f
+    find . -name "CHANGELOG*" -print | xargs rm -f
+    find . -name "CNAME*" -print | xargs rm -f
+    find . -name "test" -type d -print | xargs rm -rf
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -87,7 +93,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE browsersync.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/browser-sync
     cp -rp \
-        node_modules/browser-sync/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/browsersync/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
