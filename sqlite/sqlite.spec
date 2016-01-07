@@ -134,10 +134,12 @@ PreReq:       java, JAVA-JDK
         --disable-threadsafe \
 %endif
 %if "%{with_readline}" == "yes"
+        --disable-editline \
         --enable-readline \
         --with-readline-lib="`%{l_prefix}/bin/pkg-config --libs readline`" \
         --with-readline-inc="`%{l_prefix}/bin/pkg-config --cflags readline`" \
 %else
+        --disable-editline \
         --disable-readline \
 %endif
 %if "%{with_debug}" == "yes"
