@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      5.1.1
-Release:      20150107
+Version:      5.1.2
+Release:      20160108
 
 #   package options
 %option       with_tools  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/giflib/giflib-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/giflib/giflib-%{version}.tar.gz
 Patch0:       giflib.patch
 
 #   build information
