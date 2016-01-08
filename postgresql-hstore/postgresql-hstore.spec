@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      9.4.4
-Release:      20150816
+Version:      9.5.0
+Release:      20160108
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.bz2
@@ -40,8 +40,8 @@ Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{versi
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  postgresql
-PreReq:       postgresql
+BuildPreReq:  postgresql >= %{version}
+PreReq:       postgresql >= %{version}
 
 %description
     This is a PostgreSQL extension providing the HSTORE storage engine.
