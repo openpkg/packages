@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_browsersync      2.10.1
-%define       V_browsersync_snap 20160103
+%define       V_browsersync      2.11.0
+%define       V_browsersync_snap 20160110
 
 #   package information
 Name:         browsersync
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_browsersync}
-Release:      20160103
+Release:      20160110
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browsersync/browsersync-%{V_browsersync}-%{V_browsersync_snap}.tar.xz
@@ -61,16 +61,6 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, npm
     %setup -q -c
 
 %build
-    #   rebuild native Node modules
-    (   cd node_modules/utf-8-validate
-        npm-node-gyp clean
-        npm-node-gyp rebuild
-    ) || exit $?
-    (   cd node_modules/bufferutil
-        npm-node-gyp clean
-        npm-node-gyp rebuild
-    ) || exit $?
-
     #   remove useless files
     find . -name ".npmignore" -print | xargs rm -f
     find . -name ".travis.yml" -print | xargs rm -f
