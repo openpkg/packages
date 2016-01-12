@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      BSD-style
-Version:      4.1.0
-Release:      20141218
+Version:      4.1.1
+Release:      20160112
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, tcpdump
