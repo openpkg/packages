@@ -1,0 +1,14 @@
+Index: modules/imgcodecs/src/rgbe.cpp
+--- modules/imgcodecs/src/rgbe.cpp.orig	2015-12-18 16:02:16.000000000 +0100
++++ modules/imgcodecs/src/rgbe.cpp	2016-01-14 08:50:11.979837326 +0100
+@@ -43,9 +43,7 @@
+ #include "precomp.hpp"
+ #include "rgbe.hpp"
+ #include <math.h>
+-#if !defined(__APPLE__)
+-#include <malloc.h>
+-#endif
++#include <stdlib.h>
+ #include <string.h>
+ #include <ctype.h>
+ 
