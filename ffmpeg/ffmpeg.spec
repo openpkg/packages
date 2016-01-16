@@ -43,8 +43,8 @@ Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
 Patch0:       ffmpeg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, yasm
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes, yasm
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
 PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
 
@@ -64,11 +64,17 @@ PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut,
 
 %build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cc="%{l_cc}" \
+        --cxx="%{l_cxx}" \
+        --ld="%{l_cc}" \
         --extra-cflags="%{l_cflags -O} %{l_cppflags}" \
+        --extra-cxxflags="%{l_cxxflags -O} %{l_cppflags}" \
         --extra-ldflags="%{l_ldflags}" \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
