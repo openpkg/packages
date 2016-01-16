@@ -41,8 +41,8 @@ Patch0:       opencv2.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  ffmpeg, jpeg, png, zlib, openexr
-PreReq:       ffmpeg, jpeg, png, zlib, openexr
+BuildPreReq:  ffmpeg, jpeg, png, zlib
+PreReq:       ffmpeg, jpeg, png, zlib
 
 %description
     OpenCV (Open Source Computer Vision Library) is an open source
@@ -99,6 +99,7 @@ PreReq:       ffmpeg, jpeg, png, zlib, openexr
         -DWITH_IPP=OFF \
         -DWITH_GTK=OFF \
         -DWITH_TBB=ON \
+        -DWITH_OPENEXR=OFF \
         ..
     %{l_make} %{l_mflags}
 
