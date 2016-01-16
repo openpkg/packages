@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      3.1.0
-Release:      20160114
+Release:      20160116
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       opencv.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  ffmpeg, jpeg, png, zlib
-PreReq:       ffmpeg, jpeg, png, zlib
+BuildPreReq:  jpeg, png, zlib
+PreReq:       jpeg, png, zlib
 
 %description
     OpenCV (Open Source Computer Vision Library) is an open source
@@ -95,6 +95,7 @@ PreReq:       ffmpeg, jpeg, png, zlib
         -DWITH_JPEG=ON \
         -DWITH_PNG=ON \
         -DWITH_TIFF=ON \
+        -DWITH_FFMPEG=OFF \
         -DWITH_FFMPEG=ON \
         -DWITH_IPP=OFF \
         -DWITH_GTK=OFF \
