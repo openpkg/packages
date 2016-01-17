@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20160113
+Release:      20160117
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -98,7 +98,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
     (   echo "#!/bin/sh"
         echo "exec %{l_prefix}/bin/node \\%{l_nil}"
         echo "    --max-old-space-size=4096 \\%{l_nil}"
-        echo "    %{l_prefix}/lib/node/pkg/node_modules/npm2/bin/npm-cli.js \\%{l_nil}"
+        echo "    %{l_prefix}/lib/node/pkg/npm2/bin/npm-cli.js \\%{l_nil}"
         echo "    \${1+\"\$@\"}"
     ) >npm2.sh
     %{l_shtool} install -c -m 755 \
@@ -110,7 +110,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
         echo "export NODE_GYP"
         echo "exec %{l_prefix}/bin/node \\%{l_nil}"
         echo "    --max-old-space-size=4096 \\%{l_nil}"
-        echo "    %{l_prefix}/lib/node/pkg/node_modules/npm2/node_modules/node-gyp/bin/node-gyp.js \\%{l_nil}"
+        echo "    %{l_prefix}/lib/node/pkg/npm2/node_modules/node-gyp/bin/node-gyp.js \\%{l_nil}"
         echo "    \${1+\"\$@\"}"
     ) >npm2-node-gyp.sh
     %{l_shtool} install -c -m 755 \
@@ -140,7 +140,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
     rm -f node_modules/columnify/node_modules/.bin/strip-ansi
     rm -f node_modules/request/node_modules/har-validator/node_modules/chalk/node_modules/.bin/strip-ansi
     cp -rp * \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/npm2/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/npm2/
 
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm2/node-gyp
