@@ -63,7 +63,10 @@ PreReq:       node, opencv2
     %patch -p0
 
 %build
+    #   build native parts
     npm run install
+
+    #   prune source tree
     rm -f [A-Z]*
     rm -f appveyor.yml binding.gyp* index.html js_code_style.xml native_code_style.xml publish-binaries.md
     rm -rf examples smoke src test utils vagrant
@@ -85,10 +88,15 @@ PreReq:       node, opencv2
     find node_modules -name CONTRIBUTING.md -type f -print | xargs rm -f
 
 %install
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/opencv
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/opencv
+
+    #   install package
     cp -rp * \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/opencv/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/opencv/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
