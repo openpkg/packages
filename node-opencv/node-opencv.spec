@@ -36,17 +36,17 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_opencv}
-Release:      20160116
+Release:      20160117
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-opencv/node-opencv-%{V_opencv}-%{V_opencv_snap}.tar.xz
 Patch0:       node-opencv.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20160101, node, npm
-BuildPreReq:  opencv2
-PreReq:       opencv2
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, npm
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  node, opencv2
+PreReq:       node, opencv2
 
 %description
     This is a Node.js binding for OpenCV.
