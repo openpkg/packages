@@ -68,11 +68,6 @@ PreReq:       node, java, JAVA-JDK
         npm run install
     ) || exit $?
 
-%install
-    #   create installation hierarchy
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/java
-
     #   prune source tree
     find . -name test -type d -print | xargs rm -rf
     find . -name example -type d -print | xargs rm -rf
@@ -90,6 +85,11 @@ PreReq:       node, java, JAVA-JDK
     find . -name License -type f -print | xargs rm -f
     find . -name AUTHORS -type f -print | xargs rm -f
     find . -name CONTRIBUTING.md -type f -print | xargs rm -f
+
+%install
+    #   create installation hierarchy
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/java
 
     #   install package
     cp -rp * \
