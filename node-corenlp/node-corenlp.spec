@@ -88,15 +88,15 @@ PreReq:       corenlp, node, node-java
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/corenlp
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/corenlp
 
     #   install package
     cp -rp node_modules/stanford-simple-nlp/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/corenlp/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/corenlp/
     rm -rf node_modules/stanford-simple-nlp
-    mkdir $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/corenlp/node_modules
+    mkdir $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/corenlp/node_modules
     cp -rp node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/corenlp/node_modules/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/corenlp/node_modules/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
