@@ -1,0 +1,25 @@
+Index: node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee
+--- node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee.orig	2014-04-03 09:32:40.000000000 +0200
++++ node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee	2016-01-17 23:21:35.429627160 +0100
+@@ -1,14 +1,14 @@
+ java = require 'java'
+ xml2js = require 'xml2js'
+ 
+-java.options.push '-Xmx4g'
++java.options.push '-Xmx5g'
+ 
+-java.classpath.push "#{__dirname}/../jar/ejml-0.23.jar"
+-java.classpath.push "#{__dirname}/../jar/joda-time.jar"
+-java.classpath.push "#{__dirname}/../jar/jollyday.jar"
+-java.classpath.push "#{__dirname}/../jar/xom.jar"
+-java.classpath.push "#{__dirname}/../jar/stanford-corenlp-3.3.1-models.jar"
+-java.classpath.push "#{__dirname}/../jar/stanford-corenlp-3.3.1.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/ejml-0.23.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/joda-time.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/jollyday.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/xom.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/stanford-corenlp-3.6.0-models.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/stanford-corenlp-3.6.0.jar"
+ 
+ 
+ getParsedTree = require './getParsedTree'
