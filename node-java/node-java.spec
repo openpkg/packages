@@ -89,15 +89,15 @@ PreReq:       node, java, JAVA-JDK
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/java
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/java
 
     #   install package
     cp -rp node_modules/java/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/java/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/java/
     rm -rf node_modules/java
-    mkdir $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/java/node_modules
+    mkdir $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/java/node_modules
     cp -rp node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/java/node_modules/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/java/node_modules/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
