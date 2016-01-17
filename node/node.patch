@@ -138,8 +138,8 @@ Index: lib/module.js
  
 -  var paths = [path.resolve(process.execPath, '..', '..', 'lib', 'node')];
 +  var paths = [
-+      path.resolve(process.execPath, '..', '..', 'lib', 'node', 'usr', 'node_modules'),
-+      path.resolve(process.execPath, '..', '..', 'lib', 'node', 'pkg', 'node_modules')
++      path.resolve(process.execPath, '..', '..', '..', 'lib', 'node', 'usr'),
++      path.resolve(process.execPath, '..', '..', '..', 'lib', 'node', 'pkg')
 +  ];
  
    if (homeDir) {
