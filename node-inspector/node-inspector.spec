@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_inspector}
-Release:      20160101
+Release:      20160117
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-inspector/node-inspector-%{V_inspector}-%{V_inspector_snap}.tar.gz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %build
     export NODE_GYP="%{l_prefix}/share/npm/node-gyp"
-    node_gyp="%{l_prefix}/lib/node/pkg/node_modules/npm/bin/node-gyp-bin/node-gyp"
+    node_gyp="%{l_prefix}/lib/node/pkg/npm/bin/node-gyp-bin/node-gyp"
     for dir in `find . -name package.json -print | xargs grep '"install":' | sed -e 's;/package\.json:.*;;'`; do
         (   cd $dir
             npm run-script install
