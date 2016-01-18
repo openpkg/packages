@@ -1,7 +1,7 @@
 Index: node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee
 --- node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee.orig	2014-04-03 09:32:40.000000000 +0200
-+++ node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee	2016-01-17 23:21:35.429627160 +0100
-@@ -1,14 +1,14 @@
++++ node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee	2016-01-18 09:16:20.779757831 +0100
+@@ -1,14 +1,18 @@
  java = require 'java'
  xml2js = require 'xml2js'
  
@@ -18,6 +18,10 @@ Index: node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee
 +java.classpath.push "@l_prefix@/lib/corenlp/joda-time.jar"
 +java.classpath.push "@l_prefix@/lib/corenlp/jollyday.jar"
 +java.classpath.push "@l_prefix@/lib/corenlp/xom.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/slf4j-api.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/slf4j-simple.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/javax.json.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/protobuf.jar"
 +java.classpath.push "@l_prefix@/lib/corenlp/stanford-corenlp-3.6.0-models.jar"
 +java.classpath.push "@l_prefix@/lib/corenlp/stanford-corenlp-3.6.0.jar"
  

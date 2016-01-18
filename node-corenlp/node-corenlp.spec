@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_corenlp}
-Release:      20160117
+Release:      20160118
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-corenlp/node-corenlp-%{V_corenlp}-%{V_corenlp_snap}.tar.xz
@@ -63,6 +63,10 @@ PreReq:       corenlp, node, node-java
     %patch -p0
 
 %build
+    #   replace paths in patched files
+    %{l_shtool} subst %{l_value -s -a} \
+        node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee
+
     #   remove "java" module as it is an obsolete version
     #   and the newer one is provided by "node-java"
     rm -rf node_modules/java
