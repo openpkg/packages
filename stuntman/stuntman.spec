@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      1.2.8
-Release:      20150608
+Version:      1.2.9
+Release:      20160119
 
 #   list of sources
 Source0:      http://www.stunprotocol.org/stunserver-%{version}.tgz
