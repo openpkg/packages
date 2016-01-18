@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_pm2      1.0.0
-%define       V_pm2_snap 20160110
+%define       V_pm2_snap 20160118
 
 #   package information
 Name:         pm2
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20160110
+Release:      20160118
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pm2/pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
@@ -99,14 +99,19 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pm2 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/pm2 \
         $RPM_BUILD_ROOT%{l_prefix}/var/pm2/app \
         $RPM_BUILD_ROOT%{l_prefix}/var/pm2/run
 
     #   install program parts
     cp -rp \
         node_modules/pm2/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pm2/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/pm2/
+    rm -rf node_modules/pm2
+    mkdir $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/pm2/node_modules
+    cp -rp \
+        node_modules/* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/pm2/node_modules/
 
     #   install setuid wrapper script
     %{l_shtool} install -c -m 755 \

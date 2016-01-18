@@ -1,7 +1,7 @@
 #!/bin/sh
 ##
 ##  pm2.sh -- Node PM2 shell execution wrapper
-##  Copyright (c) 2014 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2014-2016 Ralf S. Engelschall <rse@engelschall.com>
 ##
 
 #   emulate the standard pm2 wrapper script (shell part)
@@ -13,7 +13,7 @@ fi
 pm2_cmd () {
     @l_prefix@/bin/node \
         $PM2_NODE_OPTIONS \
-        @l_prefix@/lib/pm2/bin/pm2 \
+        @l_prefix@/lib/node/pkg/pm2/bin/pm2 \
         ${1+"$@"}
 }
 
