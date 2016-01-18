@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20160117
+Release:      20160119
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -91,7 +91,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/node_modules/npm2 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/npm2 \
         $RPM_BUILD_ROOT%{l_prefix}/share/npm2/node-gyp
 
     #   install startup wrapper
