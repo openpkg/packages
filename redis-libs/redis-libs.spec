@@ -24,12 +24,10 @@
 #   package version
 %define       V_hiredis_tgz        0.13.3
 %define       V_hiredis_dir        0.13.3
-%define       V_jedis              2.0.0
-%define       V_scala_redis        bdf2d79
-%define       V_perl_redis         1.961
+%define       V_perl_redis         1.981
 %define       V_perl_redis_hiredis 0.11.0
-%define       V_predis_tgz         v0.7.3-0-g4bc6f58
-%define       V_predis_dir         35ea06d
+%define       V_predis             1.0.3
+%define       V_phpredis           2.2.7
 
 #   package information
 Name:         redis-libs
@@ -42,28 +40,30 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20150920
+Release:      20160118
 
 #   package options
 %option       with_perl  no
 %option       with_php   no
-%option       with_java  no
 
 #   list of sources
 Source0:      https://github.com/redis/hiredis/archive/v%{V_hiredis_tgz}.tar.gz
-Source1:      http://cloud.github.com/downloads/xetorthio/jedis/jedis-%{V_jedis}.jar
-Source2:      http://download.github.com/acrosa-scala-redis-%{V_scala_redis}.tar.gz
-Source3:      http://www.cpan.org/authors/id/M/ME/MELO/Redis-%{V_perl_redis}.tar.gz
-Source4:      http://www.cpan.org/authors/id/N/NE/NEOPHENIX/Redis-hiredis-%{V_perl_redis_hiredis}.tar.gz
-Source5:      http://download.github.com/nrk-predis-%{V_predis_tgz}.tar.gz
+Source1:      http://www.cpan.org/authors/id/D/DA/DAMS/Redis-%{V_perl_redis}.tar.gz
+Source2:      http://www.cpan.org/authors/id/N/NE/NEOPHENIX/Redis-hiredis-%{V_perl_redis_hiredis}.tar.gz
+Source3:      http://github.com/nrk/predis/archive/v%{V_predis}.tar.gz
+Source4:      https://github.com/phpredis/phpredis/archive/%{V_phpredis}.tar.gz
 Patch0:       redis-libs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
+%endif
+%if "%{with_php}" == "yes"
+BuildPreReq:  php, php::with_session = yes
+PreReq:       php, php::with_session = yes
 %endif
 
 %description
@@ -76,16 +76,6 @@ PreReq:       perl
         url       = https://github.com/redis/hiredis/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog redis-libs:jedis = {
-        version   = %{V_jedis}
-        url       = http://github.com/xetorthio/jedis/downloads
-        regex     = jedis-(__VER__)\.jar
-    }
-    prog redis-libs:scala-redis = {
-        version   = %{V_scala_redis}
-        url       = http://github.com/acrosa/scala-redis
-        regex     = acrosa-scala-redis-(__VER__)\.tar\.gz
-    }
     prog redis-libs:perl-redis = {
         version   = %{V_perl_redis}
         url       = http://www.cpan.org/authors/id/M/ME/MELO/
@@ -97,22 +87,25 @@ PreReq:       perl
         regex     = Redis-hiredis-(__VER__)\.tar\.gz
     }
     prog redis-libs:predis = {
-        version   = %{V_predis_tgz}
-        url       = http://github.com/nrk/predis/downloads
-        regex     = nrk-predis-(__VER__)\.tar\.gz
+        version   = %{V_predis}
+        url       = http://github.com/nrk/predis/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog redis-libs:phpredis = {
+        version   = %{V_phpredis}
+        url       = https://github.com/phpredis/phpredis/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -c
-%if "%{with_java}" == "yes"
+%if "%{with_perl}" == "yes"
+    %setup -q -T -D -a 1
     %setup -q -T -D -a 2
 %endif
-%if "%{with_perl}" == "yes"
+%if "%{with_php}" == "yes"
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
-%endif
-%if "%{with_php}" == "yes"
-    %setup -q -T -D -a 5
 %endif
     %patch -p0
 
@@ -132,6 +125,23 @@ PreReq:       perl
       %{l_prefix}/bin/perl-openpkg configure build
     ) || exit $?
 %endif
+%if "%{with_php}" == "yes"
+    ( cd phpredis-%{V_phpredis}
+      %{l_prefix}/bin/phpize
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      LIBS="-lssl -lcrypto" \
+      GREP="grep" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --with-php-config=%{l_prefix}/bin/php-config \
+          --enable-shared \
+          --disable-static
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+%endif
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -143,14 +153,6 @@ PreReq:       perl
     %{l_shtool} install -c -m 644 \
         hiredis-%{V_hiredis_dir}/*.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/redis/
-%if "%{with_java}" == "yes"
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE jedis-%{V_jedis}.jar} \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/redis/redis-java.jar
-    %{l_shtool} install -c -m 644 \
-        acrosa-scala-redis-*/target/redisclient-*.jar \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/redis/redis-scala.jar
-%endif
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d Redis-%{V_perl_redis} install
     %{l_prefix}/bin/perl-openpkg -d Redis-hiredis-%{V_perl_redis_hiredis} install
@@ -159,7 +161,12 @@ PreReq:       perl
     >perl-openpkg-files
 %endif
 %if "%{with_php}" == "yes"
-    cp -r nrk-predis-%{V_predis_dir}/lib/Predis \
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/redis/Predis
+    cp -r predis-%{V_predis}/src/* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/redis/Predis/
+    %{l_shtool} install -c -m 755 \
+        phpredis-%{V_phpredis}/.libs/phpredis.so \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/
 %endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
