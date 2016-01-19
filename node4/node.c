@@ -13,6 +13,8 @@ int main(int argn, char **argv)
         argv[0] = NODE;
     else if (strcmp(argv[0], "node") == 0)
         argv[0] = NODE;
+    if (getenv("NODE") != NULL)
+        unsetenv("NODE");
     if (execvp(argv[0], argv) == -1) {
         fprintf(stderr, "node: ERROR: failed to execute \"%s\": %s\n", argv[0], strerror(errno));
         exit(1);
