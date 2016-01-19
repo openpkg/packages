@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20160117
+Release:      20160119
 
 #   package options
 %option       with_icu   no
@@ -137,7 +137,7 @@ Provides:     node = %{version}
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/node \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/node4/node
     %{l_shtool} install -c -s -m 755 \
-        node-wrapper $RPM_BUILD_ROOT%{l_prefix}/bin/node
+        node-wrapper $RPM_BUILD_ROOT%{l_prefix}/bin/node4
 
     #   post-installation strip-down
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
