@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      3.0.5
-Release:      20150920
+Version:      3.1.0
+Release:      20160120
 
 #   list of sources
 Source0:      https://github.com/fruux/sabre-dav/releases/download/%{version}/sabredav-%{version}.zip
-Patch0:       php-sabre.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -60,7 +59,6 @@ PreReq:       apache-php::with_dom = yes
 
 %prep
     %setup -q -n SabreDAV
-    %patch -p0
 
 %build
 
