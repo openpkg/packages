@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_sinopia_base  1.4.0
-%define       V_sinopia_snap  20150904
+%define       V_sinopia_snap  20160120
 
 #   package information
 Name:         sinopia
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      WTFPL
 Version:      %{V_sinopia_base}
-Release:      20150904
+Release:      20160120
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sinopia/sinopia-%{V_sinopia_base}-%{V_sinopia_snap}.tar.xz
@@ -60,19 +60,19 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     }
 
 %prep
-    %setup -q -c
+    %setup -q -n sinopia
 
 %build
     #   rebuild native Node modules
-    (   cd node_modules/sinopia/node_modules/crypt3
+    (   cd node_modules/crypt3
         npm-node-gyp clean
         npm-node-gyp rebuild
     ) || exit $?
-    (   cd node_modules/sinopia/node_modules/fs-ext
+    (   cd node_modules/fs-ext
         npm-node-gyp clean
         npm-node-gyp rebuild
     ) || exit $?
-    rm -rf node_modules/sinopia/node_modules/bunyan/node_modules/dtrace-provider
+    rm -rf node_modules/dtrace-provider
 
 %install
     #   strip down program
@@ -96,7 +96,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/sinopia
-    cp -rp node_modules/sinopia/* \
+    cp -rp * \
         $RPM_BUILD_ROOT%{l_prefix}/lib/sinopia/
 
     #   install server wrapper

@@ -14,8 +14,8 @@ auth:
         file:          @l_prefix@/var/sinopia/etc/htpasswd
 
 logs:
-    - type:            file,
-      path:            @l_prefix@/var/sinopia/log/sinopia.log,
+    - type:            file
+      path:            @l_prefix@/var/sinopia/log/sinopia.log
       level:           info
 
 uplinks:
