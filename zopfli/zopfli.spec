@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      Apache
-Version:      1.0.0
-Release:      20150624
+Version:      1.0.1
+Release:      20160123
 
 #   list of sources
 Source0:      https://github.com/google/zopfli/archive/zopfli-%{version}.tar.gz
