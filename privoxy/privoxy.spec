@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      3.0.23
-Release:      20150421
+Version:      3.0.24
+Release:      20160123
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
+Source0:      http://download.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
 Source1:      rc.privoxy
 Patch0:       privoxy.patch
 
