@@ -45,7 +45,6 @@ Release:      20160124
 #   package options
 %option       with_perl   no
 %option       with_php    no
-%option       with_apache no
 
 #   list of sources
 Source0:      https://github.com/redis/hiredis/archive/v%{V_hiredis_tgz}.tar.gz
@@ -186,7 +185,13 @@ PreReq:       php, php::with_session = yes
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -a -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
         fi
-%if "%{with_apache}" == "yes"
+        #   add hook to PHP-FPM configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/php-fpm/php-fpm.ini"
+        if [ -f $phpini ]; then
+            echo "extension = $RPM_INSTALL_PREFIX/lib/redis/phpredis.so" |\
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
+        fi
         #   add hook to Apache/PHP configuration
         phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
         if [ -f $phpini ]; then
@@ -194,7 +199,6 @@ PreReq:       php, php::with_session = yes
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -a -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
         fi
-%endif
     fi
 %endif
 
@@ -207,14 +211,18 @@ PreReq:       php, php::with_session = yes
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
         fi
-%if "%{with_apache}" == "yes"
+        #   remove hook from PHP-FPM configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/php-fpm/php-fpm.ini"
+        if [ -f $phpini ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
+        fi
         #   remove hook from Apache/PHP configuration
         phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
         if [ -f $phpini ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
         fi
-%endif
     fi
 %endif
 
