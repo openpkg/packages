@@ -40,11 +40,12 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20160118
+Release:      20160124
 
 #   package options
-%option       with_perl  no
-%option       with_php   no
+%option       with_perl   no
+%option       with_php    no
+%option       with_apache no
 
 #   list of sources
 Source0:      https://github.com/redis/hiredis/archive/v%{V_hiredis_tgz}.tar.gz
@@ -166,12 +167,54 @@ PreReq:       php, php::with_session = yes
     cp -r predis-%{V_predis}/src/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/Predis/
     %{l_shtool} install -c -m 755 \
-        phpredis-%{V_phpredis}/.libs/phpredis.so \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/redis/
+        phpredis-%{V_phpredis}/.libs/redis.so \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/redis/phpredis.so
 %endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
 %clean
+
+%post
+%if "%{with_php}" == "yes"
+    if [ ".$1" = .1 ]; then
+        #   add hook to PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/php/php.ini"
+        if [ -f $phpini ]; then
+            echo "extension = $RPM_INSTALL_PREFIX/lib/redis/phpredis.so" |\
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
+        fi
+%if "%{with_apache}" == "yes"
+        #   add hook to Apache/PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
+        if [ -f $phpini ]; then
+            echo "extension = $RPM_INSTALL_PREFIX/lib/redis/phpredis.so" |\
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
+        fi
+%endif
+    fi
+%endif
+
+%postun
+%if "%{with_php}" == "yes"
+    if [ ".$1" = .0 ]; then
+        #   remove hook from PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/php/php.ini"
+        if [ -f $phpini ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
+        fi
+%if "%{with_apache}" == "yes"
+        #   remove hook from Apache/PHP configuration
+        phpini="$RPM_INSTALL_PREFIX/etc/apache/apache-php.ini"
+        if [ -f $phpini ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:redis-libs" -p ";" $phpini
+        fi
+%endif
+    fi
+%endif
 
