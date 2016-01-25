@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_scalajs  0.6.5
+%define       V_scalajs  0.6.6
 %define       V_scala    2.11
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_scalajs}
-Release:      20150901
+Release:      20160125
 
 #   list of sources
 Source0:      http://www.scala-js.org/files/scalajs_%{V_scala}-%{V_scalajs}.tgz
