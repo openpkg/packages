@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MPL
 Version:      6.400.3
-Release:      20160116
+Release:      20160125
 
 #   list of sources
 Source0:      http://download.sourceforge.net/arma/armadillo-%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       lapack
 %track
     prog armadillo = {
         version   = %{version}
-        url       = https://github.com/armadillo/armadillo/releases
+        url       = http://arma.sourceforge.net/download.html
         regex     = armadillo-(__VER__)\.tar\.gz
     }
 
