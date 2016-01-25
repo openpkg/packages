@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Shell
 License:      GPL
 Version:      2.2.0
-Release:      20160102
+Release:      20160125
 
 #   list of sources
 Source0:      http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
@@ -50,8 +50,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog fish = {
         version   = %{version}
-        url       = http://example.com/template/
-        regex     = template-(__VER__)\.tar\.gz
+        url       = http://fishshell.com/
+        regex     = fish-(__VER__)\.tar\.gz
     }
 
 %prep
