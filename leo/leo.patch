@@ -1,6 +1,6 @@
 Index: leo
---- leo.orig	2014-02-04 19:15:48.000000000 +0100
-+++ leo	2014-02-05 13:55:01.241095202 +0100
+--- leo.orig	2016-01-27 00:07:09.000000000 +0100
++++ leo	2016-01-27 22:14:55.530658561 +0100
 @@ -34,8 +34,8 @@
  #
  my $highlight = 1;
@@ -10,9 +10,9 @@ Index: leo
 +my $bold_c    = "\033[0;1m";  # bold text
 +my $blue_c    = "\033[0;34m"; # blue color
  
- my $version   = "1.37";
+ my $version   = "1.39";
  my $config    = $ENV{HOME} . "/.leo";
-@@ -282,18 +282,14 @@
+@@ -288,18 +288,14 @@
        utf8::decode($entry->{right});
      }
      if ($highlight) {
@@ -28,8 +28,8 @@ Index: leo
  
 -print "$copy_c" if $highlight;
 -print "\n     Fetched by leo $version via http://dict.leo.org/";
--print "\n     Copyright (C) LEO  Dictionary Team 1995-2014";
--print "\n     [leo] GPL Copyleft   Thomas Linden 2000-2014\n\n";
+-print "\n     Copyright (C) LEO  Dictionary Team 1995-2016";
+-print "\n     [leo] GPL Copyleft   Thomas v.D. 2000-2016\n\n";
  print "$default_c" if $highlight;
  
  
