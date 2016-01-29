@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.13.0.2
-Release:      20150927
+Version:      0.13.0.3
+Release:      20160129
 
 #   list of sources
 Source0:      http://www.colm.net/files/colm/colm-%{version}.tar.gz
