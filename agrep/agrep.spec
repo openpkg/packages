@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 3.41.5
-%define       V_dist 20150930
+%define       V_dist 20160130
 
 #   package information
 Name:         agrep
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Searching
 License:      ISC
 Version:      %{V_opkg}
-Release:      20150930
+Release:      20160130
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/agrep/agrep-%{V_dist}.tar.xz
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog agrep = {
         version   = %{version}
-        url       = http://example.com/template/
-        regex     = template-(__VER__)\.tar\.gz
+        url       = http://download.openpkg.org/components/versioned/agrep/
+        regex     = agrep-(__VER__)\.tar\.xz
     }
 
 %prep
