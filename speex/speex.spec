@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 1.2rc2
-%define       V_opkg 1.2rc2
+%define       V_dist 1.2rc3
+%define       V_opkg 1.2rc3
 
 #   package information
 Name:         speex
@@ -36,14 +36,14 @@ Class:        BASE
 Group:        Audio
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20141209
+Release:      20160130
 
 #   list of sources
-Source0:      http://downloads.us.xiph.org/releases/speex/speex-%{V_dist}.tar.gz
+Source0:      http://downloads.xiph.org/releases/speex/speexdsp-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Speex is an Open Source/Free Software patent-free audio compression
@@ -57,11 +57,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog speex = {
         version   = %{V_dist}
         url       = http://www.speex.org/downloads/
-        regex     = speex-(__VER__)\.tar\.gz
+        regex     = speexdsp-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n speex-%{V_dist}
+    %setup -q -n speexdsp-%{V_dist}
 
 %build
     CC="%{l_cc}" \
