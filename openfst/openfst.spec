@@ -36,6 +36,7 @@ Release:      20160130
 
 #   list of sources
 Source0:      http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-%{version}.tar.gz
+Patch0:       openfst.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -63,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     case "%{l_platform -t}" in
