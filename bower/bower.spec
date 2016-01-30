@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_bower      1.7.2
-%define       V_bower_snap 20160116
+%define       V_bower      1.7.7
+%define       V_bower_snap 20160130
 
 #   package information
 Name:         bower
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_bower}
-Release:      20160116
+Release:      20160130
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
