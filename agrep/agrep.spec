@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Searching
 License:      ISC
 Version:      %{V_opkg}
-Release:      20160130
+Release:      20160131
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/agrep/agrep-%{V_dist}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %track
     prog agrep = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/agrep/
         regex     = agrep-(__VER__)\.tar\.xz
     }
