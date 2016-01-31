@@ -23,7 +23,7 @@
 
 #   package information
 Name:         libmill
-Summary:      Template Package
+Summary:      Concurrency Library
 URL:          http://libmill.org/
 Vendor:       Martin Sustrik et al.
 Packager:     OpenPKG Foundation e.V.
@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT/X11
-Version:      1.4
-Release:      20151226
+Version:      1.5
+Release:      20160131
 
 #   list of sources
 Source0:      http://libmill.org/libmill-%{version}.tar.gz
