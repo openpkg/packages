@@ -31,17 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      AGPL
-Version:      2.0.28
-Release:      20151201
+Version:      2.0.32
+Release:      20160131
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/burp/burp-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  zlib, librsync, ncurses, libiconv, uthash
-PreReq:       zlib, librsync, ncurses, libiconv, uthash
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  zlib, librsync, ncurses, libiconv, uthash, openssl
+PreReq:       zlib, librsync, ncurses, libiconv, uthash, openssl
 
 %description
     Burp is a network backup and restore program. It uses librsyncync
@@ -71,17 +71,14 @@ PreReq:       zlib, librsync, ncurses, libiconv, uthash
         --sysconfdir=%{l_prefix}/etc/burp \
         --sbindir=%{l_prefix}/sbin \
         --mandir=%{l_prefix}/man \
-        --with-libiconv-prefix=%{l_prefix} \
         --with-openssl=%{l_prefix} \
-        --disable-shared \
-        --disable-nls \
-        --without-x
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    %{l_gzip} -d $RPM_BUILD_ROOT%{l_prefix}/man/man8/*.gz
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/burp/*.conf'
