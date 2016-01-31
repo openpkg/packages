@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      GPL
-Version:      1.22.4
-Release:      20150828
+Version:      1.23.0
+Release:      20160131
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{version}.tar.bz2
@@ -70,6 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libmpg123.so*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libmpg123.la
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libout123.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libout123.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/mpg123/*.a
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

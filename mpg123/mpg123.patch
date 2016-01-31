@@ -1,33 +1,17 @@
-Index: src/Makefile.in
---- src/Makefile.in.orig	2014-05-11 11:03:21.000000000 +0200
-+++ src/Makefile.in	2014-05-27 08:04:46.692688344 +0200
-@@ -176,7 +176,7 @@
- am__v_at_ = $(am__v_at_@AM_DEFAULT_V@)
- am__v_at_0 = @
- am__v_at_1 = 
--DEFAULT_INCLUDES = -I.@am__isrc@
-+DEFAULT_INCLUDES = -I.@am__isrc@ -I. -I$(top_srcdir)/libltdl
- depcomp = $(SHELL) $(top_srcdir)/build/depcomp
- am__depfiles_maybe = depfiles
- am__mv = mv -f
-@@ -488,7 +488,7 @@
- AM_CPPFLAGS = -DPKGLIBDIR="\"$(pkglibdir)\"" $(LTDLINCL) \
- 	-I$(top_builddir)/src/libmpg123 -I$(top_srcdir)/src/libmpg123
- mpg123_LDADD = $(LIBLTDL) libmpg123/libmpg123.la @MODULE_OBJ@ @OUTPUT_OBJ@ @OUTPUT_LIBS@
--mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ @OUTPUT_LDFLAGS@
-+mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ @OUTPUT_LDFLAGS@ -static
+Index: Makefile.in
+--- Makefile.in.orig	2016-01-29 02:32:09.000000000 +0100
++++ Makefile.in	2016-01-31 11:25:22.740866060 +0100
+@@ -2004,11 +2004,11 @@
+   src/libmpg123/libmpg123.la \
+   src/libout123/libout123.la
  
- # The dependency on libmpg123 could/should vanish. Or not.
- # Does it matter much?
-Index: src/output/Makefile.in
---- src/output/Makefile.in.orig	2014-05-10 12:27:54.000000000 +0200
-+++ src/output/Makefile.in	2014-05-27 08:04:19.392538448 +0200
-@@ -426,7 +426,7 @@
- am__v_at_ = $(am__v_at_@AM_DEFAULT_V@)
- am__v_at_0 = @
- am__v_at_1 = 
--DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/src
-+DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/src -I$(top_srcdir)/libltdl
- depcomp = $(SHELL) $(top_srcdir)/build/depcomp
- am__depfiles_maybe = depfiles
- am__mv = mv -f
+-src_mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@
++src_mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ -static
+ src_out123_LDADD = \
+   src/libout123/libout123.la
+ 
+-src_out123_LDFLAGS = @EXEC_LT_LDFLAGS@
++src_out123_LDFLAGS = @EXEC_LT_LDFLAGS@ -static
+ src_mpg123_id3dump_LDADD = src/libmpg123/libmpg123.la
+ src_mpg123_strip_LDADD = src/libmpg123/libmpg123.la
+ 
