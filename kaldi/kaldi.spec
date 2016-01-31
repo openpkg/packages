@@ -72,7 +72,7 @@ PreReq:       openfst, openblas, speex, libexecinfo
 
     #   adjust for linking on non-Linux platforms
     case "%{l_platform -t}" in
-         linux* ) ;;
+        linux* ) ;;
         * ) %{l_shtool} subst -e 's;-ldl;;g' src/configure src/makefiles/*.mk ;;
     esac
 
