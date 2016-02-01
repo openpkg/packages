@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      3.2
-Release:      20120713
+Version:      4.0
+Release:      20160201
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/fntsample/fntsample-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/fntsample/fntsample-%{version}.tar.gz
 Source1:      http://unicode.org/Public/UNIDATA/Blocks.txt
 
 #   build information
