@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 2.8.5
-%define       V_subdir  2.8.5
+%define       V_tarball 2.8.6
+%define       V_subdir  2.8.6
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20160116
+Release:      20160201
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
@@ -45,8 +45,8 @@ Patch0:       ffmpeg.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes, yasm
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
-PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
+BuildPreReq:  x264, dirac, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
+PreReq:       x264, dirac, vorbis-libs, faac, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
 
 %description
     FFmpeg is a toolkit of various audio and video codecs.
@@ -80,7 +80,6 @@ PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut,
         --mandir=%{l_prefix}/man \
         --enable-gpl \
         --enable-nonfree \
-        --enable-libspeex \
         --enable-libvorbis \
         --enable-libx264 \
         --enable-libvpx \
@@ -95,6 +94,7 @@ PreReq:       x264, dirac, speex, vorbis-libs, faac, lame, xvid, theora, libnut,
         --enable-libopenjpeg \
         --enable-bzlib \
         --enable-zlib \
+        --disable-libspeex \
         --disable-protocol=udp \
         --disable-devices \
         --disable-shared
