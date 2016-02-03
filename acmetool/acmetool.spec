@@ -126,13 +126,23 @@ PreReq:       OpenPKG, openpkg >= 20140101
         #   after install, show hint
         ( echo "First configure the ACMETool response file:"
           echo "  \$ vi $RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml"
+          echo "Edit especially the acme-enter-email and acmetool-quickstart-choose-server"
+          echo "variables. The following directory servers are known:"
+          echo "  https://acme-staging.api.letsencrypt.org/directory (Test)"
+          echo "  https://acme-v01.api.letsencrypt.org/directory     (Live)"
           echo "Then perform the initial setup with it:"
           echo "  \$ su - %{l_rusr} -c \"$RPM_INSTALL_PREFIX/bin/acmetool quickstart --batch \\%{l_nil}"
           echo "    --response-file=$RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml\""
           echo "Then you can request your certificate:"
           echo "  \$ su - %{l_rusr} -c \"$RPM_INSTALL_PREFIX/bin/acmetool want example.com\""
-          echo "The results you can find under:"
-          echo "  $RPM_INSTALL_PREFIX/var/acmetool/state/"
+          echo "The resulting certificate/private-key you can find under:"
+          echo "  $RPM_INSTALL_PREFIX/var/acmetool/state/live/example.com/cert"
+          echo "  $RPM_INSTALL_PREFIX/var/acmetool/state/live/example.com/chain"
+          echo "  $RPM_INSTALL_PREFIX/var/acmetool/state/live/example.com/privkey"
+          echo "For Apache/mod_ssl use them with:"
+          echo "  SSLCertificateFile      $RPM_INSTALL_PREFIX/var/acmetool/state/live/example.com/cert"
+          echo "  SSLCertificateChainFile $RPM_INSTALL_PREFIX/var/acmetool/state/live/example.com/chain"
+          echo "  SSLCertificateKeyFile   $RPM_INSTALL_PREFIX/var/acmetool/state/live/example.com/privkey"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     exit 0
