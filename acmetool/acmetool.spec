@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_acmetool_base}
-Release:      20160203
+Release:      20160204
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
 Source1:      acmetool-apache.conf
+Source2:      acmetool-responses.yaml
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
@@ -69,7 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
     cd $GOPATH/src/github.com/hlandau/acme
     go build -x \
         -ldflags "-X github.com/hlandau/acme/hooks.DefaultPath=%{l_prefix}/var/acmetool/hook \
-                  -X github.com/hlandau/acme/storage.RecommendedPath=%{l_prefix}/var/acmetool/data \
+                  -X github.com/hlandau/acme/storage.RecommendedPath=%{l_prefix}/var/acmetool/state \
+                  -X github.com/hlandau/acme/responder.StandardWebrootPath=%{l_prefix}/var/acmetool/root \
                   -X github.com/hlandau/degoutils/buildinfo.RawBuildInfo=XX" \
         -o acmetool \
         cmd/acmetool/main.go \
@@ -81,15 +83,22 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/acmetool \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool \
         $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/hook \
-        $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/data
+        $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/state \
+        $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/root
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hlandau/acme/acmetool \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install responses file
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE acmetool-responses.yaml} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/acmetool/responses.yaml
 
     #   install Apache config
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -99,10 +108,34 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/acmetool/data' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/acmetool/hook'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/acmetool/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   after install, show hint
+        ( echo "First configure the ACMETool response file:"
+          echo "  \$ vi $RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml"
+          echo "Then perform the initial setup with it:"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/acmetool quickstart --batch \\%{l_nil}"
+          echo "  --responses-file=$RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml"
+          echo "Then you can request your certificate:"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/acmetool want example.com"
+          echo "The results you can find under:"
+          echo "  $RPM_INSTALL_PREFIX/var/acmetool/state/"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    if [ $1 -eq 0 ]; then
+        rm -rf $RPM_INSTALL_PREFIX/var/acmetool/state/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/acmetool/hook/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/acmetool/root/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
 
