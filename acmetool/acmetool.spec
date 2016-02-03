@@ -42,6 +42,7 @@ Release:      20160204
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
 Source1:      acmetool-apache.conf
 Source2:      acmetool-responses.yaml
+Source3:      rc.acmetool
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
@@ -83,6 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/acmetool \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool \
@@ -105,6 +107,10 @@ PreReq:       OpenPKG, openpkg >= 20140101
         %{SOURCE acmetool-apache.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.acmetool} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -120,10 +126,10 @@ PreReq:       OpenPKG, openpkg >= 20140101
         ( echo "First configure the ACMETool response file:"
           echo "  \$ vi $RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml"
           echo "Then perform the initial setup with it:"
-          echo "  \$ $RPM_INSTALL_PREFIX/bin/acmetool quickstart --batch \\%{l_nil}"
-          echo "  --responses-file=$RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml"
+          echo "  \$ su - %{l_rusr} -c \"$RPM_INSTALL_PREFIX/bin/acmetool quickstart --batch \\%{l_nil}"
+          echo "    --response-file=$RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml\""
           echo "Then you can request your certificate:"
-          echo "  \$ $RPM_INSTALL_PREFIX/bin/acmetool want example.com"
+          echo "  \$ su - %{l_rusr} -c \"$RPM_INSTALL_PREFIX/bin/acmetool want example.com\""
           echo "The results you can find under:"
           echo "  $RPM_INSTALL_PREFIX/var/acmetool/state/"
         ) | %{l_rpmtool} msg -b -t notice

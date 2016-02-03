@@ -1,0 +1,12 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.acmetool -- Run-Commands
+##
+
+%config
+    acmetool_enable="$openpkg_rc_def"
+
+%daily -u @l_rusr@
+    rcService acmetool enable yes || exit 0
+    @l_prefix@/bin/acmetool --batch reconcile
+
