@@ -40,6 +40,7 @@ Release:      20160203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
+Source1:      acmetool-apache.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
@@ -77,12 +78,18 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %install
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hlandau/acme/acmetool \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install Apache config
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE acmetool-apache.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
