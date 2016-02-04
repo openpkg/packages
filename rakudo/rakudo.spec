@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2015.11
-%define       V_dist  2015.11
+%define       V_opkg  2016.01.1
+%define       V_dist  2016.01.1
 
 #   package information
 Name:         rakudo
@@ -36,18 +36,18 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20151129
+Release:      20160204
 
 #   list of sources
-Source0:      http://rakudo.org/downloads/star/rakudo-star-%{V_dist}.tar.gz
+Source0:      http://rakudo.org/downloads/rakudo/rakudo-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, bison
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  moarvm, nqp, gmp, libffi
-PreReq:       moarvm, nqp, gmp, libffi
+BuildPreReq:  moarvm >= 2016.01, nqp >= 2016.01, gmp, libffi
+PreReq:       moarvm >= 2016.01, nqp >= 2016.01, gmp, libffi
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,12 +58,12 @@ AutoReqProv:  no
 %track
     prog rakudo = {
         version   = %{V_dist}
-        url       = http://rakudo.org/downloads/star/
-        regex     = rakudo-star-(__VER__)\.tar\.gz
+        url       = http://rakudo.org/downloads/rakudo/
+        regex     = rakudo-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n rakudo-star-%{V_dist}
+    %setup -q -n rakudo-%{V_dist}
 
 %build
     %{l_prefix}/bin/perl Configure.pl \
