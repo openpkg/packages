@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_new        2.5.39
+%define       V_new        2.6.0
 %define       V_old        2.5.4a
 %define       V_old_maj    2.5.4
 %define       V_reflex     20131209
@@ -38,14 +38,14 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20140327
+Release:      20160204
 
 #   package options
 %option       with_old     no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_old}.tar.gz
+Source0:      http://download.sourceforge.net/flex/flex-%{V_new}.tar.gz
+Source1:      http://download.sourceforge.net/flex/flex-%{V_old}.tar.gz
 Source2:      ftp://invisible-island.net/reflex/reflex-%{V_reflex}.tgz
 Patch0:       flex.patch
 

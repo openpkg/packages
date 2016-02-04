@@ -1,7 +1,28 @@
+Index: doc/Makefile.in
+--- doc/Makefile.in.orig	2015-11-17 17:19:45.000000000 +0100
++++ doc/Makefile.in	2016-02-04 23:47:00.533574740 +0100
+@@ -156,7 +156,7 @@
+ PSS = flex.ps
+ HTMLS = flex.html
+ TEXINFOS = flex.texi
+-TEXI2DVI = texi2dvi
++TEXI2DVI = true
+ TEXI2PDF = $(TEXI2DVI) --pdf --batch
+ MAKEINFOHTML = $(MAKEINFO) --html
+ AM_MAKEINFOHTMLFLAGS = $(AM_MAKEINFOFLAGS)
+@@ -239,7 +239,7 @@
+ GMSGFMT = @GMSGFMT@
+ GMSGFMT_015 = @GMSGFMT_015@
+ GREP = @GREP@
+-HELP2MAN = @HELP2MAN@
++HELP2MAN = true
+ INDENT = @INDENT@
+ INSTALL = @INSTALL@
+ INSTALL_DATA = @INSTALL_DATA@
 Index: doc/flex.texi
---- doc/flex.texi.orig	2012-06-23 03:29:55.000000000 +0200
-+++ doc/flex.texi	2012-07-21 10:04:39.000000000 +0200
-@@ -3887,6 +3887,7 @@
+--- doc/flex.texi.orig	2015-11-11 00:42:27.000000000 +0100
++++ doc/flex.texi	2016-02-04 23:47:00.523548187 +0100
+@@ -3890,6 +3890,7 @@
  @example
  @verbatim
       // An example of using the flex C++ scanner class.
@@ -9,7 +30,7 @@ Index: doc/flex.texi
  
      %{
      #include <iostream>
-@@ -3929,13 +3930,13 @@
+@@ -3932,13 +3933,13 @@
                  }
              }
  
@@ -26,10 +47,10 @@ Index: doc/flex.texi
  
      %%
  
-Index: flex.skl
---- flex.skl.orig	2012-04-27 22:39:12.000000000 +0200
-+++ flex.skl	2012-07-21 10:03:29.000000000 +0200
-@@ -958,6 +958,18 @@
+Index: src/flex.skl
+--- src/flex.skl.orig	2015-11-11 00:28:54.000000000 +0100
++++ src/flex.skl	2016-02-04 23:49:21.773684028 +0100
+@@ -982,6 +982,18 @@
  int yyget_lineno M4_YY_PARAMS( M4_YY_PROTO_ONLY_ARG );
  ]])
  
@@ -47,8 +68,8 @@ Index: flex.skl
 +
  m4_ifdef( [[M4_YY_NO_SET_LINENO]],,
  [[
- void yyset_lineno M4_YY_PARAMS( int line_number M4_YY_PROTO_LAST_ARG );
-@@ -2910,8 +2922,10 @@
+ void yyset_lineno M4_YY_PARAMS( int _line_number M4_YY_PROTO_LAST_ARG );
+@@ -3017,8 +3029,10 @@
  m4_ifdef( [[M4_YY_HAS_START_STACK_VARS]],
  [[
      /* Destroy the start condition stack. */
@@ -59,10 +80,10 @@ Index: flex.skl
  ]])
  
  m4_ifdef( [[M4_YY_USES_REJECT]],
-Index: main.c
---- main.c.orig	2012-03-02 22:43:20.000000000 +0100
-+++ main.c	2012-07-21 10:06:17.000000000 +0200
-@@ -1169,7 +1169,6 @@
+Index: src/main.c
+--- src/main.c.orig	2015-11-11 00:10:20.000000000 +0100
++++ src/main.c	2016-02-04 23:47:47.733592271 +0100
+@@ -1167,7 +1167,6 @@
  			break;
  
  		case OPT_NO_UNISTD_H:
@@ -70,7 +91,7 @@ Index: main.c
              buf_m4_define( &m4defs_buf, "M4_YY_NO_UNISTD_H",0);
  			break;
  
-@@ -1284,7 +1283,6 @@
+@@ -1282,7 +1281,6 @@
  			break;
  
  		case OPT_STACK:
@@ -78,7 +99,7 @@ Index: main.c
              buf_m4_define( &m4defs_buf, "M4_YY_STACK_USED",0);
  			break;
  
-@@ -1341,87 +1339,66 @@
+@@ -1339,87 +1337,66 @@
              break;
  
  		case OPT_NO_YY_PUSH_STATE:
@@ -165,8 +186,8 @@ Index: main.c
 -			//buf_strdefine (&userdef_buf, "YY_NO_SET_LLOC", "1");
              buf_m4_define( &m4defs_buf, "M4_YY_NO_SET_LLOC",0);
  			break;
- 
-@@ -1574,13 +1551,12 @@
+ 		case OPT_HEX:
+@@ -1573,13 +1550,12 @@
  
  	if (reject){
          out_m4_define( "M4_YY_USES_REJECT", NULL);
@@ -174,17 +195,17 @@ Index: main.c
      }
  
  	if (!do_yywrap) {
- 		if (!C_plus_plus)
+ 		if (!C_plus_plus) {
  			 if (reentrant)
--				outn ("\n#define yywrap(yyscanner) 1");
-+				outn ("\n#define yywrap(M4_YY_CALL_ONLY_ARG) 1");
+-				outn ("\n#define yywrap(yyscanner) (/*CONSTCOND*/1)");
++				outn ("\n#define yywrap(M4_YY_CALL_ONLY_ARG) (/*CONSTCOND*/1)");
  			 else
- 				outn ("\n#define yywrap() 1");
- 		outn ("#define YY_SKIP_YYWRAP");
-Index: scan.c
---- scan.c.orig	2012-07-20 22:30:33.000000000 +0200
-+++ scan.c	2012-07-21 10:03:29.000000000 +0200
-@@ -2891,7 +2891,7 @@
+ 				outn ("\n#define yywrap() (/*CONSTCOND*/1)");
+ 		}
+Index: src/scan.c
+--- src/scan.c.orig	2015-11-17 17:17:41.000000000 +0100
++++ src/scan.c	2016-02-04 23:47:00.533574740 +0100
+@@ -2763,7 +2763,7 @@
  case 90:
  YY_RULE_SETUP
  #line 386 "scan.l"
@@ -193,9 +214,9 @@ Index: scan.c
  	YY_BREAK
  case 91:
  YY_RULE_SETUP
-Index: scan.l
---- scan.l.orig	2012-03-02 22:55:19.000000000 +0100
-+++ scan.l	2012-07-21 10:03:29.000000000 +0200
+Index: src/scan.l
+--- src/scan.l.orig	2015-11-11 00:18:24.000000000 +0100
++++ src/scan.l	2016-02-04 23:47:00.533574740 +0100
 @@ -383,7 +383,7 @@
  	stack		ACTION_M4_IFDEF( "M4""_YY_STACK_USED", option_sense );
  	stdinit		do_stdinit = option_sense;
@@ -205,10 +226,10 @@ Index: scan.l
  	unput		ACTION_M4_IFDEF("M4""_YY_NO_UNPUT", ! option_sense);
  	verbose		printstats = option_sense;
  	warn		nowarn = ! option_sense;
-Index: skel.c
---- skel.c.orig	2012-07-20 22:30:28.000000000 +0200
-+++ skel.c	2012-07-21 10:03:29.000000000 +0200
-@@ -1046,6 +1046,18 @@
+Index: src/skel.c
+--- src/skel.c.orig	2015-11-17 17:17:39.000000000 +0100
++++ src/skel.c	2016-02-04 23:47:00.533574740 +0100
+@@ -1070,6 +1070,18 @@
    "]])",
    "]])",
    "",
@@ -227,7 +248,7 @@ Index: skel.c
    "%if-bison-bridge",
    "m4_ifdef( [[M4_YY_NO_GET_LVAL]],,",
    "[[",
-@@ -3121,8 +3133,10 @@
+@@ -3228,8 +3240,10 @@
    "m4_ifdef( [[M4_YY_HAS_START_STACK_VARS]],",
    "[[",
    "    /* Destroy the start condition stack. */",
@@ -238,9 +259,9 @@ Index: skel.c
    "]])",
    "",
    "m4_ifdef( [[M4_YY_USES_REJECT]],",
-Index: tables.c
---- tables.c.orig	2009-03-31 16:08:38.000000000 +0200
-+++ tables.c	2012-07-21 10:03:29.000000000 +0200
+Index: src/tables.c
+--- src/tables.c.orig	2015-11-11 00:10:20.000000000 +0100
++++ src/tables.c	2016-02-04 23:47:00.533574740 +0100
 @@ -88,7 +88,7 @@
  	th->th_magic = YYTBL_MAGIC;
  	th->th_hsize = 14 + strlen (version_str) + 1 + strlen (name) + 1;
@@ -250,24 +271,3 @@ Index: tables.c
  	th->th_flags = 0;
  	th->th_version = copy_string (version_str);
  	th->th_name = copy_string (name);
-Index: doc/Makefile.in
---- doc/Makefile.in.orig	2012-08-03 19:07:20.000000000 +0200
-+++ doc/Makefile.in	2012-10-28 13:41:58.000000000 +0100
-@@ -59,7 +59,7 @@
- PSS = flex.ps
- HTMLS = flex.html
- TEXINFOS = flex.texi
--TEXI2DVI = texi2dvi
-+TEXI2DVI = true
- TEXI2PDF = $(TEXI2DVI) --pdf --batch
- MAKEINFOHTML = $(MAKEINFO) --html
- AM_MAKEINFOHTMLFLAGS = $(AM_MAKEINFOFLAGS)
-@@ -118,7 +118,7 @@
- EXEEXT = @EXEEXT@
- GMSGFMT = @GMSGFMT@
- GREP = @GREP@
--HELP2MAN = @HELP2MAN@
-+HELP2MAN = true
- INDENT = @INDENT@
- INSTALL = @INSTALL@
- INSTALL_DATA = @INSTALL_DATA@
