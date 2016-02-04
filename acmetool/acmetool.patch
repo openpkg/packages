@@ -1,0 +1,34 @@
+Index: src/github.com/hlandau/acme/cmd/acmetool/main.go
+--- src/github.com/hlandau/acme/cmd/acmetool/main.go.orig	2016-02-04 13:18:16.000000000 +0100
++++ src/github.com/hlandau/acme/cmd/acmetool/main.go	2016-02-04 18:39:41.563861272 +0100
+@@ -6,7 +6,6 @@
+ 	"fmt"
+ 	"io/ioutil"
+ 	"os"
+-	"path/filepath"
+ 
+ 	"github.com/hlandau/acme/acmeapi"
+ 	"github.com/hlandau/acme/acmeapi/acmeutils"
+@@ -45,7 +44,7 @@
+ 
+ 	stdioFlag = kingpin.Flag("stdio", "Don't attempt to use console dialogs; fall back to stdio prompts").Bool()
+ 
+-	responseFileFlag = kingpin.Flag("response-file", "Read dialog responses from the given file (default: $ACME_STATE_DIR/conf/responses)").ExistingFile()
++	responseFileFlag = kingpin.Flag("response-file", "Read dialog responses from the given file").Default("@l_prefix@/etc/acmetool/responses.yaml").ExistingFile()
+ 
+ 	reconcileCmd = kingpin.Command("reconcile", reconcileHelp).Default()
+ 
+@@ -111,13 +110,6 @@
+ 		interaction.NoDialog = true
+ 	}
+ 
+-	if *responseFileFlag == "" {
+-		p := filepath.Join(*stateFlag, "conf/responses")
+-		if _, err := os.Stat(p); err == nil {
+-			*responseFileFlag = p
+-		}
+-	}
+-
+ 	if *responseFileFlag != "" {
+ 		err := loadResponseFile(*responseFileFlag)
+ 		log.Errore(err, "cannot load response file, continuing anyway")

@@ -43,7 +43,9 @@ Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool
 Source1:      acmetool-apache.conf
 Source2:      acmetool-responses.yaml
 Source3:      acmetool-hook.sh
-Source4:      rc.acmetool
+Source4:      acmetool.c
+Source5:      rc.acmetool
+Patch0:       acmetool.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -65,13 +67,21 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n acmetool
+    %patch -p0
 
 %build
+    #   build the setuid wrapper
+    cp %{SOURCE acmetool.c} .
+    %{l_shtool} subst %{l_value -s -a} acmetool.c
+    %{l_cc} %{l_cflags} %{l_ldflags} -o acmetool acmetool.c
+
     #   build program
+    %{l_shtool} subst %{l_value -s -a} \
+        src/github.com/hlandau/acme/cmd/acmetool/main.go
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/hlandau/acme
     go build -x \
-        -ldflags "-X github.com/hlandau/acme/hooks.DefaultPath=%{l_prefix}/libexec/acmetool \
+        -ldflags "-X github.com/hlandau/acme/hooks.DefaultPath=%{l_prefix}/libexec/acmetool/hook \
                   -X github.com/hlandau/acme/storage.RecommendedPath=%{l_prefix}/var/acmetool/state \
                   -X github.com/hlandau/acme/responder.StandardWebrootPath=%{l_prefix}/var/acmetool/root \
                   -X github.com/hlandau/degoutils/buildinfo.RawBuildInfo=XX" \
@@ -84,28 +94,32 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %install
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/acmetool \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool \
-        $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/hook \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool/hook \
+        $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/root \
         $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/state
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hlandau/acme/acmetool \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool/
+
+    #   install setuid wrapper script
+    %{l_shtool} install -c -m 755 \
+        acmetool $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    #   install hook script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE acmetool-hook.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool/hook/life-updated
 
     #   install responses file
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE acmetool-responses.yaml} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/acmetool/responses.yaml
-
-    #   install hook script
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE acmetool-hook.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool/life-updated
 
     #   install Apache config
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -119,6 +133,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%attr(4755,%{l_rusr},%{l_rgrp}) %{l_prefix}/sbin/acmetool' \
         '%config %{l_prefix}/etc/acmetool/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/acmetool/*'
 
@@ -136,10 +151,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
           echo "  https://acme-staging.api.letsencrypt.org/directory (Test, RSA or ECDSA)"
           echo "  https://acme-v01.api.letsencrypt.org/directory     (Live, RSA only)"
           echo "Then perform the initial setup with it:"
-          echo "  \$ su - %{l_rusr} -c \"$RPM_INSTALL_PREFIX/bin/acmetool quickstart --batch \\%{l_nil}"
-          echo "    --response-file=$RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml\""
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/acmetool quickstart --batch"
           echo "Then you can request your certificate:"
-          echo "  \$ su - %{l_rusr} -c \"$RPM_INSTALL_PREFIX/bin/acmetool want example.com\""
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/acmetool want example.com"
           echo "The resulting certificate/private-key you can find under:"
           echo "  $RPM_INSTALL_PREFIX/var/acmetool/state/live/example.com/cert"
           echo "  $RPM_INSTALL_PREFIX/var/acmetool/state/live/example.com/chain"
@@ -155,9 +169,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %preun
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
-        rm -rf $RPM_INSTALL_PREFIX/var/acmetool/state/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/acmetool/hook/*  >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/acmetool/root/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/acmetool/state/* >/dev/null 2>&1 || true
     fi
     exit 0
 
