@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SSL
 License:      GPL
-Version:      5.23
-Release:      20150920
+Version:      5.30
+Release:      20160205
 
 #   package options
 %option       with_fsl  yes
@@ -91,6 +91,7 @@ PreReq:       tcpwrappers
         --mandir=%{l_prefix}/man \
         --with-ssl=%{l_prefix} \
         --with-threads=fork \
+        --disable-ipv6 \
 %if "%{with_wrap}" != "yes"
         --disable-libwrap \
 %endif
