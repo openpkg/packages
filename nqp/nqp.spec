@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2015.12
-%define       V_dist  2015.12
+%define       V_opkg  2016.01
+%define       V_dist  2016.01
 
 #   package information
 Name:         nqp
@@ -36,7 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20151226
+Release:      20160204
+
+#   package options
+%option       with_parrot  no
 
 #   list of sources
 Source0:      https://github.com/perl6/nqp/archive/%{V_dist}.tar.gz
@@ -47,8 +50,12 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20140101, perl
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  parrot, moarvm
-PreReq:       parrot, moarvm
+BuildPreReq:  moarvm >= 2016.01
+PreReq:       moarvm >= 2016.01
+%if "%{with_parrot}" == "yes"
+BuildPreReq:  parrot
+PreReq:       parrot
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,9 +86,14 @@ AutoReqProv:  no
     export CFLAGS="%{l_cflags}"
     %{l_prefix}/bin/perl Configure.pl \
         --prefix=%{l_prefix} \
+%if "%{with_parrot}" == "yes"
         --with-parrot=%{l_prefix}/bin/parrot \
         --with-moar=%{l_prefix}/bin/moar \
         --backends=moar,parrot
+%else
+        --with-moar=%{l_prefix}/bin/moar \
+        --backends=moar
+%endif
     %{l_make} %{l_mflags -O}
 
 %install
