@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     2.7.4
-%define       V_tarball  2.7.4
+%define       V_opkg     2.8.1
+%define       V_tarball  2.8.1
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160120
+Release:      20160206
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -138,6 +138,7 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
 
     #   create run-time directory
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/arangodb/apps \
         $RPM_BUILD_ROOT%{l_prefix}/var/arangodb/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/arangodb/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/arangodb/run

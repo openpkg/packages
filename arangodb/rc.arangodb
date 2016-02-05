@@ -32,7 +32,7 @@
 %start -u @l_rusr@
     rcService arangodb enable yes || exit 0
     rcService arangodb active yes && exit 0
-    @l_prefix@/bin/arangod ${arangodb_flags}
+    @l_prefix@/sbin/arangod ${arangodb_flags}
 
 %stop -u @l_rusr@
     rcService arangodb enable yes || exit 0
