@@ -159,9 +159,9 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
         ( echo "After initially starting ArangoDB with..."
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc arangodb start"
           echo "...you should immediately configure an administrator account:"
-          echo "    \$ echo 'require(\"users\").save(\"admin\", \"<admin-password>\", );' | \\ "
+          echo "    \$ echo 'require(\"users\").save(\"admin\", \"<admin-password>\");' | \\%{l_nil}"
           echo "      $RPM_INSTALL_PREFIX/bin/arangosh"
-          echo "    \$ echo 'require(\"users\").reload();' | \\ "
+          echo "    \$ echo 'require(\"users\").reload();' | \\%{l_nil}"
           echo "      $RPM_INSTALL_PREFIX/bin/arangosh"
         ) | %{l_rpmtool} msg -b -t notice
     fi
