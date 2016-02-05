@@ -41,11 +41,12 @@ Release:      20160205
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
 Source1:      acmetool-apache.conf
-Source2:      acmetool-responses.yaml
-Source3:      acmetool-hook.sh
-Source4:      acmetool-sudoers.txt
-Source5:      acmetool.c
-Source6:      rc.acmetool
+Source2:      acmetool-nginx.conf
+Source3:      acmetool-responses.yaml
+Source4:      acmetool-hook.sh
+Source5:      acmetool-sudoers.txt
+Source6:      acmetool.c
+Source7:      rc.acmetool
 Patch0:       acmetool.patch
 
 #   build information
@@ -100,6 +101,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, sudo
         $RPM_BUILD_ROOT%{l_prefix}/etc/sudo/sudoers.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/acmetool \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/nginx/nginx.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool/hook \
         $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/root \
         $RPM_BUILD_ROOT%{l_prefix}/var/acmetool/state
@@ -132,6 +134,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, sudo
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE acmetool-apache.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/acmetool.conf
+
+    #   install NGINX config
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE acmetool-nginx.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/nginx/nginx.d/acmetool.conf
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
