@@ -23,14 +23,14 @@
 
 #   package version
 %define       V_nginx            1.9.10
-%define       V_nginx_headmore   0.28
+%define       V_nginx_headmore   0.29
 %define       V_nginx_ajp        0.3.0
 %define       V_nginx_lua        0.10.0
 %define       V_nginx_redis      0.12
 %define       V_nginx_echo       0.58
 %define       V_nginx_davext     0.0.3
 %define       V_nginx_digest     20150331
-%define       V_nginx_fancyindex 0.3.5
+%define       V_nginx_fancyindex 0.3.6
 %define       V_nginx_geoip2     1.0
 %define       V_nginx_njs        2e5224d7ba5b
 
