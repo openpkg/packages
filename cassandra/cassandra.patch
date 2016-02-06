@@ -1,6 +1,6 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2015-10-01 16:20:05.000000000 +0200
-+++ bin/cassandra.in.sh	2015-10-07 18:27:28.915761040 +0200
+--- bin/cassandra.in.sh.orig	2016-01-15 03:32:19.000000000 +0100
++++ bin/cassandra.in.sh	2016-02-06 17:30:30.903550178 +0100
 @@ -15,19 +15,19 @@
  # limitations under the License.
  
@@ -38,21 +38,21 @@ Index: bin/cassandra.in.sh
  done
  
 Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2015-10-01 16:20:05.000000000 +0200
-+++ conf/cassandra-env.sh	2015-10-07 18:27:28.915761040 +0200
-@@ -222,7 +222,7 @@
- JVM_OPTS="$JVM_OPTS -ea"
+--- conf/cassandra-env.sh.orig	2016-01-15 03:32:19.000000000 +0100
++++ conf/cassandra-env.sh	2016-02-06 17:30:30.903550178 +0100
+@@ -204,7 +204,7 @@
+ JVM_OPTS="$JVM_OPTS -XX:CompileCommandFile=$CASSANDRA_CONF/hotspot_compiler"
  
  # add the jamm javaagent
 -JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/jamm-0.3.0.jar"
 +JVM_OPTS="$JVM_OPTS -javaagent:$CASSANDRA_HOME/lib/cassandra/jamm-0.3.0.jar"
  
- # some JVMs will fill up their heap when accessed via JMX, see CASSANDRA-6541
- JVM_OPTS="$JVM_OPTS -XX:+CMSClassUnloadingEnabled"
+ # set jvm HeapDumpPath with CASSANDRA_HEAPDUMP_DIR
+ if [ "x$CASSANDRA_HEAPDUMP_DIR" != "x" ]; then
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2015-10-01 16:20:05.000000000 +0200
-+++ conf/cassandra.yaml	2015-10-07 18:27:28.915761040 +0200
-@@ -131,13 +131,13 @@
+--- conf/cassandra.yaml.orig	2016-01-15 03:32:19.000000000 +0100
++++ conf/cassandra.yaml	2016-02-06 17:30:30.903550178 +0100
+@@ -166,13 +166,13 @@
  # will spread data evenly across them, subject to the granularity of
  # the configured compaction strategy.
  # If not set, the default directory is $CASSANDRA_HOME/data/data.
@@ -69,7 +69,7 @@ Index: conf/cassandra.yaml
  
  # policy for data disk failures:
  # die: shut down gossip and client transports and kill the JVM for any fs errors or
-@@ -262,7 +262,7 @@
+@@ -284,7 +284,7 @@
  
  # saved caches
  # If not set, the default directory is $CASSANDRA_HOME/data/saved_caches.
@@ -79,8 +79,8 @@ Index: conf/cassandra.yaml
  # commitlog_sync may be either "periodic" or "batch." 
  # 
 Index: conf/logback.xml
---- conf/logback.xml.orig	2015-10-07 18:27:28.915761000 +0200
-+++ conf/logback.xml	2015-10-07 18:34:32.455704175 +0200
+--- conf/logback.xml.orig	2016-01-15 03:32:19.000000000 +0100
++++ conf/logback.xml	2016-02-06 17:31:25.343742437 +0100
 @@ -32,9 +32,9 @@
      <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
        <level>INFO</level>
@@ -90,6 +90,18 @@ Index: conf/logback.xml
      <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
 -      <fileNamePattern>${cassandra.logdir}/system.log.%i.zip</fileNamePattern>
 +      <fileNamePattern>@l_prefix@/var/cassandra/log/cassandra.system.log.%i.zip</fileNamePattern>
+       <minIndex>1</minIndex>
+       <maxIndex>20</maxIndex>
+     </rollingPolicy>
+@@ -49,9 +49,9 @@
+   <!-- DEBUGLOG rolling file appender to debug.log (all levels) -->
+ 
+   <appender name="DEBUGLOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+-    <file>${cassandra.logdir}/debug.log</file>
++      <file>@l_prefix@/var/cassandra/log/cassandra.debug.log</file>
+     <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+-      <fileNamePattern>${cassandra.logdir}/debug.log.%i.zip</fileNamePattern>
++      <fileNamePattern>@l_prefix@/var/cassandra/log/cassandra.debug.log.%i.zip</fileNamePattern>
        <minIndex>1</minIndex>
        <maxIndex>20</maxIndex>
      </rollingPolicy>

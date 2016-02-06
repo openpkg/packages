@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      3.2.1
-Release:      20160120
+Release:      20160206
 
 #   list of sources
 Source0:      http://www.apache.org/dist/cassandra/%{version}/apache-cassandra-%{version}-bin.tar.gz
@@ -64,7 +64,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %build
     #   substitute some paths
-    %{l_shtool} subst %{l_value -s -a} conf/cassandra.yaml
+    %{l_shtool} subst %{l_value -s -a} \
+         conf/cassandra.yaml \
+         conf/logback.xml
 
 %install
     #   create installation hierarchy
