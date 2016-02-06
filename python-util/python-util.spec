@@ -26,7 +26,7 @@
 %define       V_zope_component 4.2.2
 %define       V_zope_interface 4.1.3
 %define       V_zope_event     4.1.0
-%define       V_six            1.10.0
+%define       V_futures        3.0.4
 
 #   package information
 Name:         python-util
@@ -39,13 +39,13 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20151206
+Release:      20160206
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
 Source1:      http://pypi.python.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
 Source2:      http://pypi.python.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
-Source3:      http://pypi.python.org/packages/source/s/six/six-%{V_six}.tar.gz
+Source3:      http://pypi.python.org/packages/source/f/futures/futures-%{V_futures}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
@@ -71,10 +71,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/zope.event
         regex     = zope.event-(__VER__)\.tgz
     }
-    prog python-util:six = {
-        version   = %{V_six}
-        url       = https://pypi.python.org/pypi/six
-        regex     = six-(__VER__)\.tgz
+    prog python-util:futures = {
+        version   = %{V_futures}
+        url       = https://pypi.python.org/pypi/futures
+        regex     = futures-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -107,7 +107,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd six-%{V_six}
+    ( cd futures-%{V_futures}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
