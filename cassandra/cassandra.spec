@@ -102,6 +102,7 @@ PreReq:       libev
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cassandra \
         $RPM_BUILD_ROOT%{l_prefix}/lib/cassandra \
@@ -144,12 +145,17 @@ PreReq:       libev
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.cassandra} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install wrapper script for CQL shell
+    #   install wrapper scripts
     (   echo "#!/bin/sh"
         echo "exec %{l_prefix}/libexec/cassandra/cqlsh \${1+\"\$@\"}"
     ) >cqlsh.sh
     %{l_shtool} install -c -m 755 \
         cqlsh.sh $RPM_BUILD_ROOT%{l_prefix}/bin/cqlsh
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/libexec/cassandra/nodetool \${1+\"\$@\"}"
+    ) >nodetool.sh
+    %{l_shtool} install -c -m 755 \
+        nodetool.sh $RPM_BUILD_ROOT%{l_prefix}/sbin/cassandra-nodetool
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
