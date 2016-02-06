@@ -27,6 +27,8 @@
 %define       V_setproctitle   1.1.9
 %define       V_cffi           1.3.1
 %define       V_funcsigs       0.4
+%define       V_six            1.10.0
+%define       V_futures        3.0.4
 
 #   package information
 Name:         python-sys
@@ -39,13 +41,15 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20151206
+Release:      20160206
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
 Source1:      http://pypi.python.org/packages/source/s/setproctitle/setproctitle-%{V_setproctitle}.tar.gz
 Source2:      http://pypi.python.org/packages/source/c/cffi/cffi-%{V_cffi}.tar.gz
 Source3:      http://pypi.python.org/packages/source/f/funcsigs/funcsigs-%{V_funcsigs}.tar.gz
+Source4:      http://pypi.python.org/packages/source/s/six/six-%{V_six}.tar.gz
+Source5:      http://pypi.python.org/packages/source/f/futures/futures-%{V_futures}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
@@ -64,17 +68,27 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
     prog python-util:setproctitle = {
         version   = %{V_setproctitle}
         url       = https://pypi.python.org/pypi/setproctitle
-        regex     = setproctitle-(__VER__)\.tgz
+        regex     = setproctitle-(__VER__)\.tar\.gz
     }
     prog python-util:cffi = {
         version   = %{V_cffi}
         url       = https://pypi.python.org/pypi/cffi
-        regex     = cffi-(__VER__)\.tgz
+        regex     = cffi-(__VER__)\.tar\.gz
     }
     prog python-util:funcsigs = {
         version   = %{V_funcsigs}
         url       = https://pypi.python.org/pypi/funcsigs
-        regex     = funcsigs-(__VER__)\.tgz
+        regex     = funcsigs-(__VER__)\.tar\.gz
+    }
+    prog python-util:six = {
+        version   = %{V_six}
+        url       = https://pypi.python.org/pypi/six
+        regex     = six-(__VER__)\.tar\.gz
+    }
+    prog python-util:futures = {
+        version   = %{V_futures}
+        url       = https://pypi.python.org/pypi/futures
+        regex     = futures-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -82,6 +96,8 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
 
 %build
 
@@ -108,6 +124,20 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd funcsigs-%{V_funcsigs}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd six-%{V_six}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd futures-%{V_futures}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
