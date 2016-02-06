@@ -5,6 +5,7 @@
 
 %config
     cassandra_enable="$openpkg_rc_def"
+    cassandra_flags=""
     cassandra_log_prolog="true"
     cassandra_log_epilog="true"
     cassandra_log_numfiles="10"
@@ -35,6 +36,7 @@
     cmd="$cmd -p $cassandra_pidfile"
     cmd="$cmd -H $cassandra_dmpfile"
     cmd="$cmd -E $cassandra_logfile"
+    cmd="$cmd $cassandra_flags"
     ( eval "nohup $cmd </dev/null >$cassandra_logfile 2>&1 &"
     ) >/dev/null 2>&1
 
