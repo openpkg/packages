@@ -26,6 +26,7 @@
 %define       V_setuptools     19.6
 %define       V_pip            7.1.2
 %define       V_pbr            1.8.1
+%define       V_cython         0.23.4
 
 #   package information
 Name:         python-setup
@@ -38,17 +39,18 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20160125
+Release:      20160206
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
 Source1:      http://pypi.python.org/packages/source/p/pip/pip-%{V_pip}.tar.gz
 Source2:      http://pypi.python.org/packages/source/p/pbr/pbr-%{V_pbr}.tar.gz
+Source3:      http://pypi.python.org/packages/source/C/Cython/Cython-%{V_cython}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
 
 %description
     This packages provides the Python setup tools.
@@ -69,11 +71,17 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/pbr/
         regex     = pbr-(__VER__)\.tar\.gz
     }
+    prog python-setup:cython = {
+        version   = %{V_cython}
+        url       = http://pypi.python.org/pypi/Cython/
+        regex     = Cython-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
     %patch -p0
 
 %build
@@ -87,6 +95,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         %{l_prefix}/bin/python setup.py build
     ) || exit $?
     (   cd pbr-%{V_pbr}
+        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+        %{l_prefix}/bin/python setup.py build
+    ) || exit $?
+    (   cd Cython-%{V_cython}
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py build
     ) || exit $?
@@ -107,6 +119,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd pbr-%{V_pbr}
+        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+        %{l_prefix}/bin/python setup.py install \
+            --skip-build \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
+    (   cd Cython-%{V_cython}
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --skip-build \
