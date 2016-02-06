@@ -1,6 +1,6 @@
 Index: bin/cassandra.in.sh
 --- bin/cassandra.in.sh.orig	2016-01-15 03:32:19.000000000 +0100
-+++ bin/cassandra.in.sh	2016-02-06 17:30:30.903550178 +0100
++++ bin/cassandra.in.sh	2016-02-06 21:02:19.224686453 +0100
 @@ -15,19 +15,19 @@
  # limitations under the License.
  
@@ -37,9 +37,33 @@ Index: bin/cassandra.in.sh
      CLASSPATH="$CLASSPATH:$jar"
  done
  
+Index: bin/cqlsh
+--- bin/cqlsh.orig	2016-01-15 03:32:19.000000000 +0100
++++ bin/cqlsh	2016-02-06 21:02:19.224686453 +0100
+@@ -16,4 +16,4 @@
+ # limitations under the License.
+ 
+ 
+-python "`dirname "$0"`/cqlsh.py" "$@"
++@l_prefix@/bin/python "`dirname "$0"`/cqlsh.py" "$@"
+Index: cassandra-driver-3.0.0/setup.py
+--- cassandra-driver-3.0.0/setup.py.orig	2015-11-23 21:56:03.000000000 +0100
++++ cassandra-driver-3.0.0/setup.py	2016-02-06 21:02:19.224686453 +0100
+@@ -146,9 +146,9 @@
+ 
+ libev_ext = Extension('cassandra.io.libevwrapper',
+                       sources=['cassandra/io/libevwrapper.c'],
+-                      include_dirs=['/usr/include/libev', '/usr/local/include', '/opt/local/include'],
++                      include_dirs=['@l_prefix@/include/ev'],
+                       libraries=['ev'],
+-                      library_dirs=['/usr/local/lib', '/opt/local/lib'])
++                      library_dirs=['@l_prefix@/lib'])
+ 
+ platform_unsupported_msg = \
+ """
 Index: conf/cassandra-env.sh
 --- conf/cassandra-env.sh.orig	2016-01-15 03:32:19.000000000 +0100
-+++ conf/cassandra-env.sh	2016-02-06 17:30:30.903550178 +0100
++++ conf/cassandra-env.sh	2016-02-06 21:02:19.224686453 +0100
 @@ -204,7 +204,7 @@
  JVM_OPTS="$JVM_OPTS -XX:CompileCommandFile=$CASSANDRA_CONF/hotspot_compiler"
  
@@ -51,8 +75,16 @@ Index: conf/cassandra-env.sh
  if [ "x$CASSANDRA_HEAPDUMP_DIR" != "x" ]; then
 Index: conf/cassandra.yaml
 --- conf/cassandra.yaml.orig	2016-01-15 03:32:19.000000000 +0100
-+++ conf/cassandra.yaml	2016-02-06 17:30:30.903550178 +0100
-@@ -166,13 +166,13 @@
++++ conf/cassandra.yaml	2016-02-06 21:03:34.985550822 +0100
+@@ -69,6 +69,7 @@
+ # Directory where Cassandra should store hints.
+ # If not set, the default directory is $CASSANDRA_HOME/data/hints.
+ # hints_directory: /var/lib/cassandra/hints
++hints_directory: @l_prefix@/var/cassandra/db/hints
+ 
+ # How often hints should be flushed from the internal buffers to disk.
+ # Will *not* trigger fsync.
+@@ -166,13 +167,13 @@
  # will spread data evenly across them, subject to the granularity of
  # the configured compaction strategy.
  # If not set, the default directory is $CASSANDRA_HOME/data/data.
@@ -69,7 +101,7 @@ Index: conf/cassandra.yaml
  
  # policy for data disk failures:
  # die: shut down gossip and client transports and kill the JVM for any fs errors or
-@@ -284,7 +284,7 @@
+@@ -284,7 +285,7 @@
  
  # saved caches
  # If not set, the default directory is $CASSANDRA_HOME/data/saved_caches.
@@ -80,7 +112,7 @@ Index: conf/cassandra.yaml
  # 
 Index: conf/logback.xml
 --- conf/logback.xml.orig	2016-01-15 03:32:19.000000000 +0100
-+++ conf/logback.xml	2016-02-06 17:31:25.343742437 +0100
++++ conf/logback.xml	2016-02-06 21:02:19.224686453 +0100
 @@ -32,9 +32,9 @@
      <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
        <level>INFO</level>

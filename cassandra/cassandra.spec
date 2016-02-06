@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_cassandra        3.2.1
+%define       V_cassandra_driver 3.0.0
+
 #   package information
 Name:         cassandra
 Summary:      Wide-Column Database
@@ -31,17 +35,23 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      3.2.1
+Version:      %{V_cassandra}
 Release:      20160206
 
 #   list of sources
-Source0:      http://www.apache.org/dist/cassandra/%{version}/apache-cassandra-%{version}-bin.tar.gz
-Source1:      rc.cassandra
+Source0:      http://www.apache.org/dist/cassandra/%{V_cassandra}/apache-cassandra-%{V_cassandra}-bin.tar.gz
+Source1:      https://pypi.python.org/packages/source/c/cassandra-driver/cassandra-driver-%{V_cassandra_driver}.tar.gz
+Source2:      rc.cassandra
 Patch0:       cassandra.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       java, JAVA-JDK
+BuildPreReq:  python, python-sys, python-util, python-setup
+PreReq:       python, python-sys, python-util
+BuildPreReq:  libev
+PreReq:       libev
 
 %description
     Apache Cassandra is a distributed database management system
@@ -52,21 +62,41 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     allowing low latency operations for all clients.
 
 %track
-    prog cassandra = {
-        version   = %{version}
+    prog cassandra:cassandra = {
+        version   = %{V_cassandra}
         url       = http://cassandra.apache.org/download/
         regex     = apache-cassandra-(\d+\.\d+\.\d+)-bin\.tar\.gz
+    }
+    prog cassandra:cassandra-driver = {
+        version   = %{V_cassandra_driver}
+        url       = https://pypi.python.org/pypi/cassandra-driver
+        regex     = cassandra-driver/(\d+\.\d+\.\d+)
     }
 
 %prep
     %setup -q -n apache-cassandra-%{version}
+    %setup -q -n apache-cassandra-%{version} -T -D -a 1
     %patch -p0
 
 %build
     #   substitute some paths
     %{l_shtool} subst %{l_value -s -a} \
+         bin/cqlsh \
          conf/cassandra.yaml \
-         conf/logback.xml
+         conf/logback.xml \
+         cassandra-driver-%{V_cassandra_driver}/setup.py
+
+    #   build driver
+    ( cd pylib
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py build
+    ) || exit $?
+    ( cd cassandra-driver-%{V_cassandra_driver}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py build
+    ) || exit $?
 
 %install
     #   create installation hierarchy
@@ -94,9 +124,32 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     %{l_shtool} install -c -m 644 \
         conf/* $RPM_BUILD_ROOT%{l_prefix}/etc/cassandra/
 
+    #   install driver
+    ( cd pylib
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd cassandra-driver-%{V_cassandra_driver}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.cassandra} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install wrapper script for CQL shell
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/libexec/cassandra/cqlsh \${1+\"\$@\"}"
+    ) >cqlsh.sh
+    %{l_shtool} install -c -m 755 \
+        cqlsh.sh $RPM_BUILD_ROOT%{l_prefix}/bin/cqlsh
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
