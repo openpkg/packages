@@ -40,9 +40,16 @@
 %define       V_patch13 20151128
 %define       V_patch14 20151205
 %define       V_patch15 20151212
-%define       V_patchB  %{V_patch15}
-%define       V_patchL  %{V_patch15}
-%define       V_patches 15
+%define       V_patch16 20151219
+%define       V_patch17 20151226
+%define       V_patch18 20160102
+%define       V_patch19 20160116
+%define       V_patch20 20160123
+%define       V_patch21 20160130
+%define       V_patch22 20160206
+%define       V_patchB  %{V_patch22}
+%define       V_patchL  %{V_patch22}
+%define       V_patches 22
 
 #   package information
 Name:         ncurses
@@ -55,7 +62,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base2}.%{V_patchL}
-Release:      20151219
+Release:      20160207
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base1}.tar.gz
@@ -75,6 +82,13 @@ Patch12:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%
 Patch13:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch13}.patch.gz
 Patch14:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch14}.patch.gz
 Patch15:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch15}.patch.gz
+Patch16:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch16}.patch.gz
+Patch17:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch17}.patch.gz
+Patch18:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch18}.patch.gz
+Patch19:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch19}.patch.gz
+Patch20:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch20}.patch.gz
+Patch21:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch21}.patch.gz
+Patch22:      ftp://invisible-island.net/ncurses/%{V_base1}/ncurses-%{V_base2}-%{V_patch22}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
