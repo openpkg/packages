@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   2.11.3
-%define       V_dist   2.11.3-01
-%define       V_subdir 2.11.3-01
+%define       V_opkg   2.12.0
+%define       V_dist   2.12.0-01
+%define       V_subdir 2.12.0-01
 
 #   package information
 Name:         nexus
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20150613
+Release:      20160207
 
 #   list of sources
 Source0:      http://download.sonatype.com/nexus/oss/nexus-%{V_dist}-bundle.tar.gz
