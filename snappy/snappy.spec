@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Compression
 License:      MIT-style
 Version:      1.1.3
-Release:      20150827
+Release:      20160207
 
 #   list of sources
 Source0:      https://github.com/google/snappy/releases/download/%{version}/snappy-%{version}.tar.gz
 Patch0:       snappy.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
@@ -63,7 +63,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
