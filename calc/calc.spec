@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      2.12.5.0
-Release:      20141013
+Version:      2.12.5.3
+Release:      20160209
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/calc/calc-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/calc/calc-%{version}.tar.bz2
 Patch0:       calc.patch
 
 #   build information
