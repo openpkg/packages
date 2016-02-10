@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.6.2
-Release:      20151129
+Version:      2.6.3
+Release:      20160210
 
 #   list of sources
 Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
