@@ -24,23 +24,23 @@
 #   package information
 Name:         par2cmdline
 Summary:      Parity Archive Command-Line Tool
-URL:          http://parchive.sourceforge.net/
+URL:          https://github.com/Parchive/par2cmdline
 Vendor:       Peter Brian Clements
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.4
-Release:      20080806
+Version:      0.6.14
+Release:      20160213
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/parchive/par2cmdline-%{version}.tar.gz
+Source0:      https://github.com/Parchive/par2cmdline/archive/v%{version}.tar.gz
 Patch0:       par2cmdline.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, automake, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     par2cmdline(1) is a command line implementation of the PAR 2.0
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog par2cmdline = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/parchive/files/
+        url       = https://github.com/Parchive/par2cmdline/releases
         regex     = par2cmdline-(__VER__)\.tar\.gz
     }
 
@@ -60,6 +60,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    aclocal
+    automake --add-missing
+    autoconf
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -67,7 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
