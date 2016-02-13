@@ -1,0 +1,10 @@
+Index: src/github.com/DataDog/datadog-go/statsd/statsd.go
+--- src/github.com/DataDog/datadog-go/statsd/statsd.go.orig	2016-02-13 17:17:57.000000000 +0100
++++ src/github.com/DataDog/datadog-go/statsd/statsd.go	2016-02-13 17:23:45.684853920 +0100
+@@ -355,5 +355,5 @@
+ }
+ 
+ func (e Event) escapedText() string {
+-	return strings.Replace(e.text, "\n", "\\n", -1)
++	return strings.Replace(e.Text, "\n", "\\n", -1)
+ }
