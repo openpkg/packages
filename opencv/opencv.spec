@@ -43,6 +43,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20140101
 BuildPreReq:  jpeg, png, zlib, tiff
 PreReq:       jpeg, png, zlib, tiff
+Provides:     OPENCV
 
 %description
     OpenCV (Open Source Computer Vision Library) is an open source
