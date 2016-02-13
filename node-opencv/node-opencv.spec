@@ -45,11 +45,11 @@ Patch0:       node-opencv.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, npm
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  node, opencv2
-PreReq:       node, opencv2
+BuildPreReq:  node, OPENCV
+PreReq:       node, OPENCV
 
 %description
-    This is a Node.js binding for OpenCV.
+    This is a Node.js binding for OpenCV 2 or OpenCV 3.
 
 %track
     prog node-opencv = {
