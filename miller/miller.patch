@@ -1,0 +1,12 @@
+Index: c/Makefile.in
+--- c/Makefile.in.orig	2016-02-14 15:58:34.000000000 +0100
++++ c/Makefile.in	2016-02-14 20:51:27.422696259 +0100
+@@ -268,7 +268,7 @@
+ # * gprof mlrp gmon.out > myfile.txt
+ # Note: works on Linux; not on OSX. On FreeBSD it sounds like it'll need an
+ # extra -lc on the link line.
+-mlrp_CFLAGS = -g -pg ${AM_CFLAGS}
++mlrp_CFLAGS = ${AM_CFLAGS}
+ mlrp_LDADD = ${mlr_LDADD}
+ mlrp_SOURCES = ${mlr_SOURCES}
+ all: all-recursive
