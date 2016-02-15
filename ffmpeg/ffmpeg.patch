@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2016-02-01 01:52:15.000000000 +0100
-+++ configure	2016-02-01 20:07:55.633516575 +0100
-@@ -5236,7 +5236,7 @@
+--- configure.orig	2016-02-15 03:29:37.000000000 +0100
++++ configure	2016-02-15 19:58:03.762801702 +0100
+@@ -5476,7 +5476,7 @@
  enabled libfreetype       && require_libfreetype
  enabled libfribidi        && require_pkg_config fribidi fribidi.h fribidi_version_info
  enabled libgme            && require  libgme gme/gme.h gme_new_emu -lgme -lstdc++
@@ -10,16 +10,16 @@ Index: configure
                                     check_lib "${gsm_hdr}" gsm_create -lgsm && break;
                                 done || die "ERROR: libgsm not found"; }
  enabled libilbc           && require libilbc ilbc.h WebRtcIlbcfix_InitDecode -lilbc
-@@ -5264,7 +5264,7 @@
+@@ -5507,7 +5507,7 @@
  enabled libsnappy         && require snappy snappy-c.h snappy_compress -lsnappy
  enabled libsoxr           && require libsoxr soxr.h soxr_create -lsoxr && LIBSOXR="-lsoxr"
  enabled libssh            && require_pkg_config libssh libssh/sftp.h sftp_init
 -enabled libspeex          && require_pkg_config speex speex/speex.h speex_decoder_init -lspeex
 +enabled libspeex          && require_pkg_config speexdsp speex/speex.h speex_decoder_init -lspeexdsp
- enabled libstagefright_h264 && require_cpp libstagefright_h264 "binder/ProcessState.h media/stagefright/MetaData.h
-     media/stagefright/MediaBufferGroup.h media/stagefright/MediaDebug.h media/stagefright/MediaDefs.h
-     media/stagefright/OMXClient.h media/stagefright/OMXCodec.h" android::OMXClient -lstagefright -lmedia -lutils -lbinder -lgnustl_static
-@@ -5281,23 +5281,23 @@
+ enabled libtesseract      && require_pkg_config tesseract tesseract/capi.h TessBaseAPICreate
+ enabled libtheora         && require libtheora theora/theoraenc.h th_info_init -ltheoraenc -ltheoradec -logg
+ enabled libtwolame        && require libtwolame twolame.h twolame_init -ltwolame &&
+@@ -5521,23 +5521,23 @@
  
  enabled libvpx            && {
      enabled libvpx_vp8_decoder && {
@@ -52,9 +52,9 @@ Index: configure
      }
      if disabled_all libvpx_vp8_decoder libvpx_vp9_decoder libvpx_vp8_encoder libvpx_vp9_encoder; then
 Index: libavformat/allformats.c
---- libavformat/allformats.c.orig	2016-02-01 01:52:20.000000000 +0100
-+++ libavformat/allformats.c	2016-02-01 20:07:01.543518055 +0100
-@@ -387,7 +387,9 @@
+--- libavformat/allformats.c.orig	2016-02-15 03:29:41.000000000 +0100
++++ libavformat/allformats.c	2016-02-15 19:57:23.142587261 +0100
+@@ -403,7 +403,9 @@
      REGISTER_PROTOCOL(TLS_GNUTLS,       tls_gnutls);
      REGISTER_PROTOCOL(TLS_OPENSSL,      tls_openssl);
      REGISTER_PROTOCOL(UDP,              udp);
@@ -65,8 +65,8 @@ Index: libavformat/allformats.c
  
      /* external libraries */
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2016-02-01 01:52:21.000000000 +0100
-+++ libavformat/tcp.c	2016-02-01 20:07:01.543518055 +0100
+--- libavformat/tcp.c.orig	2016-02-15 03:29:42.000000000 +0100
++++ libavformat/tcp.c	2016-02-15 19:57:23.142587261 +0100
 @@ -31,6 +31,7 @@
  #if HAVE_POLL_H
  #include <poll.h>
@@ -76,11 +76,11 @@ Index: libavformat/tcp.c
  typedef struct TCPContext {
      const AVClass *class;
 Index: libavutil/common.h
---- libavutil/common.h.orig	2016-02-01 01:52:21.000000000 +0100
-+++ libavutil/common.h	2016-02-01 20:07:01.543518055 +0100
-@@ -96,6 +96,10 @@
+--- libavutil/common.h.orig	2016-02-15 03:29:42.000000000 +0100
++++ libavutil/common.h	2016-02-15 19:57:23.142587261 +0100
+@@ -99,6 +99,10 @@
+ #define FFSWAP(type,a,b) do{type SWAP_tmp= b; b= a; a= SWAP_tmp;}while(0)
  #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
- #define FFALIGN(x, a) (((x)+(a)-1)&~((a)-1))
  
 +#ifdef __FreeBSD__
 +#undef isnan
@@ -88,4 +88,4 @@ Index: libavutil/common.h
 +
  /* misc math functions */
  
- /**
+ #ifdef HAVE_AV_CONFIG_H
