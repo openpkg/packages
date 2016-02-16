@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  3.1.3
-%define       V_patch 5
+%define       V_patch 12
 
 #   package information
 Name:         mpfr
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20151219
+Release:      20160216
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
@@ -45,7 +45,14 @@ Patch1:       http://www.mpfr.org/mpfr-current/patch02
 Patch2:       http://www.mpfr.org/mpfr-current/patch03
 Patch3:       http://www.mpfr.org/mpfr-current/patch04
 Patch4:       http://www.mpfr.org/mpfr-current/patch05
-Patch5:       mpfr.patch
+Patch5:       http://www.mpfr.org/mpfr-current/patch06
+Patch6:       http://www.mpfr.org/mpfr-current/patch07
+Patch7:       http://www.mpfr.org/mpfr-current/patch08
+Patch8:       http://www.mpfr.org/mpfr-current/patch09
+Patch9:       http://www.mpfr.org/mpfr-current/patch10
+Patch10:      http://www.mpfr.org/mpfr-current/patch11
+Patch11:      http://www.mpfr.org/mpfr-current/patch12
+Patch12:      mpfr.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -82,7 +89,14 @@ PreReq:       gmp
     %patch -p1 -P 2
     %patch -p1 -P 3
     %patch -p1 -P 4
-    %patch -p0 -P 5
+    %patch -p1 -P 5
+    %patch -p1 -P 6
+    %patch -p1 -P 7
+    %patch -p1 -P 8
+    %patch -p1 -P 9
+    %patch -p1 -P 10
+    %patch -p1 -P 11
+    %patch -p0 -P 12
 
 %build
     CC="%{l_cc}" \
