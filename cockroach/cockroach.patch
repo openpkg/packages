@@ -1,6 +1,6 @@
 Index: src/github.com/cockroachdb/c-rocksdb/cgo_flags.go
---- src/github.com/cockroachdb/c-rocksdb/cgo_flags.go.orig	2015-12-30 10:19:13.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/cgo_flags.go	2015-12-30 12:41:26.576880372 +0100
+--- src/github.com/cockroachdb/c-rocksdb/cgo_flags.go.orig	2016-02-17 20:02:53.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/cgo_flags.go	2016-02-17 20:28:21.423136807 +0100
 @@ -19,9 +19,6 @@
  // #cgo dragonfly CPPFLAGS: -DOS_DRAGONFLY
  // #cgo CXXFLAGS: -W -Wextra -Wall -Wsign-compare -Wshadow -Wno-unused-parameter
@@ -12,8 +12,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/cgo_flags.go
  // #cgo !darwin LDFLAGS: -Wl,-unresolved-symbols=ignore-all
  import "C"
 Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform
---- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform.orig	2015-12-30 10:19:13.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform	2015-12-30 12:42:00.105551125 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform.orig	2016-02-17 20:02:53.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform	2016-02-17 20:28:21.423136807 +0100
 @@ -322,18 +322,6 @@
      fi
  fi
@@ -34,8 +34,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_pl
  
  if test "$USE_HDFS"; then
 Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh
---- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2015-12-30 10:19:13.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2015-12-30 12:35:17.885622126 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2016-02-17 20:02:53.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2016-02-17 20:28:21.423136807 +0100
 @@ -124,7 +124,7 @@
  EXEC_LDFLAGS+=" $LIBUNWIND"
  EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
@@ -46,8 +46,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.s
  EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
  
 Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
---- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2015-12-30 10:19:13.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2015-12-30 12:35:17.885622126 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2016-02-17 20:02:53.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2016-02-17 20:28:21.423136807 +0100
 @@ -25,14 +25,14 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -66,8 +66,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2015-12-30 10:19:13.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2015-12-30 12:35:17.885622126 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2016-02-17 20:02:53.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2016-02-17 20:28:21.432512509 +0100
 @@ -45,6 +45,11 @@
  #include "util/thread_status_updater.h"
  #include "util/thread_status_util.h"
@@ -81,8 +81,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
  #if defined(OS_LINUX) || defined(OS_FREEBSD)
  #elif defined(__MACH__)
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2015-12-30 10:19:13.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2015-12-30 12:35:17.885622126 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2016-02-17 20:02:53.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2016-02-17 20:28:21.432512509 +0100
 @@ -78,7 +78,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -111,8 +111,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
---- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2015-12-30 10:19:13.000000000 +0100
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2015-12-30 12:35:17.885622126 +0100
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2016-02-17 20:02:53.000000000 +0100
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2016-02-17 20:28:21.432512509 +0100
 @@ -16,15 +16,9 @@
  
  template <typename T>
@@ -130,14 +130,70 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
  
  }  // namespace rocksdb
 Index: src/github.com/cockroachdb/cockroach/Makefile
---- src/github.com/cockroachdb/cockroach/Makefile.orig	2015-12-30 10:19:03.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/Makefile	2015-12-30 12:35:17.885622126 +0100
-@@ -42,7 +42,7 @@
- # `-v` so warnings from the linker aren't suppressed.
- GOFLAGS += -v
+--- src/github.com/cockroachdb/cockroach/Makefile.orig	2016-02-17 20:02:04.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/Makefile	2016-02-17 20:28:21.432512509 +0100
+@@ -49,7 +49,7 @@
+ # https://github.com/golang/go/issues/13470. If a static build is
+ # requested, only link libgcc and libstdc++ statically.
  # TODO(peter): Allow this only when `go env CC` reports "gcc".
 -LDFLAGS += -extldflags "-static-libgcc -static-libstdc++"
 +LDFLAGS +=
  endif
  
  .PHONY: all
+Index: src/github.com/cockroachdb/cockroach/server/context.go
+--- src/github.com/cockroachdb/cockroach/server/context.go.orig	2016-02-17 20:02:04.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/server/context.go	2016-02-17 20:28:38.222739829 +0100
+@@ -19,15 +19,11 @@
+ import (
+ 	"errors"
+ 	"fmt"
+-	"io/ioutil"
+ 	"regexp"
+-	"runtime"
+ 	"strconv"
+ 	"strings"
+ 	"time"
+ 
+-	"github.com/cloudfoundry/gosigar"
+-
+ 	"github.com/cockroachdb/cockroach/base"
+ 	"github.com/cockroachdb/cockroach/gossip/resolver"
+ 	"github.com/cockroachdb/cockroach/roachpb"
+@@ -141,36 +137,7 @@
+ }
+ 
+ func getDefaultCacheSize() uint64 {
+-	mem := sigar.Mem{}
+-	if err := mem.Get(); err != nil {
+-		if log.V(1) {
+-			log.Infof("can't retrieve system memory information (%s), setting default rocksdb cache size to %dMB", err, defaultCacheSize>>20)
+-		}
+ 		return defaultCacheSize
+-	}
+-
+-	halfSysMem := mem.Total / 2
+-	if runtime.GOOS == "linux" {
+-		buf, err := ioutil.ReadFile(defaultCGroupMemPath)
+-		if err != nil {
+-			if log.V(1) {
+-				log.Infof("can't read available memory from cgroups (%s), setting default rocksdb cache size to %dMB (half of system memory)", err, halfSysMem>>20)
+-			}
+-			return halfSysMem
+-		}
+-
+-		cgAvlMem, err := strconv.ParseUint(strings.TrimSpace(string(buf)), 10, 64)
+-		if err != nil {
+-			if log.V(1) {
+-				log.Infof("can't parse available memory from cgroups (%s), setting default rocksdb cache size to %dMB (half of system memory)", err, halfSysMem>>20)
+-			}
+-			return halfSysMem
+-		}
+-		if cgAvlMem < mem.Total {
+-			return cgAvlMem / 2
+-		}
+-	}
+-	return halfSysMem
+ }
+ 
+ // NewContext returns a Context with default values.
