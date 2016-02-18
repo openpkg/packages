@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20160217
-%define       V_cockroach_snap 20160217
+%define       V_cockroach_base 20160218
+%define       V_cockroach_snap 20160218
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_cockroach_base}
-Release:      20160217
+Release:      20160218
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -124,10 +124,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %post
     if [ $1 -eq 1 ]; then
         #   on initial installation, create database and certs/keys
-        echo "Initializating Cockroach Database" | %{l_rpmtool} msg -b -t notice
-        su - %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/sbin/cockroach init \
-                --stores=ssd=$RPM_INSTALL_PREFIX/var/cockroach/db >/dev/null"
         echo "Generating Certificates/Keys" | %{l_rpmtool} msg -b -t notice
         su - %{l_rusr} -c \
             "$RPM_INSTALL_PREFIX/sbin/cockroach cert create-ca \
@@ -146,7 +142,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} cockroach stop 2>/dev/null
-        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/etc/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/*     >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/cockroach/log/* >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/cockroach/run/* >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/cockroach/db/*  >/dev/null 2>&1 || true

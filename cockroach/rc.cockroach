@@ -5,7 +5,7 @@
 
 %config
     cockroach_enable="$openpkg_rc_def"
-    cockroach_flags="--addr=127.0.0.1:8888 --gossip=127.0.0.1:8888"
+    cockroach_flags="--host=127.0.0.1 --port=26257 --pgport=15432"
     cockroach_log_prolog="true"
     cockroach_log_epilog="true"
     cockroach_log_numfiles="10"
@@ -15,6 +15,7 @@
 %common
     cockroach_cfgdir="@l_prefix@/etc/cockroach"
     cockroach_datdir="@l_prefix@/var/cockroach/db"
+    cockroach_logdir="@l_prefix@/var/cockroach/log"
     cockroach_pidfile="@l_prefix@/var/cockroach/run/cockroach.pid"
     cockroach_logfile="@l_prefix@/var/cockroach/log/cockroach.log"
     cockroach_signal () {
@@ -36,8 +37,9 @@
     (   GOMAXPROCS=32
         export GOMAXPROCS
         nohup @l_prefix@/sbin/cockroach start \
-            --certs=@l_prefix@/etc/cockroach \
-            --stores=ssd=@l_prefix@/var/cockroach/db \
+            --certs=$cockroach_cfgdir \
+            --stores=ssd=$cockroach_datdir \
+            --log-dir=$cockroach_logdir \
             $cockroach_flags \
         </dev/null >>$cockroach_logfile 2>&1 &
         echo $! >$cockroach_pidfile
