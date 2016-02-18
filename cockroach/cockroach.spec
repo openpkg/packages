@@ -131,6 +131,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
         su - %{l_rusr} -c \
             "$RPM_INSTALL_PREFIX/sbin/cockroach cert create-node \
                 --certs=$RPM_INSTALL_PREFIX/etc/cockroach 127.0.0.1 localhost"
+        su - %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/sbin/cockroach cert create-client \
+                --certs=$RPM_INSTALL_PREFIX/etc/cockroach root"
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} cockroach status 2>/dev/null`
