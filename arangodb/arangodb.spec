@@ -79,6 +79,10 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
         3rdParty/V8-*/build/gyp/gyp
+    %{l_shtool} subst \
+        -e 's;-O3;-O2;g' \
+        -e 's; -g ; ;g' \
+        Makefile.in
 
     #   provide tools as it is too hard to pass the correct flags
     #   to all sub-directory build processes of ArangoDB
@@ -87,7 +91,7 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
         echo "exec %{l_prefix}/bin/cc -std=gnu11 %{l_cflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
     ) >tool/cc
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/c++ -std=gnu++14 %{l_cxxflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/c++ -D_GLIBCXX_USE_C99 -std=gnu++14 %{l_cxxflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
     ) >tool/c++
     chmod a+x tool/*
     PATH=`pwd`/tool:$PATH
