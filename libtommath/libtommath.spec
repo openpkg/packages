@@ -49,8 +49,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog libtommath = {
         version   = %{version}
-        url       = https://github.com/libtom/libtommath/releases
-        regex     = v(__VER__)\.tar\.gz
+        url       = http://www.libtom.org/
+        regex     = ltm-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -59,8 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} -I."
+        CC="%{l_cc} %{l_cflags -O}"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
