@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      20150815
-Release:      20150815
+Version:      1.7.1
+Release:      20160220
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/libwebsockets/libwebsockets-%{version}.tar.xz
+Source0:      https://github.com/warmcat/libwebsockets/archive/v%{version}.tar.gz
 Patch0:       libwebsockets.patch
 
 #   build information
@@ -51,12 +51,12 @@ PreReq:       openssl, zlib
 %track
     prog libwebsockets = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/libwebsockets/
-        regex     = libwebsockets-(__VER__)\.tar\.xz
+        url       = https://github.com/warmcat/libwebsockets/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n libwebsockets
+    %setup -q
     %patch -p0
 
 %build
@@ -70,6 +70,15 @@ PreReq:       openssl, zlib
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DLWS_WITH_SHARED=OFF \
         -DLWS_WITH_STATIC=ON \
+        -DLWS_WITH_SSL=ON \
+        -DLWS_OPENSSL_LIBRARIES="%{l_prefix}/lib/libssl.a;%{l_prefix}/lib/libcrypto.a" \
+        -DLWS_OPENSSL_INCLUDE_DIRS=%{l_prefix}/include \
+        -DLWS_WITH_ZLIB=ON \
+        -DLWS_ZLIB_LIBRARIES="%{l_prefix}/lib/libz.a" \
+        -DLWS_ZLIB_INCLUDE_DIRS=%{l_prefix}/include \
+        -DLWS_WITH_HTTP2=ON \
+        -DLWS_USE_LIBEV=OFF \
+        -DLWS_USE_LIBUV=OFF \
         -DLWS_WITHOUT_TESTAPPS=ON \
         .
 
