@@ -50,7 +50,7 @@
 %define       V_cpan                     2.10
 %define       V_cpan_wait                0.27-2
 %define       V_version                  0.9913_01
-%define       V_devel_checklib           1.05
+%define       V_devel_checklib           1.06
 
 #   package information
 Name:         perl-module
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160218
+Release:      20160220
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
