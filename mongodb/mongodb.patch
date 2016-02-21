@@ -1,36 +1,50 @@
 Index: SConstruct
---- SConstruct.orig	2015-08-24 02:39:52.000000000 +0200
-+++ SConstruct	2015-08-28 11:43:37.995711717 +0200
-@@ -601,7 +601,7 @@
-         return ["default"]
+--- SConstruct.orig	2016-02-17 19:57:55.000000000 +0100
++++ SConstruct	2016-02-20 23:59:51.912666190 +0100
+@@ -541,12 +541,11 @@
+ def variable_tools_converter(val):
+     tool_list = shlex.split(val)
+     return tool_list + [
+-        "distsrc",
+         "gziptool",
+         "jsheader",
+         "mergelib",
+         "mongo_integrationtest",
+         "mongo_unittest",
+         "textfile",
+     ]
  
- tools = decide_platform_tools() + [
--    "gch", "jsheader", "mergelib", "mongo_unittest", "textfile", "distsrc", "gziptool"
-+    "gch", "jsheader", "mergelib", "mongo_unittest", "textfile", "gziptool"
- ]
- 
- # We defer building the env until we have determined whether we want certain values. Some values
-@@ -1120,7 +1120,7 @@
+@@ -1371,9 +1370,7 @@
+     env.Append( CCFLAGS=["-fno-omit-frame-pointer",
+                          "-fPIC",
+                          "-fno-strict-aliasing",
+-                         "-ggdb",
+                          "-pthread",
+-                         "-Wall",
+                          "-Wsign-compare",
+                          "-Wno-unknown-pragmas",
+                          "-Winvalid-pch"] )
+@@ -1412,7 +1409,7 @@
          env.Append( LINKFLAGS=" -fprofile-arcs -ftest-coverage " )
  
      if optBuild:
--        env.Append( CCFLAGS=["-O3"] )
+-        env.Append( CCFLAGS=["-O2"] )
 +        env.Append( CCFLAGS=["-O1"] )
      else:
          env.Append( CCFLAGS=["-O0"] )
  
-@@ -2421,8 +2421,6 @@
+@@ -2495,8 +2492,6 @@
              )
          )
  
 -env.AddDistSrcCallback(add_version_to_distsrc)
 -
- if has_option('distname'):
-     distName = GetOption( "distname" )
- else:
-@@ -2540,14 +2538,6 @@
-     thisEnv.AppendUnique(CPPPATH=['$BUILD_DIR'])
- env.AddMethod(injectMongoIncludePaths, 'InjectMongoIncludePaths')
+ env['SERVER_DIST_BASENAME'] = env.subst('mongodb-%s-$MONGO_DISTNAME' % (getSystemInstallName()))
+ 
+ module_sconscripts = moduleconfig.get_module_sconscripts(mongo_modules)
+@@ -2525,14 +2520,6 @@
+ 
+ compileDb = env.Alias("compiledb", env.CompilationDatabase('compile_commands.json'))
  
 -env.Alias("distsrc-tar", env.DistSrc("mongodb-src-${MONGO_VERSION}.tar"))
 -env.Alias("distsrc-tgz", env.GZip(
@@ -42,37 +56,102 @@ Index: SConstruct
 -
  env.SConscript('src/SConscript', variant_dir='$BUILD_DIR', duplicate=False)
  
- def clean_old_dist_builds(env, target, source):
-@@ -2565,4 +2555,4 @@
- env.Alias("dist_clean", [], [clean_old_dist_builds])
- env.AlwaysBuild("dist_clean")
- 
--env.Alias('all', ['core', 'tools', 'dbtest', 'unittests', 'file_allocator_bench'])
+-env.Alias('all', ['core', 'tools', 'dbtest', 'unittests', 'integration_tests'])
 +env.Alias('all', ['core', 'tools'])
-Index: src/mongo/SConscript
---- src/mongo/SConscript.orig	2015-08-24 02:39:52.000000000 +0200
-+++ src/mongo/SConscript	2015-08-28 11:43:20.135699830 +0200
-@@ -46,7 +46,6 @@
-                 'db/storage/rocks/SConscript',
-                 'db/storage/wiredtiger/SConscript',
-                 'db/SConscript',
--                'installer/msi/SConscript',
-                 'logger/SConscript',
-                 'platform/SConscript',
-                 's/SConscript',
-Index: src/mongo/crypto/SConscript
---- src/mongo/crypto/SConscript.orig	2015-08-24 02:39:52.000000000 +0200
-+++ src/mongo/crypto/SConscript	2015-08-28 11:43:20.135699830 +0200
-@@ -1,13 +1,15 @@
- # -*- mode: python -*-
+--- site_scons/site_tools/mongo_integrationtest.py.orig	2016-02-17 19:57:55.000000000 +0100
++++ site_scons/site_tools/mongo_integrationtest.py	2016-02-20 23:59:45.132704352 +0100
+@@ -5,8 +5,7 @@
+     return True
  
- Import("env")
-+Import("has_option")
+ def register_integration_test(env, test):
+-    installed_test = env.Install("#/build/integration_tests/", test)
+-    env['INTEGRATION_TEST_LIST_ENV']._IntegrationTestList('$INTEGRATION_TEST_LIST', installed_test)
++    return True
+ 
+ def integration_test_list_builder_action(env, target, source):
+     print "Generating " + str(target[0])
+@@ -19,21 +18,7 @@
+         ofile.close()
+ 
+ def build_cpp_integration_test(env, target, source, **kwargs):
+-    libdeps = kwargs.get('LIBDEPS', [])
+-    libdeps.append( '$BUILD_DIR/mongo/unittest/integration_test_main' )
+-
+-    includeCrutch = True
+-    if "NO_CRUTCH" in kwargs:
+-        includeCrutch = not kwargs["NO_CRUTCH"]
+-
+-    if includeCrutch:
+-        libdeps.append( '$BUILD_DIR/mongo/unittest/unittest_crutch' )
+-
+-    kwargs['LIBDEPS'] = libdeps
+-
+-    result = env.Program(target, source, **kwargs)
+-    env.RegisterIntegrationTest(result[0])
+-    return result
++    return True
+ 
+ def generate(env):
+     # Capture the top level env so we can use it to generate the integration test list file
+--- site_scons/site_tools/mongo_unittest.py.orig	2016-02-17 19:57:55.000000000 +0100
++++ site_scons/site_tools/mongo_unittest.py	2016-02-20 23:59:45.132704352 +0100
+@@ -5,8 +5,7 @@
+     return True
+ 
+ def register_unit_test(env, test):
+-    env['UNITTEST_LIST_ENV']._UnitTestList('$UNITTEST_LIST', test)
+-    env.Alias('$UNITTEST_ALIAS', test)
++    return True
+ 
+ def unit_test_list_builder_action(env, target, source):
+     print "Generating " + str(target[0])
+@@ -19,22 +18,7 @@
+         ofile.close()
+ 
+ def build_cpp_unit_test(env, target, source, **kwargs):
+-    libdeps = kwargs.get('LIBDEPS', [])
+-    libdeps.append( '$BUILD_DIR/mongo/unittest/unittest_main' )
+-
+-    includeCrutch = True
+-    if "NO_CRUTCH" in kwargs:
+-        includeCrutch = not kwargs["NO_CRUTCH"]
+-
+-    if includeCrutch:
+-        libdeps.append( '$BUILD_DIR/mongo/unittest/unittest_crutch' )
+-
+-    kwargs['LIBDEPS'] = libdeps
+-
+-    result = env.Program(target, source, **kwargs)
+-    env.RegisterUnitTest(result[0])
+-    env.Install("#/build/unittests/", target)
+-    return result
++    return True
+ 
+ def generate(env):
+     # Capture the top level env so we can use it to generate the unit test list file
+--- src/mongo/SConscript.orig	2016-02-17 19:57:55.000000000 +0100
++++ src/mongo/SConscript	2016-02-20 23:59:45.132704352 +0100
+@@ -28,7 +28,6 @@
+         'db',
+         'dbtests',
+         'executor',
+-        'installer',
+         'logger',
+         'platform',
+         'rpc',
+--- src/mongo/crypto/SConscript.orig	2016-02-17 19:57:55.000000000 +0100
++++ src/mongo/crypto/SConscript	2016-02-20 23:59:45.132704352 +0100
+@@ -8,12 +8,17 @@
+     ],
+ )
  
 -env.Library('crypto_tom',
 -           ['crypto_tom.cpp'],
 -           LIBDEPS=['tom/tomcrypt'])
--
++def has_option(name):
++    optval = GetOption(name)
++    return True if optval == () else bool(optval)
+ 
 -env.Library('crypto_openssl',
 -           ['crypto_openssl.cpp'])
 +if has_option( "ssl" ):
@@ -85,10 +164,28 @@ Index: src/mongo/crypto/SConscript
  
  env.Library('scramauth',
              ['mechanism_scram.cpp'],
-Index: src/third_party/SConscript
---- src/third_party/SConscript.orig	2015-08-24 02:39:52.000000000 +0200
-+++ src/third_party/SConscript	2015-08-28 11:43:20.135699830 +0200
-@@ -74,8 +74,8 @@
+--- src/mongo/db/pipeline/expression.cpp.orig	2016-02-17 19:57:55.000000000 +0100
++++ src/mongo/db/pipeline/expression.cpp	2016-02-20 23:59:45.132704352 +0100
+@@ -34,6 +34,7 @@
+ #include <boost/algorithm/string.hpp>
+ #include <cstdio>
+ #include <vector>
++#include <cmath>
+ 
+ #include "mongo/db/jsobj.h"
+ #include "mongo/db/pipeline/document.h"
+@@ -3000,7 +3001,7 @@
+ 
+ Value ExpressionTrunc::evaluateNumericArg(const Value& numericArg) const {
+     // There's no point in truncating integers or longs, it will have no effect.
+-    return numericArg.getType() == NumberDouble ? Value(std::trunc(numericArg.getDouble()))
++    return numericArg.getType() == NumberDouble ? Value(trunc(numericArg.getDouble()))
+                                                 : numericArg;
+ }
+ 
+--- src/third_party/SConscript.orig	2016-02-17 19:57:55.000000000 +0100
++++ src/third_party/SConscript	2016-02-20 23:59:45.132704352 +0100
+@@ -100,8 +100,8 @@
  if use_system_version_of_library("pcre"):
      pcreEnv = env.Clone(
          SYSLIBDEPS=[

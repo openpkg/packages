@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      AGPL
-Version:      3.0.6
-Release:      20150828
+Version:      3.2.3
+Release:      20160221
 
 #   package options
 %option       with_ssl  no
@@ -46,8 +46,8 @@ Patch0:       mongodb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, scons, python
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, v8b312
-PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, v8b312
+BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy
+PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl, x509
 PreReq:       openssl, x509
@@ -75,74 +75,59 @@ PreReq:       openssl, x509
 
 %build
     #   patch paths
-    %{l_shtool} subst %{l_value -s -a} \
-        -e 's;/usr/local/include;%{l_prefix}/include;g' \
-        -e 's;/usr/local/lib;%{l_prefix}/lib;g' \
-        SConstruct
     %{l_shtool} subst \
         -e 's;/data/db;%{l_prefix}/var/mongo/db;g' \
-        buildscripts/smoke/mongodb_programs.py \
         buildscripts/cleanbb.py \
-        buildscripts/emr/emr.java \
+        buildscripts/resmokelib/config.py \
         buildscripts/smoke.py \
-        src/mongo/db/storage_options.cpp \
+        debian/mongod.1 \
+        etc/evergreen.yml \
+        jstests/disk/filesize.js \
+        jstests/dur/diskfull.js \
+        src/mongo/db/storage/storage_options.cpp \
         src/mongo/shell/replsettest.js \
         src/mongo/shell/servers.js \
         src/mongo/shell/servers_misc.js \
         src/mongo/shell/shardingtest.js \
         src/mongo/shell/utils.js
 
-    #   ensure that our compiler with our flags is really used
-    flags="-I`pwd`/src/third_party/boost %{l_cppflags v8b312 .}"
-    flags="$flags %{l_ldflags v8b312 .}"
-    mkdir tool
-    ( echo "#!/bin/sh"; echo "exec %{l_cc} %{l_cflags} $flags \${1+\"\$@\"}" ) >tool/cc
-    chmod a+x tool/cc; ln tool/cc tool/gcc
-    ( echo "#!/bin/sh"; echo "exec %{l_cxx} -std=c++11 %{l_cxxflags} $flags \${1+\"\$@\"}" ) >tool/c++
-    chmod a+x tool/c++; ln tool/c++ tool/g++
-    PATH="`pwd`/tool:$PATH"
-
     #   build program
-    LIBDEPS_v8_SYSLIBDEP="-lv8" \
-    TERM=vt100 scons \
+    TERM=vt100 \
+    scons \
         --prefix=%{l_prefix} \
-        --distname="OpenPKG" \
-        --cc="tool/gcc" \
-        --cxx="tool/g++" \
-        --cpppath="%{l_prefix}/include" \
-        --libpath="%{l_prefix}/lib" \
         --release \
-        --static \
         --allocator=system \
         --use-system-pcre \
         --use-system-snappy \
-        --use-system-v8 \
         --dbg=off \
         --opt=on \
 %if "%{with_ssl}" == "yes"
-        --ssl \
+        --ssl=SSL \
 %endif
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        CXX="%{l_cxx}" \
+        CXXFLAGS="%{l_cxxflags -O} -std=c++11" \
+        CPPDEFINES="-D_GLIBCXX_USE_C99" \
+        CPPPATH=%{l_prefix}/include \
+        LINKFLAGS="%{l_ldflags}" \
+        LIBPATH=%{l_prefix}/lib \
         .
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
-    for prg in \
-        bsondump mongo mongobridge mongod mongodump mongoexport mongofiles \
-        mongoimport mongooplog mongoperf mongorestore mongos mongosniff \
-        mongostat mongotop; do
-        if [ -x $prg ]; then
-            %{l_shtool} install -c -s -m 755 \
-                $prg $RPM_BUILD_ROOT%{l_prefix}/bin/
-        fi
-    done
+    %{l_shtool} install -c -s -m 755 \
+        mongo mongobridge mongod mongoperf mongos mongosniff \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install manual pages
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 644 \
-        debian/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        debian/mongo.1 debian/mongod.1 debian/mongoperf.1 debian/mongos.1 debian/mongosniff.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
@@ -194,7 +179,8 @@ PreReq:       openssl, x509
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mongodb start"
           echo "...you should immediately configure an administrator account:"
           echo "    \$ echo 'db.createUser({ user: \"admin\", pwd: \"<admin-password>\", \\ "
-          echo "      roles: [ \"dbAdmin\", \"clusterAdmin\" ] });' | \\ "
+          echo "      roles: [ \"userAdmin\", \"userAdminAnyDatabase\", \\ "
+          echo "      \"dbAdmin\", \"dbAdminAnyDatabase\", \"clusterAdmin\" ] });' | \\ "
           echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet admin"
           echo "Later create service account <name> for database <name>:"
           echo "    \$ echo 'use <name>; db.createUser({ user: \"<name>\", \\ "
