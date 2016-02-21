@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.4.6
-%define       V_dist 3.4.6
+%define       V_opkg 3.4.8
+%define       V_dist 3.4.8
 
 #   package information
 Name:         zookeeper
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160125
+Release:      20160221
 
 #   list of sources
 Source0:      http://www.apache.org/dist/zookeeper/stable/zookeeper-%{V_dist}.tar.gz
