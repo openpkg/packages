@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      %{V_opkg}
-Release:      20160220
+Release:      20160223
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/actordb/actordb-%{V_dist}.tar.xz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog actordb = {
         version   = %{V_opkg}
         url       = http://www.actordb.com/downloads.html
-        regex     = (__VER__)\.tar\.gz
+        regex     = /(__VER__)\.tar\.gz
     }
 
 %prep
