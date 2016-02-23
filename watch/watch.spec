@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_watch}
-Release:      20160220
+Release:      20160223
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/watch/watch-%{V_watch}-%{V_watch_snap}.tar.gz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, git
         %{SOURCE watch.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/watch
     cp -rp \
-        node_modules/watch/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/watch/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
