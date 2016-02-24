@@ -28,7 +28,7 @@
 %define       V_config_simple             4.59
 %define       V_config_context            0.10
 %define       V_config_scoped             0.22
-%define       V_string_tokenizer          0.05
+%define       V_string_tokenizer          0.06
 %define       V_parse_recdescent          1.962.2
 %define       V_parse_recdescent_faq      7.5
 %define       V_parse_recdescent_deparse  1.00
@@ -44,7 +44,7 @@
 %define       V_appconfig_std             1.10
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.06
-%define       V_text_csv_xs               1.21
+%define       V_text_csv_xs               1.22
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.48
 %define       V_getopt_long_descriptive   0.099
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160107
+Release:      20160224
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
