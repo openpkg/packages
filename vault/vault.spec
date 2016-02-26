@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_vault_base 0.3.0
-%define       V_vault_snap 20151004
+%define       V_vault_base 0.4.0
+%define       V_vault_snap 20160226
 
 #   package information
 Name:         vault
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_vault_base}.%{V_vault_snap}
-Release:      20151004
+Release:      20160226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault/vault-%{V_vault_snap}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/hashicorp/vault
-    go build -x -o bin/vault .
+    go build -x -o bin/vault main.go
 
 %install
     #   create directory hierarchy
