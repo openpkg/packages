@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_base 0.6.3
-%define       V_consul_snap 20160213
+%define       V_consul_snap 20160226
 
 #   package information
 Name:         consul
@@ -36,14 +36,13 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_consul_base}.%{V_consul_snap}
-Release:      20160213
+Release:      20160226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
 Source1:      rc.consul
 Source2:      example-host.json
 Source3:      example-service.json
-Patch0:       consul.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
@@ -71,7 +70,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %prep
     %setup -q -n consul
-    %patch -p0
 
 %build
     #   build program
