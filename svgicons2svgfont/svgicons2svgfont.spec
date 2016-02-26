@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_svgicons2svgfont      3.2.1
-%define       V_svgicons2svgfont_snap 20151219
+%define       V_svgicons2svgfont      5.0.0
+%define       V_svgicons2svgfont_snap 20160226
 
 #   package information
 Name:         svgicons2svgfont
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svgicons2svgfont}
-Release:      20151219
+Release:      20160226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svgicons2svgfont/svgicons2svgfont-%{V_svgicons2svgfont}-%{V_svgicons2svgfont_snap}.tar.xz
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE svgicons2svgfont.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/svgicons2svgfont
     cp -rp \
-        node_modules/svgicons2svgfont/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/svgicons2svgfont/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
