@@ -28,16 +28,3 @@ Index: src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
  			Contents: contents.(string),
  			Perms:    0644,
  		})
-Index: src/github.com/miekg/pkcs11/pkcs11.go
---- src/github.com/miekg/pkcs11/pkcs11.go.orig	2015-10-04 09:22:32.000000000 +0200
-+++ src/github.com/miekg/pkcs11/pkcs11.go	2015-10-04 09:24:07.695696282 +0200
-@@ -11,7 +11,8 @@
- // * CK_ULONG never overflows an Go int
- 
- /*
--#cgo LDFLAGS: -lltdl
-+#cgo CFLAGS: -I@l_prefix@/include
-+#cgo LDFLAGS: -L@l_prefix@/lib -lltdl
- #define CK_PTR *
- #ifndef NULL_PTR
- #define NULL_PTR 0
