@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_dist   3.4.4
-%define       V_opkg   3.4.4
-%define       V_subdir 20126/162685
+%define       V_dist   3.4.7
+%define       V_opkg   3.4.7
+%define       V_subdir 20184/162909
 
 #   package information
 Name:         joomla
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20151219
+Release:      20160227
 
 #   list of sources
 Source0:      http://joomlacode.org/gf/download/frsrelease/%{V_subdir}/Joomla_%{V_dist}-Stable-Full_Package.zip
