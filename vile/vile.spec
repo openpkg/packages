@@ -38,7 +38,9 @@
 %define       V_patch13 m
 %define       V_patch14 n
 %define       V_patch15 o
-%define       V_patchL  %{V_patch15}
+%define       V_patch16 p
+%define       V_patch17 q
+%define       V_patchL  %{V_patch17}
 
 #   package information
 Name:         vile
@@ -51,7 +53,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20150117
+Release:      20160227
 
 #   list of sources
 Source0:      ftp://invisible-island.net/vile/vile-%{V_base}.tgz
@@ -71,6 +73,8 @@ Patch12:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch12}
 Patch13:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch13}.patch.gz
 Patch14:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch14}.patch.gz
 Patch15:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch15}.patch.gz
+Patch16:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch16}.patch.gz
+Patch17:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch17}.patch.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, flex
@@ -116,6 +120,8 @@ PreReq:       ncurses
     %patch -p1 -P 13
     %patch -p1 -P 14
     %patch -p1 -P 15
+    %patch -p1 -P 16
+    %patch -p1 -P 17
     %patch -p0 -P 0
     chmod u+w filters/sql-filt.l*
     %{l_shtool} subst \
