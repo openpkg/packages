@@ -10,7 +10,9 @@ for file in @l_prefix@/lib/kotlin/*.jar; do
 done
 
 exec @l_prefix@/bin/java \
-    -Vsun-jdk -Xmx256M -Xms32M -cp "$cp" \
-    org.jetbrains.jet.cli.KotlinCompiler \
+    -Vsun-jdk -Xmx256M -Xms32M -noverify -cp "$cp" \
+    org.jetbrains.kotlin.preloading.Preloader \
+    -cp "$cp" \
+    org.jetbrains.kotlin.cli.js.K2JSCompiler \
     ${1+"$@"}
 
