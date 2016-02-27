@@ -24,18 +24,18 @@
 #   package information
 Name:         wcd
 Summary:      Wherever Change Directory
-URL:          http://waterlan.home.xs4all.nl/
+URL:          https://waterlan.home.xs4all.nl/
 Vendor:       Erwin Waterlander
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      5.3.1
-Release:      20151219
+Version:      5.3.2
+Release:      20160227
 
 #   list of sources
-Source0:      http://waterlan.home.xs4all.nl/wcd/wcd-%{version}.tar.gz
+Source0:      https://waterlan.home.xs4all.nl/wcd/wcd-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
@@ -54,7 +54,7 @@ PreReq:       ncurses
 %track
     prog wcd = {
         version   = %{version}
-        url       = http://www.xs4all.nl/~waterlan/
+        url       = https://waterlan.home.xs4all.nl/
         regex     = wcd-(\d+\.\d+\.\d+)-src\.tar\.gz
     }
 
