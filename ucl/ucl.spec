@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      1.03
-Release:      20080101
+Release:      20160227
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/ucl/download/ucl-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20140101
+PreReq:       OpenPKG, openpkg >= 20140101
 
 %description
     UCL is a portable lossless data compression C library. UCL
