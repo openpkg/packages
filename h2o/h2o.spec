@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      1.5.0
-Release:      20151014
+Version:      1.7.0
+Release:      20160227
 
 #   list of sources
 Source0:      https://github.com/h2o/h2o/archive/v%{version}.tar.gz
