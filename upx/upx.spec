@@ -32,14 +32,15 @@ Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      3.91
-Release:      20131001
+Release:      20160227
 
 #   list of sources
 Source0:      http://upx.sourceforge.net/download/upx-%{version}-src.tar.bz2
+Patch0:       upx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ucl
 PreReq:       ucl
 
@@ -59,13 +60,16 @@ PreReq:       ucl
 
 %prep
     %setup -q -n upx-%{version}-src
+    %patch -p0
 
 %build
     ( cd src
       %{l_make} %{l_mflags -O} \
-          CC="%{l_cc}" \
+          CXX="%{l_cxx}" \
+          CXXFLAGS="%{l_cxxflags -O}" \
           LDFLAGS="%{l_ldflags}" \
-          UPX_UCLDIR="%{l_prefix}"
+          UPX_UCLDIR="%{l_prefix}" \
+          target=freebsd
     ) || exit $?
     ( cd doc
       pod2man upx.pod >upx.1
