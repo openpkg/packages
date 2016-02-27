@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT
-Version:      3.0.0
-Release:      20150515
+Version:      4.1.0
+Release:      20160227
 
 #   list of sources
 Source0:      https://github.com/tj/git-extras/archive/%{version}.tar.gz
@@ -59,10 +59,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, git
 
 %build
     %{l_shtool} subst -e 's;/bin/bash;%{l_bash};g' bin/git-*
-    %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT PREFIX=%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT PREFIX=%{l_prefix} </dev/null
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
