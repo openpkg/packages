@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_git_stats      2.9.1
-%define       V_git_stats_snap 20151219
+%define       V_git_stats      2.9.3
+%define       V_git_stats_snap 20160227
 
 #   package information
 Name:         git-stats
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_git_stats}
-Release:      20151219
+Release:      20160227
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-stats/git-stats-%{V_git_stats}-%{V_git_stats_snap}.tar.gz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
         %{SOURCE git-stats.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/git-stats
     cp -rp \
-        node_modules/git-stats/* \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/git-stats/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
