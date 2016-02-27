@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT
-Version:      0.3.1
-Release:      20150525
+Version:      0.4.0
+Release:      20160227
 
 #   list of sources
 Source0:      https://github.com/PJK/libcbor/archive/v%{version}.tar.gz

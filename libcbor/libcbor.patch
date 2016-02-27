@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2015-05-22 00:46:42.000000000 +0200
-+++ CMakeLists.txt	2015-05-25 12:07:38.046917603 +0200
-@@ -22,11 +22,11 @@
+--- CMakeLists.txt.orig	2015-12-25 20:23:35.000000000 +0100
++++ CMakeLists.txt	2016-02-27 19:12:02.482564154 +0100
+@@ -53,11 +53,11 @@
  include(CPack)
  
  set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0 -Wall -pedantic -g -ggdb -DDEBUG=true")
@@ -15,22 +15,24 @@ Index: CMakeLists.txt
  
  
  include(CheckTypeSize)
-@@ -84,5 +84,3 @@
- 
+@@ -100,5 +100,3 @@
+ include_directories(${PROJECT_BINARY_DIR})
  
  subdirs(src)
 -subdirs(test)
 -subdirs(examples)
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2015-05-22 00:46:42.000000000 +0200
-+++ src/CMakeLists.txt	2015-05-25 12:07:56.488319583 +0200
-@@ -12,13 +12,10 @@
+--- src/CMakeLists.txt.orig	2016-02-27 19:12:02.482564000 +0100
++++ src/CMakeLists.txt	2016-02-27 19:12:22.432576097 +0100
+@@ -12,15 +12,12 @@
  endif()
  
  add_library(cbor ${SOURCES})
 -add_library(cbor_shared SHARED ${SOURCES})
 -
--set_target_properties(cbor_shared PROPERTIES OUTPUT_NAME cbor)
+-set_target_properties(cbor_shared PROPERTIES OUTPUT_NAME cbor VERSION "0.0.0" SOVERSION 0)
+ 
+ configure_file(libcbor.pc.in libcbor.pc @ONLY)
  
  #http://www.cmake.org/Wiki/CMake:Install_Commands
  
