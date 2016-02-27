@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      6.14
-Release:      20150806
+Version:      6.15
+Release:      20160227
 
 #   list of sources
 Source0:      http://camlp5.gforge.inria.fr/distrib/src/camlp5-%{version}.tgz
