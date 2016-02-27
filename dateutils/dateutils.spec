@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      BSD
-Version:      0.3.3
-Release:      20150731
+Version:      0.3.5
+Release:      20160227
 
 #   list of sources
 Source0:      https://bitbucket.org/hroptatyr/dateutils/downloads/dateutils-%{version}.tar.xz
