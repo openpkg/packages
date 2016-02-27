@@ -24,7 +24,7 @@
 #   package version
 %define       V_xto6      1.2.0
 %define       V_xto6_dist 1.2.0-alpha
-%define       V_xto6_snap 20160101
+%define       V_xto6_snap 20160227
 
 #   package information
 Name:         xto6
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_xto6}
-Release:      20160101
+Release:      20160227
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/xto6/xto6-%{V_xto6_dist}-%{V_xto6_snap}.tar.gz
