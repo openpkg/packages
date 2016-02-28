@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Data
 License:      GPL
-Version:      0.90
-Release:      20120713
+Version:      1.6
+Release:      20160228
 
 #   list of sources
-Source0:      http://people.freedesktop.org/~hadess/shared-mime-info-%{version}.tar.bz2
+Source0:      http://freedesktop.org/~hadess/shared-mime-info-%{version}.tar.xz
 Patch0:       shared-mime-info.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libxml
 PreReq:       glib, libxml
 
@@ -52,7 +52,7 @@ PreReq:       glib, libxml
     prog shared-mime-info = {
         version   = %{version}
         url       = http://freedesktop.org/wiki/Software/shared-mime-info
-        regex     = shared-mime-info-(__VER__)\.tar\.bz2
+        regex     = shared-mime-info-(__VER__)\.tar\.xz
     }
 
 %prep
