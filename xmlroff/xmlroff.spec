@@ -32,15 +32,15 @@ Class:        EVAL
 Group:        Typesetting
 License:      BSD
 Version:      0.6.2
-Release:      20120713
+Release:      20160228
 
 #   list of sources
 Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
 Patch0:       xmlroff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  popt, glib, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
 PreReq:       popt, glib, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
 
@@ -57,7 +57,7 @@ PreReq:       popt, glib, gdk-pixbuf, libxml, libxslt, freetype, fontconfig, lib
 %track
     prog xmlroff = {
         version   = %{version}
-        url       = http://xmlroff.org/download/
+        url       = https://github.com/xmlroff/xmlroff/releases
         regex     = xmlroff-(__VER__)\.tar\.gz
     }
 
