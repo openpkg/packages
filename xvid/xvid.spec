@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.3.2
-Release:      20110602
+Version:      1.3.4
+Release:      20160228
 
 #   package options
 %option       with_asm  no
