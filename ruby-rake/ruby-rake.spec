@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      10.4.2
-Release:      20150926
+Version:      10.5.0
+Release:      20160228
 
 #   list of sources
 Source0:      https://github.com/ruby/rake/archive/v%{version}.tar.gz
