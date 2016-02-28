@@ -22,10 +22,11 @@
 ##
 
 #   package version
-%define       V_rspec              2.14.1
-%define       V_rspec_core         2.14.1
-%define       V_rspec_expectations 2.14.1
-%define       V_rspec_mocks        2.14.1
+%define       V_rspec              3.4.0
+%define       V_rspec_core         3.4.0
+%define       V_rspec_expectations 3.4.0
+%define       V_rspec_mocks        3.4.0
+%define       V_rspec_support      3.4.0
 %define       V_diff_lcs           1.2.5
 
 #   package information
@@ -39,14 +40,15 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0
-Release:      20131108
+Release:      20160228
 
 #   list of sources
 Source0:      http://rubygems.org/downloads/rspec-%{V_rspec}.gem
 Source1:      http://rubygems.org/downloads/rspec-core-%{V_rspec_core}.gem
 Source2:      http://rubygems.org/downloads/rspec-expectations-%{V_rspec_expectations}.gem
 Source3:      http://rubygems.org/downloads/rspec-mocks-%{V_rspec_mocks}.gem
-Source4:      http://rubygems.org/downloads/diff-lcs-%{V_diff_lcs}.gem
+Source4:      http://rubygems.org/downloads/rspec-support-%{V_rspec_support}.gem
+Source5:      http://rubygems.org/downloads/diff-lcs-%{V_diff_lcs}.gem
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, ruby
@@ -77,6 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ruby
     export GEM_HOME=$RPM_BUILD_ROOT%{l_prefix}/lib/ruby/gems/$RUBY_VERSION
     %{l_shtool} mkdir -f -p -m 755 $GEM_HOME
     %{l_prefix}/bin/gem install --local %{SOURCE diff-lcs-%{V_diff_lcs}.gem}
+    %{l_prefix}/bin/gem install --local %{SOURCE rspec-support-%{V_rspec_support}.gem}
     %{l_prefix}/bin/gem install --local %{SOURCE rspec-mocks-%{V_rspec_mocks}.gem}
     %{l_prefix}/bin/gem install --local %{SOURCE rspec-expectations-%{V_rspec_expectations}.gem}
     %{l_prefix}/bin/gem install --local %{SOURCE rspec-core-%{V_rspec_core}.gem}
