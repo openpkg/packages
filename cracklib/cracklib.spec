@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Security
 License:      Artistic
-Version:      2.9.4
-Release:      20150416
+Version:      2.9.5
+Release:      20160228
 
 #   list of sources
 Source0:      http://download.sourceforge.net/cracklib/cracklib-%{version}.tar.gz
