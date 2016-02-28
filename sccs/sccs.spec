@@ -39,8 +39,8 @@ Version:      %{V_sccs}
 Release:      20110428
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-devtools-%{V_sccs}.tar.bz2
-Source1:      http://switch.dl.sourceforge.net/cssc/CSSC-%{V_cssc}.tar.gz
+Source0:      http://download.sourceforge.net/heirloom/heirloom-devtools-%{V_sccs}.tar.bz2
+Source1:      http://download.sourceforge.net/cssc/CSSC-%{V_cssc}.tar.gz
 Patch0:       sccs.patch
 
 #   build information

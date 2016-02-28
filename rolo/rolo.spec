@@ -40,9 +40,9 @@ Version:      %{V_rolo}
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/rolo/rolo-%{V_rolo}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/rolo/libvc-%{V_libvc}.tar.gz
-Source2:      http://switch.dl.sourceforge.net/rolo/mutt_vc_query-%{V_muttvcquery}.tar.gz
+Source0:      http://download.sourceforge.net/rolo/rolo-%{V_rolo}.tar.gz
+Source1:      http://download.sourceforge.net/rolo/libvc-%{V_libvc}.tar.gz
+Source2:      http://download.sourceforge.net/rolo/mutt_vc_query-%{V_muttvcquery}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison

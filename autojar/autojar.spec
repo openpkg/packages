@@ -35,7 +35,7 @@ Version:      2.1
 Release:      20110731
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/autojar/autojar-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/autojar/autojar-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK

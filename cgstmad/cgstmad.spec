@@ -35,7 +35,7 @@ Version:      0.26
 Release:      20100105
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/cgstmad/cgstmad-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/cgstmad/cgstmad-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes

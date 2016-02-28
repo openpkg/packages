@@ -38,7 +38,7 @@ Release:      20111214
 %option       with_cxx  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/freeassociation/libical-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/freeassociation/libical-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc

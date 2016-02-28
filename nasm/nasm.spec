@@ -35,7 +35,7 @@ Version:      2.07
 Release:      20090722
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nasm/nasm-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/nasm/nasm-%{version}.tar.bz2
 Patch0:       nasm.patch
 
 #   build information

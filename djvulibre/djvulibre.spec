@@ -35,7 +35,7 @@ Version:      3.5.27
 Release:      20150213
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/djvu/djvulibre-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/djvu/djvulibre-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make

@@ -35,7 +35,7 @@ Version:      4.3
 Release:      20101117
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/premake/premake-%{version}-src.zip
+Source0:      http://download.sourceforge.net/premake/premake-%{version}-src.zip
 Patch0:       premake.patch
 
 #   build information

@@ -35,7 +35,7 @@ Version:      1.12.1
 Release:      20120505
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/cppunit/cppunit-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/cppunit/cppunit-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes

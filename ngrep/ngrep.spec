@@ -38,7 +38,7 @@ Release:      20080101
 %option       with_ipv6   no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ngrep/ngrep-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/ngrep/ngrep-%{version}.tar.bz2
 Patch0:       ngrep.patch
 
 #   build information

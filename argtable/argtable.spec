@@ -39,7 +39,7 @@ Version:      %{V_major}.%{V_minor}
 Release:      20110111
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/argtable/argtable%{V_major}-%{V_minor}.tar.gz
+Source0:      http://download.sourceforge.net/argtable/argtable%{V_major}-%{V_minor}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

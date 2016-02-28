@@ -35,7 +35,7 @@ Version:      2.4
 Release:      20100217
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tgz
+Source0:      http://download.sourceforge.net/cdpr/cdpr-%{version}.tgz
 Patch0:       cdpr.patch
 
 #   build information

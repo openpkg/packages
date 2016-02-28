@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20120623
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ploticus/pl%{V_dist}src.tar.gz
+Source0:      http://download.sourceforge.net/ploticus/pl%{V_dist}src.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

@@ -35,7 +35,7 @@ Version:      0.5.9
 Release:      20101219
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz
 Source1:      cgiirc.config
 Source2:      cgiirc.access
 

@@ -35,7 +35,7 @@ Version:      3.52.10
 Release:      20150217
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/iodbc/libiodbc-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/iodbc/libiodbc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

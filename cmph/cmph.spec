@@ -35,7 +35,7 @@ Version:      2.0
 Release:      20120603
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/cmph/cmph-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/cmph/cmph-%{version}.tar.gz
 Patch0:       cmph.patch
 
 #   build information

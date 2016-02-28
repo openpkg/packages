@@ -35,7 +35,7 @@ Version:      0.9.0.1
 Release:      20150316
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/myjit/myjit-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/myjit/myjit-%{version}.tar.gz
 Patch0:       myjit.patch
 
 #   build information

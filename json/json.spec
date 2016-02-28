@@ -48,7 +48,7 @@ Release:      20131101
 
 #   list of sources
 Source0:      http://github.com/downloads/json-c/json-c/json-c-%{V_api_c}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/zzjson/zzjson-%{V_api_c2}.tar.gz
+Source1:      http://download.sourceforge.net/zzjson/zzjson-%{V_api_c2}.tar.gz
 Source2:      http://projects.snarc.org/libjson/download/libjson-%{V_api_c3}.tar.bz2
 Source3:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-%{V_api_pl1}.tar.gz
 Source4:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-PC-%{V_api_pl2}.tar.gz

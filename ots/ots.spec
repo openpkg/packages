@@ -35,7 +35,7 @@ Version:      0.5.0
 Release:      20120713
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libots/ots-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/libots/ots-%{version}.tar.gz
 Patch0:       ots.patch
 
 #   build information

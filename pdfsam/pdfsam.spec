@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20140626
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pdfsam/pdfsam-%{V_dist}-out.zip
+Source0:      http://download.sourceforge.net/pdfsam/pdfsam-%{V_dist}-out.zip
 Source1:      pdfsam.sh
 
 #   build information

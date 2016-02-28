@@ -35,7 +35,7 @@ Version:      0.6.6
 Release:      20110917
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
 Patch0:       cgdb.patch
 
 #   build information

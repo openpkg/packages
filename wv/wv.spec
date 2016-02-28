@@ -35,7 +35,7 @@ Version:      1.2.4
 Release:      20120713
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/wvware/wv-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc

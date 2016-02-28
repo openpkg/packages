@@ -61,7 +61,7 @@ Source3:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Squish
 Source4:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Code-%{V_javascript_code}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-JSLint-%{V_javascript_jslint}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/JavaScript/JE-%{V_javascript_engine}.tar.gz
-Source7:      http://switch.dl.sourceforge.net/jsapigen/jsapigen-%{V_jsapigen}.tar.gz
+Source7:      http://download.sourceforge.net/jsapigen/jsapigen-%{V_jsapigen}.tar.gz
 Source8:      http://download.openpkg.org/components/versioned/jsmin/jsmin-%{V_jsmin}.c
 Patch0:       js.patch
 

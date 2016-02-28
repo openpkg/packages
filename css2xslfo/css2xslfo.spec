@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20100824
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar
+Source0:      http://download.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar
 Source1:      http://www.re.be/css2xslfo/%{V_dist}/manual.pdf
 Source2:      css2xslfo.sh
 

@@ -35,7 +35,7 @@ Version:      1.30
 Release:      20130323
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz
+Source0:      http://download.sourceforge.net/dparser/d-%{version}-src.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make

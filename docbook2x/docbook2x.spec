@@ -35,7 +35,7 @@ Version:      0.8.8
 Release:      20080726
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/docbook2x/docbook2X-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/docbook2x/docbook2X-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

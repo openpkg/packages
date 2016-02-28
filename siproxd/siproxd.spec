@@ -38,7 +38,7 @@ Release:      20091012
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/siproxd/siproxd-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/siproxd/siproxd-%{version}.tar.gz
 Source1:      siproxd.conf
 Source2:      rc.siproxd
 Source3:      fsl.siproxd

@@ -37,7 +37,7 @@ Version:      2.1.12
 Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz
+Source0:      http://download.sourceforge.net/mailman/mailman-%{version}.tgz
 Source1:      manpages.tar.gz
 Source2:      mailman-sendmail.m4
 Source3:      mailman-apache.conf

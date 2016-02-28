@@ -35,7 +35,7 @@ Version:      1.1
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/html2latex/html2latex-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= 5.8.3, perl-xml >= 5.8.3

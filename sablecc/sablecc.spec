@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20121129
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sablecc/sablecc-%{V_dist}.zip
+Source0:      http://download.sourceforge.net/sablecc/sablecc-%{V_dist}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip

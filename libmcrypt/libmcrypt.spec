@@ -35,7 +35,7 @@ Version:      2.5.8
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz
 Patch0:       libmcrypt.patch
 
 #   build information

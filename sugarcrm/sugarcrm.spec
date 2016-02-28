@@ -38,7 +38,7 @@ Release:      20150212
 %option       with_ldap  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sugarcrm/SugarCE-%{version}.zip
+Source0:      http://download.sourceforge.net/sugarcrm/SugarCE-%{version}.zip
 Source1:      sugarcrm-apache.conf
 Source2:      sugarcrm-setup.sh
 Source3:      sugarcrm-cron.sh

@@ -35,7 +35,7 @@ Version:      0.6pre1
 Release:      20120713
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz
 Patch0:       mdbtools.patch
 
 #   build information

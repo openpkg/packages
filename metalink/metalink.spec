@@ -35,7 +35,7 @@ Version:      0.3.6
 Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/metalinks/metalink-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/metalinks/metalink-%{version}.tar.gz
 Patch0:       metalink.patch
 
 #   build information

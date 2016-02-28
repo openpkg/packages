@@ -42,10 +42,10 @@ Version:      %{V_openpkg}
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/gwenhywfar/gwenhywfar-%{V_gwenhywfar}.tar.gz
-Source2:      http://switch.dl.sourceforge.net/openhbci/openhbci2-%{V_openhbci2}.tar.gz
-Source3:      http://switch.dl.sourceforge.net/openhbci/openhbci-%{V_openhbci1}.tar.gz
+Source0:      http://download.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz
+Source1:      http://download.sourceforge.net/gwenhywfar/gwenhywfar-%{V_gwenhywfar}.tar.gz
+Source2:      http://download.sourceforge.net/openhbci/openhbci2-%{V_openhbci2}.tar.gz
+Source3:      http://download.sourceforge.net/openhbci/openhbci-%{V_openhbci1}.tar.gz
 Patch0:       aqbanking.patch
 
 #   build information

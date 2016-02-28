@@ -35,7 +35,7 @@ Version:      3.0.4
 Release:      20100816
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mldonkey/mldonkey-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/mldonkey/mldonkey-%{version}.tar.bz2
 Source1:      mldonkey.sh
 Source2:      mldonkeyrc
 

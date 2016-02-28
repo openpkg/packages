@@ -35,7 +35,7 @@ Version:      1.2.1
 Release:      20120808
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/flac/flac-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/flac/flac-%{version}.tar.gz
 Patch0:       flac.patch
 
 #   build information

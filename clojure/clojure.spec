@@ -40,7 +40,7 @@ Release:      20110414
 
 #   list of sources
 Source0:      http://clojure.googlecode.com/files/clojure_%{V_clojure}.zip
-Source1:      http://switch.dl.sourceforge.net/jline/jline-%{V_jline}.zip
+Source1:      http://download.sourceforge.net/jline/jline-%{V_jline}.zip
 Source2:      clojure.sh
 
 #   build information

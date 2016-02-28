@@ -37,7 +37,7 @@ Version:      3.2.3
 Release:      20080704
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/swatch/swatch-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/swatch/swatch-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-time, perl-parse

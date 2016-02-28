@@ -40,7 +40,7 @@ Version:      %{V_opkg}
 Release:      20150117
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/project/lportal/Liferay%20Portal/%{V_dir}/liferay-portal-%{V_zip}.war
+Source0:      http://download.sourceforge.net/project/lportal/Liferay%20Portal/%{V_dir}/liferay-portal-%{V_zip}.war
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip

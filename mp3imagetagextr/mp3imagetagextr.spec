@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20100129
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mp3imagetagextr/Mp3ImageTagExtractor_V_%{V_dist}.zip
+Source0:      http://download.sourceforge.net/mp3imagetagextr/Mp3ImageTagExtractor_V_%{V_dist}.zip
 Source1:      mp3imagetagextr.sh
 
 #   build information

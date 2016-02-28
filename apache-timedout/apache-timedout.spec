@@ -35,7 +35,7 @@ Version:      0.1
 Release:      20100105
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/modtimedout/mod_timedout-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/modtimedout/mod_timedout-%{version}.tar.gz
 Source1:      apache-timedout.conf
 
 #   build information

@@ -35,7 +35,7 @@ Version:      0.5.7
 Release:      20100805
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/dchk/dchk-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/dchk/dchk-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes

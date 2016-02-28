@@ -35,7 +35,7 @@ Version:      1.2.4
 Release:      20140415
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/log4c/log4c-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/log4c/log4c-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc

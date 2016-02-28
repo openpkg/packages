@@ -38,7 +38,7 @@ Release:      20080101
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sentrytools/portsentry-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/sentrytools/portsentry-%{version}.tar.gz
 Source1:      rc.portsentry
 Source2:      fsl.portsentry
 Patch0:       portsentry.patch

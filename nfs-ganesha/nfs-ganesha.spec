@@ -40,7 +40,7 @@ Release:      20110720
 %option       with_kerberos   no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nfs-ganesha/nfs-ganesha-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/nfs-ganesha/nfs-ganesha-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

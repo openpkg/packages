@@ -35,7 +35,7 @@ Version:      1.16.1
 Release:      20090620
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/netrik/netrik-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/netrik/netrik-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

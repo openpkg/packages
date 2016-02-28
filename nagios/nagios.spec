@@ -46,8 +46,8 @@ Release:      20130316
 %option       with_fsl    yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/nagios/nagios-%{V_nagios}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/sourceforge/nagiosplug/nagios-plugins-%{V_nagios_plugins}.tar.gz
+Source0:      http://download.sourceforge.net/nagios/nagios-%{V_nagios}.tar.gz
+Source1:      http://download.sourceforge.net/nagiosplug/nagios-plugins-%{V_nagios_plugins}.tar.gz
 Source2:      http://www.cpan.org/authors/id/T/TO/TONVOON/Nagios-Plugin-%{V_perl_nagios_plugin}.tar.gz
 Source3:      http://www.cpan.org/authors/id/T/TO/TOBEYA/Nagios-Object-%{V_perl_nagios_object}.tar.gz
 Source4:      http://www.cpan.org/authors/id/T/TO/TOBEYA/Nagios-Cmd-%{V_perl_nagios_cmd}.tar.gz

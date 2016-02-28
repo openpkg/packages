@@ -50,7 +50,7 @@ Source1:      http://download.openpkg.org/components/versioned/vim/snipmate-%{V_
 Source2:      https://download.github.com/Shougo-neocomplcache-ver.%{V_neocomplcache}.tar.gz
 Source3:      https://download.github.com/ervandew-supertab-%{V_supertab}.tar.gz
 Source4:      http://download.openpkg.org/components/versioned/vim/project-%{V_project}.tar.gz
-Source5:      http://switch.dl.sourceforge.net/vim-taglist/taglist_%{V_taglist}.zip
+Source5:      http://download.sourceforge.net/vim-taglist/taglist_%{V_taglist}.zip
 Source6:      http://vcscommand.googlecode.com/files/vcscommand-%{V_vcscommand}.zip
 Source7:      https://download.github.com/tpope-vim-surround-%{V_surround}.tar.gz
 Patch0:       vim-plugin-misc.patch

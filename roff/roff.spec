@@ -35,7 +35,7 @@ Version:      080407
 Release:      20080408
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-doctools-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/heirloom/heirloom-doctools-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make, flex, bison

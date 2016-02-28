@@ -35,7 +35,7 @@ Version:      0.9.7
 Release:      20150118
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/qalculate/libqalculate-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/qalculate/libqalculate-%{version}.tar.gz
 Source1:      qalc.1
 Patch0:       qalc.patch
 

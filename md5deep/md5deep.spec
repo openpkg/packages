@@ -35,7 +35,7 @@ Version:      4.3
 Release:      20121024
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/md5deep/md5deep-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/md5deep/md5deep-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

@@ -35,7 +35,7 @@ Version:      1.2
 Release:      20150112
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mod-authn-sasl/mod_authn_sasl-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/mod-authn-sasl/mod_authn_sasl-%{version}.tar.bz2
 Source1:      apache-sasl.conf
 Patch0:       apache-sasl.patch
 

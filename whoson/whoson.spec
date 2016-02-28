@@ -39,7 +39,7 @@ Release:      20090711
 %option       with_perl no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/whoson/whoson-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/whoson/whoson-%{version}.tar.gz
 Source1:      rc.whoson
 Source2:      fsl.whoson
 Patch0:       whoson.patch

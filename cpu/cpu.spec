@@ -42,7 +42,7 @@ Release:      20080101
 %option       with_crack   no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/cpu/cpu-%{version}.tar.gz
 Patch0:       cpu.patch
 
 #   build information

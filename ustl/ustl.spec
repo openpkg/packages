@@ -35,7 +35,7 @@ Version:      2.0
 Release:      20130217
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ustl/ustl-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/ustl/ustl-%{version}.tar.bz2
 Patch0:       ustl.patch
 
 #   build information

@@ -35,7 +35,7 @@ Version:      0.0.11
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/gift/gift-gnutella-%{version}.tar.bz2
 Patch0:       gift-gnutella.patch
 
 #   build information

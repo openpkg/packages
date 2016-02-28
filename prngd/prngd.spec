@@ -38,7 +38,7 @@ Release:      20080101
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/prngd/prngd-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/prngd/prngd-%{version}.tar.gz
 Source1:      prngd.conf
 Source2:      rc.prngd
 Source3:      fsl.prngd

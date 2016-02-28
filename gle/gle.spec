@@ -39,7 +39,7 @@ Version:      %{V_dist}
 Release:      20120623
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/glx/gle-graphics-%{version}-src.tar.gz
+Source0:      http://download.sourceforge.net/glx/gle-graphics-%{version}-src.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, gcc, make

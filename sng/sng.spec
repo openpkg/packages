@@ -35,7 +35,7 @@ Version:      1.0.6
 Release:      20140605
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sng/sng-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/sng/sng-%{version}.tar.gz
 Source1:      rgb.txt
 Patch0:       sng.patch
 

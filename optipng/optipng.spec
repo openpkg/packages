@@ -35,7 +35,7 @@ Version:      0.7.5
 Release:      20140325
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/optipng/optipng-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/optipng/optipng-%{version}.tar.gz
 Patch0:       optipng.patch
 
 #   build information

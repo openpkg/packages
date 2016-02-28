@@ -35,7 +35,7 @@ Version:      1.11
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/libdnet/libdnet-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, make, perl, perl-sys

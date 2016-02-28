@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20120424
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/dspam/dspam-%{V_dist}.tar.gz
+Source0:      http://download.sourceforge.net/dspam/dspam-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig

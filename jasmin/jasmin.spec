@@ -35,7 +35,7 @@ Version:      2.4
 Release:      20100508
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/jasmin/jasmin-%{version}.zip
+Source0:      http://download.sourceforge.net/jasmin/jasmin-%{version}.zip
 Source1:      jasmin.sh
 
 #   build information

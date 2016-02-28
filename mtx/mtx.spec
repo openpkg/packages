@@ -35,7 +35,7 @@ Version:      1.3.12
 Release:      20080821
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/mtx/mtx-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mtx/mtx-%{version}.tar.gz
 Patch0:       mtx.patch
 
 #   build information

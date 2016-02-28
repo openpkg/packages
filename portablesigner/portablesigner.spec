@@ -35,7 +35,7 @@ Version:      2.0.38c0573
 Release:      20150103
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/portablesigner/PortableSigner-Generic-%{version}.zip
+Source0:      http://download.sourceforge.net/portablesigner/PortableSigner-Generic-%{version}.zip
 Source1:      portablesigner.sh
 
 #   build information

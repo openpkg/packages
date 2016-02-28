@@ -43,7 +43,7 @@ Release:      20150217
 %option       with_tape_dev    default
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/amanda/amanda-%{version}.tar.gz
 Source1:      amanda.conf
 Source2:      amanda.disklist
 Source3:      xinetd.amanda

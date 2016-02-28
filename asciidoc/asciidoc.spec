@@ -35,7 +35,7 @@ Version:      8.6.9
 Release:      20140803
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/asciidoc/asciidoc-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/asciidoc/asciidoc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

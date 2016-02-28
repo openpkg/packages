@@ -73,7 +73,7 @@ Patch2:       openssh.patch.alias
 Patch3:       openssh.patch.watchdog
 Patch4:       openssh.patch.lpk
 Patch5:       openssh.patch.scpbindir
-Patch6:       http://switch.dl.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
+Patch6:       http://download.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl

@@ -35,7 +35,7 @@ Version:      0.6.21
 Release:      20120713
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libexif/libexif-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/libexif/libexif-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

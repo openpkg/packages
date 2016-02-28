@@ -35,7 +35,7 @@ Version:      3.0.12
 Release:      20150117
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/phpbb/phpBB-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/phpbb/phpBB-%{version}.tar.bz2
 Source2:      phpbb-apache.conf
 Source3:      rc.phpbb
 Patch0:       phpbb.patch

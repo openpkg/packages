@@ -35,7 +35,7 @@ Version:      1.20
 Release:      20100522
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/tardy/tardy-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, groff

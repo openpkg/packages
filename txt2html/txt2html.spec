@@ -35,7 +35,7 @@ Version:      2.51
 Release:      20080508
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/txt2html/txt2html-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl

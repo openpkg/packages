@@ -71,7 +71,7 @@ Source7:      http://www.cpan.org/modules/by-module/YAML/YAML-Active-%{V_perl_ya
 Source8:      http://www.cpan.org/authors/id/N/NK/NKUITSE/IO-YAML-%{V_perl_io_yaml}.tar.gz
 Source9:      http://osdn.dl.sourceforge.net/yaml-javascript/yaml-javascript-%{V_yaml_javascript}.tar.gz
 Source10:     https://jvyaml.dev.java.net/files/documents/5215/41455/jvyaml-src-%{V_java_jvyaml}.tar.gz
-Source11:     http://switch.dl.sourceforge.net/jyaml/jyaml-src-%{V_java_jyaml}.tgz
+Source11:     http://download.sourceforge.net/jyaml/jyaml-src-%{V_java_jyaml}.tgz
 Source12:     http://www.cpan.org/authors/id/E/EI/EIDOLON/YAML-Object-%{V_perl_yaml_object}.tar.gz
 Source13:     http://pecl.php.net/get/syck-%{V_php_syck}.tgz
 Source14:     http://pecl.php.net/get/yaml-%{V_php_yaml}.tgz

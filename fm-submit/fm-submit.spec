@@ -35,7 +35,7 @@ Version:      0.0.5
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/fm-submit/fm-submit-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/fm-submit/fm-submit-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl

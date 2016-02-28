@@ -39,7 +39,7 @@ Version:      %{V_major}.%{V_minor}
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/integrit/integrit-%{version}.tar.gz
 Source1:      integrit.conf
 
 #   build information

@@ -35,7 +35,7 @@ Version:      4.5.19
 Release:      20091022
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/strace/strace-%{version}.tar.bz2
 Patch0:       strace.patch
 
 #   build information

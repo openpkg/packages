@@ -35,7 +35,7 @@ Version:      2.4.1054
 Release:      20130501
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nxlog-ce/nxlog-ce-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/nxlog-ce/nxlog-ce-%{version}.tar.gz
 Patch0:       nxlog.patch
 
 #   build information

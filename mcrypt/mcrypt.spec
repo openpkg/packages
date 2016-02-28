@@ -35,7 +35,7 @@ Version:      2.6.8
 Release:      20090130
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
 Patch0:       mcrypt.patch
 
 #   build information

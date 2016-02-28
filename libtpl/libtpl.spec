@@ -35,7 +35,7 @@ Version:      1.5
 Release:      20100206
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/tpl/libtpl-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/tpl/libtpl-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

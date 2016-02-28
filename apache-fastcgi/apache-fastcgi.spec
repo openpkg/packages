@@ -40,7 +40,7 @@ Release:      20080101
 
 #   list of sources
 Source0:      http://www.fastcgi.com/dist/mod_fastcgi-%{V_mod_fastcgi}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/mod-fcgid/mod_fcgid.%{V_mod_fcgid}.tar.gz
+Source1:      http://download.sourceforge.net/mod-fcgid/mod_fcgid.%{V_mod_fcgid}.tar.gz
 Source2:      apache-fastcgi.conf
 
 #   build information

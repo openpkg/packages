@@ -37,7 +37,7 @@ Version:      3.0
 Release:      20100109
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make

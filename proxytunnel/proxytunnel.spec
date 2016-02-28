@@ -35,7 +35,7 @@ Version:      1.9.0
 Release:      20080304
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/proxytunnel/proxytunnel-%{version}.tgz
+Source0:      http://download.sourceforge.net/proxytunnel/proxytunnel-%{version}.tgz
 Patch0:       proxytunnel.patch
 
 #   build information

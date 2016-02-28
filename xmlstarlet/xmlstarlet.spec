@@ -35,7 +35,7 @@ Version:      1.6.1
 Release:      20140820
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/xmlstar/xmlstarlet-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc

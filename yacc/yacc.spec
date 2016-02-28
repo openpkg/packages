@@ -35,7 +35,7 @@ Version:      070527
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-devtools-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/heirloom/heirloom-devtools-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make

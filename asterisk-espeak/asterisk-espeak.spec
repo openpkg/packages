@@ -35,7 +35,7 @@ Version:      0.4
 Release:      20080322
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/asterisk-espeak/asterisk-espeak-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/asterisk-espeak/asterisk-espeak-%{version}.tar.gz
 Source1:      espeak.conf
 Patch0:       asterisk-espeak.patch
 

@@ -38,7 +38,7 @@ Release:      20100111
 %option       with_debug  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/stlport/STLport-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/stlport/STLport-%{version}.tar.gz
 Patch0:       stlport.patch
 
 #   build information

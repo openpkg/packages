@@ -35,7 +35,7 @@ Version:      6.0.2
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/echoping/echoping-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/echoping/echoping-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc

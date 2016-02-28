@@ -35,7 +35,7 @@ Version:      1.2
 Release:      20091224
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/esmtp/esmtp-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/esmtp/esmtp-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

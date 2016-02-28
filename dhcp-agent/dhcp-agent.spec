@@ -40,7 +40,7 @@ Release:      20080101
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/dhcp-agent/dhcp-agent-%{version}.tar.gz
 Source1:      rc.dhcp-agent
 Source2:      fsl.dhcp-agent
 Patch0:       dhcp-agent.patch

@@ -35,7 +35,7 @@ Version:      1.7.0
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/tinyproxy/tinyproxy-%{version}.tar.gz
 Source1:      tinyproxy.conf
 Source2:      rc.tinyproxy
 Patch0:       tinyproxy.patch

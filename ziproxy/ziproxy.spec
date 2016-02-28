@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20100909
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ziproxy/ziproxy-%{V_dist}.tar.bz2
+Source0:      http://download.sourceforge.net/ziproxy/ziproxy-%{V_dist}.tar.bz2
 Source1:      ziproxy.conf
 Source2:      rc.ziproxy
 Patch0:       ziproxy.patch

@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20100207
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ming/ming-%{V_dist}.tar.bz2
+Source0:      http://download.sourceforge.net/ming/ming-%{V_dist}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes

@@ -48,7 +48,7 @@ Release:      20151206
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/cheetahtemplate/Cheetah-%{V_cheetah}.tar.gz
+Source1:      http://download.sourceforge.net/cheetahtemplate/Cheetah-%{V_cheetah}.tar.gz
 Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.gz
 Source3:      http://html5lib.googlecode.com/files/html5lib-%{V_html5lib}.zip
 Source4:      http://media.djangoproject.com/releases/%{V_django_major}/Django-%{V_django}.tar.gz

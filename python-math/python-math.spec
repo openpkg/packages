@@ -39,7 +39,7 @@ Version:      %{V_python}
 Release:      20150302
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/numpy/numpy-%{V_numpy}.tar.gz
+Source0:      http://download.sourceforge.net/numpy/numpy-%{V_numpy}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}

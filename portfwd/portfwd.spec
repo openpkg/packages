@@ -38,7 +38,7 @@ Release:      20080101
 %option       with_fsl yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/portfwd/portfwd-%{version}.tar.gz
 Source1:      portfwd.cfg
 Source2:      rc.portfwd
 Source3:      fsl.portfwd

@@ -35,7 +35,7 @@ Version:      0.1.3
 Release:      20150114
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/xnm/libxnm-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/xnm/libxnm-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

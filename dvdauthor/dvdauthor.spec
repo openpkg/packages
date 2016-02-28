@@ -35,7 +35,7 @@ Version:      0.7.1
 Release:      20120824
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/dvdauthor/dvdauthor-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/dvdauthor/dvdauthor-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

@@ -35,7 +35,7 @@ Version:      0.31.1
 Release:      20101219
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/autotrace/autotrace-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pstoedit

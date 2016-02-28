@@ -35,7 +35,7 @@ Version:      2.0.9
 Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
+Source0:      http://download.sourceforge.net/ganttproject/ganttproject-%{version}.zip
 Source1:      http://svn.weird-birds.org/wbc/gan2svg/gan2svg.xsl
 Patch0:       ganttproject.patch
 

@@ -54,7 +54,7 @@ Release:      20141008
 Source0:      http://pysqlite.googlecode.com/files/pysqlite-%{V_pysqlite}.tar.gz
 Source1:      http://pypi.python.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
 Source2:      http://pypi.python.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
-Source3:      http://switch.dl.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
+Source3:      http://download.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
 Source4:      http://pypi.python.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
 Patch0:       python-db.patch
 

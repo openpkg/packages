@@ -35,7 +35,7 @@ Version:      1.18.3
 Release:      20090608
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/cfv/cfv-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/cfv/cfv-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

@@ -35,7 +35,7 @@ Version:      1.11.1
 Release:      20110322
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/clpbar/bar_%{version}.tar.gz
+Source0:      http://download.sourceforge.net/clpbar/bar_%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc

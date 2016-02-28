@@ -45,7 +45,7 @@ Release:      20080101
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gnats/gnats-%{V_gnats}.tar.gz
 Source1:      http://ftp.gnu.org/gnu/gnatsweb/gnatsweb-%{V_gnatsweb}.tar.gz
-Source2:      http://switch.dl.sourceforge.net/gnatsperl/Net-Gnats-%{V_gnatsperl}.tgz
+Source2:      http://download.sourceforge.net/gnatsperl/Net-Gnats-%{V_gnatsperl}.tgz
 Source3:      gnatsdd.tar.gz
 Source4:      rc.gnats
 Source5:      fsl.gnats

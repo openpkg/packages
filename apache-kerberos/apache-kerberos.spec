@@ -35,7 +35,7 @@ Version:      5.4
 Release:      20090326
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/modauthkerb/mod_auth_kerb-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/modauthkerb/mod_auth_kerb-%{version}.tar.gz
 Source1:      apache-kerberos.conf
 Patch0:       apache-kerberos.patch
 

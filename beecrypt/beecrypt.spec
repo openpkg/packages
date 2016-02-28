@@ -35,7 +35,7 @@ Version:      4.2.1
 Release:      20120124
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
 Patch0:       beecrypt.patch
 
 #   build information

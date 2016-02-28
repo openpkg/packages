@@ -38,7 +38,7 @@ Release:      20141202
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nfdump/nfdump-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/nfdump/nfdump-%{version}.tar.gz
 Source1:      fsl.nfdump
 Source2:      rc.nfdump
 Patch0:       nfdump.patch

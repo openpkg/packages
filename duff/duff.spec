@@ -35,7 +35,7 @@ Version:      0.5.2
 Release:      20120129
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/duff/duff-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/duff/duff-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

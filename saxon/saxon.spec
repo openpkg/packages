@@ -39,7 +39,7 @@ Version:      %{V_here}
 Release:      20111004
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/saxon/saxonhe%{V_real}.zip
+Source0:      http://download.sourceforge.net/saxon/saxonhe%{V_real}.zip
 Source1:      saxon.sh
 
 #   build information

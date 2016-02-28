@@ -35,7 +35,7 @@ Version:      5.0.0
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/zimg/zimg-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/zimg/zimg-%{version}.tar.gz
 Patch0:       zimg.patch
 
 #   build information

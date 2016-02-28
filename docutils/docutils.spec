@@ -35,7 +35,7 @@ Version:      0.12
 Release:      20140707
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/docutils/docutils-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/docutils/docutils-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python

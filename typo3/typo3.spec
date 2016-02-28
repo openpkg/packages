@@ -35,8 +35,8 @@ Version:      6.1.7
 Release:      20131210
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/typo3/typo3_src-%{version}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/typo3/dummy-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/typo3/typo3_src-%{version}.tar.gz
+Source1:      http://download.sourceforge.net/typo3/dummy-%{version}.tar.gz
 Source2:      rc.typo3
 Source3:      typo3-apache.conf
 Source4:      typo3-setup.sh

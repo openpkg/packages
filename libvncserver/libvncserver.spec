@@ -35,7 +35,7 @@ Version:      0.9.9
 Release:      20120623
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/libvncserver/LibVNCServer-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

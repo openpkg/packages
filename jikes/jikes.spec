@@ -35,7 +35,7 @@ Version:      1.22
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/jikes/jikes-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/jikes/jikes-%{version}.tar.bz2
 Patch0:       jikes.patch
 
 #   build information

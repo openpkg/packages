@@ -35,7 +35,7 @@ Version:      0.8.19.6
 Release:      20080806
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/tmplusplus/TMPlusPlus_%{version}_beta.zip
+Source0:      http://download.sourceforge.net/tmplusplus/TMPlusPlus_%{version}_beta.zip
 Patch0:       tmpp.patch
 
 #   build information

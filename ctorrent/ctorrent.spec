@@ -35,7 +35,7 @@ Version:      1.3.4
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/ctorrent/ctorrent-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/ctorrent/ctorrent-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc

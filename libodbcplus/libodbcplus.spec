@@ -38,7 +38,7 @@ Release:      20120623
 %option       with_threads  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libodbcxx/libodbc++-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/libodbcxx/libodbc++-%{version}.tar.gz
 Patch0:       libodbcplus.patch
 
 #   build information

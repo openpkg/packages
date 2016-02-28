@@ -41,7 +41,7 @@ Release:      20100323
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/jam/jam-%{V_perforce}.tar
-Source1:      http://switch.dl.sourceforge.net/boost/boost-jam-%{V_boost}.tgz
+Source1:      http://download.sourceforge.net/boost/boost-jam-%{V_boost}.tgz
 Source2:      http://david.freetype.org/jam/ftjam-%{V_freetype}.tar.bz2
 Patch0:       jam.patch
 

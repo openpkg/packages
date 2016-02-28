@@ -35,7 +35,7 @@ Version:      4.1.2
 Release:      20130926
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make

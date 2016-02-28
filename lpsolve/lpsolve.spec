@@ -39,7 +39,7 @@ Version:      %{V_major}.%{V_minor}
 Release:      20100813
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/lpsolve/lp_solve_%{version}_source.tar.gz
+Source0:      http://download.sourceforge.net/lpsolve/lp_solve_%{version}_source.tar.gz
 Patch0:       lpsolve.patch
 
 #   build information

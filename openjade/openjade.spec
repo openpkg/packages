@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/openjade/openjade-%{V_dist}.tar.gz
+Source0:      http://download.sourceforge.net/openjade/openjade-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl, make

@@ -38,7 +38,7 @@ Release:      20080101
 %option       with_vorbis  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/gift/gift-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/gift/gift-%{version}.tar.bz2
 Source1:      gift.sh
 
 #   build information

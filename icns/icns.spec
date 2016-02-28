@@ -35,7 +35,7 @@ Version:      0.7.0
 Release:      20090627
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/icns/libicns-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/icns/libicns-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

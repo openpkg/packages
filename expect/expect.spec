@@ -41,7 +41,7 @@ Release:      20080419
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/tcl/tcl%{V_tcl}-src.tar.gz
+Source1:      http://download.sourceforge.net/tcl/tcl%{V_tcl}-src.tar.gz
 Patch0:       expect.patch
 
 #   build information

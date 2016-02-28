@@ -35,7 +35,7 @@ Version:      0.10.4
 Release:      20080325
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/pmk/pmk-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc

@@ -35,7 +35,7 @@ Version:      0.9.14
 Release:      20121122
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/cparser/cparser-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/cparser/cparser-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig

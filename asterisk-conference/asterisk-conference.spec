@@ -35,7 +35,7 @@ Version:      2.0.1
 Release:      20080320
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/appconference/appconference-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/appconference/appconference-%{version}.tar.gz
 Patch0:       asterisk-conference.patch
 
 #   build information

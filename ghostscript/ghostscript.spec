@@ -45,8 +45,8 @@ Release:      20151007
 
 #   list of sources
 Source0:      http://downloads.ghostscript.com/public/ghostscript-%{V_real}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/gs-fonts/ghostscript-fonts-std-%{V_font_std}.tar.gz
-Source2:      http://switch.dl.sourceforge.net/gs-fonts/ghostscript-fonts-other-%{V_font_other}.tar.gz
+Source1:      http://download.sourceforge.net/gs-fonts/ghostscript-fonts-std-%{V_font_std}.tar.gz
+Source2:      http://download.sourceforge.net/gs-fonts/ghostscript-fonts-other-%{V_font_other}.tar.gz
 Patch0:       ghostscript.patch
 
 #   build information

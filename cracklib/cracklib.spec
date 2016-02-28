@@ -35,8 +35,8 @@ Version:      2.9.4
 Release:      20150416
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/cracklib/cracklib-%{version}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/cracklib/cracklib-words.gz
+Source0:      http://download.sourceforge.net/cracklib/cracklib-%{version}.tar.gz
+Source1:      http://download.sourceforge.net/cracklib/cracklib-words.gz
 Source2:      ftp://ftp.cerias.purdue.edu/pub/dict/wordlists/computer/common-passwords.txt.gz
 Source3:      ftp://ftp.cerias.purdue.edu/pub/dict/wordlists/computer/Jargon.gz
 Source4:      http://www.freebsd.org/cgi/cvsweb.cgi/~checkout~/src/share/dict/web2

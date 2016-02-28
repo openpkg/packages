@@ -39,7 +39,7 @@ Version:      %{V_arc}
 Release:      20100808
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/arc/arc-%{V_arc}.tar.gz
+Source0:      http://download.sourceforge.net/arc/arc-%{V_arc}.tar.gz
 Source1:      ftp://ftp.ibiblio.org/pub/Linux/utils/compress/nomarch-%{V_nomarch}.tar.gz
 
 #   build information

@@ -35,7 +35,7 @@ Version:      0.6.2
 Release:      20150212
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/wput/wput-%{version}.tgz
+Source0:      http://download.sourceforge.net/wput/wput-%{version}.tgz
 Patch0:       wput.patch
 
 #   build information

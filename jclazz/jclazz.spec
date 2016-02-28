@@ -35,7 +35,7 @@ Version:      1.2.2
 Release:      20090430
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/jclazz/jclazz-%{version}-full.tar.bz2
+Source0:      http://download.sourceforge.net/jclazz/jclazz-%{version}-full.tar.bz2
 Source1:      jclazz-decomp.sh
 Source2:      jclazz-gui.sh
 Source3:      jclazz-infoj.sh

@@ -35,7 +35,7 @@ Version:      0.7
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
+Source0:      http://download.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make

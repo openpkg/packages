@@ -35,7 +35,7 @@ Version:      1.1.0
 Release:      20130901
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/spdylay/spdylay-%{version}.tar.xz
+Source0:      http://download.sourceforge.net/spdylay/spdylay-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig

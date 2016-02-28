@@ -40,7 +40,7 @@ Version:      %{V_opkg}
 Release:      20141129
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/gjrand/gjrand.%{V_dist}.tar.bz2
+Source0:      http://download.sourceforge.net/gjrand/gjrand.%{V_dist}.tar.bz2
 Patch0:       gjrand.patch
 
 #   build information

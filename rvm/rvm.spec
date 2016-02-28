@@ -35,7 +35,7 @@ Version:      1.07
 Release:      20101001
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/rvm/rvm_%{version}.tar.gz
+Source0:      http://download.sourceforge.net/rvm/rvm_%{version}.tar.gz
 Patch0:       rvm.patch
 
 #   build information

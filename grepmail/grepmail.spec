@@ -35,7 +35,7 @@ Version:      5.3033
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/grepmail/grepmail-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3

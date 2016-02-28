@@ -35,7 +35,7 @@ Version:      3.4
 Release:      20080909
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pdcurses/PDCurses-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/pdcurses/PDCurses-%{version}.tar.gz
 Patch0:       pdcurses.patch
 
 #   build information

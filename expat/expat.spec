@@ -35,7 +35,7 @@ Version:      2.1.0
 Release:      20120325
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/expat/expat-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make

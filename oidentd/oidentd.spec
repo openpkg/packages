@@ -35,7 +35,7 @@ Version:      2.0.8
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/ojnk/oidentd-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/ojnk/oidentd-%{version}.tar.gz
 Source1:      oidentd.conf
 Source2:      rc.oidentd
 Patch0:       oidentd.patch

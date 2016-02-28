@@ -42,7 +42,7 @@ Version:      %{V_opkg}
 Release:      20120525
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ss5/ss5-%{V_dist}.tar.gz
+Source0:      http://download.sourceforge.net/ss5/ss5-%{V_dist}.tar.gz
 Patch0:       ss5.patch
 
 #   build information

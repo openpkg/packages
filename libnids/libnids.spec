@@ -35,7 +35,7 @@ Version:      1.24
 Release:      20120713
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/libnids/libnids-%{version}.tar.gz
 Patch0:       libnids.patch
 
 #   build information

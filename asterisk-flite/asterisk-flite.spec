@@ -35,7 +35,7 @@ Version:      0.5
 Release:      20080322
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/asterisk-flite/asterisk-flite-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/asterisk-flite/asterisk-flite-%{version}.tar.gz
 Source1:      flite.conf
 Patch0:       asterisk-flite.patch
 

@@ -40,7 +40,7 @@ Version:      %{V_major}.%{V_minor}.%{V_level}
 Release:      20150313
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/tcl/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
+Source0:      http://download.sourceforge.net/tcl/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

@@ -40,7 +40,7 @@ Release:      20080101
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/sourceforge/cflow2vcg/cflow2vcg-%{V_cflow2vcg}.tar.gz
+Source1:      http://download.sourceforge.net/cflow2vcg/cflow2vcg-%{V_cflow2vcg}.tar.gz
 Patch0:       cflow.patch
 
 #   build information

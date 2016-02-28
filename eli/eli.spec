@@ -35,7 +35,7 @@ Version:      4.4.3
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/eli-project/eli-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/eli-project/eli-%{version}.tar.gz
 Patch0:       eli.patch
 
 #   build information

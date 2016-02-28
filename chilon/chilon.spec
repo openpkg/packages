@@ -35,7 +35,7 @@ Version:      1.5
 Release:      20110320
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/chilon/chilon-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/chilon/chilon-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

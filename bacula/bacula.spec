@@ -52,7 +52,7 @@ Release:      20120914
 %endif
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/bacula/bacula-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/bacula/bacula-%{version}.tar.gz
 Source1:      rc.bacula
 Source2:      bexec.sh
 Patch0:       bacula.patch

@@ -35,7 +35,7 @@ Version:      0.2.8.4
 Release:      20120623
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/wvware/libwmf-%{version}.tar.gz
 Patch0:       libwmf.patch
 
 #   build information

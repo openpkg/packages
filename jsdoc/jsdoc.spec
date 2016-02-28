@@ -35,7 +35,7 @@ Version:      1.10.2
 Release:      20080726
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/jsdoc/JSDoc-%{version}.tgz
+Source0:      http://download.sourceforge.net/jsdoc/JSDoc-%{version}.tgz
 Patch0:       jsdoc.patch
 
 #   build information

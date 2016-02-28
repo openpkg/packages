@@ -47,7 +47,7 @@ Release:      20100427
 #   list of sources
 Source0:      http://dl.snort.org/snort-current/snort-%{V_snort}.tar.gz
 Source1:      http://www.snort.org/pub-bin/downloads.cgi/Download/vrt_pr/snortrules-pr-%{V_rules}.tar.gz
-Source2:      http://switch.dl.sourceforge.net/sourceforge/oinkmaster/oinkmaster-%{V_oinkmaster}.tar.gz
+Source2:      http://download.sourceforge.net/oinkmaster/oinkmaster-%{V_oinkmaster}.tar.gz
 Source3:      snort.conf
 Source4:      rc.snort
 Source5:      fsl.snort

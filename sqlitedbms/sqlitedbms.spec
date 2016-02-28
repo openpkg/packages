@@ -38,7 +38,7 @@ Version:      0.5.1
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sqlitedbms/sqlitedbms-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/sqlitedbms/sqlitedbms-%{version}.tar.gz
 Source1:      sqlitedbms.conf
 Patch0:       sqlitedbms.patch
 

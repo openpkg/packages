@@ -35,7 +35,7 @@ Version:      2.5
 Release:      20080727
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/txt2tags/txt2tags-%{version}.tgz
+Source0:      http://download.sourceforge.net/txt2tags/txt2tags-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

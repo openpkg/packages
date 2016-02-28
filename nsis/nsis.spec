@@ -35,8 +35,8 @@ Version:      2.46
 Release:      20091207
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/nsis/nsis-%{version}-src.tar.bz2
-Source1:      http://switch.dl.sourceforge.net/sourceforge/nsis/nsis-%{version}.zip
+Source0:      http://download.sourceforge.net/nsis/nsis-%{version}-src.tar.bz2
+Source1:      http://download.sourceforge.net/nsis/nsis-%{version}.zip
 Patch0:       nsis.patch
 
 #   build information

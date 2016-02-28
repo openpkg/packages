@@ -35,7 +35,7 @@ Version:      1.2.4
 Release:      20140301
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/bogofilter/bogofilter-%{version}.tar.bz2
 Patch0:       bogofilter.patch
 
 #   build information

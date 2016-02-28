@@ -35,7 +35,7 @@ Version:      1.5.1
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/distcache/distcache-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/distcache/distcache-%{version}.tar.bz2
 Patch0:       distcache.patch
 
 #   build information

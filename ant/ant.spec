@@ -48,7 +48,7 @@ Release:      20150703
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_ant}-bin.tar.bz2
 Source1:      http://www.apache.org/dist/ant/ivy/%{V_ivy}/apache-ivy-%{V_ivy}-bin-with-deps.tar.gz
 Source2:      http://www.apache.org/dist/maven/binaries/maven-ant-tasks-%{V_maven}.jar
-Source3:      http://switch.dl.sourceforge.net/junit/junit%{V_junit}.zip
+Source3:      http://download.sourceforge.net/junit/junit%{V_junit}.zip
 Source4:      ant.conf
 Source5:      rc.ant
 Source6:      ant.1

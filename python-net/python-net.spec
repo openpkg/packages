@@ -52,7 +52,7 @@ Version:      %{V_python}
 Release:      20151206
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
+Source0:      http://download.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
 Source1:      http://www.dnspython.org/kits/%{V_dnspython}/dnspython-%{V_dnspython}.tar.gz
 Source2:      http://pypi.python.org/packages/source/T/Twisted/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
 Source3:      http://download.github.com/ask-celery-v%{V_celery_v}-0-g%{V_celery_c}.tar.gz

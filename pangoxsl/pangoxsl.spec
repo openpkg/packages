@@ -35,7 +35,7 @@ Version:      1.6.0.3
 Release:      20120713
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
 Patch0:       pangoxsl.patch
 
 #   build information

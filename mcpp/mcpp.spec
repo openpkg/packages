@@ -35,7 +35,7 @@ Version:      2.7.2
 Release:      20081130
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mcpp/mcpp-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mcpp/mcpp-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

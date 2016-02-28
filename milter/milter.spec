@@ -45,7 +45,7 @@ Release:      20150731
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_libmilter}.tar.gz
 Source1:      http://www.cpan.org/authors/id/A/AV/AVAR/Sendmail-PMilter-%{V_sendmail_pmilter}.tar.gz
-Source2:      http://switch.dl.sourceforge.net/sourceforge/pmilter/Mail-Milter-%{V_mail_milter}.tar.gz
+Source2:      http://download.sourceforge.net/pmilter/Mail-Milter-%{V_mail_milter}.tar.gz
 Source3:      milter.pc
 Patch0:       milter.patch
 

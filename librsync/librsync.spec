@@ -35,7 +35,7 @@ Version:      0.9.7
 Release:      20120713
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/librsync/librsync-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/librsync/librsync-%{version}.tar.gz
 Patch0:       librsync.patch
 
 #   build information

@@ -38,7 +38,7 @@ Release:      20090106
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/unfs3/unfs3-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/unfs3/unfs3-%{version}.tar.gz
 Source1:      rc.unfsd
 Source2:      fsl.unfsd
 Source3:      unfsd.exports

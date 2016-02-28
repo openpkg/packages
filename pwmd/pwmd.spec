@@ -39,8 +39,8 @@ Version:      %{V_pwmd}.%{V_libpwmd}
 Release:      20120713
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/bjk/pwmd-%{V_pwmd}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/bjk/libpwmd-%{V_libpwmd}.tar.gz
+Source0:      http://download.sourceforge.net/bjk/pwmd-%{V_pwmd}.tar.gz
+Source1:      http://download.sourceforge.net/bjk/libpwmd-%{V_libpwmd}.tar.gz
 Source2:      rc.pwmd
 Source3:      pwmd.cfg
 Patch0:       pwmd.patch

@@ -35,7 +35,7 @@ Version:      0.7.8
 Release:      20090305
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nwcc/nwcc_%{version}.tar.gz
+Source0:      http://download.sourceforge.net/nwcc/nwcc_%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, nasm, gcc

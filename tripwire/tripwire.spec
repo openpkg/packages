@@ -46,7 +46,7 @@ Release:      20080101
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/tripwire/tripwire-%{V_vendor}.tar.gz
+Source0:      http://download.sourceforge.net/tripwire/tripwire-%{V_vendor}.tar.gz
 Source1:      tw.cfg
 Source2:      sparc-solaris.inc
 Source3:      sparc-solaris.mak

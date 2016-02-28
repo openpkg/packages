@@ -35,7 +35,7 @@ Version:      12.4
 Release:      20100418
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/heirloom/mailx-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/heirloom/mailx-%{version}.tar.bz2
 Patch0:       nail.patch
 
 #   build information

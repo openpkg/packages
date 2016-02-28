@@ -35,7 +35,7 @@ Version:      1.21.0
 Release:      20121122
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libfirm/libfirm-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/libfirm/libfirm-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

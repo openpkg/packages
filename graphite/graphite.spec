@@ -35,7 +35,7 @@ Version:      2.3.1
 Release:      20100108
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/silgraphite/silgraphite-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/silgraphite/silgraphite-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes

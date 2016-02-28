@@ -389,11 +389,11 @@ Source166:    http://ftp.drupal.org/files/projects/yui-%{V_module_yui}.tar.gz
 Source167:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_calendar}.tar.gz
 Source168:    http://ftp.drupal.org/files/projects/yui_editor-%{V_module_yui_editor}.tar.gz
 Source169:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
-Source300:    http://switch.dl.sourceforge.net/fckeditor/FCKeditor_%{V_aux_fckeditor}.tar.gz
-Source301:    http://switch.dl.sourceforge.net/geshi/GeSHi-%{V_aux_geshi}.tar.gz
+Source300:    http://download.sourceforge.net/fckeditor/FCKeditor_%{V_aux_fckeditor}.tar.gz
+Source301:    http://download.sourceforge.net/geshi/GeSHi-%{V_aux_geshi}.tar.gz
 Source302:    http://simplepie.org/downloads/simplepie_%{V_aux_simplepie}.zip
-Source303:    http://switch.dl.sourceforge.net/tinymce/tinymce_%{V_aux_tinymce}.zip
-Source304:    http://switch.dl.sourceforge.net/dompdf/dompdf-%{V_aux_dompdf}.tar.gz
+Source303:    http://download.sourceforge.net/tinymce/tinymce_%{V_aux_tinymce}.zip
+Source304:    http://download.sourceforge.net/dompdf/dompdf-%{V_aux_dompdf}.tar.gz
 Source305:    http://download.openpkg.org/components/versioned/shadowbox/shadowbox-build-%{V_aux_shadowbox}.zip
 Source306:    http://www.tmtdigital.com/system/files/dashplayer_v%{V_aux_dashplayer}.zip
 Patch0:       drupal-module-misc.patch

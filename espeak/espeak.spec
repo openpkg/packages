@@ -35,7 +35,7 @@ Version:      1.48.04
 Release:      20140307
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/espeak/espeak-%{version}-source.zip
+Source0:      http://download.sourceforge.net/espeak/espeak-%{version}-source.zip
 Source1:      espeak.1
 Patch0:       espeak.patch
 

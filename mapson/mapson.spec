@@ -35,7 +35,7 @@ Version:      3.3
 Release:      20100225
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mapson/mapson-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, getopt, gcc, make

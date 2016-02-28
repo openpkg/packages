@@ -38,7 +38,7 @@ Release:      20080101
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/pks/pks-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/pks/pks-%{version}.tar.gz
 Source1:      fsl.pks
 Source2:      rc.pks
 Source3:      pksd.conf

@@ -39,8 +39,8 @@ Version:      %{V_aqmoney}
 Release:      20141123
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/aqmoney/aqmoney2-%{V_aqmoney}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/ktoblzcheck/ktoblzcheck-%{V_ktoblzcheck}.tar.gz
+Source0:      http://download.sourceforge.net/aqmoney/aqmoney2-%{V_aqmoney}.tar.gz
+Source1:      http://download.sourceforge.net/ktoblzcheck/ktoblzcheck-%{V_ktoblzcheck}.tar.gz
 Patch0:       aqmoney.patch
 
 #   build information

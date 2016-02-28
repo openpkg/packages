@@ -35,7 +35,7 @@ Version:      0.2.2
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/bbe-/bbe-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/bbe-/bbe-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

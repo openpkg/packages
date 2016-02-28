@@ -39,7 +39,7 @@ Version:      %{V_dist}
 Release:      20100406
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap_%{V_dist}.tar.gz
+Source0:      http://download.sourceforge.net/gsoap2/gsoap_%{V_dist}.tar.gz
 Patch0:       gsoap.patch
 
 #   build information

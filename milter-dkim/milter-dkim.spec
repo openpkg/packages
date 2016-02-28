@@ -38,7 +38,7 @@ Release:      20090826
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/dkim-milter/dkim-milter-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/dkim-milter/dkim-milter-%{version}.tar.gz
 Source1:      rc.milter-dkim
 Source2:      fsl.milter-dkim
 Source3:      milter-dkim-genkey.sh

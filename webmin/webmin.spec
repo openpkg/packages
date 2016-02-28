@@ -35,7 +35,7 @@ Version:      1.560
 Release:      20110805
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/webadmin/webmin-%{version}.tar.gz
 Source1:      rc.webmin
 
 #   build information

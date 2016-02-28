@@ -35,7 +35,7 @@ Version:      1.5.2
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
 Patch0:       opensp.patch
 
 #   build information

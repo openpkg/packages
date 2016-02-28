@@ -39,8 +39,8 @@ Version:      %{V_libreplan}
 Release:      20150515
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libreplan/libreplan_%{V_libreplan}.war
-Source1:      http://switch.dl.sourceforge.net/libreplan/install_%{V_libreplan}.sql
+Source0:      http://download.sourceforge.net/libreplan/libreplan_%{V_libreplan}.war
+Source1:      http://download.sourceforge.net/libreplan/install_%{V_libreplan}.sql
 Source2:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jdbc41.jar
 Source3:      libreplan.xml
 Source4:      libreplan-setup.sh

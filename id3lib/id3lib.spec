@@ -35,7 +35,7 @@ Version:      3.8.3
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/id3lib/id3lib-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/id3lib/id3lib-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make

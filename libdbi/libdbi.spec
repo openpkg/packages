@@ -44,8 +44,8 @@ Release:      20080607
 %option       with_pgsql   no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/libdbi/libdbi-%{V_dbi}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/sourceforge/libdbi-drivers/libdbi-drivers-%{V_dbi_drivers}.tar.gz
+Source0:      http://download.sourceforge.net/libdbi/libdbi-%{V_dbi}.tar.gz
+Source1:      http://download.sourceforge.net/libdbi-drivers/libdbi-drivers-%{V_dbi_drivers}.tar.gz
 Patch0:       libdbi.patch
 
 #   build information

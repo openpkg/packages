@@ -41,9 +41,9 @@ Version:      %{V_avis}
 Release:      20091216
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/avis/avis-src-%{V_avis_server}.zip
-Source1:      http://switch.dl.sourceforge.net/avis/avis-client-%{V_avis_client}.zip
-Source2:      http://switch.dl.sourceforge.net/avis/avis-client-%{V_avis_client_c}.tar.gz
+Source0:      http://download.sourceforge.net/avis/avis-src-%{V_avis_server}.zip
+Source1:      http://download.sourceforge.net/avis/avis-client-%{V_avis_client}.zip
+Source2:      http://download.sourceforge.net/avis/avis-client-%{V_avis_client_c}.tar.gz
 Source3:      rc.avis
 
 #   build information

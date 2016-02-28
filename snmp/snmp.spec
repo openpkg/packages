@@ -44,7 +44,7 @@ Release:      20141209
 %option       with_mib_sendmail no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
 Source1:      rc.snmp
 Source2:      fsl.snmp
 Source3:      snmpd.conf

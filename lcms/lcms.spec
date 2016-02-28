@@ -39,8 +39,8 @@ Version:      %{V_lcms2}
 Release:      20140317
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/lcms/lcms-%{V_lcms1}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/lcms/lcms2-%{V_lcms2}.tar.gz
+Source0:      http://download.sourceforge.net/lcms/lcms-%{V_lcms1}.tar.gz
+Source1:      http://download.sourceforge.net/lcms/lcms2-%{V_lcms2}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

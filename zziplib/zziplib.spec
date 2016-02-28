@@ -35,7 +35,7 @@ Version:      0.13.62
 Release:      20141207
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2
 Patch0:       zziplib.patch
 
 #   build information

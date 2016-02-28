@@ -35,7 +35,7 @@ Version:      0.8.1
 Release:      20140830
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pstreams/pstreams-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/pstreams/pstreams-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

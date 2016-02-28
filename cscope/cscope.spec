@@ -35,7 +35,7 @@ Version:      15.8
 Release:      20120616
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/cscope/cscope-%{version}.tar.bz2
 Patch0:       cscope.patch
 
 #   build information

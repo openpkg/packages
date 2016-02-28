@@ -39,7 +39,7 @@ Version:      %{V_dist}
 Release:      20100227
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/aa-project/aalib-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/aa-project/aalib-%{version}.tar.gz
 Patch0:       aalib.patch
 
 #   build information

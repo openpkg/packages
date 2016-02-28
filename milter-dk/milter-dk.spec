@@ -38,7 +38,7 @@ Release:      20090327
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/dk-milter/dk-milter-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/dk-milter/dk-milter-%{version}.tar.gz
 Source1:      rc.milter-dk
 Source2:      fsl.milter-dk
 Patch0:       milter-dk.patch

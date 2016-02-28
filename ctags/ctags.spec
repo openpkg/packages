@@ -35,7 +35,7 @@ Version:      5.8
 Release:      20091018
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ctags/ctags-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/ctags/ctags-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101

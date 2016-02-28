@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20150104
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/stun/stund-%{V_dist}.tgz
+Source0:      http://download.sourceforge.net/stun/stund-%{V_dist}.tgz
 Source1:      rc.stun
 Patch0:       stun.patch
 

@@ -35,7 +35,7 @@ Version:      5.0.2
 Release:      20090608
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/linkchecker/LinkChecker-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/linkchecker/LinkChecker-%{version}.tar.gz
 Patch0:       linkchecker.patch
 
 #   build information

@@ -35,7 +35,7 @@ Version:      0.9.9.9
 Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mhash/mhash-%{version}.tar.gz
 Patch0:       mhash.patch
 
 #   build information

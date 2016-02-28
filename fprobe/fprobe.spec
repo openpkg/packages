@@ -38,7 +38,7 @@ Release:      20080101
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/fprobe/fprobe-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/fprobe/fprobe-%{version}.tar.bz2
 Source1:      fsl.fprobe
 Source2:      rc.fprobe
 

@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20120610
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nant/nant-%{V_dist}-src.tar.gz
+Source0:      http://download.sourceforge.net/nant/nant-%{V_dist}-src.tar.gz
 Patch0:       nant.patch
 
 #   build information

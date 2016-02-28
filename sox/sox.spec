@@ -35,7 +35,7 @@ Version:      14.4.1
 Release:      20130311
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/sox/sox-%{version}.tar.gz
 Patch0:       sox.patch
 
 #   build information

@@ -35,7 +35,7 @@ Version:      0.8
 Release:      20150112
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/dtach/dtach-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/dtach/dtach-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101

@@ -35,7 +35,7 @@ Version:      5.11.2
 Release:      20101120
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/autogen/autogen-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, texinfo, make, gzip

@@ -35,7 +35,7 @@ Version:      1.2.7
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
 Source1:      poweradmin.conf
 Patch0:       poweradmin.patch
 

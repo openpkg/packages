@@ -42,8 +42,8 @@ Release:      20120623
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/diogene87/diogene87-%{V_diogene87}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/narcisse81/narcisse81-%{V_narcisse81}.tar.gz
+Source0:      http://download.sourceforge.net/diogene87/diogene87-%{V_diogene87}.tar.gz
+Source1:      http://download.sourceforge.net/narcisse81/narcisse81-%{V_narcisse81}.tar.gz
 Source2:      rc.diogene87
 Source3:      fsl.diogene87
 Patch0:       diogene87.patch

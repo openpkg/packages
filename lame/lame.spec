@@ -40,7 +40,7 @@ Version:      %{V_opkg}
 Release:      20120301
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
+Source0:      http://download.sourceforge.net/lame/lame-%{V_real}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc

@@ -35,7 +35,7 @@ Version:      1.1.0
 Release:      20140507
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/mailservice/mod_sendmail-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/mailservice/mod_sendmail-%{version}.tar.gz
 Source1:      apache-sendmail.conf
 
 #   build information

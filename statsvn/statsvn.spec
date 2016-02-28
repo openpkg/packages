@@ -35,7 +35,7 @@ Version:      0.7.0
 Release:      20100105
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/statsvn/statsvn-%{version}.zip
+Source0:      http://download.sourceforge.net/statsvn/statsvn-%{version}.zip
 Source1:      statsvn.sh
 
 #   build information

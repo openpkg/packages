@@ -35,7 +35,7 @@ Version:      1.9
 Release:      20121210
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/yamdi/yamdi-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/yamdi/yamdi-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, config

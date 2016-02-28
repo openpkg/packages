@@ -39,7 +39,7 @@ Release:      20101209
 %option       with_chroot  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/scponly/scponly-%{version}.tgz
+Source0:      http://download.sourceforge.net/scponly/scponly-%{version}.tgz
 Source1:      rc.scponly
 Source2:      fsl.scponly
 Patch0:       scponly.patch

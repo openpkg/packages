@@ -35,7 +35,7 @@ Version:      3.22
 Release:      20141008
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libhx/libHX-%{version}.tar.xz
+Source0:      http://download.sourceforge.net/libhx/libHX-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, gcc::with_cxx = yes

@@ -39,7 +39,7 @@ Version:      %{V_major}.%{V_minor}
 Release:      20120808
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
+Source0:      http://download.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
 Patch0:       ccide.patch
 
 #   build information

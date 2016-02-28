@@ -35,7 +35,7 @@ Version:      1.8.4
 Release:      20090308
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sswf/sswf-%{version}-src.tar.bz2
+Source0:      http://download.sourceforge.net/sswf/sswf-%{version}-src.tar.bz2
 Patch0:       sswf.patch
 
 #   build information

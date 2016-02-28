@@ -35,7 +35,7 @@ Version:      0.19
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/umlspeed/umlspeed-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/umlspeed/umlspeed-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_java = yes, make

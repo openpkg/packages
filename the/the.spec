@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20111211
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/hessling-editor/THE-%{V_dist}.tar.gz
+Source0:      http://download.sourceforge.net/hessling-editor/THE-%{V_dist}.tar.gz
 Patch0:       the.patch
 
 #   build information

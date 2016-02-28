@@ -42,7 +42,7 @@ Release:      20080608
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sid-milter/sid-milter-%{V_dist}.tar.gz
+Source0:      http://download.sourceforge.net/sid-milter/sid-milter-%{V_dist}.tar.gz
 Source1:      rc.milter-sid
 Source2:      fsl.milter-sid
 Patch0:       milter-sid.patch

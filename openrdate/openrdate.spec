@@ -35,7 +35,7 @@ Version:      1.2
 Release:      20081123
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/openrdate/openrdate-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/openrdate/openrdate-%{version}.tar.gz
 Patch0:       openrdate.patch
 
 #   build information

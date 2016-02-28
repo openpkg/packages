@@ -35,7 +35,7 @@ Version:      1.1.0
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/noexec/noexec-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/noexec/noexec-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc

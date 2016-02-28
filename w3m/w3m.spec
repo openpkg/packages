@@ -35,7 +35,7 @@ Version:      0.5.3
 Release:      20110115
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/w3m/w3m-%{version}.tar.gz
 Patch0:       w3m.patch
 
 #   build information

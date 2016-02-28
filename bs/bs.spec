@@ -35,7 +35,7 @@ Version:      1.02
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/bigsister/big-sister-%{version}.tar.gz
 Source1:      rc.bs
 Source2:      bsapache.conf
 Source3:      bsapachectl

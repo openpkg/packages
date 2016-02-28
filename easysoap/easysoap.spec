@@ -35,7 +35,7 @@ Version:      0.8.0
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
 Patch0:       easysoap.patch
 
 #   build information

@@ -35,7 +35,7 @@ Version:      1.2.1
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/openslp/openslp-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/openslp/openslp-%{version}.tar.gz
 Source1:      rc.openslp
 Patch0:       openslp.patch
 

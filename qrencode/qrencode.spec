@@ -40,7 +40,7 @@ Release:      20140725
 
 #   list of sources
 Source0:      http://fukuchi.org/works/qrencode/qrencode-%{V_qrencode}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/phpqrcode/phpqrcode-%{V_qrencode_php}.zip
+Source1:      http://download.sourceforge.net/phpqrcode/phpqrcode-%{V_qrencode_php}.zip
 Patch0:       qrencode.patch
 
 #   build information

@@ -35,7 +35,7 @@ Version:      2.1.0
 Release:      20080101
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pcal/lcal-%{version}.tgz
+Source0:      http://download.sourceforge.net/pcal/lcal-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make

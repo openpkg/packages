@@ -35,7 +35,7 @@ Version:      3.70
 Release:      20150102
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
 Patch0:       pstoedit.patch
 
 #   build information

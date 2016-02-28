@@ -35,7 +35,7 @@ Version:      1.0.5
 Release:      20110227
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/judy/Judy-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/judy/Judy-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc

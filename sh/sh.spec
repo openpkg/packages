@@ -35,7 +35,7 @@ Version:      050706
 Release:      20100306
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/heirloom/heirloom-sh-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/heirloom/heirloom-sh-%{version}.tar.bz2
 Patch0:       sh.patch
 
 #   build information
