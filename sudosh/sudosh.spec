@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      Open Software License
-Version:      1.0.4
-Release:      20100710
+Version:      1.0.5
+Release:      20160228
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sudosh2/sudosh2-%{version}.tbz2
+Source0:      http://download.sourceforge.net/sudosh2/sudosh2-%{version}.tgz
 Source1:      sudosh.conf
 Source2:      fsl.sudosh
 Source3:      rc.sudosh

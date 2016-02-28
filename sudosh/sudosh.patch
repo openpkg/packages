@@ -1,7 +1,7 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2008-02-22 22:11:01 +0100
-+++ src/Makefile.in	2010-01-24 21:56:44 +0100
-@@ -442,7 +442,7 @@
+--- src/Makefile.in.orig	2014-01-23 00:27:08.000000000 +0100
++++ src/Makefile.in	2016-02-28 20:07:40.142551034 +0100
+@@ -483,7 +483,7 @@
  
  install-sudosh.conf:
  	test -z "$(sysconfdir)" || $(mkdir_p) "$(DESTDIR)$(sysconfdir)"
@@ -9,10 +9,10 @@ Index: src/Makefile.in
 +	test -f $(sysconfdir)/sudosh.conf || $(INSTALL) -m 0444 '$(srcdir)/sudosh.conf' '$(sysconfdir)/sudosh.conf'
  
  install: install-am install-sudosh.conf
- # Tell versions [3.59,3.63) of GNU make to not export all variables.
+ 
 Index: src/getopt.c
---- src/getopt.c.orig	2007-12-21 22:03:26 +0100
-+++ src/getopt.c	2010-01-24 21:56:44 +0100
+--- src/getopt.c.orig	2014-01-23 00:11:58.000000000 +0100
++++ src/getopt.c	2016-02-28 20:07:40.142551034 +0100
 @@ -37,6 +37,8 @@
  #include "config.h"
  #endif
@@ -22,22 +22,9 @@ Index: src/getopt.c
  #ifndef __STDC__
  /* This is a separate conditional since some stdc systems
     reject `defined (const)'.  */
-Index: src/parse.c
---- src/parse.c.orig	2008-02-22 22:07:45 +0100
-+++ src/parse.c	2010-01-24 21:57:41 +0100
-@@ -7,7 +7,8 @@
- void parse(option * c, const char *file)
- {
-     FILE *f;
--    unsigned int line_number, i;
-+    unsigned int line_number;
-+    int i;
-     char line[BUFSIZ];
- 	int leftside;
-     char key[BUFSIZ], value[BUFSIZ];
 Index: src/sudosh.c
---- src/sudosh.c.orig	2008-02-25 21:29:12 +0100
-+++ src/sudosh.c	2010-01-24 21:56:44 +0100
+--- src/sudosh.c.orig	2014-01-23 00:30:10.000000000 +0100
++++ src/sudosh.c	2016-02-28 20:07:40.153431816 +0100
 @@ -28,6 +28,13 @@
  
  #define WRITE(a, b, c) do_write(a, b, c, __FILE__, __LINE__)
@@ -52,7 +39,7 @@ Index: src/sudosh.c
  static struct termios termorig;
  static struct winsize winorig;
  
-@@ -507,19 +514,43 @@
+@@ -529,19 +536,43 @@
  {
    char *sname;
  
@@ -96,7 +83,7 @@ Index: src/sudosh.c
  
    if ((p->sfd = open (sname, O_RDWR)) == -1)
      {
-@@ -581,9 +612,14 @@
+@@ -601,9 +632,14 @@
    for (i = 3; i < 100; ++i)
      close (i);
  
@@ -110,8 +97,8 @@ Index: src/sudosh.c
 +#endif
    (void) ioctl (0, TIOCSWINSZ, &winorig);
  
-   setuid (getuid ());
-@@ -629,6 +665,13 @@
+   if (setuid (getuid ())!=0)
+@@ -653,6 +689,13 @@
  {
    static struct termios termnew;
  
@@ -125,7 +112,7 @@ Index: src/sudosh.c
  #ifdef TCGETS
    if (ioctl (ttyfd, TCGETS, &termorig) == -1)
      {
-@@ -636,6 +679,7 @@
+@@ -660,6 +703,7 @@
        exit (EXIT_FAILURE);
      }
  #endif
@@ -133,7 +120,7 @@ Index: src/sudosh.c
  
    if (ioctl (ttyfd, TIOCGWINSZ, &winorig) == -1)
      {
-@@ -643,6 +687,11 @@
+@@ -667,6 +711,11 @@
        exit (EXIT_FAILURE);
      }
  
@@ -145,7 +132,7 @@ Index: src/sudosh.c
    termnew.c_cc[VEOF] = 1;
    termnew.c_iflag = BRKINT | ISTRIP | IXON | IXANY;
    termnew.c_oflag = 0;
-@@ -652,14 +701,20 @@
+@@ -676,14 +725,20 @@
  #ifdef TCSETS
    (void) ioctl (ttyfd, TCSETS, &termnew);
  #endif
