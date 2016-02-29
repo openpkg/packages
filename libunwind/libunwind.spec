@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  1.2rc1
+%define       V_dist  1.2-rc1
+
 #   package information
 Name:         libunwind
 Summary:      Stack Unwinding Library
@@ -31,15 +35,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.1
-Release:      20141009
+Version:      %{V_opkg}
+Release:      20160229
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/libunwind/libunwind-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/libunwind/libunwind-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This library provides a portable and efficient C programming
@@ -51,13 +55,13 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %track
     prog libunwind = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://download.savannah.gnu.org/releases/libunwind/
         regex     = libunwind-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n libunwind-%{V_dist}
 
 %build
     CC="%{l_cc}" \
