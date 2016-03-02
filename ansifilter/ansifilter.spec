@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog ansifilter = {
         version   = %{version}
         url       = http://www.andre-simon.de/zip/download.php
-        regex     = ansifilter-(__VER__)\.tar\.gz
+        regex     = ansifilter-(__VER__)\.tar\.bz2
     }
 
 %prep
