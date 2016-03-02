@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      2.4.1
-Release:      20151219
+Version:      2.4.2
+Release:      20160302
 
 #   list of sources
 Source0:      http://downloads.typesafe.com/akka/akka_2.11-%{version}.zip
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK
     prog akka = {
         version   = %{version}
         url       = http://akka.io/downloads/
-        regex     = akka-(__VER__)\.tgz
+        regex     = akka_2\.11-(__VER__)\.zip
     }
 
 %prep
