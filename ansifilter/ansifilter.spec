@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      1.15
-Release:      20160227
+Release:      20160302
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.bz2
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog ansifilter = {
         version   = %{version}
-        url       = http://www.andre-simon.de/zip/download.html
+        url       = http://www.andre-simon.de/zip/download.php
         regex     = ansifilter-(__VER__)\.tar\.gz
     }
 
