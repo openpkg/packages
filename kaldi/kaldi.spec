@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      Apache
-Version:      20160130
-Release:      20160131
+Version:      20160304
+Release:      20160304
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kaldi/kaldi-%{version}.tar.xz
@@ -40,7 +40,7 @@ Source1:      kaldi.sh
 Patch0:       kaldi.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, gcc::with_fortran = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openfst, openblas, speex, libexecinfo
 PreReq:       openfst, openblas, speex, libexecinfo

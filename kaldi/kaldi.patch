@@ -1,7 +1,7 @@
 Index: src/configure
---- src/configure.orig	2016-01-30 00:02:11.000000000 +0100
-+++ src/configure	2016-01-30 21:03:40.260780116 +0100
-@@ -441,8 +441,8 @@
+--- src/configure.orig	2016-03-04 21:11:09.000000000 +0100
++++ src/configure	2016-03-04 21:12:55.762553278 +0100
+@@ -445,8 +445,8 @@
  
  function linux_configure_speex {
    #check whether the user has called tools/extras/install_speex.sh or not
@@ -12,7 +12,7 @@ Index: src/configure
    if [ "foo"$static_speex == "foo" ]; then
      static_speex=false
    fi
-@@ -452,7 +452,7 @@
+@@ -456,7 +456,7 @@
    else
      spx_type=so
    fi
@@ -21,7 +21,7 @@ Index: src/configure
      echo "Static=[$static_speex] Speex library not found: You can still build Kaldi without Speex."
      return
    fi
-@@ -462,9 +462,9 @@
+@@ -466,9 +466,9 @@
      echo CXXFLAGS += -DHAVE_SPEEX -I${SPEEXROOT}/include >> kaldi.mk
  
      if $static_speex; then
@@ -33,16 +33,16 @@ Index: src/configure
        echo LDFLAGS += -Wl,-rpath=${SPEEXROOT}/lib >> kaldi.mk
      fi
  
-@@ -796,7 +796,7 @@
+@@ -800,7 +800,7 @@
  echo "FSTROOT = $FSTROOT" >> kaldi.mk
  
  # Check installed OpenFst version and add C++11 flags if OpenFst >= 1.4
--OPENFST_VER=`grep 'PACKAGE_VERSION' $FSTROOT/Makefile | sed -e 's:.*= ::'`
+-OPENFST_VER="${OPENFST_VER:-`grep 'PACKAGE_VERSION' $FSTROOT/Makefile | sed -e 's:.*= ::'`}"
 +OPENFST_VER=1.5.0
  echo "OPENFST_VER = $OPENFST_VER" >> kaldi.mk
  OPENFST_VER_NUM=`echo $OPENFST_VER | sed 's/\./ /g' | xargs printf "%d%02d%02d"`
  if [ $OPENFST_VER_NUM -ge 10400 ]; then
-@@ -865,7 +865,7 @@
+@@ -869,7 +869,7 @@
      exit_success;
  fi
  
@@ -51,7 +51,7 @@ Index: src/configure
    if  $static_fst ; then
        OPENFSTLIBS="$FSTROOT/lib/libfst.a"
        fst_type='a'
-@@ -1005,7 +1005,7 @@
+@@ -1009,7 +1009,7 @@
      if [ -z "$OPENBLASROOT" ]; then
        failure "Must specify the location of OPENBLAS with --openblas-root option (and it must exist)"
      fi
