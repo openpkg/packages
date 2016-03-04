@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_browserify      13.0.0
-%define       V_browserify_snap 20160213
+%define       V_browserify_snap 20160304
 
 #   package information
 Name:         browserify
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_browserify}
-Release:      20160213
+Release:      20160304
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browserify/browserify-%{V_browserify}-%{V_browserify_snap}.tar.gz
