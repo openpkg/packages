@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_hub_base  2.2.2
-%define       V_hub_snap  20160101
+%define       V_hub_base  2.2.3
+%define       V_hub_snap  20160304
 
 #   package information
 Name:         hub
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_hub_base}
-Release:      20160101
+Release:      20160304
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hub/hub-%{V_hub_snap}.tar.xz
@@ -75,9 +75,6 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %{l_shtool} install -c -s -m 755 \
         src/github.com/github/hub/hub \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        src/github.com/github/hub/man/hub.1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
