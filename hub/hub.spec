@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/github/hub
         go build \
-            -ldflags "-X github.com/github/hub/commands.Version %{V_hub_base}" \
+            -ldflags "-X github.com/github/hub/commands.Version=%{V_hub_base}" \
             -x -o hub
     ) || exit $?
 
