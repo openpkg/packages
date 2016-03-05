@@ -24,18 +24,18 @@
 #   package information
 Name:         cdrecord
 Summary:      A program to create home-burned CDs
-URL:          http://www.fokus.fhg.de/research/cc/glone/employees/joerg.schilling/private/cdrecord.html
+URL:          http://cdrtools.sourceforge.net/private/cdrecord.html
 Vendor:       Joerg Schilling
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      2.01
-Release:      20080101
+Version:      3.01
+Release:      20160305
 
 #   list of sources
-Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{version}.tar.gz
+Source0:      https://download.sourceforge.net/cdrtools/cdrtools-%{version}.tar.gz
 Patch0:       cdrecord.patch
 
 #   build information
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog cdrecord:cdrtools = {
         version   = %{version}
-        url       = ftp://ftp.berlios.de/pub/cdrecord/
+        url       = https://sourceforge.net/projects/cdrtools/files/
         regex     = cdrtools-(__VER__)\.tar\.gz
     }
 
