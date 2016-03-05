@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_esformatter}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/esformatter/esformatter-%{V_esformatter_dist}-%{V_esformatter_snap}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     prog esformatter = {
         version   = %{version}
         url       = https://github.com/millermedeiros/esformatter/releases
-        regex     = v(\d+\.\d+\.d+)
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
