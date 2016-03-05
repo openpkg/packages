@@ -28,10 +28,10 @@
 %define       V_genshi        0.7
 %define       V_html5lib      0.90
 %define       V_django_major  1.3
-%define       V_django        1.3
+%define       V_django        1.9.3
 %define       V_meld3         0.6.5
-%define       V_requests      2.8.1
-%define       V_werkzeug      0.11.2
+%define       V_requests      2.9.1
+%define       V_werkzeug      0.11.4
 
 #   package information
 Name:         python-www
@@ -44,14 +44,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20151206
+Release:      20160305
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
 Source1:      http://download.sourceforge.net/cheetahtemplate/Cheetah-%{V_cheetah}.tar.gz
 Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.gz
 Source3:      http://html5lib.googlecode.com/files/html5lib-%{V_html5lib}.zip
-Source4:      http://media.djangoproject.com/releases/%{V_django_major}/Django-%{V_django}.tar.gz
+Source4:      https://github.com/django/django/archive/%{V_django}.tar.gz
 Source5:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
 Source6:      https://pypi.python.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
 Source7:      https://pypi.python.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
@@ -146,7 +146,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd Django-%{V_django}
+    ( cd django-%{V_django}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
