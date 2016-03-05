@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      2.4.12.3
-Release:      20160213
+Release:      20160305
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{version}.tar.gz
@@ -67,7 +67,7 @@ Provides:     OPENCV
     prog opencv2 = {
         version   = %{version}
         url       = https://github.com/Itseez/opencv/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (2\.__VER__)\.tar\.gz
     }
 
 %prep
