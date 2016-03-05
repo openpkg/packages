@@ -32,7 +32,7 @@ Class:        BASE
 Group:        News
 License:      Commercial
 Version:      3.0.2
-Release:      20080101
+Release:      20160305
 
 #   package options
 %option       with_fsl  yes
@@ -64,6 +64,8 @@ PreReq:       fsl
 
 %track
     prog nntpcache = {
+        disabled
+        comment   = "site is gone"
         version   = %{version}
         url       = http://www.nntpcache.com/source.html
         regex     = nntpcache-(__VER__)\.tar\.gz
