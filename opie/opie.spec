@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      INL3
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20160305
 
 #   list of sources
 Source0:      http://www.inner.net/pub/opie/test/opie-%{V_major}-test%{V_minor}.tar.gz
@@ -51,6 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog opie = {
+        disabled
+        comment   = "site gone"
         version   = %{V_major}-test%{V_minor}
         url       = http://www.inner.net/pub/opie/test/
         regex     = opie-(__VER__)\.tar\.gz
