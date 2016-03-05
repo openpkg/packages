@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_base}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-%{V_influxdb_snap}.tar.xz
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog influxdb = {
         version   = %{V_influxdb_snap}
-        url       = http://influxdb.com/download/
-        regex     = influx-(__VER__)\.src\.tar\.gz
+        url       = https://influxdata.com/downloads/
+        regex     = V(__VER__)
     }
 
 %prep
