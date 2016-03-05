@@ -29,7 +29,7 @@
 #   package information
 Name:         lynx
 Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP
-URL:          http://lynx.isc.org/
+URL:          http://lynx.invisible-island.net/release/
 Vendor:       Lynx Developers Group, Thomas E. Dickey
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140310
+Release:      20160305
 
 #   package options
 %option       with_ssl  yes
@@ -63,7 +63,7 @@ PreReq:       openssl
 %track
     prog lynx = {
         version   = %{V_dist}
-        url       = http://lynx.isc.org/release/
+        url       = http://lynx.invisible-island.net/release/
         regex     = lynx(__VER__)\.tar\.bz2
     }
 
