@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_browserify}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browserify/browserify-%{V_browserify}-%{V_browserify_snap}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog browserify = {
         version   = %{version}
         url       = https://github.com/substack/node-browserify/releases
-        regex     = (\d+\.\d+\.d+)
+        regex     = (\d+\.\d+\.\d+)
     }
 
 %prep
