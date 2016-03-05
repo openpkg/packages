@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog tomcat = {
         version   = %{version}
         url       = http://www.apache.org/dist/tomcat/tomcat-8/
-        regex     = (v\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
