@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}.%{V_minor}
-Release:      20150728
+Release:      20160305
 
 #   list of sources
 Source0:      http://caml.inria.fr/pub/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
@@ -52,11 +52,9 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc
 
 %track
     prog ocaml = {
-        version   = %{version}
+        version   = %{V_major}
         url       = http://caml.inria.fr/pub/distrib/
-        regex     = (ocaml-(\d+\.\d+(\.\d+)*))
-        url       = http://caml.inria.fr/pub/distrib/__NEWVER__/
-        regex     = ocaml-(__VER__)\.tar\.gz
+        regex     = ocaml-(\d+\.\d+(\.\d+)*)
     }
 
 %prep
