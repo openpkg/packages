@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20150308
+Release:      20160305
 
 #   package options
 %option       with_pthreads no
@@ -75,6 +75,7 @@ BuildPreReq:  gcc::with_cxx = yes
 
 %track
     prog db = {
+        disabled
         comment   = "DB 4.8 seems to require Pthread unconditionally (not just for mutex)"
         version   = %{V_version}
         url       = http://www.oracle.com/technology/software/products/berkeley-db/index.html
