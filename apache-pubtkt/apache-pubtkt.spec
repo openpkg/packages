@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD-style
-Version:      0.8
-Release:      20120628
+Version:      0.9
+Release:      20160305
 
 #   list of sources
 Source0:      http://neon1.net/mod_auth_pubtkt/mod_auth_pubtkt-%{version}.tar.gz
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, apache
 %track
     prog apache-pubtkt = {
         version   = %{version}
-        url       = http://neon1.net/mod_auth_pubtkt/install.html
+        url       = https://neon1.net/mod_auth_pubtkt/download.html
         regex     = mod_auth_pubtkt-(__VER__)\.tar\.gz
     }
 
