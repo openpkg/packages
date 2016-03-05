@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svg2ttf}
-Release:      20160207
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svg2ttf/svg2ttf-%{V_svg2ttf}-%{V_svg2ttf_snap}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog svg2ttf = {
         version   = %{version}
         url       = https://github.com/fontello/svg2ttf/releases
-        regex     = (\d+\.\d+\.d+)
+        regex     = (\d+\.\d+\.\d+)
     }
 
 %prep
