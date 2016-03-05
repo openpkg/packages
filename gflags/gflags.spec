@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      BSD
 Version:      2.1.2
-Release:      20150830
+Release:      20160305
 
 #   list of sources
 Source0:      https://github.com/gflags/gflags/archive/v%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog gflags = {
         version   = %{version}
         url       = https://github.com/gflags/gflags/releases
-        regex     = gflags-(__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
