@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20160212
+Release:      20160305
 
 #   package options
 %option       with_server       yes
@@ -89,8 +89,6 @@ PreReq:       openldap
         version   = %{V_postgresql_dist}
         url       = http://www.postgresql.org/ftp/source/
         regex     = v(\d+(\.\d+)+)
-        url       = http://www.postgresql.org/ftp/source/v__NEWVER__/
-        regex     = postgresql-(\d+(\.\d+)+)\.tar\.(bz2|gz)
     }
 
 %prep
