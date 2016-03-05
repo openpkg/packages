@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_grunt      0.4.5
-%define       V_grunt_snap 20160304
+%define       V_grunt_snap 20160305
 
 #   package information
 Name:         grunt
