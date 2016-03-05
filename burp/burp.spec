@@ -52,7 +52,7 @@ PreReq:       zlib, librsync, ncurses, libiconv, uthash, openssl
     prog burp = {
         version   = %{version}
         url       = http://sourceforge.net/projects/burp/files/
-        regex     = burp-(__VER__)
+        regex     = burp-(\d+\.\d+\.\d+)
     }
 
 %prep
