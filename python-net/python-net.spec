@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_pydns         2.3.6
-%define       V_dnspython     1.11.1
+%define       V_dnspython     1.12.0
 %define       V_twisted_major 15.5
 %define       V_twisted_minor 0
 %define       V_celery_v      2.0.0
@@ -34,7 +34,7 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.42
 %define       V_netaddr       0.7.18
-%define       V_autobahn      0.9.2
+%define       V_autobahn      0.12.1
 %define       V_ipaddress     1.0.16
 %define       V_idna          2.0
 
@@ -60,7 +60,7 @@ Source4:      http://download.github.com/ask-carrot-v%{V_carrot_v}-0-g%{V_carrot
 Source5:      http://pypi.python.org/packages/source/g/ghettoq/ghettoq-%{V_ghettoq}.tar.gz
 Source6:      http://c0re.23.nu/c0de/IPy/IPy-%{V_ipy}.tar.gz
 Source7:      http://pypi.python.org/packages/source/n/netaddr/netaddr-%{V_netaddr}.tar.gz
-Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.zip
+Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.tar.gz
 Source9:      http://pypi.python.org/packages/source/i/ipaddress/ipaddress-%{V_ipaddress}.tar.gz
 Source10:     http://pypi.python.org/packages/source/i/idna/idna-%{V_idna}.tar.gz
 
@@ -119,7 +119,7 @@ PreReq:       python-setup, python-util
     prog python-net:autobahn = {
         version   = %{V_autobahn}
         url       = https://pypi.python.org/pypi/autobahn
-        regex     = autobahn-(__VER__)\.zip
+        regex     = autobahn-(__VER__)\.tar\.gz
     }
     prog python-net:ipaddress = {
         version   = %{V_ipaddress}
