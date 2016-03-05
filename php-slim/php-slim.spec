@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      2.4.3
-Release:      20140830
+Version:      2.6.2
+Release:      20160305
 
 #   list of sources
 Source0:      https://github.com/codeguy/Slim/archive/%{version}.tar.gz
