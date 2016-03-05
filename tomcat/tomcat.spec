@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      Apache Software License 2.0
 Version:      8.0.32
-Release:      20160209
+Release:      20160305
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-8/v%{version}/bin/apache-tomcat-%{version}.tar.gz
@@ -52,8 +52,6 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         version   = %{version}
         url       = http://www.apache.org/dist/tomcat/tomcat-8/
         regex     = (v\d+\.\d+\.\d+)
-        url       = http://www.apache.org/dist/tomcat/tomcat-8/__NEWVER__/bin/
-        regex     = apache-tomcat-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
