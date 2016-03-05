@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg           0.4.0
-%define       V_dist           0.4.0
+%define       V_opkg           0.4.2
+%define       V_dist           0.4.2
 
 #   package information
 Name:         letsencrypt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160227
+Release:      20160305
 
 #   list of sources
 Source0:      https://github.com/letsencrypt/letsencrypt/archive/v%{V_dist}.tar.gz
@@ -57,7 +57,7 @@ PreReq:       python-setup, python-util, python-www, python-time, python-dialog,
     prog letsencrypt = {
         version   = %{V_dist}
         url       = https://github.com/letsencrypt/letsencrypt/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+.)\.tar\.gz
     }
 
 %prep
