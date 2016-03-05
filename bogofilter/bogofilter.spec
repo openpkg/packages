@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.2.4
-Release:      20140301
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.sourceforge.net/bogofilter/bogofilter-%{version}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       db, gsl, libiconv
     prog bogofilter = {
         version   = %{version}
         url       = http://sourceforge.net/projects/bogofilter/files/
-        regex     = bogofilter-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = bogofilter-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
