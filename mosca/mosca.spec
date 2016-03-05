@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mosca}
-Release:      20150906
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosca/mosca-%{V_mosca}-%{V_mosca_snap}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       zmq
     prog mosca = {
         version   = %{version}
         url       = https://github.com/mcollina/mosca/releases
-        regex     = v(\d+\.\d+\.d+)
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
