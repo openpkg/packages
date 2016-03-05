@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog svgo = {
         version   = %{version}
         url       = https://github.com/svg/svgo/releases
-        regex     = (\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
