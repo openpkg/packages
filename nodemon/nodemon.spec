@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_nodemon}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nodemon/nodemon-%{V_nodemon}-%{V_nodemon_snap}.tar.gz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog nodemon = {
         version   = %{version}
         url       = https://github.com/remy/nodemon/releases
-        regex     = v(__VER__)
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
