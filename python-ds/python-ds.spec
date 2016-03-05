@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_pytrie        0.2
-%define       V_enum34        1.1.1
+%define       V_enum34        1.1.2
 
 #   package information
 Name:         python-ds
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20151206
+Release:      20160305
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
