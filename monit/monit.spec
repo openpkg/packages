@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Monitoring
 License:      GPL
-Version:      5.15
-Release:      20151219
+Version:      5.17
+Release:      20160305
 
 #   package options
 %option       with_fsl   yes
@@ -74,7 +74,7 @@ PreReq:       openssl
     %setup -q
     %patch -p0
     %{l_shtool} subst %{l_value -s -a} \
-        file.c monit.1
+        src/file.c monit.1
     %{l_shtool} subst \
         -e 's;piddir=;dummy=;g' \
         configure
