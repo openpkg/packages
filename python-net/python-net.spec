@@ -33,9 +33,9 @@
 %define       V_carrot_c      308587f
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.42
-%define       V_netaddr       0.7.12
+%define       V_netaddr       0.7.18
 %define       V_autobahn      0.9.2
-%define       V_ipaddress     1.0.15
+%define       V_ipaddress     1.0.16
 %define       V_idna          2.0
 
 #   package information
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20151206
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
