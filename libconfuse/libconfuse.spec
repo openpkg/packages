@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.7
-%define       V_dist 2_7
+%define       V_opkg 3.0
+%define       V_dist 3.0
 
 #   package information
 Name:         libconfuse
@@ -35,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT
-Version:      2.7
-Release:      20150904
+Version:      %{V_opkg}
+Release:      20160305
 
 #   list of sources
-Source0:      https://github.com/martinh/libconfuse/archive/V%{V_dist}.tar.gz
+Source0:      https://github.com/martinh/libconfuse/archive/v%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, automake, libtool
@@ -51,8 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog libconfuse = {
         version   = %{version}
-        url       = https://github.com/martinh/libconfuse
-        regex     = V(__VER__)
+        url       = https://github.com/martinh/libconfuse/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
@@ -72,6 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
