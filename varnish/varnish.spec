@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160205
+Release:      20160305
 
 #   list of sources
 Source0:      http://repo.varnish-cache.org/source/varnish-%{V_dist}.tar.gz
@@ -65,8 +65,8 @@ PreReq:       ncurses, pcre
 %track
     prog varnish = {
         version   = %{V_dist}
-        url       = http://www.varnish-cache.org/releases
-        regex     = varnish-cache-(\d+\.\d+\.\d+)
+        url       = https://www.varnish-cache.org/releases
+        regex     = varnish-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
