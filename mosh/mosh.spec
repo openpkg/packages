@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.2.3
-Release:      20121020
+Version:      1.2.5
+Release:      20160305
 
 #   package options
 %option       with_utempter  yes
 
 #   list of sources
-Source0:      https://github.com/downloads/keithw/mosh/mosh-%{version}.tar.gz
+Source0:      http://mosh.mit.edu/mosh-%{version}.tar.gz
 Patch0:       mosh.patch
 
 #   build information
