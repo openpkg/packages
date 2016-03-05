@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      %{V_base}
-Release:      20160119
+Release:      20160305
 
 #   list of sources
 Source0:      http://nlp.stanford.edu/software/stanford-corenlp-full-%{V_date}.zip
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog corenlp = {
         version   = %{V_date}
         url       = http://stanfordnlp.github.io/CoreNLP/download.html
-        regex     = stanford-corenlp-full-(__VER__)\.zip
+        regex     = stanford-corenlp-full-(\d+-\d+-\d+)\.zip
     }
 
 %prep
