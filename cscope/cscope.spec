@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      BSD
-Version:      15.8
-Release:      20120616
+Version:      15.8b
+Release:      20160305
 
 #   list of sources
-Source0:      http://download.sourceforge.net/cscope/cscope-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/cscope/cscope-%{version}.tar.gz
 Patch0:       cscope.patch
 
 #   build information
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ncurses
     prog cscope = {
         version   = %{version}
         url       = http://sourceforge.net/projects/cscope/files/
-        regex     = cscope-(__VER__)\.tar\.bz2
+        regex     = cscope-(__VER__)\.tar\.gz
     }
 
 %prep
