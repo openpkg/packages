@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_traceur}
-Release:      20151004
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traceur/traceur-%{V_traceur}-%{V_traceur_snap}.tar.gz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     prog traceur = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/traceur/
-        regex     = traceur-(\d+\.\d+\.d+)-(\d+)\.tar\.gz
+        regex     = traceur-(\d+\.\d+\.\d+)-(\d+)\.tar\.gz
     }
 
 %prep
