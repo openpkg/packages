@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      5.3.2
-Release:      20160227
+Release:      20160305
 
 #   list of sources
 Source0:      https://waterlan.home.xs4all.nl/wcd/wcd-%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       ncurses
     prog wcd = {
         version   = %{version}
         url       = https://waterlan.home.xs4all.nl/
-        regex     = wcd-(\d+\.\d+\.\d+)-src\.tar\.gz
+        regex     = wcd-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
