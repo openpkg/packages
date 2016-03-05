@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, python
     prog npm2:npm = {
         version   = %{V_npm}
         url       = https://github.com/npm/npm/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(2\.\d+\.\d+)\.tar\.gz
     }
     prog npm2:node = {
         version   = %{V_node}
