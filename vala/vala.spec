@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160228
+Release:      20160305
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/vala/%{V_major}/vala-%{version}.tar.xz
@@ -73,8 +73,8 @@ PreReq:       glib
 %track
     prog vala = {
         version   = %{version}
-        url       = http://live.gnome.org/Vala/Release
-        regex     = vala-(__VER__)\.tar\.bz2
+        url       = https://wiki.gnome.org/Projects/Vala/Release
+        regex     = vala-(__VER__)\.tar\.xz
     }
 
 %prep
