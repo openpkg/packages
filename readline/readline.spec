@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20150920
+Release:      20160305
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog readline = {
         version   = %{V_base_real}
         url       = ftp://ftp.cwru.edu/pub/bash/
-        regex     = readline-(__VER__)\.tar\.gz
+        regex     = readline-(\d+\.\d+)\.tar\.gz
     }
     prog readline:patches = {
         version   = %{V_base_comp}-%{V_plvl_pad}
