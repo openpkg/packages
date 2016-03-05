@@ -36,7 +36,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20100106
+Release:      20160305
 
 #   package options
 %option       with_fsl         yes
@@ -79,12 +79,9 @@ PreReq:       fsl
 
 %track
     prog cvs = {
-        comment   = "rse: new versions require porting of the large RSE patch set by RSE itself"
         version   = %{version}
         url       = ftp://ftp.gnu.org/non-gnu/cvs/source/feature/
         regex     = (\d+\.\d+\.\d+)
-        url       = ftp://ftp.gnu.org/non-gnu/cvs/source/feature/__NEWVER__/
-        regex     = cvs-(__VER__)\.tar\.bz2
     }
     prog cvs:cvslock = {
         version   = %{V_cvslock}
