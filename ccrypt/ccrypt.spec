@@ -24,18 +24,18 @@
 #   package information
 Name:         ccrypt
 Summary:      Cryptography Tool
-URL:          http://www.mathstat.dal.ca/~selinger/ccrypt/
+URL:          http://ccrypt.sourceforge.net/
 Vendor:       Peter Selinger
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.9
-Release:      20090829
+Version:      1.10
+Release:      20160305
 
 #   list of sources
-Source0:      http://www.mathstat.dal.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz
+Source0:      http://ccrypt.sourceforge.net/download/ccrypt-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog ccrypt = {
         version   = %{version}
-        url       = http://www.mathstat.dal.ca/~selinger/ccrypt/
+        url       = http://ccrypt.sourceforge.net/
         regex     = ccrypt-(__VER__)\.tar\.gz
     }
 
