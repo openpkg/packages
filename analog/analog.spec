@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Logfile
 License:      GPL
 Version:      6.0
-Release:      20080101
+Release:      20160305
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
@@ -52,6 +52,8 @@ PreReq:       gd, png, jpeg, zlib, pcre
 
 %track
     prog analog = {
+        disabled
+        comment   = "domain no longer exists"
         version   = %{version}
         url       = http://www.analog.cx/download.html
         regex     = analog-(\d+\.\d+)\.tar\.gz
