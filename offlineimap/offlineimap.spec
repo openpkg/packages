@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
     prog offlineimap = {
         version   = %{version}
         url       = https://github.com/jgoerzen/offlineimap/releases
-        regex     = debian/(__VER__)
+        regex     = debian/(\d+\.\d+\.\d+\.\d+)
     }
 
 %prep
