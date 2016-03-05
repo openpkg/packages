@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Routing
 License:      GPL
 Version:      0.95a
-Release:      20080101
+Release:      20160305
 
 #   package options
 %option       with_ipv6  no
@@ -66,6 +66,8 @@ Conflicts:    quagga
 
 %track
     prog zebra = {
+        disabled
+        comment   = "Zebra is obsolete, Quagga is its successor"
         version   = %{version}
         url       = http://www.zebra.org/
         regex     = zebra-(__VER__)\.tar\.gz
