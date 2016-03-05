@@ -29,7 +29,7 @@
 %define       V_psycopg2       2.6.1
 %define       V_mysql_python   1.2.5
 %define       V_cx_oracle      5.1.2
-%define       V_sqlobject      1.6.0
+%define       V_sqlobject      2.1.2
 
 #   package information
 Name:         python-db
