@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_babel      6.6.4
-%define       V_babel_dist 6.6.4
-%define       V_babel_snap 20160304
+%define       V_babel      6.6.5
+%define       V_babel_dist 6.6.5
+%define       V_babel_snap 20160305
 
 #   package information
 Name:         babel
