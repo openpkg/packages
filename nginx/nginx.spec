@@ -32,7 +32,7 @@
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.3.6
 %define       V_nginx_geoip2     1.0
-%define       V_nginx_njs        36541f3695b6
+%define       V_nginx_njs        480849ab9e96
 
 #   package information
 Name:         nginx
@@ -161,7 +161,7 @@ PreReq:       lua51
     prog nginx:nginx-njs = {
         version   = %{V_nginx_njs}
         url       = http://hg.nginx.org/njs/
-        regex     = (__VER__)\.tar\.gz
+        regex     = rev/([\da-f]+)
     }
 
 %prep
