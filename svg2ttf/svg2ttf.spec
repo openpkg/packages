@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_svg2ttf      2.1.1
-%define       V_svg2ttf_snap 20160207
+%define       V_svg2ttf      3.0.0
+%define       V_svg2ttf_snap 20160305
 
 #   package information
 Name:         svg2ttf
