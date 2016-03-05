@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_glyphs2font}
-Release:      20160116
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/glyphs2font/glyphs2font-%{V_glyphs2font}-%{V_glyphs2font_snap}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog glyphs2font = {
         version   = %{version}
         url       = https://github.com/rse/glyphs2font/releases
-        regex     = (\d+\.\d+\.d+)
+        regex     = (\d+\.\d+\.\d+)
     }
 
 %prep
