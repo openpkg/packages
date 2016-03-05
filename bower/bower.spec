@@ -36,15 +36,15 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_bower}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
 Source1:      bower.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node, git
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node, git
 
 %description
     Bower is a package manager for the web. It offers a generic,
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node, git
     prog bower = {
         version   = %{version}
         url       = https://github.com/twitter/bower/tags
-        regex     = (0\.[8-9]\.\d+|[1-9]\.\d+\.d+)
+        regex     = (0\.[8-9]\.\d+|[1-9]\.\d+\.\d+)
     }
 
 %prep
