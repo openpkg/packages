@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_inline_assets}
-Release:      20160101
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/inline-assets/inline-assets-%{V_inline_assets}-%{V_inline_assets_snap}.tar.xz
@@ -52,8 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
 %track
     prog inline-assets = {
         version   = %{version}
-        url       = https://github.com/rse/inline-assets/releases
-        regex     = (\d+\.\d+\.d+)
+        url       = https://github.com/rse/node-inline-assets/releases
+        regex     = (\d+\.\d+\.\d+)
     }
 
 %prep
