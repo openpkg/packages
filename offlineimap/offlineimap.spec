@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_version 6.2.0
+%define       V_version 6.2.0.2
 %define       V_subdir  413
 
 #   package information
 Name:         offlineimap
 Summary:      Offline IMAP Client
-URL:          http://software.complete.org/software/projects/show/offlineimap
+URL:          https://github.com/jgoerzen/offlineimap
 Vendor:       John Goerzen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,14 +36,14 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_version}
-Release:      20100109
+Release:      20160305
 
 #   list of sources
-Source0:      http://software.complete.org/software/attachments/download/%{V_subdir}/offlineimap_%{version}.orig.tar.gz
+Source0:      https://github.com/jgoerzen/offlineimap/archive/debian/%{V_version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
      With OfflineIMAP, you can read the same mailbox from multiple
@@ -58,12 +58,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
 %track
     prog offlineimap = {
         version   = %{version}
-        url       = http://software.complete.org/software/projects/list_files/offlineimap
-        regex     = offlineimap_(__VER__)\.orig\.tar\.gz
+        url       = https://github.com/jgoerzen/offlineimap/releases
+        regex     = debian/(__VER__)
     }
 
 %prep
-    %setup -q -n offlineimap
+    %setup -q -n offlineimap-debian-%{V_version}
 
 %build
 
