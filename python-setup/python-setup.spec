@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_python         2.7
-%define       V_setuptools     19.6
-%define       V_pip            7.1.2
+%define       V_setuptools     20.2.2
+%define       V_pip            8.0.3
 %define       V_pbr            1.8.1
 %define       V_cython         0.23.4
 
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20160206
+Release:      20160305
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
