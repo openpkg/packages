@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        PGP
 License:      GPL
-Version:      1.4.16
-Release:      20131221
+Version:      1.4.20
+Release:      20160305
 
 #   package options
 %option       with_curl  no
@@ -138,8 +138,6 @@ PreReq:       openldap, openssl
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpg1.1
     mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpgv.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpgv1.1
-    mv  $RPM_BUILD_ROOT%{l_prefix}/man/man7/gnupg.7 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man7/gnupg1.7
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/gnupg \
         $RPM_BUILD_ROOT%{l_prefix}/share/gnupg1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
