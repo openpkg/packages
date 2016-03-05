@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     prog eslint = {
         version   = %{version}
         url       = https://github.com/eslint/eslint/releases
-        regex     = v(\d+\.\d+\.d+)
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
