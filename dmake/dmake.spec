@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 4.12.2.2
+%define       V_dist 4_12_2_2
+
 #   package information
 Name:         dmake
 Summary:      Distributed Make
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Building
 License:      GPL
-Version:      4.11
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20160305
 
 #   list of sources
-Source0:      http://tools.openoffice.org/dmake/dmake_%{version}.zip
+Source0:      https://github.com/mohawk2/dmake/archive/DMAKE_%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
@@ -50,30 +54,25 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog dmake = {
         version   = %{version}
-        url       = http://tools.openoffice.org/dmake/
-        regex     = dmake_(__VER__)\.zip
+        url       = https://github.com/mohawk2/dmake/releases
+        regex     = DMAKE_(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -T -c
-    %{l_prefix}/bin/unzip -q -x %{SOURCE0}
+    %setup -q -n dmake-DMAKE_%{V_dist}
 
 %build
-    ( cd dmake
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --datadir=%{l_prefix}/share/dmake
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --datadir=%{l_prefix}/share/dmake
+    %{l_make} %{l_mflags -O}
 
 %install
-    ( cd dmake
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
