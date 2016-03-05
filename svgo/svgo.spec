@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svgo}
-Release:      20160226
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svgo/svgo-%{V_svgo}-%{V_svgo_snap}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog svgo = {
         version   = %{version}
         url       = https://github.com/svg/svgo/releases
-        regex     = (\d+\.\d+\.d+)
+        regex     = (\d+\.\d+\.\d+)
     }
 
 %prep
