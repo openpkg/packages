@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20151219
+Release:      20160305
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -103,7 +103,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog bash = {
         version   = %{V_base_real}
         url       = ftp://ftp.cwru.edu/pub/bash/
-        regex     = bash-(__VER__)\.tar\.gz
+        regex     = bash-(\d+\.\d+)\.tar\.gz
     }
     prog bash:patches = {
         version   = %{V_base_comp}-%{V_plvl_pad}
