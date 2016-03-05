@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_eslint      2.2.0
-%define       V_eslint_snap 20160304
+%define       V_eslint      2.3.0
+%define       V_eslint_snap 20160305
 
 #   package information
 Name:         eslint
 Summary:      JavaScript Linting Tool
-URL:          https://github.com/nzakas/eslint
+URL:          https://github.com/eslint/eslint
 Vendor:       ESlint
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_eslint}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/eslint/eslint-%{V_eslint}-%{V_eslint_snap}.tar.gz
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 %track
     prog eslint = {
         version   = %{version}
-        url       = https://github.com/bzakas/eslint/tags
-        regex     = (\d+\.\d+\.d+)
+        url       = https://github.com/eslint/eslint/releases
+        regex     = v(\d+\.\d+\.d+)
     }
 
 %prep
