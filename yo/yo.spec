@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_yo}
-Release:      20160226
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yeoman/yo-%{V_yo}-%{V_yo_snap}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog yo = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/yeoman/
-        regex     = yo-(\d+\.\d+\.d+)-(\d+)\.tar\.gz
+        regex     = yo-(\d+\.\d+\.\d+)-(\d+)\.tar\.gz
     }
 
 %prep
