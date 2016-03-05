@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20080419
+Release:      20160305
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
@@ -56,12 +56,14 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog expect:expect = {
+        disabled
         comment   = "rse: 5.44.x was withdrawn and failed to build anyway"
         version   = %{version}
         url       = http://expect.nist.gov/src/
         regex     = expect-(__VER__)\.tar\.gz
     }
     prog expect:tcl = {
+        disabled
         version   = %{V_tcl}
         url       = http://sourceforge.net/projects/tcl/files/
         regex     = tcl(8\.4\.\d+)-src\.tar\.gz
