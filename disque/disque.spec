@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160103
+Release:      20160305
 
 #   list of sources
 Source0:      https://github.com/antirez/disque/archive/%{V_dist}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog disque = {
         version   = %{V_dist}
         url       = https://github.com/antirez/disque/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
