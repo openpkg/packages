@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      1.1.14
-Release:      20150210
+Version:      1.1.15
+Release:      20160305
 
 #   list of sources
 Source0:      https://github.com/miekg/rdup/archive/%{version}.tar.gz
