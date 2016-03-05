@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20090727
+Release:      20160305
 
 #   package options
 %option       with_fsl  yes
@@ -63,6 +63,8 @@ PreReq:       fsl
 
 %track
     prog procmail = {
+        disabled
+        comment   = "site gone"
         version   = %{version}
         url       = ftp://ftp.procmail.org/pub/procmail/
         regex     = procmail-(__VER__)\.tar\.gz
