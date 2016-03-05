@@ -25,14 +25,14 @@
 Name:         libcli
 Summary:      Cisco-style Command Line Interface (CLI) Library
 URL:          http://code.google.com/p/libcli/
-Vendor:       XX
+Vendor:       David Parrish
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
-License:      ??
+License:      LGPL
 Version:      1.9.4
-Release:      20100313
+Release:      20160305
 
 #   list of sources
 Source0:      http://libcli.googlecode.com/files/libcli-%{version}.tar.gz
