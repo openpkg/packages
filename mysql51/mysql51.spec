@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150818
+Release:      20160305
 
 #   package options
 %option       with_server      yes
@@ -88,6 +88,8 @@ Provides:     mysql = %{version}-%{release}
 
 %track
     prog mysql51 = {
+        disabled
+        comment   = "no more new versions available of MySQL 5.1"
         version   = %{V_mysql}
         url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
         regex     = mysql-(__VER__)\.tar\.gz
