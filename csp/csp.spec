@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      0.34
-Release:      20150712
+Release:      20160305
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz
@@ -51,6 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-term, perl-time, perl-sys
 
 %track
     prog csp = {
+        disabled
+        comment   = "site no longer exists"
         version   = %{version}
         url       = ftp://ftp.it.su.se/pub/users/leifj/
         regex     = CSP-(__VER__)\.tar\.gz
