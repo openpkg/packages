@@ -24,7 +24,7 @@
 #   package information
 Name:         mathomatic
 Summary:      Computer Algebra System
-URL:          http://www.mathomatic.com/
+URL:          http://mathomatic.org/
 Vendor:       George Gesslein
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Algorithm
 License:      Open Source
 Version:      16.0.5
-Release:      20121111
+Release:      20160305
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tar.bz2
@@ -50,6 +50,8 @@ PreReq:       readline, ncurses
 
 %track
     prog mathomatic = {
+        disabled
+        comment   = "author passed away"
         version   = %{version}
         url       = http://mathomatic.orgserve.de/math/
         regex     = version.number.is."(__VER__)"
