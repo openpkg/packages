@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Shell
 License:      BSD-style
 Version:      5.2
-Release:      20151219
+Release:      20160305
 
 #   package options
 %option       with_dynamic  no
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog zsh = {
         version   = %{version}
         url       = ftp://ftp.zsh.org/pub/
-        regex     = zsh-(\d+\.\d+\.\d+)\.tar\.bz2
+        regex     = zsh-(\d+\.\d+(?:\.\d+)?)\.tar\.(?:gz|xz)
     }
 
 %prep
