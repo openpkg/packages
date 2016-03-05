@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20160227
+Release:      20160305
 
 #   package options
 %option       with_ajp        no
@@ -111,7 +111,7 @@ PreReq:       lua51
     prog nginx:nginx = {
         version   = %{V_nginx}
         url       = http://nginx.org/en/download.html
-        regex     = nginx-(1\.6\.\d+)\.tar\.gz
+        regex     = nginx-(1\.9\.\d+)\.tar\.gz
     }
     prog nginx:nginx-headmore = {
         version   = %{V_nginx_headmore}
