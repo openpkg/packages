@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_cleancss}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cleancss/cleancss-%{V_cleancss}-%{V_cleancss_snap}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog cleancss = {
         version   = %{version}
         url       = https://github.com/jakubpawlowicz/clean-css/releases
-        regex     = v(\d+\.\d+\.d+)
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
