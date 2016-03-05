@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20160304
+Release:      20160305
 
 #   package options
 %option       with_icu   no
@@ -69,7 +69,7 @@ Provides:     node = %{version}
     prog node4 = {
         version   = %{V_dist}
         url       = https://nodejs.org/download/release/
-        regex     = v(__VER__)/
+        regex     = v(4\.\d+\.\d+)/
     }
 
 %prep
