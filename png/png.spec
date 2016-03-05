@@ -32,10 +32,10 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.6.21
-Release:      20160119
+Release:      20160305
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.xz
 Patch0:       png.patch
 
 #   build information
@@ -57,7 +57,7 @@ PreReq:       zlib
     prog png = {
         version   = %{version}
         url       = http://sourceforge.net/projects/libpng/files/
-        regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = libpng-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
