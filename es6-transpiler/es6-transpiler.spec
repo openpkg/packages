@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_es6_transpiler}
-Release:      20150331
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/es6-transpiler/es6-transpiler-%{V_es6_transpiler_dist}-%{V_es6_transpiler_snap}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     prog es6-transpiler = {
         version   = %{version}
         url       = https://github.com/termi/es6-transpiler/releases
-        regex     = v(\d+\.\d+\.d+)
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
