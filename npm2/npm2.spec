@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     prog npm2:node = {
         version   = %{V_node}
         url       = https://nodejs.org/download/release/
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
