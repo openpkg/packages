@@ -98,8 +98,6 @@ Provides:     gcc::with_gcc = %{with_gcc}
         version   = %{V_full}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
         regex     = gcc-(4\.\d+\.\d+)
-        url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
-        regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
