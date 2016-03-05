@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Perl
 License:      GPL
-Version:      20150815
-Release:      20150815
+Version:      20160302
+Release:      20160305
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/perltidy/Perl-Tidy-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/perltidy/Perl-Tidy-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
