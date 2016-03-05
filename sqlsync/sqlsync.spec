@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080508
+Release:      20160305
 
 #   list of sources
 Source0:      http://silvercoders.com/download/sqlsync-%{V_dist}.tar.bz2
@@ -58,7 +58,7 @@ PreReq:       ODBC
 
 %track
     prog sqlsync = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://silvercoders.com/index.php?page=sqlsync
         regex     = sqlsync-(__VER__)\.tar\.bz2
     }
