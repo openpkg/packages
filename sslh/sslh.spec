@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150516
+Release:      20160305
 
 #   package options
 %option       with_fsl  yes
@@ -67,7 +67,7 @@ PreReq:       fsl
     prog sslh = {
         version   = %{version}
         url       = http://www.rutschle.net/tech/sslh.shtml
-        regex     = sslh-(__VER__)\.tar\.gz
+        regex     = sslh-v(__VER__)\.tar\.gz
     }
 
 %prep
