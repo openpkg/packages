@@ -63,8 +63,6 @@ PreReq:       libiconv
         version   = %{version}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
         regex     = gcc-(4\.7\.\d+)
-        url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
-        regex     = gcc-(4\.7\.\d+)\.tar\.bz2
     }
 
 %prep
