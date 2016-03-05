@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT-style
 Version:      10.73.20160101
-Release:      20160101
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/netpbm/netpbm-%{version}.tar.xz
@@ -53,8 +53,8 @@ PreReq:       tiff, jasper, jpeg, png, zlib
 %track
     prog netpbm = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/netpbm/files/
-        regex     = netpbm-(\d+\.\d+\.\d+)\.tgz
+        url       = http://download.openpkg.org/components/versioned/netpbm/
+        regex     = netpbm-(__VER__)\.tar\.xz
     }
 
 %prep
