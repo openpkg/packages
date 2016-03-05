@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Charset
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090315
+Release:      20160305
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/intltool/%{V_major}/intltool-%{version}.tar.bz2
@@ -57,9 +57,7 @@ PreReq:       perl, perl-xml
 %track
     prog intltool = {
         version   = %{version}
-        url       = http://ftp.gnome.org/pub/GNOME/sources/intltool/
-        regex     = (\d+\.\d+)/
-        url       = http://ftp.gnome.org/pub/GNOME/sources/intltool/__NEWVER__/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/intltool/%{V_major}/
         regex     = intltool-(__VER__)\.tar\.bz2
     }
 
