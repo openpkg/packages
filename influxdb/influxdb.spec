@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %track
     prog influxdb = {
-        version   = %{V_influxdb_snap}
+        version   = %{V_influxdb_base}
         url       = https://influxdata.com/downloads/
         regex     = V(__VER__)
     }
