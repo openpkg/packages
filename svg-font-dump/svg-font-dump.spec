@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svg_font_dump}
-Release:      20151219
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svg-font-dump/svg-font-dump-%{V_svg_font_dump}-%{V_svg_font_dump_snap}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog svg-font-dump = {
         version   = %{version}
         url       = https://github.com/fontello/svg-font-dump/releases
-        regex     = (\d+\.\d+\.d+)
+        regex     = (\d+\.\d+\.\d+)
     }
 
 %prep
