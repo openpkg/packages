@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      3.40
-Release:      20140301
+Release:      20160305
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
@@ -60,6 +60,8 @@ PreReq:       zlib
 
 %track
     prog lout = {
+        disabled
+        comment   = "site is gone"
         version   = %{version}
         url       = ftp://ftp.cs.usyd.edu.au/jeff/lout/
         regex     = lout-(__VER__)\.tar\.gz
