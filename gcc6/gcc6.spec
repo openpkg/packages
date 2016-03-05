@@ -99,8 +99,6 @@ Provides:     gcc::with_gcc = %{with_gcc}
         version   = %{V_full}-%{V_snap}
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
         regex     = (%{V_full}-\d{8})
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
-        regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
     }
 
 %prep
