@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      16.0.0
-Release:      20150829
+Version:      16.1.2
+Release:      20160305
 
 #   list of sources
-Source0:      https://common-lisp.net/project/ecl/files/ecl-%{version}.tgz
+Source0:      https://common-lisp.net/project/ecl/files/release/%{version}/ecl-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
