@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      4.6
-Release:      20120603
+Release:      20160305
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/idutils/idutils-%{version}.tar.xz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog idutils = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/idutils/
-        regex     = idutils-(__VER__)\.tar\.gz
+        regex     = idutils-(__VER__)\.tar\.xz
     }
 
 %prep
