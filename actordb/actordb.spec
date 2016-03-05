@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.10.15
-%define       V_dist  20160304
+%define       V_dist  20160305
 
 #   package information
 Name:         actordb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      %{V_opkg}
-Release:      20160304
+Release:      20160305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/actordb/actordb-%{V_dist}.tar.xz
@@ -60,10 +60,15 @@ PreReq:       OpenPKG, openpkg >= 20140101
     over MySQL protocol and Thrift.
 
 %track
-    prog actordb = {
+    prog actordb:release = {
         version   = %{V_opkg}
         url       = http://www.actordb.com/downloads.html
         regex     = /(__VER__)\.tar\.gz
+    }
+    prog actordb:snapshot = {
+        version   = %{V_dist}
+        url       = http://download.openpkg.org/components/versioned/actordb/
+        regex     = actordb-(__VER__)\.tar\.xz
     }
 
 %prep
