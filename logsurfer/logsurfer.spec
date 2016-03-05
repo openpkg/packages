@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Logfile
 License:      MIT
-Version:      1.7
-Release:      20080101
+Version:      1.8
+Release:      20160305
 
 #   list of sources
-Source0:      http://kerryt.orcon.net.nz/logsurfer+-%{version}.tar.gz
+Source0:      http://www.crypt.gen.nz/logsurfer/logsurfer-%{version}.tar.gz
 Source1:      logsurfer.conf
 Patch0:       logsurfer.patch
 
@@ -49,11 +49,11 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog logsurfer = {
         version   = %{version}
         url       = http://www.crypt.gen.nz/logsurfer/
-        regex     = logsurfer\+-(__VER__)\.tar\.gz
+        regex     = logsurfer-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n logsurfer+-%{version}
+    %setup -q
     %patch -p0
 
 %build
