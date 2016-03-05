@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20151219
+Release:      20160305
 
 #   list of sources
 Source0:      http://www.fossil-scm.org/download/fossil-src-%{V_dist}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       openssl
     prog fossil = {
         version   = %{V_dist}
         url       = http://www.fossil-scm.org/download.html
-        regex     = fossil-src-(\d+)\.tar\.gz
+        regex     = fossil-src-(__VER__)\.tar\.gz
     }
 
 %prep
