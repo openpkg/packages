@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.65
-%define       V_dist   3.65
-%define       V_subdir 3.65
+%define       V_opkg   3.66
+%define       V_dist   3.66
+%define       V_subdir 3.66
 
 #   package information
 Name:         data-isocodes
@@ -37,14 +37,14 @@ Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20160227
+Release:      20160305
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.orig.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This data collection packages provides data files for:
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog data-isocodes = {
         version   = %{V_dist}
         url       = http://ftp.debian.org/debian/pool/main/i/iso-codes/
-        regex     = iso-codes_(__VER__)(\.orig)?\.tar\.bz2
+        regex     = iso-codes_(__VER__)(\.orig)?\.tar\.xz
     }
 
 %prep
