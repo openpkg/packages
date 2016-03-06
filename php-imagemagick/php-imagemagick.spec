@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      %{V_opkg}
-Release:      20141008
+Release:      20160306
 
 #   package options
 %option       with_apache  yes
@@ -63,7 +63,7 @@ PreReq:       apache, apache-php
     prog php-imagemagick = {
         version   = %{V_dist}
         url       = http://www.magickwand.org/download/php/
-        regex     = MagickWandForPHP-(\d+(\.\d+)+)\.tar\.bz2
+        regex     = MagickWandForPHP-(\d+(\.\d+)+-\d+)\.tar\.bz2
     }
 
 %prep
