@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      3.3.0
-Release:      20150103
+Release:      20160306
 
 #   list of sources
 Source0:      https://github.com/basdenooijer/solarium/archive/%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog solarium = {
         version   = %{version}
         url       = https://github.com/basdenooijer/solarium/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
