@@ -34,7 +34,7 @@
 %define       V_tie_persistent             1.00
 %define       V_sort_key                   1.33
 %define       V_sort_key_radix             0.14
-%define       V_sort_naturally             1.02
+%define       V_sort_naturally             1.03
 %define       V_sort_tree                  1.09
 %define       V_sort_versions              1.5
 %define       V_tree                       1.01
@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20151216
+Release:      20160306
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -81,7 +81,7 @@ Source6:      http://www.cpan.org/authors/id/D/DS/DSKOLL/IO-stringy-%{V_io_strin
 Source7:      http://www.cpan.org/authors/id/C/CH/CHORNY/Tie-IxHash-%{V_tie_ixhash}.tar.gz
 Source8:      http://www.cpan.org/authors/id/S/SA/SALVA/Sort-Key-%{V_sort_key}.tar.gz
 Source9:      http://www.cpan.org/authors/id/S/SA/SALVA/Sort-Key-Radix-%{V_sort_key_radix}.tar.gz
-Source10:     http://www.cpan.org/authors/id/S/SB/SBURKE/Sort-Naturally-%{V_sort_naturally}.tar.gz
+Source10:     http://www.cpan.org/authors/id/B/BI/BINGOS/Sort-Naturally-%{V_sort_naturally}.tar.gz
 Source11:     http://www.cpan.org/authors/id/B/BR/BRYCE/Sort-Tree-%{V_sort_tree}.tar.gz
 Source12:     http://www.cpan.org/authors/id/E/ED/EDAVIS/Sort-Versions-%{V_sort_versions}.tar.gz
 Source13:     http://www.cpan.org/authors/id/M/MI/MIROD/Tree-XPathEngine-%{V_tree_xpathengine}.tar.gz
@@ -202,7 +202,7 @@ PreReq:       perl-module
     }
     prog perl-ds:Sort-Naturally = {
         version   = %{V_sort_naturally}
-        url       = http://www.cpan.org/authors/id/S/SB/SBURKE/
+        url       = http://www.cpan.org/authors/id/B/BI/BINGOS/
         regex     = Sort-Naturally-(__VER__)\.tar\.gz
     }
     prog perl-ds:Sort-Tree = {
