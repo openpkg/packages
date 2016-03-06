@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_golog_base  20150711
-%define       V_golog_snap  20150711
+%define       V_golog_base  20160306
+%define       V_golog_snap  20160306
 
 #   package information
 Name:         golog
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_golog_base}
-Release:      20150711
+Release:      20160306
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/golog/golog-%{V_golog_snap}.tar.xz
@@ -52,8 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog golog = {
         version   = %{V_golog_snap}
-        url       = https://github.com/mndrix/golog
-        regex     = v(__VER__)\.tar\.gz
+        url       = http://download.openpkg.org/components/versioned/golog/
+        regex     = golog-(__VER__)\.tar\.xz
     }
 
 %prep
