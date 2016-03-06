@@ -32,15 +32,18 @@ Class:        PLUS
 Group:        Web
 License:      ASL
 Version:      1.12
-Release:      20160216
+Release:      20160306
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tika/tika-app-%{version}.jar
-Source1:      tika.sh
+Source1:      http://www.apache.org/dist/tika/tika-server-%{version}.jar
+Source2:      tika.sh
+Source3:      tika-server.sh
+Source4:      rc.tika
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     The Apache Tika toolkit detects and extracts metadata and structured
@@ -62,18 +65,32 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/tika
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/tika \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tika/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tika/run
 
     #   install command-line interface
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE tika.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/tika
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE tika-server.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/tika-server
 
     #   install toolkit
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+    %{l_shtool} install -c -m 644 \
         %{SOURCE0} $RPM_BUILD_ROOT%{l_prefix}/lib/tika/tika.jar
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE1} $RPM_BUILD_ROOT%{l_prefix}/lib/tika/tika-server.jar
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.tika} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/tika/*'
 
 %files -f files
 
