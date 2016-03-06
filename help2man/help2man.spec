@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      1.46.6
-Release:      20150426
+Version:      1.47.3
+Release:      20160306
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/help2man/help2man-%{version}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       gettext, perl, texinfo
     prog help2man = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/help2man/
-        regex     = help2man-(__VER__)\.tar\.gz
+        regex     = help2man-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
