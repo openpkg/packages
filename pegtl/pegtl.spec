@@ -24,18 +24,18 @@
 #   package information
 Name:         pegtl
 Summary:      Parsing Expression Grammar (PEG) Template Library
-URL:          http://code.google.com/p/pegtl/
+URL:          https://github.com/colinh/pegtl
 Vendor:       Dr. Colin Hirsch
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      0.32
-Release:      20121223
+Version:      1.2.2
+Release:      20160306
 
 #   list of sources
-Source0:      http://pegtl.googlecode.com/files/pegtl-%{version}.tgz
+Source0:      https://github.com/ColinH/PEGTL/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -54,19 +54,19 @@ PreReq:       OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 %track
     prog pegtl = {
         version   = %{version}
-        url       = http://code.google.com/p/pegtl/
-        regex     = pegtl-(__VER__)\.tgz
+        url       = https://github.com/ColinH/PEGTL/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n PEGTL-%{version}
 
 %build
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include
-    cp -rp include/* $RPM_BUILD_ROOT%{l_prefix}/include/
+    cp -rp pegtl.hh pegtl $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
