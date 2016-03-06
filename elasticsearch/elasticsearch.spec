@@ -107,6 +107,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/db
 
     #   install program components
+    rm -f bin/*.bat
     cp -r * \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/
 
