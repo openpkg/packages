@@ -25,7 +25,8 @@
 %define       V_opkg        2.2.0
 %define       V_dist        2.2.0
 %define       V_httpbasic   1.5.1
-%define       V_sql         2.1.1
+%define       V_sql         2.2.0
+%define       V_dejavu      0.2.0
 
 #   package information
 Name:         elasticsearch
@@ -38,20 +39,21 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20160306
 
 #   list of sources
 Source0:      https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/%{V_dist}/elasticsearch-%{V_dist}.tar.gz
 Source1:      https://github.com/Asquera/elasticsearch-http-basic/releases/download/v%{V_httpbasic}/elasticsearch-http-basic-%{V_httpbasic}.jar
 Source2:      https://github.com/NLPchina/elasticsearch-sql/releases/download/%{V_sql}/elasticsearch-sql-%{V_sql}.zip
-Source3:      rc.elasticsearch
-Source4:      elasticsearch.yml
-Source5:      logging.yml
+Source3:      https://github.com/appbaseio/dejaVu/archive/v%{V_dejavu}.tar.gz
+Source4:      rc.elasticsearch
+Source5:      elasticsearch.yml
+Source6:      logging.yml
 Patch0:       elasticsearch.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, infozip
-PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, apg, curl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
 
 %description
     Elasticsearch is a powerful distributed RESTful Indexing and Search
@@ -73,6 +75,11 @@ PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, apg, curl
         url       = https://github.com/NLPchina/elasticsearch-sql/releases
         regex     = elasticsearch-sql-(__VER__)\.zip
     }
+    prog elasticsearch:dejavu = {
+        version   = %{V_dejavu}
+        url       = https://github.com/appbaseio/dejaVu/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n elasticsearch-%{V_dist}
@@ -93,7 +100,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, apg, curl
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/mapper-attachments \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejavu \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/tmp \
@@ -118,6 +125,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, apg, curl
     %{l_shtool} install -c -m 644 \
         %{SOURCE elasticsearch-sql-%{V_sql}.zip} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE v%{V_dejavu}.tar.gz} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejavu/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
