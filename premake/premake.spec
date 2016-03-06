@@ -21,21 +21,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  4.4b5
+%define       V_dist  4.4-beta5
+
 #   package information
 Name:         premake
 Summary:      Build-Specification Generator
-URL:          http://industriousone.com/premake
+URL:          http://premake.github.io/
 Vendor:       Jason Perkins
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      4.3
-Release:      20101117
+Version:      %{V_opkg}
+Release:      20160306
 
 #   list of sources
-Source0:      http://download.sourceforge.net/premake/premake-%{version}-src.zip
+Source0:      http://download.sourceforge.net/premake/premake-%{V_dist}-src.zip
 Patch0:       premake.patch
 
 #   build information
@@ -51,14 +55,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog premake = {
-        version   = %{version}
-        url       = http://industriousone.com/premake/download
-        regex     = premake-(\d+\.\d+(?:\.\d+)?)-src\.zip
+        version   = %{V_dist}
+        url       = http://premake.github.io/download.html
+        regex     = premake-(\d+\.\d+(?:\.\d+)?(-beta\d+)?)-src\.zip
     }
 
 %prep
-    %setup -q -T -c
-    ( cd .. && unzip -q -x %{SOURCE0} ) || exit $?
+    %setup -q -n premake-%{V_dist}
     %patch -p0
 
 %build

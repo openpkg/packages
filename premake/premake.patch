@@ -1,25 +1,27 @@
 Index: build/gmake.unix/Premake4.make
---- build/gmake.unix/Premake4.make.orig	2010-03-03 16:44:18.000000000 +0100
-+++ build/gmake.unix/Premake4.make	2010-03-04 17:15:04.000000000 +0100
-@@ -28,8 +28,8 @@
-   CPPFLAGS  += -MMD -MP $(DEFINES) $(INCLUDES)
-   CFLAGS    += $(CPPFLAGS) $(ARCH) -Wall -Os
-   CXXFLAGS  += $(CFLAGS) 
--  LDFLAGS   += -s -rdynamic
--  LIBS      += -lm -ldl
-+  LDFLAGS   += 
-+  LIBS      += -lm
-   RESFLAGS  += $(DEFINES) $(INCLUDES) 
-   LDDEPS    += 
-   LINKCMD    = $(CC) -o $(TARGET) $(OBJECTS) $(LDFLAGS) $(RESOURCES) $(ARCH) $(LIBS)
-@@ -50,8 +50,8 @@
-   CPPFLAGS  += -MMD -MP $(DEFINES) $(INCLUDES)
-   CFLAGS    += $(CPPFLAGS) $(ARCH) -Wall -g
-   CXXFLAGS  += $(CFLAGS) 
--  LDFLAGS   += -rdynamic
--  LIBS      += -lm -ldl
-+  LDFLAGS   +=
-+  LIBS      += -lm
-   RESFLAGS  += $(DEFINES) $(INCLUDES) 
-   LDDEPS    += 
-   LINKCMD    = $(CC) -o $(TARGET) $(OBJECTS) $(LDFLAGS) $(RESOURCES) $(ARCH) $(LIBS)
+--- build/gmake.unix/Premake4.make.orig	2016-03-06 23:42:40.972554000 +0100
++++ build/gmake.unix/Premake4.make	2016-03-06 23:43:19.832610218 +0100
+@@ -29,9 +29,9 @@
+   ALL_CFLAGS    += $(CFLAGS) $(ALL_CPPFLAGS) $(ARCH) -Wall -Wextra -Os
+   ALL_CXXFLAGS  += $(CXXFLAGS) $(ALL_CFLAGS)
+   ALL_RESFLAGS  += $(RESFLAGS) $(DEFINES) $(INCLUDES)
+-  ALL_LDFLAGS   += $(LDFLAGS) -L. -s -rdynamic
++  ALL_LDFLAGS   += $(LDFLAGS) -L.
+   LDDEPS    +=
+-  LIBS      += $(LDDEPS) -lm -ldl
++  LIBS      += $(LDDEPS) -lm
+   LINKCMD    = $(CC) -o $(TARGET) $(OBJECTS) $(RESOURCES) $(ARCH) $(ALL_LDFLAGS) $(LIBS)
+   define PREBUILDCMDS
+   endef
+@@ -51,9 +51,9 @@
+   ALL_CFLAGS    += $(CFLAGS) $(ALL_CPPFLAGS) $(ARCH) -Wall -Wextra -g
+   ALL_CXXFLAGS  += $(CXXFLAGS) $(ALL_CFLAGS)
+   ALL_RESFLAGS  += $(RESFLAGS) $(DEFINES) $(INCLUDES)
+-  ALL_LDFLAGS   += $(LDFLAGS) -L. -rdynamic
++  ALL_LDFLAGS   += $(LDFLAGS) -L.
+   LDDEPS    +=
+-  LIBS      += $(LDDEPS) -lm -ldl
++  LIBS      += $(LDDEPS) -lm
+   LINKCMD    = $(CC) -o $(TARGET) $(OBJECTS) $(RESOURCES) $(ARCH) $(ALL_LDFLAGS) $(LIBS)
+   define PREBUILDCMDS
+   endef
