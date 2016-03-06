@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      Lucent Public License, BSD
 Version:      20140306
-Release:      20150823
+Release:      20160306
 
 #   list of sources
 Source0:      https://plan9port.googlecode.com/files/plan9port-%{version}.tgz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog plan9 = {
         version   = %{version}
-        url       = https://code.google.com/p/plan9port/downloads/list
+        url       = https://code.google.com/archive/p/plan9port/downloads
         regex     = plan9port-(__VER__)\.tgz
     }
 
