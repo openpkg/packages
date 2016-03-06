@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      BSD
-Version:      3.2.1
-Release:      20160228
+Version:      3.2.2
+Release:      20160306
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/supervisor/supervisor-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source2:      supervisord.conf
 Patch0:       supervisord.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-www, python-setup, python-xml
 PreReq:       python, python-www, python-setup, python-xml
 
@@ -55,7 +55,7 @@ PreReq:       python, python-www, python-setup, python-xml
     prog supervisord = {
         version   = %{version}
         url       = http://pypi.python.org/pypi/supervisor/
-        regex     = supervisord-(__VER__)\.tar\.gz
+        regex     = supervisor-(__VER__)\.tar\.gz
     }
 
 %prep
