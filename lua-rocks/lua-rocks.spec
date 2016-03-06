@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_luarocks}
-Release:      20160110
+Release:      20160306
 
 #   list of sources
 Source0:      http://luarocks.org/releases/luarocks-%{V_luarocks}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       lua, curl, openssl
     prog lua-rocks = {
         version   = %{V_luarocks}
         url       = http://luarocks.org/releases/
-        regex     = luarocks-(__VER__)\.tar\.gz
+        regex     = luarocks-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
