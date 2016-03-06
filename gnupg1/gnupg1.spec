@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        PGP
 License:      GPL
 Version:      1.4.20
-Release:      20160305
+Release:      20160307
 
 #   package options
 %option       with_curl  no
@@ -70,7 +70,7 @@ PreReq:       openldap, openssl
     prog gnupg1 = {
         version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/gnupg/
-        regex     = gnupg-(1\.__VER__)\.tar\.(gz|bz2)
+        regex     = gnupg-(1\.\d+\.\d+)\.tar\.(?:gz|bz2)
     }
 
 %prep
