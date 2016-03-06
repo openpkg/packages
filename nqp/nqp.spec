@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20160224
+Release:      20160306
 
 #   package options
 %option       with_parrot  no
@@ -74,7 +74,7 @@ AutoReqProv:  no
     prog nqp = {
         version   = %{V_dist}
         url       = https://github.com/perl6/nqp/releases
-        regex     = nqp-(__VER__)\.tar\.gz
+        regex     = (\d+\.\d+)\.tar\.gz
     }
 
 %prep
