@@ -90,6 +90,13 @@ PreReq:       apache-php::with_gd = yes
     chmod -R u+w .
 
 %build
+    rm -f "images/lenny face.jpg"
+    rm -f "installer/fonts/FreeSans - CREDITS"
+    rm -f "installer/fonts/UnBatang - Korean.ttf.txt"
+    rm -f "installer/fonts/fireflysung - Chinese.ttf.txt"
+    rm -f "installer/fonts/DejaVuSans - CREDITS"
+    rm -f "installer/fonts/TlwgTypist - Thai.ttf.txt"
+    rm -f "installer/fonts/migmix-1p-regular - Japanese.ttf.txt"
 
 %install
     #   create installation hierarchy
