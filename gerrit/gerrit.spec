@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_gerrit}
-Release:      20160305
+Release:      20160306
 
 #   package source
 Source0:      http://gerrit-releases.storage.googleapis.com/gerrit-%{V_gerrit}.war
@@ -63,8 +63,8 @@ PreReq:       java, JAVA-JDK
 %track
     prog gerrit:gerrit = {
         version   = %{V_gerrit}
-        url       = http://gerrit-releases.storage.googleapis.com/index.html
-        regex     = gerrit-(__VER__)\.war
+        url       = https://gerrit.googlesource.com/gerrit/
+        regex     = v(\d+\.\d+(?:\.\d+)?)
     }
     prog gerrit:bouncycastle = {
         version   = %{V_bouncycastle}
