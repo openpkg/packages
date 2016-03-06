@@ -24,7 +24,7 @@
 #   package information
 Name:         eotutils
 Summary:      Embedded OpenType Utilities
-URL:          http://www.w3.org/Tools/eot-utils/
+URL:          https://www.w3.org/Tools/eot-utils/
 Vendor:       Bert Bos
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Typesetting
 License:      BSD-style
 Version:      1.1
-Release:      20140830
+Release:      20160306
 
 #   list of sources
-Source0:      http://www.w3.org/Tools/eot-utils/eot-utilities-%{version}.tar.gz
+Source0:      https://www.w3.org/Tools/eot-utils/eot-utilities-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -52,8 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog eotutils = {
         version   = %{version}
-        url       = http://www.w3.org/Tools/eot-utils/
-        regex     = eotutils-(__VER__)\.tar\.gz
+        url       = https://www.w3.org/Tools/eot-utils/
+        regex     = eot-utilities-(__VER__)\.tar\.gz
     }
 
 %prep
