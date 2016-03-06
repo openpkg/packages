@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20160307
 
 #   package options
 %option       with_perl   no
@@ -72,7 +72,7 @@ PreReq:       perl
     prog imagemagick = {
         version   = %{V_dist}
         url       = ftp://ftp.imagemagick.org/pub/ImageMagick/
-        regex     = ImageMagick-(\d+\.\d+\.\d+(-\d+)?)\.tar\.(bz2|gz)
+        regex     = ImageMagick-(\d+\.\d+\.\d+(-\d+)?)\.tar\.bz2
     }
 
 %prep
