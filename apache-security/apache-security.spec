@@ -24,7 +24,7 @@
 #   package version
 %define       V_major  2.8
 %define       V_minor  0
-%define       V_rules  2.2.9
+%define       V_rules  3.0.0
 
 #   package information
 Name:         apache-security
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20150112
+Release:      20160306
 
 #   list of sources
 Source0:      https://github.com/SpiderLabs/ModSecurity/releases/download/v%{V_major}.%{V_minor}/modsecurity-%{V_major}.%{V_minor}.tar.gz
@@ -69,7 +69,7 @@ PreReq:       apache, apr, libxml, pcre, curl, lua51
 %prep
     %setup -q -n modsecurity-%{V_major}.%{V_minor}
     %setup -q -n modsecurity-%{V_major}.%{V_minor} -T -D -a 1
-    mv owasp-modsecurity-crs-2.2.9 rules
+    mv owasp-modsecurity-crs-* rules
     %patch -p0
 
 %build
