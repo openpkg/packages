@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20150522
+Release:      20160306
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd82-static.tar.gz
@@ -63,8 +63,8 @@ Provides:     prince = %{version}
 %track
     prog prince9 = {
         version   = %{V_linux}
-        url       = http://www.princexml.com/download/
-        regex     = prince-(__VER__)-linux-static\.tar\.gz
+        url       = http://www.princexml.com/download/9.0/
+        regex     = prince-(__VER__)-linux-static
     }
 
 %prep
