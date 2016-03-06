@@ -45,7 +45,7 @@ Release:      20160306
 Source0:      https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/%{V_dist}/elasticsearch-%{V_dist}.tar.gz
 Source1:      https://github.com/Asquera/elasticsearch-http-basic/releases/download/v%{V_httpbasic}/elasticsearch-http-basic-%{V_httpbasic}.jar
 Source2:      https://github.com/NLPchina/elasticsearch-sql/releases/download/%{V_sql}/elasticsearch-sql-%{V_sql}.zip
-Source3:      https://github.com/appbaseio/dejaVu/archive/v%{V_dejavu}.tar.gz
+Source3:      https://github.com/appbaseio/dejaVu/archive/v%{V_dejavu}.zip
 Source4:      rc.elasticsearch
 Source5:      elasticsearch.yml
 Source6:      logging.yml
@@ -127,7 +127,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
         %{SOURCE elasticsearch-sql-%{V_sql}.zip} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql/
     %{l_shtool} install -c -m 644 \
-        %{SOURCE v%{V_dejavu}.tar.gz} \
+        %{SOURCE v%{V_dejavu}.zip} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejaVu/
 
     #   install default configuration
