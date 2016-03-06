@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cassandra}
-Release:      20160228
+Release:      20160306
 
 #   list of sources
 Source0:      http://www.apache.org/dist/cassandra/%{V_cassandra}/apache-cassandra-%{V_cassandra}-bin.tar.gz
@@ -70,7 +70,7 @@ PreReq:       libev
     prog cassandra:cassandra-driver = {
         version   = %{V_cassandra_driver}
         url       = https://pypi.python.org/pypi/cassandra-driver
-        regex     = cassandra-driver/(\d+\.\d+\.\d+)
+        regex     = "/pypi/cassandra-driver/(\d+\.\d+\.\d+)">
     }
 
 %prep
