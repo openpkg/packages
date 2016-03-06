@@ -24,19 +24,18 @@
 #   package information
 Name:         pdf2djvu
 Summary:      PDF to DjVu Conversion
-URL:          http://code.google.com/p/pdf2djvu/
+URL:          https://jwilk.net/software/pdf2djvu
 Vendor:       Jakub Wilk
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.7.17
-Release:      20130531
+Version:      0.9.4
+Release:      20160306
 
 #   list of sources
-Source0:      http://pdf2djvu.googlecode.com/files/pdf2djvu_%{version}.tar.gz
-Patch0:       pdf2djvu.patch
+Source0:      https://bitbucket.org/jwilk/pdf2djvu/downloads/pdf2djvu-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
@@ -52,13 +51,12 @@ PreReq:       poppler, djvulibre, pstreams
 %track
     prog pdf2djvu = {
         version   = %{version}
-        url       = http://code.google.com/p/pdf2djvu/downloads/list
-        regex     = pdf2djvu_(__VER__)\.tar\.gz
+        url       = https://jwilk.net/software/pdf2djvu
+        regex     = pdf2djvu_(__VER__)\.tar\.xz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
