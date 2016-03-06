@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.3
-%define       V_dist 1_3
+%define       V_opkg 2.0.0
+%define       V_dist 2.0.0
 
 #   package information
 Name:         openjpeg
@@ -36,14 +36,13 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20100110
+Release:      20160306
 
 #   list of sources
-Source0:      http://openjpeg.googlecode.com/files/openjpeg_v%{V_dist}.tar.gz
-Patch0:       openjpeg.patch
+Source0:      https://openjpeg.googlecode.com/files/openjpeg-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cmake
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -54,30 +53,33 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog openjpeg = {
         version   = %{version}
-        url       = http://code.google.com/p/openjpeg/downloads/list
-        regex     = openjpeg_v(__VER__)\.tar\.gz
+        url       = https://code.google.com/p/openjpeg/downloads/list
+        regex     = openjpeg-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n OpenJPEG_v%{V_dist}
-    %patch -p0
+    %setup -q
 
 %build
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        COMPILERFLAGS="%{l_cflags -O} -std=c99" \
-        libopenjpeg.a
+    DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DBUILD_SHARED_LIBS=false \
+        -DBUILD_THIRDPARTY=false \
+        -DOPENJPEG_INSTALL_INCLUDE_DIR=%{l_prefix}/include \
+        -DOPENJPEG_INSTALL_SHARE_DIR=%{l_prefix}/share/openjpeg \
+        -DOPENJPEG_INSTALL_MAN_DIR=%{l_prefix}/man \
+        -DOPENJPEG_INSTALL_DOC_DIR=%{l_prefix}/share/openjpeg/doc \
+        .
+    %{l_make} %{l_mflags}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/include
-    %{l_shtool} install -c -m 644 \
-        libopenjpeg/openjpeg.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/
-    %{l_shtool} install -c -m 644 \
-        libopenjpeg.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
