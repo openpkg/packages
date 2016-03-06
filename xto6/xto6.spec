@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_xto6}
-Release:      20160305
+Release:      20160307
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/xto6/xto6-%{V_xto6_dist}-%{V_xto6_snap}.tar.gz
@@ -51,9 +51,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
 
 %track
     prog xto6 = {
-        version   = %{version}
-        url       = https://github.com/mohebifar/xto6/releases
-        regex     = v(\d+\.\d+\.\d+)
+        version   = %{V_xto6_dist}-%{V_xto6-snap}
+        url       = http://download.openpkg.org/components/versioned/xto6/
+        regex     = xto6-(.+?-\d+\.\d+\.\d+)\.tar.gz
     }
 
 %prep
