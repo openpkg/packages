@@ -100,7 +100,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejavu \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejaVu \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/tmp \
@@ -128,7 +128,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql/
     %{l_shtool} install -c -m 644 \
         %{SOURCE v%{V_dejavu}.tar.gz} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejavu/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejaVu/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
