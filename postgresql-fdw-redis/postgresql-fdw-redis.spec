@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      9.5.20160227
-Release:      20160227
+Release:      20160306
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql/redis_fdw-%{version}.tar.xz
@@ -52,7 +52,7 @@ PreReq:       postgresql, redis-libs
     prog postgresql-fdw-redis = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/postgresql/
-        regex     = redis_fdw-(__VER__)\.tar\.gz
+        regex     = redis_fdw-(__VER__)\.tar\.xz
     }
 
 %prep
