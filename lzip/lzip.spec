@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  1.18rc1
+%define       V_dist  1.18-rc1
+
 #   package information
 Name:         lzip
 Summary:      LZMA Compression Tool
@@ -31,15 +35,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.17
-Release:      20150828
+Version:      %{V_opkg}
+Release:      20160306
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Lzip is a lossless file compressor based on the LZMA
@@ -54,13 +58,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog lzip = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://download.savannah.gnu.org/releases/lzip/
-        regex     = lzip-(\d+\.\d+(?:\.\d+))\.tar\.gz
+        regex     = lzip-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n lzip-%{V_dist}
 
 %build
     CC="%{l_cc}" \
