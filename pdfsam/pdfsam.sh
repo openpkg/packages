@@ -1,6 +1,6 @@
 #!/bin/sh
 
-classpath=""
+classpath="@l_prefix@/lib/pdfsam"
 for jar in @l_prefix@/lib/pdfsam/*.jar; do
     if [ ".$classpath" != . ]; then
         classpath="${classpath}:"
@@ -11,6 +11,11 @@ done
 exec @l_prefix@/bin/java \
     -Vsun-jdk \
     -classpath "$classpath" \
-    org.pdfsam.console.ConsoleClient \
+    -Dapp.name="pdfsam" \
+    -Dapp.pid="$$" \
+    -Dapp.repo="@l_prefix@/lib/pdfsam" \
+    -Dapp.home="@l_prefix@/lib/pdfsam" \
+    -Dbasedir="@l_prefix@/lib/pdfsam" \
+    org.pdfsam.community.App \
     ${1+"$@"}
 

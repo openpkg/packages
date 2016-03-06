@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.2.4
-%define       V_dist 2.2.4
+%define       V_opkg 3.0.2
+%define       V_dist 3.0.2.RELEASE
 
 #   package information
 Name:         pdfsam
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_opkg}
-Release:      20140626
+Release:      20160306
 
 #   list of sources
-Source0:      http://download.sourceforge.net/pdfsam/pdfsam-%{V_dist}-out.zip
+Source0:      http://download.sourceforge.net/pdfsam/pdfsam-%{V_dist}-bin.zip
 Source1:      pdfsam.sh
 
 #   build information
@@ -58,12 +58,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog pdfsam = {
         version   = %{V_dist}
         url       = http://sourceforge.net/projects/pdfsam/files/
-        regex     = pdfsam-(__VER__)-out\.zip
+        regex     = PDFsam-(__VER__)-bin\.zip
     }
 
 %prep
-    %setup -q -T -c
-    unzip -q -x %{SOURCE0}
+    %setup -q -n pdfsam-%{V_dist}
 
 %build
 
@@ -72,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pdfsam
     %{l_shtool} install -c -m 644 \
-        *.jar lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/lib/pdfsam/
+        etc/* *.jar $RPM_BUILD_ROOT%{l_prefix}/lib/pdfsam/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE pdfsam.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/pdfsam
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
