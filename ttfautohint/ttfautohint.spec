@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      1.5
-Release:      20160125
+Release:      20160306
 
 #   list of sources
 Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/ttfautohint-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       freetype, harfbuzz
     prog ttfautohint = {
         version   = %{version}
         url       = http://download.savannah.gnu.org/releases/freetype/
-        regex     = ttfautohint-(__VER__)\.tar\.gz
+        regex     = ttfautohint-(\d+\.(?!0)\d+)\.tar\.gz
     }
 
 %prep
