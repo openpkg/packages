@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.6.0
-Release:      20150516
+Release:      20160306
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/pipeviewer/pv-%{version}.tar.bz2
 Patch0:       pv.patch
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog pv = {
         version   = %{version}
         url       = http://sourceforge.net/projects/pipeviewer/files/
-        regex     = pv-(__VER__)\.tar\.gz
+        regex     = pv-(__VER__)\.tar\.bz2
     }
 
 %prep
