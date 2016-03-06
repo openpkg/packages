@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      0.9.5
-Release:      20150828
+Version:      0.9.7
+Release:      20160306
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/pinentry/pinentry-%{version}.tar.bz2
-Patch0:       pinentry.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -59,7 +58,6 @@ PreReq:       ncurses, libiconv
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
