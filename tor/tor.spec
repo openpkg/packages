@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20151211
+Release:      20160306
 
 #   list of sources
 Source0:      https://dist.torproject.org/tor-%{V_dist}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       openssl, openssl::with_threads = yes, libevent, zlib
     prog tor = {
         version   = %{V_dist}
         url       = https://dist.torproject.org/
-        regex     = tor-(\d+\.\d+(\.\d+)*(-(alpha|beta|rc))?)\.tar\.gz
+        regex     = tor-(\d+\.\d+(?:\.\d+)*)\.tar\.gz
     }
 
 %prep
