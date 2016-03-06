@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      GPL
 Version:      0.5.20150702
-Release:      20160305
+Release:      20160306
 
 #   list of sources
 Source0:      https://github.com/fontforge/libspiro/archive/%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog libspiro = {
         version   = %{version}
         url       = https://github.com/fontforge/libspiro/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
