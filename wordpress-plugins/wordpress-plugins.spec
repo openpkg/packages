@@ -366,6 +366,8 @@ PreReq:       apache-php::with_mhash = yes
     %setup -q -T -D -a 38
 
 %build
+    rm -f "download-manager/assets/file-type-icons/summer_download copy.png"
+    rm -f "download-manager/assets/images/download-manager-16 copy.png"
 
 %install
     #   install plugins
