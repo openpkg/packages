@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libreplan    1.4.0
+%define       V_libreplan    1.4.1
 %define       V_jdbc_pgsql   9.4.1208
 
 #   package information
@@ -36,11 +36,11 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      %{V_libreplan}
-Release:      20160305
+Release:      20160306
 
 #   list of sources
 Source0:      http://download.sourceforge.net/libreplan/libreplan_%{V_libreplan}.war
-Source1:      http://download.sourceforge.net/libreplan/install_%{V_libreplan}.sql
+Source1:      http://download.sourceforge.net/libreplan/%{V_libreplan}.sql
 Source2:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jar
 Source3:      libreplan.xml
 Source4:      libreplan-setup.sh
@@ -61,7 +61,7 @@ PreReq:       postgresql
 %track
     prog libreplan = {
         version   = %{version}
-        url       = http://www.libreplan.com/download/
+        url       = https://sourceforge.net/projects/libreplan/files/LibrePlan/
         regex     = libreplan_(__VER__)\.tar\.gz
     }
     prog libreplan:jdbc-pgsql = {
