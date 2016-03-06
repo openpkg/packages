@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      LGPL
-Version:      0.23.4
-Release:      20151219
+Version:      0.24.0
+Release:      20160306
 
 #   list of sources
 Source0:      https://github.com/libgit2/libgit2/archive/v%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog libgit2 = {
         version   = %{version}
         url       = https://github.com/libgit2/libgit2/releases
-        regex     = libgit2-(__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
