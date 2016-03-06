@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      0.8.1
-Release:      20140830
+Release:      20160306
 
 #   list of sources
 Source0:      http://download.sourceforge.net/pstreams/pstreams-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog pstreams = {
         version   = %{version}
         url       = http://pstreams.sourceforge.net/download/
-        regex     = pstreams-(\d+\.\d\.\d+)\.tar\.gz
+        regex     = >(\d+\.\d\.\d+)<
     }
 
 %prep
