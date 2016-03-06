@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_lua    5.3
-%define       V_posix  33.2.1
+%define       V_posix  33.4.0
 
 #   package information
 Name:         lua-posix
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_posix}
-Release:      20150112
+Release:      20160306
 
 #   list of sources
 Source0:      https://github.com/luaposix/luaposix/archive/release-v%{V_posix}.tar.gz
 Patch0:       lua-posix.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lua
 PreReq:       lua
 
@@ -55,7 +55,7 @@ PreReq:       lua
     prog lua-posix = {
         version   = %{V_posix}
         url       = https://github.com/luaposix/luaposix/releases
-        regex     = luaposix-v(__VER__)\.tar\.gz
+        regex     = release-v(__VER__)\.tar\.gz
     }
 
 %prep
