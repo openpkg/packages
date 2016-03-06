@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_mybatis}
-Release:      20160305
+Release:      20160306
 
 #   list of sources
 Source0:      https://github.com/mybatis/mybatis-3/releases/download/mybatis-%{version}/mybatis-%{V_mybatis}.zip
@@ -48,8 +48,8 @@ Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jar
 Source4:      mybatis.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     The MyBatis data mapper framework makes it easier to use a
@@ -78,12 +78,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog mybatis:jdbc-pgsql = {
         version   = %{V_jdbc_pgsql}
         url       = https://jdbc.postgresql.org/download.html
-        regex     = postgresql-(\d+\.\d+-\d+)\.jar
+        regex     = postgresql-(\d+\.\d+\.\d+)\.jar
     }
     prog mybatis:jdbc-h2 = {
         version   = %{V_jdbc_h2}
         url       = http://www.h2database.com/html/download.html
-        regex     = h2-(__VER__)\.zip
+        regex     = h2-(\d+-\d+-\d+)\.zip
     }
 
 %prep
