@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_lodash      3.10.1
-%define       V_lodash_snap 20160101
+%define       V_lodash      4.6.1
+%define       V_lodash_snap 20160306
 
 #   package information
 Name:         lodash
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      %{V_lodash}
-Release:      20160305
+Release:      20160306
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lodash/lodash-%{V_lodash}-%{V_lodash_snap}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node, git
     prog lodash = {
         version   = %{version}
         url       = https://github.com/lodash/lodash/releases
-        regex     = (\d+.\d+\.\d+)\.tar\.gz
+        regex     = (\d+.\d+\.\d+)-npm-packages\.tar\.gz
     }
 
 %prep
