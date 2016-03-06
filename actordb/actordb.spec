@@ -36,15 +36,18 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20160306
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/actordb/actordb-%{V_dist}.tar.xz
+Source1:      rc.actordb
 Patch0:       actordb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, erlang
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, erlang
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  readline, ncurses
+PreReq:       readline, ncurses
 
 %description
     ActorDB is a distributed SQL database with the scalability of a
@@ -76,6 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %patch -p0
 
 %build
+    #   build program
     export CC="%{l_cc}"
     export CXX="%{l_cxx}"
     export CFLAGS="%{l_cflags -O} -Wno-unused-function -Wno-maybe-uninitialized"
@@ -85,13 +89,20 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %{l_make} %{l_mflags -O} compile generate
 
 %install
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/actordb \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/actordb \
         $RPM_BUILD_ROOT%{l_prefix}/var/actordb/run
+
+    #   install program
+    rm -f rel/actordb/data/*
     cp -rp rel/actordb/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/actordb/
+
+    #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/actordb/log \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/actordb/data \
         $RPM_BUILD_ROOT%{l_prefix}/var/actordb/
@@ -104,18 +115,58 @@ PreReq:       OpenPKG, openpkg >= 20140101
     rmdir $RPM_BUILD_ROOT%{l_prefix}/libexec/actordb/etc
     ln -s ../../etc/actordb \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/actordb/etc
+
+    #   provide executable wrappers
     for tool in actordb actordb_console actordb_tool; do
         (   echo "#!/bin/sh"
-            echo "exec %{l_prefix}/libexec/actordb/$tool \${1+\"\$@\"}"
+            echo "exec %{l_prefix}/libexec/actordb/bin/$tool \${1+\"\$@\"}"
         ) >$RPM_BUILD_ROOT%{l_prefix}/bin/$tool
         chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/$tool
     done
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.actordb} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
         '%config %{l_prefix}/etc/actordb/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/actordb/*' \
-        %{l_files_std}
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/actordb/*/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   give hint on initial installation
+        ( echo "To complete your ActorDB installation, perform the following actions."
+          echo "First, set an individual \"-name\" in your server configuration:"
+          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/actordb/vm.args"
+          echo "Second, please start the server:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc actordb start"
+          echo "Third, initialize the database:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/actordb_console -f \\%{l_nil}"
+          echo "      $RPM_INSTALL_PREFIX/etc/actordb/init.sql"
+          echo "Now you can connect to ActorDB via its CLI:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/actordb_console"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} actordb status 2>/dev/null`
+        [ ".$actordb_active" = .yes ] && %{l_rc} actordb restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} actordb stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/actordb/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/actordb/run/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/actordb/data/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 
