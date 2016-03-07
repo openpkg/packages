@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_opkg}
-Release:      20160205
+Release:      20160307
 
 #   list of sources
 Source0:      https://github.com/kelseyhightower/confd/archive/v%{V_dist}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, etcd
     prog confd = {
         version   = %{version}
         url       = https://github.com/kelseyhightower/confd/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
