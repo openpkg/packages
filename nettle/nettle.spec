@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL/GPL
 Version:      3.2
-Release:      20160129
+Release:      20160307
 
 #   list of sources
 Source0:      http://www.lysator.liu.se/~nisse/archive/nettle-%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       openssl, gmp
     prog nettle = {
         version   = %{version}
         url       = http://www.lysator.liu.se/~nisse/archive/
-        regex     = nettle-(__VER__)\.tar\.gz
+        regex     = nettle-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
