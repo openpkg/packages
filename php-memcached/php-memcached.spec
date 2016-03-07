@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      PHP
-Version:      20120923
-Release:      20160306
+Version:      20160307
+Release:      20160307
 
 #   package options
 %option       with_apache  no
@@ -68,7 +68,7 @@ PreReq:       apache, apache-php, apache-php::with_session = yes, apache-php::wi
     prog php-memcached:memcached = {
         version   = %{V_memcached}
         url       = http://pecl.php.net/package/memcached
-        regex     = memcached-(__VER__)\.tgz
+        regex     = memcached-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
