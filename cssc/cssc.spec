@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.4.0
-Release:      20140712
+Release:      20160307
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/cssc/CSSC-%{version}.tar.gz
@@ -53,7 +53,7 @@ Conflicts:    sccs
     prog cssc = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/cssc/
-        regex     = CSSC-(__VER__)\.tar\.gz
+        regex     = CSSC-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
