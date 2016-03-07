@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XML
 License:      GPL
 Version:      0.8.1
-Release:      20110731
+Release:      20160307
 
 #   list of sources
 Source0:      http://www.lbreyer.com/gpl/xml-coreutils-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       expat, slang
     prog xml-coreutils = {
         version   = %{version}
         url       = http://www.lbreyer.com/xml-coreutils.html
-        regex     = xml-coreutils-(__VER__)\.tar\.gz
+        regex     = xml-coreutils-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
