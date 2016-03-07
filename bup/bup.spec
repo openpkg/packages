@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120217
+Release:      20160307
 
 #   list of sources
 Source0:      http://download.github.com/apenwarr-bup-bup-%{V_bup}-0-g%{V_git}.zip
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog bup = {
         version   = %{version}
-        url       = https://github.com/apenwarr/bup/downloads
+        url       = https://github.com/apenwarr/bup/releases
         regex     = bup-(__VER__)\.zip
     }
 
