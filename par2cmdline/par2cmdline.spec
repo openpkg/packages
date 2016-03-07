@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.6.14
-Release:      20160213
+Release:      20160307
 
 #   list of sources
 Source0:      https://github.com/Parchive/par2cmdline/archive/v%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog par2cmdline = {
         version   = %{version}
         url       = https://github.com/Parchive/par2cmdline/releases
-        regex     = par2cmdline-(__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
