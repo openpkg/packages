@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      4.0
-Release:      20160201
+Version:      4.1
+Release:      20160307
 
 #   list of sources
 Source0:      http://download.sourceforge.net/fntsample/fntsample-%{version}.tar.gz
