@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160306
+Release:      20160307
 
 #   list of sources
 Source0:      https://github.com/google/crush-tools/releases/download/%{V_dist}/crush-tools-%{V_dist}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog crush = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/google/crush-tools/releases
         regex     = crush-tools-(\d+)\.tar\.gz
     }
