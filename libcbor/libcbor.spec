@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT
 Version:      0.4.0
-Release:      20160227
+Release:      20160307
 
 #   list of sources
 Source0:      https://github.com/PJK/libcbor/archive/v%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog libcbor = {
         version   = %{version}
         url       = https://github.com/PJK/libcbor/releases
-        regex     = libcbor-(__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
