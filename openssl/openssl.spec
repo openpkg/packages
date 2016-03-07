@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20160302
+Release:      20160307
 
 #   package options
 %option       with_zlib     no
@@ -47,7 +47,7 @@ Release:      20160302
 %option       with_ssl3     no
 
 #   list of sources
-Source0:      http://www.openssl.org/source/openssl-%{V_openssl}.tar.gz
+Source0:      https://www.openssl.org/source/openssl-%{V_openssl}.tar.gz
 Source1:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Patch0:       openssl.patch
 
@@ -71,7 +71,7 @@ PreReq:       zlib
 %track
     prog openssl:openssl = {
         version   = %{V_openssl}
-        url       = http://www.openssl.org/source/
+        url       = https://www.openssl.org/source/
         regex     = openssl-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
     }
     prog openssl:zlib = {
