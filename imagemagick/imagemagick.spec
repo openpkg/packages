@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 6.9.3
-%define       V_minor 6
+%define       V_minor 7
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -114,6 +114,7 @@ PreReq:       perl
         --with-lcms \
         --with-lqr \
         --with-freetype \
+        --without-djvu \
         --without-fftw \
         --without-gvc \
         --without-perl \
