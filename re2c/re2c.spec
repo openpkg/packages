@@ -31,15 +31,16 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      MIT/PD
-Version:      0.14.3
-Release:      20150522
+Version:      0.16
+Release:      20160307
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/re2c/re2c-%{version}.tar.gz
+Patch0:       re2c.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     re2c is a tool for generating C-based recognizers from regular
@@ -54,11 +55,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog re2c = {
         version   = %{version}
         url       = http://sourceforge.net/projects/re2c/files/
-        regex     = re2c-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = re2c-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -76,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_shtool} install -c -s -m 755 \
         re2c $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        re2c.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/re2c.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
