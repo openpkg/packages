@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20141008
+Release:      20160307
 
 #   list of sources
 Source0:      https://github.com/ivmai/libatomic_ops/archive/libatomic_ops-%{V_dist}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog libatomicops = {
         version   = %{version}
         url       = https://github.com/ivmai/libatomic_ops/releases
-        regex     = libatomicops-(__VER__)\.tar\.gz
+        regex     = libatomic_ops-(__VER__)\.tar\.gz
     }
 
 %prep
