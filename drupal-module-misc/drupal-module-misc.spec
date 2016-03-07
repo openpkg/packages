@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20140517
+Release:      20160307
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
@@ -412,861 +412,1033 @@ PreReq:       drupal
 
 %track
     prog drupal-module-misc:module_acl = {
+        disabled
         version   = %{V_module_acl}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >acl-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_activitystream = {
+        disabled
         version   = %{V_module_activitystream}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >activitystream-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_adminrole = {
+        disabled
         version   = %{V_module_adminrole}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >adminrole-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_akismet = {
+        disabled
         version   = %{V_module_akismet}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >akismet-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_ajax = {
+        disabled
         version   = %{V_module_ajax}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >ajax-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_alt_login = {
+        disabled
         version   = %{V_module_alt_login}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >alt_login-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_archive = {
+        disabled
         version   = %{V_module_archive}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >archive-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_atom = {
+        disabled
         version   = %{V_module_atom}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >atom-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_autologout = {
+        disabled
         version   = %{V_module_autologout}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >autologout-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_avatar_selection = {
+        disabled
         version   = %{V_module_avatar_selection}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >avatar_selection-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_backup_migrate = {
+        disabled
         version   = %{V_module_backup_migrate}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >backup_migrate-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_biblio = {
+        disabled
         version   = %{V_module_biblio}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >biblio-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_calendar = {
+        disabled
         version   = %{V_module_calendar}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >calendar-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_captcha = {
+        disabled
         version   = %{V_module_captcha}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >captcha-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_captcha_pack = {
+        disabled
         version   = %{V_module_captcha_pack}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >captcha_pack-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_cck = {
+        disabled
         version   = %{V_module_cck}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >cck-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_cck_blocks = {
+        disabled
         version   = %{V_module_cck_blocks}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >cck_blocks-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_citation_filter = {
+        disabled
         version   = %{V_module_citation_filter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >citation_filter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_clickpath = {
+        disabled
         version   = %{V_module_clickpath}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >clickpath-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_codefilter = {
+        disabled
         version   = %{V_module_codefilter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >codefilter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_comment_subject = {
+        disabled
         version   = %{V_module_comment_subject}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >comment_subject-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_comment_subscribe = {
+        disabled
         version   = %{V_module_comment_subscribe}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >comment_subscribe-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_condition = {
+        disabled
         version   = %{V_module_condition}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >condition-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_contemplate = {
+        disabled
         version   = %{V_module_contemplate}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >contemplate-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_countdowntimer = {
+        disabled
         version   = %{V_module_countdowntimer}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >countdowntimer-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_css_injector = {
+        disabled
         version   = %{V_module_css_injector}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >css_injector-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_custom_breadcrumbs = {
+        disabled
         version   = %{V_module_custom_breadcrumbs}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >custom_breadcrumbs-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_daily = {
+        disabled
         version   = %{V_module_daily}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >daily-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_date = {
+        disabled
         version   = %{V_module_date}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >date-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_dashplayer = {
+        disabled
         version   = %{V_module_dashplayer}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >dashplayer-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_devel = {
+        disabled
         version   = %{V_module_devel}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >devel-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_dhtml_menu = {
+        disabled
         version   = %{V_module_dhtml_menu}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >dhtml_menu-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_diff = {
+        disabled
         version   = %{V_module_diff}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >diff-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_download_count = {
+        disabled
         version   = %{V_module_download_count}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >download_count-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_email_registration = {
+        disabled
         version   = %{V_module_email_registration}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >email_registration-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_epublish = {
+        disabled
         version   = %{V_module_epublish}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >epublish-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_event = {
+        disabled
         version   = %{V_module_event}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >event-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_exhibit = {
+        disabled
         version   = %{V_module_exhibit}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >exhibit-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_extlink = {
+        disabled
         version   = %{V_module_extlink}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >extlink-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_faq = {
+        disabled
         version   = %{V_module_faq}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >faq-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_faq_ask = {
+        disabled
         version   = %{V_module_faq_ask}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >faq_ask-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_fasttoggle = {
+        disabled
         version   = %{V_module_fasttoggle}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >fasttoggle-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_fckeditor = {
+        disabled
         version   = %{V_module_fckeditor}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >fckeditor-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_feedapi = {
+        disabled
         version   = %{V_module_feedapi}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >feedapi-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_filebrowser = {
+        disabled
         version   = %{V_module_filebrowser}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >filebrowser-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_fileframework = {
+        disabled
         version   = %{V_module_fileframework}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >fileframework-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_fivestar = {
+        disabled
         version   = %{V_module_fivestar}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >fivestar-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_flag_content = {
+        disabled
         version   = %{V_module_flag_content}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >flag_content-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_flashnode = {
+        disabled
         version   = %{V_module_flashnode}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >flashnode-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_flashvideo = {
+        disabled
         version   = %{V_module_flashvideo}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >flashvideo-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_flexifilter = {
+        disabled
         version   = %{V_module_flexifilter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >flexifilter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_flexifilter_cite = {
+        disabled
         version   = %{V_module_flexifilter_cite}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >flexifilter_cite-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_footermap = {
+        disabled
         version   = %{V_module_footermap}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >footermap-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_footnotes = {
+        disabled
         version   = %{V_module_footnotes}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >footnotes-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_forum_access = {
+        disabled
         version   = %{V_module_forum_access}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >forum_access-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_forumthread = {
+        disabled
         version   = %{V_module_forumthread}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >forumthread-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_freelinking = {
+        disabled
         version   = %{V_module_freelinking}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >freelinking-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_front = {
+        disabled
         version   = %{V_module_front}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >front-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_geshifilter = {
+        disabled
         version   = %{V_module_geshifilter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >geshifilter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_globalredirect = {
+        disabled
         version   = %{V_module_globalredirect}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >globalredirect-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_glossary = {
+        disabled
         version   = %{V_module_glossary}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >glossary-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_gotwo = {
+        disabled
         version   = %{V_module_gotwo}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >gotwo-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_headerimage = {
+        disabled
         version   = %{V_module_headerimage}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >headerimage-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_helpers = {
+        disabled
         version   = %{V_module_helpers}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >helpers-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_htmlawed = {
+        disabled
         version   = %{V_module_htmlawed}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >htm[lL]awed-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_httpauth = {
+        disabled
         version   = %{V_module_httpauth}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >httpauth-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_i18n = {
+        disabled
         version   = %{V_module_i18n}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >i18n-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_iconizer = {
+        disabled
         version   = %{V_module_iconizer}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >iconizer-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_image = {
+        disabled
         version   = %{V_module_image}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >image-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_image_caption = {
+        disabled
         version   = %{V_module_image_caption}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >image_caption-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_imce = {
+        disabled
         version   = %{V_module_imce}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >imce-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_imceimage = {
+        disabled
         version   = %{V_module_imceimage}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >imceimage-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_img_assist = {
+        disabled
         version   = %{V_module_img_assist}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >img_assist-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_img_filter = {
+        disabled
         version   = %{V_module_img_filter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >img_filter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_int_meta = {
+        disabled
         version   = %{V_module_int_meta}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >int_meta-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_jquery_plugin = {
+        disabled
         version   = %{V_module_jquery_plugin}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >jquery_plugin-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_jscrollpane = {
+        disabled
         version   = %{V_module_jscrollpane}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >jscrollpane-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_jsmath = {
+        disabled
         version   = %{V_module_jsmath}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >jsmath-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_jstools = {
+        disabled
         version   = %{V_module_jstools}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >jstools-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_jtooltips = {
+        disabled
         version   = %{V_module_jtooltips}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >jtooltips-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_jq_maphilight = {
+        disabled
         version   = %{V_module_jq_maphilight}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >jq_maphilight-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_jump = {
+        disabled
         version   = %{V_module_jump}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >jump-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_lightbox2 = {
+        disabled
         version   = %{V_module_lightbox2}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >lightbox2-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_link = {
+        disabled
         version   = %{V_module_link}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >link-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_local_menu = {
+        disabled
         version   = %{V_module_local_menu}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >local_menu-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_logging_alerts = {
+        disabled
         version   = %{V_module_logging_alerts}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >logging_alerts-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_login_destination = {
+        disabled
         version   = %{V_module_login_destination}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >login_destination-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_markitup = {
+        disabled
         version   = %{V_module_markitup}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >markitup-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_marksmarty = {
+        disabled
         version   = %{V_module_marksmarty}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >marksmarty-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_menu_breadcrumb = {
+        disabled
         version   = %{V_module_menu_breadcrumb}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >menu_breadcrumb-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_menutree = {
+        disabled
         version   = %{V_module_menutree}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >menutree-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_modr8 = {
+        disabled
         version   = %{V_module_modr8}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >modr8-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_multisite_manager = {
+        disabled
         version   = %{V_module_multisite_manager}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >multisite_manager-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_multisite_search = {
+        disabled
         version   = %{V_module_multisite_search}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >multisite_search-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_nice_menus = {
+        disabled
         version   = %{V_module_nice_menus}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >nice_menus-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_node_clone = {
+        disabled
         version   = %{V_module_node_clone}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >node_clone-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_node_privacy_byrole = {
+        disabled
         version   = %{V_module_node_privacy_byrole}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >node_privacy_byrole-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_node_type_filter = {
+        disabled
         version   = %{V_module_node_type_filter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >node_type_filter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_nodeauthor = {
+        disabled
         version   = %{V_module_nodeauthor}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >nodeauthor-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_nodehierarchy = {
+        disabled
         version   = %{V_module_nodehierarchy}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >nodehierarchy-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_nodeupdates = {
+        disabled
         version   = %{V_module_nodeupdates}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >nodeupdates-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_pagestyle = {
+        disabled
         version   = %{V_module_pagestyle}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >pagestyle-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_pathauto = {
+        disabled
         version   = %{V_module_pathauto}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >pathauto-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_pathfilter = {
+        disabled
         version   = %{V_module_pathfilter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >pathfilter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_persistent_login = {
+        disabled
         version   = %{V_module_persistent_login}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >persistent_login-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_pingback = {
+        disabled
         version   = %{V_module_pingback}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >pingback-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_pngfix = {
+        disabled
         version   = %{V_module_pngfix}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >pngfix-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_popups = {
+        disabled
         version   = %{V_module_popups}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >popups-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_porterstemmer = {
+        disabled
         version   = %{V_module_porterstemmer}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >porterstemmer-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_print = {
+        disabled
         version   = %{V_module_print}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >print-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_protected_node = {
+        disabled
         version   = %{V_module_protected_node}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >protected_node-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_quotes = {
+        disabled
         version   = %{V_module_quotes}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >quotes-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_recent_changes = {
+        disabled
         version   = %{V_module_recent_changes}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >recent_changes-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_rest_server = {
+        disabled
         version   = %{V_module_rest_server}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >rest_server-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_revisiontags = {
+        disabled
         version   = %{V_module_revisiontags}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >revisiontags-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_scheduler = {
+        disabled
         version   = %{V_module_scheduler}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >scheduler-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_schema = {
+        disabled
         version   = %{V_module_schema}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >schema-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_search404 = {
+        disabled
         version   = %{V_module_search404}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >search404-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_sections = {
+        disabled
         version   = %{V_module_sections}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >sections-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_services = {
+        disabled
         version   = %{V_module_services}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >services-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_shadowbox = {
+        disabled
         version   = %{V_module_shadowbox}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >shadowbox-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_shoutbox = {
+        disabled
         version   = %{V_module_shoutbox}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >shoutbox-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_simplefeed = {
+        disabled
         version   = %{V_module_simplefeed}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >simplefeed-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_slideshow_creator = {
+        disabled
         version   = %{V_module_slideshow_creator}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >slideshow_creator-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_splash = {
+        disabled
         version   = %{V_module_splash}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >splash-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_stringoverrides = {
+        disabled
         version   = %{V_module_stringoverrides}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >stringoverrides-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_subscriptions = {
+        disabled
         version   = %{V_module_subscriptions}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >subscriptions-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_supernav = {
+        disabled
         version   = %{V_module_supernav}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >supernav-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_switchtheme = {
+        disabled
         version   = %{V_module_switchtheme}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >switchtheme-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_table_altrow = {
+        disabled
         version   = %{V_module_table_altrow}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >table_altrow-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_tableofcontents = {
+        disabled
         version   = %{V_module_tableofcontents}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >tableofcontents-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_tabs = {
+        disabled
         version   = %{V_module_tabs}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >tabs-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_tagadelic = {
+        disabled
         version   = %{V_module_tagadelic}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >tagadelic-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_tagtool = {
+        disabled
         version   = %{V_module_tagtool}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >tagtool-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_taxonomy_browser = {
+        disabled
         version   = %{V_module_taxonomy_browser}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >taxonomy_browser-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_taxonomy_delegate = {
+        disabled
         version   = %{V_module_taxonomy_delegate}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >taxonomy_delegate-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_taxonomy_filter = {
+        disabled
         version   = %{V_module_taxonomy_filter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >taxonomy_filter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_taxonomy_lite = {
+        disabled
         version   = %{V_module_taxonomy_lite}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >taxonomy_lite-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_taxonomy_manager = {
+        disabled
         version   = %{V_module_taxonomy_manager}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >taxonomy_manager-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_taxonomy_menu = {
+        disabled
         version   = %{V_module_taxonomy_menu}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >taxonomy_menu-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_taxonomy_vtn = {
+        disabled
         version   = %{V_module_taxonomy_vtn}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >taxonomy_vtn-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_taxotouch = {
+        disabled
         version   = %{V_module_taxotouch}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >taxotouch-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_teleport = {
+        disabled
         version   = %{V_module_teleport}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >teleport-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_textsize = {
+        disabled
         version   = %{V_module_textsize}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >textsize-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_texy = {
+        disabled
         version   = %{V_module_texy}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >texy-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_themesettingsapi = {
+        disabled
         version   = %{V_module_themesettingsapi}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >themesettingsapi-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_tinytinymce = {
+        disabled
         version   = %{V_module_tinytinymce}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >tinytinymce-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_token = {
+        disabled
         version   = %{V_module_token}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >token-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_trackback = {
+        disabled
         version   = %{V_module_trackback}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >trackback-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_trash = {
+        disabled
         version   = %{V_module_trash}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >trash-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_twikifilter = {
+        disabled
         version   = %{V_module_twikifilter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >twikifilter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_upload_image = {
+        disabled
         version   = %{V_module_upload_image}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >upload_image-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_util = {
+        disabled
         version   = %{V_module_util}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >util-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_views = {
+        disabled
         version   = %{V_module_views}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >views-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_virtual_site = {
+        disabled
         version   = %{V_module_virtual_site}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >virtual_site-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_vocabindex = {
+        disabled
         version   = %{V_module_vocabindex}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >vocabindex-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_votingapi = {
+        disabled
         version   = %{V_module_votingapi}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >votingapi-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_weather = {
+        disabled
         version   = %{V_module_weather}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >weather-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_wishlist = {
+        disabled
         version   = %{V_module_wishlist}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >wishlist-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_wysiwyg = {
+        disabled
         version   = %{V_module_wysiwyg}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >wysiwyg-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_wysiwyg_filter = {
+        disabled
         version   = %{V_module_wysiwyg_filter}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >wysiwyg_filter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_xmlcontent = {
+        disabled
         version   = %{V_module_xmlcontent}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >xmlcontent-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_xmlsitemap = {
+        disabled
         version   = %{V_module_xmlsitemap}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >xmlsitemap-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_xstandard = {
+        disabled
         version   = %{V_module_xstandard}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >xstandard-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_yui = {
+        disabled
         version   = %{V_module_yui}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >yui-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_yui_calendar = {
+        disabled
         version   = %{V_module_yui_calendar}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >yui_calendar-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_yui_editor = {
+        disabled
         version   = %{V_module_yui_editor}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >yui_editor-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_yuimenu = {
+        disabled
         version   = %{V_module_yuimenu}
         url       = http://ftp.drupal.org/files/projects/
         regex     = >yuimenu-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:aux_fckeditor = {
+        disabled
         version   = %{V_aux_fckeditor}
         url       = http://sourceforge.net/projects/fckeditor/files/
         regex     = FCKeditor_(__VER__)\.tar\.gz
     }
     prog drupal-module-misc:aux_geshi = {
+        disabled
         version   = %{V_aux_geshi}
         url       = http://sourceforge.net/projects/geshi/files/
         regex     = GeSHi-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
     prog drupal-module-misc:aux_simplepie = {
+        disabled
         version   = %{V_aux_simplepie}
         url       = http://simplepie.org/downloads/?download
         regex     = simplepie_(\d+\.\d+(\.\d+)*)\.zip
     }
     prog drupal-module-misc:aux_dashplayer = {
+        disabled
         version   = %{V_aux_dashplayer}
         url       = http://www.tmtdigital.com/project/dash_player
         regex     = dashplayer_v(\d+)\.zip
