@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_acmetool_base}
-Release:      20160304
+Release:      20160307
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
@@ -51,7 +51,7 @@ Patch0:       acmetool.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101, sudo
+PreReq:       OpenPKG, openpkg >= 20160101, sudo, x509
 
 %description
     ACMETool is an easy-to-use command line tool for automatically
