@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT/BSD
 Version:      0.12.11
-Release:      20160304
+Release:      20160307
 
 #   package options
 %option       with_node  no
@@ -59,7 +59,7 @@ Provides:     node = %{version}
     prog node012 = {
         version   = %{version}
         url       = http://nodejs.org/download/release/
-        regex     = node-v(0\.12\.\d+)\.tar\.gz
+        regex     = v(0\.12\.\d+)
     }
 
 %prep
