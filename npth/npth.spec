@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL/GPL
 Version:      1.2
-Release:      20150624
+Release:      20160307
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/npth/npth-%{version}.tar.bz2
@@ -70,6 +70,12 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    case "%{l_platform -t}" in
+        *-linux* )
+            %{l_shtool} subst -e 's;-lnpth;-lnpth -lrt;' \
+                $RPM_BUILD_ROOT%{l_prefix}/bin/npth-config
+            ;;
+    esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
