@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog bup = {
-        version   = %{version}
+        version   = %{V_bup}
         url       = https://github.com/apenwarr/bup/releases
         regex     = bup-(__VER__)\.zip
     }
