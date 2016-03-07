@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major  0.6.2
-%define       V_minor  9
-
 #   package information
 Name:         ccide
 Summary:      C-Language Decision Table Code Generator
@@ -35,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20120808
+Version:      0.6.6
+Release:      20160307
 
 #   list of sources
-Source0:      http://download.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
+Source0:      http://download.sourceforge.net/ccide/ccide-%{version}.tar.gz
 Patch0:       ccide.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, m4, flex, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101, m4
+BuildPreReq:  OpenPKG, openpkg >= 20160101, m4, flex, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101, m4
 
 %description
     ccide reads a source file of C source code containing embedded
@@ -53,13 +49,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, m4
 
 %track
     prog ccide = {
-        version   = %{V_major}-%{V_minor}
+        version   = %{version}
         url       = http://sourceforge.net/projects/ccide/files/
         regex     = ccide-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n ccide-%{V_major}
+    %setup -q
     %patch -p0
 
 %build
@@ -68,7 +64,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, m4
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --disable-nls
     %{l_make} %{l_mflags}
 
 %install

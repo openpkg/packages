@@ -1,17 +1,29 @@
 Index: scripts/check.sh
---- scripts/check.sh.orig	2012-07-11 14:41:20.000000000 +0200
-+++ scripts/check.sh	2012-07-12 19:59:27.000000000 +0200
-@@ -1,4 +1,4 @@
--#!/bin/bash
-+#!/bin/sh
+--- scripts/check.sh.orig	2012-09-05 16:35:19.000000000 +0200
++++ scripts/check.sh	2016-03-07 23:55:21.382567541 +0100
+@@ -26,7 +26,7 @@
  
- # CHECK.SH:  Test ccide 
- [ -f threeway.c.d ] || cd tests || Die Cannot cd tests 
+ export CCIDEW=$CCIDEW
+ export CCIDE_M4DIR=$CCIDE_M4DIR
+-echo CCIDEW=$CCIDEW  m4dir=$CCIDE_M4DIR USE_NLS=yes
++echo CCIDEW=$CCIDEW  m4dir=$CCIDE_M4DIR USE_NLS=no
+ OPT="-b "
+ #MAKE="make -s -B -i --no-print-directory"
+ MAKE="make -s  -i --no-print-directory"
+@@ -89,7 +89,7 @@
+ 		Z=`basename $Y .d`
+ 		[ -f $TDIR/$Z.opt ] && . $TDIR/$Z.opt  
+ 		[ "$LANG" == "$CCIDELANG" ] || export LANG=$CCIDELANG 
+-		[ "yes" == "yes" ] || export LANG=en_US.UTF-8
++		[ "no" == "yes" ] || export LANG=en_US.UTF-8
+ 		$MAKE -i OPT="$OPT" $Z && CheckExpand $Z $TDIR/$Z.r  
+ 		[ -f $TDIR/$Z.err.r ]  && CheckExpand $Z.err $TDIR/$Z.err.r
+ 	done
 Index: src/Makefile.in
---- src/Makefile.in.orig	2012-07-12 01:27:02.000000000 +0200
-+++ src/Makefile.in	2012-07-12 19:59:00.000000000 +0200
-@@ -643,7 +643,7 @@
- gitclean: clean-local
+--- src/Makefile.in.orig	2012-09-05 16:35:04.000000000 +0200
++++ src/Makefile.in	2016-03-07 23:55:21.382567541 +0100
+@@ -639,7 +639,7 @@
+ 	*.output ccideparse.c ccidelex.c  *.o ccidew$(EXEEXT)  y.output
  
  ${PACKAGE}.1:	${PACKAGE}.pod
 -	/usr/bin/pod2man --section=1						\
@@ -19,3 +31,26 @@ Index: src/Makefile.in
  			--release="${PACKAGE}-${VERSION}-${RELEASE}"		\
  			--center="DecisionTableProcessor(${PACKAGE}) Man Page"	\
  		  ${PACKAGE}.pod > ${PACKAGE}.1
+Index: src/ccide.pod.in
+--- src/ccide.pod.in.orig	2012-08-25 19:02:39.000000000 +0200
++++ src/ccide.pod.in	2016-03-07 23:55:45.674945483 +0100
+@@ -438,6 +438,7 @@
+ Ccide-0.6.4-1 and prior versions have known bugs. Please install
+ the latest version before reporting bugs.
+ 
++=back
+ 
+ =head1 RESTRICTIONS
+ 
+@@ -471,9 +472,9 @@
+ 
+ Thomas W. Young, ccide@twyoung.com
+ 
+-==head1 COPYRIGHT 
++=head1 COPYRIGHT
+ 
+-Copyright © 2002-2012, Thomas W. Young, The CCIDE Project, ccide@twyoung.com.
++Copyright (c) 2002-2012, Thomas W. Young, The CCIDE Project, ccide@twyoung.com.
+ Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation
+ License, Version 1.2 or any later version published by the Free Software Foundation; with the Invariant Sections being
+ "GNU General Public License" and "Funding Free Software", the Front-Cover texts being (a) (see below), and with the Back-
