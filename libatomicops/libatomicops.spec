@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
 
 %track
     prog libatomicops = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/ivmai/libatomic_ops/releases
         regex     = libatomic_ops-(__VER__)\.tar\.gz
     }
