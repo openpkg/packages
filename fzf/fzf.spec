@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_fzf_base}
-Release:      20160305
+Release:      20160307
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fzf/fzf-%{V_fzf_snap}.tar.xz
@@ -50,9 +50,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, rsync
 
 %track
     prog fzf = {
-        version   = %{V_fzf_snap}
+        version   = %{V_fzf_base}
         url       = https://github.com/junegunn/fzf/releases
-        regex     = (__VER__)
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
