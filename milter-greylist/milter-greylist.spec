@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      4.5.16
-Release:      20160227
+Release:      20160307
 
 #   package options
 %option       with_fsl  yes
@@ -72,7 +72,7 @@ PreReq:       libspf2
     prog milter-greylist = {
         version   = %{version}
         url       = ftp://ftp.espci.fr/pub/milter-greylist/
-        regex     = milter-greylist-(__VER__)\.tgz
+        regex     = milter-greylist-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
