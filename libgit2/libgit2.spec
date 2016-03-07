@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      LGPL
 Version:      0.24.0
-Release:      20160306
+Release:      20160307
 
 #   list of sources
 Source0:      https://github.com/libgit2/libgit2/archive/v%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog libgit2 = {
         version   = %{version}
         url       = https://github.com/libgit2/libgit2/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
