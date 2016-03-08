@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      2.0.0
-Release:      20160213
+Version:      2.0.1
+Release:      20160308
 
 #   list of sources
 Source0:      http://hisham.hm/htop/releases/%{version}/htop-%{version}.tar.gz
@@ -63,7 +63,8 @@ PreReq:       ncurses
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --enable-unicode
     %{l_make} %{l_mflags -O}
 
 %install
