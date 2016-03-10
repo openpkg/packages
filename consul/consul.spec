@@ -22,7 +22,8 @@
 ##
 
 #   package version
-%define       V_consul_base 0.6.4rc2
+%define       V_consul_opkg 0.6.4rc2
+%define       V_consul_base 0.6.4-rc2
 %define       V_consul_snap 20160310
 
 #   package information
@@ -35,7 +36,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MPL
-Version:      %{V_consul_base}.%{V_consul_snap}
+Version:      %{V_consul_opkg}.%{V_consul_snap}
 Release:      20160310
 
 #   list of sources
