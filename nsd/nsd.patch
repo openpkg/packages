@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2013-10-04 15:16:42.000000000 +0200
-+++ Makefile.in	2013-10-30 19:57:30.567828457 +0100
-@@ -109,14 +109,14 @@
+--- Makefile.in.orig	2016-01-05 11:38:04.000000000 +0100
++++ Makefile.in	2016-03-10 19:51:14.183362324 +0100
+@@ -115,14 +115,14 @@
  	$(EDIT) $(srcdir)/nsd-control.8.in > nsd-control.8
  
  install: all
@@ -25,8 +25,8 @@ Index: Makefile.in
  	$(INSTALL) nsd-control-setup.sh $(DESTDIR)$(sbindir)/nsd-control-setup
  	$(INSTALL) nsd-checkconf $(DESTDIR)$(sbindir)/nsd-checkconf
 Index: tsig.c
---- tsig.c.orig	2013-01-09 13:45:06.000000000 +0100
-+++ tsig.c	2013-10-30 19:49:50.407807072 +0100
+--- tsig.c.orig	2014-10-13 11:17:51.000000000 +0200
++++ tsig.c	2016-03-10 19:51:14.183362324 +0100
 @@ -342,11 +342,19 @@
  		time_t clock;
  
@@ -48,9 +48,9 @@ Index: tsig.c
  
  		log_msg(LOG_ERR,
 Index: util.c
---- util.c.orig	2013-10-02 11:51:54.000000000 +0200
-+++ util.c	2013-10-30 19:49:50.407807072 +0100
-@@ -760,7 +760,7 @@
+--- util.c.orig	2016-01-29 09:58:16.000000000 +0100
++++ util.c	2016-03-10 19:51:14.183362324 +0100
+@@ -827,7 +827,7 @@
     http://www.tsfr.org/~orc/Code/bsd/bsd-current/cksum/crc.c.
     or http://gobsd.com/code/freebsd/usr.bin/cksum/crc.c
     The polynomial is 0x04c11db7L. */
@@ -60,19 +60,19 @@ Index: util.c
  	0x04c11db7, 0x09823b6e, 0x0d4326d9, 0x130476dc, 0x17c56b6b,
  	0x1a864db2, 0x1e475005, 0x2608edb8, 0x22c9f00f, 0x2f8ad6d6,
 Index: xfrd-tcp.c
---- xfrd-tcp.c.orig	2013-07-10 15:16:04.000000000 +0200
-+++ xfrd-tcp.c	2013-10-30 19:49:50.407807072 +0100
+--- xfrd-tcp.c.orig	2016-01-05 11:38:04.000000000 +0100
++++ xfrd-tcp.c	2016-03-10 19:52:31.112605915 +0100
 @@ -13,6 +13,8 @@
  #include <fcntl.h>
  #include <unistd.h>
  #include <stdlib.h>
 +#include <sys/types.h>
 +#include <sys/socket.h>
+ #include "nsd.h"
  #include "xfrd-tcp.h"
  #include "buffer.h"
- #include "packet.h"
-@@ -43,6 +45,13 @@
- 	return (int)(a - b);
+@@ -47,6 +49,13 @@
+ 	return (uintptr_t)x < (uintptr_t)y ? -1 : 1;
  }
  
 +#ifndef PF_INET
@@ -86,8 +86,8 @@ Index: xfrd-tcp.c
  {
  	int i;
 Index: xfrd.c
---- xfrd.c.orig	2013-08-20 15:36:08.000000000 +0200
-+++ xfrd.c	2013-10-30 19:49:50.407807072 +0100
+--- xfrd.c.orig	2015-12-10 15:39:25.000000000 +0100
++++ xfrd.c	2016-03-10 19:51:14.192533183 +0100
 @@ -30,6 +30,13 @@
  #include "ipc.h"
  #include "remote.h"
@@ -100,5 +100,5 @@ Index: xfrd.c
 +#endif
 +
  #define XFRD_TRANSFER_TIMEOUT_START 10 /* empty zone timeout is between x and 2*x seconds */
- #define XFRD_TRANSFER_TIMEOUT_MAX 14400 /* empty zone timeout max expbackoff */
+ #define XFRD_TRANSFER_TIMEOUT_MAX 86400 /* empty zone timeout max expbackoff */
  #define XFRD_UDP_TIMEOUT 10 /* seconds, before a udp request times out */
