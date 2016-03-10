@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-03-05 11:20:52.822936000 +0100
-+++ Makefile.in	2016-03-05 11:21:15.562539866 +0100
+--- Makefile.in.orig	2016-03-09 19:04:48.000000000 +0100
++++ Makefile.in	2016-03-10 19:55:44.792556230 +0100
 @@ -110,7 +110,7 @@
  	sftp-server.o sftp-common.o \
  	sandbox-null.o sandbox-rlimit.o sandbox-systrace.o sandbox-darwin.o \
@@ -11,8 +11,8 @@ Index: Makefile.in
  MANPAGES	= moduli.5.out scp.1.out ssh-add.1.out ssh-agent.1.out ssh-keygen.1.out ssh-keyscan.1.out ssh.1.out sshd.8.out sftp-server.8.out sftp.1.out ssh-keysign.8.out ssh-pkcs11-helper.8.out sshd_config.5.out ssh_config.5.out
  MANPAGES_IN	= moduli.5 scp.1 ssh-add.1 ssh-agent.1 ssh-keygen.1 ssh-keyscan.1 ssh.1 sshd.8 sftp-server.8 sftp.1 ssh-keysign.8 ssh-pkcs11-helper.8 sshd_config.5 ssh_config.5
 Index: README.lpk
---- README.lpk.orig	2016-03-05 11:20:52.822936020 +0100
-+++ README.lpk	2016-03-05 11:20:52.822936020 +0100
+--- README.lpk.orig	2016-03-10 19:55:44.792556230 +0100
++++ README.lpk	2016-03-10 19:55:44.792556230 +0100
 @@ -0,0 +1,267 @@
 +OpenSSH LDAP PUBLIC KEY PATCH 
 +Copyright (c) 2003 Eric AUGE (eau@phear.org)
@@ -282,8 +282,8 @@ Index: README.lpk
 +  - Eric AUGE <eau@phear.org>
 +  - Andrea Barisani <andrea@inversepath.com>
 Index: auth-rsa.c
---- auth-rsa.c.orig	2016-02-26 04:40:04.000000000 +0100
-+++ auth-rsa.c	2016-03-05 11:20:52.822936020 +0100
+--- auth-rsa.c.orig	2016-03-09 19:04:48.000000000 +0100
++++ auth-rsa.c	2016-03-10 19:55:44.792556230 +0100
 @@ -176,6 +176,93 @@
  	FILE *f;
  	u_long linenum = 0;
@@ -379,8 +379,8 @@ Index: auth-rsa.c
  	debug("trying public RSA key file %s", file);
  	if ((f = auth_openkeyfile(file, pw, options.strict_modes)) == NULL)
 Index: auth2-pubkey.c
---- auth2-pubkey.c.orig	2016-02-26 04:40:04.000000000 +0100
-+++ auth2-pubkey.c	2016-03-05 11:20:52.832548135 +0100
+--- auth2-pubkey.c.orig	2016-03-09 19:04:48.000000000 +0100
++++ auth2-pubkey.c	2016-03-10 19:55:44.792556230 +0100
 @@ -69,6 +69,10 @@
  #include "channels.h" /* XXX for session.h */
  #include "session.h" /* XXX for child_set_env(); refactor? */
@@ -471,8 +471,8 @@ Index: auth2-pubkey.c
  		char *cp, *key_options = NULL;
  		if (found != NULL)
 Index: config.h.in
---- config.h.in.orig	2016-02-28 01:19:09.000000000 +0100
-+++ config.h.in	2016-03-05 11:20:52.832548135 +0100
+--- config.h.in.orig	2016-03-09 19:52:44.000000000 +0100
++++ config.h.in	2016-03-10 19:55:44.792556230 +0100
 @@ -727,6 +727,9 @@
  /* Define to 1 if you have the <locale.h> header file. */
  #undef HAVE_LOCALE_H
@@ -484,8 +484,8 @@ Index: config.h.in
  #undef HAVE_LOGIN
  
 Index: configure.ac
---- configure.ac.orig	2016-02-26 04:40:04.000000000 +0100
-+++ configure.ac	2016-03-05 11:20:52.832548135 +0100
+--- configure.ac.orig	2016-03-09 19:04:48.000000000 +0100
++++ configure.ac	2016-03-10 19:55:44.792556230 +0100
 @@ -1646,6 +1646,37 @@
  	fi
  fi
@@ -533,8 +533,8 @@ Index: configure.ac
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: configure
---- configure.orig	2016-02-28 01:19:07.000000000 +0100
-+++ configure	2016-03-05 11:20:52.832548135 +0100
+--- configure.orig	2016-03-09 19:52:41.000000000 +0100
++++ configure	2016-03-10 19:55:44.802563228 +0100
 @@ -1339,6 +1339,7 @@
    --with-ldns[=PATH]      Use ldns for DNSSEC support (optionally in PATH)
    --with-libedit[=PATH]   Enable libedit support for sftp
@@ -610,8 +610,8 @@ Index: configure
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: ldapauth.c
---- ldapauth.c.orig	2016-03-05 11:20:52.832548135 +0100
-+++ ldapauth.c	2016-03-05 11:20:52.832548135 +0100
+--- ldapauth.c.orig	2016-03-10 19:55:44.802563228 +0100
++++ ldapauth.c	2016-03-10 19:55:44.802563228 +0100
 @@ -0,0 +1,579 @@
 +/* 
 + * $Id: openssh-lpk-4.3p1-0.3.7.patch,v 1.3 2006/04/18 15:29:09 eau Exp $
@@ -1193,8 +1193,8 @@ Index: ldapauth.c
 +
 +#endif /* WITH_LDAP_PUBKEY */
 Index: ldapauth.h
---- ldapauth.h.orig	2016-03-05 11:20:52.832548135 +0100
-+++ ldapauth.h	2016-03-05 11:20:52.832548135 +0100
+--- ldapauth.h.orig	2016-03-10 19:55:44.802563228 +0100
++++ ldapauth.h	2016-03-10 19:55:44.802563228 +0100
 @@ -0,0 +1,130 @@
 +/*
 + * $Id: openssh-lpk-4.3p1-0.3.7.patch,v 1.3 2006/04/18 15:29:09 eau Exp $ 
@@ -1327,8 +1327,8 @@ Index: ldapauth.h
 +
 +#endif
 Index: lpk-user-example.txt
---- lpk-user-example.txt.orig	2016-03-05 11:20:52.832548135 +0100
-+++ lpk-user-example.txt	2016-03-05 11:20:52.832548135 +0100
+--- lpk-user-example.txt.orig	2016-03-10 19:55:44.802563228 +0100
++++ lpk-user-example.txt	2016-03-10 19:55:44.802563228 +0100
 @@ -0,0 +1,117 @@
 +
 +Post to ML -> User Made Quick Install Doc.
@@ -1448,8 +1448,8 @@ Index: lpk-user-example.txt
 +
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Index: openssh-lpk_openldap.schema
---- openssh-lpk_openldap.schema.orig	2016-03-05 11:20:52.842647463 +0100
-+++ openssh-lpk_openldap.schema	2016-03-05 11:20:52.832548135 +0100
+--- openssh-lpk_openldap.schema.orig	2016-03-10 19:55:44.802563228 +0100
++++ openssh-lpk_openldap.schema	2016-03-10 19:55:44.802563228 +0100
 @@ -0,0 +1,19 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1471,8 +1471,8 @@ Index: openssh-lpk_openldap.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: openssh-lpk_sun.schema
---- openssh-lpk_sun.schema.orig	2016-03-05 11:20:52.842647463 +0100
-+++ openssh-lpk_sun.schema	2016-03-05 11:20:52.842647463 +0100
+--- openssh-lpk_sun.schema.orig	2016-03-10 19:55:44.802563228 +0100
++++ openssh-lpk_sun.schema	2016-03-10 19:55:44.802563228 +0100
 @@ -0,0 +1,21 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1496,8 +1496,8 @@ Index: openssh-lpk_sun.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: servconf.c
---- servconf.c.orig	2016-02-26 04:40:04.000000000 +0100
-+++ servconf.c	2016-03-05 11:20:52.842647463 +0100
+--- servconf.c.orig	2016-03-09 19:04:48.000000000 +0100
++++ servconf.c	2016-03-10 19:55:44.802563228 +0100
 @@ -58,6 +58,10 @@
  #include "myproposal.h"
  #include "digest.h"
@@ -1760,8 +1760,8 @@ Index: servconf.c
  	default:
  		fatal("%s line %d: Missing handler for opcode %s (%d)",
 Index: servconf.h
---- servconf.h.orig	2016-02-26 04:40:04.000000000 +0100
-+++ servconf.h	2016-03-05 11:20:52.842647463 +0100
+--- servconf.h.orig	2016-03-09 19:04:48.000000000 +0100
++++ servconf.h	2016-03-10 19:55:44.802563228 +0100
 @@ -16,6 +16,10 @@
  #ifndef SERVCONF_H
  #define SERVCONF_H
@@ -1784,8 +1784,8 @@ Index: servconf.h
  	int	num_permitted_opens;
  
 Index: sshd.c
---- sshd.c.orig	2016-02-26 04:40:04.000000000 +0100
-+++ sshd.c	2016-03-05 11:20:52.842647463 +0100
+--- sshd.c.orig	2016-03-09 19:04:48.000000000 +0100
++++ sshd.c	2016-03-10 19:55:44.802563228 +0100
 @@ -125,6 +125,10 @@
  #include "version.h"
  #include "ssherr.h"
@@ -1816,8 +1816,8 @@ Index: sshd.c
  #ifdef WITH_OPENSSL
  	    SSLeay_version(SSLEAY_VERSION)
 Index: sshd_config.5
---- sshd_config.5.orig	2016-02-26 04:40:04.000000000 +0100
-+++ sshd_config.5	2016-03-05 11:20:52.842647463 +0100
+--- sshd_config.5.orig	2016-03-09 19:04:48.000000000 +0100
++++ sshd_config.5	2016-03-10 19:55:44.802563228 +0100
 @@ -1684,6 +1684,62 @@
  to not use one.
  The default is
@@ -1882,8 +1882,8 @@ Index: sshd_config.5
  .Sh TIME FORMATS
  .Xr sshd 8
 Index: sshd_config
---- sshd_config.orig	2016-02-26 04:40:04.000000000 +0100
-+++ sshd_config	2016-03-05 11:20:52.842647463 +0100
+--- sshd_config.orig	2016-03-09 19:04:48.000000000 +0100
++++ sshd_config	2016-03-10 19:55:44.813280093 +0100
 @@ -122,6 +122,22 @@
  # no default banner path
  #Banner none
