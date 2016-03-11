@@ -36,13 +36,14 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20151228
+Release:      20160312
 
 #   package options
 %option       with_fsl  yes
 %option       with_ssl  yes
 %option       with_zlib yes
 %option       with_lua  yes
+%option       with_pcre yes
 
 #   list of sources
 Source0:      http://www.haproxy.org/download/%{V_major}/src/haproxy-%{V_major}.%{V_minor}.tar.gz
@@ -69,6 +70,10 @@ PreReq:       zlib
 %if "%{with_lua}" == "yes"
 BuildPreReq:  lua
 PreReq:       lua
+%endif
+%if "%{with_pcre}" == "yes"
+BuildPreReq:  pcre
+PreReq:       pcre
 %endif
 
 %description
@@ -107,6 +112,8 @@ PreReq:       lua
         ADDLIB="%{l_fsl_ldflags} %{l_fsl_libs}" \
 %if "%{with_ssl}" == "yes"
         USE_OPENSSL=1 \
+        SSL_INC=%{l_prefix}/include \
+        SSL_LIB=%{l_prefix}/lib \
 %endif
 %if "%{with_zlib}" == "yes"
         USE_ZLIB=1 \
@@ -118,7 +125,12 @@ PreReq:       lua
         LUA_INC=%{l_prefix}/include/lua \
         LUA_LIB=%{l_prefix}/lib \
 %endif
+%if "%{with_pcre}" == "yes"
+        USE_PCRE=1 \
+        PCRE_INC=%{l_prefix}/include \
+        PCRE_LIB=%{l_prefix}/lib \
         USE_STATIC_PCRE=1
+%endif
 
 %install
     #   create installation hierarchy
