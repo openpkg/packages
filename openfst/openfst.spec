@@ -23,7 +23,7 @@
 
 #   package information
 Name:         openfst
-Summary:      Template Package
+Summary:      Finite State Transducer Library
 URL:          http://template.example.com/
 Vendor:       Cyril Allauzen, Michael Riley
 Packager:     OpenPKG Foundation e.V.
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Apache
 Version:      1.5.0
-Release:      20160130
+Release:      20160312
 
 #   list of sources
 Source0:      http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-%{version}.tar.gz
