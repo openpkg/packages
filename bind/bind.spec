@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.10.3p3
-%define       V_dist  9.10.3-P3
+%define       V_opkg  9.10.3p4
+%define       V_dist  9.10.3-P4
 
 #   package information
 Name:         bind
