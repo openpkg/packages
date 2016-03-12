@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20160312
 
 #   package options
 %option       with_fsl  yes
@@ -64,7 +64,7 @@ PreReq:       fsl
     prog dhcpd = {
         version   = %{V_dist}
         url       = ftp://ftp.isc.org/isc/dhcp/
-        regex     = (\d+\.\d+\.\d+(-P\d+)?)
+        regex     = (\d+\.\d+\.\d+(-P\d+)?)\s
     }
 
 %prep
