@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20160302
+Release:      20160312
 
 #   package options
 %option       with_dnssec    yes
@@ -99,7 +99,7 @@ Conflicts:    powerdns
     prog bind = {
         version   = %{V_dist}
         url       = ftp://ftp.isc.org/isc/bind9/
-        regex     = (\d+\.\d+\.\d+(?:-P\d+)?)
+        regex     = (\d+\.\d+\.\d+(?:-P\d+)?)\s
     }
 
 %prep
