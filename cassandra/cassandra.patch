@@ -46,9 +46,9 @@ Index: bin/cqlsh
  
 -python "`dirname "$0"`/cqlsh.py" "$@"
 +@l_prefix@/bin/python "`dirname "$0"`/cqlsh.py" "$@"
-Index: cassandra-driver-3.0.0/setup.py
---- cassandra-driver-3.0.0/setup.py.orig	2015-11-23 21:56:03.000000000 +0100
-+++ cassandra-driver-3.0.0/setup.py	2016-02-06 21:02:19.224686453 +0100
+Index: cassandra-driver-3.1.0/setup.py
+--- cassandra-driver-3.1.0/setup.py.orig	2015-11-23 21:56:03.000000000 +0100
++++ cassandra-driver-3.1.0/setup.py	2016-02-06 21:02:19.224686453 +0100
 @@ -146,9 +146,9 @@
  
  libev_ext = Extension('cassandra.io.libevwrapper',
