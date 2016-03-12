@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   5.7
-%define       V_minor   9
+%define       V_minor   11
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20151031
+Release:      20160312
 
 #   package options
 %option       with_server      yes
@@ -60,10 +60,10 @@ Source3:      rc.mysql
 Patch0:       mysql57.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101, perl, x509
-BuildPreReq:  zlib, readline, ncurses, boost, libevent
-PreReq:       zlib, readline, ncurses, boost, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101, perl, x509
+BuildPreReq:  zlib, readline, ncurses, boost, libevent, openssl
+PreReq:       zlib, readline, ncurses, boost, libevent, openssl
 Provides:     mysql = %{version}-%{release}
 
 %description
@@ -79,7 +79,7 @@ Provides:     mysql = %{version}-%{release}
     prog mysql57 = {
         version   = %{V_mysql}
         url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
-        regex     = mysql-(__VER__)\.tar\.gz
+        regex     = mysql-(\d+\.\d+\.\d+)
     }
 
 %prep
@@ -102,21 +102,22 @@ Provides:     mysql = %{version}-%{release}
         -Wno-dev \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/../include -I`pwd`/../extra/yassl/include %{l_cppflags}" \
+        -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/../extra/yassl/include -I`pwd`/include %{l_cppflags}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DFORCE_UNSUPPORTED_COMPILER=ON \
         -DSYSCONFDIR="%{l_prefix}/etc/mysql" \
         -DINSTALL_MYSQLDATADIR="var/mysql/db" \
         -DINSTALL_MYSQLSHAREDIR="share/mysql" \
+        -DINSTALL_MYSQLKEYRINGDIR="etc/mysql" \
         -DINSTALL_PLUGINDIR="libexec/mysql/plugin" \
         -DINSTALL_SHAREDIR="share/mysql" \
         -DMYSQL_UNIX_ADDR="%{l_prefix}/var/mysql/run/mysql.sock" \
         -DDISABLE_SHARED=ON \
         -DWITH_UNIT_TESTS=OFF \
-        -DWITH_SSL="bundled" \
+        -DWITH_SSL="%{l_prefix}" \
         -DWITH_ZLIB="system" \
         -DWITH_LIBEVENT="system" \
         -DLIBEVENT_INCLUDE_PATH="%{l_prefix}/include" \
@@ -279,7 +280,8 @@ Provides:     mysql = %{version}-%{release}
               echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
               echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql \\%{l_nil}"
               echo "    --user=root --password </path/to/dump"
-              echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql_upgrade"
+              echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql_upgrade \\%{l_nil}"
+              echo "    --user=root --password"
             ) | %{l_rpmtool} msg -b -t error
             exit 1
         fi
