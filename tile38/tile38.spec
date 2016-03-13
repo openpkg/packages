@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_tile38_base  20160305
-%define       V_tile38_snap  20160305
+%define       V_tile38_base  20160313
+%define       V_tile38_snap  20160313
 
 #   package information
 Name:         tile38
@@ -36,12 +36,11 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tile38_base}
-Release:      20160305
+Release:      20160313
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tile38/tile38-%{V_tile38_snap}.tar.xz
 Source1:      rc.tile38
-Patch0:       tile38.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -62,7 +61,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n tile38
-    %patch -p0 -d src/github.com/tidwall/tile38
 
 %build
     #   build program
