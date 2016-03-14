@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      BSD
-Version:      3.36
+Version:      3.37
 Release:      20160314
 
 #   list of sources
