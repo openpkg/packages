@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      LGPL
-Version:      15.09
-Release:      20151021
+Version:      15.14
+Release:      20160314
 
 #   list of sources
 Source0:      http://download.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
@@ -59,10 +59,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %build
     machine=""
     case "%{l_platform -t}" in
-        *-freebsd*    ) machine="freebsd6"              ;;
+        *-freebsd*    ) machine="freebsd6+"             ;;
         i?86-linux*   ) machine="linux_x86_asm_gcc_4.X" ;;
         amd64-linux*  ) machine="linux_amd64"           ;;
-        *-linux*      ) machine="inux_any_cpu_gcc_4.X"  ;;
+        *-linux*      ) machine="linux_any_cpu_gcc_4.X" ;;
         sun*-solaris* ) machine="solaris_sparc_gcc"     ;;
         i?86-solaris* ) machine="solaris_x86"           ;;
     esac
