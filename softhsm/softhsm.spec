@@ -31,16 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      MIT
-Version:      2.0.0
-Release:      20150828
+Version:      2.1.0
+Release:      20160315
 
 #   list of sources
 Source0:      http://www.opendnssec.org/files/source/softhsm-%{version}.tar.gz
 Patch0:       softhsm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  botan, sqlite
 PreReq:       botan, sqlite
 
