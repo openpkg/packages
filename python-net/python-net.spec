@@ -37,6 +37,7 @@
 %define       V_autobahn      0.13.0
 %define       V_ipaddress     1.0.16
 %define       V_idna          2.0
+%define       V_wsaccel       0.6.2
 
 #   package information
 Name:         python-net
@@ -49,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160315
+Release:      20160316
 
 #   list of sources
 Source0:      http://download.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
@@ -63,10 +64,11 @@ Source7:      http://pypi.python.org/packages/source/n/netaddr/netaddr-%{V_netad
 Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.tar.gz
 Source9:      http://pypi.python.org/packages/source/i/ipaddress/ipaddress-%{V_ipaddress}.tar.gz
 Source10:     http://pypi.python.org/packages/source/i/idna/idna-%{V_idna}.tar.gz
+Source11:     http://pypi.python.org/packages/source/w/wsaccel/wsaccel-%{V_wsaccel}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  python-setup, python-util
 PreReq:       python-setup, python-util
 
@@ -131,6 +133,11 @@ PreReq:       python-setup, python-util
         url       = https://pypi.python.org/pypi/idna
         regex     = idna-(__VER__)\.tar\.gz
     }
+    prog python-net:wsaccel = {
+        version   = %{V_wsaccel}
+        url       = https://pypi.python.org/pypi/wsaccel
+        regex     = wsaccel-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -144,6 +151,7 @@ PreReq:       python-setup, python-util
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
 
 %build
 
@@ -219,6 +227,13 @@ PreReq:       python-setup, python-util
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd idna-%{V_idna}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd wsaccel-%{V_wsaccel}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
