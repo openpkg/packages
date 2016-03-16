@@ -25,6 +25,7 @@
 
 #   package version
 %define       V_python         2.7
+%define       V_lmdb           0.89
 %define       V_pysqlite       2.6.3
 %define       V_psycopg2       2.6.1
 %define       V_mysql_python   1.2.5
@@ -42,26 +43,32 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160305
+Release:      20160316
 
 #   package options
+%option       with_lmdb       yes
 %option       with_sqlite     yes
 %option       with_pgsql      no
 %option       with_mysql      no
 %option       with_oracle     no
 
 #   list of sources
-Source0:      http://pysqlite.googlecode.com/files/pysqlite-%{V_pysqlite}.tar.gz
-Source1:      http://pypi.python.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
-Source2:      http://pypi.python.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
-Source3:      http://download.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
-Source4:      http://pypi.python.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
+Source0:      http://pypi.python.org/packages/source/l/lmdb/lmdb-%{V_lmdb}.tar.gz
+Source1:      http://pysqlite.googlecode.com/files/pysqlite-%{V_pysqlite}.tar.gz
+Source2:      http://pypi.python.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
+Source3:      http://pypi.python.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
+Source4:      http://download.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
+Source5:      http://pypi.python.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
 Patch0:       python-db.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  python-setup
+%if "%{with_lmdb}" == "yes"
+BuildPreReq:  lmdb
+PreReq:       lmdb
+%endif
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
@@ -85,6 +92,11 @@ PreReq:       oracle
     Oracle.
 
 %track
+    prog python-db:lmdb = {
+        version   = %{V_lmdb}
+        url       = https://pypi.python.org/pypi/lmdb
+        regex     = lmdb-(\d+\.\d+)\.tar\.gz
+    }
     prog python-db:pysqlite = {
         version   = %{V_pysqlite}
         url       = http://code.google.com/p/pysqlite/downloads/list
@@ -117,9 +129,18 @@ PreReq:       oracle
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
     %patch -p0
 
 %build
+%if "%{with_lmdb}" == "yes"
+    ( cd lmdb-%{V_lmdb}
+      LMDB_FORCE_SYSTEM=1 \
+      LMDB_INCLUDEDIR="%{l_prefix}/include" \
+      LMDB_LIBDIR="%{l_prefix}/lib" \
+      %{l_prefix}/bin/python setup.py build
+    ) || exit $?
+%endif
 %if "%{with_sqlite}" == "yes"
     ( cd pysqlite-%{V_pysqlite}
       %{l_shtool} subst \
@@ -156,6 +177,17 @@ PreReq:       oracle
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}
+%if "%{with_lmdb}" == "yes"
+    ( cd lmdb-%{V_lmdb}
+      LMDB_FORCE_SYSTEM=1 \
+      LMDB_INCLUDEDIR="%{l_prefix}/include" \
+      LMDB_LIBDIR="%{l_prefix}/lib" \
+      %{l_prefix}/bin/python setup.py install \
+          --skip-build \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+%endif
 %if "%{with_sqlite}" == "yes"
     ( cd pysqlite-%{V_pysqlite}
       %{l_prefix}/bin/python setup.py install \
