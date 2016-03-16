@@ -38,6 +38,7 @@
 %define       V_ipaddress     1.0.16
 %define       V_idna          2.0
 %define       V_wsaccel       0.6.2
+%define       V_treq          15.1.0
 
 #   package information
 Name:         python-net
@@ -65,6 +66,7 @@ Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_aut
 Source9:      http://pypi.python.org/packages/source/i/ipaddress/ipaddress-%{V_ipaddress}.tar.gz
 Source10:     http://pypi.python.org/packages/source/i/idna/idna-%{V_idna}.tar.gz
 Source11:     http://pypi.python.org/packages/source/w/wsaccel/wsaccel-%{V_wsaccel}.tar.gz
+Source12:     http://pypi.python.org/packages/source/t/treq/treq-%{V_treq}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -138,6 +140,11 @@ PreReq:       python-setup, python-util
         url       = https://pypi.python.org/pypi/wsaccel
         regex     = wsaccel-(__VER__)\.tar\.gz
     }
+    prog python-net:treq = {
+        version   = %{V_treq}
+        url       = https://pypi.python.org/pypi/treq
+        regex     = treq-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -152,6 +159,7 @@ PreReq:       python-setup, python-util
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
 
 %build
 
@@ -234,6 +242,13 @@ PreReq:       python-setup, python-util
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd wsaccel-%{V_wsaccel}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd treq-%{V_treq}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
