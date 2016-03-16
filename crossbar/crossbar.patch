@@ -1,0 +1,29 @@
+Index: crossbar/controller/node.py
+--- crossbar/controller/node.py.orig	2016-03-15 12:20:14.000000000 +0100
++++ crossbar/controller/node.py	2016-03-16 23:58:28.042532181 +0100
+@@ -495,14 +495,6 @@
+         try:
+             yield self._startup(self._config)
+ 
+-            # Notify systemd that crossbar is fully up and running
+-            # This has no effect on non-systemd platforms
+-            try:
+-                import sdnotify
+-                sdnotify.SystemdNotifier().notify("READY=1")
+-            except:
+-                pass
+-
+         except ApplicationError as e:
+             panic = True
+             self.log.error("{msg}", msg=e.error_message())
+Index: setup.py
+--- setup.py.orig	2016-03-15 12:20:14.000000000 +0100
++++ setup.py	2016-03-16 23:58:43.543936270 +0100
+@@ -74,7 +74,6 @@
+     'pygments>=2.0.2',            # BSD license
+     'pyyaml>=3.11',               # MIT license
+     'shutilwhich>=1.1.0',         # PSF license
+-    'sdnotify>=0.3.0',            # MIT license
+ 
+     'psutil>=3.2.1',              # BSD license
+     'lmdb>=0.88',                 # OpenLDAP BSD

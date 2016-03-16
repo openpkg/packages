@@ -13,7 +13,7 @@
     crossbar_log_complevel="9"
 
 %common
-    crossbar_cfgdir="@l_prefix@/etc/crossbar"
+    crossbar_rundir="@l_prefix@/var/crossbar/run"
     crossbar_cfgfile="@l_prefix@/etc/crossbar/config.json"
     crossbar_pidfile="@l_prefix@/var/crossbar/run/crossbar.pid"
     crossbar_logdir="@l_prefix@/var/crossbar/log"
@@ -35,7 +35,7 @@
     rcService crossbar enable yes || exit 0
     rcService crossbar active yes && exit 0
     (   nohup @l_prefix@/bin/crossbar start \
-            --cbdir "$crossbar_cfgdir" \
+            --cbdir "$crossbar_rundir" \
             --config "$crossbar_cfgfile" \
             --logdir "$crossbar_logdir" \
             --loglevel "$crossbar_loglevel" \

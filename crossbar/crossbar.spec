@@ -36,18 +36,23 @@ Class:        EVAL
 Group:        Network
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20160316
+Release:      20160317
 
 #   list of sources
 Source0:      https://github.com/crossbario/crossbar/archive/v%{V_dist}.tar.gz
 Source1:      config.json
 Source2:      rc.crossbar
+Patch0:       crossbar.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, config
-PreReq:       OpenPKG, openpkg >= 20120101
-BuildPreReq:  python-net, python-setup, python-text, python-util, python-sys, python-yaml, python-crypto, python-ds, python-xml
-PreReq:       python-net, python-setup, python-text, python-util, python-sys, python-yaml, python-crypto, python-ds, python-xml
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  python-net, python-setup, python-text, python-util, python-sys, python-yaml
+PreReq:       python-net, python-setup, python-text, python-util, python-sys, python-yaml
+BuildPreReq:  python-crypto, python-ds, python-xml, python-json
+PreReq:       python-crypto, python-ds, python-xml, python-json
+BuildPreReq:  python-db, python-db::with_lmdb = yes
+PreReq:       python-db, python-db::with_lmdb = yes
 
 %description
     Crossbar.io is a unified application router (broker and dealer) for
@@ -62,6 +67,7 @@ PreReq:       python-net, python-setup, python-text, python-util, python-sys, py
 
 %prep
     %setup -q -n crossbar-%{V_dist}
+    %patch -p0
 
 %build
 
