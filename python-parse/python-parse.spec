@@ -25,6 +25,7 @@
 %define       V_python         2.7
 %define       V_pycparser      2.14
 %define       V_configargparse 0.10.0
+%define       V_click          6.1
 
 #   package information
 Name:         python-parse
@@ -37,15 +38,16 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160306
+Release:      20160317
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
 Source1:      http://pypi.python.org/packages/source/C/ConfigArgParse/ConfigArgParse-%{V_configargparse}.tar.gz
+Source2:      http://pypi.python.org/packages/source/c/click/click-%{V_click}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for parsing.
@@ -61,10 +63,16 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/ConfigArgParse
         regex     = ConfigArgParse-(__VER__)\.tar\.gz
     }
+    prog python-parse:click = {
+        version   = %{V_click}
+        url       = https://pypi.python.org/pypi/click
+        regex     = click-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
 
@@ -77,6 +85,13 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd ConfigArgParse-%{V_configargparse}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd click-%{V_click}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
