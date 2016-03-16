@@ -25,6 +25,8 @@
 %define       V_python        2.7
 %define       V_simplejson    3.8.2
 %define       V_ujson         1.35
+%define       V_cbor          1.0.0
+%define       V_msgpack       0.4.7
 
 #   package information
 Name:         python-json
@@ -42,10 +44,12 @@ Release:      20160316
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
 Source1:      http://pypi.python.org/packages/source/u/ujson/ujson-%{V_ujson}.tar.gz
+Source2:      http://pypi.python.org/packages/source/c/cbor/cbor-%{V_cbor}.tar.gz
+Source3:      http://pypi.python.org/packages/source/m/msgpack-python/msgpack-python-%{V_msgpack}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for JSON encoding/decoding.
@@ -61,10 +65,22 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/ujson
         regex     = ujson-(__VER__)\.tar\.gz
     }
+    prog python-json:cbor = {
+        version   = %{V_cbor}
+        url       = https://pypi.python.org/pypi/cbor
+        regex     = cbor-(__VER__)\.tar\.gz
+    }
+    prog python-json:msgpack = {
+        version   = %{V_cbor}
+        url       = https://pypi.python.org/pypi/msgpack-python
+        regex     = msgpack-python-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
 
 %build
 
@@ -77,6 +93,20 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd ujson-%{V_ujson}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd cbor-%{V_cbor}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd msgpack-python-%{V_msgpack}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
