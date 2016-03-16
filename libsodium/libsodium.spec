@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      1.0.8
-Release:      20160227
+Release:      20160316
 
 #   list of sources
 Source0:      https://github.com/jedisct1/libsodium/releases/download/%{version}/libsodium-%{version}.tar.gz
@@ -66,6 +66,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-ssp \
+        --disable-asm \
+        --disable-pie \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
