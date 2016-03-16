@@ -1,6 +1,6 @@
 {
-    "controller": {
-    },
+    "version": 2,
+    "controller": {},
     "workers": [
         {
             "id": "worker1",
@@ -13,11 +13,19 @@
                             "name": "anonymous",
                             "permissions": [
                                 {
-                                    "uri": "*",
-                                    "publish": true,
-                                    "subscribe": true,
-                                    "call": true,
-                                    "register": true
+                                    "uri": "",
+                                    "match": "prefix",
+                                    "allow": {
+                                        "call": true,
+                                        "register": true,
+                                        "publish": true,
+                                        "subscribe": true
+                                    },
+                                    "disclose": {
+                                        "caller": false,
+                                        "publisher": false
+                                    },
+                                    "cache": true
                                 }
                             ]
                         }
@@ -60,7 +68,9 @@
                             "realm": "realm1",
                             "role": "anonymous",
                             "options": {
-                                "require_ip": [ "127.0.0.1/255.0.0.0" ],
+                                "require_ip": [
+                                    "127.0.0.1/255.0.0.0"
+                                ],
                                 "debug": true
                             }
                         }
