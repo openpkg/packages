@@ -27,6 +27,7 @@
 %define       V_zope_interface 4.1.3
 %define       V_zope_event     4.1.0
 %define       V_futures        3.0.5
+%define       V_attrs          15.2.0
 
 #   package information
 Name:         python-util
@@ -39,17 +40,18 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160228
+Release:      20160317
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
 Source1:      http://pypi.python.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
 Source2:      http://pypi.python.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
 Source3:      http://pypi.python.org/packages/source/f/futures/futures-%{V_futures}.tar.gz
+Source4:      http://pypi.python.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for utility
@@ -76,12 +78,18 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/futures
         regex     = futures-(__VER__)\.tar\.gz
     }
+    prog python-util:attrs = {
+        version   = %{V_attrs}
+        url       = https://pypi.python.org/pypi/attrs
+        regex     = attrs-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
 
 %build
 
@@ -108,6 +116,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd futures-%{V_futures}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd attrs-%{V_attrs}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
