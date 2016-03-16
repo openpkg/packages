@@ -39,6 +39,7 @@
 %define       V_idna          2.0
 %define       V_wsaccel       0.6.2
 %define       V_treq          15.1.0
+%define       V_txaio         2.2.2
 
 #   package information
 Name:         python-net
@@ -51,7 +52,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160316
+Release:      20160317
 
 #   list of sources
 Source0:      http://download.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
@@ -67,6 +68,7 @@ Source9:      http://pypi.python.org/packages/source/i/ipaddress/ipaddress-%{V_i
 Source10:     http://pypi.python.org/packages/source/i/idna/idna-%{V_idna}.tar.gz
 Source11:     http://pypi.python.org/packages/source/w/wsaccel/wsaccel-%{V_wsaccel}.tar.gz
 Source12:     http://pypi.python.org/packages/source/t/treq/treq-%{V_treq}.tar.gz
+Source13:     http://pypi.python.org/packages/source/t/txaio/txaio-%{V_txaio}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -145,6 +147,11 @@ PreReq:       python-setup, python-util
         url       = https://pypi.python.org/pypi/treq
         regex     = treq-(__VER__)\.tar\.gz
     }
+    prog python-net:txaio = {
+        version   = %{V_txaio}
+        url       = https://pypi.python.org/pypi/txaio
+        regex     = txaio-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -160,6 +167,7 @@ PreReq:       python-setup, python-util
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
+    %setup -q -T -D -a 13
 
 %build
 
@@ -249,6 +257,13 @@ PreReq:       python-setup, python-util
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd treq-%{V_treq}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd txaio-%{V_txaio}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
