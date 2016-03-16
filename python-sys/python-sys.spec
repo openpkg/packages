@@ -28,6 +28,7 @@
 %define       V_cffi           1.5.2
 %define       V_funcsigs       0.4
 %define       V_six            1.10.0
+%define       V_shutilwhich    1.1.0
 
 #   package information
 Name:         python-sys
@@ -40,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160312
+Release:      20160317
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
@@ -48,10 +49,11 @@ Source1:      http://pypi.python.org/packages/source/s/setproctitle/setproctitle
 Source2:      http://pypi.python.org/packages/source/c/cffi/cffi-%{V_cffi}.tar.gz
 Source3:      http://pypi.python.org/packages/source/f/funcsigs/funcsigs-%{V_funcsigs}.tar.gz
 Source4:      http://pypi.python.org/packages/source/s/six/six-%{V_six}.tar.gz
+Source5:      http://pypi.python.org/packages/source/s/shutilwhich/shutilwhich-%{V_shutilwhich}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for utility
@@ -83,6 +85,11 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/six
         regex     = six-(__VER__)\.tar\.gz
     }
+    prog python-sys:shutilwhich = {
+        version   = %{V_shutilwhich}
+        url       = https://pypi.python.org/pypi/shutilwhich
+        regex     = shutilwhich-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -90,6 +97,8 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
+    chmod -R a+rx shutilwhich-%{V_shutilwhich}
 
 %build
 
@@ -123,6 +132,13 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd six-%{V_six}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd shutilwhich-%{V_shutilwhich}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
