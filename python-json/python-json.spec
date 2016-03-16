@@ -24,6 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_simplejson    3.8.2
+%define       V_ujson         1.35
 
 #   package information
 Name:         python-json
@@ -36,10 +37,11 @@ Class:        BASE
 Group:        Language
 License:      MIT
 Version:      %{V_python}
-Release:      20160305
+Release:      20160316
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
+Source1:      http://pypi.python.org/packages/source/u/ujson/ujson-%{V_ujson}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
@@ -54,14 +56,27 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/simplejson
         regex     = simplejson-(__VER__)\.tar\.gz
     }
+    prog python-json:ujson = {
+        version   = %{V_ujson}
+        url       = https://pypi.python.org/pypi/ujson
+        regex     = ujson-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
 
 %install
     ( cd simplejson-%{V_simplejson}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd ujson-%{V_ujson}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
