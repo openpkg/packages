@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.12.1
-%define       V_dist 0.12.1
+%define       V_opkg 0.13.0
+%define       V_dist 0.13.0
 
 #   package information
 Name:         crossbar
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20160205
+Release:      20160316
 
 #   list of sources
 Source0:      https://github.com/crossbario/crossbar/archive/v%{V_dist}.tar.gz
