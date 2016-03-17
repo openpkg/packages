@@ -25,7 +25,7 @@
 %define       V_python         2.7
 %define       V_pycparser      2.14
 %define       V_configargparse 0.10.0
-%define       V_click          6.1
+%define       V_click          6.3
 
 #   package information
 Name:         python-parse
