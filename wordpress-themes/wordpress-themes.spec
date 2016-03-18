@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_wordpress                  4.2
-%define       V_theme_sparkling            2.2.1
+%define       V_theme_sparkling            2.2.2
 %define       V_theme_ward                 1.0.7
 %define       V_theme_stargazer            2.1.1
 %define       V_theme_make                 1.6.7
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20160317
+Release:      20160318
 
 #   list of sources
 Source1:      http://wordpress.org/themes/download/sparkling.%{V_theme_sparkling}.zip
