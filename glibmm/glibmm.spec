@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_glibmm         2.47.6
+%define       V_glibmm         2.47.92
 %define       V_glibmm_major   2.47
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_glibmm}
-Release:      20160302
+Release:      20160318
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.xz
