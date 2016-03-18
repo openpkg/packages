@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.678
-Release:      20160304
+Version:      1.684
+Release:      20160318
 
 #   list of sources
 Source0:      http://www.linux-france.org/prj/imapsync/dist/imapsync-%{version}.tgz
