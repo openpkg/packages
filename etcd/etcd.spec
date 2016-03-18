@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   2.2.5
-%define       V_dist   2.2.5
+%define       V_opkg   2.3.0
+%define       V_dist   2.3.0
 
 #   package information
 Name:         etcd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160213
+Release:      20160318
 
 #   list of sources
 Source0:      https://github.com/coreos/etcd/archive/v%{V_dist}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %build
     #   build program
-    %{l_bash} ./build
+    GO_BUILD_FLAGS="-x" %{l_bash} ./build
 
 %install
     #   create directory hierarchy
