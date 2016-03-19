@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1591
+%define       V_pl  1606
 
 #   package information
 Name:         vim
@@ -1645,6 +1645,21 @@ Patch1688:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1588
 Patch1689:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1589
 Patch1690:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1590
 Patch1691:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1591
+Patch1692:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1592
+Patch1693:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1593
+Patch1694:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1594
+Patch1695:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1595
+Patch1696:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1596
+Patch1697:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1597
+Patch1698:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1598
+Patch1699:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1599
+Patch1700:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1600
+Patch1701:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1601
+Patch1702:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1602
+Patch1703:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1603
+Patch1704:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1604
+Patch1705:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1605
+Patch1706:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1606
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, ncurses
