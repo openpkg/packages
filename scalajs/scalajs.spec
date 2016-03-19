@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_scalajs}
-Release:      20160318
+Release:      20160319
 
 #   list of sources
 Source0:      http://www.scala-js.org/files/scalajs_%{V_scala}-%{V_scalajs}.tgz
@@ -54,9 +54,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, scala
 
 %track
     prog scalajs = {
-        version   = %{V_scala}-%{V_scalajs}
+        version   = %{V_scalajs}
         url       = http://www.scala-js.org/doc/internals/downloads.html
-        regex     = scalajs_(\d+\.\d+-\d+\.\d+\.\d+)\.tgz
+        regex     = scalajs_%{V_scala}-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
