@@ -25,7 +25,7 @@
 %define       V_typetools   2.105
 %define       V_t1utils     1.39
 %define       V_autofont    0.96
-%define       V_fontools    20120414
+%define       V_fontools    20160319
 
 #   package information
 Name:         lcdf-typetools
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20150916
+Release:      20160319
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz
@@ -124,7 +124,6 @@ PreReq:       perl
     ) || exit $?
 
 %install
-
     #   install LCDF TypeTools
     ( cd lcdf-typetools-%{V_typetools}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
