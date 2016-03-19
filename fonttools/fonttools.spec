@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base 3.0
+%define       V_snap 20160319
+
 #   package information
 Name:         fonttools
 Summary:      Font Manipulations Tools
@@ -31,15 +35,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      BSD
-Version:      3.0
-Release:      20150905
+Version:      %{V_base}.%{V_snap}
+Release:      20160319
 
 #   list of sources
-Source0:      https://github.com/behdad/fonttools/archive/%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/fonttools/fonttools-%{V_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-math
 PreReq:       python, python-math
 
@@ -51,13 +55,13 @@ PreReq:       python, python-math
 
 %track
     prog fonttools = {
-        version   = %{version}
+        version   = %{V_base}
         url       = https://github.com/behdad/fonttools/releases
         regex     = (__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n fonttools
 
 %build
     %{l_prefix}/bin/python setup.py build
