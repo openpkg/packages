@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20160207
+Release:      20160319
 
 #   list of sources
 Source0:      http://download.sonatype.com/nexus/oss/nexus-%{V_dist}-bundle.tar.gz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog nexus = {
         version   = %{V_dist}
         url       = http://www.sonatype.org/nexus/archived
-        regex     = Nexus\s+(__VER__)
+        regex     = Nexus\s+(\d+\.\d+\.\d+-\d+)
     }
 
 %prep
