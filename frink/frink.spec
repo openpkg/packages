@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Freely Usable
-Version:      20150706
-Release:      20150706
+Version:      20160320
+Release:      20160320
 
 #   package options
 %option       with_gcj  no
@@ -42,8 +42,8 @@ Source0:      http://download.openpkg.org/components/versioned/frink/frink-%{ver
 Source1:      frink.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
 %if "%{with_gcj}" == "yes"
