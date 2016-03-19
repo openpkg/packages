@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      20110118
-Release:      20131230
+Version:      20160319
+Release:      20160320
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/font-optimizer/font-optimizer-%{version}.tar.gz
