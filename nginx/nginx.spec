@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20160309
+Release:      20160320
 
 #   package options
 %option       with_ajp        no
@@ -116,7 +116,7 @@ PreReq:       lua51
     prog nginx:nginx-headmore = {
         version   = %{V_nginx_headmore}
         url       = https://github.com/openresty/headers-more-nginx-module/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d\d)\.tar\.gz
     }
     prog nginx:nginx-ajp = {
         version   = %{V_nginx_ajp}
