@@ -1,6 +1,6 @@
 Index: doc/Makefile.in
 --- doc/Makefile.in.orig	2015-11-17 17:19:45.000000000 +0100
-+++ doc/Makefile.in	2016-02-04 23:47:00.533574740 +0100
++++ doc/Makefile.in	2016-03-20 20:44:10.392958897 +0100
 @@ -156,7 +156,7 @@
  PSS = flex.ps
  HTMLS = flex.html
@@ -21,7 +21,7 @@ Index: doc/Makefile.in
  INSTALL_DATA = @INSTALL_DATA@
 Index: doc/flex.texi
 --- doc/flex.texi.orig	2015-11-11 00:42:27.000000000 +0100
-+++ doc/flex.texi	2016-02-04 23:47:00.523548187 +0100
++++ doc/flex.texi	2016-03-20 20:44:10.392958897 +0100
 @@ -3890,6 +3890,7 @@
  @example
  @verbatim
@@ -49,7 +49,7 @@ Index: doc/flex.texi
  
 Index: src/flex.skl
 --- src/flex.skl.orig	2015-11-11 00:28:54.000000000 +0100
-+++ src/flex.skl	2016-02-04 23:49:21.773684028 +0100
++++ src/flex.skl	2016-03-20 20:44:10.392958897 +0100
 @@ -982,6 +982,18 @@
  int yyget_lineno M4_YY_PARAMS( M4_YY_PROTO_ONLY_ARG );
  ]])
@@ -69,6 +69,15 @@ Index: src/flex.skl
  m4_ifdef( [[M4_YY_NO_SET_LINENO]],,
  [[
  void yyset_lineno M4_YY_PARAMS( int _line_number M4_YY_PROTO_LAST_ARG );
+@@ -2350,7 +2362,7 @@
+ 		 * scanner will even need a stack. We use 2 instead of 1 to avoid an
+ 		 * immediate realloc on the next call.
+          */
+-		num_to_alloc = 1; // After all that talk, this was set to 1 anyways...
++		num_to_alloc = 1; /* After all that talk, this was set to 1 anyways... */
+ 		YY_G(yy_buffer_stack) = (struct yy_buffer_state**)yyalloc
+ 								(num_to_alloc * sizeof(struct yy_buffer_state*)
+ 								M4_YY_CALL_LAST_ARG);
 @@ -3017,8 +3029,10 @@
  m4_ifdef( [[M4_YY_HAS_START_STACK_VARS]],
  [[
@@ -82,7 +91,7 @@ Index: src/flex.skl
  m4_ifdef( [[M4_YY_USES_REJECT]],
 Index: src/main.c
 --- src/main.c.orig	2015-11-11 00:10:20.000000000 +0100
-+++ src/main.c	2016-02-04 23:47:47.733592271 +0100
++++ src/main.c	2016-03-20 20:44:10.392958897 +0100
 @@ -1167,7 +1167,6 @@
  			break;
  
@@ -204,7 +213,7 @@ Index: src/main.c
  		}
 Index: src/scan.c
 --- src/scan.c.orig	2015-11-17 17:17:41.000000000 +0100
-+++ src/scan.c	2016-02-04 23:47:00.533574740 +0100
++++ src/scan.c	2016-03-20 20:44:10.392958897 +0100
 @@ -2763,7 +2763,7 @@
  case 90:
  YY_RULE_SETUP
@@ -214,9 +223,18 @@ Index: src/scan.c
  	YY_BREAK
  case 91:
  YY_RULE_SETUP
+@@ -4672,7 +4672,7 @@
+ 		 * scanner will even need a stack. We use 2 instead of 1 to avoid an
+ 		 * immediate realloc on the next call.
+          */
+-		num_to_alloc = 1; // After all that talk, this was set to 1 anyways...
++		num_to_alloc = 1; /* After all that talk, this was set to 1 anyways... */
+ 		(yy_buffer_stack) = (struct yy_buffer_state**)yyalloc
+ 								(num_to_alloc * sizeof(struct yy_buffer_state*)
+ 								);
 Index: src/scan.l
 --- src/scan.l.orig	2015-11-11 00:18:24.000000000 +0100
-+++ src/scan.l	2016-02-04 23:47:00.533574740 +0100
++++ src/scan.l	2016-03-20 20:44:10.392958897 +0100
 @@ -383,7 +383,7 @@
  	stack		ACTION_M4_IFDEF( "M4""_YY_STACK_USED", option_sense );
  	stdinit		do_stdinit = option_sense;
@@ -228,7 +246,7 @@ Index: src/scan.l
  	warn		nowarn = ! option_sense;
 Index: src/skel.c
 --- src/skel.c.orig	2015-11-17 17:17:39.000000000 +0100
-+++ src/skel.c	2016-02-04 23:47:00.533574740 +0100
++++ src/skel.c	2016-03-20 20:44:10.392958897 +0100
 @@ -1070,6 +1070,18 @@
    "]])",
    "]])",
@@ -248,6 +266,15 @@ Index: src/skel.c
    "%if-bison-bridge",
    "m4_ifdef( [[M4_YY_NO_GET_LVAL]],,",
    "[[",
+@@ -2561,7 +2573,7 @@
+   "		 * scanner will even need a stack. We use 2 instead of 1 to avoid an",
+   "		 * immediate realloc on the next call.",
+   "         */",
+-  "		num_to_alloc = 1; // After all that talk, this was set to 1 anyways...",
++  "		num_to_alloc = 1; /* After all that talk, this was set to 1 anyways... */",
+   "		YY_G(yy_buffer_stack) = (struct yy_buffer_state**)yyalloc",
+   "								(num_to_alloc * sizeof(struct yy_buffer_state*)",
+   "								M4_YY_CALL_LAST_ARG);",
 @@ -3228,8 +3240,10 @@
    "m4_ifdef( [[M4_YY_HAS_START_STACK_VARS]],",
    "[[",
@@ -261,7 +288,7 @@ Index: src/skel.c
    "m4_ifdef( [[M4_YY_USES_REJECT]],",
 Index: src/tables.c
 --- src/tables.c.orig	2015-11-11 00:10:20.000000000 +0100
-+++ src/tables.c	2016-02-04 23:47:00.533574740 +0100
++++ src/tables.c	2016-03-20 20:44:10.392958897 +0100
 @@ -88,7 +88,7 @@
  	th->th_magic = YYTBL_MAGIC;
  	th->th_hsize = 14 + strlen (version_str) + 1 + strlen (name) + 1;
