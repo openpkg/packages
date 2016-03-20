@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      v8
-Release:      20151111
+Version:      8
+Release:      20160320
 
 #   list of sources
-Source0:      http://www.byronknoll.com/cmix-%{version}.zip
+Source0:      http://www.byronknoll.com/cmix-v%{version}.zip
 Patch0:       cmix.patch
 
 #   build information
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog cmix = {
         version   = %{version}
         url       = http://www.byronknoll.com/cmix.html
-        regex     = cmix-(v\d+)\.zip
+        regex     = cmix-v(\d+)\.zip
     }
 
 %prep
