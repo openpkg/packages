@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      6.15
-Release:      20160227
+Release:      20160320
 
 #   list of sources
 Source0:      http://camlp5.gforge.inria.fr/distrib/src/camlp5-%{version}.tgz
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     prog camlp5 = {
         version   = %{version}
         url       = http://camlp5.gforge.inria.fr/
-        regex     = template-(__VER__)\.tar\.gz
+        regex     = camlp5-(__VER__)\.tgz
     }
 
 %prep
