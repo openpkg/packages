@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.2.0
-%define       V_dist  20160313
+%define       V_dist  20160320
 
 #   package information
 Name:         otto
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20160313
+Release:      20160320
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/otto/otto-%{V_dist}.tar.xz
@@ -52,7 +52,12 @@ PreReq:       OpenPKG, openpkg >= 20140101
     successor to Vagrant.
 
 %track
-    prog otto = {
+    prog otto:release = {
+        version   = %{V_opkg}
+        url       = https://github.com/hashicorp/otto/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog otto:snapshot = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/otto/
         regex     = otto-(__VER__)\.tar\.xz
