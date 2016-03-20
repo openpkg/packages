@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mosca      0.32.0
-%define       V_mosca_snap 20150906
+%define       V_mosca      1.1.2
+%define       V_mosca_snap 20160320
 
 #   package information
 Name:         mosca
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mosca}
-Release:      20160305
+Release:      20160320
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosca/mosca-%{V_mosca}-%{V_mosca_snap}.tar.gz
@@ -70,15 +70,15 @@ PreReq:       zmq
 
 %build
     #   remove optional but run-time problematic module
-    rm -rf node_modules/mosca/node_modules/bunyan/node_modules/dtrace-provider
+    rm -rf node_modules/mosca/node_modules/dtrace-provider
 
     #   remove unnecessary but problematic files
     rm -rf node_modules/mosca/examples
-    rm -rf node_modules/mosca/node_modules/st/test
-    rm -rf node_modules/mosca/node_modules/mqtt/examples
+    rm -rf node_modules/st/test
+    rm -rf node_modules/mqtt/examples
+    rm -rf node_modules/zmq/windows
 
     #   remove more unneccessary files
-    rm -rf node_modules/mosca/node_modules/zmq/windows
     find . -name "test*" -type d -print | xargs rm -rf
     find . -name "example*" -type d -print | xargs rm -rf
     find . -name ".bin" -type d -print | xargs rm -rf
@@ -91,17 +91,15 @@ PreReq:       zmq
     find . -name "CHANGELOG*" -type f -print | xargs rm -f
     find . -name "LICENSE*" -type f -print | xargs rm -f
 
+    #   remove more unneccessary files
+    rm -f node_modules/mosca/CONTRIBUTING.md
+    rm -f node_modules/mosca/Docker*
+
     #   rebuild native Node modules
     for dir in \
-        node_modules/mosca/node_modules/ascoltatori/node_modules/qlobber-fsq/node_modules/buffertools \
-        node_modules/mosca/node_modules/ascoltatori/node_modules/qlobber-fsq/node_modules/fs-ext \
-        node_modules/mosca/node_modules/hiredis \
-        node_modules/mosca/node_modules/leveldown \
-        node_modules/mosca/node_modules/mongodb/node_modules/mongodb-core/node_modules/kerberos \
-        node_modules/mosca/node_modules/websocket-stream/node_modules/ws/node_modules/bufferutil \
-        node_modules/mosca/node_modules/websocket-stream/node_modules/ws/node_modules/utf-8-validate \
+        hiredis fs-ext kerberos bufferutil utf-8-validate leveldown zmq \
     ; do
-        (   cd $dir || exit $?
+        (   cd node_modules/$dir || exit $?
             npm-node-gyp clean
             npm-node-gyp rebuild
         ) || exit $?

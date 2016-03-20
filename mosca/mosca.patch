@@ -1,6 +1,6 @@
 Index: node_modules/mosca/bin/mosca
---- node_modules/mosca/bin/mosca.orig	2015-02-12 01:59:06.000000000 +0100
-+++ node_modules/mosca/bin/mosca	2015-08-04 12:24:58.483287929 +0200
+--- node_modules/mosca/bin/mosca.orig	2015-08-24 21:04:55.000000000 +0200
++++ node_modules/mosca/bin/mosca	2016-03-20 00:29:42.832665203 +0100
 @@ -1,21 +1,5 @@
  #! /usr/bin/env node
  
