@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_packer_base 0.10.0
-%define       V_packer_snap 20160317
+%define       V_packer_snap 20160320
 
 #   package information
 Name:         packer
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL
 Version:      %{V_packer_base}.%{V_packer_snap}
-Release:      20160317
+Release:      20160320
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/packer/packer-%{V_packer_snap}.tar.xz
