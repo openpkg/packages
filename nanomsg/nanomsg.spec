@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      0.7
-Release:      20151028
+Version:      0.8
+Release:      20160320
 
 #   list of sources
 Source0:      https://github.com/nanomsg/nanomsg/releases/download/%{version}-beta/nanomsg-%{version}-beta.tar.gz
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog nanomsg = {
         version   = %{version}
-        url       = http://nanomsg.org/download.html
+        url       = https://github.com/nanomsg/nanomsg/releases
         regex     = nanomsg-(__VER__)-beta\.tar\.gz
     }
 
