@@ -26,10 +26,11 @@
 %define       V_convert_asn1             0.27
 %define       V_convert_ber              1.32
 %define       V_convert_ebcdic           0.06
-%define       V_convert_scalar           1.1
+%define       V_convert_scalar           1.11
 %define       V_convert_units            0.43
 %define       V_convert_uulib            1.34
 %define       V_convert_tnef             0.18
+%define       V_canary_stability         2011
 
 #   package information
 Name:         perl-conv
@@ -42,16 +43,17 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150603
+Release:      20160320
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/Convert-ASN1-%{V_convert_asn1}.tar.gz
 Source1:      http://www.cpan.org/authors/id/G/GB/GBARR/Convert-BER-%{V_convert_ber}.tar.gz
 Source2:      http://www.cpan.org/authors/id/C/CX/CXL/Convert-EBCDIC-%{V_convert_ebcdic}.tar.gz
-Source3:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Convert-Scalar-%{V_convert_scalar}.tar.gz
-Source4:      http://download.openpkg.org/components/orphaned/Convert-Units-%{V_convert_units}.tar.gz
-Source5:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Convert-UUlib-%{V_convert_uulib}.tar.gz
-Source6:      http://www.cpan.org/authors/id/D/DO/DOUGW/Convert-TNEF-%{V_convert_tnef}.tar.gz
+Source3:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Canary-Stability-%{V_canary_stability}.tar.gz
+Source4:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Convert-Scalar-%{V_convert_scalar}.tar.gz
+Source5:      http://download.openpkg.org/components/orphaned/Convert-Units-%{V_convert_units}.tar.gz
+Source6:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/Convert-UUlib-%{V_convert_uulib}.tar.gz
+Source7:      http://www.cpan.org/authors/id/D/DO/DOUGW/Convert-TNEF-%{V_convert_tnef}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -66,6 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     - Convert::Units (%{V_convert_units})
     - Convert::UUlib (%{V_convert_uulib})
     - Convert::TNEF (%{V_convert_tnef})
+    - Canary::Stability (%{V_canary_stability})
 
 %track
     prog perl-conv:Convert-ASN1 = {
@@ -105,6 +108,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
         url       = http://www.cpan.org/authors/id/D/DO/DOUGW/
         regex     = Convert-TNEF-(__VER__)\.tar\.gz
     }
+    prog perl-conv:Canary-Stability = {
+        version   = %{V_canary_stability}
+        url       = http://www.cpan.org/authors/id/M/ML/MLEHMANN/
+        regex     = Canary-Stability-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -114,6 +122,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
+    %setup -q -T -D -a 7
 
 %build
 
@@ -124,6 +133,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE4} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE5} configure build install
 
     ( cd Convert-UUlib-%{V_convert_uulib}
       echo "ac_cv_header_malloc_h=no" >uulib/config.cache
@@ -131,9 +141,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
           -e 's;\./configure;./configure --cache-file=./config.cache;' \
           Makefile.PL
     ) || exit $?
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE5}  configure build install
 
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE6}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE7} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
