@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_gogs_base  0.9.0
+%define       V_gogs_base  0.9.13
 %define       V_gogs_snap  20160320
 
 #   package information
