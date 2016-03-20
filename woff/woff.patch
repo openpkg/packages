@@ -1,6 +1,6 @@
 Index: Makefile
 --- Makefile.orig	2009-08-27 19:59:54.000000000 +0200
-+++ Makefile	2015-06-01 20:34:55.458742704 +0200
++++ Makefile	2016-03-20 13:32:11.262559573 +0100
 @@ -1,5 +1,8 @@
  all: sfnt2woff woff2sfnt
  
@@ -12,7 +12,7 @@ Index: Makefile
  
 Index: woff-private.h
 --- woff-private.h.orig	2009-09-16 14:08:54.000000000 +0200
-+++ woff-private.h	2015-06-01 20:34:55.468353423 +0200
++++ woff-private.h	2016-03-20 13:32:11.262559573 +0100
 @@ -77,8 +77,6 @@
                           (uint16_t) ((uint8_t*)&(x))[1]          )
  #endif
@@ -31,7 +31,7 @@ Index: woff-private.h
  #endif
 Index: woff2/brotli/enc/streams.cc
 --- woff2/brotli/enc/streams.cc.orig	2015-05-09 23:28:26.000000000 +0200
-+++ woff2/brotli/enc/streams.cc	2015-06-01 20:34:55.468353423 +0200
++++ woff2/brotli/enc/streams.cc	2016-03-20 13:32:11.262559573 +0100
 @@ -19,6 +19,7 @@
  
  #include <assert.h>
@@ -41,8 +41,8 @@ Index: woff2/brotli/enc/streams.cc
  namespace brotli {
  
 Index: woff2/src/woff2_compress.cc
---- woff2/src/woff2_compress.cc.orig	2015-05-09 23:27:20.000000000 +0200
-+++ woff2/src/woff2_compress.cc	2015-06-01 20:35:26.438353171 +0200
+--- woff2/src/woff2_compress.cc.orig	2016-03-20 13:29:15.000000000 +0100
++++ woff2/src/woff2_compress.cc	2016-03-20 13:32:11.262559573 +0100
 @@ -23,13 +23,13 @@
  int main(int argc, char **argv) {
    using std::string;
@@ -61,8 +61,8 @@ Index: woff2/src/woff2_compress.cc
      filename.c_str(), outfilename.c_str());
    string input = woff2::GetFileContent(filename);
 Index: woff2/src/woff2_decompress.cc
---- woff2/src/woff2_decompress.cc.orig	2015-05-09 23:27:20.000000000 +0200
-+++ woff2/src/woff2_decompress.cc	2015-06-01 20:35:41.628530694 +0200
+--- woff2/src/woff2_decompress.cc.orig	2016-03-20 13:32:11.262559000 +0100
++++ woff2/src/woff2_decompress.cc	2016-03-20 13:32:59.512715599 +0100
 @@ -24,13 +24,13 @@
  int main(int argc, char **argv) {
    using std::string;
@@ -77,6 +77,6 @@ Index: woff2/src/woff2_decompress.cc
    string filename(argv[1]);
 -  string outfilename = filename.substr(0, filename.find_last_of(".")) + ".ttf";
 +  string outfilename = argc == 3 ? argv[2] : filename.substr(0, filename.find_last_of(".")) + ".ttf";
-   fprintf(stdout, "Processing %s => %s\n",
-     filename.c_str(), outfilename.c_str());
+ 
    string input = woff2::GetFileContent(filename);
+   const uint8_t* raw_input = reinterpret_cast<const uint8_t*>(input.data());
