@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-07-24 18:21:10.099488000 +0200
-+++ Makefile.in	2015-07-24 20:17:01.900907097 +0200
+--- Makefile.in.orig	2016-01-29 03:46:11.000000000 +0100
++++ Makefile.in	2016-03-20 13:19:39.042579031 +0100
 @@ -59,10 +59,10 @@
    test $$has_opt = yes
  am__make_dryrun = (target_option=n; $(am__make_running_with_option))
@@ -17,30 +17,30 @@ Index: Makefile.in
  install_sh_DATA = $(install_sh) -c -m 644
  install_sh_PROGRAM = $(install_sh) -c
 Index: src/include/parser/stringinfo.h
---- src/include/parser/stringinfo.h.orig	2015-07-24 07:47:49.000000000 +0200
-+++ src/include/parser/stringinfo.h	2015-07-24 18:21:10.099488341 +0200
+--- src/include/parser/stringinfo.h.orig	2016-01-29 03:46:11.000000000 +0100
++++ src/include/parser/stringinfo.h	2016-03-20 13:19:39.042579031 +0100
 @@ -19,6 +19,7 @@
  #define STRINGINFO_H
  
  #include <stdio.h>
 +#include <stdarg.h>
- #include "pg_config_manual.h"
+ #include "parser/pg_config_manual.h"
+ #include "pool_parser.h"
  
- #ifdef USE_REPL_SNPRINTF
 Index: src/include/utils/palloc.h
---- src/include/utils/palloc.h.orig	2015-07-24 07:47:49.000000000 +0200
-+++ src/include/utils/palloc.h	2015-07-24 18:21:10.099488341 +0200
-@@ -28,6 +28,7 @@
+--- src/include/utils/palloc.h.orig	2016-01-29 03:46:11.000000000 +0100
++++ src/include/utils/palloc.h	2016-03-20 13:19:39.042579031 +0100
+@@ -29,6 +29,7 @@
  #ifndef PALLOC_H
  #define PALLOC_H
  
 +#include <stdarg.h>
- #include "pg_config_manual.h"
+ #include "parser/pg_config_manual.h"
  
  /*
 Index: src/parser/copyfuncs.c
---- src/parser/copyfuncs.c.orig	2015-07-24 07:47:49.000000000 +0200
-+++ src/parser/copyfuncs.c	2015-07-24 18:21:10.099488341 +0200
+--- src/parser/copyfuncs.c.orig	2016-01-29 03:46:11.000000000 +0100
++++ src/parser/copyfuncs.c	2016-03-20 13:19:39.042579031 +0100
 @@ -23,6 +23,7 @@
  
  #include "pool.h"
@@ -49,3 +49,25 @@ Index: src/parser/copyfuncs.c
  #include <string.h>
  #include <stddef.h>
  #include "utils/palloc.h"
+Index: src/watchdog/wd_escalation.c
+--- src/watchdog/wd_escalation.c.orig	2016-01-29 03:46:11.000000000 +0100
++++ src/watchdog/wd_escalation.c	2016-03-20 13:26:21.663188075 +0100
+@@ -26,6 +26,7 @@
+ #include <stdlib.h>
+ #include <unistd.h>
+ #include <errno.h>
++#include <sys/wait.h>
+ 
+ #include "pool.h"
+ #include "utils/elog.h"
+Index: src/watchdog/wd_if.c
+--- src/watchdog/wd_if.c.orig	2016-01-29 03:46:11.000000000 +0100
++++ src/watchdog/wd_if.c	2016-03-20 13:25:37.123652534 +0100
+@@ -48,6 +48,7 @@
+ #endif	/* __linux__ */
+ #include <arpa/inet.h>
+ #include <ifaddrs.h>
++#include <netinet/in.h>
+ 
+ #include "pool.h"
+ 
