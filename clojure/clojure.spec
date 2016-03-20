@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_clojure 1.0.0
+%define       V_clojure 1.1.0
 %define       V_jline   1.0
 
 #   package information
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_clojure}
-Release:      20110414
+Release:      20160320
 
 #   list of sources
-Source0:      http://clojure.googlecode.com/files/clojure_%{V_clojure}.zip
+Source0:      https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/clojure/clojure-%{V_clojure}.zip
 Source1:      http://download.sourceforge.net/jline/jline-%{V_jline}.zip
 Source2:      clojure.sh
 
@@ -91,7 +91,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE clojure.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/clojure
     %{l_shtool} install -c -m 644 \
-        clojure-*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/clojure/clojure.jar
+        clojure-*/clojure.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/clojure/clojure.jar
     %{l_shtool} install -c -m 644 \
         jline-*/jline-*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/clojure/jline.jar
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
