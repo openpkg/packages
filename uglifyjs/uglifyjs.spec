@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_uglifyjs}
-Release:      20160320
+Release:      20160321
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/uglifyjs/uglifyjs-%{V_uglifyjs}-%{V_uglifyjs_snap}.tar.gz
@@ -74,13 +74,10 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE uglifyjs.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/uglifyjs
-    (   cd node_modules/uglify-js
-        %{l_shtool} install -c -m 644 \
-            uglifyjs.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
-        cp -rp \
-            bin lib tools node_modules \
-            $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs/
-    ) || exit $?
+    %{l_shtool} install -c -m 644 \
+        node_modules/uglify-js/uglifyjs.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
+    cp -rp node_modules/* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
