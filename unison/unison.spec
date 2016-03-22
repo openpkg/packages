@@ -31,12 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      2.48.3
-Release:      20150102
+Version:      2.49.543
+Release:      20160322
 
 #   list of sources
-Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/unison-%{version}/unison-%{version}.tar.gz
-Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/unison-%{version}/unison-%{version}-manual.html
+Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/beta/unison-%{version}.tar.gz
+Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/beta/unison-%{version}-manual.html
 Patch0:       unison.patch
 
 #   build information
@@ -53,12 +53,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog unison = {
         version   = %{version}
-        url       = http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/
+        url       = http://www.seas.upenn.edu/~bcpierce/unison/download/releases/beta/
         regex     = unison-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n src
     %patch -p0
 
 %build
