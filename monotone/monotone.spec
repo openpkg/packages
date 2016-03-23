@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      1.1
-Release:      20150212
+Release:      20160323
 
 #   list of sources
 Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.bz2
@@ -61,9 +61,7 @@ PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
     prog monotone = {
         version   = %{version}
         url       = http://monotone.ca/downloads/
-        regex     = (\d+\.\d+)/
-        url       = http://monotone.ca/downloads/__NEWVER__/
-        regex     = monotone-(__VER__)\.tar\.gz
+        regex     = "(\d+\.\d+)/"
     }
 
 %prep
