@@ -44,3 +44,24 @@ Index: configure
  	do
  		{ $as_echo "$as_me:${as_lineno-$LINENO}: checking if $CC accepts $NEW_FLAG" >&5
  $as_echo_n "checking if $CC accepts $NEW_FLAG... " >&6; }
+Index: src/common/tuklib_cpucores.c
+--- src/common/tuklib_cpucores.c.orig	2015-09-29 12:57:36.000000000 +0200
++++ src/common/tuklib_cpucores.c	2016-03-23 10:10:09.562569550 +0100
+@@ -19,7 +19,7 @@
+ #	include <windows.h>
+ 
+ // FreeBSD
+-#elif defined(TUKLIB_CPUCORES_CPUSET)
++#elif defined(TUKLIB_CPUCORES_CPUSET) && !defined(__FreeBSD__)
+ #	include <sys/param.h>
+ #	include <sys/cpuset.h>
+ 
+@@ -49,7 +49,7 @@
+ 	GetSystemInfo(&sysinfo);
+ 	ret = sysinfo.dwNumberOfProcessors;
+ 
+-#elif defined(TUKLIB_CPUCORES_CPUSET)
++#elif defined(TUKLIB_CPUCORES_CPUSET) && !defined(__FreeBSD__)
+ 	cpuset_t set;
+ 	if (cpuset_getaffinity(CPU_LEVEL_WHICH, CPU_WHICH_PID, -1,
+ 			sizeof(set), &set) == 0) {

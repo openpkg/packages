@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20150930
+Release:      20160323
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
