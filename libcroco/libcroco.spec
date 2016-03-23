@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160228
+Release:      20160323
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroco-%{version}.tar.xz
@@ -54,12 +54,15 @@ PreReq:       libxml, glib
     need of CSS support.
 
 %track
-    prog libcroco = {
-        version   = %{version}
+    prog libcroco:major = {
+        version   = %{V_major}
         url       = http://ftp.gnome.org/pub/GNOME/sources/libcroco/
         regex     = (\d+\.\d+)/
-        url       = http://ftp.gnome.org/pub/GNOME/sources/libcroco/__NEWVER__/
-        regex     = libcroco-(__VER__)\.tar\.bz2
+    }
+    prog libcroco:full = {
+        version   = %{V_major}.%{V_minor}
+        url       = http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/
+        regex     = libcroco-(__VER__)\.tar\.xz
     }
 
 %prep
