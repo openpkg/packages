@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20151012
+Release:      20160323
 
 #   list of sources
 Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
@@ -56,9 +56,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog icu = {
-        version   = %{V_dist}
+        version   = %{V_opkg}
         url       = http://site.icu-project.org/download
-        regex     = >ICU\s+(\d+\.\d+(?:\.\d+)?)<
+        regex     = >(\d+\.\d+(?:\.\d+)?)<
     }
 
 %prep
