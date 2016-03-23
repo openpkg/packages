@@ -24,7 +24,7 @@
 #   package information
 Name:         sshfp
 Summary:      Secure Shell (SSH) FingerPrint (FP) DNS RR Generator
-URL:          ftp://ftp.xelerance.com/sshfp/
+URL:          https://github.com/xelerance/sshfp/releases
 Vendor:       P. Wouters & J. Appelbaum
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,14 +32,14 @@ Class:        PLUS
 Group:        SSH
 License:      GPL
 Version:      1.2.2
-Release:      20111211
+Release:      20160323
 
 #   list of sources
-Source0:      ftp://ftp.xelerance.com/sshfp/sshfp-%{version}.tar.gz
+Source0:      https://github.com/xelerance/sshfp/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python, python-net
-PreReq:       OpenPKG, openpkg >= 20100101, python, python-net
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python, python-net
+PreReq:       OpenPKG, openpkg >= 20160101, python, python-net
 
 %description
     SSHFP is a small utility for generating RFC4255 compliant Secure
@@ -52,8 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, python, python-net
 %track
     prog sshfp = {
         version   = %{version}
-        url       = ftp://ftp.xelerance.com/sshfp/
-        regex     = sshfp-(__VER__)\.tar\.gz
+        url       = https://github.com/xelerance/sshfp/releases
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
