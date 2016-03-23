@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      9.5.1
-Release:      20160212
+Release:      20160323
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.bz2
@@ -51,8 +51,6 @@ PreReq:       postgresql >= %{version}
         version   = %{version}
         url       = http://www.postgresql.org/ftp/source/
         regex     = v(\d+(\.\d+)+)
-        url       = http://www.postgresql.org/ftp/source/v__NEWVER__/
-        regex     = postgresql-(\d+(\.\d+)+)\.tar\.(bz2|gz)
     }
 
 %prep
