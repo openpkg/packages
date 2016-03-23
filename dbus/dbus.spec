@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        RPC
 License:      AFL/GPL
-Version:      1.11.0
-Release:      20160228
+Version:      1.11.2
+Release:      20160323
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
@@ -56,8 +56,8 @@ PreReq:       expat
 %track
     prog dbus = {
         version   = %{version}
-        url       = http://dbus.freedesktop.org/releases/dbus/
-        regex     = dbus-(\d+\.[02468]\.\d+)\.tar\.gz
+        url       = https://dbus.freedesktop.org/releases/dbus/
+        regex     = dbus-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
