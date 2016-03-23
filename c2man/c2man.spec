@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      %{V_here}
-Release:      20080101
+Release:      20160323
 
 #   list of sources
 Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar.gz
@@ -58,6 +58,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog c2man = {
+        disabled
+        comment   = "site is gone"
         version   = %{V_real}
         url       = ftp://ftp.research.canon.com.au/pub/misc/c2man/
         regex     = c2man-([\d.\@]+)\.tar\.gz
