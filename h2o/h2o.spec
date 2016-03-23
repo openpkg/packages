@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      1.7.1
-Release:      20160311
+Release:      20160323
 
 #   list of sources
 Source0:      https://github.com/h2o/h2o/archive/v%{version}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       wslay, zlib, libuv, openssl, ruby
     prog h2o = {
         version   = %{version}
         url       = https://github.com/h2o/h2o/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
