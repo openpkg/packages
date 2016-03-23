@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   1.14
-%define       V_minor   34
+%define       V_minor   36
 
 #   package information
 Name:         libgsf
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20151219
+Release:      20160323
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.xz
@@ -52,12 +52,15 @@ PreReq:       glib, libxml, zlib, bzip2
     formats.
 
 %track
-    prog libgsf = {
-        version   = %{version}
+    prog libgsf:major = {
+        version   = %{V_major}
         url       = http://ftp.gnome.org/pub/GNOME/sources/libgsf/
         regex     = (\d+\.\d+)/
-        url       = http://ftp.gnome.org/pub/GNOME/sources/libgsf/__NEWVER__/
-        regex     = libgsf-(__VER__)\.tar\.bz2
+    }
+    prog libgsf:full = {
+        version   = %{version}
+        url       = http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/
+        regex     = libgsf-(__VER__)\.tar\.xz
     }
 
 %prep
