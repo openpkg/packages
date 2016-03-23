@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      20060221
-Release:      20080101
+Release:      20160323
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/printing/poster-%{version}.tar.bz2
@@ -49,6 +49,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog poster = {
+        disabled
+        comment   = "site gone"
         version   = %{version}
         url       = ftp://ftp.kde.org/pub/kde/printing/
         regex     = poster-(__VER__)\.tar\.bz2
