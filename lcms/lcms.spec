@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_lcms2  2.6
+%define       V_lcms2  2.7
 %define       V_lcms1  1.19
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      %{V_lcms2}
-Release:      20140317
+Release:      20160323
 
 #   list of sources
 Source0:      http://download.sourceforge.net/lcms/lcms-%{V_lcms1}.tar.gz
@@ -59,6 +59,8 @@ PreReq:       jpeg, tiff, zlib
         regex     = lcms2-(\d+(\.\d+)+[a-z]?)\.tar\.gz
     }
     prog lcms:lcms1 = {
+        disabled
+        comment   = "no more versions 1.x are released"
         version   = %{V_lcms1}
         url       = http://sourceforge.net/projects/lcms/files/lcms/
         regex     = lcms-(\d+(\.\d+)+[a-z]?)\.tar\.gz
