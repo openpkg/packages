@@ -26,7 +26,7 @@
 #   package version
 %define       V_python         2.7
 %define       V_lmdb           0.89
-%define       V_pysqlite       2.6.3
+%define       V_pysqlite       2.8.1
 %define       V_psycopg2       2.6.1
 %define       V_mysql_python   1.2.5
 %define       V_cx_oracle      5.1.2
@@ -43,7 +43,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160316
+Release:      20160323
 
 #   package options
 %option       with_lmdb       yes
@@ -54,7 +54,7 @@ Release:      20160316
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/l/lmdb/lmdb-%{V_lmdb}.tar.gz
-Source1:      http://pysqlite.googlecode.com/files/pysqlite-%{V_pysqlite}.tar.gz
+Source1:      http://pypi.python.org/packages/source/p/pysqlite/pysqlite-%{V_pysqlite}.tar.gz
 Source2:      http://pypi.python.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
 Source3:      http://pypi.python.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
 Source4:      http://download.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
@@ -99,7 +99,7 @@ PreReq:       oracle
     }
     prog python-db:pysqlite = {
         version   = %{V_pysqlite}
-        url       = http://code.google.com/p/pysqlite/downloads/list
+        url       = https://pypi.python.org/pypi/pysqlite
         regex     = pysqlite-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog python-db:psycopg2 = {
