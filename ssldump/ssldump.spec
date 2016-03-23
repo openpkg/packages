@@ -24,7 +24,7 @@
 #   package information
 Name:         ssldump
 Summary:      SSL/TLS Network Protocol Analyzer
-URL:          http://www.rtfm.com/ssldump/
+URL:          http://ssldump.sourceforge.net/
 Vendor:       RTFM, Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        SSL
 License:      BSD
 Version:      0.9b3
-Release:      20080101
+Release:      20160323
 
 #   list of sources
-Source0:      http://www.rtfm.com/ssldump/ssldump-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/ssldump/ssldump-%{version}.tar.gz
 Patch0:       ssldump.patch
 
 #   build information
@@ -56,7 +56,7 @@ PreReq:       libpcap, openssl
 %track
     prog ssldump = {
         version   = %{version}
-        url       = http://www.rtfm.com/ssldump/
+        url       = http://ssldump.sourceforge.net/
         regex     = ssldump-(__VER__)\.tar\.gz
     }
 
