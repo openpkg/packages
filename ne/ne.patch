@@ -1,26 +1,14 @@
 Index: src/makefile
---- src/makefile.orig	2012-11-02 22:58:41.000000000 +0100
-+++ src/makefile	2013-01-30 10:54:43.562942249 +0100
-@@ -104,8 +104,8 @@
+--- src/makefile.orig	2016-03-23 16:13:52.802620000 +0100
++++ src/makefile	2016-03-23 16:14:29.672547213 +0100
+@@ -98,8 +98,8 @@
  
  LIBS=$(if $(NE_TERMCAP)$(NE_ANSI),,-lcurses)
  
 -ne:	$(OBJS) $(if $(NE_TERMCAP)$(NE_ANSI),$(TERMCAPOBJS),)
--	$(CC) $(OPTS) $(LDFLAGS) $(if $(NE_TEST), -coverage,) $^ -lm $(LIBS) -o $(PROGRAM)
+-	$(CC) $(OPTS) $(LDFLAGS) $(if $(NE_TEST), -coverage -lefence,) $^ -lm $(LIBS) -o $(PROGRAM)
 +ne:	$(OBJS)
-+	$(CC) $(OPTS) $(LDFLAGS) $^ -o $(PROGRAM) $(LIBS) -lm
++	$(CC) $(OPTS) $(LDFLAGS) $^ -lm $(LIBS) -o $(PROGRAM)
  
  clean:
- 	rm -f *.o *.gcda *.gcda.info *.gcno core
-Index: src/regex_internal.h
---- src/regex_internal.h.orig	2011-03-08 10:14:29.000000000 +0100
-+++ src/regex_internal.h	2013-01-30 10:53:15.732120800 +0100
-@@ -418,7 +418,7 @@
- #define re_string_skip_bytes(pstr,idx) ((pstr)->cur_idx += (idx))
- #define re_string_set_index(pstr,idx) ((pstr)->cur_idx = (idx))
- 
--#include <alloca.h>
-+#include <stdlib.h>
- 
- #ifndef _LIBC
- # if HAVE_ALLOCA
+ 	rm -f ne *.o *.gcda *.gcda.info *.gcno core
