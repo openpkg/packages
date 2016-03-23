@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20080101
+Release:      20160323
 
 #   list of sources
 Source0:      ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar/ecartis-%{V_main}-snap%{V_snap}.tar.gz
@@ -59,6 +59,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, MTA
 
 %track
     prog ecartis = {
+        disabled
+        comment   = "site no longer accepts anonymous login"
         version   = %{V_main}-snap%{V_snap}
         url       = ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar
         regex     = ecartis-((\d+\.)*\d+(-snap\d{8})?)\.tar\.gz
