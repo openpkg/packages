@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      1.3.0
-Release:      20150103
+Release:      20160325
 
 #   list of sources
 Source0:      https://github.com/takev/yyast/archive/v%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog yyast = {
         version   = %{version}
         url       = https://github.com/takev/yyast/releases
-        regex     = yyast-(__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
