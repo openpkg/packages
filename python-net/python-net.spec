@@ -32,7 +32,7 @@
 %define       V_carrot_v      0.10.4
 %define       V_carrot_c      308587f
 %define       V_ghettoq       0.4.5
-%define       V_ipy           0.42
+%define       V_ipy           0.83
 %define       V_netaddr       0.7.18
 %define       V_autobahn      0.13.0
 %define       V_ipaddress     1.0.16
@@ -52,7 +52,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160321
+Release:      20160325
 
 #   list of sources
 Source0:      http://download.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
@@ -61,7 +61,7 @@ Source2:      http://pypi.python.org/packages/source/T/Twisted/Twisted-%{V_twist
 Source3:      http://download.github.com/ask-celery-v%{V_celery_v}-0-g%{V_celery_c}.tar.gz
 Source4:      http://download.github.com/ask-carrot-v%{V_carrot_v}-0-g%{V_carrot_c}.tar.gz
 Source5:      http://pypi.python.org/packages/source/g/ghettoq/ghettoq-%{V_ghettoq}.tar.gz
-Source6:      http://c0re.23.nu/c0de/IPy/IPy-%{V_ipy}.tar.gz
+Source6:      http://pypi.python.org/packages/source/I/IPy/IPy-%{V_ipy}.tar.gz
 Source7:      http://pypi.python.org/packages/source/n/netaddr/netaddr-%{V_netaddr}.tar.gz
 Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.tar.gz
 Source9:      http://pypi.python.org/packages/source/i/ipaddress/ipaddress-%{V_ipaddress}.tar.gz
@@ -88,7 +88,7 @@ PreReq:       python-setup, python-util
     prog python-net:dnspython = {
         version   = %{V_dnspython}
         url       = http://www.dnspython.org/kits/
-        regex     = (__VER__)/
+        regex     = "(__VER__)"
     }
     prog python-net:twisted = {
         version   = %{V_twisted_major}.%{V_twisted_minor}
@@ -114,7 +114,7 @@ PreReq:       python-setup, python-util
     }
     prog python-net:ipy = {
         version   = %{V_ipy}
-        url       = http://c0re.23.nu/c0de/IPy/
+        url       = http://pypi.python.org/pypi/IPy/
         regex     = IPy-(__VER__)\.tar\.gz
     }
     prog python-net:netaddr = {
