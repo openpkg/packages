@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      0.2.16.rc1
-Release:      20160312
+Version:      0.2.17
+Release:      20160325
 
 #   list of sources
 Source0:      https://github.com/xianyi/OpenBLAS/archive/v%{version}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog openblas = {
         version   = %{version}
         url       = https://github.com/xianyi/OpenBLAS/releases
-        regex     = v(__VER__)\.tgz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
