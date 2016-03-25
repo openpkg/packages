@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.5.0
-Release:      20150913
+Version:      3.5.1
+Release:      20160325
 
 #   package options
 %option       with_readline      no
@@ -105,8 +105,8 @@ Provides:     python = %{version}-%{release}
 %track
     prog python30 = {
         version   = %{version}
-        url       = http://www.python.org/download/
-        regex     = Python-(\d+(\.\d+)+)\.tar\.bz2
+        url       = http://www.python.org/download/source/
+        regex     = Python-(\d+(\.\d+)+)\.tgz
     }
 
 %prep
