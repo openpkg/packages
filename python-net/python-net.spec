@@ -27,10 +27,8 @@
 %define       V_dnspython     1.12.0
 %define       V_twisted_major 16.0
 %define       V_twisted_minor 0
-%define       V_celery_v      2.0.0
-%define       V_celery_c      d23e2ba
-%define       V_carrot_v      0.10.4
-%define       V_carrot_c      308587f
+%define       V_celery        3.1.23
+%define       V_carrot        0.10.7
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.83
 %define       V_netaddr       0.7.18
@@ -55,11 +53,11 @@ Version:      %{V_python}
 Release:      20160325
 
 #   list of sources
-Source0:      http://download.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
+Source0:      http://pypi.python.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
 Source1:      http://www.dnspython.org/kits/%{V_dnspython}/dnspython-%{V_dnspython}.tar.gz
 Source2:      http://pypi.python.org/packages/source/T/Twisted/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
-Source3:      http://download.github.com/ask-celery-v%{V_celery_v}-0-g%{V_celery_c}.tar.gz
-Source4:      http://download.github.com/ask-carrot-v%{V_carrot_v}-0-g%{V_carrot_c}.tar.gz
+Source3:      http://pypi.python.org/packages/source/c/celery/celery-%{V_celery}.tar.gz
+Source4:      http://pypi.python.org/packages/source/c/carrot/carrot-%{V_carrot}.tar.gz
 Source5:      http://pypi.python.org/packages/source/g/ghettoq/ghettoq-%{V_ghettoq}.tar.gz
 Source6:      http://pypi.python.org/packages/source/I/IPy/IPy-%{V_ipy}.tar.gz
 Source7:      http://pypi.python.org/packages/source/n/netaddr/netaddr-%{V_netaddr}.tar.gz
@@ -82,7 +80,7 @@ PreReq:       python-setup, python-util
 %track
     prog python-net:pydns = {
         version   = %{V_pydns}
-        url       = http://sourceforge.net/projects/pydns/files/
+        url       = https://pypi.python.org/pypi/pydns/
         regex     = pydns-(__VER__)\.tar\.gz
     }
     prog python-net:dnspython = {
@@ -96,16 +94,14 @@ PreReq:       python-setup, python-util
         regex     = Twisted-(__VER__)\.tar\.bz2
     }
     prog python-net:celery = {
-        version   = v%{V_celery_v}-0-g%{V_celery_c}
-        url       = http://github.com/ask/celery/downloads
-        regex     = <td>v(\d+\.\d+\.\d+)</td>.*?/ask/celery/commit/([0-9a-f]{7})
-        transform = "s/(v\\d+\\.\\d+\\.\\d+).*?commit\\/([0-9a-f]{7})/${1}-0-g${2}/; $_"
+        version   = %{V_celery}
+        url       = http://pypi.python.org/pypi/celery/
+        regex     = celery-(__VER__)\.tar\.gz
     }
     prog python-net:carrot = {
-        version   = v%{V_carrot_v}-0-g%{V_carrot_c}
-        url       = http://github.com/ask/carrot/downloads
-        regex     = <td>v(\d+\.\d+\.\d+)</td>.*?/ask/carrot/commit/([0-9a-f]{7})
-        transform = "s/(v\\d+\\.\\d+\\.\\d+).*?commit\\/([0-9a-f]{7})/${1}-0-g${2}/; $_"
+        version   = %{V_carrot}
+        url       = http://pypi.python.org/pypi/carrot/
+        regex     = carrot-(__VER__)\.tar\.gz
     }
     prog python-net:gettoq = {
         version   = %{V_ghettoq}
@@ -193,14 +189,14 @@ PreReq:       python-setup, python-util
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd ask-celery-%{V_celery_c}
+    ( cd celery-%{V_celery}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd ask-carrot-%{V_carrot_c}
+    ( cd carrot-%{V_carrot}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
