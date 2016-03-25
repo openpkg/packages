@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.4.19
-Release:      20151219
+Release:      20160325
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -55,6 +55,8 @@ PreReq:       zlib
 
 %track
     prog png14 = {
+        disabled
+        comment   = "no more newer PNG 1.4.x versions released"
         version   = %{version}
         url       = http://sourceforge.net/projects/libpng/files/
         regex     = libpng-(1\.4\.\d+)\.tar\.gz
