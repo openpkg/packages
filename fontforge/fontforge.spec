@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_fontforge  20160319
-%define       V_gnulib     20160319
+%define       V_fontforge  20160325
+%define       V_gnulib     20160325
 
 #   package information
 Name:         fontforge
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20160319
+Release:      20160325
 
 #   package options
 %option       with_python no
@@ -72,7 +72,7 @@ PreReq:       python
     }
     prog fontforge:gnulib = {
         version   = %{V_gnulib}
-        url       = http://download.openpkg.org/components/versioned/fontforge/
+        url       = http://download.openpkg.org/components/versioned/gnulib/
         regex     = gnulib-(\d+)\.tar\.xz
     }
 
