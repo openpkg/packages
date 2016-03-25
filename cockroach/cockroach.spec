@@ -75,27 +75,10 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %patch -p0
 
 %build
-    #   silence warnings
-    flags="-Wno-deprecated-declarations"
-    mkdir tool
-    for tool in gcc c%{l_nil}c; do
-        ( echo "#!/bin/sh"
-          echo "exec %{l_prefix}/bin/$tool %{l_cflags} $flags \${1+\"\$@\"}"
-        ) >tool/$tool
-        chmod a+x tool/$tool
-    done
-    for tool in g++ c++; do
-        ( echo "#!/bin/sh"
-          echo "exec %{l_prefix}/bin/$tool %{l_cxxflags} $flags \${1+\"\$@\"}"
-        ) >tool/$tool
-        chmod a+x tool/$tool
-    done
-    PATH="`pwd`/tool:$PATH"
-
     #   build program
     export GOPATH=`pwd`
-    export CGO_CFLAGS="%{l_cflags}"
-    export CGO_CXXFLAGS="%{l_cxxflags}"
+    export CGO_CFLAGS="%{l_cflags} -Wno-deprecated-declarations"
+    export CGO_CXXFLAGS="%{l_cxxflags} -Wno-deprecated-declarations"
     export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
     cd src/github.com/cockroachdb/cockroach
     go build -x -ldflags "-extldflags '-Wl,-zmuldefs'" -o cockroach
