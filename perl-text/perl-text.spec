@@ -39,6 +39,7 @@
 %define       V_pod_escapes                  1.04
 %define       V_pod_simple                   3.30
 %define       V_number_format                1.75
+%define       V_text_soundex                 3.05
 
 #   package information
 Name:         perl-text
@@ -51,7 +52,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150626
+Release:      20160325
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MJ/MJD/Text-Template-%{V_text_template}.tar.gz
@@ -70,6 +71,7 @@ Source12:     http://www.cpan.org/authors/id/R/RO/ROSCH/String-ShellQuote-%{V_st
 Source13:     http://www.cpan.org/authors/id/S/SB/SBURKE/Pod-Escapes-%{V_pod_escapes}.tar.gz
 Source14:     http://www.cpan.org/authors/id/D/DW/DWHEELER/Pod-Simple-%{V_pod_simple}.tar.gz
 Source15:     http://www.cpan.org/authors/id/W/WR/WRW/Number-Format-%{V_number_format}.tar.gz
+Source16:     http://www.cpan.org/authors/id/R/RJ/RJBS/Text-Soundex-%{V_text_soundex}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -89,6 +91,7 @@ PreReq:       perl-util, perl-locale
     - Text::BarGraph (%{V_text_bargraph})
     - Text::Graph (%{V_text_graph})
     - Text::ASCIITable (%{V_text_asciitable})
+    - Text::Soundex (%{V_text_soundex})
     - String::Approx (%{V_string_approx})
     - String::Format (%{V_string_format})
     - String::ShellQuote (%{V_string_shellquote})
@@ -147,6 +150,11 @@ PreReq:       perl-util, perl-locale
         url       = http://www.cpan.org/authors/id/L/LU/LUNATIC/
         regex     = Text-ASCIITable-(__VER__)\.tar\.gz
     }
+    prog perl-text:Text-Soundex = {
+        version   = %{V_text_soundex}
+        url       = http://www.cpan.org/authors/id/R/RJ/RJBS/
+        regex     = Text-Soundex-(__VER__)\.tar\.gz
+    }
     prog perl-text:String-Approx = {
         version   = %{V_string_approx}
         url       = http://www.cpan.org/authors/id/J/JH/JHI/
@@ -195,6 +203,7 @@ PreReq:       perl-util, perl-locale
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
     %setup -q -T -D -a 15
+    %setup -q -T -D -a 16
 
 %build
 
@@ -216,6 +225,7 @@ PreReq:       perl-util, perl-locale
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE13} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE14} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
