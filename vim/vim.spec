@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1646
+%define       V_pl  1654
 
 #   package information
 Name:         vim
@@ -1700,6 +1700,14 @@ Patch1743:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1643
 Patch1744:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1644
 Patch1745:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1645
 Patch1746:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1646
+Patch1747:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1647
+Patch1748:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1648
+Patch1749:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1649
+Patch1750:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1650
+Patch1751:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1651
+Patch1752:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1652
+Patch1753:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1653
+Patch1754:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1654
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, ncurses
