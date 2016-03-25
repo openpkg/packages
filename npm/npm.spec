@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_npm  3.8.4
+%define       V_npm  3.8.5
 %define       V_node 5.9.1
 
 #   package information
