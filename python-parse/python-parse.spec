@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160324
+Release:      20160325
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     prog python-parse:pycparser = {
         version   = %{V_pycparser}
         url       = https://pypi.python.org/pypi/pycparser
-        regex     = pycparser-(__VER__)\.tgz
+        regex     = pycparser-(__VER__)\.tar\.gz
     }
     prog python-parse:ConfigArgParse = {
         version   = %{V_configargparse}
