@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.7.11
-Release:      20151219
+Release:      20160325
 
 #   package options
 %option       with_readline      no
@@ -104,8 +104,8 @@ PreReq:       openssl
 %track
     prog python = {
         version   = %{version}
-        url       = http://www.python.org/download/
-        regex     = Python-(2(\.\d+)+)\.tar\.bz2
+        url       = http://www.python.org/download/source/
+        regex     = Python-(2(\.\d+)+)\.tgz
     }
 
 %prep
