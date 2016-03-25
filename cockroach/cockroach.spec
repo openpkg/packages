@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20160219
-%define       V_cockroach_snap 20160219
+%define       V_cockroach_base 20160325
+%define       V_cockroach_snap 20160325
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_cockroach_base}
-Release:      20160220
+Release:      20160326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -78,9 +78,15 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   silence warnings
     flags="-Wno-deprecated-declarations"
     mkdir tool
-    for tool in gcc g++ c%{l_nil}c c++; do
+    for tool in gcc c%{l_nil}c; do
         ( echo "#!/bin/sh"
-          echo "exec %{l_prefix}/bin/$tool $flags \${1+\"\$@\"}"
+          echo "exec %{l_prefix}/bin/$tool %{l_cflags} $flags \${1+\"\$@\"}"
+        ) >tool/$tool
+        chmod a+x tool/$tool
+    done
+    for tool in g++ c++; do
+        ( echo "#!/bin/sh"
+          echo "exec %{l_prefix}/bin/$tool %{l_cxxflags} $flags \${1+\"\$@\"}"
         ) >tool/$tool
         chmod a+x tool/$tool
     done
@@ -88,6 +94,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
     #   build program
     export GOPATH=`pwd`
+    export CGO_CFLAGS="%{l_cflags}"
+    export CGO_CXXFLAGS="%{l_cxxflags}"
+    export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
     cd src/github.com/cockroachdb/cockroach
     go build -x -ldflags "-extldflags '-Wl,-zmuldefs'" -o cockroach
 
