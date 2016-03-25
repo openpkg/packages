@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      GPL
-Version:      1.23.2
-Release:      20160225
+Version:      1.23.3
+Release:      20160325
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{version}.tar.bz2
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog mpg123 = {
         version   = %{version}
         url       = http://www.mpg123.de/download.shtml
-        regex     = mpg123-(\d+\.\d+\.\d+)\.tar\.bz2
+        regex     = mpg123-(\d+\.\d+\.\d+)
     }
 
 %prep
