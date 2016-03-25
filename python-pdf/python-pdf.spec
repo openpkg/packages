@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_reportlab     2_4
+%define       V_reportlab     3.3.0
 %define       V_pypdf         1.13
 
 #   package information
@@ -37,10 +37,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20101205
+Release:      20160325
 
 #   list of sources
-Source0:      http://www.reportlab.org/ftp/ReportLab_%{V_reportlab}.tar.gz
+Source0:      https://pypi.python.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
 Source1:      http://pybrary.net/pyPdf/pyPdf-%{V_pypdf}.tar.gz
 
 #   build information
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 %track
     prog python-pdf:reportlab = {
         version   = %{V_reportlab}
-        url       = http://www.reportlab.com/software/opensource/rl-toolkit/download/
-        regex     = ReportLab_(__VER__)\.tar\.gz
+        url       = https://pypi.python.org/pypi/reportlab/
+        regex     = reportlab-(__VER__)\.tar\.gz
     }
     prog python-pdf:pypdf = {
         version   = %{V_pypdf}
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 %build
 
 %install
-    ( cd ReportLab_%{V_reportlab}
+    ( cd reportlab-%{V_reportlab}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
