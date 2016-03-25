@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl         5.22
-%define       V_perl_ldap    0.4001
+%define       V_perl_ldap    0.65
 
 #   package information
 Name:         perl-ldap
@@ -36,16 +36,16 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150603
+Release:      20160325
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/perl-ldap-%{V_perl_ldap}.tar.gz
+Source0:      http://www.cpan.org/authors/id/M/MA/MARSCHAP/perl-ldap-%{V_perl_ldap}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
-BuildPreReq:  perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml
-PreReq:       perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
+BuildPreReq:  perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml, perl-text
+PreReq:       perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml, perl-text
 
 %description
     Perl modules for LDAP:
@@ -54,7 +54,7 @@ PreReq:       perl-conv, perl-crypto, perl-ssl, perl-sys, perl-www, perl-xml
 %track
     prog perl-ldap:perl-ldap = {
         version   = %{V_perl_ldap}
-        url       = http://www.cpan.org/authors/id/G/GB/GBARR/
+        url       = http://www.cpan.org/authors/id/M/MA/MARSCHAP/
         regex     = perl-ldap-(\d+\.\d\d)\.tar\.gz
     }
 
