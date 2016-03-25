@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MPL
 Version:      6.600.5
-Release:      20160324
+Release:      20160325
 
 #   list of sources
 Source0:      http://download.sourceforge.net/arma/armadillo-%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       lapack
     prog armadillo = {
         version   = %{version}
         url       = http://arma.sourceforge.net/download.html
-        regex     = armadillo-(__VER__)\.tar\.gz
+        regex     = armadillo-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
