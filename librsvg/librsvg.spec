@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160108
+Release:      20160325
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.xz
@@ -52,11 +52,14 @@ PreReq:       libxml, cairo, libcroco, libgsf, glib, pango, popt, gdk-pixbuf
     LibRSVG is a rendering library for Scalable Vector Graphics (SVG).
 
 %track
-    prog librsvg = {
-        version   = %{version}
+    prog librsvg:major = {
+        version   = %{V_major}
         url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/
         regex     = (\d+\.\d+)/
-        url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/__NEWVER__/
+    }
+    prog librsvg:full = {
+        version   = %{version}
+        url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/
         regex     = librsvg-(__VER__)\.tar\.xz
     }
 
