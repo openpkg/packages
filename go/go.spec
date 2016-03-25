@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.6
-Release:      20160220
+Release:      20160325
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -104,9 +104,10 @@ Provides:     GO
         exit 1
     fi
 
-    #   provide the dedicated C compiler wrapper
+    #   provide the dedicated C/C++ compiler wrappers
     #   (which is also available later for Go to compile)
     export CC="%{l_prefix}/bin/go-cc"
+    export CXX="%{l_prefix}/bin/go-c++"
 
     #   build program
     %{l_shtool} mkdir -f -p -m 755 $GOBIN
