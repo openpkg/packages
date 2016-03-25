@@ -32,21 +32,23 @@ Class:        EVAL
 Group:        Languages
 License:      PD
 Version:      0
-Release:      20150913
+Release:      20160325
 
 #   list of sources
 Source0:      go-cc.pl
+Source1:      go-cxx.pl
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
-    This small package just provides a go-cc(1) executable which wraps
-    CC, CFLAGS, CPPFLAGS and LDFLAGS into a standalone command -- as one
-    cannot easily pass-through those flags via the "go build" process.
-    Additionally, it carefully handles -I and -L options to avoid a
-    conflict between GC's and Go's "gc.h" include file.
+    This small package just provides a go-cc(1) and go-c++(1) executable
+    which wrap CC, CXX, CFLAGS, CXXFLGS, CPPFLAGS and LDFLAGS flags
+    into standalone commands -- as one cannot easily pass-through those
+    flags via the "go build" process. Additionally, it carefully handles
+    -I and -L options to avoid a conflict between GC's and Go's "gc.h"
+    include file.
 
 %track
 
@@ -64,6 +66,12 @@ PreReq:       OpenPKG, openpkg >= 20140101, perl
         -e 's;@CPPFLAGS@;%{l_cppflags};g' \
         -e 's;@LDFLAGS@;%{l_ldflags};g' \
         %{SOURCE go-cc.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/go-cc
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@CXX@;%{l_cc};g' \
+        -e 's;@CXXFLAGS@;%{l_cxxflags -O};g' \
+        -e 's;@CPPFLAGS@;%{l_cppflags};g' \
+        -e 's;@LDFLAGS@;%{l_ldflags};g' \
+        %{SOURCE go-cxx.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/go-c++
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
