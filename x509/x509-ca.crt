@@ -24,7 +24,7 @@
 ##  X509_verify_cert([...]);
 ##
 ##  Source: https://hg.mozilla.org/releases/mozilla-release/raw-file/tip/security/nss/lib/ckfw/builtins/certdata.txt
-##  Last Modified: Thu Feb  4 17:41:33 CET 2016
+##  Last Modified: Sat Mar 26 11:21:57 CET 2016
 ##
 
 Certificate:
