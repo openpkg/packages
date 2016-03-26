@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      20160116
-Release:      20160116
+Version:      20160326
+Release:      20160326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/z3/z3-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, python
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Z3 is a theorem prover from Microsoft Research.
