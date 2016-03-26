@@ -58,10 +58,9 @@ echo ".. vault-tls-sv.key"
 echo ".. vault-tls-sv.crt"
 
 #   cleanup
-chown @l_rusr@:@l_rgrp@ \
-    vault-tls-ca.key vault-tls-ca.crt vault-tls-sv.key vault-tls-sv.crt
-chmod 600 \
-    vault-tls-ca.key vault-tls-ca.crt vault-tls-sv.key vault-tls-sv.crt
+chown @l_rusr@:@l_rgrp@ vault-tls-ca.key vault-tls-ca.crt vault-tls-sv.key vault-tls-sv.crt
+chmod 600 vault-tls-ca.key vault-tls-sv.key
+chmod 644 vault-tls-ca.crt vault-tls-sv.crt
 rm -f vault-tls-ca.csr vault-tls-ca.json
 rm -f vault-tls-sv.csr vault-tls-sv.json
 

@@ -13,7 +13,7 @@
     vault_log_complevel="9"
 
 %common
-    vault_cfgfile="@l_prefix@/etc/vault/vault.cfg"
+    vault_cfgfile="@l_prefix@/etc/vault/vault.hcl"
     vault_datdir="@l_prefix@/var/vault/data"
     vault_pidfile="@l_prefix@/var/vault/run/vault.pid"
     vault_logfile="@l_prefix@/var/vault/log/vault.log"

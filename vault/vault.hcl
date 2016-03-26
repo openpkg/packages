@@ -1,5 +1,5 @@
 ##
-##  vault.cfg -- Vault Server Configuration
+##  vault.hcl -- Vault Server Configuration
 ##
 
 listener "tcp" {

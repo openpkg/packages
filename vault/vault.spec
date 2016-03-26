@@ -41,7 +41,7 @@ Release:      20160326
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault/vault-%{V_vault_snap}.tar.xz
 Source1:      rc.vault
-Source2:      vault.cfg
+Source2:      vault.hcl
 Source3:      vault-tls.sh
 
 #   build information
@@ -93,7 +93,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE vault.cfg} \
+        %{SOURCE vault.hcl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/vault/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE vault-tls.sh} \
