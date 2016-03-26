@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20160325
-%define       V_cockroach_snap 20160325
+%define       V_cockroach_base 20160326
+%define       V_cockroach_snap 20160326
 
 #   package information
 Name:         cockroach
@@ -119,13 +119,22 @@ PreReq:       OpenPKG, openpkg >= 20140101
         echo "Generating Certificates/Keys" | %{l_rpmtool} msg -b -t notice
         su - %{l_rusr} -c \
             "$RPM_INSTALL_PREFIX/sbin/cockroach cert create-ca \
-                --certs=$RPM_INSTALL_PREFIX/etc/cockroach"
+                --ca-cert=$RPM_INSTALL_PREFIX/etc/cockroach/ca.crt \
+                --ca-key=$RPM_INSTALL_PREFIX/etc/cockroach/ca.key"
         su - %{l_rusr} -c \
             "$RPM_INSTALL_PREFIX/sbin/cockroach cert create-node \
-                --certs=$RPM_INSTALL_PREFIX/etc/cockroach 127.0.0.1 localhost"
+                --ca-cert=$RPM_INSTALL_PREFIX/etc/cockroach/ca.crt \
+                --ca-key=$RPM_INSTALL_PREFIX/etc/cockroach/ca.key \
+                --cert=$RPM_INSTALL_PREFIX/etc/cockroach/server.crt \
+                --key=$RPM_INSTALL_PREFIX/etc/cockroach/server.key \
+                127.0.0.1 localhost"
         su - %{l_rusr} -c \
             "$RPM_INSTALL_PREFIX/sbin/cockroach cert create-client \
-                --certs=$RPM_INSTALL_PREFIX/etc/cockroach root"
+                --ca-cert=$RPM_INSTALL_PREFIX/etc/cockroach/ca.crt \
+                --ca-key=$RPM_INSTALL_PREFIX/etc/cockroach/ca.key \
+                --cert=$RPM_INSTALL_PREFIX/etc/cockroach/client.crt \
+                --key=$RPM_INSTALL_PREFIX/etc/cockroach/client.key \
+                root"
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} cockroach status 2>/dev/null`

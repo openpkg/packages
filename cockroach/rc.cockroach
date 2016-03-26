@@ -5,7 +5,7 @@
 
 %config
     cockroach_enable="$openpkg_rc_def"
-    cockroach_flags="--host=127.0.0.1 --port=26257 --pgport=15432"
+    cockroach_flags="--host=127.0.0.1 --port=26257 --http-port=8080"
     cockroach_log_prolog="true"
     cockroach_log_epilog="true"
     cockroach_log_numfiles="10"
@@ -37,8 +37,10 @@
     (   GOMAXPROCS=32
         export GOMAXPROCS
         nohup @l_prefix@/sbin/cockroach start \
-            --certs=$cockroach_cfgdir \
-            --stores=ssd=$cockroach_datdir \
+            --ca-cert=$cockroach_cfgdir/ca.crt \
+            --cert=$cockroach_cfgdir/server.crt \
+            --key=$cockroach_cfgdir/server.key \
+            --store=path=$cockroach_datdir,attrs=ssd \
             --log-dir=$cockroach_logdir \
             $cockroach_flags \
         </dev/null >>$cockroach_logfile 2>&1 &
