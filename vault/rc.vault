@@ -35,7 +35,7 @@
     rcService vault active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/sbin/vault \
+        nohup @l_prefix@/bin/vault \
             server \
             -config "$vault_cfgfile" \
             $vault_flags \

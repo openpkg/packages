@@ -78,20 +78,20 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %install
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/vault \
         $RPM_BUILD_ROOT%{l_prefix}/var/vault/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/vault/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/vault/data
+        $RPM_BUILD_ROOT%{l_prefix}/var/vault/db
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hashicorp/vault/bin/vault \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/vault
+        $RPM_BUILD_ROOT%{l_prefix}/bin/vault
 
     #   install default configuration
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE vault.cfg} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/vault/
 
@@ -110,18 +110,36 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %clean
 
 %post
-    #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} vault status 2>/dev/null`
-    [ ".$vault_active" = .yes ] && %{l_rc} vault restart
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, display information about first steps
+        ( echo "Your next steps should be:"
+          echo "1. start Vault server:"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc vault start"
+          echo "2. prepare your client environment:"
+          echo "   \$ export VAULT_ADDR=\"https://127.0.0.1:8200\""
+          echo "3. initialize database:"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault init -key-shares=1 -key-threshold=1"
+          echo "4. check status:"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault status"
+          echo "5. write data:"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault write example/password value=mypwd"
+          echo "6. read data:"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault read -field=value example/password"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} vault status 2>/dev/null`
+        [ ".$vault_active" = .yes ] && %{l_rc} vault restart
+    fi
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} vault stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/vault/log/*  >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/vault/run/*  >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/vault/data/* >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} vault stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/vault/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/vault/run/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/vault/db/*   >/dev/null 2>&1 || true
+    fi
     exit 0
 
