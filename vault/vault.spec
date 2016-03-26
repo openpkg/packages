@@ -42,10 +42,11 @@ Release:      20160326
 Source0:      http://download.openpkg.org/components/versioned/vault/vault-%{V_vault_snap}.tar.xz
 Source1:      rc.vault
 Source2:      vault.cfg
+Source3:      vault-tls.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 
 %description
     Vault is a tool for securely accessing secrets. A secret is
@@ -94,6 +95,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE vault.cfg} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/vault/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE vault-tls.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/vault/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -111,20 +115,34 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %post
     if [ $1 -eq 1 ]; then
+        #   on initial installation, generate initial credentials
+        echo "Generate initial TLS credentials..." | \
+            %{l_rpmtool} msg -b -t notice
+        ( cd $RPM_INSTALL_PREFIX/etc/vault && %{l_bash} vault-tls.sh ) || exit $?
+
         #   on initial installation, display information about first steps
         ( echo "Your next steps should be:"
-          echo "1. start Vault server:"
+          echo "1. optionally (re)configure and (re)generate your TLS credentials:"
+          echo "   \$ cd $RPM_INSTALL_PREFIX/etc/vault"
+          echo "   \$ vi vault-tls.sh"
+          echo "   \$ sh vault-tls.sh"
+          echo "2. start Vault server:"
           echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc vault start"
-          echo "2. prepare your client environment:"
+          echo "3. prepare your client environment:"
           echo "   \$ export VAULT_ADDR=\"https://127.0.0.1:8200\""
-          echo "3. initialize database:"
+          echo "   \$ export VAULT_CACERT=\"$RPM_INSTALL_PREFIX/etc/vault/vault-tls-ca.crt\""
+          echo "4. initialize database (remember key and auth token):"
           echo "   \$ $RPM_INSTALL_PREFIX/bin/vault init -key-shares=1 -key-threshold=1"
-          echo "4. check status:"
+          echo "5. check status:"
           echo "   \$ $RPM_INSTALL_PREFIX/bin/vault status"
-          echo "5. write data:"
-          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault write example/password value=mypwd"
-          echo "6. read data:"
-          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault read -field=value example/password"
+          echo "6. unseal database (with remembered key):"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault unseal <key>"
+          echo "7. authenticate against database (with remembered auth token):"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault auth <token>"
+          echo "8. write data under <name>:"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault write secret/<name> value=<value>"
+          echo "9. read data under <name>:"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault read -field=value secret/<name>"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
@@ -137,9 +155,13 @@ PreReq:       OpenPKG, openpkg >= 20140101
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} vault stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/vault/log/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/vault/run/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/vault/db/*   >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/vault/vault-tls-ca.crt >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/vault/vault-tls-ca.key >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/vault/vault-tls-sv.crt >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/vault/vault-tls-sv.key >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/vault/log/*            >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/vault/run/*            >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/vault/db/*             >/dev/null 2>&1 || true
     fi
     exit 0
 
