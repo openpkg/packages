@@ -24,7 +24,7 @@
 #   package information
 Name:         envstore
 Summary:      Environment Variable Store
-URL:          https://derf.homelinux.org/~derf/projects/envstore/
+URL:          https://finalrewind.org/projects/envstore/
 Vendor:       Daniel Friesel
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Terminal
 License:      WTFPL
 Version:      2.1
-Release:      20100626
+Release:      20160327
 
 #   list of sources
-Source0:      https://derf.homelinux.org/~derf/projects/envstore/envstore-%{version}.tar.bz2
+Source0:      https://finalrewind.org/projects/envstore/envstore-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -48,8 +48,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog envstore = {
         version   = %{version}
-        url       = http://derf.homelinux.org/~derf/projects/envstore/
-        regex     = envstore-(__VER__)\.tar\.gz
+        url       = https://finalrewind.org/projects/envstore/
+        regex     = envstore-(__VER__)\.tar\.bz2
     }
 
 %prep
