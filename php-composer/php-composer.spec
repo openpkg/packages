@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.0.0b1
-%define       V_dist 1.0.0-beta1
+%define       V_opkg 1.0.0b2
+%define       V_dist 1.0.0-beta2
 
 #   package information
 Name:         php-composer
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20160327
 
 #   list of sources
 Source0:      https://getcomposer.org/download/%{V_dist}/composer.phar
