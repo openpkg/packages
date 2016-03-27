@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   0.8.17
-%define       V_dist   0.8.17
-%define       V_subdir 0.8.17
+%define       V_opkg   0.8.19
+%define       V_dist   0.8.19
+%define       V_subdir 0.8.19
 
 #   package information
 Name:         irssi
@@ -37,13 +37,13 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20141012
+Release:      20160327
 
 #   package options
 %option       with_perl  yes
 
 #   list of sources
-Source0:      http://mirror.irssi.org/irssi-%{V_dist}.tar.bz2
+Source0:      https://github.com/irssi/irssi/releases/download/%{V_dist}/irssi-%{V_dist}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
@@ -62,8 +62,8 @@ PreReq:       perl
 %track
     prog irssi = {
         version   = %{V_dist}
-        url       = http://www.irssi.org/files/
-        regex     = irssi-(__VER__)\.tar\.bz2
+        url       = https://github.com/irssi/irssi/releases
+        regex     = irssi-(__VER__)\.tar\.xz
     }
 
 %prep
