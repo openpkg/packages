@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT-style
 Version:      3.1
-Release:      20120724
+Release:      20160327
 
 #   list of sources
 Source0:      http://ndevilla.free.fr/iniparser/iniparser-%{version}.tar.gz
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog iniparser = {
         version   = %{version}
         url       = http://ndevilla.free.fr/iniparser/
-        regex     = iniparser(__VER__)\.tar\.gz
+        regex     = iniparser-(__VER__)\.tar\.gz
     }
 
 %prep
