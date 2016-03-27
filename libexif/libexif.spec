@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      0.6.21
-Release:      20120713
+Release:      20160327
 
 #   list of sources
 Source0:      http://download.sourceforge.net/libexif/libexif-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libexif is a C library for parsing, editing, and saving EXIF data in
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog libexif = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/libexif/files/
+        url       = https://sourceforge.net/projects/libexif/files/
         regex     = libexif-(__VER__)\.tar\.bz2
     }
 
