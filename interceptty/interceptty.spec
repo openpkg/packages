@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.6
-Release:      20080101
+Release:      20160327
 
 #   list of sources
 Source0:      http://www.suspectclass.com/interceptty/files/interceptty-%{version}.tar.gz
@@ -51,6 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %track
     prog interceptty = {
+        disabled
+        comment   = "site gone"
         version   = %{version}
         url       = http://www.suspectclass.com/interceptty/files/
         regex     = interceptty-(__VER__)\.tar\.gz
