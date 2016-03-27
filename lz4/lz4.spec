@@ -25,7 +25,7 @@
 Name:         lz4
 Summary:      High-Performance Compression Library
 URL:          http://www.lz4.org
-Vendor:       ?
+Vendor:       Yann Collet
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
