@@ -24,15 +24,15 @@
 #   package information
 Name:         lz4
 Summary:      High-Performance Compression Library
-URL:          https://code.google.com/p/lz4/
-Vendor:       Mr. Template
+URL:          http://www.lz4.org
+Vendor:       ?
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      127
-Release:      20150125
+Version:      131
+Release:      20160327
 
 #   list of sources
 Source0:      https://github.com/Cyan4973/lz4/archive/r%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %track
     prog lz4 = {
         version   = %{version}
-        url       = https://github.com/Cyan4973/lz4/releases/tag/r127
+        url       = https://github.com/Cyan4973/lz4/releases
         regex     = r(\d+)\.tar\.gz
     }
 

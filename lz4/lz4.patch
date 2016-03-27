@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2014-12-19 09:51:32.000000000 +0100
-+++ Makefile	2015-01-25 10:27:12.318973899 +0100
-@@ -88,7 +88,6 @@
+--- Makefile.orig	2015-06-29 11:48:37.000000000 +0200
++++ Makefile	2016-03-27 14:59:46.147399246 +0200
+@@ -81,7 +81,6 @@
  
  #------------------------------------------------------------------------
  #make install is validated only for Linux, OSX, kFreeBSD and Hurd targets
@@ -9,15 +9,15 @@ Index: Makefile
  
  install:
  	@cd $(LZ4DIR); $(MAKE) -e install
-@@ -133,4 +132,3 @@
+@@ -129,4 +128,3 @@
  prg-travis:
  	@cd $(PRGDIR); $(MAKE) -e test-travis
  
 -endif
 Index: lib/Makefile
---- lib/Makefile.orig	2014-12-19 09:51:32.000000000 +0100
-+++ lib/Makefile	2015-01-25 10:27:12.318973899 +0100
-@@ -61,19 +61,13 @@
+--- lib/Makefile.orig	2015-06-29 11:48:37.000000000 +0200
++++ lib/Makefile	2016-03-27 14:59:46.147399246 +0200
+@@ -60,19 +60,13 @@
  	SHARED_EXT_VER = $(SHARED_EXT).$(LIBVER)
  endif
  
@@ -41,7 +41,7 @@ Index: lib/Makefile
  
  clean:
  	@rm -f core *.o *.a *.$(SHARED_EXT) *.$(SHARED_EXT).* liblz4.pc
-@@ -82,7 +76,6 @@
+@@ -81,7 +75,6 @@
  
  #------------------------------------------------------------------------
  #make install is validated only for Linux, OSX, kFreeBSD and Hurd targets
@@ -49,7 +49,7 @@ Index: lib/Makefile
  
  liblz4.pc: liblz4.pc.in Makefile
  	@echo creating pkgconfig
-@@ -92,11 +85,8 @@
+@@ -91,11 +84,8 @@
              -e 's|@VERSION@|$(VERSION)|' \
               $< >$@
  
@@ -63,32 +63,35 @@ Index: lib/Makefile
  	@install -m 644 liblz4.a $(DESTDIR)$(LIBDIR)/liblz4.a
  	@install -m 644 lz4.h $(DESTDIR)$(INCLUDEDIR)/lz4.h
 @@ -114,4 +104,3 @@
- 	@[ -f $(DESTDIR)$(INCLUDEDIR)/lz4hc.h ] && rm -f $(DESTDIR)$(INCLUDEDIR)/lz4hc.h
+ 	@[ -f $(DESTDIR)$(INCLUDEDIR)/lz4frame.h ] && rm -f $(DESTDIR)$(INCLUDEDIR)/lz4frame.h
  	@echo lz4 libraries successfully uninstalled
  
 -endif
 Index: programs/Makefile
---- programs/Makefile.orig	2014-12-19 09:51:32.000000000 +0100
-+++ programs/Makefile	2015-01-25 10:27:58.710844304 +0100
-@@ -40,7 +40,7 @@
- FLAGS   = -I../lib $(CPPFLAGS) $(CFLAGS) $(LDFLAGS)
+--- programs/Makefile.orig	2015-06-29 11:48:37.000000000 +0200
++++ programs/Makefile	2016-03-27 15:00:35.487812971 +0200
+@@ -43,7 +43,7 @@
+ FLAGS  := -I../lib $(CPPFLAGS) $(CFLAGS) $(LDFLAGS)
  
- BINDIR=$(PREFIX)/bin
--MANDIR=$(PREFIX)/share/man/man1
-+MANDIR=$(PREFIX)/man/man1
- LZ4DIR=../lib
+ BINDIR := $(PREFIX)/bin
+-MANDIR := $(PREFIX)/share/man/man1
++MANDIR := $(PREFIX)/man/man1
+ LZ4DIR := ../lib
  
- TEST_FILES = COPYING
-@@ -63,7 +63,7 @@
  
- default: lz4 lz4c
+@@ -68,9 +68,9 @@
  
--all: lz4 lz4c lz4c32 fullbench fullbench32 fuzzer fuzzer32 frametest frametest32 datagen
-+all: lz4 lz4c
+ m32: lz4c32 fullbench32 fuzzer32 frametest32
+ 
+-bins: lz4 lz4c fullbench fuzzer frametest datagen
++bins: lz4 lz4c
+ 
+-all: bins m32
++all: bins
  
  lz4: $(LZ4DIR)/lz4.c $(LZ4DIR)/lz4hc.c $(LZ4DIR)/lz4frame.c $(LZ4DIR)/xxhash.c bench.c lz4io.c lz4cli.c
  	$(CC)      $(FLAGS) $^ -o $@$(EXT)
-@@ -108,9 +108,8 @@
+@@ -114,9 +114,8 @@
  
  #------------------------------------------------------------------------
  #make install is validated only for Linux, OSX, kFreeBSD and Hurd targets
@@ -98,8 +101,8 @@ Index: programs/Makefile
 +install:
  	@echo Installing binaries
  	@install -d -m 755 $(DESTDIR)$(BINDIR)/ $(DESTDIR)$(MANDIR)/
- 	@install -m 755 lz4$(EXT) $(DESTDIR)$(BINDIR)/lz4$(EXT)
-@@ -203,4 +202,3 @@
+ 	@install -m 755 lz4 $(DESTDIR)$(BINDIR)/lz4
+@@ -307,4 +306,3 @@
  test-mem32: lz4c32 datagen
  # unfortunately, valgrind doesn't seem to work with non-native binary. If someone knows how to do a valgrind-test on a 32-bits exe with a 64-bits system...
  
