@@ -26,7 +26,7 @@
 %define       V_dist        2.2.1
 %define       V_httpbasic   1.5.1
 %define       V_sql         2.2.0
-%define       V_dejavu      0.4.2
+%define       V_dejavu      0.4.3
 
 #   package information
 Name:         elasticsearch
