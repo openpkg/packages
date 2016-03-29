@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.3.3p1
-%define       V_dist 4.3.3-P1
+%define       V_opkg 4.3.4
+%define       V_dist 4.3.4
 
 #   package information
 Name:         dhcpd
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
 Version:      %{V_opkg}
-Release:      20160312
+Release:      20160329
 
 #   package options
 %option       with_fsl  yes
@@ -92,6 +92,7 @@ PreReq:       fsl
         --with-srv-pid-file=%{l_prefix}/var/dhcpd/run/dhcpd.pid \
         --with-cli-pid-file=%{l_prefix}/var/dhcpd/run/dhclient.pid \
         --with-relay-pid-file=%{l_prefix}/var/dhcpd/run/dhrelay.pid \
+        --disable-silent-rules \
         --disable-dhcpv6
 
     #   build program
