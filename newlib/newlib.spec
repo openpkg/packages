@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      1.19.0
-Release:      20101217
+Version:      2.4.0
+Release:      20160330
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/newlib/newlib-%{version}.tar.gz
-Patch0:       newlib.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -57,7 +56,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     (   cd newlib
@@ -67,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
             --prefix=%{l_prefix} \
             --disable-shared \
             --enable-static
-        %{l_make} %{l_mflags -O}
+        %{l_make} %{l_mflags}
     ) || exit $?
 
 %install
