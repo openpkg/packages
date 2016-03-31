@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      9.5.1
-%define       V_postgresql_dist 9.5.1
-%define       V_postgresql_dir  9.5.1
+%define       V_postgresql      9.5.2
+%define       V_postgresql_dist 9.5.2
+%define       V_postgresql_dir  9.5.2
 
 #   package information
 Name:         postgresql
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20160305
+Release:      20160331
 
 #   package options
 %option       with_server       yes
@@ -232,11 +232,11 @@ PreReq:       openldap
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
 %if "%{with_server}" == "yes"
-        %{l_files_std} `cat perl-openpkg-files` \
+        %{l_files_std} \
         '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/db' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/run'
 %else
-        %{l_files_std} `cat perl-openpkg-files`
+        %{l_files_std}
 %endif
 
 %files -f files
