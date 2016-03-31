@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.6.1
 %define       V_plugin_metaslider          3.3.6
 %define       V_plugin_wpseo               3.1.2
-%define       V_plugin_wpsso               3.28.4.2
+%define       V_plugin_wpsso               3.28.5-1
 %define       V_plugin_contactform7        4.4.1
 %define       V_plugin_yarpp               4.3.1
 
