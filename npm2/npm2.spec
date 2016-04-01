@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_npm  2.15.2
-%define       V_node 5.9.1
+%define       V_npm  2.15.3
+%define       V_node 5.10.0
 
 #   package information
 Name:         npm2
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20160325
+Release:      20160401
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
