@@ -1,7 +1,4 @@
 {
-    "hosts": [
-        "ca.example.com"
-    ],
     "key": {
         "algo": "rsa",
         "size": 4096
