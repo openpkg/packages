@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_sweetjs      0.7.4
-%define       V_sweetjs_snap 20150523
+%define       V_sweetjs      1.0.1
+%define       V_sweetjs_snap 20160401
 
 #   package information
 Name:         sweetjs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_sweetjs}
-Release:      20150523
+Release:      20160401
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sweetjs/sweetjs-%{V_sweetjs}-%{V_sweetjs_snap}.tar.gz
@@ -62,6 +62,24 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %setup -q -c
 
 %build
+    find . -name example -type d -print | xargs rm -rf
+    find . -name test -type d -print | xargs rm -rf
+    find . -name .npmignore -type f -print | xargs rm -f
+    find . -name LICENCE -type f -print | xargs rm -f
+    find . -name LICENSE -type f -print | xargs rm -f
+    find . -name LICENSE.txt -type f -print | xargs rm -f
+    find . -name LICENSE.md -type f -print | xargs rm -f
+    find . -name license.md -type f -print | xargs rm -f
+    find . -name license -type f -print | xargs rm -f
+    find . -name CHANGELOG.md -type f -print | xargs rm -f
+    find . -name README -type f -print | xargs rm -f
+    find . -name README.md -type f -print | xargs rm -f
+    find . -name README.markdown -type f -print | xargs rm -f
+    find . -name readme.md -type f -print | xargs rm -f
+    find . -name .travis.yml -type f -print | xargs rm -f
+    find . -name .jshintrc -type f -print | xargs rm -f
+    rm -rf node_modules/sweet.js/doc
+    rm -rf node_modules/sweet.js/_site
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -70,11 +88,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE sjs.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sjs
-    (   cd node_modules/sweet.js
-        cp -rp \
-            bin lib node_modules package.json macros \
-            $RPM_BUILD_ROOT%{l_prefix}/lib/sweetjs/
-    ) || exit $?
+    cp -rp node_modules/* $RPM_BUILD_ROOT%{l_prefix}/lib/sweetjs/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
