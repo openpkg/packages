@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      2.4.2
-Release:      20160302
+Version:      2.4.3
+Release:      20160402
 
 #   list of sources
 Source0:      http://downloads.typesafe.com/akka/akka_2.11-%{version}.zip
@@ -41,8 +41,8 @@ Source2:      akka.sh
 Source3:      akka.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Akka is a powerful toolkit and runtime for building highly
@@ -57,9 +57,12 @@ PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK
     }
 
 %prep
-    %setup -q -n akka-%{version}
+    %setup -q -T -c
+    cd ..
+    %{l_prefix}/bin/unzip -q -x %{SOURCE0}
 
 %build
+    rm -f lib/akka/*i*have*ces.jar
 
 %install
     #   create installation tree
