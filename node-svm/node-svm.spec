@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_svm      2.1.7
-%define       V_svm_snap 20160327
+%define       V_svm_snap 20160402
 
 #   package information
 Name:         node-svm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_svm}
-Release:      20160327
+Release:      20160402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-svm/node-svm-%{V_svm}-%{V_svm_snap}.tar.xz
@@ -67,7 +67,7 @@ PreReq:       node
     npm run install
 
     #   prune source tree
-    rm -f binding.gyp .[a-z]* [A-Z]*
+    rm -rf binding.gyp .[a-z]* [A-Z]*
     rm -rf examples src test
     find . -name test -type d -print | xargs rm -rf
     find . -name example -type d -print | xargs rm -rf
