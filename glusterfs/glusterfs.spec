@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      3.7.9
-Release:      20160320
+Version:      3.7.10
+Release:      20160402
 
 #   list of sources
 Source0:      http://download.gluster.org/pub/gluster/glusterfs/LATEST/glusterfs-%{version}.tar.gz
