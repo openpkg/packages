@@ -8,5 +8,5 @@
 
 %daily -u @l_rusr@
     rcService acmetool enable yes || exit 0
-    @l_prefix@/bin/acmetool --batch reconcile
+    @l_prefix@/sbin/acmetool --batch reconcile
 
