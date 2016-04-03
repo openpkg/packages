@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_npm  3.8.6
-%define       V_node 5.10.0
+%define       V_npm   3.8.6
+%define       V_node5 5.10.0
+%define       V_node4 4.4.2
 
 #   package information
 Name:         npm
@@ -36,11 +37,12 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20160401
+Release:      20160403
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
-Source1:      http://nodejs.org/download/release/v%{V_node}/node-v%{V_node}-headers.tar.gz
+Source1:      http://nodejs.org/download/release/v%{V_node5}/node-v%{V_node5}-headers.tar.gz
+Source2:      http://nodejs.org/download/release/v%{V_node4}/node-v%{V_node4}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -56,10 +58,15 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         url       = https://github.com/npm/npm/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog npm:node = {
-        version   = %{V_node}
+    prog npm:node5 = {
+        version   = %{V_node5}
         url       = https://nodejs.org/download/release/
         regex     = v(\d+\.\d+\.\d+)
+    }
+    prog npm:node4 = {
+        version   = %{V_node4}
+        url       = https://nodejs.org/download/release/
+        regex     = v(4\.\d+\.\d+)
     }
 
 %prep
@@ -145,8 +152,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm/node-gyp
         %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
-        mv node-v%{V_node} %{V_node}
-        echo "9" >%{V_node}/installVersion
+        mv node-v%{V_node5} %{V_node5}
+        echo "9" >%{V_node5}/installVersion
+        %{l_gzip} -d -c %{SOURCE2} | %{l_tar} xf -
+        mv node-v%{V_node4} %{V_node4}
+        echo "9" >%{V_node4}/installVersion
     ) || exit $?
 
     #   determine installation files
