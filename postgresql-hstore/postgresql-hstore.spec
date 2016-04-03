@@ -32,19 +32,21 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      9.5.2
-Release:      20160331
+Release:      20160403
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  postgresql >= %{version}
 PreReq:       postgresql >= %{version}
 
 %description
-    This is a PostgreSQL extension providing the HSTORE storage engine.
+    This is a PostgreSQL extension providing the HSTORE storage engine,
+    which allows storing sets of key/value pairs within a single
+    PostgreSQL value.
 
 %track
     prog postgresql-hstore = {
