@@ -1,40 +1,39 @@
-Index: src/github.com/hlandau/acme/cmd/acmetool/main.go
---- src/github.com/hlandau/acme/cmd/acmetool/main.go.orig	2016-04-01 18:10:17.000000000 +0200
-+++ src/github.com/hlandau/acme/cmd/acmetool/main.go	2016-04-01 20:25:12.277357153 +0200
-@@ -6,7 +6,6 @@
- 	"fmt"
- 	"io/ioutil"
- 	"os"
--	"path/filepath"
- 	"syscall"
- 
- 	"github.com/hlandau/acme/acmeapi"
-@@ -46,7 +45,7 @@
- 
- 	stdioFlag = kingpin.Flag("stdio", "Don't attempt to use console dialogs; fall back to stdio prompts").Bool()
- 
--	responseFileFlag = kingpin.Flag("response-file", "Read dialog responses from the given file (default: $ACME_STATE_DIR/conf/responses)").ExistingFile()
-+	responseFileFlag = kingpin.Flag("response-file", "Read dialog responses from the given file").Default("@l_prefix@/etc/acmetool/responses.yaml").ExistingFile()
- 
- 	reconcileCmd = kingpin.Command("reconcile", reconcileHelp).Default()
- 
-@@ -117,13 +116,6 @@
- 		interaction.NoDialog = true
+Index: src/github.com/hlandau/acme/cmd/acmetool/quickstart.go
+--- src/github.com/hlandau/acme/cmd/acmetool/quickstart.go.orig	2016-04-02 18:38:26.000000000 +0200
++++ src/github.com/hlandau/acme/cmd/acmetool/quickstart.go	2016-04-03 10:59:42.557286859 +0200
+@@ -83,12 +83,6 @@
+ 		promptSystemd()
  	}
  
--	if *responseFileFlag == "" {
--		p := filepath.Join(*stateFlag, "conf/responses")
--		if _, err := os.Stat(p); err == nil {
--			*responseFileFlag = p
--		}
+-	installDefaultHooks()
+-	if promptInstallCombinedHooks() {
+-		installCombinedHooks()
 -	}
 -
- 	if *responseFileFlag != "" {
- 		err := loadResponseFile(*responseFileFlag)
- 		log.Errore(err, "cannot load response file, continuing anyway")
+-	promptCron()
+ 	promptGettingStarted()
+ }
+ 
+Index: src/github.com/hlandau/acme/hooks/hooks.go
+--- src/github.com/hlandau/acme/hooks/hooks.go.orig	2016-04-02 18:38:26.000000000 +0200
++++ src/github.com/hlandau/acme/hooks/hooks.go	2016-04-03 10:59:11.828688881 +0200
+@@ -27,13 +27,6 @@
+ func init() {
+ 	// Allow overriding at build time.
+ 	p := DefaultPath
+-	if p == "" {
+-		p = "/usr/lib/acme/hooks"
+-	}
+-
+-	if _, err := os.Stat("/usr/libexec"); strings.HasPrefix(p, "/usr/lib/") && err == nil {
+-		p = "/usr/libexec" + p[8:]
+-	}
+ 
+ 	DefaultPath = p
+ 	RecommendedPath = p
 Index: src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go
---- src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go.orig	2016-04-01 18:10:36.000000000 +0200
-+++ src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go	2016-04-01 20:26:29.627267966 +0200
+--- src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go.orig	2016-04-02 18:38:40.000000000 +0200
++++ src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go	2016-04-03 10:59:11.828688881 +0200
 @@ -1,4 +1,4 @@
 -// +build linux,cgo
 +// +build foo
@@ -42,8 +41,8 @@ Index: src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go
  package caps
  
 Index: src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go
---- src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go.orig	2016-04-01 18:10:36.000000000 +0200
-+++ src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go	2016-04-01 20:26:25.817317120 +0200
+--- src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go.orig	2016-04-02 18:38:40.000000000 +0200
++++ src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go	2016-04-03 10:59:11.828688881 +0200
 @@ -1,4 +1,4 @@
 -// +build !linux linux,!cgo
 +// +build !foo
