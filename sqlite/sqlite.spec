@@ -39,17 +39,19 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20160329
+Release:      20160403
 
 #   package options
 %option       with_debug           no
 %option       with_readline        no
 %option       with_threads         no
 %option       with_fts3            no
+%option       with_fts4            no
+%option       with_fts5            no
+%option       with_json1           no
 %option       with_rtree           no
 %option       with_odbc            no
 %option       with_jdbc            no
-%option       with_regexp          no
 %option       with_dlopen          no
 
 #   list of sources
@@ -153,20 +155,25 @@ PreReq:       java, JAVA-JDK
 %else
         --disable-load-extension \
 %endif
+%if "%{with_fts3}" == "yes"
+        --enable-fts3 \
+%endif
+%if "%{with_fts4}" == "yes"
+        --enable-fts4 \
+%endif
+%if "%{with_fts5}" == "yes"
+        --enable-fts5 \
+%endif
+%if "%{with_json1}" == "yes"
+        --enable-json1 \
+%endif
+%if "%{with_rtree}" == "yes"
+        --enable-rtree \
+%endif
         --disable-tcl \
         --disable-amalgamation \
         --disable-shared
-    MFLAGS=""
-%if "%{with_regexp}" == "yes"
-    MFLAGS="$MFLAGS REGEXP=1"
-%endif
-%if "%{with_fts3}" == "yes"
-    MFLAGS="$MFLAGS FTS3=1"
-%endif
-%if "%{with_rtree}" == "yes"
-    MFLAGS="$MFLAGS RTREE=1"
-%endif
-    %{l_make} %{l_mflags -O} $MFLAGS
+    %{l_make} %{l_mflags -O}
 
     #   optionally build ODBC driver
 %if "%{with_odbc}" == "yes"
