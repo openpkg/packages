@@ -25,7 +25,7 @@
 %define       V_python         2.7
 %define       V_pycparser      2.14
 %define       V_configargparse 0.10.0
-%define       V_click          6.4
+%define       V_click          6.6
 
 #   package information
 Name:         python-parse
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160325
+Release:      20160404
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
