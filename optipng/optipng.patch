@@ -1,11 +1,11 @@
 Index: src/optipng/osys.c
---- src/optipng/osys.c.orig	2011-07-22 06:49:00.000000000 +0200
-+++ src/optipng/osys.c	2012-03-07 20:15:39.000000000 +0100
-@@ -435,7 +435,7 @@
-     if (chmod(dest_path, mode) != 0)
-         return -1;
+--- src/optipng/osys.c.orig	2016-04-04 23:29:57.427285000 +0200
++++ src/optipng/osys.c	2016-04-04 23:33:20.378093827 +0200
+@@ -508,7 +508,7 @@
+     if (chmod(dest_path, sbuf.st_mode) != 0)
+         result = -1;
  
--#ifdef AT_FDCWD
+-#if defined AT_FDCWD && defined UTIME_NOW && defined UTIME_OMIT
 +#if 0
      {
          struct timespec times[2];
