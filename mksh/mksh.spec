@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      R52b
-Release:      20160121
+Version:      R52c
+Release:      20160405
 
 #   list of sources
 Source0:      http://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-%{version}.tgz
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog mksh = {
         version   = %{version}
         url       = http://www.mirbsd.org/MirOS/dist/mir/mksh/
-        regex     = mksh-(__VER__)\.tgz
+        regex     = mksh-(R\d+[a-z])\.tgz
     }
 
 %prep
