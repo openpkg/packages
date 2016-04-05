@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_ttf2svg}
-Release:      20160305
+Release:      20160405
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ttf2svg/ttf2svg-%{V_ttf2svg}-%{V_ttf2svg_snap}.tar.xz
@@ -50,10 +50,17 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     This is a small utility which converts TTF fonts to SVG format.
 
 %track
-    prog ttf2svg = {
-        version   = %{version}
+    prog ttf2svg:release = {
+        disabled
+        comment   = "no releases officially tagged"
+        version   = %{V_ttf2svg}
         url       = https://github.com/qdsang/ttf2svg/releases
         regex     = (\d+\.\d+\.\d+)
+    }
+    prog ttf2svg:snapshot = {
+        version   = %{V_ttf2svg_snap}
+        url       = http://download.openpkg.org/components/versioned/ttf2svg/
+        regex     = ttf2svg-\d+\.\d+\.\d+-(\d+)\.tar\.xz
     }
 
 %prep
