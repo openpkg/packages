@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cdb       0.75
-%define       V_tinycdb   0.77
+%define       V_tinycdb   0.78
 %define       V_cdb_file  0.98
 
 #   package information
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        Database
 License:      Public Domain
 Version:      %{V_cdb}
-Release:      20150701
+Release:      20160405
 
 #   package options
 %option       with_perl   no
 
 #   list of sources
 Source0:      http://cr.yp.to/cdb/cdb-%{version}.tar.gz
-Source1:      http://www.corpit.ru/mjt/tinycdb/tinycdb_%{V_tinycdb}.tar.gz
+Source1:      http://www.corpit.ru/mjt/tinycdb/tinycdb-%{V_tinycdb}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/CDB_File/CDB_File-%{V_cdb_file}.tar.gz
 
 #   build information
@@ -74,7 +74,7 @@ PreReq:       perl
     prog cdb:tinycdb = {
         version   = %{V_tinycdb}
         url       = http://www.corpit.ru/mjt/tinycdb.html
-        regex     = tinycdb_(__VER__)\.tar\.gz
+        regex     = tinycdb-(__VER__)\.tar\.gz
     }
     prog cdb:CDB_File = {
         version   = %{V_cdb_file}
