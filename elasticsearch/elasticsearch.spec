@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160404
+Release:      20160405
 
 #   list of sources
 Source0:      https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/%{V_dist}/elasticsearch-%{V_dist}.tar.gz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
     prog elasticsearch = {
         version   = %{V_dist}
         url       = https://www.elastic.co/downloads/elasticsearch
-        regex     = elasticsearch-(__VER__)\.tar\.gz
+        regex     = elasticsearch-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog elasticsearch:httpbasic = {
         version   = %{V_httpbasic}
