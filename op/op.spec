@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      MIT-style
 Version:      1.32
-Release:      20140830
+Release:      20160405
 
 #   list of sources
 Source0:      https://github.com/dagwieers/op/archive/%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20120101
     prog op = {
         version   = %{version}
         url       = https://github.com/dagwieers/op/releases
-        regex     = op-(__VER__)\.tar\.gz
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
