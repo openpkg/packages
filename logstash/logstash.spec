@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      2.3.0
-Release:      20160330
+Release:      20160405
 
 #   list of sources
 Source0:      https://download.elasticsearch.org/logstash/logstash/logstash-%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, x509
     prog logstash = {
         version   = %{version}
         url       = https://www.elastic.co/downloads/logstash
-        regex     = logstash-(__VER__)\.tar\.gz
+        regex     = logstash-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
