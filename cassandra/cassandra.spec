@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_cassandra        3.3
+%define       V_cassandra        3.4
 %define       V_cassandra_driver 3.1.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cassandra}
-Release:      20160315
+Release:      20160405
 
 #   list of sources
 Source0:      http://www.apache.org/dist/cassandra/%{V_cassandra}/apache-cassandra-%{V_cassandra}-bin.tar.gz
@@ -65,7 +65,7 @@ PreReq:       libev
     prog cassandra:cassandra = {
         version   = %{V_cassandra}
         url       = http://cassandra.apache.org/download/
-        regex     = apache-cassandra-(\d+\.\d+\.\d+)-bin\.tar\.gz
+        regex     = apache-cassandra-(\d+\.\d+(?:\.\d+)*)-bin\.tar\.gz
     }
     prog cassandra:cassandra-driver = {
         version   = %{V_cassandra_driver}
