@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_bower      1.7.7
+%define       V_bower      1.7.9
 %define       V_bower_snap 20160405
 
 #   package information
