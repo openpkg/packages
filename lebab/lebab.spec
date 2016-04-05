@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_lebab}
-Release:      20160402
+Release:      20160405
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lebab/lebab-%{V_lebab_dist}-%{V_lebab_snap}.tar.xz
@@ -53,12 +53,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog lebab:release = {
         version   = %{V_lebab_dist}
         url       = https://github.com/mohebifar/lebab/releases
-        regex     = (\d+\.\d+\.\d+)\.tar.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog lebab:snapshot = {
         version   = %{V_lebab_snap}
         url       = http://download.openpkg.org/components/versioned/lebab/
-        regex     = lebab-\d+\.\d+\.\d+-(\d+\.\d+\.\d+)\.tar.xz
+        regex     = lebab-\d+\.\d+\.\d+-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
