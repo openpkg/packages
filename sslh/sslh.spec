@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   1.17
-%define       V_dist   v1.17
-%define       V_subdir v1.17
+%define       V_opkg   1.18
+%define       V_dist   v1.18
+%define       V_subdir v1.18
 
 #   package information
 Name:         sslh
@@ -37,13 +37,13 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20160405
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.rutschle.net/tech/sslh-%{V_dist}.tar.gz
+Source0:      http://www.rutschle.net/tech/sslh/sslh-%{V_dist}.tar.gz
 Source1:      rc.sslh
 Source2:      fsl.sslh
 Patch0:       sslh.patch
@@ -75,9 +75,6 @@ PreReq:       fsl
     %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's;/bin/bash;%{l_bash};g' \
-        genver.sh
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O} %{l_cppflags}" \
