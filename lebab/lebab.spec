@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog lebab:snapshot = {
         version   = %{V_lebab_snap}
         url       = http://download.openpkg.org/components/versioned/lebab/
-        regex     = lebab-\d+\.\d+\.\d+-(\d+\.\d+\.\d+)\.tar\.xz
+        regex     = lebab-\d+\.\d+\.\d+-(\d+)\.tar\.xz
     }
 
 %prep
