@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_mock          1.3.0
+%define       V_mock          2.0.0
 
 #   package information
 Name:         python-test
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20151206
+Release:      20160406
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/m/mock/mock-%{V_mock}.tar.gz
