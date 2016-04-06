@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.11.94
-Release:      20150603
+Version:      2.11.95
+Release:      20160406
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
