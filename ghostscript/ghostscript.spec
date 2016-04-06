@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       9.18
-%define       V_comp       918
+%define       V_real       9.19
+%define       V_comp       919
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 
@@ -38,22 +38,22 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20151007
+Release:      20160406
 
 #   package options
 %option       with_a4      yes
 
 #   list of sources
-Source0:      http://downloads.ghostscript.com/public/ghostscript-%{V_real}.tar.gz
+Source0:      https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs%{V_comp}/ghostscript-%{V_real}.tar.gz
 Source1:      http://download.sourceforge.net/gs-fonts/ghostscript-fonts-std-%{V_font_std}.tar.gz
 Source2:      http://download.sourceforge.net/gs-fonts/ghostscript-fonts-other-%{V_font_other}.tar.gz
 Patch0:       ghostscript.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libiconv, libidn
-PreReq:       libiconv, libidn
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  libiconv, libidn, png, zlib, freetype, jpeg, openjpeg, lcms
+PreReq:       libiconv, libidn, png, zlib, freetype, jpeg, openjpeg, lcms
 
 %description
     Ghostscript is an interpreter for the PostScript language, with the
@@ -78,9 +78,10 @@ PreReq:       libiconv, libidn
 
 %build
     ( cd ghostscript-%{version}
+      rm -rf libpng zlib freetype lcms2 jpeg openjpeg tiff
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="-I`pwd`/lcms2/include -I`pwd`/jpeg -I`pwd`/libpng -I`pwd`/zlib -I`pwd`/openjpeg/src/lib/openjp2 -I`pwd`/freetype/include/freetype %{l_cppflags}" \
+      CPPFLAGS="%{l_cppflags tiff .}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
