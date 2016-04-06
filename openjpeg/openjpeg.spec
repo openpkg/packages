@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.0
-%define       V_dist 2.0.0
+%define       V_opkg 2.1.0
+%define       V_dist 2.1
 
 #   package information
 Name:         openjpeg
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160306
+Release:      20160406
 
 #   list of sources
-Source0:      https://openjpeg.googlecode.com/files/openjpeg-%{version}.tar.gz
+Source0:      https://github.com/uclouvain/openjpeg/archive/version.%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cmake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, cmake
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     JPEG (pronounced "jay-peg") is a standardized image compression
@@ -53,12 +53,12 @@ PreReq:       OpenPKG, openpkg >= 20100101
 %track
     prog openjpeg = {
         version   = %{version}
-        url       = https://code.google.com/p/openjpeg/downloads/list
-        regex     = openjpeg-(__VER__)\.tar\.gz
+        url       = https://github.com/uclouvain/openjpeg/releases
+        regex     = openjpeg-(\d+\.\d+\.\d+)
     }
 
 %prep
-    %setup -q
+    %setup -q -n openjpeg-version.%{V_dist}
 
 %build
     DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
