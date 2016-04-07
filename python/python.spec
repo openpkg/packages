@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.7.11
-Release:      20160325
+Release:      20160407
 
 #   package options
 %option       with_readline      no
@@ -184,6 +184,8 @@ PreReq:       openssl
         --mandir=%{l_prefix}/man \
         --with-dbmliborder=ndbm \
         --with-gcc
+    touch Python/makeopcodetargets.py
+    touch Python/opcode_targets.h
     %{l_make} %{l_mflags}
 
 %install
