@@ -24,23 +24,23 @@
 #   package information
 Name:         aria2
 Summary:      Segmented File Downloading Tool
-URL:          http://aria2.sourceforge.net/
+URL:          https://aria2.github.io/
 Vendor:       Tatsuhiro Tsujikawa, Ross Smith II
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      1.19.0
-Release:      20150525
+Version:      1.21.0
+Release:      20160407
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/aria2/aria2-%{version}.tar.bz2
+Source0:      https://github.com/tatsuhiro-t/aria2/releases/download/release-%{version}/aria2-%{version}.tar.xz
 Patch0:       aria2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, libxml, ares
 PreReq:       openssl, libxml, ares
 
@@ -53,8 +53,8 @@ PreReq:       openssl, libxml, ares
 %track
     prog aria2 = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/aria2/files/
-        regex     = aria2c?-(\d(\.\d+)+)\.tar\.bz2
+        url       = https://github.com/tatsuhiro-t/aria2/releases
+        regex     = aria2-(\d(\.\d+)+)\.tar\.xz
     }
 
 %prep
@@ -75,6 +75,7 @@ PreReq:       openssl, libxml, ares
         --with-openssl \
         --with-openssl-prefix=%{l_prefix} \
         --without-gnutls \
+        --without-libuv \
         --with-libxml2 \
         --with-xml-prefix=%{l_prefix} \
         --with-libcares \
@@ -90,6 +91,7 @@ PreReq:       openssl, libxml, ares
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/ru
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/pt
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
