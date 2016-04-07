@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      3.5.1
-Release:      20160325
+Release:      20160407
 
 #   package options
 %option       with_readline      no
@@ -90,7 +90,6 @@ PreReq:       gettext, libiconv
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
-Provides:     python = %{version}-%{release}
 
 %description
     Python is an interpreted, interactive, object-oriented programming
@@ -116,18 +115,7 @@ Provides:     python = %{version}-%{release}
 %build
     %{l_shtool} subst \
         -e 's;altinstall bininstall maninstall;altinstall maninstall;' \
-        -e 's;python$(VERSION);python;g' \
         Makefile.pre.in
-    %{l_shtool} subst \
-        -e 's;\(lib/python"\) *VERSION;\1;g' \
-        Modules/getpath.c
-    find Lib -name "*.py" -print |\
-    xargs %{l_shtool} subst -q \
-        -e 's;\+ *sys\.version\[:3\];;g' \
-        -e 's;\+ *get_python_version();;g'
-    %{l_shtool} subst \
-        -e 's;python\$py_version_short;python;g' \
-        Lib/distutils/command/install.py
     echo "" >config.cache
 %if "%{with_readline}" == "yes"
     ( echo "readline readline.c %{l_cppflags} %{l_ldflags} -lreadline -ltermcap"
@@ -169,14 +157,7 @@ Provides:     python = %{version}-%{release}
       echo "_ssl _ssl.c -DUSE_SSL %{l_cppflags openssl .} %{l_ldflags} -lssl -lcrypto"
     ) >>Modules/Setup.local
 %endif
-
-    #   getaddrinfo bug
-    disableipv6=""
-    case "%{l_platform -t}" in
-        *-aix* ) disableipv6="--disable-ipv6" ;;
-    esac
-
-    CC="%{l_prefix}/bin/gcc" \
+    CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
@@ -184,18 +165,18 @@ Provides:     python = %{version}-%{release}
     ./configure \
         --cache-file=./config.cache \
         --with-gcc \
-        $disableipv6 \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ln $RPM_BUILD_ROOT%{l_prefix}/lib/libpython*.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/libpython.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/smtpd.py
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/pyvenv
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/idle
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python/test
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python*/test
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/setuptools/script*dev*.tmpl
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/setuptools/command/launcher*manifest.xml
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
