@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tyk_base 0.9.7.3
+%define       V_tyk_base 1.9.1.1
 %define       V_tyk_snap 20160408
 
 #   package information
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, redis
     prog tyk:release = {
         version   = %{V_tyk_base}
         url       = https://github.com/TykTechnologies/tyk/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = (\d+\.\d+(?:\.\d+)*)\.tar\.gz
     }
     prog tyk:snapshot = {
         version   = %{V_tyk_snap}
