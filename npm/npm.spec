@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_npm   3.8.6
+%define       V_npm   3.8.7
 %define       V_node5 5.10.1
 %define       V_node4 4.4.2
 
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20160406
+Release:      20160408
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
