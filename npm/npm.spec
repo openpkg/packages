@@ -22,9 +22,10 @@
 ##
 
 #   package version
-%define       V_npm   3.8.7
-%define       V_node5 5.10.1
-%define       V_node4 4.4.2
+%define       V_npm     3.8.7
+%define       V_node5   5.10.1
+%define       V_node4   4.4.2
+%define       V_node0   0.12.13
 
 #   package information
 Name:         npm
@@ -37,12 +38,13 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20160408
+Release:      20160409
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
 Source1:      http://nodejs.org/download/release/v%{V_node5}/node-v%{V_node5}-headers.tar.gz
 Source2:      http://nodejs.org/download/release/v%{V_node4}/node-v%{V_node4}-headers.tar.gz
+Source3:      http://nodejs.org/download/release/v%{V_node0}/node-v%{V_node0}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -67,6 +69,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         version   = %{V_node4}
         url       = https://nodejs.org/download/release/
         regex     = v(4\.\d+\.\d+)
+    }
+    prog npm:node0 = {
+        version   = %{V_node0}
+        url       = https://nodejs.org/download/release/
+        regex     = v(0\.\d+\.\d+)
     }
 
 %prep
@@ -157,6 +164,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         %{l_gzip} -d -c %{SOURCE2} | %{l_tar} xf -
         mv node-v%{V_node4} %{V_node4}
         echo "9" >%{V_node4}/installVersion
+        %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
+        mv node-v%{V_node0} %{V_node0}
+        echo "9" >%{V_node0}/installVersion
     ) || exit $?
 
     #   determine installation files
