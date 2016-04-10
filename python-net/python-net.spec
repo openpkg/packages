@@ -32,12 +32,12 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.83
 %define       V_netaddr       0.7.18
-%define       V_autobahn      0.13.0
+%define       V_autobahn      0.13.1
 %define       V_ipaddress     1.0.16
 %define       V_idna          2.1
 %define       V_wsaccel       0.6.2
 %define       V_treq          15.1.0
-%define       V_txaio         2.2.2
+%define       V_txaio         2.3.1
 
 #   package information
 Name:         python-net
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160404
+Release:      20160410
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
