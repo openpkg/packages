@@ -25,7 +25,7 @@
 %define       V_perl                  5.22
 %define       V_par_dist              0.48
 %define       V_par                   1.002
-%define       V_par_packer            1.030
+%define       V_par_packer            1.031
 
 #   package information
 Name:         perl-par
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160329
+Release:      20160411
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SM/SMUELLER/PAR-Dist-%{V_par_dist}.tar.gz
