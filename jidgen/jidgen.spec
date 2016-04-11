@@ -24,7 +24,7 @@
 #   package information
 Name:         jidgen
 Summary:      Identifier Generation
-URL:          http://jidgen.berlios.de/
+URL:          https://github.com/tantrum-junkie/jidgen
 Vendor:       Florian Loeffler
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,15 +32,15 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      0.8.0
-Release:      20081017
+Release:      20160411
 
 #   list of sources
-Source0:      http://download.berlios.de/jidgen/jidgen-%{version}.jar
+Source0:      https://github.com/tantrum-junkie/jidgen/archive/v%{version}.tar.gz
 Source1:      jidgen.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 BuildPreReq:  commons
 PreReq:       commons
 
@@ -53,12 +53,12 @@ PreReq:       commons
 %track
     prog jidgen = {
         version   = %{version}
-        url       = http://developer.berlios.de/project/showfiles.php?group_id=10035
-        regex     = jidgen-(__VER__)\.jar
+        url       = https://github.com/tantrum-junkie/jidgen/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -T -c
+    %setup -q
 
 %build
 
@@ -70,7 +70,7 @@ PreReq:       commons
         %{SOURCE jidgen.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/jidgen
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE jidgen-%{version}.jar} \
+        jidgen-%{version}.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jidgen/jidgen.jar
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
