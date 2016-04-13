@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_wordpress                  4.2
+%define       V_wordpress                  4.5
 %define       V_plugin_dbmanager           2.78
 %define       V_plugin_pagenavi            2.87
 %define       V_plugin_polls               2.72
@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.6.1
 %define       V_plugin_metaslider          3.3.6
 %define       V_plugin_wpseo               3.1.2
-%define       V_plugin_wpsso               3.29.2-1
+%define       V_plugin_wpsso               3.29.4-1
 %define       V_plugin_contactform7        4.4.1
 %define       V_plugin_yarpp               4.3.1
 
@@ -73,7 +73,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20160410
+Release:      20160413
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
