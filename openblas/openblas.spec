@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      0.2.17
-Release:      20160325
+Version:      0.2.18
+Release:      20160413
 
 #   list of sources
 Source0:      https://github.com/xianyi/OpenBLAS/archive/v%{version}.tar.gz
