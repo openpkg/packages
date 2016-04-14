@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      AGPL
-Version:      3.2.4
-Release:      20160310
+Version:      3.2.5
+Release:      20160414
 
 #   package options
 %option       with_ssl  no
@@ -183,8 +183,8 @@ PreReq:       openssl, x509
           echo "      \"dbAdmin\", \"dbAdminAnyDatabase\", \"clusterAdmin\" ] });' | \\ "
           echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet admin"
           echo "Later create service account <name> for database <name>:"
-          echo "    \$ echo 'use <name>; db.createUser({ user: \"<name>\", \\ "
-          echo "      pwd: \"<name-password>\", roles: [ \"readWrite\", \"dbAdmin\" ] });' | \\ "
+          echo "    \$ (echo 'use <name>'; echo 'db.createUser({ user: \"<name>\", \\ "
+          echo "      pwd: \"<name-password>\", roles: [ \"readWrite\", \"dbAdmin\" ] });') | \\ "
           echo "      $RPM_INSTALL_PREFIX/bin/mongo --quiet \\ "
           echo "      --username \"admin\" --password \"<admin-password>\" \\ "
           echo "      admin"
