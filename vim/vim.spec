@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1726
+%define       V_pl  1738
 
 #   package information
 Name:         vim
@@ -1780,6 +1780,18 @@ Patch1823:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1723
 Patch1824:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1724
 Patch1825:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1725
 Patch1826:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1726
+Patch1827:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1727
+Patch1828:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1728
+Patch1829:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1729
+Patch1830:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1730
+Patch1831:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1731
+Patch1832:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1732
+Patch1833:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1733
+Patch1834:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1734
+Patch1835:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1735
+Patch1836:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1736
+Patch1837:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1737
+Patch1838:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1738
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, ncurses
