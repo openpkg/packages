@@ -25,7 +25,7 @@
 %define       V_wordpress                  4.5
 %define       V_plugin_dbmanager           2.78
 %define       V_plugin_pagenavi            2.90
-%define       V_plugin_polls               2.63
+%define       V_plugin_polls               2.73
 %define       V_plugin_postviews           1.73
 %define       V_plugin_print               2.56
 %define       V_plugin_relativedate        1.51
