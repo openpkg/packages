@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      1.6.5
-Release:      20160227
+Version:      1.7.0
+Release:      20160415
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-%{version}.tar.gz
+Patch0:       gcrypt.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gpg-error, make, gcc
@@ -53,6 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, gpg-error
 
 %prep
     %setup -q -n libgcrypt-%{version}
+    %patch -p0
 
 %build
     ( echo "ac_cv_lib_pthread_pthread_create=no"
