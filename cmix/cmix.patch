@@ -1,6 +1,6 @@
 Index: makefile
---- makefile.orig	2015-11-11 06:04:01.000000000 +0100
-+++ makefile	2015-11-11 20:53:44.979504952 +0100
+--- makefile.orig	2016-04-15 20:16:43.920148000 +0200
++++ makefile	2016-04-15 20:18:40.339419370 +0200
 @@ -1,11 +1,11 @@
  CC = g++
 -CFLAGS = -std=c++11 -Wall -c
@@ -8,12 +8,12 @@ Index: makefile
 +CFLAGS = -std=c++11 -c
 +LFLAGS = -std=c++11
  
- OBJS = build/preprocessor.o build/encoder.o build/decoder.o build/predictor.o build/logistic.o build/mixer-input.o build/mixer.o build/byte-mixer.o build/byte-model.o build/sse.o build/manager.o build/direct.o build/direct-hash.o build/indirect.o build/nonstationary.o build/run-map.o build/byte-run.o build/match.o build/dmc.o build/ppm.o build/paq8l.o build/paq8hp.o build/context-hash.o build/sparse.o build/indirect-hash.o build/bit-context.o
+ OBJS = build/preprocessor.o build/encoder.o build/decoder.o build/predictor.o build/logistic.o build/mixer-input.o build/mixer.o build/byte-mixer.o build/byte-model.o build/sse.o build/manager.o build/direct.o build/direct-hash.o build/indirect.o build/nonstationary.o build/run-map.o build/byte-run.o build/match.o build/dmc.o build/ppm.o build/bracket.o build/paq8l.o build/paq8hp.o build/bracket-context.o build/context-hash.o build/sparse.o build/indirect-hash.o build/bit-context.o
  
 -all: CFLAGS += -Ofast -march=native -s
 -all: LFLAGS += -Ofast -march=native -s
 +all: CFLAGS += -Ofast
 +all: LFLAGS += -Ofast
  all: build cmix
- 	
  
+ debug: CFLAGS += -ggdb
