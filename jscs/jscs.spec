@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_jscs      3.0.1
+%define       V_jscs      3.0.2
 %define       V_jscs_snap 20160415
 
 #   package information
