@@ -1,18 +1,18 @@
 Index: configure.ac
---- configure.ac.orig	2016-03-17 09:00:48.882624000 +0100
-+++ configure.ac	2016-03-17 09:02:06.932653271 +0100
+--- configure.ac.orig	2016-04-16 08:54:04.329704000 +0200
++++ configure.ac	2016-04-16 08:54:30.920712870 +0200
 @@ -13,7 +13,7 @@
  
  AC_PREREQ(2.2)
- AC_INIT([libxo], [0.5.0], [phil@juniper.net])
+ AC_INIT([libxo], [0.6.1], [phil@juniper.net])
 -AM_INIT_AUTOMAKE([-Wall -Werror foreign -Wno-portability])
 +AM_INIT_AUTOMAKE([foreign -Wno-portability])
  
  # Support silent build rules.  Requires at least automake-1.11.
  # Disable with "configure --disable-silent-rules" or "make V=1"
 Index: libxo/xo.h
---- libxo/xo.h.orig	2016-03-16 22:13:39.000000000 +0100
-+++ libxo/xo.h	2016-03-17 09:00:48.882624077 +0100
+--- libxo/xo.h.orig	2016-04-15 18:59:07.000000000 +0200
++++ libxo/xo.h	2016-04-16 08:54:04.349367699 +0200
 @@ -45,6 +45,8 @@
  #define PRINTFLIKE(_x, _y)
  #endif /* NO_PRINTFLIKE */
@@ -24,7 +24,7 @@ Index: libxo/xo.h
  #define XO_STYLE_TEXT	0	/** Generate text output */
 Index: warnings.mk
 --- warnings.mk.orig	2014-08-30 04:46:54.000000000 +0200
-+++ warnings.mk	2016-03-17 09:00:48.882624077 +0100
++++ warnings.mk	2016-04-16 08:54:04.359436437 +0200
 @@ -11,12 +11,9 @@
  # Commonly used sets of warnings
  #
