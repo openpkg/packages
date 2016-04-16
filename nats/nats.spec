@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_base}
-Release:      20160416
+Release:      20160417
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-%{V_nats_snap}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog nats:release = {
         version   = %{V_nats_base}
         url       = https://github.com/nats-io/gnatsd/releases
-        regex     = v(__VER__)
+        regex     = v(\d+\.\d+\.\d+)
     }
     prog nats:snapshot = {
         version   = %{V_nats_snap}
