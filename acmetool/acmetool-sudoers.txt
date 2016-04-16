@@ -2,6 +2,6 @@
 ##  acmetool-sudoers.txt -- sudo(8) configuration for ACMETool
 ##
 
-root         = (root) NOPASSWD: SETENV: @l_prefix@/bin/openpkg
+root     ALL = (root) NOPASSWD: SETENV: @l_prefix@/bin/openpkg
 @l_rusr@ ALL = (root) NOPASSWD: SETENV: @l_prefix@/bin/openpkg
 
