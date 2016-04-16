@@ -32,7 +32,10 @@ Class:        EVAL
 Group:        Algorithm
 License:      Open Source
 Version:      0.2.18
-Release:      20160413
+Release:      20160416
+
+#   package options
+%option       with_threads no
 
 #   list of sources
 Source0:      https://github.com/xianyi/OpenBLAS/archive/v%{version}.tar.gz
@@ -64,7 +67,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O} NEED_PIC=1 NO_SHARED=1
+    %{l_make} %{l_mflags -O} \
+        NEED_PIC=1 \
+        NO_SHARED=1 \
+%if "%{with_threads}" == "yes"
+        USE_THREAD=1
+%else
+        USE_THREAD=0
+%endif
 
 %install
     %{l_make} %{l_mflags} install \
