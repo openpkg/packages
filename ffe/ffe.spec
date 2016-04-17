@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 0.3.6.1
+%define       V_dist 0.3.6-1
+
 #   package information
 Name:         ffe
 Summary:      Flat-File Extractor
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      0.3.6
-Release:      20151230
+Version:      %{V_opkg}
+Release:      20160417
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/ff-extractor/ffe-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/ff-extractor/ffe-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -58,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     }
 
 %prep
-    %setup -q
+    %setup -q -n ffe-%{V_dist}
 
 %build
     CC="%{l_cc}" \
