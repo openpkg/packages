@@ -1,7 +1,7 @@
 Index: crossbar/controller/node.py
---- crossbar/controller/node.py.orig	2016-03-15 12:20:14.000000000 +0100
-+++ crossbar/controller/node.py	2016-03-16 23:58:28.042532181 +0100
-@@ -495,14 +495,6 @@
+--- crossbar/controller/node.py.orig	2016-04-17 15:24:47.000000000 +0200
++++ crossbar/controller/node.py	2016-04-17 16:42:45.338740023 +0200
+@@ -577,14 +577,6 @@
          try:
              yield self._startup(self._config)
  
@@ -16,14 +16,26 @@ Index: crossbar/controller/node.py
          except ApplicationError as e:
              panic = True
              self.log.error("{msg}", msg=e.error_message())
-Index: setup.py
---- setup.py.orig	2016-03-15 12:20:14.000000000 +0100
-+++ setup.py	2016-03-16 23:58:43.543936270 +0100
-@@ -74,7 +74,6 @@
-     'pygments>=2.0.2',            # BSD license
-     'pyyaml>=3.11',               # MIT license
-     'shutilwhich>=1.1.0',         # PSF license
--    'sdnotify>=0.3.0',            # MIT license
- 
-     'psutil>=3.2.1',              # BSD license
-     'lmdb>=0.88',                 # OpenLDAP BSD
+Index: requirements-in.txt
+--- requirements-in.txt.orig	2016-04-17 15:24:47.000000000 +0200
++++ requirements-in.txt	2016-04-17 16:43:27.338754201 +0200
+@@ -10,7 +10,6 @@
+ Pygments>=2.0.2
+ PyYAML>=3.11
+ shutilwhich>=1.1.0
+-sdnotify>=0.3.0
+ psutil>=3.2.1
+ lmdb>=0.88
+ msgpack-python>=0.4.6
+Index: requirements.txt
+--- requirements.txt.orig	2016-04-17 15:24:47.000000000 +0200
++++ requirements.txt	2016-04-17 16:43:22.918878560 +0200
+@@ -60,8 +60,6 @@
+     --hash=sha256:19bb3ac350ef878dda84a62d37c7d5c17a137386dde9c2ce7249c7a21d7f6ac9
+ shutilwhich==1.1.0 \
+     --hash=sha256:db1f39c6461e42f630fa617bb8c79090f7711c9ca493e615e43d0610ecb64dc6
+-sdnotify==0.3.0 \
+-    --hash=sha256:55fcaffb239f392ecf5b2211ef65f858b8fbbc857be8ca2b6f27b011db9c2ce6
+ psutil==4.1.0 \
+     --hash=sha256:13aed96ad945db5c6b3d5fbe92be65330a3f2f757a300c7d1578a16efa0ece7f \
+     --hash=sha256:90b58cf88e80a4af52b79678df474679d231ed22200e6c25605a42ca71708a47 \

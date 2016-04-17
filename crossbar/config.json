@@ -53,9 +53,7 @@
                             }
                         },
                         "ws": {
-                            "type": "websocket",
-                            "realm": "realm1",
-                            "role": "anonymous"
+                            "type": "websocket"
                         },
                         "lp": {
                             "type": "longpoll",
