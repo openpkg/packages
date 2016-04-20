@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.1.4
-Release:      20151227
+Version:      1.1.5
+Release:      20160420
 
 #   list of sources
-Source0:      http://download.sourceforge.net/roundcubemail/roundcubemail-%{version}.tar.gz
+Source0:      https://github.com/roundcube/roundcubemail/releases/download/%{version}/roundcubemail-%{version}.tar.gz
 Source1:      roundcube-apache.conf
 Source2:      roundcube-setup.sh
 Source3:      rc.roundcube
