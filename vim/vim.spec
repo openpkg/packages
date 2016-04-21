@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1760
+%define       V_pl  1763
 
 #   package information
 Name:         vim
@@ -1814,6 +1814,9 @@ Patch1857:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1757
 Patch1858:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1758
 Patch1859:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1759
 Patch1860:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1760
+Patch1861:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1761
+Patch1862:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1762
+Patch1863:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1763
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, ncurses
