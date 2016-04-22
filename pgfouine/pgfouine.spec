@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_pgfouine}
-Release:      20160305
+Release:      20160422
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_pgfouine_dir}/pgfouine-%{V_pgfouine}.tar.gz
@@ -54,11 +54,15 @@ PreReq:       php, php::with_gd = yes
     by your database.
 
 %track
-    prog pgfouine = {
-        version   = %{V_pgfouine}.%{V_pgfouine_dir}
-        url       = http://pgfouine.projects.postgresql.org/
-        regex     = download.php/(\d+/pgfouine-(\d+(\.\d+)+))\.tar\.gz
-        transform = "s/^(\\d+)\/pgfouine-(.+)$/$2.$1/; $_"
+    prog pgfouine:base = {
+        version   = %{V_pgfouine}
+        url       = http://pgfouine.projects.pgfoundry.org/
+        regex     = download.php/\d+/pgfouine-(\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog pgfouine:dir = {
+        version   = %{V_pgfouine_dir}
+        url       = http://pgfouine.projects.pgfoundry.org/
+        regex     = download.php/(\d+)/pgfouine-\d+(?:\.\d+)+\.tar\.gz
     }
 
 %prep
