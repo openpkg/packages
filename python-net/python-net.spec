@@ -37,7 +37,7 @@
 %define       V_idna          2.1
 %define       V_wsaccel       0.6.2
 %define       V_treq          15.1.0
-%define       V_txaio         2.3.1
+%define       V_txaio         2.4.0
 
 #   package information
 Name:         python-net
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160411
+Release:      20160422
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
