@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MPL
-Version:      6.700.4
-Release:      20160412
+Version:      6.700.5
+Release:      20160424
 
 #   list of sources
 Source0:      http://download.sourceforge.net/arma/armadillo-%{version}.tar.gz
