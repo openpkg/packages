@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_base  0.7.2
-%define       V_nats_snap  20160416
+%define       V_nats_snap  20160424
 
 #   package information
 Name:         nats
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_base}
-Release:      20160417
+Release:      20160424
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-%{V_nats_snap}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/nats-io/gnatsd
-    go build -x -o gnatsd gnatsd.go
+    go build -x -o gnatsd main.go
 
 %install
     #   create directory hierarchy
