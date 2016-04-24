@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_fzf_base  0.12.0
+%define       V_fzf_base  0.12.1
 %define       V_fzf_snap  20160424
 
 #   package information
