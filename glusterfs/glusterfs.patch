@@ -1,6 +1,6 @@
 Index: cli/src/Makefile.in
---- cli/src/Makefile.in.orig	2015-08-31 19:29:38.988821000 +0200
-+++ cli/src/Makefile.in	2015-09-18 23:20:26.137755806 +0200
+--- cli/src/Makefile.in.orig	2016-04-16 12:09:28.732472000 +0200
++++ cli/src/Makefile.in	2016-04-24 19:14:56.895992423 +0200
 @@ -63,8 +63,8 @@
  gluster_DEPENDENCIES =  \
  	$(top_builddir)/libglusterfs/src/libglusterfs.la \
@@ -22,9 +22,9 @@ Index: cli/src/Makefile.in
  
  gluster_LDFLAGS = $(GF_LDFLAGS)
 Index: configure
---- configure.orig	2015-08-31 19:29:36.175863000 +0200
-+++ configure	2015-09-18 23:20:12.335748777 +0200
-@@ -14619,7 +14619,7 @@
+--- configure.orig	2016-04-16 12:09:27.304467000 +0200
++++ configure	2016-04-24 19:14:56.904783065 +0200
+@@ -14927,7 +14927,7 @@
  cat >>conftest.$ac_ext <<_ACEOF
  /* end confdefs.h.  */
  $ac_includes_default
@@ -33,7 +33,7 @@ Index: configure
  _ACEOF
  rm -f conftest.$ac_objext
  if { (ac_try="$ac_compile"
-@@ -14660,7 +14660,7 @@
+@@ -14968,7 +14968,7 @@
  cat confdefs.h >>conftest.$ac_ext
  cat >>conftest.$ac_ext <<_ACEOF
  /* end confdefs.h.  */
@@ -42,7 +42,17 @@ Index: configure
  _ACEOF
  if { (ac_try="$ac_cpp conftest.$ac_ext"
  case "(($ac_try" in
-@@ -19829,7 +19829,7 @@
+@@ -17476,6 +17476,9 @@
+      linux*)
+ #do nothing
+        ;;
++     freebsd*)
++#do nothing
++       ;;
+      netbsd*)
+ #do nothing
+        ;;
+@@ -20163,7 +20166,7 @@
  GF_LDFLAGS="-rdynamic"
  
  saved_CFLAGS=$CFLAGS
@@ -51,7 +61,7 @@ Index: configure
  { $as_echo "$as_me:$LINENO: checking whether $CC accepts -Werror=format-security" >&5
  $as_echo_n "checking whether $CC accepts -Werror=format-security... " >&6; }
  cat >conftest.$ac_ext <<_ACEOF
-@@ -19883,7 +19883,7 @@
+@@ -20217,7 +20220,7 @@
  fi
  
  saved_CFLAGS=$CFLAGS
@@ -60,9 +70,20 @@ Index: configure
  { $as_echo "$as_me:$LINENO: checking whether $CC accepts -Werror=implicit-function-declaration" >&5
  $as_echo_n "checking whether $CC accepts -Werror=implicit-function-declaration... " >&6; }
  cat >conftest.$ac_ext <<_ACEOF
+Index: contrib/fuse-lib/mount.c
+--- contrib/fuse-lib/mount.c.orig	2016-04-16 12:09:23.341450000 +0200
++++ contrib/fuse-lib/mount.c	2016-04-24 19:14:56.904783065 +0200
+@@ -256,6 +256,7 @@
+         build_iovec (&iov, &iovlen, "from", "/dev/fuse", -1);
+         build_iovec (&iov, &iovlen, "volname", source, -1);
+         build_iovec (&iov, &iovlen, "fd", fdstr, -1);
++        build_iovec (&iov, &iovlen, "allow_other", NULL, -1);
+         ret = nmount (iov, iovlen, mountflags);
+ #else
+         ret = mount (source, mountpoint, fstype, mountflags,
 Index: libglusterfs/src/compat-uuid.h
---- libglusterfs/src/compat-uuid.h.orig	2015-08-31 19:29:27.415993000 +0200
-+++ libglusterfs/src/compat-uuid.h	2015-09-18 23:20:12.335748777 +0200
+--- libglusterfs/src/compat-uuid.h.orig	2016-04-16 12:09:23.425451000 +0200
++++ libglusterfs/src/compat-uuid.h	2016-04-24 19:14:56.904783065 +0200
 @@ -13,7 +13,7 @@
  
  #if defined(HAVE_LIBUUID) /* Linux like libuuid.so */
