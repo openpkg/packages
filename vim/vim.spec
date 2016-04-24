@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1782
+%define       V_pl  1786
 
 #   package information
 Name:         vim
