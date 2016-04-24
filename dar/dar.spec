@@ -84,6 +84,7 @@ PreReq:       getopt, bzip2, zlib, gcrypt, gpg-error, lzo
         --mandir=%{l_prefix}/man \
         --disable-thread-safe \
         --disable-dar-static \
+        --disable-upx \
         --disable-shared \
         --disable-nls
     %{l_make} %{l_mflags -O}
