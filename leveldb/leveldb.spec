@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      1.18
-Release:      20150307
+Release:      20160424
 
 #   list of sources
 Source0:      https://github.com/google/leveldb/archive/v%{version}.tar.gz
@@ -46,7 +46,9 @@ PreReq:       snappy
 
 %description
     LevelDB is a fast key-value storage library written at Google that
-    provides an ordered mapping from string keys to string values.
+    provides an ordered mapping from string keys to string values. It
+    is inspired by BigTable and internally uses a Log-Structured-Merge
+    (LSM) tree.
 
 %track
     prog leveldb = {
