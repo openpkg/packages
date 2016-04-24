@@ -32,7 +32,10 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      3.7.11
-Release:      20160419
+Release:      20160424
+
+#   package options
+%option       with_fuse  yes
 
 #   list of sources
 Source0:      http://download.gluster.org/pub/gluster/glusterfs/LATEST/glusterfs-%{version}.tar.gz
@@ -76,6 +79,11 @@ PreReq:       liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, 
         --sysconfdir=%{l_prefix}/etc/glusterfs \
         --localstatedir=%{l_prefix}/var/glusterfs \
         --datadir=%{l_prefix}/share/glusterfs \
+%if "%{with_fuse}" == "yes"
+        --enable-fuse-client \
+%else
+        --disable-fuse-client \
+%endif
         --disable-shared \
         --disable-glupy
     %{l_make} %{l_mflags -O}
