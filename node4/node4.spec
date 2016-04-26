@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20160413
+Release:      20160426
 
 #   package options
 %option       with_icu   no
@@ -61,9 +61,9 @@ Provides:     node = %{version}
 %endif
 
 %description
-    Node.js provides an easy way to build scalable network servers in
-    JavaScript. It is an event-driven I/O environment based on Google V8
-    JavaScript virtual machine version 4.5.103.35.
+    Node.js (V4, LTS) provides an easy way to build scalable network
+    servers in JavaScript. It is an event-driven I/O environment based
+    on Google V8 JavaScript virtual machine version 4.5.103.35.
 
 %track
     prog node4 = {
@@ -144,6 +144,13 @@ Provides:     node = %{version}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/dtrace
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/systemtap
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+
+%if "%{with_node}" == "yes"
+    #   create NPM package installation areas
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/usr \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg
+%endif
 
     #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/node \
