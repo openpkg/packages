@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_opkg  5.11.0
-%define       V_dist  5.11.0
+%define       V_opkg  6.0.0
+%define       V_dist  6.0.0
 
 #   package information
 Name:         node
-Summary:      Node JavaScript Run-Time
+Summary:      Node JavaScript Run-Time (V6)
 URL:          http://nodejs.org/
 Vendor:       Node Foundation
 Packager:     OpenPKG Foundation e.V.
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20160422
+Release:      20160426
 
 #   package options
 %option       with_icu   no
@@ -57,9 +57,9 @@ PreReq:       icu
 %endif
 
 %description
-    Node.js provides an easy way to build scalable network servers in
-    JavaScript. It is an event-driven I/O environment based on Google V8
-    JavaScript virtual machine version 4.6.85.31.
+    Node.js (V6, LTS) provides an easy way to build scalable network
+    servers in JavaScript. It is an event-driven I/O environment based
+    on Google V8 JavaScript virtual machine version 5.0.71.35.
 
 %track
     prog node = {
