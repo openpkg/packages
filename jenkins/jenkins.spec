@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT
-Version:      1.658
-Release:      20160420
+Version:      2.0
+Release:      20160426
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jenkins/jenkins-%{version}.war
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog jenkins = {
         version   = %{version}
         url       = http://mirrors.jenkins-ci.org/war/
-        regex     = (1\.\d+)/
+        regex     = (2\.\d+)/
     }
 
 %prep
