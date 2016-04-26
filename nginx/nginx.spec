@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nginx            1.9.15
+%define       V_nginx            1.10.0
 %define       V_nginx_headmore   0.29
 %define       V_nginx_ajp        0.3.0
 %define       V_nginx_lua        0.10.2
@@ -32,7 +32,7 @@
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.3.6
 %define       V_nginx_geoip2     1.1
-%define       V_nginx_njs        91543c86f412
+%define       V_nginx_njs        1c50334fbea6
 
 #   package information
 Name:         nginx
@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20160419
+Release:      20160426
 
 #   package options
 %option       with_ajp        no
@@ -111,7 +111,7 @@ PreReq:       lua51
     prog nginx:nginx = {
         version   = %{V_nginx}
         url       = http://nginx.org/en/download.html
-        regex     = nginx-(1\.9\.\d+)\.tar\.gz
+        regex     = nginx-(1\.\d+\.\d+)\.tar\.gz
     }
     prog nginx:nginx-headmore = {
         version   = %{V_nginx_headmore}
