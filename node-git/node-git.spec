@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_nodegit      0.12.2
-%define       V_nodegit_snap 20160422
+%define       V_nodegit_snap 20160426
 
 #   package information
 Name:         node-git
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SVM
 License:      MIT
 Version:      %{V_nodegit}
-Release:      20160423
+Release:      20160426
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-git/node-git-%{V_nodegit}-%{V_nodegit_snap}.tar.xz
