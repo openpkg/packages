@@ -43,8 +43,8 @@ Source0:      http://packages.groonga.org/source/groonga/groonga-%{version}.tar.
 Patch0:       groonga.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib
 PreReq:       glib
 %if "%{with_zlib}" == "yes"
@@ -74,8 +74,10 @@ PreReq:       msgpack
 
 %build
     #   configure program
-    CC="%{l_cc}" \
+    CC="%{l_cc} %{l_cflags -O}" \
+    CXX="%{l_cxx} %{l_cxxflags -O}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
@@ -93,6 +95,7 @@ PreReq:       msgpack
         --disable-message-pack \
         --without-message-pack \
 %endif
+        --without-libstemmer \
         --without-lz4 \
         --without-ssl \
         --without-zeromq \
