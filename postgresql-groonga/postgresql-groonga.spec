@@ -44,8 +44,8 @@ Source0:      http://download.openpkg.org/components/versioned/pgroonga/pgroonga
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  postgresql
-PreReq:       postgresql
+BuildPreReq:  postgresql, groonga
+PreReq:       postgresql, groonga
 
 %description
     PGroonga makes PostgreSQL fast full text search platform for all
