@@ -1,7 +1,43 @@
 Index: configure
---- configure.orig	2015-07-28 09:14:04.000000000 +0200
-+++ configure	2015-08-03 12:45:30.393177388 +0200
-@@ -6925,7 +6925,7 @@
+--- configure.orig	2016-04-27 13:03:36.000000000 +0200
++++ configure	2016-04-27 19:05:34.464858287 +0200
+@@ -4585,9 +4585,9 @@
+   CFLAGS=$ac_save_CFLAGS
+ elif test $ac_cv_prog_cc_g = yes; then
+   if test "$GCC" = yes; then
+-    CFLAGS="-g -O2"
++    CFLAGS="-O2"
+   else
+-    CFLAGS="-g"
++    CFLAGS=""
+   fi
+ else
+   if test "$GCC" = yes; then
+@@ -5741,9 +5741,9 @@
+   CXXFLAGS=$ac_save_CXXFLAGS
+ elif test $ac_cv_prog_cxx_g = yes; then
+   if test "$GXX" = yes; then
+-    CXXFLAGS="-g -O2"
++    CXXFLAGS="-O2"
+   else
+-    CXXFLAGS="-g"
++    CXXFLAGS=""
+   fi
+ else
+   if test "$GXX" = yes; then
+@@ -6318,9 +6318,9 @@
+   CFLAGS=$ac_save_CFLAGS
+ elif test $ac_cv_prog_cc_g = yes; then
+   if test "$GCC" = yes; then
+-    CFLAGS="-g -O2"
++    CFLAGS="-O2"
+   else
+-    CFLAGS="-g"
++    CFLAGS=""
+   fi
+ else
+   if test "$GCC" = yes; then
+@@ -6935,7 +6935,7 @@
  NO_STRICT_ALIASING_CFLAGS=""
  NO_FLOAT_EQUAL_CFLAGS=""
  NO_BAD_FUNCTION_CAST_CFLAGS=""
@@ -11,9 +47,9 @@ Index: configure
  
  
 Index: src/Makefile.in
---- src/Makefile.in.orig	2015-07-28 09:14:06.000000000 +0200
-+++ src/Makefile.in	2015-08-03 12:55:53.433152231 +0200
-@@ -520,8 +520,9 @@
+--- src/Makefile.in.orig	2016-04-27 13:03:40.000000000 +0200
++++ src/Makefile.in	2016-04-27 19:04:13.875232440 +0200
+@@ -530,8 +530,9 @@
  
  nodist_EXTRA_groonga_SOURCES = $(NONEXISTENT_CXX_SOURCE)
  groonga_CFLAGS = $(AM_CFLAGS) $(LIBEDIT_CFLAGS)
@@ -24,7 +60,7 @@ Index: src/Makefile.in
  	$(LIBEDIT_LIBS)				\
  	$(MESSAGE_PACK_LIBS)
  
-@@ -529,16 +530,18 @@
+@@ -539,16 +540,18 @@
  	grnslap.c
  
  nodist_EXTRA_grnslap_SOURCES = $(NONEXISTENT_CXX_SOURCE)
@@ -46,9 +82,9 @@ Index: src/Makefile.in
  
  grndb_SOURCES = \
 Index: src/suggest/Makefile.in
---- src/suggest/Makefile.in.orig	2015-07-28 09:14:06.000000000 +0200
-+++ src/suggest/Makefile.in	2015-08-03 12:56:09.463170920 +0200
-@@ -527,8 +527,9 @@
+--- src/suggest/Makefile.in.orig	2016-04-27 13:03:41.000000000 +0200
++++ src/suggest/Makefile.in	2016-04-27 19:04:13.875232440 +0200
+@@ -538,8 +538,9 @@
  groonga_suggest_create_dataset_CFLAGS = \
  	$(AM_CFLAGS)
  

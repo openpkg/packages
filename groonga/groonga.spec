@@ -94,6 +94,8 @@ PreReq:       msgpack
         --without-message-pack \
 %endif
         --without-lz4 \
+        --without-ssl \
+        --without-zeromq \
         --disable-groonga-httpd \
         --enable-shared \
         --enable-static \
