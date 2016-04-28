@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      1.7.0
+Version:      1.7.1
 Release:      20160428
 
 #   list of sources
