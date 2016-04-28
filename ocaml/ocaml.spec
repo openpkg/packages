@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 4.02
-%define       V_minor 3
+%define       V_major 4.03
+%define       V_minor 0
 
 #   package information
 Name:         ocaml
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160305
+Release:      20160428
 
 #   list of sources
 Source0:      http://caml.inria.fr/pub/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
