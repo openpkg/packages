@@ -41,6 +41,7 @@ Release:      20160428
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgraphql/postgraphql-%{V_postgraphql}-%{V_postgraphql_snap}.tar.xz
+Source1:      rc.postgraphql
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101
@@ -67,6 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     %setup -q -c
 
 %build
+    #   prune files
     find . -name example -type d -print | xargs rm -rf
     find . -name test -type d -print | xargs rm -rf
     find . -name .npmignore -type f -print | xargs rm -f
@@ -84,21 +86,52 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     find . -name .jshintrc -type f -print | xargs rm -f
 
 %install
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/postgraphql
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/postgraphql \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgraphql/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgraphql/log
+
+    #   install program
     cp -rp \
         node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/postgraphql/
+
+    #   create executable wrapper
     ( echo "#!/bin/sh"
       echo "NODE_PATH=%{l_prefix}/lib/postgraphql; export NODE_PATH"
       echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/postgraphql/postgraphql/dist/main.js \${1+\"\$@\"}"
     ) >postgraphql
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         postgraphql $RPM_BUILD_ROOT%{l_prefix}/bin/postgraphql
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.postgraphql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/postgraphql/*'
 
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} postgraphql status 2>/dev/null`
+    [ ".$postgraphql_active" = .yes ] && %{l_rc} postgraphql restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} postgraphql stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/postgraphql/log/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/postgraphql/run/* >/dev/null 2>&1 || true
+    exit 0
 
