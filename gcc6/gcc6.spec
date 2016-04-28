@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_full         6
+%define       V_full         6.1.0
 %define       V_comp         6
-%define       V_snap         20160421
 
 #   package information
 Name:         gcc6
@@ -36,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      %{V_full}s%{V_snap}
-Release:      20160422
+Version:      %{V_full}
+Release:      20160428
 
 #   package options
 %option       with_binutils  yes
@@ -53,7 +52,7 @@ Release:      20160422
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_full}-%{V_snap}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc6.patch
 
 #   build information
@@ -96,13 +95,13 @@ Provides:     gcc::with_gcc = %{with_gcc}
 
 %track
     prog gcc6 = {
-        version   = %{V_full}-%{V_snap}
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (%{V_full}-\d{8})
+        version   = %{V_full}
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        regex     = gcc-(6\.\d+\.\d+)
     }
 
 %prep
-    %setup -q -n gcc-%{V_full}-%{V_snap}
+    %setup -q -n gcc-%{V_full}
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
