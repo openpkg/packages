@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_acmetool_base}
-Release:      20160429
+Release:      20160430
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
@@ -174,7 +174,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, sudo, x509
           echo "  https://acme-staging.api.letsencrypt.org/directory (Test, RSA or ECDSA)"
           echo "  https://acme-v01.api.letsencrypt.org/directory     (Live, RSA only)"
           echo "Then perform the initial setup with it:"
-          echo "  \$ $RPM_INSTALL_PREFIX/sbin/acmetool quickstart --batch"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/acmetool quickstart \\%{l_nil}"
+          echo "    --batch --response-file=$RPM_INSTALL_PREFIX/etc/acmetool/responses.yaml"
           echo "Then you can request your certificate:"
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/acmetool want example.com"
           echo "The resulting certificate/private-key you can find under:"
