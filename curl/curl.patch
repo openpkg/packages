@@ -1,7 +1,19 @@
+Index: Makefile.in
+--- Makefile.in.orig	2016-03-23 07:58:10.000000000 +0100
++++ Makefile.in	2016-04-29 22:52:44.572521482 +0200
+@@ -610,7 +610,7 @@
+  $(VC14_LIBVCXPROJ) $(VC14_SRCVCXPROJ)
+ 
+ bin_SCRIPTS = curl-config
+-SUBDIRS = lib src include scripts
++SUBDIRS = lib src include
+ DIST_SUBDIRS = $(SUBDIRS) tests packages docs
+ pkgconfigdir = $(libdir)/pkgconfig
+ pkgconfig_DATA = libcurl.pc
 Index: configure
---- configure.orig	2014-11-04 14:04:24.000000000 +0100
-+++ configure	2015-01-01 10:49:56.734188489 +0100
-@@ -4772,10 +4772,7 @@
+--- configure.orig	2016-03-22 08:20:10.000000000 +0100
++++ configure	2016-04-29 22:52:34.104510603 +0200
+@@ -4949,10 +4949,7 @@
  if $ac_preproc_ok; then :
  
  else
@@ -13,7 +25,7 @@ Index: configure
  fi
  
  ac_ext=c
-@@ -20579,7 +20576,7 @@
+@@ -21264,7 +21261,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -22,7 +34,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -20612,7 +20609,7 @@
+@@ -21297,7 +21294,7 @@
  #define `$as_echo "HAVE_LIB"$LDAPLIBNAME"" | $as_tr_cpp` 1
  _ACEOF
  
@@ -32,8 +44,8 @@ Index: configure
  else
  
 Index: curl-config.in
---- curl-config.in.orig	2014-11-04 13:51:16.000000000 +0100
-+++ curl-config.in	2015-01-01 10:49:56.754843488 +0100
+--- curl-config.in.orig	2016-03-22 08:15:38.000000000 +0100
++++ curl-config.in	2016-04-29 22:52:34.104510603 +0200
 @@ -137,7 +137,7 @@
          if test "X@includedir@" = "X/usr/include"; then
            echo "$CPPFLAG_CURL_STATICLIB"
