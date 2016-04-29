@@ -37,7 +37,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20150124
+Release:      20160429
 
 #   package options
 %option       with_old   no
@@ -102,6 +102,7 @@ Conflicts:    yacc
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       GREP="grep" \
+      PERL="true" \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
