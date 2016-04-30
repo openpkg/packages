@@ -74,13 +74,6 @@ Index: hints/darwin.sh
  
  cat > UU/archname.cbu <<'EOCBU'
  # This script UU/archname.cbu will get 'called-back' by Configure 
-@@ -352,3 +365,6 @@
- # makefile in the same place.  Since Darwin uses GNU make, this dodges
- # the problem.
- firstmakefile=GNUmakefile;
-+
-+usenm='false'
-+
 Index: ext/DynaLoader/dl_dyld.xs
 --- ext/DynaLoader/dl_dyld.xs.orig	2015-05-13 22:19:29.000000000 +0200
 +++ ext/DynaLoader/dl_dyld.xs	2015-06-02 23:37:36.418328694 +0200
