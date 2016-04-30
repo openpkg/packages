@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_uglifyjs}
-Release:      20160405
+Release:      20160501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/uglifyjs/uglifyjs-%{V_uglifyjs}-%{V_uglifyjs_snap}.tar.gz
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, node
 %track
     prog uglifyjs = {
         version   = %{version}
-        url       = http://search.npmjs.org/#/uglify-js
-        regex     = uglify-js-(__VER__)\.tgz
+        url       = https://github.com/mishoo/UglifyJS2/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
