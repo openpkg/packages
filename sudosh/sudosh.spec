@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      Open Software License
 Version:      1.0.5
-Release:      20160228
+Release:      20160501
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ PreReq:       fsl
     prog sudosh = {
         version   = %{version}
         url       = http://sourceforge.net/projects/sudosh2/files/
-        regex     = sudosh2-(__VER__)\.tbz2
+        regex     = sudosh2-(__VER__)\.tgz
     }
 
 %prep
