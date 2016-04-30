@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.31
-Release:      20160204
+Release:      20160430
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -49,6 +49,7 @@ Release:      20160204
 %option       with_mod_ldap             no
 %option       with_mod_dbd              no
 %option       with_mod_proxy            no
+%option       with_mod_proxy_wstunnel   no
 %option       with_mod_cache            no
 %option       with_mod_diskcache        no
 %option       with_mod_memcache         no
@@ -80,6 +81,7 @@ Source2:      apache.base
 Source3:      apache.conf
 Source4:      apache.sh
 Patch0:       apache.patch
+Patch1:       apache.patch.wstunnel
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make
@@ -126,6 +128,10 @@ PreReq:       zlib
     #   unpack Apache distribution
     %setup -q -n httpd-%{version}
     %patch -p0
+%if "%{with_mod_proxy_wstunnel}" == "yes"
+    %patch -p0 -P 1
+    autoconf
+%endif
     %{l_shtool} subst \
         -e 's;(" PLATFORM ");(%{l_openpkg_release -F "OpenPKG/%%t"});g' \
         server/core.c
@@ -213,6 +219,9 @@ PreReq:       zlib
         --enable-proxy-ftp \
         --enable-proxy-ajp \
         --enable-proxy-balancer \
+%if "%{with_mod_proxy_wstunnel}" == "yes"
+        --enable-proxy-wstunnel \
+%endif
 %endif
 %if "%{with_mod_cache}" == "yes"
         --enable-cache \
