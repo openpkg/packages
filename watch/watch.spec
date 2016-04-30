@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_watch      0.17.1
-%define       V_watch_snap 20160424
+%define       V_watch      0.18.0
+%define       V_watch_snap 20160501
 
 #   package information
 Name:         watch
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_watch}
-Release:      20160424
+Release:      20160501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/watch/watch-%{V_watch}-%{V_watch_snap}.tar.gz
@@ -51,10 +51,15 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, git
     executing a command once a file changes in that directory.
 
 %track
-    prog watch = {
+    prog watch:base = {
+        version   = %{V_watch}
+        url       = https://github.com/mikeal/watch/releases
+        regex     = v(\d+\.\d+\.\d+)
+    }
+    prog watch:snap = {
         version   = %{V_watch}-%{V_watch_snap}
         url       = http://download.openpkg.org/components/versioned/watch/
-        regex     = watch-(\d+\.\d+\.\d+)-(\d+)\.tar\.gz
+        regex     = watch-(\d+\.\d+\.\d+-\d+)\.tar\.gz
     }
 
 %prep
