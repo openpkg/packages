@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160419
+Release:      20160501
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
     prog arangodb = {
         version   = %{version}
         url       = https://github.com/arangodb/arangodb/releases
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
