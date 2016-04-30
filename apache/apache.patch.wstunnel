@@ -1,6 +1,6 @@
 Index: modules/proxy/config.m4
 --- modules/proxy/config.m4.orig	2009-09-24 00:20:00.000000000 +0200
-+++ modules/proxy/config.m4	2016-04-30 14:39:41.521461987 +0200
++++ modules/proxy/config.m4	2016-04-30 14:54:41.903080391 +0200
 @@ -18,6 +18,7 @@
  proxy_http_objs="mod_proxy_http.lo"
  proxy_scgi_objs="mod_proxy_scgi.lo"
@@ -27,7 +27,7 @@ Index: modules/proxy/config.m4
  
 Index: modules/proxy/mod_proxy.h
 --- modules/proxy/mod_proxy.h.orig	2015-07-15 18:10:27.000000000 +0200
-+++ modules/proxy/mod_proxy.h	2016-04-30 14:39:41.521461987 +0200
++++ modules/proxy/mod_proxy.h	2016-04-30 14:54:41.903080391 +0200
 @@ -792,6 +792,46 @@
                                                  server_rec *server);
  #endif
@@ -76,9 +76,9 @@ Index: modules/proxy/mod_proxy.h
  
  /* The number of dynamic workers that can be added when reconfiguring.
 Index: modules/proxy/mod_proxy_wstunnel.c
---- modules/proxy/mod_proxy_wstunnel.c.orig	2016-04-30 14:39:41.521461987 +0200
-+++ modules/proxy/mod_proxy_wstunnel.c	2016-04-30 14:39:41.521461987 +0200
-@@ -0,0 +1,421 @@
+--- modules/proxy/mod_proxy_wstunnel.c.orig	2016-04-30 14:54:41.903080391 +0200
++++ modules/proxy/mod_proxy_wstunnel.c	2016-04-30 14:55:54.131652877 +0200
+@@ -0,0 +1,424 @@
 +/* Licensed to the Apache Software Foundation (ASF) under one or more
 + * contributor license agreements.  See the NOTICE file distributed with
 + * this work for additional information regarding copyright ownership.
@@ -185,7 +185,8 @@ Index: modules/proxy/mod_proxy_wstunnel.c
 +                            APR_NONBLOCK_READ, AP_IOBUFSIZE);
 +        if (rv == APR_SUCCESS) {
 +            if (c_o->aborted) {
-+                return APR_EPIPE;
++                rv = APR_EPIPE;
++                break;
 +            }
 +            if (APR_BRIGADE_EMPTY(bb)) {
 +                break;
@@ -199,6 +200,7 @@ Index: modules/proxy/mod_proxy_wstunnel.c
 +#endif
 +            rv = ap_pass_brigade(c_o->output_filters, bb);
 +            if (rv == APR_SUCCESS) {
++                apr_brigade_cleanup(bb);
 +                ap_fflush(c_o->output_filters, bb);
 +            }
 +            else {
@@ -212,6 +214,7 @@ Index: modules/proxy/mod_proxy_wstunnel.c
 +                          name);
 +        }
 +    } while (rv == APR_SUCCESS);
++    apr_brigade_cleanup(bb);
 +
 +    ap_log_rerror(APLOG_MARK, APLOG_DEBUG, rv, r, "wstunnel_transfer complete");
 +
@@ -502,7 +505,7 @@ Index: modules/proxy/mod_proxy_wstunnel.c
 +};
 Index: modules/proxy/proxy_util.c
 --- modules/proxy/proxy_util.c.orig	2015-07-15 18:10:27.000000000 +0200
-+++ modules/proxy/proxy_util.c	2016-04-30 14:39:41.521461987 +0200
++++ modules/proxy/proxy_util.c	2016-04-30 14:54:41.903080391 +0200
 @@ -2797,3 +2797,329 @@
      }
      return rv;
