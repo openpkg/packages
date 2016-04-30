@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      3.2
-Release:      20101212
+Version:      3.4
+Release:      20160501
 
 #   list of sources
 Source0:      http://modwsgi.googlecode.com/files/mod_wsgi-%{version}.tar.gz
