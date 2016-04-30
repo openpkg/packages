@@ -7,8 +7,9 @@ topic   read $SYS/#
 
 #   this only affects clients with username "example".
 user    example
-topic   example/foo/bar
+topic   readwrite example/foo
 
 #   this affects all clients.
-pattern write $SYS/broker/connection/%c/state
+pattern readwrite %u/#
+pattern write     $SYS/broker/connection/%c/state
 
