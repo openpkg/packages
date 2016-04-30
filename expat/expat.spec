@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT/X11-style
-Version:      2.1.0
-Release:      20120325
+Version:      2.1.1
+Release:      20160501
 
 #   list of sources
-Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.gz
+Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
@@ -51,7 +51,7 @@ PreReq:       zlib
     prog expat = {
         version   = %{version}
         url       = http://sourceforge.net/projects/expat/files/
-        regex     = expat-(__VER__)\.tar\.gz
+        regex     = expat-(__VER__)\.tar\.bz2
     }
 
 %prep
