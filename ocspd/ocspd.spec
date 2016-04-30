@@ -24,7 +24,7 @@
 #   package information
 Name:         ocspd
 Summary:      Online Certificate Status Protocol (OCSP) Responder Daemon
-URL:          https://pki.openca.org/projects/ocspd/
+URL:          https://www.openca.org/projects/ocspd/
 Vendor:       Massimiliano Pala et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache-style
 Version:      3.1.1
-Release:      20150515
+Release:      20160501
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/openca/openca-ocspd-%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       openssl, libpki, zlib, libxml
 %track
     prog ocspd = {
         version   = %{version}
-        url       = https://pki.openca.org/projects/ocspd/sources.shtml
+        url       = https://www.openca.org/projects/ocspd/sources.shtml
         regex     = openca-ocspd-(__VER__)\.tar\.gz
     }
 
