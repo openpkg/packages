@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.22
-Release:      20160425
+Release:      20160501
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.tar.gz
@@ -67,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-nls \
         --enable-shared=no
     %{l_make} %{l_mflags -O}
