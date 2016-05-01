@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Archiver
 License:      GPL
 Version:      1.28
-Release:      20140728
+Release:      20160501
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz
@@ -74,6 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
         --disable-nls
     %{l_make} %{l_mflags -O}
