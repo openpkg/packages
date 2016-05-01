@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Terminal
 License:      LGPL
 Version:      %{V_maj}.%{V_min}
-Release:      20160425
+Release:      20160501
 
 #   list of sources
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
@@ -69,6 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, ncurses
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-ncurses \
         --with-curses-dir=%{l_prefix} \
         --disable-nls
