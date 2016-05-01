@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      2.9.3
-Release:      20151219
+Release:      20160501
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       zlib, libiconv
     prog libxml = {
         version   = %{version}
         url       = ftp://xmlsoft.org/libxml2/
-        regex     = libxml2-(__VER__)\.tar\.gz
+        regex     = libxml2-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
