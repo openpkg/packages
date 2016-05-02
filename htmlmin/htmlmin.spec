@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_htmlmin      2.1.1
+%define       V_htmlmin      2.1.2
 %define       V_htmlmin_snap 20160502
 
 #   package information
