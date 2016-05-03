@@ -1,7 +1,7 @@
 Index: Makefile.cmdline
---- Makefile.cmdline.orig	2015-09-12 04:15:22.000000000 +0200
-+++ Makefile.cmdline	2015-09-13 10:19:18.375759959 +0200
-@@ -9,16 +9,16 @@
+--- Makefile.cmdline.orig	2016-05-03 20:09:19.521554000 +0200
++++ Makefile.cmdline	2016-05-03 20:13:59.041485749 +0200
+@@ -9,9 +9,9 @@
  	examples/cmdline/duk_cmdline.c
  
  CC	= gcc
@@ -9,30 +9,8 @@ Index: Makefile.cmdline
 -CCOPTS += -I./src   # duktape.h and duk_config.h must be in include path
 -CCLIBS	= -lm
 +CCOPTS	= -std=c99 -fstrict-aliasing -fomit-frame-pointer
-+CCOPTS += -I./src  -I$(PREFIX)/include
++CCOPTS += -I./src -I$(PREFIX)/include # duktape.h and duk_config.h must be in include path
 +CCLIBS	= -L$(PREFIX)/lib -lm
  
- # If you have readline, you may want to enable these.  On some platforms
- # -lreadline also requires -lncurses (e.g. RHEL), so it is added by default
- # (you may be able to remove it)
--#CCOPTS += -DDUK_CMDLINE_FANCY
--#CCLIBS += -lreadline
--#CCLIBS += -lncurses
-+CCOPTS += -DDUK_CMDLINE_FANCY
-+CCLIBS += -lreadline
-+CCLIBS += -lncurses
- 
- # Optional feature defines, see: http://duktape.org/guide.html#compiling
- CCOPTS += -DDUK_OPT_SELF_TESTS
-@@ -28,3 +28,11 @@
- 
- duk:	$(DUKTAPE_SOURCES) $(DUKTAPE_CMDLINE_SOURCES)
- 	$(CC) -o $@ $(DEFINES) $(CCOPTS) $(DUKTAPE_SOURCES) $(DUKTAPE_CMDLINE_SOURCES) $(CCLIBS)
-+
-+libduktape.a: duktape.o
-+	ar rc $@ duktape.o
-+	ranlib $@
-+
-+duktape.o:	$(DUKTAPE_SOURCES)
-+	$(CC) -o $@ $(DEFINES) $(CCOPTS) -c $(DUKTAPE_SOURCES)
-+
+ # If you want linenoise, you can enable these.  At the moment linenoise
+ # will cause some harmless compilation warnings.

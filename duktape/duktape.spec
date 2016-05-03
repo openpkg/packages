@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.4.1
-Release:      20160419
+Version:      1.5.0
+Release:      20160503
 
 #   list of sources
 Source0:      http://duktape.org/duktape-%{version}.tar.xz
@@ -41,8 +41,6 @@ Patch0:       duktape.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
 PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  readline, ncurses
-PreReq:       readline, ncurses
 
 %description
     Duktape is an embeddable Javascript engine, with a focus on
@@ -67,19 +65,13 @@ PreReq:       readline, ncurses
         -f Makefile.cmdline \
         CC="%{l_cc} %{l_cflags -O}" \
         PREFIX="%{l_prefix}" \
-        duk libduktape.a
+        duk
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
+        $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
         duk $RPM_BUILD_ROOT%{l_prefix}/bin/duktape
-    %{l_shtool} install -c -m 644 \
-        libduktape.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_shtool} install -c -m 644 \
-        src/duktape.h $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
