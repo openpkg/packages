@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      EPL
 Version:      1.4.8
-Release:      20160430
+Release:      20160505
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
@@ -43,10 +43,10 @@ Source4:      rc.mosquitto
 Patch0:       mosquitto.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
-BuildPreReq:  openssl, libwebsockets
-PreReq:       openssl, libwebsockets
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  openssl, libwebsockets, ares
+PreReq:       openssl, libwebsockets, ares
 
 %description
     Mosquitto is a message broker that implements the MQ Telemetry
@@ -82,6 +82,7 @@ PreReq:       openssl, libwebsockets
         -DWITH_WEBSOCKETS=ON \
         -DWITH_TLS=ON \
         -DWITH_TLS_PSK=ON \
+        -DWITH_SRV=ON \
         .
 
     #   build program
@@ -132,7 +133,7 @@ PreReq:       openssl, libwebsockets
     if [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} mosquitto status 2>/dev/null`
-        [ ".$mosquitto_active" = .yes ] && %{l_rc} influxdb restart
+        [ ".$mosquitto_active" = .yes ] && %{l_rc} mosquitto restart
     fi
     exit 0
 
