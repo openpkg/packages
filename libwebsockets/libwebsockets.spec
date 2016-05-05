@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      1.7.7
-Release:      20160503
+Version:      2.0.0
+Release:      20160505
 
 #   list of sources
 Source0:      https://github.com/warmcat/libwebsockets/archive/v%{version}.tar.gz
