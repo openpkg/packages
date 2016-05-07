@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.6.12
-%define       V_dist  20160304
+%define       V_opkg  0.6.15
+%define       V_dist  20160507
 
 #   package information
 Name:         terraform
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20160304
+Release:      20160507
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/terraform/terraform-%{V_dist}.tar.xz
@@ -51,7 +51,12 @@ PreReq:       OpenPKG, openpkg >= 20140101
     and popular service providers as well as custom in-house solutions.
 
 %track
-    prog terraform = {
+    prog terraform:base = {
+        version   = %{V_opkg}
+        url       = https://github.com/hashicorp/terraform/releases
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog terraform:dist = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/terraform/
         regex     = terraform-(__VER__)\.tar\.xz
