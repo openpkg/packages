@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.0.7
-%define       V_dist 3.0.7
+%define       V_opkg 3.2.0
+%define       V_dist 3.2.0
 
 #   package information
 Name:         redis
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160129
+Release:      20160507
 
 #   list of sources
 Source0:      http://download.redis.io/releases/redis-%{V_dist}.tar.gz
@@ -45,8 +45,8 @@ Source2:      redis.conf
 Patch0:       redis.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, config
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Redis is an advanced key-value store. It is similar to memcached
@@ -72,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   build program
     %{l_shtool} subst \
         -e 's;/var/run/redis\.pid;%{l_prefix}/var/redis/run/redis.pid;' \
-        src/redis.h
+        src/server.h
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc} %{l_cflags -O}" \
         DEBUG=""
@@ -94,7 +94,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
         src/redis-benchmark \
         src/redis-sentinel \
         src/redis-check-aof \
-        src/redis-check-dump \
+        src/redis-check-rdb \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install run-command script
