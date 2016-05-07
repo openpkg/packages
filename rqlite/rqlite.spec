@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_rqlite_base 3.0.1
-%define       V_rqlite_snap 20160502
+%define       V_rqlite_base 3.1.0
+%define       V_rqlite_snap 20160507
 
 #   package information
 Name:         rqlite
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_rqlite_base}
-Release:      20160502
+Release:      20160507
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rqlite/rqlite-%{V_rqlite_snap}.tar.xz
@@ -75,10 +75,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/otoolep/rqlite
-    go build -x ./...
-    go build -x -o rqlite cmd/rqlite/main.go
-    go build -x -o rqlited cmd/rqlited/main.go
+    cd src/github.com/rqlite/rqlite
+    ( cd cmd/rqlite  && go build -x . ) || exit $?
+    ( cd cmd/rqlited && go build -x . ) || exit $?
 
 %install
     #   create directory hierarchy
@@ -93,10 +92,10 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/otoolep/rqlite/rqlite \
+        src/github.com/rqlite/rqlite/cmd/rqlite/rqlite \
         $RPM_BUILD_ROOT%{l_prefix}/bin/rqlite
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/otoolep/rqlite/rqlited \
+        src/github.com/rqlite/rqlite/cmd/rqlited/rqlited \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/rqlited
 
     #   install run-command script
