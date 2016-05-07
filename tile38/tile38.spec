@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_tile38_base  20160501
-%define       V_tile38_snap  20160501
+%define       V_tile38_base  1.1.4
+%define       V_tile38_snap  20160507
 
 #   package information
 Name:         tile38
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tile38_base}
-Release:      20160501
+Release:      20160507
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tile38/tile38-%{V_tile38_snap}.tar.xz
@@ -52,7 +52,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     lat/lon points, bounding boxes, XYZ tiles, Geohashes, and GeoJSON.
 
 %track
-    prog tile38 = {
+    prog tile38:base = {
+        version   = %{V_tile38_base}
+        url       = https://github.com/tidwall/tile38/releases
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog tile38:snap = {
         version   = %{V_tile38_snap}
         url       = http://download.openpkg.org/components/versioned/tile38/
         regex     = tile38-(__VER__)\.tar\.xz
