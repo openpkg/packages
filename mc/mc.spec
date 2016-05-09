@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.8.16
-Release:      20160313
+Version:      4.8.17
+Release:      20160509
 
 #   list of sources
 Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
+Patch0:       mc.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20120101, make
@@ -58,6 +59,7 @@ PreReq:       ncurses, glib, pcre, gettext
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -68,14 +70,12 @@ PreReq:       ncurses, glib, pcre, gettext
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mc \
-        --with-glib-prefix=%{l_prefix} \
-        --with-ncurses=%{l_prefix} \
+        --with-ncurses-includes=%{l_prefix}/include \
+        --with-ncurses-libs=%{l_prefix}/lib \
         --with-screen=ncurses \
         --without-x \
-        --without-gnome \
-        --without-edit \
+        --enable-vfs \
         --disable-nls \
-        --with-vfs \
         --disable-vfs-sftp
     %{l_make} %{l_mflags -O}
 
