@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      0.8
-Release:      20150112
+Version:      0.9
+Release:      20160511
 
 #   list of sources
 Source0:      http://download.sourceforge.net/dtach/dtach-%{version}.tar.gz
