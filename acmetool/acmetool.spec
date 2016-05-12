@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_acmetool_base  0.0.51
-%define       V_acmetool_snap  20160507
+%define       V_acmetool_snap  20160512
 
 #   package information
 Name:         acmetool
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_acmetool_base}
-Release:      20160507
+Release:      20160512
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
