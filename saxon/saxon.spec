@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_here 9.3.0.8
-%define       V_real 9-3-0-8j
+%define       V_here 9.7.0.5
+%define       V_real 9-7-0-5J
 
 #   package information
 Name:         saxon
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        XML
 License:      MPL
 Version:      %{V_here}
-Release:      20111004
+Release:      20160512
 
 #   list of sources
-Source0:      http://download.sourceforge.net/saxon/saxonhe%{V_real}.zip
+Source0:      http://download.sourceforge.net/saxon/SaxonHE%{V_real}.zip
 Source1:      saxon.sh
 
 #   build information
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java
     prog saxon = {
         version   = %{V_real}
         url       = http://sourceforge.net/projects/saxon/files/
-        regex     = saxonhe(\d-\d-\d-\dj)\.zip
+        regex     = SaxonHE(\d-\d-\d-\dJ)\.zip
     }
 
 %prep
