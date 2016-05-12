@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_statsd_base  0.7.2
-%define       V_statsd_snap  20150531
+%define       V_statsd_base  0.8.0
+%define       V_statsd_snap  20160512
 
 #   package information
 Name:         statsd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_statsd_base}
-Release:      20150531
+Release:      20160512
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/statsd/statsd-%{V_statsd_base}-%{V_statsd_snap}.tar.gz
@@ -44,7 +44,6 @@ Source1:      statsd.conf
 Source2:      statsd.sh
 Source3:      stats.sh
 Source4:      rc.statsd
-Patch0:       statsd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, node, npm
@@ -64,15 +63,10 @@ PreReq:       OpenPKG, openpkg >= 20140101, node, socat
 
 %prep
     %setup -q -c
-    %patch -p0
 
 %build
     #   rebuild native Node modules
-    (   cd node_modules/statsd/node_modules/node-syslog
-        npm-node-gyp clean
-        npm-node-gyp rebuild
-    ) || exit $?
-    (   cd node_modules/statsd/node_modules/hashring
+    (   cd node_modules/modern-syslog
         npm-node-gyp clean
         npm-node-gyp rebuild
     ) || exit $?
