@@ -25,7 +25,7 @@
 Name:         postgresql-fdw-cassandra
 Summary:      PostgreSQL Extension: Cassandra
 URL:          https://bitbucket.org/openscg/cassandra2c_fdw
-Vendor:       Dickson S. Guedes
+Vendor:       BigSQL
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
