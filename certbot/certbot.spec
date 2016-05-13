@@ -28,7 +28,7 @@
 #   package information
 Name:         certbot
 Summary:      Let's Encrypt Client
-URL:          https://github.com/certbot/certbot
+URL:          https://certbot.eff.org/
 Vendor:       EFF
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
