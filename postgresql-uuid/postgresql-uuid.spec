@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      9.5.2
-Release:      20160331
+Version:      9.5.3
+Release:      20160513
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.bz2
@@ -51,7 +51,7 @@ PreReq:       postgresql >= %{version}, uuid
     prog postgresql-uuid = {
         version   = %{version}
         url       = http://www.postgresql.org/ftp/source/
-        regex     = v(\d+(\.\d+)+)
+        regex     = v(\d+\.\d+\.\d+)
     }
 
 %prep
