@@ -36,7 +36,7 @@
     rcService cockroach active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/sbin/cockroach start \
+        nohup @l_prefix@/bin/cockroach start \
             --ca-cert=$cockroach_cfgdir/ca.crt \
             --cert=$cockroach_cfgdir/server.crt \
             --key=$cockroach_cfgdir/server.key \
@@ -50,6 +50,8 @@
 %stop -u @l_rusr@
     rcService cockroach enable yes || exit 0
     rcService cockroach active no  && exit 0
+    @l_prefix@/bin/cockroach quit
+    sleep 2
     cockroach_signal TERM
     sleep 2
     rm -f $cockroach_pidfile >/dev/null 2>&1 || true
@@ -62,7 +64,7 @@
 %reload -u @l_rusr@
     rcService cockroach enable yes || exit 0
     rcService cockroach active no  && exit 0
-    @l_prefix@/sbin/cockroach reload
+    @l_prefix@/bin/cockroach reload
 
 %daily -u @l_susr@
     rcService cockroach enable yes || exit 0
