@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_bower      1.7.9
-%define       V_bower_snap 20160506
+%define       V_bower_snap 20160514
 
 #   package information
 Name:         bower
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_bower}
-Release:      20160506
+Release:      20160514
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
@@ -60,8 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
 %track
     prog bower = {
         version   = %{version}
-        url       = https://github.com/twitter/bower/tags
-        regex     = (0\.[8-9]\.\d+|[1-9]\.\d+\.\d+)
+        url       = https://github.com/bower/bower/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
