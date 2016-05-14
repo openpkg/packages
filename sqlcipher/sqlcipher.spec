@@ -46,6 +46,7 @@ Release:      20160514
 %option       with_odbc            no
 %option       with_jdbc            no
 %option       with_dlopen          no
+%option       with_sqlite          no
 
 #   list of sources
 Source0:      https://github.com/sqlcipher/sqlcipher/archive/v%{version}.zip
@@ -54,14 +55,22 @@ Patch0:       sqlcipher.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gawk, tcl
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  openssl
+PreReq:       openssl
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline, pkgconfig
 PreReq:       readline
 %endif
+%if "%{with_sqlite}" == "yes"
+Provides:     sqlite = 3.11.0
+%endif
 
 %description
-    SQLCipher is a variant of the SQLite 3.11.0 providing an SQL
-    database with full page encryption.
+    SQLCipher is a variant of SQLite 3.11.0, providing an SQL database
+    with full page encryption. SQLCipher is fully compatible to the
+    SQLite API and provides transparent 256-bit AES encryption of
+    database files. Pages are encrypted before being written to disk and
+    are decrypted when read back.
 
 %track
     prog sqlcipher = {
@@ -151,6 +160,26 @@ PreReq:       readline
 
     #   strip down installation files
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   optionally show up as original SQLite
+%if "%{with_sqlite}" == "yes"
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/sqlcipher \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/sqlite
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/sqlcipher \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/sqlite3
+    ln  $RPM_BUILD_ROOT%{l_prefix}/lib/libsqlcipher.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libsqlite3.a
+    ln  $RPM_BUILD_ROOT%{l_prefix}/include/sqlcipher/sqlite3.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/sqlite3.h
+    ln  $RPM_BUILD_ROOT%{l_prefix}/include/sqlcipher/sqlite3ext.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/sqlite3ext.h
+    ln  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/sqlcipher.pc \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/sqlite3.pc
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlcipher.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlcipher.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite.1
+%endif
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

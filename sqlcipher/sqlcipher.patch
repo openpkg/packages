@@ -1,6 +1,6 @@
 Index: configure
 --- configure.orig	2016-03-07 21:35:07.000000000 +0100
-+++ configure	2016-05-14 21:54:13.741526494 +0200
++++ configure	2016-05-14 22:06:57.052220102 +0200
 @@ -6780,10 +6780,7 @@
  if $ac_preproc_ok; then :
  
@@ -58,9 +58,20 @@ Index: configure
  fi
  
  #########
+Index: sqlcipher.pc.in
+--- sqlcipher.pc.in.orig	2016-03-07 21:35:07.000000000 +0100
++++ sqlcipher.pc.in	2016-05-14 22:07:13.682541483 +0200
+@@ -8,6 +8,5 @@
+ Name: SQLCipher
+ Description: SQL database engine
+ Version: @PACKAGE_VERSION@
+-Libs: -L${libdir} -lsqlcipher
+-Libs.private: @LIBS@
++Libs: -L${libdir} -lsqlcipher @LIBS@
+ Cflags: -I${includedir}/sqlcipher
 Index: sqlite.pc.in
---- sqlite.pc.in.orig	2016-05-14 21:54:13.741526000 +0200
-+++ sqlite.pc.in	2016-05-14 21:54:42.141419707 +0200
+--- sqlite.pc.in.orig	2016-03-07 21:35:07.000000000 +0100
++++ sqlite.pc.in	2016-05-14 22:06:57.052220102 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
