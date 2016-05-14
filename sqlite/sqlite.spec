@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20160419
+Release:      20160514
 
 #   package options
 %option       with_debug           no
@@ -62,8 +62,8 @@ Patch0:       sqlite.patch
 Patch1:       sqlite.patch.odbc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gawk, tcl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gawk, tcl
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline, pkgconfig
 PreReq:       readline
@@ -117,7 +117,7 @@ PreReq:       java, JAVA-JDK
 %endif
 
 %build
-    #   configure and build SQLite
+    #   configure SQLite
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
     CPPFLAGS="-I. %{l_cppflags}"
@@ -173,6 +173,8 @@ PreReq:       java, JAVA-JDK
         --disable-tcl \
         --disable-amalgamation \
         --disable-shared
+
+    #   build SQLite
     %{l_make} %{l_mflags -O}
 
     #   optionally build ODBC driver
