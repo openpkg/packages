@@ -1,0 +1,11 @@
+Index: binding.gyp
+--- binding.gyp.orig	2016-05-14 21:29:55.000000000 +0200
++++ binding.gyp	2016-05-14 21:42:10.871491825 +0200
+@@ -14,7 +14,6 @@
+             "libraries": [
+                "-l<(sqlite_libname)"
+             ],
+-            "conditions": [ [ "OS=='linux'", {"libraries+":["-Wl,-rpath=<@(sqlite)/lib"]} ] ],
+             "conditions": [ [ "OS!='win'", {"libraries+":["-L<@(sqlite)/lib"]} ] ],
+             'msvs_settings': {
+               'VCLinkerTool': {
