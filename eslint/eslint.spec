@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_eslint      2.10.0
+%define       V_eslint      2.10.1
 %define       V_eslint_snap 20160514
 
 #   package information
