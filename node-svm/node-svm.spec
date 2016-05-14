@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_svm      2.1.7
-%define       V_svm_snap 20160502
+%define       V_svm_snap 20160514
 
 #   package information
 Name:         node-svm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_svm}
-Release:      20160502
+Release:      20160514
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-svm/node-svm-%{V_svm}-%{V_svm_snap}.tar.xz
@@ -52,7 +52,12 @@ PreReq:       node
     (SVM) library.
 
 %track
-    prog node-svm = {
+    prog node-svm:release = {
+        version   = %{V_svm}
+        url       = https://github.com/nicolaspanel/node-svm/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog node-svm:snapshot = {
         version   = %{V_svm}-%{V_svm_snap}
         url       = http://download.openpkg.org/components/versioned/node-svm/
         regex     = node-svm-(__VER__)\.tar\.xz
