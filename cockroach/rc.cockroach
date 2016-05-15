@@ -37,9 +37,9 @@
     (   GOMAXPROCS=32
         export GOMAXPROCS
         nohup @l_prefix@/bin/cockroach start \
-            --ca-cert=$cockroach_cfgdir/ca.crt \
-            --cert=$cockroach_cfgdir/server.crt \
-            --key=$cockroach_cfgdir/server.key \
+            --ca-cert=$cockroach_cfgdir/cockroach-ca.crt \
+            --cert=$cockroach_cfgdir/cockroach-server.crt \
+            --key=$cockroach_cfgdir/cockroach-server.key \
             --store=path=$cockroach_datdir,attrs=ssd \
             --log-dir=$cockroach_logdir \
             $cockroach_flags \

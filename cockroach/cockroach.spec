@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20160514
-%define       V_cockroach_snap 20160514
+%define       V_cockroach_base 20160515
+%define       V_cockroach_snap 20160515
 
 #   package information
 Name:         cockroach
@@ -42,6 +42,9 @@ Release:      20160515
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
 Source1:      rc.cockroach
 Source2:      cockroach-sql.sh
+Source3:      cockroach-psql.sh
+Source4:      cockroach-cert.sh
+Source5:      cockroach-user.sh
 Patch0:       cockroach.patch
 
 #   build information
@@ -106,10 +109,19 @@ PreReq:       OpenPKG, openpkg >= 20140101
         src/github.com/cockroachdb/cockroach/cockroach \
         $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach
 
-    #   install wrapper script
+    #   install wrapper scripts
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cockroach-sql.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-sql
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE cockroach-psql.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-psql
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE cockroach-cert.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-cert
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE cockroach-user.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-user
 
     #   install manual pages
     %{l_shtool} install -c -m 644 \
@@ -140,24 +152,48 @@ PreReq:       OpenPKG, openpkg >= 20140101
     if [ $1 -eq 1 ]; then
         #   on initial installation, create database and certs/keys
         echo "Generating Certificates/Keys" | %{l_rpmtool} msg -b -t notice
-        su - %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/cockroach cert create-ca \
-                --ca-cert=$RPM_INSTALL_PREFIX/etc/cockroach/ca.crt \
-                --ca-key=$RPM_INSTALL_PREFIX/etc/cockroach/ca.key"
-        su - %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/cockroach cert create-node \
-                --ca-cert=$RPM_INSTALL_PREFIX/etc/cockroach/ca.crt \
-                --ca-key=$RPM_INSTALL_PREFIX/etc/cockroach/ca.key \
-                --cert=$RPM_INSTALL_PREFIX/etc/cockroach/server.crt \
-                --key=$RPM_INSTALL_PREFIX/etc/cockroach/server.key \
-                127.0.0.1 localhost"
-        su - %{l_rusr} -c \
-            "$RPM_INSTALL_PREFIX/bin/cockroach cert create-client \
-                --ca-cert=$RPM_INSTALL_PREFIX/etc/cockroach/ca.crt \
-                --ca-key=$RPM_INSTALL_PREFIX/etc/cockroach/ca.key \
-                --cert=$RPM_INSTALL_PREFIX/etc/cockroach/client.crt \
-                --key=$RPM_INSTALL_PREFIX/etc/cockroach/client.key \
-                root"
+        $RPM_INSTALL_PREFIX/bin/cockroach-cert ca
+        $RPM_INSTALL_PREFIX/bin/cockroach-cert server localhost 127.0.0.1
+        $RPM_INSTALL_PREFIX/bin/cockroach-cert client root
+
+        #   display some initial hints, too
+        ( echo "An initial CockroachDB was configured with the standard"
+          echo "certificate/key pairs. You can start CockroachDB and connect"
+          echo "to it on \"localhost\" with database user \"root\":"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql root 127.0.0.1 system"
+          echo ""
+          echo "For production use, you can reconfigure it to listen on external"
+          echo "IP address. But for this the server certificate has to be regenerated:"
+          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/rc.conf"
+          echo "    | cockroach_flags=\"--host=<ipaddress> --port=26257 --http-port=8080\""
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert server <ipaddress>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach stop start"
+          echo "Then you have to connect through the external IP address from now on:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql root <ipaddress> system"
+          echo ""
+          echo "For production use, you usually also want to establish a non-privileged"
+          echo "user with a dedicated database:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert client <username>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-user root set <username>"
+          echo "    | Enter password:   <password>"
+          echo "    | Confirm password: <password>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql root <ipaddress> system"
+          echo "    | CREATE DATABASE <database>;"
+          echo "    | GRANT ALL ON DATABASE <database> TO <username>;"
+          echo "    | \\q"
+          echo "After this, the user <username> will be able to connect with:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql <username> <ipaddress> <database>"
+          echo "Alternatively, you can also use the covenient PostgreSQL psql(1) CLI:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-psql <username> <ipaddress> <database>"
+          echo ""
+          echo "The CockroachDB admin interface you can reach under URL:"
+          echo "    https://<ipaddress>:8080/"
+          echo "CockroachDB uses the PostgreSQL protocol. The connection string is:"
+          echo "    postgresql://<username>@<ipaddress>:26257/<database>?sslmode=require&%{l_nil}"
+          echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/cockroach-client-root.crt&%{l_nil}"
+          echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/cockroach-client-root.key"
+        ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} cockroach status 2>/dev/null`
@@ -169,7 +205,8 @@ PreReq:       OpenPKG, openpkg >= 20140101
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} cockroach stop 2>/dev/null
-        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/*     >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/*.crt >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/*.key >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/cockroach/log/* >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/cockroach/run/* >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/cockroach/db/*  >/dev/null 2>&1 || true
