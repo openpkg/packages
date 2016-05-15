@@ -60,7 +60,9 @@ PreReq:       OpenPKG, openpkg >= 20140101
     disk, machine, rack, and even datacenter failures with minimal
     latency disruption and no manual intervention. CockroachDB nodes
     (RoachNodes) are symmetric; a design goal is homogenous deployment
-    (one binary) with minimal configuration.
+    (one binary) with minimal configuration. CockroachDB speaks the
+    PostgreSQL wire protocol and hence can be used with any PostgreSQL
+    client.
 
 %track
     prog cockroach:release = {
