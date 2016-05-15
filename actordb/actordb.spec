@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.10.21
-%define       V_dist  20160513
+%define       V_dist  20160515
 
 #   package information
 Name:         actordb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      %{V_opkg}
-Release:      20160513
+Release:      20160515
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/actordb/actordb-%{V_dist}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       readline, ncurses
     can think of ActorDB is a maximally sharded SQL database. Instead of
     splitting a database into N shards of M users, every user has his
     own shard in ActorDB. ActorDB is ideal as a server side database for
-    apps. ActorDB internallly is based on SQLite running on top of a
+    apps. ActorDB internally is based on SQLite running on top of a
     RAFT-synchronized distributed LMDB KV store. ActorDB is connectable
     over MySQL protocol and Thrift.
 
