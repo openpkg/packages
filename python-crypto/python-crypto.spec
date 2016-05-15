@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160504
+Release:      20160515
 
 #   list of sources
 Source0:      https://pypi.python.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
@@ -97,7 +97,7 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
     }
     prog python-crypto:PyNaCl = {
         version   = %{V_pynacl}
-        url       = https://pypi.python.org/pypi/ndg-httpsclient/
+        url       = https://pypi.python.org/pypi/PyNaCl/
         regex     = PyNaCl-(__VER__)\.tar\.gz
     }
     prog python-crypto:service_identity = {
