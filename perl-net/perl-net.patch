@@ -42,9 +42,9 @@ Index: Net-Packet-3.28/Makefile.PL
        Bit::Vector => 0,
        Storable => 0,
     },
-Index: Net-Pcap-0.17/Makefile.PL
---- Net-Pcap-0.17/Makefile.PL.orig	2012-11-28 00:06:02.000000000 +0100
-+++ Net-Pcap-0.17/Makefile.PL	2015-02-16 08:51:57.305767008 +0100
+Index: Net-Pcap-0.18/Makefile.PL
+--- Net-Pcap-0.18/Makefile.PL.orig	2012-11-28 00:06:02.000000000 +0100
++++ Net-Pcap-0.18/Makefile.PL	2015-02-16 08:51:57.305767008 +0100
 @@ -24,7 +24,8 @@
  else {
      $options{CCFLAGS} = "-Wall -Wwrite-strings"
@@ -55,9 +55,9 @@ Index: Net-Pcap-0.17/Makefile.PL
  }
  
  for my $arg (@ARGV) {
-Index: Net-Pcap-0.17/Pcap.xs
---- Net-Pcap-0.17/Pcap.xs.orig	2009-03-26 02:14:19.000000000 +0100
-+++ Net-Pcap-0.17/Pcap.xs	2015-02-16 08:51:57.316238311 +0100
+Index: Net-Pcap-0.18/Pcap.xs
+--- Net-Pcap-0.18/Pcap.xs.orig	2009-03-26 02:14:19.000000000 +0100
++++ Net-Pcap-0.18/Pcap.xs	2015-02-16 08:51:57.316238311 +0100
 @@ -29,7 +29,7 @@
  #define NEED_sv_2pv_nolen 1
  #include "ppport.h"

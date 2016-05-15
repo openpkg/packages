@@ -39,7 +39,7 @@
 %define       V_plrpc                 0.2020
 %define       V_net_imap_simple       1.20271
 %define       V_net_bgp               0.14
-%define       V_net_pcap              0.17
+%define       V_net_pcap              0.18
 %define       V_net_radius            2.103
 %define       V_net_ip                1.26
 %define       V_class_gomor           1.03
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160326
+Release:      20160515
 
 #   package options
 %option       with_pcap   no
