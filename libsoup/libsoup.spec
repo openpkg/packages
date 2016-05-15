@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 2.53
-%define       V_minor 90
+%define       V_major 2.54
+%define       V_minor 1
 
 #   package information
 Name:         libsoup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160216
+Release:      20160515
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsoup/%{V_major}/libsoup-%{version}.tar.xz
@@ -64,9 +64,7 @@ PreReq:       openssl
 %track
     prog libsoup = {
         version   = %{version}
-        url       = http://ftp.gnome.org/pub/GNOME/sources/libsoup/
-        regex     = >(\d+\.\d+)/<
-        url       = http://ftp.gnome.org/pub/GNOME/sources/libsoup/__NEWVER__/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/libsoup/%{V_major}/
         regex     = libsoup-(__VER__)\.tar\.xz
     }
 
@@ -81,6 +79,7 @@ PreReq:       openssl
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --without-gssapi \
         --without-gnome \
         --disable-vala \
         --disable-gtk-doc \
