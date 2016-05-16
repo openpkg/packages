@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20160428
+Release:      20160516
 
 #   package options
 %option       with_fsl      yes
@@ -154,6 +154,7 @@ PreReq:       sasl
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pkgconfig
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build-1
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
