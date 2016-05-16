@@ -1,0 +1,45 @@
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2016-03-11 21:35:19.000000000 +0100
++++ src/Makefile.in	2016-05-16 13:45:16.561524281 +0200
+@@ -1799,7 +1799,7 @@
+ # 'inttypes.h'.  Since other libraries may also import this header, it must
+ # be globally defined so that PicoJson has access to the macros, regardless
+ # of the order of inclusion.
+-MESOS_CPPFLAGS = $(AM_CPPFLAGS) -Wall -Werror -DLIBDIR=\"$(libdir)\" \
++MESOS_CPPFLAGS = $(AM_CPPFLAGS) -DLIBDIR=\"$(libdir)\" \
+ 	-DPKGLIBEXECDIR=\"$(pkglibexecdir)\" \
+ 	-DPKGDATADIR=\"$(pkgdatadir)\" \
+ 	-DPKGMODULEDIR=\"$(pkgmoduledir)\" -I$(top_srcdir)/include \
+@@ -2372,7 +2372,7 @@
+ 
+ # Add the convenience library.
+ libmesos_la_LIBADD = libmesos_no_3rdparty.la -lsvn_subr-1 \
+-	-lsvn_delta-1 -lapr-1 ../$(LIBPROCESS)/libprocess.la \
++	-lsvn_delta-1 -lapr ../$(LIBPROCESS)/libprocess.la \
+ 	$(am__append_10) $(am__append_11) $(am__append_13) \
+ 	$(am__append_14) $(am__append_16) $(am__append_17) \
+ 	$(am__append_19) $(am__append_20) $(am__append_24)
+Index: src/common/values.cpp
+--- src/common/values.cpp.orig	2016-03-11 21:34:55.000000000 +0100
++++ src/common/values.cpp	2016-05-16 11:43:43.201716121 +0200
+@@ -52,7 +52,7 @@
+ 
+ static long long convertToFixed(double floatValue)
+ {
+-  return std::llround(floatValue * 1000);
++  return llround(floatValue * 1000);
+ }
+ 
+ 
+Index: src/v1/values.cpp
+--- src/v1/values.cpp.orig	2016-03-11 21:34:56.000000000 +0100
++++ src/v1/values.cpp	2016-05-16 12:46:50.932623401 +0200
+@@ -53,7 +53,7 @@
+ 
+ static long long convertToFixed(double floatValue)
+ {
+-  return std::llround(floatValue * 1000);
++  return llround(floatValue * 1000);
+ }
+ 
+ 
