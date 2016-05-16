@@ -46,7 +46,7 @@ Source3:      arangosh.conf
 Patch0:       arangodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, bison
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, ncurses, openssl, icu, libexecinfo
 PreReq:       readline, ncurses, openssl, icu, libexecinfo
@@ -117,7 +117,9 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
         --with-readline=%{l_prefix} \
         --with-openssl-inc=%{l_prefix}/include \
         --with-openssl-lib=%{l_prefix}/lib \
-        --disable-all-in-one-etcd
+        --disable-all-in-one-etcd \
+        --enable-console \
+        --enable-logger
 
     #   build program
     %{l_make} %{l_mflags -O}
@@ -127,7 +129,7 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   post-adjust installation
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/*   >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/lib >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/log >/dev/null 2>&1 || true
 
@@ -166,11 +168,16 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
         #   display information about next steps
         ( echo "After initially starting ArangoDB with..."
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc arangodb start"
-          echo "...you should immediately configure an administrator account:"
-          echo "    \$ echo 'require(\"users\").save(\"admin\", \"<admin-password>\");' | \\%{l_nil}"
-          echo "      $RPM_INSTALL_PREFIX/bin/arangosh"
-          echo "    \$ echo 'require(\"users\").reload();' | \\%{l_nil}"
-          echo "      $RPM_INSTALL_PREFIX/bin/arangosh"
+          echo "...you should immediately set a root password:"
+          echo "    \$ echo 'require(\"org/arangodb/users\").update(\"root\", \"<root-pw>\");' | \\%{l_nil}"
+          echo "      $RPM_INSTALL_PREFIX/bin/arangosh --server.disable-authentication true"
+          echo "You can then create an user account:"
+          echo "    \$ echo 'u = require(\"org/arangodb/users\"); \\%{l_nil}"
+          echo "      u.save(\"<user-name>\", \"<user-pw>\"); u.reload();' | \\%{l_nil}"
+          echo "      $RPM_INSTALL_PREFIX/bin/arangosh \\%{l_nil}"
+          echo "      --server.username root --server.password <root-pw>"
+          echo "The web interface of ArangoDB you can reach under:"
+          echo "    http://localhost:8529/"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
