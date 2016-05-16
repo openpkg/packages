@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160514
+Release:      20160516
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -46,16 +46,20 @@ Source3:      arangosh.conf
 Patch0:       arangodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, ncurses, openssl, icu, libexecinfo
 PreReq:       readline, ncurses, openssl, icu, libexecinfo
 
 %description
-    ArangoDB is an open-source database with a flexible data model
-    for documents, graphs, and key-values. Build high performance
-    applications using a convenient SQL-like query language or
-    JavaScript extensions.
+    ArangoDB is a distributed database with four main features:
+    Multi-Model: documents, graphs and key-value pairs -— model your
+    data as you see fit for your application; Joins: conveniently join
+    what belongs together for flexible ad-hoc querying, less data
+    redundancy; Transactions: easy application development keeping your
+    data consistent and safe. No hassle in your client; Query Language:
+    use the SQL-like ArangoDB Query Language (AQL) for powerful data
+    retrival.
 
 %track
     prog arangodb = {
@@ -72,7 +76,7 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
     #   do not use -ldl on non-Linux platforms
     case "%{l_platform -t}" in
         *-linux* ) ;;
-        *        ) %{l_shtool} subst -e 's;-ldl;;g' configure m4/external.openssl ;;
+        * ) %{l_shtool} subst -e 's;-ldl;;g' configure m4/external.openssl ;;
     esac
 
     #   patch sources
@@ -180,9 +184,9 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} arangodb stop 2>/dev/null
-        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/run/*       >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/log/*       >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/arangodb/db/*        >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/run/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/log/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/arangodb/db/*  >/dev/null 2>&1 || true
     fi
     exit 0
 
