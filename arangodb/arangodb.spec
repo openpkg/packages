@@ -47,7 +47,7 @@ Patch0:       arangodb.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, bison
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, x509
 BuildPreReq:  readline, ncurses, openssl, icu, libexecinfo
 PreReq:       readline, ncurses, openssl, icu, libexecinfo
 
@@ -166,6 +166,21 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
 
 %post
     if [ $1 -eq 1 ]; then
+        #   provide SSL/TLS certificate/key pairs
+        if [ ! -f $RPM_INSTALL_PREFIX/etc/arangodb/arangodb-sv.pem ]; then
+            cat $RPM_INSTALL_PREFIX/etc/x509/example-server.crt.pem \
+                $RPM_INSTALL_PREFIX/etc/x509/example-server.key.pem \
+                >$RPM_INSTALL_PREFIX/etc/arangodb/arangodb-sv.pem
+            chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/etc/arangodb/arangodb-sv.pem
+            chmod 600 $RPM_INSTALL_PREFIX/etc/arangodb/arangodb-sv.pem
+        fi
+        if [ ! -f $RPM_INSTALL_PREFIX/etc/arangodb/arangodb-ca.pem ]; then
+            cat $RPM_INSTALL_PREFIX/etc/x509/example-ca.crt.pem \
+                >$RPM_INSTALL_PREFIX/etc/arangodb/arangodb-ca.pem
+            chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/etc/arangodb/arangodb-ca.pem
+            chmod 644 $RPM_INSTALL_PREFIX/etc/arangodb/arangodb-ca.pem
+        fi
+
         #   display information about next steps
         ( echo "After initially starting ArangoDB with..."
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc arangodb start"
@@ -192,6 +207,7 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} arangodb stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/etc/arangodb/*.pem >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/arangodb/run/* >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/arangodb/log/* >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/arangodb/db/*  >/dev/null 2>&1 || true
