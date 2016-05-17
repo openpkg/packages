@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      1.4
-Release:      20160513
+Version:      1.4.1
+Release:      20160517
 
 #   list of sources
 Source0:      https://github.com/citusdata/cstore_fdw/archive/v%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       postgresql, protobuf-c
     format developed at Facebook.
 
 %track
-    prog postgresql-citus = {
+    prog postgresql-cstore = {
         version   = %{version}
         url       = https://github.com/citusdata/cstore_fdw/releases
         regex     = v(__VER__)\.tar\.gz
