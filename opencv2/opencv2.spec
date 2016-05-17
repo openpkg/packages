@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      2.4.12.3
-Release:      20160305
+Version:      2.4.13
+Release:      20160517
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{version}.tar.gz
