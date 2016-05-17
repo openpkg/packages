@@ -24,18 +24,18 @@
 #   package information
 Name:         orientdb
 Summary:      Graph and Document Database
-URL:          http://www.orientechnologies.com/orientdb/
+URL:          http://orientdb.com/
 Vendor:       Luca Garulli
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      2.1.16
-Release:      20160420
+Version:      2.1.17
+Release:      20160517
 
 #   list of sources
-Source0:      http://www.orientechnologies.com/downloads/orientdb-community-%{version}.zip
+Source0:      http://orientdb.com/downloads/orientdb-community-%{version}.zip
 Source1:      orientdb-console.sh
 Source2:      orientdb-server.sh
 Source3:      rc.orientdb
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 %track
     prog orientdb = {
         version   = %{version}
-        url       = http://www.orientechnologies.com/download/
+        url       = http://orientdb.com/download/
         regex     = orientdb-community-(\d+\.\d+\.\d+)\.zip
     }
 
