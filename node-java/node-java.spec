@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_java      0.7.0
-%define       V_java_snap 20160512
+%define       V_java_snap 20160518
 
 #   package information
 Name:         node-java
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_java}
-Release:      20160512
+Release:      20160518
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-java/node-java-%{V_java}-%{V_java_snap}.tar.xz
@@ -51,7 +51,12 @@ PreReq:       node, java, JAVA-JDK
     This is a Node.js binding to Java.
 
 %track
-    prog node-java = {
+    prog node-java:release = {
+        version   = %{V_java}
+        url       = https://github.com/joeferner/node-java/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog node-java:snapshot = {
         version   = %{V_java}-%{V_java_snap}
         url       = http://download.openpkg.org/components/versioned/node-java/
         regex     = node-java-(__VER__)\.tar\.xz
