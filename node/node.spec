@@ -59,7 +59,7 @@ PreReq:       icu
 %description
     Node.js (V6, LTS) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 5.0.71.35.
+    on Google V8 JavaScript virtual machine version 5.0.71.47.
 
 %track
     prog node = {
