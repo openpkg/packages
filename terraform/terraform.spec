@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.16
-%define       V_dist  20160510
+%define       V_dist  20160520
 
 #   package information
 Name:         terraform
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20160510
+Release:      20160520
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/terraform/terraform-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Terraform is a tool for building, changing, and versioning
