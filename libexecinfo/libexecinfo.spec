@@ -32,15 +32,15 @@ Class:        PLUS
 Group:        System
 License:      BSD
 Version:      1.1
-Release:      20150212
+Release:      20160521
 
 #   list of sources
 Source0:      http://distcache.FreeBSD.org/local-distfiles/itetcu/libexecinfo-%{version}.tar.bz2
 Patch0:       libexecinfo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a quick-n-dirty BSD licensed clone of the backtrace facility
