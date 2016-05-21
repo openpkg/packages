@@ -1,0 +1,18 @@
+Index: src/github.com/containous/traefik/script/binary
+--- src/github.com/containous/traefik/script/binary.orig	2016-05-21 11:18:21.000000000 +0200
++++ src/github.com/containous/traefik/script/binary	2016-05-21 15:04:17.932031477 +0200
+@@ -14,7 +14,7 @@
+ fi
+ 
+ if [ -z "$VERSION" ]; then
+-    VERSION=$(git rev-parse HEAD)
++    VERSION=0000
+ fi
+ 
+ if [ -z "$DATE" ]; then
+@@ -22,4 +22,4 @@
+ fi
+ 
+ # Build binaries
+-CGO_ENABLED=0 GOGC=off go build $FLAGS -ldflags "-s -w -X main.Version=$VERSION -X main.BuildDate=$DATE" -a -installsuffix nocgo -o dist/traefik .
++CGO_ENABLED=0 GOGC=off go build -x $FLAGS -ldflags "-s -w -X main.Version=$VERSION -X main.BuildDate=$DATE" -a -installsuffix nocgo -o dist/traefik .
