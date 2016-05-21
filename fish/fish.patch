@@ -1,27 +1,12 @@
-Index: config.h.in
---- config.h.in.orig	2015-07-06 15:56:37.000000000 +0200
-+++ config.h.in	2016-01-02 11:12:28.945951779 +0100
-@@ -254,11 +254,23 @@
- #undef __EXTENSIONS__
+Index: Makefile.in
+--- Makefile.in.orig	2016-05-21 00:48:00.000000000 +0200
++++ Makefile.in	2016-05-21 20:04:42.962379188 +0200
+@@ -73,7 +73,7 @@
+ #
  
- #if __GNUC__ >= 3
-+#ifndef __warn_unused
- #define __warn_unused __attribute__ ((warn_unused_result))
-+#endif
-+#ifndef __sentinel
- #define __sentinel __attribute__ ((sentinel))
-+#endif
-+#ifndef __packed
- #define __packed __attribute__ ((packed))
-+#endif
- #else
-+#ifndef __warn_unused
- #define __warn_unused
-+#endif
-+#ifndef __sentinel
- #define __sentinel
-+#endif
-+#ifndef __packed
- #define __packed
- #endif
-+#endif
+ MACROS = -DLOCALEDIR=\"$(localedir)\" -DPREFIX=L\"$(prefix)\" -DDATADIR=L\"$(datadir)\" -DSYSCONFDIR=L\"$(sysconfdir)\" -DBINDIR=L\"$(bindir)\" -DDOCDIR=L\"$(docdir)\"
+-CXXFLAGS = @CXXFLAGS@ -iquote. -iquote./src/ $(MACROS) $(EXTRA_CXXFLAGS)
++CXXFLAGS = @CXXFLAGS@ -iquote. -iquote./src/ $(MACROS) $(EXTRA_CXXFLAGS) $(CPPFLAGS)
+ CPPFLAGS = @CPPFLAGS@
+ LDFLAGS = @LDFLAGS@
+ LIBS = @LIBS@
