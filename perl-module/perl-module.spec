@@ -39,7 +39,7 @@
 %define       V_module_scandeps          1.21
 %define       V_module_build             0.4218
 %define       V_module_build_tiny        0.039
-%define       V_module_corelist          5.20160507
+%define       V_module_corelist          5.20160520
 %define       V_module_info              0.35
 %define       V_module_locate            1.80
 %define       V_module_pluggable         5.2
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160509
+Release:      20160521
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
