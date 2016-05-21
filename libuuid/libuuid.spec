@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 1.42
-%define       V_minor 13
-
 #   package information
 Name:         libuuid
 Summary:      Universally Unique Identifiers (UUID) Library
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      %{V_major}.%{V_minor}
-Release:      20151107
+Version:      1.43
+Release:      20160521
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}.%{V_minor}.tar.gz
+Source0:      http://downloads.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
 Patch0:       libuuid.patch
 
 #   build information
@@ -53,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20140101
 
 %track
     prog libuuid = {
-        version   = %{V_major}.%{V_minor}
+        version   = %{version}
         url       = http://sourceforge.net/projects/e2fsprogs/files/
         regex     = e2fsprogs-(\d+(\.\d+)+)\.tar\.gz
     }
