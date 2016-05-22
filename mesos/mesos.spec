@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      0.28.0
-Release:      20160516
+Release:      20160522
 
 #   list of sources
 Source0:      http://archive.apache.org/dist/mesos/%{version}/mesos-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       mesos.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  zlib, openssl, libexecinfo, curl, sasl, subversion-libs, apr, libevent, gflags, leveldb, protobuf
-PreReq:       zlib, openssl, libexecinfo, curl, sasl, subversion-libs, apr, libevent, gflags, leveldb, protobuf
+BuildPreReq:  leveldb, zlib, openssl, libexecinfo, curl, sasl, subversion-libs, apr, libevent, gflags, leveldb, protobuf
+PreReq:       leveldb, zlib, openssl, libexecinfo, curl, sasl, subversion-libs, apr, libevent, gflags, leveldb, protobuf
 
 %description
     Apache Mesos is a cluster manager, originally developed at the
