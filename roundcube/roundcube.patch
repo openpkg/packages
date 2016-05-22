@@ -1,16 +1,16 @@
 Index: config/defaults.inc.php
---- config/defaults.inc.php.orig	2015-02-08 14:48:55.000000000 +0100
-+++ config/defaults.inc.php	2015-02-10 08:05:01.745684185 +0100
-@@ -24,7 +24,7 @@
- // Currently supported db_providers: mysql, pgsql, sqlite, mssql or sqlsrv
+--- config/defaults.inc.php.orig	2016-05-22 13:07:53.000000000 +0200
++++ config/defaults.inc.php	2016-05-22 20:07:52.631495161 +0200
+@@ -25,7 +25,7 @@
  // For examples see http://pear.php.net/manual/en/package.database.mdb2.intro-dsn.php
- // NOTE: for SQLite use absolute path: 'sqlite:////full/path/to/sqlite.db?mode=0646'
+ // NOTE: for SQLite use absolute path (Linux): 'sqlite:////full/path/to/sqlite.db?mode=0646'
+ //       or (Windows): 'sqlite:///C:/full/path/to/sqlite.db'
 -$config['db_dsnw'] = 'mysql://roundcube:@localhost/roundcubemail';
 +$config['db_dsnw'] = 'pgsql://roundcube:roundcube@localhost/roundcube';
  
  // Database DSN for read-only operations (if empty write database will be used)
  // useful for database replication
-@@ -223,7 +223,7 @@
+@@ -247,7 +247,7 @@
  // %d - domain (http hostname $_SERVER['HTTP_HOST'] without the first part)
  // %z - IMAP domain (IMAP hostname without the first part)
  // For example %n = mail.domain.tld, %t = domain.tld
@@ -19,7 +19,7 @@ Index: config/defaults.inc.php
  
  // SMTP port (default is 25; use 587 for STARTTLS or 465 for the
  // deprecated SSL over SMTP (aka SMTPS))
-@@ -321,11 +321,11 @@
+@@ -346,11 +346,11 @@
  // use this folder to store log files
  // must be writeable for the user who runs PHP process (Apache user if mod_php is being used)
  // This is used by the 'file' log driver.
@@ -33,7 +33,7 @@ Index: config/defaults.inc.php
  
  // expire files in temp_dir after 48 hours
  // possible units: s, m, h, d, w
-@@ -511,7 +511,7 @@
+@@ -579,7 +579,7 @@
  // This is used to derive mime-types from the filename extension or vice versa.
  // Such a file is usually part of the apache webserver. If you don't find a file named mime.types on your system,
  // download it from http://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types
