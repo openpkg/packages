@@ -41,10 +41,13 @@ Release:      20160522
 #   list of sources
 Source0:      https://download.sourceforge.net/cmusphinx/sphinxbase-%{V_dist}.tar.gz
 Source1:      https://download.sourceforge.net/cmusphinx/pocketsphinx-%{V_dist}.tar.gz
+Source2:      https://download.sourceforge.net/cmusphinx/sphinxtrain-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  openfst
+PreReq:       openfst
 
 %description
     CMU Sphinx collects over 20 years of research. All advantages
@@ -68,6 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
     (   cd sphinxbase-%{V_dist}
@@ -96,12 +100,30 @@ PreReq:       OpenPKG, openpkg >= 20160101
             --disable-shared
         %{l_make} %{l_mflags -O}
     ) || exit $?
+    (   cd sphinxtrain-%{V_dist}
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        CPPFLAGS="%{l_cppflags}" \
+        LDFLAGS="%{l_ldflags}" \
+        ./configure \
+            --prefix=%{l_prefix} \
+            --mandir=%{l_prefix}/man \
+            --with-sphinxbase-source=`pwd`/../sphinxbase-%{V_dist} \
+            --with-openfst-includes=%{l_prefix}/include \
+            --with-openfst-libs=%{l_prefix}/lib \
+            --without-python \
+            --disable-shared
+        %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
     (   cd sphinxbase-%{V_dist}
         %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     (   cd pocketsphinx-%{V_dist}
+        %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
+    (   cd sphinxtrain-%{V_dist}
         %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
