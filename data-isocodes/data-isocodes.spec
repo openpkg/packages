@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.67
-%define       V_dist   3.67
-%define       V_subdir 3.67
+%define       V_opkg   3.68
+%define       V_dist   3.68
+%define       V_subdir 3.68
 
 #   package information
 Name:         data-isocodes
@@ -37,22 +37,25 @@ Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20160402
+Release:      20160522
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.orig.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gettext
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This data collection packages provides data files for:
     - ISO-3166-1 Country Codes
     - ISO-3166-2 Country Subdivision Codes
+    - ISO-3166-3 Country Codes
+    - ISO-4217   Currency Codes
     - ISO-639-2  Language Codes
     - ISO-639-3  Language Subdivision Codes
-    - ISO-4217   Currency Codes
+    - ISO-639-5  Language Subdivision Codes
+    - ISO-15924  Language Script Names
 
 %track
     prog data-isocodes = {
@@ -70,29 +73,29 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes
     %{l_shtool} install -c \
-        iso_3166-1/iso_3166-1.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-1.xml
+        data/iso_3166-1.json \
+        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-1.json
     %{l_shtool} install -c \
-        iso_3166-2/iso_3166-2.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-2.xml
+        data/iso_3166-2.json \
+        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-2.json
     %{l_shtool} install -c \
-        iso_3166-3/iso_3166-3.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-3.xml
+        data/iso_3166-3.json \
+        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-3.json
     %{l_shtool} install -c \
-        iso_4217/iso_4217.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-4217.xml
+        data/iso_4217.json \
+        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-4217.json
     %{l_shtool} install -c \
-        iso_639-2/iso_639-2.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-639-1.xml
+        data/iso_639-2.json \
+        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-639-2.json
     %{l_shtool} install -c \
-        iso_639-3/iso_639-3.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-639-3.xml
+        data/iso_639-3.json \
+        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-639-3.json
     %{l_shtool} install -c \
-        iso_639-5/iso_639-5.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-639-5.xml
+        data/iso_639-5.json \
+        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-639-5.json
     %{l_shtool} install -c \
-        iso_15924/iso_15924.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-15924.xml
+        data/iso_15924.json \
+        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-15924.json
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
