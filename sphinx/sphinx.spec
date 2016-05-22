@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     pronuncation evaluation).
 
 %track
-    prog cmusphinx = {
+    prog sphinx = {
         version   = %{V_dist}
         url       = http://cmusphinx.sourceforge.net/wiki/download
         regex     = files/sphinxbase/([^"]+)
