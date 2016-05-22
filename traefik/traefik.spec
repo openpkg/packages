@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_traefik}
-Release:      20160521
+Release:      20160522
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traefik/traefik-%{V_traefik_snap}.tar.xz
@@ -47,7 +47,7 @@ Patch0:       traefik.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go, go-bindata
-PreReq:       OpenPKG, openpkg >= 20160101, etcd
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Traefik is a reverse proxy for HTTP API management and
