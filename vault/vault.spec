@@ -22,7 +22,8 @@
 ##
 
 #   package version
-%define       V_vault_base 0.6.0b1
+%define       V_vault_opkg 0.6.0b1
+%define       V_vault_base 0.6.0-beta1
 %define       V_vault_snap 20160524
 
 #   package information
@@ -35,7 +36,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MPL
-Version:      %{V_vault_base}.%{V_vault_snap}
+Version:      %{V_vault_opkg}.%{V_vault_snap}
 Release:      20160524
 
 #   list of sources
