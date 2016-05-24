@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT-style
 Version:      3.2.0
-Release:      20160502
+Release:      20160524
 
 #   package options
 %option       with_xz   yes
@@ -85,6 +85,8 @@ PreReq:       libxml, openssl
         --enable-bsdcpio \
         --with-zlib \
         --with-bz2lib \
+        --without-lz4 \
+        --without-lzo2 \
         --without-lzmadec \
 %if "%{with_xz}" == "yes"
         --with-lzma \
@@ -98,6 +100,7 @@ PreReq:       libxml, openssl
         --without-openssl \
         --without-xml2 \
 %endif
+        --without-nettle \
         --without-expat \
         --without-iconv \
         --disable-shared
