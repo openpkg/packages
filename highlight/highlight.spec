@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.28
-%define       V_dist   3.28
-%define       V_subdir 3.28
+%define       V_opkg   3.29
+%define       V_dist   3.29
+%define       V_subdir 3.29
 
 #   package information
 Name:         highlight
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160217
+Release:      20160523
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
@@ -66,7 +66,7 @@ PreReq:       boost, lua51
 
 %build
     %{l_make} %{l_mflags} \
-        CXX="%{l_cxx}" \
+        CXX="%{l_cxx} -std=c++11" \
         CFLAGS="%{l_cxxflags} %{l_cppflags lua51/lua lua51 .}" \
         LDFLAGS="%{l_ldflags lua51 .}" \
         data_dir=%{l_prefix}/share/highlight/ \

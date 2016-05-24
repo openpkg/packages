@@ -1,0 +1,12 @@
+Index: src/makefile
+--- src/makefile.orig	2015-12-03 21:30:04.000000000 +0100
++++ src/makefile	2016-05-23 20:44:01.801545331 +0200
+@@ -4,7 +4,7 @@
+ 
+ CC=g++
+ 
+-CFLAGS= -c -Wall -O2 -DNDEBUG
++CFLAGS= -c -Wall -std=c++11 -O2 -DNDEBUG
+ 
+ LDFLAGS=
+ 
