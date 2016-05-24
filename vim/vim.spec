@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1834
+%define       V_pl  1838
 
 #   package information
 Name:         vim
@@ -1888,6 +1888,10 @@ Patch1931:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1831
 Patch1932:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1832
 Patch1933:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1833
 Patch1934:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1834
+Patch1935:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1835
+Patch1936:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1836
+Patch1937:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1837
+Patch1938:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1838
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, ncurses
