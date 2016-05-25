@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 2.50
-%define       V_dist 250plus-build160523
+%define       V_dist 250plus-build160525
 
 #   package information
 Name:         limesurvey
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160524
+Release:      20160525
 
 #   package options
 %option       with_pgsql   yes
@@ -90,13 +90,12 @@ PreReq:       apache-php::with_gd = yes
     chmod -R u+w .
 
 %build
-    rm -f "images/lenny face.jpg"
-    rm -f "installer/fonts/FreeSans - CREDITS"
-    rm -f "installer/fonts/UnBatang - Korean.ttf.txt"
-    rm -f "installer/fonts/fireflysung - Chinese.ttf.txt"
-    rm -f "installer/fonts/DejaVuSans - CREDITS"
-    rm -f "installer/fonts/TlwgTypist - Thai.ttf.txt"
-    rm -f "installer/fonts/migmix-1p-regular - Japanese.ttf.txt"
+    rm -f styles/*/fonts/*CREDITS
+    rm -f styles/*/fonts/*.ttf.txt
+    rm -f styles/*CREDITS
+    rm -f styles/*.ttf.txt
+    rm -f fonts/*CREDITS
+    rm -f fonts/*.ttf.txt
 
 %install
     #   create installation hierarchy
@@ -110,7 +109,6 @@ PreReq:       apache-php::with_gd = yes
         $RPM_BUILD_ROOT%{l_prefix}/var/limesurvey/db
 
     #   install base system
-    rm -f "fonts/DejaVuSans - CREDITS" "fonts/FreeSans - CREDITS" fonts/*.ttf.txt
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/libexec/limesurvey/
 
     #   adjust default configuration
