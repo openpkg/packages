@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cassandra        3.5
-%define       V_cassandra_driver 3.3.0
+%define       V_cassandra_driver 3.4.0
 
 #   package information
 Name:         cassandra
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cassandra}
-Release:      20160503
+Release:      20160525
 
 #   list of sources
 Source0:      http://www.apache.org/dist/cassandra/%{V_cassandra}/apache-cassandra-%{V_cassandra}-bin.tar.gz
