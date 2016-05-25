@@ -84,9 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix} \
-        --includedir=%{l_prefix}/include/openfst-kaldi \
-        --libdir=%{l_prefix}/lib/openfst-kaldi \
+        --prefix=%{l_prefix}/lib/openfst-kaldi \
         --disable-shared \
         --disable-bin
     %{l_make} %{l_mflags -O}
