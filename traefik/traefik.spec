@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_traefik      1.0b767
-%define       V_traefik_base 1.0.0-beta.767
+%define       V_traefik      1.0b771
+%define       V_traefik_base 1.0.0-beta.771
 %define       V_traefik_snap 20160525
 
 #   package information
