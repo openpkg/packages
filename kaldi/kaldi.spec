@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      Apache
-Version:      20160413
-Release:      20160413
+Version:      20160525
+Release:      20160525
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kaldi/kaldi-%{version}.tar.xz
@@ -84,25 +84,31 @@ PreReq:       openfst, openblas, speex, libexecinfo
         -e 's;-lgfortran;-lgfortran -lquadmath;g' \
         src/configure \
         src/makefiles/*.mk
+    %{l_shtool} subst \
+        -e 's;-std=c++0x;-std=c++14;' \
+        src/configure
 
     #   configure package
     cd src
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O} -I%{l_prefix}/lib/openfst-kaldi/include" \
+    CXXFLAGS="%{l_cxxflags -O} -I%{l_prefix}/lib/openfst-kaldi/include" \
+    CPPFLAGS="-I%{l_nil}%{l_prefix}/lib/openfst-kaldi/include %{l_cppflags}" \
+    LDFLAGS="-L%{l_nil}%{l_prefix}/lib/openfst-kaldi/lib %{l_ldflags}" \
+    %{l_bash} ./configure \
         --static \
         --mathlib=OPENBLAS \
         --openblas-root=%{l_prefix} \
         --static-fst=yes \
-        --fst-root=%{l_prefix} \
+        --fst-root=%{l_prefix}/lib/openfst-kaldi \
         --static-math=yes \
         --threaded-math=no \
         --use-cuda=no
 
     #   build package
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        EXTRA_CXXFLAGS="%{l_cxxflags -O} -std=c++14 -DHAVE_OPENFST_GE_10400 -I%{l_prefix}/lib/openfst-kaldi/include %{l_cppflags}"
 
 %install
     #   create installation hierarchy

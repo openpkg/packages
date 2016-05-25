@@ -1,39 +1,45 @@
 Index: src/configure
---- src/configure.orig	2016-03-04 21:11:09.000000000 +0100
-+++ src/configure	2016-03-04 21:12:55.762553278 +0100
-@@ -445,8 +445,8 @@
+--- src/configure.orig	2016-05-24 22:26:48.000000000 +0200
++++ src/configure	2016-05-25 11:31:58.182053043 +0200
+@@ -471,20 +471,20 @@
  
  function linux_configure_speex {
    #check whether the user has called tools/extras/install_speex.sh or not
--  SPEEXROOT=`pwd`/../tools/speex
+-  [ ! -z "$SPEEXROOT" ] || SPEEXROOT=`pwd`/../tools/speex
++  [ ! -z "$SPEEXROOT" ] || SPEEXROOT=$FSTROOT
+   [ ! -z "$SPEEXLIBDIR" ] || SPEEXLIBDIR="$SPEEXROOT"/lib
+   [ ! -z "$SPEEXINCLUDEDIR" ] || SPEEXINCLUDEDIR="$SPEEXROOT"/include
 -  static_speex=$1
-+  SPEEXROOT=$FSTROOT
-+  static_speex=true
-   if [ "foo"$static_speex == "foo" ]; then
+-  if [ "foo"$static_speex == "foo" ]; then
++  static_speex=yes
++  if [ "foo$static_speex" == "foo" ]; then
      static_speex=false
    fi
-@@ -456,7 +456,7 @@
+ 
+-  if $static_speex; then
++  if [ "$static_speex" == "yes" ]; then
+     spx_type=a
    else
      spx_type=so
    fi
--  if [ ! -f "$SPEEXROOT/lib/libspeex.${spx_type}" ];then
-+  if [ ! -f "$SPEEXROOT/lib/libspeexdsp.${spx_type}" ];then
-     echo "Static=[$static_speex] Speex library not found: You can still build Kaldi without Speex."
+-  if [ ! -f "$SPEEXLIBDIR/libspeex.${spx_type}" ];then
++  if [ ! -f "$SPEEXLIBDIR/libspeexdsp.${spx_type}" ];then
+     echo "Info: configuring Kaldi not to link with Speex (don't worry, it's only needed if you"
+     echo "intend to use 'compress-uncompress-speex', which is very unlikely)"
      return
-   fi
-@@ -466,9 +466,9 @@
-     echo CXXFLAGS += -DHAVE_SPEEX -I${SPEEXROOT}/include >> kaldi.mk
+@@ -495,9 +495,9 @@
+     echo CXXFLAGS += -DHAVE_SPEEX -I${SPEEXINCLUDEDIR} >> kaldi.mk
  
      if $static_speex; then
--      echo LDLIBS += $SPEEXROOT/lib/libspeex.a
-+      echo LDLIBS += $SPEEXROOT/lib/libspeexdsp.a
+-      echo LDLIBS += $SPEEXLIBDIR/libspeex.a
++      echo LDLIBS += $SPEEXLIBDIR/libspeexdsp.a
      else
--      echo LDLIBS += -L${SPEEXROOT}/lib -lspeex >> kaldi.mk
-+      echo LDLIBS += -L${SPEEXROOT}/lib -lspeexdsp >> kaldi.mk
-       echo LDFLAGS += -Wl,-rpath=${SPEEXROOT}/lib >> kaldi.mk
+-      echo LDLIBS += -L${SPEEXLIBDIR} -lspeex >> kaldi.mk
++      echo LDLIBS += -L${SPEEXLIBDIR} -lspeexdsp >> kaldi.mk
+       echo LDFLAGS += -Wl,-rpath=${SPEEXLIBDIR} >> kaldi.mk
      fi
  
-@@ -800,7 +800,7 @@
+@@ -829,7 +829,7 @@
  echo "FSTROOT = $FSTROOT" >> kaldi.mk
  
  # Check installed OpenFst version and add C++11 flags if OpenFst >= 1.4
@@ -42,7 +48,7 @@ Index: src/configure
  echo "OPENFST_VER = $OPENFST_VER" >> kaldi.mk
  OPENFST_VER_NUM=`echo $OPENFST_VER | sed 's/\./ /g' | xargs printf "%d%02d%02d"`
  if [ $OPENFST_VER_NUM -ge 10400 ]; then
-@@ -869,7 +869,7 @@
+@@ -898,7 +898,7 @@
      exit_success;
  fi
  
@@ -51,7 +57,7 @@ Index: src/configure
    if  $static_fst ; then
        OPENFSTLIBS="$FSTROOT/lib/libfst.a"
        fst_type='a'
-@@ -1009,7 +1009,7 @@
+@@ -1038,7 +1038,7 @@
      if [ -z "$OPENBLASROOT" ]; then
        failure "Must specify the location of OPENBLAS with --openblas-root option (and it must exist)"
      fi
@@ -60,3 +66,20 @@ Index: src/configure
        failure "Expected to find the file $OPENBLASROOT/lib/libopenblas.so"
      fi
      echo "Your math library seems to be OpenBLAS.  Configuring appropriately."
+Index: src/makefiles/linux_openblas.mk
+--- src/makefiles/linux_openblas.mk.orig	2016-05-25 12:43:26.761652000 +0200
++++ src/makefiles/linux_openblas.mk	2016-05-25 12:43:40.481734846 +0200
+@@ -16,12 +16,12 @@
+ DOUBLE_PRECISION = 0
+ CXXFLAGS = -msse -msse2 -Wall -I.. \
+            -pthread \
++      $(EXTRA_CXXFLAGS) \
+       -DKALDI_DOUBLEPRECISION=$(DOUBLE_PRECISION) \
+       -Wno-sign-compare -Wno-unused-local-typedefs -Winit-self \
+       -DHAVE_EXECINFO_H=1 -rdynamic -DHAVE_CXXABI_H \
+       -DHAVE_OPENBLAS -I $(OPENBLASROOT)/include \
+       -I $(FSTROOT)/include \
+-      $(EXTRA_CXXFLAGS) \
+       -g # -O0 -DKALDI_PARANOID 
+ 
+ ifeq ($(KALDI_FLAVOR), dynamic)
