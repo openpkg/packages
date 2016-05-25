@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mocha      2.4.5
-%define       V_mocha_snap 20160522
+%define       V_mocha      2.5.3
+%define       V_mocha_snap 20160525
 
 #   package information
 Name:         mocha
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_mocha}
-Release:      20160522
+Release:      20160525
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mocha/mocha-%{V_mocha}-%{V_mocha_snap}.tar.gz
@@ -53,10 +53,15 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     while mapping uncaught exceptions to the correct test cases.
 
 %track
-    prog mocha = {
-        version   = %{V_mocha}-%{V_mocha_snap}
+    prog mocha:release = {
+        version   = %{V_mocha}
+        url       = https://github.com/mochajs/mocha/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog mocha:snapshot = {
+        version   = %{V_mocha_snap}
         url       = http://download.openpkg.org/components/versioned/mocha/
-        regex     = mocha-(__VER__)\.tar\.gz
+        regex     = mocha-[^-]+-(__VER__)\.tar\.gz
     }
 
 %prep
