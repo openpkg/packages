@@ -1,6 +1,6 @@
 Index: src/include/fst/minimize.h
---- src/include/fst/minimize.h.orig	2015-07-01 18:36:59.000000000 +0200
-+++ src/include/fst/minimize.h	2016-01-30 11:15:16.560735279 +0100
+--- src/include/fst/minimize.h.orig	2014-04-30 00:15:17.000000000 +0200
++++ src/include/fst/minimize.h	2016-05-25 17:37:55.951509984 +0200
 @@ -134,7 +134,14 @@
    typedef typename A::Weight Weight;
    typedef ReverseArc<A> RevA;
@@ -48,8 +48,8 @@ Index: src/include/fst/minimize.h
    if (!(props & kAcceptor)) {  // weighted transducer
      VectorFst< GallicArc<A, GALLIC_LEFT> > gfst;
 Index: src/include/fst/partition.h
---- src/include/fst/partition.h.orig	2015-07-01 18:36:59.000000000 +0200
-+++ src/include/fst/partition.h	2016-01-30 11:15:16.560735279 +0100
+--- src/include/fst/partition.h.orig	2014-04-30 00:15:17.000000000 +0200
++++ src/include/fst/partition.h	2016-05-25 17:37:55.951509984 +0200
 @@ -43,8 +43,8 @@
    friend class PartitionIterator<T>;
  

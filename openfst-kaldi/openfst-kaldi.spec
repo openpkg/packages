@@ -23,7 +23,7 @@
 
 #   package information
 Name:         openfst-kaldi
-Summary:      Finite State Transducer Library (Patched Version for KALDI)
+Summary:      Finite State Transducer Library (Patched Version 1.4 for KALDI)
 URL:          http://www.openfst.org/
 Vendor:       Cyril Allauzen, Michael Riley
 Packager:     OpenPKG Foundation e.V.
@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Apache
-Version:      1.5.0
+Version:      1.4.1
 Release:      20160525
 
 #   list of sources
@@ -57,11 +57,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog openfst-kaldi = {
-        disabled
-        comment   = "The KALDI patches exist for OpenFST 1.5.0 only"
         version   = %{version}
         url       = http://www.openfst.org/twiki/bin/view/FST/FstDownload
-        regex     = openfst-(__VER__)\.tar\.gz
+        regex     = openfst-(1\.4\.\d+)\.tar\.gz
     }
 
 %prep
