@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_sqlite3      3.1.3
-%define       V_sqlite3_snap 20160514
+%define       V_sqlite3      3.1.4
+%define       V_sqlite3_snap 20160525
 
 #   package information
 Name:         node-sqlite3
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_sqlite3}
-Release:      20160514
+Release:      20160525
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-sqlite3/node-sqlite3-%{V_sqlite3}-%{V_sqlite3_snap}.tar.xz
@@ -52,10 +52,15 @@ PreReq:       node, sqlite
     This is a Node.js binding for SQLite.
 
 %track
-    prog node-sqlite3 = {
-        version   = %{V_sqlite3}-%{V_sqlite3_snap}
+    prog node-sqlite3:release = {
+        version   = %{V_sqlite3}
+        url       = https://github.com/mapbox/node-sqlite3/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog node-sqlite3:snapshot = {
+        version   = %{V_sqlite3_snap}
         url       = http://download.openpkg.org/components/versioned/node-sqlite3/
-        regex     = node-sqlite3-(__VER__)\.tar\.xz
+        regex     = node-sqlite3-[^-]+-(__VER__)\.tar\.xz
     }
 
 %prep
