@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_git_stats      2.9.7
-%define       V_git_stats_snap 20160525
+%define       V_git_stats      2.9.9
+%define       V_git_stats_snap 20160526
 
 #   package information
 Name:         git-stats
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_git_stats}
-Release:      20160525
+Release:      20160526
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-stats/git-stats-%{V_git_stats}-%{V_git_stats_snap}.tar.gz
