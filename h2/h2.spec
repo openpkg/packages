@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
     prog h2 = {
         version   = %{V_date}
         url       = http://www.h2database.com/html/download.html
-        regex     = h2-(__VER__)\.zip
+        regex     = h2-(\d+-\d+-\d+)\.zip
     }
 
 %prep
