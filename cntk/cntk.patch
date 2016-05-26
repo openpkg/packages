@@ -1,0 +1,198 @@
+Index: Makefile
+--- Makefile.orig	2016-05-26 10:34:20.000000000 +0200
++++ Makefile	2016-05-26 14:47:52.902397244 +0200
+@@ -62,9 +62,9 @@
+ SOURCEDIR:= Source
+ INCLUDEPATH:= $(addprefix $(SOURCEDIR)/, Common/Include Math CNTK ActionsLib ComputationNetworkLib SGDLib SequenceTrainingLib CNTK/BrainScript Readers/ReaderLib)
+ # COMMON_FLAGS include settings that are passed both to NVCC and C++ compilers.
+-COMMON_FLAGS:= -D_POSIX_SOURCE -D_XOPEN_SOURCE=600 -D__USE_XOPEN2K -std=c++11
++COMMON_FLAGS:= -std=c++14
+ CPPFLAGS:= 
+-CXXFLAGS:= -msse3 -std=c++0x -fopenmp -fpermissive -fPIC -Werror -fcheck-new
++CXXFLAGS:= -std=c++14 -fopenmp -fpermissive -fPIC -fcheck-new
+ LIBPATH:=
+ LIBS:=
+ LDFLAGS:=
+@@ -140,7 +140,7 @@
+ ifeq ("$(MATHLIB)","openblas")
+   INCLUDEPATH += $(OPENBLAS_PATH)/include
+   LIBPATH += $(OPENBLAS_PATH)/lib
+-  LIBS += -lopenblas -lm -lpthread
++  LIBS += -lopenblas -lgfortran -lquadmath -lm -lpthread
+   CPPFLAGS += -DUSE_OPENBLAS
+ endif
+ 
+@@ -195,10 +195,10 @@
+     GENCODE_FLAGS := $(GENCODE_SM20) $(GENCODE_SM30) $(GENCODE_SM35) $(GENCODE_SM50)
+   endif
+ 
+-  CXXFLAGS += -g -O4
++  CXXFLAGS += -O2
+   LDFLAGS += -rdynamic
+   COMMON_FLAGS += -DNDEBUG -DNO_SYNC
+-  CUFLAGS += -O3 -g -use_fast_math -lineinfo $(GENCODE_FLAGS)
++  CUFLAGS += -O2 -use_fast_math -lineinfo $(GENCODE_FLAGS)
+ endif
+ 
+ ifdef CNTK_CUDA_DEVICE_DEBUGINFO
+Index: Source/Common/Include/Basics.h
+--- Source/Common/Include/Basics.h.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/Common/Include/Basics.h	2016-05-26 13:17:13.413586865 +0200
+@@ -454,10 +454,10 @@
+ static inline double todouble(const std::string& s)
+ {
+     double value = 0.0;
++    char *endptr;
+ 
+-    size_t* idx = 0;
+-    value = std::stod(s, idx);
+-    if (idx)
++    value = strtod(s.c_str(), &endptr);
++    if (endptr == s.c_str())
+         RuntimeError("todouble: invalid input string '%s'", s.c_str());
+ 
+     return value;
+Index: Source/Common/Include/TensorShape.h
+--- Source/Common/Include/TensorShape.h.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/Common/Include/TensorShape.h	2016-05-26 13:17:13.413586865 +0200
+@@ -13,6 +13,14 @@
+ #include <string>
+ #include <array>
+ 
++#include <sstream>
++
++template <typename T> std::string my_to_string(const T& n) {
++    std::ostringstream stm;
++    stm << n;
++    return stm.str();
++}
++
+ namespace Microsoft { namespace MSR { namespace CNTK {
+ 
+ // -----------------------------------------------------------------------
+@@ -686,7 +694,7 @@
+         {
+             if (!s.empty())
+                 s.append(" x ");
+-            s.append(std::to_string(m_dims[k]));
++            s.append(my_to_string(m_dims[k]));
+         }
+ #if 0   // also emit the strides, easier for debugging
+         s.append(" {");
+Index: Tools/generate_build_info
+--- Tools/generate_build_info.orig	2016-05-26 13:17:13.413586000 +0200
++++ Tools/generate_build_info	2016-05-26 13:17:35.464553469 +0200
+@@ -95,11 +95,9 @@
+ config=$1
+ 
+ # 1. check whether we have git and what is the sha-1 value 
+-if Has_Git; then has_git=1; else has_git=0; usage "git does not exist"; fi
+-GIT_STATUS=' (modified)'
+-git diff --quiet && git diff --cached --quiet && GIT_STATUS=''
+-GIT_COMMIT=`git rev-parse HEAD`$GIT_STATUS
+-GIT_BRANCH=`git rev-parse --abbrev-ref HEAD`
++GIT_STATUS=''
++GIT_COMMIT="0000"
++GIT_BRANCH="master"
+ 
+ # 2. looking into Config.make
+ if [ ! -e $config ] ; then 
+Index: configure
+--- configure.orig	2016-05-26 10:34:21.000000000 +0200
++++ configure	2016-05-26 13:17:13.413586865 +0200
+@@ -666,7 +666,7 @@
+ 
+ # If we are not in the configure directory, generate a trampoline Makefile
+ makefile=$build_top/Makefile
+-if test $(is_hardlinked "$configure" "$build_top/configure") = no
++if false
+ then
+     echo Generating $makefile
+     realconf=`readlink -f $configure`
+Index: Source/Common/File.cpp
+--- Source/Common/File.cpp.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/Common/File.cpp	2016-05-26 13:22:35.661884205 +0200
+@@ -23,7 +23,7 @@
+ #endif
+ #ifdef __unix__
+ #include <unistd.h>
+-#include <linux/limits.h> // for PATH_MAX
++#include <limits.h> // for PATH_MAX
+ #endif
+ 
+ namespace Microsoft { namespace MSR { namespace CNTK {
+Index: Source/Common/Include/TimerUtility.h
+--- Source/Common/Include/TimerUtility.h.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/Common/Include/TimerUtility.h	2016-05-26 13:23:12.581675687 +0200
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <stdio.h>
+ #include <string>
+ 
+ #define MILLI_PER_SEC 1000
+Index: Source/Common/Include/ssematrix.h
+--- Source/Common/Include/ssematrix.h.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/Common/Include/ssematrix.h	2016-05-26 13:25:06.422452308 +0200
+@@ -21,7 +21,7 @@
+ #endif
+ #include "fileutil.h" // for saving and reading matrices
+ #include <limits>     // for NaN
+-#include <malloc.h>
++#include <stdlib.h>
+ 
+ #ifdef min
+ #undef min // some garbage from some Windows header that conflicts with std::min()
+Index: Source/Readers/LMSequenceReader/SequenceReader.cpp
+--- Source/Readers/LMSequenceReader/SequenceReader.cpp.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/Readers/LMSequenceReader/SequenceReader.cpp	2016-05-26 13:50:24.391479237 +0200
+@@ -634,10 +634,10 @@
+         tokens = msra::strfun::split(line, "\t ");
+         assert(tokens.size() == 4);
+ 
+-        b = stoi(tokens[0]);
+-        cnt = (size_t) stof(tokens[1]);
++        b = strtol(tokens[0].c_str(), NULL, 10);
++        cnt = (size_t) strtof(tokens[1].c_str(), NULL);
+         strtmp = tokens[2];
+-        clsidx = stoi(tokens[3]);
++        clsidx = strtol(tokens[3].c_str(), NULL, 10);
+ 
+         idx4cnt[b] = cnt;
+         word4idx[strtmp] = b;
+Index: Source/Readers/CNTKTextFormatReader/Indexer.cpp
+--- Source/Readers/CNTKTextFormatReader/Indexer.cpp.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/Readers/CNTKTextFormatReader/Indexer.cpp	2016-05-26 13:54:58.641635961 +0200
+@@ -165,7 +165,7 @@
+ void Indexer::AddSequenceIfIncluded(CorpusDescriptorPtr corpus, size_t sequenceKey, SequenceDescriptor& sd)
+ {
+     auto& stringRegistry = corpus->GetStringRegistry();
+-    auto key = msra::strfun::utf16(std::to_string(sequenceKey));
++    auto key = msra::strfun::utf16(my_to_string(sequenceKey));
+     if (corpus->IsIncluded(key))
+     {
+         sd.m_key.m_sequence = stringRegistry[key];
+Index: Source/Readers/ImageReader/ImageDataDeserializer.cpp
+--- Source/Readers/ImageReader/ImageDataDeserializer.cpp.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/Readers/ImageReader/ImageDataDeserializer.cpp	2016-05-26 14:19:56.281671915 +0200
+@@ -256,7 +256,7 @@
+             // Assume that only image path and class label is given (old format).
+             classId = imagePath;
+             imagePath = sequenceKey;
+-            sequenceKey = std::to_string(lineIndex);
++            sequenceKey = my_to_string(lineIndex);
+ 
+             if (classId.empty() || imagePath.empty())
+                 RuntimeError("Invalid map file format, must contain 2 or 3 tab-delimited columns, line %" PRIu64 " in file %s.", lineIndex, mapPath.c_str());
+Index: Source/SGDLib/SGD.cpp
+--- Source/SGDLib/SGD.cpp.orig	2016-05-26 10:34:20.000000000 +0200
++++ Source/SGDLib/SGD.cpp	2016-05-26 14:35:28.321440866 +0200
+@@ -1145,7 +1145,7 @@
+                         prefixMsg.c_str(), epochNumber + 1, (int)m_maxEpochs,
+                         (int)(numMBsRun - m_numMBsToShowResult + 1), numMBsRun);
+                 if (epochNumber > 0 || (int)epochSize > 0) // got anything?  --TODO: why cast epochSize to (int) for this comparison?
+-                    fprintf(stderr, (", %2." + to_string(mbProgNumPrecision) + "f%%").c_str(), mbProg * 100); // --TODO: use a * format?
++                    fprintf(stderr, (", %2." + my_to_string(mbProgNumPrecision) + "f%%").c_str(), mbProg * 100); // --TODO: use a * format?
+                 fprintf(stderr, "]: ");
+                 epochCriterionSinceLastLogged.LogCriterion(criterionNodes[0]->NodeName());
+                 for (size_t i = 0; i < epochEvalErrors.size(); i++)
