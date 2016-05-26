@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_postgraphql      1.3.0
-%define       V_postgraphql_dist 1.3.0
-%define       V_postgraphql_snap 20160522
+%define       V_postgraphql      1.4.0
+%define       V_postgraphql_dist 1.4.0
+%define       V_postgraphql_snap 20160526
 
 #   package information
 Name:         postgraphql
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_postgraphql}
-Release:      20160522
+Release:      20160526
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgraphql/postgraphql-%{V_postgraphql_dist}-%{V_postgraphql_snap}.tar.xz
@@ -56,12 +56,12 @@ PreReq:       OpenPKG, openpkg >= 20140101, node
     prog postgraphql:dist = {
         version   = %{V_postgraphql_dist}
         url       = https://github.com/calebmer/postgraphql/releases
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog postgraphql:snap = {
-        version   = %{V_postgraphql_dist}-%{V_postgraphql_snap}
+        version   = %{V_postgraphql_snap}
         url       = http://download.openpkg.org/components/versioned/postgraphql/
-        regex     = postgraphql-(\d+\.\d+\.\d+-\d+)\.tar\.xz
+        regex     = postgraphql-\d+\.\d+\.\d+-(\d+)\.tar\.xz
     }
 
 %prep
