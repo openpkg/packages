@@ -81,15 +81,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/openmpi \
 %if "%{with_cxx}" == "yes"
-        --enable-mpi-cxx
+        --enable-mpi-cxx \
 %else
-        --disable-mpi-cxx
+        --disable-mpi-cxx \
 %endif
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.so*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
