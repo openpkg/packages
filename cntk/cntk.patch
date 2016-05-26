@@ -9,7 +9,7 @@ Index: Makefile
 +COMMON_FLAGS:= -std=c++14
  CPPFLAGS:= 
 -CXXFLAGS:= -msse3 -std=c++0x -fopenmp -fpermissive -fPIC -Werror -fcheck-new
-+CXXFLAGS:= -std=c++14 -fopenmp -fpermissive -fPIC -fcheck-new
++CXXFLAGS:= -msse3 -std=c++14 -fopenmp -fpermissive -fPIC -Werror -fcheck-new
  LIBPATH:=
  LIBS:=
  LDFLAGS:=
