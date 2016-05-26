@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      CC-BY-SA/GPL/Apache
-Version:      20160305
-Release:      20160323
+Version:      %{V_libmaxminddb}
+Release:      20160526
 
 #   list of sources
 Source0:      https://github.com/maxmind/geoipupdate/releases/download/v%{V_geoipupdate}/geoipupdate-%{V_geoipupdate}.tar.gz
@@ -46,8 +46,8 @@ Source3:      rc.geoip2
 Patch0:       geoip2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, curl
 PreReq:       zlib, curl
 
