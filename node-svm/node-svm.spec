@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_svm      2.1.7
+%define       V_svm      2.1.8
 %define       V_svm_snap 20160526
 
 #   package information
