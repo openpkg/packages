@@ -24,6 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_numpy         1.9.2
+%define       V_theano        0.8.2
 
 #   package information
 Name:         python-math
@@ -36,10 +37,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20150302
+Release:      20160527
 
 #   list of sources
 Source0:      http://download.sourceforge.net/numpy/numpy-%{V_numpy}.tar.gz
+Source1:      https://pypi.python.org/packages/Theano-%{V_theano}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
@@ -54,14 +56,26 @@ PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
         url       = http://sourceforge.net/projects/numpy/files/
         regex     = numpy-(__VER__)\.tar\.gz
     }
+    prog python-math:theano = {
+        version   = %{V_theano}
+        url       = https://pypi.python.org/pypi/Theano
+        regex     = Theano-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
 
 %install
     ( cd numpy-%{V_numpy}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd Theano-%{V_theano}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
