@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_browsersync      2.12.9
+%define       V_browsersync      2.12.10
 %define       V_browsersync_snap 20160527
 
 #   package information
