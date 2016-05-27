@@ -25,6 +25,8 @@
 %define       V_python        2.7
 %define       V_keras         1.0.3
 %define       V_elektronn     1.0.12
+%define       V_blocks        0.2
+%define       V_lasagne       20160527
 
 #   package information
 Name:         python-ml
@@ -42,6 +44,8 @@ Release:      20160527
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
 Source1:      https://github.com/ELEKTRONN/ELEKTRONN/archive/v%{V_elektronn}.tar.gz
+Source2:      https://github.com/mila-udem/blocks/archive/%{V_blocks}.tar.gz
+Source3:      http://download.openpkg.org/components/versioned/lasagne/lasagne-%{V_lasagne}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -63,10 +67,22 @@ PreReq:       python-math
         url       = https://github.com/ELEKTRONN/ELEKTRONN/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog python-math:blocks = {
+        version   = %{V_blocks}
+        url       = https://github.com/mila-udem/blocks/releases
+        regex     = (__VER__)\.tar\.gz
+    }
+    prog python-math:lasagne = {
+        version   = %{V_lasagne}
+        url       = http://download.openpkg.org/components/versioned/lasagne/
+        regex     = lasagne-(__VER__)\.tar\.xz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
 
 %build
 
@@ -78,6 +94,18 @@ PreReq:       python-math
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd ELEKTRONN-%{V_elektronn}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd blocks-%{V_blocks}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd lasagne
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
