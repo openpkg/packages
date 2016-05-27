@@ -1,0 +1,42 @@
+Index: configure
+--- configure.orig	2016-03-22 19:40:12.000000000 +0100
++++ configure	2016-05-27 15:28:09.071446519 +0200
+@@ -13835,7 +13835,7 @@
+   $as_echo_n "(cached) " >&6
+ else
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-lgeos_c  $LIBS"
++LIBS="-lgeos_c -lgeos -lstdc++ -lm $LIBS"
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -13870,7 +13870,7 @@
+ #define HAVE_LIBGEOS_C 1
+ _ACEOF
+ 
+-  LIBS="-lgeos_c $LIBS"
++  LIBS="-lgeos_c -lgeos -lstdc++ -lm $LIBS"
+ 
+ else
+   as_fn_error $? "could not find libgeos_c - you may need to specify the directory of a geos-config file using --with-geosconfig" "$LINENO" 5
+@@ -16883,7 +16883,7 @@
+ 
+ CPPFLAGS="$PGSQL_CPPFLAGS $GEOS_CPPFLAGS $PROJ_CPPFLAGS $XML2_CPPFLAGS $SFCGAL_CPPFLAGS $JSON_CPPFLAGS $PCRE_CPPFLAGS $CPPFLAGS"
+ 
+-SHLIB_LINK="$PGSQL_LDFLAGS $GEOS_LDFLAGS $PROJ_LDFLAGS -lgeos_c -lproj $JSON_LDFLAGS $XML2_LDFLAGS $SFCGAL_LDFLAGS $PCRE_LDFLAGS $EXCLUDELIBS_LDFLAGS"
++SHLIB_LINK="$PGSQL_LDFLAGS $GEOS_LDFLAGS $PROJ_LDFLAGS -lgeos_c -lgeos -lproj -lstdc++ -lm $JSON_LDFLAGS $XML2_LDFLAGS $SFCGAL_LDFLAGS $PCRE_LDFLAGS $EXCLUDELIBS_LDFLAGS"
+ 
+ 
+ 
+Index: loader/Makefile.in
+--- loader/Makefile.in.orig	2015-09-29 13:43:58.000000000 +0200
++++ loader/Makefile.in	2016-05-27 15:30:41.834330699 +0200
+@@ -38,7 +38,7 @@
+ PGSQL_FE_LDFLAGS=@PGSQL_FE_LDFLAGS@
+ 
+ # iconv flags
+-ICONV_LDFLAGS=@ICONV_LDFLAGS@
++ICONV_LDFLAGS=@ICONV_LDFLAGS@ -lstdc++
+ ICONV_CFLAGS=@ICONV_CFLAGS@
+ 
+ # liblwgeom
