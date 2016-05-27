@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Apache
-Version:      1.4.1
-Release:      20160306
+Version:      1.4.2
+Release:      20160527
 
 #   list of sources
 Source0:      https://github.com/msgpack/msgpack-c/releases/download/cpp-%{version}/msgpack-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MessagePack is an efficient binary serialization format. It lets you
