@@ -45,8 +45,8 @@ Source1:      tsocks.conf
 Patch0:       tsocks.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     TSOCKS' role is to allow non-SOCKS aware applications (e.g telnet,

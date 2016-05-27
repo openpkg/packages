@@ -44,8 +44,8 @@ Source1:      rc.heise
 Source2:      heise.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, infozip, perl, curl, shtool
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, infozip, perl, curl, shtool
 
 %description
     Utility to seach in the index of the german magazine publisher Heise.

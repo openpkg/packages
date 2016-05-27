@@ -38,8 +38,8 @@ Release:      20090228
 Source0:      http://downloads.sourceforge.net/faac/faad2-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     FAAD is a free Advanced Audio (AAC) decoder, capable of HE, LC, MAIN

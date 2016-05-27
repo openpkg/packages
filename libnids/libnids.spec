@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/libnids/libnids-%{version}.tar.gz
 Patch0:       libnids.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, config, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, config, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libnet, libpcap
 PreReq:       glib, libnet, libpcap
 

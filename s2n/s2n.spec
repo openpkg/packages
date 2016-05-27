@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/s2n/s2n-%{version
 Patch0:       s2n.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     s2n ("signal to noise") is a C99 implementation of the TLS/SSL

@@ -48,8 +48,8 @@ Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jar
 Source4:      jsqsh.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     JSQSH is a command-line client to RDBMS via JDBC.

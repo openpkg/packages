@@ -38,8 +38,8 @@ Release:      20140830
 Source0:      https://svn.id.ethz.ch/files/svnauthcheck-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  sqlite
 PreReq:       sqlite
 

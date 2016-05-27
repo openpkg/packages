@@ -43,8 +43,8 @@ Release:      20130925
 Source0:      http://gdata-python-client.googlecode.com/files/gdata-%{V_gdata}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for accessing Google API.

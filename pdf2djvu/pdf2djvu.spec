@@ -38,8 +38,8 @@ Release:      20160306
 Source0:      https://bitbucket.org/jwilk/pdf2djvu/downloads/pdf2djvu-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  poppler, djvulibre, pstreams
 PreReq:       poppler, djvulibre, pstreams
 

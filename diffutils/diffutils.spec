@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.xz
 Patch0:       diffutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, texinfo, make, gcc
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, texinfo, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The GNU set of diff utilities: cmp, diff, diff3 and sdiff.

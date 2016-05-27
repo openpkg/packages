@@ -38,8 +38,8 @@ Release:      20140719
 Source0:      http://download.librdf.org/source/redland-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  redland-raptor, redland-rasqal, openssl, sqlite, db
 PreReq:       redland-raptor, redland-rasqal, openssl, sqlite, db
 

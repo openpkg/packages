@@ -38,8 +38,8 @@ Release:      20130825
 Source0:      http://code.entropywave.com/download/orc/orc-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Optimized Inner Loops (OIL) is a library and set of tools for

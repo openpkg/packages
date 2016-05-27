@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/fntsample/fntsample-%{version}.tar
 Source1:      http://unicode.org/Public/UNIDATA/Blocks.txt
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  cairo, fontconfig, freetype, glib
 PreReq:       cairo, fontconfig, freetype, glib
 

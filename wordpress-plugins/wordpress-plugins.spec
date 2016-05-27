@@ -116,8 +116,8 @@ Source37:     http://downloads.wordpress.org/plugin/contact-form-7.%{V_plugin_co
 Source38:     http://downloads.wordpress.org/plugin/yet-another-related-posts-plugin.%{V_plugin_yarpp}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       wordpress
 PreReq:       apache-php::with_dom = yes
 PreReq:       apache-php::with_xml = yes

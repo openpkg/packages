@@ -42,8 +42,8 @@ Release:      20160304
 Source0:      http://download.openpkg.org/components/versioned/sift/sift-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     sift(1) is a fast and powerful grep(1) alternative.

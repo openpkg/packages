@@ -42,8 +42,8 @@ Source0:      http://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.xz
 Patch0:       coreutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The GNU Core Utilities are the basic file, shell and text

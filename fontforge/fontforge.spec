@@ -48,8 +48,8 @@ Source2:      fontconvert.sh
 Patch0:       fontforge.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, config, autoconf, libtool, automake, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config, autoconf, libtool, automake, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro
 PreReq:       jpeg, tiff, giflib, png, zlib, libiconv, freetype, gettext, libexecinfo, glib, libspiro
 %if "%{with_python}" == "yes"

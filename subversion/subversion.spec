@@ -56,8 +56,8 @@ Source6:      fsl.subversion
 Patch0:       subversion.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  diffutils, zlib, libiconv, expat, serf, apr, sqlite
 PreReq:       diffutils, zlib, libiconv, expat, serf, apr, sqlite
 %if "%{with_fsl}" == "yes"

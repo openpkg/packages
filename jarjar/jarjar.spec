@@ -38,8 +38,8 @@ Release:      20140719
 Source0:      http://jarjar.googlecode.com/files/jarjar-%{version}.jar
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Trang ("Translate NG") converts between different schema languages

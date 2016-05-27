@@ -44,8 +44,8 @@ Source5:      mm.pkgs
 Patch0:       mirror.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Mirror is a batch client for mirroring FTP areas.

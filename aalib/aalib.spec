@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/aa-project/aalib-%{version}.tar.gz
 Patch0:       aalib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 

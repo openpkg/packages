@@ -39,8 +39,8 @@ Source0:      http://dl.google.com/closure-compiler/compiler-%{version}.tar.gz
 Source1:      closurecompiler.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     The Closure Compiler is a tool for making JavaScript download

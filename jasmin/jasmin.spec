@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/jasmin/jasmin-%{version}.zip
 Source1:      jasmin.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Jasmin is an assembler for the Java Virtual Machine. It takes ASCII

@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/watch/watch-%{V_w
 Source1:      watch.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node, git
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node, git
 
 %description
     Watch is a small command-line tool for watching a directory and

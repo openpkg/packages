@@ -39,8 +39,8 @@ Source0:      http://vorboss.dl.sourceforge.net/uriparser/uriparser-%{version}.t
 Patch0:       uriparser.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     URIParser is a strictly RFC 3986 compliant URI parsing library.

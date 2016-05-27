@@ -45,8 +45,8 @@ Source2:      rc.gerrit
 Source3:      gerrit.config
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java, JAVA-JDK
 
 %description

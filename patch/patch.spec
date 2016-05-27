@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
 Patch0:       patch.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Patch will take a patch file containing any of the four forms of

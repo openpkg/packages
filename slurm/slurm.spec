@@ -43,8 +43,8 @@ Source0:      https://github.com/mattthias/slurm/archive/debian/%{V_dist}.tar.gz
 Patch0:       slurm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, scons
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, scons
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 

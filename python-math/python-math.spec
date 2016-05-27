@@ -44,8 +44,8 @@ Source0:      http://download.sourceforge.net/numpy/numpy-%{V_numpy}.tar.gz
 Source1:      https://pypi.python.org/packages/Theano-%{V_theano}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for mathematics.

@@ -44,8 +44,8 @@ Source1:      http://www.lemke-it.com/lfcbase-%{V_lfcbase}.tar.gz
 Patch0:       dragon.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The dragon software package implements a combined scanner/parser

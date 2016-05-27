@@ -44,8 +44,8 @@ Source0:      http://fallabs.com/qdbm/qdbm-%{version}.tar.gz
 Patch0:       qdbm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl

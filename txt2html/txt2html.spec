@@ -38,8 +38,8 @@ Release:      20080508
 Source0:      http://download.sourceforge.net/txt2html/txt2html-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     txt2html and its underlying HTML::TextToHTML Perl module convert

@@ -48,8 +48,8 @@ Source2:      drizzle.cnf
 Patch0:       drizzle.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, perl, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, perl, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libdrizzle, protobuf, zlib, libuuid, boost, gettext
 PreReq:       libdrizzle, protobuf, zlib, libuuid, boost, gettext
 %if "%{with_ssl}" == "yes"

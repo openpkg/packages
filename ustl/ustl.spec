@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/ustl/ustl-%{version}.tar.bz2
 Patch0:       ustl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 
 %description
     The C++ Standard Template Library (STL) is a collection of common

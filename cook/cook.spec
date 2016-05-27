@@ -38,8 +38,8 @@ Release:      20100926
 Source0:      http://miller.emu.id.au/pmiller/software/cook/cook-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Cook is a tool for constructing files. It is given a set of files

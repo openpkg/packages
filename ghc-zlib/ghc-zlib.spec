@@ -38,8 +38,8 @@ Release:      20120122
 Source0:      http://hackage.haskell.org/packages/archive/zlib/%{version}/zlib-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ghc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ghc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 

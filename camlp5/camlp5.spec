@@ -38,8 +38,8 @@ Release:      20160501
 Source0:      http://camlp5.gforge.inria.fr/distrib/src/camlp5-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, ocaml
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Camlp5 is a preprocessor-pretty-printer of OCaml. It is compatible

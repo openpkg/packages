@@ -38,8 +38,8 @@ Release:      20141010
 Source0:      http://ftp.gnu.org/gnu/gss/gss-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU GSS is an implementation of the Generic Security Service

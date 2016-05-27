@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/cleancss/cleancss
 Source1:      cleancss.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Clean-CSS is a fast and efficient Node.js library and tool for

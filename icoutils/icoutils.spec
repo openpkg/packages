@@ -38,8 +38,8 @@ Release:      20090817
 Source0:      http://savannah.nongnu.org/download/icoutils/icoutils-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-www
 BuildPreReq:  png
 PreReq:       png
 

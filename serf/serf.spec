@@ -39,8 +39,8 @@ Source0:      https://archive.apache.org/dist/serf/serf-%{version}.tar.bz2
 Patch0:       serf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, scons
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, scons
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apr, openssl, zlib
 PreReq:       apr, openssl, zlib
 

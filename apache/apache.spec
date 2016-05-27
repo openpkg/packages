@@ -84,8 +84,8 @@ Patch0:       apache.patch
 Patch1:       apache.patch.wstunnel
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make
-PreReq:       OpenPKG, openpkg >= 20140101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  apr, pcre
 PreReq:       apr, pcre
 %if "%{with_mpm_worker}" == "yes" || "%{with_mpm_event}" == "yes" || "%{with_mod_memcache}" == "yes"

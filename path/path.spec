@@ -39,8 +39,8 @@ Source0:      http://members.tip.net.au/~dbell/programs/path-%{version}.tar.gz
 Patch0:       path.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a small utility for PATH manipulations.

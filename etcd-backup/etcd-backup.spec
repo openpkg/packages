@@ -38,8 +38,8 @@ Release:      20160515
 Source0:      http://download.openpkg.org/components/versioned/etcd-backup/etcd-backup-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     A simple, efficient and lightweight command line utility to backup

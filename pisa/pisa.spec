@@ -38,8 +38,8 @@ Release:      20100617
 Source0:      http://pypi.python.org/packages/source/p/pisa/pisa-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-www, python-pdf
 PreReq:       python, python-www, python-pdf
 

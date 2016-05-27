@@ -46,8 +46,8 @@ Source2:      rc.rsyslog
 Patch0:       rsyslog.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, librelp >= 0.1.1, libestr, libee
 PreReq:       zlib, librelp >= 0.1.1, libestr, libee
 %if "%{with_kerberos}" == "yes"

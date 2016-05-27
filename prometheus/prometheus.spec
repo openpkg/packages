@@ -45,8 +45,8 @@ Source2:      prometheus.conf
 Patch0:       prometheus.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go, xxd
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, xxd
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Prometheus is an Open-Source service monitoring system and time

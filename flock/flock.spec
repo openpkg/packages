@@ -38,8 +38,8 @@ Release:      20150515
 Source0:      http://www.zonov.org/flock/flock-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a small Unix utility flock(1) which runs shell commands with

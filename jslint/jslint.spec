@@ -40,8 +40,8 @@ Source1:      jslint.sh
 Source2:      jslint.js
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     JSLint is a JavaScript program that looks for problems in JavaScript

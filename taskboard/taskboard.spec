@@ -41,8 +41,8 @@ Source2:      taskboard-apache.conf
 Patch0:       taskboard.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_json = yes

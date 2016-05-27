@@ -47,8 +47,8 @@ Source4:      stunnel.conf
 Patch0:       stunnel.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"

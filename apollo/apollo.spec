@@ -40,8 +40,8 @@ Source1:      apollo.txt
 Source3:      rc.apollo
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     ActiveMQ Apollo is a faster, more reliable, easier to maintain

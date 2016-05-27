@@ -42,8 +42,8 @@ Release:      20141102
 Source0:      http://pyyaml.org/download/pyyaml/PyYAML-%{V_pyyaml}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20120101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for YAML.

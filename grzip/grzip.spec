@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      ftp://ftp.ac-grenoble.fr/ge/compression/grzip-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GRZip II is a high-performance file compressor based on

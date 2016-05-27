@@ -47,8 +47,8 @@ Source1:      rc.ngircd
 Source2:      fsl.ngircd
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, zlib
-PreReq:       OpenPKG, openpkg >= 20100101, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20160101, zlib
+PreReq:       OpenPKG, openpkg >= 20160101, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

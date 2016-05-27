@@ -45,8 +45,8 @@ Source2:      sec.conf
 Source3:      sec.rule
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     SEC is a tool that was designed to solve event correlation tasks

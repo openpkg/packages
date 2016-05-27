@@ -44,8 +44,8 @@ Source2:      fsl.drac
 Source3:      drac.h
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

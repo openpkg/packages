@@ -39,8 +39,8 @@ Source0:      http://billposer.org/Software/Downloads/msort-%{version}.tar.gz
 Patch0:       msort.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libutf8, libutf8proc, tre, tre::with_utf8 = yes
 PreReq:       libutf8, libutf8proc, tre, tre::with_utf8 = yes
 

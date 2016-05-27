@@ -40,8 +40,8 @@ Source1:      ldap.conf
 Patch0:       asterisk-ldap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  asterisk, openldap, libiconv, openssl
 PreReq:       asterisk, openldap, libiconv, openssl
 

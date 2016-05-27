@@ -39,8 +39,8 @@ Source0:      http://www.ex-parrot.com/~pdw/iftop/download/iftop-%{version}.tar.
 Patch0:       iftop.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap, ncurses
 PreReq:       libpcap, ncurses
 

@@ -43,8 +43,8 @@ Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon-v%{V_real}src.tgz
 Patch0:       icon.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Icon is a high-level, general-purpose programming language with a

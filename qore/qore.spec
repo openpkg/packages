@@ -38,8 +38,8 @@ Release:      20091212
 Source0:      http://download.sourceforge.net/qore/qore-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, bzip2, pcre, libxml, openssl
 PreReq:       zlib, bzip2, pcre, libxml, openssl
 

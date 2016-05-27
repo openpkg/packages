@@ -43,8 +43,8 @@ Source0:      http://www.libarchive.org/downloads/libarchive-%{version}.tar.gz
 Patch0:       libarchive.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, bzip2
 PreReq:       zlib, bzip2
 %if "%{with_xz}" == "yes"

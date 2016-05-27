@@ -38,8 +38,8 @@ Release:      20080305
 Source0:      http://klicman.org/throttle/throttle-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Throttle copies the standard input to the standard output while

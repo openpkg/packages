@@ -44,8 +44,8 @@ Source1:      rc.dcron
 Patch0:       dcron.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, MTA, vim
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, MTA, vim
 
 %description
     Dillon Cron (dcron) is a portable multi-user crond(8) replacement.

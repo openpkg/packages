@@ -39,8 +39,8 @@ Source0:      http://cr.yp.to/ucspi-tcp/ucspi-tcp-%{version}.tar.gz
 Source1:      http://smarden.org/pape/djb/manpages/ucspi-tcp-%{version}-man-20020317.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ucspi-tcp is a set of command-line tools for building TCP-based

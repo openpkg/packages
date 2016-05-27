@@ -41,8 +41,8 @@ Release:      20160228
 Source0:      http://downloads.xvid.org/downloads/xvidcore-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_asm}" == "yes"
 BuildPreReq:  nasm
 %endif

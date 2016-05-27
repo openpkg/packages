@@ -44,8 +44,8 @@ Source1:      rc.skydns
 Patch0:       skydns.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, go
-PreReq:       OpenPKG, openpkg >= 20120101, etcd
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101, etcd
 
 %description
     SkyDNS is a distributed service for announcement and discovery of

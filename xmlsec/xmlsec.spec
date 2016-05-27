@@ -38,8 +38,8 @@ Release:      20160420
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, libxslt, openssl
 PreReq:       libxml, libxslt, openssl
 

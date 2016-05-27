@@ -46,8 +46,8 @@ Source3:      rc.mosca
 Patch0:       mosca.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, node, npm
-PreReq:       OpenPKG, openpkg >= 20140101, node, x509, redis
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node, npm
+PreReq:       OpenPKG, openpkg >= 20160101, node, x509, redis
 BuildPreReq:  zmq
 PreReq:       zmq
 

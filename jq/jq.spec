@@ -38,8 +38,8 @@ Release:      20150816
 Source0:      https://github.com/stedolan/jq/releases/download/jq-%{version}/jq-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  onig
 PreReq:       onig
 

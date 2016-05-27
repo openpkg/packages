@@ -50,8 +50,8 @@ Source2:      ftp://invisible-island.net/reflex/reflex-%{V_reflex}.tgz
 Patch0:       flex.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, make
-PreReq:       OpenPKG, openpkg >= 20100101, m4
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, make
+PreReq:       OpenPKG, openpkg >= 20160101, m4
 
 %description
     Flex is a tool for generating scanners: programs which recognize

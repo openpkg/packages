@@ -40,8 +40,8 @@ Source1:      todo.bashrc
 Patch0:       devtodo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, readline
 PreReq:       ncurses, readline
 

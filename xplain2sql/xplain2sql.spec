@@ -38,8 +38,8 @@ Release:      20080819
 Source0:      http://www.berenddeboer.net/xplain2sql/xplain2sql-%{version}-csrc.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Xplain is a beautifully orthogonal database manipulation and query

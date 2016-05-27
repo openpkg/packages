@@ -38,8 +38,8 @@ Release:      20160306
 Source0:      http://download.sourceforge.net/pstreams/pstreams-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PStreams allows you to run another program from your C++ application

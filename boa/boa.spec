@@ -42,8 +42,8 @@ Source3:      rc.boa
 Patch0:       boa.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Boa is a single-tasking HTTP server. That means that unlike

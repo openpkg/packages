@@ -44,8 +44,8 @@ Source2:      fsl.inn
 Patch0:       inn.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gzip, make, perl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101, gcc, gzip, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gzip, make, perl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101, gcc, gzip, perl, MTA
 BuildPreReq:  db >= 4.3, openssl
 PreReq:       db >= 4.3, openssl
 %if "%{with_fsl}" == "yes"

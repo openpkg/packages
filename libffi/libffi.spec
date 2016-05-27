@@ -39,8 +39,8 @@ Source0:      ftp://sourceware.org/pub/libffi/libffi-%{version}.tar.gz
 Patch0:       libffi.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Compilers for high level languages generate code that follows

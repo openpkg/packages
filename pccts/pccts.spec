@@ -40,8 +40,8 @@ Source1:      http://www.antlr.org/papers/pcctsbk.pdf
 Patch0:       pccts.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PCCTS (Purdue Compiler-Compiler Tool Set) is recursive-descent

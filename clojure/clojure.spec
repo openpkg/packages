@@ -44,8 +44,8 @@ Source1:      http://download.sourceforge.net/jline/jline-%{V_jline}.zip
 Source2:      clojure.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     Clojure is a dynamic programming language that targets the Java

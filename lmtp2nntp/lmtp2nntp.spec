@@ -40,8 +40,8 @@ Source1:      rc.lmtp2nntp
 Source2:      lmtp2nntp.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The OSSP lmtp2nntp program is an LMTP service for use in conjunction

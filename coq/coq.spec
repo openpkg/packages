@@ -38,8 +38,8 @@ Release:      20150806
 Source0:      https://coq.inria.fr/distrib/V%{version}/files/coq-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, ocaml, camlp5
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, ocaml, camlp5
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Coq is a formal proof management system. It provides a formal

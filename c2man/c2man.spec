@@ -43,8 +43,8 @@ Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar
 Patch0:       c2man.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     C2man is an automatic documentation tool that extracts comments from C

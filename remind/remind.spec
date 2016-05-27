@@ -42,8 +42,8 @@ Release:      20130323
 Source0:      http://www.roaringpenguin.com/files/download/remind-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Remind is a sophisticated calendar and alarm program. It includes

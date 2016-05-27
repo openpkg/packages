@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/cscope/cscope-%{version}.tar.gz
 Patch0:       cscope.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, bison, flex, automake, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses, bison, flex, automake, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 
 %description
     Cscope is a developer's tool for browsing C source code. It has an

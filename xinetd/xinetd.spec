@@ -40,8 +40,8 @@ Source1:      xinetd.conf
 Source2:      rc.xinetd
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     xinetd is a secure replacement for the standard Unix service inetd(8).

@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/sam2p/sam2p-%{ver
 Patch0:       sam2p.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ghostscript, make, gcc, perl, bash
-PreReq:       OpenPKG, openpkg >= 20100101, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ghostscript, make, gcc, perl, bash
+PreReq:       OpenPKG, openpkg >= 20160101, ghostscript
 BuildPreReq:  jpeg, gzip, infozip
 PreReq:       jpeg, gzip, infozip
 

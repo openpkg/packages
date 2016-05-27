@@ -43,8 +43,8 @@ Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{
 Patch0:       latex2html.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, ghostscript, tetex, png, netpbm
-PreReq:       OpenPKG, openpkg >= 20100101, perl, ghostscript, tetex, png, netpbm
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, ghostscript, tetex, png, netpbm
+PreReq:       OpenPKG, openpkg >= 20160101, perl, ghostscript, tetex, png, netpbm
 
 %description
     LaTeX2HTML is a full-featured conversion utility which transforms

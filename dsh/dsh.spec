@@ -45,8 +45,8 @@ Source2:      dsh.conf
 Patch0:       dsh.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, openssh
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, openssh
 
 %description
     Dsh executes commands remotely via SSH on several different machines

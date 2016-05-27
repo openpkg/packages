@@ -42,8 +42,8 @@ Release:      20140830
 Source0:      http://download.jetbrains.com/charisma/youtrack-%{V_dist}.war
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java, JAVA-JDK
 PreReq:       tomcat
 

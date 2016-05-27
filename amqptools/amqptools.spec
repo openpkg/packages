@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/amqptools/amqptoo
 Patch0:       amqptools.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  rabbitmq-c, openssl
 PreReq:       rabbitmq-c, openssl
 

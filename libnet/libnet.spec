@@ -39,8 +39,8 @@ Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
 Patch0:       libnet.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libnet is a collection of routines to help with the construction and

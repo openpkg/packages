@@ -44,8 +44,8 @@ Source0:      http://www.hping.org/hping%{V_dst}.tar.gz
 Patch0:       hping.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap
 PreReq:       libpcap
 

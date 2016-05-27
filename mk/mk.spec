@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/mk/mk-%{version}.
 Patch0:       mk.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
      mk(1) is a make(1) style build tool which does not try to do

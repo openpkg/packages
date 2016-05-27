@@ -42,8 +42,8 @@ Release:      20160305
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20100101, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 
 %description
     The Curses Development Kit (CDK) is a C library providing 21 reusable

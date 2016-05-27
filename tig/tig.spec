@@ -38,8 +38,8 @@ Release:      20150409
 Source0:      http://jonas.nitro.dk/tig/releases/tig-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, git
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, git
 BuildPreReq:  ncurses, libiconv, readline
 PreReq:       ncurses, libiconv, readline
 

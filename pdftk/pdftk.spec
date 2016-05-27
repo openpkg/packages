@@ -39,8 +39,8 @@ Source0:      http://www.pdfhacks.com/pdftk/pdftk-%{version}.tar.gz
 Patch0:       pdftk.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_java = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_java = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, libiconv
 PreReq:       zlib, libiconv
 

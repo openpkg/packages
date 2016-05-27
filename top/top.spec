@@ -42,8 +42,8 @@ Release:      20090522
 Source0:      http://www.unixtop.org/dist/top-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Top is a full-screen display of the currently running system

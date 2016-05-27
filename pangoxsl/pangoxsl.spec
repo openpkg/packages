@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.g
 Patch0:       pangoxsl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, pango
 PreReq:       glib, pango
 

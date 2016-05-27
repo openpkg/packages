@@ -38,8 +38,8 @@ Release:      20160510
 Source0:      https://launchpad.net/byobu/trunk/%{version}/+download/byobu_%{version}.orig.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, python, tmux
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, python, tmux
 
 %description
     Byobu is am Open Source text-based window manager and terminal

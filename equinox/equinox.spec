@@ -43,8 +43,8 @@ Source0:      http://download.eclipse.org/equinox/drops/%{V_dist}/equinox-SDK-%{
 Source1:      equinox.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Eclipse Equinox is an implementation of the OSGi R4 Core Framework

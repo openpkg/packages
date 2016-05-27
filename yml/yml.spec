@@ -38,8 +38,8 @@ Release:      20130410
 Source0:      http://fdik.org/yml-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, python, python-xml
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, python, python-xml
 
 %description
     Any time a formal language is created for computing, a compromise

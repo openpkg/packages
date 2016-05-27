@@ -40,8 +40,8 @@ Source1:      rc.solr
 Patch0:       solr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, apg, curl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
 
 %description
     Solr is the popular, blazing fast open source enterprise search

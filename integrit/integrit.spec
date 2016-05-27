@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/integrit/integrit-%{version}.tar.g
 Source1:      integrit.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, texinfo, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Integrit is an alternative to file integrity verification programs

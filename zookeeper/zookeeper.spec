@@ -44,8 +44,8 @@ Source1:      rc.zookeeper
 Source2:      zookeeper.txt
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
 

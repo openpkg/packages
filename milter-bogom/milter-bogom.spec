@@ -44,8 +44,8 @@ Source2:      fsl.milter-bogom
 Patch0:       milter-bogom.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, bogofilter
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, bogofilter
 BuildPreReq:  milter
 PreReq:       milter
 %if "%{with_fsl}" == "yes"

@@ -50,8 +50,8 @@ Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
 Patch0:       imap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM

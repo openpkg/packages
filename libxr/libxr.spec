@@ -39,8 +39,8 @@ Source0:      http://oss.zonio.net/releases/libxr/libxr-%{version}.tar.bz2
 Patch0:       libxr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, re2c, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, re2c, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libxml, openssl
 PreReq:       glib, libxml, openssl
 

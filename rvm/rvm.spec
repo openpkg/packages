@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/rvm/rvm_%{version}.tar.gz
 Patch0:       rvm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, rsync, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101, rsync
+BuildPreReq:  OpenPKG, openpkg >= 20160101, rsync, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101, rsync
 
 %description
     RVM is an archive manager that uses RSYNC to manage backups of

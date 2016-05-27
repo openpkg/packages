@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.sigala.it/sandro/files/cutils-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a collection of small utilities for C programming: cdecl(1)

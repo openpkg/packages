@@ -38,8 +38,8 @@ Release:      20160319
 Source0:      http://vicerveza.homeunix.net/~viric/soft/ts/ts-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Task Spooler is a Unix batch system where the tasks spooled run

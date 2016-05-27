@@ -38,8 +38,8 @@ Release:      20150112
 Source0:      http://download.joedog.org/siege/siege-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 

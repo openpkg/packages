@@ -39,8 +39,8 @@ Source0:      http://www.stafford.uklinux.net/libesmtp/libesmtp-%{version}.tar.b
 Patch0:       libesmtp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 

@@ -49,8 +49,8 @@ Source3:      powerdnssetup
 Patch0:       powerdns.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, boost
-PreReq:       OpenPKG, openpkg >= 20100101, boost
+BuildPreReq:  OpenPKG, openpkg >= 20160101, boost
+PreReq:       OpenPKG, openpkg >= 20160101, boost
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"

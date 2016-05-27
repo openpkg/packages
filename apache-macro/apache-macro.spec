@@ -39,8 +39,8 @@ Source0:      http://www.coelho.net/mod_macro/mod_macro-%{version}.tar.gz
 Source1:      apache-macro.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
-PreReq:       OpenPKG, openpkg >= 20100101, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apache, make
+PreReq:       OpenPKG, openpkg >= 20160101, apache
 
 %description
     This is the macro extension module for the Apache HTTP webserver.

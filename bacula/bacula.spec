@@ -58,8 +58,8 @@ Source2:      bexec.sh
 Patch0:       bacula.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, zlib
 PreReq:       readline, zlib
 %if "%{with_ssl}" == "yes"

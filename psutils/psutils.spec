@@ -43,8 +43,8 @@ Source0:      https://github.com/rrthomas/psutils/archive/v%{V_psutils}.tar.gz
 Source1:      http://download.openpkg.org/components/versioned/gnulib/gnulib-%{V_gnulib}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, automake, autoconf, libtool
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl
 PreReq:       perl
 

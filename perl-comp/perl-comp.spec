@@ -62,8 +62,8 @@ Source9:      http://www.cpan.org/authors/id/R/RU/RURBAN/Compress-Bzip2-%{V_comp
 Source10:     http://www.cpan.org/authors/id/T/TO/TOMHUGHES/IO-Zlib-%{V_io_zlib}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  bzip2, zlib, lzo, xz
 PreReq:       bzip2, zlib, lzo, xz
 

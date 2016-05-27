@@ -38,8 +38,8 @@ Release:      20160324
 Source0:      https://github.com/wiredtiger/wiredtiger/releases/download/%{version}/wiredtiger-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     WiredTiger is an high performance, scalable, production quality,

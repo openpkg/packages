@@ -41,8 +41,8 @@ Source2:      rc.arpalert
 Patch0:       arpalert.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap
 PreReq:       libpcap
 

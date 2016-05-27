@@ -44,8 +44,8 @@ Source0:      http://launchpad.net/haildb/%{V_class}/athens/+download/haildb-%{v
 Patch0:       haildb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 

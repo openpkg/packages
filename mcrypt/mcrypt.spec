@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
 Patch0:       mcrypt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libmcrypt >= 2.5.8, mhash >= 0.9.9, zlib
 PreReq:       libmcrypt >= 2.5.8, mhash >= 0.9.9, zlib
 

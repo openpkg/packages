@@ -53,8 +53,8 @@ Source3:      pg_passwd
 Patch0:       postgresql.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, flex, bison, gzip
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, flex, bison, gzip
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, zlib, openssl
 PreReq:       readline, zlib, openssl
 %if "%{with_kerberos}" == "yes"

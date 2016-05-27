@@ -42,8 +42,8 @@ Source0:      http://download.sourceforge.net/giflib/giflib-%{version}.tar.gz
 Patch0:       giflib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a manipulation library and corresponding utilities for the

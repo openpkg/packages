@@ -38,8 +38,8 @@ Release:      20160129
 Source0:      http://www.colm.net/files/ragel/ragel-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, flex, bison, gperf, colm, kelbt, ragel
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, flex, bison, gperf, colm, kelbt, ragel
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Ragel compiles finite state machines from regular languages into

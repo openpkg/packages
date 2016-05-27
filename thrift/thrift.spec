@@ -41,8 +41,8 @@ Release:      20151012
 Source0:      http://www.apache.org/dist/thrift/%{version}/thrift-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost, libevent, zlib
 PreReq:       boost, libevent, zlib
 %if "%{with_java}" == "yes"

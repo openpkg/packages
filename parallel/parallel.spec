@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
 Patch0:       parallel.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU parallel is a shell tool for executing jobs in parallel locally

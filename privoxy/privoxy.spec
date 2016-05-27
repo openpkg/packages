@@ -40,8 +40,8 @@ Source1:      rc.privoxy
 Patch0:       privoxy.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre
 PreReq:       pcre
 

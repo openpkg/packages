@@ -55,8 +55,8 @@ Source5:      http://cvs.haskell.org/Hugs/downloads/%{V_rel_year}-%{V_rel_month_
 Patch0:       hugs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Hugs 98 is a functional programming system based on Haskell 98, the

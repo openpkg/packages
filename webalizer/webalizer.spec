@@ -45,8 +45,8 @@ Release:      20160305
 Source0:      ftp://ftp.mrunix.net/pub/webalizer/webalizer-%{V_real}-src.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gd, png, zlib, bzip2, db >= 4.1.24
 PreReq:       gd, png, zlib, bzip2, db >= 4.1.24
 %if "%{with_dns}" == "yes"

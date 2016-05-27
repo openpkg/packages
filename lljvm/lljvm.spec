@@ -44,8 +44,8 @@ Source1:      ftp://sources.redhat.com/pub/newlib/newlib-%{V_newlib}.tar.gz
 Patch0:       lljvm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, ant
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, ant
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  llvm, jasmin, python, java, JAVA-JDK
 PreReq:       llvm, jasmin, python, java, JAVA-JDK
 

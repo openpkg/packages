@@ -39,8 +39,8 @@ Source0:      http://port389.org/sources/389-ds-base-%{version}.tar.bz2
 Patch0:       port389.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  nspr, nss, svrcore, mozldap, sasl, db, icu, snmp, kerberos, pcre
 PreReq:       nspr, nss, svrcore, mozldap, sasl, db, icu, snmp, kerberos, pcre
 

@@ -38,8 +38,8 @@ Release:      20150409
 Source0:      http://ftp.gnu.org/gnu/ocrad/ocrad-%{version}.tar.lz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, lzip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, lzip
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU Ocrad is an OCR (Optical Character Recognition) program based on

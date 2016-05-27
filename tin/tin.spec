@@ -43,8 +43,8 @@ Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v%{V_major}/tin-%{version}.
 Patch0:       tin.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, libiconv, pcre
 PreReq:       ncurses, libiconv, pcre
 

@@ -65,8 +65,8 @@ Source7:      http://java.sun.com/javase/::/jce_policy-%{V_sunsupp}.zip
 %NoSource     7
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java
 %if "%{with_docs}" == "yes" || "%{with_jce}" == "yes"
 BuildPreReq:  infozip

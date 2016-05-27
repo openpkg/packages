@@ -38,8 +38,8 @@ Release:      20150308
 Source0:      http://libestr.adiscon.com/files/download/libestr-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a small C library of essential string functions.

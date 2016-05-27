@@ -38,8 +38,8 @@ Release:      20100110
 Source0:      http://www.tendra.org/downloads/releases/sid/sid-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libxml, libxslt, docbook, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libxml, libxslt, docbook, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     sid(1) is an LL(1) parser generator. It can read grammars written

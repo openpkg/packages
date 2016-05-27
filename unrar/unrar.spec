@@ -39,8 +39,8 @@ Source0:      http://www.rarlab.com/rar/unrarsrc-%{version}.tar.gz
 Patch0:       unrar.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The unRAR utility is a program for extracting, testing and viewing the

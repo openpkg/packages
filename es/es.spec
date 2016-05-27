@@ -38,8 +38,8 @@ Release:      20150624
 Source0:      https://github.com/wryun/es-shell/archive/v%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, libtool, autoconf
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline
 PreReq:       readline
 

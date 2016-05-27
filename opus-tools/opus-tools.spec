@@ -38,8 +38,8 @@ Release:      20150503
 Source0:      http://downloads.xiph.org/releases/opus/opus-tools-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  opus, vorbis-libs, flac
 PreReq:       opus, vorbis-libs, flac
 

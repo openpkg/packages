@@ -40,8 +40,8 @@ Source1:      rc.mediaproxy
 Patch0:       mediaproxy.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python, python-db::with_mysql = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python, python-db::with_mysql = yes
 
 %description
     MediaProxy is a far-end NAT traversal solution for SIP Express

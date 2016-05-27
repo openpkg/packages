@@ -43,8 +43,8 @@ Source0:      http://files.luaforge.net/releases/luacurl/luacurl/luacurl-%{V_cur
 Patch0:       lua-curl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lua, curl
 PreReq:       lua, curl
 

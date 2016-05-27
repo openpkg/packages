@@ -42,8 +42,8 @@ Source0:      http://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-%{version}.tar.
 Patch0:       libmicrohttpd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  gcrypt, gnutls
 PreReq:       gcrypt, gnutls

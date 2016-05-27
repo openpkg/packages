@@ -44,8 +44,8 @@ Source0:      http://www.nano-editor.org/dist/v%{V_subdir}/nano-%{V_dist}.tar.gz
 Patch0:       nano.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  slang >= 2.0.6-20060626
 PreReq:       slang >= 2.0.6-20060626
 

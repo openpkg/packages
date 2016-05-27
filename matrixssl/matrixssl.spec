@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/matrixssl/matrixs
 Patch0:       matrixssl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MatrixSSL is an embedded SSL/TLS implementation designed for small

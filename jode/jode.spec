@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/jode/jode-%{versi
 Source1:      jode.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, ant
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, ant
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     JODE is decompiler and optimizer for Java. The decompiler reads in

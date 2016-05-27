@@ -56,8 +56,8 @@ Source6:      https://pypi.python.org/packages/source/r/requests/requests-%{V_re
 Source7:      https://pypi.python.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for WWW.

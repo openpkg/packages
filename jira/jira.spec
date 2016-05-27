@@ -51,8 +51,8 @@ Source3:      rc.jira
 Source4:      jira-setup.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java, JAVA-JDK
 %if "%{with_mysql}" == "yes"
 PreReq:       mysql

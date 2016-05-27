@@ -44,8 +44,8 @@ Source1:      http://download.sourceforge.net/cflow2vcg/cflow2vcg-%{V_cflow2vcg}
 Patch0:       cflow.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The cflow command reads the given program C source code and attempts

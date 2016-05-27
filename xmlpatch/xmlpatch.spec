@@ -44,8 +44,8 @@ Source0:      https://download.github.com/petris-xmlpatch-%{V_dist}.tar.gz
 Patch0:       xmlpatch.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxmlpatch
 PreReq:       libxmlpatch
 

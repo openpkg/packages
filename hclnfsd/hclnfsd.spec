@@ -41,8 +41,8 @@ Source2:      rc.hclnfsd
 Patch0:       hclnfsd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     hclnfsd is the Hummingbird NFS authentication daemon. It is a

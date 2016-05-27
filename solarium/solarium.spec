@@ -38,8 +38,8 @@ Release:      20160306
 Source0:      https://github.com/basdenooijer/solarium/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Solarium is a Solr client library for PHP applications. By offering

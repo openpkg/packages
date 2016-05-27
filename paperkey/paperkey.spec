@@ -38,8 +38,8 @@ Release:      20130104
 Source0:      http://www.jabberwocky.com/software/paperkey/paperkey-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     A reasonable way to achieve a long term backup of OpenPGP (GnuPG,

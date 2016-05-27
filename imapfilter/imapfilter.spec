@@ -38,8 +38,8 @@ Release:      20150112
 Source0:      http://imapfilter.hellug.gr/source/imapfilter-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lua51, pcre, openssl
 PreReq:       lua51, pcre, openssl
 

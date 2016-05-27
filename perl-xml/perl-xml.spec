@@ -187,8 +187,8 @@ Source64:     http://www.cpan.org/authors/id/D/DJ/DJERIUS/HTML-TableParser-%{V_h
 Patch0:       perl-xml.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util >= %{V_perl}-20031202, perl-parse, perl-time
 PreReq:       perl-util >= %{V_perl}-20031202, perl-parse, perl-time
 BuildPreReq:  expat

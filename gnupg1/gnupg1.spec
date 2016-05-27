@@ -45,8 +45,8 @@ Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
 Patch0:       gnupg1.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, bzip2, readline
 PreReq:       zlib, bzip2, readline
 %if "%{with_curl}" == "yes"

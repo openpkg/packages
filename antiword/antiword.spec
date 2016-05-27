@@ -39,8 +39,8 @@ Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz
 Patch0:       antiword.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Converts Microsoft Word documents to plain ASCII or PostScript documents.

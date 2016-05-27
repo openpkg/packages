@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/w3m/w3m-%{version}.tar.gz
 Patch0:       w3m.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, openssl, zlib, gc >= 7.2
 PreReq:       ncurses, openssl, zlib, gc >= 7.2
 

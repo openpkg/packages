@@ -40,8 +40,8 @@ Source1:      h2o.conf
 Source2:      rc.h2o
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig, bison
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  wslay, zlib, libuv, openssl, ruby
 PreReq:       wslay, zlib, libuv, openssl, ruby
 

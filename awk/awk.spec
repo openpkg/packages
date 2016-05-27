@@ -38,8 +38,8 @@ Release:      20130103
 Source0:      http://download.openpkg.org/components/versioned/awk/awk-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 Conflicts:    gawk
 
 %description

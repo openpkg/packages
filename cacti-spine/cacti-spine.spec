@@ -38,8 +38,8 @@ Release:      20160509
 Source0:      http://www.cacti.net/downloads/spine/cacti-spine-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake, config
-PreReq:       OpenPKG, openpkg >= 20100101, cacti
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake, config
+PreReq:       OpenPKG, openpkg >= 20160101, cacti
 BuildPreReq:  mysql, snmp
 PreReq:       mysql, snmp
 

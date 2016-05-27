@@ -38,8 +38,8 @@ Release:      20160422
 Source0:      http://ftp.gnu.org/gnu/octave/octave-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_fortran = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_fortran = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre, readline, blas, lapack
 PreReq:       pcre, readline, blas, lapack
 

@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/mp3imagetagextr/Mp3ImageTagExtract
 Source1:      mp3imagetagextr.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     This is a small utility for extracting Album cover art from MP3

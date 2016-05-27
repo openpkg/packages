@@ -45,8 +45,8 @@ Source3:      sugarcrm-cron.sh
 Source4:      rc.sugarcrm
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache::with_mod_proxy = yes
 PreReq:       apache-extfwd

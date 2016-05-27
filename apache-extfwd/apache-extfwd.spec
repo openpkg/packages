@@ -39,8 +39,8 @@ Source0:      http://www.openinfo.co.uk/apache/extract_forwarded-%{version}.tar.
 Source1:      apache-extfwd.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apache::with_mod_proxy = yes, apr
 PreReq:       apache, apache::with_mod_proxy = yes, apr
 

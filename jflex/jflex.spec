@@ -38,8 +38,8 @@ Release:      20150317
 Source0:      http://jflex.de/jflex-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     jflex is the most badly packaged program in the OpenPKG world.

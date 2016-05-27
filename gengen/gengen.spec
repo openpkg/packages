@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/gengen/gengen-%{version}.tar.gz
 Patch0:       gengen.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU Gengen (GENerator GENerator) is a tool that, starting from a

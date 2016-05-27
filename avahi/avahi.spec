@@ -46,8 +46,8 @@ Source2:      avahi-daemon.conf
 Patch0:       avahi.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libdaemon, expat, libpcap, getopt, gdbm
 PreReq:       libdaemon, expat, libpcap, getopt, gdbm
 %if "%{with_dbus}" == "yes"

@@ -39,8 +39,8 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-%{version}.tar.gz
 Patch0:       gcrypt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gpg-error, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, gpg-error
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gpg-error, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, gpg-error
 
 %description
     GCrypt is the split-out cryptography library from GnuPG.

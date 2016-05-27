@@ -38,8 +38,8 @@ Release:      20160325
 Source0:      ftp://invisible-island.net/byacc/byacc-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Berkeley Yacc (byacc) is generally conceded to be one the best YACC

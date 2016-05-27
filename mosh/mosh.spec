@@ -42,8 +42,8 @@ Source0:      http://mosh.mit.edu/mosh-%{version}.tar.gz
 Patch0:       mosh.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  protobuf, ncurses, zlib
 PreReq:       protobuf, ncurses, zlib
 %if "%{with_utempter}" == "yes"

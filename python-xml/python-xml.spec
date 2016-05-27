@@ -46,8 +46,8 @@ Source1:      http://effbot.org/media/downloads/elementtree-%{V_elementtree}-pre
 Source2:      http://pypi.python.org/packages/source/M/MarkupSafe/MarkupSafe-%{V_markupsafe}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  libxml, libxslt
 PreReq:       libxml, libxslt
 

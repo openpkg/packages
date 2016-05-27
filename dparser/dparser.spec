@@ -38,8 +38,8 @@ Release:      20130323
 Source0:      http://download.sourceforge.net/dparser/d-%{version}-src.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     DParser is an simple but powerful tool for parsing. You can specify

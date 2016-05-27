@@ -38,8 +38,8 @@ Release:      20100105
 Source0:      http://download.openpkg.org/components/orphaned/instant-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, openjade
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, openjade
 
 %description
     The instant program manipulates an SGML document instance in a

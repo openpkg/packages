@@ -44,8 +44,8 @@ Source0:      http://download.openpkg.org/components/versioned/typescript/typesc
 Source1:      tsc.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     TypeScript is a type-safe superset of JavaScript that compiles down

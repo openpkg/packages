@@ -43,8 +43,8 @@ Release:      20160211
 Source0:      http://downloads.sourceforge.net/vifm/vifm-%{V_dist}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  file, ncurses
 PreReq:       file, ncurses
 

@@ -38,8 +38,8 @@ Release:      20150421
 Source0:      http://download.sourceforge.net/libmng/libmng-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, jpeg, lcms
 PreReq:       zlib, jpeg, lcms
 

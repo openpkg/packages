@@ -47,8 +47,8 @@ Source5:      sophie.sh
 Patch0:       sophie.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, sav, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, sav
+BuildPreReq:  OpenPKG, openpkg >= 20160101, sav, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, sav
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

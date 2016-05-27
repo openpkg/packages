@@ -48,8 +48,8 @@ Source1:      http://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
 Patch0:       emacs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, binutils, texinfo
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, binutils, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The popular GNU Emacs text editor, an extensible, customizable,

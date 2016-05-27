@@ -46,8 +46,8 @@ Source1:      http://www.cpan.org/authors/id/J/JS/JSWARTZ/Cache-Cache-%{V_cache_
 Source2:      http://www.cpan.org/authors/id/J/JE/JESSE/Cache-Simple-TimedExpiry-%{V_cache_simple_timedexpiry}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-crypto, perl-sys
 PreReq:       perl-crypto, perl-sys
 

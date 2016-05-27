@@ -39,8 +39,8 @@ Source0:      http://cade.datamax.bg/vfu/vfu-%{version}.tar.gz
 Patch0:       vfu.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, pcre
 PreReq:       ncurses, pcre
 

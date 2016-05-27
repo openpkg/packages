@@ -52,8 +52,8 @@ Source5:      rc.davical
 Patch0:       davical.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
 %if "%{with_ssl}" == "yes"

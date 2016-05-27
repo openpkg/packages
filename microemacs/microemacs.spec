@@ -48,8 +48,8 @@ Source2:      http://www.jasspa.com/release_%{V_base_release}/me.1
 Patch0:       microemacs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is MicroEMACS, JASSPA distribution. It is a popular, portable

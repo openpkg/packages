@@ -42,8 +42,8 @@ Release:      20120309
 Source0:      https://launchpad.net/surl/trunk/%{V_base}/+download/surl-%{V_full}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-setup
 PreReq:       python
 

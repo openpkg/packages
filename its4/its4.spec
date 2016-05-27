@@ -39,8 +39,8 @@ Source0:      http://www.cigital.com/its4/::/its4-%{version}.tgz
 Patch0:       its4.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ITS4 scans source code, looking for function calls that are

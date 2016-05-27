@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/lpsolve/lp_solve_%{version}_source
 Patch0:       lpsolve.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     lp_solve is a free linear integer programming solver based on the

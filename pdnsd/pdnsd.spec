@@ -45,8 +45,8 @@ Source3:      pdnsd.conf
 Patch0:       pdnsd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

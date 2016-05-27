@@ -38,8 +38,8 @@ Release:      20160405
 Source0:      https://github.com/Autorevision/autorevision/releases/download/v%2F%{version}/autorevision-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, asciidoc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, asciidoc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Extracts metadata about the current revision from your repository.

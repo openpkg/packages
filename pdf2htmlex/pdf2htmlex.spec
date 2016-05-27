@@ -42,8 +42,8 @@ Source0:      https://github.com/coolwanglu/pdf2htmlEX/archive/v%{version}.tar.g
 Patch0:       pdf2htmlex.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake, gcc, gcc::with_cxx = yes, pkgconfig, java, JAVA-JDK
-PreReq:       OpenPKG, openpkg >= 20140101, ttfautohint
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake, gcc, gcc::with_cxx = yes, pkgconfig, java, JAVA-JDK
+PreReq:       OpenPKG, openpkg >= 20160101, ttfautohint
 BuildPreReq:  poppler, fontforge, libspiro, cairo, freetype
 PreReq:       poppler, fontforge, libspiro, cairo, freetype
 %if "%{with_svg}" == "yes"

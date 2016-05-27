@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/webadmin/webmin-%{version}.tar.gz
 Source1:      rc.webmin
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     Webmin is a web-based interface for system administration for Unix.

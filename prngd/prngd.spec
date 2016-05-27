@@ -45,8 +45,8 @@ Source3:      fsl.prngd
 Patch0:       prngd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

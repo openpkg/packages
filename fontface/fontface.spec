@@ -42,8 +42,8 @@ Source3:      fontface.html
 Source4:      dot.htaccess
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl
 PreReq:       perl, perl-sys
 PreReq:       fontforge, font-optimizer, ttf2eot, ttfautohint, gzip, woff

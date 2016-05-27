@@ -42,8 +42,8 @@ Source3:      ftp://ftp.f-prot.com/pub/solaris/fp-solaris-sparc-ws-%{version}.ta
 Source4:      rc.fprot
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www, perl-net, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-www, perl-net, infozip
 
 %description
     F-PROT is the AntiVirus scanner from FRISK Software International.

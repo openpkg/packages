@@ -45,8 +45,8 @@ Source3:      fetchmail.users
 Patch0:       fetchmail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make, flex, bison, config
-PreReq:       OpenPKG, openpkg >= 20120101, sed
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex, bison, config
+PreReq:       OpenPKG, openpkg >= 20160101, sed
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_conf}" == "yes"

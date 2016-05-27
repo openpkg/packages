@@ -38,8 +38,8 @@ Release:      20140526
 Source0:      http://www.pc-tools.net/files/unix/grepcidr-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     grepcidr can be used to filter a list of IP addresses against one

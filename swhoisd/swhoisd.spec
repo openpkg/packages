@@ -41,8 +41,8 @@ Source2:      rc.swhoisd
 Patch0:       swhoisd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
 

@@ -50,8 +50,8 @@ Source4:      prince.sh
 Source5:      prince.txt
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, fonts-free
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, fonts-free
 Provides:     prince = %{version}
 
 %description

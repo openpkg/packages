@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/mocha/mocha-%{V_m
 Source1:      mocha.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Mocha is a feature-rich JavaScript test framework running on node

@@ -46,8 +46,8 @@ Source1:      http://www.cpan.org/authors/id/N/NE/NEILW/Inline-CPP-%{V_inline_cp
 Source2:      http://www.cpan.org/authors/id/N/NE/NEILW/Inline-Struct-%{V_inline_struct}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-crypto, perl-parse
 PreReq:       perl-crypto, perl-parse
 

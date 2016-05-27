@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/wput/wput-%{version}.tgz
 Patch0:       wput.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gnutls
 PreReq:       gnutls
 

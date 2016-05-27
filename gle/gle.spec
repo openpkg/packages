@@ -42,8 +42,8 @@ Release:      20120623
 Source0:      http://download.sourceforge.net/glx/gle-graphics-%{version}-src.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  jpeg, png, tiff
 PreReq:       jpeg, png, tiff
 

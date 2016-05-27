@@ -39,8 +39,8 @@ Source0:      https://github.com/miekg/rdup/archive/%{version}.tar.gz
 Patch0:       rdup.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, pcre, libarchive, nettle
 PreReq:       glib, pcre, libarchive, nettle
 

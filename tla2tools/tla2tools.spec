@@ -38,8 +38,8 @@ Release:      20140427
 Source0:      http://download.openpkg.org/components/versioned/tla/tla2tools-%{version}.jar
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     TLA stands for the Temporal Logic of Actions, but it has become a

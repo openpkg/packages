@@ -38,8 +38,8 @@ Release:      20150816
 Source0:      https://github.com/guedes/ldap_fdw/archive/v%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  postgresql, openldap
 PreReq:       postgresql, openldap
 

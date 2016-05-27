@@ -38,8 +38,8 @@ Release:      20150930
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Glimpse is a very powerful indexing and query system for UNIX that

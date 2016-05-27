@@ -41,8 +41,8 @@ Release:      20150516
 Source0:      https://github.com/google/protobuf/releases/download/v%{version}/protobuf-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_java}" == "yes"

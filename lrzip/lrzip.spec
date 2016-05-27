@@ -39,8 +39,8 @@ Source0:      http://ck.kolivas.org/apps/lrzip/lrzip-%{version}.tar.bz2
 Patch0:       lrzip.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, nasm
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, nasm
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, bzip2, lzo
 PreReq:       zlib, bzip2, lzo
 

@@ -44,8 +44,8 @@ Source0:      http://www.fossil-scm.org/download/fossil-src-%{V_dist}.tar.gz
 Source1:      fossil.cgi
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 

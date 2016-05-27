@@ -39,8 +39,8 @@ Source0:      https://github.com/takev/yyast/archive/v%{version}.tar.gz
 Patch0:       yyast.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, automake, autoconf, libtool
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     YYAST is a library which completes Lex and Yacc by adding an

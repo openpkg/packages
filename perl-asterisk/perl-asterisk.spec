@@ -44,8 +44,8 @@ Source0:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl
 Source1:      http://www.cpan.org/authors/id/H/HO/HOOWA/Asterisk-config-%{V_asterisk_config}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 
 %description
     Perl modules for use with Asterisk PBX:

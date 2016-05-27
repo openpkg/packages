@@ -42,8 +42,8 @@ Release:      20160507
 Source0:      https://pypi.python.org/packages/source/p/python2-pythondialog/python2-pythondialog-%{V_dialog}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  dialog
 PreReq:       dialog
 

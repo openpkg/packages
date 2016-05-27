@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
 Patch0:       groff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, bison, texinfo, grep, ghostscript
-PreReq:       OpenPKG, openpkg >= 20100101, perl, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, bison, texinfo, grep, ghostscript
+PreReq:       OpenPKG, openpkg >= 20160101, perl, ghostscript
 
 %description
     Groff (GNU Troff) is a document processor which reads plain text

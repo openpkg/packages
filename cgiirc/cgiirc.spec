@@ -40,8 +40,8 @@ Source1:      cgiirc.config
 Source2:      cgiirc.access
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, apache
 
 %description
     CGI:IRC is a Perl/CGI program that lets you access Internet Relay

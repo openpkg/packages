@@ -38,8 +38,8 @@ Release:      20150709
 Source0:      http://ftp.gnu.org/gnu/libunistring/libunistring-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv
 PreReq:       libiconv
 

@@ -38,8 +38,8 @@ Release:      20160305
 Source0:      http://download.sourceforge.net/perltidy/Perl-Tidy-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     Perltidy reads a perl script and writes an indented, reformatted

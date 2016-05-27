@@ -43,8 +43,8 @@ Source1:      lua.pc
 Patch0:       lua.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline, pkgconfig
 PreReq:       readline

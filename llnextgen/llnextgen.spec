@@ -38,8 +38,8 @@ Release:      20120102
 Source0:      http://os.ghalkes.nl/LLnextgen/releases/LLnextgen-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LLnextgen is a (partial) reimplementation of the LLgen ELL(1) parser

@@ -39,8 +39,8 @@ Source0:      https://github.com/Cyan4973/lz4/archive/r%{version}.tar.gz
 Patch0:       lz4.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LZ4 is a very fast lossless compression algorithm, providing

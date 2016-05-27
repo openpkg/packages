@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/openjade/OpenSP-%{version}.tar.gz
 Patch0:       opensp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, sgml
 
 %description
     This package is a collection of SGML/XML tools called OpenSP. It is a fork

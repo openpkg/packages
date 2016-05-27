@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.ece.uvic.ca/~mdadams/jasper/software/jasper-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  jpeg
 PreReq:       jpeg
 

@@ -38,8 +38,8 @@ Release:      20160310
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gcab/%{version}/gcab-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, vala, perl, intltool
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, vala, perl, intltool
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, zlib, gettext
 PreReq:       glib, zlib, gettext
 

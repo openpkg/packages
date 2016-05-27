@@ -38,8 +38,8 @@ Release:      20160507
 Source0:      https://github.com/jeffkaufman/icdiff/archive/release-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, python, git
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, python, git
 
 %description
     Show differences between two files in a two column colored view.

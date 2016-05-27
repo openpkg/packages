@@ -38,8 +38,8 @@ Release:      20100206
 Source0:      http://download.sourceforge.net/tpl/libtpl-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Tpl is a library for serializing C data. The data is stored in its

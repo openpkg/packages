@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/glyphs2font/glyph
 Source1:      glyphs2font.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Utility for converting SVG glyph icons into a Web font.

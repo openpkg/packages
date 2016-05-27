@@ -38,8 +38,8 @@ Release:      20140820
 Source0:      http://www.tortall.net/projects/yasm/releases/yasm-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Yasm is a complete rewrite of the NASM assembler, currently

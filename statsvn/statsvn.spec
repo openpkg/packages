@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/statsvn/statsvn-%{version}.zip
 Source1:      statsvn.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     StatSVN provides statistics about a Subversion repository in HTML

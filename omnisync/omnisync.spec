@@ -40,8 +40,8 @@ Source1:      rc.omnisync
 Patch0:       omnisync.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     OmniSync is a driver for NTPd for situations where the NTP protocol

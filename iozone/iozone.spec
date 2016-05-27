@@ -43,8 +43,8 @@ Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
 Patch0:       iozone.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     IOzone is a filesystem benchmark tool. The benchmark generates and

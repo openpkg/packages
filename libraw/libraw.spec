@@ -38,8 +38,8 @@ Release:      20160514
 Source0:      http://www.libraw.org/data/LibRaw-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LibRaw is a library for reading RAW files from digital photo

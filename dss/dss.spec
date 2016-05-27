@@ -44,8 +44,8 @@ Source1:      rc.dss
 %NoSource     0
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-ssl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-ssl
 
 %description
     The Darwin Streaming Server is server technology which allows you

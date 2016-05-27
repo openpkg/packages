@@ -39,8 +39,8 @@ Source0:      http://links.twibright.com/download/links-%{version}.tar.gz
 Patch0:       links.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, pcre, bzip2, zlib
 PreReq:       openssl, pcre, bzip2, zlib
 

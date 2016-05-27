@@ -38,8 +38,8 @@ Release:      20110225
 Source0:      http://download.openpkg.org/components/versioned/redis-tools/redis-tools-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     A small set of additional Redis CLI tools.

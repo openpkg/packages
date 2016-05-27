@@ -38,8 +38,8 @@ Release:      20090717
 Source0:      http://perl.jonallen.info/pub/Main/Pod2Pdf/pod2pdf-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-gfx, perl-parse
 PreReq:       perl, perl-gfx, perl-parse
 

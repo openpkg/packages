@@ -38,8 +38,8 @@ Release:      20101219
 Source0:      http://download.sourceforge.net/autotrace/autotrace-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pstoedit
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pstoedit
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  imagemagick, zlib, png
 PreReq:       imagemagick, zlib, png
 

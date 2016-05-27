@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/heirloom/heirloom-devtools-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the traditional Lexical Scanner Generator (LEX) from the

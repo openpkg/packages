@@ -38,8 +38,8 @@ Release:      20080808
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, bison, groff, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, bison, groff, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  zlib, bzip2, gettext, libiconv, file, uuid, curl, libxml, openssl
 PreReq:       zlib, bzip2, gettext, libiconv, file, uuid, curl, libxml, openssl
 

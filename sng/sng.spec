@@ -40,8 +40,8 @@ Source1:      rgb.txt
 Patch0:       sng.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, png14
 PreReq:       zlib, png14
 

@@ -44,8 +44,8 @@ Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.
 Patch0:       crm114.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  tre, libutf8
 PreReq:       tre, libutf8
 

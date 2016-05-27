@@ -39,8 +39,8 @@ Source0:      http://www.adaptive-enterprises.com.au/~d/software/pktstat/pktstat
 Patch0:       pktstat.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap
 PreReq:       libpcap
 

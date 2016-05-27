@@ -46,8 +46,8 @@ Source3:      docker-registry.pwd
 Source4:      docker-passwd.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go, apg
-PreReq:       OpenPKG, openpkg >= 20140101, x509, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, apg
+PreReq:       OpenPKG, openpkg >= 20160101, x509, perl
 
 %description
     This is the Docker toolset to pack, ship, store, and deliver

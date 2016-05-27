@@ -40,8 +40,8 @@ Source1:      java.txt
 Source2:      rc.java
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the frontend package for the Java tool chain. It provides

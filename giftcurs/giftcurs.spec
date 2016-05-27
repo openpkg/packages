@@ -39,8 +39,8 @@ Source0:      http://download.savannah.nongnu.org/releases/giftcurs/giFTcurs-%{v
 Patch0:       giftcurs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, glib
 PreReq:       ncurses, glib
 

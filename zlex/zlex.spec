@@ -39,8 +39,8 @@ Source0:      http://www.cs.binghamton.edu/~zdu/dist/zlex-%{version}.tar.gz
 Patch0:       zlex.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, texinfo
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     zlex is a lex-compatible scanner generator. The major features

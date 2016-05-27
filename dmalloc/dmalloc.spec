@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, texinfo, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, texinfo, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The debug memory allocation (dmalloc) library has been designed as

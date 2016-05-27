@@ -44,8 +44,8 @@ Source1:      rc.gogs
 Source2:      app.ini
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       git
 
 %description

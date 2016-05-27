@@ -50,8 +50,8 @@ Source7:      apt-man.tar
 Patch0:       apt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, autoconf, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, autoconf, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, readline, libxml
 PreReq:       ncurses, readline, libxml
 

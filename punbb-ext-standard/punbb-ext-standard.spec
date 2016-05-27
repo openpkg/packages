@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/punbb/punbb-exten
 Patch0:       punbb-ext-standard.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       punbb
 
 %description

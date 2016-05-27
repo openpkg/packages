@@ -39,8 +39,8 @@ Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
 Patch0:       gif2png.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 

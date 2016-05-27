@@ -38,8 +38,8 @@ Release:      20140221
 Source0:      http://www.antisip.com/download/exosip2/libosip2-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     oSIP is an implementation of the Session Initiation Protocol (SIP)

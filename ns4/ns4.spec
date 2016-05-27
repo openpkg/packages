@@ -42,8 +42,8 @@ Release:      20100110
 Source0:      http://www.noodles.org.uk/files/ns%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-sys, yaml, yaml::with_perl = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-sys, yaml, yaml::with_perl = yes
 
 %description
     ns4 is a configuration management tool for remote devices.

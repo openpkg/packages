@@ -41,8 +41,8 @@ Source2:      rc.amd
 Patch0:       amd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     An automounting daemon maintains a cache of mounted filesystems.

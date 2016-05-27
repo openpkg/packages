@@ -38,8 +38,8 @@ Release:      20110208
 Source0:      http://dist.schmorp.de/liblzf/liblzf-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LZF is an extremely fast compression algorithm -- not that much

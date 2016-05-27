@@ -40,8 +40,8 @@ Source1:      rc.dbus
 Patch0:       dbus.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  expat
 PreReq:       expat
 

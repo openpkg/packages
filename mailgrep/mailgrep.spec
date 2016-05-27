@@ -39,8 +39,8 @@ Source0:      ftp://ftp.obsidian.co.za/pub/mailgrep/mailgrep-%{version}.tar.gz
 Patch0:       mailgrep.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
    Mailgrep is a program for filtering an existing mailbox. It has a

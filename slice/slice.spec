@@ -39,8 +39,8 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/slice/slice-%{version}.tar.gz
 Patch0:       slice.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-ds
 PreReq:       perl, perl-ds
 

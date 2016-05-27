@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
 Patch0:       gettext.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv
 PreReq:       libiconv
 

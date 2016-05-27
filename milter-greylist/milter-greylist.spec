@@ -47,8 +47,8 @@ Source3:      fsl.milter-greylist
 Patch0:       milter-greylist.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  milter, pcre, db
 PreReq:       milter, pcre, db
 %if "%{with_fsl}" == "yes"

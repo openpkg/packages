@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/inline-assets/inl
 Source1:      inline-assets.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Utility for inlining CSS/HTML assets.

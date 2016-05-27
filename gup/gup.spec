@@ -39,8 +39,8 @@ Source0:      http://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
 Patch0:       gup.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, MTA, inn
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, MTA, inn
 
 %description
     GUP is a small mail robot for managing the USENET newsgroup

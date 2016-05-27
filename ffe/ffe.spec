@@ -42,8 +42,8 @@ Release:      20160417
 Source0:      http://downloads.sourceforge.net/ff-extractor/ffe-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Flat-File Extractor (FFE) can be used for parsing different flat

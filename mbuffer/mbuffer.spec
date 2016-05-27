@@ -39,8 +39,8 @@ Source0:      http://www.maier-komor.de/software/mbuffer/mbuffer-%{version}.tgz
 Patch0:       mbuffer.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  mhash
 PreReq:       mhash
 

@@ -39,8 +39,8 @@ Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.ta
 Patch0:       whois.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make, perl
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     A client for querying the WHOIS databases of over 60 top-level domains.

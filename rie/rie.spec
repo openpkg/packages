@@ -39,8 +39,8 @@ Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz
 Patch0:       rie.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
      Rie is a compiler generator based on attribute grammars. The class

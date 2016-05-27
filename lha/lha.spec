@@ -44,8 +44,8 @@ Source1:      lha.1
 Patch0:       lha.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LHA is an archiver using LZW compression. It became popular in the

@@ -39,8 +39,8 @@ Source0:      http://files.upscaledb.com/dl/upscaledb-%{version}.tar.gz
 Patch0:       upscaledb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost
 PreReq:       boost
 

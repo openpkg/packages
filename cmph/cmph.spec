@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/cmph/cmph-%{version}.tar.gz
 Patch0:       cmph.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     A perfect hash function maps a static set of n keys into a set of m

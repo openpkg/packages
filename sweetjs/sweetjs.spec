@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/sweetjs/sweetjs-%
 Source1:      sjs.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Sweet.js brings hygienic macros from languages like Scheme and Rust

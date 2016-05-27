@@ -39,8 +39,8 @@ Source0:      http://forgeftp.novell.com/flaim/development/flaim/downloads/sourc
 Patch0:       libflaim.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     FLAIM is an embeddable cross-platform database engine with a C++

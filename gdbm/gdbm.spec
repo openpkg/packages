@@ -41,8 +41,8 @@ Release:      20160517
 Source0:      http://ftp.gnu.org/gnu/gdbm/gdbm-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU dbm is a set of database routines that use extensible hashing.

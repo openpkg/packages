@@ -44,8 +44,8 @@ Source0:      http://download.sourceforge.net/gjrand/gjrand.%{V_dist}.tar.bz2
 Patch0:       gjrand.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The gjrand project is about pseudo-random number generation for the

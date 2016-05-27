@@ -130,8 +130,8 @@ Source1:      php.ini
 Patch0:       php.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre
 PreReq:       pcre
 %if "%{with_sqlite}" == "yes"

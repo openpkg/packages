@@ -43,8 +43,8 @@ Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.
 Patch0:       dpkg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gettext, libiconv, bzip2, zlib
 PreReq:       gettext, libiconv, bzip2, zlib
 

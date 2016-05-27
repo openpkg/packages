@@ -38,8 +38,8 @@ Release:      20101209
 Source0:      http://www.cpan.org/authors/id/N/NO/NODINE/Text-Restructured-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     Prest is the Perl implementation of a reStructuredText parser.

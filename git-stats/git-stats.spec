@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/git-stats/git-sta
 Source1:      git-stats.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     A GitHub-like contributions calendar, but locally, with all your git commits.

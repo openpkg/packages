@@ -39,8 +39,8 @@ Source0:      https://github.com/downloads/lkeijser/stonevpn/stonevpn-%{version}
 Source1:      stonevpn.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-crypto, python-text, python-net
 PreReq:       python, python-crypto, python-text, python-net
 

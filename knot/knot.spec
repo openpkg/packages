@@ -40,8 +40,8 @@ Source1:      knot.conf
 Source2:      rc.knot
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  liburcu, openssl
 PreReq:       liburcu, openssl
 

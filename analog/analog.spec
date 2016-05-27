@@ -39,8 +39,8 @@ Source0:      http://www.analog.cx/analog-%{version}.tar.gz
 Patch0:       analog.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gd, png, jpeg, zlib, pcre
 PreReq:       gd, png, jpeg, zlib, pcre
 

@@ -38,8 +38,8 @@ Release:      20150806
 Source0:      http://fribidi.org/download/fribidi-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     One of the missing links stopping the penetration of free software in

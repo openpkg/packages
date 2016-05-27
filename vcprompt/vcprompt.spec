@@ -38,8 +38,8 @@ Release:      20140221
 Source0:      https://bitbucket.org/gward/vcprompt/downloads/vcprompt-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  sqlite
 PreReq:       sqlite
 

@@ -40,8 +40,8 @@ Source1:      rc.visitors
 Patch0:       visitors.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101, adns
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101, adns
 
 %description
     Visitors is a very fast web log analyzer. It takes as input a

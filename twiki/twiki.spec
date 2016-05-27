@@ -40,8 +40,8 @@ Source1:      twiki-apache.conf
 Source2:      rc.twiki
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       perl, perl-www, perl-net, perl-mail, perl-crypto, perl-vcs
 PreReq:       rcs, patch, diffutils, grep
 PreReq:       apache, MTA

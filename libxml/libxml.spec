@@ -39,8 +39,8 @@ Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
 Patch0:       libxml.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, libiconv
 PreReq:       zlib, libiconv
 

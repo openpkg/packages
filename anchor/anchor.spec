@@ -38,8 +38,8 @@ Release:      20120319
 Source0:      http://anch.googlecode.com/files/anchor-r%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, indent
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, indent
 
 %description
     Anchor saves typing and makes C programs easier to read by removing

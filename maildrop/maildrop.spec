@@ -39,8 +39,8 @@ Source0:      http://vorboss.dl.sourceforge.net/courier/maildrop-%{version}.tar.
 Patch0:       maildrop.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre, db, libidn, libiconv, libunicode
 PreReq:       pcre, db, libidn, libiconv, libunicode
 

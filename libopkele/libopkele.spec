@@ -38,8 +38,8 @@ Release:      20091223
 Source0:      http://kin.klever.net/dist/libopkele-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, curl, sqlite, expat, tidy, pcre, zlib
 PreReq:       openssl, curl, sqlite, expat, tidy, pcre, zlib
 

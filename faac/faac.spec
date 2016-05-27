@@ -38,8 +38,8 @@ Release:      20090301
 Source0:      http://downloads.sourceforge.net/faac/faac-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     FAAC is a free Advanced Audio (AAC) encoder, based on the ISO MPEG-4

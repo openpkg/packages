@@ -43,8 +43,8 @@ Source0:      http://www.swftools.org/swftools-%{V_dist}.tar.gz
 Patch0:       swftools.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  giflib, zlib, jpeg, freetype
 PreReq:       giflib, zlib, jpeg, freetype
 

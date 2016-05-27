@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/dumpasn1/dumpasn1
 Source1:      dumpasn1.1
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     DumpASN1 is a utility for dumping data encoded using any of the

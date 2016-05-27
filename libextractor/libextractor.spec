@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
 Source1:      libextractor.pc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libtool, gettext, libiconv, bzip2, zlib, flac, png, libgsf, glib, poppler
 PreReq:       libtool, gettext, libiconv, bzip2, zlib, flac, png, libgsf, glib, poppler
 

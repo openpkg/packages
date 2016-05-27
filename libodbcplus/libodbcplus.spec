@@ -42,8 +42,8 @@ Source0:      http://download.sourceforge.net/libodbcxx/libodbc++-%{version}.tar
 Patch0:       libodbcplus.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, unixodbc, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, unixodbc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, unixodbc, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, unixodbc
 
 %description
     Libodbc++ is a C++ class library for accessing SQL databases. It

@@ -39,8 +39,8 @@ Source0:      asterisk-mail.pl
 Source1:      asterisk-clock.pl
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       asterisk, perl-asterisk, perl, perl-time, perl-mail
 
 %description

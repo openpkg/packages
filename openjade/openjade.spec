@@ -42,8 +42,8 @@ Release:      20090327
 Source0:      http://download.sourceforge.net/openjade/openjade-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl, make
-PreReq:       OpenPKG, openpkg >= 20100101, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, perl, make
+PreReq:       OpenPKG, openpkg >= 20160101, sgml
 BuildPreReq:  gettext, opensp
 PreReq:       gettext, opensp
 

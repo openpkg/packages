@@ -39,8 +39,8 @@ Source0:      http://www.colm.net/files/colm/colm-%{version}.tar.gz
 Patch0:       colm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Colm is a programming language designed for the analysis and

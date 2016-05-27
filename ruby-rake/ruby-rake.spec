@@ -39,8 +39,8 @@ Source0:      https://github.com/ruby/rake/archive/v%{version}.tar.gz
 Source1:      rake.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, ruby
-PreReq:       OpenPKG, openpkg >= 20140101, ruby
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ruby
+PreReq:       OpenPKG, openpkg >= 20160101, ruby
 
 %description
     Rake is a Ruby build tool.

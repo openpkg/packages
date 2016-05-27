@@ -38,8 +38,8 @@ Release:      20140707
 Source0:      http://download.sourceforge.net/docutils/docutils-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     The purpose of the Docutils project is to create a set of tools for

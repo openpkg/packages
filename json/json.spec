@@ -61,8 +61,8 @@ Source10:     http://www.ietf.org/rfc/rfc4627.txt
 Patch0:       json.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg, make
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg, make
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     JSON (JavaScript Object Notation) is a lightweight data-interchange

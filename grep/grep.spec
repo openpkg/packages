@@ -38,8 +38,8 @@ Release:      20160422
 Source0:      http://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre
 PreReq:       pcre
 

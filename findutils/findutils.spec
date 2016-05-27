@@ -43,8 +43,8 @@ Source1:      rc.findutils
 Patch0:       findutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, coreutils
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, coreutils
 
 %description
     The GNU set of find utilities: find, locate, updatedb and xargs.

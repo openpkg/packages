@@ -43,8 +43,8 @@ Source0:      http://github.com/saju/mod_auth_remote/raw/%{V_git}/src/mod_auth_r
 Source1:      apache-authremote.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr
 PreReq:       apache, apr
 

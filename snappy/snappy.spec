@@ -39,8 +39,8 @@ Source0:      https://github.com/google/snappy/releases/download/%{version}/snap
 Patch0:       snappy.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Snappy is a compression/decompression library. It does not aim for

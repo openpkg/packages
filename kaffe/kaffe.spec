@@ -39,8 +39,8 @@ Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.
 Patch0:       kaffe.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, ecj, infozip, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, ecj, infozip, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv, gmp, libffi
 PreReq:       libiconv, gmp, libffi
 

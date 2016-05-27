@@ -38,8 +38,8 @@ Release:      20110827
 Source0:      http://www.mega-nerd.com/SRC/libsamplerate-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libsndfile
 PreReq:       libsndfile
 

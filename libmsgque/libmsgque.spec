@@ -43,8 +43,8 @@ Source0:      http://download.berlios.de/nhi1/NHI1-%{V_nhi1}.tar.gz
 Patch0:       libmsgque.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The libmsgque project is an infrastructure for linking applications

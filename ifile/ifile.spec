@@ -39,8 +39,8 @@ Source0:      http://qwone.com/~jason/ifile/ifile-%{version}.tar.gz
 Patch0:       ifile.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ifile is a general purpose e-mail filter based on Naive Bayes. It

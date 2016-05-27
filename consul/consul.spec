@@ -46,8 +46,8 @@ Source2:      example-host.json
 Source3:      example-service.json
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Consul is a tool for service discovery and configuration. Consul

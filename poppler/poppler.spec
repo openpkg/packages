@@ -39,8 +39,8 @@ Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.xz
 Patch0:       poppler.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20120101, poppler-data
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101, poppler-data
 BuildPreReq:  zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib
 PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms, curl, glib
 

@@ -43,8 +43,8 @@ Source0:      http://www.tcpdump.org/release/tcpdump-%{V_tarball}.tar.gz
 Patch0:       tcpdump.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap, openssl
 PreReq:       libpcap, openssl
 

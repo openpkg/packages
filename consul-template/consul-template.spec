@@ -46,8 +46,8 @@ Source3:      example.tmpl
 Source4:      example.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101, consul
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101, consul
 
 %description
     This is a companion tool to Consul, a service discovery and

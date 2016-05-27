@@ -39,8 +39,8 @@ Source0:      http://ne.di.unimi.it/ne-%{version}.tar.gz
 Patch0:       ne.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl, texinfo
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 

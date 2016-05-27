@@ -51,8 +51,8 @@ Source4:      http://rubygems.org/downloads/rspec-support-%{V_rspec_support}.gem
 Source5:      http://rubygems.org/downloads/diff-lcs-%{V_diff_lcs}.gem
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ruby
-PreReq:       OpenPKG, openpkg >= 20100101, ruby
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ruby
+PreReq:       OpenPKG, openpkg >= 20160101, ruby
 
 %description
     These are Ruby extensions for test specifications.

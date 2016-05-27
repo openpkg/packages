@@ -38,8 +38,8 @@ Release:      20140326
 Source0:      http://archive.lbzip2.org/lbzip2-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     lbzip2 is a free, multi-threaded compression utility with support

@@ -43,8 +43,8 @@ Source0:      ftp://ftp.funet.fi/pub/unix/shells/tcsh/tcsh-%{V_base}.tar.gz
 Patch0:       tcsh.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     TCSH is an enhanced but completely compatible version of the

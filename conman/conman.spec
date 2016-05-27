@@ -40,8 +40,8 @@ Source1:      rc.conman
 Source2:      conman.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ConMan is a serial console management program designed to support a

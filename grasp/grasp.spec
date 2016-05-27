@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/grasp/grasp-%{V_v
 Source1:      grasp.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Grasp is a command line utility that allows you to search and

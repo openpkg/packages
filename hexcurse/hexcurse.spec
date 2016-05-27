@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 
 %description
      Hexcurse is a versatile ncurses-based hex editor written in C

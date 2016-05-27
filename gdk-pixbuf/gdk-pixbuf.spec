@@ -42,8 +42,8 @@ Release:      20151215
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pixbuf-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, png, jpeg, tiff
 PreReq:       glib, png, jpeg, tiff
 

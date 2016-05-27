@@ -38,8 +38,8 @@ Release:      20150117
 Source0:      http://ftp.gnu.org/gnu/a2ps/a2ps-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, psutils, flex, bison
-PreReq:       OpenPKG, openpkg >= 20140101, psutils
+BuildPreReq:  OpenPKG, openpkg >= 20160101, psutils, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101, psutils
 
 %description
     a2ps is an Any to PostScript filter. It started as a Text to

@@ -41,8 +41,8 @@ Source2:      rc.ez-ipupdate
 Patch0:       ez-ipupdate.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  getopt
 PreReq:       getopt
 

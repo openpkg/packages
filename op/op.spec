@@ -39,8 +39,8 @@ Source0:      https://github.com/dagwieers/op/archive/%{version}.tar.gz
 Source1:      op.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The op(1) tool provides a flexible means for system administrators

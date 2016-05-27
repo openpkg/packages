@@ -39,8 +39,8 @@ Source0:      http://tmake.googlecode.com/files/tmake-%{version}-src.tar.gz
 Patch0:       tmake.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lua
 PreReq:       lua
 

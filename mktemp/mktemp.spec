@@ -38,8 +38,8 @@ Release:      20100426
 Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Mktemp is a small program to allow safe temporary file creation from

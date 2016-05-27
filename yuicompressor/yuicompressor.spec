@@ -40,8 +40,8 @@ Source1:      yuicompressor.sh
 Patch0:       yuicompressor.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     The YUI Compressor is a JavaScript and CSS minifier designed to be

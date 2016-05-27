@@ -38,8 +38,8 @@ Release:      20140804
 Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     Flawfinder is a program that examines C language source codes

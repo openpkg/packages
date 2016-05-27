@@ -38,8 +38,8 @@ Release:      20100225
 Source0:      http://download.sourceforge.net/mapson/mapson-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, getopt, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, getopt, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 
 %description
     mapSoN is a simple but effective Spam filter for Unix, that is

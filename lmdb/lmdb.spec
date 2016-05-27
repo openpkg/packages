@@ -38,8 +38,8 @@ Release:      20160227
 Source0:      https://github.com/LMDB/lmdb/archive/LMDB_%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LMDB is an ultra-fast, ultra-compact key-value embedded data store

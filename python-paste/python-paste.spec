@@ -46,8 +46,8 @@ Source1:      http://pypi.python.org/packages/source/P/PasteDeploy/PasteDeploy-%
 Source2:      http://pypi.python.org/packages/source/P/PasteScript/PasteScript-%{V_paste_script}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for Paste.

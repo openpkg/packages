@@ -39,8 +39,8 @@ Source0:      http://pwhois.org/dl/index.who?file=lft-%{version}.tar.gz
 Patch0:       lft.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap
 PreReq:       libpcap
 

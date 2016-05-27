@@ -50,8 +50,8 @@ Source1:      rc.cherokee
 Patch0:       cherokee.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre
 PreReq:       pcre
 %if "%{with_ssl}" == "yes"

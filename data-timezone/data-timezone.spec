@@ -38,8 +38,8 @@ Release:      20160419
 Source0:      http://www.iana.org/time-zones/repository/releases/tzdata%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This data collection packages provides data files from Arthur David

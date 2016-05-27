@@ -43,8 +43,8 @@ Source1:      apache-apreq.conf
 Patch0:       apache-apreq.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache
 PreReq:       apache
 %if "%{with_perl}" == "yes"

@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/umlspeed/umlspeed-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_java = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_java = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     UMLSpeed is a compiler for a C-style language of UML notation. It

@@ -48,8 +48,8 @@ Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Fast-%{V_perl}.tar
 Patch0:       gmime.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libiconv, zlib
 PreReq:       glib, libiconv, zlib
 %if "%{with_perl}" == "yes"

@@ -100,8 +100,8 @@ Source28:     http://www.cpan.org/authors/id/R/RP/RPKELLY/Getopt-Flex-%{V_getopt
 Source29:     http://www.cpan.org/authors/id/R/RJ/RJBS/Getopt-Long-Descriptive-%{V_getopt_long_descriptive}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-module, flex
 PreReq:       perl-util, perl-module, flex
 

@@ -39,8 +39,8 @@ Source0:      http://www.linux.it/~md/software/vacation_%{version}.tar.gz
 Patch0:       vacation.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 BuildPreReq:  db, db::with_compat = yes
 PreReq:       db, db::with_compat = yes
 

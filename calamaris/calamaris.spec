@@ -38,8 +38,8 @@ Release:      20150723
 Source0:      http://cord.de/sites/cord.de/files/calamaris/calamaris-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl, squid
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl, squid
 
 %description
     Calamaris parses the logfiles from Squid and generates a report.

@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/mdbtools/mdbtools-%{version}.tar.g
 Patch0:       mdbtools.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, ncurses, libiconv, gettext, glib
 PreReq:       readline, ncurses, libiconv, gettext, glib
 

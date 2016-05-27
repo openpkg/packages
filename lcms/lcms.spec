@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/lcms/lcms-%{V_lcms1}.tar.gz
 Source1:      http://download.sourceforge.net/lcms/lcms2-%{V_lcms2}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  jpeg, tiff, zlib
 PreReq:       jpeg, tiff, zlib
 

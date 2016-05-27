@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/pdcurses/PDCurses-%{version}.tar.g
 Patch0:       pdcurses.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PDCurses is a Public Domain Curses library Unix and X11,

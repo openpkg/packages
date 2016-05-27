@@ -70,8 +70,8 @@ Source7:      rc.asterisk
 Patch0:       asterisk.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, gcc, make, grep
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, gcc, make, grep
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt, gmime22
 PreReq:       zlib, curl, openssl, ncurses, speex, popt, gmime22
 %if "%{with_ogg}" == "yes"

@@ -39,8 +39,8 @@ Source0:      http://www.libsrs2.org/srs/libsrs2-%{version}.tar.gz
 Patch0:       libsrs2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libsrs2 implements the Sender Rewriting Scheme (SRS), a part of the

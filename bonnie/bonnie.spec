@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/bonnie/bonnie-%{v
 Patch0:       bonnie.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Bonnie tests the speed of file I/O using standard C library calls.

@@ -39,8 +39,8 @@ Source0:      http://cairographics.org/releases/cairomm-%{version}.tar.gz
 Patch0:       cairomm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  cairo >= 1.6.0, libsigcxx >= 2.0
 PreReq:       cairo >= 1.6.0, libsigcxx >= 2.0
 

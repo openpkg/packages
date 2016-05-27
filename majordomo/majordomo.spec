@@ -40,8 +40,8 @@ Source1:      users.config
 Patch0:       majordomo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, bash, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, bash, MTA
 BuildPreReq:  perl, perl-perl4
 PreReq:       perl, perl-perl4
 

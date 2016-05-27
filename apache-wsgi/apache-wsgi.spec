@@ -39,8 +39,8 @@ Source0:      http://modwsgi.googlecode.com/files/mod_wsgi-%{version}.tar.gz
 Source1:      apache-wsgi.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, python
 PreReq:       apache, python
 

@@ -38,8 +38,8 @@ Release:      20130116
 Source0:      http://www.routemeister.net/projects/sipcalc/files/sipcalc-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     SipCalc is an IP subnet calculator.

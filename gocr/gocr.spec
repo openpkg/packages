@@ -39,8 +39,8 @@ Source0:      http://www-e.uni-magdeburg.de/jschulen/ocr/gocr-%{version}.tar.gz
 Patch0:       gocr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, netpbm, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, netpbm
+BuildPreReq:  OpenPKG, openpkg >= 20160101, netpbm, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, netpbm
 
 %description
     GOCR, also known as JOCR, is an optical character recognition

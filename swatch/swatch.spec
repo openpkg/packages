@@ -40,8 +40,8 @@ Release:      20080704
 Source0:      http://download.sourceforge.net/swatch/swatch-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-time, perl-parse
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-time, perl-parse
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-time, perl-parse
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-time, perl-parse
 
 %description
     Swatch is a logfile watching utility, designed to monitor system

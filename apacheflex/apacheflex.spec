@@ -38,8 +38,8 @@ Release:      20160112
 Source0:      http://www.us.apache.org/dist/flex/%{version}/binaries/apache-flex-sdk-%{version}-bin.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     This is the Adobe Flash/Flex SDK for developing Flash/Flex

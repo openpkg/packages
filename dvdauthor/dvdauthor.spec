@@ -38,8 +38,8 @@ Release:      20120824
 Source0:      http://download.sourceforge.net/dvdauthor/dvdauthor-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  freetype, imagemagick, libxml, libiconv, libdvdread, libdvdcss, getopt
 PreReq:       freetype, imagemagick, libxml, libiconv, libdvdread, libdvdcss, getopt
 

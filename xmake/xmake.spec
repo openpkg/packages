@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, gcc
 
 %description
     xmake is simliar to other make's out there, but is specifically designed

@@ -42,8 +42,8 @@ Release:      20090830
 Source0:      http://download.sourceforge.net/sevenzip/7z%{V_sdk}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Simple command line implementation of LZMA compression algorithm.

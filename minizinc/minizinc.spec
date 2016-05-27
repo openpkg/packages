@@ -38,8 +38,8 @@ Release:      20141006
 Source0:      http://www.minizinc.org/downloads/release-%{version}/minizinc-%{version}-i686-pc-linux-gnu.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, mercury, gcc
-PreReq:       OpenPKG, openpkg >= 20120101, gecode
+BuildPreReq:  OpenPKG, openpkg >= 20160101, mercury, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, gecode
 
 %description
      MiniZinc is a medium-level constraint modelling language. It is

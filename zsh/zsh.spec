@@ -43,8 +43,8 @@ Source1:      zsh-wrapper.c
 Patch0:       zsh.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Zsh is a shell designed for interactive use, although it is also a

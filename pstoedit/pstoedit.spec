@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/pstoedit/pstoedit-%{version}.tar.g
 Patch0:       pstoedit.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ghostscript, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ghostscript, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, ghostscript
 BuildPreReq:  png, zlib, libemf, libming, plotutils
 PreReq:       png, zlib, libemf, libming, plotutils
 

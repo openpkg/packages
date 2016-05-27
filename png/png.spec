@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/sourceforge/libpng/libpng-%{versi
 Patch0:       png.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 

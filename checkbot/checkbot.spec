@@ -38,8 +38,8 @@ Release:      20081015
 Source0:      http://degraaff.org/checkbot/checkbot-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-net, perl-www, perl-xml, perl-mail, perl-crypto, perl-time, perl-ssl
 PreReq:       perl, perl-net, perl-www, perl-xml, perl-mail, perl-crypto, perl-time, perl-ssl
 

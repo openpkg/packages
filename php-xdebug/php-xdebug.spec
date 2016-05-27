@@ -46,8 +46,8 @@ Release:      20160227
 Source0:      http://xdebug.org/files/xdebug-%{V_tarball}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  php
 PreReq:       php
 %if "%{with_apache}" == "yes"

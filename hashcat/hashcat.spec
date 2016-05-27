@@ -39,8 +39,8 @@ Source0:      https://github.com/hashcat/hashcat/archive/%{version}.tar.gz
 Patch0:       hashcat.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Hashcat is an advanced CPU-based password recovery utility,

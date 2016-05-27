@@ -38,8 +38,8 @@ Release:      20120713
 Source0:      http://download.sourceforge.net/wvware/wv-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, tetex
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, tetex
 BuildPreReq:  imagemagick, zlib, png, libwmf, glib, libxml, libiconv
 PreReq:       imagemagick, zlib, png, libwmf, glib, libxml, libiconv
 

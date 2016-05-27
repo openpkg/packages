@@ -42,8 +42,8 @@ Source3:      http://llvm.org/releases/%{version}/libcxx-%{version}.src.tar.xz
 Patch0:       llvm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libexecinfo
 PreReq:       libexecinfo
 

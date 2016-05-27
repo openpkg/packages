@@ -55,8 +55,8 @@ Source4:      fsl.flowtools
 Patch0:       flowtools.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"

@@ -40,8 +40,8 @@ Source1:      mldonkey.sh
 Source2:      mldonkeyrc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ocaml, gd, png, jpeg
 PreReq:       ocaml, gd, png, jpeg
 

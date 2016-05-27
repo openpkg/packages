@@ -39,8 +39,8 @@ Source0:      http://blitiri.com.ar/p/libjio/files/%{version}/libjio-%{version}.
 Patch0:       libjio.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libjio is a user-space C library to do journaled,

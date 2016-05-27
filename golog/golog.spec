@@ -42,8 +42,8 @@ Release:      20160306
 Source0:      http://download.openpkg.org/components/versioned/golog/golog-%{V_golog_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Golog is a Prolog interpreter, written in Go, with aspirations to be

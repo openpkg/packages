@@ -38,8 +38,8 @@ Release:      20160225
 Source0:      http://znc.in/releases/znc-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, zlib, icu
 PreReq:       openssl, zlib, icu
 

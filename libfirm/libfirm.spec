@@ -38,8 +38,8 @@ Release:      20121122
 Source0:      http://download.sourceforge.net/libfirm/libfirm-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libFirm is a C library implementing the Firm low-level intermediate

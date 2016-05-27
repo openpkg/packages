@@ -46,8 +46,8 @@ Source2:      joomla-apache.conf
 Source3:      rc.joomla
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes

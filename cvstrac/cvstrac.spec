@@ -45,8 +45,8 @@ Source1:      cvstrac.cgi
 Patch0:       cvstrac.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_cvs}" == "yes"
 PreReq:       cvs, rcs
 %endif

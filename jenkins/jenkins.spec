@@ -40,8 +40,8 @@ Source1:      jenkins-cli.sh
 Source2:      rc.jenkins
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Jenkins is an extendable Open Source Continuous Integration server.

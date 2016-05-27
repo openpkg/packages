@@ -46,8 +46,8 @@ Source3:      pwmd.cfg
 Patch0:       pwmd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pinentry, apg, pkgconfig, automake, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101, pinentry
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pinentry, apg, pkgconfig, automake, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101, pinentry
 BuildPreReq:  glib, gcrypt, libassuan, gpg-error, libxml, zlib
 PreReq:       glib, gcrypt, libassuan, gpg-error, libxml, zlib
 

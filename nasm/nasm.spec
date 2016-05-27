@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/nasm/nasm-%{version}.tar.bz2
 Patch0:       nasm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     NASM is an 80x86 assembler designed for portability and modularity.

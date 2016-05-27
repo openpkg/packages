@@ -45,8 +45,8 @@ Source1:      http://www.htmlhelp.com/tools/validator/src/lq-sp-%{V_lq_sp}.tar.g
 Source2:      http://www.htmlhelp.com/tools/validator/src/wdg-sgml-lib-%{V_wdg_sgml_lib}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, m4, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, m4, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-www
 
 %description
     The Web Design Group HTMLHelp.com Offline Validator checks the

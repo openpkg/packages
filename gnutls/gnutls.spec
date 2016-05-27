@@ -46,8 +46,8 @@ Source0:      ftp://ftp.gnutls.org/gcrypt/gnutls/v%{V_base}/gnutls-%{version}.ta
 Patch0:       gnutls.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes

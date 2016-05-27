@@ -68,8 +68,8 @@ Source12:     http://www.cpan.org/authors/id/O/OM/OMEGA/PDF-Table-%{V_pdf_table}
 Source13:     http://www.cpan.org/authors/id/O/OT/OTTO/PDF-API3-%{V_pdf_api3}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-ds, perl-comp, perl-crypto
 PreReq:       perl-ds, perl-comp, perl-crypto
 

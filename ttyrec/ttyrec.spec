@@ -39,8 +39,8 @@ Source0:      http://0xcc.net/ttyrec/ttyrec-%{version}.tar.gz
 Patch0:       ttyrec.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Ttyrec is a tty recorder. Recorded data can be played back with the

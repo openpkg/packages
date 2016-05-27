@@ -44,8 +44,8 @@ Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
 Patch0:       cmake.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     CMake is an extensible, open-source system that manages the build

@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/gentle/gentle-%{v
 Patch0:       gentle.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Gentle is a modern toolkit for compiler writers and implementors

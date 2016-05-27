@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/tmplusplus/TMPlusPlus_%{version}_b
 Patch0:       tmpp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  expat
 PreReq:       expat
 

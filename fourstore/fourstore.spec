@@ -40,8 +40,8 @@ Source1:      rc.fourstore
 Patch0:       fourstore.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pkgconfig, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pkgconfig, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  redland, redland-raptor, redland-rasqal
 PreReq:       redland, redland-raptor, redland-rasqal
 BuildPreReq:  pcre, glib, libxml, libxslt, zlib, openssl, curl, libuuid

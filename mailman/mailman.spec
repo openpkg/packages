@@ -45,8 +45,8 @@ Source4:      rc.mailman
 Patch0:       mailman.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python, MTA
 
 %description
     Mailman is software to help manage email discussion lists, much

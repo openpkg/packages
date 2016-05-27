@@ -38,8 +38,8 @@ Release:      20120713
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, libiconv, glib
 PreReq:       libxml, libiconv, glib
 

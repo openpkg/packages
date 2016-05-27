@@ -42,8 +42,8 @@ Source0:      http://ftp.gnu.org/gnu/shtool/shtool-%{version}.tar.gz
 Patch0:       shtool.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_shtoolize}" == "yes"
 PreReq:       perl
 %endif

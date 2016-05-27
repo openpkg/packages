@@ -43,8 +43,8 @@ Source0:      http://pgfoundry.org/frs/download.php/%{V_pgfouine_dir}/pgfouine-%
 Patch0:       pgfouine.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       php, php::with_gd = yes
 
 %description

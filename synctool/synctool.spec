@@ -39,8 +39,8 @@ Source0:      http://www.heiho.net/synctool/synctool-%{version}.tar.gz
 Source1:      synctool.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     SyncTool is a tool that can help you administer your cluster of

@@ -44,8 +44,8 @@ Source0:      http://download.mono-project.com/sources/mono/mono-%{V_dist}.tar.b
 Patch0:       mono.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig, perl, bison, make, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, perl, bison, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, glib::with_threads = yes, gc, gc::with_threads = yes
 PreReq:       glib, glib::with_threads = yes, gc, gc::with_threads = yes
 Conflicts:    pnet

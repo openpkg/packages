@@ -39,8 +39,8 @@ Source0:      http://www.canonware.com/download/jemalloc/jemalloc-%{version}.tar
 Patch0:       jemalloc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     jemalloc is a general purpose malloc(3) implementation that

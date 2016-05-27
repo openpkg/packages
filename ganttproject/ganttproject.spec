@@ -40,8 +40,8 @@ Source1:      http://svn.weird-birds.org/wbc/gan2svg/gan2svg.xsl
 Patch0:       ganttproject.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     The ganttproject is a project management tool with a comfortable GUI

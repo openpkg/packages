@@ -45,8 +45,8 @@ Source3:      rc.petidomo
 Patch0:       petidomo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, perl
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex, perl
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

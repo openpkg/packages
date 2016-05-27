@@ -44,8 +44,8 @@ Source2:      fsl.arpd
 Patch0:       arpd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libdnet, libpcap, libevent, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101, libdnet, libpcap, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libdnet, libpcap, libevent, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

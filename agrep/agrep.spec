@@ -44,8 +44,8 @@ Source1:      agrep.1
 Patch0:       agrep.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Fast searching files for a string or regular expression, with

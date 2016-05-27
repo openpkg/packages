@@ -38,8 +38,8 @@ Release:      20100110
 Source0:      http://www.kite-language.org/files/microregex-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     microregex is a lightweight regular expression library written in

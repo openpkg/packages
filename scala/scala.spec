@@ -43,8 +43,8 @@ Source0:      http://www.scala-lang.org/files/archive/scala-%{V_dist}.tgz
 Source1:      scala.c
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Scala is a general purpose programming language, which is running on

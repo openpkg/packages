@@ -38,8 +38,8 @@ Release:      20080211
 Source0:      ftp://ftp.ossp.org/pkg/lib/ex/ex-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     OSSP ex is a small ISO-C++ style exception handling library for

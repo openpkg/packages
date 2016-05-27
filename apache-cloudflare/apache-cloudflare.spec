@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/cloudflare/cloudf
 Source1:      apache-cloudflare.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr
 PreReq:       apache, apr
 

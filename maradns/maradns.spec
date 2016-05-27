@@ -47,8 +47,8 @@ Source1:      rc.maradns
 Source2:      mararc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MaraDNS is a secure, full-featured and easy to use Domain Name

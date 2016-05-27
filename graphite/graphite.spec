@@ -38,8 +38,8 @@ Release:      20100108
 Source0:      http://download.sourceforge.net/silgraphite/silgraphite-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Graphite is a smart font system consists of an engine, and

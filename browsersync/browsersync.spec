@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/browsersync/brows
 Source1:      browsersync.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node, npm
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node, npm
 
 %description
     BrowserSync keeps multiple browsers and devices in sync when

@@ -39,8 +39,8 @@ Source0:      http://download.rsyslog.com/librelp/librelp-%{version}.tar.gz
 Patch0:       librelp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     librelp is an easy to use C library for the RELP protocol. RELP

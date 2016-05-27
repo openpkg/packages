@@ -45,8 +45,8 @@ Source6:      http://www.freebsd.org/cgi/cvsweb.cgi/~checkout~/src/share/dict/pr
 Source7:      Makefile
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101, make
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101, make
 
 %description
     CrackLib is a library which may be used in a "passwd"-like program.

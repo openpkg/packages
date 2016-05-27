@@ -38,8 +38,8 @@ Release:      20140924
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libxml, openssl, zlib, libiconv
-PreReq:       OpenPKG, openpkg >= 20100101, libxml, openssl, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libxml, openssl, zlib, libiconv
+PreReq:       OpenPKG, openpkg >= 20160101, libxml, openssl, zlib, libiconv
 
 %description
     NEON is an HTTP and WebDAV client library with a C interface.

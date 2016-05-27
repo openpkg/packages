@@ -211,8 +211,8 @@ Source105:    kwiki-spamwhitelist.pm
 Patch0:       kwiki.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, perl, apache, rcs
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, perl, apache, rcs
 BuildPreReq:  perl-sys >= %{V_perl}-20050121, perl-parse >= %{V_perl}-20050131
 PreReq:       perl-sys >= %{V_perl}-20050121, perl-parse >= %{V_perl}-20050131
 BuildPreReq:  perl-text, perl-mail, perl-vcs, perl-gd, perl-xml

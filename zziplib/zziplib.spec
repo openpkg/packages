@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2
 Patch0:       zziplib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The zziplib library is intentionally lightweight, it offers the

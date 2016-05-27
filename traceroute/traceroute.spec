@@ -39,8 +39,8 @@ Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz
 Patch0:       traceroute.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The Internet is a large and complex aggregation of network hardware,

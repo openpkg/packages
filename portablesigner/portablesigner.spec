@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/portablesigner/PortableSigner-Gene
 Source1:      portablesigner.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     PortableSigner is a portable, X.509 certificate based, signing

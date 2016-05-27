@@ -39,8 +39,8 @@ Source0:      http://download.augeas.net/augeas-%{version}.tar.gz
 Patch0:       augeas.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison, flex, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, bison, flex, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, ncurses, libxml
 PreReq:       readline, ncurses, libxml
 

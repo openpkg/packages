@@ -41,8 +41,8 @@ Source2:      cvsyncd.conf
 Source3:      rc.cvsync
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 

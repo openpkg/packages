@@ -44,8 +44,8 @@ Source0:      http://moarvm.com/releases/MoarVM-%{V_dist}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  parrot >= 7.0.0
 PreReq:       parrot >= 7.0.0
 AutoReq:      no

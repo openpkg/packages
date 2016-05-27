@@ -41,8 +41,8 @@ Source2:      haxe.vim
 Patch0:       haxe.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     haXe (pronounced as hex) is a multi-platform programming language,

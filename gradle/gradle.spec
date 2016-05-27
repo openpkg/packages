@@ -43,8 +43,8 @@ Source0:      http://services.gradle.org/distributions/gradle-%{V_dist}-bin.zip
 Source1:      gradle.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Gradle is a modern build system which provides: a very flexible

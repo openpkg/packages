@@ -38,8 +38,8 @@ Release:      20160318
 Source0:      http://ftp.gnu.org/gnu/ddrescue/ddrescue-%{version}.tar.lz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make, lzip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make, lzip
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU ddrescue is a data recovery tool. It copies data from one file

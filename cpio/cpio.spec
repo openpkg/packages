@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/cpio/cpio-%{version}.tar.gz
 Patch0:       cpio.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, texinfo
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     CPIO copies files into or out of a CPIO or TAR archive, which is a

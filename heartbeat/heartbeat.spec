@@ -45,8 +45,8 @@ Source4:      rc.heartbeat
 Patch0:       heartbeat.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, python, pkgconfig, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, perl, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, python, pkgconfig, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, perl, python
 BuildPreReq:  libnet, libxml, uuid, glib, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
 PreReq:       libnet, libxml, uuid, glib, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
 

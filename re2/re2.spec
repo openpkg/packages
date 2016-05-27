@@ -38,8 +38,8 @@ Release:      20110305
 Source0:      http://download.openpkg.org/components/versioned/re2/re2-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     RE2 is Google's fast, safe, thread-friendly alternative to

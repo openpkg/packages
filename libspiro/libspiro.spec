@@ -39,8 +39,8 @@ Source0:      https://github.com/fontforge/libspiro/archive/%{version}.tar.gz
 Patch0:       libspiro.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, automake, autoconf, libtool
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Spiro simplifies the drawing of beautiful curves. Using Bézier

@@ -38,8 +38,8 @@ Release:      20150112
 Source0:      http://www.chiark.greenend.org.uk/~sgtatham/ipbt/ipbt-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 

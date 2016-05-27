@@ -40,8 +40,8 @@ Source1:      rc.distcc
 Patch0:       distcc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     distcc is a program to distribute builds of C, C++, Objective C or

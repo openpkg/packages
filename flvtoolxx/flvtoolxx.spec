@@ -39,8 +39,8 @@ Source0:      http://mirror.facebook.net/facebook/flvtool++/flvtool++-%{version}
 Patch0:       flvtoolxx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, scons, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, scons, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost
 PreReq:       boost
 

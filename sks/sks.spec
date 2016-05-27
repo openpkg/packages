@@ -45,8 +45,8 @@ Source6:      sks.txt
 Patch0:       sks.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml, gcc, make, perl
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml, gcc, make, perl
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 BuildPreReq:  db
 PreReq:       db
 

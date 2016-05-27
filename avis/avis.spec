@@ -47,8 +47,8 @@ Source2:      http://download.sourceforge.net/avis/avis-client-%{V_avis_client_c
 Source3:      rc.avis
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Avis is a multicast event bus. It provides a fast, publish/subscribe

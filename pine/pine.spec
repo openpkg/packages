@@ -49,8 +49,8 @@ Source1:      pine.conf.fixed
 Source2:      pine.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, MTA, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl

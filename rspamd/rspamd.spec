@@ -44,8 +44,8 @@ Source0:      http://bitbucket.org/vstakhov/rspamd/downloads/rspamd-%{V_dist}.ta
 Patch0:       rspamd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cmake, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, cmake, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lua, pcre, glib, gmime, libevent, libjudy
 PreReq:       lua, pcre, glib, gmime, libevent, libjudy
 

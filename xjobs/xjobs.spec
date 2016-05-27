@@ -39,8 +39,8 @@ Source0:      http://www.maier-komor.de/xjobs/xjobs-%{version}.tgz
 Patch0:       xjobs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     xjobs reads job descriptions line by line and executes them in

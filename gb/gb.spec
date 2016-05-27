@@ -42,8 +42,8 @@ Release:      20160514
 Source0:      http://download.openpkg.org/components/versioned/gb/gb-%{V_gb_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     A project based build tool for the Go programming language.

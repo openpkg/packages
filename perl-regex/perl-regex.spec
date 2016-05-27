@@ -89,8 +89,8 @@ Source18:     http://www.cpan.org/authors/id/D/DC/DCONWAY/Regexp-Grammars-%{V_re
 Patch0:       perl-regex.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-module
 PreReq:       perl-module
 %if "%{with_pcre}" == "yes"

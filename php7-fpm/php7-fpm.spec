@@ -131,8 +131,8 @@ Source3:      rc.php-fpm
 Patch0:       php7-fpm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre
 PreReq:       pcre
 %if "%{with_sqlite}" == "yes"

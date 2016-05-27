@@ -39,8 +39,8 @@ Source0:      http://www.phpcompiler.org/src/archive/phc-%{version}.tar.bz2
 Patch0:       phc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     phc is an open source compiler for PHP with support for plugins. In

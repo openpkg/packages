@@ -37,8 +37,8 @@ Release:      20140510
 #   list of sources
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, cufon, fonts-free
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cufon, fonts-free
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This packages provides a few free fonts in Cufon format.

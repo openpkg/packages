@@ -38,8 +38,8 @@ Release:      20160330
 Source0:      ftp://sources.redhat.com/pub/newlib/newlib-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Newlib is a C library intended for use on embedded systems. It is

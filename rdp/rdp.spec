@@ -42,8 +42,8 @@ Release:      20080101
 Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     RDP compiles attributed LL(1) grammars decorated with C-language

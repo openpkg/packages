@@ -39,8 +39,8 @@ Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
 Patch0:       max.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, gcc, perl, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison, gcc, perl, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MAX (Münchner Attributierungssystem für Unix) is a tool for

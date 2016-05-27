@@ -38,8 +38,8 @@ Release:      20121024
 Source0:      http://download.sourceforge.net/md5deep/md5deep-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     md5deep is a set of programs to compute and compare MD5, SHA-1,

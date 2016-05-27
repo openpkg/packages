@@ -81,8 +81,8 @@ Source19:     http://www.cpan.org/authors/id/C/CA/CADE/Time-Progress-%{V_time_pr
 Patch0:       perl-time.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-ds, perl-stats, perl-module
 PreReq:       perl-util, perl-ds, perl-stats, perl-module
 

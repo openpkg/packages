@@ -46,8 +46,8 @@ Source0:      http://download.sourceforge.net/ss5/ss5-%{V_dist}.tar.gz
 Patch0:       ss5.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 

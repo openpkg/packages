@@ -40,8 +40,8 @@ Source1:      popt.pc
 Patch0:       popt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     POPT is a command line option parsing library, similar to getopt(3).

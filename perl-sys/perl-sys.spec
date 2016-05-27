@@ -124,8 +124,8 @@ Source39:     http://www.cpan.org/authors/id/P/PL/PLICEASE/File-Which-%{V_file_w
 Patch0:       perl-sys.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-time, perl-term
 PreReq:       perl-util, perl-time, perl-term
 %if "%{with_pam}" == "yes"

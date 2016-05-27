@@ -44,8 +44,8 @@ Source1:      apache-xslt.conf
 Patch0:       apache-xslt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr, libxml, libxslt, pcre
 PreReq:       apache, apr, libxml, libxslt, pcre
 

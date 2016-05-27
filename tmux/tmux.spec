@@ -42,8 +42,8 @@ Source3:      tmux-session.1
 Patch0:       tmux.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libevent, ncurses
 PreReq:       libevent, ncurses
 

@@ -40,8 +40,8 @@ Source1:      sgmlcatalog
 Source2:      catalog2xml
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bash
-PreReq:       OpenPKG, openpkg >= 20100101, bash, sed
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bash
+PreReq:       OpenPKG, openpkg >= 20160101, bash, sed
 
 %description
     This is a meta-package which provides a useful mini-framework for

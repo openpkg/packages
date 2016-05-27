@@ -52,8 +52,8 @@ Source5:      fsl.gated
 Patch0:       gated.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

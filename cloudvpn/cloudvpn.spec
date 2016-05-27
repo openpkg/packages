@@ -42,8 +42,8 @@ Source0:      http://www.e-x-a.org/releases/cloudvpn-%{version}.tar.bz2
 Patch0:       cloudvpn.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, automake, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gcrypt, gnutls
 PreReq:       gcrypt, gnutls
 

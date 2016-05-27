@@ -43,8 +43,8 @@ Source1:      hosts.allow
 Patch0:       tcpwrappers.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The TCP Wrappers package allows you to monitor and filter incoming

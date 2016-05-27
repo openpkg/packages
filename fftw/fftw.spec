@@ -38,8 +38,8 @@ Release:      20140317
 Source0:      http://www.fftw.org/fftw-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     FFTW is a C library for computing the discrete Fourier transform

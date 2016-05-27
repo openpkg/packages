@@ -50,8 +50,8 @@ Source6:      ratbox-resv.conf
 Patch0:       ratbox.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, bison, flex, flex::with_old = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex, flex::with_old = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, zlib, sqlite
 PreReq:       openssl, zlib, sqlite
 

@@ -39,8 +39,8 @@ Source0:      http://mahon.cwx.net/sources/ee-%{version}.src.tgz
 Patch0:       ee.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     EE is a an easy to use text editor. Intended to be usable with

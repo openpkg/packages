@@ -64,8 +64,8 @@ Source10:     http://www.cpan.org/authors/id/N/NK/NKH/Spreadsheet-Perl-%{V_sprea
 Source11:     http://www.cpan.org/authors/id/T/TM/TMTM/Spreadsheet-Engine-%{V_spreadsheet_engine}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-parse, perl-util, perl-term, perl-devel, perl-text
 PreReq:       perl-parse, perl-util, perl-term, perl-devel, perl-text
 

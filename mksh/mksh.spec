@@ -38,8 +38,8 @@ Release:      20160405
 Source0:      http://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MirBSD Korn Shell (mksh) is an actively developed successor of pdksh

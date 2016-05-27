@@ -46,8 +46,8 @@ Source3:      fsl.flowd
 Patch0:       flowd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, byacc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, byacc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

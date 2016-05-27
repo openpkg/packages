@@ -44,8 +44,8 @@ Source1:      node-inspector.sh
 Source2:      node-debugger.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     This is a variant of Google Chrome's Web Inspector for debugging

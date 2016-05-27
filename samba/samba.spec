@@ -55,8 +55,8 @@ Source3:      rc.samba
 Patch0:       samba.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, popt, perl
 PreReq:       openssl, popt, perl
 %if "%{with_pam}" == "yes"

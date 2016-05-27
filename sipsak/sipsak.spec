@@ -44,8 +44,8 @@ Source0:      http://download.berlios.de/sipsak/sipsak-%{V_dist}.tar.gz
 Patch0:       sipsak.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, getopt, ruli, liboop
 PreReq:       openssl, getopt, ruli, liboop
 

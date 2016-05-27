@@ -39,8 +39,8 @@ Source0:      http://rzip.samba.org/ftp/rzip/rzip-%{version}.tar.gz
 Patch0:       rzip.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bzip2
-PreReq:       OpenPKG, openpkg >= 20100101, bzip2
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bzip2
+PreReq:       OpenPKG, openpkg >= 20160101, bzip2
 
 %description
     RZIP is a compression program, similar in functionality to GZIP

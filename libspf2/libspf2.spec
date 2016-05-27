@@ -39,8 +39,8 @@ Source0:      http://www.libspf2.org/spf/libspf2-%{version}.tar.gz
 Patch0:       libspf2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libspf2 implements the Sender Policy Framework (SPF), a part of

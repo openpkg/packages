@@ -42,8 +42,8 @@ Source0:      http://nodejs.org/download/release/v%{version}/node-v%{version}.ta
 Patch0:       node012.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, python
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, libexecinfo, zlib
 PreReq:       openssl, libexecinfo, zlib
 %if "%{with_node}" == "yes"

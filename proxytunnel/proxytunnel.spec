@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/proxytunnel/proxytunnel-%{version}
 Patch0:       proxytunnel.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 

@@ -91,8 +91,8 @@ Source14:     rc.proftpd
 Patch0:       proftpd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, getopt
 PreReq:       ncurses, getopt
 %if "%{with_mysql}" == "yes"

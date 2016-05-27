@@ -38,8 +38,8 @@ Release:      20141005
 Source0:      http://ftp.gnu.org/gnu/direvent/direvent-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv
 PreReq:       libiconv
 

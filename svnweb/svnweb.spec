@@ -41,8 +41,8 @@ Source2:      svnweb.yaml
 Patch0:       svnweb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-parse, perl-text, perl-mail, perl-locale, perl-time, perl-util, perl-ds, perl-www, perl-template
 PreReq:       perl, perl-parse, perl-text, perl-mail, perl-locale, perl-time, perl-util, perl-ds, perl-www, perl-template
 BuildPreReq:  yaml, yaml::with_perl = yes

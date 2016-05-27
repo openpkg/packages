@@ -39,8 +39,8 @@ Source0:      http://www.webta.org/apachetop/apachetop-%{version}.tar.gz
 Patch0:       apachetop.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, readline, pcre, adns
 PreReq:       ncurses, readline, pcre, adns
 

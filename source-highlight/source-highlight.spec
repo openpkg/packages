@@ -38,8 +38,8 @@ Release:      20150331
 Source0:      http://ftp.gnu.org/gnu/src-highlite/source-highlight-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost
 PreReq:       boost
 

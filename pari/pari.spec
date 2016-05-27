@@ -48,8 +48,8 @@ Source1:      http://www.cpan.org/modules/by-module/Math/Math-Pari-%{V_perl}.tar
 Patch0:       pari.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gmp, readline, ncurses
 PreReq:       gmp, readline, ncurses
 %if "%{with_perl}" == "yes"

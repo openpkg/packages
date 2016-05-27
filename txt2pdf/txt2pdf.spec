@@ -38,8 +38,8 @@ Release:      20100106
 Source0:      http://download.openpkg.org/components/versioned/txt2pdf/txt2pdf-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     txt2pdf is a very flexible conversion program which allows you to

@@ -38,8 +38,8 @@ Release:      20081113
 Source0:      http://www.xmailserver.org/libxdiff-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The LibXDiff library implements basic and yet complete

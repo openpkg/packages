@@ -38,8 +38,8 @@ Release:      20091101
 Source0:      http://www.mr511.de/software/libelf-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LibELF lets you read, modify or create ELF object format files in

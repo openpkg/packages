@@ -39,8 +39,8 @@ Source0:      http://www.oligem.com/dim/dim-%{version}.tgz
 Patch0:       dim.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, diffutils, netcat
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, diffutils, netcat
 
 %description
     Dim is a light and powerful distributed versioning tool. Similar in

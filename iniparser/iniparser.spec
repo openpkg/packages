@@ -38,8 +38,8 @@ Release:      20160327
 Source0:      http://ndevilla.free.fr/iniparser/iniparser-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     INIparser is a stand-alone parsing library for INI format files.

@@ -45,8 +45,8 @@ Source3:      milter-smc.conf
 Patch0:       milter-smc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  milter, openssl, libspf2
 PreReq:       milter, openssl, libspf2
 %if "%{with_fsl}" == "yes"

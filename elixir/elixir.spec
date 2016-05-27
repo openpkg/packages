@@ -39,8 +39,8 @@ Source0:      https://github.com/elixir-lang/elixir/archive/v%{version}.tar.gz
 Patch0:       elixir.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  erlang
 PreReq:       erlang
 

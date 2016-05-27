@@ -38,8 +38,8 @@ Release:      20150323
 Source0:      http://www.cabextract.org.uk/cabextract-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Cabextract is an extraction tool for Microsoft cabinet (.CAB) files.

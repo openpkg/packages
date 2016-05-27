@@ -44,8 +44,8 @@ Release:      20111211
 Source0:      https://hg.rhodecode.org/rhodecode/archive/%{V_rhodecode_hash}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  python-setup
 BuildPreReq:  python-paste, python-db, python-db::with_sqlite = yes
 PreReq:       python-paste, python-db, python-db::with_sqlite = yes

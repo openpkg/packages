@@ -39,8 +39,8 @@ Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
 Patch0:       bsdiff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bzip2, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, bzip2
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bzip2, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, bzip2
 
 %description
     bsdiff and bspatch are tools for building and applying patches to

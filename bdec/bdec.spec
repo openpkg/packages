@@ -38,8 +38,8 @@ Release:      20140830
 Source0:      http://www.protocollogic.com/files/bdec-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     bdec is a set of tools for decoding binary files given an XML

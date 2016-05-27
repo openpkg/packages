@@ -43,8 +43,8 @@ Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}.t
 Patch0:       hdf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 

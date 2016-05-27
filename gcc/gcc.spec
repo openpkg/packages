@@ -57,8 +57,8 @@ Patch0:       gcc.patch
 #   build information
 #   (actually also likes "flex", "bison" and "texinfo", but is able
 #   to build without it -- which is also important for bootstrapping)
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14

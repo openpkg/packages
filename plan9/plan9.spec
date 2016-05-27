@@ -40,8 +40,8 @@ Source1:      plan9.sh
 Patch0:       plan9.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Plan 9 from User Space (aka plan9port) is a port of many Plan 9

@@ -46,8 +46,8 @@ Source0:      http://pecl.php.net/get/memcache-%{V_memcache}.tgz
 Source1:      http://pecl.php.net/get/memcached-%{V_memcached}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  php, php::with_session = yes, php::with_zlib = yes
 PreReq:       php, php::with_session = yes, php::with_zlib = yes
 BuildPreReq:  memcached

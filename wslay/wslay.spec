@@ -39,8 +39,8 @@ Source0:      https://github.com/tatsuhiro-t/wslay/archive/release-%{version}.ta
 Patch0:       wslay.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, automake, autoconf, libtool
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Wslay is a WebSocket library written in C. It implements the

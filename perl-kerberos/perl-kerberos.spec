@@ -51,8 +51,8 @@ Source4:      http://www.cpan.org/authors/id/S/SH/SHUQUE/Authen-Krb5Password-%{V
 Patch0:       perl-kerberos.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  kerberos
 PreReq:       kerberos
 

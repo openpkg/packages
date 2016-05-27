@@ -42,8 +42,8 @@ Release:      20160301
 Source0:      http://tar.goaccess.prosoftcorp.com/goaccess-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, glib, geoip
 PreReq:       ncurses, glib, geoip
 

@@ -46,8 +46,8 @@ Source4:      vip-down.sh
 Patch0:       ucarp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libpcap, libiconv
-PreReq:       OpenPKG, openpkg >= 20100101, libpcap, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libpcap, libiconv
+PreReq:       OpenPKG, openpkg >= 20160101, libpcap, libiconv
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

@@ -38,8 +38,8 @@ Release:      20080727
 Source0:      http://download.sourceforge.net/txt2tags/txt2tags-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     Txt2tags is a document generator. It reads a text file with minimal

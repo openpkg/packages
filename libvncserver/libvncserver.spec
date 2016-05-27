@@ -38,8 +38,8 @@ Release:      20120623
 Source0:      http://download.sourceforge.net/libvncserver/LibVNCServer-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, jpeg
 PreReq:       zlib, jpeg
 

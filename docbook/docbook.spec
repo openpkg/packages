@@ -60,8 +60,8 @@ Source9:      isoENTS.catalog
 Source10:     simple.catalog
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, sgml
-PreReq:       OpenPKG, openpkg >= 20100101, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, sgml
+PreReq:       OpenPKG, openpkg >= 20160101, sgml
 
 %description
     DocBook is a Document Type Description (DTD) for both XML and

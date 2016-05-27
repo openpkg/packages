@@ -46,8 +46,8 @@ Source2:      http://david.freetype.org/jam/ftjam-%{V_freetype}.tar.bz2
 Patch0:       jam.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Jam is a software build tool that makes building simple things

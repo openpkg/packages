@@ -40,8 +40,8 @@ Source1:      hgweb.cgi
 Source2:      hgweb.cfg
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python::with_bzip2 = yes
 PreReq:       python, python::with_bzip2 = yes
 

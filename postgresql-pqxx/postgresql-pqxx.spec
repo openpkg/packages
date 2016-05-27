@@ -39,8 +39,8 @@ Source0:      http://pqxx.org/download/software/libpqxx/libpqxx-%{version}.tar.g
 Patch0:       postgresql-pqxx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  postgresql
 PreReq:       postgresql
 

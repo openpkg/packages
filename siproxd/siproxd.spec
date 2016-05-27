@@ -45,8 +45,8 @@ Source3:      fsl.siproxd
 Patch0:       siproxd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  osip >= 3.0.0
 PreReq:       osip >= 3.0.0
 %if "%{with_fsl}" == "yes"

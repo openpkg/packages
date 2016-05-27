@@ -40,8 +40,8 @@ Source1:      newsyslog.conf
 Source2:      rc.newsyslog
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Newsyslog is a program that is scheduled to run periodically by

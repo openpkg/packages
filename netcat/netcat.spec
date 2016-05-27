@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/netcat/netcat-%{v
 Patch0:       netcat.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     A simple Unix utility which reads and writes data across network

@@ -52,8 +52,8 @@ Patch0:       cvs.patch
 Patch1:       cvs.patch.rse
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, patch, zlib
-PreReq:       OpenPKG, openpkg >= 20100101, perl, patch, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, patch, zlib
+PreReq:       OpenPKG, openpkg >= 20160101, perl, patch, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

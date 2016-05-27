@@ -42,8 +42,8 @@ Release:      20121129
 Source0:      http://download.sourceforge.net/sablecc/sablecc-%{V_dist}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     SableCC is a parser generator which generates fully featured

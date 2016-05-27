@@ -38,8 +38,8 @@ Release:      20150715
 Source0:      http://www.pcg-random.org/downloads/pcg-c-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PCG is a family of simple fast space-efficient statistically good

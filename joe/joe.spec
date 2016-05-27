@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/sourceforge/joe-editor/joe-%{vers
 Patch0:       joe.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, libiconv, libutf8
 PreReq:       ncurses, libiconv, libutf8
 

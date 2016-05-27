@@ -45,8 +45,8 @@ Source2:      serf.json
 Source3:      serf.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Serf is a decentralized solution for service discovery and

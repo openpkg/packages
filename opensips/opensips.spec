@@ -52,8 +52,8 @@ Source5:      opensips.schema-dbtext.txt
 Patch0:       opensips.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison, sed
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, flex, bison, sed
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre
 PreReq:       pcre
 %if "%{with_fsl}" == "yes"

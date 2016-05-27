@@ -43,8 +43,8 @@ Source1:      rc.clamav
 Patch0:       clamav.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, bzip2, pkgconfig, bc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bzip2, pkgconfig, bc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, bzip2, curl, gmp, libiconv, openssl
 PreReq:       zlib, bzip2, curl, gmp, libiconv, openssl
 %if "%{with_milter}" == "yes"

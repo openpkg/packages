@@ -39,8 +39,8 @@ Source0:      http://downloads.digium.com/pub/libiax/iax-%{version}.tar.gz
 Patch0:       asterisk-libiax.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, config
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  asterisk
 PreReq:       asterisk
 

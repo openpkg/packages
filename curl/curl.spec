@@ -55,8 +55,8 @@ Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
 Patch0:       curl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20140101, x509
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, x509
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl >= 0.9.7
 PreReq:       openssl >= 0.9.7

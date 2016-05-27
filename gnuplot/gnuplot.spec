@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
 Patch0:       gnuplot.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, png, zlib, readline, ncurses, texinfo
-PreReq:       OpenPKG, openpkg >= 20100101, png, zlib, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, png, zlib, readline, ncurses, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101, png, zlib, readline, ncurses
 
 %description
     Gnuplot is a command-driven interactive function plotting program.

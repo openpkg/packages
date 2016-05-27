@@ -52,8 +52,8 @@ Source3:      http://www.cpan.org/authors/id/N/NI/NICOLAW/RRD-Simple-%{V_rrd_sim
 Patch0:       rrdtool.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126, perl-module, intltool
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126, perl-module, intltool
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  png, zlib, freetype, pango, cairo, libxml
 PreReq:       png, zlib, freetype, pango, cairo, libxml
 %if "%{with_perl}" == "yes"

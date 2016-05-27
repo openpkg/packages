@@ -40,8 +40,8 @@ Source1:      http://devel.it.su.se/projects/CSP/cspguide.pdf
 Patch0:       csp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-term, perl-time, perl-sys
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-term, perl-time, perl-sys
 
 %description
     CSP is a Certificate Service Provider which allows running multiple

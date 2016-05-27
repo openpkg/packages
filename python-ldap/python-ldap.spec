@@ -42,8 +42,8 @@ Release:      20160305
 Source0:      http://pypi.python.org/packages/source/p/python-ldap/python-ldap-%{V_python_ldap}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, python-setup
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  openldap, sasl
 PreReq:       openldap, sasl
 

@@ -39,8 +39,8 @@ Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}.tar.gz
 Patch0:       mpack.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MPack is a packing and unpacking tool for MIME messages.

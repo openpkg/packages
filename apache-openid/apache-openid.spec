@@ -40,8 +40,8 @@ Source1:      apache-openid.conf
 Patch0:       apache-openid.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, autoconf, libtool, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apache, autoconf, libtool, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101, apache
 BuildPreReq:  libopkele, sqlite, pcre, curl, tidy
 PreReq:       libopkele, sqlite, pcre, curl, tidy
 

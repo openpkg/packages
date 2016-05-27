@@ -38,8 +38,8 @@ Release:      20160327
 Source0:      http://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     GNU GLOBAL is a source code tag system that works the same way

@@ -39,8 +39,8 @@ Source0:      pb4sd
 Source1:      rc.pb4sd
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-db, perl-sys
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-db, perl-sys, perl-net, POP
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-db, perl-sys
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-db, perl-sys, perl-net, POP
 
 %description
     pb4sd is a little daemon program which watches a POP/IMAP server's

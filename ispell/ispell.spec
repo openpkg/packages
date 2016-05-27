@@ -48,8 +48,8 @@ Source3:      http://download.openpkg.org/components/versioned/ispell/words-%{V_
 Patch0:       ispell.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, bison, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Ispell is a fast screen-oriented spelling checker that shows you

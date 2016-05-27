@@ -66,8 +66,8 @@ Source12:     http://www.cpan.org/modules/by-module/App/App-CLI-%{V_app_cli}.tar
 Patch0:       svk.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl-crypto, perl-vcs, perl-parse, perl-util, perl-text, perl-www, perl-time, perl-xml
 PreReq:       perl-crypto, perl-vcs, perl-parse, perl-util, perl-text, perl-www, perl-time, perl-xml
 BuildPreReq:  subversion-perl

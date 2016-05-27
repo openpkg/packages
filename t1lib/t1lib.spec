@@ -38,8 +38,8 @@ Release:      20120623
 Source0:      http://www.ibiblio.org/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     t1lib is a rasterizer library for Adobe Type 1 Fonts. It supports

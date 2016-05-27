@@ -38,8 +38,8 @@ Release:      20080530
 Source0:      http://www.math.nmsu.edu/~mleisher/Software/csets/csets-%{version}.tbz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gawk, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gawk, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The data-charset package provides character set data. It is a set

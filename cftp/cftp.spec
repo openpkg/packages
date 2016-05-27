@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.nih.at/cftp/cftp-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     CFTP is a full-screen interactive client for the FTP protocol.

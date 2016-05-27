@@ -67,8 +67,8 @@ Source3:      rc.mysql
 Patch0:       mysql51.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  zlib, readline, ncurses
 PreReq:       zlib, readline, ncurses
 %if "%{with_ssl}" == "yes"

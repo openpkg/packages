@@ -39,8 +39,8 @@ Source0:      http://p11-glue.freedesktop.org/releases/p11-kit-%{version}.tar.gz
 Patch0:       p11kit.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libtasn1
 PreReq:       libtasn1
 

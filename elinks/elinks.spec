@@ -44,8 +44,8 @@ Release:      20121031
 Source0:      http://elinks.cz/download/elinks-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  expat, zlib, bzip2, libiconv, libexecinfo
 PreReq:       expat, zlib, bzip2, libiconv, libexecinfo
 %if "%{with_ssl}" == "yes"

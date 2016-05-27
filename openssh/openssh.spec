@@ -76,8 +76,8 @@ Patch5:       openssh.patch.scpbindir
 Patch6:       http://download.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 %if "%{with_pam}" == "yes"

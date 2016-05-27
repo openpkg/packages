@@ -39,8 +39,8 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.ta
 Patch0:       gpg-error.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gawk
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gawk
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a library that defines common error values for all GnuPG

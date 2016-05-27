@@ -42,8 +42,8 @@ Release:      20160415
 Source0:      http://download.openpkg.org/components/versioned/otto/otto-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go, go-bindata
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, go-bindata
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Otto knows how to develop and deploy any application on any

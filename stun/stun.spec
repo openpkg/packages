@@ -44,8 +44,8 @@ Source1:      rc.stun
 Patch0:       stun.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The STUN (Simple Traversal of UDP through NATs (Network Address

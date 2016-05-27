@@ -38,8 +38,8 @@ Release:      20150212
 Source0:      http://ftp.gnu.org/gnu/wdiff/wdiff-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The GNU wdiff program is a front end to diff for comparing files on

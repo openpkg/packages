@@ -39,8 +39,8 @@ Source0:      http://www.aqute.biz/repo/biz/aQute/bnd/%{version}/bnd-%{version}.
 Source1:      bnd.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     The bnd(1) tool helps you create and diagnose OSGi R4 bundles. The

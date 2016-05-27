@@ -39,8 +39,8 @@ Source0:      http://apache.webthing.com/mod_proxy_html/mod_proxy_html.tar.bz2
 Source1:      apache-proxyhtml.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr, libxml
 PreReq:       apache, apr, libxml
 

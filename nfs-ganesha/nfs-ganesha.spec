@@ -43,8 +43,8 @@ Release:      20110720
 Source0:      http://download.sourceforge.net/nfs-ganesha/nfs-ganesha-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libnfsidmap
 PreReq:       libnfsidmap
 %if "%{with_kerberos}" == "yes"

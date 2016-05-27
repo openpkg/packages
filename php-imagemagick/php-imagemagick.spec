@@ -47,8 +47,8 @@ Source0:      http://www.magickwand.org/download/php/MagickWandForPHP-%{V_dist}.
 Source1:      php-imagemagick.ini
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  php, imagemagick
 PreReq:       php, imagemagick
 %if "%{with_apache}" == "yes"

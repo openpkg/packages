@@ -42,8 +42,8 @@ Release:      20160524
 Source0:      https://github.com/waf-project/waf/archive/waf-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, python
-PreReq:       OpenPKG, openpkg >= 20140101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     Waf is a Python-based framework for configuring, compiling and

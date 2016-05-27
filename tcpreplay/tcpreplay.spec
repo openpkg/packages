@@ -38,8 +38,8 @@ Release:      20160112
 Source0:      http://download.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, tcpdump
-PreReq:       OpenPKG, openpkg >= 20100101, tcpdump
+BuildPreReq:  OpenPKG, openpkg >= 20160101, tcpdump
+PreReq:       OpenPKG, openpkg >= 20160101, tcpdump
 BuildPreReq:  libnet, libpcap, libpcapnav
 PreReq:       libnet, libpcap, libpcapnav
 

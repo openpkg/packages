@@ -38,8 +38,8 @@ Release:      20160327
 Source0:      https://finalrewind.org/projects/envstore/envstore-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Envstore is a program for sharing environment variables between

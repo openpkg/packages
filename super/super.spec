@@ -39,8 +39,8 @@ Source0:      ftp://ftp.ucolick.org/pub/users/will/super-%{version}-tar.gz
 Source1:      super.tab
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Super(1) is a setuid-root program that offers restricted setuid-root

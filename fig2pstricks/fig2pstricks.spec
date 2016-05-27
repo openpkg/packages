@@ -39,8 +39,8 @@ Source0:      http://homes.eco.auckland.ac.nz/chan079/fig2pstricks/fig2pstricks-
 Patch0:       fig2pstricks.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Fig2pstricks converts a FIG file to LaTeX's PSTricks.

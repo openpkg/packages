@@ -38,8 +38,8 @@ Release:      20160419
 Source0:      http://lcamtuf.coredump.cx/p0f3/releases/p0f-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libpcap, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libpcap, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, libpcap
 
 %description
     P0f is a versatile passive OS fingerprinting tool. P0f can identify

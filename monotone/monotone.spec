@@ -43,8 +43,8 @@ Source5:      monotone-colorize.bashrc
 Source6:      monotone.man
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, texinfo, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101, apg, diffutils, perl, perl-mail, perl-term, less
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, texinfo, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101, apg, diffutils, perl, perl-mail, perl-term, less
 BuildPreReq:  boost, botan, sqlite, zlib, pcre, lua, libidn
 PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
 

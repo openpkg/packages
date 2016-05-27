@@ -58,8 +58,8 @@ Source6:      http://www.cpan.org/modules/by-module/SVN/SVN-Notify-Filter-Watche
 Patch0:       svnnotify.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, subversion
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, subversion
 BuildPreReq:  perl, perl-net, perl-xml, perl-module
 PreReq:       perl, perl-net, perl-xml, perl-module
 %if "%{with_config}" == "yes"

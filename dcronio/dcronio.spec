@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/dcron/dcron-%{ver
 Source1:      rc.dcronio
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Dcron is a system service that runs scheduled jobs at given

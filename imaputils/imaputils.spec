@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/imaputils/imap-ut
 Patch0:       imaputils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, imap, openssl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, imap, openssl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The IMAP utilities is a collection of binaries useful in

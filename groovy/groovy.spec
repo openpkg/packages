@@ -38,8 +38,8 @@ Release:      20160222
 Source0:      http://dl.bintray.com/groovy/maven/apache-groovy-binary-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, infozip
-PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Groovy is an agile and dynamic scripting language for the Java

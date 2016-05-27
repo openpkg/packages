@@ -42,8 +42,8 @@ Source3:      whitelist.recipients
 Patch0:       postgrey.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl
 PreReq:       perl, perl-sys, perl-net, perl-db, perl-dns
 

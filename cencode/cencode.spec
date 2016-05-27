@@ -38,8 +38,8 @@ Release:      20091121
 Source0:      http://www.thregr.org/~wavexx/hacks/cencode/cencode-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Cencode encodes a stream or a file into quoted c-string escape

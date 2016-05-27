@@ -43,8 +43,8 @@ Source0:      http://download.ofb.net/gale/gale-%{V_dist}.tar.bz2
 Patch0:       gale.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gc, openssl, libiconv, liboop
 PreReq:       gc, openssl, libiconv, liboop
 

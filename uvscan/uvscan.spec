@@ -52,8 +52,8 @@ Source5:      rc.uvscan
 %NoSource     3
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, curl, tar
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, curl, tar
 
 %description
     This is the free-trail version of the NAI McAfee VirusScan 4

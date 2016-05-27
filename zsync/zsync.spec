@@ -38,8 +38,8 @@ Release:      20100920
 Source0:      http://zsync.moria.org.uk/download/zsync-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     zsync is a file transfer program. It allows you to download a

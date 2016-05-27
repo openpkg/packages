@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/jikes/jikes-%{version}.tar.bz2
 Patch0:       jikes.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv
 PreReq:       libiconv
 

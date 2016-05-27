@@ -53,8 +53,8 @@ Source4:      rc.spread
 Patch0:       spread.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison, sed, perl, groff
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, flex, bison, sed, perl, groff
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
 PreReq:       perl, perl-openpkg >= 5.8.3-20040126

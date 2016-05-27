@@ -44,8 +44,8 @@ Source1:      rc.hadoop
 Source2:      hadoop.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     The Apache Hadoop software library is a framework that allows for

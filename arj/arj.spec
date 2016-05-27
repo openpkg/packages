@@ -39,8 +39,8 @@ Source0:      http://testcase.newmail.ru/files/arj-%{version}.tar.gz
 Patch0:       arj.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, autoconf, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, autoconf, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the official packing tool for ARJ format files.

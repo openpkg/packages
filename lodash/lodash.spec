@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/lodash/lodash-%{V
 Source1:      lodash.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node, git
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node, git
 
 %description
     This is the build-tool for the Lo-Dash library.

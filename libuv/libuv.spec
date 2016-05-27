@@ -38,8 +38,8 @@ Release:      20160517
 Source0:      http://dist.libuv.org/dist/v%{version}/libuv-v%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, automake, autoconf, libtool
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libuv is a multi-platform support library with a focus on

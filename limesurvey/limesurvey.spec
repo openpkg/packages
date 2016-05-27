@@ -57,8 +57,8 @@ Source2:      limesurvey-setup.sh
 Source3:      rc.limesurvey
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php
 %if "%{with_mysql}" == "yes"

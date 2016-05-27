@@ -39,8 +39,8 @@ Source0:      https://github.com/Juniper/libxo/releases/download/%{version}/libx
 Patch0:       libxo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, automake, libtool
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     XO is a C Library for Generating Text, XML, JSON, and HTML Output.

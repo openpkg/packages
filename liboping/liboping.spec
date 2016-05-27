@@ -38,8 +38,8 @@ Release:      20141122
 Source0:      http://verplant.org/liboping/files/liboping-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     liboping is a C library to generate ICMP echo requests, better known

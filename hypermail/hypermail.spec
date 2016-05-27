@@ -39,8 +39,8 @@ Source0:      http://www.hypermail.org/dist/hypermail-%{version}.tar.gz
 Patch0:       hypermail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gdbm
 PreReq:       gdbm
 

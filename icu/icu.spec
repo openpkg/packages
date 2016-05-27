@@ -43,8 +43,8 @@ Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_di
 Patch0:       icu.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ICU is a mature, widely used set of C/C++ libraries for Unicode

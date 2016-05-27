@@ -38,8 +38,8 @@ Release:      20151116
 Source0:      http://www.netlib.org/lapack/lapack-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_fortran = yes
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_fortran = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LAPACK is written in Fortran 90 and provides routines for solving

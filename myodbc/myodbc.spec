@@ -43,8 +43,8 @@ Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-ODBC/%{V_maj
 Patch0:       myodbc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  mysql, ODBC
 PreReq:       mysql, ODBC
 

@@ -43,8 +43,8 @@ Release:      20121208
 Source0:      http://download.sourceforge.net/cttl/cttl%{V_dist}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Common Text Transformation Library (CTTL) is a library of C++

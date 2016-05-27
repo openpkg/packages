@@ -38,8 +38,8 @@ Release:      20090825
 Source0:      http://download.berlios.de/iat/iat-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ISO9660 Analyzer Tool (IAT) is a tool for detecting and converting

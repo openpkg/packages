@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/appconference/appconference-%{vers
 Patch0:       asterisk-conference.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  asterisk
 PreReq:       asterisk
 

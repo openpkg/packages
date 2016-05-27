@@ -49,8 +49,8 @@ Source3:      openvpn.conf
 Patch0:       openvpn.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  openssl, lzo >= 1.08
 PreReq:       openssl, lzo >= 1.08
 %if "%{with_fsl}" == "yes"

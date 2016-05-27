@@ -38,8 +38,8 @@ Release:      20160306
 Source0:      https://www.w3.org/Tools/eot-utils/eot-utilities-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The Embedded OpenType Utilities (eotutils) are the two programs

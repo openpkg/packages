@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/calc/calc-%{version}.tar.bz2
 Patch0:       calc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Calc is an interactive calculator which provides for easy large

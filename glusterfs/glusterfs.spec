@@ -43,8 +43,8 @@ Source1:      rc.glusterfs
 Patch0:       glusterfs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, bison, flex, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, libexecinfo
 PreReq:       liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, libexecinfo
 

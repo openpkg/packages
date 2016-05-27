@@ -71,8 +71,8 @@ Source14:     http://www.cpan.org/authors/id/R/RR/RRA/Term-ANSIColor-%{V_term_an
 Patch0:       perl-term.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  readline, ncurses, perl-module
 PreReq:       readline, ncurses, perl-module
 

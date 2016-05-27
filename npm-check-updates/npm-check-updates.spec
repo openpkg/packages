@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/npm-check-updates
 Source1:      npm-check-updates.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     npm-check-updates is a tool that allows you to find the latest

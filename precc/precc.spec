@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bash, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bash, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PRECC eXtended is an infinite-lookahead compiler-compiler for

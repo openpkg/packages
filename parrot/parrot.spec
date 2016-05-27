@@ -45,8 +45,8 @@ Source0:      ftp://ftp.parrot.org/pub/parrot/releases/supported/%{version}/parr
 Patch0:       parrot.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc, flex, bison, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc, flex, bison, make
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_gmp}" == "yes"
 BuildPreReq:  gmp
 PreReq:       gmp

@@ -39,8 +39,8 @@ Source0:      http://www.sable.mcgill.ca/software/sootclasses-%{version}.jar
 Source1:      soot.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Soot is a Java bytecode analysis and transformation framework.

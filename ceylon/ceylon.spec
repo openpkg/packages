@@ -38,8 +38,8 @@ Release:      20160311
 Source0:      http://downloads.ceylon-lang.org/cli/ceylon-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Ceylon is a general purpose programming language, which is running

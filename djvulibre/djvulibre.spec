@@ -38,8 +38,8 @@ Release:      20150213
 Source0:      http://download.sourceforge.net/djvu/djvulibre-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv, jpeg, tiff, zlib
 PreReq:       libiconv, jpeg, tiff, zlib
 

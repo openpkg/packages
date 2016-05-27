@@ -40,8 +40,8 @@ Source1:      soapbox.c
 Patch0:       soapbox.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Soapbox allows to restrict processes to write only to those places

@@ -46,8 +46,8 @@ Source2:      http://conque.googlecode.com/files/conque_%{V_conque}.tar.gz
 Patch0:       vim-plugin-shell.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       vim, vim::with_python = yes, vim::with_multibyte = yes
 
 %description

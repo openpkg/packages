@@ -44,8 +44,8 @@ Source0:      http://downloads.sourceforge.net/openca/libpki/libpki-%{version}.t
 Patch0:       libpki.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, libxml
 PreReq:       openssl, libxml
 %if "%{with_ldap}" == "yes"

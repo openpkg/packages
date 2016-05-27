@@ -39,8 +39,8 @@ Source0:      https://fedorahosted.org/releases/m/l/mlocate/mlocate-%{version}.t
 Patch0:       mlocate.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
      mlocate is a Unix locate/updatedb implementation. The 'm' stands

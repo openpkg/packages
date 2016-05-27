@@ -39,8 +39,8 @@ Source0:      http://ccfe.altervista.org/dnload/dnload.php?fname=ccfe-%{version}
 Patch0:       ccfe.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-curses
 PreReq:       perl, perl-curses
 

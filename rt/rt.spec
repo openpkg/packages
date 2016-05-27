@@ -74,8 +74,8 @@ Source14:     rt-mailgate.sh
 Patch0:       rt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg >= 5.8.3-20051031
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg >= 5.8.3-20051031
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-module
 PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-module
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel, perl-cache

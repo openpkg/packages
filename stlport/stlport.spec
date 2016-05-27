@@ -42,8 +42,8 @@ Source0:      http://download.sourceforge.net/stlport/STLport-%{version}.tar.gz
 Patch0:       stlport.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, gcc
 
 %description
     STLport is a reimplementation of the classic SGI C++ Standard

@@ -61,8 +61,8 @@ Patch1:       postfix.patch.pfls
 Patch2:       http://download.openpkg.org/components/versioned/postfix/postfix-%{V_whoson}-whoson.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20120101, perl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, perl, procmail, perl-time
 BuildPreReq:  make, pcre, db
 PreReq:       make, pcre, db
 %if "%{with_fsl}" == "yes"

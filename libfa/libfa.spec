@@ -39,8 +39,8 @@ Source0:      http://augeas.net/download/augeas-%{version}.tar.gz
 Patch0:       libfa.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libfa allows you to perform certain operations on regular languages,

@@ -87,8 +87,8 @@ Source22:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/Email-Find-%{V_email_
 Patch0:       perl-mail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-ds, perl-util, perl-sys, perl-time, grep, diffutils, gzip, bzip2
 PreReq:       perl-ds, perl-util, perl-sys, perl-time, grep, diffutils, gzip, bzip2
 

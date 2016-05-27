@@ -38,8 +38,8 @@ Release:      20090529
 Source0:      http://www.cpan.org/authors/Johan_Vromans/eps2png-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, perl, netpbm, gs
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, perl, netpbm, gs
 
 %description
     eps2png is a small utility for converting Encapsulated Postscript

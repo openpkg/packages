@@ -38,8 +38,8 @@ Release:      20150403
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The ascii(1) utility provides easy conversion between various byte

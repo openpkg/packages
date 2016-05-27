@@ -57,8 +57,8 @@ Source2:      http://www.packetfactory.net/projects/libnids/dist/libnids-%{V_lib
 Patch0:       dsniff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  db, db::with_compat = yes, openssl, libpcap, libnet, libnids
 PreReq:       db, db::with_compat = yes, openssl, libpcap, libnet, libnids
 

@@ -47,8 +47,8 @@ Patch0:       http://ftp.de.debian.org/debian/pool/main/d/dash/dash_%{V_base}-%{
 Patch1:       dash.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_libedit}" == "yes"
 BuildPreReq:  libedit, pkgconfig
 PreReq:       libedit

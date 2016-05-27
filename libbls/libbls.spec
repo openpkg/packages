@@ -39,8 +39,8 @@ Source0:      http://libbls.hellug.gr/libbls-%{version}.tar.gz
 Patch0:       libbls.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, scons, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, scons, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libbls is a highly efficient, flexible and robust data manipulation

@@ -39,8 +39,8 @@ Source0:      https://github.com/Itseez/opencv/archive/%{version}.tar.gz
 Patch0:       opencv2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  jpeg, png, zlib, tiff
 PreReq:       jpeg, png, zlib, tiff
 Provides:     OPENCV

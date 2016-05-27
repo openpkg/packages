@@ -39,8 +39,8 @@ Source0:      http://www.apache.org/dist/xmlgraphics/fop/binaries/fop-%{version}
 Source1:      fop.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     FOP (Formatting Objects Processor) is the world's first print

@@ -39,8 +39,8 @@ Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
 Patch0:       mtr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
-PreReq:       OpenPKG, openpkg >= 20100101, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
+PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 
 %description
     mtr combines the functionality of the traceroute(8) and ping(8)

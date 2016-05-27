@@ -54,8 +54,8 @@ Patch7:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readli
 Patch8:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-008
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Readline is a full-featured text terminal line editing library.

@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     XmlRpc++ is an implementation of the XmlRpc protocol written in C++.

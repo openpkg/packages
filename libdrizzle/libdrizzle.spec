@@ -38,8 +38,8 @@ Release:      20100319
 Source0:      http://launchpad.net/libdrizzle/trunk/%{version}/+download/libdrizzle-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  sqlite
 PreReq:       sqlite
 

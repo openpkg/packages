@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/browserify/browse
 Source1:      browserify.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Browserify is a transpiler for JavaScript files from the CommonJS

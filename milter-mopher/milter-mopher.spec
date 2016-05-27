@@ -45,8 +45,8 @@ Source3:      mopherd.acl
 Patch0:       milter-mopher.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  milter, openssl, libidn, libiconv, db, db::with_compat = yes
 PreReq:       milter, openssl, libidn, libiconv, db, db::with_compat = yes
 %if "%{with_fsl}" == "yes"

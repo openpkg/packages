@@ -38,8 +38,8 @@ Release:      20080321
 Source0:      festival.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  asterisk, festival
 PreReq:       asterisk, festival
 

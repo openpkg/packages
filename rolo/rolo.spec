@@ -45,8 +45,8 @@ Source1:      http://download.sourceforge.net/rolo/libvc-%{V_libvc}.tar.gz
 Source2:      http://download.sourceforge.net/rolo/mutt_vc_query-%{V_muttvcquery}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 

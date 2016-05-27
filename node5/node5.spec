@@ -48,8 +48,8 @@ Source1:      node.c
 Patch0:       node5.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc >= 5.2, gcc::with_cxx = yes, python
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib
 PreReq:       openssl >= 1.0.2, libexecinfo, zlib
 %if "%{with_icu}" == "yes"

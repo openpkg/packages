@@ -44,8 +44,8 @@ Source1:      http://download.sourceforge.net/mod-fcgid/mod_fcgid.%{V_mod_fcgid}
 Source2:      apache-fastcgi.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
-PreReq:       OpenPKG, openpkg >= 20100101, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apache, make
+PreReq:       OpenPKG, openpkg >= 20160101, apache
 
 %description
     This is the FastCGI extension module for the Apache HTTP webserver.

@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/csync/csync-%{ver
 Patch0:       csync.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  log4c, check, sqlite, iniparser, libsmbclient, argp, libssh2
 PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp, libssh2
 

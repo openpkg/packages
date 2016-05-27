@@ -38,8 +38,8 @@ Release:      20090509
 Source0:      http://vons.free.fr/tools/vrl-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Vrl is a command line editing library that implements Emacs-style

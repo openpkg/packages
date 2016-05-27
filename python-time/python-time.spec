@@ -46,8 +46,8 @@ Source1:      https://pypi.python.org/packages/source/p/pyRFC3339/pyRFC3339-%{V_
 Source2:      https://pypi.python.org/packages/source/p/parsedatetime/parsedatetime-%{V_parsedatetime}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for time.

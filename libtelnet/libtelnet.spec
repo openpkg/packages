@@ -39,8 +39,8 @@ Source0:      http://cloud.github.com/downloads/elanthis/libtelnet/libtelnet-%{v
 Patch0:       libtelnet.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 

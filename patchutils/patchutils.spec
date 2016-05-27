@@ -39,8 +39,8 @@ Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{versio
 Patch0:       patchutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  patch, diffutils
 PreReq:       patch, diffutils, perl, mktemp
 

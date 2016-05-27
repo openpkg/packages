@@ -39,8 +39,8 @@ Source0:      ftp://ftp.altlinux.org/pub/people/ldv/utempter/libutempter-%{versi
 Patch0:       libutempter.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This library provides interface for terminal emulators such as

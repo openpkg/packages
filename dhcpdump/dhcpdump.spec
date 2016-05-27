@@ -38,8 +38,8 @@ Release:      20080625
 Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap
 PreReq:       libpcap
 

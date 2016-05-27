@@ -42,8 +42,8 @@ Release:      20141210
 Source0:      http://ftp.de.debian.org/debian/pool/main/libp/libpaper/libpaper_%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The paper library and accompanying files are intended to provide a

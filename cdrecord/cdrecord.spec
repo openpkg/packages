@@ -39,8 +39,8 @@ Source0:      https://download.sourceforge.net/cdrtools/cdrtools-%{version}.tar.
 Patch0:       cdrecord.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     cdrtools (formerly cdrecord) creates home-burned CDs with a CDR/CDRW

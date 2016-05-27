@@ -42,8 +42,8 @@ Release:      20091219
 Source0:      http://www.codesynthesis.com/download/cli/%{V_major}/cli-%{version}+dep.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Command Line Interface (CLI) definition language is a

@@ -39,8 +39,8 @@ Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
 Patch0:       tailor.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     Tailor is a tool to migrate changesets between the Version Control

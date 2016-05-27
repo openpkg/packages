@@ -39,8 +39,8 @@ Source0:      http://xar.googlecode.com/files/xar-%{version}.tar.gz
 Patch0:       xar.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, zlib, bzip2, libxml, libiconv
 PreReq:       openssl, zlib, bzip2, libxml, libiconv
 

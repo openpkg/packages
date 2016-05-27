@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://classgen.sourceforge.net/downloads/classgen-%{version}-bin.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, cup
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, cup
 
 %description
     Classgen is a 100% Java, platform-independent class generator.

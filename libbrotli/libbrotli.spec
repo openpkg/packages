@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/libbrotli/libbrot
 Patch0:       libbrotli.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, automake, libtool
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Brotli is a generic-purpose lossless compression algorithm that

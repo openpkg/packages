@@ -39,8 +39,8 @@ Source0:      http://download.berlios.de/rsstool/rsstool-%{version}-src.tar.gz
 Patch0:       rsstool.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, curl
 PreReq:       libxml, curl
 

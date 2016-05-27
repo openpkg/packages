@@ -39,8 +39,8 @@ Source0:      http://wiki.guruj.net/pages/Clamshell/_files/clamshell-%{version}.
 Source1:      clamshell.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_bc = yes

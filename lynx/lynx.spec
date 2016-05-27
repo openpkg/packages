@@ -47,8 +47,8 @@ Release:      20160305
 Source0:      http://lynx.isc.org/release/lynx%{V_dist}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  slang >= 2.0, zlib, bzip2
 PreReq:       slang >= 2.0, zlib, bzip2
 %if "%{with_ssl}" == "yes"

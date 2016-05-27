@@ -44,8 +44,8 @@ Source1:      http://diracvideo.org/download/schroedinger/schroedinger-%{V_schro
 Patch0:       dirac.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  orc
 PreReq:       orc
 

@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/strace/strace-%{version}.tar.bz2
 Patch0:       strace.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Strace is a system call trace, i.e. a debugging tool which

@@ -39,8 +39,8 @@ Source0:      ftp://ftp.ilog.fr/pub/Users/haible/utf8/libutf8-%{version}.tar.gz
 Patch0:       libutf8.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This library provides UTF-8 locale support for use on systems which

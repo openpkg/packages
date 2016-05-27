@@ -43,8 +43,8 @@ Source0:      http://www.cpan.org/authors/id/M/MA/MARCEL/Aspect-%{V_aspect}.tar.
 Patch0:       perl-aop.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-devel
 PreReq:       perl-devel
 

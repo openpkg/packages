@@ -44,8 +44,8 @@ Source2:      fsl.lsh
 Source3:      lsh.cfg
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, m4
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, m4
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gmp, liboop, zlib, readline
 PreReq:       gmp, liboop, zlib, readline
 %if "%{with_fsl}" == "yes"

@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/wvware/libwmf-%{version}.tar.gz
 Patch0:       libwmf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
 PreReq:       libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
 

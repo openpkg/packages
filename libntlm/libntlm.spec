@@ -38,8 +38,8 @@ Release:      20091106
 Source0:      http://josefsson.org/libntlm/releases/libntlm-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a library that implement Microsoft's NTLM authentication.

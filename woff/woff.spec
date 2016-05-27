@@ -47,8 +47,8 @@ Source2:      http://download.openpkg.org/components/versioned/woff/woff2-%{V_wo
 Patch0:       woff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, python, fonttools
 PreReq:       zlib, python, fonttools
 

@@ -38,8 +38,8 @@ Release:      20110515
 Source0:      http://billposer.org/Software/Downloads/uni2ascii-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This package provides conversion in both directions between UTF-8

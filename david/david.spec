@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/david/david-%{V_d
 Source1:      david.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
    David gets you an overview of your Node/NPM project dependencies,

@@ -43,8 +43,8 @@ Source0:      http://people.apache.org/~pmuellr/weinre/builds/%{V_dist}/apache-c
 Source1:      rc.weinre
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       node
 
 %description

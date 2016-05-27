@@ -43,8 +43,8 @@ Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
 Patch0:       libxslt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml >= 2.6.32
 PreReq:       libxml >= 2.6.32
 %if "%{with_regexp}" == "yes"

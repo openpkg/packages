@@ -61,8 +61,8 @@ Source12:     http://downloads.sourceforge.net/corefonts/webdin32.exe
 %NoSource     12
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, cabextract
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cabextract
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is Microsoft Core Fonts, a collection of TrueType

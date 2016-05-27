@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      ftp://ftp.ossp.org/pkg/lib/var/var-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     OSSP var is a flexible, full-featured and fast variable construct

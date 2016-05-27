@@ -42,8 +42,8 @@ Source0:      http://darcs.net/darcs-%{version}.tar.gz
 Patch0:       darcs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ghc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ghc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  curl, openssl, zlib, ncurses
 PreReq:       curl, openssl, zlib, ncurses
 %if "%{with_git}" == "yes"

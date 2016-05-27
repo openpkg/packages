@@ -81,8 +81,8 @@ Source17:     yaml.yml
 Patch0:       yaml.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg, perl-module
 PreReq:       perl

@@ -47,8 +47,8 @@ Source1:      http://www.cpan.org/modules/by-module/File/File-LibMagic-%{V_api_p
 Patch0:       file.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_perl}" == "yes"

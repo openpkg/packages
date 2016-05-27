@@ -39,8 +39,8 @@ Source0:      https://github.com/maxmind/mod_maxminddb/releases/download/%{versi
 Source1:      apache-geoip2.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr, geoip2
 PreReq:       apache, apr, geoip2
 

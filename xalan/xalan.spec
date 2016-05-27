@@ -43,8 +43,8 @@ Source0:      http://www.apache.org/dist/xml/xalan-j/binaries/xalan-j_%{V_real}-
 Source1:      xalan.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     Xalan provides high-performance XSLT stylesheet processing. Xalan fully

@@ -39,8 +39,8 @@ Source0:      https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-%{versio
 Patch0:       phantomjs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  freetype
 PreReq:       freetype
 

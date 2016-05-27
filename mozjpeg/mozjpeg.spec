@@ -38,8 +38,8 @@ Release:      20150607
 Source0:      https://github.com/mozilla/mozjpeg/releases/download/v%{version}/mozjpeg-%{version}-release-source.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, nasm
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, nasm
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Mozilla JPEG Encoder Project's goal is to reduce the size of JPEG

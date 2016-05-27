@@ -44,8 +44,8 @@ Source0:      http://www.valgrind.org/downloads/valgrind-%{V_valgrind}.tar.bz2
 Source1:      http://mirror.shatow.net/freebsd/valgrind/valgrind-freebsd-%{V_valgrind_bsd}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Valgrind is a tool that helps you find memory management problems

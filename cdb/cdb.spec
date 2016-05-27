@@ -48,8 +48,8 @@ Source1:      http://www.corpit.ru/mjt/tinycdb/tinycdb-%{V_tinycdb}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/CDB_File/CDB_File-%{V_cdb_file}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl

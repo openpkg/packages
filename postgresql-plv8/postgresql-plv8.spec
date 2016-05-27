@@ -39,8 +39,8 @@ Source0:      http://api.pgxn.org/dist/plv8/%{version}/plv8-%{version}.zip
 Patch0:       postgresql-plv8.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  postgresql, v8b316
 PreReq:       postgresql, v8b316
 

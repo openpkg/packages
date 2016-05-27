@@ -38,8 +38,8 @@ Release:      20090305
 Source0:      http://download.sourceforge.net/nwcc/nwcc_%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, nasm, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, nasm
+BuildPreReq:  OpenPKG, openpkg >= 20160101, nasm, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, nasm
 
 %description
     Nils Weller's C Compiler (nwcc) is a small and portable ISO C90

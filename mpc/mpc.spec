@@ -38,8 +38,8 @@ Release:      20150221
 Source0:      http://www.multiprecision.org/mpc/download/mpc-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gmp, mpfr
 PreReq:       gmp, mpfr
 

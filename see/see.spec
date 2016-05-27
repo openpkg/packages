@@ -44,8 +44,8 @@ Source0:      http://www.adaptive-enterprises.com.au/~d/software/see/see-%{versi
 Patch0:       see.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_gc}" == "yes"
 BuildPreReq:  gc
 PreReq:       gc

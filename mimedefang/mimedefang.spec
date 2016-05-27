@@ -43,8 +43,8 @@ Source1:      rc.mimedefang
 Patch0:       mimedefang.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  milter, perl, perl-mail, perl-crypto, perl-ds
 PreReq:       milter, perl, perl-mail, perl-crypto, perl-ds
 %if "%{with_clamav}" == "yes"

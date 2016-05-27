@@ -77,8 +77,8 @@ Patch16:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch16}
 Patch17:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch17}.patch.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, flex
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 

@@ -38,8 +38,8 @@ Release:      20150828
 Source0:      http://mitmproxy.org/download/pathod-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, python
-PreReq:       OpenPKG, openpkg >= 20140101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     Pathod is crafted malice for tormenting HTTP clients and servers.

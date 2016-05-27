@@ -44,8 +44,8 @@ Source1:      http://www.re.be/css2xslfo/%{V_dist}/manual.pdf
 Source2:      css2xslfo.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK, xalan
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, xalan
 
 %description
     CSSToXSLFO is a utility which can convert an XML document, together

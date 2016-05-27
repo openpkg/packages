@@ -39,8 +39,8 @@ Source0:      https://github.com/gflags/gflags/archive/v%{version}.tar.gz
 Patch0:       gflags.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
    The gflags package contains a C++ library that implements commandline

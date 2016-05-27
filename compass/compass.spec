@@ -45,8 +45,8 @@ Source0:      http://download.github.com/chriseppstein-compass-v%{V_compass}-g%{
 Patch0:       compass.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, ruby, ruby-gfx, haml
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, ruby, ruby-gfx, haml
 
 %description
     Compass is a stylesheet authoring tool that uses the SASS stylesheet

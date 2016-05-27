@@ -38,8 +38,8 @@ Release:      20130901
 Source0:      http://download.sourceforge.net/spdylay/spdylay-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, openssl, libxml
 PreReq:       zlib, openssl, libxml
 

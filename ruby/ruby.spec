@@ -43,8 +43,8 @@ Release:      20160426
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, openssl, readline, zlib
 PreReq:       ncurses, openssl, readline, zlib
 

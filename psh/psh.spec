@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.focusresearch.com/gregor/download/psh-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     The Perl Shell is a shell that combines the interactive nature

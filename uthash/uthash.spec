@@ -38,8 +38,8 @@ Release:      20150105
 Source0:      https://github.com/troydhanson/uthash/archive/v%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Any C structure can be stored in a hash table using uthash. Just add

@@ -46,8 +46,8 @@ Source3:      libreplan.xml
 Source4:      libreplan-setup.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java, JAVA-JDK
 PreReq:       tomcat
 PreReq:       postgresql

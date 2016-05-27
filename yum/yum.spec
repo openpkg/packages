@@ -42,8 +42,8 @@ Release:      20080101
 Source0:      http://linux.duke.edu/projects/yum/download/%{V_yum_major}/yum-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python, make
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python, make
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     Yum is a utility that can check for and automatically download

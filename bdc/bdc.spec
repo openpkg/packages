@@ -46,8 +46,8 @@ Source2:      bdc.sh
 Source3:      rc.bdc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, cpio
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cpio
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the free-trail version of the Bitdefender command line virus

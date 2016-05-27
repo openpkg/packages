@@ -39,8 +39,8 @@ Source0:      http://neon1.net/mod_auth_pubtkt/mod_auth_pubtkt-%{version}.tar.gz
 Source1:      apache-pubtkt.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
-PreReq:       OpenPKG, openpkg >= 20100101, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apache, make
+PreReq:       OpenPKG, openpkg >= 20160101, apache
 
 %description
     mod_auth_pubtkt is an Apache module that authenticates a user based

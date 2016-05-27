@@ -38,8 +38,8 @@ Release:      20150129
 Source0:      http://download.sourceforge.net/proguard/proguard%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     ProGuard is a Java class file shrinker, optimizer, obfuscator,

@@ -38,8 +38,8 @@ Release:      20100813
 Source0:      http://0pointer.de/lennart/projects/libdaemon/libdaemon-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libdaemon is a lightweight C library that eases the writing of

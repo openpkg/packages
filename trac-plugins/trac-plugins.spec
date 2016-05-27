@@ -73,8 +73,8 @@ Source15:     http://download.openpkg.org/components/versioned/trac/advancedtick
 Patch0:       trac-plugins.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-setup, trac
 PreReq:       python, python-setup, trac
 

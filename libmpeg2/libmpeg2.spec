@@ -38,8 +38,8 @@ Release:      20090329
 Source0:      http://libmpeg2.sourceforge.net/files/libmpeg2-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libmpeg2 is a free library for decoding MPEG-2 and MPEG-1 video

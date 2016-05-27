@@ -56,8 +56,8 @@ Source7:      https://download.github.com/tpope-vim-surround-%{V_surround}.tar.g
 Patch0:       vim-plugin-misc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       vim
 
 %description

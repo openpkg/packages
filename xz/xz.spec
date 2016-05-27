@@ -43,8 +43,8 @@ Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
 Patch0:       xz.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Command line implementation of LZMA compression algorithm. This tool

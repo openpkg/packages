@@ -38,8 +38,8 @@ Release:      20140124
 Source0:      http://www.corpit.ru/mjt/udns/udns-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     UDNS is a stub DNS resolver library with ability to perform both

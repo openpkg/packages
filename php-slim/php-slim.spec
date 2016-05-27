@@ -38,8 +38,8 @@ Release:      20160305
 Source0:      https://github.com/codeguy/Slim/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache-php
 PreReq:       apache-php::with_mcrypt = yes
 

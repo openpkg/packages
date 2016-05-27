@@ -39,8 +39,8 @@ Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz
 Source1:      jargon.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, w3m, gawk
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, w3m, gawk
 
 %description
     The New Hacker's Dictionary aka "Jargon File" is a comprehensive

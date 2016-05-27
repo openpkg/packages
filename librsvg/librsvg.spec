@@ -43,8 +43,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-
 Patch0:       librsvg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, cairo, libcroco, libgsf, glib, pango, popt, gdk-pixbuf
 PreReq:       libxml, cairo, libcroco, libgsf, glib, pango, popt, gdk-pixbuf
 

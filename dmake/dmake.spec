@@ -42,8 +42,8 @@ Release:      20160306
 Source0:      https://github.com/mohawk2/dmake/archive/DMAKE_%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Dmake is a build utility similar to GNU make or the Sun Studio

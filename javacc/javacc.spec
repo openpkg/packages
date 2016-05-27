@@ -44,8 +44,8 @@ Source0:      http://javacc.dev.java.net/files/documents/%{V_subdir}/javacc-%{V_
 Source1:      http://freecc.googlecode.com/files/freecc-%{V_freecc}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     Java Compiler Compiler (JavaCC) is the most popular parser generator

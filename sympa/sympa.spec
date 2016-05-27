@@ -43,8 +43,8 @@ Source4:      rc.sympa
 Patch0:       sympa.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, mhonarc
 PreReq:       openssl, mhonarc
 BuildPreReq:  perl-crypto, perl-mail, perl-util, perl-www, perl-comp

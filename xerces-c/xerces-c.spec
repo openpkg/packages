@@ -45,8 +45,8 @@ Release:      20100620
 Source0:      http://xml.apache.org/dist/xerces-c/3/sources/xerces-c-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Xerces-C++ is a validating XML parser written in a portable subset

@@ -39,8 +39,8 @@ Source0:      http://www.catb.org/~esr/cvsps/cvsps-%{version}.tar.gz
 Patch0:       cvsps.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, asciidoc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, asciidoc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 

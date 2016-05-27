@@ -38,8 +38,8 @@ Release:      20160405
 Source0:      http://ftp.gnu.org/gnu/recutils/recutils-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU Recutils is a set of tools and libraries to access

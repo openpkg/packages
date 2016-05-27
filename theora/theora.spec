@@ -38,8 +38,8 @@ Release:      20091003
 Source0:      http://downloads.xiph.org/releases/theora/libtheora-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  vorbis-libs
 PreReq:       vorbis-libs
 

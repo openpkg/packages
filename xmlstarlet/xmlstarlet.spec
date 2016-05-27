@@ -38,8 +38,8 @@ Release:      20140820
 Source0:      http://download.sourceforge.net/xmlstar/xmlstarlet-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, libxslt, libiconv, gcrypt, gpg-error
 PreReq:       libxml, libxslt, libiconv, gcrypt, gpg-error
 

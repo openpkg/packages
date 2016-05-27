@@ -38,8 +38,8 @@ Release:      20120505
 Source0:      http://download.sourceforge.net/cppunit/cppunit-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     CppUnit is a C++ unit testing framework. It started its life as a

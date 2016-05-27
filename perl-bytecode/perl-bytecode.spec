@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/authors/id/V/VP/VPIT/B-RecDeparse-%{V_b_recdep
 Source3:      http://www.cpan.org/authors/id/R/RU/RURBAN/B-Generate-%{V_b_generate}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-module
 PreReq:       perl-module
 

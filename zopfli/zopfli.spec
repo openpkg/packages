@@ -38,8 +38,8 @@ Release:      20160123
 Source0:      https://github.com/google/zopfli/archive/zopfli-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Zopfli Compression Algorithm is a new zlib (gzip, deflate)

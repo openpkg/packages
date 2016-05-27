@@ -48,8 +48,8 @@ Source6:      vtysh.conf
 Patch0:       quagga.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, perl, make, gawk
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, perl, make, gawk
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline
 PreReq:       readline
 Conflicts:    zebra

@@ -48,8 +48,8 @@ Source3:      rc.crossroads
 Patch0:       crossroads.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl
 PreReq:       perl
 %if "%{with_fsl}" == "yes"

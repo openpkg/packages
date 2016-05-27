@@ -44,8 +44,8 @@ Source1:      jshint.sh
 Source2:      jshint.txt
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     JSHint is a JavaScript program that looks for problems in JavaScript

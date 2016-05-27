@@ -48,8 +48,8 @@ Patch0:       nqp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20140101, perl
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  moarvm >= 2016.01
 PreReq:       moarvm >= 2016.01
 %if "%{with_parrot}" == "yes"

@@ -50,8 +50,8 @@ Source4:      http://wordpress.org/themes/download/make.%{V_theme_make}.zip
 Source5:      http://wordpress.org/themes/download/pinbin.%{V_theme_pinbin}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       wordpress
 
 %description

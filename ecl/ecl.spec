@@ -38,8 +38,8 @@ Release:      20160305
 Source0:      https://common-lisp.net/project/ecl/files/release/%{version}/ecl-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libffi, gc, gc::with_threads = yes, gmp
 PreReq:       libffi, gc, gc::with_threads = yes, gmp
 

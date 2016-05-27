@@ -56,8 +56,8 @@ Source2:      fsl.squid
 Patch0:       squid.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  db, db::with_compat = yes
 PreReq:       db, db::with_compat = yes
 %if "%{with_fsl}" == "yes"

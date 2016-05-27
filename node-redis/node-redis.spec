@@ -46,8 +46,8 @@ Source1:      http://download.openpkg.org/components/versioned/redis/node-redis-
 Patch0:       node-redis.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, npm
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, npm
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  node, redis-libs
 PreReq:       node, redis-libs
 

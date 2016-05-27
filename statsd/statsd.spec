@@ -46,8 +46,8 @@ Source3:      stats.sh
 Source4:      rc.statsd
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, node, npm
-PreReq:       OpenPKG, openpkg >= 20140101, node, socat
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node, npm
+PreReq:       OpenPKG, openpkg >= 20160101, node, socat
 
 %description
     StatsD is a network daemon that runs on the Node.js platform and

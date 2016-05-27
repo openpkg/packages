@@ -52,8 +52,8 @@ Source4:      http://www.xfce.org/archive/xfce-%{V_xfce_icon_theme}/src/xfce4-ic
 Source5:      http://download.sourceforge.net/toolbaricons/ToolbarIcons-png256-%{V_toolbaricons}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl, perl-xml, pkgconfig, imagemagick
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl, perl-xml, pkgconfig, imagemagick
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a bundle of icons themes following the FreeDesktop Icon

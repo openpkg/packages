@@ -39,8 +39,8 @@ Source0:      http://www.maxmind.com/download/geoip/api/mod_geoip2/mod_geoip2_%{
 Source1:      apache-geoip.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
-PreReq:       OpenPKG, openpkg >= 20100101, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apache, make
+PreReq:       OpenPKG, openpkg >= 20160101, apache
 BuildPreReq:  geoip >= 1.4.8
 PreReq:       geoip >= 1.4.8
 

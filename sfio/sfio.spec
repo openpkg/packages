@@ -43,8 +43,8 @@ Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.rese
 Patch0:       sfio.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Sfio is a library for managing I/O streams. It provides

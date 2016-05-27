@@ -39,8 +39,8 @@ Source0:      http://www.lysator.liu.se/~nisse/archive/nettle-%{version}.tar.gz
 Patch0:       nettle.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, gmp
 PreReq:       openssl, gmp
 

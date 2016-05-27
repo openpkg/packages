@@ -50,8 +50,8 @@ Source3:      rc.syslog-ng
 Source4:      syslog-ng.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, openssl, pcre
 PreReq:       glib, openssl, pcre
 

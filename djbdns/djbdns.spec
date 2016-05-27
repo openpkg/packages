@@ -48,8 +48,8 @@ Source5:      dnsroots.global
 Patch0:       djbdns.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     djbdns is a collection of Domain Name System tools.

@@ -64,8 +64,8 @@ Source17:     http://www.monkey.org/~provos/libdnsres-%{V_libdnsres}.tar.gz
 Patch0:       honeyd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libdnet, libpcap, libevent, libedit, zlib, pcre
 PreReq:       libdnet, libpcap, libevent, libedit, zlib, pcre
 %if "%{with_fsl}" == "yes"

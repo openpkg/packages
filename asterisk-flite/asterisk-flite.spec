@@ -40,8 +40,8 @@ Source1:      flite.conf
 Patch0:       asterisk-flite.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  asterisk, flite
 PreReq:       asterisk, flite
 

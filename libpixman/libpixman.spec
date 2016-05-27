@@ -39,8 +39,8 @@ Source0:      http://cairographics.org/releases/pixman-%{version}.tar.gz
 Patch0:       libpixman.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Pixman is the pixel manipulation library of the Cairo project.

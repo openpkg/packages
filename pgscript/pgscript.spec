@@ -44,8 +44,8 @@ Source0:      http://pgfoundry.org/frs/download.php/%{V_subdir}/pgScript-%{V_dis
 Patch0:       pgscript.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc::with_cxx = yes, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc::with_cxx = yes, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  postgresql, wx
 PreReq:       postgresql, wx
 

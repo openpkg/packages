@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/openrdate/openrdate-%{version}.tar
 Patch0:       openrdate.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     openrdate is a good-old rdate(8) date- and time-setting software

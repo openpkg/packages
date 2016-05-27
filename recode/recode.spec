@@ -39,8 +39,8 @@ Source0:      https://github.com/pinard/Recode/archive/v%{version}.tar.gz
 Patch0:       recode.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Recode converts files between various character sets and surfaces.

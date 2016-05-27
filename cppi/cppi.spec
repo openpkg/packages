@@ -38,8 +38,8 @@ Release:      20130317
 Source0:      http://ftp.gnu.org/gnu/cppi/cppi-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU Cppi indents C preprocessor directives to reflect their nesting,

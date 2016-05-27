@@ -40,8 +40,8 @@ Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/beta/
 Patch0:       unison.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Unison is a file-synchronization tool. It allows two replicas of a

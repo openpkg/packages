@@ -40,8 +40,8 @@ Source1:      mrtg.cfg
 Source2:      rc.mrtg
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, zlib, gd, png
-PreReq:       OpenPKG, openpkg >= 20100101, perl, zlib, gd, png, snmp
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, zlib, gd, png
+PreReq:       OpenPKG, openpkg >= 20160101, perl, zlib, gd, png, snmp
 
 %description
     The Multi Router Traffic Grapher (MRTG) is a tool to monitor the traffic

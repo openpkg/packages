@@ -38,8 +38,8 @@ Release:      20150825
 Source0:      http://guilt.31bits.net/src/guilt-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, bash
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, bash
 
 %description
     Andrew Morton originally developed a set of scripts for maintaining

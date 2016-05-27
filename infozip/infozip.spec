@@ -46,8 +46,8 @@ Source1:      ftp://ftp.info-zip.org/pub/infozip/src/unzip%{V_unzip_real}.tgz
 Patch0:       infozip.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Info-ZIP provides free, portable, high-quality versions of the Zip

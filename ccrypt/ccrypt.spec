@@ -38,8 +38,8 @@ Release:      20160305
 Source0:      http://ccrypt.sourceforge.net/download/ccrypt-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ccrypt is a utility for encrypting and decrypting files and streams.

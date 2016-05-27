@@ -44,8 +44,8 @@ Source0:      http://rakudo.org/downloads/rakudo/rakudo-%{V_dist}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, bison
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  moarvm >= 2016.01, nqp >= 2016.01, gmp, libffi
 PreReq:       moarvm >= 2016.01, nqp >= 2016.01, gmp, libffi
 AutoReq:      no

@@ -40,8 +40,8 @@ Source1:      poweradmin.conf
 Patch0:       poweradmin.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache, apache-php, apache-php::with_mysql = yes
 PreReq:       php, php::with_pear = yes, php::with_mysql = yes
 

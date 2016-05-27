@@ -39,8 +39,8 @@ Source0:      ftp://ftp.rug.nl/contrib/frank/software/linux/icmake/icmake_%{vers
 Patch0:       icmake.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Icmake is a hybrid build-tool, a crossing between make(1) and a

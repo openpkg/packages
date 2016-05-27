@@ -43,8 +43,8 @@ Source0:      http://main.slony.info/downloads/%{V_major}/source/slony1-%{V_full
 Patch0:       postgresql-slony1.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  postgresql, postgresql::with_threads = yes
 PreReq:       postgresql, postgresql::with_threads = yes
 

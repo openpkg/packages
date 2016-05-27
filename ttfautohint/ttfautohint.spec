@@ -39,8 +39,8 @@ Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/ttfautoh
 Patch0:       ttfautohint.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  freetype, harfbuzz
 PreReq:       freetype, harfbuzz
 

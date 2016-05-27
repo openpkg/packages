@@ -38,8 +38,8 @@ Release:      20160320
 Source0:      https://github.com/nanomsg/nanomsg/releases/download/%{version}-beta/nanomsg-%{version}-beta.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     nanomsg is a socket library that provides several common

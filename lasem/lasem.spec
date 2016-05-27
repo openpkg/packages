@@ -42,8 +42,8 @@ Release:      20120713
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/lasem/%{V_major}/lasem-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, cairo, pango
 PreReq:       glib, cairo, pango
 

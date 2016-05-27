@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/hessling-editor/THE-%{V_dist}.tar.
 Patch0:       the.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  regina
 PreReq:       regina
 

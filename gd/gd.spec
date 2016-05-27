@@ -42,8 +42,8 @@ Source0:      https://bitbucket.org/libgd/gd-libgd/downloads/libgd-%{version}.ta
 Patch0:       gd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc
-PreReq:       OpenPKG, openpkg >= 20120101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  png, zlib, jpeg, freetype
 PreReq:       png, zlib, jpeg, freetype
 %if "%{with_fontconfig}" == "yes"

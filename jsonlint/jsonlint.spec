@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/jsonlint/jsonlint
 Source1:      jsonlint.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     JSONLint is a JavaScript program that checks the validity of

@@ -42,8 +42,8 @@ Release:      20150112
 Source0:      http://files.luaforge.net/releases/stdlib/stdlib/release%{V_std}/stdlib-%{V_std}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lua
 PreReq:       lua, lua-regex
 

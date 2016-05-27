@@ -43,8 +43,8 @@ Source4:      http://www.freebsd.org/cgi/cvsweb.cgi/~checkout~/src/share/dict/pr
 Patch0:       cwc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     cwc is the most badly packaged program in the OpenPKG world.

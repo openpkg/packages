@@ -41,8 +41,8 @@ Source2:      screen-multiuser.1
 Patch0:       screen.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, texinfo
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 

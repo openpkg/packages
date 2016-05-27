@@ -43,8 +43,8 @@ Source4:      configure.gd
 Patch0:       wml.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= 5.10, gcc, lynx
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= 5.10
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= 5.10, gcc, lynx
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= 5.10
 BuildPreReq:  png, zlib, ncurses
 PreReq:       png, zlib, ncurses
 

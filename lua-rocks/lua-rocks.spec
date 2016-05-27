@@ -42,8 +42,8 @@ Release:      20160306
 Source0:      http://luarocks.org/releases/luarocks-%{V_luarocks}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lua, curl, openssl
 PreReq:       lua, curl, openssl
 

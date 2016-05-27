@@ -47,8 +47,8 @@ Source2:      http://www.aladdinsys.com/downloads/files/stuffit%{V_dist}linux-i3
 %NoSource     2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Stuffit is a compression technology that archives or unarchives

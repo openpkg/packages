@@ -45,8 +45,8 @@ Source0:      http://redmine.soebes.de/attachments/download/%{V_area}/supose-%{V
 Source1:      supose.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     SupoSE is a remote-scanning search engine for Subversion

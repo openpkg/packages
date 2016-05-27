@@ -38,8 +38,8 @@ Release:      20080306
 Source0:      http://sethwklein.net/iana-etc-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gawk, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gawk, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The data-iana package provides network service ports (services) and

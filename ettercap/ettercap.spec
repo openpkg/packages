@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/ettercap/ettercap-NG-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, openssl, pcre, libiconv, libnet, libpcap, zlib
 PreReq:       ncurses, openssl, pcre, libiconv, libnet, libpcap, zlib
 

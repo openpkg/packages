@@ -40,8 +40,8 @@ Source1:      http://swtch.com/plan9port/unix/libfmt.tgz
 Source2:      http://swtch.com/plan9port/unix/libutf.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libregexp9 is a port of Plan 9's Unicode-capable regular expression

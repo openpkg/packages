@@ -39,8 +39,8 @@ Source0:      http://libcli.googlecode.com/files/libcli-%{version}.tar.gz
 Patch0:       libcli.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libcli provides a shared library for including a Cisco-like

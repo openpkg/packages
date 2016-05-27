@@ -48,8 +48,8 @@ Source3:      rc.rsync
 Patch0:       rsync.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 %if "%{with_fileflags}" == "yes" || "%{with_atimes}" == "yes" || "%{with_acls}" == "yes"
 BuildPreReq:  autoconf

@@ -39,8 +39,8 @@ Source0:      http://liboil.freedesktop.org/download/liboil-%{version}.tar.gz
 Patch0:       liboil.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Liboil is a library of simple functions that are optimized for

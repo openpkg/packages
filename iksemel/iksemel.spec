@@ -38,8 +38,8 @@ Release:      20090726
 Source0:      http://iksemel.googlecode.com/files/iksemel-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Iksemel is an XML parser library designed for Jabber applications.

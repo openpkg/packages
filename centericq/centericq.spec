@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://thekonst.net/download/centericq-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, libiconv, ncurses
 PreReq:       openssl, libiconv, ncurses
 

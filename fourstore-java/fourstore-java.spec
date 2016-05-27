@@ -43,8 +43,8 @@ Source0:      http://download.github.com/clarkparsia-4Store-API-%{V_git}.tar.gz
 Source1:      fourstore.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  curl, libxml, glib, readline, ncurses
 PreReq:       curl, libxml, glib, readline, ncurses
 

@@ -45,8 +45,8 @@ Source3:      fsl.cvsd
 Patch0:       cvsd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, cvs, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, cvs
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cvs, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, cvs
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl

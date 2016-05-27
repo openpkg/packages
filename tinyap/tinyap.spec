@@ -43,8 +43,8 @@ Source0:      http://tinyap.googlecode.com/files/tinyap-%{V_dist}.tar.gz
 Patch0:       tinyap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is not yet another parser. Tinyap takes some text and an a

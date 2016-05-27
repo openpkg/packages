@@ -50,8 +50,8 @@ Source2:      fsl.pureftpd
 Patch0:       pureftpd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libsodium
 PreReq:       libsodium
 %if "%{with_fsl}" == "yes"

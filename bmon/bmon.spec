@@ -39,8 +39,8 @@ Source0:      https://github.com/tgraf/bmon/releases/download/v%{version}/bmon-%
 Patch0:       bmon.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libconfuse
 PreReq:       libconfuse
 

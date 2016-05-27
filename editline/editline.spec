@@ -38,8 +38,8 @@ Release:      20151117
 Source0:      ftp://troglobit.com/editline/editline-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 Conflicts:    libedit
 
 %description

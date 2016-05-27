@@ -39,8 +39,8 @@ Source0:      http://www.cpan.org/src/perl-%{version}.tar.gz
 Patch0:       perl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Perl ("Practical Reporting and Extraction Language") is a very

@@ -60,8 +60,8 @@ Source8:      http://www.cpan.org/authors/id/G/GE/GENE/Statistics-RankCorrelatio
 Source9:      http://www.cpan.org/authors/id/D/DC/DCANTRELL/Statistics-SerialCorrelation-%{V_statistics_serialcorrelation}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 
 %description
     Various Perl modules for Statistics calculations:

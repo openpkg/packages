@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/traceur/traceur-%
 Source1:      traceur.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Traceur is an ECMAScript 6 to ECMAScript 5/3 transpiler that allows

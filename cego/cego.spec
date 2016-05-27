@@ -52,8 +52,8 @@ Source2:      http://www.lemke-it.com/cego-%{V_cego}.tar.gz
 Source3:      http://www.lemke-it.com/cegojdbc-%{V_jdbc}.jar
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
 %if "%{with_jdbc}" == "yes"

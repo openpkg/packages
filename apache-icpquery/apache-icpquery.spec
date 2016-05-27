@@ -39,8 +39,8 @@ Source0:      http://modicpquery.googlecode.com/files/mod_icpquery-%{version}.ta
 Source1:      apache-icpquery.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
-PreReq:       OpenPKG, openpkg >= 20100101, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apache, make
+PreReq:       OpenPKG, openpkg >= 20160101, apache
 
 %description
     This is the ICP Query extension module for the Apache HTTP webserver.

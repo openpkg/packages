@@ -43,8 +43,8 @@ Release:      20120713
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, make, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libidl >= 0.8.10, linc >= 1.1.0, popt
 PreReq:       glib, libidl >= 0.8.10, linc >= 1.1.0, popt
 

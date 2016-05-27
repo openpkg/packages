@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/smalltalk/smalltalk-%{version}.tar.gz
 Patch0:       smalltalk.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU Smalltalk is a free implementation of the Smalltalk-80 language

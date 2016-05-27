@@ -43,8 +43,8 @@ Source4:      cgit.groups
 Patch0:       cgit.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  git, openssl, libiconv, zlib
 PreReq:       git, openssl, libiconv, zlib
 

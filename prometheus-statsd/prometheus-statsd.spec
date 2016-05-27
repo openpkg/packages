@@ -44,8 +44,8 @@ Source1:      rc.prometheus-statsd
 Source2:      prometheus-statsd.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the Prometheus StatsD Bridge. It receives StatsD-style

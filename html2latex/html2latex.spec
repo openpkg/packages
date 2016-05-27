@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/html2latex/html2latex-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= 5.8.3, perl-xml >= 5.8.3
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= 5.8.3, perl-xml >= 5.8.3
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= 5.8.3, perl-xml >= 5.8.3
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= 5.8.3, perl-xml >= 5.8.3
 
 %description
     HTML2LaTeX is converts a properly formatted HTML file into a properly

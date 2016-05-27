@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      ftp://ftp.cs.vu.nl/pub/ceriel/LLgen.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LLgen is a tool for generating an efficient recursive descent parser

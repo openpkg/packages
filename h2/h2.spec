@@ -44,8 +44,8 @@ Source1:      h2.sh
 Source2:      rc.h2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     H2 is a Java SQL-based RDBMS. The main features of H2 are: very

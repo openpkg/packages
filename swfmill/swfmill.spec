@@ -38,8 +38,8 @@ Release:      20131101
 Source0:      http://swfmill.org/releases/swfmill-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  jpeg, png, freetype, libxml, libxslt
 PreReq:       jpeg, png, freetype, libxml, libxslt
 

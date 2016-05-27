@@ -39,8 +39,8 @@ Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
 Patch0:       dnstracer.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Dnstracer determines where a given Domain Name Server (DNS) gets its

@@ -42,8 +42,8 @@ Release:      20160526
 Source0:      http://download.openpkg.org/components/versioned/boom/boom-%{V_boom_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Boom is a tiny program that sends some load to a web application.

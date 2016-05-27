@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/plotutils/plotutils-%{version}.tar.gz
 Patch0:       plotutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The GNU Plotting Utilities with its centerpiece libplot, a powerful

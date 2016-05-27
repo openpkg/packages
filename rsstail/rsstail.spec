@@ -39,8 +39,8 @@ Source0:      http://www.vanheusden.com/rsstail/rsstail-%{version}.tgz
 Patch0:       rsstail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libmrss, libnxml, curl, libiconv
 PreReq:       libmrss, libnxml, curl, libiconv
 

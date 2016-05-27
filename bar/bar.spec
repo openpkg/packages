@@ -38,8 +38,8 @@ Release:      20110322
 Source0:      http://download.sourceforge.net/clpbar/bar_%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Command Line Progress Bar is a simple command line tool to display

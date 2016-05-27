@@ -38,8 +38,8 @@ Release:      20141006
 Source0:      http://dl.mercurylang.org/release/mercury-srcdist-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, bison, flex, texinfo
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline
 PreReq:       readline
 

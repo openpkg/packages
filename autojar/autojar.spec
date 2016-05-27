@@ -38,8 +38,8 @@ Release:      20110731
 Source0:      http://download.sourceforge.net/autojar/autojar-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     AutoJAR creates JAR files of minimal size from different inputs like

@@ -39,8 +39,8 @@ Source0:      https://github.com/PJK/libcbor/archive/v%{version}.tar.gz
 Patch0:       libcbor.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libcbor is a C library for parsing and generating Concise Binary

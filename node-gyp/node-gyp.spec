@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/node-gyp/node-gyp
 Source1:      node-gyp.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node, python
 
 %description
     node-gyp is a cross-platform command-line tool written in Node.js

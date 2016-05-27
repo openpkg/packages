@@ -45,8 +45,8 @@ Source2:      rc.ziproxy
 Patch0:       ziproxy.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  giflib, jpeg, jasper, png, zlib
 PreReq:       giflib, jpeg, jasper, png, zlib
 

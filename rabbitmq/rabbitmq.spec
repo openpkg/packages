@@ -40,8 +40,8 @@ Source1:      rc.rabbitmq
 Source2:      rabbitmq-env.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, erlang
-PreReq:       OpenPKG, openpkg >= 20100101, erlang
+BuildPreReq:  OpenPKG, openpkg >= 20160101, erlang
+PreReq:       OpenPKG, openpkg >= 20160101, erlang
 
 %description
     The RabbitMQ server is an implementation of an AMQP (Advanced

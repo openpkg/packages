@@ -69,8 +69,8 @@ Source13:     http://www.cpan.org/authors/id/F/FW/FWILES/Apache-DB-%{V_apache_db
 Patch0:       perl-apache.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  apache-perl, perl-dbi
 PreReq:       apache-perl, perl-dbi
 

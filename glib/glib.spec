@@ -46,8 +46,8 @@ Source0:      http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/glib-%{vers
 Patch0:       glib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make
-PreReq:       OpenPKG, openpkg >= 20140101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 

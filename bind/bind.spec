@@ -56,8 +56,8 @@ Source2:      rc.bind
 Patch0:       bind.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_dnssec}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl

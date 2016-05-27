@@ -38,8 +38,8 @@ Release:      20151230
 Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     HEVEA is a LaTeX to HTML translator. The input language is a fairly

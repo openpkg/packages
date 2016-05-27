@@ -49,8 +49,8 @@ Source3:      fsl.diogene87
 Patch0:       diogene87.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gettext
 PreReq:       gettext
 %if "%{with_fsl}" == "yes"

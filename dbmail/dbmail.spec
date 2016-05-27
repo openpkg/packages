@@ -60,8 +60,8 @@ Source4:      dbmail-folders.pl
 Patch0:       dbmail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101, MTA, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101, MTA, perl
 BuildPreReq:  libiconv, gettext, gc, glib, gmime22
 PreReq:       libiconv, gettext, gc, glib, gmime22
 %if "%{with_fsl}" == "yes"

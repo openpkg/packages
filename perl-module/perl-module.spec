@@ -92,8 +92,8 @@ Source22:     http://www.cpan.org/authors/id/M/MA/MATTN/Devel-CheckLib-%{V_devel
 Patch0:       perl-module.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 
 %description
     Perl modules for use with networks:

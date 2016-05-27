@@ -42,8 +42,8 @@ Source0:      http://download.savannah.gnu.org/releases/dotgnu-pnet/pnet-%{versi
 Patch0:       pnet.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, treecc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, flex, bison, treecc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
 Conflicts:    mono

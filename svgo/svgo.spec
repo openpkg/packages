@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/svgo/svgo-%{V_svg
 Source1:      svgo.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     SVG files, especially exported from various editors, usually

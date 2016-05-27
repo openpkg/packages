@@ -38,8 +38,8 @@ Release:      20091230
 Source0:      http://www.speech.cs.cmu.edu/flite/packed/flite-%{version}/flite-%{version}-release.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Flite (Festival Lite) is a small Speech Synthesis System intended

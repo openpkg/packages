@@ -39,8 +39,8 @@ Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/freetype
 Patch0:       freetype.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, grep
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, grep
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     FreeType is a software font engine that is designed to be small,

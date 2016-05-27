@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      ftp://ftp.berlios.de/pub/calltree/calltree-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Calltree parses C sources and generates a function call-tree graph.

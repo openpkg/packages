@@ -91,8 +91,8 @@ Source24:     axkit-index.xsp
 Source25:     rc.axkit
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  apache-perl, perl-apache
 PreReq:       apache-perl, perl-apache
 BuildPreReq:  perl-crypto, perl-comp, perl-ldap, perl-time

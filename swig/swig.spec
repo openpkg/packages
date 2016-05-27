@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/swig/swig-%{version}.tar.gz
 Patch0:       swig.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, libtool
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre
 PreReq:       pcre
 

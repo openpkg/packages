@@ -52,8 +52,8 @@ Source1:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Patch0:       openssl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20140101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib

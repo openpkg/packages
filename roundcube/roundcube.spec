@@ -42,8 +42,8 @@ Source3:      rc.roundcube
 Patch0:       roundcube.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, rsync
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, rsync
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_json = yes

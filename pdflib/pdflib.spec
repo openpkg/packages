@@ -43,8 +43,8 @@ Source0:      http://www.pdflib.com/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_lo
 Patch0:       pdflib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, coreutils, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, coreutils, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  png14, zlib, jpeg
 PreReq:       png14, zlib, jpeg
 

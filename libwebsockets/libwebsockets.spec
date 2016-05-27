@@ -39,8 +39,8 @@ Source0:      https://github.com/warmcat/libwebsockets/archive/v%{version}.tar.g
 Patch0:       libwebsockets.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, cmake, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 

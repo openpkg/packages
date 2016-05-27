@@ -39,8 +39,8 @@ Source0:      ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
 Patch0:       tree.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     tree(1) is a handy little utility to display a tree view of the

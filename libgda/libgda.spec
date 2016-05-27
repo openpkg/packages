@@ -52,8 +52,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/libgda-%{
 Patch0:       libgda.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libxml, libxslt, perl-xml
 PreReq:       glib, libxml, libxslt, perl-xml
 %if "%{with_sqlite}" == "yes"

@@ -47,8 +47,8 @@ Source2:      http://www.lcdf.org/type/Autofont-%{V_autofont}.tar.gz
 Source3:      http://download.openpkg.org/components/versioned/fontools/fontools-%{V_fontools}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-openpkg, infozip, gcc, gcc::with_cxx = yes
 PreReq:       perl
 

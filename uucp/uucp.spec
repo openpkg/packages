@@ -42,8 +42,8 @@ Source3:      rc.uucp
 Patch0:       uucp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Unix to Unix CoPy (UUCP) is an old-fashioned but still very

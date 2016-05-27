@@ -42,8 +42,8 @@ Release:      20151224
 Source0:      http://downloads.webmproject.org/releases/webp/libwebp-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  png, zlib, jpeg
 PreReq:       png, zlib, jpeg
 

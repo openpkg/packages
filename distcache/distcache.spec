@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/distcache/distcache-%{version}.tar
 Patch0:       distcache.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, openssl
-PreReq:       OpenPKG, openpkg >= 20100101, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, openssl
+PreReq:       OpenPKG, openpkg >= 20160101, openssl
 
 %description
     The main use for this software is in supporting clusters of

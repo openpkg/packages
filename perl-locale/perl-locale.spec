@@ -77,8 +77,8 @@ Source17:     http://www.cpan.org/authors/id/S/SB/SBURKE/Text-Unidecode-%{V_text
 Patch0:       perl-locale.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util, gettext, libiconv
 PreReq:       perl-util, gettext, libiconv
 

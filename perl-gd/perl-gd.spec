@@ -60,8 +60,8 @@ Source8:      http://www.cpan.org/authors/id/S/SM/SMORTON/Chart-Plot-%{V_chartpl
 Source9:      http://www.cpan.org/authors/id/K/KW/KWILLIAMS/Image-Timeline-%{V_imagetimeline}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  gd >= 2.0.33
 PreReq:       gd >= 2.0.33
 

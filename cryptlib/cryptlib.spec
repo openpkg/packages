@@ -45,8 +45,8 @@ Source1:      ftp://ftp.franken.de/pub/crypt/cryptlib/manual.pdf
 Patch0:       cryptlib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     CryptLib is a powerful security toolkit which allows even

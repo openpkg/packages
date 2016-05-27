@@ -44,8 +44,8 @@ Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz
 Patch0:       elm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Elm (Electronic Mail) is the most popular Mail User Agent (MUA) from

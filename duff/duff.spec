@@ -38,8 +38,8 @@ Release:      20120129
 Source0:      http://download.sourceforge.net/duff/duff-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Duff is a Unix command-line utility for quickly finding duplicates

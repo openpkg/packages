@@ -40,8 +40,8 @@ Source1:      tar.1
 Patch0:       tar.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Tar is short for "tape archiver", so named for historical reasons;

@@ -39,8 +39,8 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz
 Patch0:       flow2rrd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       perl, perl-time, perl-text, perl-net >= 5.8.6-20041217, perl-www, perl-sys
 PreReq:       cfg, cfg::with_perl = yes
 PreReq:       flowtools, flowtools::with_perl = yes

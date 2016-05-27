@@ -40,8 +40,8 @@ Source1:      font-fixname.pl
 Patch0:       font-optimizer.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-font
 PreReq:       perl, perl-font
 

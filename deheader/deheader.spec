@@ -38,8 +38,8 @@ Release:      20160113
 Source0:      http://www.catb.org/~esr/deheader/deheader-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     deheader analyzes C and C++ files to determine which header

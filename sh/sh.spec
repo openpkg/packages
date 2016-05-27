@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/heirloom/heirloom-sh-%{version}.ta
 Patch0:       sh.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The Heirloom Bourne Shell is a portable variant of the traditional

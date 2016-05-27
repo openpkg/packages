@@ -38,8 +38,8 @@ Release:      20141102
 Source0:      http://download.librdf.org/source/raptor2-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, libxslt, pcre, curl
 PreReq:       libxml, libxslt, pcre, curl
 

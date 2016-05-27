@@ -39,8 +39,8 @@ Source0:      https://github.com/dvorka/hstr/releases/download/%{version}/hh-%{v
 Patch0:       hh.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     HH is a command line utility that brings improved GNU Bash command

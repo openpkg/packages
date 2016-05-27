@@ -39,8 +39,8 @@ Source0:      http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz
 Patch0:       gift-ares.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, pkgconfig, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, pkgconfig, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gift
 PreReq:       gift
 

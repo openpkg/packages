@@ -43,8 +43,8 @@ Source0:      http://ttf2eot.googlecode.com/files/ttf2eot-%{V_dist}.tar.gz
 Patch0:       ttf2eot.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ttf2eot is a small utility fort converting TrueType Fonts (TTF)

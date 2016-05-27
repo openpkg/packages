@@ -38,8 +38,8 @@ Release:      20080515
 Source0:      http://cronolog.org/patches/cronolog-%{version}-beta.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Cronolog is a simple program that reads log messages from its input and

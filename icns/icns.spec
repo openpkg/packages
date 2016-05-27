@@ -38,8 +38,8 @@ Release:      20090627
 Source0:      http://download.sourceforge.net/icns/libicns-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 

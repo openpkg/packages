@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.savannah.nongnu.org/releases/ruli/ruli_%{version}.orig.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  liboop
 PreReq:       liboop
 

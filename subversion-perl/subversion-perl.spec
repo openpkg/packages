@@ -42,8 +42,8 @@ Release:      20160428
 Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, swig, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, swig, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, libiconv, expat, serf, apr, sqlite
 PreReq:       zlib, libiconv, expat, serf, apr, sqlite
 BuildPreReq:  perl, perl-openpkg

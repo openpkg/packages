@@ -49,8 +49,8 @@ Source3:      ndb_mgmd.ini
 Patch0:       ndb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Network Database (NDB) is the cluster storage engine of MySQL RDBMS.

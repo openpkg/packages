@@ -41,8 +41,8 @@ Source2:      rc.viewmtn
 Patch0:       viewmtn.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       python, python-net, python-www
 PreReq:       shared-mime-info, icon-theme
 PreReq:       highlight, graphviz, fonts-free

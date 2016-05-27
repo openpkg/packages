@@ -38,8 +38,8 @@ Release:      20150611
 Source0:      http://www.measurement-factory.com/tmp/ecap/libecap-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     eCAP is a software interface that allows a network application, such

@@ -38,8 +38,8 @@ Release:      20160219
 Source0:      http://c-ares.haxx.se/download/c-ares-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ARES (Asynchronous Resolver) is a C library that performs DNS

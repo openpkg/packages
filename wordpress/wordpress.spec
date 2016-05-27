@@ -43,8 +43,8 @@ Source4:      rc.wordpress
 Patch0:       wordpress.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache, wget
 PreReq:       apache-php
 PreReq:       apache-php::with_session = yes

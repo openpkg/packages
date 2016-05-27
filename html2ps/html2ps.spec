@@ -39,8 +39,8 @@ Source0:      http://user.it.uu.se/~jan/html2ps-%{version}.tar.gz
 Source1:      html2psrc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www, netpbm
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-www, netpbm
 
 %description
     A command line utility written in Perl, html2ps converts HTML

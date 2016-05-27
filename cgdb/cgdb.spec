@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
 Patch0:       cgdb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, readline, getopt
 PreReq:       ncurses, readline, getopt
 

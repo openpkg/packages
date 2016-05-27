@@ -38,8 +38,8 @@ Release:      20140413
 Source0:      http://pessimization.com/software/orpie/orpie-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gsl, ncurses, ocaml, make
-PreReq:       OpenPKG, openpkg >= 20100101, gsl, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gsl, ncurses, ocaml, make
+PreReq:       OpenPKG, openpkg >= 20160101, gsl, ncurses
 
 %description
     Orpie is a fullscreen RPN calculator for the console. Its operation

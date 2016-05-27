@@ -38,8 +38,8 @@ Release:      20141115
 Source0:      http://www.astro.caltech.edu/~mcs/tecla/libtecla-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The Tecla library provides programs with interactive command line

@@ -38,8 +38,8 @@ Release:      20090509
 Source0:      http://www.libra-aries-books.co.uk/software/download/rc/rc-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  vrl
 PreReq:       vrl
 

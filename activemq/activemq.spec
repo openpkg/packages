@@ -40,8 +40,8 @@ Source1:      activemq.txt
 Source2:      rc.activemq
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, x509, openssl
-PreReq:       OpenPKG, openpkg >= 20140101, x509, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101, x509, openssl
+PreReq:       OpenPKG, openpkg >= 20160101, x509, java
 
 %description
     ActiveMQ is the most popular and powerful Open-Source Enterprise

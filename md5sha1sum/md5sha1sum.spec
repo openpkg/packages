@@ -39,8 +39,8 @@ Source0:      http://www.microbrew.org/tools/md5sha1sum/md5sha1sum-%{version}.ta
 Patch0:       md5sha1sum.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 

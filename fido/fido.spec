@@ -39,8 +39,8 @@ Source0:      http://download.joedog.org/fido/fido-%{version}.tar.gz
 Source1:      fido.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Fido is a multi-threaded file watch utility. It can be configured to

@@ -38,8 +38,8 @@ Release:      20160227
 Source0:      http://www.oberhumer.com/opensource/ucl/download/ucl-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     UCL is a portable lossless data compression C library. UCL

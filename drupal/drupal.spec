@@ -56,8 +56,8 @@ Source4:      rc.drupal
 Patch0:       drupal.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
 PreReq:       apache::with_mod_deflate = yes

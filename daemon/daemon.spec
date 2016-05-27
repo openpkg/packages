@@ -39,8 +39,8 @@ Source0:      http://libslack.org/daemon/download/daemon-%{version}.tar.gz
 Source1:      daemon.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Daemon turns other process into daemons. There are many tasks that

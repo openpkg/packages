@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/ssldump/ssldump-%{version}.tar.gz
 Patch0:       ssldump.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap, openssl
 PreReq:       libpcap, openssl
 

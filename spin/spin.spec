@@ -42,8 +42,8 @@ Release:      20160102
 Source0:      http://spinroot.com/spin/Src/spin%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Spin is a popular software tool that can be used for the formal

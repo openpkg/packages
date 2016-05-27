@@ -56,8 +56,8 @@ Patch0:       imapd.patch
 Patch1:       imapd.patch.group
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg, make, config
-PreReq:       OpenPKG, openpkg >= 20100101, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg, make, config
+PreReq:       OpenPKG, openpkg >= 20160101, perl, MTA
 BuildPreReq:  sasl, db >= 4.4, openssl, pcre
 PreReq:       sasl, db >= 4.4, openssl, pcre
 %if "%{with_fsl}" == "yes"

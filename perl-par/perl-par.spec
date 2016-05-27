@@ -47,8 +47,8 @@ Source2:      http://www.cpan.org/authors/id/R/RS/RSCHUPP/PAR-Packer-%{V_par_pac
 Patch0:       perl-par.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-comp, perl-sys, perl-crypto, perl-module, perl-parse
 PreReq:       perl-comp, perl-sys, perl-crypto, perl-module, perl-parse
 

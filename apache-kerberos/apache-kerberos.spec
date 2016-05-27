@@ -40,8 +40,8 @@ Source1:      apache-kerberos.conf
 Patch0:       apache-kerberos.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, KERBEROS
 PreReq:       apache, KERBEROS
 

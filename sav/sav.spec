@@ -53,8 +53,8 @@ Source7:      sweep.mk
 %NoSource     2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, curl, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, curl, infozip
 
 %description
     This is the free-trial version of the Sophos Anti-Virus virus

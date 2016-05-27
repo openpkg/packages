@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/saxon/SaxonHE%{V_real}.zip
 Source1:      saxon.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     Saxon is an XSLT processor which implements the Version 1.0 XSLT and

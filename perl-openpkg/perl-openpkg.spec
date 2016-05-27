@@ -41,8 +41,8 @@ Release:      20150603
 Source0:      perl-openpkg.pl
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 PreReq:       gcc
 
 %description

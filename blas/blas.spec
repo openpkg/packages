@@ -38,8 +38,8 @@ Release:      20151116
 Source0:      http://www.netlib.org/blas/blas.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, gcc::with_fortran = yes
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_fortran = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The BLAS (Basic Linear Algebra Subprograms) are routines that

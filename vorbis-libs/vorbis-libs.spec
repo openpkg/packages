@@ -46,8 +46,8 @@ Source1:      http://downloads.xiph.org/releases/ogg/libogg-%{V_libogg}.tar.gz
 Source2:      http://downloads.xiph.org/releases/vorbis/libvorbis-%{V_libvorbis}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     These are the Ogg Vorbis core libraries.

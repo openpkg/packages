@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/arc/arc-%{V_arc}.tar.gz
 Source1:      ftp://ftp.ibiblio.org/pub/Linux/utils/compress/nomarch-%{V_nomarch}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ARC is an old archiver using the Lempel-Ziv compression. It

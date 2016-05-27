@@ -38,8 +38,8 @@ Release:      20140422
 Source0:      http://www.mhonarc.org/release/MHonArc/tar/MHonArc-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     MHonArc is a Perl mail-to-HTML converter. MHonArc provides HTML mail

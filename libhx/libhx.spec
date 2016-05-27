@@ -38,8 +38,8 @@ Release:      20141008
 Source0:      http://download.sourceforge.net/libhx/libHX-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libHX is a C library (with some additional C++ bindings available)

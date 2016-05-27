@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/svgicons2svgfont/
 Source1:      svgicons2svgfont.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     svgicons2svgfont(1) is a simple tool to merge multiple SVG icons to

@@ -43,8 +43,8 @@ Source0:      http://user.cs.tu-berlin.de/~jutta/gsm/gsm-%{V_opkg}.tar.gz
 Patch0:       gsm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is an implementation of the lossy speech compression algorithm

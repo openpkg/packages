@@ -48,8 +48,8 @@ Source6:      vtysh.conf
 Patch0:       zebra.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl, pkgconfig, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, perl, pkgconfig, config
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline >= 5.0.0-20041002
 PreReq:       readline >= 5.0.0-20041002
 Conflicts:    quagga

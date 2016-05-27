@@ -45,8 +45,8 @@ Source2:      sinopia.yaml
 Source3:      rc.sinopia
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Sinopa is a private/local/caching/proxy NPM repository server which

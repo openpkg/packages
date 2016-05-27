@@ -40,8 +40,8 @@ Source1:      typefacet-autokern.sh
 Patch0:       typefacet.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python
 PreReq:       python
 

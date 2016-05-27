@@ -57,8 +57,8 @@ Source7:      fsl.nagios
 Patch0:       nagios.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, apache, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, apache, MTA
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl-openpkg
 BuildPreReq:  perl, perl-net, perl-util

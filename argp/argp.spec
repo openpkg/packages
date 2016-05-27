@@ -42,8 +42,8 @@ Source0:      http://www.lysator.liu.se/~nisse/archive/argp-standalone-%{version
 Patch0:       argp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a stand-alone variant of GLIBC's "argp" library for

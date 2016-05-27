@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/ttf2svg/ttf2svg-%
 Source1:      ttf2svg.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     This is a small utility which converts TTF fonts to SVG format.

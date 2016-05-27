@@ -38,8 +38,8 @@ Release:      20100812
 Source0:      http://download.openpkg.org/components/versioned/libeio/libeio-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, automake, autoconf, libtool
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libeio is a full-featured asynchronous I/O library for C, modelled

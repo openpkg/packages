@@ -38,8 +38,8 @@ Release:      20150326
 Source0:      http://ftp.gnu.org/gnu/which/which-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Which takes one or more arguments. For each of its arguments it

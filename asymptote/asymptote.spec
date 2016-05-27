@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/asymptote/asymptote-%{version}.src
 Patch0:       asymptote.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, tetex, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101, tetex
+BuildPreReq:  OpenPKG, openpkg >= 20160101, tetex, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101, tetex
 BuildPreReq:  gc, gsl, ncurses, readline, libsigsegv
 PreReq:       gc, gsl, ncurses, readline, libsigsegv
 

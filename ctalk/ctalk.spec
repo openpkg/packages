@@ -45,8 +45,8 @@ Source1:      http://www.ctalklang.org/files/ctpp-%{V_ctpp}.tar.gz
 Patch0:       ctalk.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Ctalk adds object oriented programming features, including an object

@@ -44,8 +44,8 @@ Source0:      https://github.com/v8/v8/archive/%{version}.tar.gz
 Patch0:       v8b%{V_comp}.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, gyp
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, gyp
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libexecinfo
 PreReq:       libexecinfo
 

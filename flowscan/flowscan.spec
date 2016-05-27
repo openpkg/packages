@@ -51,8 +51,8 @@ Source7:      flowscan.cf
 Patch0:       flowscan.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-net, perl-xml, perl-sys, perl-crypto, perl-www
 PreReq:       perl, perl-net, perl-xml, perl-sys, perl-crypto, perl-www
 BuildPreReq:  rrdtool, flowtools, flowtools::with_perl = yes

@@ -57,8 +57,8 @@ Source4:      dovecot.conf
 Patch0:       dovecot.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, MTA, x509
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, MTA, x509
 BuildPreReq:  libiconv, openssl, zlib, bzip2
 PreReq:       libiconv, openssl, zlib, bzip2
 %if "%{with_fsl}" == "yes"

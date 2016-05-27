@@ -41,8 +41,8 @@ Source2:      rc.oidentd
 Patch0:       oidentd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     oidentd is an Ident (RFC1413 compliant) daemon which can handle

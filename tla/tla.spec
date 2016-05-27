@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, diffutils, patch, make, gcc, grep, gawk
-PreReq:       OpenPKG, openpkg >= 20100101, diffutils, patch
+BuildPreReq:  OpenPKG, openpkg >= 20160101, diffutils, patch, make, gcc, grep, gawk
+PreReq:       OpenPKG, openpkg >= 20160101, diffutils, patch
 
 %description
     Tom Lord's Arch (TLA) is an implementation of the Arch revision

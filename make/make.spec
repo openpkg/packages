@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
 Patch0:       make.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the GNU variant of make(1). The purpose of this utility is

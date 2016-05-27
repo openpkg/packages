@@ -47,8 +47,8 @@ Source4:      http://download.openpkg.org/components/versioned/xml2rfc/bibxml4-%
 Source5:      http://download.openpkg.org/components/versioned/xml2rfc/bibxml5-%{V_library}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, tcl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, tcl
 
 %description
     A handy little tool, xml2rfc, will allow you to take your XML

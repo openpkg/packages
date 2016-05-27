@@ -39,8 +39,8 @@ Source0:      http://download.berlios.de/radiusclient-ng/radiusclient-ng-%{versi
 Patch0:       radiusclient.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a RADIUS client library and corresponding tools.

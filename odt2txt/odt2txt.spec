@@ -39,8 +39,8 @@ Source0:      https://github.com/dstosberg/odt2txt/archive/v%{version}.tar.gz
 Patch0:       odt2txt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, libiconv
 PreReq:       zlib, libiconv
 

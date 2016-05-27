@@ -43,8 +43,8 @@ Source0:      http://hartlich.com/deco/download/deco-%{V_deco}.tar.gz
 Source1:      http://hartlich.com/deco/archive/download/deco-archive-%{V_deco_archive}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Deco is able to extract various archive file formats, with a

@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/authors/id/M/MS/MSCHILLI/Log-Log4perl-%{V_log_
 Source3:      http://www.cpan.org/authors/id/D/DR/DRRHO/TM-%{V_tm}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util
 PreReq:       perl-util
 

@@ -38,8 +38,8 @@ Release:      20160305
 Source0:      http://dist.opendnssec.org/source/opendnssec-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, perl
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ldns, openssl, libxml, softhsm
 PreReq:       ldns, openssl, libxml, softhsm
 

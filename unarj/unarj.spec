@@ -44,8 +44,8 @@ Patch0:       http://download.openpkg.org/components/versioned/unarj/unarj_%{V_b
 Patch1:       unarj.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     UNARJ is an unpacking tool for ARJ format files.

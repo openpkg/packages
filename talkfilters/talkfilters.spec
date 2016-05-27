@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.hyperrealm.com/talkfilters/talkfilters-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The GNU Talk Filters are filter programs that convert ordinary

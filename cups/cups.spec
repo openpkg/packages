@@ -44,8 +44,8 @@ Source2:      cupsd.conf
 Patch0:       cups.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, jpeg, png, tiff
 PreReq:       zlib, jpeg, png, tiff
 %if "%{with_ssl}" == "yes"

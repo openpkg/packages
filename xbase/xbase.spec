@@ -44,8 +44,8 @@ Source1:      http://www.rekallrevealed.org/packages/xbsql-%{V_xbsql}.tgz
 Patch0:       xbase.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Xbase DBMS is a collection of specifications, programs, utilities

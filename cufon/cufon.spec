@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/cufon/cufon-%{ver
 Patch0:       cufon.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       php
 PreReq:       php::with_xml = yes
 PreReq:       php::with_simplexml = yes

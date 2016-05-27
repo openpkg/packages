@@ -39,8 +39,8 @@ Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz
 Patch0:       gecode.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gmp, mpfr
 PreReq:       gmp, mpfr
 

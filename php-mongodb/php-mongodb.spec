@@ -41,8 +41,8 @@ Release:      20160427
 Source0:      http://pecl.php.net/get/mongo-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  php
 PreReq:       php
 %if "%{with_apache}" == "yes"

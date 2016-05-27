@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/id3lib/id3lib-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ID3Lib is an open-source, cross-platform software development

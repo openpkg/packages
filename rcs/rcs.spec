@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/rcs/rcs-%{version}.tar.xz
 Patch0:       rcs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  diffutils
 PreReq:       diffutils
 

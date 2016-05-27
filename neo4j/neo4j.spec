@@ -48,8 +48,8 @@ Source5:      neo4j-server.properties
 Source6:      rc.neo4j
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
 

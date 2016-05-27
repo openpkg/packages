@@ -39,8 +39,8 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
 Patch0:       shiela.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl, cvs, diffutils, xdelta, sharutils, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl, cvs, diffutils, xdelta, sharutils, MTA
 
 %description
     OSSP shiela is an access control and logging facility for use

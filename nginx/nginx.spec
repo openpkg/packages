@@ -76,8 +76,8 @@ Source12:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101, x509
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, x509
 BuildPreReq:  zlib, pcre, openssl, geoip
 PreReq:       zlib, pcre, openssl, geoip
 %if "%{with_perl}" == "yes"

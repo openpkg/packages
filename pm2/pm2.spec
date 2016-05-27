@@ -45,8 +45,8 @@ Source2:      pm2.c
 Source3:      rc.pm2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     PM2 is the next-generation CLI process manager for Node.js with

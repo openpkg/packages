@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://moog.laffeycomputer.com:8080/whatmask-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Whatmask is a small program that helps in calculating network

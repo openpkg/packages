@@ -45,8 +45,8 @@ Source1:      http://download.sourceforge.net/tcl/tcl%{V_tcl}-src.tar.gz
 Patch0:       expect.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Expect is a tool for automating interactive applications such as

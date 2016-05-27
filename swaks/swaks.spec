@@ -38,8 +38,8 @@ Release:      20130210
 Source0:      http://www.jetmore.org/john/code/swaks/swaks-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       perl, perl-crypto, perl-dns, perl-mail, perl-ssl, perl-time
 
 %description

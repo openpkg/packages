@@ -49,8 +49,8 @@ Source2:      local.cf
 Source3:      fsl.spamassassin
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg >= 5.8.4, make
-PreReq:       OpenPKG, openpkg >= 20100101, perl, gnupg
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg >= 5.8.4, make
+PreReq:       OpenPKG, openpkg >= 20160101, perl, gnupg
 BuildPreReq:  perl-db, perl-crypto, perl-xml, perl-dns, perl-locale, perl-www
 PreReq:       perl-db, perl-crypto, perl-xml, perl-dns, perl-locale, perl-www
 %if "%{with_fsl}" == "yes"

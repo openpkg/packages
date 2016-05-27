@@ -43,8 +43,8 @@ Source0:      http://alioth.debian.org/frs/download.php/%{V_subdir}/minicom-%{V_
 Patch0:       minicom.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, lrzsz, make
-PreReq:       OpenPKG, openpkg >= 20100101, lrzsz
+BuildPreReq:  OpenPKG, openpkg >= 20160101, lrzsz, make
+PreReq:       OpenPKG, openpkg >= 20160101, lrzsz
 BuildPreReq:  ncurses, libiconv
 PreReq:       ncurses, libiconv
 

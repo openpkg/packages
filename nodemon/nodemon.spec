@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/nodemon/nodemon-%
 Source1:      nodemon.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
    Nodemon is a utility that will monitor for any changes in your source

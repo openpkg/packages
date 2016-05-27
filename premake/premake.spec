@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/premake/premake-%{V_dist}-src.zip
 Patch0:       premake.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Premake is a build configuration tool. Describe your build using a

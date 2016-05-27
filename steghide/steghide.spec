@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/steghide/steghide-%{version}.tar.
 Patch0:       steghide.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libmcrypt, mhash, zlib, jpeg
 PreReq:       libmcrypt, mhash, zlib, jpeg
 

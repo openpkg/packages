@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
 Patch0:       wget.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, texinfo
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 

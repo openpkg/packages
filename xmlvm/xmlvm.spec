@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/xmlvm/xmlvm-%{ver
 Source1:      xmlvm.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  java, JAVA-JDK, ant
 PreReq:       java, JAVA-JDK
 

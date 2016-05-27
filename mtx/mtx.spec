@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/mtx/mtx-%{version}.tar.gz
 Patch0:       mtx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     mtx is a set of low level driver programs to control features of

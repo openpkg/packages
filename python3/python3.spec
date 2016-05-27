@@ -50,8 +50,8 @@ Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tgz
 Patch0:       python3.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, gcc
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_readline}" == "yes"

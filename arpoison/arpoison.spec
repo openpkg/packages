@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://arpoison.sourceforge.net/arpoison-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libnet
 PreReq:       libnet
 

@@ -58,8 +58,8 @@ Source2:      http://download.oracle.com/otn-pub/java/jce/%{V_sunsupp}/Unlimited
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java
 %if "%{with_jce}" == "yes"
 BuildPreReq:  infozip

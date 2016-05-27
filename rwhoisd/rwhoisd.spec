@@ -40,8 +40,8 @@ Source1:      rc.rwhoisd
 Patch0:       rwhoisd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     RWhois (Referral Whois) is a Directory Services protocol which

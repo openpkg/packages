@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/spambouncer/sb-%{
 Source1:      spambouncer.rc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, procmail
 
 %description
     The SpamBouncer is a set of procmail recipes, or instructions, which

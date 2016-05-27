@@ -53,8 +53,8 @@ Source4:      rc.sendmail
 Patch0:       sendmail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, m4, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20160101, m4, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"

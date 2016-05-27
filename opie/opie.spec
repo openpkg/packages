@@ -43,8 +43,8 @@ Source0:      http://www.inner.net/pub/opie/test/opie-%{V_major}-test%{V_minor}.
 Patch0:       opie.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     OPIE is a One Time Password (OTP) toolkit.

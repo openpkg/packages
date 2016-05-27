@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.and.org/vstr/latest/vstr-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Vstr is a string library, designed so you can work optimally with

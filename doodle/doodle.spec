@@ -39,8 +39,8 @@ Source0:      http://grothoff.org/christian/doodle/download/doodle-%{version}.ta
 Patch0:       doodle.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libextractor, getopt, gettext, libiconv, libtool
 PreReq:       libextractor, getopt, gettext, libiconv, libtool
 

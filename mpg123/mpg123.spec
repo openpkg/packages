@@ -39,8 +39,8 @@ Source0:      http://www.mpg123.de/download/mpg123-%{version}.tar.bz2
 Patch0:       mpg123.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     mpg123 is a real time MPEG Audio Player for Layer 1,2 and Layer 3.

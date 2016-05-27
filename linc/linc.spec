@@ -43,8 +43,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{versi
 Patch0:       linc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, openssl
 PreReq:       glib, openssl
 

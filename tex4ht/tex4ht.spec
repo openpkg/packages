@@ -41,8 +41,8 @@ Source2:      http://www.cis.ohio-state.edu/~gurari/fix/htf.zip
 Source3:      tex4ht.env
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, tetex, ghostscript, imagemagick
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, tetex, ghostscript, imagemagick
 
 %description
     TeX4ht is a highly configurable TeX-based authoring system for producing

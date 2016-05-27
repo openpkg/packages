@@ -39,8 +39,8 @@ Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
 Patch0:       di.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
 

@@ -38,8 +38,8 @@ Release:      20100119
 Source0:      http://chaiscript.googlecode.com/files/chaiscript-%{version}-src.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, cmake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost
 PreReq:       boost
 

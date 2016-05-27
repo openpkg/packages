@@ -46,8 +46,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/gnet/%{V_major}/gnet-%{vers
 Patch0:       gnet.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib
 PreReq:       glib
 %if "%{with_threads}" == "yes"

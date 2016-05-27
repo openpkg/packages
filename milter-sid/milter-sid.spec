@@ -48,8 +48,8 @@ Source2:      fsl.milter-sid
 Patch0:       milter-sid.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  milter
 PreReq:       milter
 %if "%{with_fsl}" == "yes"

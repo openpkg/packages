@@ -42,8 +42,8 @@ Release:      20090920
 Source0:      http://laurikari.net/tre/tre-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_utf8}" == "yes"
 BuildPreReq:  libutf8
 PreReq:       libutf8

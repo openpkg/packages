@@ -40,8 +40,8 @@ Source1:      apache-perl.pl
 Source2:      apache-perl.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, perl
 PreReq:       apache, perl
 

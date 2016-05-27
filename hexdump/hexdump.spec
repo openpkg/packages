@@ -38,8 +38,8 @@ Release:      20121204
 Source0:      http://www.catb.org/~esr/hexdump/hexdump-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This program provides a facility for obtaining a dump of a binary

@@ -39,8 +39,8 @@ Source0:      http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff-%{ve
 Patch0:       xmldiff.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, libxslt
 PreReq:       libxml, libxslt
 

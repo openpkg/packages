@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/pdfsam/pdfsam-%{V_dist}-bin.zip
 Source1:      pdfsam.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     PDFSAM is a tool designed to split and merge PDF files. With its

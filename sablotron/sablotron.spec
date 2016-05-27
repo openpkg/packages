@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  expat
 PreReq:       expat
 

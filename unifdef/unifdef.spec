@@ -38,8 +38,8 @@ Release:      20151205
 Source0:      http://dotat.at/prog/unifdef/unifdef-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The unifdef utility selectively processes conditional C preprocessor

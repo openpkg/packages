@@ -39,8 +39,8 @@ Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
 Patch0:       multitail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, libexecinfo
 PreReq:       ncurses, libexecinfo
 

@@ -44,8 +44,8 @@ Source1:      rc.gnatsd
 Source2:      gnatsd.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the high performance server for NATS, the cloud native

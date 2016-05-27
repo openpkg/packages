@@ -38,8 +38,8 @@ Release:      20121122
 Source0:      http://download.sourceforge.net/cparser/cparser-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libfirm >= 1.16
 PreReq:       libfirm >= 1.16
 

@@ -50,8 +50,8 @@ Source3:      http://pypi.python.org/packages/source/J/Jinja2/Jinja2-%{V_jinja2}
 Source4:      https://pypi.python.org/packages/source/m/mistune/mistune-%{V_mistune}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, python >= %{V_python}, python-setup
-PreReq:       OpenPKG, openpkg >= 20120101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for text manipulation.

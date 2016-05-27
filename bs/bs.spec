@@ -41,8 +41,8 @@ Source2:      bsapache.conf
 Source3:      bsapachectl
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl, apache
 
 %description
     Big Sister is a clone of Sean MacGuire's Big Brother. Its primary

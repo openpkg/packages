@@ -38,8 +38,8 @@ Release:      20130923
 Source0:      http://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU m4 is an implementation of the traditional UNIX macro processor.

@@ -38,8 +38,8 @@ Release:      20110827
 Source0:      http://google-perftools.googlecode.com/files/google-perftools-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The Google Performance Tools is a fast, multi-threaded malloc(3)

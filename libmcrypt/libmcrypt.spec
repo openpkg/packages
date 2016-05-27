@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz
 Patch0:       libmcrypt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Libmcrypt implements an API to access block and stream encryption

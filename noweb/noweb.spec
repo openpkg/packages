@@ -38,8 +38,8 @@ Release:      20100130
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, icon
-PreReq:       OpenPKG, openpkg >= 20100101, icon
+BuildPreReq:  OpenPKG, openpkg >= 20160101, icon
+PreReq:       OpenPKG, openpkg >= 20160101, icon
 
 %description
     Literate programming is the art of preparing programs for human

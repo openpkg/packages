@@ -42,8 +42,8 @@ Release:      20160305
 Source0:      https://github.com/martinh/libconfuse/archive/v%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, automake, libtool
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libConfuse is a library for parsing configuration files.

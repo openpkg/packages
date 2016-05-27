@@ -39,8 +39,8 @@ Source0:      http://ftp.mozilla.org/pub/mozilla.org/directory/svrcore/releases/
 Patch0:       svrcore.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  nspr, nss
 PreReq:       nspr, nss
 

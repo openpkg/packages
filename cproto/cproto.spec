@@ -43,8 +43,8 @@ Source0:      ftp://invisible-island.net/cproto/cproto-%{V_dist}.tgz
 Patch0:       cproto.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Cproto is a program that generates function prototypes and variable

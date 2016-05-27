@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/linkchecker/LinkChecker-%{version}
 Patch0:       linkchecker.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python, python-net, gcc
-PreReq:       OpenPKG, openpkg >= 20100101, python, python-net
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python, python-net, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, python, python-net
 
 %description
     LinkChecker checks your HTML documents for broken links.

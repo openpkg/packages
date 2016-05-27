@@ -38,8 +38,8 @@ Release:      20150803
 Source0:      http://downloads.sourceforge.net/check/check-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Check is a unit testing framework for C. It features a simple

@@ -43,8 +43,8 @@ Source0:      http://vortexlibrary.googlecode.com/files/axl-%{V_external}.%{V_in
 Patch0:       axl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     AXL is a parser library for the XML 1.0 standard specification with

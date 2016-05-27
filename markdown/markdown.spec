@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/markdown/peg-mark
 Patch0:       markdown.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, peg, make, gcc, pkgconfig, w3m
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, peg, make, gcc, pkgconfig, w3m
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib
 PreReq:       glib
 

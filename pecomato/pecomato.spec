@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.mollux.org/projects/pecomato/download/sources/pecomato-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, python
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, python
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PECoMaTo stands for Picture-Embedded Contents Manipulation Tool.

@@ -40,8 +40,8 @@ Source1:      rc.trafficserver
 Patch0:       trafficserver.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv, libexecinfo, openssl, zlib, expat, xz, pcre, tcl
 PreReq:       libiconv, libexecinfo, openssl, zlib, expat, xz, pcre, tcl
 

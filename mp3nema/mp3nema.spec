@@ -42,8 +42,8 @@ Release:      20150308
 Source0:      http://www.757labs.com/projects/mp3nema/releases/mp3nema-v%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MP3nema is a tool aimed at analyzing and capturing data that is

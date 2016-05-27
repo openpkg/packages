@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/vulcand/vulcand-%
 Source1:      rc.vulcand
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101, etcd
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101, etcd
 
 %description
     Vulcand is a reverse proxy for HTTP API management and

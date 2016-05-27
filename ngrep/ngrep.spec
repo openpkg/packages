@@ -42,8 +42,8 @@ Source0:      http://download.sourceforge.net/ngrep/ngrep-%{version}.tar.bz2
 Patch0:       ngrep.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap, pcre
 PreReq:       libpcap, pcre
 

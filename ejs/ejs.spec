@@ -43,8 +43,8 @@ Source0:      http://www.ejscript.org/software/ejs-src-%{V_base}-%{V_rev}.tar.gz
 Patch0:       ejs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Ejscript is a compact, fast and powerful implementation of

@@ -40,8 +40,8 @@ Source1:      rc.postfix-mailgraph
 Patch0:       postfix-mailgraph.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-sys, rrdtool, postfix
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-sys, rrdtool, postfix
 
 %description
     Mailgraph is a very simple mail statistics RRDtool frontend for the

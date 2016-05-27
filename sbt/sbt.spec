@@ -39,8 +39,8 @@ Source0:      https://dl.bintray.com/sbt/native-packages/sbt/%{version}/sbt-%{ve
 Source1:      sbt.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java, JAVA-JDK
 
 %description

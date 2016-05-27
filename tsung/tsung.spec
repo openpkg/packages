@@ -38,8 +38,8 @@ Release:      20150721
 Source0:      http://tsung.erlang-projects.org/dist/tsung-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, erlang
-PreReq:       OpenPKG, openpkg >= 20140101, erlang
+BuildPreReq:  OpenPKG, openpkg >= 20160101, erlang
+PreReq:       OpenPKG, openpkg >= 20160101, erlang
 
 %description
     Tsung is an open-source multi-protocol distributed load testing

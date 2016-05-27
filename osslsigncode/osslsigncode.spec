@@ -38,8 +38,8 @@ Release:      20151107
 Source0:      http://download.sourceforge.net/osslsigncode/osslsigncode-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, curl
 PreReq:       openssl, curl
 

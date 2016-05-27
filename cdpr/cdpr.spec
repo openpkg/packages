@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/cdpr/cdpr-%{version}.tgz
 Patch0:       cdpr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libpcap
-PreReq:       OpenPKG, openpkg >= 20100101, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libpcap
+PreReq:       OpenPKG, openpkg >= 20160101, libpcap
 
 %description
     CDPR is a network utility which listens for Cisco Discovery Protocol

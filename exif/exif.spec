@@ -38,8 +38,8 @@ Release:      20160327
 Source0:      http://download.sourceforge.net/libexif/exif-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libexif, popt, libiconv
 PreReq:       libexif, popt, libiconv
 

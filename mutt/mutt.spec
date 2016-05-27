@@ -64,8 +64,8 @@ Patch4:       mutt.patch.sidebar
 Patch5:       mutt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libidn, libiconv
 PreReq:       libidn, libiconv
 %if "%{with_ssl}" == "yes"

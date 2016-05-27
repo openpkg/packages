@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
 Patch0:       bc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
 

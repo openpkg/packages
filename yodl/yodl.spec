@@ -39,8 +39,8 @@ Source0:      ftp://ftp.lilypond.org/pub/yodl/development/yodl-%{version}.tar.gz
 Patch0:       yodl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, groff, gcc, make, flex, bison, gettext
-PreReq:       OpenPKG, openpkg >= 20100101, groff
+BuildPreReq:  OpenPKG, openpkg >= 20160101, groff, gcc, make, flex, bison, gettext
+PreReq:       OpenPKG, openpkg >= 20160101, groff
 
 %description
     Yodl is a package that implements a pre-document language and tools

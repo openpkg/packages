@@ -48,8 +48,8 @@ Source1:      http://www.libssh.org/files/%{V_libssh_dir}/libssh-%{V_libssh}.tar
 Patch0:       libssh2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, cmake, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, cmake, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 

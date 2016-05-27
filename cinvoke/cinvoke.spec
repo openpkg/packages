@@ -39,8 +39,8 @@ Source0:      http://download.savannah.nongnu.org/releases/cinvoke/cinvoke-%{ver
 Patch0:       cinvoke.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     C/Invoke is a library for connecting to C libraries at runtime.

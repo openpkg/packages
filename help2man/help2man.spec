@@ -38,8 +38,8 @@ Release:      20160509
 Source0:      http://ftp.gnu.org/gnu/help2man/help2man-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gettext, perl, texinfo
 PreReq:       gettext, perl, texinfo
 

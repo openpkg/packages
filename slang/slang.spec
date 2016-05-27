@@ -43,8 +43,8 @@ Source0:      ftp://space.mit.edu/pub/davis/slang/v%{V_major}/slang-%{version}.t
 Source1:      slang.pc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     S-Lang is a multi-platform programmer's library designed to

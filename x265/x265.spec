@@ -42,8 +42,8 @@ Release:      20160228
 Source0:      https://bitbucket.org/multicoreware/x265/downloads/x265_%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, yasm, cmake, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, yasm, cmake, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     x265 is an open-source project and free application library for

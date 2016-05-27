@@ -48,8 +48,8 @@ Source1:      http://easyinstall.citadel.org/libcitadel-%{V_libcitadel}.tar.gz
 Patch0:       citadel.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, ncurses, openssl, db
 PreReq:       zlib, ncurses, openssl, db
 %if "%{with_ical}" == "yes"

@@ -129,8 +129,8 @@ Source2:      apache-php.conf
 Patch0:       apache-php.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache
 PreReq:       apache
 BuildPreReq:  pcre

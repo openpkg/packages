@@ -50,8 +50,8 @@ Source4:      prince.sh
 Source5:      prince.txt
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, fonts-free
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, fonts-free
 
 %description
     Prince is a commercial program that converts XML and HTML into PDF

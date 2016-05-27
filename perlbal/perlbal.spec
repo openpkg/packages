@@ -38,8 +38,8 @@ Release:      20110123
 Source0:      http://www.cpan.org/authors/id/D/DO/DORMANDO/Perlbal-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  perl-module, perl-sys, perl-util
 PreReq:       perl-module, perl-sys, perl-util
 

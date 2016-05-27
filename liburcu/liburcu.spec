@@ -39,8 +39,8 @@ Source0:      http://lttng.org/files/urcu/userspace-rcu-%{version}.tar.bz2
 Patch0:       liburcu.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     liburcu is a userspace RCU (read-copy-update) library. This data

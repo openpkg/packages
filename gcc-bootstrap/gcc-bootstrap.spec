@@ -39,8 +39,8 @@ Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.t
 Patch0:       gcc-bootstrap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  binutils
 PreReq:       binutils
 BuildPreReq:  mpc, mpfr, gmp

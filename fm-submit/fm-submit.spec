@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/fm-submit/fm-submit-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www, perl-xml, perl-net
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-www, perl-xml, perl-net
 
 %description
     fm-submit is a tool to submit project release announcements to

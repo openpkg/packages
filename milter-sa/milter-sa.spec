@@ -44,8 +44,8 @@ Source2:      fsl.milter-sa
 Patch0:       milter-sa.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  spamassassin, milter, MTA
 PreReq:       spamassassin, milter, MTA
 %if "%{with_fsl}" == "yes"

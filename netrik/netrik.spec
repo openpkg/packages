@@ -38,8 +38,8 @@ Release:      20090620
 Source0:      http://download.sourceforge.net/netrik/netrik-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, readline, getopt
 PreReq:       ncurses, readline, getopt
 

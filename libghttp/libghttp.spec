@@ -42,8 +42,8 @@ Release:      20080101
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libghttp/%{V_major}/libghttp-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The gHTTP library is designed to be simple and easy to use while

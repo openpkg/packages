@@ -39,8 +39,8 @@ Source0:      http://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-%{versi
 Patch0:       lzlib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Lzlib is a lossless file compression library based on the LZMA

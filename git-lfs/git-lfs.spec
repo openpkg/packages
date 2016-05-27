@@ -44,8 +44,8 @@ Source1:      rc.git-lfs
 Source2:      git-lfs-server.cf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Git LFS is a command line extension and specification for managing

@@ -45,8 +45,8 @@ Source2:      varnish.vcl
 Patch0:       varnish.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig, docutils
-PreReq:       OpenPKG, openpkg >= 20100101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, pkgconfig, docutils
+PreReq:       OpenPKG, openpkg >= 20160101, gcc
 BuildPreReq:  ncurses, pcre
 PreReq:       ncurses, pcre
 

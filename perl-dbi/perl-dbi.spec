@@ -125,8 +125,8 @@ Source18:     http://www.lemke-it.com/DBD-cego-%{V_dbd_cego}.tar.gz
 Patch0:       perl-dbi.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-module, perl-util, perl-net, perl-locale, perl-text, perl-parse, perl-crypto
 PreReq:       perl-module, perl-util, perl-net, perl-locale, perl-text, perl-parse, perl-crypto
 %if "%{with_sqlite}" == "yes"

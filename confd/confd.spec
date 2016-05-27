@@ -46,8 +46,8 @@ Source3:      example.toml
 Source4:      example.conf.tmpl
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go, gb
-PreReq:       OpenPKG, openpkg >= 20140101, etcd
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, gb
+PreReq:       OpenPKG, openpkg >= 20160101, etcd
 
 %description
     ConfD is a lightweight configuration management tool focusing on:

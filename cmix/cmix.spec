@@ -39,8 +39,8 @@ Source0:      http://www.byronknoll.com/cmix-v%{version}.zip
 Patch0:       cmix.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     cmix is a lossless data compression program aimed at optimizing

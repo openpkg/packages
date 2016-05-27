@@ -38,8 +38,8 @@ Release:      20150413
 Source0:      http://tamentis.com/projects/prwd/files/prwd-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PRWD prints a reduced working directory for your prompt shell (PS1).

@@ -42,8 +42,8 @@ Source3:      mysqlproxy.lua
 Patch0:       mysqlproxy.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  mysql, lua, glib, gettext, pcre, libevent, gettext
 PreReq:       mysql, lua, glib, gettext, pcre, libevent, gettext
 

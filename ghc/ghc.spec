@@ -49,8 +49,8 @@ Source4:      http://haskell.org/ghc/dist/%{V_boot_sol}/maeder/ghc-%{V_boot_sol}
 Patch0:       ghc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl, make
-PreReq:       OpenPKG, openpkg >= 20100101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, perl, make
+PreReq:       OpenPKG, openpkg >= 20160101, gcc
 BuildPreReq:  gmp
 PreReq:       gmp
 

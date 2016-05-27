@@ -41,8 +41,8 @@ Source2:      jclazz-gui.sh
 Source3:      jclazz-infoj.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     jClazz is a cross-platform and powerful Java bytecode viewer and

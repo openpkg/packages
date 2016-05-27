@@ -38,8 +38,8 @@ Release:      20160305
 Source0:      http://ftp.gnu.org/gnu/idutils/idutils-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     An "ID database" is a binary file containing a list of file names, a

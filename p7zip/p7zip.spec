@@ -38,8 +38,8 @@ Release:      20160401
 Source0:      http://download.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     p7zip is the port of command line interface of the 7-Zip format

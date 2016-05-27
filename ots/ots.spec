@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/libots/ots-%{version}.tar.gz
 Patch0:       ots.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libxml, popt
 PreReq:       glib, libxml, popt
 

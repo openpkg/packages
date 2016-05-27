@@ -42,8 +42,8 @@ Release:      20150627
 Source0:      http://ftp.gnu.org/gnu/texinfo/texinfo-%{V_tarball}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, perl, perl-locale
 PreReq:       ncurses, perl, perl-locale
 

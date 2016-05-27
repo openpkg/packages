@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gzip, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gzip, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     A command line utility written in C++, html2text converts HTML

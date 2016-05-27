@@ -41,8 +41,8 @@ Source2:      rc.ocspd
 Patch0:       ocspd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, libpki, zlib, libxml
 PreReq:       openssl, libpki, zlib, libxml
 

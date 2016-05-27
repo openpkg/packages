@@ -38,8 +38,8 @@ Release:      20120713
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/gsnmp/gsnmp-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, gnet
 PreReq:       glib, gnet
 

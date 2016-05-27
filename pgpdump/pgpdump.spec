@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://pgp.iijlab.net/pgpdump/pgpdump-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, zlib, bzip2
-PreReq:       OpenPKG, openpkg >= 20100101, zlib, bzip2
+BuildPreReq:  OpenPKG, openpkg >= 20160101, zlib, bzip2
+PreReq:       OpenPKG, openpkg >= 20160101, zlib, bzip2
 
 %description
     pgpdump is a PGP packet visualizer which displays the packet format of

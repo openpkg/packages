@@ -41,8 +41,8 @@ Source2:      rc.less
 Patch0:       less.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Less is a program similar to more(1), but which allows backward movement

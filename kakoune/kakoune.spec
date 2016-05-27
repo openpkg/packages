@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/kakoune/kakoune-%
 Patch0:       kakoune.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost, ncurses
 PreReq:       boost, ncurses
 

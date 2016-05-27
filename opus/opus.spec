@@ -38,8 +38,8 @@ Release:      20160113
 Source0:      http://downloads.xiph.org/releases/opus/opus-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Opus is a totally open, royalty-free, highly versatile audio codec.

@@ -38,8 +38,8 @@ Release:      20081214
 Source0:      http://launchpad.net/ldapdiff/trunk/%{version}/+download/ldapdiff-%{version}_src.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, openldap, openssl, libiconv
-PreReq:       OpenPKG, openpkg >= 20100101, openldap, openssl, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20160101, openldap, openssl, libiconv
+PreReq:       OpenPKG, openpkg >= 20160101, openldap, openssl, libiconv
 
 %description
     ldapdiff compares LDIF files with a running LDAP server and does an

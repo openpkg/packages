@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/myjit/myjit-%{version}.tar.gz
 Patch0:       myjit.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MyJIT is a library that allows to generate machine code at run-time

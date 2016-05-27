@@ -39,8 +39,8 @@ Source0:      https://github.com/ascii-boxes/boxes/archive/v%{version}.tar.gz
 Patch0:       boxes.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Boxes is a text filter which can draw ASCII art boxes around its

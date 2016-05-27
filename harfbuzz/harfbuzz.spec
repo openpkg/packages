@@ -39,8 +39,8 @@ Source0:      http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-%{ve
 Patch0:       harfbuzz.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  freetype, glib, cairo
 PreReq:       freetype, glib, cairo
 

@@ -38,8 +38,8 @@ Release:      20080726
 Source0:      http://download.sourceforge.net/docbook2x/docbook2X-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-xml, libxslt, libxml, libiconv, tidy, groff, texinfo
 PreReq:       perl, perl-xml, libxslt, libxml, libiconv, tidy, groff, texinfo
 

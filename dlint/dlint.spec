@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, bind, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, bind, perl
 
 %description
     Dlint analyzes any DNS zone you specify, and reports any problems

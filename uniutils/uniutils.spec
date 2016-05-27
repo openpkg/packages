@@ -38,8 +38,8 @@ Release:      20090219
 Source0:      http://billposer.org/Software/Downloads/uniutils-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This package consists of a set of programs for manipulating and

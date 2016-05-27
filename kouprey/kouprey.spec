@@ -38,8 +38,8 @@ Release:      20091012
 Source0:      http://www.deadpixi.com/software/kouprey/kouprey-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Kouprey is a parser combinator library for JavaScript. It can be

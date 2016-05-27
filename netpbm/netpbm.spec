@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/netpbm/netpbm-%{v
 Patch0:       netpbm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make, gcc, flex, m4, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, flex, m4, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  tiff, jasper, jpeg, png, zlib
 PreReq:       tiff, jasper, jpeg, png, zlib
 

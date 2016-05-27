@@ -38,8 +38,8 @@ Release:      20141020
 Source0:      http://www.msweet.org/files/project3/mxml-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Mini-XML is a small XML library that you can use to read and write

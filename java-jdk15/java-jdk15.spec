@@ -71,8 +71,8 @@ Source9:      http://www.freebsdfoundation.org/downloads/java.shtml::/diablo-caf
 %NoSource     9
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java
 %if "%{with_docs}" == "yes" || "%{with_jce}" == "yes"
 BuildPreReq:  infozip

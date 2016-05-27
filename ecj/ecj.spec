@@ -43,8 +43,8 @@ Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/ecj-
 Source1:      ecj.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, gcc, gcc::with_java = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, gcc, gcc::with_java = yes
 
 %description
     Eclipse Compiler for Java (ECJ) is a free stand-alone compiler

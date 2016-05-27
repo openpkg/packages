@@ -38,8 +38,8 @@ Release:      20160427
 Source0:      http://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU zip (gzip) is a compression utility designed to be a replacement

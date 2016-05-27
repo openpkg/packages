@@ -38,8 +38,8 @@ Release:      20160517
 Source0:      http://ftp.gnu.org/gnu/cflow/cflow-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The GNU cflow command reads the given program C source code and

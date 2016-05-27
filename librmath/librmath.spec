@@ -38,8 +38,8 @@ Release:      20130302
 Source0:      http://cran.r-project.org/src/base/R-2/R-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_fortran = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_fortran = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the standalone math-library of R, a language and

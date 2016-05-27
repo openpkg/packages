@@ -43,8 +43,8 @@ Source0:      ftp://ftp.gimp.org/pub/babl/%{V_major}/babl-%{V_major}.%{V_minor}.
 Patch0:       babl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Babl is a dynamic, any to any, pixel format translation library.

@@ -38,8 +38,8 @@ Release:      20150215
 Source0:      http://download.openpkg.org/components/versioned/lockrun/lockrun-%{version}.c
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a small Unix utility lockrun(1) which runs shell commands

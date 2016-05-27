@@ -40,8 +40,8 @@ Source1:      unbound.txt
 Source2:      rc.unbound
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, expat
 PreReq:       openssl, expat
 

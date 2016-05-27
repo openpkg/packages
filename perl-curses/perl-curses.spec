@@ -52,8 +52,8 @@ Source4:      http://www.cpan.org/authors/id/C/CO/CORLISS/CursesForms-%{V_curses
 Source5:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  ncurses, cdk >= 4.9.11.20031210, perl-term
 PreReq:       ncurses, cdk >= 4.9.11.20031210, perl-term
 

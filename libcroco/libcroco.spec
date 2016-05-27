@@ -43,8 +43,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroc
 Patch0:       libcroco.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, glib
 PreReq:       libxml, glib
 

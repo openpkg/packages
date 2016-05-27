@@ -44,8 +44,8 @@ Source2:      fsl.cfengine
 Patch0:       cfengine.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  db, openssl, pcre, tokyocabinet
 PreReq:       db, openssl, pcre, tokyocabinet
 %if "%{with_fsl}" == "yes"

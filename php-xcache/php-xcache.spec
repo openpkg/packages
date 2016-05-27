@@ -47,8 +47,8 @@ Source0:      http://xcache.lighttpd.net/pub/Releases/%{V_dist}/xcache-%{V_dist}
 Source1:      php-xcache.ini
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  php
 PreReq:       php
 %if "%{with_apache}" == "yes"

@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/discodns/discodns
 Source1:      rc.discodns
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101, etcd
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101, etcd
 
 %description
     An authoritative DNS nameserver that queries an etcd(8) database of

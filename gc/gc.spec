@@ -46,8 +46,8 @@ Release:      20141208
 Source0:      http://www.hboehm.info/gc/gc_source/gc-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libatomicops
 PreReq:       libatomicops
 

@@ -51,8 +51,8 @@ Source4:      xinetd.amandaidx
 Source5:      xinetd.amidxtape
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, tar, make, gcc, grep
-PreReq:       OpenPKG, openpkg >= 20100101, tar, xinetd, grep
+BuildPreReq:  OpenPKG, openpkg >= 20160101, tar, make, gcc, grep
+PreReq:       OpenPKG, openpkg >= 20160101, tar, xinetd, grep
 
 %description
     AMANDA, the Advanced Maryland Automatic Network Disk Archiver, is

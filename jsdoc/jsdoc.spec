@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/jsdoc/JSDoc-%{version}.tgz
 Patch0:       jsdoc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-xml
 
 %description
      JSDoc is a tool that parses inline documentation in JavaScript

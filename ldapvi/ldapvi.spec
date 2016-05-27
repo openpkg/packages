@@ -38,8 +38,8 @@ Release:      20120713
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openldap, openssl, glib, popt, ncurses
 PreReq:       openldap, openssl, glib, popt, ncurses
 

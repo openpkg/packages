@@ -43,8 +43,8 @@ Release:      20100108
 Source0:      http://www.soft-switch.org/downloads/spandsp/spandsp-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  tiff, jpeg, zlib, fftw
 PreReq:       tiff, jpeg, zlib, fftw
 

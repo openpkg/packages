@@ -38,8 +38,8 @@ Release:      20160228
 Source0:      http://download.sourceforge.net/msmtp/msmtp-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, libiconv, libidn, libgsasl, gcrypt
 PreReq:       openssl, libiconv, libidn, libgsasl, gcrypt
 

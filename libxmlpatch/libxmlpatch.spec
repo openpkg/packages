@@ -38,8 +38,8 @@ Release:      20160306
 Source0:      http://downloads.sourceforge.net/xmlpatch/libxmlpatch_%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, glib, check
 PreReq:       libxml, glib, check
 

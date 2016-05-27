@@ -41,8 +41,8 @@ Source2:      socks.conf
 Source3:      rc.dante
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
      Dante is a RFC1928 (SOCKS v5) based circuit-level firewall/proxy

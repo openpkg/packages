@@ -1904,8 +1904,8 @@ Patch1947:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1847
 Patch1948:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1848
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, ncurses
-PreReq:       OpenPKG, openpkg >= 20140101, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
+PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl

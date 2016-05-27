@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/yeoman/yo-%{V_yo}
 Source1:      yo.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     Yo is the JavaScript scaffolding tool of the Yeoman project.

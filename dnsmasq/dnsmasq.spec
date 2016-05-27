@@ -40,8 +40,8 @@ Source1:      dnsmasq.conf
 Source2:      rc.dnsmasq
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Dnsmasq provides network infrastructure for small networks: DNS,

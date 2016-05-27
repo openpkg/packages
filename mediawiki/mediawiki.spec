@@ -46,8 +46,8 @@ Source3:      rc.mediawiki
 Patch0:       mediawiki.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       mysql
 PreReq:       apache
 PreReq:       apache-php

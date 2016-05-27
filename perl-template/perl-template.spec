@@ -48,8 +48,8 @@ Source2:      http://www.cpan.org/authors/id/N/NI/NIKC/Template-Plugin-Clickable
 Source3:      http://www.cpan.org/authors/id/D/DA/DARREN/Template-Plugin-Number-Format-%{V_template_plugin_number_format}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-module
 PreReq:       perl-util, perl-module
 

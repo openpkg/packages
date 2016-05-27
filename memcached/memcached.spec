@@ -47,8 +47,8 @@ Source3:      rc.memcached
 Patch0:       memcached.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libevent, sasl, libexecinfo
 PreReq:       libevent, sasl, libexecinfo
 

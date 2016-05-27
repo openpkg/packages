@@ -40,8 +40,8 @@ Source1:      http://www.eecs.harvard.edu/~nr/toolkit/base-specs.tar.gz
 Patch0:       njmc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, icon
-PreReq:       OpenPKG, openpkg >= 20100101, icon
+BuildPreReq:  OpenPKG, openpkg >= 20160101, icon
+PreReq:       OpenPKG, openpkg >= 20160101, icon
 
 %description
     The New Jersey Machine-Code Toolkit helps programmers write

@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/tslint/tslint-%{V
 Source1:      tslint.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     ESLint is a JavaScript program that looks for problems in JavaScript

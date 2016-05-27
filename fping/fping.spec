@@ -43,8 +43,8 @@ Source0:      http://fping.org/dist/fping-%{V_real}.tar.gz
 Patch0:       fping.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     fping is a ping(8) like program which uses the Internet Control

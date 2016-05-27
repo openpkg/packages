@@ -39,8 +39,8 @@ Source0:      http://labs.libre-entreprise.org/frs/download.php/724/jrst-%{versi
 Source1:      jrst.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     reStructuredText format is a document description format. Like other

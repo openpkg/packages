@@ -38,8 +38,8 @@ Release:      20160413
 Source0:      https://github.com/libgit2/libgit2/archive/v%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libgit2 is a portable, pure C implementation of the Git core methods

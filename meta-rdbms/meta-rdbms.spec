@@ -41,8 +41,8 @@ Release:      20120627
 %option       with_perl         yes
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_sqlite}" == "yes"
 PreReq:       sqlite
 %endif

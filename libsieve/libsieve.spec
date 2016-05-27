@@ -39,8 +39,8 @@ Source0:      http://osdn.dl.sourceforge.net/libsieve/libsieve-%{version}.tar.gz
 Patch0:       libsieve.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libSieve is a library for parsing, sorting and filtering your mail.

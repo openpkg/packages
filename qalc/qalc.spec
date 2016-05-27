@@ -40,8 +40,8 @@ Source1:      qalc.1
 Patch0:       qalc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, glib, cln, readline, libiconv, gettext
 PreReq:       libxml, glib, cln, readline, libiconv, gettext
 

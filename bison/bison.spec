@@ -49,8 +49,8 @@ Source2:      http://ftp.gnu.org/gnu/bison/bison-%{V_old2}.tar.gz
 Patch0:       bison.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, m4, make
-PreReq:       OpenPKG, openpkg >= 20140101, m4
+BuildPreReq:  OpenPKG, openpkg >= 20160101, m4, make
+PreReq:       OpenPKG, openpkg >= 20160101, m4
 Conflicts:    yacc
 
 %description

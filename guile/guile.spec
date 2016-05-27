@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
 Patch0:       guile.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, texinfo, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gmp, libtool, libiconv
 PreReq:       gmp, libtool, libiconv
 

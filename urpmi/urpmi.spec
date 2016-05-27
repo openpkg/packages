@@ -60,8 +60,8 @@ Source4:      ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cook
 Patch0:       urpmi.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg, cpio
-PreReq:       OpenPKG, openpkg >= 20100101, perl, coreutils, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-openpkg, cpio
+PreReq:       OpenPKG, openpkg >= 20160101, perl, coreutils, openssl
 PreReq:       perl-parse, perl-crypto, perl-locale
 %if "%{with_wget}" == "yes"
 PreReq:       wget

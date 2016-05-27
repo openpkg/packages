@@ -38,8 +38,8 @@ Release:      20100609
 Source0:      http://entropymine.com/jason/pngrewrite/pngrewrite-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Pngrewrite is command-line utility that reduces the unnecessarily

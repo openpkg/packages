@@ -44,8 +44,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pang
 Patch0:       pango.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib >= %{V_glib_major}
 PreReq:       glib >= %{V_glib_major}
 BuildPreReq:  gettext, libiconv, freetype, fontconfig, cairo, harfbuzz

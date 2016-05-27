@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/sox/sox-%{version}.tar.gz
 Patch0:       sox.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     SoX is the swiss army knife of sound processing programs. It is a

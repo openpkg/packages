@@ -38,8 +38,8 @@ Release:      20140209
 Source0:      http://ftp.gnu.org/gnu/gnucobol/gnu-cobol-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv, ncurses, gettext, gmp, db
 PreReq:       libiconv, ncurses, gettext, gmp, db
 

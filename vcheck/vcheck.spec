@@ -39,8 +39,8 @@ Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar
 Patch0:       vcheck.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-www
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-www
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-www
 
 %description
     vcheck is a rather complex and highly configurable program designed

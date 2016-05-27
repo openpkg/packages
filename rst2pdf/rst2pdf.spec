@@ -38,8 +38,8 @@ Release:      20121219
 Source0:      http://rst2pdf.googlecode.com/files/rst2pdf-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-pdf, python-json, python-text, python-gfx
 PreReq:       python, python-pdf, python-json, python-text, python-gfx
 

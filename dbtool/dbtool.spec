@@ -41,8 +41,8 @@ Release:      20150516
 Source0:      http://www.daemon.de/idisk/Apps/dbtool/dbtool-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre
 PreReq:       pcre
 %if "%{with_db}" == "yes"

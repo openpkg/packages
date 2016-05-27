@@ -39,8 +39,8 @@ Source0:      http://us1.samba.org/samba/ftp/samba-%{version}.tar.gz
 Patch0:       libsmbclient.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  openssl, libiconv
 PreReq:       openssl, libiconv
 

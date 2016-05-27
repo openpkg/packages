@@ -38,8 +38,8 @@ Release:      20150726
 Source0:      http://download.openpkg.org/components/versioned/pig/pig-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Packet Intruder Generator (PIG) is a Unix packet crafting tool.

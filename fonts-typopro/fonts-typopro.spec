@@ -39,8 +39,8 @@ Source0:      https://github.com/rse/typopro-dtp/archive/%{version}.tar.gz
 Source1:      fonts-typopro.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, fontconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, fontconfig
 
 %description
     TypoPRO is a carefully hand-selected collection of freely usable

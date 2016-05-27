@@ -38,8 +38,8 @@ Release:      20160305
 Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     diffstat reads the output of diff and displays a histogram of the

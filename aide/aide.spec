@@ -45,9 +45,9 @@ Source3:      fsl.aide
 Patch0:       aide.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison, flex, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, bison, flex, gcc
 BuildPreReq:  mhash, zlib
-PreReq:       OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       mhash, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl

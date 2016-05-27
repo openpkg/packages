@@ -38,8 +38,8 @@ Release:      20131211
 Source0:      http://jing-trang.googlecode.com/files/trang-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, w3m
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, w3m
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     Trang ("Translate NG") converts between different schema languages

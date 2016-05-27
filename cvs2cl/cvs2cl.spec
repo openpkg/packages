@@ -38,8 +38,8 @@ Release:      20100105
 Source0:      http://download.openpkg.org/components/versioned/cvs2cl/cvs2cl-%{version}.pl
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl, cvs
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl, cvs
 
 %description
     cvs2cl is a Perl script that does what you think it does: it produces a

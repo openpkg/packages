@@ -45,8 +45,8 @@ Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
 Patch0:       cadaver.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, libxml, zlib, openssl, libiconv, readline, getopt
 PreReq:       ncurses, libxml, zlib, openssl, libiconv, readline, getopt
 

@@ -75,8 +75,8 @@ Source14:     http://www.cpan.org/authors/id/G/GR/GROMMEL/Math-Round-%{V_math_ro
 Patch0:       perl-math.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-parse
 PreReq:       perl-util, perl-parse
 %if "%{with_gmp}" == "yes"

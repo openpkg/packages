@@ -42,8 +42,8 @@ Release:      20150603
 Source0:      http://www.cpan.org/authors/id/Z/ZE/ZEFRAM/Perl4-CoreLibs-%{V_perl4_corelibs}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 
 %description
     Perl modules for Perl 4 Backward Compatibility:

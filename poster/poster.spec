@@ -38,8 +38,8 @@ Release:      20160323
 Source0:      ftp://ftp.kde.org/pub/kde/printing/poster-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Poster is a small PostScript utility to allow large poster printing

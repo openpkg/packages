@@ -38,8 +38,8 @@ Release:      20141213
 Source0:      http://www.geocities.jp/kosako3/oniguruma/archive/onig-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Oniguruma is a Regular Expressions library. The characteristics

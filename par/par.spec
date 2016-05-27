@@ -43,8 +43,8 @@ Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz
 Patch0:       par.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Par is a text paragraph reformatter, vaguely similar to the standard

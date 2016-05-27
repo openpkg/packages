@@ -399,8 +399,8 @@ Source306:    http://www.tmtdigital.com/system/files/dashplayer_v%{V_aux_dashpla
 Patch0:       drupal-module-misc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       drupal
 
 %description

@@ -43,8 +43,8 @@ Source0:      http://arx.googlecode.com/files/arxtools-%{V_arxtools}.tar.bz2
 Source1:      http://arx.googlecode.com/files/libarxx-%{V_libarxx}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, bzip2
 PreReq:       zlib, bzip2
 

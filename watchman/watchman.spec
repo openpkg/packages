@@ -39,8 +39,8 @@ Source0:      https://github.com/facebook/watchman/archive/v%{version}.tar.gz
 Patch0:       watchman.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Watchman exists to watch files and record when they actually change.

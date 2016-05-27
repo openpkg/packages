@@ -42,8 +42,8 @@ Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre2-%{vers
 Patch0:       pcre2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PCRE is a library implementing Perl Compatible Regular Expressions.

@@ -40,8 +40,8 @@ Source1:      http://www.modsurvey.org/download/tarballs/modsurvey-docs-%{versio
 Patch0:       modsurvey.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-www
 PreReq:       perl, perl-www
 PreReq:       apache, apache-perl

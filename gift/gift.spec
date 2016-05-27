@@ -42,8 +42,8 @@ Source0:      http://download.sourceforge.net/gift/gift-%{version}.tar.bz2
 Source1:      gift.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  file
 PreReq:       file
 %if "%{with_vorbis}" == "yes"

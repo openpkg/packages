@@ -42,8 +42,8 @@ Release:      20160501
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
-PreReq:       OpenPKG, openpkg >= 20100101, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
+PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 
 %description
     Though similar in style to CDK, it is different, being a

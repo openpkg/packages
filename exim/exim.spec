@@ -60,8 +60,8 @@ Source2:      exim.conf
 Source3:      aliases
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl, gzip
-PreReq:       OpenPKG, openpkg >= 20100101, perl, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl, gzip
+PreReq:       OpenPKG, openpkg >= 20160101, perl, gzip
 BuildPreReq:  db >= 4.1.24, libiconv
 PreReq:       db >= 4.1.24, libiconv
 %if "%{with_auth_sasl}" == "yes"

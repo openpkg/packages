@@ -38,8 +38,8 @@ Release:      20151016
 Source0:      http://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Units converts quantities expressed in various scales to their

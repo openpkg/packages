@@ -38,8 +38,8 @@ Release:      20160424
 Source0:      http://download.openpkg.org/components/versioned/git-crypt/git-crypt-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gcc, gcc::with_cxx = yes, make
 PreReq:       git
 

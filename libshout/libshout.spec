@@ -39,8 +39,8 @@ Source0:      http://downloads.xiph.org/releases/libshout/libshout-%{version}.ta
 Patch0:       libshout.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  vorbis-libs, speex, theora
 PreReq:       vorbis-libs, speex, theora
 

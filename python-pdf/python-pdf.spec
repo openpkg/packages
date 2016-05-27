@@ -44,8 +44,8 @@ Source0:      https://pypi.python.org/packages/source/r/reportlab/reportlab-%{V_
 Source1:      http://pybrary.net/pyPdf/pyPdf-%{V_pypdf}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for PDF generation.

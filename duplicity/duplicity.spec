@@ -39,8 +39,8 @@ Source0:      https://code.launchpad.net/duplicity/0.7-series/%{version}/+downlo
 Patch0:       duplicity.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, gnupg
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, gnupg
 BuildPreReq:  python, librsync
 PreReq:       python, librsync
 

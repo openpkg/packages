@@ -38,8 +38,8 @@ Release:      20100830
 Source0:      http://www.billposer.org/Software/Downloads/ascii2binary-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     These programs convert between textual and binary representations

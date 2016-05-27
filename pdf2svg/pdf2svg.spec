@@ -40,8 +40,8 @@ Source1:      pdf2svg.mk
 Source2:      pdf2svg.1
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  poppler, glib, cairo
 PreReq:       poppler, glib, cairo
 

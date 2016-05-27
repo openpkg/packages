@@ -38,8 +38,8 @@ Release:      20140415
 Source0:      http://download.sourceforge.net/log4c/log4c-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Log4c is a library of C for flexible logging to files, syslog and

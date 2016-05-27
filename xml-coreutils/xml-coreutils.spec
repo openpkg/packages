@@ -38,8 +38,8 @@ Release:      20160307
 Source0:      http://www.lbreyer.com/gpl/xml-coreutils-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  expat, slang
 PreReq:       expat, slang
 

@@ -43,8 +43,8 @@ Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/jarp
 Source1:      jarprocessor.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, gcc, gcc::with_java = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, gcc, gcc::with_java = yes
 
 %description
     Eclipse JAR Processor is a stand-alone tool for optimizing JAR

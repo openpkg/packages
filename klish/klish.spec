@@ -41,8 +41,8 @@ Source2:      klish.xml
 Patch0:       klish.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre, expat
 PreReq:       pcre, expat
 

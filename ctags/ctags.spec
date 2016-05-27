@@ -38,8 +38,8 @@ Release:      20091018
 Source0:      http://download.sourceforge.net/ctags/ctags-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Ctags generates an index (or tag) file of language objects found

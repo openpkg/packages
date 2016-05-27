@@ -39,8 +39,8 @@ Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.bz2
 Patch0:       ansifilter.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ANSIFilter is a utility for removing ANSI escape sequences (usually

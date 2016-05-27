@@ -38,8 +38,8 @@ Release:      20160309
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     The doclifter program translates documents written in troff macros

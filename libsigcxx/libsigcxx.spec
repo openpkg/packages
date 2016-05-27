@@ -43,8 +43,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_maj
 Patch0:       libsigcxx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libsigc++ implements a typesafe callback system for standard C++. It

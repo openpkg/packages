@@ -39,8 +39,8 @@ Source0:      https://github.com/pegjs/pegjs/archive/v%{version}.tar.gz
 Source1:      pegjs.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     PEG.js is a parser generator for JavaScript based on the parsing

@@ -39,8 +39,8 @@ Source0:      http://www.treshna.com/downloads/papyrus-%{version}.tar.gz
 Patch0:       papyrus.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, gcc, make, pkgconfig, config
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, gcc, make, pkgconfig, config
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, gettext, libiconv, libxml, libxslt, libgda >= 2.99
 PreReq:       glib, gettext, libiconv, libxml, libxslt, libgda >= 2.99
 

@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Splint is a tool for statically checking C programs for security

@@ -45,8 +45,8 @@ Source2:      grafana.ini
 Patch0:       grafana.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go, rsync
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, rsync
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Grafana is an open source, feature rich metrics dashboard and graph

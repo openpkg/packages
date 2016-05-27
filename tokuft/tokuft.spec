@@ -39,8 +39,8 @@ Source0:      https://github.com/Tokutek/ft-index/archive/tokudb-%{version}.tar.
 Patch0:       tokuft.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, cmake, ctags
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake, ctags
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libexecinfo, zlib
 PreReq:       libexecinfo, zlib
 

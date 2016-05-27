@@ -43,8 +43,8 @@ Source0:      http://www.tcpdump.org/release/libpcap-%{V_tarball}.tar.gz
 Patch0:       libpcap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libpcap provides a portable framework for low-level network monitoring and

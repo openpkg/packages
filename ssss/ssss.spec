@@ -44,8 +44,8 @@ Source1:      http://ftp.debian.org/debian/pool/main/x/xmltoman/xmltoman_%{V_xml
 Patch0:       ssss.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gmp
 PreReq:       gmp
 

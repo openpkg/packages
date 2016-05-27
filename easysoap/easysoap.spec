@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/easysoap/EasySoap++-%{version}.tar
 Patch0:       easysoap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, expat, openssl, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101, expat, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, expat, openssl, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, expat, openssl
 
 %description
     EasySoap++ is a lightweight SOAP implementation written in C++. It

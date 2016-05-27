@@ -46,8 +46,8 @@ Source2:      suphp.conf
 Patch0:       apache-suphp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, autoconf, automake, libtool
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, autoconf, automake, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr, php
 PreReq:       apache, apr, php
 

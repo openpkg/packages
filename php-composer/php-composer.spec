@@ -43,8 +43,8 @@ Source0:      https://getcomposer.org/download/%{V_dist}/composer.phar
 Source1:      composer.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache-php
 PreReq:       apache-php::with_phar = yes
 PreReq:       apache-php::with_json = yes

@@ -39,8 +39,8 @@ Source0:      http://www.mavetju.org/download/dhcping-%{version}.tar.gz
 Patch0:       dhcping.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This small tool let you perform a dhcp-request to find out if a

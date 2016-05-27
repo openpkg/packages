@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/libdnet/libdnet-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, make, perl, perl-sys
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex, make, perl, perl-sys
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libdnet provides a simplified, portable interface to several

@@ -45,8 +45,8 @@ Source2:      disque.conf
 Patch0:       disque.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, config
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Disque is ongoing experiment to build a distributed, in memory,

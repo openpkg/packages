@@ -52,8 +52,8 @@ Source5:      http://download.java.net/maven/2/args4j/args4j/%{V_args4j}/args4j-
 Source6:      pegdown.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, JAVA-JDK
 
 %description
     Pegdown is a pure-Java Markdown processor based on a parboiled PEG

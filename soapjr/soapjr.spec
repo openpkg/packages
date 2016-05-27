@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/soapjr/soapjr-%{V
 Source1:      http://www.cpan.org/authors/id/R/RO/ROBMAN/SOAPjr-%{V_perl}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  json, perl
 PreReq:       json, perl
 

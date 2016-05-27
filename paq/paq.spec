@@ -42,8 +42,8 @@ Release:      20150104
 Source0:      http://dhost.info/paq8/paq%{V_dist}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PAQ is a series of data compression archivers that have evolved

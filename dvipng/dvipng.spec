@@ -39,8 +39,8 @@ Source0:      http://download.savannah.gnu.org/releases/dvipng/dvipng-%{version}
 Patch0:       dvipng.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  tetex, ghostscript
 PreReq:       tetex, ghostscript
 BuildPreReq:  gd, freetype, t1lib, jpeg, png, zlib

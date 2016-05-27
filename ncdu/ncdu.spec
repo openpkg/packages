@@ -39,8 +39,8 @@ Source0:      http://dev.yorhel.nl/download/ncdu-%{version}.tar.gz
 Patch0:       ncdu.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
 

@@ -38,8 +38,8 @@ Release:      20120627
 %option       with_server  no
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       gnupg
 PreReq:       pgp
 PreReq:       pgp2

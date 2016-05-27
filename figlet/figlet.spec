@@ -38,8 +38,8 @@ Release:      20120609
 Source0:      ftp://ftp.figlet.org/pub/figlet/program/unix/figlet-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     FIGlet is a nifty program for rendering font-based banners with

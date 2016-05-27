@@ -46,8 +46,8 @@ Source0:      http://download.openpkg.org/components/versioned/cint/cint-%{versi
 Patch0:       cint.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_readline}" == "yes"
 BuildPreReq:  ncurses, readline
 PreReq:       ncurses, readline

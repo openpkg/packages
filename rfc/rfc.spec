@@ -45,8 +45,8 @@ Source1:      http://download.openpkg.org/components/versioned/rfc/rfc-index-%{V
 Source2:      http://download.openpkg.org/components/versioned/rfc/nmap-services-%{V_services}
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     This tool will allow you to specify a number of an RFC, or a string

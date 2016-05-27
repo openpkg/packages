@@ -38,8 +38,8 @@ Release:      20160427
 Source0:      https://rubygems.org/rubygems/rubygems-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, ruby
-PreReq:       OpenPKG, openpkg >= 20140101, ruby
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ruby
+PreReq:       OpenPKG, openpkg >= 20160101, ruby
 
 %description
     RubyGems is the premier Ruby packaging system for publishing and

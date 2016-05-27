@@ -45,8 +45,8 @@ Source1:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.rese
 Patch0:       pax.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Pax is a POSIX 1003.2 conformant replacement for tar(1) and cpio(1)

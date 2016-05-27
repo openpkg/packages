@@ -38,8 +38,8 @@ Release:      20080408
 Source0:      http://download.sourceforge.net/heirloom/heirloom-doctools-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 Conflicts:    groff
 
 %description

@@ -43,8 +43,8 @@ Source0:      https://github.com/libevent/libevent/archive/release-%{V_libevent}
 Patch0:       libevent.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, automake, autoconf, libtool
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The libevent API provides a mechanism to execute a callback function

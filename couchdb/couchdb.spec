@@ -41,8 +41,8 @@ Source2:      rc.couchdb
 Patch0:       couchdb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  erlang, js, icu, curl
 PreReq:       erlang, js, icu, curl
 

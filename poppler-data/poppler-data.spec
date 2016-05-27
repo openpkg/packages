@@ -38,8 +38,8 @@ Release:      20150212
 Source0:      http://poppler.freedesktop.org/poppler-data-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     These are the Adobe character encoding data files for use with the

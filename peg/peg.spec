@@ -39,8 +39,8 @@ Source0:      http://piumarta.com/software/peg/peg-%{version}.tar.gz
 Patch0:       peg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     peg(1) and leg(1) are tools for generating recursive-descent

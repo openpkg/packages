@@ -44,8 +44,8 @@ Source5:      x509-util.sh
 Source6:      x509-util.pod
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, perl
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This packages provides both example X.509 certificates and a small

@@ -44,8 +44,8 @@ Source0:      http://www.linuxnetworks.de/opendbx/download/opendbx-%{version}.ta
 Patch0:       opendbx.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite, pkgconfig
 PreReq:       sqlite

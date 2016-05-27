@@ -40,8 +40,8 @@ Source1:      rc.tomee
 Patch0:       tomee.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apg
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apg
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Apache Tomcat Enterprise Edition (TomEE) is the reference

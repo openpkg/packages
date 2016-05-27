@@ -42,8 +42,8 @@ Release:      20100110
 Source0:      http://download.github.com/danmar-cppcheck-%{V_git}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     CppCheck is a static code analysis tool for C/C++ source code.

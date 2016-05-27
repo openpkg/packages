@@ -39,8 +39,8 @@ Source0:      http://files.rubyforge.vm.bytemark.co.uk/haml/haml-%{version}.tar.
 Patch0:       haml.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, ruby
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, ruby
 
 %description
     HAML is a markup language that is used to cleanly and simply

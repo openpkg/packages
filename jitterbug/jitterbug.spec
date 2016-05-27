@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/derived/jitterbug/ossp-jitt
 Source1:      config.tar
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, MTA, apache, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, MTA, apache, gzip
 BuildPreReq:  zlib
 PreReq:       zlib
 

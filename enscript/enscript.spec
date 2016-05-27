@@ -39,8 +39,8 @@ Source0:      http://www.codento.com/people/mtr/genscript/enscript-%{version}.ta
 Patch0:       enscript.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     GNU enscript is a free replacement for the Adobe's enscript

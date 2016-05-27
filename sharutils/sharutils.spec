@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/sharutils/sharutils-%{version}.tar.xz
 Patch0:       sharutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU shar makes so-called shell archives out of many files, preparing

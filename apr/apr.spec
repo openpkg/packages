@@ -55,8 +55,8 @@ Source1:      http://www.apache.org/dist/apr/apr-util-%{V_apr_util}.tar.gz
 Patch0:       apr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, sed, make
-PreReq:       OpenPKG, openpkg >= 20100101, sed
+BuildPreReq:  OpenPKG, openpkg >= 20160101, sed, make
+PreReq:       OpenPKG, openpkg >= 20160101, sed
 BuildPreReq:  expat
 PreReq:       expat
 %if "%{with_db}" == "yes"

@@ -41,8 +41,8 @@ Source2:      epub2pdf.build.xml
 Source3:      epub2pdf.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK, infozip, ant
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK, infozip, ant
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     epub2pdf is a command-line tool that quickly generates PDF files

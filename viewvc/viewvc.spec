@@ -46,8 +46,8 @@ Release:      20151003
 Source0:      http://viewvc.tigris.org/files/documents/%{V_subdir}/viewvc-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python, diffutils, rcs, enscript
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python, diffutils, rcs, enscript
 %if  "%{with_cvsgraph}" == "yes"
 PreReq:       cvsgraph
 %endif

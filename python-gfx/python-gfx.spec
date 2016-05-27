@@ -42,8 +42,8 @@ Release:      20100705
 Source0:      http://effbot.org/media/downloads/Imaging-%{V_pil}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  zlib, jpeg, tiff, png
 PreReq:       zlib, jpeg, tiff, png
 

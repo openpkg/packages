@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     S/Key is a One Time Password (OTP) toolkit.

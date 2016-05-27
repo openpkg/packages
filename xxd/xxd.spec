@@ -38,8 +38,8 @@ Release:      20150211
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     XXD is the hex-dump utility from the Vim (Vi Improved) editor.

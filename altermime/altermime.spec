@@ -38,8 +38,8 @@ Release:      20081116
 Source0:      http://www.pldaniels.com/altermime/altermime-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     alterMIME is a small program which is used to alter your

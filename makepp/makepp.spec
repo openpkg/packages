@@ -39,8 +39,8 @@ Source0:      http://www.cpan.org/authors/id/P/PF/PFEIFFER/mpp-%{version}.tgz
 Patch0:       makepp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-crypto
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-crypto
 
 %description
     Makepp is a drop-in replacement for GNU make which has a number

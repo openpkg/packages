@@ -40,8 +40,8 @@ Source1:      espeak.conf
 Patch0:       asterisk-espeak.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  asterisk, espeak, libsndfile, libsamplerate
 PreReq:       asterisk, espeak, libsndfile, libsamplerate
 

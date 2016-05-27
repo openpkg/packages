@@ -38,8 +38,8 @@ Release:      20150210
 Source0:      http://www.harding.motd.ca/autossh/autossh-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     AutoSSH is a program to start a copy of ssh(1) and monitor it,

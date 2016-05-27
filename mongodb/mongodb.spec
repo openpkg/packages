@@ -44,8 +44,8 @@ Source2:      mongodb.conf
 Patch0:       mongodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes, scons, python
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, scons, python
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy
 PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy
 %if "%{with_ssl}" == "yes"

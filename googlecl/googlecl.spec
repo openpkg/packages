@@ -38,8 +38,8 @@ Release:      20130101
 Source0:      http://googlecl.googlecode.com/files/googlecl-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-google
 PreReq:       python, python-google
 

@@ -45,8 +45,8 @@ Source1:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_texmf
 Patch0:       texlive.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  make, gcc, gcc::with_cxx = yes, flex, bison, pkgconfig
 PreReq:       psutils, texinfo, ghostscript
 BuildPreReq:  ncurses, png, zlib, t1lib, freetype, fontconfig, gd, graphite, poppler, zziplib, cairo, libpixman

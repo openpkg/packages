@@ -39,8 +39,8 @@ Source0:      http://cloud.github.com/downloads/zgrossbart/jslim/jslim-%{version
 Source1:      jslim.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     JSlim is a JavaScript optimizer based on the Google Closure

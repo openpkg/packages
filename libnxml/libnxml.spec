@@ -38,8 +38,8 @@ Release:      20080823
 Source0:      http://www.autistici.org/bakunin/libnxml/libnxml-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  curl
 PreReq:       curl
 

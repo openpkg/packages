@@ -48,8 +48,8 @@ Source2:      rc.amavisd
 Patch0:       amavisd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, sed
-PreReq:       OpenPKG, openpkg >= 20100101, spamassassin, file
+BuildPreReq:  OpenPKG, openpkg >= 20160101, sed
+PreReq:       OpenPKG, openpkg >= 20160101, spamassassin, file
 PreReq:       perl, perl-net, perl-util, perl-mail, perl-time
 PreReq:       perl-sys, perl-comp, perl-conv
 %if "%{with_milter}" == "yes"

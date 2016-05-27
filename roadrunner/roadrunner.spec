@@ -38,8 +38,8 @@ Release:      20120713
 Source0:      http://download.openpkg.org/components/orphaned/roadrunner-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libxml, libiconv
 PreReq:       glib, libxml, libiconv
 

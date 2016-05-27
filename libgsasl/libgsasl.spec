@@ -43,8 +43,8 @@ Source0:      http://ftp.gnu.org/gnu/gsasl/libgsasl-%{version}.tar.gz
 Patch0:       libgsasl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gcrypt, libidn
 PreReq:       gcrypt, libidn
 %if "%{with_kerberos}" == "yes"

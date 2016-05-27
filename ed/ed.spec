@@ -42,8 +42,8 @@ Release:      20160213
 Source0:      http://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.lz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, lzip
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, lzip
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ed(1) is a line-oriented text editor. It is used to create, display,

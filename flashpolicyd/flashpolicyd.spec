@@ -40,8 +40,8 @@ Source1:      flashpolicyd.xml
 Source2:      rc.flashpolicyd
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     This is a standalone Adobe Flash Policy Server.

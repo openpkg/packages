@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/svg-font-dump/svg
 Source1:      svg-font-dump.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     This is a small utility which dump an SVG font into indivual SVG

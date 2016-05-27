@@ -43,8 +43,8 @@ Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/li
 Patch0:       libgnomeprint.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv, gettext, glib, pango, freetype, fontconfig, zlib, libart, libxml
 PreReq:       libiconv, gettext, glib, pango, freetype, fontconfig, zlib, libart, libxml
 

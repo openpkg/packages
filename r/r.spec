@@ -39,8 +39,8 @@ Source0:      http://cran.r-project.org/src/base/R-3/R-%{version}.tar.gz
 Patch0:       r.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_fortran = yes, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_fortran = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, png, jpeg, zlib, bzip2, pcre
 PreReq:       readline, png, jpeg, zlib, bzip2, pcre
 

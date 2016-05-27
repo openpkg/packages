@@ -38,8 +38,8 @@ Release:      20150212
 Source0:      http://ftp.gnu.org/gnu/gprolog/gprolog-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU Prolog is a free Prolog compiler with constraint solving over

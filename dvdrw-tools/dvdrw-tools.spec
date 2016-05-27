@@ -38,8 +38,8 @@ Release:      20080305
 Source0:      http://fy.chalmers.se/~appro/linux/DVD+RW/tools/dvd+rw-tools-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101.2.0, gcc, m4
-PreReq:       OpenPKG, openpkg >= 20100101.2.0, mkisofs
+BuildPreReq:  OpenPKG, openpkg >= 20160101.2.0, gcc, m4
+PreReq:       OpenPKG, openpkg >= 20160101.2.0, mkisofs
 
 %description
     Collection of tools to master DVD+RW/+R/-R/-RW media, including

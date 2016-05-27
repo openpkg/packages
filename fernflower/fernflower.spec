@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/fernflower/fernfl
 Source1:      fernflower.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, java, JAVA-JDK, ant
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK, ant
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Fernflower is an analytical decompiler for Java and probably for

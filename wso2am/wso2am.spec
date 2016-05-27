@@ -43,8 +43,8 @@ Source0:      http://product-dist.wso2.com/products/api-manager/%{version}/wso2a
 Source1:      rc.wso2am
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, infozip
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java, JAVA-JDK
 PreReq:       wso2am
 

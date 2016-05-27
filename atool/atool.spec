@@ -39,8 +39,8 @@ Source0:      http://download.savannah.gnu.org/releases/atool/atool-%{version}.t
 Patch0:       atool.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, sed
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, sed
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     Atool is a script for managing file archives of various types (tar,

@@ -42,8 +42,8 @@ Release:      20080101
 Source0:      http://mojave.metaprl.org/download/omake/omake-%{V_base}-%{V_rev}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     OMake is a build system designed for scalability and portability. It

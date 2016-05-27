@@ -40,8 +40,8 @@ Source1:      http://download.openpkg.org/components/versioned/rats/rats-runtime
 Source2:      rats.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Rats! is an easily extensible parser generator written in Java

@@ -40,8 +40,8 @@ Source1:      apache-tomcat.conf
 Source2:      apache-tomcat.workers
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr
 PreReq:       apache, apr
 

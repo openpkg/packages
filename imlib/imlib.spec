@@ -46,8 +46,8 @@ Source1:      http://download.sourceforge.net/enlightenment/imlib2-%{V_imlib2_ma
 Patch0:       imlib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, tiff, jpeg, png, giflib, freetype
 PreReq:       glib, tiff, jpeg, png, giflib, freetype
 

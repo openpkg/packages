@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.savannah.gnu.org/releases/dotgnu-pnet/pnetlib-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, treecc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, treecc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pnet >= 0.8.0
 PreReq:       pnet >= 0.8.0
 

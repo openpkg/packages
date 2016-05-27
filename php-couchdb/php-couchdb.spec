@@ -48,8 +48,8 @@ Source1:      http://arbitracker.org/phpillow/downloads/phpillow-%{V_phpillow}.t
 Patch0:       php-couchdb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  php, curl, openssl
 PreReq:       php, curl, openssl
 BuildPreReq:  php::with_json = yes

@@ -44,8 +44,8 @@ Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
 Source1:      rse.theme
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost, lua51
 PreReq:       boost, lua51
 

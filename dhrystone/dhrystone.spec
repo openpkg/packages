@@ -39,8 +39,8 @@ Source0:      http://ftp.digital.com/pub/misc/dhry%{version}.tar.Z
 Patch0:       dhrystone.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Dhrystone is a benchmark invented by Reinhold P. Weicker that tests

@@ -38,8 +38,8 @@ Release:      20090410
 Source0:      https://svn.id.ethz.ch/files/tree2files-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  sqlite
 PreReq:       sqlite
 

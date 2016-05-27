@@ -39,8 +39,8 @@ Source0:      ftp://ftp.cs.helsinki.fi/pub/Software/Local/Sgrep/sgrep-%{version}
 Patch0:       sgrep.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     SGrep (structured grep) is a tool for searching and indexing text,

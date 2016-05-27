@@ -45,8 +45,8 @@ Source2:      http://www.scifac.ru.ac.za/coco/Coco.Report.ps.Z
 Source3:      cocor.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Coco/R combines the functionality of the well-known UNIX tools lex

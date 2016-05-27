@@ -44,8 +44,8 @@ Source1:      http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg-%{V_te
 Source3:      fonts-free.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101, fontconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, fontconfig
 
 %description
     This is a collection of high-quality fonts from the Liberation and

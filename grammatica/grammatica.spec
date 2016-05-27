@@ -39,8 +39,8 @@ Source0:      http://grammatica.percederberg.net/download/stable/%{version}/gram
 Source1:      grammatica.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK, ant, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK, ant, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Grammatica is a C# and Java parser generator (compiler compiler).

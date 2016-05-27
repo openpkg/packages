@@ -44,8 +44,8 @@ Source1:      rc.tor
 Source2:      torrc
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101, tsocks
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101, tsocks
 BuildPreReq:  openssl, openssl::with_threads = yes, libevent, zlib
 PreReq:       openssl, openssl::with_threads = yes, libevent, zlib
 

@@ -42,8 +42,8 @@ Source3:      typo3-apache.conf
 Source4:      typo3-setup.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, cpio
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cpio
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes

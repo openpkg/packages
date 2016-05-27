@@ -38,8 +38,8 @@ Release:      20080425
 Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     rpl is a text replacement utility. It will replace strings with

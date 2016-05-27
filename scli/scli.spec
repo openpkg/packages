@@ -38,8 +38,8 @@ Release:      20120713
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/scli/scli-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, gnet, gsnmp, libxml, readline, ncurses
 PreReq:       glib, gnet, gsnmp, libxml, readline, ncurses
 

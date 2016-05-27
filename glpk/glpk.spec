@@ -38,8 +38,8 @@ Release:      20160402
 Source0:      http://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GLPK (GNU Linear Programming Kit) is intended for solving

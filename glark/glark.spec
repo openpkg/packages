@@ -38,8 +38,8 @@ Release:      20101219
 Source0:      http://www.incava.org/files/glark-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, ruby
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, ruby
 
 %description
      glark offers grep-like searching of text files, with very

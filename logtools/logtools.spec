@@ -39,8 +39,8 @@ Source0:      http://www.coker.com.au/logtools/logtools-%{version}.tgz
 Patch0:       logtools.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Logtools contains a number of programs for managing log files

@@ -43,8 +43,8 @@ Source0:      http://download.forge.ow2.org/asm/asm-%{V_dist}-bin.zip
 Source1:      asmifier.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
-PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     ASMifier is a small command-line tool for disassembling Java

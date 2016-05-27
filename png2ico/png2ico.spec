@@ -38,8 +38,8 @@ Release:      20140209
 Source0:      png2ico.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     png2ico converts PNG image files to Windows ICO(N) resource files,

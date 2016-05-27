@@ -38,8 +38,8 @@ Release:      20160407
 Source0:      https://github.com/ColinH/PEGTL/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 
 %description
     The Parsing Expression Grammar Template Library (PEGTL) is a C++0x

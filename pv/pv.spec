@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/pipeviewer/pv-%{version}.tar.bz2
 Patch0:       pv.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Pipe Viewer is a terminal-based tool for monitoring the progress

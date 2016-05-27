@@ -39,8 +39,8 @@ Source0:      http://www.libee.org/files/download/libee-%{version}.tar.gz
 Patch0:       libee.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml
 PreReq:       libxml
 

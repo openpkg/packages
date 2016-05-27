@@ -39,8 +39,8 @@ Source0:      http://www.dxp2532.info/tools/unhash-%{version}.tar.bz2
 Patch0:       unhash.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 

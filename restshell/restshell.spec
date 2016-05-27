@@ -39,8 +39,8 @@ Source0:      https://github.com/downloads/spring-projects/rest-shell/rest-shell
 Source1:      restshell.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java, JAVA-JDK
 
 %description

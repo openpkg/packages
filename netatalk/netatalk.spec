@@ -44,8 +44,8 @@ Source1:      rc.netatalk
 Patch0:       netatalk.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, gcrypt, db, libiconv, libevent
 PreReq:       openssl, gcrypt, db, libiconv, libevent
 

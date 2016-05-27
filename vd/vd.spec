@@ -38,8 +38,8 @@ Release:      20090510
 Source0:      http://vons.free.fr/tools/vd-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Vd creates a hexdump of a given file, or converts a hexdump back to

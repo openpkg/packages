@@ -41,8 +41,8 @@ Source2:      delegated.cf
 Patch0:       delegate.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     DeleGate is a multi-purpose application level gateway, or a proxy

@@ -40,8 +40,8 @@ Source1:      logstash.conf
 Source2:      rc.logstash
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, x509
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, x509
 
 %description
     Logstash is a data pipeline that helps you process logs and other

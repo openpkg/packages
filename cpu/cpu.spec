@@ -46,8 +46,8 @@ Source0:      http://download.sourceforge.net/cpu/cpu-%{version}.tar.gz
 Patch0:       cpu.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %if "%{with_crack}" == "yes"

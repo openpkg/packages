@@ -189,8 +189,8 @@ Source73:     http://www.cpan.org/authors/id/D/DO/DOY/Try-Tiny-%{V_try_tiny}.tar
 Patch0:       perl-util.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-module
 PreReq:       perl-module
 

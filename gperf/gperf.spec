@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/gperf/gperf-%{version}.tar.gz
 Patch0:       gperf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU gperf is a "perfect hash function" generator. For a given list

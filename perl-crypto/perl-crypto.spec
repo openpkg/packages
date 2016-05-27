@@ -124,8 +124,8 @@ Source39:     http://www.cpan.org/authors/id/D/DE/DELTA/Digest-Perl-MD5-%{V_dige
 Patch0:       perl-crypto.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-mail, openssl
 PreReq:       perl-util, perl-mail, openssl
 %if "%{with_pari}" == "yes"

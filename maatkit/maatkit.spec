@@ -38,8 +38,8 @@ Release:      20110610
 Source0:      http://maatkit.googlecode.com/files/maatkit-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-dbi, perl-dbi::with_mysql = yes
 PreReq:       perl, perl-dbi, perl-dbi::with_mysql = yes
 BuildPreReq:  perl-sys, perl-util

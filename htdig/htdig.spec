@@ -40,8 +40,8 @@ Source1:      rc.htdig
 Patch0:       htdig.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, flex, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, openssl
 PreReq:       zlib, openssl
 

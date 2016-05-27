@@ -38,8 +38,8 @@ Release:      20131216
 Source0:      http://arglist.com/regex/files/rxspencer-alpha%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is Henry Spencer's original regular expression library as

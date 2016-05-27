@@ -38,8 +38,8 @@ Release:      20150731
 Source0:      http://www.digip.org/jansson/releases/jansson-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Jansson is a C library for encoding, decoding and manipulating

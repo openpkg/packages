@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/gift/gift-gnutella-%{version}.tar.
 Patch0:       gift-gnutella.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, pkgconfig, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, pkgconfig, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gift, zlib, libxml
 PreReq:       gift, zlib, libxml
 

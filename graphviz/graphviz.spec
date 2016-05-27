@@ -50,8 +50,8 @@ Source2:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-Data-Struc
 Patch0:       graphviz.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, flex, bison, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  freetype, png, zlib, jpeg, gd
 PreReq:       freetype, png, zlib, jpeg, gd
 %if "%{with_perl}" == "yes"

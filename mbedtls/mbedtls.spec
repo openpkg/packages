@@ -38,8 +38,8 @@ Release:      20150516
 Source0:      https://tls.mbed.org/download/mbedtls-%{version}-gpl.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, cmake
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, cmake
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The aim of the mbed TLS (formerly PolarSSL, formerly XySSL) project

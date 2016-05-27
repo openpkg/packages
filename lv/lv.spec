@@ -42,8 +42,8 @@ Release:      20140218
 Source0:      http://www.ff.iij4u.or.jp/~nrt/freeware/lv%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     lv(1) is a powerful multilingual file viewer. Apparently, lv looks

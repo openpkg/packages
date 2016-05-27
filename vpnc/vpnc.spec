@@ -45,8 +45,8 @@ Source1:      vpnc.conf
 Patch0:       vpnc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gcrypt
 PreReq:       gcrypt
 %if "%{with_hybrid}" == "yes"

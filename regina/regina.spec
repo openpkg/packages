@@ -38,8 +38,8 @@ Release:      20150516
 Source0:      http://downloads.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Regina is a Rexx interpreter that has been ported to most Unix

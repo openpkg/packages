@@ -45,8 +45,8 @@ Source1:      rc.radius
 Patch0:       radius.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, m4, gcc, libtool
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex, bison, m4, gcc, libtool
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline
 PreReq:       readline
 %if "%{with_mysql}" == "yes"

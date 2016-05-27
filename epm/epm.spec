@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://ftp.rz.tu-bs.de/pub/mirror/ftp.easysw.com/ftp/pub/epm/%{version}/epm-%{version}-source.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gzip
-PreReq:       OpenPKG, openpkg >= 20100101, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gzip
+PreReq:       OpenPKG, openpkg >= 20160101, gzip
 
 %description
     EPM is a free UNIX software/file packaging program that generates

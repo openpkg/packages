@@ -53,8 +53,8 @@ Source4:      http://www.cpan.org/modules/by-module/Text/Text-Aspell-%{V_aspell_
 Patch0:       aspell.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, perl, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101, ncurses, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses, perl, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, ncurses, perl
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
 PreReq:       perl, perl-openpkg >= 5.8.3-20040126

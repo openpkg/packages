@@ -39,8 +39,8 @@ Source0:      http://lionet.info/soft/asn1c-%{version}.tar.gz
 Patch0:       asn1c.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ASN1c is a free, open source compiler of ASN.1 specifications into

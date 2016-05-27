@@ -39,8 +39,8 @@ Source0:      http://www.fpx.de/fp/Software/UUDeview/download/uudeview-%{version
 Patch0:       uudeview.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     UUDeview is a program package that will help you to transmit and

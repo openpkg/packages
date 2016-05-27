@@ -42,8 +42,8 @@ Release:      20160323
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, perl, perl-xml, pkgconfig, make, intltool
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, perl-xml, pkgconfig, make, intltool
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libxml, zlib, bzip2
 PreReq:       glib, libxml, zlib, bzip2
 

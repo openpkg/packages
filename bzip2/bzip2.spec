@@ -39,8 +39,8 @@ Source0:      http://www.bzip.org/%{version}/bzip2-%{version}.tar.gz
 Patch0:       bzip2.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     BZIP2 is a freely available, patent free, high-quality data

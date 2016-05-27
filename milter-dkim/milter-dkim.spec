@@ -45,8 +45,8 @@ Source3:      milter-dkim-genkey.sh
 Patch0:       milter-dkim.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  milter, openssl
 PreReq:       milter, openssl
 %if "%{with_fsl}" == "yes"

@@ -43,8 +43,8 @@ Source0:      ftp://ftp.berlios.de/pub/star/alpha/star-%{version}.tar.bz2
 Patch0:       star.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Star is a very fast, POSIX-compliant Tar archiver. It reads and

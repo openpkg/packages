@@ -43,8 +43,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsoup/%{V_major}/libsoup-
 Patch0:       libsoup.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libxml
 PreReq:       glib, libxml
 BuildPreReq:  openssl

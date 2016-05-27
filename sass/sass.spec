@@ -38,8 +38,8 @@ Release:      20160329
 Source0:      https://github.com/sass/sass/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, ruby
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, ruby
 
 %description
     SASS makes CSS fun again. It is an extension of CSS3, adding nested

@@ -40,8 +40,8 @@ Source1:      apache-mono.conf
 Patch0:       apache-mono.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, automake, libtool
-PreReq:       OpenPKG, openpkg >= 20140101, mono-xsp
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake, libtool
+PreReq:       OpenPKG, openpkg >= 20160101, mono-xsp
 BuildPreReq:  apache, apr
 PreReq:       apache, apr
 

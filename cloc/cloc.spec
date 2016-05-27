@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/cloc/cloc-%{version}.pl
 Patch0:       cloc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-crypto, perl-regex
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-crypto, perl-regex
 
 %description
     Count Lines Of Code (CLOC) is a comprehensive Lines of Code (LoC)

@@ -44,8 +44,8 @@ Source1:      mtasc.sh
 Patch0:       mtasc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     MTASC is a free ActionScript 2 compiler and the predecessor to

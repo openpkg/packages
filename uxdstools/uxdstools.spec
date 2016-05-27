@@ -44,8 +44,8 @@ Source0:      http://uxdstools.mikro-net.com/downloads/uxdstools-%{V_dist}.tar.g
 Patch0:       uxdstools.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 

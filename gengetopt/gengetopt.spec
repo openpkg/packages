@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/gengetopt/gengetopt-%{version}.tar.gz
 Patch0:       gengetopt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU gengetopt generates a C function that uses the "getopt_long" GNU

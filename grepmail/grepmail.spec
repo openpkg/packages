@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/grepmail/grepmail-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
 
 %description
     Search for emails in a normal or compressed mailbox using a regular

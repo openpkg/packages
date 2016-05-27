@@ -44,8 +44,8 @@ Source0:      http://pypi.python.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}
 Source1:      http://pypi.python.org/packages/source/e/enum34/enum34-%{V_enum34}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, python >= %{V_python}, python-setup
-PreReq:       OpenPKG, openpkg >= 20120101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for data structures.

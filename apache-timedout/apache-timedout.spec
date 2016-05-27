@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/modtimedout/mod_timedout-%{version
 Source1:      apache-timedout.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
-PreReq:       OpenPKG, openpkg >= 20100101, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apache, make
+PreReq:       OpenPKG, openpkg >= 20160101, apache
 
 %description
     This is an Apache module which is checking the free server count and

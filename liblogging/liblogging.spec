@@ -38,8 +38,8 @@ Release:      20150103
 Source0:      http://download.rsyslog.com/liblogging/liblogging-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     RFC 3195 offers reliable connections between syslog clients and

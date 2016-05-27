@@ -45,8 +45,8 @@ Source6:      ypanything.group.pl
 Patch0:       ypanything.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     ypAnything is a NIS/YP gateway to non-NIS/YP data sources. This

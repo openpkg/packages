@@ -44,8 +44,8 @@ Source1:      http://www.antlr.org/download/antlr-%{V_antlr}-complete.jar
 Patch0:       gjdoc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_java = yes, fastjar
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_java = yes, fastjar
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Gjdoc provides a framework for generating documentation in various

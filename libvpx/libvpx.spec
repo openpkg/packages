@@ -38,8 +38,8 @@ Release:      20160525
 Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, yasm
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, yasm
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the VP8/VP9 codec reference implementation. VP8/VP9 is an

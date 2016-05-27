@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/sswf/sswf-%{version}-src.tar.bz2
 Patch0:       sswf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv, jpeg, zlib, freetype
 PreReq:       libiconv, jpeg, zlib, freetype
 

@@ -39,8 +39,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
 Patch0:       xds.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     The OSSP xds library is generic and extensible encoding and decoding

@@ -41,8 +41,8 @@ Source0:      http://www.rhyolite.com/dcc/source/dcc-%{version}.tar.Z
 Patch0:       dcc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  milter
 PreReq:       milter
 

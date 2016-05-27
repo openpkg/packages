@@ -44,8 +44,8 @@ Source1:      ices.conf
 Source2:      rc.ices
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libshout, libxml, vorbis-libs, flac, lame, perl
 PreReq:       libshout, libxml, vorbis-libs, flac, lame, perl
 

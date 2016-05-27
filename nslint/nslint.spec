@@ -38,8 +38,8 @@ Release:      20100912
 Source0:      ftp://ftp.ee.lbl.gov/nslint-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     nslint is a lint-like program that checks DNS files for errors.

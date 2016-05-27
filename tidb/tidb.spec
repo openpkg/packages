@@ -44,8 +44,8 @@ Source1:      rc.tidb
 Patch0:       tidb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go, godep, golex, goyacc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, godep, golex, goyacc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     TiDB is a distributed SQL database speaking the MySQL network

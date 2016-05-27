@@ -38,8 +38,8 @@ Release:      20130926
 Source0:      http://download.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101, file
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, file
 BuildPreReq:  perl, perl-time, openssl
 PreReq:       perl, perl-time, openssl
 

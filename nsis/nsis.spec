@@ -40,8 +40,8 @@ Source1:      http://download.sourceforge.net/nsis/nsis-%{version}.zip
 Patch0:       nsis.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, scons, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, scons, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Nullsoft Scriptable Install System (NSIS) is a professional,

@@ -38,8 +38,8 @@ Release:      20101120
 Source0:      http://download.sourceforge.net/autogen/autogen-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, texinfo, make, gzip
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, texinfo, make, gzip
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  guile, libxml
 PreReq:       guile, libxml
 

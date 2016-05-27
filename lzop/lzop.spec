@@ -38,8 +38,8 @@ Release:      20110924
 Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lzo >= 1.08-20021122
 PreReq:       lzo >= 1.08-20021122
 

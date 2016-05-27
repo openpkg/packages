@@ -41,8 +41,8 @@ Source2:      smokeping.html
 Source3:      rc.smokeping
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       perl, perl-www, rrdtool, rrdtool::with_perl = yes, fping, MTA
 
 %description

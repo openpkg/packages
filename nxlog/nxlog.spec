@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/nxlog-ce/nxlog-ce-%{version}.tar.g
 Patch0:       nxlog.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, pcre, apr, apr::with_threads = yes
 PreReq:       openssl, pcre, apr, apr::with_threads = yes
 

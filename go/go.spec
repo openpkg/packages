@@ -39,8 +39,8 @@ Source0:      http://golang.org/dl/go%{version}.src.tar.gz
 Patch0:       go.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make, bison, flex, GO
-PreReq:       OpenPKG, openpkg >= 20140101, gcc, x509
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, bison, flex, GO
+PreReq:       OpenPKG, openpkg >= 20160101, gcc, x509
 BuildPreReq:  go-cc
 PreReq:       go-cc
 Provides:     GO

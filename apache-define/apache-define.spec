@@ -39,8 +39,8 @@ Source0:      http://people.apache.org/~rjung/mod_define/mod_define.c
 Source1:      apache-define.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
-PreReq:       OpenPKG, openpkg >= 20100101, apache
+BuildPreReq:  OpenPKG, openpkg >= 20160101, apache, make
+PreReq:       OpenPKG, openpkg >= 20160101, apache
 
 %description
     This is the define extension module for the Apache HTTP webserver.

@@ -39,8 +39,8 @@ Source0:      http://www.kylheku.com/cgit/txr/snapshot/txr-%{version}.tar.bz2
 Patch0:       txr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     TXR is a fusion of different streams of thought. It is influenced by

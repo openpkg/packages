@@ -39,8 +39,8 @@ Source0:      ftp://ftp.kiarchive.ru/pub/unix/arcers/zoo-%{version}.tar.gz
 Patch0:       zoo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Zoo is an old archiver using Lempel-Ziv compression.

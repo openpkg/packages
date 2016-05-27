@@ -43,8 +43,8 @@ Source0:      http://www.ctrlproxy.org/releases/ctrlproxy-%{V_dist}.tar.gz
 Patch0:       ctrlproxy.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, gnutls, libtasn1, readline
 PreReq:       glib, gnutls, libtasn1, readline
 

@@ -39,8 +39,8 @@ Source0:      http://www.cslab.ece.ntua.gr/~gtsouk/peep/peep-%{version}.tar.gz
 Patch0:       peep.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PEEP is an ultra-flexible utility for general purpose

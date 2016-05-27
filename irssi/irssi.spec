@@ -46,8 +46,8 @@ Release:      20160327
 Source0:      https://github.com/irssi/irssi/releases/download/%{V_dist}/irssi-%{V_dist}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, gc, openssl, ncurses
 PreReq:       glib, gc, openssl, ncurses
 %if "%{with_perl}" == "yes"

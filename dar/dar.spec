@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/dar/dar-%{version}.tar.gz
 Patch0:       dar.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  getopt, bzip2, zlib, gcrypt, gpg-error, lzo
 PreReq:       getopt, bzip2, zlib, gcrypt, gpg-error, lzo
 

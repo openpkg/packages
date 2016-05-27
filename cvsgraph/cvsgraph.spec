@@ -38,8 +38,8 @@ Release:      20080522
 Source0:      http://www.akhphd.au.dk/~bertho/cvsgraph/release/cvsgraph-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gd, jpeg, png, freetype, zlib
 PreReq:       gd, jpeg, png, freetype, zlib
 

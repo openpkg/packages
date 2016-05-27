@@ -43,8 +43,8 @@ Source0:      http://download.openpkg.org/components/versioned/uglifyjs/uglifyjs
 Source1:      uglifyjs.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, discount, w3m
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101, discount, w3m
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     UglifyJS is a JavaScript parser/compressor/beautifier running on the

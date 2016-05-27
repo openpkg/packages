@@ -44,8 +44,8 @@ Source1:      x264.1
 Patch0:       x264.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, yasm, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, yasm, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     x264 is a free C library for encoding H.264 (MPEG-4 AVC) video

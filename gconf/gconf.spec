@@ -43,8 +43,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{ver
 Patch0:       gconf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig, gcc, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig, gcc, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, orbit, libxml, gettext, dbus, dbus-glib
 PreReq:       glib, orbit, libxml, gettext, dbus, dbus-glib
 

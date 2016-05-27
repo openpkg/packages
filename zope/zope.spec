@@ -46,8 +46,8 @@ Source3:      zopectl
 Source4:      zope.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python >= 2.3.3
 PreReq:       python >= 2.3.3
 BuildPreReq:  make

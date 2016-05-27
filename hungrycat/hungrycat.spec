@@ -38,8 +38,8 @@ Release:      20150101
 Source0:      http://jwilk.net/pool/hungrycat-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     hungrycat is a tool that prints contents of a file on the standard

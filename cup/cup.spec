@@ -39,8 +39,8 @@ Source0:      http://www2.cs.tum.edu/projects/cup/java-cup-%{version}.jar
 Source1:      http://www2.cs.tum.edu/projects/cup/java-cup-%{version}-runtime.jar
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %description
     CUP is a LALR parser generator for the Java programming language.

@@ -46,8 +46,8 @@ Source3:      rc.trac
 Source4:      trac-setup.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, python-setup, python-www, python-db, python-db::with_sqlite = yes
 PreReq:       python, python-setup, python-www, python-db, python-db::with_sqlite = yes
 PreReq:       subversion-python

@@ -43,8 +43,8 @@ Source0:      http://download.sourceforge.net/nant/nant-%{V_dist}-src.tar.gz
 Patch0:       nant.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, mono, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101, mono
+BuildPreReq:  OpenPKG, openpkg >= 20160101, mono, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101, mono
 
 %description
     NAnt is a free .NET build tool. In theory it is kind of like make(1)

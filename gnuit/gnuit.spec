@@ -38,8 +38,8 @@ Release:      20090224
 Source0:      http://ftp.gnu.org/gnu/gnuit/gnuit-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU Interactive Tools (GnuIT) is a set of interactive text-mode

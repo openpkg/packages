@@ -43,8 +43,8 @@ Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools
 Patch0:       vorbis-tools.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  vorbis-libs, curl >= 7.16, libiconv
 PreReq:       vorbis-libs, curl >= 7.16, libiconv
 

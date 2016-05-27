@@ -40,8 +40,8 @@ Source1:      rc.bird
 Patch0:       bird.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, m4
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex, bison, m4
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline
 PreReq:       readline
 

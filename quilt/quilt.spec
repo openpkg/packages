@@ -39,8 +39,8 @@ Source0:      http://download.savannah.gnu.org/releases/quilt/quilt-%{version}.t
 Patch0:       quilt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bash, patch, diffutils, diffstat, grep, coreutils, perl, sed, getopt, mktemp
-PreReq:       OpenPKG, openpkg >= 20100101, bash, patch, diffutils, diffstat, grep, coreutils, perl, sed, getopt, mktemp
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bash, patch, diffutils, diffstat, grep, coreutils, perl, sed, getopt, mktemp
+PreReq:       OpenPKG, openpkg >= 20160101, bash, patch, diffutils, diffstat, grep, coreutils, perl, sed, getopt, mktemp
 
 %description
     Quilt is a set of integrated scripts allowing to manage a series of

@@ -38,8 +38,8 @@ Release:      20150520
 Source0:      http://www.kokkonen.net/tjko/src/jpegoptim-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  jpeg
 PreReq:       jpeg
 

@@ -47,8 +47,8 @@ Source0:      http://www.dest-unreach.org/socat/download/socat-%{V_major}.%{V_mi
 Patch0:       socat.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
 PreReq:       readline

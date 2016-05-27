@@ -38,8 +38,8 @@ Release:      20150114
 Source0:      http://download.sourceforge.net/xnm/libxnm-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libxnm is a library for parsing, in-memory storage and output of

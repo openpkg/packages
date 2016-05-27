@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/cocom/cocom-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, bison, flex, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     COCOM is a set of tools oriented onto the creation of compilers,

@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://download.sourceforge.net/netdude/libpcapnav-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, libpcap
-PreReq:       OpenPKG, openpkg >= 20100101, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20160101, libpcap
+PreReq:       OpenPKG, openpkg >= 20160101, libpcap
 
 %description
     libpcapnav is a libpcap wrapper library that allows navigation to

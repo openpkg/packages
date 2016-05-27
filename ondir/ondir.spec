@@ -42,8 +42,8 @@ Source0:      http://swapoff.org/files/ondir/ondir-%{version}.tar.gz
 Source1:      ondir.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     OnDir executes shell run-commands on enter and on leave of

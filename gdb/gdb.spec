@@ -43,8 +43,8 @@ Source0:      http://ftp.gnu.org/gnu/gdb/gdb-%{V_tarball}.tar.gz
 Patch0:       gdb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, m4
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, flex, m4
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, libiconv
 PreReq:       ncurses, libiconv
 

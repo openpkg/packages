@@ -46,8 +46,8 @@ Source3:      fsl.sysmon
 Patch0:       sysmon.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA, flex
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, MTA, flex
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 BuildPreReq:  ncurses, openssl
 PreReq:       ncurses, openssl
 %if "%{with_snmp}" == "yes"

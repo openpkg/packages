@@ -44,8 +44,8 @@ Source1:      usemod-apache.conf
 Patch0:       usemod.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-www, MTA
 
 %description
     UseMod is a small implementation of the original Wiki concept

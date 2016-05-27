@@ -74,8 +74,8 @@ Source15:     http://www.cpan.org/authors/id/W/WR/WRW/Number-Format-%{V_number_f
 Source16:     http://www.cpan.org/authors/id/R/RJ/RJBS/Text-Soundex-%{V_text_soundex}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-locale
 PreReq:       perl-util, perl-locale
 

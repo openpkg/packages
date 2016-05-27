@@ -39,8 +39,8 @@ Source0:      http://www.openwall.com/john/j/john-%{version}.tar.gz
 Patch0:       john.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     John the Ripper is a fast password cracker. Its primary purpose is

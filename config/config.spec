@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/config/config-%{v
 Source1:      config.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     These are the popular GNU config.guess and config.sub scripts which

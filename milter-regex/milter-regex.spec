@@ -44,8 +44,8 @@ Source2:      fsl.milter-regex
 Patch0:       milter-regex.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, byacc, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, byacc, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  milter, pcre
 PreReq:       milter, pcre
 %if "%{with_fsl}" == "yes"

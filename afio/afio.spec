@@ -39,8 +39,8 @@ Source0:      http://www.ibiblio.org/pub/Linux/system/backup/afio-%{version}.tgz
 Patch0:       afio.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Afio makes CPIO-format archives. It deals somewhat gracefully

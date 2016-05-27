@@ -38,8 +38,8 @@ Release:      20160305
 Source0:      http://registry.npmjs.org/coffee-script/-/coffee-script-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, node
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     CoffeeScript is a concise functional programming style language that

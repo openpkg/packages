@@ -44,8 +44,8 @@ Source1:      http://download.sourceforge.net/ktoblzcheck/ktoblzcheck-%{V_ktoblz
 Patch0:       aqmoney.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  aqbanking
 PreReq:       aqbanking
 

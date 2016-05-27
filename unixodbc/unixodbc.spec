@@ -42,8 +42,8 @@ Release:      20150901
 Source0:      ftp://ftp.unixodbc.org/pub/unixODBC/unixODBC-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 Provides:     ODBC
 Conflicts:    iodbc
 

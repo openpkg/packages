@@ -49,8 +49,8 @@ Source2:      http://ftp.gnu.org/gnu/autoconf/autoconf-%{V_ancient}.tar.gz
 Patch0:       autoconf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, m4 >= 1.4, perl, make
-PreReq:       OpenPKG, openpkg >= 20100101, m4 >= 1.4, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, m4 >= 1.4, perl, make
+PreReq:       OpenPKG, openpkg >= 20160101, m4 >= 1.4, perl
 
 %description
     Autoconf is an extensible package of m4 macros that produce shell

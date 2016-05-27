@@ -48,8 +48,8 @@ Source0:      http://vortexlibrary.googlecode.com/files/vortex-%{V_external}.%{V
 Patch0:       vortex.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  axl >= 0.6.2, glib, readline
 PreReq:       axl >= 0.6.2, glib, readline
 %if "%{with_ssl}" == "yes"

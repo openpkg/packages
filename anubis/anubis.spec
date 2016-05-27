@@ -40,8 +40,8 @@ Release:      20140524
 Source0:      http://ftp.gnu.org/gnu/anubis/anubis-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  pcre, gnutls, libgsasl
 PreReq:       pcre, gnutls, libgsasl
 

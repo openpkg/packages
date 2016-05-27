@@ -54,8 +54,8 @@ Source5:      http://www.cpan.org/authors/id/A/AP/APOCAL/POE-Component-Server-SO
 Source6:      http://www.cpan.org/authors/id/C/CW/CWEST/POE-Session-MultiDispatch-%{V_poe_session_multidispatch}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  perl-time, perl-sys, perl-comp, perl-www, perl-term
 PreReq:       perl-time, perl-sys, perl-comp, perl-www, perl-term
 

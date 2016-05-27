@@ -39,8 +39,8 @@ Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
 Patch0:       apg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Automated Password Generator is a set of tools for random password

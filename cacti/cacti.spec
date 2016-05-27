@@ -42,8 +42,8 @@ Source3:      cacti-apache.conf
 Source4:      rc.cacti
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       rrdtool, mysql, snmp, perl, php, dcron
 PreReq:       apache
 PreReq:       apache-php

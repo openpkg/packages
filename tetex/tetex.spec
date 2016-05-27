@@ -49,8 +49,8 @@ Source3:      http://download.openpkg.org/components/versioned/tetex/base-%{V_xm
 Patch0:       tetex.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, infozip, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, infozip, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 

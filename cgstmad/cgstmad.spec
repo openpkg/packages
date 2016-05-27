@@ -38,8 +38,8 @@ Release:      20100105
 Source0:      http://download.sourceforge.net/cgstmad/cgstmad-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Cgstmad is an experimental articulatory speech synthesizer that

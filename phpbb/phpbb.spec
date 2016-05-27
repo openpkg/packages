@@ -41,8 +41,8 @@ Source3:      rc.phpbb
 Patch0:       phpbb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_zlib = yes

@@ -38,8 +38,8 @@ Release:      20150208
 Source0:      http://ftp.gnu.org/gnu/lightning/lightning-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU lightning is a library that generates assembly language code

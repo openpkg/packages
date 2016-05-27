@@ -43,8 +43,8 @@ Source0:      http://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
 Patch0:       pth.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Pth is a very portable POSIX/ANSI-C based library for Unix platforms

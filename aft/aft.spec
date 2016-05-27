@@ -38,8 +38,8 @@ Release:      20100911
 Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
-PreReq:       OpenPKG, openpkg >= 20100101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 
 %description
     AFT is a document preparation system. It is mostly free form meaning that

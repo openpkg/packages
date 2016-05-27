@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/heirloom/mailx-%{version}.tar.bz2
 Patch0:       nail.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, MTA
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 BuildPreReq:  openssl
 PreReq:       openssl
 

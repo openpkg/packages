@@ -44,8 +44,8 @@ Source1:      http://download.sourceforge.net/cssc/CSSC-%{V_cssc}.tar.gz
 Patch0:       sccs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is the Unix Source Code Control System (SCCS). It is provided

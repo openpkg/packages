@@ -42,8 +42,8 @@ Release:      20160430
 Source0:      http://www.scala-js.org/files/scalajs_%{V_scala}-%{V_scalajs}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK, scala
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, scala
 
 %description
     Scala.js compiles Scala code to JavaScript, allowing you to write

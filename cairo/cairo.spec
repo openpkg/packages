@@ -46,8 +46,8 @@ Source0:      http://cairographics.org/releases/cairo-%{version}.tar.xz
 Patch0:       cairo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpixman >= 0.12, fontconfig, freetype
 PreReq:       libpixman >= 0.12, fontconfig, freetype
 %if "%{with_svg}" == "yes"

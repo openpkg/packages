@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
 Patch0:       indent.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
 

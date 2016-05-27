@@ -38,8 +38,8 @@ Release:      20090725
 Source0:      http://www.saunalahti.fi/~samiuus/toni/xmlproc/libparsifal-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Parsifal is a validating XML 1.0 parser written in ANSI C. Parsifal

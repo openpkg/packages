@@ -44,8 +44,8 @@ Source1:      http://download.sourceforge.net/phpqrcode/phpqrcode-%{V_qrencode_p
 Patch0:       qrencode.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     QREncode is a C library and tool for genrating QR codes.

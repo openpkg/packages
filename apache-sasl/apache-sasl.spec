@@ -40,8 +40,8 @@ Source1:      apache-sasl.conf
 Patch0:       apache-sasl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr
 PreReq:       apache, apr
 

@@ -44,8 +44,8 @@ Source1:      openfire.xml
 Source2:      rc.openfire
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     Openfire is a real-time collaboration (RTC) and instant messaging

@@ -39,8 +39,8 @@ Source0:      http://www.ijg.org/files/jpegsrc.v%{version}.tar.gz
 Patch0:       jpeg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     JPEG (pronounced "jay-peg") is a standardized image compression

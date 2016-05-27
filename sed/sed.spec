@@ -39,8 +39,8 @@ Source0:      http://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
 Patch0:       sed.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GNU sed reads the specified files or the standard input if no

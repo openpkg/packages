@@ -38,8 +38,8 @@ Release:      20160318
 Source0:      http://www.linux-france.org/prj/imapsync/dist/imapsync-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-mail, perl-crypto, perl-time, perl-term, perl-ssl
 PreReq:       perl, perl-mail, perl-crypto, perl-time, perl-term, perl-ssl
 

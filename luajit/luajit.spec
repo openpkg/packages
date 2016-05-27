@@ -39,8 +39,8 @@ Source0:      http://luajit.org/download/LuaJIT-%{version}.tar.gz
 Patch0:       luajit.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     LuaJIT is a Just-In-Time (JIT) compiler for the Lua programming

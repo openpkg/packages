@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://www.rfc.se/fpdns/distfiles/fpdns-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-dns
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-dns
 
 %description
     FpDNS is a DNS server finger-printing utility. The methodology

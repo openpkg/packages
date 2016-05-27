@@ -40,8 +40,8 @@ Source1:      espeak.1
 Patch0:       espeak.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     eSpeak is a Text to Speech engine for English and several other

@@ -45,8 +45,8 @@ Source1:      http://www.erlang.org/download/otp_doc_man_%{V_real}.tar.gz
 Patch0:       erlang.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, m4
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, m4
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
 

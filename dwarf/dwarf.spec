@@ -39,8 +39,8 @@ Source0:      http://dwarf-ng.googlecode.com/files/dwarf-%{version}.tar.gz
 Patch0:       dwarf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf, automake, bison, flex, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake, bison, flex, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
 

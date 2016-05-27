@@ -38,8 +38,8 @@ Release:      20090130
 Source0:      http://download.openpkg.org/components/versioned/xsugar/xsugar-all-%{version}.jar
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, java, java-jdk16
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, java-jdk16
 
 %description
     XSugar makes it possible to manage dual syntax for XML languages.

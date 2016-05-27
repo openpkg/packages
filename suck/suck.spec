@@ -39,8 +39,8 @@ Source0:      http://home.comcast.net/~bobyetman/suck-%{version}.tar.gz
 Patch0:       suck.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, gdbm
 PreReq:       openssl, gdbm
 

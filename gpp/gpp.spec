@@ -38,8 +38,8 @@ Release:      20080322
 Source0:      http://files.nothingisreal.com/software/gpp/gpp-%{version}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     gpp is a general purpose preprocessor with customizable syntax,

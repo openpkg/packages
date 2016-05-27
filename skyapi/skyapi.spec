@@ -44,8 +44,8 @@ Source1:      rc.skyapi
 Source2:      skyapi.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101, etcd, skydns
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101, etcd, skydns
 
 %description
     SkyAPI is a simple WebSocket API which sits in front of SkyDNS/etcd

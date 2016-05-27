@@ -38,8 +38,8 @@ Release:      20080101
 Source0:      http://txt2regex.sourceforge.net/txt2regex-%{version}.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, bash
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, bash
 
 %description
     ^txt2regex$ is a Regular Expression "wizard", all written with bash2

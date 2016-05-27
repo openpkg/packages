@@ -38,8 +38,8 @@ Release:      20160511
 Source0:      http://download.sourceforge.net/dtach/dtach-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     dtach(1) is a tiny program that emulates the detach feature of

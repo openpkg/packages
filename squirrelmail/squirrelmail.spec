@@ -83,8 +83,8 @@ Patch0:       squirrelmail.patch
 Patch1:       squirrelmail.patch.plugins
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       MTA, apache, apache-php, apache-php::with_xml = yes
 
 %description

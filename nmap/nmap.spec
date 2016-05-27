@@ -39,8 +39,8 @@ Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
 Patch0:       nmap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes, bison, flex
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python, libpcap, openssl, pcre
 PreReq:       python, libpcap, openssl, pcre
 

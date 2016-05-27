@@ -42,8 +42,8 @@ Release:      20160221
 Source0:      http://downloads.sourceforge.net/scons/scons-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     The scons utility builds software (or other files) by determining

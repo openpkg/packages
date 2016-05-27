@@ -42,8 +42,8 @@ Release:      20141215
 Source0:      http://download.sourceforge.net/bashdb/bashdb-%{V_dist}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bash, diffutils
-PreReq:       OpenPKG, openpkg >= 20100101, bash, diffutils
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bash, diffutils
+PreReq:       OpenPKG, openpkg >= 20160101, bash, diffutils
 
 %description
     The Bash Debugger (bashdb) is a source-code debugger for GNU Bash

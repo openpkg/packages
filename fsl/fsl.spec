@@ -43,8 +43,8 @@ Source1:      rc.fsl
 Source2:      fsl.fsl
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     OSSP fsl offers the syslog(3) API otherwise provided by the Standard C

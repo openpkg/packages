@@ -38,8 +38,8 @@ Release:      20100127
 Source0:      http://yassl.com/yassl-%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     yaSSL is an SSL version 3 and TLS version 1 (client and server

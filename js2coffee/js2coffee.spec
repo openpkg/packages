@@ -42,8 +42,8 @@ Release:      20150308
 Source0:      http://download.openpkg.org/components/versioned/js2coffee/js2coffee-%{V_zip}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node, node-underscore, coffeescript
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node, node-underscore, coffeescript
 
 %description
     This is a JavaScript to CoffeeScript translater, written in

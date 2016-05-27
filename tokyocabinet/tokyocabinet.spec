@@ -39,8 +39,8 @@ Source0:      http://fallabs.com/tokyocabinet/tokyocabinet-%{version}.tar.gz
 Patch0:       tokyocabinet.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Tokyo Cabinet is a library of routines for managing a database. The

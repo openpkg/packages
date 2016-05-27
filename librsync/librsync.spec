@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/librsync/librsync-%{version}.tar.g
 Patch0:       librsync.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, bzip2
 PreReq:       zlib, bzip2
 

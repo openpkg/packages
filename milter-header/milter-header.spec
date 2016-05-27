@@ -40,8 +40,8 @@ Source1:      milter-header.cfg
 Source2:      rc.milter-header
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  perl, perl-util, perl-sys, perl-time
 PreReq:       perl, perl-util, perl-sys, perl-time
 BuildPreReq:  cfg, cfg::with_perl = yes

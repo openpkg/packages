@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/zimg/zimg-%{version}.tar.gz
 Patch0:       zimg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gd, png, zlib, jpeg
-PreReq:       OpenPKG, openpkg >= 20100101, gd, png, zlib, jpeg
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gd, png, zlib, jpeg
+PreReq:       OpenPKG, openpkg >= 20160101, gd, png, zlib, jpeg
 
 %description
     Zimg generates PNG or JPEG images from arbitrary formatted 2-D

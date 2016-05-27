@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/mailservice/mod_sendmail-%{version
 Source1:      apache-sendmail.conf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr
 PreReq:       apache, apr
 

@@ -39,8 +39,8 @@ Source0:      http://www.newlisp.org/downloads/newlisp-%{version}.tgz
 Patch0:       newlisp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     newLISP is a Lisp-like, general-purpose scripting language. It has

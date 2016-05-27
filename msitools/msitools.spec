@@ -39,8 +39,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/msitools/%{version}/msitool
 Patch0:       msitools.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, perl
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, perl
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libuuid, glib, gcab
 PreReq:       libuuid, glib, gcab
 

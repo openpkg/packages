@@ -46,8 +46,8 @@ Source3:      squidguard.conf
 Patch0:       squidguard.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, bison, flex
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  db
 PreReq:       db
 

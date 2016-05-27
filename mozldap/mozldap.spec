@@ -40,8 +40,8 @@ Source1:      mozldap.pc
 Patch0:       mozldap.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  nspr, nss, sasl
 PreReq:       nspr, nss, sasl
 

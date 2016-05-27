@@ -39,8 +39,8 @@ Source0:      ftp://ftp.flux.utah.edu/pub/skill/skill-%{version}.tgz
 Patch0:       skill.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     skill is a program which sends signals to processes given any

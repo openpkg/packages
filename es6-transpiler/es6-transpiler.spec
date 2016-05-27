@@ -44,8 +44,8 @@ Source0:      http://download.openpkg.org/components/versioned/es6-transpiler/es
 Source1:      es6toes5.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, node
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     This is an ECMAScript 6 to ECMAScript 5 transpiler.

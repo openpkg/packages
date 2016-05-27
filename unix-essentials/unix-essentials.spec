@@ -35,8 +35,8 @@ Version:      0
 Release:      20100329
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 #   essentials for Shell & Terminal
 PreReq:       bash, screen, vim, less, tree

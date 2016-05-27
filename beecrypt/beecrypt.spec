@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/beecrypt/beecrypt-%{version}.tar.g
 Patch0:       beecrypt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     BeeCrypt is an open source cryptography library that contains

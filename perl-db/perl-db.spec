@@ -52,8 +52,8 @@ Source3:      http://www.cpan.org/authors/id/D/DH/DHARRIS/DB_File-Lock-%{V_db_fi
 Patch0:       perl-db.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
 BuildPreReq:  db >= 4.1.24
 PreReq:       db >= 4.1.24
 %if "%{with_pthreads}" == "yes"

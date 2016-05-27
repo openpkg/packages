@@ -38,8 +38,8 @@ Release:      20090608
 Source0:      http://download.sourceforge.net/cfv/cfv-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     cfv(1) is a utility to both test and create .sfv, .csv, .crc, .md5

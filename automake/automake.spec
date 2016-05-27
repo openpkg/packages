@@ -38,8 +38,8 @@ Release:      20150106
 Source0:      http://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, autoconf >= 2.60, grep
-PreReq:       OpenPKG, openpkg >= 20100101, perl, autoconf >= 2.60
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, autoconf >= 2.60, grep
+PreReq:       OpenPKG, openpkg >= 20160101, perl, autoconf >= 2.60
 
 %description
     Automake is a tool for automatically generating Makefiles compliant

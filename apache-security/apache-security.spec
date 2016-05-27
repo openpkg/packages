@@ -46,8 +46,8 @@ Source2:      apache-security.conf
 Patch0:       apache-security.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache, apr, libxml, pcre, curl, lua51
 PreReq:       apache, apr, libxml, pcre, curl, lua51
 

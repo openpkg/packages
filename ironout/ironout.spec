@@ -38,8 +38,8 @@ Release:      20080924
 Source0:      http://download.berlios.de/ironout/ironout-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     ironout is the most badly packaged program in the OpenPKG world.

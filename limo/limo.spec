@@ -39,8 +39,8 @@ Source0:      http://www.joat.ca/limo-%{version}.tar.gz
 Patch0:       limo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     limo is a replacement for ls with some knobs on. By default, it

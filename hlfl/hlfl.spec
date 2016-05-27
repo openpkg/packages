@@ -38,8 +38,8 @@ Release:      20100110
 Source0:      http://www.hlfl.org/hlfl/hlfl-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     HLFL stands for "High Level Firewall Language". It translates

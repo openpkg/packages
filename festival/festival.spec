@@ -76,8 +76,8 @@ Source22:     festival-vars.scm
 Patch0:       festival.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20100101, opensp
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101, opensp
 
 %description
     Festival offers a general framework for building speech synthesis

@@ -39,8 +39,8 @@ Source0:      http://download.sourceforge.net/bogofilter/bogofilter-%{version}.t
 Patch0:       bogofilter.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  db, gsl, libiconv
 PreReq:       db, gsl, libiconv
 

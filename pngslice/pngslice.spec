@@ -39,8 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/pngslice/pngslice
 Patch0:       pngslice.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 

@@ -39,8 +39,8 @@ Source0:      https://github.com/google/leveldb/archive/v%{version}.tar.gz
 Patch0:       leveldb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  snappy
 PreReq:       snappy
 

@@ -46,8 +46,8 @@ Source3:      cfssl-initca.sh
 Patch0:       cfssl.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libtool
 PreReq:       libtool
 

@@ -41,8 +41,8 @@ Source0:      http://www.aelius.com/njh/captivednsd/captivednsd-%{version}.tar.g
 Patch0:       captivednsd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Captive Domain Name Server returns same authorative response to

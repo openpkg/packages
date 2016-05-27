@@ -43,8 +43,8 @@ Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{versi
 Patch0:       pcre.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc, gcc::with_cxx = yes
 %endif

@@ -38,8 +38,8 @@ Release:      20120109
 Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, postgresql, perl, perl-dbi
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, postgresql, perl, perl-dbi
 
 %description
     This is a utility which will run through PostgreSQL system tables

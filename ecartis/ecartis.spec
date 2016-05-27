@@ -47,8 +47,8 @@ Source3:      banned
 Patch0:       ecartis.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
-PreReq:       OpenPKG, openpkg >= 20100101, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, MTA
 
 %description
     Ecartis is a open-source software package that administers mailing

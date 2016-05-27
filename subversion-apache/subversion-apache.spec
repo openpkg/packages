@@ -47,8 +47,8 @@ Source1:      subversion-apache.conf
 Patch0:       subversion-apache.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
 PreReq:       openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
 BuildPreReq:  apache >= 2.2.26

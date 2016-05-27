@@ -38,8 +38,8 @@ Release:      20151103
 Source0:      http://download.savannah.nongnu.org/releases/linphone/ortp/sources/ortp-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     oRTP is an implementation of the Real-Time Transport Protocol (RTP)

@@ -45,8 +45,8 @@ Source3:      fsl.tftp
 Patch0:       tftp.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  getopt
 PreReq:       getopt
 %if "%{with_fsl}" == "yes"

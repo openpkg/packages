@@ -47,8 +47,8 @@ Source5:      fsl.nsd
 Patch0:       nsd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl, libevent
 PreReq:       openssl, libevent
 %if "%{with_fsl}" == "yes"

@@ -43,8 +43,8 @@ Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{V_dist}.tar.gz
 Patch0:       mdocml.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     docml is OpenBSD's suite of tools compiling "-mdoc", the roff macro

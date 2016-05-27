@@ -38,8 +38,8 @@ Release:      20160306
 Source0:      http://dist.schmorp.de/libptytty/libptytty-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     libptytty is an offspring of RXVT-Unicode that handles

@@ -38,8 +38,8 @@ Release:      20080325
 Source0:      http://download.sourceforge.net/pmk/pmk-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     PMK (Pre Make Kit) is a dependency configuring tool. It aims to

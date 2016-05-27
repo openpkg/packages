@@ -39,8 +39,8 @@ Source0:      https://github.com/tj/git-extras/archive/%{version}.tar.gz
 Patch0:       git-extras.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101
-PreReq:       OpenPKG, openpkg >= 20140101, git
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, git
 
 %description
     This is a collection of small commands for the Git SCM which provide

@@ -39,8 +39,8 @@ Source0:      ftp://ftp.ibiblio.org/pub/linux/utils/compress/ncompress-%{version
 Patch0:       ncompress.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Compress is a fast and simple LZW file compressor. Compress does

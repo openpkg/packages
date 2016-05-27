@@ -39,8 +39,8 @@ Source0:      http://downloads.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%
 Patch0:       libuuid.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, autoconf, make
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, make
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     This is a library for generating DCE 1.1 compliant Universally

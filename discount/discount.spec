@@ -49,8 +49,8 @@ Source2:      http://www.cpan.org/authors/id/S/SE/SEKIMURA/Text-Markdown-Discoun
 Patch0:       discount.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl

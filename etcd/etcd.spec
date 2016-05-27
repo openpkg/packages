@@ -45,8 +45,8 @@ Source2:      rc.etcd
 Patch0:       etcd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     EtcD is a highly-available key/value store for shared configuration

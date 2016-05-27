@@ -39,8 +39,8 @@ Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
 Patch0:       mc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20120101, make
-PreReq:       OpenPKG, openpkg >= 20120101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses, glib, pcre, gettext
 PreReq:       ncurses, glib, pcre, gettext
 
