@@ -1,0 +1,130 @@
+Index: Makefile
+--- Makefile.orig	2016-05-07 02:29:53.000000000 +0200
++++ Makefile	2016-05-27 13:41:07.881895683 +0200
+@@ -136,13 +136,7 @@
+ include make_config.mk
+ CLEAN_FILES += make_config.mk
+ 
+-ifneq ($(PLATFORM), IOS)
+-CFLAGS += -g
+-CXXFLAGS += -g
+-else
+-# no debug info for IOS, that will make our library big
+ OPT += -DNDEBUG
+-endif
+ 
+ ifeq ($(PLATFORM), OS_SOLARIS)
+ 	PLATFORM_CXXFLAGS += -D _GLIBCXX_USE_C99
+@@ -171,7 +165,7 @@
+         # a link failure.  TODO: find the root cause
+ 	pg =
+ else
+-	pg = -pg
++	pg =
+ endif
+ 
+ ifndef DISABLE_JEMALLOC
+@@ -423,7 +417,7 @@
+ 	analyze tools
+ 
+ 
+-all: $(LIBRARY) $(BENCHMARKS) tools $(TESTS)
++all: $(LIBRARY)
+ 
+ static_lib: $(LIBRARY)
+ 
+Index: tools/db_bench_tool.cc
+--- tools/db_bench_tool.cc.orig	2016-05-07 02:29:53.000000000 +0200
++++ tools/db_bench_tool.cc	2016-05-27 13:09:07.451496987 +0200
+@@ -3830,7 +3830,7 @@
+         }
+ 
+         if (s.ok()) {
+-          int_value = std::stoull(value);
++          int_value = strtol(value.c_str(), NULL, 10);
+ 
+           if (int_value == 0 || int_value == ULONG_MAX) {
+             fprintf(stderr, "Get returned unexpected value: %s\n",
+Index: tools/ldb_cmd.cc
+--- tools/ldb_cmd.cc.orig	2016-05-07 02:29:53.000000000 +0200
++++ tools/ldb_cmd.cc	2016-05-27 13:09:07.451496987 +0200
+@@ -209,7 +209,7 @@
+   map<string, string>::const_iterator itr = option_map_.find(option);
+   if (itr != option_map_.end()) {
+     try {
+-#if defined(CYGWIN)
++#if 1
+       value = strtol(itr->second.c_str(), 0, 10);
+ #else
+       value = stoi(itr->second);
+@@ -968,7 +968,7 @@
+   itr = options.find(ARG_MAX_KEYS);
+   if (itr != options.end()) {
+     try {
+-#if defined(CYGWIN)
++#if 1
+       max_keys_ = strtol(itr->second.c_str(), 0, 10);
+ #else
+       max_keys_ = stoi(itr->second);
+@@ -1821,7 +1821,7 @@
+   itr = options.find(ARG_MAX_KEYS);
+   if (itr != options.end()) {
+     try {
+-#if defined(CYGWIN)
++#if 1
+       max_keys_scanned_ = strtol(itr->second.c_str(), 0, 10);
+ #else
+       max_keys_scanned_ = stoi(itr->second);
+Index: util/options_helper.cc
+--- util/options_helper.cc.orig	2016-05-07 02:29:53.000000000 +0200
++++ util/options_helper.cc	2016-05-27 13:09:07.451496987 +0200
+@@ -160,7 +160,7 @@
+ 
+ uint64_t ParseUint64(const std::string& value) {
+   size_t endchar;
+-#ifndef CYGWIN
++#if 0
+   uint64_t num = std::stoull(value.c_str(), &endchar);
+ #else
+   char* endptr;
+@@ -198,7 +198,7 @@
+ 
+ int ParseInt(const std::string& value) {
+   size_t endchar;
+-#ifndef CYGWIN
++#if 0
+   int num = std::stoi(value.c_str(), &endchar);
+ #else
+   char* endptr;
+@@ -220,7 +220,7 @@
+ }
+ 
+ double ParseDouble(const std::string& value) {
+-#ifndef CYGWIN
++#if 0
+   return std::stod(value);
+ #else
+   return std::strtod(value.c_str(), 0);
+Index: util/string_util.h
+--- util/string_util.h.orig	2016-05-07 02:29:53.000000000 +0200
++++ util/string_util.h	2016-05-27 13:09:07.451496987 +0200
+@@ -16,7 +16,7 @@
+ 
+ template <typename T>
+ inline std::string ToString(T value) {
+-#if !(defined OS_ANDROID) && !(defined CYGWIN)
++#if 0
+   return std::to_string(value);
+ #else
+   // Andorid or cygwin doesn't support all of C++11, std::to_string() being
+Index: util/thread_posix.cc
+--- util/thread_posix.cc.orig	2016-05-07 02:29:53.000000000 +0200
++++ util/thread_posix.cc	2016-05-27 13:09:07.451496987 +0200
+@@ -10,6 +10,7 @@
+ #include "util/thread_posix.h"
+ #include <atomic>
+ #include <unistd.h>
++#include <stdlib.h>
+ #ifdef OS_LINUX
+ #include <sys/syscall.h>
+ #endif
