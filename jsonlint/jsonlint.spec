@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jsonlint      1.6.2
-%define       V_jsonlint_snap 20160304
+%define       V_jsonlint_snap 20160527
 
 #   package information
 Name:         jsonlint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jsonlint}
-Release:      20160305
+Release:      20160527
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jsonlint/jsonlint-%{V_jsonlint}-%{V_jsonlint_snap}.tar.gz
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %track
     prog jsonlint = {
         version   = %{version}
-        url       = https://github.com/zaach/jsonlint/tags
-        regex     = v(\d+\.\d+\.\d+)
+        url       = https://github.com/zaach/jsonlint/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
