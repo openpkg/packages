@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      LGPL
 Version:      1.6
-Release:      20150518
+Release:      20160527
 
 #   list of sources
 Source0:      http://grammatica.percederberg.net/download/stable/%{version}/grammatica-%{version}.zip
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog grammatica = {
         version   = %{version}
-        url       = http://grammatica.percederberg.net/download/index.html
+        url       = https://github.com/cederberg/grammatica/releases
         regex     = grammatica-(__VER__)\.zip
     }
 
