@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20160526
+Release:      20160527
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -94,60 +94,37 @@ PreReq:       OpenPKG, openpkg >= 20140101, python >= %{V_python}
 
 %build
     (   cd setuptools-%{V_setuptools}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-        %{l_prefix}/bin/python setup.py build
         mv "setuptools/script (dev).tmpl" "setuptools/script-dev.tmpl"
-    ) || exit $?
-    (   cd pip-%{V_pip}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-        %{l_prefix}/bin/python setup.py build
-    ) || exit $?
-    (   cd pbr-%{V_pbr}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-        %{l_prefix}/bin/python setup.py build
-    ) || exit $?
-    (   cd Cython-%{V_cython}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-        %{l_prefix}/bin/python setup.py build
-    ) || exit $?
-    (   cd setuptools-git-%{V_setuptools_git}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-        %{l_prefix}/bin/python setup.py build
     ) || exit $?
 
 %install
     (   cd setuptools-%{V_setuptools}
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
-            --skip-build \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd pip-%{V_pip}
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
-            --skip-build \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd pbr-%{V_pbr}
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
-            --skip-build \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd Cython-%{V_cython}
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
-            --skip-build \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd setuptools-git-%{V_setuptools_git}
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
-            --skip-build \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
