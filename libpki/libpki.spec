@@ -24,7 +24,7 @@
 #   package information
 Name:         libpki
 Summary:      Public-Key Infrastructure (PKI) Library
-URL:          https://pki.openca.org/projects/libpki/
+URL:          https://www.openca.org/projects/libpki/
 Vendor:       Massimiliano Pala
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.8.8
-Release:      20150515
+Release:      20160527
 
 #   package options
 %option       with_ldap   no
@@ -82,7 +82,7 @@ PreReq:       mysql
 %track
     prog libpki = {
         version   = %{version}
-        url       = https://pki.openca.org/projects/libpki/sources.shtml
+        url       = https://www.openca.org/projects/libpki/sources.shtml
         regex     = libpki-(__VER__)\.tar\.gz
     }
 
