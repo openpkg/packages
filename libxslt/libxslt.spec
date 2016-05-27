@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      1.1.28
-Release:      20140301
+Version:      1.1.29
+Release:      20160527
 
 #   package options
 %option       with_regexp  no
@@ -65,7 +65,7 @@ PreReq:       gcrypt
     prog libxslt = {
         version   = %{version}
         url       = ftp://xmlsoft.org/libxslt/
-        regex     = libxslt-(__VER__)\.tar\.gz
+        regex     = libxslt-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
