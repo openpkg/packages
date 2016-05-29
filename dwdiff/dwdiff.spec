@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Patching
 License:      GPL
 Version:      2.1.0
-Release:      20150731
+Release:      20160529
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/dist/dwdiff-%{version}.tar.bz2
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, diffutils
     prog dwdiff = {
         version   = %{version}
         url       = http://os.ghalkes.nl/dwdiff.html
-        regex     = dwdiff-(__VER__)\.tgz
+        regex     = dwdiff-(__VER__)\.tar\.bz2
     }
 
 %prep
