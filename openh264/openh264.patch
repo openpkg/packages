@@ -20,7 +20,7 @@ Index: Makefile
  endif
  
 -install: install-static-lib install-shared
-+install: install-static-lib
++install: install-static
  	@:
  
  ifneq ($(HAVE_GTEST),Yes)
