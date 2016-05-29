@@ -24,22 +24,22 @@
 #   package information
 Name:         libxr
 Summary:      XML-RPC C Library
-URL:          http://oss.zonio.net/libxr.htm
+URL:          https://github.com/megous/libxr
 Vendor:       Ondej Jirman
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      LGPL
-Version:      1.0
-Release:      20120713
+Version:      2.0.0
+Release:      20160529
 
 #   list of sources
-Source0:      http://oss.zonio.net/releases/libxr/libxr-%{version}.tar.bz2
+Source0:      https://github.com/megous/libxr/archive/%{version}.tar.gz
 Patch0:       libxr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, re2c, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, re2c, pkgconfig, autoconf, libtool, automake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, libxml, openssl
 PreReq:       glib, libxml, openssl
@@ -53,8 +53,8 @@ PreReq:       glib, libxml, openssl
 %track
     prog libxr = {
         version   = %{version}
-        url       = http://oss.zonio.net/releases/libxr/
-        regex     = libxr-(__VER__)\.tar\.bz2
+        url       = https://github.com/megous/libxr/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
@@ -62,6 +62,7 @@ PreReq:       glib, libxml, openssl
     %patch -p0
 
 %build
+    sh autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
