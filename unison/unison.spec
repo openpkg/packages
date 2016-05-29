@@ -32,11 +32,11 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      2.49.543
-Release:      20160322
+Release:      20160529
 
 #   list of sources
-Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/beta/unison-%{version}.tar.gz
-Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/beta/unison-%{version}-manual.html
+Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/unison-%{version}.tar.gz
+Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/unison-%{version}-manual.html
 Patch0:       unison.patch
 
 #   build information
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog unison = {
         version   = %{version}
-        url       = http://www.seas.upenn.edu/~bcpierce/unison/download/releases/beta/
-        regex     = unison-(\d+\.\d+\.\d+)\.tar\.gz
+        url       = http://www.seas.upenn.edu/~bcpierce/unison/download/releases/
+        regex     = unison-(\d+\.\d+\.\d+)
     }
 
 %prep
