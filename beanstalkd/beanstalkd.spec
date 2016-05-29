@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      1.10
-Release:      20160514
+Release:      20160529
 
 #   list of sources
 Source0:      https://github.com/kr/beanstalkd/archive/v%{version}.tar.gz
@@ -51,8 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog beanstalkd = {
         version   = %{version}
-        url       = http://example.com/template/
-        regex     = template-(__VER__)\.tar\.gz
+        url       = https://github.com/kr/beanstalkd/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
