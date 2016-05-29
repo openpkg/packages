@@ -1,0 +1,50 @@
+Index: Makefile
+--- Makefile.orig	2015-10-20 03:49:05.000000000 +0200
++++ Makefile	2016-05-29 16:47:12.263950168 +0200
+@@ -205,12 +205,7 @@
+ 
+ libraries: $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX)
+ 
+-# No point in building dylib for ios
+-ifneq (ios, $(OS))
+-libraries: $(LIBPREFIX)$(PROJECT_NAME).$(SHAREDLIBSUFFIX)
+-endif
+-
+-LIBRARIES += $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX) $(LIBPREFIX)$(PROJECT_NAME).$(SHAREDLIBSUFFIXVER)
++LIBRARIES += $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX)
+ 
+ $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX): $(ENCODER_OBJS) $(DECODER_OBJS) $(PROCESSING_OBJS) $(COMMON_OBJS)
+ 	$(QUIET)rm -f $@
+@@ -273,7 +268,7 @@
+ 	install -m 644 $(EXTRA_LIBRARY) $(DESTDIR)$(PREFIX)/$(LIBDIR_NAME)
+ endif
+ 
+-install: install-static-lib install-shared
++install: install-static-lib
+ 	@:
+ 
+ ifneq ($(HAVE_GTEST),Yes)
+Index: codec/common/generate_version.sh
+--- codec/common/generate_version.sh.orig	2015-10-20 03:49:05.000000000 +0200
++++ codec/common/generate_version.sh	2016-05-29 16:45:46.131474671 +0200
+@@ -1,19 +1,6 @@
+ #!/bin/bash
+-git rev-list HEAD | sort > config.git-hash
+ SRC_PATH=$1
+-LOCALVER=`wc -l config.git-hash | awk '{print $1}'`
+-if [ $LOCALVER \> 1 ] ; then
+-    VER="$(git rev-list HEAD -n 1 | cut -c 1-7)"
+-    if git status | grep -q "modified:" ; then
+-        VER="${VER}+M"
+-    fi
+-    GIT_VERSION=$VER
+-else
+-    GIT_VERSION=
+-    VER="x"
+-fi
+-GIT_VERSION='"'$GIT_VERSION'"'
+-rm -f config.git-hash
++GIT_VERSION='"'0000'"'
+ 
+ mkdir -p codec/common/inc
+ cat $SRC_PATH/codec/common/inc/version_gen.h.template | sed "s/\$FULL_VERSION/$GIT_VERSION/g" > codec/common/inc/version_gen.h.new
