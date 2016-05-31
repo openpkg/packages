@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.7
-Release:      20150718
+Version:      1.8
+Release:      20160531
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-%{version}.tar.gz
