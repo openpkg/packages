@@ -63,9 +63,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   build program
-    (   rm -f src/github.com/influxdb/influxdb/cmd/influxd/profile.go
+    (   rm -f src/github.com/influxdata/influxdb/cmd/influxd/profile.go
         export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/influxdb/influxdb
+        cd $GOPATH/src/github.com/influxdata/influxdb
         go build -x -o influxd cmd/influxd/*.go
         go build -x -o influx  cmd/influx/*.go
     ) || exit $?
@@ -81,14 +81,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/meta \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/data \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/hint
+        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/hint \
+        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/wal
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/influxdb/influxdb/influxd \
+        src/github.com/influxdata/influxdb/influxd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/influxdb/influxdb/influx \
+        src/github.com/influxdata/influxdb/influx \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install run-command script
