@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_java      0.7.0
-%define       V_java_snap 20160525
+%define       V_java_snap 20160601
 
 #   package information
 Name:         node-java
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_java}
-Release:      20160525
+Release:      20160601
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-java/node-java-%{V_java}-%{V_java_snap}.tar.xz
