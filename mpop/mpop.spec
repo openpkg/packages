@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.2.4
-Release:      20160228
+Version:      1.2.5
+Release:      20160601
 
 #   list of sources
 Source0:      http://download.sourceforge.net/mpop/mpop-%{version}.tar.xz
