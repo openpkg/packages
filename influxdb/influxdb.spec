@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_influxdb_base  0.13.0
+%define       V_influxdb_base  0.13.1
 %define       V_influxdb_snap  20160601
 
 #   package information
