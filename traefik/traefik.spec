@@ -24,7 +24,7 @@
 #   package version
 %define       V_traefik      1.0rc1
 %define       V_traefik_base 1.0.0-rc1.1
-%define       V_traefik_snap 20160531
+%define       V_traefik_snap 20160601
 
 #   package information
 Name:         traefik
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_traefik}
-Release:      20160531
+Release:      20160601
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traefik/traefik-%{V_traefik_snap}.tar.xz
