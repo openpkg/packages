@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Makefile	2016-05-26 14:47:52.902397244 +0200
+--- Makefile.orig	2016-06-01 10:33:51.000000000 +0200
++++ Makefile	2016-06-01 10:58:23.832218959 +0200
 @@ -62,9 +62,9 @@
  SOURCEDIR:= Source
  INCLUDEPATH:= $(addprefix $(SOURCEDIR)/, Common/Include Math CNTK ActionsLib ComputationNetworkLib SGDLib SequenceTrainingLib CNTK/BrainScript Readers/ReaderLib)
@@ -35,9 +35,21 @@ Index: Makefile
  endif
  
  ifdef CNTK_CUDA_DEVICE_DEBUGINFO
+Index: Source/Common/File.cpp
+--- Source/Common/File.cpp.orig	2016-06-01 10:33:51.000000000 +0200
++++ Source/Common/File.cpp	2016-06-01 10:58:23.832218959 +0200
+@@ -23,7 +23,7 @@
+ #endif
+ #ifdef __unix__
+ #include <unistd.h>
+-#include <linux/limits.h> // for PATH_MAX
++#include <limits.h> // for PATH_MAX
+ #endif
+ 
+ namespace Microsoft { namespace MSR { namespace CNTK {
 Index: Source/Common/Include/Basics.h
---- Source/Common/Include/Basics.h.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/Common/Include/Basics.h	2016-05-26 13:17:13.413586865 +0200
+--- Source/Common/Include/Basics.h.orig	2016-06-01 10:33:51.000000000 +0200
++++ Source/Common/Include/Basics.h	2016-06-01 10:58:23.832218959 +0200
 @@ -454,10 +454,10 @@
  static inline double todouble(const std::string& s)
  {
@@ -53,8 +65,8 @@ Index: Source/Common/Include/Basics.h
  
      return value;
 Index: Source/Common/Include/TensorShape.h
---- Source/Common/Include/TensorShape.h.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/Common/Include/TensorShape.h	2016-05-26 13:17:13.413586865 +0200
+--- Source/Common/Include/TensorShape.h.orig	2016-06-01 10:33:51.000000000 +0200
++++ Source/Common/Include/TensorShape.h	2016-06-01 10:58:23.832218959 +0200
 @@ -13,6 +13,14 @@
  #include <string>
  #include <array>
@@ -79,9 +91,84 @@ Index: Source/Common/Include/TensorShape.h
          }
  #if 0   // also emit the strides, easier for debugging
          s.append(" {");
+Index: Source/Common/Include/TimerUtility.h
+--- Source/Common/Include/TimerUtility.h.orig	2016-06-01 10:33:51.000000000 +0200
++++ Source/Common/Include/TimerUtility.h	2016-06-01 10:58:23.832218959 +0200
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <stdio.h>
+ #include <string>
+ 
+ #define MILLI_PER_SEC 1000
+Index: Source/Common/Include/ssematrix.h
+--- Source/Common/Include/ssematrix.h.orig	2016-06-01 10:33:51.000000000 +0200
++++ Source/Common/Include/ssematrix.h	2016-06-01 10:58:23.832218959 +0200
+@@ -21,7 +21,7 @@
+ #endif
+ #include "fileutil.h" // for saving and reading matrices
+ #include <limits>     // for NaN
+-#include <malloc.h>
++#include <stdlib.h>
+ 
+ #ifdef min
+ #undef min // some garbage from some Windows header that conflicts with std::min()
+Index: Source/Readers/CNTKTextFormatReader/Indexer.cpp
+--- Source/Readers/CNTKTextFormatReader/Indexer.cpp.orig	2016-06-01 10:58:23.832218000 +0200
++++ Source/Readers/CNTKTextFormatReader/Indexer.cpp	2016-06-01 11:01:56.712886824 +0200
+@@ -161,7 +161,7 @@
+ void Indexer::AddSequenceIfIncluded(CorpusDescriptorPtr corpus, size_t sequenceKey, SequenceDescriptor& sd)
+ {
+     auto& stringRegistry = corpus->GetStringRegistry();
+-    auto key = std::to_string(sequenceKey);
++    auto key = my_to_string(sequenceKey);
+     if (corpus->IsIncluded(key))
+     {
+         sd.m_key.m_sequence = stringRegistry[key];
+Index: Source/Readers/ImageReader/ImageDataDeserializer.cpp
+--- Source/Readers/ImageReader/ImageDataDeserializer.cpp.orig	2016-06-01 10:33:51.000000000 +0200
++++ Source/Readers/ImageReader/ImageDataDeserializer.cpp	2016-06-01 10:58:23.842038364 +0200
+@@ -255,7 +255,7 @@
+             // Assume that only image path and class label is given (old format).
+             classId = imagePath;
+             imagePath = sequenceKey;
+-            sequenceKey = std::to_string(lineIndex);
++            sequenceKey = my_to_string(lineIndex);
+ 
+             if (classId.empty() || imagePath.empty())
+                 RuntimeError("Invalid map file format, must contain 2 or 3 tab-delimited columns, line %" PRIu64 " in file %s.", lineIndex, mapPath.c_str());
+Index: Source/Readers/LMSequenceReader/SequenceReader.cpp
+--- Source/Readers/LMSequenceReader/SequenceReader.cpp.orig	2016-06-01 10:33:51.000000000 +0200
++++ Source/Readers/LMSequenceReader/SequenceReader.cpp	2016-06-01 10:58:23.832218959 +0200
+@@ -634,10 +634,10 @@
+         tokens = msra::strfun::split(line, "\t ");
+         assert(tokens.size() == 4);
+ 
+-        b = stoi(tokens[0]);
+-        cnt = (size_t) stof(tokens[1]);
++        b = strtol(tokens[0].c_str(), NULL, 10);
++        cnt = (size_t) strtof(tokens[1].c_str(), NULL);
+         strtmp = tokens[2];
+-        clsidx = stoi(tokens[3]);
++        clsidx = strtol(tokens[3].c_str(), NULL, 10);
+ 
+         idx4cnt[b] = cnt;
+         word4idx[strtmp] = b;
+Index: Source/SGDLib/SGD.cpp
+--- Source/SGDLib/SGD.cpp.orig	2016-06-01 10:33:51.000000000 +0200
++++ Source/SGDLib/SGD.cpp	2016-06-01 10:58:23.842038364 +0200
+@@ -1145,7 +1145,7 @@
+                         prefixMsg.c_str(), epochNumber + 1, (int)m_maxEpochs,
+                         (int)(numMBsRun - m_numMBsToShowResult + 1), numMBsRun);
+                 if (epochNumber > 0 || (int)epochSize > 0) // got anything?  --TODO: why cast epochSize to (int) for this comparison?
+-                    fprintf(stderr, (", %2." + to_string(mbProgNumPrecision) + "f%%").c_str(), mbProg * 100); // --TODO: use a * format?
++                    fprintf(stderr, (", %2." + my_to_string(mbProgNumPrecision) + "f%%").c_str(), mbProg * 100); // --TODO: use a * format?
+                 fprintf(stderr, "]: ");
+                 epochCriterionSinceLastLogged.LogCriterion(criterionNodes[0]->NodeName());
+                 for (size_t i = 0; i < epochEvalErrors.size(); i++)
 Index: Tools/generate_build_info
---- Tools/generate_build_info.orig	2016-05-26 13:17:13.413586000 +0200
-+++ Tools/generate_build_info	2016-05-26 13:17:35.464553469 +0200
+--- Tools/generate_build_info.orig	2016-06-01 10:33:53.000000000 +0200
++++ Tools/generate_build_info	2016-06-01 10:58:23.832218959 +0200
 @@ -95,11 +95,9 @@
  config=$1
  
@@ -98,8 +185,8 @@ Index: Tools/generate_build_info
  # 2. looking into Config.make
  if [ ! -e $config ] ; then 
 Index: configure
---- configure.orig	2016-05-26 10:34:21.000000000 +0200
-+++ configure	2016-05-26 13:17:13.413586865 +0200
+--- configure.orig	2016-06-01 10:33:53.000000000 +0200
++++ configure	2016-06-01 10:58:23.832218959 +0200
 @@ -666,7 +666,7 @@
  
  # If we are not in the configure directory, generate a trampoline Makefile
@@ -109,90 +196,3 @@ Index: configure
  then
      echo Generating $makefile
      realconf=`readlink -f $configure`
-Index: Source/Common/File.cpp
---- Source/Common/File.cpp.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/Common/File.cpp	2016-05-26 13:22:35.661884205 +0200
-@@ -23,7 +23,7 @@
- #endif
- #ifdef __unix__
- #include <unistd.h>
--#include <linux/limits.h> // for PATH_MAX
-+#include <limits.h> // for PATH_MAX
- #endif
- 
- namespace Microsoft { namespace MSR { namespace CNTK {
-Index: Source/Common/Include/TimerUtility.h
---- Source/Common/Include/TimerUtility.h.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/Common/Include/TimerUtility.h	2016-05-26 13:23:12.581675687 +0200
-@@ -1,5 +1,6 @@
- #pragma once
- 
-+#include <stdio.h>
- #include <string>
- 
- #define MILLI_PER_SEC 1000
-Index: Source/Common/Include/ssematrix.h
---- Source/Common/Include/ssematrix.h.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/Common/Include/ssematrix.h	2016-05-26 13:25:06.422452308 +0200
-@@ -21,7 +21,7 @@
- #endif
- #include "fileutil.h" // for saving and reading matrices
- #include <limits>     // for NaN
--#include <malloc.h>
-+#include <stdlib.h>
- 
- #ifdef min
- #undef min // some garbage from some Windows header that conflicts with std::min()
-Index: Source/Readers/LMSequenceReader/SequenceReader.cpp
---- Source/Readers/LMSequenceReader/SequenceReader.cpp.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/Readers/LMSequenceReader/SequenceReader.cpp	2016-05-26 13:50:24.391479237 +0200
-@@ -634,10 +634,10 @@
-         tokens = msra::strfun::split(line, "\t ");
-         assert(tokens.size() == 4);
- 
--        b = stoi(tokens[0]);
--        cnt = (size_t) stof(tokens[1]);
-+        b = strtol(tokens[0].c_str(), NULL, 10);
-+        cnt = (size_t) strtof(tokens[1].c_str(), NULL);
-         strtmp = tokens[2];
--        clsidx = stoi(tokens[3]);
-+        clsidx = strtol(tokens[3].c_str(), NULL, 10);
- 
-         idx4cnt[b] = cnt;
-         word4idx[strtmp] = b;
-Index: Source/Readers/CNTKTextFormatReader/Indexer.cpp
---- Source/Readers/CNTKTextFormatReader/Indexer.cpp.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/Readers/CNTKTextFormatReader/Indexer.cpp	2016-05-26 13:54:58.641635961 +0200
-@@ -165,7 +165,7 @@
- void Indexer::AddSequenceIfIncluded(CorpusDescriptorPtr corpus, size_t sequenceKey, SequenceDescriptor& sd)
- {
-     auto& stringRegistry = corpus->GetStringRegistry();
--    auto key = msra::strfun::utf16(std::to_string(sequenceKey));
-+    auto key = msra::strfun::utf16(my_to_string(sequenceKey));
-     if (corpus->IsIncluded(key))
-     {
-         sd.m_key.m_sequence = stringRegistry[key];
-Index: Source/Readers/ImageReader/ImageDataDeserializer.cpp
---- Source/Readers/ImageReader/ImageDataDeserializer.cpp.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/Readers/ImageReader/ImageDataDeserializer.cpp	2016-05-26 14:19:56.281671915 +0200
-@@ -256,7 +256,7 @@
-             // Assume that only image path and class label is given (old format).
-             classId = imagePath;
-             imagePath = sequenceKey;
--            sequenceKey = std::to_string(lineIndex);
-+            sequenceKey = my_to_string(lineIndex);
- 
-             if (classId.empty() || imagePath.empty())
-                 RuntimeError("Invalid map file format, must contain 2 or 3 tab-delimited columns, line %" PRIu64 " in file %s.", lineIndex, mapPath.c_str());
-Index: Source/SGDLib/SGD.cpp
---- Source/SGDLib/SGD.cpp.orig	2016-05-26 10:34:20.000000000 +0200
-+++ Source/SGDLib/SGD.cpp	2016-05-26 14:35:28.321440866 +0200
-@@ -1145,7 +1145,7 @@
-                         prefixMsg.c_str(), epochNumber + 1, (int)m_maxEpochs,
-                         (int)(numMBsRun - m_numMBsToShowResult + 1), numMBsRun);
-                 if (epochNumber > 0 || (int)epochSize > 0) // got anything?  --TODO: why cast epochSize to (int) for this comparison?
--                    fprintf(stderr, (", %2." + to_string(mbProgNumPrecision) + "f%%").c_str(), mbProg * 100); // --TODO: use a * format?
-+                    fprintf(stderr, (", %2." + my_to_string(mbProgNumPrecision) + "f%%").c_str(), mbProg * 100); // --TODO: use a * format?
-                 fprintf(stderr, "]: ");
-                 epochCriterionSinceLastLogged.LogCriterion(criterionNodes[0]->NodeName());
-                 for (size_t i = 0; i < epochEvalErrors.size(); i++)
