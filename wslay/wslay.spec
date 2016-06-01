@@ -23,7 +23,7 @@
 
 #   package information
 Name:         wslay
-Summary:      Template Package
+Summary:      WebSocket Library
 URL:          http://wslay.sourceforge.net/
 Vendor:       Tatsuhiro Tsujikawa
 Packager:     OpenPKG Foundation e.V.
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      1.0.0
-Release:      20151014
+Release:      20160601
 
 #   list of sources
 Source0:      https://github.com/tatsuhiro-t/wslay/archive/release-%{version}.tar.gz
