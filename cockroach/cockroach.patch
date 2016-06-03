@@ -511,3 +511,17 @@ Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/
  #endif
  }
  
+Index: src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go
+--- src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go.orig	2016-06-03 20:28:20.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go	2016-06-03 21:16:49.351746642 +0200
+@@ -20,8 +20,10 @@
+ 
+ // #cgo darwin CPPFLAGS: -I../../../c-jemalloc/darwin_includes/internal/include
+ // #cgo linux CPPFLAGS: -I../../../c-jemalloc/linux_includes/internal/include
++// #cgo freebsd CPPFLAGS: -I../../../c-jemalloc/linux_includes/internal/include
+ // #cgo darwin LDFLAGS: -Wl,-undefined -Wl,dynamic_lookup
+ // #cgo linux LDFLAGS: -Wl,-unresolved-symbols=ignore-all
++// #cgo freebsd LDFLAGS: -Wl,-unresolved-symbols=ignore-all
+ //
+ // #include <jemalloc/jemalloc.h>
+ import "C"

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20160602
-%define       V_cockroach_snap 20160602
+%define       V_cockroach_base 20160603
+%define       V_cockroach_snap 20160603
 
 #   package information
 Name:         cockroach
@@ -81,6 +81,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
+    #   bootstrap jemalloc
+    (   cd src/github.com/cockroachdb/c-jemalloc/internal
+        sh autogen.sh
+    ) || exit $?
+
     #   build program
     export GOPATH=`pwd`
     export CGO_CFLAGS="%{l_cflags} -Wno-deprecated-declarations"
