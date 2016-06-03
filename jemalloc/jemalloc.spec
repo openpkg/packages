@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      4.0.4
-Release:      20151219
+Version:      4.2.0
+Release:      20160603
 
 #   list of sources
-Source0:      http://www.canonware.com/download/jemalloc/jemalloc-%{version}.tar.bz2
+Source0:      https://github.com/jemalloc/jemalloc/releases/download/%{version}/jemalloc-%{version}.tar.bz2
 Patch0:       jemalloc.patch
 
 #   build information
@@ -60,8 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog jemalloc = {
         version   = %{version}
-        url       = http://www.canonware.com/jemalloc/download.html
-        regex     = jemalloc-(__VER__)\.tar\.gz
+        url       = https://github.com/jemalloc/jemalloc/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
