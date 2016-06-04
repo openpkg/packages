@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20160602
+Release:      20160604
 
 #   package options
 %option       with_perl   no
@@ -94,7 +94,7 @@ PreReq:       php, php::with_session = yes
     prog redis-libs:phpredis = {
         version   = %{V_phpredis}
         url       = https://github.com/phpredis/phpredis/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
