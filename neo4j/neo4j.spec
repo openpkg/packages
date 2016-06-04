@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.3.3
-%define       V_dist  2.3.3
+%define       V_opkg  3.0.2
+%define       V_dist  3.0.2
 
 #   package information
 Name:         neo4j
@@ -36,16 +36,17 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20160325
+Release:      20160604
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
 Source1:      neo4j-server.sh
 Source2:      neo4j-shell.sh
-Source3:      neo4j-graph.properties
-Source4:      neo4j-log4j.properties
-Source5:      neo4j-server.properties
-Source6:      rc.neo4j
+Source3:      neo4j-log4j.properties
+Source4:      neo4j.conf
+Source5:      neo4j.cert
+Source6:      neo4j.key
+Source7:      rc.neo4j
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -86,18 +87,16 @@ PreReq:       java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/common \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/server \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/plugin \
-        $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/data \
+        $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/import \
         $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/log
 
     #   install program components
     %{l_shtool} install -c -m 644 \
-        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/common/
-    %{l_shtool} install -c -m 644 \
-        system/lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/server/
+        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/server/
 
     #   install startup wrappers
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -109,9 +108,10 @@ PreReq:       java, JAVA-JDK
 
     #   install configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE neo4j-server.properties} \
-        %{SOURCE neo4j-graph.properties} \
         %{SOURCE neo4j-log4j.properties} \
+        %{SOURCE neo4j.conf} \
+        %{SOURCE neo4j.cert} \
+        %{SOURCE neo4j.key} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j/
 
     #   install run-command script
@@ -123,6 +123,7 @@ PreReq:       java, JAVA-JDK
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/neo4j/*' \
+        '%config %attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/neo4j/neo4j.key' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/neo4j/*'
 
 %files -f files
