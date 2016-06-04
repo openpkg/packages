@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_traceur      0.0.91
-%define       V_traceur_snap 20151004
+%define       V_traceur      0.0.110
+%define       V_traceur_snap 20160604
 
 #   package information
 Name:         traceur
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_traceur}
-Release:      20160305
+Release:      20160604
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traceur/traceur-%{V_traceur}-%{V_traceur_snap}.tar.gz
@@ -74,9 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         %{SOURCE traceur.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/traceur
     cp -rp \
-        node_modules/traceur/bin \
-        node_modules/traceur/src \
-        node_modules/traceur/node_modules \
+        node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/traceur/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
