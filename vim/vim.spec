@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1901
+%define       V_pl  1902
 
 #   package information
 Name:         vim
@@ -1955,6 +1955,7 @@ Patch1998:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1898
 Patch1999:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1899
 Patch2000:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1900
 Patch2001:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1901
+Patch2002:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1902
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
