@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2016-05-14 14:57:31.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2016-05-14 15:07:41.041555130 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2016-06-05 11:22:31.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2016-06-05 11:26:07.175407952 +0200
 @@ -33,7 +33,7 @@
  PACKAGES  := $$(go list ./...| grep -vE 'vendor')
  
@@ -83,7 +83,7 @@ Index: src/github.com/pingcap/tidb/Makefile
 +	@cd interpreter && $(GO) build -x -ldflags '$(LDFLAGS)'
  	rm -rf vendor
  
- server:
+ server: parser
  ifeq ($(TARGET), "")
  	rm -rf vendor && ln -s _vendor/vendor vendor
 -	@cd tidb-server && $(GO) build -ldflags '$(LDFLAGS)'
