@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_seaweedfs_base  0.70
-%define       V_seaweedfs_snap  20160601
+%define       V_seaweedfs_snap  20160605
 
 #   package information
 Name:         seaweedfs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_seaweedfs_base}
-Release:      20160601
+Release:      20160605
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/seaweedfs/seaweedfs-%{V_seaweedfs_snap}.tar.xz
@@ -77,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     (   export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/chrislusf/seaweedfs/go/weed
+        cd $GOPATH/src/github.com/chrislusf/seaweedfs/weed
         go build -x -o weed
     ) || exit $?
 
@@ -93,7 +93,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/chrislusf/seaweedfs/go/weed/weed \
+        src/github.com/chrislusf/seaweedfs/weed/weed \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-command script
