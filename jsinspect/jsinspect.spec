@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jsinspect}
-Release:      20160305
+Release:      20160607
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jsinspect/jsinspect-%{V_jsinspect}-%{V_jsinspect_snap}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog jsinspect = {
         version   = %{version}
         url       = https://github.com/danielstjules/jsinspect/releases
-        regex     = (\d+\.\d+\.\d+)
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
