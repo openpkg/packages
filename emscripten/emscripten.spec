@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      1.36.5
-Release:      20160525
+Release:      20160607
 
 #   list of sources
 Source0:      https://github.com/kripken/emscripten/archive/%{version}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       llvm, node, python
     prog emscripten = {
         version   = %{version}
         url       = https://github.com/kripken/emscripten/releases
-        regex     = (1\.\d+\.\d+)
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
