@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_prometheus_base 0.14.0rc3
-%define       V_prometheus_snap 20150531
+%define       V_prometheus_base 0.19.2
+%define       V_prometheus_snap 20160607
 
 #   package information
 Name:         prometheus
@@ -36,13 +36,12 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_prometheus_base}.%{V_prometheus_snap}
-Release:      20150531
+Release:      20160607
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/prometheus/prometheus-%{V_prometheus_snap}.tar.xz
 Source1:      rc.prometheus
 Source2:      prometheus.conf
-Patch0:       prometheus.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go, xxd
@@ -64,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog prometheus:release = {
         version   = %{V_prometheus_base}
         url       = https://github.com/prometheus/prometheus/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog prometheus:snapshot = {
         version   = %{V_prometheus_snap}
@@ -74,30 +73,18 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n prometheus
-    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/prometheus/prometheus
-    ( cd web
-      %{l_make} %{l_mflags} GOFMT=gofmt blob/files.go
-    ) || exit %?
-    go build \
-        -x -o bin/prometheus \
-        -ldflags "\
-            -X main.buildVersion %{V_prometheus_base} \
-            -X main.buildRevision 0 \
-            -X main.buildBranch 0 \
-            -X main.buildUser openpkg@openpkg.org \
-            -X main.buildDate %{release} \
-            -X main.goVersion 1.4 \
-        " \
-        .
+    go build -x -o bin/prometheus cmd/prometheus/*.go
+    go build -x -o bin/promtool   cmd/promtool/*.go
 
 %install
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/prometheus \
@@ -109,6 +96,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/github.com/prometheus/prometheus/bin/prometheus \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/prometheus
+    %{l_shtool} install -c -s -m 755 \
+        src/github.com/prometheus/prometheus/bin/promtool \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/promtool
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
