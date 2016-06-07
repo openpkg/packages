@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_prometheus_statsd_base 0
-%define       V_prometheus_statsd_snap 20150821
+%define       V_prometheus_statsd_snap 20160607
 
 #   package information
 Name:         prometheus-statsd
 Summary:      Bridge between StatsD and Prometheus
-URL:          https://github.com/prometheus/statsd_bridge
+URL:          https://github.com/prometheus/statsd_exporter
 Vendor:       Matt T. Proud, Julius Volz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_prometheus_statsd_base}.%{V_prometheus_statsd_snap}
-Release:      20150821
+Release:      20160607
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/prometheus/prometheus-statsd-%{V_prometheus_statsd_snap}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog prometheus-statsd:release = {
         version   = %{V_prometheus_statsd_base}
-        url       = https://github.com/prometheus/statsd_bridge/releases
+        url       = https://github.com/prometheus/statsd_exporter/releases
         regex     = (__VER__)\.tar\.gz
     }
     prog prometheus-statsd:snapshot = {
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/prometheus/statsd_bridge
+    cd src/github.com/prometheus/statsd_exporter
     go build -x -o bin/prometheus-statsd .
 
 %install
@@ -83,7 +83,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/prometheus/statsd_bridge/bin/prometheus-statsd \
+        src/github.com/prometheus/statsd_exporter/bin/prometheus-statsd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/prometheus-statsd
 
     #   install default configuration
