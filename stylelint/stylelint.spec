@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_stylelint}
-Release:      20160601
+Release:      20160607
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/stylelint/stylelint-%{V_stylelint}-%{V_stylelint_snap}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog stylelint = {
         version   = %{V_stylelint}
         url       = https://github.com/stylelint/stylelint/releases
-        regex     = (\d+\.\d+\.\d+)
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
