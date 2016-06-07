@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_keras         1.0.3
+%define       V_keras         1.0.4
 %define       V_elektronn     1.0.12
 %define       V_blocks        0.2
 %define       V_lasagne       20160527
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160527
+Release:      20160607
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
@@ -57,22 +57,22 @@ PreReq:       python-math
     This is a set of Python extension modules for Machine Learning.
 
 %track
-    prog python-math:keras = {
+    prog python-ml:keras = {
         version   = %{V_keras}
         url       = https://github.com/fchollet/keras/releases
         regex     = (__VER__)\.tar\.gz
     }
-    prog python-math:elektronn = {
+    prog python-ml:elektronn = {
         version   = %{V_elektronn}
         url       = https://github.com/ELEKTRONN/ELEKTRONN/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog python-math:blocks = {
+    prog python-ml:blocks = {
         version   = %{V_blocks}
         url       = https://github.com/mila-udem/blocks/releases
         regex     = (__VER__)\.tar\.gz
     }
-    prog python-math:lasagne = {
+    prog python-ml:lasagne = {
         version   = %{V_lasagne}
         url       = http://download.openpkg.org/components/versioned/lasagne/
         regex     = lasagne-(__VER__)\.tar\.xz
