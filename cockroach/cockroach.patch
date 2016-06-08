@@ -1,6 +1,6 @@
 Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h
---- src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h.orig	2016-05-27 09:13:53.192594000 +0200
-+++ src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h	2016-05-27 09:14:37.071522787 +0200
+--- src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h.orig	2016-06-08 17:08:57.000000000 +0200
++++ src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h	2016-06-08 19:22:18.803853454 +0200
 @@ -606,10 +606,7 @@
        }
      }
@@ -13,9 +13,68 @@ Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h
      template<class NodeType, class... Args>
      void construct(NodeType* p, Args&&... args) {
        // Clang 3.6 doesn't compile static casting to void* directly. (Issue
+Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h
+--- src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h.orig	2016-06-08 17:08:57.000000000 +0200
++++ src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h	2016-06-08 19:22:18.803853454 +0200
+@@ -48,7 +48,7 @@
+ // include <cmath> because that breaks the definition of isinf with gcc 4.9.
+ //
+ // TODO(mec): after C++11 everywhere, use <cmath> and std::isinf in this file.
+-#include <math.h>
++#include <cmath>
+ #include <string.h>
+ 
+ #include <cfloat>
+@@ -230,11 +230,11 @@
+   static bool IsNegInf(const Type x) { return _fpclass(x) == _FPCLASS_NINF; }
+ #else
+ #define DECL_FP_LIMIT_FUNCS \
+-  static bool IsFinite(const Type x) { return !isinf(x)  &&  !isnan(x); } \
+-  static bool IsNaN(const Type x) { return isnan(x); } \
+-  static bool IsInf(const Type x) { return isinf(x); } \
+-  static bool IsPosInf(const Type x) { return isinf(x)  &&  x > 0; } \
+-  static bool IsNegInf(const Type x) { return isinf(x)  &&  x < 0; }
++  static bool IsFinite(const Type x) { return !std::isinf(x)  &&  !std::isnan(x); } \
++  static bool IsNaN(const Type x) { return std::isnan(x); } \
++  static bool IsInf(const Type x) { return std::isinf(x); } \
++  static bool IsPosInf(const Type x) { return std::isinf(x)  &&  x > 0; } \
++  static bool IsNegInf(const Type x) { return std::isinf(x)  &&  x < 0; }
+ #endif
+ 
+ // We can't put floating-point constant values in the header here because
+Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h
+--- src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h.orig	2016-06-08 17:08:57.000000000 +0200
++++ src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h	2016-06-08 19:22:18.803853454 +0200
+@@ -31,7 +31,7 @@
+ #define GOOGLE_PROTOBUF_STUBS_MATHUTIL_H_
+ 
+ #include <float.h>
+-#include <math.h>
++#include <cmath>
+ 
+ #include <google/protobuf/stubs/common.h>
+ #include <google/protobuf/stubs/logging.h>
+@@ -49,7 +49,7 @@
+ #ifdef _MSC_VER
+   return _isnan(value);
+ #else
+-  return isnan(value);
++  return std::isnan(value);
+ #endif
+ }
+ template<>
+@@ -57,7 +57,7 @@
+ #ifdef _MSC_VER
+   return _isnan(value);
+ #else
+-  return isnan(value);
++  return std::isnan(value);
+ #endif
+ }
+ 
 Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h
---- src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h.orig	2016-05-27 09:10:52.000000000 +0200
-+++ src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h.orig	2016-06-08 17:08:57.000000000 +0200
++++ src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h	2016-06-08 19:22:18.803853454 +0200
 @@ -50,7 +50,7 @@
  #define UTIL_GTL_USE_STD_SHARED_PTR 1
  #endif
@@ -26,8 +85,8 @@ Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/
  // These are transitional.  They will be going away soon.
  // Please just #include <memory> and just type std::shared_ptr yourself, instead
 Index: src/github.com/cockroachdb/c-rocksdb/cgo_flags.go
---- src/github.com/cockroachdb/c-rocksdb/cgo_flags.go.orig	2016-05-27 09:13:53.201509000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/cgo_flags.go	2016-05-27 09:15:25.272362698 +0200
+--- src/github.com/cockroachdb/c-rocksdb/cgo_flags.go.orig	2016-06-08 17:09:01.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/cgo_flags.go	2016-06-08 19:22:18.803853454 +0200
 @@ -12,9 +12,7 @@
  // #cgo linux CPPFLAGS: -DOS_LINUX -fno-builtin-memcmp -DROCKSDB_FALLOCATE_PRESENT -DROCKSDB_MALLOC_USABLE_SIZE
  // #cgo freebsd CPPFLAGS: -DOS_FREEBSD
@@ -40,8 +99,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/cgo_flags.go
  // #cgo windows LDFLAGS: -lrpcrt4
  import "C"
 Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform
---- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform.orig	2016-05-27 09:10:55.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform.orig	2016-06-08 17:09:01.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform	2016-06-08 19:22:18.803853454 +0200
 @@ -322,18 +322,6 @@
      fi
  fi
@@ -62,8 +121,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_pl
  
  if test "$USE_HDFS"; then
 Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh
---- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2016-05-27 09:10:55.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2016-06-08 17:09:01.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2016-06-08 19:22:18.803853454 +0200
 @@ -124,7 +124,7 @@
  EXEC_LDFLAGS+=" $LIBUNWIND"
  EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
@@ -74,8 +133,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.s
  EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
  
 Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
---- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2016-05-27 09:10:55.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2016-06-08 17:09:01.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2016-06-08 19:22:18.803853454 +0200
 @@ -25,7 +25,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -95,8 +154,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2016-05-27 09:10:55.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2016-06-08 17:09:01.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2016-06-08 19:22:18.803853454 +0200
 @@ -50,6 +50,11 @@
  #include "util/thread_status_updater.h"
  #include "util/thread_status_util.h"
@@ -110,8 +169,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2016-05-27 09:10:55.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2016-06-08 17:09:01.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2016-06-08 19:22:18.803853454 +0200
 @@ -160,7 +160,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -140,8 +199,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
---- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2016-05-27 09:10:55.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2016-06-08 17:09:01.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2016-06-08 19:22:18.803853454 +0200
 @@ -16,15 +16,9 @@
  
  template <typename T>
@@ -159,8 +218,8 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
  
  }  // namespace rocksdb
 Index: src/github.com/cockroachdb/c-rocksdb/internal/utilities/backupable/backupable_db.cc
---- src/github.com/cockroachdb/c-rocksdb/internal/utilities/backupable/backupable_db.cc.orig	2016-05-27 09:10:55.000000000 +0200
-+++ src/github.com/cockroachdb/c-rocksdb/internal/utilities/backupable/backupable_db.cc	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/cockroachdb/c-rocksdb/internal/utilities/backupable/backupable_db.cc.orig	2016-06-08 17:09:01.000000000 +0200
++++ src/github.com/cockroachdb/c-rocksdb/internal/utilities/backupable/backupable_db.cc	2016-06-08 19:22:18.803853454 +0200
 @@ -1456,7 +1456,7 @@
  namespace {
  bool ParseStrToUint64(const std::string& str, uint64_t* out) {
@@ -170,10 +229,38 @@ Index: src/github.com/cockroachdb/c-rocksdb/internal/utilities/backupable/backup
      *out = static_cast<uint64_t>(ul);
      return true;
    } catch (const std::invalid_argument&) {
+Index: src/github.com/cockroachdb/cockroach/cli/start_jemalloc.go
+--- src/github.com/cockroachdb/cockroach/cli/start_jemalloc.go.orig	2016-06-08 17:06:31.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/cli/start_jemalloc.go	2016-06-08 19:48:21.974063564 +0200
+@@ -20,8 +20,10 @@
+ 
+ // #cgo darwin CPPFLAGS: -I../../c-jemalloc/darwin_includes/internal/include
+ // #cgo linux CPPFLAGS: -I../../c-jemalloc/linux_includes/internal/include
++// #cgo freebsd CPPFLAGS: -I../../c-jemalloc/linux_includes/internal/include
+ // #cgo darwin LDFLAGS: -Wl,-undefined -Wl,dynamic_lookup
+ // #cgo linux LDFLAGS: -Wl,-unresolved-symbols=ignore-all
++// #cgo freebsd LDFLAGS: -Wl,-unresolved-symbols=ignore-all
+ //
+ // #include <jemalloc/jemalloc.h>
+ // #include <stddef.h>
+Index: src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go
+--- src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go.orig	2016-06-08 17:06:31.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go	2016-06-08 19:22:18.803853454 +0200
+@@ -20,8 +20,10 @@
+ 
+ // #cgo darwin CPPFLAGS: -I../../../c-jemalloc/darwin_includes/internal/include
+ // #cgo linux CPPFLAGS: -I../../../c-jemalloc/linux_includes/internal/include
++// #cgo freebsd CPPFLAGS: -I../../../c-jemalloc/linux_includes/internal/include
+ // #cgo darwin LDFLAGS: -Wl,-undefined -Wl,dynamic_lookup
+ // #cgo linux LDFLAGS: -Wl,-unresolved-symbols=ignore-all
++// #cgo freebsd LDFLAGS: -Wl,-unresolved-symbols=ignore-all
+ //
+ // #include <jemalloc/jemalloc.h>
+ import "C"
 Index: src/github.com/cockroachdb/cockroach/storage/engine/rocksdb/db.cc
---- src/github.com/cockroachdb/cockroach/storage/engine/rocksdb/db.cc.orig	2016-05-27 09:10:02.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/storage/engine/rocksdb/db.cc	2016-05-27 09:13:53.201509629 +0200
-@@ -1566,10 +1566,10 @@
+--- src/github.com/cockroachdb/cockroach/storage/engine/rocksdb/db.cc.orig	2016-06-08 17:06:31.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/storage/engine/rocksdb/db.cc	2016-06-08 19:22:18.803853454 +0200
+@@ -1603,10 +1603,10 @@
      (int64_t)s->getTickerCount(rocksdb::BLOOM_FILTER_PREFIX_USEFUL);
    stats->memtable_hits = (int64_t)s->getTickerCount(rocksdb::MEMTABLE_HIT);
    stats->memtable_misses = (int64_t)s->getTickerCount(rocksdb::MEMTABLE_MISS);
@@ -187,9 +274,9 @@ Index: src/github.com/cockroachdb/cockroach/storage/engine/rocksdb/db.cc
  }
  
 Index: src/github.com/elastic/gosigar/sigar_freebsd.go
---- src/github.com/elastic/gosigar/sigar_freebsd.go.orig	2016-05-27 09:13:53.201509629 +0200
-+++ src/github.com/elastic/gosigar/sigar_freebsd.go	2016-05-27 09:13:53.201509629 +0200
-@@ -0,0 +1,251 @@
+--- src/github.com/elastic/gosigar/sigar_freebsd.go.orig	2016-06-08 19:22:18.803853454 +0200
++++ src/github.com/elastic/gosigar/sigar_freebsd.go	2016-06-08 19:22:18.803853454 +0200
+@@ -0,0 +1,256 @@
 +
 +// +build freebsd
 +
@@ -217,6 +304,7 @@ Index: src/github.com/elastic/gosigar/sigar_freebsd.go
 +	"strings"
 +	"time"
 +	"unsafe"
++	"runtime"
 +)
 +
 +func DoSysctrl(mib string) ([]string, error) {
@@ -273,6 +361,10 @@ Index: src/github.com/elastic/gosigar/sigar_freebsd.go
 +	self.Files = stat.Files
 +	self.FreeFiles = uint64(stat.Ffree)
 +	return nil
++}
++
++func (self *FDUsage) Get() error {
++	return &ErrNotImplemented{runtime.GOOS}
 +}
 +
 +func (self *LoadAverage) Get() error {
@@ -442,8 +534,8 @@ Index: src/github.com/elastic/gosigar/sigar_freebsd.go
 +}
 +
 Index: src/github.com/elastic/gosigar/sigar_unix.go
---- src/github.com/elastic/gosigar/sigar_unix.go.orig	2016-05-27 09:10:58.000000000 +0200
-+++ src/github.com/elastic/gosigar/sigar_unix.go	2016-05-27 09:13:53.201509629 +0200
+--- src/github.com/elastic/gosigar/sigar_unix.go.orig	2016-06-08 17:09:07.000000000 +0200
++++ src/github.com/elastic/gosigar/sigar_unix.go	2016-06-08 19:22:18.813861988 +0200
 @@ -1,6 +1,6 @@
  // Copyright (c) 2012 VMware, Inc.
  
@@ -452,76 +544,3 @@ Index: src/github.com/elastic/gosigar/sigar_unix.go
  
  package gosigar
  
-Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h
---- src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h.orig	2016-05-29 13:17:47.000000000 +0200
-+++ src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h	2016-05-29 13:26:49.841504368 +0200
-@@ -48,7 +48,7 @@
- // include <cmath> because that breaks the definition of isinf with gcc 4.9.
- //
- // TODO(mec): after C++11 everywhere, use <cmath> and std::isinf in this file.
--#include <math.h>
-+#include <cmath>
- #include <string.h>
- 
- #include <cfloat>
-@@ -230,11 +230,11 @@
-   static bool IsNegInf(const Type x) { return _fpclass(x) == _FPCLASS_NINF; }
- #else
- #define DECL_FP_LIMIT_FUNCS \
--  static bool IsFinite(const Type x) { return !isinf(x)  &&  !isnan(x); } \
--  static bool IsNaN(const Type x) { return isnan(x); } \
--  static bool IsInf(const Type x) { return isinf(x); } \
--  static bool IsPosInf(const Type x) { return isinf(x)  &&  x > 0; } \
--  static bool IsNegInf(const Type x) { return isinf(x)  &&  x < 0; }
-+  static bool IsFinite(const Type x) { return !std::isinf(x)  &&  !std::isnan(x); } \
-+  static bool IsNaN(const Type x) { return std::isnan(x); } \
-+  static bool IsInf(const Type x) { return std::isinf(x); } \
-+  static bool IsPosInf(const Type x) { return std::isinf(x)  &&  x > 0; } \
-+  static bool IsNegInf(const Type x) { return std::isinf(x)  &&  x < 0; }
- #endif
- 
- // We can't put floating-point constant values in the header here because
-Index: src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h
---- src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h.orig	2016-05-29 13:17:47.000000000 +0200
-+++ src/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h	2016-05-29 13:28:12.771459293 +0200
-@@ -31,7 +31,7 @@
- #define GOOGLE_PROTOBUF_STUBS_MATHUTIL_H_
- 
- #include <float.h>
--#include <math.h>
-+#include <cmath>
- 
- #include <google/protobuf/stubs/common.h>
- #include <google/protobuf/stubs/logging.h>
-@@ -49,7 +49,7 @@
- #ifdef _MSC_VER
-   return _isnan(value);
- #else
--  return isnan(value);
-+  return std::isnan(value);
- #endif
- }
- template<>
-@@ -57,7 +57,7 @@
- #ifdef _MSC_VER
-   return _isnan(value);
- #else
--  return isnan(value);
-+  return std::isnan(value);
- #endif
- }
- 
-Index: src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go
---- src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go.orig	2016-06-03 20:28:20.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/server/status/runtime_jemalloc.go	2016-06-03 21:16:49.351746642 +0200
-@@ -20,8 +20,10 @@
- 
- // #cgo darwin CPPFLAGS: -I../../../c-jemalloc/darwin_includes/internal/include
- // #cgo linux CPPFLAGS: -I../../../c-jemalloc/linux_includes/internal/include
-+// #cgo freebsd CPPFLAGS: -I../../../c-jemalloc/linux_includes/internal/include
- // #cgo darwin LDFLAGS: -Wl,-undefined -Wl,dynamic_lookup
- // #cgo linux LDFLAGS: -Wl,-unresolved-symbols=ignore-all
-+// #cgo freebsd LDFLAGS: -Wl,-unresolved-symbols=ignore-all
- //
- // #include <jemalloc/jemalloc.h>
- import "C"
