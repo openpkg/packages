@@ -65,7 +65,7 @@
 %define       V_string_divert            0.96
 %define       V_test                     1.25
 %define       V_test_harness             3.23
-%define       V_test_manifest            2.02
+%define       V_test_manifest            2.02_01
 %define       V_test_simple              2.00_07
 %define       V_universal_moniker        0.08
 %define       V_universal_require        0.13
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160509
+Release:      20160608
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
