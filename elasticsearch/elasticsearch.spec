@@ -26,7 +26,7 @@
 %define       V_dist        2.3.3
 %define       V_httpbasic   1.5.1
 %define       V_sql         2.3.3.0
-%define       V_dejavu      0.6.0
+%define       V_dejavu      0.7.0
 
 #   package information
 Name:         elasticsearch
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160601
+Release:      20160608
 
 #   list of sources
 Source0:      https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/%{V_dist}/elasticsearch-%{V_dist}.tar.gz
