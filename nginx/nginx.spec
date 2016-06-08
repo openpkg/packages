@@ -30,7 +30,7 @@
 %define       V_nginx_echo       0.59rc1
 %define       V_nginx_davext     0.0.3
 %define       V_nginx_digest     20150331
-%define       V_nginx_fancyindex 0.3.6
+%define       V_nginx_fancyindex 0.4.0
 %define       V_nginx_geoip2     1.1
 %define       V_nginx_njs        c72fd0d1fabc
 
@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20160602
+Release:      20160608
 
 #   package options
 %option       with_ajp        no
