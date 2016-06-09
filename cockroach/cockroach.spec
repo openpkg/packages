@@ -92,7 +92,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export CGO_CXXFLAGS="%{l_cxxflags} -Wno-deprecated-declarations"
     export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
     cd src/github.com/cockroachdb/cockroach
-    go build -x -ldflags "-extldflags '-Wl,-zmuldefs'" -o cockroach
+    ldflags="-extldflags '-Wl,-zmuldefs'"
+    ldflags="$ldflags -X \"github.com/cockroachdb/cockroach/build.tag=%{V_cockroach_base}\""
+    ldflags="$ldflags -X \"github.com/cockroachdb/cockroach/build.time=`date -u '+%%Y-%%m-%%dT%%H:%%M:%%S'`\""
+    go build -x -ldflags "$ldflags" -o cockroach
 
     #   build manual pages
     ./cockroach gen man
