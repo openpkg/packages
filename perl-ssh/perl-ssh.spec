@@ -29,7 +29,7 @@
 %define       V_net_scp            0.08
 %define       V_net_scp_expect     0.16
 %define       V_net_sftp_foreign   1.85
-%define       V_net_openssh        0.71_03
+%define       V_net_openssh        0.72
 
 #   package information
 Name:         perl-ssh
