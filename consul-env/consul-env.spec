@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_consul_env_base 0.6.0
-%define       V_consul_env_snap 20160601
+%define       V_consul_env_base 0.6.1
+%define       V_consul_env_snap 20160609
 
 #   package information
 Name:         consul-env
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_consul_env_base}.%{V_consul_env_snap}
-Release:      20160601
+Release:      20160609
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-env-%{V_consul_env_snap}.tar.xz
