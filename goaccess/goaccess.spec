@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg 0.9.8
-%define       V_dist 0.9.8
+%define       V_opkg 1.0
+%define       V_dist 1.0
 
 #   package information
 Name:         goaccess
 Summary:      Apache Access Log Real-Time Reporting
-URL:          http://goaccess.prosoftcorp.com/
+URL:          https://goaccess.io/
 Vendor:       Gerardo Orellana
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160301
+Release:      20160609
 
 #   list of sources
-Source0:      http://tar.goaccess.prosoftcorp.com/goaccess-%{V_dist}.tar.gz
+Source0:      http://tar.goaccess.io/goaccess-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, gcc
@@ -56,7 +56,7 @@ PreReq:       ncurses, glib, geoip
 %track
     prog goaccess = {
         version   = %{V_dist}
-        url       = http://goaccess.prosoftcorp.com/download
+        url       = https://goaccess.io/download
         regex     = goaccess-(__VER__)\.tar\.gz
     }
 
