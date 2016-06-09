@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_prometheus_base 0.19.2
-%define       V_prometheus_snap 20160607
+%define       V_prometheus_snap 20160609
 
 #   package information
 Name:         prometheus
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_prometheus_base}.%{V_prometheus_snap}
-Release:      20160607
+Release:      20160609
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/prometheus/prometheus-%{V_prometheus_snap}.tar.xz
