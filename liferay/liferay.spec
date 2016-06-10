@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 6.2.5
-%define       V_dir  6.2.5%20GA6
-%define       V_zip  6.2-ce-ga6-20160112152609836
+%define       V_opkg 7.0.0
+%define       V_dir  7.0.0%20GA1
+%define       V_zip  7.0-ce-ga1-20160331161017956
 
 #   package information
 Name:         liferay
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20160307
+Release:      20160610
 
 #   list of sources
 Source0:      http://download.sourceforge.net/project/lportal/Liferay%20Portal/%{V_dir}/liferay-portal-%{V_zip}.war
