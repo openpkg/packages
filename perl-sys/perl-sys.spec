@@ -61,7 +61,7 @@
 %define       V_user                1.9
 %define       V_file_rsync          0.49
 %define       V_storable_amf        1.08
-%define       V_file_next           1.13_02
+%define       V_file_next           1.14
 %define       V_file_which          1.21
 
 #   package information
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160606
+Release:      20160610
 
 #   package options
 %option       with_pam   no
