@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_nats_base  0.8.0
-%define       V_nats_snap  20160604
+%define       V_nats_base  0.8.1
+%define       V_nats_snap  20160610
 
 #   package information
 Name:         nats
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_base}
-Release:      20160604
+Release:      20160610
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-%{V_nats_snap}.tar.xz
