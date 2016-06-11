@@ -29,7 +29,7 @@
     echo "nomad_usable=\"$nomad_usable\""
     echo "nomad_active=\"$nomad_active\""
 
-%start -u @l_rusr@
+%start -u @l_susr@
     rcService nomad enable yes || exit 0
     rcService nomad active yes && exit 0
     (   GOMAXPROCS=32
@@ -42,19 +42,19 @@
         echo $! >$nomad_pidfile
     ) >/dev/null 2>&1
 
-%stop -u @l_rusr@
+%stop -u @l_susr@
     rcService nomad enable yes || exit 0
     rcService nomad active no  && exit 0
     nomad_signal TERM
     sleep 2
     rm -f $nomad_pidfile >/dev/null 2>&1 || true
 
-%restart -u @l_rusr@
+%restart -u @l_susr@
     rcService nomad enable yes || exit 0
     rcService nomad active no  && exit 0
     rc nomad stop start
 
-%reload -u @l_rusr@
+%reload -u @l_susr@
     rcService nomad enable yes || exit 0
     rcService nomad active no  && exit 0
     @l_prefix@/sbin/nomad reload
