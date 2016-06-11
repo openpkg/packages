@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
-Release:      20160611
+Release:      20160612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
@@ -94,7 +94,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin/consul
 
     #   install configuration files
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE example-host.json} \
         %{SOURCE example-service.json} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/consul/
