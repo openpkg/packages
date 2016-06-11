@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.3.2
-%define       V_dist  20160601
+%define       V_dist  20160611
 
 #   package information
 Name:         nomad
@@ -36,10 +36,12 @@ Class:        EVAL
 Group:        Process
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20160601
+Release:      20160611
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nomad/nomad-%{V_dist}.tar.xz
+Source1:      rc.nomad
+Source2:      nomad.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -77,17 +79,51 @@ PreReq:       OpenPKG, openpkg >= 20160101
     go build -x -o nomad.exe *.go
 
 %install
-    #   install program
+    #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/nomad \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nomad/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nomad/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nomad/data
+
+    #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hashicorp/nomad/nomad.exe \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/nomad
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/nomad
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE nomad.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/nomad/
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.nomad} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/nomad/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nomad/*'
 
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} nomad status 2>/dev/null`
+    [ ".$nomad_active" = .yes ] && %{l_rc} nomad restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} nomad stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/nomad/log/*  >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/nomad/run/*  >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/nomad/data/* >/dev/null 2>&1 || true
+    exit 0
 
