@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_gnatsd_base  0.6.6
-%define       V_gnatsd_snap  20150906
+%define       V_gnatsd_base  0.8.1
+%define       V_gnatsd_snap  20160611
 
 #   package information
 Name:         gnatsd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_gnatsd_base}
-Release:      20150906
+Release:      20160611
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gnatsd/gnatsd-%{V_gnatsd_snap}.tar.xz
@@ -48,11 +48,20 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    This is the high performance server for NATS, the cloud native
-    messaging system.
+    NATS is an open source, lightweight, high-performance cloud native
+    infrastructure messaging system. It implements a highly scalable and
+    elegant publish-subscribe (pub/sub) model. The performant nature of
+    NATS make it an ideal base for building modern, reliable, scalable
+    cloud native distributed systems. This is the high performance
+    server for NATS.
 
 %track
-    prog gnatsd = {
+    prog gnatsd:base = {
+        version   = %{V_gnatsd_base}
+        url       = https://github.com/nats-io/gnatsd/releases
+        regex     = v(\d+\.\d+\.\d+)
+    }
+    prog gnatsd:snap = {
         version   = %{V_gnatsd_snap}
         url       = http://download.openpkg.org/components/versioned/gnatsd/
         regex     = gnatsd-(__VER__)\.tar\.xz
