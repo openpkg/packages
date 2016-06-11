@@ -45,14 +45,14 @@ Source1:      rc.fabio
 Source2:      fabio.properties
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, go-bindata
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    Traefik is a reverse proxy for HTTP API management and
-    microservices. It uses Etcd or Consul as a configuration backend, so
-    changes to configuration take effect immediately without restarting
-    the service.
+    Fabio is a fast, zero-config load-balancing reverse proxy for HTTP
+    API management and microservices. It uses Consul as a configuration
+    backend, so changes to configuration take effect immediately without
+    restarting the service.
 
 %track
     prog fabio:release = {
