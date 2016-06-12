@@ -36,6 +36,7 @@ Release:      20160612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/z3/z3-%{version}.tar.xz
+Patch0:       z3.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python
@@ -53,6 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n z3
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

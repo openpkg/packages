@@ -1,0 +1,15 @@
+Index: scripts/mk_util.py
+--- scripts/mk_util.py.orig	2016-06-12 10:34:35.000000000 +0200
++++ scripts/mk_util.py	2016-06-12 10:51:40.223828954 +0200
+@@ -2331,9 +2331,9 @@
+             EXAMP_DEBUG_FLAG = '-g'
+         else:
+             if GPROF:
+-                CXXFLAGS     = '%s -O3 -D _EXTERNAL_RELEASE' % CXXFLAGS
++                CXXFLAGS     = '%s -O2 -D _EXTERNAL_RELEASE' % CXXFLAGS
+             else:
+-                CXXFLAGS     = '%s -O3 -D _EXTERNAL_RELEASE -fomit-frame-pointer' % CXXFLAGS
++                CXXFLAGS     = '%s -O2 -D _EXTERNAL_RELEASE -fomit-frame-pointer' % CXXFLAGS
+         if is_CXX_clangpp():
+             CXXFLAGS   = '%s -Wno-unknown-pragmas -Wno-overloaded-virtual -Wno-unused-value' % CXXFLAGS
+         sysname = os.uname()[0]
