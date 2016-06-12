@@ -1,32 +1,35 @@
-Index: conf/nexus.properties
---- conf/nexus.properties.orig	2014-09-04 03:44:20.000000000 +0200
-+++ conf/nexus.properties	2014-09-25 12:23:06.392300027 +0200
-@@ -17,10 +17,10 @@
+Index: etc/org.apache.karaf.management.cfg
+--- etc/org.apache.karaf.management.cfg.orig	2016-04-05 00:52:31.000000000 +0200
++++ etc/org.apache.karaf.management.cfg	2016-06-12 11:24:01.123991754 +0200
+@@ -10,7 +10,7 @@
+ #
+ # Host for RMI registry
+ #
+-rmiRegistryHost = 0.0.0.0
++rmiRegistryHost = 127.0.0.1
  
+ #
+ # Port number for RMI server connection
+Index: etc/org.apache.karaf.shell.cfg
+--- etc/org.apache.karaf.shell.cfg.orig	2016-04-05 00:52:31.000000000 +0200
++++ etc/org.apache.karaf.shell.cfg	2016-06-12 11:23:49.813949346 +0200
+@@ -6,7 +6,7 @@
+ # Via sshPort and sshHost you define the address you can login into Karaf.
+ #
+ sshPort = 8022
+-sshHost = 0.0.0.0
++sshHost = 127.0.0.1
+ 
+ #
+ # The sshIdleTimeout defines the inactivity timeout to logout the SSH session.
+Index: etc/org.sonatype.nexus.cfg
+--- etc/org.sonatype.nexus.cfg.orig	2016-04-05 00:52:31.000000000 +0200
++++ etc/org.sonatype.nexus.cfg	2016-06-12 11:23:33.243829051 +0200
+@@ -1,6 +1,6 @@
  # Jetty section
  application-port=8081
 -application-host=0.0.0.0
--nexus-webapp=${bundleBasedir}/nexus
 +application-host=127.0.0.1
-+nexus-webapp=@l_prefix@/share/nexus
- nexus-webapp-context-path=/nexus
+ nexus-args=${karaf.etc}/jetty.xml,${karaf.etc}/jetty-http.xml,${karaf.etc}/jetty-requestlog.xml
+ nexus-context-path=/
  
- # Nexus section
--nexus-work=${bundleBasedir}/../sonatype-work/nexus
--runtime=${bundleBasedir}/nexus/WEB-INF
-+nexus-work=@l_prefix@/var/nexus/work
-+runtime=@l_prefix@/share/nexus/WEB-INF
-Index: nexus/WEB-INF/classes/nexus.properties
---- nexus/WEB-INF/classes/nexus.properties.orig	2014-09-25 12:23:06.392300000 +0200
-+++ nexus/WEB-INF/classes/nexus.properties	2014-09-25 12:52:27.962937511 +0200
-@@ -12,6 +12,6 @@
- #
- 
- # WAR specific configuration requirements
--nexus-work=${user.home}/sonatype-work/nexus
--runtime=${bundleBasedir}
--nexus-app=${runtime}
-\ No newline at end of file
-+nexus-work=@l_prefix@/var/nexus/work
-+runtime=@l_prefix@/share/nexus/WEB-INF
-+nexus-app=${runtime}
