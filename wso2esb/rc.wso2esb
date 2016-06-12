@@ -1,0 +1,55 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.wso2esb -- Run-Commands
+##
+
+%config
+    wso2esb_enable="$openpkg_rc_def"
+
+%common
+    wso2esb_homedir="@l_prefix@/libexec/wso2esb"
+    wso2esb_pidfile="@l_prefix@/libexec/wso2esb/wso2carbon.pid"
+    wso2esb_signal () {
+        [ -f $wso2esb_pidfile ] && kill -$1 `cat $wso2esb_pidfile`
+    }
+    wso2esb_start () {
+        eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
+        export CARBON_HOME="$wso2esb_homedir"
+        (   nohup $wso2esb_homedir/bin/wso2server.sh start \
+            </dev/null >/dev/null 2>&1 &
+        ) >/dev/null 2>&1
+    }
+    wso2esb_stop () {
+        eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
+        export CARBON_HOME="$wso2esb_homedir"
+        $wso2esb_homedir/bin/wso2server.sh stop
+        sleep 2
+        wso2esb_signal TERM
+        sleep 2
+        rm -f $wso2esb_pidfile >/dev/null 2>&1 || true
+    }
+
+%status -u @l_rusr@ -o
+    wso2esb_usable="unknown"
+    wso2esb_active="no"
+    rcService wso2esb enable yes && \
+        wso2esb_signal 0 && wso2esb_active="yes"
+    echo "wso2esb_enable=\"$wso2esb_enable\""
+    echo "wso2esb_usable=\"$wso2esb_usable\""
+    echo "wso2esb_active=\"$wso2esb_active\""
+
+%start -u @l_rusr@
+    rcService wso2esb enable yes || exit 0
+    rcService wso2esb active yes && exit 0
+    wso2esb_start
+
+%stop -u @l_rusr@
+    rcService wso2esb enable yes || exit 0
+    rcService wso2esb active no  && exit 0
+    wso2esb_stop
+
+%restart -u @l_rusr@
+    rcService wso2esb enable yes || exit 0
+    rcService wso2esb active no  && exit 0
+    rc wso2esb stop start
+
