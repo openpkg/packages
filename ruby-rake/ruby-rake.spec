@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      11.1.2
-Release:      20160327
+Version:      11.2.2
+Release:      20160612
 
 #   list of sources
 Source0:      https://github.com/ruby/rake/archive/v%{version}.tar.gz
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, ruby
         %{SOURCE rake.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/rake
     %{l_shtool} install -c -m 644 \
         doc/rake.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    cp -rp bin lib rakelib \
+    cp -rp bin lib \
         $RPM_BUILD_ROOT%{l_prefix}/lib/rake/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
