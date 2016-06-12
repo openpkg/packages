@@ -36,12 +36,13 @@ Class:        EVAL
 Group:        Process
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20160611
+Release:      20160612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nomad/nomad-%{V_dist}.tar.xz
 Source1:      rc.nomad
 Source2:      nomad.conf
+Source3:      example.nomad
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -84,6 +85,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nomad \
+        $RPM_BUILD_ROOT%{l_prefix}/share/nomad \
         $RPM_BUILD_ROOT%{l_prefix}/var/nomad/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/nomad/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/nomad/data
@@ -96,6 +98,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE nomad.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/nomad/
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE example.nomad} $RPM_BUILD_ROOT%{l_prefix}/share/nomad/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
