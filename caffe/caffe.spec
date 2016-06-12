@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 1.0.0rc3
-%define       V_dist 20160610
+%define       V_opkg    1.0.0rc3
+%define       V_release rc3
+%define       V_dist    20160612
 
 #   package information
 Name:         caffe
@@ -36,7 +37,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160611
+Release:      20160612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/caffe/caffe-%{V_dist}.tar.xz
@@ -53,7 +54,12 @@ PreReq:       gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, open
     modularity in mind.
 
 %track
-    prog caffe = {
+    prog caffe:release = {
+        version   = %{V_release}
+        url       = https://github.com/BVLC/caffe/releases
+        regex     = (rc\d+|v__VER__)\.tar\.gz
+    }
+    prog caffe:snapshot = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/caffe/
         regex     = caffe-(__VER__)\.tar\.xz
