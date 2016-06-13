@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      11.21.19
-Release:      20160515
+Release:      20160613
 
 #   list of sources
-Source0:      https://www.monetdb.org/downloads/sources/latest/MonetDB-%{version}.tar.xz
+Source0:      https://www.monetdb.org/downloads/sources/Latest/MonetDB-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -53,7 +53,7 @@ PreReq:       readline, bzip2, pcre, zlib, openssl, libxml2
 %track
     prog monetdb = {
         version   = %{version}
-        url       = https://www.monetdb.org/downloads/sources/latest/
+        url       = https://www.monetdb.org/downloads/sources/Latest/
         regex     = MonetDB-(__VER__)\.tar\.xz
     }
 
