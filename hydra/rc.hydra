@@ -13,7 +13,7 @@
     hydra_log_complevel="9"
 
 %common
-    hydra_datdir="@l_prefix@/var/hydra/db"
+    hydra_cfgfile="@l_prefix@/etc/hydra/hydra.yaml"
     hydra_pidfile="@l_prefix@/var/hydra/run/hydra.pid"
     hydra_logfile="@l_prefix@/var/hydra/log/hydra.log"
     hydra_signal () {
@@ -34,7 +34,8 @@
     rcService hydra active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/bin/hydra \
+        nohup @l_prefix@/bin/hydra host \
+            --config $hydra_cfgfile \
             $hydra_flags \
         </dev/null >>$hydra_logfile 2>&1 &
         echo $! >$hydra_pidfile

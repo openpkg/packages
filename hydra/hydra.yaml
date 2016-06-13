@@ -1,0 +1,15 @@
+##
+##  hydra.yaml -- Hydra Server Configuration
+##
+
+host:                 127.0.0.1
+port:                 4444
+issuer:               example
+system_secret:        [ 42 ]
+
+#database_url:         ""
+#consent_url:          ""
+#client_id:            example
+#client_secret:        secret
+#foolishly_force_http: true
+
