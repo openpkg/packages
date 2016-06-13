@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1923
+%define       V_pl  1926
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20160612
+Release:      20160613
 
 #   package options
 %option       with_features   normal
@@ -1977,6 +1977,9 @@ Patch2020:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1920
 Patch2021:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1921
 Patch2022:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1922
 Patch2023:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1923
+Patch2024:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1924
+Patch2025:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1925
+Patch2026:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1926
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
