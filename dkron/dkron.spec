@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      20160611
-Release:      20160611
+Version:      20160613
+Release:      20160613
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dkron/dkron-%{version}.tar.xz
