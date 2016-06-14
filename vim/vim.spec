@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  1926
+%define       V_pl  1934
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20160613
+Release:      20160614
 
 #   package options
 %option       with_features   normal
@@ -1980,6 +1980,14 @@ Patch2023:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1923
 Patch2024:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1924
 Patch2025:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1925
 Patch2026:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1926
+Patch2027:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1927
+Patch2028:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1928
+Patch2029:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1929
+Patch2030:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1930
+Patch2031:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1931
+Patch2032:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1932
+Patch2033:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1933
+Patch2034:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1934
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
