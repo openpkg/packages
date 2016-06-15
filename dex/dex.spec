@@ -138,7 +138,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/dex-setup install"
           echo "   This will create a database named 'dex' in the RDBMS"
           echo "   with the owner 'dex' and password 'dex'."
-          echo "2. You will find DEX unter the URL:"
+          echo "2. Now start DEX and configure the initial connectors:"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc dex start"
+          echo "     \$ . $RPM_INSTALL_PREFIX/etc/dex/dex-config.sh"
+          echo "     \$ $RPM_INSTALL_PREFIX/sbin/dexctl \\%{l_nil}"
+          echo "       --db-url=\"\$DEX_COMMON_DB_URL\" \\%{l_nil}"
+          echo "       set-connector-configs \\%{l_nil}"
+          echo "       $RPM_INSTALL_PREFIX/etc/dex/dex-connectors.json"
+          echo "3. Finally, you can access DEX unter the base URL:"
           echo "     http://127.0.0.1:5556/"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
