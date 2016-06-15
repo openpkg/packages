@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_hydra_base 20160613
-%define       V_hydra_snap 20160613
+%define       V_hydra_opkg 0.1b2
+%define       V_hydra_base 0.1-beta.2
+%define       V_hydra_snap 20160615
 
 #   package information
 Name:         hydra
@@ -35,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      %{V_hydra_base}
-Release:      20160613
+Version:      %{V_hydra_opkg}
+Release:      20160615
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hydra/hydra-%{V_hydra_snap}.tar.xz
@@ -55,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog hydra:release = {
         version   = %{V_hydra_base}
         url       = https://github.com/ory-am/hydra/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = (__VER__|\d+\.\d+-beta\.\d+)\.tar\.gz
     }
     prog hydra:snapshot = {
         version   = %{V_hydra_snap}
