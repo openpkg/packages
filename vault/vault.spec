@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_vault_opkg 0.6.0rc1
-%define       V_vault_base 0.6.0-rc1
+%define       V_vault_opkg 0.6.0
+%define       V_vault_base 0.6.0
 %define       V_vault_snap 20160615
 
 #   package information
