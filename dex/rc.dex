@@ -43,7 +43,7 @@
     (   GOMAXPROCS=32
         export GOMAXPROCS
         . $dex_cfgfile
-        nohup @l_prefix@/bin/dex-overlord \
+        nohup @l_prefix@/sbin/dex-overlord \
             --log-timestamps \
             --log-debug="$DEX_COMMON_LOG_DEBUG" \
             --db-url="$DEX_COMMON_DB_URL" \
@@ -55,7 +55,7 @@
         </dev/null >>$dex_logfile1 2>&1 &
         echo $! >$dex_pidfile1
         sleep 1
-        nohup @l_prefix@/bin/dex-worker \
+        nohup @l_prefix@/sbin/dex-worker \
             --log-timestamps \
             --log-debug="$DEX_COMMON_LOG_DEBUG" \
             --db-url="$DEX_COMMON_DB_URL" \

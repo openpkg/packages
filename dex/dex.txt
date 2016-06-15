@@ -29,13 +29,13 @@ DEX_WORKER_ISSUER_NAME="DEX Service"
 [
     {
         "id": "example-app1",
-        "secret": "ZXhhbXBsZS1hcHAtc2VjcmV0",
+        "secret": "ZXhhbXBsZQo=",
         "redirectURLs": [ "http://127.0.0.1:5555/callback" ],
         "trustedPeers": [ "example-app2" ]
     },
     {
         "id": "example-app2",
-        "secret": "ZXhhbXBsZS1hcHAtc2VjcmV0",
+        "secret": "ZXhhbXBsZQo=",
         "redirectURLs": [ "http://127.0.0.1:5555/callback" ]
     }
 ]
