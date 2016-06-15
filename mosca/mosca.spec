@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mosca      1.4.0
-%define       V_mosca_snap 20160610
+%define       V_mosca      1.4.1
+%define       V_mosca_snap 20160615
 
 #   package information
 Name:         mosca
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mosca}
-Release:      20160610
+Release:      20160615
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosca/mosca-%{V_mosca}-%{V_mosca_snap}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       zmq
     prog mosca = {
         version   = %{version}
         url       = https://github.com/mcollina/mosca/releases
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
