@@ -40,8 +40,8 @@ Source0:      http://download.openpkg.org/components/versioned/postgresql/pg_pax
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  postgresql, redis-libs
-PreReq:       postgresql, redis-libs
+BuildPreReq:  postgresql
+PreReq:       postgresql
 
 %description
     This is a PostgreSQL extension providing a basic implementation of
