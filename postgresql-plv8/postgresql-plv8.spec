@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      1.4.4
-Release:      20150816
+Version:      1.4.8
+Release:      20160617
 
 #   list of sources
-Source0:      http://api.pgxn.org/dist/plv8/%{version}/plv8-%{version}.zip
+Source0:      https://github.com/plv8/plv8/archive/v%{version}.tar.gz
 Patch0:       postgresql-plv8.patch
 
 #   build information
@@ -53,7 +53,7 @@ PreReq:       postgresql, v8b316
     prog postgresql-v8 = {
         version   = %{version}
         url       = https://github.com/plv8/plv8/releases
-        regex     = plv8-(__VER__)\.zip
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
