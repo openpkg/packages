@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Apache
-Version:      2.3.2
-Release:      20160426
+Version:      2.3.3
+Release:      20160617
 
 #   list of sources
 Source0:      https://download.elasticsearch.org/logstash/logstash/logstash-%{version}.tar.gz
