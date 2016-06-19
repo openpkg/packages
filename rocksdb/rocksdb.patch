@@ -1,6 +1,6 @@
 Index: Makefile
 --- Makefile.orig	2016-05-07 02:29:53.000000000 +0200
-+++ Makefile	2016-05-27 13:41:07.881895683 +0200
++++ Makefile	2016-06-19 22:47:43.183931257 +0200
 @@ -136,13 +136,7 @@
  include make_config.mk
  CLEAN_FILES += make_config.mk
@@ -33,9 +33,64 @@ Index: Makefile
  
  static_lib: $(LIBRARY)
  
+Index: build_tools/build_detect_platform
+--- build_tools/build_detect_platform.orig	2016-05-07 02:29:53.000000000 +0200
++++ build_tools/build_detect_platform	2016-06-19 22:47:43.183931257 +0200
+@@ -324,18 +324,6 @@
+     fi
+ fi
+ 
+-# TODO(tec): Fix -Wshorten-64-to-32 errors on FreeBSD and enable the warning.
+-# -Wshorten-64-to-32 breaks compilation on FreeBSD i386
+-if ! [ "$TARGET_OS" = FreeBSD -a "$TARGET_ARCHITECTURE" = i386 ]; then
+-  # Test whether -Wshorten-64-to-32 is available
+-  $CXX $CFLAGS -x c++ - -o /dev/null -Wshorten-64-to-32 2>/dev/null  <<EOF
+-    int main() {}
+-EOF
+-  if [ "$?" = 0 ]; then
+-    COMMON_FLAGS="$COMMON_FLAGS -Wshorten-64-to-32"
+-  fi
+-fi
+-
+ # shall we use HDFS?
+ 
+ if test "$USE_HDFS"; then
+Index: build_tools/fbcode_config.sh
+--- build_tools/fbcode_config.sh.orig	2016-05-07 02:29:53.000000000 +0200
++++ build_tools/fbcode_config.sh	2016-06-19 22:47:43.183931257 +0200
+@@ -125,7 +125,7 @@
+ EXEC_LDFLAGS+=" $LIBUNWIND"
+ EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
+ 
+-PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lgcc -lstdc++"
++PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lstdc++"
+ 
+ EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
+ 
+Index: port/port_posix.h
+--- port/port_posix.h.orig	2016-05-07 02:29:53.000000000 +0200
++++ port/port_posix.h	2016-06-19 22:47:43.194012566 +0200
+@@ -27,7 +27,7 @@
+     #define PLATFORM_IS_LITTLE_ENDIAN \
+         (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
+   #endif
+-#elif defined(OS_SOLARIS)
++#elif defined(OS_SOLARIS) || defined(__sun)
+   #include <sys/isa_defs.h>
+   #ifdef _LITTLE_ENDIAN
+     #define PLATFORM_IS_LITTLE_ENDIAN true
+@@ -35,7 +35,7 @@
+     #define PLATFORM_IS_LITTLE_ENDIAN false
+   #endif
+ #elif defined(OS_FREEBSD) || defined(OS_OPENBSD) || defined(OS_NETBSD) || \
+-    defined(OS_DRAGONFLYBSD) || defined(OS_ANDROID)
++    defined(OS_DRAGONFLYBSD) || defined(OS_ANDROID) || defined(__FreeBSD__)
+   #include <sys/endian.h>
+   #include <sys/types.h>
+   #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: tools/db_bench_tool.cc
 --- tools/db_bench_tool.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ tools/db_bench_tool.cc	2016-05-27 13:09:07.451496987 +0200
++++ tools/db_bench_tool.cc	2016-06-19 22:47:43.194012566 +0200
 @@ -3830,7 +3830,7 @@
          }
  
@@ -47,7 +102,7 @@ Index: tools/db_bench_tool.cc
              fprintf(stderr, "Get returned unexpected value: %s\n",
 Index: tools/ldb_cmd.cc
 --- tools/ldb_cmd.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ tools/ldb_cmd.cc	2016-05-27 13:09:07.451496987 +0200
++++ tools/ldb_cmd.cc	2016-06-19 22:47:43.194012566 +0200
 @@ -209,7 +209,7 @@
    map<string, string>::const_iterator itr = option_map_.find(option);
    if (itr != option_map_.end()) {
@@ -75,9 +130,47 @@ Index: tools/ldb_cmd.cc
        max_keys_scanned_ = strtol(itr->second.c_str(), 0, 10);
  #else
        max_keys_scanned_ = stoi(itr->second);
+Index: util/env_posix.cc
+--- util/env_posix.cc.orig	2016-05-07 02:29:53.000000000 +0200
++++ util/env_posix.cc	2016-06-19 22:47:43.194012566 +0200
+@@ -52,6 +52,11 @@
+ #include "util/thread_local.h"
+ #include "util/thread_status_updater.h"
+ 
++#if defined(OS_FREEBSD) || defined(__FreeBSD__)
++#define fdatasync      fsync
++#define fread_unlocked fread
++#endif
++
+ #if !defined(TMPFS_MAGIC)
+ #define TMPFS_MAGIC 0x01021994
+ #endif
+Index: util/options_builder.cc
+--- util/options_builder.cc.orig	2016-05-07 02:29:53.000000000 +0200
++++ util/options_builder.cc	2016-06-19 23:15:00.194010820 +0200
+@@ -26,7 +26,7 @@
+   // Otherwise, calculate a score based on threshold and expected value of
+   // two styles, weighing reads 4X important than writes.
+   int expected_levels = static_cast<int>(ceil(
+-      std::log(target_db_size / write_buffer_size) / std::log(kBytesForLevelMultiplier)));
++      log(target_db_size / write_buffer_size) / log(kBytesForLevelMultiplier)));
+ 
+   int expected_max_files_universal =
+       static_cast<int>(ceil(log2(target_db_size / write_buffer_size)));
+@@ -117,8 +117,8 @@
+                       int write_amplification_threshold,
+                       uint64_t target_db_size, Options* options) {
+   int expected_levels_one_level0_file =
+-      static_cast<int>(ceil(std::log(target_db_size / options->write_buffer_size) /
+-                            std::log(kBytesForLevelMultiplier)));
++      static_cast<int>(ceil(log(target_db_size / options->write_buffer_size) /
++                            log(kBytesForLevelMultiplier)));
+ 
+   int level0_stop_writes_trigger =
+       read_amplification_threshold - expected_levels_one_level0_file;
 Index: util/options_helper.cc
 --- util/options_helper.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/options_helper.cc	2016-05-27 13:09:07.451496987 +0200
++++ util/options_helper.cc	2016-06-19 22:47:43.194012566 +0200
 @@ -160,7 +160,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -107,7 +200,7 @@ Index: util/options_helper.cc
    return std::strtod(value.c_str(), 0);
 Index: util/string_util.h
 --- util/string_util.h.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/string_util.h	2016-05-27 13:09:07.451496987 +0200
++++ util/string_util.h	2016-06-19 22:47:43.194012566 +0200
 @@ -16,7 +16,7 @@
  
  template <typename T>
@@ -119,7 +212,7 @@ Index: util/string_util.h
    // Andorid or cygwin doesn't support all of C++11, std::to_string() being
 Index: util/thread_posix.cc
 --- util/thread_posix.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/thread_posix.cc	2016-05-27 13:09:07.451496987 +0200
++++ util/thread_posix.cc	2016-06-19 22:47:43.194012566 +0200
 @@ -10,6 +10,7 @@
  #include "util/thread_posix.h"
  #include <atomic>

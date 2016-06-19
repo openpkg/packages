@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      4.6.1
-Release:      20160527
+Release:      20160619
 
 #   list of sources
 Source0:      https://github.com/facebook/rocksdb/archive/rocksdb-%{version}.tar.gz
@@ -64,7 +64,7 @@ PreReq:       snappy
     export CC="%{l_cc}"
     export CXX="%{l_cxx}"
     export CFLAGS="%{l_cflags -O} %{l_cppflags}"
-    export CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}"
+    export CXXFLAGS="%{l_cxxflags -O} -std=c++14 %{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     export DEBUG_LEVEL=0
     export DISABLE_JEMALLOC=1
