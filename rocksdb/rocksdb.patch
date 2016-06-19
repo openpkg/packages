@@ -1,6 +1,6 @@
 Index: Makefile
 --- Makefile.orig	2016-05-07 02:29:53.000000000 +0200
-+++ Makefile	2016-06-19 22:47:43.183931257 +0200
++++ Makefile	2016-06-19 23:17:08.703923881 +0200
 @@ -136,13 +136,7 @@
  include make_config.mk
  CLEAN_FILES += make_config.mk
@@ -35,8 +35,86 @@ Index: Makefile
  
 Index: build_tools/build_detect_platform
 --- build_tools/build_detect_platform.orig	2016-05-07 02:29:53.000000000 +0200
-+++ build_tools/build_detect_platform	2016-06-19 22:47:43.183931257 +0200
-@@ -324,18 +324,6 @@
++++ build_tools/build_detect_platform	2016-06-19 23:37:18.943970451 +0200
+@@ -240,77 +240,6 @@
+       fi
+     fi
+ 
+-    # Test whether zlib library is installed
+-    $CXX $CFLAGS $COMMON_FLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
+-      #include <zlib.h>
+-      int main() {}
+-EOF
+-    if [ "$?" = 0 ]; then
+-        COMMON_FLAGS="$COMMON_FLAGS -DZLIB"
+-        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lz"
+-        JAVA_LDFLAGS="$JAVA_LDFLAGS -lz"
+-    fi
+-
+-    # Test whether bzip library is installed
+-    $CXX $CFLAGS $COMMON_FLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
+-      #include <bzlib.h>
+-      int main() {}
+-EOF
+-    if [ "$?" = 0 ]; then
+-        COMMON_FLAGS="$COMMON_FLAGS -DBZIP2"
+-        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lbz2"
+-        JAVA_LDFLAGS="$JAVA_LDFLAGS -lbz2"
+-    fi
+-
+-    # Test whether lz4 library is installed
+-    $CXX $CFLAGS $COMMON_FLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
+-      #include <lz4.h>
+-      #include <lz4hc.h>
+-      int main() {}
+-EOF
+-    if [ "$?" = 0 ]; then
+-        COMMON_FLAGS="$COMMON_FLAGS -DLZ4"
+-        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -llz4"
+-        JAVA_LDFLAGS="$JAVA_LDFLAGS -llz4"
+-    fi
+-
+-    # Test whether zstd library is installed
+-    $CXX $CFLAGS $COMMON_FLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
+-      #include <zstd.h>
+-      int main() {}
+-EOF
+-    if [ "$?" = 0 ]; then
+-        COMMON_FLAGS="$COMMON_FLAGS -DZSTD"
+-        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lzstd"
+-        JAVA_LDFLAGS="$JAVA_LDFLAGS -lzstd"
+-    fi
+-
+-    # Test whether numa is available
+-    $CXX $CFLAGS -x c++ - -o /dev/null -lnuma 2>/dev/null  <<EOF
+-      #include <numa.h>
+-      #inlcude <numaif.h>
+-      int main() {}
+-EOF
+-    if [ "$?" = 0 ]; then
+-        COMMON_FLAGS="$COMMON_FLAGS -DNUMA"
+-        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lnuma"
+-        JAVA_LDFLAGS="$JAVA_LDFLAGS -lnuma"
+-    fi
+-
+-    # Test whether jemalloc is available
+-    if echo 'int main() {}' | $CXX $CFLAGS -x c++ - -o /dev/null -ljemalloc \
+-      2>/dev/null; then 
+-        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -ljemalloc"
+-        JAVA_LDFLAGS="$JAVA_LDFLAGS -ljemalloc"
+-    else
+-        # jemalloc is not available. Let's try tcmalloc
+-        if echo 'int main() {}' | $CXX $CFLAGS -x c++ - -o /dev/null \
+-          -ltcmalloc 2>/dev/null; then 
+-            PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -ltcmalloc"
+-            JAVA_LDFLAGS="$JAVA_LDFLAGS -ltcmalloc"
+-        fi
+-    fi
+-
+     # Test whether malloc_usable_size is available
+     $CXX $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
+       #include <malloc.h>
+@@ -324,18 +253,6 @@
      fi
  fi
  
@@ -57,7 +135,7 @@ Index: build_tools/build_detect_platform
  if test "$USE_HDFS"; then
 Index: build_tools/fbcode_config.sh
 --- build_tools/fbcode_config.sh.orig	2016-05-07 02:29:53.000000000 +0200
-+++ build_tools/fbcode_config.sh	2016-06-19 22:47:43.183931257 +0200
++++ build_tools/fbcode_config.sh	2016-06-19 23:17:08.703923881 +0200
 @@ -125,7 +125,7 @@
  EXEC_LDFLAGS+=" $LIBUNWIND"
  EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
@@ -69,7 +147,7 @@ Index: build_tools/fbcode_config.sh
  
 Index: port/port_posix.h
 --- port/port_posix.h.orig	2016-05-07 02:29:53.000000000 +0200
-+++ port/port_posix.h	2016-06-19 22:47:43.194012566 +0200
++++ port/port_posix.h	2016-06-19 23:17:08.703923881 +0200
 @@ -27,7 +27,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -90,7 +168,7 @@ Index: port/port_posix.h
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: tools/db_bench_tool.cc
 --- tools/db_bench_tool.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ tools/db_bench_tool.cc	2016-06-19 22:47:43.194012566 +0200
++++ tools/db_bench_tool.cc	2016-06-19 23:17:08.703923881 +0200
 @@ -3830,7 +3830,7 @@
          }
  
@@ -102,7 +180,7 @@ Index: tools/db_bench_tool.cc
              fprintf(stderr, "Get returned unexpected value: %s\n",
 Index: tools/ldb_cmd.cc
 --- tools/ldb_cmd.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ tools/ldb_cmd.cc	2016-06-19 22:47:43.194012566 +0200
++++ tools/ldb_cmd.cc	2016-06-19 23:17:08.703923881 +0200
 @@ -209,7 +209,7 @@
    map<string, string>::const_iterator itr = option_map_.find(option);
    if (itr != option_map_.end()) {
@@ -132,7 +210,7 @@ Index: tools/ldb_cmd.cc
        max_keys_scanned_ = stoi(itr->second);
 Index: util/env_posix.cc
 --- util/env_posix.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/env_posix.cc	2016-06-19 22:47:43.194012566 +0200
++++ util/env_posix.cc	2016-06-19 23:17:08.703923881 +0200
 @@ -52,6 +52,11 @@
  #include "util/thread_local.h"
  #include "util/thread_status_updater.h"
@@ -147,7 +225,7 @@ Index: util/env_posix.cc
  #endif
 Index: util/options_builder.cc
 --- util/options_builder.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/options_builder.cc	2016-06-19 23:15:00.194010820 +0200
++++ util/options_builder.cc	2016-06-19 23:17:08.703923881 +0200
 @@ -26,7 +26,7 @@
    // Otherwise, calculate a score based on threshold and expected value of
    // two styles, weighing reads 4X important than writes.
@@ -170,7 +248,7 @@ Index: util/options_builder.cc
        read_amplification_threshold - expected_levels_one_level0_file;
 Index: util/options_helper.cc
 --- util/options_helper.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/options_helper.cc	2016-06-19 22:47:43.194012566 +0200
++++ util/options_helper.cc	2016-06-19 23:17:08.703923881 +0200
 @@ -160,7 +160,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -200,7 +278,7 @@ Index: util/options_helper.cc
    return std::strtod(value.c_str(), 0);
 Index: util/string_util.h
 --- util/string_util.h.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/string_util.h	2016-06-19 22:47:43.194012566 +0200
++++ util/string_util.h	2016-06-19 23:17:08.703923881 +0200
 @@ -16,7 +16,7 @@
  
  template <typename T>
@@ -212,7 +290,7 @@ Index: util/string_util.h
    // Andorid or cygwin doesn't support all of C++11, std::to_string() being
 Index: util/thread_posix.cc
 --- util/thread_posix.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/thread_posix.cc	2016-06-19 22:47:43.194012566 +0200
++++ util/thread_posix.cc	2016-06-19 23:17:08.703923881 +0200
 @@ -10,6 +10,7 @@
  #include "util/thread_posix.h"
  #include <atomic>
