@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      MIT-style
 Version:      %{V_dist}
-Release:      20160305
+Release:      20160619
 
 #   list of sources
 Source0:      http://download.forge.ow2.org/asm/asm-%{V_dist}-bin.zip
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     prog asmifier = {
         version   = %{version}
         url       = http://forge.ow2.org/project/showfiles.php?group_id=23&release_id=3334
-        regex     = asm-(__VER__)-bin\.zip
+        regex     = asm-(\d+\.\d+)-bin\.zip
     }
 
 %prep
