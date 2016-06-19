@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Print
 License:      Apache
 Version:      %{V_pegdown}
-Release:      20160305
+Release:      20160619
 
 #   list of sources
 Source0:      http://cdn.bitbucket.org/ur6lad/pegdown-cli/downloads/pegdown-cli-%{V_pegdown_cli}.jar
@@ -86,7 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, JAVA-JDK
     prog pegdown:asm = {
         version   = %{V_asm}
         url       = http://download.forge.objectweb.org/asm/
-        regex     = asm-(__VER__)-bin\.zip
+        regex     = asm-(\d+\.\d+)-bin\.zip
     }
     prog pegdown:args4j = {
         version   = %{V_args4j}
