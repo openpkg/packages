@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_postgraphql      1.6.0
-%define       V_postgraphql_dist 1.6.0
-%define       V_postgraphql_snap 20160615
+%define       V_postgraphql      1.7.0
+%define       V_postgraphql_dist 1.7.0
+%define       V_postgraphql_snap 20160619
 
 #   package information
 Name:         postgraphql
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_postgraphql}
-Release:      20160615
+Release:      20160619
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgraphql/postgraphql-%{V_postgraphql_dist}-%{V_postgraphql_snap}.tar.xz
