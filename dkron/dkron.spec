@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dkron_base 0.7.2
+%define       V_dkron_snap 20160620
+
 #   package information
 Name:         dkron
 Summary:      Distributed Cron Service
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      20160613
-Release:      20160613
+Version:      %{V_dkron_base}
+Release:      20160620
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/dkron/dkron-%{version}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/dkron/dkron-%{V_dkron_snap}.tar.xz
 Source1:      rc.dkron
 
 #   build information
@@ -50,8 +54,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     human intervention. Dcron is based on EtcD or Consul.
 
 %track
-    prog dkron = {
-        version   = %{version}
+    prog dkron:base = {
+        version   = %{V_dkron_base}
+        url       = https://github.com/victorcoder/dkron/releases
+        regex     = (__VER__)\.tar\.gz
+    }
+    prog dkron:snap = {
+        version   = %{V_dkron_snap}
         url       = http://download.openpkg.org/components/versioned/dkron/
         regex     = dkron-(__VER__)\.tar\.xz
     }
