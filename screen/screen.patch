@@ -1,6 +1,6 @@
 Index: attacher.c
---- attacher.c.orig	2015-06-28 23:22:55.000000000 +0200
-+++ attacher.c	2015-07-04 09:51:06.932376586 +0200
+--- attacher.c.orig	2016-06-19 21:41:03.000000000 +0200
++++ attacher.c	2016-06-20 08:44:29.993821967 +0200
 @@ -721,7 +721,7 @@
    printf("\n");
  
@@ -24,8 +24,8 @@ Index: attacher.c
          }
        if (pid == -1)
 Index: configure
---- configure.orig	2015-06-28 23:42:40.000000000 +0200
-+++ configure	2015-07-04 09:51:06.932376586 +0200
+--- configure.orig	2016-06-19 22:12:54.000000000 +0200
++++ configure	2016-06-20 08:44:29.993821967 +0200
 @@ -5020,7 +5020,8 @@
  
  main()
@@ -90,9 +90,19 @@ Index: configure
  #include <utmp.h>
  #endif
 Index: os.h
---- os.h.orig	2015-06-28 23:22:56.000000000 +0200
-+++ os.h	2015-07-04 09:51:06.932376586 +0200
-@@ -525,6 +525,6 @@
+--- os.h.orig	2016-06-19 21:41:03.000000000 +0200
++++ os.h	2016-06-20 08:47:36.964031938 +0200
+@@ -252,7 +252,9 @@
+ #if defined(UTMPOK) || defined(BUGGYGETLOGIN)
+ # if defined(SVR4) && !defined(DGUX) && !defined(__hpux) && !defined(linux)
+ #  include <utmpx.h>
++#  ifdef UTMPX_FILE
+ #  define UTMPFILE	UTMPX_FILE
++#  endif
+ #  define utmp		utmpx
+ #  define getutent	getutxent
+ #  define getutid	getutxid
+@@ -524,6 +526,6 @@
  /* Changing those you won't be able to attach to your old sessions
   * when changing those values in official tree don't forget to bump
   * MSG_VERSION */
@@ -101,8 +111,8 @@ Index: os.h
  #define MAXLOGINLEN	256
  
 Index: osdef.h.in
---- osdef.h.in.orig	2015-06-28 23:22:56.000000000 +0200
-+++ osdef.h.in	2015-07-04 09:51:06.932376586 +0200
+--- osdef.h.in.orig	2016-06-19 21:41:03.000000000 +0200
++++ osdef.h.in	2016-06-20 08:44:29.993821967 +0200
 @@ -111,7 +111,7 @@
  extern int   setpgid __P((int, int));
  extern int   tcsetpgrp __P((int, int));
@@ -112,9 +122,24 @@ Index: osdef.h.in
  
  extern int   kill __P((int, int));
  
+Index: pty.c
+--- pty.c.orig	2016-06-19 21:41:03.000000000 +0200
++++ pty.c	2016-06-20 08:50:55.894006628 +0200
+@@ -57,6 +57,11 @@
+ # include <sys/sysmacros.h>
+ #endif /* sgi */
+ 
++#if defined(__FreeBSD__)
++#include <termios.h>
++#include <libutil.h>
++#endif
++
+ #include "extern.h"
+ 
+ /*
 Index: resize.c
---- resize.c.orig	2015-06-28 23:22:56.000000000 +0200
-+++ resize.c	2015-07-04 09:51:06.922353175 +0200
+--- resize.c.orig	2016-06-19 21:41:03.000000000 +0200
++++ resize.c	2016-06-20 08:44:29.993821967 +0200
 @@ -683,6 +683,17 @@
        he = MAXWIDTH;
      }
@@ -134,9 +159,9 @@ Index: resize.c
      {
        debug("ChangeWindowSize: No change.\n");
 Index: screen.c
---- screen.c.orig	2015-06-28 23:22:56.000000000 +0200
-+++ screen.c	2015-07-04 09:51:06.932376586 +0200
-@@ -2278,7 +2278,7 @@
+--- screen.c.orig	2016-06-19 21:41:03.000000000 +0200
++++ screen.c	2016-06-20 08:44:29.993821967 +0200
+@@ -2280,7 +2280,7 @@
    r = winmsg_numrend;
    while (p >= buf)
      {
@@ -146,8 +171,8 @@ Index: screen.c
  	  winmsg_rendpos[--r] = pn - buf;
  	  continue;
 Index: termcap.c
---- termcap.c.orig	2015-06-28 23:22:56.000000000 +0200
-+++ termcap.c	2015-07-04 09:51:06.932376586 +0200
+--- termcap.c.orig	2016-06-19 21:41:03.000000000 +0200
++++ termcap.c	2016-06-20 08:44:30.003917175 +0200
 @@ -360,11 +360,7 @@
    if (D_CG0)
      {
@@ -163,7 +188,7 @@ Index: termcap.c
        D_AC = 0;
 Index: terminfo/checktc.c
 --- terminfo/checktc.c.orig	2014-04-25 21:08:40.000000000 +0200
-+++ terminfo/checktc.c	2015-07-04 09:51:06.932376586 +0200
++++ terminfo/checktc.c	2016-06-20 08:44:30.003917175 +0200
 @@ -171,6 +171,7 @@
    fflush(stdout);
  }
@@ -181,8 +206,8 @@ Index: terminfo/checktc.c
  void CCPutStr(s, x, y)
  char *s;
 Index: utmp.c
---- utmp.c.orig	2015-06-28 23:37:40.000000000 +0200
-+++ utmp.c	2015-07-04 09:51:06.922353175 +0200
+--- utmp.c.orig	2016-06-19 21:41:03.000000000 +0200
++++ utmp.c	2016-06-20 08:49:52.774094949 +0200
 @@ -26,6 +26,7 @@
   ****************************************************************
   */
@@ -271,22 +296,10 @@ Index: utmp.c
    /* must use temp variable because of NetBSD/sparc64, where
     * ut_xtime is long(64) but time_t is int(32) */
    (void)time(&now);
-+#if defined(__FreeBSD_version) && __FreeBSD_version < 900000
-+  u->ut_time =  now;
++#if defined(__FreeBSD__)
++  u->ut_tv.tv_sec = now;
 +#else
-   u->ut_tv.tv_sec = now;
-+#endif
- }
- 
- static slot_t
-@@ -743,7 +703,11 @@
-   strncpy(u->ut_line, line, sizeof(u->ut_line));
-   strncpy(u->ut_name, user, sizeof(u->ut_name));
-   (void)time(&now);
-+#if defined(__FreeBSD_version) && __FreeBSD_version < 900000
-+  u->ut_time =  now;
-+#else
-   u->ut_tv.tv_sec = now;
+   u->ut_time = now;
 +#endif
  }
  
