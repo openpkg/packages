@@ -1,0 +1,10 @@
+Index: src/github.com/dgraph-io/dgraph/vendor/github.com/tecbot/gorocksdb/dynflag.go
+--- src/github.com/dgraph-io/dgraph/vendor/github.com/tecbot/gorocksdb/dynflag.go.orig	2016-06-19 22:36:17.000000000 +0200
++++ src/github.com/dgraph-io/dgraph/vendor/github.com/tecbot/gorocksdb/dynflag.go	2016-06-19 23:55:06.943873092 +0200
+@@ -2,5 +2,5 @@
+ 
+ package gorocksdb
+ 
+-// #cgo LDFLAGS: -lrocksdb -lstdc++ -lm -lz -lbz2 -lsnappy
++// #cgo LDFLAGS: -lrocksdb -lstdc++ -lm -lsnappy
+ import "C"

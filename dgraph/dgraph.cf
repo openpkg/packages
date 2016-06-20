@@ -1,0 +1,17 @@
+##
+##  dgraph.cf -- DGraph Server Configuration
+##
+
+dgraph_instanceIdx=0
+
+dgraph_numCpu=4
+dgraph_stw_ram_mb=4096
+
+dgraph_port=8080
+dgraph_workerport=":12345"
+dgraph_workers=":12345"
+
+dgraph_mutations=@l_prefix@/var/dgraph/db/mutations
+dgraph_postings=@l_prefix@/var/dgraph/db/postings
+dgraph_uids=@l_prefix@/var/dgraph/db/uids
+
