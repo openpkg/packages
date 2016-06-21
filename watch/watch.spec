@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_watch      0.18.0
-%define       V_watch_snap 20160611
+%define       V_watch      0.19.1
+%define       V_watch_snap 20160621
 
 #   package information
 Name:         watch
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_watch}
-Release:      20160611
+Release:      20160621
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/watch/watch-%{V_watch}-%{V_watch_snap}.tar.gz
