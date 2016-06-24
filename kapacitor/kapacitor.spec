@@ -23,11 +23,11 @@
 
 #   package information
 %define       V_kapacitor_base  0.13.1
-%define       V_kapacitor_snap  20160619
+%define       V_kapacitor_snap  20160624
 
 #   package information
 Name:         kapacitor
-Summary:      Time-Series Data Alterting
+Summary:      Time-Series Data Alerting
 URL:          https://influxdata.com/time-series-platform/kapacitor/
 Vendor:       InfluxData
 Packager:     OpenPKG Foundation e.V.
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_kapacitor_base}
-Release:      20160619
+Release:      20160624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kapacitor/kapacitor-%{V_kapacitor_snap}.tar.xz
