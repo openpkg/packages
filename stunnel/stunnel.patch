@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2016-04-07 17:55:04.000000000 +0200
-+++ configure	2016-05-05 09:39:44.261546463 +0200
+--- configure.orig	2016-05-12 21:42:35.000000000 +0200
++++ configure	2016-06-24 18:22:55.764016486 +0200
 @@ -3664,6 +3664,7 @@
  ac_exeext=$EXEEXT
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
@@ -9,24 +9,9 @@ Index: configure
  #include <stdio.h>
  int
  main ()
-Index: src/str.c
---- src/str.c.orig	2016-05-03 20:35:03.000000000 +0200
-+++ src/str.c	2016-05-05 09:42:47.951647439 +0200
-@@ -422,7 +422,11 @@
- 
-     CRYPTO_atomic_add(&entry->num, change, &allocations,
-         stunnel_locks[LOCK_LEAK_ALLOCATIONS]);
-+#ifndef USE_FORK
-     if(allocations>10000+100*num_clients) {
-+#else
-+    if(allocations>10000+100*100) {
-+#endif
-         CRYPTO_THREAD_write_lock(stunnel_locks[LOCK_LEAK_RESULTS]);
-         if(allocations>entry->max) {
-             if(entry->max==0) /* discovered for the first time */
 Index: tools/Makefile.in
---- tools/Makefile.in.orig	2016-05-03 20:35:48.000000000 +0200
-+++ tools/Makefile.in	2016-05-05 09:39:44.261546463 +0200
+--- tools/Makefile.in.orig	2016-05-12 21:42:34.000000000 +0200
++++ tools/Makefile.in	2016-06-24 18:22:55.764016486 +0200
 @@ -531,7 +531,7 @@
  
  
