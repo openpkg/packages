@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MPL
-Version:      11.21.19
-Release:      20160613
+Version:      11.23.3
+Release:      20160624
 
 #   list of sources
 Source0:      https://www.monetdb.org/downloads/sources/Latest/MonetDB-%{version}.tar.xz
@@ -40,8 +40,8 @@ Source0:      https://www.monetdb.org/downloads/sources/Latest/MonetDB-%{version
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  readline, bzip2, pcre, zlib, openssl, libxml2
-PreReq:       readline, bzip2, pcre, zlib, openssl, libxml2
+BuildPreReq:  readline, bzip2, pcre, zlib, openssl, libxml
+PreReq:       readline, bzip2, pcre, zlib, openssl, libxml
 
 %description
     MonetDB is a column-oriented database management system developed
