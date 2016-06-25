@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_prometheus_statsd_base 0
-%define       V_prometheus_statsd_snap 20160607
+%define       V_prometheus_statsd_snap 20160625
 
 #   package information
 Name:         prometheus-statsd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_prometheus_statsd_base}.%{V_prometheus_statsd_snap}
-Release:      20160607
+Release:      20160625
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/prometheus/prometheus-statsd-%{V_prometheus_statsd_snap}.tar.xz
