@@ -1,0 +1,47 @@
+##
+##  teleport.yaml -- Teleport Server Configuration
+##
+
+teleport:
+    nodename:            host.example.com
+    pid_file:            @l_prefix@/var/teleport/run/teleport.pid
+    auth_token:          xxxx-token-xxxx
+    auth_servers:
+        -                127.0.0.1:3025
+    connection_limits:
+        max_connections: 1000
+        max_users:       250
+    log:
+        output:          stderr
+        severity:        INFO
+    storage:
+        type:            bolt
+    data_dir:            @l_prefix@/var/teleport/data
+
+auth_service:
+    enabled:             "yes"
+    listen_addr:         127.0.0.1:3025
+    oidc_connectors:     []
+
+ssh_service:
+    enabled:             "yes"
+    listen_addr:         127.0.0.1:3022
+    labels:
+        db_role:         master
+        db_type:         postgres
+    commands:
+        - name:          hostname
+          command:       [ /usr/bin/hostname ]
+          period:        1m0s
+        - name:          arch
+          command:       [ /usr/bin/uname, -p ]
+          period:        1h0m0s
+
+proxy_service:
+    enabled:             "yes"
+    listen_addr:         127.0.0.1:3023
+    web_listen_addr:     127.0.0.1:3080
+    tunnel_listen_addr:  127.0.0.1:3024
+    https_cert_file:     @l_prefix@/etc/x509/example-server.crt.pem
+    https_key_file:      @l_prefix@/etc/x509/example-server.key.pem
+
