@@ -65,8 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --disable-shared \
-        --disable-nls
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
