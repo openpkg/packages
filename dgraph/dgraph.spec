@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_dgraph_base  0.3
-%define       V_dgraph_snap  20160624
+%define       V_dgraph_snap  20160625
 
 #   package information
 Name:         dgraph
