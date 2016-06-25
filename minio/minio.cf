@@ -1,0 +1,12 @@
+##
+##  minio.cf -- Minio Server Configuration
+##
+
+#   standard environment variables
+MINIO_ACCESS_KEY="XXXXXXXXXXXXXXXXXXXX"
+MINIO_SECRET_KEY="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+
+#   custom configuration variables
+MINIO_LISTEN_ADDRESS="127.0.0.1:9000"
+MINIO_STORAGE_PATHS="@l_prefix@/var/minio/db/dat"
+
