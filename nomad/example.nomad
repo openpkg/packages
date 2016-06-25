@@ -35,7 +35,7 @@ job "example" {
             }
             service {
                 name = "${TASKGROUP}-example"
-                tags = ["global", "cache"]
+                tags = [ "global", "cache" ]
                 port = "example"
                 check {
                     name = "alive"
