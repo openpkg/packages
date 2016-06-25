@@ -40,8 +40,9 @@ Release:      20160625
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/minio/minio-%{V_minio_snap}.tar.xz
-Source1:      minio.cf
-Source2:      rc.minio
+Source1:      http://download.openpkg.org/components/versioned/minio/mc-%{V_minio_snap}.tar.xz
+Source2:      minio.cf
+Source3:      rc.minio
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -63,11 +64,17 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n minio
+    %setup -q -n minio -T -D -a 1
 
 %build
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/minio/minio
+        go build -x .
+    ) || exit $?
+    (   cd mc
+        export GOPATH=`pwd`
+        cd $GOPATH/src/github.com/minio/mc
         go build -x .
     ) || exit $?
 
@@ -85,6 +92,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/minio/minio/minio \
+        mc/src/github.com/minio/mc/mc \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install default configuration
