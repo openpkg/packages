@@ -44,7 +44,7 @@
             --mutations "$dgraph_mutations" \
             --postings "$dgraph_postings" \
             --uids "$dgraph_uids" \
-           $dgraph_flags \
+            $dgraph_flags \
         </dev/null >>$dgraph_logfile 2>&1 &
         echo $! >$dgraph_pidfile
     ) >/dev/null 2>&1
