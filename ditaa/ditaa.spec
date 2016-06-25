@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 0_9
-%define       V_opkg 0.9
+%define       V_base 0.10
+%define       V_snap 20160625
 
 #   package information
 Name:         ditaa
@@ -35,14 +35,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
-Version:      %{V_opkg}
-Release:      20140309
+Version:      %{V_base}.%{V_snap}
+Release:      20160625
 
 #   list of sources
-Source0:      http://download.sourceforge.net/ditaa/ditaa%{V_dist}.zip
+Source0:      http://download.openpkg.org/components/versioned/ditaa/ditaa-%{V_snap}.tar.xz
+Source1:      ditaa.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK, ant
 PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
@@ -55,27 +56,28 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %track
     prog ditaa = {
-        version   = %{V_dist}
-        url       = http://sourceforge.net/projects/ditaa/files/
-        regex     = ditaa(__VER__)\.jar
+        version   = %{V_snap}
+        url       = http://download.openpkg.org/components/versioned/ditaa/
+        regex     = ditaa-(__VER__)\.tar\.xz
     }
 
 %prep
-    %setup -q -c
+    %setup -q -n ditaa
 
 %build
+    cd build
+    ant
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa
     %{l_shtool} install -c -m 644 \
-        ditaa%{V_dist}.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa/ditaa.jar
-    ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/bin/java -Vsun-jdk -jar %{l_prefix}/libexec/ditaa/ditaa.jar \"\$@\""
-    ) >ditaa
-    %{l_shtool} install -c -m 755 \
-        ditaa $RPM_BUILD_ROOT%{l_prefix}/bin/
+        releases/ditaa*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa/ditaa.jar
+    %{l_shtool} install -c -m 644 \
+        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE ditaa.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/ditaa
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
