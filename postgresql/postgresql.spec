@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20160512
+Release:      20160626
 
 #   package options
 %option       with_server       yes
