@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog libqb = {
         version   = %{version}
         url       = https://github.com/ClusterLabs/libqb/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
