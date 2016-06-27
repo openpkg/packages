@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT
 Version:      %{V_cbor}
-Release:      20160625
+Release:      20160627
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cbor/cbor-%{V_cbor}-%{V_cbor_snap}.tar.gz
@@ -53,14 +53,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
 
 %track
     prog cbor:release = {
-        version   = %{version}
+        version   = %{V_cbor}
         url       = https://github.com/hildjj/node-cbor/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog cbor:snapshot = {
-        version   = %{version}-%{V_cbor_snap}
+        version   = %{V_cbor_snap}
         url       = http://download.openpkg.org/components/versioned/cbor/
-        regex     = cbor-(__VER__)\.tar\.gz
+        regex     = cbor-\d+\.\d+\.\d+-(\d+)\.tar\.gz
     }
 
 %prep
