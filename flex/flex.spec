@@ -38,7 +38,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20160320
+Release:      20160627
 
 #   package options
 %option       with_old     no
@@ -101,6 +101,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, m4
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       M4="%{l_prefix}/bin/m4" \
+      MAKEINFO=`which true` \
+      HELP2MAN=`which true` \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
