@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Algorithm
 License:      Apache
 Version:      3.04.01
-Release:      20160306
+Release:      20160627
 
 #   list of sources
 Source0:      https://github.com/tesseract-ocr/tesseract/archive/%{version}.tar.gz
+Patch0:       tesseract.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -56,6 +57,7 @@ PreReq:       leptonica, glib, freetype, pango, icu
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

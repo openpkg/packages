@@ -1,0 +1,10 @@
+Index: tesseract.pc.in
+--- tesseract.pc.in.orig	2016-02-16 22:27:01.000000000 +0100
++++ tesseract.pc.in	2016-06-27 23:36:43.244914745 +0200
+@@ -12,5 +12,5 @@
+ Version: @VERSION@
+ Requires.private: lept
+ Libs: -L${libdir} -ltesseract
+-Libs.private: -lpthread -llept @OPENCL_LIB@
++Libs.private: -lpthread -llept
+ Cflags: -I${includedir}
