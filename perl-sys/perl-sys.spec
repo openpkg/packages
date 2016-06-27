@@ -60,7 +60,7 @@
 %define       V_file_fnmatch        0.02
 %define       V_user                1.9
 %define       V_file_rsync          0.49
-%define       V_storable_amf        1.09
+%define       V_storable_amf        1.10
 %define       V_file_next           1.14
 %define       V_file_which          1.21
 
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160626
+Release:      20160627
 
 #   package options
 %option       with_pam   no
