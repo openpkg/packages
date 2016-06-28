@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20160627
+Release:      20160628
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
@@ -47,8 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  x264, openh264, x265, dirac, vorbis-libs, faac, lame, xvid, theora
 PreReq:       x264, openh264, x265, dirac, vorbis-libs, faac, lame, xvid, theora
-BuildPreReq:  libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
-PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
+BuildPreReq:  libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, tesseract
+PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, tesseract
 
 %description
     FFmpeg is a toolkit of various audio and video codecs.
@@ -86,6 +86,7 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
         --enable-libopenh264 \
         --enable-libx264 \
         --enable-libx265 \
+        --enable-libwebp \
         --enable-libvpx \
         --enable-libschroedinger \
         --enable-libfaac \
@@ -95,6 +96,7 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus
         --enable-libopus \
         --enable-libgsm \
         --enable-libnut \
+        --enable-libtesseract \
         --disable-libopenjpeg \
         --enable-bzlib \
         --enable-zlib \
