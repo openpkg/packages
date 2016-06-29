@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      2.7.11
-Release:      20160407
+Version:      2.7.12
+Release:      20160629
 
 #   package options
 %option       with_readline      no
@@ -172,8 +172,7 @@ PreReq:       openssl
       echo "_ssl _ssl.c -DUSE_SSL %{l_cppflags openssl .} %{l_ldflags} -lssl -lcrypto"
     ) >>Modules/Setup.local
 %endif
-
-    CC="%{l_prefix}/bin/gcc" \
+    CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     OPT="%{l_cflags -O}" \
