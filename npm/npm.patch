@@ -1,7 +1,7 @@
 Index: lib/build.js
---- lib/build.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ lib/build.js	2016-06-06 20:34:30.363910885 +0200
-@@ -232,7 +232,7 @@
+--- lib/build.js.orig	2016-07-01 01:03:11.000000000 +0200
++++ lib/build.js	2016-07-01 18:41:20.951088197 +0200
+@@ -231,7 +231,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === 'win32') return cb()
  
@@ -11,8 +11,8 @@ Index: lib/build.js
  
    // make sure that the mans are unique.
 Index: lib/cache/add-local-tarball.js
---- lib/cache/add-local-tarball.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ lib/cache/add-local-tarball.js	2016-06-06 20:34:30.363910885 +0200
+--- lib/cache/add-local-tarball.js.orig	2016-07-01 01:03:11.000000000 +0200
++++ lib/cache/add-local-tarball.js	2016-07-01 18:41:20.951088197 +0200
 @@ -163,7 +163,7 @@
        if (er) return cb(er)
        var read = fs.createReadStream(tgz)
@@ -23,22 +23,25 @@ Index: lib/cache/add-local-tarball.js
      })
    })
 Index: lib/cache/add-local.js
---- lib/cache/add-local.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ lib/cache/add-local.js	2016-06-06 20:34:30.363910885 +0200
-@@ -105,9 +105,7 @@
-               return cb(er)
+--- lib/cache/add-local.js.orig	2016-07-01 18:41:20.951088000 +0200
++++ lib/cache/add-local.js	2016-07-01 18:43:39.720993101 +0200
+@@ -105,12 +105,7 @@
+               return wrapped(er)
              }
  
--            if (!cs || isNaN(cs.uid) || isNaN(cs.gid)) wrapped()
+-            if (!cs || isNaN(cs.uid) || isNaN(cs.gid)) return wrapped()
 -
--            chownr(made || tgz, cs.uid, cs.gid, wrapped)
+-            chownr(made || tgz, cs.uid, cs.gid, function (er) {
+-              if (er && er.code === 'ENOENT') return wrapped()
+-              wrapped(er)
+-            })
 +            wrapped()
            })
          }
        })
 Index: lib/cache/add-remote-git.js
---- lib/cache/add-remote-git.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ lib/cache/add-remote-git.js	2016-06-06 20:34:30.363910885 +0200
+--- lib/cache/add-remote-git.js.orig	2016-07-01 01:03:11.000000000 +0200
++++ lib/cache/add-remote-git.js	2016-07-01 18:41:20.961082065 +0200
 @@ -232,19 +232,7 @@
          return cb(er)
        }
@@ -71,8 +74,8 @@ Index: lib/cache/add-remote-git.js
    })
  }
 Index: lib/cache/caching-client.js
---- lib/cache/caching-client.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ lib/cache/caching-client.js	2016-06-06 20:34:30.363910885 +0200
+--- lib/cache/caching-client.js.orig	2016-07-01 01:03:11.000000000 +0200
++++ lib/cache/caching-client.js	2016-07-01 18:41:20.961082065 +0200
 @@ -183,7 +183,7 @@
            writeFile(cachePath, JSON.stringify(data), function (er) {
              if (er) return saved()
@@ -83,8 +86,8 @@ Index: lib/cache/caching-client.js
          })
        })
 Index: lib/cache/update-index.js
---- lib/cache/update-index.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ lib/cache/update-index.js	2016-06-06 20:34:30.363910885 +0200
+--- lib/cache/update-index.js.orig	2016-07-01 01:03:11.000000000 +0200
++++ lib/cache/update-index.js	2016-07-01 18:41:20.961082065 +0200
 @@ -45,9 +45,6 @@
              return updateIndex_(uri, params, {}, cachePath, cb)
            }
@@ -115,9 +118,9 @@ Index: lib/cache/update-index.js
      })
    }))
 Index: lib/npm.js
---- lib/npm.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ lib/npm.js	2016-06-06 20:34:30.363910885 +0200
-@@ -349,7 +349,7 @@
+--- lib/npm.js.orig	2016-07-01 01:03:11.000000000 +0200
++++ lib/npm.js	2016-07-01 18:41:20.961082065 +0200
+@@ -350,7 +350,7 @@
      {
        get: function () {
          return (process.platform !== 'win32')
@@ -127,20 +130,21 @@ Index: lib/npm.js
        },
        enumerable: true
 Index: lib/utils/correct-mkdir.js
---- lib/utils/correct-mkdir.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ lib/utils/correct-mkdir.js	2016-06-06 20:34:30.363910885 +0200
-@@ -111,7 +111,5 @@
+--- lib/utils/correct-mkdir.js.orig	2016-07-01 18:41:20.961082000 +0200
++++ lib/utils/correct-mkdir.js	2016-07-01 18:44:11.671066504 +0200
+@@ -116,8 +116,5 @@
  }
  
  function setPermissions (path, st, cb) {
 -  chownr(path, st.uid, st.gid, function (er) {
+-    if (er && er.code === 'ENOENT') return cb(null, st)
 -    return cb(er, st)
 -  })
-+   return cb(undefined, st)
++   cb(null, st)
  }
 Index: node_modules/node-gyp/lib/install.js
---- node_modules/node-gyp/lib/install.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ node_modules/node-gyp/lib/install.js	2016-06-06 20:35:20.943894514 +0200
+--- node_modules/node-gyp/lib/install.js.orig	2016-07-01 01:03:11.000000000 +0200
++++ node_modules/node-gyp/lib/install.js	2016-07-01 18:41:20.961082065 +0200
 @@ -412,8 +412,6 @@
    function eaccesFallback () {
      var tmpdir = osenv.tmpdir()
@@ -151,8 +155,8 @@ Index: node_modules/node-gyp/lib/install.js
        log.verbose('tmpdir == cwd', 'automatically will remove dev files after to save disk space')
        gyp.todo.push({ name: 'remove', args: argv })
 Index: node_modules/node-gyp/lib/node-gyp.js
---- node_modules/node-gyp/lib/node-gyp.js.orig	2016-06-03 01:57:07.000000000 +0200
-+++ node_modules/node-gyp/lib/node-gyp.js	2016-06-06 20:34:30.363910885 +0200
+--- node_modules/node-gyp/lib/node-gyp.js.orig	2016-07-01 01:03:11.000000000 +0200
++++ node_modules/node-gyp/lib/node-gyp.js	2016-07-01 18:41:20.961082065 +0200
 @@ -49,6 +49,10 @@
    // set the dir where node-gyp dev files get installed
    // TODO: make this *more* configurable?
