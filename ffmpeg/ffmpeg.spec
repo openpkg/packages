@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 3.1
-%define       V_subdir  3.1
+%define       V_tarball 3.1.1
+%define       V_subdir  3.1.1
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20160628
+Release:      20160701
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
