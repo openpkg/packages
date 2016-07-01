@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      1.9.9
-Release:      20150105
+Version:      2.0.0
+Release:      20160701
 
 #   list of sources
 Source0:      https://github.com/troydhanson/uthash/archive/v%{version}.tar.gz
