@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   2.3.7
-%define       V_dist   2.3.7
+%define       V_opkg   3.0.0
+%define       V_dist   20160701
 
 #   package information
 Name:         etcd
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160618
+Release:      20160701
 
 #   list of sources
-Source0:      https://github.com/coreos/etcd/archive/v%{V_dist}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/etcd/etcd-%{V_dist}.tar.xz
 Source1:      etcd.conf
 Source2:      rc.etcd
 Patch0:       etcd.patch
@@ -55,18 +55,25 @@ PreReq:       OpenPKG, openpkg >= 20160101
     usually used as the cluster manager for distributed applications.
 
 %track
-    prog etcd = {
-        version   = %{V_dist}
+    prog etcd:release = {
+        version   = %{V_opkg}
         url       = https://github.com/coreos/etcd/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog etcd:snapshot = {
+        version   = %{V_dist}
+        url       = http://download.openpkg.org/components/versioned/etcd/
+        regex     = etcd-(__VER__)\.tar\.xz
+    }
 
 %prep
-    %setup -q -n etcd-%{V_dist}
+    %setup -q -n etcd
     %patch -p0
 
 %build
     #   build program
+    export GOPATH=`pwd`
+    cd src/github.com/coreos/etcd
     GO_BUILD_FLAGS="-x" %{l_bash} ./build
 
 %install
@@ -81,7 +88,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        bin/etcd bin/etcdctl \
+        src/github.com/coreos/etcd/bin/etcd \
+        src/github.com/coreos/etcd/bin/etcdctl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
