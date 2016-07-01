@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   1.0.0
-%define       V_dist   1.0.0
+%define       V_opkg   1.0.3
+%define       V_dist   1.0.3
 
 #   package information
 Name:         kotlin
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160227
+Release:      20160701
 
 #   list of sources
-Source0:      https://github.com/JetBrains/kotlin/releases/download/build-%{V_dist}/kotlin-compiler-%{V_dist}.zip
+Source0:      https://github.com/JetBrains/kotlin/releases/download/v%{V_dist}/kotlin-compiler-%{V_dist}.zip
 Source1:      kotlinc.sh
 
 #   build information
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog kotlin = {
         version   = %{V_dist}
-        url       = http://kotlinlang.org/docs/tutorials/command-line.html
-        regex     = releases/tag/build-(__VER__)
+        url       = https://github.com/JetBrains/kotlin/releases
+        regex     = kotlin-compiler-(__VER__)\.zip
     }
 
 %prep
