@@ -41,6 +41,7 @@ Release:      20160702
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/vifm/vifm-%{V_dist}.tar.bz2
+Source1:      vifmrc
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -64,28 +65,47 @@ PreReq:       file, ncurses
     %setup -q -n vifm-%{V_subdir}
 
 %build
+    #   configure program
     %{l_shtool} subst \
         -e 's;-Wall;;' \
         configure
-    ( echo "ac_cv_lib_X11_XOpenDisplay=no"
-    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-libmagic \
-        --without-gtk
+        --disable-desktop-files \
+        --without-gtk \
+        --without-X11
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     cp -rp data/vim $RPM_BUILD_ROOT%{l_prefix}/share/vifm/
+
+    #   install default configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/vifm
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE vifmrc} $RPM_BUILD_ROOT%{l_prefix}/etc/vifm/
+
+    #   strip down installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/vifm/vifmrc*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/applications
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pixmaps
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/vifm/*'
 
 %files -f files
 
