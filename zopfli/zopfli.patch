@@ -1,0 +1,14 @@
+Index: Makefile
+--- Makefile.orig	2015-08-22 16:36:46.000000000 +0200
++++ Makefile	2016-07-02 11:16:15.071241733 +0200
+@@ -24,8 +24,8 @@
+ 
+ # Zopfli shared library
+ libzopfli:
+-	$(CC) $(ZOPFLILIB_SRC) $(CFLAGS) -fPIC -c
+-	$(CC) $(ZOPFLILIB_OBJ) $(CFLAGS) -shared -Wl,-soname,libzopfli.so.1 -o libzopfli.so.1.0.1
++	$(CC) $(ZOPFLILIB_SRC) $(CFLAGS) -c
++	ar cr libzopfli.a $(ZOPFLILIB_OBJ)
+ 
+ # ZopfliPNG binary
+ zopflipng:
