@@ -1,0 +1,12 @@
+Index: Makefile.in
+--- Makefile.in.orig	2012-12-04 01:58:28.000000000 +0100
++++ Makefile.in	2016-07-02 16:39:24.991034960 +0200
+@@ -215,7 +215,7 @@
+ sharedstatedir = @sharedstatedir@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+-SUBDIRS = lqr man
++SUBDIRS = lqr
+ EXTRA_DIST = \
+ 	docs/liblqr_manual.docbook \
+ 	docs/lqr_style.xsl \

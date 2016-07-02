@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL/LGPL
-Version:      0.4.1
-Release:      20120713
+Version:      0.4.2
+Release:      20160702
 
 #   list of sources
 Source0:      http://liblqr.wikidot.com/local--files/en:download-page/liblqr-1-%{version}.tar.bz2
+Patch0:       liblqr.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
@@ -58,6 +59,7 @@ PreReq:       glib
 
 %prep
     %setup -q -n liblqr-1-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
