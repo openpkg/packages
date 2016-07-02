@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.4.3
-Release:      20151219
+Release:      20160702
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -61,7 +61,7 @@ Provides:     GO
     prog go-bootstrap = {
         version   = %{version}
         url       = http://golang.org/dl/
-        regex     = go(1\.4\.(?:\.\d+)?)\.src\.tar\.gz
+        regex     = go(1\.4\.\d+)\.src\.tar\.gz
     }
 
 %prep
