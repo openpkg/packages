@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}
-Release:      20160701
+Release:      20160702
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dgraph/dgraph-%{V_dgraph_snap}.tar.xz
@@ -60,7 +60,7 @@ PreReq:       rocksdb
     prog dgraph = {
         version   = %{V_dgraph_base}
         url       = https://github.com/dgraph-io/dgraph/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = v(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
