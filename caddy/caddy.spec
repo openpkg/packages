@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_caddy_opkg  0.9b2
-%define       V_caddy_base  0.9-beta2
+%define       V_caddy_base  0.9-beta.2
 %define       V_caddy_snap  20160626
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_caddy_opkg}
-Release:      20160626
+Release:      20160702
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/caddy/caddy-%{V_caddy_snap}.tar.xz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog caddy = {
         version   = %{V_caddy_base}
-        url       = https://github.com/mholt/caddy/archive/v0.9-beta.2.tar.gz
+        url       = https://github.com/mholt/caddy/releases
         regex     = v(\d+\.\d+(?:\.\d+)?(?:-beta\d+)?)\.tar\.gz
     }
 
