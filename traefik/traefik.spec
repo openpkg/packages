@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_traefik      1.0rc1
-%define       V_traefik_base 1.0.0-rc1.1
+%define       V_traefik      1.0rc3
+%define       V_traefik_base 1.0.0-rc3
 %define       V_traefik_snap 20160702
 
 #   package information
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog traefik:release = {
         version   = %{V_traefik_base}
         url       = https://github.com/containous/traefik/releases
-        regex     = v(\d+\.\d+\.\d+-beta\.\d+)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+-rc\d+)\.tar\.gz
     }
     prog traefik:snapshot = {
         version   = %{V_traefik_snap}
