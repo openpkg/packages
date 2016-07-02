@@ -87,7 +87,6 @@ PreReq:       file, ncurses
 %install
     #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    cp -rp data/vim $RPM_BUILD_ROOT%{l_prefix}/share/vifm/
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
