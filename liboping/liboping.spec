@@ -24,18 +24,18 @@
 #   package information
 Name:         liboping
 Summary:      ICMP Client Library
-URL:          http://verplant.org/liboping/
+URL:          http://noping.cc/
 Vendor:       Florian Forster
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.8.0
-Release:      20141122
+Version:      1.9.0
+Release:      20160702
 
 #   list of sources
-Source0:      http://verplant.org/liboping/files/liboping-%{version}.tar.bz2
+Source0:      http://noping.cc/files/liboping-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog liboping = {
         version   = %{version}
-        url       = http://verplant.org/liboping/
+        url       = http://noping.cc/
         regex     = liboping-(__VER__)\.tar\.bz2
     }
 
