@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      MIT/Apache
-Version:      20151001
-Release:      20151001
+Version:      20160702
+Release:      20160702
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libbrotli/libbrotli-%{version}.tar.xz
 Patch0:       libbrotli.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake, libtool, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -64,7 +64,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     sh autogen.sh
     CC="%{l_cc}" \
+    CXX="%{l_cxx} -std=c++11" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
