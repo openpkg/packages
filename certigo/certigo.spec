@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_certigo_base  1.1.0
-%define       V_certigo_snap  20160701
+%define       V_certigo_base  1.2.0
+%define       V_certigo_snap  20160702
 
 #   package information
 Name:         certigo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_certigo_base}
-Release:      20160701
+Release:      20160702
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/certigo/certigo-%{V_certigo_snap}.tar.xz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog certigo = {
-        version   = %{V_certigo_snap}
+        version   = %{V_certigo_base}
         url       = https://github.com/square/certigo/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
