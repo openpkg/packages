@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Open Source
-Version:      20110225
-Release:      20110225
+Version:      20160703
+Release:      20160703
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-tools/redis-tools-%{version}.tar.gz
