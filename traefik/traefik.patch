@@ -1,6 +1,6 @@
 Index: src/github.com/containous/traefik/script/binary
---- src/github.com/containous/traefik/script/binary.orig	2016-05-21 11:18:21.000000000 +0200
-+++ src/github.com/containous/traefik/script/binary	2016-05-21 15:04:17.932031477 +0200
+--- src/github.com/containous/traefik/script/binary.orig	2016-07-06 20:23:12.000000000 +0200
++++ src/github.com/containous/traefik/script/binary	2016-07-06 20:26:41.660963664 +0200
 @@ -14,7 +14,7 @@
  fi
  
@@ -9,10 +9,10 @@ Index: src/github.com/containous/traefik/script/binary
 +    VERSION=0000
  fi
  
- if [ -z "$DATE" ]; then
-@@ -22,4 +22,4 @@
+ if [ -z "$CODENAME" ]; then
+@@ -26,4 +26,4 @@
  fi
  
  # Build binaries
--CGO_ENABLED=0 GOGC=off go build $FLAGS -ldflags "-s -w -X main.Version=$VERSION -X main.BuildDate=$DATE" -a -installsuffix nocgo -o dist/traefik .
-+CGO_ENABLED=0 GOGC=off go build -x $FLAGS -ldflags "-s -w -X main.Version=$VERSION -X main.BuildDate=$DATE" -a -installsuffix nocgo -o dist/traefik .
+-CGO_ENABLED=0 GOGC=off go build $FLAGS -ldflags "-s -w -X main.Version=$VERSION -X main.Codename=$CODENAME -X main.BuildDate=$DATE" -a -installsuffix nocgo -o dist/traefik .
++CGO_ENABLED=0 GOGC=off go build -x $FLAGS -ldflags "-s -w -X main.Version=$VERSION -X main.Codename=$CODENAME -X main.BuildDate=$DATE" -a -installsuffix nocgo -o dist/traefik .
