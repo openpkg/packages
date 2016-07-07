@@ -49,8 +49,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib
-PreReq:       openssl >= 1.0.2, libexecinfo, zlib
+BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, libuv, http-parser
+PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, libuv, http-parser
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -75,11 +75,7 @@ PreReq:       icu
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    includes="-I`pwd`/deps/uv/src"
-    includes="$includes -I`pwd`/deps/v8"
-    includes="$includes -I`pwd`/deps/v8/include"
-    includes="$includes -I`pwd`/deps/cares/include"
-    includes="$includes %{l_cppflags}"
+    includes="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include %{l_cppflags}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
@@ -111,8 +107,22 @@ PreReq:       icu
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
         --shared-zlib-libname="z" \
+        --shared-http-parser \
+        --shared-http-parser-includes=%{l_prefix}/include \
+        --shared-http-parser-libpath=%{l_prefix}/lib \
+        --shared-http-parser-libname="http_parser" \
+        --shared-cares \
+        --shared-cares-includes=%{l_prefix}/include \
+        --shared-cares-libpath=%{l_prefix}/lib \
+        --shared-cares-libname="ares" \
+        --shared-libuv \
+        --shared-libuv-includes=%{l_prefix}/include \
+        --shared-libuv-libpath=%{l_prefix}/lib \
+        --shared-libuv-libname="uv" \
 %if "%{with_icu}" == "yes"
         --with-intl=system-icu \
+%else
+        --with-intl=small-icu \
 %endif
         --without-npm
 
