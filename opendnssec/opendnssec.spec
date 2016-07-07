@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD/MIT
-Version:      1.4.9
-Release:      20160305
+Version:      2.0.0
+Release:      20160707
 
 #   list of sources
 Source0:      http://dist.opendnssec.org/source/opendnssec-%{version}.tar.gz
