@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2016-05-07 02:29:53.000000000 +0200
-+++ Makefile	2016-06-19 23:17:08.703923881 +0200
-@@ -136,13 +136,7 @@
+--- Makefile.orig	2016-05-09 22:43:05.000000000 +0200
++++ Makefile	2016-07-07 15:07:44.020994685 +0200
+@@ -138,13 +138,7 @@
  include make_config.mk
  CLEAN_FILES += make_config.mk
  
@@ -15,16 +15,7 @@ Index: Makefile
  
  ifeq ($(PLATFORM), OS_SOLARIS)
  	PLATFORM_CXXFLAGS += -D _GLIBCXX_USE_C99
-@@ -171,7 +165,7 @@
-         # a link failure.  TODO: find the root cause
- 	pg =
- else
--	pg = -pg
-+	pg =
- endif
- 
- ifndef DISABLE_JEMALLOC
-@@ -423,7 +417,7 @@
+@@ -458,7 +452,7 @@
  	analyze tools
  
  
@@ -34,9 +25,9 @@ Index: Makefile
  static_lib: $(LIBRARY)
  
 Index: build_tools/build_detect_platform
---- build_tools/build_detect_platform.orig	2016-05-07 02:29:53.000000000 +0200
-+++ build_tools/build_detect_platform	2016-06-19 23:37:18.943970451 +0200
-@@ -240,77 +240,6 @@
+--- build_tools/build_detect_platform.orig	2016-05-09 22:43:05.000000000 +0200
++++ build_tools/build_detect_platform	2016-07-07 15:07:44.020994685 +0200
+@@ -240,78 +240,6 @@
        fi
      fi
  
@@ -99,13 +90,14 @@ Index: build_tools/build_detect_platform
 -
 -    # Test whether jemalloc is available
 -    if echo 'int main() {}' | $CXX $CFLAGS -x c++ - -o /dev/null -ljemalloc \
--      2>/dev/null; then 
+-      2>/dev/null; then
 -        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -ljemalloc"
 -        JAVA_LDFLAGS="$JAVA_LDFLAGS -ljemalloc"
+-        JEMALLOC=1
 -    else
 -        # jemalloc is not available. Let's try tcmalloc
 -        if echo 'int main() {}' | $CXX $CFLAGS -x c++ - -o /dev/null \
--          -ltcmalloc 2>/dev/null; then 
+-          -ltcmalloc 2>/dev/null; then
 -            PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -ltcmalloc"
 -            JAVA_LDFLAGS="$JAVA_LDFLAGS -ltcmalloc"
 -        fi
@@ -114,29 +106,10 @@ Index: build_tools/build_detect_platform
      # Test whether malloc_usable_size is available
      $CXX $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
        #include <malloc.h>
-@@ -324,18 +253,6 @@
-     fi
- fi
- 
--# TODO(tec): Fix -Wshorten-64-to-32 errors on FreeBSD and enable the warning.
--# -Wshorten-64-to-32 breaks compilation on FreeBSD i386
--if ! [ "$TARGET_OS" = FreeBSD -a "$TARGET_ARCHITECTURE" = i386 ]; then
--  # Test whether -Wshorten-64-to-32 is available
--  $CXX $CFLAGS -x c++ - -o /dev/null -Wshorten-64-to-32 2>/dev/null  <<EOF
--    int main() {}
--EOF
--  if [ "$?" = 0 ]; then
--    COMMON_FLAGS="$COMMON_FLAGS -Wshorten-64-to-32"
--  fi
--fi
--
- # shall we use HDFS?
- 
- if test "$USE_HDFS"; then
 Index: build_tools/fbcode_config.sh
---- build_tools/fbcode_config.sh.orig	2016-05-07 02:29:53.000000000 +0200
-+++ build_tools/fbcode_config.sh	2016-06-19 23:17:08.703923881 +0200
-@@ -125,7 +125,7 @@
+--- build_tools/fbcode_config.sh.orig	2016-05-09 22:43:05.000000000 +0200
++++ build_tools/fbcode_config.sh	2016-07-07 15:07:44.020994685 +0200
+@@ -126,7 +126,7 @@
  EXEC_LDFLAGS+=" $LIBUNWIND"
  EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
  
@@ -146,8 +119,8 @@ Index: build_tools/fbcode_config.sh
  EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
  
 Index: port/port_posix.h
---- port/port_posix.h.orig	2016-05-07 02:29:53.000000000 +0200
-+++ port/port_posix.h	2016-06-19 23:17:08.703923881 +0200
+--- port/port_posix.h.orig	2016-05-09 22:43:05.000000000 +0200
++++ port/port_posix.h	2016-07-07 15:07:44.020994685 +0200
 @@ -27,7 +27,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -166,22 +139,10 @@ Index: port/port_posix.h
    #include <sys/endian.h>
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
-Index: tools/db_bench_tool.cc
---- tools/db_bench_tool.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ tools/db_bench_tool.cc	2016-06-19 23:17:08.703923881 +0200
-@@ -3830,7 +3830,7 @@
-         }
- 
-         if (s.ok()) {
--          int_value = std::stoull(value);
-+          int_value = strtol(value.c_str(), NULL, 10);
- 
-           if (int_value == 0 || int_value == ULONG_MAX) {
-             fprintf(stderr, "Get returned unexpected value: %s\n",
 Index: tools/ldb_cmd.cc
---- tools/ldb_cmd.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ tools/ldb_cmd.cc	2016-06-19 23:17:08.703923881 +0200
-@@ -209,7 +209,7 @@
+--- tools/ldb_cmd.cc.orig	2016-05-09 22:43:05.000000000 +0200
++++ tools/ldb_cmd.cc	2016-07-07 15:07:44.020994685 +0200
+@@ -213,7 +213,7 @@
    map<string, string>::const_iterator itr = option_map_.find(option);
    if (itr != option_map_.end()) {
      try {
@@ -190,7 +151,7 @@ Index: tools/ldb_cmd.cc
        value = strtol(itr->second.c_str(), 0, 10);
  #else
        value = stoi(itr->second);
-@@ -968,7 +968,7 @@
+@@ -974,7 +974,7 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -199,7 +160,7 @@ Index: tools/ldb_cmd.cc
        max_keys_ = strtol(itr->second.c_str(), 0, 10);
  #else
        max_keys_ = stoi(itr->second);
-@@ -1821,7 +1821,7 @@
+@@ -1870,7 +1870,7 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -209,8 +170,8 @@ Index: tools/ldb_cmd.cc
  #else
        max_keys_scanned_ = stoi(itr->second);
 Index: util/env_posix.cc
---- util/env_posix.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/env_posix.cc	2016-06-19 23:17:08.703923881 +0200
+--- util/env_posix.cc.orig	2016-05-09 22:43:05.000000000 +0200
++++ util/env_posix.cc	2016-07-07 15:07:44.020994685 +0200
 @@ -52,6 +52,11 @@
  #include "util/thread_local.h"
  #include "util/thread_status_updater.h"
@@ -224,8 +185,8 @@ Index: util/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: util/options_builder.cc
---- util/options_builder.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/options_builder.cc	2016-06-19 23:17:08.703923881 +0200
+--- util/options_builder.cc.orig	2016-05-09 22:43:05.000000000 +0200
++++ util/options_builder.cc	2016-07-07 15:07:44.020994685 +0200
 @@ -26,7 +26,7 @@
    // Otherwise, calculate a score based on threshold and expected value of
    // two styles, weighing reads 4X important than writes.
@@ -247,8 +208,8 @@ Index: util/options_builder.cc
    int level0_stop_writes_trigger =
        read_amplification_threshold - expected_levels_one_level0_file;
 Index: util/options_helper.cc
---- util/options_helper.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/options_helper.cc	2016-06-19 23:17:08.703923881 +0200
+--- util/options_helper.cc.orig	2016-05-09 22:43:05.000000000 +0200
++++ util/options_helper.cc	2016-07-07 15:07:44.020994685 +0200
 @@ -160,7 +160,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -277,8 +238,8 @@ Index: util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: util/string_util.h
---- util/string_util.h.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/string_util.h	2016-06-19 23:17:08.703923881 +0200
+--- util/string_util.h.orig	2016-05-09 22:43:05.000000000 +0200
++++ util/string_util.h	2016-07-07 15:07:44.020994685 +0200
 @@ -16,7 +16,7 @@
  
  template <typename T>
@@ -289,8 +250,8 @@ Index: util/string_util.h
  #else
    // Andorid or cygwin doesn't support all of C++11, std::to_string() being
 Index: util/thread_posix.cc
---- util/thread_posix.cc.orig	2016-05-07 02:29:53.000000000 +0200
-+++ util/thread_posix.cc	2016-06-19 23:17:08.703923881 +0200
+--- util/thread_posix.cc.orig	2016-05-09 22:43:05.000000000 +0200
++++ util/thread_posix.cc	2016-07-07 15:07:44.020994685 +0200
 @@ -10,6 +10,7 @@
  #include "util/thread_posix.h"
  #include <atomic>
@@ -299,3 +260,24 @@ Index: util/thread_posix.cc
  #ifdef OS_LINUX
  #include <sys/syscall.h>
  #endif
+Index: util/transaction_test_util.cc
+--- util/transaction_test_util.cc.orig	2016-05-09 22:43:05.000000000 +0200
++++ util/transaction_test_util.cc	2016-07-07 15:21:36.881002381 +0200
+@@ -94,7 +94,7 @@
+ 
+     if (s.ok()) {
+       // Found key, parse its value
+-      int_value = std::stoull(value);
++      int_value = strtol(value.c_str(), NULL, 10);
+ 
+       if (int_value == 0 || int_value == ULONG_MAX) {
+         unexpected_error = true;
+@@ -205,7 +205,7 @@
+       }
+ 
+       Slice value = iter->value();
+-      uint64_t int_value = std::stoull(value.ToString());
++      uint64_t int_value = strtol(value.ToString().c_str(), NULL, 10);
+       if (int_value == 0 || int_value == ULONG_MAX) {
+         fprintf(stderr, "Iter returned unexpected value: %s\n",
+                 value.ToString().c_str());
