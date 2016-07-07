@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_gerrit       2.12.2
+%define       V_gerrit       2.12.3
 %define       V_bouncycastle 154
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_gerrit}
-Release:      20160311
+Release:      20160707
 
 #   package source
 Source0:      http://gerrit-releases.storage.googleapis.com/gerrit-%{V_gerrit}.war
