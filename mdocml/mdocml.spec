@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 1.13.3
-%define       V_dist 1.13.3
+%define       V_opkg   1.13.4b1
+%define       V_dist   1.13.4b1
+%define       V_subdir 1.13.4
 
 #   package information
 Name:         mdocml
@@ -36,11 +37,10 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_opkg}
-Release:      20150316
+Release:      20160708
 
 #   list of sources
 Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{V_dist}.tar.gz
-Patch0:       mdocml.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -61,8 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q -n mdocml-%{V_dist}
-    %patch -p0
+    %setup -q -n mdocml-%{V_subdir}
 
 %build
     ( echo "CC=\"%{l_cc} %{l_cflags -O}\""
