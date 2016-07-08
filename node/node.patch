@@ -1,6 +1,6 @@
 Index: common.gypi
 --- common.gypi.orig	2016-07-06 19:13:56.000000000 +0200
-+++ common.gypi	2016-07-07 15:06:01.871117955 +0200
++++ common.gypi	2016-07-08 07:35:01.841744247 +0200
 @@ -240,7 +240,7 @@
          'ldflags': [ '-pthread' ],
        }],
@@ -24,7 +24,7 @@ Index: common.gypi
          'target_conditions': [
 Index: deps/uv/uv.gyp
 --- deps/uv/uv.gyp.orig	2016-07-06 19:14:02.000000000 +0200
-+++ deps/uv/uv.gyp	2016-07-07 15:06:01.871117955 +0200
++++ deps/uv/uv.gyp	2016-07-08 07:35:01.841744247 +0200
 @@ -157,7 +157,7 @@
              'src/unix/udp.c',
            ],
@@ -36,7 +36,7 @@ Index: deps/uv/uv.gyp
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/build/toolchain.gypi
 --- deps/v8/build/toolchain.gypi.orig	2016-07-06 19:14:02.000000000 +0200
-+++ deps/v8/build/toolchain.gypi	2016-07-07 15:06:01.882020178 +0200
++++ deps/v8/build/toolchain.gypi	2016-07-08 07:35:01.841744247 +0200
 @@ -1074,12 +1074,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -52,7 +52,7 @@ Index: deps/v8/build/toolchain.gypi
            # Support for malloc(0)
 Index: deps/v8/src/base/platform/platform-freebsd.cc
 --- deps/v8/src/base/platform/platform-freebsd.cc.orig	2016-07-06 19:14:02.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2016-07-07 15:06:01.890952040 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2016-07-08 07:35:01.851854051 +0200
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -63,7 +63,7 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  
 Index: deps/v8/src/log-utils.cc
 --- deps/v8/src/log-utils.cc.orig	2016-07-06 19:14:02.000000000 +0200
-+++ deps/v8/src/log-utils.cc	2016-07-07 15:06:01.890952040 +0200
++++ deps/v8/src/log-utils.cc	2016-07-08 07:35:01.851854051 +0200
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -76,7 +76,7 @@ Index: deps/v8/src/log-utils.cc
  #include "src/assert-scope.h"
 Index: deps/v8/src/log-utils.h
 --- deps/v8/src/log-utils.h.orig	2016-07-06 19:14:02.000000000 +0200
-+++ deps/v8/src/log-utils.h	2016-07-07 15:06:01.890952040 +0200
++++ deps/v8/src/log-utils.h	2016-07-08 07:35:01.851854051 +0200
 @@ -9,6 +9,7 @@
  
  #include <cstdarg>
@@ -87,7 +87,7 @@ Index: deps/v8/src/log-utils.h
  #include "src/flags.h"
 Index: deps/v8/tools/gyp/v8.gyp
 --- deps/v8/tools/gyp/v8.gyp.orig	2016-07-06 19:14:09.000000000 +0200
-+++ deps/v8/tools/gyp/v8.gyp	2016-07-07 15:06:01.890952040 +0200
++++ deps/v8/tools/gyp/v8.gyp	2016-07-08 07:35:01.851854051 +0200
 @@ -1767,7 +1767,7 @@
          ['OS=="freebsd"', {
              'link_settings': {
@@ -117,7 +117,7 @@ Index: deps/v8/tools/gyp/v8.gyp
                '../../src/base/platform/platform-openbsd.cc',
 Index: lib/dns.js
 --- lib/dns.js.orig	2016-07-06 19:14:10.000000000 +0200
-+++ lib/dns.js	2016-07-07 15:06:01.890952040 +0200
++++ lib/dns.js	2016-07-08 07:35:01.851854051 +0200
 @@ -164,6 +164,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -131,7 +131,7 @@ Index: lib/dns.js
      callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
 --- lib/module.js.orig	2016-07-06 19:14:10.000000000 +0200
-+++ lib/module.js	2016-07-07 15:06:01.890952040 +0200
++++ lib/module.js	2016-07-08 07:35:01.851854051 +0200
 @@ -587,7 +587,10 @@
      homeDir = process.env.HOME;
    }
@@ -144,9 +144,24 @@ Index: lib/module.js
  
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
+Index: node.gyp
+--- node.gyp.orig	2016-07-06 19:14:10.000000000 +0200
++++ node.gyp	2016-07-08 07:35:42.881019280 +0200
+@@ -830,11 +830,6 @@
+ 
+       'conditions': [
+         ['v8_inspector=="true"', {
+-          'dependencies': [
+-            'deps/openssl/openssl.gyp:openssl',
+-            'deps/http_parser/http_parser.gyp:http_parser',
+-            'deps/uv/uv.gyp:libuv'
+-          ],
+           'sources': [
+             'src/inspector_socket.cc',
+             'test/cctest/test_inspector_socket.cc'
 Index: src/node_constants.cc
 --- src/node_constants.cc.orig	2016-07-06 19:14:10.000000000 +0200
-+++ src/node_constants.cc	2016-07-07 15:06:01.890952040 +0200
++++ src/node_constants.cc	2016-07-08 07:35:01.851854051 +0200
 @@ -14,10 +14,10 @@
  #include <sys/stat.h>
  
@@ -163,7 +178,7 @@ Index: src/node_constants.cc
  
 Index: src/node_crypto.cc
 --- src/node_crypto.cc.orig	2016-07-06 19:14:10.000000000 +0200
-+++ src/node_crypto.cc	2016-07-07 15:06:01.890952040 +0200
++++ src/node_crypto.cc	2016-07-08 07:35:01.851854051 +0200
 @@ -24,6 +24,8 @@
  #include <stdlib.h>
  #include <string.h>
@@ -184,7 +199,7 @@ Index: src/node_crypto.cc
      goto err;
 Index: src/node_crypto.h
 --- src/node_crypto.h.orig	2016-07-06 19:14:10.000000000 +0200
-+++ src/node_crypto.h	2016-07-07 15:06:01.890952040 +0200
++++ src/node_crypto.h	2016-07-08 07:35:01.851854051 +0200
 @@ -17,20 +17,20 @@
  
  #include "v8.h"
@@ -219,8 +234,8 @@ Index: src/node_crypto.h
  #define EVP_F_EVP_DECRYPTFINAL 101
  
 Index: src/node_internals.h
---- src/node_internals.h.orig	2016-07-07 15:06:01.890952000 +0200
-+++ src/node_internals.h	2016-07-07 15:06:19.311007941 +0200
+--- src/node_internals.h.orig	2016-07-06 19:14:10.000000000 +0200
++++ src/node_internals.h	2016-07-08 07:35:01.851854051 +0200
 @@ -134,6 +134,7 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
@@ -231,7 +246,7 @@ Index: src/node_internals.h
  #else
 Index: src/tls_wrap.h
 --- src/tls_wrap.h.orig	2016-07-06 19:14:10.000000000 +0200
-+++ src/tls_wrap.h	2016-07-07 15:06:01.890952040 +0200
++++ src/tls_wrap.h	2016-07-08 07:35:01.851854051 +0200
 @@ -12,7 +12,7 @@
  #include "util.h"
  #include "v8.h"
@@ -243,7 +258,7 @@ Index: src/tls_wrap.h
  
 Index: src/util.h
 --- src/util.h.orig	2016-07-06 19:14:10.000000000 +0200
-+++ src/util.h	2016-07-07 15:06:32.461078620 +0200
++++ src/util.h	2016-07-08 07:35:01.851854051 +0200
 @@ -37,9 +37,11 @@
  template <typename T> using remove_reference = std::remove_reference<T>;
  #endif
@@ -299,7 +314,7 @@ Index: src/util.h
  #define ASSIGN_OR_RETURN_UNWRAP(ptr, obj, ...)                                \
 Index: tools/install.py
 --- tools/install.py.orig	2016-07-06 19:14:13.000000000 +0200
-+++ tools/install.py	2016-07-07 15:06:01.901375362 +0200
++++ tools/install.py	2016-07-08 07:35:01.851854051 +0200
 @@ -133,10 +133,7 @@
  
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
@@ -312,14 +327,3 @@ Index: tools/install.py
  
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
-Index: node.gyp
---- node.gyp.orig	2016-07-06 19:14:10.000000000 +0200
-+++ node.gyp	2016-07-07 17:11:28.611122550 +0200
-@@ -831,7 +831,6 @@
-       'conditions': [
-         ['v8_inspector=="true"', {
-           'dependencies': [
--            'deps/openssl/openssl.gyp:openssl',
-             'deps/http_parser/http_parser.gyp:http_parser',
-             'deps/uv/uv.gyp:libuv'
-           ],
