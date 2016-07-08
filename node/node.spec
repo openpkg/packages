@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20160708
 
 #   package options
-%option       with_icu   yes
+%option       with_icu   no
 
 #   list of sources
 Source0:      https://nodejs.org/download/release/v%{V_dist}/node-v%{V_dist}.tar.xz
