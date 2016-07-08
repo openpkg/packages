@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                      5.22
 %define       V_config_inifiles           2.92
-%define       V_config_general            2.61
+%define       V_config_general            2.62
 %define       V_config_simple             4.59
 %define       V_config_context            0.10
 %define       V_config_scoped             0.22
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160617
+Release:      20160708
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
