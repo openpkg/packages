@@ -1,7 +1,7 @@
 Index: configure.ac
---- configure.ac.orig	2015-04-06 04:33:53.000000000 +0200
-+++ configure.ac	2015-05-16 10:13:53.145206861 +0200
-@@ -209,7 +209,7 @@
+--- configure.ac.orig	2016-06-24 19:39:37.000000000 +0200
++++ configure.ac	2016-07-09 23:41:13.182018493 +0200
+@@ -289,7 +289,7 @@
  fi
  IRONMANCFLAGS=""
  if test -n "$GCC" -a "$lenient" = "no" ; then
@@ -9,4 +9,16 @@ Index: configure.ac
 +  IRONMANCFLAGS=""
  fi
  AC_SUBST(IRONMANCFLAGS)
+ 
+Index: stream_unix.c
+--- stream_unix.c.orig	2016-06-24 19:39:37.000000000 +0200
++++ stream_unix.c	2016-07-09 23:42:21.961009957 +0200
+@@ -83,7 +83,7 @@
+       return true;
+     }
+   }
+-#elif defined(LOCAL_PEERCRED)
++#elif defined(LOCAL_PEERCRED) && defined(SOL_LOCAL)
+   struct xucred cred;
+   socklen_t len = sizeof(cred);
  
