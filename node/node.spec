@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20160708
+Release:      20160709
 
 #   package options
-%option       with_icu   no
+%option       with_icu   yes
 
 #   list of sources
 Source0:      https://nodejs.org/download/release/v%{V_dist}/node-v%{V_dist}.tar.xz
