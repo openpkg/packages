@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dgraph_base  0.3
-%define       V_dgraph_snap  20160710
+%define       V_dgraph_base  0.4.0
+%define       V_dgraph_snap  20160711
 
 #   package information
 Name:         dgraph
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}
-Release:      20160710
+Release:      20160711
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dgraph/dgraph-%{V_dgraph_snap}.tar.xz
@@ -74,7 +74,7 @@ PreReq:       rocksdb
         export CGO_CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}"
         export CGO_LDFLAGS="%{l_ldflags}"
         cd $GOPATH/src/github.com/dgraph-io/dgraph
-        for cmd in dgraph dgraphassigner dgraphloader dlist merge; do
+        for cmd in dgraph dgraphassigner dgraphloader dgraphlist dgraphmerge; do
             go build -x -o $cmd cmd/$cmd/main.go
         done
     ) || exit $?
@@ -97,13 +97,9 @@ PreReq:       rocksdb
         src/github.com/dgraph-io/dgraph/dgraph \
         src/github.com/dgraph-io/dgraph/dgraphassigner \
         src/github.com/dgraph-io/dgraph/dgraphloader \
+        src/github.com/dgraph-io/dgraph/dgraphlist \
+        src/github.com/dgraph-io/dgraph/dgraphmerge \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
-    %{l_shtool} install -c -s -m 755 \
-        src/github.com/dgraph-io/dgraph/dlist \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/dgraphlist
-    %{l_shtool} install -c -s -m 755 \
-        src/github.com/dgraph-io/dgraph/merge \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/dgraphmerge
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
