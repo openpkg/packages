@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     2.8.9
-%define       V_tarball  2.8.9
+%define       V_opkg     3.0.2
+%define       V_tarball  3.0.2
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160516
+Release:      20160712
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -48,10 +48,10 @@ Source5:      arangomkdb.sh
 Patch0:       arangodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, bison
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, bison, python
 PreReq:       OpenPKG, openpkg >= 20160101, x509
-BuildPreReq:  readline, ncurses, openssl, icu, libexecinfo
-PreReq:       readline, ncurses, openssl, icu, libexecinfo
+BuildPreReq:  readline, ncurses, openssl, libexecinfo, boost
+PreReq:       readline, ncurses, openssl, libexecinfo, boost
 
 %description
     ArangoDB is a distributed database with four main features:
@@ -75,66 +75,93 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
     %patch -p0
 
 %build
-    #   do not use -ldl on non-Linux platforms
-    case "%{l_platform -t}" in
-        *-linux* ) ;;
-        * ) %{l_shtool} subst -e 's;-ldl;;g' configure m4/external.openssl ;;
-    esac
-
     #   patch sources
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
         3rdParty/V8-*/build/gyp/gyp
-    %{l_shtool} subst \
-        -e 's;-O3;-O2;g' \
-        -e 's; -g ; ;g' \
-        Makefile.in
+
+    #   remove binary symlinks (which point to not existing files anyway)
+    rm -rf js/node/node_modules/mocha/node_modules/.bin
+    rm -rf js/node/node_modules/jshint/node_modules/.bin
+    rm -rf js/node/node_modules/js-yaml/node_modules/.bin
+    rm -rf js/node/node_modules/.bin
 
     #   provide tools as it is too hard to pass the correct flags
     #   to all sub-directory build processes of ArangoDB
+    iflags="-I `pwd`/3rdParty/rocksdb/rocksdb/include"
+    iflags="$iflags -I `pwd`/3rdParty/snappy/google-snappy-*"
+    iflags="$iflags -I `pwd`/3rdParty/V8/V8-*/include"
+    iflags="$iflags -I `pwd`/3rdParty/V8/V8-*/third_party/icu/source/i18n"
+    iflags="$iflags -I `pwd`/3rdParty/libev/libev-*"
+    iflags="$iflags -I `pwd`/3rdParty/zlib/zlib-*"
+    lflags="-L `pwd`/build/3rdParty/rocksdb/rocksdb"
+    lflags="$lflags -L `pwd`/build/3rdParty/snappy/google-snappy-*"
+    lflags="$lflags -L `pwd`/build/3rdParty/V8/v8/*.release/obj.target/third_party/icu"
+    lflags="$lflags -L `pwd`/build/3rdParty/V8/v8/*.release/obj.target/tools/gyp"
+    lflags="$lflags -L `pwd`/build/3rdParty/libev"
+    lflags="$lflags -L `pwd`/build/3rdParty/zlib/zlib-*"
+    cflags="-std=gnu11 -Wno-sign-compare"
+    cflags="$cflags %{l_cflags -O}"
+    cflags="$cflags $iflags"
+    cflags="$cflags %{l_cppflags}"
+    cflags="$cflags $lflags"
+    cflags="$cflags %{l_ldflags}"
+    cxxflags="-std=gnu++14 -Wno-sign-compare"
+    cxxflags="$cxxflags -D_GLIBCXX_USE_C99"
+    cxxflags="$cxxflags %{l_cxxflags -O}"
+    cxxflags="$cxxflags $iflags"
+    cxxflags="$cxxflags %{l_cppflags}"
+    cxxflags="$cxxflags $lflags"
+    cxxflags="$cxxflags %{l_ldflags}"
     mkdir tool
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/cc -std=gnu11 %{l_cflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/cc $cflags \${1+\"\$@\"}"
     ) >tool/cc
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/c++ -D_GLIBCXX_USE_C99 -std=gnu++14 %{l_cxxflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/c++ $cxxflags \${1+\"\$@\"}"
     ) >tool/c++
     chmod a+x tool/*
     PATH=`pwd`/tool:$PATH
 
     #   configure program
-    CC="cc" \
-    CXX="c++" \
-    CFLAGS="" \
-    CXXFLAGS="" \
-    CPPFLAGS="" \
-    LDFLAGS="" \
-    LIBS="-lcrypto -lncurses -lexecinfo -lm" \
-    AUTOMAKE="true" \
-    AUTOCONF="true" \
-    ACLOCAL="true" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --with-readline=%{l_prefix} \
-        --with-openssl-inc=%{l_prefix}/include \
-        --with-openssl-lib=%{l_prefix}/lib \
-        --disable-all-in-one-etcd \
-        --enable-console \
-        --enable-logger
+    mkdir build
+    cd build
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_C_COMPILER="cc" \
+        -DCMAKE_C_FLAGS="%{l_cflags -O} %{l_cppflags}" \
+        -DCMAKE_CXX_COMPILER="c++" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DPYTHON_EXECUTABLE="%{l_prefix}/bin/python" \
+        -DOPENSSL_ROOT_DIR="%{l_prefix}" \
+        -DUSE_BACKTRACE=on \
+        -DUSE_FAILURE_TESTS=off \
+        -DUSE_MAINTAINER_MODE=off \
+        -DUSE_BOOST_UNITTESTS=off \
+        -DUSE_JEMALLOC=off \
+        -DUSE_TCMALLOC=off \
+        -DASM686=off \
+        -DAMD64=off \
+        ..
 
     #   build program
     %{l_make} %{l_mflags -O}
 
 %install
     #   install program
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    (   cd build
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 
     #   post-adjust installation
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/*     >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/lib   >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/log   >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/db    >/dev/null 2>&1 || true
 
     #   install default configuration
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/arangodb/*
@@ -195,7 +222,7 @@ PreReq:       readline, ncurses, openssl, icu, libexecinfo
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc arangodb start"
           echo "...you should immediately set the \"root\" password on database \"_system\":"
           echo "    \$ echo 'require(\"@arangodb/users\").update(\"root\", \"<root-pw>\");' | \\%{l_nil}"
-          echo "      $RPM_INSTALL_PREFIX/bin/arangosh --server.disable-authentication true"
+          echo "      $RPM_INSTALL_PREFIX/bin/arangosh --server.authentication false"
           echo "You can then create a custom database with:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/arangomkdb <database> <username> <password>"
           echo "Then you can connect to the custom database with:"
