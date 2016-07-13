@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2016-06-05 11:22:31.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2016-06-05 11:26:07.175407952 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2016-07-13 15:40:23.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2016-07-13 15:45:01.402306706 +0200
 @@ -33,7 +33,7 @@
  PACKAGES  := $$(go list ./...| grep -vE 'vendor')
  
@@ -23,7 +23,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  TEMP_FILE = temp_parser_file
  
  parser:
--	go get github.com/qiuyesuifeng/goyacc
+-	go get github.com/pingcap/goyacc
 -	go get github.com/qiuyesuifeng/golex
  	$(GOYACC) -o /dev/null -xegen $(TEMP_FILE) parser/parser.y
  	$(GOYACC) -o parser/parser.go -xe $(TEMP_FILE) parser/parser.y 2>&1 | egrep "(shift|reduce)/reduce" | awk '{print} END {if (NR > 0) {print "Find conflict in parser.y. Please check y.output for more information."; system("rm -f $(TEMP_FILE)"); exit 1;}}'

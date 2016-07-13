@@ -24,7 +24,7 @@
 #   package information
 %define       V_tidb_opkg  0.5a
 %define       V_tidb_base  0.5-alpha
-%define       V_tidb_snap  20160627
+%define       V_tidb_snap  20160713
 
 #   package information
 Name:         tidb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_tidb_opkg}
-Release:      20160627
+Release:      20160713
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tidb/tidb-%{V_tidb_snap}.tar.xz
@@ -74,8 +74,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   build program
-    (   export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/pingcap/tidb
+    export GOPATH=`pwd`
+    (   cd $GOPATH/src/github.com/pingcap/goyacc
+        go build -x -o goyacc main.go
+    ) || exit $?
+    (   cd $GOPATH/src/github.com/qiuyesuifeng/golex
+        go build -x -o golex *.go
+    ) || exit $?
+    PATH=$GOPATH/src/github.com/pingcap/goyacc:$GOPATH/src/github.com/qiuyesuifeng/golex:$PATH
+    (   cd $GOPATH/src/github.com/pingcap/tidb
         %{l_make} %{l_mflags}
         %{l_make} %{l_mflags} interpreter
         %{l_make} %{l_mflags} server
