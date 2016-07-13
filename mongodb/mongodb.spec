@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      AGPL
-Version:      3.2.7
-Release:      20160607
+Version:      3.2.8
+Release:      20160713
 
 #   package options
 %option       with_ssl  no
