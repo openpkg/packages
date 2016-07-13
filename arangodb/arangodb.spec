@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160712
+Release:      20160713
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -245,10 +245,11 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} arangodb stop 2>/dev/null
-        rm -f  $RPM_INSTALL_PREFIX/etc/arangodb/*.pem >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/run/* >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/log/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/arangodb/db/*  >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/arangodb/*.pem  >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/run/*  >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/arangodb/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/arangodb/db/*   >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/arangodb/apps/* >/dev/null 2>&1 || true
     fi
     exit 0
 
