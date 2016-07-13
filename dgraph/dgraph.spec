@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dgraph_base  0.4.0
-%define       V_dgraph_snap  20160711
+%define       V_dgraph_base  0.4.2
+%define       V_dgraph_snap  20160713
 
 #   package information
 Name:         dgraph
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}
-Release:      20160711
+Release:      20160713
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dgraph/dgraph-%{V_dgraph_snap}.tar.xz
