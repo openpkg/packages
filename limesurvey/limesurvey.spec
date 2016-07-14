@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 2.50
-%define       V_dist 250plus-build160620
+%define       V_dist 250plus-build160715
 
 #   package information
 Name:         limesurvey
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160620
+Release:      20160714
 
 #   package options
 %option       with_pgsql   yes
