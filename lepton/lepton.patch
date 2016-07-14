@@ -1,0 +1,108 @@
+Index: Makefile.am
+--- Makefile.am.orig	2016-07-14 06:18:24.000000000 +0200
++++ Makefile.am	2016-07-14 21:25:01.222114526 +0200
+@@ -1,12 +1,12 @@
+ includes = -I$(srcdir)/dependencies/xz/src/liblzma/api -I$(srcdir)/src/vp8/util -I$(srcdir)/src/vp8/model -I$(srcdir)/src/vp8/decoder -I$(srcdir)/src/vp8/encoder -I$(srcdir)/dependencies -I$(srcdir)/dependencies -I$(srcdir)/dependencies/xz/src/liblzma/common -I$(srcdir)/dependencies/xz/src/common -I$(srcdir)/dependencies/xz/src/liblzma/lzma -I$(srcdir)/dependencies/xz/src/liblzma/lz -I$(srcdir)/dependencies/xz/src/liblzma/check -I$(srcdir)/dependencies/xz/src/liblzma/rangecoder -I$(srcdir)/dependencies/xz/src/liblzma/api -I$(srcdir)/dependencies/xz/src/liblzma/simple -I$(srcdir)/dependencies/xz/src/liblzma/delta -I$(srcdir)/dependencies/xz/src/liblzma
+ 
+-AM_CXXFLAGS = $(CXX11_FLAGS) $(PICKY_CXXFLAGS) $(ARCH_FLAGS) $(SANITIZE_FLAGS) $(NODEBUG_CXXFLAGS) -DGIT_REVISION=\"$(shell git describe --dirty --always)\" $(includes)
++AM_CXXFLAGS = $(CXX11_FLAGS) $(PICKY_CXXFLAGS) $(ARCH_FLAGS) $(SANITIZE_FLAGS) $(NODEBUG_CXXFLAGS) -DGIT_REVISION=\"0000\" $(includes)
+ 
+ AM_CFLAGS = $(C99_FLAGS) $(PICKY_CFLAGS) $(ARCH_FLAGS) $(SANITIZE_FLAGS) $(NODEBUG_CXXFLAGS)
+ 
+-noinst_LIBRARIES = liblocalzlib.a libtestdriver.a liblocalmd5.a
++noinst_LIBRARIES = liblocalzlib.a liblocalmd5.a
+ 
+-bin_PROGRAMS = lepton test_suite/test_invariants
++bin_PROGRAMS = lepton
+ 
+ lepton_LDADD = liblocalmd5.a liblocalzlib.a -lpthread
+ 
+Index: configure.ac
+--- configure.ac.orig	2016-07-14 06:18:24.000000000 +0200
++++ configure.ac	2016-07-14 21:25:01.222114526 +0200
+@@ -14,10 +14,10 @@
+ AC_SUBST([C99_FLAGS])
+ 
+ # Add picky flags
+-PICKY_CFLAGS="-pedantic -Wall -Wextra -Wno-write-strings -Wno-unused-parameter"
++PICKY_CFLAGS="-Wno-write-strings -Wno-unused-parameter"
+ AC_SUBST([PICKY_CFLAGS])
+ 
+-PICKY_CXXFLAGS="-pedantic -Wall -Wextra -Wno-write-strings -Wno-unused-parameter -fno-exceptions -fno-rtti"
++PICKY_CXXFLAGS="-Wno-write-strings -Wno-unused-parameter -fno-exceptions -fno-rtti"
+ AC_SUBST([PICKY_CXXFLAGS])
+ 
+ # Add -DNDEBUG by default
+Index: src/lepton/fork_serve.cc
+--- src/lepton/fork_serve.cc.orig	2016-07-14 06:18:24.000000000 +0200
++++ src/lepton/fork_serve.cc	2016-07-14 21:25:53.522081421 +0200
+@@ -10,7 +10,7 @@
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <algorithm>
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__FreeBSD__)
+ #include <wait.h>
+ #else
+ #include <sys/wait.h>
+Index: src/lepton/socket_serve.cc
+--- src/lepton/socket_serve.cc.orig	2016-07-14 06:18:24.000000000 +0200
++++ src/lepton/socket_serve.cc	2016-07-14 21:27:04.292074744 +0200
+@@ -11,7 +11,7 @@
+ #include <algorithm>
+ #include <netinet/in.h>
+ #include <sys/time.h>
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__FreeBSD__)
+ #include <sys/signalfd.h>
+ #include <wait.h>
+ #else
+@@ -127,7 +127,7 @@
+ 
+ int make_sigchld_fd() {
+     int fd = -1;
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__FreeBSD__)
+     sigset_t sigset;
+     int err = sigemptyset(&sigset);
+     always_assert(err == 0);
+@@ -233,7 +233,7 @@
+             if (fds[i].revents & POLLIN) {
+                 fds[i].revents = 0;
+                 if (fds[i].fd == sigchild_fd) {
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__FreeBSD__)
+                     struct signalfd_siginfo info;
+                     ssize_t ignore = read(fds[i].fd, &info, sizeof(info));
+                     (void)ignore;
+Index: src/vp8/model/jpeg_meta.hh
+--- src/vp8/model/jpeg_meta.hh.orig	2016-07-14 06:18:24.000000000 +0200
++++ src/vp8/model/jpeg_meta.hh	2016-07-14 21:25:01.222114526 +0200
+@@ -5,9 +5,13 @@
+ #include <type_traits>
+ #ifndef __APPLE__
+ #ifndef _WIN32
++#ifdef __FreeBSD__
++#include <sys/endian.h>
++#else
+ #include <endian.h>
+ #endif
+ #endif
++#endif
+ static const unsigned char zigzag[] =
+ {
+ 	 0,  1,  5,  6, 14, 15, 27, 28,
+Index: src/vp8/util/vpx_config.hh
+--- src/vp8/util/vpx_config.hh.orig	2016-07-14 06:18:24.000000000 +0200
++++ src/vp8/util/vpx_config.hh	2016-07-14 21:25:01.222114526 +0200
+@@ -44,6 +44,10 @@
+ #ifndef _BSD_SOURCE
+ #define _BSD_SOURCE       /* See feature_test_macros(7) */
+ #endif
++#ifdef __FreeBSD__
++#include <sys/endian.h>
++#else
+ #include <endian.h>
+ #endif
+ #endif
++#endif
