@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        PGP
 License:      GPL
-Version:      2.1.13
-Release:      20160617
+Version:      2.1.14
+Release:      20160714
 
 #   package options
 %option       with_setuid yes
@@ -46,8 +46,8 @@ Patch0:       gnupg.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
 PreReq:       OpenPKG, openpkg >= 20160101, pinentry
-BuildPreReq:  gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 2.0.0, gpg-error >= 1.11
-PreReq:       gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 2.0.0, gpg-error >= 1.11
+BuildPreReq:  gcrypt >= 1.2.3, libksba >= 1.3.4, libassuan >= 2.0.0, gpg-error >= 1.11
+PreReq:       gcrypt >= 1.2.3, libksba >= 1.3.4, libassuan >= 2.0.0, gpg-error >= 1.11
 BuildPreReq:  zlib, bzip2, readline, npth, libiconv
 PreReq:       zlib, bzip2, readline, npth, libiconv
 %if "%{with_curl}" == "yes"
