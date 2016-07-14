@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      LGPL
-Version:      15.14.1
-Release:      20160401
+Version:      16.02
+Release:      20160714
 
 #   list of sources
 Source0:      http://download.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
