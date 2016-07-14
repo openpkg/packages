@@ -9,28 +9,3 @@ Index: configure
  int
  main ()
  {
-Index: libguile/__scm.h
---- libguile/__scm.h.orig	2011-02-13 14:50:36.000000000 +0100
-+++ libguile/__scm.h	2011-02-16 13:29:29.000000000 +0100
-@@ -491,7 +491,8 @@
-  * that all the state of the process is contained in the stack.
-  */
- 
--#if defined (sparc) || defined (__sparc__) || defined (__sparc)
-+#if (defined (sparc) || defined (__sparc__) || defined (__sparc)) && \
-+    (!defined(__FreeBSD__))
- # define SCM_FLUSH_REGISTER_WINDOWS asm("ta 3")
- #else
- # define SCM_FLUSH_REGISTER_WINDOWS /* empty */
-Index: libguile/filesys.c
---- libguile/filesys.c.orig	2011-01-29 22:29:06.000000000 +0100
-+++ libguile/filesys.c	2011-02-16 13:29:29.000000000 +0100
-@@ -827,7 +827,7 @@
-   if (!SCM_DIR_OPEN_P (port))
-     SCM_MISC_ERROR ("Directory ~S is not open.", scm_list_1 (port));
- 
--#if HAVE_READDIR_R
-+#if defined(HAVE_READDIR_R) && defined(__linux__)
-   /* As noted in the glibc manual, on various systems (such as Solaris) the
-      d_name[] field is only 1 char and you're expected to size the dirent
-      buffer for readdir_r based on NAME_MAX.  The SCM_MAX expressions below
