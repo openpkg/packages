@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      Public Domain
-Version:      0.9
-Release:      20150624
+Version:      0.9.1
+Release:      20160715
 
 #   list of sources
 Source0:      https://github.com/wryun/es-shell/archive/v%{version}.tar.gz
