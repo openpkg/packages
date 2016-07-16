@@ -25,7 +25,7 @@
 %define       V_opkg        2.3.4
 %define       V_dist        2.3.4
 %define       V_httpbasic   1.5.1
-%define       V_sql         2.3.3.0
+%define       V_sql         2.3.4.0
 %define       V_dejavu      0.7.1
 
 #   package information
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160707
+Release:      20160716
 
 #   list of sources
 Source0:      https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/%{V_dist}/elasticsearch-%{V_dist}.tar.gz
