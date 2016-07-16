@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      20160619
-Release:      20160622
+Version:      20160713
+Release:      20160716
 
 #   list of sources
 Source0:      http://dl.google.com/closure-compiler/compiler-%{version}.tar.gz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
         %{SOURCE closurecompiler.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/closure-compiler
     %{l_shtool} install -c -m 644 \
-        compiler.jar \
+        closure-compiler-*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/closurecompiler/compiler.jar
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
