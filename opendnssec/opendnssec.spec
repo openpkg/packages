@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0.0.1
+%define       V_dist 2.0.0-1
+
 #   package information
 Name:         opendnssec
 Summary:      DNSSEC
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD/MIT
-Version:      2.0.0
-Release:      20160707
+Version:      %{V_opkg}
+Release:      20160716
 
 #   list of sources
-Source0:      http://dist.opendnssec.org/source/opendnssec-%{version}.tar.gz
+Source0:      http://dist.opendnssec.org/source/opendnssec-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
@@ -51,13 +55,13 @@ PreReq:       ldns, openssl, libxml, softhsm
 
 %track
     prog opendnssec = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.opendnssec.org/download/
         regex     = opendnssec-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n opendnssec-%{V_dist}
 
 %build
     CC="%{l_cc}" \
