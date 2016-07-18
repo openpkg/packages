@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.0
-%define       V_snap 20160714
+%define       V_opkg 1.1
+%define       V_snap 20160718
 
 #   package information
 Name:         lepton
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160714
+Release:      20160718
 
 #   list of sources
 Source0:      https://github.com/dropbox/lepton/archive/%{version}.tar.gz
@@ -63,6 +63,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;BSD;__FreeBSD__;' \
+        src/io/DecoderPlatform.hh \
+        src/io/seccomp-bpf.hh \
+        src/lepton/fork_serve.cc \
+        src/lepton/jpgcoder.cc \
+        src/lepton/socket_serve.cc \
+        src/vp8/model/jpeg_meta.hh \
+        src/vp8/util/vpx_config.hh
     autoreconf -fi
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
