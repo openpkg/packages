@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg 1.1
+%define       V_opkg 1.2.1
 %define       V_snap 20160718
 
 #   package information
