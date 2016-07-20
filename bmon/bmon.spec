@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT/BSD
-Version:      3.8
-Release:      20150904
+Version:      3.9
+Release:      20160720
 
 #   list of sources
 Source0:      https://github.com/tgraf/bmon/releases/download/v%{version}/bmon-%{version}.tar.gz
