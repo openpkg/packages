@@ -1,6 +1,6 @@
 Index: crossbar/controller/node.py
---- crossbar/controller/node.py.orig	2016-05-26 22:51:19.000000000 +0200
-+++ crossbar/controller/node.py	2016-05-27 09:01:18.152583369 +0200
+--- crossbar/controller/node.py.orig	2016-07-21 23:58:39.000000000 +0200
++++ crossbar/controller/node.py	2016-07-22 17:58:31.732586637 +0200
 @@ -577,14 +577,6 @@
          try:
              yield self._startup(self._config)
@@ -17,25 +17,25 @@ Index: crossbar/controller/node.py
              panic = True
              self.log.error("{msg}", msg=e.error_message())
 Index: requirements-in.txt
---- requirements-in.txt.orig	2016-05-26 22:51:19.000000000 +0200
-+++ requirements-in.txt	2016-05-27 09:01:18.152583369 +0200
+--- requirements-in.txt.orig	2016-07-22 17:58:31.732586000 +0200
++++ requirements-in.txt	2016-07-22 18:09:21.253152519 +0200
 @@ -10,7 +10,6 @@
- Pygments>=2.0.2
+ Pygments>=2.1.3
  PyYAML>=3.11
  shutilwhich>=1.1.0
--sdnotify>=0.3.0
- psutil>=3.2.1
- lmdb>=0.88
+-sdnotify>=0.3.1
+ psutil>=4.3.0
+ lmdb>=0.89
  u-msgpack-python>=2.1
 Index: requirements.txt
---- requirements.txt.orig	2016-05-27 09:01:18.152583000 +0200
-+++ requirements.txt	2016-05-27 09:01:32.271420609 +0200
-@@ -65,8 +65,6 @@
+--- requirements.txt.orig	2016-07-22 17:58:31.732586000 +0200
++++ requirements.txt	2016-07-22 18:09:10.052168735 +0200
+@@ -76,8 +76,6 @@
      --hash=sha256:19bb3ac350ef878dda84a62d37c7d5c17a137386dde9c2ce7249c7a21d7f6ac9
  shutilwhich==1.1.0 \
      --hash=sha256:db1f39c6461e42f630fa617bb8c79090f7711c9ca493e615e43d0610ecb64dc6
--sdnotify==0.3.0 \
--    --hash=sha256:55fcaffb239f392ecf5b2211ef65f858b8fbbc857be8ca2b6f27b011db9c2ce6
- psutil==4.2.0 \
-     --hash=sha256:19f6c8bd30d7827ce4d4bbcfe23fe7158fea3d72f59505850c5afa12985184bb \
-     --hash=sha256:92bc2351bb4bc7672b3d0e251a449ac2234bbe4fac11f708614bdc0a8ebffe3b \
+-sdnotify==0.3.1 \
+-    --hash=sha256:e69220d4f6cbb02130f43f929350a80cf51033fde47dcb056fbda71e2dff2d5a
+ psutil==4.3.0 \
+     --hash=sha256:99c2ab6c8f0d60e0c86775f8e5844e266af48cc1d9ecd1be209cd407a3e9c9a1 \
+     --hash=sha256:a91474d34bf1bc86a0d95e2c198a70723208f9dc9e50258c2060a1bab3796f81 \
