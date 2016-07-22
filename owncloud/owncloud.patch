@@ -1,6 +1,6 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2015-10-19 15:21:54.000000000 +0200
-+++ owncloud/config/config.sample.php	2015-10-20 20:41:59.535661843 +0200
+--- owncloud/config/config.sample.php.orig	2016-07-20 11:15:02.000000000 +0200
++++ owncloud/config/config.sample.php	2016-07-22 19:09:39.152727954 +0200
 @@ -71,7 +71,7 @@
   * directory. The SQLite database is also stored here, when you use SQLite.
   * (SQLite is not available in ownCloud Enterprise Edition)
@@ -10,7 +10,7 @@ Index: owncloud/config/config.sample.php
  
  /**
   * The current version number of your ownCloud installation. This is set up
-@@ -644,7 +644,7 @@
+@@ -683,7 +683,7 @@
   */
  'apps_paths' => array(
  	array(
@@ -19,12 +19,12 @@ Index: owncloud/config/config.sample.php
  		'url' => '/apps',
  		'writable' => true,
  	),
-@@ -953,7 +953,7 @@
-  * encryption in MySQL.
+@@ -1056,7 +1056,7 @@
+  * encryption in MySQL or specify a custom wait timeout on a cheap hoster.
   */
  'dbdriveroptions' => array(
 -	PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem',
 +    /* PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem', */
+ 	PDO::MYSQL_ATTR_INIT_COMMAND => 'SET wait_timeout = 28800'
  ),
  
- /**
