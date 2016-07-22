@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      0.1.17
-Release:      20160714
+Version:      0.1.18
+Release:      20160722
 
 #   list of sources
 Source0:      http://piumarta.com/software/peg/peg-%{version}.tar.gz
