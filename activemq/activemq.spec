@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      Apache
-Version:      5.13.3
-Release:      20160503
+Version:      5.13.4
+Release:      20160722
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
