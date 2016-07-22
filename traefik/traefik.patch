@@ -1,7 +1,14 @@
 Index: src/github.com/containous/traefik/script/binary
---- src/github.com/containous/traefik/script/binary.orig	2016-07-06 20:23:12.000000000 +0200
-+++ src/github.com/containous/traefik/script/binary	2016-07-06 20:26:41.660963664 +0200
-@@ -14,7 +14,7 @@
+--- src/github.com/containous/traefik/script/binary.orig	2016-07-22 19:22:37.000000000 +0200
++++ src/github.com/containous/traefik/script/binary	2016-07-22 19:25:12.952103014 +0200
+@@ -8,13 +8,13 @@
+ 
+ rm -f dist/traefik
+ 
+-FLAGS=""
++FLAGS="-x"
+ if [ -n "$VERBOSE" ]; then
+     FLAGS="${FLAGS} -v"
  fi
  
  if [ -z "$VERSION" ]; then
@@ -10,9 +17,3 @@ Index: src/github.com/containous/traefik/script/binary
  fi
  
  if [ -z "$CODENAME" ]; then
-@@ -26,4 +26,4 @@
- fi
- 
- # Build binaries
--CGO_ENABLED=0 GOGC=off go build $FLAGS -ldflags "-s -w -X main.Version=$VERSION -X main.Codename=$CODENAME -X main.BuildDate=$DATE" -a -installsuffix nocgo -o dist/traefik .
-+CGO_ENABLED=0 GOGC=off go build -x $FLAGS -ldflags "-s -w -X main.Version=$VERSION -X main.Codename=$CODENAME -X main.BuildDate=$DATE" -a -installsuffix nocgo -o dist/traefik .
