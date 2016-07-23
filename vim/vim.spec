@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  2096
+%define       V_pl  2097
 
 #   package information
 Name:         vim
@@ -2150,6 +2150,7 @@ Patch2193:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2093
 Patch2194:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2094
 Patch2195:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2095
 Patch2196:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2096
+Patch2197:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2097
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
