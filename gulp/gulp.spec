@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_gulp      3.9.1
-%define       V_gulp_snap 20160625
+%define       V_gulp_snap 20160724
 
 #   package information
 Name:         gulp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_gulp}
-Release:      20160625
+Release:      20160724
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gulp/gulp-%{V_gulp}-%{V_gulp_snap}.tar.gz
