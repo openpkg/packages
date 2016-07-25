@@ -84,6 +84,7 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms
         --enable-xpdf-headers \
         --disable-gtk-doc \
         --disable-poppler-qt4 \
+        --disable-nss \
         --enable-cms \
         --enable-utils \
         --enable-compile-warnings=no \
