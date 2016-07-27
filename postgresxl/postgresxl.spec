@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresxl      9.5r1.1
-%define       V_postgresxl_dist 9.5r1.1
-%define       V_postgresxl_dir  9.5r1.1
+%define       V_postgresxl      9.5r1.2
+%define       V_postgresxl_dist 9.5r1.2
+%define       V_postgresxl_dir  9.5r1.2
 
 #   package information
 Name:         postgresxl
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_postgresxl}
-Release:      20160626
+Release:      20160727
 
 #   package options
 %option       with_server       yes
