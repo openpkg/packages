@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_acmetool_base  0.0.54
-%define       V_acmetool_snap  20160725
+%define       V_acmetool_snap  20160727
 
 #   package information
 Name:         acmetool
@@ -36,17 +36,18 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_acmetool_base}
-Release:      20160725
+Release:      20160727
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
 Source1:      acmetool-apache.conf
 Source2:      acmetool-nginx.conf
 Source3:      acmetool-responses.yaml
-Source4:      acmetool-hook.sh
-Source5:      acmetool-sudoers.txt
-Source6:      acmetool.c
-Source7:      rc.acmetool
+Source4:      acmetool-hook-std.sh
+Source5:      acmetool-hook-usr.sh
+Source6:      acmetool-sudoers.txt
+Source7:      acmetool.c
+Source8:      rc.acmetool
 Patch0:       acmetool.patch
 
 #   build information
@@ -123,8 +124,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, sudo, x509
 
     #   install hook script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE acmetool-hook.sh} \
+        %{SOURCE acmetool-hook-std.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool/hook/life-updated
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE acmetool-hook-usr.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/acmetool/hook.sh
 
     #   install sudo(8) configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
