@@ -1,27 +1,27 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2016-03-11 21:35:19.000000000 +0100
-+++ src/Makefile.in	2016-05-16 13:45:16.561524281 +0200
-@@ -1799,7 +1799,7 @@
- # 'inttypes.h'.  Since other libraries may also import this header, it must
- # be globally defined so that PicoJson has access to the macros, regardless
- # of the order of inclusion.
+--- src/Makefile.in.orig	2016-07-23 07:24:12.000000000 +0200
++++ src/Makefile.in	2016-07-27 20:49:02.932128878 +0200
+@@ -1988,7 +1988,7 @@
+ # of libmesos will still take a hard dependency on SASL, while Windows builds
+ # won't. Currently, the dependency is still assumed throughout the tests,
+ # though the plan is to remove this hard dependency as well. See MESOS-5450.
 -MESOS_CPPFLAGS = $(AM_CPPFLAGS) -Wall -Werror -DLIBDIR=\"$(libdir)\" \
 +MESOS_CPPFLAGS = $(AM_CPPFLAGS) -DLIBDIR=\"$(libdir)\" \
  	-DPKGLIBEXECDIR=\"$(pkglibexecdir)\" \
  	-DPKGDATADIR=\"$(pkgdatadir)\" \
  	-DPKGMODULEDIR=\"$(pkgmoduledir)\" -I$(top_srcdir)/include \
-@@ -2372,7 +2372,7 @@
- 
+@@ -2744,7 +2744,7 @@
  # Add the convenience library.
- libmesos_la_LIBADD = libmesos_no_3rdparty.la -lsvn_subr-1 \
--	-lsvn_delta-1 -lapr-1 ../$(LIBPROCESS)/libprocess.la \
-+	-lsvn_delta-1 -lapr ../$(LIBPROCESS)/libprocess.la \
- 	$(am__append_10) $(am__append_11) $(am__append_13) \
- 	$(am__append_14) $(am__append_16) $(am__append_17) \
- 	$(am__append_19) $(am__append_20) $(am__append_24)
+ libmesos_la_LIBADD = libmesos_no_3rdparty.la $(LIB_GLOG) \
+ 	$(LIB_LEVELDB) $(LIB_PROCESS) $(LIB_PROTOBUF) $(LIB_ZOOKEEPER) \
+-	-lsvn_subr-1 -lsvn_delta-1 -lapr-1 $(am__append_23)
++	-lsvn_subr-1 -lsvn_delta-1 -lapr $(am__append_23)
+ mesos_agent_SOURCES = slave/main.cpp
+ mesos_agent_CPPFLAGS = $(MESOS_CPPFLAGS)
+ mesos_agent_LDADD = libmesos.la $(LDADD)
 Index: src/common/values.cpp
---- src/common/values.cpp.orig	2016-03-11 21:34:55.000000000 +0100
-+++ src/common/values.cpp	2016-05-16 11:43:43.201716121 +0200
+--- src/common/values.cpp.orig	2016-07-23 07:23:58.000000000 +0200
++++ src/common/values.cpp	2016-07-27 20:49:02.932128878 +0200
 @@ -52,7 +52,7 @@
  
  static long long convertToFixed(double floatValue)
@@ -31,9 +31,20 @@ Index: src/common/values.cpp
  }
  
  
+Index: src/slave/containerizer/mesos/provisioner/provisioner.cpp
+--- src/slave/containerizer/mesos/provisioner/provisioner.cpp.orig	2016-07-23 07:23:58.000000000 +0200
++++ src/slave/containerizer/mesos/provisioner/provisioner.cpp	2016-07-27 23:32:18.574793448 +0200
+@@ -15,6 +15,7 @@
+ // limitations under the License.
+ 
+ #ifndef __WINDOWS__
++#include <sys/types.h>
+ #include <fts.h>
+ #endif // __WINDOWS__
+ 
 Index: src/v1/values.cpp
---- src/v1/values.cpp.orig	2016-03-11 21:34:56.000000000 +0100
-+++ src/v1/values.cpp	2016-05-16 12:46:50.932623401 +0200
+--- src/v1/values.cpp.orig	2016-07-23 07:23:58.000000000 +0200
++++ src/v1/values.cpp	2016-07-27 20:49:02.942087755 +0200
 @@ -53,7 +53,7 @@
  
  static long long convertToFixed(double floatValue)
