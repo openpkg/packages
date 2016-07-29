@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2016-05-09 22:43:05.000000000 +0200
-+++ Makefile	2016-07-07 15:07:44.020994685 +0200
+--- Makefile.orig	2016-06-10 02:53:03.000000000 +0200
++++ Makefile	2016-07-27 20:34:39.822152261 +0200
 @@ -138,13 +138,7 @@
  include make_config.mk
  CLEAN_FILES += make_config.mk
@@ -15,18 +15,18 @@ Index: Makefile
  
  ifeq ($(PLATFORM), OS_SOLARIS)
  	PLATFORM_CXXFLAGS += -D _GLIBCXX_USE_C99
-@@ -458,7 +452,7 @@
- 	analyze tools
+@@ -466,7 +460,7 @@
+ 	analyze tools tools_lib
  
  
--all: $(LIBRARY) $(BENCHMARKS) tools $(TESTS)
+-all: $(LIBRARY) $(BENCHMARKS) tools tools_lib test_libs $(TESTS)
 +all: $(LIBRARY)
  
  static_lib: $(LIBRARY)
  
 Index: build_tools/build_detect_platform
---- build_tools/build_detect_platform.orig	2016-05-09 22:43:05.000000000 +0200
-+++ build_tools/build_detect_platform	2016-07-07 15:07:44.020994685 +0200
+--- build_tools/build_detect_platform.orig	2016-06-10 02:53:03.000000000 +0200
++++ build_tools/build_detect_platform	2016-07-27 20:34:39.822152261 +0200
 @@ -240,78 +240,6 @@
        fi
      fi
@@ -107,9 +107,9 @@ Index: build_tools/build_detect_platform
      $CXX $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
        #include <malloc.h>
 Index: build_tools/fbcode_config.sh
---- build_tools/fbcode_config.sh.orig	2016-05-09 22:43:05.000000000 +0200
-+++ build_tools/fbcode_config.sh	2016-07-07 15:07:44.020994685 +0200
-@@ -126,7 +126,7 @@
+--- build_tools/fbcode_config.sh.orig	2016-06-10 02:53:03.000000000 +0200
++++ build_tools/fbcode_config.sh	2016-07-27 20:34:39.822152261 +0200
+@@ -127,7 +127,7 @@
  EXEC_LDFLAGS+=" $LIBUNWIND"
  EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
  
@@ -119,8 +119,8 @@ Index: build_tools/fbcode_config.sh
  EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
  
 Index: port/port_posix.h
---- port/port_posix.h.orig	2016-05-09 22:43:05.000000000 +0200
-+++ port/port_posix.h	2016-07-07 15:07:44.020994685 +0200
+--- port/port_posix.h.orig	2016-06-10 02:53:03.000000000 +0200
++++ port/port_posix.h	2016-07-27 20:34:39.822152261 +0200
 @@ -27,7 +27,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -140,18 +140,18 @@ Index: port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: tools/ldb_cmd.cc
---- tools/ldb_cmd.cc.orig	2016-05-09 22:43:05.000000000 +0200
-+++ tools/ldb_cmd.cc	2016-07-07 15:07:44.020994685 +0200
-@@ -213,7 +213,7 @@
-   map<string, string>::const_iterator itr = option_map_.find(option);
+--- tools/ldb_cmd.cc.orig	2016-06-10 02:53:03.000000000 +0200
++++ tools/ldb_cmd.cc	2016-07-27 20:34:39.822152261 +0200
+@@ -409,7 +409,7 @@
+       option_map_.find(option);
    if (itr != option_map_.end()) {
      try {
 -#if defined(CYGWIN)
 +#if 1
        value = strtol(itr->second.c_str(), 0, 10);
  #else
-       value = stoi(itr->second);
-@@ -974,7 +974,7 @@
+       value = std::stoi(itr->second);
+@@ -1279,7 +1279,7 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -159,8 +159,8 @@ Index: tools/ldb_cmd.cc
 +#if 1
        max_keys_ = strtol(itr->second.c_str(), 0, 10);
  #else
-       max_keys_ = stoi(itr->second);
-@@ -1870,7 +1870,7 @@
+       max_keys_ = std::stoi(itr->second);
+@@ -2183,7 +2183,7 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -168,10 +168,10 @@ Index: tools/ldb_cmd.cc
 +#if 1
        max_keys_scanned_ = strtol(itr->second.c_str(), 0, 10);
  #else
-       max_keys_scanned_ = stoi(itr->second);
+       max_keys_scanned_ = std::stoi(itr->second);
 Index: util/env_posix.cc
---- util/env_posix.cc.orig	2016-05-09 22:43:05.000000000 +0200
-+++ util/env_posix.cc	2016-07-07 15:07:44.020994685 +0200
+--- util/env_posix.cc.orig	2016-06-10 02:53:03.000000000 +0200
++++ util/env_posix.cc	2016-07-27 20:34:39.822152261 +0200
 @@ -52,6 +52,11 @@
  #include "util/thread_local.h"
  #include "util/thread_status_updater.h"
@@ -184,32 +184,9 @@ Index: util/env_posix.cc
  #if !defined(TMPFS_MAGIC)
  #define TMPFS_MAGIC 0x01021994
  #endif
-Index: util/options_builder.cc
---- util/options_builder.cc.orig	2016-05-09 22:43:05.000000000 +0200
-+++ util/options_builder.cc	2016-07-07 15:07:44.020994685 +0200
-@@ -26,7 +26,7 @@
-   // Otherwise, calculate a score based on threshold and expected value of
-   // two styles, weighing reads 4X important than writes.
-   int expected_levels = static_cast<int>(ceil(
--      std::log(target_db_size / write_buffer_size) / std::log(kBytesForLevelMultiplier)));
-+      log(target_db_size / write_buffer_size) / log(kBytesForLevelMultiplier)));
- 
-   int expected_max_files_universal =
-       static_cast<int>(ceil(log2(target_db_size / write_buffer_size)));
-@@ -117,8 +117,8 @@
-                       int write_amplification_threshold,
-                       uint64_t target_db_size, Options* options) {
-   int expected_levels_one_level0_file =
--      static_cast<int>(ceil(std::log(target_db_size / options->write_buffer_size) /
--                            std::log(kBytesForLevelMultiplier)));
-+      static_cast<int>(ceil(log(target_db_size / options->write_buffer_size) /
-+                            log(kBytesForLevelMultiplier)));
- 
-   int level0_stop_writes_trigger =
-       read_amplification_threshold - expected_levels_one_level0_file;
 Index: util/options_helper.cc
---- util/options_helper.cc.orig	2016-05-09 22:43:05.000000000 +0200
-+++ util/options_helper.cc	2016-07-07 15:07:44.020994685 +0200
+--- util/options_helper.cc.orig	2016-06-10 02:53:03.000000000 +0200
++++ util/options_helper.cc	2016-07-27 20:34:39.822152261 +0200
 @@ -160,7 +160,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -238,8 +215,8 @@ Index: util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: util/string_util.h
---- util/string_util.h.orig	2016-05-09 22:43:05.000000000 +0200
-+++ util/string_util.h	2016-07-07 15:07:44.020994685 +0200
+--- util/string_util.h.orig	2016-06-10 02:53:03.000000000 +0200
++++ util/string_util.h	2016-07-27 20:34:39.822152261 +0200
 @@ -16,7 +16,7 @@
  
  template <typename T>
@@ -249,20 +226,9 @@ Index: util/string_util.h
    return std::to_string(value);
  #else
    // Andorid or cygwin doesn't support all of C++11, std::to_string() being
-Index: util/thread_posix.cc
---- util/thread_posix.cc.orig	2016-05-09 22:43:05.000000000 +0200
-+++ util/thread_posix.cc	2016-07-07 15:07:44.020994685 +0200
-@@ -10,6 +10,7 @@
- #include "util/thread_posix.h"
- #include <atomic>
- #include <unistd.h>
-+#include <stdlib.h>
- #ifdef OS_LINUX
- #include <sys/syscall.h>
- #endif
 Index: util/transaction_test_util.cc
---- util/transaction_test_util.cc.orig	2016-05-09 22:43:05.000000000 +0200
-+++ util/transaction_test_util.cc	2016-07-07 15:21:36.881002381 +0200
+--- util/transaction_test_util.cc.orig	2016-06-10 02:53:03.000000000 +0200
++++ util/transaction_test_util.cc	2016-07-27 20:34:39.833160224 +0200
 @@ -94,7 +94,7 @@
  
      if (s.ok()) {
@@ -281,3 +247,33 @@ Index: util/transaction_test_util.cc
        if (int_value == 0 || int_value == ULONG_MAX) {
          fprintf(stderr, "Iter returned unexpected value: %s\n",
                  value.ToString().c_str());
+Index: utilities/simulator_cache/sim_cache.cc
+--- utilities/simulator_cache/sim_cache.cc.orig	2016-06-10 02:53:03.000000000 +0200
++++ utilities/simulator_cache/sim_cache.cc	2016-07-29 21:53:40.712103350 +0200
+@@ -6,6 +6,14 @@
+ #include "rocksdb/utilities/sim_cache.h"
+ #include <atomic>
+ 
++#include <sstream>
++
++template <typename T> std::string my_to_string(const T& n) {
++    std::ostringstream stm;
++    stm << n;
++    return stm.str();
++}
++
+ namespace rocksdb {
+ 
+ namespace {
+@@ -122,9 +130,9 @@
+ 
+   virtual std::string ToString() const override {
+     std::string res;
+-    res.append("SimCache LOOKUPs: " + std::to_string(get_lookup_counter()) +
++    res.append("SimCache LOOKUPs: " + my_to_string(get_lookup_counter()) +
+                "\n");
+-    res.append("SimCache HITs:    " + std::to_string(get_hit_counter()) + "\n");
++    res.append("SimCache HITs:    " + my_to_string(get_hit_counter()) + "\n");
+     char buff[100];
+     snprintf(buff, sizeof(buff), "SimCache HITRATE: %.2f%%\n",
+              get_hit_rate() * 100);
