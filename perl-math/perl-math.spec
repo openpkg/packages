@@ -33,7 +33,7 @@
 %define       V_math_algebra_symbols         1.27
 %define       V_math_combinatorics           0.09
 %define       V_math_calc_units              1.07
-%define       V_math_basecnv                 1.12
+%define       V_math_basecnv                 1.14
 %define       V_math_interpolate             1.06
 %define       V_math_derivative              0.01
 %define       V_math_spline                  0.01
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160725
+Release:      20160731
 
 #   package options
 %option       with_gmp    no
@@ -72,7 +72,6 @@ Source11:     http://www.cpan.org/authors/id/B/BZ/BZAJAC/Math-Interpolate-%{V_ma
 Source12:     http://www.cpan.org/authors/id/J/JA/JARW/Math-Derivative-%{V_math_derivative}.tar.gz
 Source13:     http://www.cpan.org/authors/id/J/JA/JARW/Math-Spline-%{V_math_spline}.tar.gz
 Source14:     http://www.cpan.org/authors/id/G/GR/GROMMEL/Math-Round-%{V_math_round}.tar.gz
-Patch0:       perl-math.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -199,7 +198,6 @@ PreReq:       gmp, mpfr
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
-    %patch -p0
 
 %build
 
