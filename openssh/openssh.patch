@@ -49,8 +49,8 @@ Index: version.h
 --- version.h.orig	2016-03-09 19:04:48.000000000 +0100
 +++ version.h	2016-03-10 19:55:10.192519494 +0100
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_7.2"
+ #define SSH_VERSION	"OpenSSH_7.3"
  
- #define SSH_PORTABLE	"p2"
+ #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
 +#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE " @l_openpkg_release@"

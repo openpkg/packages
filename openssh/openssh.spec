@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_base        7.2
-%define       V_portable    p2
+%define       V_base        7.3
+%define       V_portable    p1
 %define       V_connect     100
 %define       V_hpn         6.6p1-hpnssh14v5
 
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20160310
+Release:      20160801
 
 #   package options
 %option       with_fsl          yes
@@ -57,7 +57,7 @@ Release:      20160310
 %option       with_ssh1         no
 
 #   list of sources
-Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
+Source0:      ftp://ftp3.usa.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
 Source1:      rc.openssh
 Source2:      fsl.openssh
 Source3:      sshd_config
@@ -123,7 +123,7 @@ PreReq:       libedit
 %track
     prog openssh = {
         version   = %{version}
-        url       = ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/
+        url       = ftp://ftp3.usa.openbsd.org/pub/OpenBSD/OpenSSH/portable/
         regex     = openssh-(\d+\.\d+p\d+)\.tar\.gz
     }
     prog openssh:hpn = {

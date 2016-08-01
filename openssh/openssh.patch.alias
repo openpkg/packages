@@ -1,6 +1,6 @@
 Index: auth1.c
---- auth1.c.orig	2016-03-09 19:04:48.000000000 +0100
-+++ auth1.c	2016-03-10 19:55:21.082559988 +0100
+--- auth1.c.orig	2016-07-28 00:54:27.000000000 +0200
++++ auth1.c	2016-08-01 19:49:23.802246430 +0200
 @@ -43,6 +43,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2016-03-09 19:04:48.000000000 +0100
-+++ auth2.c	2016-03-10 19:55:21.082559988 +0100
+--- auth2.c.orig	2016-07-28 00:54:27.000000000 +0200
++++ auth2.c	2016-08-01 19:49:23.802246430 +0200
 @@ -50,6 +50,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -99,8 +99,8 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2016-03-09 19:04:48.000000000 +0100
-+++ servconf.c	2016-03-10 19:55:21.082559988 +0100
+--- servconf.c.orig	2016-07-28 00:54:27.000000000 +0200
++++ servconf.c	2016-08-01 19:49:23.802246430 +0200
 @@ -169,6 +169,9 @@
  	options->ip_qos_bulk = -1;
  	options->version_addendum = NULL;
@@ -111,7 +111,7 @@ Index: servconf.c
  }
  
  /* Returns 1 if a string option is unset or set to "none" or 0 otherwise. */
-@@ -430,6 +433,9 @@
+@@ -438,6 +441,9 @@
  	sAuthenticationMethods, sHostKeyAgent, sPermitUserRC,
  	sStreamLocalBindMask, sStreamLocalBindUnlink,
  	sAllowStreamLocalForwarding, sFingerprintHash,
@@ -121,7 +121,7 @@ Index: servconf.c
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -572,6 +578,9 @@
+@@ -580,6 +586,9 @@
  	{ "streamlocalbindunlink", sStreamLocalBindUnlink, SSHCFG_ALL },
  	{ "allowstreamlocalforwarding", sAllowStreamLocalForwarding, SSHCFG_ALL },
  	{ "fingerprinthash", sFingerprintHash, SSHCFG_GLOBAL },
@@ -131,7 +131,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1857,6 +1866,26 @@
+@@ -1886,6 +1895,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,8 +159,8 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2016-03-09 19:04:48.000000000 +0100
-+++ servconf.h	2016-03-10 19:55:21.082559988 +0100
+--- servconf.h.orig	2016-07-28 00:54:27.000000000 +0200
++++ servconf.h	2016-08-01 19:49:23.802246430 +0200
 @@ -195,6 +195,14 @@
  	char   *auth_methods[MAX_AUTH_METHODS];
  
@@ -177,8 +177,8 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2016-03-09 19:04:48.000000000 +0100
-+++ sshd_config.5	2016-03-10 19:55:21.082559988 +0100
+--- sshd_config.5.orig	2016-07-28 00:54:27.000000000 +0200
++++ sshd_config.5	2016-08-01 19:49:23.812124291 +0200
 @@ -106,6 +106,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
