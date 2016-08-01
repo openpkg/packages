@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      MIT
-Version:      1.0.10
-Release:      20160405
+Version:      1.0.11
+Release:      20160801
 
 #   list of sources
 Source0:      https://github.com/jedisct1/libsodium/releases/download/%{version}/libsodium-%{version}.tar.gz
