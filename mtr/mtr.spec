@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      0.86
-Release:      20150112
+Version:      0.87
+Release:      20160803
 
 #   list of sources
 Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
