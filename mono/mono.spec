@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.4.2.11
-%define       V_dist   4.4.2.11
-%define       V_subdir 4.4.2
+%define       V_opkg   4.6.0.125
+%define       V_dist   4.6.0.125
+%define       V_subdir 4.6.0
 
 #   package information
 Name:         mono
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160730
+Release:      20160804
 
 #   list of sources
 Source0:      http://download.mono-project.com/sources/mono/mono-%{V_dist}.tar.bz2
@@ -118,6 +118,14 @@ Conflicts:    pnet
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libgc-mono
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   fix problematic filenames
+    mv  "$RPM_BUILD_ROOT%{l_prefix}/lib/mono/xbuild-frameworks/.NETPortable/v5.0/SupportedFrameworks/Windows Universal 10.0.xml" \
+        "$RPM_BUILD_ROOT%{l_prefix}/lib/mono/xbuild-frameworks/.NETPortable/v5.0/SupportedFrameworks/Windows-Universal-10.0.xml"
+    mv  "$RPM_BUILD_ROOT%{l_prefix}/lib/mono/xbuild-frameworks/.NETPortable/v5.0/SupportedFrameworks/.NET Framework 4.6.xml" \
+        "$RPM_BUILD_ROOT%{l_prefix}/lib/mono/xbuild-frameworks/.NETPortable/v5.0/SupportedFrameworks/.NET-Framework-4.6.xml"
+    mv  "$RPM_BUILD_ROOT%{l_prefix}/lib/mono/xbuild-frameworks/.NETPortable/v5.0/SupportedFrameworks/ASP.NET Core 1.0.xml" \
+        "$RPM_BUILD_ROOT%{l_prefix}/lib/mono/xbuild-frameworks/.NETPortable/v5.0/SupportedFrameworks/ASP.NET-Core-1.0.xml"
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

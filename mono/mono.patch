@@ -1,18 +1,18 @@
 Index: mono/Makefile.in
---- mono/Makefile.in.orig	2016-02-22 16:09:01.000000000 +0100
-+++ mono/Makefile.in	2016-02-25 22:02:58.492568226 +0100
-@@ -381,7 +381,7 @@
+--- mono/Makefile.in.orig	2016-08-04 08:40:18.122149000 +0200
++++ mono/Makefile.in	2016-08-04 08:41:07.832157135 +0200
+@@ -379,7 +379,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
  @SUPPORT_SGEN_TRUE@sgen_dirs = sgen
 -@CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_FALSE@SUBDIRS = arch utils io-layer cil metadata $(sgen_dirs) mini dis tests unit-tests benchmark profiler
 +@CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_FALSE@SUBDIRS = arch utils io-layer cil metadata $(sgen_dirs) mini dis profiler
- @CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_TRUE@SUBDIRS = utils io-layer metadata arch $(sgen_dirs) mini profiler
+ @CROSS_COMPILING_FALSE@@INSTALL_MONOTOUCH_TRUE@SUBDIRS = arch utils io-layer metadata $(sgen_dirs) mini profiler
  @CROSS_COMPILING_TRUE@SUBDIRS = arch utils io-layer cil metadata $(sgen_dirs) mini dis profiler
  DIST_SUBDIRS = arch utils io-layer cil metadata $(sgen_dirs) mini dis tests unit-tests benchmark profiler
 Index: mono/io-layer/processes.h
---- mono/io-layer/processes.h.orig	2016-02-22 16:08:49.000000000 +0100
-+++ mono/io-layer/processes.h	2016-02-25 22:02:58.492568226 +0100
+--- mono/io-layer/processes.h.orig	2016-08-03 12:33:31.000000000 +0200
++++ mono/io-layer/processes.h	2016-08-04 08:40:18.132147846 +0200
 @@ -14,6 +14,7 @@
  #include <unistd.h>
  #endif
@@ -22,9 +22,9 @@ Index: mono/io-layer/processes.h
  #include <mono/io-layer/handles.h>
  #include <mono/io-layer/access.h>
 Index: mono/mini/mini-x86.c
---- mono/mini/mini-x86.c.orig	2016-02-22 16:08:49.000000000 +0100
-+++ mono/mini/mini-x86.c	2016-02-25 22:02:58.502553783 +0100
-@@ -617,6 +617,34 @@
+--- mono/mini/mini-x86.c.orig	2016-08-03 12:33:31.000000000 +0200
++++ mono/mini/mini-x86.c	2016-08-04 08:40:18.132147846 +0200
+@@ -542,6 +542,34 @@
  	return get_call_info_internal (cinfo, sig);
  }
  
@@ -60,9 +60,9 @@ Index: mono/mini/mini-x86.c
   * mono_arch_get_argument_info:
   * @csig:  a method signature
 Index: mono/utils/mono-codeman.c
---- mono/utils/mono-codeman.c.orig	2016-02-22 16:08:49.000000000 +0100
-+++ mono/utils/mono-codeman.c	2016-02-25 22:02:58.512561759 +0100
-@@ -68,7 +68,7 @@
+--- mono/utils/mono-codeman.c.orig	2016-08-03 12:33:32.000000000 +0200
++++ mono/utils/mono-codeman.c	2016-08-04 08:40:18.132147846 +0200
+@@ -53,7 +53,7 @@
  #define MAX_WASTAGE 32
  #define MIN_BSIZE 32
  
@@ -72,8 +72,8 @@ Index: mono/utils/mono-codeman.c
  #else
  #define ARCH_MAP_FLAGS 0
 Index: support/stdio.c
---- support/stdio.c.orig	2016-02-22 16:08:49.000000000 +0100
-+++ support/stdio.c	2016-02-25 22:02:58.512561759 +0100
+--- support/stdio.c.orig	2016-08-03 12:33:32.000000000 +0200
++++ support/stdio.c	2016-08-04 08:40:18.132147846 +0200
 @@ -146,13 +146,13 @@
  Mono_Posix_Stdlib_setvbuf (void* stream, void *buf, int mode, mph_size_t size)
  {
