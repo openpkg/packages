@@ -23,7 +23,6 @@
 
 #   package version
 %define       V_opkg 1.2.1
-%define       V_snap 20160718
 
 #   package information
 Name:         lepton
@@ -36,7 +35,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160718
+Release:      20160805
 
 #   list of sources
 Source0:      https://github.com/dropbox/lepton/archive/%{version}.tar.gz
