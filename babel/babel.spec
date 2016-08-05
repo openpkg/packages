@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_babel      6.13.1
-%define       V_babel_dist 6.13.1
+%define       V_babel      6.13.2
+%define       V_babel_dist 6.13.2
 %define       V_babel_snap 20160805
 
 #   package information
