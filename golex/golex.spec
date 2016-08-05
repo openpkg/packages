@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20160604
-%define       V_dist  20160604
+%define       V_opkg  20160805
+%define       V_dist  20160805
 
 #   package information
 Name:         golex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160604
+Release:      20160805
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/golex/golex-%{V_dist}.tar.xz
