@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_svg_font_dump      0.1.0
-%define       V_svg_font_dump_snap 20160702
+%define       V_svg_font_dump_snap 20160806
 
 #   package information
 Name:         svg-font-dump
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svg_font_dump}
-Release:      20160702
+Release:      20160806
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svg-font-dump/svg-font-dump-%{V_svg_font_dump}-%{V_svg_font_dump_snap}.tar.xz
