@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2016-03-03 14:53:55.000000000 +0100
-+++ configure	2016-03-05 10:39:13.102641192 +0100
+--- configure.orig	2016-08-05 14:34:26.000000000 +0200
++++ configure	2016-08-08 19:11:57.512146404 +0200
 @@ -12348,6 +12348,7 @@
  
  
@@ -10,8 +10,8 @@ Index: configure
  	arpa/inet.h \
  	asm/page.h \
 Index: src/file.c
---- src/file.c.orig	2016-03-03 14:53:18.000000000 +0100
-+++ src/file.c	2016-03-05 10:40:48.393191876 +0100
+--- src/file.c.orig	2016-08-05 14:34:11.000000000 +0200
++++ src/file.c	2016-08-08 19:16:50.172052761 +0200
 @@ -101,6 +101,9 @@
          Util_monitId(Run.files.id);
          /* Set the location of monit's state file */
@@ -47,15 +47,15 @@ Index: src/file.c
 -                snprintf(rcfile, STRLEN, "%s/%s", Run.Env.cwd, MONITRC);
 -                return rcfile;
 -        }
--        LogError("Cannot find the control file at ~/.%s, /etc/%s, %s/%s, /usr/local/etc/%s or at ./%s \n", MONITRC, MONITRC, SYSCONFDIR, MONITRC, MONITRC, MONITRC);
+-        LogError("Cannot find the Monit control file at ~/.%s, /etc/%s, %s/%s, /usr/local/etc/%s or at ./%s \n", MONITRC, MONITRC, SYSCONFDIR, MONITRC, MONITRC, MONITRC);
 +        LogError("Cannot find the control file at %s\n", rcfile);
          exit(1);
  }
  
 Index: src/monit.h
---- src/monit.h.orig	2016-03-03 14:53:18.000000000 +0100
-+++ src/monit.h	2016-03-05 10:39:13.102641192 +0100
-@@ -138,6 +138,7 @@
+--- src/monit.h.orig	2016-08-05 14:34:11.000000000 +0200
++++ src/monit.h	2016-08-08 19:11:57.522130565 +0200
+@@ -143,6 +143,7 @@
  
  #define ARGMAX             64
  #define MYPIDDIR           PIDDIR
