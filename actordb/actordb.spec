@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.10.21
-%define       V_dist  20160808
+%define       V_opkg  0.10.22
+%define       V_dist  20160809
 
 #   package information
 Name:         actordb
