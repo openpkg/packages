@@ -1,6 +1,6 @@
 Index: lib/c-stack.c
---- lib/c-stack.c.orig	2013-03-22 05:20:49.000000000 +0100
-+++ lib/c-stack.c	2015-01-11 10:35:05.606368849 +0100
+--- lib/c-stack.c.orig	2016-08-05 01:37:51.000000000 +0200
++++ lib/c-stack.c	2016-08-09 08:22:51.583073573 +0200
 @@ -35,6 +35,10 @@
  
  #include <config.h>
@@ -13,11 +13,11 @@ Index: lib/c-stack.c
  # if __GNUC__ < 3
  #  define __attribute__(x)
 Index: man/Makefile.in
---- man/Makefile.in.orig	2013-03-24 18:55:42.000000000 +0100
-+++ man/Makefile.in	2015-01-11 10:35:34.766851956 +0100
-@@ -1298,19 +1298,6 @@
- 	pdf-am ps ps-am tags-am uninstall uninstall-am uninstall-man \
- 	uninstall-man1
+--- man/Makefile.in.orig	2016-08-06 20:23:37.000000000 +0200
++++ man/Makefile.in	2016-08-09 08:23:15.912797672 +0200
+@@ -1432,20 +1432,6 @@
+ 
+ .PRECIOUS: Makefile
  
 -cmp.1: $S/cmp.c cmp.x
 -diff.1: $S/diff.c diff.x
@@ -27,8 +27,9 @@ Index: man/Makefile.in
 -# Depend on the former to get version number changes.
 -$(dist_man1_MANS): $(SRC_VERSION_C) help2man
 -	$(AM_V_GEN)base=`expr $@ : '\(.*\).1'`				\
+-	  && test -x $(bin_dir)/$$base					\
 -	  && (echo '[NAME]' && sed 's@/\* *@@; s/-/\\-/; q' $S/$$base.c) \
--	     | PATH=..$(PATH_SEPARATOR)$$PATH				\
+-	     | PATH="$(bin_dir)$(PATH_SEPARATOR)$$PATH"			\
 -	       $(srcdir)/help2man -i - -i $(srcdir)/$$base.x		\
 -		 -S '$(PACKAGE) $(VERSION)' $$base > $@-t && mv $@-t $@
 -
@@ -36,8 +37,8 @@ Index: man/Makefile.in
  # Otherwise a system limit (for SysV at least) may be exceeded.
  .NOEXPORT:
 Index: man/diff3.1
---- man/diff3.1.orig	2013-03-24 19:05:09.000000000 +0100
-+++ man/diff3.1	2015-01-11 10:35:05.606368849 +0100
+--- man/diff3.1.orig	2016-08-08 19:12:36.000000000 +0200
++++ man/diff3.1	2016-08-09 08:22:52.243348762 +0200
 @@ -39,6 +39,9 @@
  \fB\-a\fR, \fB\-\-text\fR
  treat all files as text
@@ -49,8 +50,8 @@ Index: man/diff3.1
  strip trailing carriage return on input
  .TP
 Index: src/diff3.c
---- src/diff3.c.orig	2013-02-02 05:39:05.000000000 +0100
-+++ src/diff3.c	2015-01-11 10:35:05.606368849 +0100
+--- src/diff3.c.orig	2016-08-05 01:37:45.000000000 +0200
++++ src/diff3.c	2016-08-09 08:22:52.243348762 +0200
 @@ -158,6 +158,9 @@
  /* If nonzero, show information for DIFF_2ND diffs.  */
  static bool show_2nd;
@@ -80,7 +81,7 @@ Index: src/diff3.c
  	case 'T':
  	  initial_tab = true;
  	  break;
-@@ -1526,7 +1532,7 @@
+@@ -1527,7 +1533,7 @@
  	  leading_dot = false;
  	  if (type == DIFF_ALL)
  	    {
@@ -89,7 +90,7 @@ Index: src/diff3.c
  		{
  		  /* Append lines from FILE1.  */
  		  fprintf (outputfile, "||||||| %s\n", file1);
-@@ -1665,7 +1671,7 @@
+@@ -1666,7 +1672,7 @@
  			D_RELLEN (b, mapping[FILE0], i), outputfile);
  	    }
  
