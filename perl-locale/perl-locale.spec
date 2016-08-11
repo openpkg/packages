@@ -36,7 +36,7 @@
 %define       V_locale_maketext_lexicon      1.00
 %define       V_locale_maketext_simple       0.21
 %define       V_locale_codes                 3.39
-%define       V_locale_subcountry            1.66
+%define       V_locale_subcountry            2.00
 %define       V_locale_keyedtext             1.73.0
 %define       V_text_iconv                   1.7
 %define       V_unicode_eastasianwidth       1.33
