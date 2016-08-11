@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.18
-Release:      20160424
+Version:      1.19
+Release:      20160811
 
 #   list of sources
 Source0:      https://github.com/google/leveldb/archive/v%{version}.tar.gz
@@ -77,7 +77,9 @@ PreReq:       snappy
     %{l_shtool} install -c -m 644 \
         include/leveldb/*.h $RPM_BUILD_ROOT%{l_prefix}/include/leveldb/
     %{l_shtool} install -c -m 644 \
-        libleveldb.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+        out-static/libleveldb.a \
+        out-static/libmemenv.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
