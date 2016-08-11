@@ -23,7 +23,7 @@
 
 #   package information
 Name:         postgresql-fdw-pgsql
-Summary:      PostgreSQL Extension: UUID
+Summary:      PostgreSQL Extension: PgSQL
 URL:          http://www.postgresql.org/
 Vendor:       PostgreSQL Group
 Packager:     OpenPKG Foundation e.V.
@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      9.5.3
-Release:      20160513
+Version:      9.5.4
+Release:      20160811
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.bz2
+Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
