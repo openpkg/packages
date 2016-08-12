@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.2.5
-Release:      20160305
+Version:      1.2.6
+Release:      20160812
 
 #   package options
 %option       with_utempter  yes
