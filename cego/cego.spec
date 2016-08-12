@@ -24,10 +24,10 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_cego     2.30.23
+%define       V_cego     2.30.24
 %define       V_lfcbase  1.8.10
 %define       V_lfcxml   1.2.4
-%define       V_jdbc     1.6.0
+%define       V_jdbc     1.6.1
 
 #   package information
 Name:         cego
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20160727
+Release:      20160812
 
 #   package options
 %option       with_jdbc   no
@@ -50,6 +50,7 @@ Source0:      http://www.lemke-it.com/lfcbase-%{V_lfcbase}.tar.gz
 Source1:      http://www.lemke-it.com/lfcxml-%{V_lfcxml}.tar.gz
 Source2:      http://www.lemke-it.com/cego-%{V_cego}.tar.gz
 Source3:      http://www.lemke-it.com/cegojdbc-%{V_jdbc}.jar
+Patch0:       cego.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
@@ -97,6 +98,7 @@ PreReq:       java, JAVA-JDK
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %patch -p0 -d cego-%{V_cego}
 
 %build
     ( cd lfcbase-%{V_lfcbase}
