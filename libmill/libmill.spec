@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT/X11
-Version:      1.15
-Release:      20160805
+Version:      1.16
+Release:      20160814
 
 #   list of sources
 Source0:      http://libmill.org/libmill-%{version}.tar.gz
