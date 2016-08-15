@@ -24,7 +24,7 @@
 #   package information
 %define       V_tidb_opkg  0.5a
 %define       V_tidb_base  0.5-alpha
-%define       V_tidb_snap  20160724
+%define       V_tidb_snap  20160815
 
 #   package information
 Name:         tidb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_tidb_opkg}
-Release:      20160724
+Release:      20160815
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tidb/tidb-%{V_tidb_snap}.tar.xz
@@ -106,7 +106,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         src/github.com/pingcap/tidb/interpreter/interpreter \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/tidb-cli
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/pingcap/tidb/tidb-server/tidb-server \
+        src/github.com/pingcap/tidb/bin/tidb-server \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/tidb-server
 
     #   install run-command script
