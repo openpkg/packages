@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.4
 %define       V_vs  74
-%define       V_pl  2216
+%define       V_pl  2217
 
 #   package information
 Name:         vim
@@ -2270,6 +2270,7 @@ Patch2313:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2213
 Patch2314:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2214
 Patch2315:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2215
 Patch2316:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2216
+Patch2317:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2217
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
