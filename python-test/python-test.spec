@@ -39,7 +39,7 @@ Version:      %{V_python}
 Release:      20160406
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/m/mock/mock-%{V_mock}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/m/mock/mock-%{V_mock}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup

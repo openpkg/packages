@@ -41,7 +41,7 @@ Release:      20160527
 
 #   list of sources
 Source0:      http://download.sourceforge.net/numpy/numpy-%{V_numpy}.tar.gz
-Source1:      https://pypi.python.org/packages/Theano-%{V_theano}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/Theano-%{V_theano}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

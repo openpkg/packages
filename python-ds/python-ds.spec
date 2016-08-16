@@ -40,8 +40,8 @@ Version:      %{V_python}
 Release:      20160517
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
-Source1:      http://pypi.python.org/packages/source/e/enum34/enum34-%{V_enum34}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/e/enum34/enum34-%{V_enum34}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup

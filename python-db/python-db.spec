@@ -53,12 +53,12 @@ Release:      20160712
 %option       with_oracle     no
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/l/lmdb/lmdb-%{V_lmdb}.tar.gz
-Source1:      http://pypi.python.org/packages/source/p/pysqlite/pysqlite-%{V_pysqlite}.tar.gz
-Source2:      http://pypi.python.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
-Source3:      http://pypi.python.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
+Source0:      https://files.pythonhosted.org/packages/source/l/lmdb/lmdb-%{V_lmdb}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/p/pysqlite/pysqlite-%{V_pysqlite}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
 Source4:      http://download.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
-Source5:      http://pypi.python.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
 Patch0:       python-db.patch
 
 #   build information

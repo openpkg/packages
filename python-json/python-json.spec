@@ -42,10 +42,10 @@ Version:      %{V_python}
 Release:      20160316
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
-Source1:      http://pypi.python.org/packages/source/u/ujson/ujson-%{V_ujson}.tar.gz
-Source2:      http://pypi.python.org/packages/source/c/cbor/cbor-%{V_cbor}.tar.gz
-Source3:      http://pypi.python.org/packages/source/m/msgpack-python/msgpack-python-%{V_msgpack}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/u/ujson/ujson-%{V_ujson}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/c/cbor/cbor-%{V_cbor}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/m/msgpack-python/msgpack-python-%{V_msgpack}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

@@ -41,9 +41,9 @@ Version:      %{V_python}
 Release:      20160309
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/P/Paste/Paste-%{V_paste_core}.tar.gz
-Source1:      http://pypi.python.org/packages/source/P/PasteDeploy/PasteDeploy-%{V_paste_deploy}.tar.gz
-Source2:      http://pypi.python.org/packages/source/P/PasteScript/PasteScript-%{V_paste_script}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/P/Paste/Paste-%{V_paste_core}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/P/PasteDeploy/PasteDeploy-%{V_paste_deploy}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/P/PasteScript/PasteScript-%{V_paste_script}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

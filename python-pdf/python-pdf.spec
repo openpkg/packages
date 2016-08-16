@@ -40,7 +40,7 @@ Version:      %{V_python}
 Release:      20160325
 
 #   list of sources
-Source0:      https://pypi.python.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
 Source1:      http://pybrary.net/pyPdf/pyPdf-%{V_pypdf}.tar.gz
 
 #   build information

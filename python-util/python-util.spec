@@ -43,11 +43,11 @@ Version:      %{V_python}
 Release:      20160604
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
-Source1:      http://pypi.python.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
-Source2:      http://pypi.python.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
-Source3:      http://pypi.python.org/packages/source/f/futures/futures-%{V_futures}.tar.gz
-Source4:      http://pypi.python.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/f/futures/futures-%{V_futures}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

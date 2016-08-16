@@ -52,8 +52,8 @@ Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.gz
 Source3:      http://html5lib.googlecode.com/files/html5lib-%{V_html5lib}.zip
 Source4:      https://github.com/django/django/archive/%{V_django}.tar.gz
 Source5:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
-Source6:      https://pypi.python.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
-Source7:      https://pypi.python.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

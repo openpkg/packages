@@ -44,12 +44,12 @@ Version:      %{V_python}
 Release:      20160620
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
-Source1:      http://pypi.python.org/packages/source/s/setproctitle/setproctitle-%{V_setproctitle}.tar.gz
-Source2:      http://pypi.python.org/packages/source/c/cffi/cffi-%{V_cffi}.tar.gz
-Source3:      http://pypi.python.org/packages/source/f/funcsigs/funcsigs-%{V_funcsigs}.tar.gz
-Source4:      http://pypi.python.org/packages/source/s/six/six-%{V_six}.tar.gz
-Source5:      http://pypi.python.org/packages/source/s/shutilwhich/shutilwhich-%{V_shutilwhich}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/s/setproctitle/setproctitle-%{V_setproctitle}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/c/cffi/cffi-%{V_cffi}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/f/funcsigs/funcsigs-%{V_funcsigs}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/s/six/six-%{V_six}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/s/shutilwhich/shutilwhich-%{V_shutilwhich}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

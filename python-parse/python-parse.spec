@@ -41,9 +41,9 @@ Version:      %{V_python}
 Release:      20160404
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
-Source1:      http://pypi.python.org/packages/source/C/ConfigArgParse/ConfigArgParse-%{V_configargparse}.tar.gz
-Source2:      http://pypi.python.org/packages/source/c/click/click-%{V_click}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/C/ConfigArgParse/ConfigArgParse-%{V_configargparse}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/c/click/click-%{V_click}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

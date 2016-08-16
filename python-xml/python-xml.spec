@@ -43,7 +43,7 @@ Release:      20140710
 #   list of sources
 Source0:      http://lxml.de/files/lxml-%{V_lxml}.tgz
 Source1:      http://effbot.org/media/downloads/elementtree-%{V_elementtree}-preview.zip
-Source2:      http://pypi.python.org/packages/source/M/MarkupSafe/MarkupSafe-%{V_markupsafe}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/M/MarkupSafe/MarkupSafe-%{V_markupsafe}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

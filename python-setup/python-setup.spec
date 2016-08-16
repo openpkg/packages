@@ -43,11 +43,11 @@ Version:      %{V_python}
 Release:      20160813
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
-Source1:      http://pypi.python.org/packages/source/p/pip/pip-%{V_pip}.tar.gz
-Source2:      http://pypi.python.org/packages/source/p/pbr/pbr-%{V_pbr}.tar.gz
-Source3:      http://pypi.python.org/packages/source/C/Cython/Cython-%{V_cython}.tar.gz
-Source4:      http://pypi.python.org/packages/source/s/setuptools-git/setuptools-git-%{V_setuptools_git}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/p/pip/pip-%{V_pip}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/p/pbr/pbr-%{V_pbr}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/C/Cython/Cython-%{V_cython}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/s/setuptools-git/setuptools-git-%{V_setuptools_git}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information

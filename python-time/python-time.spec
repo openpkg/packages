@@ -41,9 +41,9 @@ Version:      %{V_python}
 Release:      20160714
 
 #   list of sources
-Source0:      https://pypi.python.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
-Source1:      https://pypi.python.org/packages/source/p/pyRFC3339/pyRFC3339-%{V_pyRFC3339}.tar.gz
-Source2:      https://pypi.python.org/packages/source/p/parsedatetime/parsedatetime-%{V_parsedatetime}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/p/pyRFC3339/pyRFC3339-%{V_pyRFC3339}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/p/parsedatetime/parsedatetime-%{V_parsedatetime}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}

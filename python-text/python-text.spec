@@ -43,11 +43,11 @@ Version:      %{V_python}
 Release:      20160629
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
-Source1:      http://pypi.python.org/packages/source/c/configobj/configobj-%{V_configobj}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/c/configobj/configobj-%{V_configobj}.tar.gz
 Source2:      http://python-gflags.googlecode.com/files/python-gflags-%{V_python_gflags}.tar.gz
-Source3:      http://pypi.python.org/packages/source/J/Jinja2/Jinja2-%{V_jinja2}.tar.gz
-Source4:      https://pypi.python.org/packages/source/m/mistune/mistune-%{V_mistune}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/J/Jinja2/Jinja2-%{V_jinja2}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/m/mistune/mistune-%{V_mistune}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
