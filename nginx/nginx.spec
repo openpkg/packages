@@ -23,16 +23,16 @@
 
 #   package version
 %define       V_nginx            1.11.3
-%define       V_nginx_headmore   0.30
+%define       V_nginx_headmore   0.31
 %define       V_nginx_ajp        0.3.0
-%define       V_nginx_lua        0.10.6rc1
+%define       V_nginx_lua        0.10.6rc2
 %define       V_nginx_redis      0.13
-%define       V_nginx_echo       0.59rc1
+%define       V_nginx_echo       0.60
 %define       V_nginx_davext     0.0.3
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.4.0
 %define       V_nginx_geoip2     1.1
-%define       V_nginx_njs        74246210aa9d
+%define       V_nginx_njs        73b0fd4c2ea6
 
 #   package information
 Name:         nginx
@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20160727
+Release:      20160816
 
 #   package options
 %option       with_ajp        no
