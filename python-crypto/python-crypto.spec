@@ -43,17 +43,17 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160720
+Release:      20160816
 
 #   list of sources
-Source0:      https://pypi.python.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
-Source1:      https://pypi.python.org/packages/source/p/pyOpenSSL/pyOpenSSL-%{V_pyopenssl}.tar.gz
-Source2:      https://pypi.python.org/packages/source/c/cryptography/cryptography-%{V_cryptography}.tar.gz
-Source3:      https://pypi.python.org/packages/source/p/pyasn1/pyasn1-%{V_pyasn1}.tar.gz
-Source4:      https://pypi.python.org/packages/source/p/pyasn1-modules/pyasn1-modules-%{V_pyasn1_modules}.tar.gz
-Source5:      https://pypi.python.org/packages/source/n/ndg-httpsclient/ndg_httpsclient-%{V_ndg_httpsclient}.tar.gz
-Source6:      https://pypi.python.org/packages/source/P/PyNaCl/PyNaCl-%{V_pynacl}.tar.gz
-Source7:      https://pypi.python.org/packages/source/s/service_identity/service_identity-%{V_service_identity}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/p/pyOpenSSL/pyOpenSSL-%{V_pyopenssl}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/c/cryptography/cryptography-%{V_cryptography}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/p/pyasn1/pyasn1-%{V_pyasn1}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/p/pyasn1-modules/pyasn1-modules-%{V_pyasn1_modules}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/n/ndg-httpsclient/ndg_httpsclient-%{V_ndg_httpsclient}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/P/PyNaCl/PyNaCl-%{V_pynacl}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/s/service_identity/service_identity-%{V_service_identity}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
