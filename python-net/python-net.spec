@@ -54,21 +54,21 @@ Version:      %{V_python}
 Release:      20160816
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
 Source1:      http://www.dnspython.org/kits/%{V_dnspython}/dnspython-%{V_dnspython}.tar.gz
-Source2:      http://pypi.python.org/packages/source/T/Twisted/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
-Source3:      http://pypi.python.org/packages/source/c/celery/celery-%{V_celery}.tar.gz
-Source4:      http://pypi.python.org/packages/source/c/carrot/carrot-%{V_carrot}.tar.gz
-Source5:      http://pypi.python.org/packages/source/g/ghettoq/ghettoq-%{V_ghettoq}.tar.gz
-Source6:      http://pypi.python.org/packages/source/I/IPy/IPy-%{V_ipy}.tar.gz
-Source7:      http://pypi.python.org/packages/source/n/netaddr/netaddr-%{V_netaddr}.tar.gz
-Source8:      http://pypi.python.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.tar.gz
-Source9:      http://pypi.python.org/packages/source/i/ipaddress/ipaddress-%{V_ipaddress}.tar.gz
-Source10:     http://pypi.python.org/packages/source/i/idna/idna-%{V_idna}.tar.gz
-Source11:     http://pypi.python.org/packages/source/w/wsaccel/wsaccel-%{V_wsaccel}.tar.gz
-Source12:     http://pypi.python.org/packages/source/t/treq/treq-%{V_treq}.tar.gz
-Source13:     http://pypi.python.org/packages/source/t/txaio/txaio-%{V_txaio}.tar.gz
-Source14:     http://pypi.python.org/packages/source/p/paramiko/paramiko-%{V_paramiko}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/T/Twisted/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
+Source3:      https://files.pythonhosted.org/packages/source/c/celery/celery-%{V_celery}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/c/carrot/carrot-%{V_carrot}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/g/ghettoq/ghettoq-%{V_ghettoq}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/I/IPy/IPy-%{V_ipy}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/n/netaddr/netaddr-%{V_netaddr}.tar.gz
+Source8:      https://files.pythonhosted.org/packages/source/a/autobahn/autobahn-%{V_autobahn}.tar.gz
+Source9:      https://files.pythonhosted.org/packages/source/i/ipaddress/ipaddress-%{V_ipaddress}.tar.gz
+Source10:     https://files.pythonhosted.org/packages/source/i/idna/idna-%{V_idna}.tar.gz
+Source11:     https://files.pythonhosted.org/packages/source/w/wsaccel/wsaccel-%{V_wsaccel}.tar.gz
+Source12:     https://files.pythonhosted.org/packages/source/t/treq/treq-%{V_treq}.tar.gz
+Source13:     https://files.pythonhosted.org/packages/source/t/txaio/txaio-%{V_txaio}.tar.gz
+Source14:     https://files.pythonhosted.org/packages/source/p/paramiko/paramiko-%{V_paramiko}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
