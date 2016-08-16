@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_subgit      3.2.1
-%define       V_dist        3.2.1
+%define       V_subgit      3.2.2
+%define       V_dist        3.2.2
 
 #   package information
 Name:         subgit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_subgit}
-Release:      20160723
+Release:      20160816
 
 #   list of sources
 Source0:      http://old.subgit.com/download/subgit-%{V_dist}.zip
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     }
 
 %prep
-    %setup -q -n subgit-%{V_dist}-package
+    %setup -q -n subgit-%{V_dist}
 
 %build
 
