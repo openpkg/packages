@@ -44,7 +44,7 @@
 %define       V_cgi_application_plugin_dbh            4.01
 %define       V_cgi_application_plugin_session        1.03
 %define       V_cgi_application_plugin_stream         3.00_1
-%define       V_cgi_formbuilder                       3.09
+%define       V_cgi_formbuilder                       3.10
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160808
+Release:      20160817
 
 #   package options
 %option       with_curl  no
@@ -123,7 +123,7 @@ Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Echo-%{V_cgi_echo}.t
 Source7:      http://www.cpan.org/authors/id/S/SM/SMYLERS/CGI-Lite-%{V_cgi_lite}.tar.gz
 Source8:      http://www.cpan.org/authors/id/R/RS/RSYMES/CGI-Panel-%{V_cgi_panel}.tar.gz
 Source9:      http://www.cpan.org/authors/id/M/MA/MARKSTOS/CGI-Application-%{V_cgi_application}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/CGI/CGI-FormBuilder-%{V_cgi_formbuilder}.tgz
+Source10:     http://www.cpan.org/modules/by-module/CGI/CGI-FormBuilder-%{V_cgi_formbuilder}.tar.gz
 Source11:     http://www.cpan.org/authors/id/M/MI/MITEL/CGI-FormMagick-%{V_cgi_formmagick}.tar.gz
 Source12:     http://www.cpan.org/authors/id/S/SN/SNOWHARE/CGI-Minimal-%{V_cgi_minimal}.tar.gz
 Source13:     http://www.cpan.org/authors/id/O/OV/OVID/CGI-Safe-%{V_cgi_safe}.tar.gz
