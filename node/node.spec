@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20160816
+Release:      20160817
 
 #   package options
 %option       with_icu   yes
@@ -59,7 +59,7 @@ PreReq:       icu
 %description
     Node.js (V6, LTS) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 5.0.71.52.
+    on Google V8 JavaScript virtual machine version 5.0.71.60.
 
 %track
     prog node = {
