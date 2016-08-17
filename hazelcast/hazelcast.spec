@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      3.6.4
-Release:      20160701
+Version:      3.7
+Release:      20160817
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hazelcast/hazelcast-%{version}.tar.gz
