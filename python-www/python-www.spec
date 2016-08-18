@@ -29,7 +29,7 @@
 %define       V_html5lib      0.90
 %define       V_django        1.10rc1
 %define       V_meld3         0.6.5
-%define       V_requests      2.11.0
+%define       V_requests      2.11.1
 %define       V_werkzeug      0.11.10
 
 #   package information
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160808
+Release:      20160818
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
