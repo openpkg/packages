@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      0.9.0
-Release:      20151114
+Version:      0.10.0
+Release:      20160819
 
 #   list of sources
 Source0:      https://github.com/pegjs/pegjs/archive/v%{version}.tar.gz
