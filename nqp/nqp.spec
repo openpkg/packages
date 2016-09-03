@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2016.08
-%define       V_dist  2016.08
+%define       V_opkg  2016.08.1
+%define       V_dist  2016.08.1
 
 #   package information
 Name:         nqp
