@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_prometheus_base 1.0.2
+%define       V_prometheus_base 1.1.0
 %define       V_prometheus_snap 20160903
 
 #   package information
