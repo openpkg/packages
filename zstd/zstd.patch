@@ -1,0 +1,72 @@
+Index: Makefile
+--- Makefile.orig	2016-08-31 18:09:10.000000000 +0200
++++ Makefile	2016-09-03 11:27:07.079513002 +0200
+@@ -24,9 +24,8 @@
+ default: zstd
+ 
+ all:
+-	$(MAKE) -C $(ZSTDDIR) $@
+-	$(MAKE) -C $(PRGDIR) $@ zstd32
+-	$(MAKE) -C $(TESTDIR) $@ all32
++	$(MAKE) $(MFLAGS) -C $(ZSTDDIR) $@
++	$(MAKE) $(MFLAGS) -C $(PRGDIR) $@
+ 
+ zstd:
+ 	$(MAKE) -C $(PRGDIR)
+@@ -54,8 +53,8 @@
+ ifneq (,$(filter $(shell uname),Linux Darwin GNU/kFreeBSD GNU FreeBSD DragonFly))
+ HOST_OS = POSIX
+ install:
+-	$(MAKE) -C $(ZSTDDIR) $@
+-	$(MAKE) -C $(PRGDIR) $@
++	$(MAKE) $(MFLAGS) -C $(ZSTDDIR) $@
++	$(MAKE) $(MFLAGS) -C $(PRGDIR) $@
+ 
+ uninstall:
+ 	$(MAKE) -C $(ZSTDDIR) $@
+Index: lib/Makefile
+--- lib/Makefile.orig	2016-08-31 18:09:10.000000000 +0200
++++ lib/Makefile	2016-09-03 11:27:07.079513002 +0200
+@@ -59,17 +59,12 @@
+ 
+ default: clean libzstd
+ 
+-all: clean libzstd
++all: clean libzstd libzstd.pc
+ 
+ libzstd: $(ZSTD_FILES)
+ 	@echo compiling static library
+-	@$(CC) $(FLAGS) -c $^
+-	@$(AR) rcs $@.a *.o
+-	@echo compiling dynamic library $(LIBVER)
+-	@$(CC) $(FLAGS) -shared $^ -fPIC $(SONAME_FLAGS) -o $@.$(SHARED_EXT_VER)
+-	@echo creating versioned links
+-	@ln -sf $@.$(SHARED_EXT_VER) $@.$(SHARED_EXT_MAJOR)
+-	@ln -sf $@.$(SHARED_EXT_VER) $@.$(SHARED_EXT)
++	$(CC) $(FLAGS) -c $^
++	$(AR) rcs $@.a *.o
+ 
+ clean:
+ 	@rm -f core *.o *.a *.gcda *.$(SHARED_EXT) *.$(SHARED_EXT).* libzstd.pc
+@@ -91,9 +86,6 @@
+ 
+ install: libzstd libzstd.pc
+ 	@install -d -m 755 $(DESTDIR)$(LIBDIR)/pkgconfig/ $(DESTDIR)$(INCLUDEDIR)/
+-	@install -m 755 libzstd.$(SHARED_EXT_VER) $(DESTDIR)$(LIBDIR)/libzstd.$(SHARED_EXT_VER)
+-	@cp -a libzstd.$(SHARED_EXT_MAJOR) $(DESTDIR)$(LIBDIR)
+-	@cp -a libzstd.$(SHARED_EXT) $(DESTDIR)$(LIBDIR)
+ 	@cp -a libzstd.pc $(DESTDIR)$(LIBDIR)/pkgconfig/
+ 	@install -m 644 libzstd.a $(DESTDIR)$(LIBDIR)/libzstd.a
+ 	@install -m 644 zstd.h $(DESTDIR)$(INCLUDEDIR)/zstd.h
+Index: programs/Makefile
+--- programs/Makefile.orig	2016-08-31 18:09:10.000000000 +0200
++++ programs/Makefile	2016-09-03 11:30:24.619430994 +0200
+@@ -17,7 +17,7 @@
+ DESTDIR?=
+ PREFIX ?= /usr/local
+ BINDIR  = $(PREFIX)/bin
+-MANDIR  = $(PREFIX)/share/man/man1
++MANDIR  = $(PREFIX)/man/man1
+ 
+ ZSTDDIR = ../lib
+ 
