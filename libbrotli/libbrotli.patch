@@ -1,31 +1,6 @@
-Index: Makefile.am
---- Makefile.am.orig	2016-05-27 19:51:50.000000000 +0200
-+++ Makefile.am	2016-07-02 11:57:08.532130128 +0200
-@@ -13,9 +13,7 @@
-  brotli/enc/brotli_bit_stream.cc brotli/enc/metablock.cc		\
-  brotli/enc/encode.cc brotli/enc/static_dict.cc				\
-  brotli/enc/encode_parallel.cc brotli/enc/streams.cc			\
-- brotli/enc/entropy_encode.cc brotli/enc/dictionary.cc			\
-- brotli/enc/utf8_util.cc brotli/enc/compress_fragment.cc			\
-- brotli/enc/compress_fragment_two_pass.cc
-+ brotli/enc/entropy_encode.cc
- 
- DECODEHEADERS = brotli/dec/decode.h brotli/dec/state.h			\
-  brotli/dec/types.h brotli/dec/bit_reader.h	\
-@@ -32,9 +30,7 @@
-  brotli/enc/literal_cost.h brotli/enc/cluster.h brotli/enc/bit_cost.h   \
-  brotli/enc/entropy_encode.h brotli/enc/brotli_bit_stream.h             \
-  brotli/enc/write_bits.h brotli/enc/static_dict_lut.h                   \
-- brotli/enc/encode_parallel.h brotli/enc/types.h brotli/enc/utf8_util.h \
-- brotli/enc/compress_fragment.h brotli/enc/compress_fragment_two_pass.h \
-- brotli/enc/entropy_encode_static.h brotli/enc/compressor.h
-+ brotli/enc/encode_parallel.h
- 
- EXTRA_DIST = AUTHORS README
- 
 Index: autogen.sh
 --- autogen.sh.orig	2015-10-01 20:52:02.000000000 +0200
-+++ autogen.sh	2016-07-02 11:55:46.620998057 +0200
++++ autogen.sh	2016-09-03 19:15:53.559409887 +0200
 @@ -6,15 +6,6 @@
    exit 1
  fi
