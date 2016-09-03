@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      3.2.7
-Release:      20160720
+Version:      3.3
+Release:      20160903
 
 #   list of sources
 Source0:      http://samba.org/ftp/ccache/ccache-%{version}.tar.gz

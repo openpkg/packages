@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   3.0.4
-%define       V_dist   20160815
+%define       V_opkg   3.0.7
+%define       V_dist   20160903
 
 #   package information
 Name:         etcd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160815
+Release:      20160903
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd/etcd-%{V_dist}.tar.xz

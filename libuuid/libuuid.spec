@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      1.43.1
-Release:      20160609
+Version:      1.43.2
+Release:      20160903
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz

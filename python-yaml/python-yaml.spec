@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_pyyaml        3.11
+%define       V_pyyaml        3.12
 
 #   package information
 Name:         python-yaml
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20141102
+Release:      20160903
 
 #   list of sources
 Source0:      http://pyyaml.org/download/pyyaml/PyYAML-%{V_pyyaml}.tar.gz

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mqtt      1.14.0
-%define       V_mqtt_snap 20160817
+%define       V_mqtt      1.14.1
+%define       V_mqtt_snap 20160903
 
 #   package information
 Name:         mqtt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mqtt}
-Release:      20160817
+Release:      20160903
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mqtt/mqtt-%{V_mqtt}-%{V_mqtt_snap}.tar.xz
@@ -75,6 +75,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     find . -name "CNAME*" -print | xargs rm -f
     find . -name "test" -type d -print | xargs rm -rf
     find . -name "examples" -type d -print | xargs rm -rf
+    rm -rf node_modules/help-me/fixture/shortnames
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
