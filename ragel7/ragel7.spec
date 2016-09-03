@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      7.0.0.7
-Release:      20160712
+Version:      7.0.0.9
+Release:      20160903
 
 #   list of sources
 Source0:      http://www.colm.net/files/ragel/ragel-%{version}.tar.gz
-Patch0:       ragel7.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, flex, bison, gperf, colm, kelbt, ragel
@@ -64,7 +63,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n ragel-%{version}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \

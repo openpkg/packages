@@ -31,7 +31,7 @@
 %define       V_extutils_depends         0.304
 %define       V_extutils_pkgconfig       1.15
 %define       V_extutils_modulemaker     0.55
-%define       V_extutils_makemaker       7.22
+%define       V_extutils_makemaker       7.24
 %define       V_extutils_xsbuilder       0.28
 %define       V_extutils_config          0.008
 %define       V_extutils_helpers         0.025
@@ -39,7 +39,7 @@
 %define       V_module_scandeps          1.21
 %define       V_module_build             0.4220
 %define       V_module_build_tiny        0.039
-%define       V_module_corelist          5.20160720
+%define       V_module_corelist          5.20160820
 %define       V_module_info              0.35
 %define       V_module_locate            1.80
 %define       V_module_pluggable         5.2

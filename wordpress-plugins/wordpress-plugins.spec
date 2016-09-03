@@ -45,7 +45,7 @@
 %define       V_plugin_woocommerce         2.6.4
 %define       V_plugin_buddypress          2.6.2
 %define       V_plugin_bbpress             2.5.10
-%define       V_plugin_jetpack             4.2.1
+%define       V_plugin_jetpack             4.2.2
 %define       V_plugin_jetpackmarkdown     3.9.6
 %define       V_plugin_googlesitemaps      4.0.8
 %define       V_plugin_twitterwidget       1.3
