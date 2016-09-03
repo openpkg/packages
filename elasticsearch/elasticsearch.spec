@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        2.3.5
-%define       V_dist        2.3.5
+%define       V_opkg        2.4.0
+%define       V_dist        2.4.0
 %define       V_httpbasic   1.5.1
 %define       V_sql         2.3.5.0
 %define       V_dejavu      0.8.0
