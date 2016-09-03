@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      4.1.3
-Release:      20150522
+Version:      4.1.4
+Release:      20160903
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
