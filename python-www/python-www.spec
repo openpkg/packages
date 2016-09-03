@@ -30,7 +30,7 @@
 %define       V_django        1.10.1
 %define       V_meld3         0.6.5
 %define       V_requests      2.11.1
-%define       V_werkzeug      0.11.10
+%define       V_werkzeug      0.11.11
 
 #   package information
 Name:         python-www
