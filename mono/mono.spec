@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   4.6.0.125
-%define       V_dist   4.6.0.125
+%define       V_opkg   4.6.0.182
+%define       V_dist   4.6.0.182
 %define       V_subdir 4.6.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160804
+Release:      20160903
 
 #   list of sources
 Source0:      http://download.mono-project.com/sources/mono/mono-%{V_dist}.tar.bz2
