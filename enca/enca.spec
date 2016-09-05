@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      GPL
-Version:      1.18
-Release:      20160713
+Version:      1.19
+Release:      20160905
 
 #   list of sources
 Source0:      http://dl.cihar.com/enca/enca-%{version}.tar.xz
