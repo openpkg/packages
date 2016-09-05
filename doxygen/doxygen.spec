@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      1.8.7
-Release:      20140426
+Version:      1.8.12
+Release:      20160905
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
@@ -57,34 +57,18 @@ PreReq:       libiconv
     %setup -q
 
 %build
-    opt=""
-    case "%{l_platform -t}" in
-        *-freebsd* ) opt="--platform freebsd-g++" ;;
-        *-linux*   ) opt="--platform linux-g++"   ;;
-        *-sunos*   ) opt="--platform solaris-g++" ;;
-    esac
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    %{l_bash} ./configure \
-        --prefix %{l_prefix} \
-        --perl %{l_prefix}/bin/perl \
-        --make %{l_prefix}/bin/make \
-        --install %{l_prefix}/bin/install \
-        --release \
-        --english-only \
-        $opt
-    ( cd src
-      %{l_make} %{l_mflags} Makefile.libdoxycfg Makefile.doxygen
-    ) || exit $?
-    %{l_shtool} subst \
-        -e 's;\(INCPATH[ 	]=.*\)$;\1 %{l_cppflags};' \
-        src/Makefile.libdoxycfg
-    %{l_shtool} subst \
-        -e 's;\(LIBS[ 	]=.*\)$;\1 %{l_ldflags} -liconv;' \
-        src/Makefile.doxygen
-    %{l_make} %{l_mflags -O}
+    mkdir build
+    cd build
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags}" \
+        ..
+    %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install \
