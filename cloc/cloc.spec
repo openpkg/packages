@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      1.64
-Release:      20160228
+Release:      20160905
 
 #   list of sources
 Source0:      http://download.sourceforge.net/cloc/cloc-%{version}.pl
