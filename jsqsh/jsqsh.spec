@@ -24,7 +24,7 @@
 #   package versions
 %define       V_jsqsh         2.2
 %define       V_jdbc_mysql    5.1.39
-%define       V_jdbc_pgsql    9.4.1209
+%define       V_jdbc_pgsql    9.4.1210
 %define       V_jdbc_h2       2016-05-26
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_jsqsh}
-Release:      20160718
+Release:      20160907
 
 #   list of sources
 Source0:      https://github.com/scgray/jsqsh/releases/download/jsqsh-%{V_jsqsh}/jsqsh-%{V_jsqsh}-bin.zip
@@ -68,12 +68,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     prog jsqsh:jdbc-pgsql = {
         version   = %{V_jdbc_pgsql}
         url       = https://jdbc.postgresql.org/download.html
-        regex     = postgresql-(\d+\.\d+-\d+)\.jar
+        regex     = postgresql-(\d+\.\d+\.\d+)\.jar
     }
     prog jsqsh:jdbc-h2 = {
         version   = %{V_jdbc_h2}
         url       = http://www.h2database.com/html/download.html
-        regex     = h2-(__VER__)\.zip
+        regex     = h2-(\d+-\d+-\d+)\.zip
     }
 
 %prep
