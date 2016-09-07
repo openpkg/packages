@@ -24,7 +24,7 @@
 #   package version
 %define       V_sqlshell      0.8.1
 %define       V_jdbc_mysql    5.1.39
-%define       V_jdbc_pgsql    9.4.1209
+%define       V_jdbc_pgsql    9.4.1210
 %define       V_jdbc_h2       2016-05-26
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_sqlshell}
-Release:      20160718
+Release:      20160907
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/bmc/sqlshell/sqlshell-%{V_sqlshell}-installer.jar
@@ -72,12 +72,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     prog sqlshell:jdbc-pgsql = {
         version   = %{V_jdbc_pgsql}
         url       = https://jdbc.postgresql.org/download.html
-        regex     = postgresql-(\d+\.\d+-\d+)\.jar
+        regex     = postgresql-(\d+\.\d+\.\d+)\.jar
     }
     prog sqlshell:jdbc-h2 = {
         version   = %{V_jdbc_h2}
         url       = http://www.h2database.com/html/download.html
-        regex     = h2-(__VER__)\.zip
+        regex     = h2-(\d+-\d+-\d+)\.zip
     }
 
 %prep
