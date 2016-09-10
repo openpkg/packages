@@ -26,7 +26,7 @@
 %define       V_simplejson    3.8.2
 %define       V_ujson         1.35
 %define       V_cbor          1.0.0
-%define       V_msgpack       0.4.7
+%define       V_msgpack       0.4.8
 
 #   package information
 Name:         python-json
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      MIT
 Version:      %{V_python}
-Release:      20160316
+Release:      20160910
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         regex     = cbor-(__VER__)\.tar\.gz
     }
     prog python-json:msgpack = {
-        version   = %{V_cbor}
+        version   = %{V_msgpack}
         url       = https://pypi.python.org/pypi/msgpack-python
         regex     = msgpack-python-(__VER__)\.tar\.gz
     }
