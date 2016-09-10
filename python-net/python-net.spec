@@ -38,7 +38,7 @@
 %define       V_wsaccel       0.6.2
 %define       V_treq          15.1.0
 %define       V_txaio         2.5.1
-%define       V_paramiko      2.0.0
+%define       V_paramiko      2.0.2
 
 #   package information
 Name:         python-net
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160909
+Release:      20160910
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
