@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160426
+Release:      20160910
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       ncurses, openssl, readline, zlib
     prog ruby = {
         version   = %{V_dist}
         url       = ftp://ftp.ruby-lang.org/pub/ruby/
-        regex     = ruby-(__VER__)\.tar\.gz
+        regex     = ruby-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
