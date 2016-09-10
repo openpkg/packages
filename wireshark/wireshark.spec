@@ -32,10 +32,11 @@ Class:        PLUS
 Group:        Networking
 License:      GPL
 Version:      2.2.0
-Release:      20160908
+Release:      20160910
 
 #   list of sources
 Source0:      http://wiresharkdownloads.riverbed.com/wireshark/src/wireshark-%{version}.tar.bz2
+Patch0:       wireshark.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -60,6 +61,7 @@ PreReq:       libpcap, openssl, zlib, geoip, ares
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst -e 's;-Werror;;g' \
