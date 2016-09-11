@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 6.0
-%define       V_subdir  6.0
+%define       V_tarball 6.2
+%define       V_subdir  6.2
 
 #   package information
 Name:         texinfo
@@ -36,16 +36,26 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_tarball}
-Release:      20150627
+Release:      20160911
+
+#   package options
+%option       with_perl no
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/texinfo/texinfo-%{V_tarball}.tar.gz
+Patch0:       texinfo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl-openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  ncurses, perl, perl-locale
-PreReq:       ncurses, perl, perl-locale
+BuildPreReq:  ncurses
+PreReq:       ncurses
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl, perl-locale, perl-openpkg
+PreReq:       perl, perl-locale
+%else
+BuildPreReq:  perl
+%endif
 
 %description
     Texinfo is a documentation system that uses a single source file to
@@ -64,6 +74,7 @@ PreReq:       ncurses, perl, perl-locale
 
 %prep
     %setup -q -n texinfo-%{V_subdir}
+    %patch -p0
     chmod a+x build-aux/install-sh
 
 %build
@@ -75,16 +86,23 @@ PreReq:       ncurses, perl, perl-locale
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
         --mandir=%{l_prefix}/man \
+%if "%{with_perl}" == "yes"
         --enable-perl-api-texi-build \
+%endif
         --with-included-gettext
     %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_prefix}/bin/perl-openpkg prepare
+%if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d tp configure build
     %{l_prefix}/bin/perl-openpkg -d tp install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/perl
+    echo "" >perl-openpkg-files
+%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir

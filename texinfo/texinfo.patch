@@ -1,0 +1,15 @@
+Index: tp/Makefile.PL
+--- tp/Makefile.PL.orig	2015-08-18 19:36:14.000000000 +0200
++++ tp/Makefile.PL	2016-09-11 09:04:56.170867040 +0200
+@@ -19,11 +19,6 @@
+                           "Text::Unidecode" => 0,
+                           "Locale::Messages" => 0,
+                          },
+-    BUILD_REQUIRES    => {"Data::Compare" => 0,
+-                          "Test::Deep" => 0,
+-                          "Test::More" => "0.88",
+-                          "Storable" => 0,
+-                         },
+     PMLIBDIRS         => [ 'Texinfo', 'LocaleData', 'DebugTexinfo' ],
+     EXE_FILES         => [ 'texi2any' ],
+     # FIXME MakeMaker seems to support only subdirectory with one level.
