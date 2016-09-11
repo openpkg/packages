@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_hub_base  2.2.5
-%define       V_hub_snap  20160815
+%define       V_hub_base  2.2.6
+%define       V_hub_snap  20160911
 
 #   package information
 Name:         hub
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_hub_base}
-Release:      20160815
+Release:      20160911
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hub/hub-%{V_hub_snap}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog hub:release = {
         version   = %{V_hub_base}
         url       = https://github.com/github/hub/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog hub:snapshot = {
         version   = %{V_hub_snap}
