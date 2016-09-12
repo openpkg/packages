@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      Charityware
-Version:      7.4
-Release:      20150211
+Version:      8.0
+Release:      20160912
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{version}.tar.bz2
