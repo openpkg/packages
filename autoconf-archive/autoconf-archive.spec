@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20160320
-%define       V_dist 2016.03.20
+%define       V_opkg 20160916
+%define       V_dist 2016.09.16
 
 #   package information
 Name:         autoconf-archive
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160320
+Release:      20160916
 
 #   list of sources
 Source0:      http://ftp.halifax.rwth-aachen.de/gnu/autoconf-archive/autoconf-archive-%{V_dist}.tar.xz
