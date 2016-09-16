@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jsonlint      1.6.2
-%define       V_jsonlint_snap 20160805
+%define       V_jsonlint_snap 20160916
 
 #   package information
 Name:         jsonlint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jsonlint}
-Release:      20160805
+Release:      20160916
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jsonlint/jsonlint-%{V_jsonlint}-%{V_jsonlint_snap}.tar.gz
