@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_dgraph_base  0.4.4
-%define       V_dgraph_snap  20160909
+%define       V_dgraph_snap  20160916
 
 #   package information
 Name:         dgraph
@@ -36,13 +36,12 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}
-Release:      20160909
+Release:      20160916
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dgraph/dgraph-%{V_dgraph_snap}.tar.xz
 Source1:      dgraph.cf
 Source2:      rc.dgraph
-Patch0:       dgraph.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -65,7 +64,6 @@ PreReq:       rocksdb
 
 %prep
     %setup -q -n dgraph
-    %patch -p0
 
 %build
     #   build program
