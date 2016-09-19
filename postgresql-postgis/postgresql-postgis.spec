@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      2.2.2
-Release:      20160527
+Version:      2.3.0rc1
+Release:      20160919
 
 #   list of sources
 Source0:      http://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
