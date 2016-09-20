@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      0.1.8
-Release:      20110827
+Version:      0.1.9
+Release:      20160920
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/SRC/libsamplerate-%{version}.tar.gz

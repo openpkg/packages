@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache/GPL/EPL/AGPL
-Version:      1.2.2
-Release:      20160311
+Version:      1.3.0
+Release:      20160919
 
 #   list of sources
 Source0:      http://downloads.ceylon-lang.org/cli/ceylon-%{version}.zip
