@@ -42,7 +42,7 @@
 %define       V_html_tableparser        0.40
 %define       V_css                     1.09
 %define       V_css_tiny                1.19
-%define       V_xml_dom                 1.45
+%define       V_xml_dom                 1.46
 %define       V_xml_dom_lite            0.15
 %define       V_xml_dtdparser           2.01
 %define       V_xml_easyobj             1.12
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160909
+Release:      20160921
 
 #   package options
 %option       with_libxml            no
