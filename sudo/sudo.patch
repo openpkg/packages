@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2014-10-07 22:26:20.000000000 +0200
-+++ Makefile.in	2014-10-08 20:57:08.786541523 +0200
-@@ -62,7 +62,7 @@
+--- Makefile.in.orig	2016-09-20 00:48:34.000000000 +0200
++++ Makefile.in	2016-09-21 10:03:30.029468305 +0200
+@@ -63,7 +63,7 @@
  SED = @SED@
  
  INSTALL = $(SHELL) $(top_srcdir)/install-sh -c
@@ -11,14 +11,16 @@ Index: Makefile.in
  ECHO_N = @ECHO_N@
  ECHO_C = @ECHO_C@
 Index: lib/util/Makefile.in
---- lib/util/Makefile.in.orig	2014-10-07 22:26:20.000000000 +0200
-+++ lib/util/Makefile.in	2014-10-08 20:57:08.816432346 +0200
-@@ -50,7 +50,7 @@
+--- lib/util/Makefile.in.orig	2016-09-21 10:03:30.039476000 +0200
++++ lib/util/Makefile.in	2016-09-21 10:03:50.659389845 +0200
+@@ -51,8 +51,8 @@
  
  # Our install program supports extra flags...
  INSTALL = $(SHELL) $(top_srcdir)/install-sh -c
 -INSTALL_OWNER = -o $(install_uid) -g $(install_gid)
+-INSTALL_BACKUP = @INSTALL_BACKUP@
 +INSTALL_OWNER =
++INSTALL_BACKUP =
  
- # C preprocessor flags
- CPPFLAGS = -I$(incdir) -I$(top_builddir) -I$(srcdir) -I$(top_srcdir) @CPPFLAGS@
+ # C preprocessor defines
+ CPPDEFS = -D_PATH_SUDO_CONF=\"$(sysconfdir)/sudo.conf\"
