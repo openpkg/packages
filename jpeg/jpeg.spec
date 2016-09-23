@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      Open Source
-Version:      9a
-Release:      20140119
+Version:      9b
+Release:      20160923
 
 #   list of sources
 Source0:      http://www.ijg.org/files/jpegsrc.v%{version}.tar.gz
@@ -49,9 +49,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog jpegsrc = {
-        version   = v%{version}
-        url       = http://www.ijg.org/files/
-        regex     = jpegsrc.(__VER__)\.tar\.gz
+        version   = %{version}
+        url       = http://www.ijg.org/
+        regex     = jpegsrc.v(__VER__)\.tar\.gz
     }
 
 %prep
