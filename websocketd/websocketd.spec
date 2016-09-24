@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_websocketd_base 0.2.12
-%define       V_websocketd_snap 20160806
+%define       V_websocketd_snap 20160924
 
 #   package information
 Name:         websocketd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_websocketd_base}.%{V_websocketd_snap}
-Release:      20160806
+Release:      20160924
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/websocketd/websocketd-%{V_websocketd_snap}.tar.xz
