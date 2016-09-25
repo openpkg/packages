@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_yo      1.8.4
-%define       V_yo_snap 20160806
+%define       V_yo      1.8.5
+%define       V_yo_snap 20160925
 
 #   package information
 Name:         yo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_yo}
-Release:      20160806
+Release:      20160925
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yeoman/yo-%{V_yo}-%{V_yo_snap}.tar.gz
@@ -51,9 +51,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %track
     prog yo = {
-        version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/yeoman/
-        regex     = yo-(\d+\.\d+\.\d+)-(\d+)\.tar\.gz
+        version   = v%{version}
+        url       = https://github.com/yeoman/yo/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
