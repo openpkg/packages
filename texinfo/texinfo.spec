@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_tarball}
-Release:      20160911
+Release:      20160925
 
 #   package options
 %option       with_perl no
@@ -88,6 +88,8 @@ BuildPreReq:  perl
         --mandir=%{l_prefix}/man \
 %if "%{with_perl}" == "yes"
         --enable-perl-api-texi-build \
+%else
+        --disable-perl-api-texi-build \
 %endif
         --with-included-gettext
     %{l_make} %{l_mflags}
