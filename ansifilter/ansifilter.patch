@@ -1,12 +1,48 @@
 Index: src/makefile
---- src/makefile.orig	2015-12-03 21:30:04.000000000 +0100
-+++ src/makefile	2016-05-23 20:44:01.801545331 +0200
-@@ -4,7 +4,7 @@
- 
+--- src/makefile.orig	2016-09-14 22:27:26.000000000 +0200
++++ src/makefile	2016-09-25 11:13:45.239465637 +0200
+@@ -6,7 +6,7 @@
  CC=g++
  
--CFLAGS= -c -Wall -O2 -DNDEBUG
-+CFLAGS= -c -Wall -std=c++11 -O2 -DNDEBUG
+ # Added -std=c++11 because of auto_ptr to unique_ptr transition
+-CFLAGS= -c -Wall -O2 -DNDEBUG -std=c++11
++CFLAGS= -c -O2 -DNDEBUG -std=c++11
  
  LDFLAGS=
  
+Index: src/rtfgenerator.cpp
+--- src/rtfgenerator.cpp.orig	2016-09-24 21:31:10.000000000 +0200
++++ src/rtfgenerator.cpp	2016-09-25 11:15:02.140144005 +0200
+@@ -29,6 +29,14 @@
+ #include "rtfgenerator.h"
+ #include "stylecolour.h"
+ 
++#include <sstream>
++
++template <typename T> std::string my_to_string(const T& n) {
++    std::ostringstream stm;
++    stm << n;
++    return stm.str();
++}
++
+ namespace ansifilter
+ {
+ 
+@@ -178,7 +186,7 @@
+     
+     if (!utf8SeqLen){
+       string m ( "\\u" );
+-      m += to_string(utf16Char);
++      m += my_to_string(utf16Char);
+       m += '?';
+       utf16Char=0L;
+       return m;
+@@ -311,7 +319,7 @@
+   std::istringstream iss(hexCode);
+ 
+   iss >> std::hex >> x;    
+-  decCode += to_string(x);
++  decCode += my_to_string(x);
+   decCode +="?";
+   
+   return decCode;
