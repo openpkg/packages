@@ -96,8 +96,8 @@ BuildPreReq:  perl
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    %{l_prefix}/bin/perl-openpkg prepare
 %if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d tp configure build
     %{l_prefix}/bin/perl-openpkg -d tp install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
