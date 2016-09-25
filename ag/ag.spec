@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      0.32.0
-Release:      20160517
+Version:      0.33.0
+Release:      20160925
 
 #   list of sources
 Source0:      http://geoff.greer.fm/ag/releases/the_silver_searcher-%{version}.tar.gz
