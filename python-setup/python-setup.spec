@@ -25,6 +25,7 @@
 %define       V_python         2.7
 %define       V_setuptools     28.0.0
 %define       V_setuptools_git 1.1
+%define       V_setuptools_scm 1.11.1
 %define       V_pip            8.1.2
 %define       V_pbr            1.10.0
 %define       V_cython         0.24.1
@@ -48,6 +49,7 @@ Source1:      https://files.pythonhosted.org/packages/source/p/pip/pip-%{V_pip}.
 Source2:      https://files.pythonhosted.org/packages/source/p/pbr/pbr-%{V_pbr}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/C/Cython/Cython-%{V_cython}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/s/setuptools-git/setuptools-git-%{V_setuptools_git}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/s/setuptools_scm/setuptools_scm-%{V_setuptools_scm}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -83,6 +85,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/setuptools-git/
         regex     = setuptools-git-(__VER__)\.tar\.gz
     }
+    prog python-setup:setuptools-scm = {
+        version   = %{V_setuptools_scm}
+        url       = http://pypi.python.org/pypi/setuptools_scm/
+        regex     = setuptools_scm-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -90,6 +97,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
     %patch -p0
 
 %build
@@ -123,6 +131,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd setuptools-git-%{V_setuptools_git}
+        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+        %{l_prefix}/bin/python setup.py install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
+    (   cd setuptools_scm-%{V_setuptools_scm}
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
