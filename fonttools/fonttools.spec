@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base 3.1
+%define       V_base 3.1.2
 %define       V_snap 20160927
 
 #   package information
@@ -57,7 +57,7 @@ PreReq:       python, python-math
     prog fonttools = {
         version   = %{V_base}
         url       = https://github.com/behdad/fonttools/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
