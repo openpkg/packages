@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      1.5.9
-Release:      20160609
+Version:      1.5.10
+Release:      20160927
 
 #   list of sources
 Source0:      http://unbound.net/downloads/unbound-%{version}.tar.gz
