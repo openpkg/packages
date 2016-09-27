@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      4.1.12
-Release:      20160903
+Version:      4.1.13
+Release:      20160927
 
 #   package option
 %option       with_fsl  yes
