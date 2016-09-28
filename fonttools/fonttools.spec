@@ -70,9 +70,10 @@ PreReq:       python, python-math
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
-        $RPM_BUILD_ROOT%{l_prefix}/man
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/man
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -m 644 \
+        Doc/ttx.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
