@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.5
-Release:      20160928
+Version:      1.6
+Release:      20160930
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/deheader/deheader-%{version}.tar.gz
