@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.2.1
-%define       V_dist 3.2.1.RELEASE
+%define       V_opkg 3.2.2
+%define       V_dist 3.2.2.RELEASE
 
 #   package information
 Name:         pdfsam
