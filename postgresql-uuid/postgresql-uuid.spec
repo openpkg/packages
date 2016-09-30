@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      9.5.4
-Release:      20160811
+Version:      9.6.0
+Release:      20160930
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
@@ -76,7 +76,7 @@ PreReq:       postgresql >= %{version}, uuid
         $RPM_BUILD_ROOT%{l_prefix}/lib/postgresql/
     %{l_shtool} install -c -m 644 \
         contrib/uuid-ossp/uuid-ossp.control \
-        contrib/uuid-ossp/uuid-ossp--1.0.sql \
+        contrib/uuid-ossp/uuid-ossp--1.1.sql \
         contrib/uuid-ossp/uuid-ossp--unpackaged--1.0.sql \
         $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/extension/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
