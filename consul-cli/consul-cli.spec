@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_cli_base 0.3.1
-%define       V_consul_cli_snap 20160815
+%define       V_consul_cli_snap 20161002
 
 #   package information
 Name:         consul-cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_consul_cli_base}.%{V_consul_cli_snap}
-Release:      20160815
+Release:      20161002
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-cli-%{V_consul_cli_snap}.tar.xz
