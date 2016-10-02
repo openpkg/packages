@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 4.02.3
-%define       V_snap 20160927
+%define       V_snap 20161002
 
 #   package information
 Name:         bucklescript
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_base}.%{V_snap}
-Release:      20160927
+Release:      20161002
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bucklescript/bucklescript-%{V_snap}.tar.xz
