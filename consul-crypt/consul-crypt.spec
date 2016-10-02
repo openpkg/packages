@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_consul_crypt      20160815
+%define       V_consul_crypt      20161002
 %define       V_consul_crypt_base 0.0.2
-%define       V_consul_crypt_snap 20160815
+%define       V_consul_crypt_snap 20161002
 
 #   package information
 Name:         consul-crypt
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_consul_crypt_base}.%{V_consul_crypt_snap}
-Release:      20160815
+Release:      20161002
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-crypt-%{V_consul_crypt_snap}.tar.xz
