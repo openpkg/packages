@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_fontforge  20160925
-%define       V_gnulib     20160925
+%define       V_fontforge  20161003
+%define       V_gnulib     20161003
 
 #   package information
 Name:         fontforge
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20160925
+Release:      20161003
 
 #   package options
 %option       with_python no
