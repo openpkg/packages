@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20160724
-%define       V_dist  20160724
+%define       V_opkg  20161003
+%define       V_dist  20161003
 
 #   package information
 Name:         sift
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160724
+Release:      20161003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sift/sift-%{V_dist}.tar.xz
