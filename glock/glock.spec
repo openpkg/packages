@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_glock_base  20160805
-%define       V_glock_snap  20160805
+%define       V_glock_base  20161003
+%define       V_glock_snap  20161003
 
 #   package information
 Name:         glock
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_glock_base}
-Release:      20160805
+Release:      20161003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/glock/glock-%{V_glock_snap}.tar.xz
