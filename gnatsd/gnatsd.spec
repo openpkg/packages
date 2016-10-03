@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gnatsd_base  0.9.4
-%define       V_gnatsd_snap  20160925
+%define       V_gnatsd_snap  20161003
 
 #   package information
 Name:         gnatsd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_gnatsd_base}
-Release:      20160925
+Release:      20161003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gnatsd/gnatsd-%{V_gnatsd_snap}.tar.xz
