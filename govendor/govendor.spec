@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_govendor_base  1.0.3
-%define       V_govendor_snap  20160805
+%define       V_govendor_snap  20161003
 
 #   package information
 Name:         govendor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_govendor_base}
-Release:      20160805
+Release:      20161003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/govendor/govendor-%{V_govendor_snap}.tar.xz

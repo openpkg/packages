@@ -24,7 +24,7 @@
 #   package version
 %define       V_hydra_opkg 0.4.3
 %define       V_hydra_base 0.4.3
-%define       V_hydra_snap 20160921
+%define       V_hydra_snap 20161003
 
 #   package information
 Name:         hydra
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_hydra_opkg}
-Release:      20160921
+Release:      20161003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hydra/hydra-%{V_hydra_snap}.tar.xz
