@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pm2      2.0.12
-%define       V_pm2_snap 20160916
+%define       V_pm2      2.0.18
+%define       V_pm2_snap 20161003
 
 #   package information
 Name:         pm2
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20160916
+Release:      20161003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pm2/pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
@@ -53,7 +53,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     native clusterization and load-balancing.
 
 %track
-    prog pm2 = {
+    prog pm2:release = {
+        version   = %{V_pm2}
+        url       = https://github.com/Unitech/pm2/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog pm2:snapshot = {
         version   = %{V_pm2}-%{V_pm2_snap}
         url       = http://download.openpkg.org/components/versioned/pm2/
         regex     = pm2-(__VER__)\.tar\.gz
