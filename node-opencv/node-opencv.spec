@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opencv      5.0.0
-%define       V_opencv_snap 20160903
+%define       V_opencv      6.0.0
+%define       V_opencv_snap 20161003
 
 #   package information
 Name:         node-opencv
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_opencv}
-Release:      20160903
+Release:      20161003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-opencv/node-opencv-%{V_opencv}-%{V_opencv_snap}.tar.xz
@@ -52,7 +52,12 @@ PreReq:       node, OPENCV
     This is a Node.js binding for OpenCV 2 or OpenCV 3.
 
 %track
-    prog node-opencv = {
+    prog node-opencv:release = {
+        version   = %{V_opencv}
+        url       = https://github.com/peterbraden/node-opencv/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog node-opencv:snapshot = {
         version   = %{V_opencv}-%{V_opencv_snap}
         url       = http://download.openpkg.org/components/versioned/node-opencv/
         regex     = node-opencv-(__VER__)\.tar\.xz
