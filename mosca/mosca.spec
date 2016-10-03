@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mosca      2.1.0
-%define       V_mosca_snap 20160925
+%define       V_mosca      2.2.0
+%define       V_mosca_snap 20161003
 
 #   package information
 Name:         mosca
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mosca}
-Release:      20160925
+Release:      20161003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosca/mosca-%{V_mosca}-%{V_mosca_snap}.tar.gz
@@ -97,7 +97,7 @@ PreReq:       zmq
 
     #   rebuild native Node modules
     for dir in \
-        hiredis fs-ext kerberos leveldown zmq \
+        fs-ext kerberos leveldown zmq \
     ; do
         (   cd node_modules/$dir || exit $?
             npm-node-gyp clean
