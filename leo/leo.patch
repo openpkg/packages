@@ -1,7 +1,7 @@
 Index: leo
---- leo.orig	2016-01-27 00:07:09.000000000 +0100
-+++ leo	2016-01-27 22:14:55.530658561 +0100
-@@ -34,8 +34,8 @@
+--- leo.orig	2016-10-08 21:04:41.000000000 +0200
++++ leo	2016-10-09 10:25:17.869424140 +0200
+@@ -31,8 +31,8 @@
  #
  my $highlight = 1;
  my $default_c = "\033[0m";    # reset default terminal color
@@ -10,9 +10,9 @@ Index: leo
 +my $bold_c    = "\033[0;1m";  # bold text
 +my $blue_c    = "\033[0;34m"; # blue color
  
- my $version   = "1.39";
+ my $version   = "1.42";
  my $config    = $ENV{HOME} . "/.leo";
-@@ -288,18 +288,14 @@
+@@ -289,18 +289,14 @@
        utf8::decode($entry->{right});
      }
      if ($highlight) {
@@ -21,7 +21,7 @@ Index: leo
 +      $entry->{left}  =~ s/(\Q$string\E)/$blue_c . $1 . $default_c/ei;
 +      $entry->{right} =~ s/(\Q$string\E)/$blue_c . $1 . $default_c/ei;
      }
-     print " $entry->{left}$entry->{right}\n";
+     printf $fmt, $entry->{left}, $entry->{right};
    }
  }
  
