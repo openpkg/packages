@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_mutt          1.7.0
+%define       V_mutt          1.7.1
 %define       V_mutt_patches  1.7.0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20160910
+Release:      20161009
 
 #   build options
 %option       with_pop       yes
@@ -102,7 +102,7 @@ PreReq:       slang
     prog mutt:patches = {
         version   = %{V_mutt_patches}
         url       = http://mutt.org.ua/download/
-        regex     = mutt-(1\.5(\.\d+)+)
+        regex     = mutt-(1\.7(\.\d+)+)
     }
 
 %prep
