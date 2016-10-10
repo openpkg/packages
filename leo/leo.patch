@@ -10,7 +10,7 @@ Index: leo
 +my $bold_c    = "\033[0;1m";  # bold text
 +my $blue_c    = "\033[0;34m"; # blue color
  
- my $version   = "1.43";
+ my $version   = "1.44";
  my $config    = $ENV{HOME} . "/.leo";
 @@ -289,18 +289,14 @@
        utf8::decode($entry->{right});
