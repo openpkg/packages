@@ -1,21 +1,21 @@
 Index: bin/Makefile.in
---- bin/Makefile.in.orig	2015-01-16 23:48:01.645701000 +0100
-+++ bin/Makefile.in	2015-01-16 23:55:57.665542117 +0100
-@@ -19,7 +19,7 @@
+--- bin/Makefile.in.orig	2016-10-12 19:33:25.599370000 +0200
++++ bin/Makefile.in	2016-10-12 19:33:48.569390394 +0200
+@@ -10,7 +10,7 @@
  VPATH =		@srcdir@
  top_srcdir =	@top_srcdir@
  
 -SUBDIRS =	named rndc dig delv dnssec tools tests nsupdate \
 +SUBDIRS =	named rndc dig delv dnssec tools nsupdate \
- 		check confgen @PYTHON_TOOLS@ @PKCS11_TOOLS@
+ 		check confgen @NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@
  TARGETS =
  
 Index: bin/named/main.c
---- bin/named/main.c.orig	2014-11-21 00:56:37.000000000 +0100
-+++ bin/named/main.c	2015-01-16 23:48:01.645701537 +0100
-@@ -932,25 +932,6 @@
- 	isc_log_write(ns_g_lctx, NS_LOGCATEGORY_GENERAL, NS_LOGMODULE_MAIN,
- 		      ISC_LOG_NOTICE, "built with %s", ns_g_configargs);
+--- bin/named/main.c.orig	2016-09-29 09:01:06.000000000 +0200
++++ bin/named/main.c	2016-10-12 19:33:25.609419713 +0200
+@@ -1058,25 +1058,6 @@
+ 		      ISC_LOG_NOTICE, "running as: %s%s",
+ 		      program_name, saved_command_line);
  
 -	isc_log_write(ns_g_lctx, NS_LOGCATEGORY_GENERAL, NS_LOGMODULE_MAIN,
 -		      ISC_LOG_NOTICE,
@@ -40,9 +40,9 @@ Index: bin/named/main.c
  
  	/*
 Index: bin/named/unix/os.c
---- bin/named/unix/os.c.orig	2014-11-21 00:56:37.000000000 +0100
-+++ bin/named/unix/os.c	2015-01-16 23:48:01.645701537 +0100
-@@ -280,6 +280,13 @@
+--- bin/named/unix/os.c.orig	2016-09-29 09:01:06.000000000 +0200
++++ bin/named/unix/os.c	2016-10-12 19:33:25.609419713 +0200
+@@ -274,6 +274,13 @@
  	SET_CAP(CAP_SETGID);
  
  	/*
@@ -57,9 +57,9 @@ Index: bin/named/unix/os.c
  	 * owned by a non-root user and non-world-readable on startup.
  	 */
 Index: bin/named/xfrout.c
---- bin/named/xfrout.c.orig	2014-11-21 00:56:37.000000000 +0100
-+++ bin/named/xfrout.c	2015-01-16 23:48:01.645701537 +0100
-@@ -1621,6 +1621,7 @@
+--- bin/named/xfrout.c.orig	2016-09-29 09:01:06.000000000 +0200
++++ bin/named/xfrout.c	2016-10-12 19:33:25.609419713 +0200
+@@ -1617,6 +1617,7 @@
  		sendstream(xfr);
  	} else {
  		/* End of zone transfer stream. */
@@ -68,9 +68,9 @@ Index: bin/named/xfrout.c
  		xfrout_log(xfr, ISC_LOG_INFO, "%s ended", xfr->mnemonic);
  		ns_client_next(xfr->client, ISC_R_SUCCESS);
 Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2014-11-21 00:56:37.000000000 +0100
-+++ bin/rndc/rndc.c	2015-01-16 23:48:01.645701537 +0100
-@@ -506,9 +506,11 @@
+--- bin/rndc/rndc.c.orig	2016-09-29 09:01:06.000000000 +0200
++++ bin/rndc/rndc.c	2016-10-12 19:33:25.609419713 +0200
+@@ -544,9 +544,11 @@
  			      admin_conffile, admin_keyfile);
  		key_only = ISC_TRUE;
  	} else if (! c_flag && isc_file_exists(admin_keyfile)) {
