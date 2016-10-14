@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20161013
+Release:      20161014
 
 #   package options
 %option       with_icu   yes
