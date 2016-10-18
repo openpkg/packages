@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
-Version:      1.0.20160315
-Release:      20160316
+Version:      1.1.0
+Release:      20161018
 
 #   package options
 %option       with_ipv6  yes
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/quagga/quagga-%{version}.tar.xz
+Source0:      http://download.savannah.gnu.org/releases/quagga/quagga-%{version}.tar.gz
 Source1:      rc.quagga
 Source2:      bgpd.conf
 Source3:      ospfd.conf
