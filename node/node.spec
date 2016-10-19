@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  6.8.1
-%define       V_dist  6.8.1
+%define       V_opkg  6.9.0
+%define       V_dist  6.9.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20161015
+Release:      20161019
 
 #   package options
 %option       with_icu   yes
@@ -47,7 +47,7 @@ Source1:      node.c
 Patch0:       node.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, libuv, http-parser
 PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, libuv, http-parser
