@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_browsersync      2.17.3
-%define       V_browsersync_snap 20161012
+%define       V_browsersync      2.17.5
+%define       V_browsersync_snap 20161019
 
 #   package information
 Name:         browsersync
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_browsersync}
-Release:      20161012
+Release:      20161019
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browsersync/browsersync-%{V_browsersync}-%{V_browsersync_snap}.tar.xz
