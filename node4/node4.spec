@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.6.0
-%define       V_dist  4.6.0
+%define       V_opkg  4.6.1
+%define       V_dist  4.6.1
 
 #   package information
 Name:         node4
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20160928
+Release:      20161019
 
 #   package options
 %option       with_icu   no
@@ -48,7 +48,7 @@ Source1:      node.c
 Patch0:       node4.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib
 PreReq:       openssl >= 1.0.2, libexecinfo, zlib
