@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      1.0.1
-Release:      20150326
+Version:      1.1.0
+Release:      20161020
 
 #   list of sources
 Source0:      https://github.com/maxmind/mod_maxminddb/releases/download/%{version}/mod_maxminddb-%{version}.tar.gz
