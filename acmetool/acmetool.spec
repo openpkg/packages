@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_acmetool_base  0.0.58
-%define       V_acmetool_snap  20161019
+%define       V_acmetool_snap  20161020
 
 #   package information
 Name:         acmetool
