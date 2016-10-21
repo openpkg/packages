@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20161021
+Release:      20161022
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz

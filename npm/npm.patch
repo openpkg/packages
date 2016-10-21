@@ -1,6 +1,6 @@
 Index: lib/build.js
 --- lib/build.js.orig	2016-10-21 03:46:47.000000000 +0200
-+++ lib/build.js	2016-10-21 18:18:51.746070163 +0200
++++ lib/build.js	2016-10-22 00:05:22.166113142 +0200
 @@ -230,7 +230,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === 'win32') return cb()
@@ -12,7 +12,7 @@ Index: lib/build.js
    // make sure that the mans are unique.
 Index: lib/cache/add-local-tarball.js
 --- lib/cache/add-local-tarball.js.orig	2016-10-21 03:46:47.000000000 +0200
-+++ lib/cache/add-local-tarball.js	2016-10-21 18:27:02.837082568 +0200
++++ lib/cache/add-local-tarball.js	2016-10-22 00:05:22.166113142 +0200
 @@ -157,13 +157,13 @@
        // or the root dir, if none had to be created, so that
        // we know that we get all the children.
@@ -31,7 +31,7 @@ Index: lib/cache/add-local-tarball.js
    })
 Index: lib/cache/add-local.js
 --- lib/cache/add-local.js.orig	2016-10-21 03:46:47.000000000 +0200
-+++ lib/cache/add-local.js	2016-10-21 18:18:51.746070163 +0200
++++ lib/cache/add-local.js	2016-10-22 00:05:22.166113142 +0200
 @@ -123,12 +123,7 @@
                return wrapped(er)
              }
@@ -48,7 +48,7 @@ Index: lib/cache/add-local.js
        })
 Index: lib/cache/add-remote-git.js
 --- lib/cache/add-remote-git.js.orig	2016-10-21 03:46:47.000000000 +0200
-+++ lib/cache/add-remote-git.js	2016-10-21 18:18:51.746070163 +0200
++++ lib/cache/add-remote-git.js	2016-10-22 00:05:22.176171194 +0200
 @@ -233,19 +233,7 @@
          return cb(er)
        }
@@ -82,7 +82,7 @@ Index: lib/cache/add-remote-git.js
  }
 Index: lib/cache/caching-client.js
 --- lib/cache/caching-client.js.orig	2016-10-21 03:46:47.000000000 +0200
-+++ lib/cache/caching-client.js	2016-10-21 18:18:51.746070163 +0200
++++ lib/cache/caching-client.js	2016-10-22 00:05:22.176171194 +0200
 @@ -183,7 +183,7 @@
            writeFile(cachePath, JSON.stringify(data), function (er) {
              if (er) return saved()
@@ -94,7 +94,7 @@ Index: lib/cache/caching-client.js
        })
 Index: lib/search/all-package-metadata.js
 --- lib/search/all-package-metadata.js.orig	2016-10-21 03:46:47.000000000 +0200
-+++ lib/search/all-package-metadata.js	2016-10-21 18:26:12.456101745 +0200
++++ lib/search/all-package-metadata.js	2016-10-22 00:05:22.176171194 +0200
 @@ -238,7 +238,7 @@
      if (er) return cb(er)
      mkdir(cacheBase, function (er, made) {
@@ -106,7 +106,7 @@ Index: lib/search/all-package-metadata.js
  }
 Index: lib/utils/correct-mkdir.js
 --- lib/utils/correct-mkdir.js.orig	2016-10-21 03:46:47.000000000 +0200
-+++ lib/utils/correct-mkdir.js	2016-10-21 18:25:35.946379699 +0200
++++ lib/utils/correct-mkdir.js	2016-10-22 00:05:22.176171194 +0200
 @@ -116,8 +116,5 @@
  }
  
@@ -117,3 +117,14 @@ Index: lib/utils/correct-mkdir.js
 -  })
 +  cb(null, st)
  }
+Index: lib/utils/lifecycle.js
+--- lib/utils/lifecycle.js.orig	2016-10-21 03:46:47.000000000 +0200
++++ lib/utils/lifecycle.js	2016-10-22 00:07:01.276236566 +0200
+@@ -160,7 +160,6 @@
+   if (cfgsetting === 'warn-only') {
+     if (isDifferentNodeInPath && !shouldPrependCurrentNodeDirToPATH.hasWarned) {
+       if (foundExecPath) {
+-        log.warn('lifecycle', 'The node binary used for scripts is', foundExecPath, 'but npm is using', process.execPath, 'itself. Use the `--scripts-prepend-node-path` option to include the path for the node binary npm was executed with.')
+       } else {
+         log.warn('lifecycle', 'npm is using', process.execPath, 'but there is no node binary in the current PATH. Use the `--scripts-prepend-node-path` option to include the path for the node binary npm was executed with.')
+       }
