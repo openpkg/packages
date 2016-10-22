@@ -1,0 +1,12 @@
+Index: .htaccess
+--- .htaccess.orig	2014-09-02 23:07:01.000000000 +0200
++++ .htaccess	2016-10-22 21:41:40.336824361 +0200
+@@ -2,7 +2,7 @@
+     Options -MultiViews +SymLinksIfOwnerMatch
+ 
+     RewriteEngine On
+-    #RewriteBase /path/to/gitlist/
++    RewriteBase /gitlist/
+ 
+     RewriteCond %{REQUEST_FILENAME} !-f
+     RewriteRule ^(.*)$ index.php/$1 [L,NC]

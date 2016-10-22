@@ -41,7 +41,8 @@ Release:      20161022
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitlist/gitlist-%{V_gitlist_snap}.tar.gz
 Source1:      gitlist-apache.conf
-Source2:      config.ini
+Source2:      gitlist-config.ini
+Patch0:       gitlist.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -73,6 +74,7 @@ PreReq:       apache-php
 
 %prep
     %setup -q -n gitlist
+    %patch -p0
 
 %build
     #   get rid of problematic and not necessary files
@@ -88,7 +90,7 @@ PreReq:       apache-php
 
     #   change path to configuration file
     %{l_shtool} subst \
-        -e 's;config\.ini;%{l_prefix}/etc/gitlist/config.ini;g' \
+        -e 's;config\.ini;%{l_prefix}/etc/gitlist/gitlist.ini;g' \
         index.php
 
 %install
@@ -100,7 +102,7 @@ PreReq:       apache-php
 
     #   install configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE config.ini} $RPM_BUILD_ROOT%{l_prefix}/etc/gitlist/config.ini
+        %{SOURCE gitlist-config.ini} $RPM_BUILD_ROOT%{l_prefix}/etc/gitlist/gitlist.ini
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE gitlist-apache.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/gitlist.conf
 
