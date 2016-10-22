@@ -47,8 +47,20 @@ case "$cmd" in
         echo -n "committers:" >"$vardir/etc/$repo.grp"
         chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.grp"
         (   echo "<LocationMatch \"^/git/$repo/.*\">"
-            echo "    AuthUserFile  $vardir/etc/$repo.pwd"
-            echo "    AuthGroupFile $vardir/etc/$repo.grp"
+            echo "    AuthName          \"Git Repository <$repo> (read access)\""
+            echo "    AuthType          Basic"
+            echo "    AuthBasicProvider file"
+            echo "    AuthUserFile      $vardir/etc/$repo.pwd"
+            echo "    AuthGroupFile     $vardir/etc/$repo.grp"
+            echo "    Require           valid-user"
+            echo "</LocationMatch>"
+            echo "<LocationMatch \"^/git/[^/]+/.*git-receive-pack$\">"
+            echo "    AuthName          \"Git Repository <$repo> (write access)\""
+            echo "    AuthType          Basic"
+            echo "    AuthBasicProvider file"
+            echo "    AuthUserFile      $vardir/etc/$repo.pwd"
+            echo "    AuthGroupFile     $vardir/etc/$repo.grp"
+            echo "    Require           group committers"
             echo "</LocationMatch>"
         ) >"$vardir/etc/$repo.conf"
         chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.conf"
@@ -74,7 +86,7 @@ case "$cmd" in
             exit 1
         fi
         echo "++ setting password access for \"$repo\""
-        if [ $# -eq 1 ]; then
+        if [ $# -ge 1 ]; then
             password="$1"; shift
             $htpasswd -b "$vardir/etc/$repo.pwd" "$username" "$password"
         else
