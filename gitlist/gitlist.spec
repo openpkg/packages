@@ -51,13 +51,16 @@ PreReq:       git
 PreReq:       git-apache
 PreReq:       apache
 PreReq:       apache-php
+PreReq:       apache-php::with_mhash = yes
+PreReq:       apache-php::with_ctype = yes
+PreReq:       apache-php::with_simplexml = yes
 
 %description
     GitList is an elegant and modern web interface for interacting with
-    multiple git repositories. It allows you to browse repositories
-    using your favorite browser, viewing files under different
+    multiple Git repositories. It allows you to browse Git repositories
+    using your favorite web browser, viewing files under different
     revisions, commit history, diffs. It also generates RSS feeds for
-    each repository, allowing you to stay up-to-date with the latest
+    each Git repository, allowing you to stay up-to-date with the latest
     changes anytime, anywhere.
 
 %track
@@ -82,23 +85,25 @@ PreReq:       apache-php
     rm -rf vendor/twig/twig/test
 
     #   remove useless files
+    rm -rf .git
+    rm -f .*.orig
     rm -f README.md INSTALL.md LICENSE.txt
     rm -f config.ini-example
-
-    #   create runtime directory
-    mkdir cache
 
     #   change path to configuration file
     %{l_shtool} subst \
         -e 's;config\.ini;%{l_prefix}/etc/gitlist/gitlist.ini;g' \
         index.php
+    %{l_shtool} subst %{l_value -s -a} \
+        src/GitList/Application.php
 
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/gitlist \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/gitlist
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/gitlist \
+        $RPM_BUILD_ROOT%{l_prefix}/var/gitlist/cache
 
     #   install configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -107,13 +112,14 @@ PreReq:       apache-php
         %{SOURCE gitlist-apache.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/gitlist.conf
 
     #   install program files
-    cp -rp * \
+    cp -rp * .[a-z]* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/gitlist/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/gitlist/*'
+        '%config %{l_prefix}/etc/gitlist/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/gitlist/*'
 
 %files -f files
 
