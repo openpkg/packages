@@ -89,6 +89,9 @@ PreReq:       git, apache
         #   after install, generate bare Git repository
         $RPM_INSTALL_PREFIX/sbin/git-apache create example
         $RPM_INSTALL_PREFIX/sbin/git-apache passwd example example example
+
+        #   after install, restart Apache
+        eval `%{l_rc} apache status 2>/dev/null`
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart Apache
         eval `%{l_rc} apache status 2>/dev/null`
