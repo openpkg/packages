@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT
-Version:      0
+Version:      20161022
 Release:      20161022
 
 #   list of sources
