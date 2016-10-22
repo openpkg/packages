@@ -54,6 +54,7 @@ PreReq:       apache-php
 PreReq:       apache-php::with_mhash = yes
 PreReq:       apache-php::with_ctype = yes
 PreReq:       apache-php::with_simplexml = yes
+PreReq:       apache-php::with_json = yes
 
 %description
     GitList is an elegant and modern web interface for interacting with
@@ -124,4 +125,27 @@ PreReq:       apache-php::with_simplexml = yes
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   after install, restart Apache
+        eval `%{l_rc} apache status 2>/dev/null`
+        [ ".$apache_active" = .yes ] && %{l_rc} apache restart
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart Apache
+        eval `%{l_rc} apache status 2>/dev/null`
+        [ ".$apache_active" = .yes ] && %{l_rc} apache restart
+    fi
+    exit 0
+
+%postun
+    if [ $1 -eq 0 ]; then
+        #   after erase, restart Apache
+        eval `%{l_rc} apache status 2>/dev/null`
+        [ ".$apache_active" = .yes ] && %{l_rc} apache restart
+
+        #   after erase, remove cache files
+        rm -rf $RPM_INSTALL_PREFIX/var/gitlist/cache/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 
