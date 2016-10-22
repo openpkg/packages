@@ -41,6 +41,7 @@ case "$cmd" in
         $git config -f "$vardir/dat/$repo.git/config" http.getanyfile true
         $git config -f "$vardir/dat/$repo.git/config" http.uploadpack true
         $git config -f "$vardir/dat/$repo.git/config" http.receivepack true
+        echo -n "Git Repository <$repo>" >"$vardir/dat/$repo.git/description"
         chown -R "@l_nusr@:@l_ngrp@" "$vardir/dat/$repo.git"
         echo -n "" >"$vardir/etc/$repo.pwd"
         chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.pwd"
