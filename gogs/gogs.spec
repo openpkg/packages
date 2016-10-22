@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gogs_base  0.9.97
-%define       V_gogs_snap  20161022
+%define       V_gogs_snap  20161023
 
 #   package information
 Name:         gogs
@@ -36,14 +36,15 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gogs_base}
-Release:      20161022
+Release:      20161023
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gogs/gogs-%{V_gogs_snap}.tar.xz
 Source1:      rc.gogs
-Source2:      gogs-serv.sh
+Source2:      gogs-serv.c
 Source3:      gogs-update.sh
 Source4:      app.ini
+Patch0:       gogs.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -62,13 +63,23 @@ PreReq:       git
 
 %prep
     %setup -q -n gogs
+    %patch -p0
 
 %build
+    #   patch sources
+    %{l_shtool} subst %{l_value -s -a} \
+        src/github.com/gogits/gogs/models/ssh_key.go
+
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/gogits/gogs
         go build -tags "sqlite" -x -o gogs
     ) || exit $?
+
+    #   build the setuid wrapper
+    cp %{SOURCE gogs-serv.c} .
+    %{l_shtool} subst %{l_value -s -a} gogs-serv.c
+    %{l_cc} %{l_cflags} %{l_ldflags} -o gogs-serv gogs-serv.c
 
     #   remove spaces from filenames
     (   cd src/github.com/gogits/gogs/conf/license
@@ -122,7 +133,7 @@ PreReq:       git
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/gogs \
-        $RPM_BUILD_ROOT%{l_prefix}/share/gogs/custom/conf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/gogs \
         $RPM_BUILD_ROOT%{l_prefix}/var/gogs/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/gogs/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/gogs/home \
@@ -134,6 +145,10 @@ PreReq:       git
     %{l_shtool} install -c -s -m 755 \
         src/github.com/gogits/gogs/gogs \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    #   install setuid wrapper script
+    %{l_shtool} install -c -s -m 755 \
+        gogs-serv $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-time files
     (   cd src/github.com/gogits/gogs
@@ -147,16 +162,15 @@ PreReq:       git
         $RPM_BUILD_ROOT%{l_prefix}/etc/gogs/
 
     #   provide links to final location
-    ln -s ../../../../etc/gogs/app.ini \
-        $RPM_BUILD_ROOT%{l_prefix}/share/gogs/custom/conf/app.ini
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/gogs/conf/app.ini
+    ln -s ../../../etc/gogs/app.ini \
+        $RPM_BUILD_ROOT%{l_prefix}/share/gogs/conf/app.ini
     ln -s ../../var/gogs/data \
         $RPM_BUILD_ROOT%{l_prefix}/share/gogs/data
     ln -s ../../sbin/gogs \
         $RPM_BUILD_ROOT%{l_prefix}/share/gogs/gogs
 
-    #   install "gogs serv" and "gogs update" wrappers
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE gogs-serv.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/gogs-serv
+    #   install "gogs update" wrapper
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE gogs-update.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/gogs-update
 
@@ -168,6 +182,7 @@ PreReq:       git
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/gogs/*' \
+        '%attr(4755,%{l_rusr},%{l_rgrp}) %{l_prefix}/sbin/gogs-serv' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/gogs/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/gogs/*/*'
 
