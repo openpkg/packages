@@ -44,6 +44,11 @@ case "$cmd" in
         chown -R "@l_nusr@:@l_ngrp@" "$vardir/dat/$repo.git"
         touch "$vardir/etc/$repo.pwd"
         chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.pwd"
+        (   echo "<LocationMatch \"^/git/$repo/.*git-receive-pack$\">"
+            echo "    AuthUserFile $vardir/etc/$repo.pwd"
+            echo "</LocationMatch>"
+        ) >"$vardir/etc/$repo.conf"
+        chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.conf"
         ;;
     destroy )
         #   destroy repository
