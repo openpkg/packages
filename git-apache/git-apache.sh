@@ -38,8 +38,11 @@ case "$cmd" in
         echo "++ creating repository \"$repo\""
         mkdir "$vardir/dat/$repo.git"
         $git init --quiet --bare "$vardir/dat/$repo.git"
+        $git config -f "$vardir/dat/$repo.git/config" http.getanyfile true
+        $git config -f "$vardir/dat/$repo.git/config" http.uploadpack true
+        $git config -f "$vardir/dat/$repo.git/config" http.receivepack true
+        chown -R "@l_nusr@:@l_ngrp@" "$vardir/dat/$repo.git"
         touch "$vardir/etc/$repo.pwd"
-        chown "@l_nusr@:@l_ngrp@" "$vardir/dat/$repo.git"
         chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.pwd"
         ;;
     destroy )
