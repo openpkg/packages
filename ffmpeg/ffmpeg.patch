@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2016-06-27 01:54:28.000000000 +0200
-+++ configure	2016-06-27 20:02:43.803935096 +0200
-@@ -5652,7 +5652,7 @@
+--- configure.orig	2016-10-22 01:52:38.000000000 +0200
++++ configure	2016-10-22 10:40:51.716088696 +0200
+@@ -5658,7 +5658,7 @@
  enabled libfreetype       && require_libfreetype
  enabled libfribidi        && require_pkg_config fribidi fribidi.h fribidi_version_info
  enabled libgme            && require  libgme gme/gme.h gme_new_emu -lgme -lstdc++
@@ -10,16 +10,7 @@ Index: configure
                                     check_lib "${gsm_hdr}" gsm_create -lgsm && break;
                                 done || die "ERROR: libgsm not found"; }
  enabled libilbc           && require libilbc ilbc.h WebRtcIlbcfix_InitDecode -lilbc
-@@ -5672,7 +5672,7 @@
- enabled libopenjpeg       && { check_lib openjpeg-2.1/openjpeg.h opj_version -lopenjp2 -DOPJ_STATIC ||
-                                check_lib openjpeg-2.0/openjpeg.h opj_version -lopenjp2 -DOPJ_STATIC ||
-                                check_lib openjpeg-1.5/openjpeg.h opj_version -lopenjpeg -DOPJ_STATIC ||
--                               check_lib openjpeg.h opj_version -lopenjpeg -DOPJ_STATIC ||
-+                               check_lib openjpeg.h opj_version -lopenjp2 -DOPJ_STATIC ||
-                                die "ERROR: libopenjpeg not found"; }
- enabled libopus           && require_pkg_config opus opus_multistream.h opus_multistream_decoder_create
- enabled libpulse          && require_pkg_config libpulse pulse/pulseaudio.h pa_context_new
-@@ -5685,7 +5685,7 @@
+@@ -5692,7 +5692,7 @@
  enabled libsnappy         && require snappy snappy-c.h snappy_compress -lsnappy
  enabled libsoxr           && require libsoxr soxr.h soxr_create -lsoxr && LIBSOXR="-lsoxr"
  enabled libssh            && require_pkg_config libssh libssh/sftp.h sftp_init
@@ -28,7 +19,7 @@ Index: configure
  enabled libtesseract      && require_pkg_config tesseract tesseract/capi.h TessBaseAPICreate
  enabled libtheora         && require libtheora theora/theoraenc.h th_info_init -ltheoraenc -ltheoradec -logg
  enabled libtwolame        && require libtwolame twolame.h twolame_init -ltwolame &&
-@@ -5698,23 +5698,23 @@
+@@ -5705,23 +5705,23 @@
  
  enabled libvpx            && {
      enabled libvpx_vp8_decoder && {
@@ -61,8 +52,8 @@ Index: configure
      }
      if disabled_all libvpx_vp8_decoder libvpx_vp9_decoder libvpx_vp8_encoder libvpx_vp9_encoder; then
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2016-06-27 01:54:30.000000000 +0200
-+++ libavformat/tcp.c	2016-06-27 20:02:43.803935096 +0200
+--- libavformat/tcp.c.orig	2016-10-22 01:52:30.000000000 +0200
++++ libavformat/tcp.c	2016-10-22 10:40:51.726073554 +0200
 @@ -31,6 +31,7 @@
  #if HAVE_POLL_H
  #include <poll.h>
@@ -72,8 +63,8 @@ Index: libavformat/tcp.c
  typedef struct TCPContext {
      const AVClass *class;
 Index: libavutil/common.h
---- libavutil/common.h.orig	2016-06-27 01:54:30.000000000 +0200
-+++ libavutil/common.h	2016-06-27 20:02:43.803935096 +0200
+--- libavutil/common.h.orig	2016-10-01 03:12:42.000000000 +0200
++++ libavutil/common.h	2016-10-22 10:40:51.726073554 +0200
 @@ -99,6 +99,10 @@
  #define FFSWAP(type,a,b) do{type SWAP_tmp= b; b= a; a= SWAP_tmp;}while(0)
  #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
