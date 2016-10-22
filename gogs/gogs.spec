@@ -42,7 +42,8 @@ Release:      20161022
 Source0:      http://download.openpkg.org/components/versioned/gogs/gogs-%{V_gogs_snap}.tar.xz
 Source1:      rc.gogs
 Source2:      gogs-serv.sh
-Source3:      app.ini
+Source3:      gogs-update.sh
+Source4:      app.ini
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -153,9 +154,11 @@ PreReq:       git
     ln -s ../../sbin/gogs \
         $RPM_BUILD_ROOT%{l_prefix}/share/gogs/gogs
 
-    #   install "gogs serv" wrapper
+    #   install "gogs serv" and "gogs update" wrappers
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE gogs-serv.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/gogs-serv
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE gogs-update.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/gogs-update
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
