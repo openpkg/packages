@@ -18,7 +18,7 @@ fi
 usage () {
     echo "USAGE: $0 create  <repo-name>" 1>&2
     echo "USAGE: $0 destroy <repo-name>" 1>&2
-    echo "USAGE: $0 passwd  <repo-name> <user-name> [<user-password>]" 1>&2
+    echo "USAGE: $0 passwd  <repo-name> <user-name> [<user-password>] [committer]" 1>&2
     exit 1
 }
 if [ $# -lt 2 ]; then
@@ -42,10 +42,13 @@ case "$cmd" in
         $git config -f "$vardir/dat/$repo.git/config" http.uploadpack true
         $git config -f "$vardir/dat/$repo.git/config" http.receivepack true
         chown -R "@l_nusr@:@l_ngrp@" "$vardir/dat/$repo.git"
-        touch "$vardir/etc/$repo.pwd"
+        echo -n "" >"$vardir/etc/$repo.pwd"
         chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.pwd"
-        (   echo "<LocationMatch \"^/git/$repo/.*git-receive-pack$\">"
-            echo "    AuthUserFile $vardir/etc/$repo.pwd"
+        echo -n "committers:" >"$vardir/etc/$repo.grp"
+        chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.grp"
+        (   echo "<LocationMatch \"^/git/$repo/.*\">"
+            echo "    AuthUserFile  $vardir/etc/$repo.pwd"
+            echo "    AuthGroupFile $vardir/etc/$repo.grp"
             echo "</LocationMatch>"
         ) >"$vardir/etc/$repo.conf"
         chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.conf"
@@ -72,10 +75,13 @@ case "$cmd" in
         fi
         echo "++ setting password access for \"$repo\""
         if [ $# -eq 1 ]; then
-            password="$1"
+            password="$1"; shift
             $htpasswd -b "$vardir/etc/$repo.pwd" "$username" "$password"
         else
             $htpasswd "$vardir/etc/$repo.pwd" "$username"
+        fi
+        if [ $# -eq 1 -a ".$1" = ".committer" ]; then
+            echo -n " $username" >>"$vardir/etc/$repo.grp"
         fi
         ;;
 esac
