@@ -29,7 +29,7 @@
 %define       V_statistics_descriptive       3.0612
 %define       V_statistics_distributions     1.02
 %define       V_statistics_ttest             1.1.0
-%define       V_statistics_chisquare         0.6
+%define       V_statistics_chisquare         1.0000
 %define       V_statistics_regression        0.53
 %define       V_statistics_rankcorrelation   0.1205
 %define       V_statistics_serialcorrelation 1.1
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160110
+Release:      20161022
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/J/JE/JETTERO/Statistics-Basic-%{V_statistics_basic}.tar.gz
