@@ -31,18 +31,18 @@ repo="$1"; shift
 case "$cmd" in
     create )
         #   create repository
-        if [ -d "$vardir/dat/$repo.git" ]; then
+        if [ -d "$vardir/dat/$repo" ]; then
             echo "$0: ERROR: repository \"$repo\" already existing -- destroy first" 1>&2
             exit 1
         fi
         echo "++ creating repository \"$repo\""
         mkdir "$vardir/dat/$repo.git"
-        $git init --quiet --bare "$vardir/dat/$repo.git"
-        $git config -f "$vardir/dat/$repo.git/config" http.getanyfile true
-        $git config -f "$vardir/dat/$repo.git/config" http.uploadpack true
-        $git config -f "$vardir/dat/$repo.git/config" http.receivepack true
-        echo -n "Git Repository <$repo>" >"$vardir/dat/$repo.git/description"
-        chown -R "@l_nusr@:@l_ngrp@" "$vardir/dat/$repo.git"
+        $git init --quiet --bare "$vardir/dat/$repo"
+        $git config -f "$vardir/dat/$repo/config" http.getanyfile true
+        $git config -f "$vardir/dat/$repo/config" http.uploadpack true
+        $git config -f "$vardir/dat/$repo/config" http.receivepack true
+        echo -n "Git Repository <$repo>" >"$vardir/dat/$repo/description"
+        chown -R "@l_nusr@:@l_ngrp@" "$vardir/dat/$repo"
         echo -n "" >"$vardir/etc/$repo.pwd"
         chown "@l_nusr@:@l_ngrp@" "$vardir/etc/$repo.pwd"
         echo -n "committers:" >"$vardir/etc/$repo.grp"
@@ -68,13 +68,14 @@ case "$cmd" in
         ;;
     destroy )
         #   destroy repository
-        if [ ! -d "$vardir/dat/$repo.git" ]; then
+        if [ ! -d "$vardir/dat/$repo" ]; then
             echo "$0: ERROR: repository \"$repo\" not existing -- create first" 1>&2
             exit 1
         fi
         echo "++ destroying repository \"$repo\""
-        rm -rf "$vardir/dat/$repo.git"
+        rm -rf "$vardir/dat/$repo"
         rm -f  "$vardir/etc/$repo.pwd"
+        rm -f  "$vardir/etc/$repo.grp"
         ;;
     passwd )
         #   configure access control of repository
@@ -82,7 +83,7 @@ case "$cmd" in
             usage
         fi
         username="$1"; shift
-        if [ ! -d "$vardir/dat/$repo.git" ]; then
+        if [ ! -d "$vardir/dat/$repo" ]; then
             echo "$0: ERROR: repository \"$repo\" not existing -- create first" 1>&2
             exit 1
         fi
