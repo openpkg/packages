@@ -124,6 +124,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n ncurses-%{V_base}
+    if [ ".`which uudecode 2>/dev/null`" = . ]; then
+        echo "prerequisite system command uudecode(1) missing" | %{l_rpmtool} msg -b -t error 1>&2
+        exit 1
+    fi
     for patchfile in \
         %{expand:%(i=0; while [ $i -le %{V_patches} ]; do %{l_shtool} echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
     do
