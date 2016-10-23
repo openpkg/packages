@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_gitlist      0.5.0
-%define       V_gitlist_snap 20161022
+%define       V_gitlist_snap 20161023
 
 #   package information
 Name:         gitlist
