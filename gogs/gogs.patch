@@ -1,6 +1,29 @@
+Index: src/github.com/gogits/gogs/models/repo.go
+--- src/github.com/gogits/gogs/models/repo.go.orig	2016-10-23 01:18:34.000000000 +0200
++++ src/github.com/gogits/gogs/models/repo.go	2016-10-23 15:00:08.256062557 +0200
+@@ -561,9 +561,17 @@
+ 	repo.Owner = repo.MustOwner()
+ 	cl := new(CloneLink)
+ 	if setting.SSH.Port != 22 {
+-		cl.SSH = fmt.Sprintf("ssh://%s@%s:%d/%s/%s.git", setting.RunUser, setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
++		if setting.SSH.StartBuiltinServer {
++			cl.SSH = fmt.Sprintf("ssh://%s:%d/%s/%s.git", setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
++		} else {
++			cl.SSH = fmt.Sprintf("ssh://%s@%s:%d/%s/%s.git", setting.RunUser, setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
++		}
+ 	} else {
+-		cl.SSH = fmt.Sprintf("%s@%s:%s/%s.git", setting.RunUser, setting.SSH.Domain, repo.Owner.Name, repoName)
++		if setting.SSH.StartBuiltinServer {
++			cl.SSH = fmt.Sprintf("ssh://%s/%s/%s.git", setting.SSH.Domain, repo.Owner.Name, repoName)
++		} else {
++			cl.SSH = fmt.Sprintf("ssh://%s@%s/%s/%s.git", setting.RunUser, setting.SSH.Domain, repo.Owner.Name, repoName)
++		}
+ 	}
+ 	cl.HTTPS = ComposeHTTPSCloneURL(repo.Owner.Name, repoName)
+ 	return cl
 Index: src/github.com/gogits/gogs/models/ssh_key.go
---- src/github.com/gogits/gogs/models/ssh_key.go.orig	2016-10-22 10:14:17.000000000 +0200
-+++ src/github.com/gogits/gogs/models/ssh_key.go	2016-10-23 01:03:16.146056399 +0200
+--- src/github.com/gogits/gogs/models/ssh_key.go.orig	2016-10-23 01:18:34.000000000 +0200
++++ src/github.com/gogits/gogs/models/ssh_key.go	2016-10-23 14:50:43.086101570 +0200
 @@ -29,7 +29,7 @@
  )
  
