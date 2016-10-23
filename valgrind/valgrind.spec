@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_valgrind            3.11.0
-%define       V_valgrind_bsd        3.10.0.20150126
-%define       V_valgrind_bsd_subdir 963c4a777573
+%define       V_valgrind            3.12.0
+%define       V_valgrind_bsd        3.10.1.20160113
+%define       V_valgrind_bsd_subdir ce1acb28953f
 
 #   package information
 Name:         valgrind
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Debugging
 License:      Development
 Version:      %{V_valgrind}
-Release:      20150924
+Release:      20161023
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{V_valgrind}.tar.bz2
