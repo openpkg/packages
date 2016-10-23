@@ -1,0 +1,102 @@
+<file name="zones/db.root">
+;;
+;;  db.root -- Internet Root Nameservers
+;;  DO NOT EDIT, IT WAS AUTOMATICALLY CREATED ON 2015-01-16 BY db.root.sh!
+;;
+
+.                    99999999  IN  NS   A.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   B.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   C.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   D.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   E.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   F.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   G.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   H.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   I.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   J.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   K.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   L.ROOT-SERVERS.NET.
+.                    99999999  IN  NS   M.ROOT-SERVERS.NET.
+A.ROOT-SERVERS.NET.  99999999  IN  A    198.41.0.4
+A.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:503:ba3e::2:30
+B.ROOT-SERVERS.NET.  99999999  IN  A    192.228.79.201
+B.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:500:84::b
+C.ROOT-SERVERS.NET.  99999999  IN  A    192.33.4.12
+C.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:500:2::c
+D.ROOT-SERVERS.NET.  99999999  IN  A    199.7.91.13
+D.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:500:2d::d
+E.ROOT-SERVERS.NET.  99999999  IN  A    192.203.230.10
+F.ROOT-SERVERS.NET.  99999999  IN  A    192.5.5.241
+F.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:500:2f::f
+G.ROOT-SERVERS.NET.  99999999  IN  A    192.112.36.4
+H.ROOT-SERVERS.NET.  99999999  IN  A    128.63.2.53
+H.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:500:1::803f:235
+I.ROOT-SERVERS.NET.  99999999  IN  A    192.36.148.17
+I.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:7fe::53
+J.ROOT-SERVERS.NET.  99999999  IN  A    192.58.128.30
+J.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:503:c27::2:30
+K.ROOT-SERVERS.NET.  99999999  IN  A    193.0.14.129
+K.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:7fd::1
+L.ROOT-SERVERS.NET.  99999999  IN  A    199.7.83.42
+L.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:500:3::42
+M.ROOT-SERVERS.NET.  99999999  IN  A    202.12.27.33
+M.ROOT-SERVERS.NET.  99999999  IN  AAAA 2001:dc3::35
+
+</file>
+<file name="zones/db.localhost">
+;;
+;;  db.localhost -- zonefile for the forward mapping of the loopback network
+;;
+
+$TTL    86400
+
+@       IN  SOA     localhost. root.localhost. (
+                        2001010101 ; SERIAL
+                        6H         ; REFRESH: Secondaries refresh
+                        60M        ; RETRY:   Secondaries retry
+                        1W         ; EXPIRE:  Maximum TTL of data (expiry)
+                        1D         ; MINTTL:  Minimum TTL of data (expiry)
+                    )
+
+        IN  NS      @
+        IN  A       127.0.0.1
+
+</file>
+<file name="zones/db.localhost.ipv4">
+;;
+;;  db.localhost.ipv4 -- zonefile for the IPv4 reverse mapping of the loopback network
+;;
+
+$TTL    86400
+
+@       IN  SOA     localhost. root.localhost. (
+                        2001010101 ; SERIAL
+                        6H         ; REFRESH: Secondaries refresh
+                        60M        ; RETRY:   Secondaries retry
+                        1W         ; EXPIRE:  Maximum TTL of data (expiry)
+                        1D         ; MINTTL:  Minimum TTL of data (expiry)
+                    )
+
+        IN  NS      @
+1       IN  PTR     localhost.
+
+</file>
+<file name="zones/db.localhost.ipv6">
+;;
+;;  db.localhost.ipv6 -- zonefile for the IPv6 reverse mapping of the loopback network
+;;
+
+$TTL    86400
+
+@       IN  SOA     localhost. root.localhost. (
+                        2001010101 ; SERIAL
+                        6H         ; REFRESH: Secondaries refresh
+                        60M        ; RETRY:   Secondaries retry
+                        1W         ; EXPIRE:  Maximum TTL of data (expiry)
+                        1D         ; MINTTL:  Minimum TTL of data (expiry)
+                    )
+
+        IN  NS      @
+        IN  PTR     localhost.
+
+</file>

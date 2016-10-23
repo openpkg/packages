@@ -5,7 +5,7 @@
 
 %config
     coredns_enable="$openpkg_rc_def"
-    coredns_flags="-dns.port 53"
+    coredns_flags=""
     coredns_log_prolog="true"
     coredns_log_epilog="true"
     coredns_log_numfiles="10"
@@ -34,7 +34,7 @@
     rcService coredns active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/bin/coredns \
+        nohup @l_prefix@/sbin/coredns \
            -conf="$coredns_cfgfile" \
            -log="$coredns_logfile" \
            -pidfile="$coredns_pidfile" \

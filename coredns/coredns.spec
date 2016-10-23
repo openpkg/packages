@@ -41,7 +41,8 @@ Release:      20161023
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/coredns/coredns-%{V_dist}.tar.xz
 Source1:      Corefile
-Source2:      rc.coredns
+Source2:      coredns.txt
+Source3:      rc.coredns
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -78,7 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/coredns \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/coredns/zones \
         $RPM_BUILD_ROOT%{l_prefix}/var/coredns/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/coredns/log
 
@@ -94,6 +95,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE Corefile} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/coredns/
+    for name in `grep "^<file" %{SOURCE coredns.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        name_escaped=`echo "$name" | sed -e 's;/;\\\\/;g'`
+        (echo ""; cat %{SOURCE coredns.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name_escaped\">/d" -e "/<\/file>/,\$d" >tmp.txt
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            tmp.txt $RPM_BUILD_ROOT%{l_prefix}/etc/coredns/$name
+    done
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
