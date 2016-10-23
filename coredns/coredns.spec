@@ -40,6 +40,8 @@ Release:      20161023
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/coredns/coredns-%{V_dist}.tar.xz
+Source1:      Corefile
+Source2:      rc.coredns
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -72,16 +74,51 @@ PreReq:       OpenPKG, openpkg >= 20160101
     go build -x -o coredns src/github.com/miekg/coredns/*.go
 
 %install
-    #   install program
+    #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/coredns \
+        $RPM_BUILD_ROOT%{l_prefix}/var/coredns/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/coredns/log
+
+    #   install program
     %{l_shtool} install -c -s -m 755 \
         coredns $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.coredns} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE Corefile} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/coredns/
+
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/coredns/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/coredns/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} coredns status 2>/dev/null`
+        [ ".$coredns_active" = .yes ] && %{l_rc} coredns restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} coredns stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/coredns/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/coredns/run/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
 

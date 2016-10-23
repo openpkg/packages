@@ -1,0 +1,9 @@
+##
+##  Corefile -- CoreDNS Server Configuration
+##
+
+.:53 {
+    proxy . 8.8.8.8:53
+    log stdout
+}
+
