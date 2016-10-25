@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include <errno.h>
 
-#define NAME  "node"
+#define NAME  "node5"
 
 #define WRAP  PREFIX "/bin/" NAME
 #define REAL  PREFIX "/libexec/" NAME "/node"
