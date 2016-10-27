@@ -51,9 +51,9 @@ Index: bin/cqlsh
  for pyver in 2.7; do
      which python$pyver > /dev/null 2>&1 && exec python$pyver "`python$pyver -c "import os;print(os.path.dirname(os.path.realpath('$0')))"`/cqlsh.py" "$@"
  done
-Index: cassandra-driver-3.7.0/setup.py
---- cassandra-driver-3.7.0/setup.py.orig	2016-03-10 22:43:43.000000000 +0100
-+++ cassandra-driver-3.7.0/setup.py	2016-04-05 23:04:16.967330025 +0200
+Index: cassandra-driver-3.7.1/setup.py
+--- cassandra-driver-3.7.1/setup.py.orig	2016-03-10 22:43:43.000000000 +0100
++++ cassandra-driver-3.7.1/setup.py	2016-04-05 23:04:16.967330025 +0200
 @@ -146,9 +146,9 @@
  
  libev_ext = Extension('cassandra.io.libevwrapper',
