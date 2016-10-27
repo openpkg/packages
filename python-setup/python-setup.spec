@@ -28,7 +28,7 @@
 %define       V_setuptools_scm 1.15.0
 %define       V_pip            8.1.2
 %define       V_pbr            1.10.0
-%define       V_cython         0.25
+%define       V_cython         0.25.1
 
 #   package information
 Name:         python-setup
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20161026
+Release:      20161027
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
