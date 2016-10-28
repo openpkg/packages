@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 3.1.5
-%define       V_subdir  3.1.5
+%define       V_tarball 3.2
+%define       V_subdir  3.2
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20161022
+Release:      20161028
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
@@ -45,8 +45,8 @@ Patch0:       ffmpeg.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes, yasm
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  x264, x265, dirac, vorbis-libs, faac, lame, xvid, theora
-PreReq:       x264, x265, dirac, vorbis-libs, faac, lame, xvid, theora
+BuildPreReq:  x264, x265, dirac, vorbis-libs, lame, xvid, theora
+PreReq:       x264, x265, dirac, vorbis-libs, lame, xvid, theora
 BuildPreReq:  libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp
 PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp
 
@@ -89,7 +89,6 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp
         --enable-libwebp \
         --enable-libvpx \
         --enable-libschroedinger \
-        --enable-libfaac \
         --enable-libmp3lame \
         --enable-libxvid \
         --enable-libtheora \
