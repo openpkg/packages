@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      LGPL
-Version:      8.4pl6
-Release:      20150806
+Version:      8.5pl3
+Release:      20161028
 
 #   list of sources
 Source0:      https://coq.inria.fr/distrib/V%{version}/files/coq-%{version}.tar.gz
