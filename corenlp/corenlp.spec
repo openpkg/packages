@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  3.6.0
-%define       V_date  2015-12-09
+%define       V_base  3.7.0
+%define       V_date  2016-10-30
 
 #   package information
 Name:         corenlp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      %{V_base}
-Release:      20160305
+Release:      20161031
 
 #   list of sources
 Source0:      http://nlp.stanford.edu/software/stanford-corenlp-full-%{V_date}.zip
