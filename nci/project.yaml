@@ -1,0 +1,19 @@
+##
+##  project.yaml -- NIC Project Configuration
+##
+
+scm:
+    type: git
+    repository: http://git.example.com/
+    rev: master
+
+notify:
+    on:
+        - error
+    to:
+        console:
+
+steps:
+    sync: npm install && npm prune
+    test: npm test
+
