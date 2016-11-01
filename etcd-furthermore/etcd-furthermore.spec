@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_furthermore      0.4.2
-%define       V_furthermore_snap 20161022
+%define       V_furthermore_snap 20161101
 
 #   package information
 Name:         etcd-furthermore
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT
 Version:      %{V_furthermore}
-Release:      20161022
+Release:      20161101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd-furthermore/furthermore-%{V_furthermore}-%{V_furthermore_snap}.tar.gz
