@@ -26,7 +26,7 @@
 %define       V_keras         1.1.1
 %define       V_elektronn     1.0.12
 %define       V_blocks        0.2
-%define       V_lasagne       20161003
+%define       V_lasagne       20161101
 
 #   package information
 Name:         python-ml
