@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_govendor_base  1.0.3
-%define       V_govendor_snap  20161003
+%define       V_govendor_base  1.0.8
+%define       V_govendor_snap  20161101
 
 #   package information
 Name:         govendor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_govendor_base}
-Release:      20161003
+Release:      20161101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/govendor/govendor-%{V_govendor_snap}.tar.xz
@@ -49,7 +49,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     GoVendor is a Vendor Package Management tool for Go.
 
 %track
-    prog govendor = {
+    prog govendor:release = {
+        version   = %{V_govendor_base}
+        url       = https://github.com/kardianos/govendor/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog govendor:snapshot = {
         version   = %{V_govendor_snap}
         url       = http://download.openpkg.org/components/versioned/govendor/
         regex     = govendor-(__VER__)\.tar\.xz
