@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20161003
-%define       V_dist  20161003
+%define       V_opkg  20161101
+%define       V_dist  20161101
 
 #   package information
 Name:         sift
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20161003
+Release:      20161101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sift/sift-%{V_dist}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/svent/sift
-    go build -x -o sift sift.go filetypes.go matching.go matching_cgo.go options.go output.go
+    go build -x -o sift filetypes.go matching.go matching_other.go options.go output.go sift.go
 
 %install
     #   install program
