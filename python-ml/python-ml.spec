@@ -23,10 +23,10 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_keras         1.0.8
+%define       V_keras         1.1.1
 %define       V_elektronn     1.0.12
 %define       V_blocks        0.2
-%define       V_lasagne       20160805
+%define       V_lasagne       20161003
 
 #   package information
 Name:         python-ml
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160903
+Release:      20161101
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
