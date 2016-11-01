@@ -8,4 +8,9 @@ LFS_METADB="@l_prefix@/var/git-lfs/data/lfs.db"
 LFS_CONTENTPATH="@l_prefix@/var/git-lfs/data/lfs-content"
 #LFS_ADMINUSER="admin"
 #LFS_ADMINPASS="admin"
+#LFS_CERT="@l_prefix@/etc/x509/example-server.crt.pem"
+#LFS_KEY="@l_prefix@/etc/x509/example-server.key.pem"
+#LFS_SCHEME=https
+#LFS_USETUS=true
+#LFS_TUSHOST="localhost:1080"
 
