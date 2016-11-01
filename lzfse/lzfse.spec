@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      20161028
-Release:      20161028
+Version:      20161101
+Release:      20161101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lzfse/lzfse-%{version}.tar.xz
