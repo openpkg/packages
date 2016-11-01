@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_glide_base  0.10.2
-%define       V_glide_snap  20161003
+%define       V_glide_snap  20161101
 
 #   package information
 Name:         glide
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_glide_base}
-Release:      20161003
+Release:      20161101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/glide/glide-%{V_glide_snap}.tar.xz
