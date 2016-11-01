@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_envset      0.9.0
-%define       V_envset_snap 20161003
+%define       V_envset_snap 20161101
 
 #   package information
 Name:         envset
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Shell
 License:      MIT
 Version:      %{V_envset}
-Release:      20161003
+Release:      20161101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/envset/envset-%{V_envset}-%{V_envset_snap}.tar.xz
