@@ -36,6 +36,7 @@
     rcVarIsYes git_lfs_daemon || exit 0
     (   cd @l_prefix@/var/git-lfs/data
         . @l_prefix@/etc/git-lfs/git-lfs-server.cf
+        export LFS_LISTEN LFS_HOST LFS_CONTENTPATH LFS_ADMINUSER LFS_ADMINPASS LFS_CERT LFS_KEY LFS_SCHEME
         nohup @l_prefix@/sbin/git-lfs-server $git_lfs_flags \
         </dev/null >>$git_lfs_logfile 2>&1 &
         echo $! >$git_lfs_pidfile
