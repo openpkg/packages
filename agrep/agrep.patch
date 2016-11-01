@@ -1,6 +1,6 @@
 Index: Makefile
 --- Makefile.orig	2015-09-30 09:39:45.000000000 +0200
-+++ Makefile	2015-09-30 09:47:47.915698979 +0200
++++ Makefile	2016-11-01 09:22:55.836134502 +0100
 @@ -43,7 +43,7 @@
  
  ISO_CHAR_SET	= 1
@@ -11,38 +11,36 @@ Index: Makefile
  		  -DHAVE_SYS_DIR_H=$(HAVE_SYS_DIR_H)   \
  		  -DHAVE_SYS_NDIR_H=$(HAVE_SYS_NDIR_H) \
 Index: checkfil.c
---- checkfil.c.orig	2015-09-30 09:39:45.000000000 +0200
-+++ checkfil.c	2015-09-30 09:47:47.915698979 +0200
+--- checkfil.c.orig	2016-11-01 09:22:55.836134000 +0100
++++ checkfil.c	2016-11-01 09:23:25.426123523 +0100
 @@ -10,9 +10,7 @@
  #include <ctype.h>
  #include <fcntl.h>
  #include <sys/types.h>
--/*
- #include <sys/stat.h>
--*/
+-#ifdef __APPLE__
+-    #include <sys/stat.h>
+-#endif
++#include <sys/stat.h>
  #include <errno.h>
  #include "checkfil.h"
  
 Index: newmgrep.c
---- newmgrep.c.orig	2015-09-30 09:39:45.000000000 +0200
-+++ newmgrep.c	2015-09-30 09:49:30.885714511 +0200
-@@ -12,13 +12,8 @@
- #include <stdio.h>
- #include <ctype.h>
- 
--#ifdef __EMX__
+--- newmgrep.c.orig	2016-11-01 09:22:55.836134000 +0100
++++ newmgrep.c	2016-11-01 09:23:42.656113158 +0100
+@@ -16,9 +16,7 @@
  #include <sys/types.h>
+ #endif
+ 
+-#if defined(_WIN32) || defined(__APPLE__)
+-    #include <sys/stat.h>
 -#endif
--
--#ifdef _WIN32
- #include <sys/stat.h>
--#endif
++#include <sys/stat.h>
  
  #include "agrep.h"
  #include "codepage.h"
 Index: recursiv.c
---- recursiv.c.orig	2015-09-30 09:39:45.000000000 +0200
-+++ recursiv.c	2015-09-30 09:49:10.196107452 +0200
+--- recursiv.c.orig	2016-11-01 09:20:45.000000000 +0100
++++ recursiv.c	2016-11-01 09:22:55.836134502 +0100
 @@ -21,7 +21,10 @@
  
  #include "autoconf.h"	/* ../libtemplate/include */

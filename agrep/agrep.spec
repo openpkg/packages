@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_opkg 3.41.5
-%define       V_dist 20160730
+%define       V_dist 20161101
 
 #   package information
 Name:         agrep
 Summary:      Approximate GREP for Fast Fuzzy String Searching
-URL:          http://www.tgries.de/agrep/
+URL:          https://github.com/Wikinaut/agrep
 Vendor:       Udi Manber, Sun Wu et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Searching
 License:      ISC
 Version:      %{V_opkg}
-Release:      20160730
+Release:      20161101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/agrep/agrep-%{V_dist}.tar.xz
