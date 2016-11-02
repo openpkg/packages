@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_veles       0.10.0
-%define       V_veles_snap  20161003
+%define       V_veles_snap  20161102
 
 #   package information
 Name:         veles
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Apache
 Version:      %{V_veles}
-Release:      20161003
+Release:      20161102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/veles/veles-%{V_veles_snap}.tar.xz
