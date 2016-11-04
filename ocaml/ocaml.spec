@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 4.03
+%define       V_major 4.04
 %define       V_minor 0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160428
+Release:      20161104
 
 #   list of sources
 Source0:      http://caml.inria.fr/pub/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
