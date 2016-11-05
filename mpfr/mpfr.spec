@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20160927
+Release:      20161105
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
@@ -79,6 +79,7 @@ PreReq:       gmp
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    MAKEINFO="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
