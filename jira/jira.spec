@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_jira          6.4.9
-%define       V_jdbc_mysql    5.1.38
+%define       V_jira          7.2.4
+%define       V_jdbc_mysql    5.1.39
 %define       V_jdbc_pgsql    9.4.1208
 
 #   package information
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      %{V_jira}
-Release:      20160305
+Release:      20161105
 
 #   package options
 %option       with_mysql  no
 %option       with_pgsql  no
 
 #   package source
-Source0:      http://www.atlassian.com/software/jira/downloads/binary/atlassian-jira-%{V_jira}.tar.gz
+Source0:      http://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-%{V_jira}.tar.gz
 Source1:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
 Source2:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jar
 Source3:      rc.jira
@@ -72,7 +72,7 @@ PreReq:       postgresql
     prog jira:jira = {
         version   = %{V_jira}
         url       = http://www.atlassian.com/software/jira/download
-        regex     = atlassian-jira-(__VER__)\.tar\.gz
+        regex     = atlassian-jira-software-(__VER__)\.tar\.gz
     }
     prog jira:jdbc-mysql = {
         version   = %{V_jdbc_mysql}
@@ -86,8 +86,8 @@ PreReq:       postgresql
     }
 
 %prep
-    %setup -q -n atlassian-jira-%{V_jira}-standalone
-    %setup -q -n atlassian-jira-%{V_jira}-standalone -T -D -a 1
+    %setup -q -n atlassian-jira-software-%{V_jira}-standalone
+    %setup -q -n atlassian-jira-software-%{V_jira}-standalone -T -D -a 1
 
 %build
     #   remove useless empty files
