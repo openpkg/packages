@@ -1,25 +1,47 @@
 Index: configure
---- configure.orig	2014-08-20 22:34:41.409505000 +0200
-+++ configure	2014-08-21 00:26:06.269496160 +0200
-@@ -22292,7 +22292,6 @@
+--- configure.orig	2016-11-06 12:48:31.356130000 +0100
++++ configure	2016-11-06 12:49:37.176134468 +0100
+@@ -23976,7 +23976,7 @@
+ else
+ 
+     dpkg_save_CFLAGS=$CFLAGS
+-    CFLAGS="-Werror -Wvla"
++    CFLAGS="-Werror "
+     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -23999,9 +23999,6 @@
  { $as_echo "$as_me:${as_lineno-$LINENO}: result: $dpkg_cv_cflags__Wvla" >&5
  $as_echo "$dpkg_cv_cflags__Wvla" >&6; }
    if test "x$dpkg_cv_cflags__Wvla" = xyes; then :
--  as_fn_append COMPILER_CFLAGS " -Wvla"
+-
+-    as_fn_append COMPILER_CFLAGS " -Wvla"
+-
  fi
  
  
-@@ -23143,7 +23142,6 @@
+@@ -25229,7 +25226,7 @@
+ else
+ 
+     dpkg_save_CXXFLAGS=$CXXFLAGS
+-    CXXFLAGS="-Werror -Wvla"
++    CXXFLAGS="-Werror "
+     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -25252,9 +25249,6 @@
  { $as_echo "$as_me:${as_lineno-$LINENO}: result: $dpkg_cv_cxxflags__Wvla" >&5
  $as_echo "$dpkg_cv_cxxflags__Wvla" >&6; }
    if test "x$dpkg_cv_cxxflags__Wvla" = xyes; then :
--  as_fn_append COMPILER_CXXFLAGS " -Wvla"
+-
+-    as_fn_append COMPILER_CXXFLAGS " -Wvla"
+-
  fi
  
  
 Index: lib/dpkg/dpkg-db.h
---- lib/dpkg/dpkg-db.h.orig	2014-08-17 20:20:18.000000000 +0200
-+++ lib/dpkg/dpkg-db.h	2014-08-20 22:34:41.429499716 +0200
+--- lib/dpkg/dpkg-db.h.orig	2016-11-01 06:16:03.000000000 +0100
++++ lib/dpkg/dpkg-db.h	2016-11-06 12:48:31.356130878 +0100
 @@ -27,6 +27,7 @@
  
  #include <stdbool.h>
@@ -29,9 +51,9 @@ Index: lib/dpkg/dpkg-db.h
  #include <dpkg/macros.h>
  #include <dpkg/varbuf.h>
 Index: man/Makefile.in
---- man/Makefile.in.orig	2014-08-19 20:15:47.000000000 +0200
-+++ man/Makefile.in	2014-08-20 22:34:41.429499716 +0200
-@@ -691,12 +691,12 @@
+--- man/Makefile.in.orig	2016-11-06 12:48:31.366068000 +0100
++++ man/Makefile.in	2016-11-06 12:50:24.506424002 +0100
+@@ -790,7 +790,7 @@
  
  
  # If the user has not defined it let's use the default.
@@ -40,9 +62,12 @@ Index: man/Makefile.in
  
  all-local: all-local-@USE_PO4A@
  
- all-local-no:
--all-local-yes: man.stamp
-+all-local-yes:
+@@ -801,7 +801,7 @@
+ # gen-man, that starts recursing infinitely.
+ .PHONY: gen-man man-once
  
- # FIXME: Use a stamp file until po4a supports them internally.
- man.stamp:
+-gen-man: man.stamp
++gen-man:
+ 	for lang in $(LINGUAS); do \
+ 	  files=""; \
+ 	  for man in $(man_MANS); do \
