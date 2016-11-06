@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT/BSD
-Version:      0.12.16
-Release:      20160928
+Version:      0.12.17
+Release:      20161106
 
 #   package options
 %option       with_node  no
@@ -69,7 +69,8 @@ Provides:     node = %{version}
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    includes="-I`pwd`/deps/uv/src"
+    includes="-I`pwd`/deps/uv/include"
+    includes="$includes -I`pwd`/deps/uv/src"
     includes="$includes -I`pwd`/deps/v8"
     includes="$includes -I`pwd`/deps/v8/src"
     includes="$includes -I`pwd`/deps/v8/include"
