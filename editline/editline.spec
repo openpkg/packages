@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      BSD
-Version:      1.15.1
-Release:      20151117
+Version:      1.15.2
+Release:      20161107
 
 #   list of sources
-Source0:      ftp://troglobit.com/editline/editline-%{version}.tar.xz
+Source0:      ftp://ftp.troglobit.com/editline/editline-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
