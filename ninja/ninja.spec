@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      1.7.1
-Release:      20160428
+Version:      1.7.2
+Release:      20161108
 
 #   list of sources
 Source0:      https://github.com/ninja-build/ninja/archive/v%{version}.tar.gz
