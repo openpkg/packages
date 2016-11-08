@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.1.5
-%define       V_dist   4.1.5
-%define       V_subdir 4.1.5
+%define       V_opkg   4.2.0
+%define       V_dist   4.2.0
+%define       V_subdir 4.2.0
 
 #   package information
 Name:         zmq
@@ -37,13 +37,13 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20160617
+Release:      20161108
 
 #   package options
 %option       with_pgm no
 
 #   list of sources
-Source0:      https://github.com/zeromq/zeromq4-1/releases/download/v%{V_dist}/zeromq-%{V_dist}.tar.gz
+Source0:      https://github.com/zeromq/libzmq/releases/download/v%{V_dist}/zeromq-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
