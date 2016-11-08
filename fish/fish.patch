@@ -1,12 +1,14 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-05-21 00:48:00.000000000 +0200
-+++ Makefile.in	2016-05-21 20:04:42.962379188 +0200
-@@ -73,7 +73,7 @@
+--- Makefile.in.orig	2016-11-08 04:20:54.000000000 +0100
++++ Makefile.in	2016-11-08 20:50:11.116228871 +0100
+@@ -79,8 +79,8 @@
  #
- 
- MACROS = -DLOCALEDIR=\"$(localedir)\" -DPREFIX=L\"$(prefix)\" -DDATADIR=L\"$(datadir)\" -DSYSCONFDIR=L\"$(sysconfdir)\" -DBINDIR=L\"$(bindir)\" -DDOCDIR=L\"$(docdir)\"
--CXXFLAGS = @CXXFLAGS@ -iquote. -iquote./src/ $(MACROS) $(EXTRA_CXXFLAGS)
-+CXXFLAGS = @CXXFLAGS@ -iquote. -iquote./src/ $(MACROS) $(EXTRA_CXXFLAGS) $(CPPFLAGS)
- CPPFLAGS = @CPPFLAGS@
+ # Various flags
+ #
+-CXXFLAGS = @CXXFLAGS@ $(EXTRA_CXXFLAGS)
+-CPPFLAGS = -DLOCALEDIR=\"$(localedir)\" -DPREFIX=L\"$(prefix)\" -DDATADIR=L\"$(datadir)\" -DSYSCONFDIR=L\"$(sysconfdir)\" -DBINDIR=L\"$(bindir)\" -DDOCDIR=L\"$(docdir)\" -iquote. -iquote./src/
++CXXFLAGS = @CXXFLAGS@ $(EXTRA_CXXFLAGS) $(CPPFLAGS)
++CPPFLAGS = -DLOCALEDIR=\"$(localedir)\" -DPREFIX=L\"$(prefix)\" -DDATADIR=L\"$(datadir)\" -DSYSCONFDIR=L\"$(sysconfdir)\" -DBINDIR=L\"$(bindir)\" -DDOCDIR=L\"$(docdir)\" -iquote. -iquote./src/ @CPPFLAGS@
  LDFLAGS = @LDFLAGS@
  LIBS = @LIBS@
+ LDFLAGS_FISH = ${LDFLAGS} @LDFLAGS_FISH@
