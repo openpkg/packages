@@ -41,6 +41,8 @@ Patch0:       fish.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  libexecinfo
+PreReq:       libexecinfo
 
 %description
     Fish is a smart and user-friendly command line shell providing:
