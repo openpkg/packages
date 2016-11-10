@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pgroonga_base 1.1.5
-%define       V_pgroonga_snap 20161023
+%define       V_pgroonga_base 1.1.8
+%define       V_pgroonga_snap 20161110
 
 #   package information
 Name:         postgresql-groonga
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      PostgreSQL
 Version:      %{V_pgroonga_base}
-Release:      20161023
+Release:      20161110
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pgroonga/pgroonga-%{V_pgroonga_snap}.tar.xz
@@ -70,8 +70,8 @@ PreReq:       postgresql, groonga
     %{l_make} %{l_mflags} \
         USE_PGXS=1 \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
-        CPPFLAGS="%{l_cppflags} -I`pwd`/vendor/xxHash" \
+        CFLAGS="%{l_cflags -O} \$(COPT)" \
+        CPPFLAGS="%{l_cppflags groonga .} -I`pwd`/vendor/xxHash" \
         LDFLAGS="%{l_ldflags}" \
         pgroonga.so
 
