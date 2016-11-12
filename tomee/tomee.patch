@@ -1,6 +1,6 @@
 Index: conf/server.xml
---- conf/server.xml.orig	2016-05-17 23:40:42.000000000 +0200
-+++ conf/server.xml	2016-05-29 09:31:20.802060739 +0200
+--- conf/server.xml.orig	2016-11-06 19:39:53.000000000 +0100
++++ conf/server.xml	2016-11-12 08:15:44.146125953 +0100
 @@ -19,7 +19,7 @@
       define subcomponents such as "Valves" at this level.
       Documentation at /docs/config/server.html
@@ -63,9 +63,9 @@ Index: conf/server.xml
                 pattern="%h %l %u %t &quot;%r&quot; %s %b" />
  
 Index: conf/tomcat-users.xml
---- conf/tomcat-users.xml.orig	2016-05-29 09:29:51.681914000 +0200
-+++ conf/tomcat-users.xml	2016-05-29 09:31:49.361471362 +0200
-@@ -19,32 +19,10 @@
+--- conf/tomcat-users.xml.orig	2016-11-12 08:15:44.146125000 +0100
++++ conf/tomcat-users.xml	2016-11-12 08:18:22.206156837 +0100
+@@ -19,32 +19,12 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
                version="1.0">
@@ -91,15 +91,16 @@ Index: conf/tomcat-users.xml
 -  <user username="both" password="<must-be-changed>" roles="tomcat,role1"/>
 -  <user username="role1" password="<must-be-changed>" roles="role1"/>
 --->
--  <!-- Activate those lines to get access to TomEE GUI -->
+-  <!-- Activate those lines to get access to TomEE GUI if added (tomee-webaccess) -->
 -  <!--
 -  <role rolename="tomee-admin" />
--  <user username="tomee" password="tomee" roles="tomee-admin,manager-gui" />
--  -->
 +  <role rolename="admin-gui"/>
 +  <role rolename="admin-script"/>
 +  <role rolename="manager-gui"/>
 +  <role rolename="manager-script"/>
 +  <user username="admin" password="@l_password@" roles="admin-gui,admin-script,manager-gui,manager-script"/>
++  <role rolename="tomee-admin"/>
+   <user username="tomee" password="tomee" roles="tomee-admin,manager-gui" />
+-  -->
  </tomcat-users>
  
