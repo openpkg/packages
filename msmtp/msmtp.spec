@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.6.5
-Release:      20160601
+Version:      1.6.6
+Release:      20161115
 
 #   list of sources
 Source0:      http://download.sourceforge.net/msmtp/msmtp-%{version}.tar.xz
