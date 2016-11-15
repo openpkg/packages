@@ -24,7 +24,7 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_cego     2.31.2
+%define       V_cego     2.31.3
 %define       V_lfcbase  1.8.10
 %define       V_lfcxml   1.2.4
 %define       V_jdbc     1.6.1
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20161113
+Release:      20161115
 
 #   package options
 %option       with_jdbc   no
