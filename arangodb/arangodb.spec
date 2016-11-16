@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     3.0.10
-%define       V_tarball  3.0.10
+%define       V_opkg     3.1.1
+%define       V_tarball  3.1.1
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160927
+Release:      20161116
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -94,12 +94,14 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
     iflags="$iflags -I `pwd`/3rdParty/V8/V8-*/third_party/icu/source/i18n"
     iflags="$iflags -I `pwd`/3rdParty/libev/libev-*"
     iflags="$iflags -I `pwd`/3rdParty/zlib/zlib-*"
+    iflags="$iflags -I `pwd`/3rdParty/curl/curl-*/include"
     lflags="-L `pwd`/build/3rdParty/rocksdb/rocksdb"
     lflags="$lflags -L `pwd`/build/3rdParty/snappy/google-snappy-*"
     lflags="$lflags -L `pwd`/build/3rdParty/V8/v8/*.release/obj.target/third_party/icu"
     lflags="$lflags -L `pwd`/build/3rdParty/V8/v8/*.release/obj.target/tools/gyp"
     lflags="$lflags -L `pwd`/build/3rdParty/libev"
     lflags="$lflags -L `pwd`/build/3rdParty/zlib/zlib-*"
+    lflags="$lflags -L `pwd`/build/3rdParty/curl/curl-*"
     cflags="-std=gnu11 -Wno-sign-compare"
     cflags="$cflags %{l_cflags -O}"
     cflags="$cflags $iflags"

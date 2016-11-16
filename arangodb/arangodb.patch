@@ -1,7 +1,7 @@
 Index: 3rdParty/V8/CMakeLists.txt
---- 3rdParty/V8/CMakeLists.txt.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/V8/CMakeLists.txt	2016-08-01 19:05:25.192150244 +0200
-@@ -121,7 +121,7 @@
+--- 3rdParty/V8/CMakeLists.txt.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/V8/CMakeLists.txt	2016-11-15 20:43:32.526028065 +0100
+@@ -209,7 +209,7 @@
    list(APPEND V8_GYP_ARGS --format ninja)
    list(APPEND V8_GYP_ARGS -S.${V8_TARGET_ARCH})
  
@@ -10,7 +10,7 @@ Index: 3rdParty/V8/CMakeLists.txt
      set(V8_LIBRARY_DIR "${V8_LIBRARY_DIR}/obj.target/tools/gyp")
      set(ICU_LIBRARY_DIR "${ICU_LIBRARY_DIR}/obj.target/third_party/icu")
    elseif (SOLARIS)
-@@ -167,7 +167,7 @@
+@@ -255,7 +255,7 @@
      "${PROJECT_NAME}: Libraries"
    )
  
@@ -19,7 +19,7 @@ Index: 3rdParty/V8/CMakeLists.txt
  
    set(ICU_LIBS
      "icui18n;icuuc;icudata"
-@@ -389,7 +389,7 @@
+@@ -478,7 +478,7 @@
    list(APPEND V8_GYP_ARGS --format make)
    list(APPEND V8_GYP_ARGS -S.${V8_TARGET_ARCH})
  
@@ -28,7 +28,7 @@ Index: 3rdParty/V8/CMakeLists.txt
      set(V8_LIBRARY_DIR "${V8_LIBRARY_DIR}/obj.target/tools/gyp")
      set(ICU_LIBRARY_DIR "${ICU_LIBRARY_DIR}/obj.target/third_party/icu")
    elseif (SOLARIS)
-@@ -452,7 +452,7 @@
+@@ -553,7 +553,7 @@
      "${PROJECT_NAME}: Libraries"
    )
  
@@ -38,8 +38,8 @@ Index: 3rdParty/V8/CMakeLists.txt
    set(ICU_LIBS
      "icui18n;icuuc;icudata"
 Index: 3rdParty/V8/V8-5.0.71.39/build/all.gyp
---- 3rdParty/V8/V8-5.0.71.39/build/all.gyp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/V8/V8-5.0.71.39/build/all.gyp	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/V8/V8-5.0.71.39/build/all.gyp.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/V8/V8-5.0.71.39/build/all.gyp	2016-11-15 20:43:32.526028065 +0100
 @@ -8,11 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -54,8 +54,8 @@ Index: 3rdParty/V8/V8-5.0.71.39/build/all.gyp
        'conditions': [
          ['component!="shared_library"', {
 Index: 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc
---- 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc	2016-11-15 20:43:32.526028065 +0100
 @@ -8,6 +8,7 @@
  #include <pthread.h>
  #include <semaphore.h>
@@ -65,8 +65,8 @@ Index: 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc
  #include <sys/resource.h>
  #include <sys/time.h>
 Index: 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc
---- 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc	2016-11-15 20:43:32.526028065 +0100
 @@ -26,6 +26,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
@@ -86,8 +86,8 @@ Index: 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc
  #include "src/base/lazy-instance.h"
  #include "src/base/macros.h"
 Index: 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp
---- 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp	2016-11-15 20:43:32.526028065 +0100
 @@ -438,6 +438,9 @@
          'V8_IMMINENT_DEPRECATION_WARNINGS',
        ],
@@ -99,23 +99,23 @@ Index: 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp
          '../../include/v8-experimental.h',
          '../../include/v8-platform.h',
 Index: 3rdParty/rocksdb/rocksdb/CMakeLists.txt
---- 3rdParty/rocksdb/rocksdb/CMakeLists.txt.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/CMakeLists.txt	2016-08-01 19:05:25.192150244 +0200
-@@ -169,11 +169,7 @@
-     message(STATUS "Compiler type GNU: ${CMAKE_CXX_COMPILER}")
-   endif ()
+--- 3rdParty/rocksdb/rocksdb/CMakeLists.txt.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/CMakeLists.txt	2016-11-15 20:43:32.536088910 +0100
+@@ -189,11 +189,7 @@
+ 
+ 
  # -DSNAPPY -DZLIB
 -  if (SOLARIS OR DARWIN)
      set(ROCKSDB_MALLOC_USABLE_SIZE "")
 -  else()
 -    set(ROCKSDB_MALLOC_USABLE_SIZE "-DROCKSDB_MALLOC_USABLE_SIZE")
 -  endif()
-   set(BASE_FLAGS "${BASE_FLAGS} -W -Wextra -Wall -Wsign-compare -Wshadow -Wno-unused-parameter -fno-omit-frame-pointer -momit-leaf-frame-pointer -fno-builtin-memcmp -Woverloaded-virtual -Wnon-virtual-dtor -Wno-missing-field-initializers  ${ROCKSDB_MALLOC_USABLE_SIZE} -isystem -fPIC -D${OS_DEFINE} ${POSIX_FLAG}")
+   set(BASE_FLAGS "${BASE_FLAGS} -W -Wextra -Wall -Wsign-compare -Wshadow -Wno-unused-parameter -fno-omit-frame-pointer ${OPT_momit_leaf_frame_pointer} -fno-builtin-memcmp -Woverloaded-virtual -Wnon-virtual-dtor -Wno-missing-field-initializers  ${ROCKSDB_MALLOC_USABLE_SIZE} -isystem -fPIC -D${OS_DEFINE} ${POSIX_FLAG}")
  
-   set(CMAKE_C_FLAGS                "-g"                             CACHE INTERNAL "default C compiler flags")
+ 
 Index: 3rdParty/rocksdb/rocksdb/Makefile
---- 3rdParty/rocksdb/rocksdb/Makefile.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/Makefile	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/rocksdb/rocksdb/Makefile.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/Makefile	2016-11-15 20:43:32.536088910 +0100
 @@ -138,13 +138,7 @@
  include make_config.mk
  CLEAN_FILES += make_config.mk
@@ -140,8 +140,8 @@ Index: 3rdParty/rocksdb/rocksdb/Makefile
  static_lib: $(LIBRARY)
  
 Index: 3rdParty/rocksdb/rocksdb/port/port_posix.h
---- 3rdParty/rocksdb/rocksdb/port/port_posix.h.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/port/port_posix.h	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/rocksdb/rocksdb/port/port_posix.h.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/port/port_posix.h	2016-11-15 20:43:32.536088910 +0100
 @@ -27,7 +27,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -161,8 +161,8 @@ Index: 3rdParty/rocksdb/rocksdb/port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc
---- 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc	2016-11-15 20:43:32.536088910 +0100
 @@ -213,7 +213,7 @@
    map<string, string>::const_iterator itr = option_map_.find(option);
    if (itr != option_map_.end()) {
@@ -191,8 +191,8 @@ Index: 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc
  #else
        max_keys_scanned_ = stoi(itr->second);
 Index: 3rdParty/rocksdb/rocksdb/util/env_posix.cc
---- 3rdParty/rocksdb/rocksdb/util/env_posix.cc.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/util/env_posix.cc	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/rocksdb/rocksdb/util/env_posix.cc.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/env_posix.cc	2016-11-15 20:43:32.536088910 +0100
 @@ -52,6 +52,11 @@
  #include "util/thread_local.h"
  #include "util/thread_status_updater.h"
@@ -206,8 +206,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: 3rdParty/rocksdb/rocksdb/util/options_builder.cc
---- 3rdParty/rocksdb/rocksdb/util/options_builder.cc.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/util/options_builder.cc	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/rocksdb/rocksdb/util/options_builder.cc.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/options_builder.cc	2016-11-15 20:43:32.536088910 +0100
 @@ -27,7 +27,7 @@
    // Otherwise, calculate a score based on threshold and expected value of
    // two styles, weighing reads 4X important than writes.
@@ -229,8 +229,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/options_builder.cc
    int level0_stop_writes_trigger =
        read_amplification_threshold - expected_levels_one_level0_file;
 Index: 3rdParty/rocksdb/rocksdb/util/options_helper.cc
---- 3rdParty/rocksdb/rocksdb/util/options_helper.cc.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/util/options_helper.cc	2016-08-01 19:05:25.192150244 +0200
+--- 3rdParty/rocksdb/rocksdb/util/options_helper.cc.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/options_helper.cc	2016-11-15 20:43:32.536088910 +0100
 @@ -160,7 +160,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -259,8 +259,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: 3rdParty/rocksdb/rocksdb/util/string_util.h
---- 3rdParty/rocksdb/rocksdb/util/string_util.h.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/util/string_util.h	2016-08-01 19:05:25.202130703 +0200
+--- 3rdParty/rocksdb/rocksdb/util/string_util.h.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/string_util.h	2016-11-15 20:43:32.536088910 +0100
 @@ -16,7 +16,7 @@
  
  template <typename T>
@@ -271,8 +271,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/string_util.h
  #else
    // Andorid or cygwin doesn't support all of C++11, std::to_string() being
 Index: 3rdParty/rocksdb/rocksdb/util/thread_posix.cc
---- 3rdParty/rocksdb/rocksdb/util/thread_posix.cc.orig	2016-08-01 13:49:49.000000000 +0200
-+++ 3rdParty/rocksdb/rocksdb/util/thread_posix.cc	2016-08-01 19:05:25.202130703 +0200
+--- 3rdParty/rocksdb/rocksdb/util/thread_posix.cc.orig	2016-11-15 16:54:38.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/thread_posix.cc	2016-11-15 20:43:32.536088910 +0100
 @@ -10,6 +10,7 @@
  #include "util/thread_posix.h"
  #include <atomic>
@@ -282,9 +282,9 @@ Index: 3rdParty/rocksdb/rocksdb/util/thread_posix.cc
  #include <sys/syscall.h>
  #endif
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2016-08-01 13:49:49.000000000 +0200
-+++ CMakeLists.txt	2016-08-01 19:05:25.202130703 +0200
-@@ -475,9 +475,10 @@
+--- CMakeLists.txt.orig	2016-11-15 16:54:38.000000000 +0100
++++ CMakeLists.txt	2016-11-15 20:43:32.536088910 +0100
+@@ -563,9 +563,10 @@
  ################################################################################
  
  if (NOT WINDOWS)
@@ -298,7 +298,7 @@ Index: CMakeLists.txt
      set(SYS_LIBS ${SYS_LIBS} rt)
    endif ()
  endif ()
-@@ -786,6 +787,11 @@
+@@ -875,6 +876,11 @@
  ## SUB-PROJECTS
  ################################################################################
  
@@ -310,20 +310,11 @@ Index: CMakeLists.txt
  list(INSERT SYSTEM_LIBRARIES 0
    ${BT_LIBS}
    ${ZLIB_LIBS}
-Index: Installation/file-list-js.sh
---- Installation/file-list-js.sh.orig	2016-08-01 13:49:49.000000000 +0200
-+++ Installation/file-list-js.sh	2016-08-01 19:05:25.202130703 +0200
-@@ -1,4 +1,4 @@
--#!/bin/bash
-+#!/usr/bin/env bash
- set -e
- 
- SRCDIR=$1
 Index: arangod/Aql/Condition.cpp
---- arangod/Aql/Condition.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Aql/Condition.cpp	2016-08-01 19:05:25.202130703 +0200
+--- arangod/Aql/Condition.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Aql/Condition.cpp	2016-11-15 20:43:32.536088910 +0100
 @@ -32,6 +32,8 @@
- #include "Basics/JsonHelper.h"
+ #include "Logger/Logger.h"
  #include "Utils/Transaction.h"
  
 +#include <cmath>
@@ -332,21 +323,21 @@ Index: arangod/Aql/Condition.cpp
  // turn off warnings about too long type name for debug symbols blabla in MSVC
  // only...
 Index: arangod/Aql/Expression.cpp
---- arangod/Aql/Expression.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Aql/Expression.cpp	2016-08-01 19:05:25.202130703 +0200
-@@ -583,7 +583,7 @@
+--- arangod/Aql/Expression.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Aql/Expression.cpp	2016-11-15 20:43:32.536088910 +0100
+@@ -592,7 +592,7 @@
  
        try {
          // stoll() might throw an exception if the string is not a number
 -        int64_t position = static_cast<int64_t>(std::stoll(value));
 +        int64_t position = static_cast<int64_t>(strtol(value.c_str(), NULL, 10));
-         return result.at(position, mustDestroy, true);
+         return result.at(trx, position, mustDestroy, true);
        } catch (...) {
          // no number found.
 Index: arangod/Aql/Functions.cpp
---- arangod/Aql/Functions.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Aql/Functions.cpp	2016-08-01 19:05:25.202130703 +0200
-@@ -267,10 +267,10 @@
+--- arangod/Aql/Functions.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Aql/Functions.cpp	2016-11-15 20:43:32.536088910 +0100
+@@ -296,10 +296,10 @@
          isValid = true;
          return 0.0;
        }
@@ -361,40 +352,49 @@ Index: arangod/Aql/Functions.cpp
          if (c != ' ' && c != '\t' && c != '\r' && c != '\n' && c != '\f') {
            isValid = false;
            return 0.0;
-@@ -2652,7 +2652,7 @@
-   bool failed = false; // we're intentionally ignoring this variable here
-   double input = value.toDouble(failed);
- 
+@@ -2835,7 +2835,7 @@
+   AqlValue value = ExtractFunctionParameterValue(trx, parameters, 0);
+   
+   double input = value.toDouble(trx);
 -  return NumberValue(trx, std::log2(input), true);  
 +  return NumberValue(trx, log2(input), true);  
  }
  
  /// @brief function LOG10
-@@ -2694,7 +2694,7 @@
-   bool failed = false; // we're intentionally ignoring this variable here
-   double input = value.toDouble(failed);
- 
+@@ -2871,7 +2871,7 @@
+   AqlValue value = ExtractFunctionParameterValue(trx, parameters, 0);
+   
+   double input = value.toDouble(trx);
 -  return NumberValue(trx, std::exp2(input), true);  
 +  return NumberValue(trx, exp2(input), true);  
  }
  
  /// @brief function SIN
-Index: arangod/Aql/TraversalNode.cpp
---- arangod/Aql/TraversalNode.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Aql/TraversalNode.cpp	2016-08-01 19:05:25.202130703 +0200
-@@ -444,7 +444,7 @@
+Index: arangod/Aql/ShortestPathNode.cpp
+--- arangod/Aql/ShortestPathNode.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Aql/ShortestPathNode.cpp	2016-11-15 20:43:32.536088910 +0100
+@@ -437,6 +437,6 @@
  
-       std::vector<arangodb::traverser::TraverserExpression*> oneExpressionSet;
-       oneExpressionSet.reserve(oneSetLength);
--      size_t n = static_cast<size_t>(std::stoull(k));
-+      size_t n = std::strtoul(k.c_str(), NULL, 10);
-       _expressions.emplace(n, oneExpressionSet);
-       auto it = _expressions.find(n);
- 
+     edgesCount += edges;
+   }
+-  nrItems = edgesCount + static_cast<size_t>(std::log2(nodesEstimate) * nodesEstimate);
++  nrItems = edgesCount + static_cast<size_t>(log2(nodesEstimate) * nodesEstimate);
+   return depCost + nrItems;
+ }
+Index: arangod/Aql/SortNode.cpp
+--- arangod/Aql/SortNode.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Aql/SortNode.cpp	2016-11-15 23:42:07.396181254 +0100
+@@ -189,5 +189,5 @@
+   if (nrItems <= 3.0) {
+     return depCost + nrItems;
+   }
+-  return depCost + nrItems * std::log2(static_cast<double>(nrItems));
++  return depCost + nrItems * log2(static_cast<double>(nrItems));
+ }
 Index: arangod/Indexes/Index.cpp
---- arangod/Indexes/Index.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Indexes/Index.cpp	2016-08-01 19:05:25.202130703 +0200
-@@ -494,7 +494,7 @@
+--- arangod/Indexes/Index.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Indexes/Index.cpp	2016-11-15 20:43:32.536088910 +0100
+@@ -534,7 +534,7 @@
    // by default, no sort conditions are supported
    coveredAttributes = 0;
    if (itemsInIndex > 0) {
@@ -404,9 +404,9 @@ Index: arangod/Indexes/Index.cpp
      estimatedCost = 0.0;
    }
 Index: arangod/Indexes/RocksDBIndex.cpp
---- arangod/Indexes/RocksDBIndex.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Indexes/RocksDBIndex.cpp	2016-08-01 19:05:25.202130703 +0200
-@@ -849,7 +849,7 @@
+--- arangod/Indexes/RocksDBIndex.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Indexes/RocksDBIndex.cpp	2016-11-15 20:43:32.536088910 +0100
+@@ -832,7 +832,7 @@
          return true;
        } else if (coveredAttributes > 0) {
          estimatedCost = (itemsInIndex / coveredAttributes) *
@@ -415,7 +415,7 @@ Index: arangod/Indexes/RocksDBIndex.cpp
          if (sortCondition->isAscending()) {
            // reverse iteration is more expensive
            estimatedCost *= 4;
-@@ -862,7 +862,7 @@
+@@ -845,7 +845,7 @@
    coveredAttributes = 0;
    // by default no sort conditions are supported
    if (itemsInIndex > 0) {
@@ -425,8 +425,8 @@ Index: arangod/Indexes/RocksDBIndex.cpp
      // are in memory
      estimatedCost *= 1.05;
 Index: arangod/Indexes/SkiplistIndex.cpp
---- arangod/Indexes/SkiplistIndex.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Indexes/SkiplistIndex.cpp	2016-08-01 19:05:25.202130703 +0200
+--- arangod/Indexes/SkiplistIndex.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Indexes/SkiplistIndex.cpp	2016-11-15 20:43:32.536088910 +0100
 @@ -34,6 +34,8 @@
  #include <velocypack/Iterator.h>
  #include <velocypack/velocypack-aliases.h>
@@ -436,7 +436,7 @@ Index: arangod/Indexes/SkiplistIndex.cpp
  using namespace arangodb;
  
  static size_t sortWeight(arangodb::aql::AstNode const* node) {
-@@ -811,7 +813,7 @@
+@@ -1403,7 +1405,7 @@
          return true;
        } else if (coveredAttributes > 0) {
          estimatedCost = (itemsInIndex / coveredAttributes) *
@@ -445,7 +445,7 @@ Index: arangod/Indexes/SkiplistIndex.cpp
          return true;
        }
      }
-@@ -820,7 +822,7 @@
+@@ -1412,7 +1414,7 @@
    coveredAttributes = 0;
    // by default no sort conditions are supported
    if (itemsInIndex > 0) {
@@ -455,24 +455,24 @@ Index: arangod/Indexes/SkiplistIndex.cpp
      estimatedCost = 0.0;
    }
 Index: arangod/Scheduler/ListenTask.cpp
---- arangod/Scheduler/ListenTask.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Scheduler/ListenTask.cpp	2016-08-01 19:05:25.202130703 +0200
-@@ -26,6 +26,11 @@
- 
- #include <errno.h>
+--- arangod/Scheduler/ListenTask.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Scheduler/ListenTask.cpp	2016-11-15 20:43:32.536088910 +0100
+@@ -22,6 +22,11 @@
+ /// @author Achim Brandt
+ ////////////////////////////////////////////////////////////////////////////////
  
 +#include <sys/types.h>
 +#include <sys/socket.h>
 +#include <netinet/in.h>
 +#include <arpa/inet.h>
 +
- #ifdef TRI_HAVE_WINSOCK2_H
- #include "Basics/win-utils.h"
- #include <WinSock2.h>
+ #include "ListenTask.h"
+ 
+ #include "GeneralServer/GeneralServerFeature.h"
 Index: arangod/Utils/Transaction.cpp
---- arangod/Utils/Transaction.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ arangod/Utils/Transaction.cpp	2016-08-01 19:05:25.202130703 +0200
-@@ -103,7 +103,7 @@
+--- arangod/Utils/Transaction.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ arangod/Utils/Transaction.cpp	2016-11-15 20:43:32.536088910 +0100
+@@ -118,7 +118,7 @@
  
    // index does not support the sort condition
    if (itemsInIndex > 0) {
@@ -481,183 +481,62 @@ Index: arangod/Utils/Transaction.cpp
    } else {
      estimatedCost = 0.0;
    }
-Index: cmake/ArangoDBMacros.cmake
---- cmake/ArangoDBMacros.cmake.orig	2016-08-01 13:49:49.000000000 +0200
-+++ cmake/ArangoDBMacros.cmake	2016-08-01 19:06:36.462171365 +0200
-@@ -19,11 +19,11 @@
+Index: etc/arangodb3/arango-dfdb.conf.in
+--- etc/arangodb3/arango-dfdb.conf.in.orig	2016-11-15 16:54:38.000000000 +0100
++++ etc/arangodb3/arango-dfdb.conf.in	2016-11-15 20:43:32.536088910 +0100
+@@ -3,7 +3,7 @@
+ [database]
+ auto-upgrade = false
+ upgrade-check = false
+-directory= @LOCALSTATEDIR@/lib/arangodb3
++directory= @LOCALSTATEDIR@/arangodb
  
- # /etc -------------------------------
- if (ETCDIR STREQUAL "")
--  set(ETCDIR_NATIVE "${CMAKE_INSTALL_PREFIX}/etc/arangodb3")
--  set(ETCDIR_INSTALL "etc/arangodb3")
-+  set(ETCDIR_NATIVE "${CMAKE_INSTALL_PREFIX}/etc/arangodb")
-+  set(ETCDIR_INSTALL "etc/arangodb")
- else ()
--  set(ETCDIR_NATIVE "${ETCDIR}/arangodb3")
--  set(ETCDIR_INSTALL "${ETCDIR}/arangodb3")
-+  set(ETCDIR_NATIVE "${ETCDIR}/arangodb")
-+  set(ETCDIR_INSTALL "${ETCDIR}/arangodb")
- endif ()
+ [server]
+ rest-server = false
+@@ -18,7 +18,7 @@
  
- # MS stuff ---------------------------
-@@ -40,7 +40,7 @@
- # /var
- set(VARDIR ""
-   CACHE path
--  "System configuration directory (defaults to prefix/var/arangodb3)"
-+  "System configuration directory (defaults to prefix/var/arangodb)"
- )
+ [javascript]
+ startup-directory = @PKGDATADIR@/js
+-app-path = @LOCALSTATEDIR@/lib/arangodb3-apps
++app-path = @LOCALSTATEDIR@/arangodb/apps
+ script = @PKGDATADIR@/js/server/arango-dfdb.js
+ v8-contexts = 1
  
- if (VARDIR STREQUAL "")
-@@ -54,13 +54,13 @@
- file(TO_NATIVE_PATH "${VARDIR_NATIVE}" VARDIR_NATIVE)
+Index: etc/arangodb3/arangod.conf.in
+--- etc/arangodb3/arangod.conf.in.orig	2016-11-15 16:54:38.000000000 +0100
++++ etc/arangodb3/arangod.conf.in	2016-11-15 20:43:32.536088910 +0100
+@@ -5,7 +5,7 @@
+ # 
  
- # database directory 
--FILE(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/var/lib/arangodb3")
-+FILE(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/var/arangodb/db")
+ [database]
+-directory = @LOCALSTATEDIR@/lib/arangodb3
++directory = @LOCALSTATEDIR@/arangodb
  
- # apps
--FILE(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/var/lib/arangodb3-apps")
-+FILE(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/lib/arangodb/apps")
+ # maximal-journal-size = 33554432
  
- # logs
--FILE(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/var/log/arangodb3")
-+FILE(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/var/arangodb/log")
+@@ -53,7 +53,7 @@
  
- # resources
- set(TRI_RESOURCEDIR "resources")
-@@ -112,15 +112,15 @@
- # Global macros ----------------------------------------------------------------
- macro (generate_root_config name)
-   FILE(READ ${PROJECT_SOURCE_DIR}/etc/arangodb3/${name}.conf.in FileContent)
--  STRING(REPLACE "@PKGDATADIR@" "@ROOTDIR@/share/arangodb3"
-+  STRING(REPLACE "@PKGDATADIR@" "@ROOTDIR@/share/arangodb"
-     FileContent "${FileContent}") 
--  STRING(REPLACE "@LOCALSTATEDIR@" "@ROOTDIR@/var"
-+  STRING(REPLACE "@LOCALSTATEDIR@" "@ROOTDIR@/var/arangodb"
-     FileContent "${FileContent}")
-   STRING(REPLACE "@SBINDIR@" "@ROOTDIR@/bin"
-     FileContent "${FileContent}")
-   STRING(REPLACE "@LIBEXECDIR@/arangodb3" "@ROOTDIR@/bin"
-     FileContent "${FileContent}")
--  STRING(REPLACE "@SYSCONFDIR@" "@ROOTDIR@/etc/arangodb3"
-+  STRING(REPLACE "@SYSCONFDIR@" "@ROOTDIR@/etc/arangodb"
-     FileContent "${FileContent}")
-   if (ENABLE_UID_CFG)
-     STRING(REPLACE "@DEFINEUID@" ""
-@@ -135,13 +135,13 @@
-     STRING(REGEX REPLACE "[\r\n]file =" "\n# file =" 
-       FileContent "${FileContent}")
-   endif ()
--  FILE(WRITE ${PROJECT_BINARY_DIR}/etc/arangodb3/${name}.conf "${FileContent}")
-+  FILE(WRITE ${PROJECT_BINARY_DIR}/etc/arangodb/${name}.conf "${FileContent}")
- endmacro ()
+ [javascript]
+ startup-directory = @PKGDATADIR@/js
+-app-path = @LOCALSTATEDIR@/lib/arangodb3-apps
++app-path = @LOCALSTATEDIR@/arangodb/apps
+ # app-path = @HOMEDRIVE@/@HOMEPATH@/arangodb3/apps
  
- #  generates config file using the configured paths ----------------------------
- macro (generate_path_config name)
-   FILE(READ ${PROJECT_SOURCE_DIR}/etc/arangodb3/${name}.conf.in FileContent)
--  STRING(REPLACE "@PKGDATADIR@" "${CMAKE_INSTALL_DATADIR}/arangodb3"
-+  STRING(REPLACE "@PKGDATADIR@" "${CMAKE_INSTALL_DATADIR}/arangodb"
-     FileContent "${FileContent}")
-   STRING(REPLACE "@LOCALSTATEDIR@" "${VARDIR_NATIVE}" 
-     FileContent "${FileContent}")
-@@ -152,7 +152,7 @@
-     STRING(REPLACE "@DEFINEUID@" "# "
-       FileContent "${FileContent}")
-   endif ()
--  FILE(WRITE ${PROJECT_BINARY_DIR}/etc/arangodb3/${name}.conf "${FileContent}")
-+  FILE(WRITE ${PROJECT_BINARY_DIR}/etc/arangodb/${name}.conf "${FileContent}")
- endmacro ()
+ # number of V8 contexts available for JavaScript execution. use 0 to 
+@@ -69,6 +69,6 @@
  
- # installs a config file -------------------------------------------------------
-@@ -163,7 +163,7 @@
-     generate_path_config(${name})
-   endif ()
-   install(
--    FILES ${PROJECT_BINARY_DIR}/etc/arangodb3/${name}.conf
-+    FILES ${PROJECT_BINARY_DIR}/etc/arangodb/${name}.conf
-     DESTINATION ${ETCDIR_INSTALL})
- endmacro ()
+ [log]
+ level = info
+-file = @LOCALSTATEDIR@/log/arangodb3/arangod.log
++file = @LOCALSTATEDIR@/arangodb/log/arangod.log
  
-@@ -232,7 +232,7 @@
- 
- # install ----------------------------------------------------------------------
- install(DIRECTORY ${PROJECT_SOURCE_DIR}/Documentation/man/
--  DESTINATION share/man)
-+  DESTINATION man)
- 
- if (MSVC)
-   install_readme(README . README.txt)
-@@ -306,7 +306,7 @@
- if (DARWIN)
-   set(CPACK_PACKAGE_NAME "ArangoDB-CLI")
- else ()
--  set(CPACK_PACKAGE_NAME "arangodb3")
-+  set(CPACK_PACKAGE_NAME "arangodb")
- endif ()
- 
- set(CPACK_PACKAGE_VENDOR  "ArangoDB GmbH")
-@@ -415,7 +415,7 @@
- 
- install(
-   DIRECTORY ${PROJECT_SOURCE_DIR}/js/common ${PROJECT_SOURCE_DIR}/js/client 
--  DESTINATION ${CMAKE_INSTALL_DATADIR}/arangodb3/js
-+  DESTINATION ${CMAKE_INSTALL_DATADIR}/arangodb/js
-   FILES_MATCHING PATTERN "*.js"
-   REGEX "^.*/common/test-data$" EXCLUDE
-   REGEX "^.*/common/tests$" EXCLUDE
-@@ -427,7 +427,7 @@
- 
- install(
-   DIRECTORY ${PROJECT_SOURCE_DIR}/js/actions ${PROJECT_SOURCE_DIR}/js/apps ${PROJECT_SOURCE_DIR}/js/contrib ${PROJECT_SOURCE_DIR}/js/node ${PROJECT_SOURCE_DIR}/js/server
--  DESTINATION ${CMAKE_INSTALL_DATADIR}/arangodb3/js
-+  DESTINATION ${CMAKE_INSTALL_DATADIR}/arangodb/js
-   REGEX "^.*/server/tests$" EXCLUDE
-   REGEX "^.*/aardvark/APP/node_modules$" EXCLUDE
- )
-@@ -437,7 +437,7 @@
- ################################################################################
- 
- install(
--  DIRECTORY ${PROJECT_BINARY_DIR}/var/log/arangodb3
-+  DIRECTORY ${PROJECT_BINARY_DIR}/var/arangodb/log
-   DESTINATION ${VARDIR_INSTALL}/log)
- 
- ################################################################################
-@@ -445,13 +445,13 @@
- ################################################################################
- 
- install(
--  DIRECTORY ${PROJECT_BINARY_DIR}/var/lib/arangodb3
--  DESTINATION ${VARDIR_INSTALL}/lib)
-+  DIRECTORY ${PROJECT_BINARY_DIR}/var/arangodb/db
-+  DESTINATION ${VARDIR_INSTALL}/db)
- 
- ################################################################################
- ### @brief install apps directory
- ################################################################################
- 
- install(
--  DIRECTORY ${PROJECT_BINARY_DIR}/var/lib/arangodb3-apps
--  DESTINATION ${VARDIR_INSTALL}/lib)
-+  DIRECTORY ${PROJECT_BINARY_DIR}/lib/arangodb/apps
-+  DESTINATION ${VARDIR_INSTALL}/lib/arangodb/apps)
-Index: lib/Basics/JsonHelper.cpp
---- lib/Basics/JsonHelper.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ lib/Basics/JsonHelper.cpp	2016-08-01 19:05:25.202130703 +0200
-@@ -74,7 +74,7 @@
-           TRI_AtVector(&json->_value._objects, i));
- 
-       if (TRI_IsStringJson(v)) {
--        result.emplace_back(
-+        result.push_back(
-             std::string(v->_value._string.data, v->_value._string.length - 1));
-       }
-     }
+-[cluster]
+\ No newline at end of file
++[cluster]
 Index: lib/Basics/operating-system.h
---- lib/Basics/operating-system.h.orig	2016-08-01 13:49:49.000000000 +0200
-+++ lib/Basics/operating-system.h	2016-08-01 19:05:25.212067999 +0200
-@@ -457,6 +457,7 @@
+--- lib/Basics/operating-system.h.orig	2016-11-15 16:54:38.000000000 +0100
++++ lib/Basics/operating-system.h	2016-11-15 20:43:32.546083616 +0100
+@@ -416,6 +416,7 @@
  
  #define TRI_GCC_THREAD_LOCAL_STORAGE 1
  
@@ -666,8 +545,8 @@ Index: lib/Basics/operating-system.h
  #define ARANGODB_HAVE_DOMAIN_SOCKETS 1
  #define TRI_HAVE_POSIX_MMAP 1
 Index: lib/Basics/socket-utils.h
---- lib/Basics/socket-utils.h.orig	2016-08-01 13:49:49.000000000 +0200
-+++ lib/Basics/socket-utils.h	2016-08-01 19:05:25.212067999 +0200
+--- lib/Basics/socket-utils.h.orig	2016-11-15 16:54:38.000000000 +0100
++++ lib/Basics/socket-utils.h	2016-11-15 20:43:32.546083616 +0100
 @@ -26,6 +26,11 @@
  
  #include "Basics/Common.h"
@@ -681,8 +560,8 @@ Index: lib/Basics/socket-utils.h
  #include <WinSock2.h>
  #include <WS2tcpip.h>
 Index: lib/Endpoint/EndpointIp.cpp
---- lib/Endpoint/EndpointIp.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ lib/Endpoint/EndpointIp.cpp	2016-08-01 19:05:25.212067999 +0200
+--- lib/Endpoint/EndpointIp.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ lib/Endpoint/EndpointIp.cpp	2016-11-15 20:43:32.546083616 +0100
 @@ -29,6 +29,10 @@
  
  #include "Endpoint/Endpoint.h"
@@ -694,32 +573,10 @@ Index: lib/Endpoint/EndpointIp.cpp
  using namespace arangodb;
  using namespace arangodb::basics;
  
-Index: lib/JsonParser/json-parser.cpp
---- lib/JsonParser/json-parser.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ lib/JsonParser/json-parser.cpp	2016-08-01 19:05:25.212067999 +0200
-@@ -36,6 +36,7 @@
- #ifndef __FreeBSD__
- int fileno(FILE *stream);
- #endif
-+#include <stdio.h>
- #endif
- 
- #define YY_NO_INPUT
-Index: lib/JsonParser/json-parser.ll
---- lib/JsonParser/json-parser.ll.orig	2016-08-01 13:49:49.000000000 +0200
-+++ lib/JsonParser/json-parser.ll	2016-08-01 19:05:25.212067999 +0200
-@@ -36,6 +36,7 @@
- #ifndef __FreeBSD__
- int fileno(FILE *stream);
- #endif
-+#include <stdio.h>
- #endif
- 
- #define YY_NO_INPUT
 Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
---- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2016-08-01 19:05:25.212067999 +0200
-@@ -808,7 +808,7 @@
+--- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2016-11-15 20:43:32.546083616 +0100
+@@ -831,7 +831,7 @@
  
    try {
      contentLength =
@@ -729,8 +586,8 @@ Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
      setErrorMessage("found invalid content-length", true);
      // reset connection
 Index: lib/Ssl/SslFeature.cpp
---- lib/Ssl/SslFeature.cpp.orig	2016-08-01 13:49:49.000000000 +0200
-+++ lib/Ssl/SslFeature.cpp	2016-08-01 19:05:25.212067999 +0200
+--- lib/Ssl/SslFeature.cpp.orig	2016-11-15 16:54:38.000000000 +0100
++++ lib/Ssl/SslFeature.cpp	2016-11-15 20:43:32.546083616 +0100
 @@ -34,10 +34,6 @@
  #include "Random/UniformCharacter.h"
  #include "Ssl/ssl-helper.h"
