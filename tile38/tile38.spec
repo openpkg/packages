@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_tile38_base  1.5.3
+%define       V_tile38_base  1.5.4
 %define       V_tile38_snap  20161117
 
 #   package information
