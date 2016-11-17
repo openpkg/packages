@@ -23,7 +23,8 @@
 
 #   package version
 %define       V_major 5
-%define       V_minor 1.8.17
+%define       V_minor 1.10.0
+%define       V_micro 1
 
 #   package information
 Name:         hdf
@@ -36,10 +37,10 @@ Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20160513
+Release:      20161117
 
 #   list of sources
-Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}.tar.gz
+Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}-patch%{V_micro}.tar.gz
 Patch0:       hdf.patch
 
 #   build information
@@ -66,7 +67,7 @@ PreReq:       zlib
     }
 
 %prep
-    %setup -q -n hdf%{V_major}-%{V_minor}
+    %setup -q -n hdf%{V_major}-%{V_minor}-patch%{V_micro}
     %patch -p0
 
 %build
@@ -87,6 +88,7 @@ PreReq:       zlib
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/hdf5_examples
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
