@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_libsyck             0.70
-%define       V_libyaml             0.1.6
-%define       V_perl_yaml           1.14
+%define       V_libyaml             0.1.7
+%define       V_perl_yaml           1.19
 %define       V_perl_yaml_syck      1.29
-%define       V_perl_yaml_tiny      1.64
+%define       V_perl_yaml_tiny      1.69
 %define       V_perl_yaml_appconfig 0.19
-%define       V_perl_yaml_libyaml   0.58
+%define       V_perl_yaml_libyaml   0.63
 %define       V_perl_yaml_active    1.100810
 %define       V_perl_yaml_object    0.04
 %define       V_perl_io_yaml        0.08
@@ -37,7 +37,7 @@
 %define       V_java_jvyaml         0.2.1
 %define       V_java_jyaml          1.3
 %define       V_php_syck            0.9.3
-%define       V_php_yaml            1.1.0RC2
+%define       V_php_yaml            2.0.0RC7
 %define       V_php_spyc            0.4.5
 
 #   package information
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20150121
+Release:      20161119
 
 #   package options
 %option       with_perl   no
