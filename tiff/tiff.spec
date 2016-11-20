@@ -24,21 +24,21 @@
 #   package information
 Name:         tiff
 Summary:      Tag Image File Format (TIFF) Image Library
-URL:          http://www.remotesensing.org/libtiff/
+URL:          http://simplesystems.org/libtiff/
 Vendor:       Sam Leffler
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      4.0.6
-Release:      20150920
+Version:      4.0.7
+Release:      20161120
 
 #   package options
 %option       with_cxx  no
 
 #   list of sources
-Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-%{version}.tar.gz
+Source0:      ftp://download.osgeo.org/libtiff/tiff-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -58,7 +58,7 @@ PreReq:       gcc
 %track
     prog tiff = {
         version   = %{version}
-        url       = ftp://ftp.remotesensing.org/pub/libtiff/
+        url       = ftp://download.osgeo.org/libtiff/
         regex     = tiff-((\d+\.)*\d+)\.tar\.gz
     }
 
