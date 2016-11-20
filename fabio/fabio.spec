@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_fabio      1.1.3
-%define       V_fabio_base 1.1.3
-%define       V_fabio_snap 20161101
+%define       V_fabio      1.3.4
+%define       V_fabio_base 1.3.4
+%define       V_fabio_snap 20161120
 
 #   package information
 Name:         fabio
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_fabio}
-Release:      20161101
+Release:      20161120
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fabio/fabio-%{V_fabio_snap}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog fabio:release = {
         version   = %{V_fabio_base}
         url       = https://github.com/eBay/fabio/releases
-        regex     = v(\d+\.\d+\.\d+-beta\.\d+)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog fabio:snapshot = {
         version   = %{V_fabio_snap}
