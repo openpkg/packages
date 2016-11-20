@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20161117
+Release:      20161120
 
 #   list of sources
 Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}-patch%{V_micro}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       zlib
 
 %track
     prog hdf = {
-        version   = %{V_minor}
+        version   = %{V_minor}-patch%{V_micro}
         url       = ftp://ftp.hdfgroup.org/HDF5/current/src/
         regex     = hdf%{V_major}-(__VER__)\.tar\.gz
     }
