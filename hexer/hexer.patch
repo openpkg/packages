@@ -1,0 +1,12 @@
+Index: buffer.h
+--- buffer.h.orig	2015-12-10 21:39:00.000000000 +0100
++++ buffer.h	2016-04-05 20:29:53.717289518 +0200
+@@ -297,7 +297,7 @@
+    */
+ 
+   long
+-b_read_buffer_from_file(Buffer *buffer, const char *filename);
++b_read_buffer_from_file(Buffer * const buffer, const char * const filename);
+   /* Liest die Datei in den Buffer. Der bisherige Inhalt des Buffers wird
+    * dabei geloescht. Die Funktion liefert die Anzahl der gelesenen Bytes
+    * und -1 im Fehlerfall. Ob der Inhalt des Buffers im Fehlerfall erhalten

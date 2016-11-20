@@ -24,18 +24,19 @@
 #   package information
 Name:         hexer
 Summary:      Vi-style Hexadecimal Binary Editor
-URL:          -
+URL:          http://ftp.de.debian.org/debian/pool/main/h/hexer/
 Vendor:       Sascha Demetrio
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      BSD
-Version:      0.1.5
-Release:      20110831
+Version:      1.0.3
+Release:      20161120
 
 #   list of sources
-Source0:      http://ftp.de.debian.org/debian/pool/main/h/hexer/hexer_%{version}.orig.tar.gz
+Source0:      http://ftp.de.debian.org/debian/pool/main/h/hexer/hexer_%{version}.orig.tar.xz
+Patch0:       hexer.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -48,11 +49,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog hexer = {
         version   = %{version}
         url       = http://ftp.de.debian.org/debian/pool/main/h/hexer/
-        regex     = hexer_(__VER__)\.orig\.tar\.gz
+        regex     = hexer_(__VER__)\.orig\.tar\.xz
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   choose platform specific configuration file
@@ -65,9 +67,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
         *-sunos*   ) ext=sunos ;;
         *-darwin*  ) ext=bsd   ;;
     esac
-    %{l_shtool} install \
-        -e 's;\(USE_STDARG\).*;\1 1;' \
-        config.$ext config.h
 
     #   determine available terminal library
     #   kludge: determine whether vendor termcap, termlib or curses library exists
@@ -83,7 +82,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build package
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} \$(DEFINES)" \
+        CFLAGS="%{l_cflags -O} -std=c99 \$(DEFINES)" \
         TERMCAP="$termlib -lm"
 
 %install
