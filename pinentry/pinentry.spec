@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      0.9.7
-Release:      20160306
+Version:      1.0.0
+Release:      20161122
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/pinentry/pinentry-%{version}.tar.bz2
