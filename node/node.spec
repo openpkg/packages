@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  7.1.0
-%define       V_dist  7.1.0
+%define       V_opkg  7.2.0
+%define       V_dist  7.2.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20161109
+Release:      20161123
 
 #   package options
 %option       with_icu   yes
@@ -59,7 +59,7 @@ PreReq:       icu
 %description
     Node.js (V7, non-LTS) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 5.4.500.36.
+    on Google V8 JavaScript virtual machine version 5.4.500.43.
 
 %track
     prog node = {
