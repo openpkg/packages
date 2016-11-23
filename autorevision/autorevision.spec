@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT-style
-Version:      1.17
-Release:      20161119
+Version:      1.18
+Release:      20161123
 
 #   list of sources
 Source0:      https://github.com/Autorevision/autorevision/releases/download/v%2F%{version}/autorevision-%{version}.tgz
