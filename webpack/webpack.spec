@@ -29,7 +29,7 @@
 #   package information
 Name:         webpack
 Summary:      Web Application Module Bundler
-URL:          http://webpack.github.io/
+URL:          https://webpack.js.org/
 Vendor:       Tobias Koppers
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20161120
+Release:      20161123
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webpack/webpack-%{V_webpack}-%{V_webpack_snap}.tar.gz
