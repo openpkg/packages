@@ -1,11 +1,13 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2015-03-24 17:19:41.000000000 +0100
-+++ CMakeLists.txt	2015-08-05 23:11:45.487768101 +0200
-@@ -368,7 +368,6 @@
+--- CMakeLists.txt.orig	2016-11-26 10:23:50.457549000 +0100
++++ CMakeLists.txt	2016-11-26 10:24:38.647524528 +0100
+@@ -539,9 +539,6 @@
  # support direct use of build tree
  set (INSTALL_PREFIX_REL2CONFIG_DIR .)
- export (TARGETS ${TARGETS} FILE "${PROJECT_BINARY_DIR}/${PACKAGE_NAME}-export.cmake")
--export (PACKAGE gflags)
- configure_file (cmake/config.cmake.in "${PROJECT_BINARY_DIR}/${PACKAGE_NAME}-config.cmake" @ONLY)
- 
- # ----------------------------------------------------------------------------
+ export (TARGETS ${TARGETS} FILE "${PROJECT_BINARY_DIR}/${EXPORT_NAME}.cmake")
+-if (REGISTER_BUILD_DIR)
+-  export (PACKAGE ${PACKAGE_NAME})
+-endif ()
+ if (REGISTER_INSTALL_PREFIX)
+   register_gflags_package(${CONFIG_INSTALL_DIR})
+ endif ()
