@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     3.1.1
-%define       V_tarball  3.1.1
+%define       V_opkg     3.1.2
+%define       V_tarball  3.1.2
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20161116
+Release:      20161126
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -137,6 +137,7 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
         -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_INSTALL_SYSCONFDIR_ARANGO="%{l_prefix}/etc/arangodb" \
         -DPYTHON_EXECUTABLE="%{l_prefix}/bin/python" \
         -DOPENSSL_ROOT_DIR="%{l_prefix}" \
         -DUSE_BACKTRACE=on \
@@ -167,6 +168,8 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
 
     #   install default configuration
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/arangodb/*
+    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/arangodb3 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/arangodb
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE arangod.conf} \
         %{SOURCE arangosh.conf} \
