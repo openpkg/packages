@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_wscat      1.0.1
-%define       V_wscat_snap 20161101
+%define       V_wscat      1.1.0
+%define       V_wscat_snap 20161127
 
 #   package information
 Name:         wscat
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_wscat}
-Release:      20161101
+Release:      20161127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wscat/wscat-%{V_wscat}-%{V_wscat_snap}.tar.gz
@@ -79,16 +79,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     find . -name "example*" -type d -print | xargs rm -rf
     find . -name "script*" -type d -print | xargs rm -rf
     find . -name "doc" -type d -print | xargs rm -rf
-
-    #   rebuild native Node modules
-    (   cd node_modules/utf-8-validate
-        npm-node-gyp clean
-        npm-node-gyp rebuild
-    ) || exit $?
-    (   cd node_modules/bufferutil
-        npm-node-gyp clean
-        npm-node-gyp rebuild
-    ) || exit $?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
