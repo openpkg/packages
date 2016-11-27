@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20161119
-%define       V_cockroach_snap 20161119
+%define       V_cockroach_base 20161127
+%define       V_cockroach_snap 20161127
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_cockroach_base}
-Release:      20161119
+Release:      20161127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -82,7 +82,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   bootstrap jemalloc
-    (   cd src/github.com/cockroachdb/c-jemalloc/internal
+    (   cd src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-jemalloc/internal
         sh autogen.sh
     ) || exit $?
 
