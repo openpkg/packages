@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Compression
 License:      BSD
 Version:      1.1.1
-Release:      20161102
+Release:      20161128
 
 #   list of sources
 Source0:      https://github.com/facebook/zstd/archive/v%{version}.zip
@@ -64,9 +64,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %install
     %{l_make} %{l_mflags} -C lib install \
+        CC="%{l_cc} %{l_cflags -O}" \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
     %{l_make} %{l_mflags} -C programs install \
+        CC="%{l_cc} %{l_cflags -O}" \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
