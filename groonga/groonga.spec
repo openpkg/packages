@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      6.1.0
-Release:      20161028
+Version:      6.1.1
+Release:      20161128
 
 #   package options
 %option       with_zlib     no
@@ -97,6 +97,7 @@ PreReq:       msgpack
 %endif
         --without-libstemmer \
         --without-lz4 \
+        --without-zstd \
         --without-ssl \
         --without-zeromq \
         --disable-groonga-httpd \
