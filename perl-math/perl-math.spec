@@ -27,7 +27,7 @@
 %define       V_math_mpfr                    3.34
 %define       V_math_bigint                  1.99
 %define       V_math_bigint_gmp              1.32
-%define       V_math_bigint_constant         1.08
+%define       V_math_bigint_constant         1.09
 %define       V_math_bigint_fastcalc         0.29
 %define       V_math_symbolic                0.604
 %define       V_math_algebra_symbols         1.27
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20161116
+Release:      20161129
 
 #   package options
 %option       with_gmp    no
@@ -202,6 +202,7 @@ PreReq:       gmp, mpfr
 %build
 
 %install
+    rm -f Math-BigInt-Constant-*/Build.PL
     %{l_prefix}/bin/perl-openpkg prepare
 %if "%{with_gmp}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
