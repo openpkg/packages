@@ -1,6 +1,6 @@
 Index: build-outputs.mk
---- build-outputs.mk.orig	2015-07-27 07:26:42.000000000 +0200
-+++ build-outputs.mk	2015-08-06 09:27:36.943509262 +0200
+--- build-outputs.mk.orig	2016-11-21 14:57:53.000000000 +0100
++++ build-outputs.mk	2016-11-29 20:25:46.647606578 +0100
 @@ -23,7 +23,7 @@
  RA_SVN_DEPS = subversion/libsvn_ra_svn/libsvn_ra_svn-1.la subversion/libsvn_delta/libsvn_delta-1.la subversion/libsvn_subr/libsvn_subr-1.la
  RA_SVN_LINK = ../../subversion/libsvn_ra_svn/libsvn_ra_svn-1.la ../../subversion/libsvn_delta/libsvn_delta-1.la ../../subversion/libsvn_subr/libsvn_subr-1.la
@@ -36,7 +36,7 @@ Index: build-outputs.mk
  	cd tools/server-side ; $(INSTALL_TOOLS) svn-populate-node-origins-index$(EXEEXT) $(DESTDIR)$(toolsdir)/svn-populate-node-origins-index$(EXEEXT)
  	
  	cd tools/server-side ; $(INSTALL_TOOLS) svnauthz$(EXEEXT) $(DESTDIR)$(toolsdir)/svnauthz$(EXEEXT)
-@@ -3488,9 +3487,6 @@
+@@ -3491,9 +3490,6 @@
  
  tools/diff/diff4.lo: tools/diff/diff4.c subversion/include/private/svn_debug.h subversion/include/svn_checksum.h subversion/include/svn_diff.h subversion/include/svn_error.h subversion/include/svn_error_codes.h subversion/include/svn_io.h subversion/include/svn_mergeinfo.h subversion/include/svn_pools.h subversion/include/svn_string.h subversion/include/svn_types.h
  
@@ -48,7 +48,7 @@ Index: build-outputs.mk
  tools/server-side/svnauthz.lo: tools/server-side/svnauthz.c subversion/include/private/svn_cmdline_private.h subversion/include/private/svn_debug.h subversion/include/private/svn_fspath.h subversion/include/svn_auth.h subversion/include/svn_checksum.h subversion/include/svn_cmdline.h subversion/include/svn_config.h subversion/include/svn_delta.h subversion/include/svn_dirent_uri.h subversion/include/svn_error.h subversion/include/svn_error_codes.h subversion/include/svn_fs.h subversion/include/svn_io.h subversion/include/svn_mergeinfo.h subversion/include/svn_opt.h subversion/include/svn_path.h subversion/include/svn_pools.h subversion/include/svn_repos.h subversion/include/svn_string.h subversion/include/svn_types.h subversion/include/svn_utf.h
 Index: build.conf
 --- build.conf.orig	2015-06-24 06:03:20.000000000 +0200
-+++ build.conf	2015-08-06 09:27:58.003160140 +0200
++++ build.conf	2016-11-29 20:25:46.647606578 +0100
 @@ -415,15 +415,6 @@
  libs = libsvn_repos libsvn_subr libhttpd
  install = apache-mod
@@ -75,20 +75,20 @@ Index: build.conf
         svnfsfs svnbench
  
 Index: subversion/mod_dav_svn/repos.c
---- subversion/mod_dav_svn/repos.c.orig	2015-04-20 06:00:17.000000000 +0200
-+++ subversion/mod_dav_svn/repos.c	2015-08-06 09:26:02.403175226 +0200
-@@ -3628,6 +3628,7 @@
-               */
-               ap_fputs(output, bb,
-                        " </ul>\n <hr noshade><em>Powered by "
-+                       "<a href=\"http://www.openpkg.org/\">OpenPKG</a> "
-                        "<a href=\"http://subversion.apache.org/\">"
-                        "Apache Subversion"
-                        "</a> version " SVN_VERSION "."
+--- subversion/mod_dav_svn/repos.c.orig	2016-11-29 20:25:46.647606000 +0100
++++ subversion/mod_dav_svn/repos.c	2016-11-29 20:26:37.647488407 +0100
+@@ -3504,6 +3504,7 @@
+           */
+           SVN_ERR(dav_svn__brigade_puts(bb, output,
+                    " </ul>\n <hr noshade><em>Powered by "
++                   "<a href=\"http://www.openpkg.org/\">OpenPKG</a> "
+                    "<a href=\"http://subversion.apache.org/\">"
+                    "Apache Subversion"
+                    "</a> version " SVN_VERSION "."
 Index: subversion/svnserve/cyrus_auth.c
---- subversion/svnserve/cyrus_auth.c.orig	2014-03-19 00:00:35.000000000 +0100
-+++ subversion/svnserve/cyrus_auth.c	2015-08-06 09:26:02.403175226 +0200
-@@ -116,7 +116,7 @@
+--- subversion/svnserve/cyrus_auth.c.orig	2016-04-21 10:57:30.000000000 +0200
++++ subversion/svnserve/cyrus_auth.c	2016-11-29 20:25:46.647606578 +0100
+@@ -118,7 +118,7 @@
        svn_error_t *err = svn_error_create(SVN_ERR_RA_NOT_AUTHORIZED, NULL,
                                            sasl_errstring(result, NULL, NULL));
        return svn_error_quick_wrap(err,
@@ -98,8 +98,8 @@ Index: subversion/svnserve/cyrus_auth.c
    return SVN_NO_ERROR;
  }
 Index: subversion/svnserve/svnserve.c
---- subversion/svnserve/svnserve.c.orig	2015-02-13 12:17:40.000000000 +0100
-+++ subversion/svnserve/svnserve.c	2015-08-06 09:28:31.913140389 +0200
+--- subversion/svnserve/svnserve.c.orig	2015-08-05 06:00:18.000000000 +0200
++++ subversion/svnserve/svnserve.c	2016-11-29 20:25:46.647606578 +0100
 @@ -71,6 +71,10 @@
  #include "server.h"
  #include "logger.h"
