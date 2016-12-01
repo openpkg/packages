@@ -32,7 +32,7 @@ Class:        BASE
 Group:        RegExp
 License:      BSD
 Version:      8.39
-Release:      20160614
+Release:      20161201
 
 #   package options
 %option       with_utf8  yes
@@ -66,6 +66,9 @@ BuildPreReq:  gcc, gcc::with_cxx = yes
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+%if "%{with_cxx}" == "yes"
+    CXXFLAGS="%{l_cxxflags -O}" \
+%endif
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
