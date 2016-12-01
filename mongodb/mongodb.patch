@@ -1,7 +1,7 @@
 Index: SConstruct
---- SConstruct.orig	2016-02-17 19:57:55.000000000 +0100
-+++ SConstruct	2016-02-20 23:59:51.912666190 +0100
-@@ -541,12 +541,11 @@
+--- SConstruct.orig	2016-11-26 14:11:15.000000000 +0100
++++ SConstruct	2016-11-30 21:32:44.547520111 +0100
+@@ -582,7 +582,6 @@
  def variable_tools_converter(val):
      tool_list = shlex.split(val)
      return tool_list + [
@@ -9,14 +9,9 @@ Index: SConstruct
          "gziptool",
          "jsheader",
          "mergelib",
-         "mongo_integrationtest",
-         "mongo_unittest",
-         "textfile",
-     ]
- 
-@@ -1371,9 +1370,7 @@
+@@ -1553,9 +1552,7 @@
+     # -Winvalid-pch Warn if a precompiled header (see Precompiled Headers) is found in the search path but can't be used.
      env.Append( CCFLAGS=["-fno-omit-frame-pointer",
-                          "-fPIC",
                           "-fno-strict-aliasing",
 -                         "-ggdb",
                           "-pthread",
@@ -24,8 +19,8 @@ Index: SConstruct
                           "-Wsign-compare",
                           "-Wno-unknown-pragmas",
                           "-Winvalid-pch"] )
-@@ -1412,7 +1409,7 @@
-         env.Append( LINKFLAGS=" -fprofile-arcs -ftest-coverage " )
+@@ -1589,7 +1586,7 @@
+         env.Append( LINKFLAGS=["-fprofile-arcs", "-ftest-coverage"] )
  
      if optBuild:
 -        env.Append( CCFLAGS=["-O2"] )
@@ -33,7 +28,7 @@ Index: SConstruct
      else:
          env.Append( CCFLAGS=["-O0"] )
  
-@@ -2495,8 +2492,6 @@
+@@ -2953,8 +2950,6 @@
              )
          )
  
@@ -42,9 +37,9 @@ Index: SConstruct
  env['SERVER_DIST_BASENAME'] = env.subst('mongodb-%s-$MONGO_DISTNAME' % (getSystemInstallName()))
  
  module_sconscripts = moduleconfig.get_module_sconscripts(mongo_modules)
-@@ -2525,14 +2520,6 @@
- 
- compileDb = env.Alias("compiledb", env.CompilationDatabase('compile_commands.json'))
+@@ -2992,17 +2987,9 @@
+     r"$PYTHON buildscripts\make_vcxproj.py mongodb")
+ vcxproj = env.Alias("vcxproj", vcxprojFile)
  
 -env.Alias("distsrc-tar", env.DistSrc("mongodb-src-${MONGO_VERSION}.tar"))
 -env.Alias("distsrc-tgz", env.GZip(
@@ -56,10 +51,14 @@ Index: SConstruct
 -
  env.SConscript('src/SConscript', variant_dir='$BUILD_DIR', duplicate=False)
  
--env.Alias('all', ['core', 'tools', 'dbtest', 'unittests', 'integration_tests'])
-+env.Alias('all', ['core', 'tools'])
---- site_scons/site_tools/mongo_integrationtest.py.orig	2016-02-17 19:57:55.000000000 +0100
-+++ site_scons/site_tools/mongo_integrationtest.py	2016-02-20 23:59:45.132704352 +0100
+-all = env.Alias('all', ['core', 'tools', 'dbtest', 'unittests', 'integration_tests'])
++all = env.Alias('all', ['core', 'tools'])
+ 
+ # If we can, load the dagger tool for build dependency graph introspection.
+ # Dagger is only supported on Linux and OSX (not Windows or Solaris).
+Index: site_scons/site_tools/mongo_integrationtest.py
+--- site_scons/site_tools/mongo_integrationtest.py.orig	2016-11-26 14:11:15.000000000 +0100
++++ site_scons/site_tools/mongo_integrationtest.py	2016-11-30 21:32:44.547520111 +0100
 @@ -5,8 +5,7 @@
      return True
  
@@ -70,19 +69,12 @@ Index: SConstruct
  
  def integration_test_list_builder_action(env, target, source):
      print "Generating " + str(target[0])
-@@ -19,21 +18,7 @@
+@@ -19,14 +18,7 @@
          ofile.close()
  
  def build_cpp_integration_test(env, target, source, **kwargs):
 -    libdeps = kwargs.get('LIBDEPS', [])
 -    libdeps.append( '$BUILD_DIR/mongo/unittest/integration_test_main' )
--
--    includeCrutch = True
--    if "NO_CRUTCH" in kwargs:
--        includeCrutch = not kwargs["NO_CRUTCH"]
--
--    if includeCrutch:
--        libdeps.append( '$BUILD_DIR/mongo/unittest/unittest_crutch' )
 -
 -    kwargs['LIBDEPS'] = libdeps
 -
@@ -93,8 +85,9 @@ Index: SConstruct
  
  def generate(env):
      # Capture the top level env so we can use it to generate the integration test list file
---- site_scons/site_tools/mongo_unittest.py.orig	2016-02-17 19:57:55.000000000 +0100
-+++ site_scons/site_tools/mongo_unittest.py	2016-02-20 23:59:45.132704352 +0100
+Index: site_scons/site_tools/mongo_unittest.py
+--- site_scons/site_tools/mongo_unittest.py.orig	2016-11-26 14:11:15.000000000 +0100
++++ site_scons/site_tools/mongo_unittest.py	2016-11-30 21:32:44.547520111 +0100
 @@ -5,8 +5,7 @@
      return True
  
@@ -105,19 +98,12 @@ Index: SConstruct
  
  def unit_test_list_builder_action(env, target, source):
      print "Generating " + str(target[0])
-@@ -19,22 +18,7 @@
+@@ -19,15 +18,7 @@
          ofile.close()
  
  def build_cpp_unit_test(env, target, source, **kwargs):
 -    libdeps = kwargs.get('LIBDEPS', [])
 -    libdeps.append( '$BUILD_DIR/mongo/unittest/unittest_main' )
--
--    includeCrutch = True
--    if "NO_CRUTCH" in kwargs:
--        includeCrutch = not kwargs["NO_CRUTCH"]
--
--    if includeCrutch:
--        libdeps.append( '$BUILD_DIR/mongo/unittest/unittest_crutch' )
 -
 -    kwargs['LIBDEPS'] = libdeps
 -
@@ -129,9 +115,10 @@ Index: SConstruct
  
  def generate(env):
      # Capture the top level env so we can use it to generate the unit test list file
---- src/mongo/SConscript.orig	2016-02-17 19:57:55.000000000 +0100
-+++ src/mongo/SConscript	2016-02-20 23:59:45.132704352 +0100
-@@ -28,7 +28,6 @@
+Index: src/mongo/SConscript
+--- src/mongo/SConscript.orig	2016-11-26 14:11:15.000000000 +0100
++++ src/mongo/SConscript	2016-11-30 21:32:44.547520111 +0100
+@@ -32,7 +32,6 @@
          'db',
          'dbtests',
          'executor',
@@ -139,8 +126,9 @@ Index: SConstruct
          'logger',
          'platform',
          'rpc',
---- src/mongo/crypto/SConscript.orig	2016-02-17 19:57:55.000000000 +0100
-+++ src/mongo/crypto/SConscript	2016-02-20 23:59:45.132704352 +0100
+Index: src/mongo/crypto/SConscript
+--- src/mongo/crypto/SConscript.orig	2016-11-26 14:11:15.000000000 +0100
++++ src/mongo/crypto/SConscript	2016-11-30 21:32:44.547520111 +0100
 @@ -8,12 +8,17 @@
      ],
  )
@@ -164,9 +152,22 @@ Index: SConstruct
  
  env.Library('scramauth',
              ['mechanism_scram.cpp'],
---- src/mongo/db/pipeline/expression.cpp.orig	2016-02-17 19:57:55.000000000 +0100
-+++ src/mongo/db/pipeline/expression.cpp	2016-02-20 23:59:45.132704352 +0100
-@@ -34,6 +34,7 @@
+Index: src/mongo/db/pipeline/document_source_bucket_auto.cpp
+--- src/mongo/db/pipeline/document_source_bucket_auto.cpp.orig	2016-11-26 14:11:15.000000000 +0100
++++ src/mongo/db/pipeline/document_source_bucket_auto.cpp	2016-11-30 21:32:44.547520111 +0100
+@@ -169,7 +169,7 @@
+ 
+     // Calculate the approximate bucket size. We attempt to fill each bucket with this many
+     // documents.
+-    long long approxBucketSize = std::round(double(_nDocuments) / double(_nBuckets));
++    long long approxBucketSize = round(double(_nDocuments) / double(_nBuckets));
+ 
+     if (approxBucketSize < 1) {
+         // If the number of buckets is larger than the number of documents, then we try to make as
+Index: src/mongo/db/pipeline/expression.cpp
+--- src/mongo/db/pipeline/expression.cpp.orig	2016-11-26 14:11:15.000000000 +0100
++++ src/mongo/db/pipeline/expression.cpp	2016-11-30 21:32:44.557530531 +0100
+@@ -35,6 +35,7 @@
  #include <boost/algorithm/string.hpp>
  #include <cstdio>
  #include <vector>
@@ -174,18 +175,64 @@ Index: SConstruct
  
  #include "mongo/db/jsobj.h"
  #include "mongo/db/pipeline/document.h"
-@@ -3000,7 +3001,7 @@
+@@ -3725,7 +3726,7 @@
+             return Value(numericArg.getDecimal().quantize(Decimal128::kNormalizedZero,
+                                                           Decimal128::kRoundTowardZero));
+         case NumberDouble:
+-            return Value(std::trunc(numericArg.getDouble()));
++            return Value(trunc(numericArg.getDouble()));
+         default:
+             return numericArg;
+     }
+Index: src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp
+--- src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp.orig	2016-11-26 14:11:15.000000000 +0100
++++ src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp	2016-11-30 23:57:54.267555967 +0100
+@@ -66,7 +66,7 @@
  
- Value ExpressionTrunc::evaluateNumericArg(const Value& numericArg) const {
-     // There's no point in truncating integers or longs, it will have no effect.
--    return numericArg.getType() == NumberDouble ? Value(std::trunc(numericArg.getDouble()))
-+    return numericArg.getType() == NumberDouble ? Value(trunc(numericArg.getDouble()))
-                                                 : numericArg;
- }
+     Value exp;
+     if (value.getType() == BSONType::NumberDouble) {
+-        exp = Value(static_cast<int>(std::floor(std::log2(value.getDouble())) + 1.0));
++        exp = Value(static_cast<int>(std::floor(log2(value.getDouble())) + 1.0));
+     } else if (value.getType() == BSONType::NumberDecimal) {
+         Decimal128 input = value.getDecimal();
+         exp = Value(Decimal128(
+@@ -92,7 +92,7 @@
  
---- src/third_party/SConscript.orig	2016-02-17 19:57:55.000000000 +0100
-+++ src/third_party/SConscript	2016-02-20 23:59:45.132704352 +0100
-@@ -100,8 +100,8 @@
+     Value exp;
+     if (value.getType() == BSONType::NumberDouble) {
+-        exp = Value(static_cast<int>(std::ceil(std::log2(value.getDouble())) - 1.0));
++        exp = Value(static_cast<int>(std::ceil(log2(value.getDouble())) - 1.0));
+     } else if (value.getType() == BSONType::NumberDecimal) {
+         Decimal128 input = value.getDecimal();
+         exp = Value(Decimal128(
+Index: src/mongo/util/represent_as.h
+--- src/mongo/util/represent_as.h.orig	2016-11-26 14:11:15.000000000 +0100
++++ src/mongo/util/represent_as.h	2016-11-30 21:32:44.557530531 +0100
+@@ -202,7 +202,7 @@
+     // If Output is integral and number is a non-integral floating point value,
+     // return a disengaged optional.
+     if (std::is_floating_point<Input>::value && std::is_integral<Output>::value) {
+-        if (!(std::trunc(number) == number)) {
++        if (!(trunc(number) == number)) {
+             return {};
+         }
+     }
+Index: src/mongo/util/summation.h
+--- src/mongo/util/summation.h.orig	2016-11-26 14:11:15.000000000 +0100
++++ src/mongo/util/summation.h	2016-11-30 21:32:44.557530531 +0100
+@@ -104,7 +104,7 @@
+      * Returns whether the accumulated sum has a fractional part.
+      */
+     bool isInteger() const {
+-        return std::trunc(_sum) == _sum && std::trunc(_addend) == _addend;
++        return trunc(_sum) == _sum && trunc(_addend) == _addend;
+     }
+ 
+     /**
+Index: src/third_party/SConscript
+--- src/third_party/SConscript.orig	2016-11-26 14:11:15.000000000 +0100
++++ src/third_party/SConscript	2016-11-30 21:32:44.557530531 +0100
+@@ -110,8 +110,8 @@
  if use_system_version_of_library("pcre"):
      pcreEnv = env.Clone(
          SYSLIBDEPS=[
