@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.10.0
-%define       V_dist 1.10.0
+%define       V_opkg 2.0.0
+%define       V_dist 2.0.0
 
 #   package information
 Name:         wso2am
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160408
+Release:      20161203
 
 #   list of sources
 Source0:      http://product-dist.wso2.com/products/api-manager/%{version}/wso2am-%{version}.zip
@@ -70,6 +70,9 @@ PreReq:       wso2am
 %build
     rm -f "repository/deployment/server/jaggeryapps/publisher/site/themes/default/templates/utils/dataTables/images/Sorting icons.psd"
     rm -f "repository/components/features/org.wso2.carbon.apimgt.publisher_5.0.3/publisher/site/themes/default/templates/utils/dataTables/images/Sorting icons.psd"
+    rm -f "repository/deployment/server/jaggeryapps/publisher/site/themes/wso2/libs/data-tables_1.10.7/extensions/TableTools/images/psd/copy document.psd"
+    rm -f "repository/deployment/server/jaggeryapps/store/site/themes/wso2/libs/data-tables_1.10.7/extensions/TableTools/images/psd/copy document.psd"
+    rm -f "repository/deployment/server/jaggeryapps/admin/site/themes/wso2/libs/data-tables_1.10.7/extensions/TableTools/images/psd/copy document.psd"
 
 %install
     #   create installation hierarchy
