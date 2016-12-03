@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   1.14
-%define       V_minor   40
+%define       V_minor   41
 
 #   package information
 Name:         libgsf
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160903
+Release:      20161203
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.xz
