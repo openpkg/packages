@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_opkg   5.0.0
-%define       V_dist   5.0.0-beta
-%define       V_subdir 5.0.0-BETA
+%define       V_dist   5.0.0
+%define       V_subdir 5.0.0
 
 #   package information
 Name:         wso2esb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160612
+Release:      20161203
 
 #   list of sources
 Source0:      http://product-dist.wso2.com/products/enterprise-service-bus/%{V_dist}/wso2esb-%{V_dist}.zip
