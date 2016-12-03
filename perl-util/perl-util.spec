@@ -43,7 +43,7 @@
 %define       V_class_arrayobjects       1.03
 %define       V_class_contract           1.14
 %define       V_class_declare            0.20
-%define       V_class_declare_attributes 0.10
+%define       V_class_declare_attributes 0.12
 %define       V_class_trigger            0.14
 %define       V_class_errorhandler       0.01
 %define       V_class_whitehole          0.04
