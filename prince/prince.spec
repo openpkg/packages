@@ -22,11 +22,10 @@
 ##
 
 #   package version
-%define       V_openpkg  10r7
-%define       V_freebsd  10r7
-%define       V_linux    10r7
-%define       V_solaris  10r7
-%define       V_macosx   10r7
+%define       V_openpkg  11
+%define       V_freebsd  11
+%define       V_linux    11
+%define       V_macosx   11
 
 #   package information
 Name:         prince
@@ -39,15 +38,14 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20160306
+Release:      20161204
 
 #   list of sources
-Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd10.1-amd64-static.tar.gz
+Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd11.0-amd64-static.tar.gz
 Source1:      http://www.princexml.com/download/prince-%{V_linux}-debian8.0-amd64.tar.gz
-Source2:      http://www.princexml.com/download/prince-%{V_solaris}-sol11x86.tar.gz
-Source3:      http://www.princexml.com/download/prince-%{V_macosx}-macosx.tar.gz
-Source4:      prince.sh
-Source5:      prince.txt
+Source2:      http://www.princexml.com/download/prince-%{V_macosx}-macosx.tar.gz
+Source3:      prince.sh
+Source4:      prince.txt
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -74,8 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, fonts-free
     case "%{l_platform -t}" in
         *-freebsd* ) source="%{SOURCE0}" ;;
         *-linux*   ) source="%{SOURCE1}" ;;
-        *-sunos*   ) source="%{SOURCE2}" ;;
-        *-darwin*  ) source="%{SOURCE3}" ;;
+        *-darwin*  ) source="%{SOURCE2}" ;;
         * ) echo "Sorry, platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     %{l_gzip} -d -c $source | %{l_tar} xf -
