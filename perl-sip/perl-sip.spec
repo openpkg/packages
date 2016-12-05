@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                  5.22
-%define       V_net_sip               0.803
+%define       V_net_sip               0.805
 
 #   package information
 Name:         perl-sip
