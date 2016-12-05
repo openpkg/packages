@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20161204
+Release:      20161205
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd10.1-amd64-static.tar.gz
@@ -63,7 +63,7 @@ Provides:     prince = %{version}
 %track
     prog prince10 = {
         version   = %{V_linux}
-        url       = http://www.princexml.com/download/
+        url       = http://www.princexml.com/download/10/
         regex     = prince-(__VER__)-linux-generic
     }
 
