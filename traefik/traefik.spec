@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_traefik      1.1.0rc4
-%define       V_traefik_base 1.1.0-rc4
-%define       V_traefik_snap 20161119
+%define       V_traefik      1.1.1
+%define       V_traefik_base 1.1.1
+%define       V_traefik_snap 20161205
 
 #   package information
 Name:         traefik
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_traefik}
-Release:      20161119
+Release:      20161205
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traefik/traefik-%{V_traefik_snap}.tar.xz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog traefik:release = {
         version   = %{V_traefik_base}
         url       = https://github.com/containous/traefik/releases
-        regex     = v(\d+\.\d+\.\d+-rc\d+)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog traefik:snapshot = {
         version   = %{V_traefik_snap}
