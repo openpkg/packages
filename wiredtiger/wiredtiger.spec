@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      2.8.0
-Release:      20160324
+Version:      2.9.0
+Release:      20161207
 
 #   list of sources
 Source0:      https://github.com/wiredtiger/wiredtiger/releases/download/%{version}/wiredtiger-%{version}.tar.bz2
