@@ -32,13 +32,13 @@ Class:        PLUS
 Group:        Graphics
 License:      MIT-style
 Version:      1.14.8
-Release:      20161210
+Release:      20161211
 
 #   package options
 %option       with_pdf      yes
 %option       with_ps       yes
 %option       with_png      yes
-%option       with_svg      yes
+%option       with_svg      no
 %option       with_threads  no
 
 #   list of sources
