@@ -1,6 +1,6 @@
 Index: src/github.com/cockroachdb/cockroach/pkg/cli/start_jemalloc.go
---- src/github.com/cockroachdb/cockroach/pkg/cli/start_jemalloc.go.orig	2016-11-27 12:13:10.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/pkg/cli/start_jemalloc.go	2016-11-27 12:21:20.407531382 +0100
+--- src/github.com/cockroachdb/cockroach/pkg/cli/start_jemalloc.go.orig	2016-12-10 10:52:12.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/pkg/cli/start_jemalloc.go	2016-12-10 12:35:37.142695236 +0100
 @@ -23,6 +23,7 @@
  // #cgo linux CPPFLAGS: -I../../vendor/github.com/cockroachdb/c-jemalloc/linux_includes/internal/include
  // #cgo darwin LDFLAGS: -Wl,-undefined -Wl,dynamic_lookup
@@ -10,9 +10,9 @@ Index: src/github.com/cockroachdb/cockroach/pkg/cli/start_jemalloc.go
  // #include <jemalloc/jemalloc.h>
  // #include <stddef.h>
 Index: src/github.com/cockroachdb/cockroach/pkg/server/config.go
---- src/github.com/cockroachdb/cockroach/pkg/server/config.go.orig	2016-11-27 12:13:10.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/pkg/server/config.go	2016-11-27 12:21:20.407531382 +0100
-@@ -248,7 +248,7 @@
+--- src/github.com/cockroachdb/cockroach/pkg/server/config.go.orig	2016-12-10 10:52:12.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/pkg/server/config.go	2016-12-10 12:35:37.142695236 +0100
+@@ -252,7 +252,7 @@
  	}
  
  	// The max open file descriptor limit is too low.
@@ -21,7 +21,7 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config.go
  		return 0, fmt.Errorf("hard open file descriptor limit of %d is under the minimum required %d\n%s",
  			rLimit.Max,
  			minimumOpenFileLimit,
-@@ -257,24 +257,24 @@
+@@ -261,24 +261,24 @@
  
  	// If current open file descriptor limit is higher than the recommended
  	// value, we can just use the default value.
@@ -51,7 +51,7 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config.go
  		if err := syscall.Setrlimit(syscall.RLIMIT_NOFILE, &rLimit); err != nil {
  			return 0, err
  		}
-@@ -289,7 +289,7 @@
+@@ -293,7 +293,7 @@
  	}
  
  	// The current open file descriptor limit is still too low.
@@ -60,7 +60,7 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config.go
  		return 0, fmt.Errorf("soft open file descriptor limit of %d is under the minimum required %d and cannot be increased\n%s",
  			rLimit.Cur,
  			minimumOpenFileLimit,
-@@ -297,7 +297,7 @@
+@@ -301,7 +301,7 @@
  	}
  
  	// If we have the desired number, just use the default values.
@@ -69,7 +69,7 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config.go
  		return engine.DefaultMaxOpenFiles, nil
  	}
  
-@@ -316,7 +316,7 @@
+@@ -320,7 +320,7 @@
  	// If we have more than enough file descriptors to hit the recommend number
  	// for each store, than only constrain the network ones by giving the stores
  	// their full recommended number.
@@ -79,8 +79,8 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config.go
  	}
  
 Index: src/github.com/cockroachdb/cockroach/pkg/server/status/runtime_jemalloc.go
---- src/github.com/cockroachdb/cockroach/pkg/server/status/runtime_jemalloc.go.orig	2016-11-27 12:13:10.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/pkg/server/status/runtime_jemalloc.go	2016-11-27 12:21:20.407531382 +0100
+--- src/github.com/cockroachdb/cockroach/pkg/server/status/runtime_jemalloc.go.orig	2016-12-10 10:52:12.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/pkg/server/status/runtime_jemalloc.go	2016-12-10 12:35:37.142695236 +0100
 @@ -23,6 +23,7 @@
  // #cgo linux CPPFLAGS: -I../../../vendor/github.com/cockroachdb/c-jemalloc/linux_includes/internal/include
  // #cgo darwin LDFLAGS: -Wl,-undefined -Wl,dynamic_lookup
@@ -90,9 +90,9 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/status/runtime_jemalloc.g
  // #include <jemalloc/jemalloc.h>
  //
 Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb/db.cc
---- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb/db.cc.orig	2016-11-27 12:13:10.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb/db.cc	2016-11-27 12:21:20.407531382 +0100
-@@ -1847,10 +1847,10 @@
+--- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb/db.cc.orig	2016-12-10 10:52:12.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb/db.cc	2016-12-10 12:35:37.142695236 +0100
+@@ -1922,10 +1922,10 @@
      (int64_t)s->getTickerCount(rocksdb::BLOOM_FILTER_PREFIX_USEFUL);
    stats->memtable_hits = (int64_t)s->getTickerCount(rocksdb::MEMTABLE_HIT);
    stats->memtable_misses = (int64_t)s->getTickerCount(rocksdb::MEMTABLE_MISS);
@@ -106,8 +106,8 @@ Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb/db.cc
  }
  
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/map.h	2016-12-10 12:35:37.142695236 +0100
 @@ -613,10 +613,7 @@
        }
      }
@@ -121,8 +121,8 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-prot
      void construct(NodeType* p, Args&&... args) {
        // Clang 3.6 doesn't compile static casting to void* directly. (Issue
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathlimits.h	2016-12-10 12:35:37.142695236 +0100
 @@ -48,7 +48,7 @@
  // include <cmath> because that breaks the definition of isinf with gcc 4.9.
  //
@@ -150,8 +150,8 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-prot
  
  // We can't put floating-point constant values in the header here because
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/mathutil.h	2016-12-10 12:35:37.142695236 +0100
 @@ -31,7 +31,7 @@
  #define GOOGLE_PROTOBUF_STUBS_MATHUTIL_H_
  
@@ -180,8 +180,8 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-prot
  }
  
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-protobuf/internal/src/google/protobuf/stubs/shared_ptr.h	2016-12-10 12:35:37.142695236 +0100
 @@ -50,7 +50,7 @@
  #define UTIL_GTL_USE_STD_SHARED_PTR 1
  #endif
@@ -192,8 +192,8 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-prot
  // These are transitional.  They will be going away soon.
  // Please just #include <memory> and just type std::shared_ptr yourself, instead
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/cgo_flags.go
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/cgo_flags.go.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/cgo_flags.go	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/cgo_flags.go.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/cgo_flags.go	2016-12-10 12:35:37.142695236 +0100
 @@ -11,9 +11,7 @@
  // #cgo linux CPPFLAGS: -DOS_LINUX -fno-builtin-memcmp -DROCKSDB_FALLOCATE_PRESENT -DROCKSDB_MALLOC_USABLE_SIZE
  // #cgo freebsd CPPFLAGS: -DOS_FREEBSD
@@ -206,8 +206,8 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rock
  // #cgo windows LDFLAGS: -lrpcrt4
  import "C"
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/build_detect_platform	2016-12-10 12:35:37.142695236 +0100
 @@ -374,18 +374,6 @@
      fi
  fi
@@ -228,9 +228,9 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rock
  
  if test "$USE_HDFS"; then
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2016-11-27 12:21:20.397573831 +0100
-@@ -126,7 +126,7 @@
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/build_tools/fbcode_config.sh	2016-12-10 12:35:37.142695236 +0100
+@@ -127,7 +127,7 @@
  EXEC_LDFLAGS+=" $LIBUNWIND"
  EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
  
@@ -240,8 +240,8 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rock
  EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
  
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/port/port_posix.h	2016-12-10 12:35:37.142695236 +0100
 @@ -27,7 +27,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -261,8 +261,8 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rock
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/env_posix.cc	2016-12-10 12:35:37.152685542 +0100
 @@ -52,6 +52,11 @@
  #include "util/thread_local.h"
  #include "util/thread_status_updater.h"
@@ -275,32 +275,9 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rock
  #if !defined(TMPFS_MAGIC)
  #define TMPFS_MAGIC 0x01021994
  #endif
-Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/options_builder.cc
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/options_builder.cc.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/options_builder.cc	2016-11-27 12:21:20.397573831 +0100
-@@ -26,7 +26,7 @@
-   // Otherwise, calculate a score based on threshold and expected value of
-   // two styles, weighing reads 4X important than writes.
-   int expected_levels = static_cast<int>(ceil(
--      std::log(target_db_size / write_buffer_size) / std::log(kBytesForLevelMultiplier)));
-+      log(target_db_size / write_buffer_size) / log(kBytesForLevelMultiplier)));
- 
-   int expected_max_files_universal =
-       static_cast<int>(ceil(log2(target_db_size / write_buffer_size)));
-@@ -117,8 +117,8 @@
-                       int write_amplification_threshold,
-                       uint64_t target_db_size, Options* options) {
-   int expected_levels_one_level0_file =
--      static_cast<int>(ceil(std::log(target_db_size / options->write_buffer_size) /
--                            std::log(kBytesForLevelMultiplier)));
-+      static_cast<int>(ceil(log(target_db_size / options->write_buffer_size) /
-+                            log(kBytesForLevelMultiplier)));
- 
-   int level0_stop_writes_trigger =
-       read_amplification_threshold - expected_levels_one_level0_file;
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2016-11-27 12:21:20.397573831 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/options_helper.cc	2016-12-10 12:35:37.152685542 +0100
 @@ -160,7 +160,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -328,39 +305,9 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rock
    return std::stod(value);
  #else
    return std::strtod(value.c_str(), 0);
-Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/string_util.h	2016-11-27 12:21:20.397573831 +0100
-@@ -16,15 +16,9 @@
- 
- template <typename T>
- inline std::string ToString(T value) {
--#if !(defined OS_ANDROID) && !(defined CYGWIN)
--  return std::to_string(value);
--#else
--  // Andorid or cygwin doesn't support all of C++11, std::to_string() being
--  // one of the not supported features.
-   std::ostringstream os;
-   os << value;
-   return os.str();
--#endif
- }
- 
- }  // namespace rocksdb
-Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/thread_posix.cc
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/thread_posix.cc.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/thread_posix.cc	2016-11-27 12:21:20.397573831 +0100
-@@ -10,6 +10,7 @@
- #include "util/thread_posix.h"
- #include <atomic>
- #include <unistd.h>
-+#include <stdlib.h>
- #ifdef OS_LINUX
- #include <sys/syscall.h>
- #endif
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/transaction_test_util.cc
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/transaction_test_util.cc.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/transaction_test_util.cc	2016-11-27 12:21:20.407531382 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/transaction_test_util.cc.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/util/transaction_test_util.cc	2016-12-10 12:35:37.152685542 +0100
 @@ -94,7 +94,7 @@
  
      if (s.ok()) {
@@ -380,8 +327,8 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rock
          fprintf(stderr, "Iter returned unexpected value: %s\n",
                  value.ToString().c_str());
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/geodb/geodb_impl.cc
---- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/geodb/geodb_impl.cc.orig	2016-11-27 12:13:18.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/geodb/geodb_impl.cc	2016-11-27 12:21:20.407531382 +0100
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/geodb/geodb_impl.cc.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/geodb/geodb_impl.cc	2016-12-10 12:35:37.152685542 +0100
 @@ -354,7 +354,7 @@
  
    // how many level of details to look for
@@ -400,3 +347,60 @@ Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rock
    double mapSize = MapSize(levelOfDetail);
    double X = std::floor(clip(x * mapSize + 0.5, 0, mapSize - 1));
    double Y = std::floor(clip(y * mapSize + 0.5, 0, mapSize - 1));
+Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/persistent_cache/block_cache_tier_file.h
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/persistent_cache/block_cache_tier_file.h.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/persistent_cache/block_cache_tier_file.h	2016-12-10 12:35:37.152685542 +0100
+@@ -23,6 +23,14 @@
+ #include "util/crc32c.h"
+ #include "util/mutexlock.h"
+ 
++#include <sstream>
++
++template <typename T> std::string my_to_string(const T& n) {
++    std::ostringstream stm;
++    stm << n;
++    return stm.str();
++}
++
+ // The io code path of persistent cache uses pipelined architecture
+ //
+ // client -> In Queue <-- BlockCacheTier --> Out Queue <-- Writer <--> Kernel
+@@ -114,7 +122,7 @@
+   }
+ 
+   // get file path
+-  std::string Path() const { return dir_ + "/" + std::to_string(cache_id_); }
++  std::string Path() const { return dir_ + "/" + my_to_string(cache_id_); }
+   // get cache ID
+   uint32_t cacheid() const { return cache_id_; }
+   // Add block information to file data
+Index: src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/simulator_cache/sim_cache.cc
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/simulator_cache/sim_cache.cc.orig	2016-12-10 10:52:24.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-rocksdb/internal/utilities/simulator_cache/sim_cache.cc	2016-12-10 13:05:00.442683154 +0100
+@@ -7,6 +7,14 @@
+ #include <atomic>
+ #include "port/port.h"
+ 
++#include <sstream>
++
++template <typename T> std::string my_to_string(const T& n) {
++    std::ostringstream stm;
++    stm << n;
++    return stm.str();
++}
++
+ namespace rocksdb {
+ 
+ namespace {
+@@ -130,9 +138,9 @@
+ 
+   virtual std::string ToString() const override {
+     std::string res;
+-    res.append("SimCache LOOKUPs: " + std::to_string(get_lookup_counter()) +
++    res.append("SimCache LOOKUPs: " + my_to_string(get_lookup_counter()) +
+                "\n");
+-    res.append("SimCache HITs:    " + std::to_string(get_hit_counter()) + "\n");
++    res.append("SimCache HITs:    " + my_to_string(get_hit_counter()) + "\n");
+     char buff[100];
+     snprintf(buff, sizeof(buff), "SimCache HITRATE: %.2f%%\n",
+              get_hit_rate() * 100);
