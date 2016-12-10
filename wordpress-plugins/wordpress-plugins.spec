@@ -26,10 +26,10 @@
 %define       V_plugin_dbmanager           2.78
 %define       V_plugin_pagenavi            2.91
 %define       V_plugin_polls               2.73
-%define       V_plugin_postviews           1.73
-%define       V_plugin_print               2.56
+%define       V_plugin_postviews           1.74
+%define       V_plugin_print               2.58
 %define       V_plugin_relativedate        1.51
-%define       V_plugin_ban                 1.68
+%define       V_plugin_ban                 1.69
 %define       V_plugin_bela                1.5
 %define       V_plugin_stats               1.8.6
 %define       V_plugin_peterantispam       3.2.2
@@ -42,8 +42,8 @@
 %define       V_plugin_externallinks       6.7
 %define       V_plugin_youtube             11.5
 %define       V_plugin_youtubeadvanced     5.5
-%define       V_plugin_woocommerce         2.6.8
-%define       V_plugin_buddypress          2.7.2
+%define       V_plugin_woocommerce         2.6.9
+%define       V_plugin_buddypress          2.7.3
 %define       V_plugin_bbpress             2.5.12
 %define       V_plugin_jetpack             4.4.2
 %define       V_plugin_jetpackmarkdown     3.9.6
@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.6.3
 %define       V_plugin_metaslider          3.3.7
 %define       V_plugin_wpseo               3.8
-%define       V_plugin_wpsso               3.37.6-3
+%define       V_plugin_wpsso               3.37.7-1
 %define       V_plugin_contactform7        4.6
 %define       V_plugin_yarpp               4.3.1
 
