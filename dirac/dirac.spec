@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      MPL, MIT
 Version:      %{V_dirac}
-Release:      20120123
+Release:      20161210
 
 #   list of sources
 Source0:      http://diracvideo.org/download/dirac-research/dirac-%{V_dirac}.tar.gz
@@ -44,7 +44,7 @@ Source1:      http://diracvideo.org/download/schroedinger/schroedinger-%{V_schro
 Patch0:       dirac.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  orc
 PreReq:       orc
