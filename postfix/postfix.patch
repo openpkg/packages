@@ -1,6 +1,25 @@
+Index: makedefs
+--- makedefs.orig	2016-08-20 02:08:42.000000000 +0200
++++ makedefs	2016-12-10 19:40:55.102658163 +0100
+@@ -272,6 +272,15 @@
+ 		: ${SHLIB_ENV="LD_LIBRARY_PATH=`pwd`/lib"}
+ 		: ${PLUGIN_LD="${CC} -shared"}
+ 		;;
++  FreeBSD.11*)	SYSTYPE=FREEBSD11
++		: ${CC=cc}
++		: ${SHLIB_SUFFIX=.so}
++		: ${SHLIB_CFLAGS=-fPIC}
++		: ${SHLIB_LD="${CC} -shared"' -Wl,-soname,${LIB}'}
++		: ${SHLIB_RPATH='-Wl,-rpath,${SHLIB_DIR}'}
++		: ${SHLIB_ENV="LD_LIBRARY_PATH=`pwd`/lib"}
++		: ${PLUGIN_LD="${CC} -shared"}
++		;;
+  DragonFly.*)	SYSTYPE=DRAGONFLY
+ 		;;
+   OpenBSD.2*)	SYSTYPE=OPENBSD2
 Index: src/util/file_limit.c
 --- src/util/file_limit.c.orig	2003-10-22 20:48:36.000000000 +0200
-+++ src/util/file_limit.c	2015-02-09 18:39:37.985696325 +0100
++++ src/util/file_limit.c	2016-12-10 19:40:25.872736483 +0100
 @@ -80,12 +80,21 @@
  void    set_file_limit(off_t limit)
  {
@@ -25,7 +44,7 @@ Index: src/util/file_limit.c
  #ifdef SIGXFSZ
 Index: src/util/msg_syslog.c
 --- src/util/msg_syslog.c.orig	2006-06-15 20:07:16.000000000 +0200
-+++ src/util/msg_syslog.c	2015-02-09 18:39:37.985696325 +0100
++++ src/util/msg_syslog.c	2016-12-10 19:40:25.872736483 +0100
 @@ -50,6 +50,11 @@
  #include <syslog.h>
  #include <string.h>
@@ -74,3 +93,15 @@ Index: src/util/msg_syslog.c
  }
  
  /* msg_syslog_init - initialize */
+Index: src/util/sys_defs.h
+--- src/util/sys_defs.h.orig	2016-05-15 18:39:11.000000000 +0200
++++ src/util/sys_defs.h	2016-12-10 19:41:13.652731427 +0100
+@@ -25,7 +25,7 @@
+   */
+ #if defined(FREEBSD2) || defined(FREEBSD3) || defined(FREEBSD4) \
+     || defined(FREEBSD5) || defined(FREEBSD6) || defined(FREEBSD7) \
+-    || defined(FREEBSD8) || defined(FREEBSD9) || defined(FREEBSD10) \
++    || defined(FREEBSD8) || defined(FREEBSD9) || defined(FREEBSD10) || defined(FREEBSD11) \
+     || defined(BSDI2) || defined(BSDI3) || defined(BSDI4) \
+     || defined(OPENBSD2) || defined(OPENBSD3) || defined(OPENBSD4) \
+     || defined(OPENBSD5) || defined(OPENBSD6) \
