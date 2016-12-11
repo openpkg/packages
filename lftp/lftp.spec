@@ -32,7 +32,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      4.7.4
-Release:      20161116
+Release:      20161211
 
 #   list of sources
 Source0:      http://lftp.yar.ru/ftp/lftp-%{version}.tar.bz2
@@ -65,7 +65,7 @@ PreReq:       readline, libiconv, openssl, ncurses
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags readline .}" \
     GREP="grep" \
     ./configure \
         --srcdir=$srcdir \
