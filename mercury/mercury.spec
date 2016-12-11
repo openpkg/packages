@@ -61,7 +61,7 @@ PreReq:       readline
     %setup -q -n mercury-srcdist-%{version}
 
 %build
-    CC="%{l_cc}" \
+    CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
