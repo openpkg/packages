@@ -42,7 +42,7 @@ Release:      20161211
 %option       with_threads   yes
 %option       with_zlib      yes
 %option       with_bzip2     yes
-%option       with_optimize  no
+%option       with_optimize  yes
 %option       with_inlining  no
 %option       with_debug     no
 %option       with_pch       no
