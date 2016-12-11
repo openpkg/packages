@@ -38,7 +38,7 @@ Release:      20161211
 Source0:      http://dl.mercurylang.org/release/mercury-srcdist-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex, texinfo, texinfo::with_perl = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline
 PreReq:       readline
@@ -61,10 +61,14 @@ PreReq:       readline
     %setup -q -n mercury-srcdist-%{version}
 
 %build
-    CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    mkdir tool
+    for tool in gcc g++ c%{l_nil}c c++; do
+        ( echo "#!/bin/sh"
+          echo "exec %{l_prefix}/bin/$tool %{l_cflags -O} %{l_cppflags} %{l_ldflags} \${1+\"\$@\"}"
+        ) >tool/$tool
+        chmod a+x tool/$tool
+    done
+    PATH="`pwd`/tool:$PATH"
     ./configure \
         --prefix=%{l_prefix} \
         --with-cc=%{l_cc} \
