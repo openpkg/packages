@@ -49,6 +49,7 @@ Release:      20161211
 
 #   list of sources
 Source0:      http://download.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
+Patch0:       boost.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -82,6 +83,7 @@ PreReq:       bzip2
 
 %prep
     %setup -q -n boost_%{V_dist}
+    %patch -p0
 
 %build
     #   set compiler
