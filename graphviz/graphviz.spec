@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20160720
+Release:      20161211
 
 #   package options
 %option       with_perl  no
@@ -96,6 +96,9 @@ PreReq:       pango, cairo
 
 %build
     #   configure program
+    %{l_shtool} subst \
+        -e 's;SF_FLAGS;SFIO_FLAGS;g' \
+        lib/sfio/*.[ch]
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \
