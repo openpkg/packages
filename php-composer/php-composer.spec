@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20161207
+Release:      20161211
 
 #   list of sources
 Source0:      https://getcomposer.org/download/%{V_dist}/composer.phar
@@ -59,7 +59,7 @@ PreReq:       apache-php::with_hash = yes
     prog php-composer = {
         version   = %{V_dist}
         url       = https://getcomposer.org/download/
-        regex     = download/(__VER__)/composer\.phar
+        regex     = download/(\d+\.\d+\.\d+)/composer\.phar
     }
 
 %prep
