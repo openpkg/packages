@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/LGPL
 Version:      14.01.1
-Release:      20141006
+Release:      20161211
 
 #   list of sources
 Source0:      http://dl.mercurylang.org/release/mercury-srcdist-%{version}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       readline
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
