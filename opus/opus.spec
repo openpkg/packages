@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Audio
 License:      BSD
 Version:      1.1.3
-Release:      20160716
+Release:      20161212
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/opus/opus-%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog opus = {
         version   = %{version}
         url       = http://opus-codec.org/downloads/
-        regex     = opus-(__VER__)\.tar\.gz
+        regex     = opus-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
