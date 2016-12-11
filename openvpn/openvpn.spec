@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.3.13
-%define       V_opkg 2.3.13
+%define       V_dist 2.3.14
+%define       V_opkg 2.3.14
 
 #   package information
 Name:         openvpn
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20161103
+Release:      20161211
 
 #   package options
 %option       with_fsl  yes
@@ -67,7 +67,7 @@ PreReq:       fsl >= 1.3.0
     prog openvpn = {
         version   = %{V_dist}
         url       = http://openvpn.net/index.php/open-source/downloads.html
-        regex     = openvpn-(2\.[1234](?:\.\d+|_rc\d+))\.tar\.gz
+        regex     = openvpn-(2\.[1-5](?:\.\d+)?)\.tar\.gz
     }
 
 %prep
