@@ -45,6 +45,7 @@ Release:      20161211
 %option       with_optimize  no
 %option       with_inlining  no
 %option       with_debug     no
+%option       with_pch       no
 
 #   list of sources
 Source0:      http://download.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
@@ -112,6 +113,11 @@ PreReq:       bzip2
 %endif
 %if "%{with_inlining}" == "yes"
     optimizeopts="$optimizeopts <inlining>full"
+%endif
+%if "%{with_pch}" == "yes"
+    optimizeopts="$optimizeopts <pch>on"
+%else
+    optimizeopts="$optimizeopts <pch>off"
 %endif
 %if "%{with_threads}" == "yes"
     threadopts="<threading>single/multi"
