@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Patching
 License:      GPL
 Version:      1.2.2
-Release:      20150212
+Release:      20161211
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wdiff/wdiff-%{version}.tar.gz
@@ -64,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    MAKEINFO="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
