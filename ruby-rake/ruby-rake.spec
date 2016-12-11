@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      11.3.0
-Release:      20160920
+Version:      12.0.0
+Release:      20161211
 
 #   list of sources
 Source0:      https://github.com/ruby/rake/archive/v%{version}.tar.gz
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, ruby
     prog ruby-rake = {
         version   = %{version}
         url       = https://github.com/ruby/rake/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
