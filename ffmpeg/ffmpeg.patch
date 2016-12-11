@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2016-10-22 01:52:38.000000000 +0200
-+++ configure	2016-10-22 10:40:51.716088696 +0200
-@@ -5658,7 +5658,7 @@
+--- configure.orig	2016-12-06 00:28:58.000000000 +0100
++++ configure	2016-12-11 10:50:00.702758593 +0100
+@@ -5704,7 +5704,7 @@
  enabled libfreetype       && require_libfreetype
  enabled libfribidi        && require_pkg_config fribidi fribidi.h fribidi_version_info
  enabled libgme            && require  libgme gme/gme.h gme_new_emu -lgme -lstdc++
@@ -10,7 +10,7 @@ Index: configure
                                     check_lib "${gsm_hdr}" gsm_create -lgsm && break;
                                 done || die "ERROR: libgsm not found"; }
  enabled libilbc           && require libilbc ilbc.h WebRtcIlbcfix_InitDecode -lilbc
-@@ -5692,7 +5692,7 @@
+@@ -5739,7 +5739,7 @@
  enabled libsnappy         && require snappy snappy-c.h snappy_compress -lsnappy
  enabled libsoxr           && require libsoxr soxr.h soxr_create -lsoxr && LIBSOXR="-lsoxr"
  enabled libssh            && require_pkg_config libssh libssh/sftp.h sftp_init
@@ -19,7 +19,7 @@ Index: configure
  enabled libtesseract      && require_pkg_config tesseract tesseract/capi.h TessBaseAPICreate
  enabled libtheora         && require libtheora theora/theoraenc.h th_info_init -ltheoraenc -ltheoradec -logg
  enabled libtwolame        && require libtwolame twolame.h twolame_init -ltwolame &&
-@@ -5705,23 +5705,23 @@
+@@ -5752,23 +5752,23 @@
  
  enabled libvpx            && {
      enabled libvpx_vp8_decoder && {
@@ -51,9 +51,21 @@ Index: configure
                  disable libvpx_vp9_encoder;
      }
      if disabled_all libvpx_vp8_decoder libvpx_vp9_decoder libvpx_vp8_encoder libvpx_vp9_encoder; then
+Index: libavfilter/af_firequalizer.c
+--- libavfilter/af_firequalizer.c.orig	2016-12-06 00:28:53.000000000 +0100
++++ libavfilter/af_firequalizer.c	2016-12-11 10:50:26.692645226 +0100
+@@ -18,6 +18,8 @@
+  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+  */
+ 
++#include <stdlib.h>
++#include <math.h>
+ #include "libavutil/opt.h"
+ #include "libavutil/eval.h"
+ #include "libavutil/avassert.h"
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2016-10-22 01:52:30.000000000 +0200
-+++ libavformat/tcp.c	2016-10-22 10:40:51.726073554 +0200
+--- libavformat/tcp.c.orig	2016-12-06 00:28:54.000000000 +0100
++++ libavformat/tcp.c	2016-12-11 10:50:00.702758593 +0100
 @@ -31,6 +31,7 @@
  #if HAVE_POLL_H
  #include <poll.h>
@@ -63,8 +75,8 @@ Index: libavformat/tcp.c
  typedef struct TCPContext {
      const AVClass *class;
 Index: libavutil/common.h
---- libavutil/common.h.orig	2016-10-01 03:12:42.000000000 +0200
-+++ libavutil/common.h	2016-10-22 10:40:51.726073554 +0200
+--- libavutil/common.h.orig	2016-12-05 23:07:55.000000000 +0100
++++ libavutil/common.h	2016-12-11 10:50:00.712690581 +0100
 @@ -99,6 +99,10 @@
  #define FFSWAP(type,a,b) do{type SWAP_tmp= b; b= a; a= SWAP_tmp;}while(0)
  #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
