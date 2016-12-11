@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150104
+Release:      20161212
 
 #   list of sources
 Source0:      http://dhost.info/paq8/paq%{V_dist}.zip
@@ -53,6 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog paq = {
+        disabled
         version   = %{V_dist}
         url       = http://dhost.info/paq8/
         regex     = paq(8px_v\d+)\.zip
