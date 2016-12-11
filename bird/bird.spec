@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Routing
 License:      GPL
 Version:      1.6.2
-Release:      20160930
+Release:      20161211
 
 #   list of sources
 Source0:      ftp://bird.network.cz/pub/bird/bird-%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       readline
     prog bird = {
         version   = %{version}
         url       = ftp://bird.network.cz/pub/bird/
-        regex     = bird-(__VER__)\.tar\.gz
+        regex     = bird-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
