@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        PGP
 License:      GPL
 Version:      2.1.16
-Release:      20161119
+Release:      20161211
 
 #   package options
 %option       with_setuid yes
@@ -96,7 +96,7 @@ PreReq:       openldap, openssl
     LIBS="$LIBS -lz"
 %endif
     LIBS="$LIBS -liconv `npth-config --libs`"
-    export CC="%{l_cc}"
+    export CC="%{l_cc} -pthread"
     export CFLAGS="%{l_cflags -O} `npth-config --cflags`"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
