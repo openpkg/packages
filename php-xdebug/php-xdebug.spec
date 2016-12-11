@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    2.4.1
-%define       V_subdir  2.4.1
-%define       V_tarball 2.4.1
+%define       V_opkg    2.5.0
+%define       V_subdir  2.5.0
+%define       V_tarball 2.5.0
 
 #   package information
 Name:         php-xdebug
@@ -37,13 +37,14 @@ Class:        EVAL
 Group:        Language
 License:      XDebug/PHP
 Version:      %{V_opkg}
-Release:      20160803
+Release:      20161211
 
 #   package options
 %option       with_apache  yes
 
 #   list of sources
 Source0:      http://xdebug.org/files/xdebug-%{V_tarball}.tgz
+Patch0:       php-xdebug.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake
@@ -65,11 +66,12 @@ PreReq:       apache, apache-php
     prog php-xdebug = {
         version   = %{V_tarball}
         url       = http://xdebug.org/download.php
-        regex     = xdebug-(__VER__)\.tgz
+        regex     = xdebug-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
     %setup -q -n xdebug-%{V_subdir}
+    %patch -p0
 
 %build
     #   configure module
