@@ -39,12 +39,12 @@ Version:      %{V_openpkg}
 Release:      20161211
 
 #   package options
-%option       with_debug     yes
-%option       with_optimize  yes
 %option       with_threads   yes
 %option       with_zlib      yes
 %option       with_bzip2     yes
+%option       with_optimize  no
 %option       with_inlining  no
+%option       with_debug     no
 
 #   list of sources
 Source0:      http://download.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
