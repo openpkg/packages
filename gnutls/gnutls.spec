@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  3.4
-%define       V_dist  3.4.12
+%define       V_dist  3.4.17
 
 #   package information
 Name:         gnutls
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      %{V_dist}
-Release:      20160520
+Release:      20161211
 
 #   package options
 %option       with_cxx   no
@@ -52,8 +52,8 @@ BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
-BuildPreReq:  gcrypt, libtasn1, zlib, nettle, p11kit, libiconv
-PreReq:       gcrypt, libtasn1, zlib, nettle, p11kit, libiconv
+BuildPreReq:  gcrypt, libtasn1, zlib, nettle, p11kit, libiconv, libidn
+PreReq:       gcrypt, libtasn1, zlib, nettle, p11kit, libiconv, libidn
 
 %description
     GnuTLS is a project that aims to develop a library which provides a
@@ -73,6 +73,9 @@ PreReq:       gcrypt, libtasn1, zlib, nettle, p11kit, libiconv
     %patch -p0
 
 %build
+    find . -type f -name "*.[ch]" -print | \
+    xargs %{l_shtool} subst \
+        -e 's;secure_getenv;gnutls_secure_getenv;g'
     libs=""
     case "%{l_platform -t}" in
         *-sunos* ) libs="-lsocket -lnsl" ;;
