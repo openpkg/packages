@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20160928
+Release:      20161211
 
 #   package options
 %option       with_debug     yes
@@ -44,6 +44,7 @@ Release:      20160928
 %option       with_threads   yes
 %option       with_zlib      yes
 %option       with_bzip2     yes
+%option       with_inlining  no
 
 #   list of sources
 Source0:      http://download.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
@@ -107,7 +108,10 @@ PreReq:       bzip2
     debugopts="$debugopts debug"
 %endif
 %if "%{with_optimize}" == "yes"
-    optimizeopts="<optimization>speed <inlining>full"
+    optimizeopts="<optimization>speed"
+%endif
+%if "%{with_inlining}" == "yes"
+    optimizeopts="$optimizeopts <inlining>full"
 %endif
 %if "%{with_threads}" == "yes"
     threadopts="<threading>single/multi"
