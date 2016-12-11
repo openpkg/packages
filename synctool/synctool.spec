@@ -24,18 +24,18 @@
 #   package information
 Name:         synctool
 Summary:      Cluster Configuration Management Tool
-URL:          http://www.heiho.net/synctool/
+URL:          http://walterdejong.github.io/synctool/
 Vendor:       Walter de Jong
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      4.6.1
-Release:      20100729
+Version:      6.2
+Release:      20161211
 
 #   list of sources
-Source0:      http://www.heiho.net/synctool/synctool-%{version}.tar.gz
+Source0:      https://github.com/walterdejong/synctool/archive/v%{version}.tar.gz
 Source1:      synctool.conf
 
 #   build information
@@ -52,8 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
 %track
     prog synctool = {
         version   = %{version}
-        url       = http://www.heiho.net/synctool/
-        regex     = synctool-(__VER__)\.tar\.gz
+        url       = http://walterdejong.github.io/synctool/
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
@@ -62,19 +62,20 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
 %build
 
 %install
-    ( cd src
-      %{l_make} %{l_mflags} \
-          PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-          SBINDIR=$RPM_BUILD_ROOT%{l_prefix}/sbin \
-          MASTERDIR=$RPM_BUILD_ROOT%{l_prefix}/var/synctool \
-          INSTALL="%{l_shtool} install -c" \
-          MKDIR="%{l_shtool} mkdir -p -f -m 755" \
-          install
-    ) || exit $?
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/synctool \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/synctool \
         $RPM_BUILD_ROOT%{l_prefix}/var/synctool/master \
         $RPM_BUILD_ROOT%{l_prefix}/var/synctool/log
+    %{l_bash} setup.sh \
+        --fix --installdir=$RPM_BUILD_ROOT%{l_prefix}/lib/synctool
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/synctool/doc
+    ( echo "#!/bin/sh"
+      echo "exec %{l_prefix}/lib/synctool/bin/synctool \${1+\"\$@\"}"
+    ) >synctool.sh
+    %{l_shtool} install -c -m 755 \
+        synctool.sh $RPM_BUILD_ROOT%{l_prefix}/bin/synctool
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE synctool.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/synctool/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
