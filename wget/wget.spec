@@ -32,14 +32,14 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.18
-Release:      20160609
+Release:      20161211
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
 Patch0:       wget.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -75,7 +75,7 @@ PreReq:       openssl
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
-    MAKEINFO="%{l_prefix}/bin/makeinfo" \
+    MAKEINFO="true" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
