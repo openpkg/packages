@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160810
+Release:      20161213
 
 #   package options
 %option       with_pgsql   yes
