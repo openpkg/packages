@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150116
+Release:      20161213
 
 #   package options
 %define       with_ssl  no
