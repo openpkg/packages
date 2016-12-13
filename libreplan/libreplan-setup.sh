@@ -39,7 +39,7 @@ case "$cmd" in
             db_dir="$1"
             shift
         fi
-        ( echo "CREATE ROLE $db_user LOGIN ENCRYPTED PASSWORD '$db_pass' NOCREATEDB NOCREATEUSER;"
+        ( echo "CREATE ROLE $db_user LOGIN ENCRYPTED PASSWORD '$db_pass' NOCREATEDB NOCREATEROLE;"
           echo "CREATE TABLESPACE $db_name OWNER $db_user LOCATION '$db_dir';"
           echo "CREATE DATABASE $db_name OWNER $db_user TABLESPACE $db_name;"
           echo "GRANT ALL PRIVILEGES ON DATABASE $db_name TO $db_user;"

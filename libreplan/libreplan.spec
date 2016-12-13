@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      AGPL
 Version:      %{V_libreplan}
-Release:      20160306
+Release:      20161213
 
 #   list of sources
 Source0:      http://download.sourceforge.net/libreplan/libreplan_%{V_libreplan}.war
