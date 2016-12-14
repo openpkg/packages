@@ -181,6 +181,7 @@ PreReq:       git
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/gogs' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/gogs/*' \
         '%attr(4755,%{l_rusr},%{l_rgrp}) %{l_prefix}/sbin/gogs-serv' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/gogs/*' \
