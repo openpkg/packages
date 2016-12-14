@@ -21,21 +21,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 6.17
+%define       V_dist 617
+
 #   package information
 Name:         camlp5
 Summary:      OCaml Preprocessor Pretty Printer
-URL:          http://camlp5.gforge.inria.fr/
+URL:          https://camlp5.github.io/
 Vendor:       INRIA
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      6.16
-Release:      20160501
+Version:      %{V_opkg}
+Release:      20161214
 
 #   list of sources
-Source0:      http://camlp5.gforge.inria.fr/distrib/src/camlp5-%{version}.tgz
+Source0:      https://github.com/camlp5/camlp5/archive/rel%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml
@@ -48,12 +52,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog camlp5 = {
         version   = %{version}
-        url       = http://camlp5.gforge.inria.fr/
-        regex     = camlp5-(__VER__)\.tgz
+        url       = https://camlp5.github.io/
+        regex     = (\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n camlp5-rel%{V_dist}
 
 %build
     CC="%{l_cc}" \
