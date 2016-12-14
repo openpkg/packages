@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.2.4
-%define       V_dist 3.2.4.RELEASE
+%define       V_opkg 3.2.5
+%define       V_dist 3.2.5.RELEASE
 
 #   package information
 Name:         pdfsam
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_opkg}
-Release:      20161103
+Release:      20161214
 
 #   list of sources
 Source0:      http://download.sourceforge.net/pdfsam/pdfsam-%{V_dist}-bin.zip
