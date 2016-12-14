@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      LGPL
-Version:      8.5pl3
-Release:      20161028
+Version:      8.6
+Release:      20161215
 
 #   list of sources
 Source0:      https://coq.inria.fr/distrib/V%{version}/files/coq-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, ocaml, camlp5
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, ocaml, camlp5, ocaml-findlib
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
