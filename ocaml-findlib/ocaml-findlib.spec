@@ -30,7 +30,7 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
-License:      LGPL
+License:      BSD
 Version:      1.7.1
 Release:      20161214
 
@@ -66,13 +66,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ./configure \
         -bindir %{l_prefix}/bin \
         -mandir %{l_prefix}/man \
-        -config %{l_prefix}/etc/ocaml-findlib/findlib.conf \
-        -with-toolbox
-    %{l_make} %{l_mflags -O}
+        -config %{l_prefix}/etc/ocaml-findlib/findlib.conf
+    %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/ocaml-findlib/*'
