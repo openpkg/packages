@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      GPL
-Version:      2.2.2
-Release:      20161117
+Version:      2.2.3
+Release:      20161215
 
 #   list of sources
 Source0:      http://wiresharkdownloads.riverbed.com/wireshark/src/wireshark-%{version}.tar.bz2
