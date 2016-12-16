@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      1.29.0
-Release:      20161115
+Version:      1.30.0
+Release:      20161216
 
 #   list of sources
 Source0:      https://github.com/tatsuhiro-t/aria2/releases/download/release-%{version}/aria2-%{version}.tar.xz
