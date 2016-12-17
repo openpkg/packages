@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, graphviz
     prog plantuml = {
         version   = %{V_dist}
         url       = https://sourceforge.net/projects/plantuml/files/
-        regex     = plantuml.(__VER__)\.jar
+        regex     = plantuml\.(__VER__)\.jar
     }
 
 %prep
