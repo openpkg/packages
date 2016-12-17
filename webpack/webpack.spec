@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg         2.1.0b27
-%define       V_webpack      2.1.0-beta.27
-%define       V_webpack_snap 20161210
+%define       V_opkg         2.2.0rc1
+%define       V_webpack      2.2.0-rc.1
+%define       V_webpack_snap 20161217
 
 #   package information
 Name:         webpack
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20161210
+Release:      20161217
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webpack/webpack-%{V_webpack}-%{V_webpack_snap}.tar.gz
