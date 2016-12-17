@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_numpy         1.9.2
+%define       V_numpy         1.12.0b1
 %define       V_theano        0.8.2
 
 #   package information
@@ -37,15 +37,17 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160527
+Release:      20161217
 
 #   list of sources
-Source0:      http://download.sourceforge.net/numpy/numpy-%{V_numpy}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/numpy-%{V_numpy}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/Theano-%{V_theano}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
+BuildPreReq:  openblas
+PreReq:       openblas
 
 %description
     This is a set of Python extension modules for mathematics.
@@ -53,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 %track
     prog python-math:numpy = {
         version   = %{V_numpy}
-        url       = http://sourceforge.net/projects/numpy/files/
+        url       = https://pypi.python.org/pypi/numpy
         regex     = numpy-(__VER__)\.tar\.gz
     }
     prog python-math:theano = {
@@ -70,6 +72,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %install
     ( cd numpy-%{V_numpy}
+      ( echo "[openblas]"
+        echo "library_dirs = %{l_prefix}/lib"
+        echo "include_dirs = %{l_prefix}/include"
+        echo "runtime_library_dirs = %{l_prefix}/lib"
+        echo "search_static_first = true"
+        echo "extra_link_args = -lm"
+        echo "openblas_libs = openblas"
+      ) >site.cfg
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
@@ -80,6 +90,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
+      chmod 644 $RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages/Theano-*.egg-info/PKG-INFO
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
