@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2016.11
-%define       V_dist  2016.11
+%define       V_opkg  2016.12
+%define       V_dist  2016.12
 
 #   package information
 Name:         moarvm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20161119
+Release:      20161217
 
 #   list of sources
 Source0:      http://moarvm.com/releases/MoarVM-%{V_dist}.tar.gz
@@ -46,8 +46,6 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  parrot >= 7.0.0
-PreReq:       parrot >= 7.0.0
 AutoReq:      no
 AutoReqProv:  no
 
