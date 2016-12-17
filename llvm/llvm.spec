@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      3.8.0
-Release:      20160309
+Version:      3.9.0
+Release:      20161217
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.src.tar.xz
@@ -42,7 +42,7 @@ Source3:      http://llvm.org/releases/%{version}/libcxx-%{version}.src.tar.xz
 Patch0:       llvm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, perl, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libexecinfo
 PreReq:       libexecinfo
@@ -83,21 +83,21 @@ PreReq:       libexecinfo
 %build
     mkdir build
     cd build
-    CC="%{l_cc} %{l_cppflags}" \
-    CXX="%{l_cxx} %{l_cppflags}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ../configure \
-        --prefix=%{l_prefix} \
-        --enable-pic \
-        --with-pic \
-        --enable-bindings=none \
-        --enable-optimized \
-        --disable-clang-static-analyzer \
-        --disable-clang-arcmt \
-        --disable-assertions
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags -O} %{l_cppflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DLLVM_ENABLE_PIC=ON \
+        -DLLVM_BINDINGS_LIST="" \
+        -DLLVM_OPTIMIZED_TABLEGEN=ON \
+        -DLLVM_ENABLE_ASSERTIONS=OFF \
+        -DBUILD_SHARED_LIBS=OFF \
+        ..
     %{l_make} %{l_mflags -O}
 
 %install

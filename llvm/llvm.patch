@@ -1,94 +1,42 @@
-Index: Makefile.config.in
---- Makefile.config.in.orig	2014-11-05 01:35:15.000000000 +0100
-+++ Makefile.config.in	2015-04-05 11:58:46.750717954 +0200
-@@ -105,7 +105,7 @@
- PROJ_etcdir     := $(PROJ_prefix)/etc/llvm
- PROJ_includedir := $(PROJ_prefix)/include
- PROJ_infodir    := $(PROJ_prefix)/info
--PROJ_mandir     := $(PROJ_prefix)/share/man
-+PROJ_mandir     := $(PROJ_prefix)/man
+Index: tools/sancov/sancov.cc
+--- tools/sancov/sancov.cc.orig	2016-07-14 04:24:01.000000000 +0200
++++ tools/sancov/sancov.cc	2016-12-17 14:54:31.177544000 +0100
+@@ -53,6 +53,14 @@
+ #include <utility>
+ #include <vector>
  
- # Determine if we're on a unix type operating system
- LLVM_ON_UNIX:=@LLVM_ON_UNIX@
-Index: autoconf/ExportMap.map
---- autoconf/ExportMap.map.orig	2010-02-24 23:33:41.000000000 +0100
-+++ autoconf/ExportMap.map	2015-04-05 11:58:46.750717954 +0200
-@@ -1,5 +1,5 @@
- {
--	global: main;
-+	global: main; environ;
- 		__progname;
- 		environ;
- 
-Index: lib/Transforms/Makefile
---- lib/Transforms/Makefile.orig	2013-01-28 02:35:51.000000000 +0100
-+++ lib/Transforms/Makefile	2015-04-05 11:58:46.750717954 +0200
-@@ -8,7 +8,7 @@
- ##===----------------------------------------------------------------------===##
- 
- LEVEL = ../..
--PARALLEL_DIRS = Utils Instrumentation Scalar InstCombine IPO Vectorize Hello ObjCARC
-+PARALLEL_DIRS = Utils Instrumentation Scalar InstCombine IPO Vectorize ObjCARC
- 
- include $(LEVEL)/Makefile.config
- 
-Index: tools/bugpoint-passes/Makefile
---- tools/bugpoint-passes/Makefile.orig	2011-10-18 21:27:24.000000000 +0200
-+++ tools/bugpoint-passes/Makefile	2015-04-05 11:58:46.750717954 +0200
-@@ -9,7 +9,6 @@
- 
- LEVEL := ../..
- LIBRARYNAME := BugpointPasses
--LOADABLE_MODULE := 1
- USEDLIBS :=
- 
- # If we don't need RTTI or EH, there's no reason to export anything
-Index: tools/clang/Makefile
---- tools/clang/Makefile.orig	2014-01-08 14:00:32.000000000 +0100
-+++ tools/clang/Makefile	2015-04-05 11:58:46.750717954 +0200
-@@ -14,7 +14,7 @@
- 
- IS_TOP_LEVEL := 1
- CLANG_LEVEL := .
--DIRS := utils/TableGen include lib tools runtime docs unittests
-+DIRS := utils/TableGen include lib tools runtime docs
- 
- PARALLEL_DIRS :=
- 
-Index: tools/clang/lib/Driver/MSVCToolChain.cpp
---- tools/clang/lib/Driver/MSVCToolChain.cpp.orig	2014-12-04 22:46:50.000000000 +0100
-+++ tools/clang/lib/Driver/MSVCToolChain.cpp	2015-04-05 19:00:40.280561480 +0200
-@@ -22,6 +22,8 @@
- #include "llvm/Support/FileSystem.h"
- #include "llvm/Support/Process.h"
- 
-+#include <cstdio>
++#include <sstream>
 +
- // Include the necessary headers to interface with the Windows registry and
- // environment.
- #if defined(LLVM_ON_WIN32)
-Index: tools/clang/tools/libclang/Makefile
---- tools/clang/tools/libclang/Makefile.orig	2014-10-29 19:55:09.000000000 +0100
-+++ tools/clang/tools/libclang/Makefile	2015-04-05 11:58:46.750717954 +0200
-@@ -12,9 +12,6 @@
++template <typename T> std::string my_to_string(const T& n) {
++    std::ostringstream stm;
++    stm << n;
++    return stm.str();
++}
++
+ using namespace llvm;
  
- EXPORTED_SYMBOL_FILE = $(PROJ_SRC_DIR)/libclang.exports
+ namespace {
+@@ -512,7 +520,7 @@
+ static std::string formatHtmlPct(size_t Pct) {
+   Pct = std::max(std::size_t{0}, std::min(std::size_t{100}, Pct));
  
--LINK_LIBS_IN_SHARED = 1
--SHARED_LIBRARY = 1
+-  std::string Num = std::to_string(Pct);
++  std::string Num = my_to_string(Pct);
+   std::string Zeroes(3 - Num.size(), '0');
+   if (!Zeroes.empty())
+     Zeroes = "<span class='lz'>" + Zeroes + "</span>";
+Index: tools/clang/CMakeLists.txt
+--- tools/clang/CMakeLists.txt.orig	2016-07-10 03:44:00.000000000 +0200
++++ tools/clang/CMakeLists.txt	2016-12-17 18:02:15.192976000 +0100
+@@ -172,11 +172,6 @@
+ # we can include cmake files from this directory.
+ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
+ 
+-find_package(LibXml2 2.5.3 QUIET)
+-if (LIBXML2_FOUND)
+-  set(CLANG_HAVE_LIBXML 1)
+-endif()
 -
- include $(CLANG_LEVEL)/../../Makefile.config
- LINK_COMPONENTS := AsmParser BitReader Core MC MCParser Option Support
- USEDLIBS = clangIndex.a clangARCMigrate.a \
-Index: tools/lto/Makefile
---- tools/lto/Makefile.orig	2014-09-26 23:53:12.000000000 +0200
-+++ tools/lto/Makefile	2015-04-05 11:58:46.750717954 +0200
-@@ -10,8 +10,6 @@
- LEVEL := ../..
- LIBRARYNAME := LTO
- LINK_COMPONENTS := all-targets core lto mc mcdisassembler support
--LINK_LIBS_IN_SHARED := 1
--SHARED_LIBRARY := 1
- 
- EXPORTED_SYMBOL_FILE = $(PROJ_SRC_DIR)/lto.exports
+ set(CLANG_RESOURCE_DIR "" CACHE STRING
+   "Relative directory from the Clang binary to its resource files.")
  
