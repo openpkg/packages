@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2016.11
-%define       V_dist  2016.11
+%define       V_opkg  2016.12
+%define       V_dist  2016.12
 
 #   package information
 Name:         nqp
@@ -36,14 +36,13 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20161119
+Release:      20161217
 
 #   package options
 %option       with_parrot  no
 
 #   list of sources
 Source0:      https://github.com/perl6/nqp/archive/%{V_dist}.tar.gz
-Patch0:       nqp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,7 +78,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     export CC="%{l_cc}"
