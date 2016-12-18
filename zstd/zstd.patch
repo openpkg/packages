@@ -1,9 +1,9 @@
 Index: Makefile
---- Makefile.orig	2016-11-01 19:13:22.000000000 +0100
-+++ Makefile	2016-11-02 20:06:35.076122260 +0100
-@@ -25,9 +25,8 @@
- default: libzstd zstd
+--- Makefile.orig	2016-12-14 14:53:47.000000000 +0100
++++ Makefile	2016-12-18 10:54:06.437196000 +0100
+@@ -27,9 +27,8 @@
  
+ .PHONY: all
  all:
 -	$(MAKE) -C $(ZSTDDIR) $@
 -	$(MAKE) -C $(PRGDIR) $@ zstd32
@@ -11,11 +11,11 @@ Index: Makefile
 +	$(MAKE) $(MFLAGS) -C $(ZSTDDIR) $@
 +	$(MAKE) $(MFLAGS) -C $(PRGDIR) $@
  
- libzstd:
- 	@$(MAKE) -C $(ZSTDDIR)
-@@ -57,8 +56,8 @@
- ifneq (,$(filter $(shell uname),Linux Darwin GNU/kFreeBSD GNU FreeBSD DragonFly NetBSD))
- HOST_OS = POSIX
+ .PHONY: lib
+ lib:
+@@ -66,8 +65,8 @@
+ .PHONY: install uninstall travis-install clangtest gpptest armtest usan asan uasan
+ 
  install:
 -	@$(MAKE) -C $(ZSTDDIR) $@
 -	@$(MAKE) -C $(PRGDIR) $@
@@ -25,42 +25,44 @@ Index: Makefile
  uninstall:
  	@$(MAKE) -C $(ZSTDDIR) $@
 Index: lib/Makefile
---- lib/Makefile.orig	2016-11-01 19:13:22.000000000 +0100
-+++ lib/Makefile	2016-11-02 20:05:55.546072771 +0100
-@@ -59,17 +59,12 @@
+--- lib/Makefile.orig	2016-12-14 14:53:47.000000000 +0100
++++ lib/Makefile	2016-12-18 10:56:49.655997000 +0100
+@@ -60,15 +60,15 @@
  
- default: clean libzstd
+ .PHONY: default all clean install uninstall
  
--all: clean libzstd
-+all: clean libzstd libzstd.pc
+-default: lib
++default: all
  
- libzstd: $(ZSTD_FILES)
+-all: lib
++all: libzstd.a libzstd.pc
+ 
+ libzstd.a: ARFLAGS = rcs
+ libzstd.a: $(ZSTD_FILES)
  	@echo compiling static library
 -	@$(CC) $(FLAGS) -c $^
--	@$(AR) rcs $@.a *.o
--	@echo compiling dynamic library $(LIBVER)
--	@$(CC) $(FLAGS) -shared $^ -fPIC $(SONAME_FLAGS) -o $@.$(SHARED_EXT_VER)
--	@echo creating versioned links
--	@ln -sf $@.$(SHARED_EXT_VER) $@.$(SHARED_EXT_MAJOR)
--	@ln -sf $@.$(SHARED_EXT_VER) $@.$(SHARED_EXT)
+-	@$(AR) $(ARFLAGS) $@ *.o
 +	$(CC) $(FLAGS) -c $^
-+	$(AR) rcs $@.a *.o
++	$(AR) $(ARFLAGS) $@ *.o
  
- clean:
- 	@rm -f core *.o *.a *.gcda *.$(SHARED_EXT) *.$(SHARED_EXT).* libzstd.pc
-@@ -91,9 +86,6 @@
+ $(LIBZSTD): LDFLAGS += -shared -fPIC -fvisibility=hidden
+ $(LIBZSTD): $(ZSTD_FILES)
+@@ -105,11 +105,8 @@
+              -e 's|@VERSION@|$(VERSION)|' \
+              $< >$@
  
- install: libzstd libzstd.pc
+-install: libzstd.a libzstd libzstd.pc
++install: libzstd.a libzstd.pc
  	@install -d -m 755 $(DESTDIR)$(LIBDIR)/pkgconfig/ $(DESTDIR)$(INCLUDEDIR)/
--	@install -m 755 libzstd.$(SHARED_EXT_VER) $(DESTDIR)$(LIBDIR)/libzstd.$(SHARED_EXT_VER)
+-	@install -m 755 libzstd.$(SHARED_EXT_VER) $(DESTDIR)$(LIBDIR)
 -	@cp -a libzstd.$(SHARED_EXT_MAJOR) $(DESTDIR)$(LIBDIR)
 -	@cp -a libzstd.$(SHARED_EXT) $(DESTDIR)$(LIBDIR)
  	@cp -a libzstd.pc $(DESTDIR)$(LIBDIR)/pkgconfig/
- 	@install -m 644 libzstd.a $(DESTDIR)$(LIBDIR)/libzstd.a
- 	@install -m 644 zstd.h $(DESTDIR)$(INCLUDEDIR)/zstd.h
+ 	@install -m 644 libzstd.a $(DESTDIR)$(LIBDIR)
+ 	@install -m 644 zstd.h $(DESTDIR)$(INCLUDEDIR)
 Index: programs/Makefile
---- programs/Makefile.orig	2016-11-01 19:13:22.000000000 +0100
-+++ programs/Makefile	2016-11-02 20:05:55.546072771 +0100
+--- programs/Makefile.orig	2016-12-14 14:53:47.000000000 +0100
++++ programs/Makefile	2016-12-18 10:54:06.437564000 +0100
 @@ -17,7 +17,7 @@
  DESTDIR?=
  PREFIX ?= /usr/local
