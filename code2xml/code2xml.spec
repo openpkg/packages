@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_code2xml      0.9.1
-%define       V_code2xml_snap 20161218
+%define       V_code2xml      0.9.2
+%define       V_code2xml_snap 20161219
 
 #   package information
 Name:         code2xml
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_code2xml}
-Release:      20161218
+Release:      20161219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/code2xml/code2xml-%{V_code2xml}-%{V_code2xml_snap}.tar.xz
