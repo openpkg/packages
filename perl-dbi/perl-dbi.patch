@@ -1,7 +1,18 @@
-Index: DBD-SQLite-1.38_03/Makefile.PL
---- DBD-SQLite-1.38_03/Makefile.PL.orig	2010-12-10 06:09:02.000000000 +0100
-+++ DBD-SQLite-1.38_03/Makefile.PL	2010-12-19 11:19:59.000000000 +0100
-@@ -17,46 +17,9 @@
+Index: DBD-Pg-3.5.3/Pg.h
+--- DBD-Pg-3.5.3/Pg.h.orig	2015-01-04 18:30:01.000000000 +0100
++++ DBD-Pg-3.5.3/Pg.h	2016-12-19 20:43:51.104884000 +0100
+@@ -8,6 +8,7 @@
+ 
+ */
+ 
++#include <stdlib.h>
+ #include <wchar.h>
+ 
+ #ifdef WIN32
+Index: DBD-SQLite-1.52/Makefile.PL
+--- DBD-SQLite-1.52/Makefile.PL.orig	2016-04-21 15:44:34.000000000 +0200
++++ DBD-SQLite-1.52/Makefile.PL	2016-12-19 20:44:27.216970000 +0100
+@@ -23,46 +23,9 @@
  	return @_;
  }
  
@@ -42,13 +53,13 @@ Index: DBD-SQLite-1.38_03/Makefile.PL
 -	require DBI;
 -};
 -if ( $@ or DBI->VERSION < $DBI_required ) {
--	print "DBI 1.57 is required to configure this module; please install it or upgrade your CPAN/CPANPLUS shell.\n";
+-	print "DBI $DBI_required is required to configure this module; please install it or upgrade your CPAN/CPANPLUS shell.\n";
 -	exit(0);
 -}
  
  # See if we have a C compiler
  # The following code is adapted from Module::Install::Can
-@@ -194,17 +157,17 @@
+@@ -212,17 +175,17 @@
  # Prepare Compiler Options
  
  my @CC_LIBS = ();
@@ -72,9 +83,9 @@ Index: DBD-SQLite-1.38_03/Makefile.PL
  if ( $sqlite_inc ) {
  	push @CC_INC, "-I$sqlite_inc";
  }
-Index: DBD-SQLite-1.38_03/SQLiteXS.h
---- DBD-SQLite-1.38_03/SQLiteXS.h.orig	2010-12-10 06:09:02.000000000 +0100
-+++ DBD-SQLite-1.38_03/SQLiteXS.h	2010-12-19 11:19:59.000000000 +0100
+Index: DBD-SQLite-1.52/SQLiteXS.h
+--- DBD-SQLite-1.52/SQLiteXS.h.orig	2016-04-21 15:44:34.000000000 +0200
++++ DBD-SQLite-1.52/SQLiteXS.h	2016-12-19 20:43:51.103618000 +0100
 @@ -19,6 +19,5 @@
  #include <dbd_xsh.h>
  
@@ -82,45 +93,10 @@ Index: DBD-SQLite-1.38_03/SQLiteXS.h
 -#include "fts3_tokenizer.h"
  
  #endif
-Index: DBD-SQLite-1.38_03/dbdimp.c
---- DBD-SQLite-1.38_03/dbdimp.c.orig	2010-12-10 06:09:02.000000000 +0100
-+++ DBD-SQLite-1.38_03/dbdimp.c	2010-12-19 11:19:59.000000000 +0100
-@@ -2019,6 +2019,7 @@
- #endif
- }
- 
-+#if 0
- typedef struct perl_tokenizer {
-     sqlite3_tokenizer base;
-     SV *coderef;                 /* the perl tokenizer is a coderef that takes
-@@ -2273,12 +2274,14 @@
-     perl_tokenizer_Close,
-     perl_tokenizer_Next
- };
-+#endif
- 
- /*
- ** Register the perl tokenizer with FTS3
- */
- int sqlite_db_register_fts3_perl_tokenizer(pTHX_ SV *dbh)
- {
-+#if 0
-     D_imp_dbh(dbh);
- 
-     int rc;
-@@ -2301,6 +2304,8 @@
-     sqlite3_step(pStmt);
- 
-     return sqlite3_finalize(pStmt);
-+#endif
-+  return 0;
- }
- 
- /* end */
-Index: DBD-mysql-4.033/dbdimp.h
---- DBD-mysql-4.033/dbdimp.h.orig	2010-07-10 16:53:52.000000000 +0200
-+++ DBD-mysql-4.033/dbdimp.h	2010-12-19 11:19:59.000000000 +0100
-@@ -19,6 +19,7 @@
+Index: DBD-mysql-4.039/dbdimp.h
+--- DBD-mysql-4.039/dbdimp.h.orig	2016-11-08 14:30:17.000000000 +0100
++++ DBD-mysql-4.039/dbdimp.h	2016-12-19 20:43:51.104620000 +0100
+@@ -18,6 +18,7 @@
   *  Header files we use
   */
  #include <DBIXS.h>  /* installed by the DBI module                        */
@@ -128,9 +104,34 @@ Index: DBD-mysql-4.033/dbdimp.h
  #include <mysql.h>  /* Comes with MySQL-devel */
  #include <mysqld_error.h>  /* Comes MySQL */
  
+Index: SQL-Abstract-1.75/Makefile.PL
+--- SQL-Abstract-1.75/Makefile.PL.orig	2013-12-26 11:52:08.000000000 +0100
++++ SQL-Abstract-1.75/Makefile.PL	2016-12-19 20:43:51.104998000 +0100
+@@ -17,15 +17,15 @@
+ 
+ requires 'List::Util'   => 0;
+ requires 'Scalar::Util' => 0;
+-requires 'Class::Accessor::Grouped' => 0.10005;
++# requires 'Class::Accessor::Grouped' => 0.10005;
+ requires 'Getopt::Long::Descriptive' => 0.091;
+ requires 'Hash::Merge' => 0.12;
+ 
+-test_requires "Test::More"      => 0.92;
+-test_requires "Test::Exception" => 0;
+-test_requires "Test::Warn"      => 0;
+-test_requires "Test::Deep"      => '0.101';
+-test_requires "Storable"        => 0;   # for cloning in tests
++# test_requires "Test::More"      => 0.92;
++# test_requires "Test::Exception" => 0;
++# test_requires "Test::Warn"      => 0;
++# test_requires "Test::Deep"      => '0.101';
++# test_requires "Storable"        => 0;   # for cloning in tests
+ 
+ no_index package => 'DBIx::Class::Storage::Debug::PrettyPrint';
+ no_index directory => 'examples';
 Index: SQL-Translator-0.11007/Makefile.PL
 --- SQL-Translator-0.11007/Makefile.PL.orig	2010-11-30 18:26:37.000000000 +0100
-+++ SQL-Translator-0.11007/Makefile.PL	2010-12-19 11:19:59.000000000 +0100
++++ SQL-Translator-0.11007/Makefile.PL	2016-12-19 20:43:51.104752000 +0100
 @@ -14,7 +14,7 @@
      'Carp::Clan'               => 0,
      'IO::Dir'                  => 0,
@@ -154,40 +155,3 @@ Index: SQL-Translator-0.11007/Makefile.PL
  };
  
  perl_version '5.005';
-
-Index: DBD-Pg-3.5.3/Pg.h
---- DBD-Pg-3.5.3/Pg.h.orig	2014-06-23 18:55:59.000000000 +0200
-+++ DBD-Pg-3.5.3/Pg.h	2014-08-20 23:18:26.759735084 +0200
-@@ -8,6 +8,7 @@
- 
- */
- 
-+#include <stdlib.h>
- #include <wchar.h>
- 
- #ifdef WIN32
-Index: SQL-Abstract-1.75/Makefile.PL
---- SQL-Abstract-1.75/Makefile.PL.orig	2013-12-26 11:52:08.000000000 +0100
-+++ SQL-Abstract-1.75/Makefile.PL	2014-10-04 20:01:32.144447265 +0200
-@@ -17,15 +17,15 @@
- 
- requires 'List::Util'   => 0;
- requires 'Scalar::Util' => 0;
--requires 'Class::Accessor::Grouped' => 0.10005;
-+# requires 'Class::Accessor::Grouped' => 0.10005;
- requires 'Getopt::Long::Descriptive' => 0.091;
- requires 'Hash::Merge' => 0.12;
- 
--test_requires "Test::More"      => 0.92;
--test_requires "Test::Exception" => 0;
--test_requires "Test::Warn"      => 0;
--test_requires "Test::Deep"      => '0.101';
--test_requires "Storable"        => 0;   # for cloning in tests
-+# test_requires "Test::More"      => 0.92;
-+# test_requires "Test::Exception" => 0;
-+# test_requires "Test::Warn"      => 0;
-+# test_requires "Test::Deep"      => '0.101';
-+# test_requires "Storable"        => 0;   # for cloning in tests
- 
- no_index package => 'DBIx::Class::Storage::Debug::PrettyPrint';
- no_index directory => 'examples';

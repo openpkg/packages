@@ -34,14 +34,14 @@
 %define       V_dbd_anydata     0.110
 %define       V_dbd_csv         0.22
 %define       V_dbd_sprite      6.11
-%define       V_dbd_sqlite      1.38_03
-%define       V_dbd_mysql       4.033
+%define       V_dbd_sqlite      1.52
+%define       V_dbd_mysql       4.039
 %define       V_dbd_pgsql       3.5.3
 %define       V_dbd_oracle      1.26
 %define       V_dbd_sybase      1.14_1
-%define       V_dbd_odbc        1.53_2
+%define       V_dbd_odbc        1.56
 %define       V_dbd_pglite      0.11
-%define       V_dbd_cego        1.2.8
+%define       V_dbd_cego        1.3.0
 
 #   package information
 Name:         perl-dbi
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160425
+Release:      20161219
 
 #   package options
 %option       with_sqlite       yes
@@ -114,7 +114,7 @@ Source7:      http://www.cpan.org/authors/id/D/DR/DROLSKY/DBD-Mock-%{V_dbd_mock}
 Source8:      http://www.cpan.org/authors/id/R/RE/REHSACK/DBD-AnyData-%{V_dbd_anydata}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/DBD/DBD-CSV-%{V_dbd_csv}.tar.gz
 Source10:     http://www.cpan.org/authors/id/T/TU/TURNERJW/DBD-Sprite-%{V_dbd_sprite}.tar.gz
-Source11:     http://www.cpan.org/authors/id/A/AD/ADAMK/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
+Source11:     http://www.cpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
 Source12:     http://www.cpan.org/authors/id/C/CA/CAPTTOFU/DBD-mysql-%{V_dbd_mysql}.tar.gz
 Source13:     http://www.cpan.org/authors/id/T/TU/TURNSTEP/DBD-Pg-%{V_dbd_pgsql}.tar.gz
 Source14:     http://www.cpan.org/authors/id/T/TI/TIMB/DBD-Oracle-%{V_dbd_oracle}.tar.gz
@@ -275,7 +275,7 @@ PreReq:       cego
     }
     prog perl-dbi:DBD-cego = {
         version   = %{V_dbd_cego}
-        url       = http://www.lemke-it.com/opensource.html
+        url       = http://www.lemke-it.com/litexec?request=pubcego&user=&lang=en
         regex     = DBD-cego-(__VER__)\.tar\.gz
     }
 
