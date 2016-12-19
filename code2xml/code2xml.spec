@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_code2xml      0.9.2
+%define       V_code2xml      0.9.3
 %define       V_code2xml_snap 20161219
 
 #   package information
