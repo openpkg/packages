@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-07-28 00:54:27.000000000 +0200
-+++ Makefile.in	2016-08-01 19:49:56.178956249 +0200
+--- Makefile.in.orig	2016-12-19 05:59:41.000000000 +0100
++++ Makefile.in	2016-12-19 20:18:51.462273000 +0100
 @@ -110,7 +110,7 @@
  	sftp-server.o sftp-common.o \
  	sandbox-null.o sandbox-rlimit.o sandbox-systrace.o sandbox-darwin.o \
@@ -11,8 +11,8 @@ Index: Makefile.in
  MANPAGES	= moduli.5.out scp.1.out ssh-add.1.out ssh-agent.1.out ssh-keygen.1.out ssh-keyscan.1.out ssh.1.out sshd.8.out sftp-server.8.out sftp.1.out ssh-keysign.8.out ssh-pkcs11-helper.8.out sshd_config.5.out ssh_config.5.out
  MANPAGES_IN	= moduli.5 scp.1 ssh-add.1 ssh-agent.1 ssh-keygen.1 ssh-keyscan.1 ssh.1 sshd.8 sftp-server.8 sftp.1 ssh-keysign.8 ssh-pkcs11-helper.8 sshd_config.5 ssh_config.5
 Index: README.lpk
---- README.lpk.orig	2016-08-01 19:49:56.178956249 +0200
-+++ README.lpk	2016-08-01 19:49:56.178956249 +0200
+--- README.lpk.orig	2016-12-19 20:18:51.462776000 +0100
++++ README.lpk	2016-12-19 20:18:51.462650000 +0100
 @@ -0,0 +1,267 @@
 +OpenSSH LDAP PUBLIC KEY PATCH 
 +Copyright (c) 2003 Eric AUGE (eau@phear.org)
@@ -281,106 +281,9 @@ Index: README.lpk
 +- CONTACT :
 +  - Eric AUGE <eau@phear.org>
 +  - Andrea Barisani <andrea@inversepath.com>
-Index: auth-rsa.c
---- auth-rsa.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ auth-rsa.c	2016-08-01 19:49:56.182129488 +0200
-@@ -176,6 +176,93 @@
- 	FILE *f;
- 	u_long linenum = 0;
- 	Key *key;
-+#ifdef WITH_LDAP_PUBKEY
-+	ldap_key_t * k;
-+	unsigned int i = 0;
-+#endif
-+
-+#ifdef WITH_LDAP_PUBKEY
-+	/* here is the job */
-+	key = key_new(KEY_RSA1);
-+
-+	if (options.lpk.on) {
-+	    debug("[LDAP] trying LDAP first uid=%s", pw->pw_name);
-+	    if ( ldap_ismember(&options.lpk, pw->pw_name) > 0) {
-+		if ( (k = ldap_getuserkey(&options.lpk, pw->pw_name)) != NULL) {
-+		    for (i = 0 ; i < k->num ; i++) {
-+			char *cp, *options = NULL;
-+
-+			for (cp = k->keys[i]->bv_val; *cp == ' ' || *cp == '\t'; cp++)
-+			    ;
-+			if (!*cp || *cp == '\n' || *cp == '#')
-+			    continue;
-+
-+			/*
-+			* Check if there are options for this key, and if so,
-+			* save their starting address and skip the option part
-+			* for now.  If there are no options, set the starting
-+			* address to NULL.
-+			 */
-+			if (*cp < '0' || *cp > '9') {
-+			    int quoted = 0;
-+			    options = cp;
-+			    for (; *cp && (quoted || (*cp != ' ' && *cp != '\t')); cp++) {
-+				if (*cp == '\\' && cp[1] == '"')
-+				    cp++;	/* Skip both */
-+				else if (*cp == '"')
-+				    quoted = !quoted;
-+			    }
-+			} else
-+			    options = NULL;
-+
-+			/* Parse the key from the line. */
-+			if (hostfile_read_key(&cp, &bits, key) == 0) {
-+			    debug("[LDAP] line %d: non ssh1 key syntax", i);
-+			    continue;
-+			}
-+			/* cp now points to the comment part. */
-+
-+			/* Check if the we have found the desired key (identified by its modulus). */
-+			if (BN_cmp(key->rsa->n, client_n) != 0)
-+			    continue;
-+
-+			/* check the real bits  */
-+			if (bits != (unsigned int)BN_num_bits(key->rsa->n))
-+			    logit("[LDAP] Warning: ldap, line %lu: keysize mismatch: "
-+				    "actual %d vs. announced %d.", (unsigned long)i, BN_num_bits(key->rsa->n), bits);
-+
-+			/* We have found the desired key. */
-+			/*
-+			* If our options do not allow this key to be used,
-+			* do not send challenge.
-+			 */
-+			if (!auth_parse_options(pw, options, "[LDAP]", (unsigned long) i))
-+			    continue;
-+
-+			/* break out, this key is allowed */
-+			allowed = 1;
-+
-+			/* add the return stuff etc... */
-+			/* Restore the privileged uid. */
-+			restore_uid();
-+
-+			/* return key if allowed */
-+			if (allowed && rkey != NULL)
-+			    *rkey = key;
-+			else
-+			    key_free(key);
-+
-+			ldap_keys_free(k);
-+			return (allowed);
-+		    }
-+		} else {
-+		    logit("[LDAP] no keys found for '%s'!", pw->pw_name);
-+		}
-+	    } else {
-+		logit("[LDAP] '%s' is not in '%s'", pw->pw_name, options.lpk.sgroup);
-+	    }
-+	}
-+#endif
- 
- 	debug("trying public RSA key file %s", file);
- 	if ((f = auth_openkeyfile(file, pw, options.strict_modes)) == NULL)
 Index: auth2-pubkey.c
---- auth2-pubkey.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ auth2-pubkey.c	2016-08-01 19:49:56.182129488 +0200
+--- auth2-pubkey.c.orig	2016-12-19 05:59:41.000000000 +0100
++++ auth2-pubkey.c	2016-12-19 20:19:57.061665000 +0100
 @@ -69,6 +69,10 @@
  #include "channels.h" /* XXX for session.h */
  #include "session.h" /* XXX for child_set_env(); refactor? */
@@ -392,10 +295,10 @@ Index: auth2-pubkey.c
  /* import */
  extern ServerOptions options;
  extern u_char *session_id2;
-@@ -727,10 +731,77 @@
+@@ -760,10 +764,75 @@
+ 	int found_key = 0;
  	u_long linenum = 0;
  	Key *found;
- 	char *fp;
 +#ifdef WITH_LDAP_PUBKEY
 + 	ldap_key_t * k;
 + 	unsigned int i = 0;
@@ -404,7 +307,6 @@ Index: auth2-pubkey.c
  	found_key = 0;
  
  	found = NULL;
-+
 +#ifdef WITH_LDAP_PUBKEY
 +	/* first check if the options is enabled, then try.. */
 +	if (options.lpk.on) {
@@ -466,13 +368,12 @@ Index: auth2-pubkey.c
 +	    }
 +	}
 +#endif
-+
  	while (read_keyfile_line(f, file, line, sizeof(line), &linenum) != -1) {
- 		char *cp, *key_options = NULL;
- 		if (found != NULL)
+ 		char *cp, *key_options = NULL, *fp = NULL;
+ 		const char *reason = NULL;
 Index: config.h.in
---- config.h.in.orig	2016-08-01 04:01:58.000000000 +0200
-+++ config.h.in	2016-08-01 19:49:56.182129488 +0200
+--- config.h.in.orig	2016-12-19 06:21:34.000000000 +0100
++++ config.h.in	2016-12-19 20:18:52.557725000 +0100
 @@ -739,6 +739,9 @@
  /* Define to 1 if you have the <locale.h> header file. */
  #undef HAVE_LOCALE_H
@@ -484,9 +385,9 @@ Index: config.h.in
  #undef HAVE_LOGIN
  
 Index: configure.ac
---- configure.ac.orig	2016-07-28 00:54:27.000000000 +0200
-+++ configure.ac	2016-08-01 19:49:56.182129488 +0200
-@@ -1675,6 +1675,37 @@
+--- configure.ac.orig	2016-12-19 05:59:41.000000000 +0100
++++ configure.ac	2016-12-19 20:18:52.558509000 +0100
+@@ -1656,6 +1656,37 @@
  	fi
  fi
  
@@ -524,7 +425,7 @@ Index: configure.ac
  dnl    Checks for library functions. Please keep in alphabetical order
  AC_CHECK_FUNCS([ \
  	Blowfish_initstate \
-@@ -5035,6 +5066,7 @@
+@@ -5081,6 +5112,7 @@
  echo "                   SELinux support: $SELINUX_MSG"
  echo "                 Smartcard support: $SCARD_MSG"
  echo "                     S/KEY support: $SKEY_MSG"
@@ -533,9 +434,9 @@ Index: configure.ac
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: configure
---- configure.orig	2016-08-01 04:01:55.000000000 +0200
-+++ configure	2016-08-01 19:49:56.182129488 +0200
-@@ -1340,6 +1340,7 @@
+--- configure.orig	2016-12-19 06:21:31.000000000 +0100
++++ configure	2016-12-19 20:18:52.561511000 +0100
+@@ -1448,6 +1448,7 @@
    --with-ldns[=PATH]      Use ldns for DNSSEC support (optionally in PATH)
    --with-libedit[=PATH]   Enable libedit support for sftp
    --with-audit=module     Enable audit support (modules=debug,bsm,linux)
@@ -543,9 +444,9 @@ Index: configure
    --with-pie              Build Position Independent Executables if possible
    --with-ssl-dir=PATH     Specify path to OpenSSL installation
    --without-openssl-header-check Disable OpenSSL version consistency check
-@@ -17082,6 +17083,57 @@
+@@ -13191,6 +13192,57 @@
  
- 
+ fi
  
 +# Check whether user wants LDAP support
 +LDAP_MSG="no"
@@ -599,9 +500,9 @@ Index: configure
 +
 +
  for ac_func in  \
- 	Blowfish_initstate \
- 	Blowfish_expandstate \
-@@ -37516,6 +37568,7 @@
+ 	arc4random \
+ 	arc4random_buf \
+@@ -20280,6 +20332,7 @@
  echo "                   SELinux support: $SELINUX_MSG"
  echo "                 Smartcard support: $SCARD_MSG"
  echo "                     S/KEY support: $SKEY_MSG"
@@ -610,8 +511,8 @@ Index: configure
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: ldapauth.c
---- ldapauth.c.orig	2016-08-01 19:49:56.192186562 +0200
-+++ ldapauth.c	2016-08-01 19:49:56.182129488 +0200
+--- ldapauth.c.orig	2016-12-19 20:18:52.561917000 +0100
++++ ldapauth.c	2016-12-19 20:18:52.561816000 +0100
 @@ -0,0 +1,579 @@
 +/* 
 + * $Id: openssh-lpk-4.3p1-0.3.7.patch,v 1.3 2006/04/18 15:29:09 eau Exp $
@@ -1193,8 +1094,8 @@ Index: ldapauth.c
 +
 +#endif /* WITH_LDAP_PUBKEY */
 Index: ldapauth.h
---- ldapauth.h.orig	2016-08-01 19:49:56.192186562 +0200
-+++ ldapauth.h	2016-08-01 19:49:56.192186562 +0200
+--- ldapauth.h.orig	2016-12-19 20:18:52.562118000 +0100
++++ ldapauth.h	2016-12-19 20:18:52.562019000 +0100
 @@ -0,0 +1,130 @@
 +/*
 + * $Id: openssh-lpk-4.3p1-0.3.7.patch,v 1.3 2006/04/18 15:29:09 eau Exp $ 
@@ -1327,8 +1228,8 @@ Index: ldapauth.h
 +
 +#endif
 Index: lpk-user-example.txt
---- lpk-user-example.txt.orig	2016-08-01 19:49:56.192186562 +0200
-+++ lpk-user-example.txt	2016-08-01 19:49:56.192186562 +0200
+--- lpk-user-example.txt.orig	2016-12-19 20:18:52.562315000 +0100
++++ lpk-user-example.txt	2016-12-19 20:18:52.562219000 +0100
 @@ -0,0 +1,117 @@
 +
 +Post to ML -> User Made Quick Install Doc.
@@ -1448,8 +1349,8 @@ Index: lpk-user-example.txt
 +
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Index: openssh-lpk_openldap.schema
---- openssh-lpk_openldap.schema.orig	2016-08-01 19:49:56.192186562 +0200
-+++ openssh-lpk_openldap.schema	2016-08-01 19:49:56.192186562 +0200
+--- openssh-lpk_openldap.schema.orig	2016-12-19 20:18:52.562494000 +0100
++++ openssh-lpk_openldap.schema	2016-12-19 20:18:52.562396000 +0100
 @@ -0,0 +1,19 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1471,8 +1372,8 @@ Index: openssh-lpk_openldap.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: openssh-lpk_sun.schema
---- openssh-lpk_sun.schema.orig	2016-08-01 19:49:56.192186562 +0200
-+++ openssh-lpk_sun.schema	2016-08-01 19:49:56.192186562 +0200
+--- openssh-lpk_sun.schema.orig	2016-12-19 20:18:52.562673000 +0100
++++ openssh-lpk_sun.schema	2016-12-19 20:18:52.562576000 +0100
 @@ -0,0 +1,21 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1496,8 +1397,8 @@ Index: openssh-lpk_sun.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: servconf.c
---- servconf.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ servconf.c	2016-08-01 19:49:56.192186562 +0200
+--- servconf.c.orig	2016-12-19 20:17:16.800246000 +0100
++++ servconf.c	2016-12-19 20:20:34.927042000 +0100
 @@ -58,6 +58,10 @@
  #include "myproposal.h"
  #include "digest.h"
@@ -1509,7 +1410,7 @@ Index: servconf.c
  static void add_listen_addr(ServerOptions *, char *, int);
  static void add_one_listen_addr(ServerOptions *, char *, int);
  
-@@ -136,6 +140,26 @@
+@@ -131,6 +135,26 @@
  	options->num_allow_groups = 0;
  	options->num_deny_groups = 0;
  	options->ciphers = NULL;
@@ -1535,11 +1436,11 @@ Index: servconf.c
 +#endif
  	options->macs = NULL;
  	options->kex_algorithms = NULL;
- 	options->protocol = SSH_PROTO_UNKNOWN;
-@@ -353,6 +377,36 @@
- 		options->fwd_opts.streamlocal_bind_unlink = 0;
- 	if (options->fingerprint_hash == -1)
+ 	options->fwd_opts.gateway_ports = -1;
+@@ -333,6 +357,36 @@
  		options->fingerprint_hash = SSH_FP_HASH_DEFAULT;
+ 	if (options->disable_forwarding == -1)
+ 		options->disable_forwarding = 0;
 +#ifdef WITH_LDAP_PUBKEY
 +	if (options->lpk.on == -1)
 +	    options->lpk.on = _DEFAULT_LPK_ON;
@@ -1573,10 +1474,10 @@ Index: servconf.c
  
  	assemble_algorithms(options);
  
-@@ -439,6 +493,12 @@
+@@ -419,6 +473,12 @@
  	sStreamLocalBindMask, sStreamLocalBindUnlink,
- 	sAllowStreamLocalForwarding, sFingerprintHash,
- 	sDeprecated, sUnsupported
+ 	sAllowStreamLocalForwarding, sFingerprintHash, sDisableForwarding,
+ 	sDeprecated, sIgnore, sUnsupported
 +#ifdef WITH_LDAP_PUBKEY
 +	,sLdapPublickey, sLdapServers, sLdapUserDN
 +        ,sLdapGroupDN, sBindDN, sBindPw, sUIDAttribute, sMyGroup
@@ -1586,8 +1487,8 @@ Index: servconf.c
  } ServerOpCodes;
  
  #define SSHCFG_GLOBAL	0x01	/* allowed in main section of sshd_config */
-@@ -555,6 +615,22 @@
- 	{ "clientalivecountmax", sClientAliveCountMax, SSHCFG_GLOBAL },
+@@ -535,6 +595,22 @@
+ 	{ "clientalivecountmax", sClientAliveCountMax, SSHCFG_ALL },
  	{ "authorizedkeysfile", sAuthorizedKeysFile, SSHCFG_ALL },
  	{ "authorizedkeysfile2", sDeprecated, SSHCFG_ALL },
 +#ifdef WITH_LDAP_PUBKEY
@@ -1609,7 +1510,7 @@ Index: servconf.c
  	{ "useprivilegeseparation", sUsePrivilegeSeparation, SSHCFG_GLOBAL},
  	{ "acceptenv", sAcceptEnv, SSHCFG_ALL },
  	{ "permittunnel", sPermitTunnel, SSHCFG_ALL },
-@@ -979,6 +1055,7 @@
+@@ -960,6 +1036,7 @@
  	int cmdline = 0, *intptr, value, value2, n, port;
  	SyslogFacility *log_facility_ptr;
  	LogLevel *log_level_ptr;
@@ -1617,7 +1518,7 @@ Index: servconf.c
  	ServerOpCodes opcode;
  	u_int i, flags = 0;
  	size_t len;
-@@ -994,6 +1071,7 @@
+@@ -975,6 +1052,7 @@
  	if (!arg || !*arg || *arg == '#')
  		return 0;
  	intptr = NULL;
@@ -1625,7 +1526,7 @@ Index: servconf.c
  	charptr = NULL;
  	opcode = parse_token(arg, filename, linenum, &flags);
  
-@@ -1892,6 +1970,133 @@
+@@ -1846,6 +1924,133 @@
  		while (arg)
  		    arg = strdelim(&cp);
  		break;
@@ -1760,8 +1661,8 @@ Index: servconf.c
  	default:
  		fatal("%s line %d: Missing handler for opcode %s (%d)",
 Index: servconf.h
---- servconf.h.orig	2016-07-28 00:54:27.000000000 +0200
-+++ servconf.h	2016-08-01 19:49:56.192186562 +0200
+--- servconf.h.orig	2016-12-19 05:59:41.000000000 +0100
++++ servconf.h	2016-12-19 20:18:52.563538000 +0100
 @@ -16,6 +16,10 @@
  #ifndef SERVCONF_H
  #define SERVCONF_H
@@ -1773,7 +1674,7 @@ Index: servconf.h
  #define MAX_PORTS		256	/* Max # ports. */
  
  #define MAX_ALLOW_USERS		256	/* Max # users on allow list. */
-@@ -174,6 +178,9 @@
+@@ -168,6 +172,9 @@
  	int	use_pam;		/* Enable auth via PAM */
  
  	int	permit_tun;
@@ -1784,20 +1685,20 @@ Index: servconf.h
  	int	num_permitted_opens;
  
 Index: sshd.c
---- sshd.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ sshd.c	2016-08-01 19:49:56.192186562 +0200
-@@ -125,6 +125,10 @@
- #include "version.h"
- #include "ssherr.h"
+--- sshd.c.orig	2016-12-19 05:59:41.000000000 +0100
++++ sshd.c	2016-12-19 20:20:57.458809000 +0100
+@@ -129,6 +129,10 @@
+ #define REEXEC_CONFIG_PASS_FD		(STDERR_FILENO + 3)
+ #define REEXEC_MIN_FREE_FD		(STDERR_FILENO + 4)
  
 +#ifdef WITH_LDAP_PUBKEY
 +#include "ldapauth.h"
 +#endif
 +
- #ifndef O_NOCTTY
- #define O_NOCTTY	0
- #endif
-@@ -1803,6 +1807,17 @@
+ extern char *__progname;
+ 
+ /* Server configuration options. */
+@@ -1626,6 +1630,17 @@
  		exit(1);
  	}
  
@@ -1816,9 +1717,9 @@ Index: sshd.c
  #ifdef WITH_OPENSSL
  	    SSLeay_version(SSLEAY_VERSION)
 Index: sshd_config.5
---- sshd_config.5.orig	2016-07-28 00:54:27.000000000 +0200
-+++ sshd_config.5	2016-08-01 19:49:56.192186562 +0200
-@@ -1696,6 +1696,62 @@
+--- sshd_config.5.orig	2016-12-19 05:59:41.000000000 +0100
++++ sshd_config.5	2016-12-19 20:18:52.564527000 +0100
+@@ -1571,6 +1571,62 @@
  to not use one.
  The default is
  .Pa /usr/X11R6/bin/xauth .
@@ -1882,9 +1783,9 @@ Index: sshd_config.5
  .Sh TIME FORMATS
  .Xr sshd 8
 Index: sshd_config
---- sshd_config.orig	2016-07-28 00:54:27.000000000 +0200
-+++ sshd_config	2016-08-01 19:49:56.192186562 +0200
-@@ -121,6 +121,22 @@
+--- sshd_config.orig	2016-12-19 05:59:41.000000000 +0100
++++ sshd_config	2016-12-19 20:18:52.564748000 +0100
+@@ -108,6 +108,22 @@
  # no default banner path
  #Banner none
  

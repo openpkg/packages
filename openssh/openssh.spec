@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_base        7.3
+%define       V_base        7.4
 %define       V_portable    p1
 %define       V_connect     100
 %define       V_hpn         6.6p1-hpnssh14v5
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20160801
+Release:      20161219
 
 #   package options
 %option       with_fsl          yes
@@ -49,7 +49,6 @@ Release:      20160801
 %option       with_pam          no
 %option       with_kerberos     no
 %option       with_skey         no
-%option       with_watchdog     no
 %option       with_wrap         no
 %option       with_trysetpath   no
 %option       with_libedit      no
@@ -70,10 +69,9 @@ Source9:      http://download.openpkg.org/components/versioned/openssh-connect/o
 Patch0:       openssh.patch
 Patch1:       openssh.patch.chroot
 Patch2:       openssh.patch.alias
-Patch3:       openssh.patch.watchdog
-Patch4:       openssh.patch.lpk
-Patch5:       openssh.patch.scpbindir
-Patch6:       http://download.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
+Patch3:       openssh.patch.lpk
+Patch4:       openssh.patch.scpbindir
+Patch5:       http://download.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
@@ -145,11 +143,8 @@ PreReq:       libedit
 %if "%{with_alias}" == "yes"
     %patch -p0 -P 2
 %endif
-%if "%{with_watchdog}" == "yes"
-    %patch -p0 -P 3
-%endif
 %if "%{with_ldap}" == "yes"
-    %patch -p0 -P 4
+    %patch -p0 -P 3
 %endif
 %if "%{with_hpn}" == "yes"
     %{l_gzip} -d -c %{SOURCE openssh-%{V_hpn}.diff.gz} |\

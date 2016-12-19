@@ -1,56 +1,6 @@
-Index: auth1.c
---- auth1.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ auth1.c	2016-08-01 19:49:23.802246430 +0200
-@@ -43,6 +43,9 @@
- #endif
- #include "monitor_wrap.h"
- #include "buffer.h"
-+#ifdef USE_ALIAS
-+#include "match.h"
-+#endif
- 
- /* import */
- extern ServerOptions options;
-@@ -384,6 +387,10 @@
- {
- 	u_int ulen;
- 	char *user, *style = NULL;
-+#ifdef USE_ALIAS
-+	int i, n;
-+	char *cp;
-+#endif
- 
- 	/* Get the name of the user that we wish to log in as. */
- 	packet_read_expect(SSH_CMSG_USER);
-@@ -395,6 +402,25 @@
- 	if ((style = strchr(user, ':')) != NULL)
- 		*style++ = '\0';
- 
-+#ifdef USE_ALIAS
-+	for (i = 0; i < options.num_alias; i++) {
-+		if (match_pattern_list(user, options.alias[i].alias, strlen(options.alias[i].alias), 0) == 1) {
-+			if (style != NULL) {
-+				n = strlen(options.alias[i].user) + 1 + strlen(style) + 1;
-+				cp = xmalloc(n);
-+				snprintf(cp, n, "%s:%s", options.alias[i].user, style);
-+				style = strchr(cp, ':');
-+				*style++ = '\0';
-+			}
-+			else
-+				cp = xstrdup(options.alias[i].user);
-+			free(user);
-+			user = cp;
-+			break;
-+		}
-+	}
-+#endif
-+
- 	authctxt->user = user;
- 	authctxt->style = style;
- 
 Index: auth2.c
---- auth2.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ auth2.c	2016-08-01 19:49:23.802246430 +0200
+--- auth2.c.orig	2016-12-19 05:59:41.000000000 +0100
++++ auth2.c	2016-12-19 20:17:16.797348000 +0100
 @@ -50,6 +50,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -99,40 +49,40 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ servconf.c	2016-08-01 19:49:23.802246430 +0200
-@@ -169,6 +169,9 @@
- 	options->ip_qos_bulk = -1;
+--- servconf.c.orig	2016-12-19 20:17:16.800246000 +0100
++++ servconf.c	2016-12-19 20:18:13.719466000 +0100
+@@ -164,6 +164,9 @@
  	options->version_addendum = NULL;
  	options->fingerprint_hash = -1;
+ 	options->disable_forwarding = -1;
 +#ifdef USE_ALIAS
 + 	options->num_alias = 0;
 +#endif
  }
  
  /* Returns 1 if a string option is unset or set to "none" or 0 otherwise. */
-@@ -438,6 +441,9 @@
+@@ -418,6 +421,9 @@
  	sAuthenticationMethods, sHostKeyAgent, sPermitUserRC,
  	sStreamLocalBindMask, sStreamLocalBindUnlink,
- 	sAllowStreamLocalForwarding, sFingerprintHash,
+ 	sAllowStreamLocalForwarding, sFingerprintHash, sDisableForwarding,
 +#ifdef USE_ALIAS
 +	sAlias,
 +#endif
- 	sDeprecated, sUnsupported
+ 	sDeprecated, sIgnore, sUnsupported
  } ServerOpCodes;
  
-@@ -580,6 +586,9 @@
- 	{ "streamlocalbindunlink", sStreamLocalBindUnlink, SSHCFG_ALL },
+@@ -561,6 +567,9 @@
  	{ "allowstreamlocalforwarding", sAllowStreamLocalForwarding, SSHCFG_ALL },
  	{ "fingerprinthash", sFingerprintHash, SSHCFG_GLOBAL },
+ 	{ "disableforwarding", sDisableForwarding, SSHCFG_ALL },
 +#ifdef USE_ALIAS
 + 	{ "alias", sAlias },
 +#endif
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1886,6 +1895,26 @@
- 		    arg = strdelim(&cp);
+@@ -1836,6 +1845,26 @@
+ 			options->fingerprint_hash = value;
  		break;
  
 +#ifdef USE_ALIAS
@@ -155,13 +105,13 @@ Index: servconf.c
 +		break;
 +#endif
 +
+ 	case sDeprecated:
+ 	case sIgnore:
  	case sUnsupported:
- 		logit("%s line %d: Unsupported option %s",
- 		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2016-07-28 00:54:27.000000000 +0200
-+++ servconf.h	2016-08-01 19:49:23.802246430 +0200
-@@ -195,6 +195,14 @@
+--- servconf.h.orig	2016-12-19 05:59:41.000000000 +0100
++++ servconf.h	2016-12-19 20:17:16.801518000 +0100
+@@ -189,6 +189,14 @@
  	char   *auth_methods[MAX_AUTH_METHODS];
  
  	int	fingerprint_hash;
@@ -177,9 +127,9 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2016-07-28 00:54:27.000000000 +0200
-+++ sshd_config.5	2016-08-01 19:49:23.812124291 +0200
-@@ -106,6 +106,15 @@
+--- sshd_config.5.orig	2016-12-19 05:59:41.000000000 +0100
++++ sshd_config.5	2016-12-19 20:17:16.802829000 +0100
+@@ -105,6 +105,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
  their own forwarders.

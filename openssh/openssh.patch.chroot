@@ -1,7 +1,7 @@
 Index: scp.c
---- scp.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ scp.c	2016-08-01 19:49:39.362264183 +0200
-@@ -150,6 +150,11 @@
+--- scp.c.orig	2016-12-19 05:59:41.000000000 +0100
++++ scp.c	2016-12-19 20:18:35.242518000 +0100
+@@ -149,6 +149,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
  
@@ -13,7 +13,7 @@ Index: scp.c
  /* This is used to store the pid of ssh_program */
  pid_t do_cmd_pid = -1;
  
-@@ -400,7 +405,11 @@
+@@ -399,7 +404,11 @@
  	addargs(&args, "-oClearAllForwardings=yes");
  
  	fflag = tflag = 0;
@@ -25,7 +25,7 @@ Index: scp.c
  		switch (ch) {
  		/* User-visible flags. */
  		case '1':
-@@ -476,6 +485,11 @@
+@@ -475,6 +484,11 @@
  			setmode(0, O_BINARY);
  #endif
  			break;
@@ -37,7 +37,7 @@ Index: scp.c
  		default:
  			usage();
  		}
-@@ -501,6 +515,19 @@
+@@ -500,6 +514,19 @@
  	remin = STDIN_FILENO;
  	remout = STDOUT_FILENO;
  
@@ -58,9 +58,9 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ session.c	2016-08-01 19:49:39.373802940 +0200
-@@ -1561,6 +1561,25 @@
+--- session.c.orig	2016-12-19 05:59:41.000000000 +0100
++++ session.c	2016-12-19 20:18:35.244769000 +0100
+@@ -1369,6 +1369,25 @@
  			options.chroot_directory = NULL;
  			in_chroot = 1;
  		}
@@ -87,9 +87,9 @@ Index: session.c
  #ifdef HAVE_LOGIN_CAP
  		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
 Index: sftp-server.c
---- sftp-server.c.orig	2016-07-28 00:54:27.000000000 +0200
-+++ sftp-server.c	2016-08-01 19:49:39.373802940 +0200
-@@ -1610,6 +1610,38 @@
+--- sftp-server.c.orig	2016-12-19 05:59:41.000000000 +0100
++++ sftp-server.c	2016-12-19 20:18:35.246397000 +0100
+@@ -1609,6 +1609,38 @@
  	logit("session opened for local user %s from [%s]",
  	    pw->pw_name, client_addr);
  
