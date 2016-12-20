@@ -1,19 +1,7 @@
-Index: cmd/tools/gmlscan.l
---- cmd/tools/gmlscan.l.orig	2014-04-13 22:40:25.000000000 +0200
-+++ cmd/tools/gmlscan.l	2016-12-11 11:50:48.802695177 +0100
-@@ -127,7 +127,7 @@
- 	return;
-     errors = 1;
-     sprintf(buf," %s in line %d near '%s'\n", str,line_num,yytext);
--    agerr(AGWARN,buf);
-+    agerr(AGWARN, "%s", buf);
- }
- 
- int gmlerrors()
 Index: configure
---- configure.orig	2014-04-13 22:41:48.000000000 +0200
-+++ configure	2016-12-11 11:50:48.812715026 +0100
-@@ -21101,7 +21101,7 @@
+--- configure.orig	2016-12-20 17:07:02.000000000 +0100
++++ configure	2016-12-20 19:37:16.133054000 +0100
+@@ -21064,7 +21064,7 @@
        if test "x$GUILE" = "x"; then
          use_guile="No (guile not available)"
        else
@@ -22,7 +10,7 @@ Index: configure
          GUILE_VERSION_MAJOR=`echo $GUILE_VERSION | cut -d '.' -f 1`
          GUILE_VERSION_MINOR=`echo $GUILE_VERSION | cut -d '.' -f 2`
          if test 0$GUILE_VERSION_MAJOR -lt 2; then
-@@ -21669,7 +21669,9 @@
+@@ -21632,7 +21632,9 @@
  
          LUA_INCLUDES=""
          LUA_LIBS=""
@@ -33,7 +21,7 @@ Index: configure
  
          if test -n "$lua_inc"; then
             CFLAGS="$CFLAGS -I$lua_inc"
-@@ -21731,13 +21733,13 @@
+@@ -21694,13 +21696,13 @@
  	            pkgconfig_lua_found=`$PKGCONFIG --exists lua$l 2>/dev/null`
  	            if test "x$?" = "x0" ; then
  		        LUA_VERSION=`$PKGCONFIG --modversion lua$l`
@@ -49,31 +37,10 @@ Index: configure
  		           LUA_LIBS="$LUA_LFLAGS "`$PKGCONFIG --libs lualib$l`
  		        fi
                          break
-Index: lib/cgraph/scan.l
---- lib/cgraph/scan.l.orig	2014-04-13 22:40:25.000000000 +0200
-+++ lib/cgraph/scan.l	2016-12-11 11:50:48.812715026 +0100
-@@ -149,7 +149,7 @@
- 	agxbput(&xb,buf);
- 	agxbput(&xb,fname);
- 	agxbput(&xb, " splits into two tokens\n");
--	agerr(AGWARN,agxbuse(&xb));
-+	agerr(AGWARN, "%s", agxbuse(&xb));
- 
- 	agxbfree(&xb);
- 	return 1;
-@@ -225,7 +225,7 @@
- 	agxbput (&xb, buf);
- 	agxbput (&xb, yytext);
- 	agxbput (&xb,"'\n");
--	agerr(AGERR,agxbuse(&xb));
-+	agerr(AGERR, "%s", agxbuse(&xb));
- 	agxbfree(&xb);
- }
- /* must be here to see flex's macro defns */
 Index: lib/expr/Makefile
 Index: lib/ortho/trapezoid.c
---- lib/ortho/trapezoid.c.orig	2014-04-13 22:40:25.000000000 +0200
-+++ lib/ortho/trapezoid.c	2016-12-11 11:50:48.812715026 +0100
+--- lib/ortho/trapezoid.c.orig	2016-09-20 06:45:02.000000000 +0200
++++ lib/ortho/trapezoid.c	2016-12-20 19:37:17.033130000 +0100
 @@ -30,6 +30,11 @@
  #define log2(x)  (log(x)/log(2))
  #endif
@@ -86,11 +53,10 @@ Index: lib/ortho/trapezoid.c
  /* Node types */
  
  #define T_X     1
-Index: lib/sfio/Makefile
 Index: lib/sfio/sfhdr.h
---- lib/sfio/sfhdr.h.orig	2014-04-13 22:40:25.000000000 +0200
-+++ lib/sfio/sfhdr.h	2016-12-11 11:50:48.802695177 +0100
-@@ -148,6 +148,10 @@
+--- lib/sfio/sfhdr.h.orig	2016-12-08 06:43:20.000000000 +0100
++++ lib/sfio/sfhdr.h	2016-12-20 19:37:17.033504000 +0100
+@@ -92,6 +92,10 @@
  #include	<errno.h>
  #include	<ctype.h>
  
@@ -101,20 +67,10 @@ Index: lib/sfio/sfhdr.h
  #if vt_threaded
  
  /* initialization */
-@@ -259,7 +263,9 @@
- #include	<limits.h>
- #else
- #if _hdr_values
-+#ifdef HAVE_VALUES_H
- #include	<values.h>
-+#endif
- #if !defined(SF_MAXDOUBLE) && defined(MAXDOUBLE)
- #define SF_MAXDOUBLE	MAXDOUBLE
- #endif
 Index: plugin/gd/gvrender_gd.c
---- plugin/gd/gvrender_gd.c.orig	2014-04-13 22:40:25.000000000 +0200
-+++ plugin/gd/gvrender_gd.c	2016-12-11 11:50:48.802695177 +0100
-@@ -44,6 +44,10 @@
+--- plugin/gd/gvrender_gd.c.orig	2016-10-08 19:56:00.000000000 +0200
++++ plugin/gd/gvrender_gd.c	2016-12-20 19:37:17.033853000 +0100
+@@ -37,6 +37,10 @@
  #endif
  
  
@@ -126,9 +82,9 @@ Index: plugin/gd/gvrender_gd.c
  	FORMAT_GIF,
  	FORMAT_JPEG,
 Index: plugin/gd/gvtextlayout_gd.c
---- plugin/gd/gvtextlayout_gd.c.orig	2014-04-13 22:40:25.000000000 +0200
-+++ plugin/gd/gvtextlayout_gd.c	2016-12-11 11:50:48.802695177 +0100
-@@ -23,6 +23,10 @@
+--- plugin/gd/gvtextlayout_gd.c.orig	2016-09-20 06:45:02.000000000 +0200
++++ plugin/gd/gvtextlayout_gd.c	2016-12-20 19:37:17.034043000 +0100
+@@ -21,6 +21,10 @@
  #ifdef HAVE_LIBGD
  #include "gd.h"
  
