@@ -1,6 +1,6 @@
-Index: etc/org.apache.karaf.management.cfg
---- etc/org.apache.karaf.management.cfg.orig	2016-04-05 00:52:31.000000000 +0200
-+++ etc/org.apache.karaf.management.cfg	2016-06-12 11:24:01.123991754 +0200
+Index: etc/karaf/org.apache.karaf.management.cfg
+--- etc/karaf/org.apache.karaf.management.cfg.orig	2016-12-14 19:06:48.000000000 +0100
++++ etc/karaf/org.apache.karaf.management.cfg	2016-12-20 14:09:05.623242000 +0100
 @@ -10,7 +10,7 @@
  #
  # Host for RMI registry
@@ -10,9 +10,9 @@ Index: etc/org.apache.karaf.management.cfg
  
  #
  # Port number for RMI server connection
-Index: etc/org.apache.karaf.shell.cfg
---- etc/org.apache.karaf.shell.cfg.orig	2016-04-05 00:52:31.000000000 +0200
-+++ etc/org.apache.karaf.shell.cfg	2016-06-12 11:23:49.813949346 +0200
+Index: etc/karaf/org.apache.karaf.shell.cfg
+--- etc/karaf/org.apache.karaf.shell.cfg.orig	2016-12-14 19:06:48.000000000 +0100
++++ etc/karaf/org.apache.karaf.shell.cfg	2016-12-20 14:09:05.623372000 +0100
 @@ -6,7 +6,7 @@
  # Via sshPort and sshHost you define the address you can login into Karaf.
  #
@@ -22,14 +22,15 @@ Index: etc/org.apache.karaf.shell.cfg
  
  #
  # The sshIdleTimeout defines the inactivity timeout to logout the SSH session.
-Index: etc/org.sonatype.nexus.cfg
---- etc/org.sonatype.nexus.cfg.orig	2016-04-05 00:52:31.000000000 +0200
-+++ etc/org.sonatype.nexus.cfg	2016-06-12 11:23:33.243829051 +0200
-@@ -1,6 +1,6 @@
+Index: etc/nexus-default.properties
+--- etc/nexus-default.properties.orig	2016-12-20 14:09:05.623521000 +0100
++++ etc/nexus-default.properties	2016-12-20 14:09:17.590315000 +0100
+@@ -2,7 +2,7 @@
+ ##
  # Jetty section
  application-port=8081
 -application-host=0.0.0.0
 +application-host=127.0.0.1
- nexus-args=${karaf.etc}/jetty.xml,${karaf.etc}/jetty-http.xml,${karaf.etc}/jetty-requestlog.xml
+ nexus-args=${jetty.etc}/jetty.xml,${jetty.etc}/jetty-http.xml,${jetty.etc}/jetty-requestlog.xml
  nexus-context-path=/
  

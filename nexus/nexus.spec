@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.0.2
-%define       V_dist   3.0.2-02
-%define       V_subdir 3.0.2-02
+%define       V_opkg   3.2.0
+%define       V_dist   3.2.0-01
+%define       V_subdir 3.2.0-01
 
 #   package information
 Name:         nexus
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20160913
+Release:      20161220
 
 #   list of sources
 Source0:      http://download.sonatype.com/nexus/3/nexus-%{V_dist}-unix.tar.gz
@@ -125,14 +125,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
           echo "1. By default, Nexus runs its server process on IPv4 address"
           echo "   127.0.0.1, TCP port 8081. Please change this by editing the"
           echo "   properties in the configuration file:"
-          echo "       $RPM_INSTALL_PREFIX/etc/nexus/org.sonatype.nexus.cfg"
+          echo "       $RPM_INSTALL_PREFIX/etc/nexus/nexus-default.properties"
           echo ""
           echo "2. Start the Nexus server by running:"
           echo "       \$ $RPM_INSTALL_PREFIX/bin/openpkg rc nexus start"
           echo ""
           echo "3. Connect to the Nexus server with a browser by visiting URL"
           echo "   (login with username 'admin' and password 'admin123'):"
-          echo "       http://127.0.0.1:8081/nexus"
+          echo "       http://127.0.0.1:8081/"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
