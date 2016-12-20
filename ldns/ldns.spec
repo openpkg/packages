@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT-style
-Version:      1.6.17
-Release:      20140821
+Version:      1.7.0
+Release:      20161220
 
 #   list of sources
 Source0:      http://www.nlnetlabs.nl/downloads/ldns/ldns-%{version}.tar.gz
@@ -69,6 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-ssl=%{l_prefix} \
+        --disable-dane-verify \
         --enable-sha2 \
         --disable-shared
     %{l_make} %{l_mflags -O}
