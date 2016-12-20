@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-09-20 00:48:34.000000000 +0200
-+++ Makefile.in	2016-09-21 10:03:30.029468305 +0200
+--- Makefile.in.orig	2016-12-18 14:52:09.000000000 +0100
++++ Makefile.in	2016-12-20 14:10:19.125710000 +0100
 @@ -63,7 +63,7 @@
  SED = @SED@
  
@@ -11,8 +11,8 @@ Index: Makefile.in
  ECHO_N = @ECHO_N@
  ECHO_C = @ECHO_C@
 Index: lib/util/Makefile.in
---- lib/util/Makefile.in.orig	2016-09-21 10:03:30.039476000 +0200
-+++ lib/util/Makefile.in	2016-09-21 10:03:50.659389845 +0200
+--- lib/util/Makefile.in.orig	2016-12-18 14:52:23.000000000 +0100
++++ lib/util/Makefile.in	2016-12-20 14:10:19.125911000 +0100
 @@ -51,8 +51,8 @@
  
  # Our install program supports extra flags...
@@ -24,3 +24,15 @@ Index: lib/util/Makefile.in
  
  # C preprocessor defines
  CPPDEFS = -D_PATH_SUDO_CONF=\"$(sysconfdir)/sudo.conf\"
+Index: lib/util/strtoid.c
+--- lib/util/strtoid.c.orig	2016-12-18 14:52:23.000000000 +0100
++++ lib/util/strtoid.c	2016-12-20 14:15:07.362208000 +0100
+@@ -80,7 +80,7 @@
+     }
+     if (errno == ERANGE) {
+ 	if (errstr != NULL) {
+-	    if (llval == LLONG_MAX)) {
++	    if (llval == LLONG_MAX)
+ 		*errstr = N_("value too large");
+ 	    else
+ 		*errstr = N_("value too small");
