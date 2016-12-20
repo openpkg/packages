@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
-Version:      1.8.19
+Version:      1.8.19p1
 Release:      20161220
 
 #   package options
