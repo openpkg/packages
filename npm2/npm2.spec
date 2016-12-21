@@ -27,7 +27,7 @@
 %define       V_node6   6.9.2
 %define       V_node5   5.12.0
 %define       V_node4   4.7.0
-%define       V_node0   0.12.17
+%define       V_node0   0.12.18
 
 #   package information
 Name:         npm2
