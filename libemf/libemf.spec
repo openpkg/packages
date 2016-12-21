@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.0.8
-Release:      20160227
+Version:      1.0.9
+Release:      20161221
 
 #   list of sources
 Source0:      http://download.sourceforge.net/libemf/libemf-%{version}.tar.gz
