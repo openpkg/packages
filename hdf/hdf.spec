@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20161120
+Release:      20161222
 
 #   list of sources
 Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}-patch%{V_micro}.tar.gz
