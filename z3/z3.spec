@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      20161003
-Release:      20161004
+Version:      20161222
+Release:      20161222
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/z3/z3-%{version}.tar.xz
