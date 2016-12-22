@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_openssl 1.0.2h
+%define       V_openssl 1.0.2j
 %define       V_zlib    1.2.8
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20160503
+Release:      20161222
 
 #   package options
 %option       with_zlib     no
@@ -72,7 +72,7 @@ PreReq:       zlib
     prog openssl:openssl = {
         version   = %{V_openssl}
         url       = https://www.openssl.org/source/
-        regex     = openssl-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
+        regex     = openssl-(1\.0\.\d+[a-z]?)\.tar\.gz
     }
     prog openssl:zlib = {
         version   = %{V_zlib}
