@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Open Source
-Version:      4.3.2
-Release:      20150103
+Version:      4.4.1
+Release:      20161222
 
 #   package options
 %option       with_cxx  yes
@@ -85,6 +85,8 @@ PreReq:       hdf
 %endif
         --disable-f77 \
         --disable-f90 \
+        --disable-dynamic-loading \
+        --disable-shared \
         --disable-examples
     %{l_make} %{l_mflags}
 
