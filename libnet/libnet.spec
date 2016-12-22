@@ -21,25 +21,28 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.2rc3
+%define       V_dist 1.2-rc3
+
 #   package information
 Name:         libnet
 Summary:      Network Packet Assembly Library
-URL:          http://www.packetfactory.net/Projects/Libnet/
-Vendor:       Rafal Wojtczuk
+URL:          https://github.com/sam-github/libnet
+Vendor:       Mike D. Schiffman, Sam Roberts
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      BSD-style
-Version:      1.1.2.1
-Release:      20080416
+Version:      %{V_opkg}
+Release:      20161222
 
 #   list of sources
-Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
-Patch0:       libnet.patch
+Source0:      https://github.com/sam-github/libnet/archive/libnet-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, autoconf, automake, libtool
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -53,27 +56,32 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog libnet = {
-        comment   = "rse: packetfactory.net expired, no new homepage known"
-        version   = %{version}
-        url       = http://www.packetfactory.net/libnet/
-        regex     = Stable\s+Version:\s+<a\s+href=".*?">(\d+\.\d+\.\d+(\.\d+)?)</a>
+        version   = %{V_dist}
+        url       = https://github.com/sam-github/libnet/releases
+        regex     = libnet-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n libnet
-    %patch -p0
+    %setup -q -n libnet-libnet-%{V_dist}
 
 %build
+    cd libnet
+    sh autogen.sh
+    touch doc/man/man3/libnet.3
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    (   cd libnet
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -m 755 libnet-config $RPM_BUILD_ROOT%{l_prefix}/bin/
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
