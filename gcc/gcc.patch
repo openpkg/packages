@@ -1,19 +1,7 @@
-Index: config.guess
---- config.guess.orig	2014-05-01 22:51:11.000000000 +0200
-+++ config.guess	2014-07-05 11:31:01.632257939 +0200
-@@ -207,7 +207,7 @@
- 		release='-gnu'
- 		;;
- 	    *)
--		release=`echo ${UNAME_RELEASE}|sed -e 's/[-_].*/\./'`
-+		release=`echo ${UNAME_RELEASE}|sed -e 's/[-_].*//'`
- 		;;
- 	esac
- 	# Since CPU_TYPE-MANUFACTURER-KERNEL-OPERATING_SYSTEM:
 Index: gcc/config/i386/sol2.h
---- gcc/config/i386/sol2.h.orig	2014-04-30 16:10:44.000000000 +0200
-+++ gcc/config/i386/sol2.h	2014-07-05 11:31:01.632257939 +0200
-@@ -132,6 +132,9 @@
+--- gcc/config/i386/sol2.h.orig	2016-03-23 11:55:37.000000000 +0100
++++ gcc/config/i386/sol2.h	2016-04-28 08:42:00.001536070 +0200
+@@ -134,6 +134,9 @@
    } while (0)
  #endif
  
@@ -24,9 +12,9 @@ Index: gcc/config/i386/sol2.h
  #define ASM_OUTPUT_DEF_FROM_DECLS(FILE, DECL, TARGET)	\
    do {							\
 Index: gcc/config/sol2.h
---- gcc/config/sol2.h.orig	2014-07-05 11:31:01.642538000 +0200
-+++ gcc/config/sol2.h	2014-07-05 14:30:06.372298723 +0200
-@@ -281,9 +281,9 @@
+--- gcc/config/sol2.h.orig	2016-01-04 15:30:50.000000000 +0100
++++ gcc/config/sol2.h	2016-04-28 08:42:00.001536070 +0200
+@@ -332,9 +332,9 @@
    "%{h*} %{v:-V} \
     %{!shared:%{!static:%{rdynamic: " RDYNAMIC_SPEC "}}} \
     %{static:-dn -Bstatic} \
@@ -38,23 +26,9 @@ Index: gcc/config/sol2.h
     %(link_arch) \
     %{Qy:} %{!Qn:-Qy}"
  
-Index: gcc/system.h
---- gcc/system.h.orig	2014-06-11 18:59:01.000000000 +0200
-+++ gcc/system.h	2014-07-05 11:31:01.642538246 +0200
-@@ -468,10 +468,6 @@
- }
- #endif
- 
--#ifdef HAVE_MALLOC_H
--#include <malloc.h>
--#endif
--
- #ifdef __cplusplus
- extern "C" {
- #endif
 Index: libcpp/charset.c
---- libcpp/charset.c.orig	2014-01-02 23:24:45.000000000 +0100
-+++ libcpp/charset.c	2014-07-05 11:31:01.642538246 +0200
+--- libcpp/charset.c.orig	2016-02-05 20:39:48.000000000 +0100
++++ libcpp/charset.c	2016-04-28 08:42:00.001536070 +0200
 @@ -74,6 +74,7 @@
  #define iconv_open(x, y) (errno = EINVAL, (iconv_t)-1)
  #define iconv(a,b,c,d,e) (errno = EINVAL, (size_t)-1)
@@ -64,8 +38,8 @@ Index: libcpp/charset.c
  #endif
  
 Index: libcpp/internal.h
---- libcpp/internal.h.orig	2014-01-02 23:24:45.000000000 +0100
-+++ libcpp/internal.h	2014-07-05 11:31:01.642538246 +0200
+--- libcpp/internal.h.orig	2016-04-06 20:35:16.000000000 +0200
++++ libcpp/internal.h	2016-04-28 08:42:00.011524630 +0200
 @@ -28,6 +28,7 @@
  #if HAVE_ICONV
  #include <iconv.h>
