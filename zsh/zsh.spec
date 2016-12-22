@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      BSD-style
-Version:      5.3
-Release:      20161211
+Version:      5.3.1
+Release:      20161222
 
 #   package options
 %option       with_dynamic  no
 
 #   list of sources
-Source0:      ftp://ftp.zsh.org/pub/zsh-%{version}.tar.gz
+Source0:      ftp://ftp.zsh.org/pub/zsh-%{version}.tar.xz
 Source1:      zsh-wrapper.c
 Patch0:       zsh.patch
 
