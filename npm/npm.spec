@@ -25,7 +25,6 @@
 %define       V_npm     4.1.1
 %define       V_node7   7.3.0
 %define       V_node6   6.9.2
-%define       V_node5   5.12.0
 %define       V_node4   4.7.0
 %define       V_node0   0.12.18
 
@@ -40,15 +39,14 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20161221
+Release:      20161222
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
 Source1:      http://nodejs.org/download/release/v%{V_node7}/node-v%{V_node7}-headers.tar.gz
 Source2:      http://nodejs.org/download/release/v%{V_node6}/node-v%{V_node6}-headers.tar.gz
-Source3:      http://nodejs.org/download/release/v%{V_node5}/node-v%{V_node5}-headers.tar.gz
-Source4:      http://nodejs.org/download/release/v%{V_node4}/node-v%{V_node4}-headers.tar.gz
-Source5:      http://nodejs.org/download/release/v%{V_node0}/node-v%{V_node0}-headers.tar.gz
+Source3:      http://nodejs.org/download/release/v%{V_node4}/node-v%{V_node4}-headers.tar.gz
+Source4:      http://nodejs.org/download/release/v%{V_node0}/node-v%{V_node0}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -73,11 +71,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         version   = %{V_node6}
         url       = https://nodejs.org/download/release/
         regex     = v(6\.\d+\.\d+)
-    }
-    prog npm:node5 = {
-        version   = %{V_node5}
-        url       = https://nodejs.org/download/release/
-        regex     = v(5\.\d+\.\d+)
     }
     prog npm:node4 = {
         version   = %{V_node4}
@@ -179,12 +172,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         mv node-v%{V_node6} %{V_node6}
         echo "9" >%{V_node6}/installVersion
         %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
-        mv node-v%{V_node5} %{V_node5}
-        echo "9" >%{V_node5}/installVersion
-        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
         mv node-v%{V_node4} %{V_node4}
         echo "9" >%{V_node4}/installVersion
-        %{l_gzip} -d -c %{SOURCE5} | %{l_tar} xf -
+        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
         mv node-v%{V_node0} %{V_node0}
         echo "9" >%{V_node0}/installVersion
     ) || exit $?
