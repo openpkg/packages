@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20161130
+Release:      20161224
 
 #   package options
 %option       with_sasl     no
@@ -106,7 +106,7 @@ PreReq:       sasl
         --without-sasl \
 %endif
         --without-gssapi \
-        --with-apxs \
+        --without-apxs \
         --disable-mod-activation \
         --disable-nls \
         --enable-shared \
