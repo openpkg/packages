@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 0.10
-%define       V_snap 20160916
+%define       V_snap 20161224
 
 #   package information
 Name:         ditaa
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_base}.%{V_snap}
-Release:      20160916
+Release:      20161224
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ditaa/ditaa-%{V_snap}.tar.xz
