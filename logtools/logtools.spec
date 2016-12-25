@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      Open Source
-Version:      0.13d
-Release:      20080608
+Version:      0.13e
+Release:      20161225
 
 #   list of sources
 Source0:      http://www.coker.com.au/logtools/logtools-%{version}.tgz
