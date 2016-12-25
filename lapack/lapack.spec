@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      3.6.1
-Release:      20160619
+Version:      3.7.0
+Release:      20161225
 
 #   list of sources
 Source0:      http://www.netlib.org/lapack/lapack-%{version}.tgz
@@ -64,22 +64,24 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %setup -q
 
 %build
+    mkdir build
+    cd build
     cmake \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_Fortran_COMPILER="gfortran" \
         -DCMAKE_Fortran_FLAGS="-fPIC" \
         -DBUILD_TESTING="off" \
-        .
+        ..
     %{l_make} %{l_mflags}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 644 \
-        lib/liblapack.a $RPM_BUILD_ROOT%{l_prefix}/lib/liblapack.a
+        build/lib/liblapack.a $RPM_BUILD_ROOT%{l_prefix}/lib/liblapack.a
     %{l_shtool} install -c -m 644 \
-        lib/libblas.a $RPM_BUILD_ROOT%{l_prefix}/lib/liblapack_blas.a
+        build/lib/libblas.a $RPM_BUILD_ROOT%{l_prefix}/lib/liblapack_blas.a
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
