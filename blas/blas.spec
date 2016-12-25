@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      3.6.0
-Release:      20151116
+Version:      3.7.0
+Release:      20161225
 
 #   list of sources
-Source0:      http://www.netlib.org/blas/blas.tgz
+Source0:      http://www.netlib.org/blas/blas-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_fortran = yes
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q -n BLAS
+    %setup -q -n BLAS-%{version}
 
 %build
     %{l_make} %{l_mflags -O} OPTS="-O2 -fPIC" PLAT=""
