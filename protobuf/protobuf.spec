@@ -31,35 +31,29 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD
-Version:      2.6.1
-Release:      20150516
-
-#   package options
-%option       with_java  no
+Version:      3.1.0
+Release:      20161226
 
 #   list of sources
-Source0:      https://github.com/google/protobuf/releases/download/v%{version}/protobuf-%{version}.tar.gz
+Source0:      https://github.com/google/protobuf/releases/download/v%{version}/protobuf-cpp-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
-%if "%{with_java}" == "yes"
-BuildPreReq:  java, JAVA-JDK
-PreReq:       java, JAVA-JDK
-%endif
 
 %description
     Protocol Buffers are a way of encoding structured data in an
     efficient yet extensible format. Google uses Protocol Buffers for
-    almost all of its internal RPC protocols and file formats.
+    almost all of its internal RPC protocols and file formats. This is
+    the C++ variant.
 
 %track
     prog protobuf = {
         version   = %{version}
-        url       = https://developers.google.com/protocol-buffers/docs/downloads
-        regex     = protobuf-(__VER__)\.tar\.gz
+        url       = https://github.com/google/protobuf/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
@@ -77,21 +71,9 @@ PreReq:       java, JAVA-JDK
         --disable-shared \
         --with-zlib
     %{l_make} %{l_mflags -O}
-%if "%{with_java}" == "yes"
-    ( cd java
-      ../src/protoc --java_out=src/main/java -I../src ../src/google/protobuf/descriptor.proto
-      mkdir obj
-      javac -d obj src/main/java/com/google/protobuf/*.java
-      jar cf protobuf.jar -C obj .
-    ) || exit $?
-%endif
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-%if "%{with_java}" == "yes"
-    %{l_shtool} install -c -m 644 java/protobuf.jar \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/
-%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
