@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      3.1.0
-Release:      20160213
+Release:      20161226
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{version}.tar.gz
@@ -92,6 +92,8 @@ Provides:     OPENCV
         -DBUILD_EXAMPLES=OFF \
         -DINSTALL_TESTS=OFF \
         -DINSTALL_C_EXAMPLES=OFF \
+        -DOPENCV_WARNINGS_ARE_ERRORS=OFF \
+        -DENABLE_PRECOMPILED_HEADERS=OFF \
         -DWITH_JASPER=OFF \
         -DWITH_JPEG=ON \
         -DWITH_PNG=ON \
