@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20161222
+Release:      20161227
 
 #   package options
 %option       with_zlib     no
@@ -138,6 +138,7 @@ PreReq:       zlib
         sparc64-freebsd* ) options="$options -fPIC no-asm" ;;
     esac
 %endif
+    options="$options no-weak-ssl-ciphers"
 %if "%{with_zlib}" == "yes"
     options="$options zlib-dynamic"
 %else
@@ -157,6 +158,9 @@ PreReq:       zlib
 %else
     options="$options no-threads"
 %endif
+    case "%{l_platform -t}" in
+        amd64-* ) options="$options enable-ec_nistp_64_gcc_128" ;;
+    esac
     PERL=%{l_prefix}/bin/perl \
     ./config \
         --prefix=%{l_prefix} \
