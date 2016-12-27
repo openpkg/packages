@@ -1,43 +1,97 @@
 Index: Makefile
---- Makefile.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Makefile	2016-06-01 10:58:23.832218959 +0200
-@@ -62,9 +62,9 @@
- SOURCEDIR:= Source
- INCLUDEPATH:= $(addprefix $(SOURCEDIR)/, Common/Include Math CNTK ActionsLib ComputationNetworkLib SGDLib SequenceTrainingLib CNTK/BrainScript Readers/ReaderLib)
+--- Makefile.orig	2016-12-26 19:55:30.000000000 +0100
++++ Makefile	2016-12-26 23:38:47.939020000 +0100
+@@ -88,9 +88,9 @@
+ INCLUDEPATH:= $(addprefix $(SOURCEDIR)/, Common/Include CNTKv2LibraryDll CNTKv2LibraryDll/API CNTKv2LibraryDll/proto Math CNTK ActionsLib ComputationNetworkLib SGDLib SequenceTrainingLib CNTK/BrainScript Readers/ReaderLib)
+ INCLUDEPATH+=$(PROTOBUF_PATH)/include
  # COMMON_FLAGS include settings that are passed both to NVCC and C++ compilers.
 -COMMON_FLAGS:= -D_POSIX_SOURCE -D_XOPEN_SOURCE=600 -D__USE_XOPEN2K -std=c++11
-+COMMON_FLAGS:= -std=c++14
- CPPFLAGS:= 
--CXXFLAGS:= -msse3 -std=c++0x -fopenmp -fpermissive -fPIC -Werror -fcheck-new
-+CXXFLAGS:= -msse3 -std=c++14 -fopenmp -fpermissive -fPIC -Werror -fcheck-new
++COMMON_FLAGS:= -std=c++11
+ CPPFLAGS:=
+-CXXFLAGS:= $(SSE_FLAGS) -std=c++0x -fopenmp -fpermissive -fPIC -Werror -fcheck-new
++CXXFLAGS:= $(SSE_FLAGS) -std=c++0x -fopenmp -fpermissive -fPIC -fcheck-new
  LIBPATH:=
- LIBS:=
+ LIBS_LIST:=
  LDFLAGS:=
-@@ -140,7 +140,7 @@
+@@ -178,7 +178,7 @@
  ifeq ("$(MATHLIB)","openblas")
    INCLUDEPATH += $(OPENBLAS_PATH)/include
    LIBPATH += $(OPENBLAS_PATH)/lib
--  LIBS += -lopenblas -lm -lpthread
-+  LIBS += -lopenblas -lgfortran -lquadmath -lm -lpthread
+-  LIBS_LIST += openblas m pthread
++  LIBS_LIST += openblas gfortran quadmath m pthread
    CPPFLAGS += -DUSE_OPENBLAS
  endif
  
-@@ -195,10 +195,10 @@
-     GENCODE_FLAGS := $(GENCODE_SM20) $(GENCODE_SM30) $(GENCODE_SM35) $(GENCODE_SM50)
+@@ -237,10 +237,10 @@
+     GENCODE_FLAGS := $(GENCODE_SM30) $(GENCODE_SM35) $(GENCODE_SM50)
    endif
  
 -  CXXFLAGS += -g -O4
 +  CXXFLAGS += -O2
    LDFLAGS += -rdynamic
    COMMON_FLAGS += -DNDEBUG -DNO_SYNC
--  CUFLAGS += -O3 -g -use_fast_math -lineinfo $(GENCODE_FLAGS)
-+  CUFLAGS += -O2 -use_fast_math -lineinfo $(GENCODE_FLAGS)
+-  CUFLAGS += -O3 -g -use_fast_math $(GENCODE_FLAGS)
++  CUFLAGS += -O2 -use_fast_math $(GENCODE_FLAGS)
  endif
  
  ifdef CNTK_CUDA_DEVICE_DEBUGINFO
+@@ -981,7 +981,7 @@
+ 
+ UNITTEST_MULTIVERSO := $(BINDIR)/multiversotests
+ 
+-ALL += $(UNITTEST_MULTIVERSO)
++ALL +=
+ 
+ $(UNITTEST_MULTIVERSO): $(UNITTEST_MULTIVERSO_OBJ) | $(MULTIVERSO_LIB)
+ 	@echo $(SEPARATOR)
+@@ -1057,7 +1057,7 @@
+ 
+ UNITTEST_EVAL := $(BINDIR)/evaltests
+ 
+-ALL += $(UNITTEST_EVAL)
++ALL +=
+ SRC += $(UNITTEST_EVAL_SRC)
+ 
+ $(UNITTEST_EVAL) : $(UNITTEST_EVAL_OBJ) | $(EVAL_LIB) $(CNTKMATH_LIB)
+@@ -1083,7 +1083,7 @@
+ 
+ UNITTEST_READER := $(BINDIR)/readertests
+ 
+-ALL += $(UNITTEST_READER)
++ALL +=
+ SRC += $(UNITTEST_READER_SRC)
+ 
+ $(UNITTEST_READER): $(UNITTEST_READER_OBJ) | $(HTKMLFREADER) $(HTKDESERIALIZERS) $(UCIFASTREADER) $(COMPOSITEDATAREADER) $(IMAGEREADER) $(CNTKMATH_LIB)
+@@ -1122,7 +1122,7 @@
+ 
+ UNITTEST_NETWORK := $(BINDIR)/networktests
+ 
+-ALL += $(UNITTEST_NETWORK)
++ALL +=
+ SRC += $(UNITTEST_NETWORK_SRC)
+ 
+ $(UNITTEST_NETWORK): $(UNITTEST_NETWORK_OBJ) | $(CNTKMATH_LIB) $(CNTKTEXTFORMATREADER) $(MULTIVERSO_LIB)
+@@ -1157,7 +1157,7 @@
+ 
+ UNITTEST_MATH := $(BINDIR)/mathtests
+ 
+-ALL += $(UNITTEST_MATH)
++ALL +=
+ SRC += $(UNITTEST_MATH_SRC)
+ 
+ $(UNITTEST_MATH): $(UNITTEST_MATH_OBJ) | $(CNTKMATH_LIB) 
+@@ -1180,7 +1180,7 @@
+ 
+ UNITTEST_BRAINSCRIPT := $(BINDIR)/brainscripttests
+ 
+-ALL += $(UNITTEST_BRAINSCRIPT)
++ALL +=
+ SRC += $(UNITTEST_BRAINSCRIPT_SRC)
+ 
+ $(UNITTEST_BRAINSCRIPT): $(UNITTEST_BRAINSCRIPT_OBJ) | $(CNTKMATH_LIB)
 Index: Source/Common/File.cpp
---- Source/Common/File.cpp.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Source/Common/File.cpp	2016-06-01 10:58:23.832218959 +0200
+--- Source/Common/File.cpp.orig	2016-12-26 19:55:30.000000000 +0100
++++ Source/Common/File.cpp	2016-12-26 23:37:41.818954000 +0100
 @@ -23,7 +23,7 @@
  #endif
  #ifdef __unix__
@@ -46,11 +100,11 @@ Index: Source/Common/File.cpp
 +#include <limits.h> // for PATH_MAX
  #endif
  
- namespace Microsoft { namespace MSR { namespace CNTK {
+ #define PCLOSE_ERROR -1
 Index: Source/Common/Include/Basics.h
---- Source/Common/Include/Basics.h.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Source/Common/Include/Basics.h	2016-06-01 10:58:23.832218959 +0200
-@@ -454,10 +454,10 @@
+--- Source/Common/Include/Basics.h.orig	2016-12-26 19:55:30.000000000 +0100
++++ Source/Common/Include/Basics.h	2016-12-26 23:37:41.819165000 +0100
+@@ -461,10 +461,10 @@
  static inline double todouble(const std::string& s)
  {
      double value = 0.0;
@@ -65,8 +119,8 @@ Index: Source/Common/Include/Basics.h
  
      return value;
 Index: Source/Common/Include/TensorShape.h
---- Source/Common/Include/TensorShape.h.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Source/Common/Include/TensorShape.h	2016-06-01 10:58:23.832218959 +0200
+--- Source/Common/Include/TensorShape.h.orig	2016-12-26 19:55:30.000000000 +0100
++++ Source/Common/Include/TensorShape.h	2016-12-26 23:37:41.819378000 +0100
 @@ -13,6 +13,14 @@
  #include <string>
  #include <array>
@@ -82,7 +136,7 @@ Index: Source/Common/Include/TensorShape.h
  namespace Microsoft { namespace MSR { namespace CNTK {
  
  // -----------------------------------------------------------------------
-@@ -686,7 +694,7 @@
+@@ -722,7 +730,7 @@
          {
              if (!s.empty())
                  s.append(" x ");
@@ -92,8 +146,8 @@ Index: Source/Common/Include/TensorShape.h
  #if 0   // also emit the strides, easier for debugging
          s.append(" {");
 Index: Source/Common/Include/TimerUtility.h
---- Source/Common/Include/TimerUtility.h.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Source/Common/Include/TimerUtility.h	2016-06-01 10:58:23.832218959 +0200
+--- Source/Common/Include/TimerUtility.h.orig	2016-12-26 19:55:30.000000000 +0100
++++ Source/Common/Include/TimerUtility.h	2016-12-26 23:37:41.819500000 +0100
 @@ -1,5 +1,6 @@
  #pragma once
  
@@ -102,8 +156,8 @@ Index: Source/Common/Include/TimerUtility.h
  
  #define MILLI_PER_SEC 1000
 Index: Source/Common/Include/ssematrix.h
---- Source/Common/Include/ssematrix.h.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Source/Common/Include/ssematrix.h	2016-06-01 10:58:23.832218959 +0200
+--- Source/Common/Include/ssematrix.h.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/Common/Include/ssematrix.h	2016-12-26 23:37:41.819825000 +0100
 @@ -21,7 +21,7 @@
  #endif
  #include "fileutil.h" // for saving and reading matrices
@@ -113,22 +167,46 @@ Index: Source/Common/Include/ssematrix.h
  
  #ifdef min
  #undef min // some garbage from some Windows header that conflicts with std::min()
+Index: Source/Math/BlockHandlerAVX.cpp
+--- Source/Math/BlockHandlerAVX.cpp.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/Math/BlockHandlerAVX.cpp	2016-12-26 23:37:41.819959000 +0100
+@@ -3,7 +3,7 @@
+ // Licensed under the MIT license. See LICENSE.md file in the project root for full licence information.
+ //
+ #include "stdafx.h"
+-#include <malloc.h>
++#include <stdlib.h>
+ #include <xmmintrin.h>
+ #include <emmintrin.h>
+ #include <tmmintrin.h>
+Index: Source/Math/BlockMultiplier.h
+--- Source/Math/BlockMultiplier.h.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/Math/BlockMultiplier.h	2016-12-26 23:37:41.820218000 +0100
+@@ -4,7 +4,7 @@
+ //
+ #pragma once
+ #include "BlockMultiplierPlatform.h"
+-#include <malloc.h>
++#include <stdlib.h>
+ #include <xmmintrin.h>
+ #include <emmintrin.h>
+ #include <tmmintrin.h>
 Index: Source/Readers/CNTKTextFormatReader/Indexer.cpp
---- Source/Readers/CNTKTextFormatReader/Indexer.cpp.orig	2016-06-01 10:58:23.832218000 +0200
-+++ Source/Readers/CNTKTextFormatReader/Indexer.cpp	2016-06-01 11:01:56.712886824 +0200
-@@ -161,7 +161,7 @@
- void Indexer::AddSequenceIfIncluded(CorpusDescriptorPtr corpus, size_t sequenceKey, SequenceDescriptor& sd)
+--- Source/Readers/CNTKTextFormatReader/Indexer.cpp.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/Readers/CNTKTextFormatReader/Indexer.cpp	2016-12-26 23:37:41.820368000 +0100
+@@ -160,7 +160,7 @@
+ 
+ void Indexer::AddSequenceIfIncluded(CorpusDescriptorPtr corpus, size_t sequenceId, SequenceDescriptor& sd)
  {
-     auto& stringRegistry = corpus->GetStringRegistry();
--    auto key = std::to_string(sequenceKey);
-+    auto key = my_to_string(sequenceKey);
+-    auto key = std::to_string(sequenceId);
++    auto key = my_to_string(sequenceId);
      if (corpus->IsIncluded(key))
      {
-         sd.m_key.m_sequence = stringRegistry[key];
+         sd.m_key.m_sequence = sequenceId;
 Index: Source/Readers/ImageReader/ImageDataDeserializer.cpp
---- Source/Readers/ImageReader/ImageDataDeserializer.cpp.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Source/Readers/ImageReader/ImageDataDeserializer.cpp	2016-06-01 10:58:23.842038364 +0200
-@@ -255,7 +255,7 @@
+--- Source/Readers/ImageReader/ImageDataDeserializer.cpp.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/Readers/ImageReader/ImageDataDeserializer.cpp	2016-12-26 23:37:41.820542000 +0100
+@@ -277,7 +277,7 @@
              // Assume that only image path and class label is given (old format).
              classId = imagePath;
              imagePath = sequenceKey;
@@ -137,9 +215,21 @@ Index: Source/Readers/ImageReader/ImageDataDeserializer.cpp
  
              if (classId.empty() || imagePath.empty())
                  RuntimeError("Invalid map file format, must contain 2 or 3 tab-delimited columns, line %" PRIu64 " in file %s.", lineIndex, mapPath.c_str());
+Index: Source/Readers/Kaldi2Reader/ssematrix.h
+--- Source/Readers/Kaldi2Reader/ssematrix.h.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/Readers/Kaldi2Reader/ssematrix.h	2016-12-26 23:37:41.820862000 +0100
+@@ -19,7 +19,7 @@
+ #endif
+ #include "fileutil.h" // for saving and reading matrices
+ #include <limits>     // for NaN
+-#include <malloc.h>
++#include <stdlib.h>
+ 
+ namespace msra { namespace math {
+ 
 Index: Source/Readers/LMSequenceReader/SequenceReader.cpp
---- Source/Readers/LMSequenceReader/SequenceReader.cpp.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Source/Readers/LMSequenceReader/SequenceReader.cpp	2016-06-01 10:58:23.832218959 +0200
+--- Source/Readers/LMSequenceReader/SequenceReader.cpp.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/Readers/LMSequenceReader/SequenceReader.cpp	2016-12-26 23:37:41.821208000 +0100
 @@ -634,10 +634,10 @@
          tokens = msra::strfun::split(line, "\t ");
          assert(tokens.size() == 4);
@@ -154,12 +244,23 @@ Index: Source/Readers/LMSequenceReader/SequenceReader.cpp
  
          idx4cnt[b] = cnt;
          word4idx[strtmp] = b;
+Index: Source/Readers/ReaderLib/TruncatedBpttPacker.cpp
+--- Source/Readers/ReaderLib/TruncatedBpttPacker.cpp.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/Readers/ReaderLib/TruncatedBpttPacker.cpp	2016-12-26 23:37:41.821374000 +0100
+@@ -8,6 +8,7 @@
+ 
+ #include <cmath>
+ #include <deque>
++#include <cmath>
+ #include "TruncatedBpttPacker.h"
+ #include "ElementTypeUtils.h"
+ 
 Index: Source/SGDLib/SGD.cpp
---- Source/SGDLib/SGD.cpp.orig	2016-06-01 10:33:51.000000000 +0200
-+++ Source/SGDLib/SGD.cpp	2016-06-01 10:58:23.842038364 +0200
-@@ -1145,7 +1145,7 @@
+--- Source/SGDLib/SGD.cpp.orig	2016-12-26 19:55:31.000000000 +0100
++++ Source/SGDLib/SGD.cpp	2016-12-26 23:37:41.821863000 +0100
+@@ -1385,7 +1385,7 @@
                          prefixMsg.c_str(), epochNumber + 1, (int)m_maxEpochs,
-                         (int)(numMBsRun - m_numMBsToShowResult + 1), numMBsRun);
+                         (int)(numMBsRunSinceLastLogged + 1), numMBsRun);
                  if (epochNumber > 0 || (int)epochSize > 0) // got anything?  --TODO: why cast epochSize to (int) for this comparison?
 -                    fprintf(stderr, (", %2." + to_string(mbProgNumPrecision) + "f%%").c_str(), mbProg * 100); // --TODO: use a * format?
 +                    fprintf(stderr, (", %2." + my_to_string(mbProgNumPrecision) + "f%%").c_str(), mbProg * 100); // --TODO: use a * format?
@@ -167,27 +268,28 @@ Index: Source/SGDLib/SGD.cpp
                  epochCriterionSinceLastLogged.LogCriterion(criterionNodes[0]->NodeName());
                  for (size_t i = 0; i < epochEvalErrors.size(); i++)
 Index: Tools/generate_build_info
---- Tools/generate_build_info.orig	2016-06-01 10:33:53.000000000 +0200
-+++ Tools/generate_build_info	2016-06-01 10:58:23.832218959 +0200
-@@ -95,11 +95,9 @@
+--- Tools/generate_build_info.orig	2016-12-26 19:55:32.000000000 +0100
++++ Tools/generate_build_info	2016-12-26 23:37:41.822004000 +0100
+@@ -107,11 +107,10 @@
  config=$1
  
- # 1. check whether we have git and what is the sha-1 value 
+ # Check whether we have git and what is the SHA-1 value
 -if Has_Git; then has_git=1; else has_git=0; usage "git does not exist"; fi
 -GIT_STATUS=' (modified)'
 -git diff --quiet && git diff --cached --quiet && GIT_STATUS=''
 -GIT_COMMIT=`git rev-parse HEAD`$GIT_STATUS
 -GIT_BRANCH=`git rev-parse --abbrev-ref HEAD`
++has_git=0
 +GIT_STATUS=''
 +GIT_COMMIT="0000"
 +GIT_BRANCH="master"
  
- # 2. looking into Config.make
- if [ ! -e $config ] ; then 
+ # Looking into Config.make
+ if [ ! -e $config ] ; then
 Index: configure
---- configure.orig	2016-06-01 10:33:53.000000000 +0200
-+++ configure	2016-06-01 10:58:23.832218959 +0200
-@@ -666,7 +666,7 @@
+--- configure.orig	2016-12-26 19:55:34.000000000 +0100
++++ configure	2016-12-26 23:37:41.822213000 +0100
+@@ -1064,7 +1064,7 @@
  
  # If we are not in the configure directory, generate a trampoline Makefile
  makefile=$build_top/Makefile

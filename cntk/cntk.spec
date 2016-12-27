@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      BSD-style
-Version:      20160601
-Release:      20160601
+Version:      20161226
+Release:      20161227
 
 #   package options
 %option       with_opencv  no
@@ -45,8 +45,8 @@ Patch0:       cntk.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openmpi, openmpi::with_cxx = yes, openblas, libzip
-PreReq:       openmpi, openmpi::with_cxx = yes, openblas, libzip
+BuildPreReq:  openmpi, openmpi::with_cxx = yes, openblas, libzip, boost, protobuf
+PreReq:       openmpi, openmpi::with_cxx = yes, openblas, libzip, boost, protobuf
 %if "%{with_opencv}" == "yes"
 BuildPreReq:  opencv
 PreReq:       opencv
@@ -83,6 +83,12 @@ PreReq:       opencv
         Tools/generate_build_info \
         Tools/make_binary_drop_linux
 
+    #   patch the build procedure
+    case "%{l_platform -t}" in
+        *-linux* ) ;;
+        *        ) %{l_shtool} subst -e 's; -ldl;;g' Makefile ;;
+    esac
+
     #   configure the toolkit
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
@@ -97,7 +103,9 @@ PreReq:       opencv
         --with-opencv=%{l_prefix} \
 %endif
         --with-libzip \
-        --with-code-coverage=no
+        --with-code-coverage=no \
+        --asgd=no \
+        --cuda=no
 
     #   build the toolkit
     %{l_make} %{l_mflags -O}
