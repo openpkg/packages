@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_pytrie        0.2
+%define       V_pytrie        0.3
 %define       V_enum34        1.1.6
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160517
+Release:      20161227
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
