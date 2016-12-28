@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2016-01-10 10:13:25.809584000 +0100
-+++ Makefile	2016-01-10 10:14:17.069613765 +0100
+--- Makefile.orig	2016-12-16 20:52:48.000000000 +0100
++++ Makefile	2016-12-16 21:04:20.682430000 +0100
 @@ -7,17 +7,9 @@
  OVERLAY_VARS    ?=
  uname_S := $(shell sh -c 'uname -s 2>/dev/null || echo not')
@@ -10,20 +10,30 @@ Index: Makefile
 -else
 -	SHELLCMD = gcc c_src/cmdshell.c -lreadline -lncurses  -o priv/cmdshell
 -endif
-+SHELLCMD = $(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) c_src/cmdshell.c -lreadline -lncurses  -o priv/cmdshell
- 
+-
 -ifeq ($(uname_S),Darwin)
 -	TOOLCMD = gcc deps/actordb_driver/c_src/tool.c deps/actordb_driver/c_src/mdb.c deps/actordb_driver/c_src/midl.c deps/actordb_driver/c_src/lz4.c -D_TESTAPP_=1  -DMDB_MAXKEYSIZE=0 -DSQLITE_DEFAULT_PAGE_SIZE=4096 -DSQLITE_DEFAULT_WAL_AUTOCHECKPOINT=0  -o actordb_tool
 -else
 -	TOOLCMD = gcc deps/actordb_driver/c_src/tool.c deps/actordb_driver/c_src/mdb.c deps/actordb_driver/c_src/midl.c deps/actordb_driver/c_src/lz4.c -D_TESTAPP_=1  -DMDB_MAXKEYSIZE=0 -DSQLITE_DEFAULT_PAGE_SIZE=4096 -DSQLITE_DEFAULT_WAL_AUTOCHECKPOINT=0 -lpthread -ldl -o actordb_tool
 -endif
++SHELLCMD = $(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) c_src/cmdshell.c -lreadline -lncurses  -o priv/cmdshell
++
 +TOOLCMD = $(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) deps/actordb_driver/c_src/tool.c deps/actordb_driver/c_src/mdb.c deps/actordb_driver/c_src/midl.c deps/actordb_driver/c_src/lz4.c -D_TESTAPP_=1  -DMDB_MAXKEYSIZE=0 -DSQLITE_DEFAULT_PAGE_SIZE=4096 -DSQLITE_DEFAULT_WAL_AUTOCHECKPOINT=0 -lpthread -o actordb_tool
  
  $(if $(ERLANG_BIN),,$(warning "Warning: No Erlang found in your path, this will probably not work"))
  
+@@ -74,7 +66,7 @@
+ # Last tag: actordb-1.1.0pre1
+ # Commits since tag: 27
+ # Hash of commit: g1170096
+-REPO_TAG         := $(shell git describe --tags)
++REPO_TAG         := 00000000
+ 
+ # Split off repo name
+ # Changes to 1.0.3 or 1.1.0pre1-27-g1170096 from example above
 Index: c_src/cmdshell.c
---- c_src/cmdshell.c.orig	2016-01-10 10:12:20.000000000 +0100
-+++ c_src/cmdshell.c	2016-01-10 10:13:25.809584627 +0100
+--- c_src/cmdshell.c.orig	2016-12-16 20:52:48.000000000 +0100
++++ c_src/cmdshell.c	2016-12-16 20:58:54.816613000 +0100
 @@ -10,9 +10,7 @@
  #endif
  #include <fcntl.h>

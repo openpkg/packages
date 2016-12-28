@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.10.24
-%define       V_dist  20161122
+%define       V_dist  20161227
 
 #   package information
 Name:         actordb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      %{V_opkg}
-Release:      20161122
+Release:      20161228
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/actordb/actordb-%{V_dist}.tar.xz
@@ -86,7 +86,7 @@ PreReq:       readline, ncurses
     export CXXFLAGS="%{l_cxxflags -O} -Wno-unused-function -Wno-maybe-uninitialized"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
-    %{l_make} %{l_mflags -O} compile generate
+    %{l_make} %{l_mflags} compile generate
 
 %install
     #   create installation hierarchy
