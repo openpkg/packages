@@ -1,0 +1,44 @@
+Index: src/github.com/go-gitea/gitea/models/repo.go
+--- src/github.com/go-gitea/gitea/models/repo.go.orig	2016-12-28 12:13:43.000000000 +0100
++++ src/github.com/go-gitea/gitea/models/repo.go	2016-12-28 12:18:54.463376000 +0100
+@@ -609,9 +609,17 @@
+ 	repo.Owner = repo.MustOwner()
+ 	cl := new(CloneLink)
+ 	if setting.SSH.Port != 22 {
+-		cl.SSH = fmt.Sprintf("ssh://%s@%s:%d/%s/%s.git", setting.RunUser, setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
++		if setting.SSH.StartBuiltinServer {
++			cl.SSH = fmt.Sprintf("ssh://%s:%d/%s/%s.git", setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
++		} else {
++			cl.SSH = fmt.Sprintf("ssh://%s@%s:%d/%s/%s.git", setting.RunUser, setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
++		}
+ 	} else {
+-		cl.SSH = fmt.Sprintf("%s@%s:%s/%s.git", setting.RunUser, setting.SSH.Domain, repo.Owner.Name, repoName)
++		if setting.SSH.StartBuiltinServer {
++			cl.SSH = fmt.Sprintf("ssh://%s/%s/%s.git", setting.SSH.Domain, repo.Owner.Name, repoName)
++		} else {
++			cl.SSH = fmt.Sprintf("ssh://%s@%s/%s/%s.git", setting.RunUser, setting.SSH.Domain, repo.Owner.Name, repoName)
++		}
+ 	}
+ 	cl.HTTPS = ComposeHTTPSCloneURL(repo.Owner.Name, repoName)
+ 	return cl
+Index: src/github.com/go-gitea/gitea/models/ssh_key.go
+--- src/github.com/go-gitea/gitea/models/ssh_key.go.orig	2016-12-28 12:18:54.463698000 +0100
++++ src/github.com/go-gitea/gitea/models/ssh_key.go	2016-12-28 12:19:56.299460000 +0100
+@@ -28,7 +28,7 @@
+ )
+ 
+ const (
+-	tplPublicKey = `command="%s serv key-%d --config='%s'",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
++	tplPublicKey = `command="%s key-%d --config='%s'",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
+ )
+ 
+ var sshOpLocker sync.Mutex
+@@ -90,7 +90,7 @@
+ 
+ // AuthorizedString returns formatted public key string for authorized_keys file.
+ func (key *PublicKey) AuthorizedString() string {
+-	return fmt.Sprintf(tplPublicKey, setting.AppPath, key.ID, setting.CustomConf, key.Content)
++ 	return fmt.Sprintf(tplPublicKey, "@l_prefix@/sbin/gitea-serv", key.ID, setting.CustomConf, key.Content)
+ }
+ 
+ func extractTypeFromBase64Key(key string) (string, error) {
