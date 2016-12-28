@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.17.2
-Release:      20160514
+Version:      0.18.0
+Release:      20161228
 
 #   list of sources
 Source0:      http://www.libraw.org/data/LibRaw-%{version}.tar.gz
+Patch0:       libraw.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -58,10 +59,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n LibRaw-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated-declarations" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-demosaic-pack-gpl2 \
