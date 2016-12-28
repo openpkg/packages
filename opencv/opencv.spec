@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      3.1.0
-Release:      20161226
+Version:      3.2.0
+Release:      20161228
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{version}.tar.gz
@@ -94,6 +94,7 @@ Provides:     OPENCV
         -DINSTALL_C_EXAMPLES=OFF \
         -DOPENCV_WARNINGS_ARE_ERRORS=OFF \
         -DENABLE_PRECOMPILED_HEADERS=OFF \
+        -DWITH_LAPACK=OFF \
         -DWITH_JASPER=OFF \
         -DWITH_JPEG=ON \
         -DWITH_PNG=ON \

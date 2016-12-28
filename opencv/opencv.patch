@@ -1,21 +1,7 @@
-Index: modules/imgcodecs/src/rgbe.cpp
---- modules/imgcodecs/src/rgbe.cpp.orig	2015-12-18 16:02:16.000000000 +0100
-+++ modules/imgcodecs/src/rgbe.cpp	2016-01-14 08:50:11.979837326 +0100
-@@ -43,9 +43,7 @@
- #include "precomp.hpp"
- #include "rgbe.hpp"
- #include <math.h>
--#if !defined(__APPLE__)
--#include <malloc.h>
--#endif
-+#include <stdlib.h>
- #include <string.h>
- #include <ctype.h>
- 
 Index: cmake/OpenCVCompilerOptions.cmake
---- cmake/OpenCVCompilerOptions.cmake.orig	2015-12-18 16:02:16.000000000 +0100
-+++ cmake/OpenCVCompilerOptions.cmake	2016-12-26 21:25:58.587118000 +0100
-@@ -73,22 +73,6 @@
+--- cmake/OpenCVCompilerOptions.cmake.orig	2016-12-23 13:54:44.000000000 +0100
++++ cmake/OpenCVCompilerOptions.cmake	2016-12-28 19:31:44.567157000 +0100
+@@ -107,22 +107,6 @@
  
  if(CMAKE_COMPILER_IS_GNUCXX)
    # High level of warnings.
@@ -38,3 +24,11 @@ Index: cmake/OpenCVCompilerOptions.cmake
  
    if(ENABLE_NOISY_WARNINGS)
      add_extra_compiler_option(-Wcast-align)
+@@ -130,7 +114,6 @@
+   else()
+     add_extra_compiler_option(-Wno-narrowing)
+     add_extra_compiler_option(-Wno-delete-non-virtual-dtor)
+-    add_extra_compiler_option(-Wno-unnamed-type-template-args)
+     add_extra_compiler_option(-Wno-comment)
+   endif()
+   add_extra_compiler_option(-fdiagnostics-show-option)
