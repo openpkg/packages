@@ -32,7 +32,7 @@
 %define       V_text_vimcolor                0.11
 %define       V_text_bargraph                1.1
 %define       V_text_graph                   0.83
-%define       V_text_asciitable              0.20
+%define       V_text_asciitable              0.22
 %define       V_string_approx                3.27
 %define       V_string_format                1.17
 %define       V_string_shellquote            1.04
@@ -52,7 +52,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160325
+Release:      20161229
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MJ/MJD/Text-Template-%{V_text_template}.tar.gz
