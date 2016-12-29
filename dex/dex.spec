@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dex_base 0.6.1
-%define       V_dex_snap 20161105
+%define       V_dex_base 2.0.0
+%define       V_dex_snap 20161229
 
 #   package information
 Name:         dex
@@ -36,14 +36,13 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_dex_base}
-Release:      20161105
+Release:      20161229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dex/dex-%{V_dex_snap}.tar.xz
 Source1:      rc.dex
 Source2:      dex-setup.sh
 Source3:      dex.txt
-Patch0:       dex.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -69,15 +68,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
 
 %prep
     %setup -q -n dex
-    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/coreos/dex
-    for cmd in dex-worker dex-overlord dexctl; do
-        go build -x -ldflags "-X main.version=%{V_dex_base}" -o bin/$cmd cmd/$cmd/*
-    done
+    go build -x -ldflags "-X main.version=%{V_dex_base}" -o bin/dex ./cmd/dex/
 
 %install
     #   create directory hierarchy
@@ -91,9 +87,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/coreos/dex/bin/dex-worker \
-        src/github.com/coreos/dex/bin/dex-overlord \
-        src/github.com/coreos/dex/bin/dexctl \
+        src/github.com/coreos/dex/bin/dex \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install setup script
@@ -107,10 +101,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install default configuration
-    cp -rp src/github.com/coreos/dex/static/email \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/dex/dex-email.d
-    cp -rp src/github.com/coreos/dex/static/html \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/dex/dex-html.d
     for name in `grep "^<file" %{SOURCE dex.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
         (echo ""; cat %{SOURCE dex.txt}; echo "") |\
             sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
