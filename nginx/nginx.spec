@@ -32,7 +32,7 @@
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.4.1
 %define       V_nginx_geoip2     2.0
-%define       V_nginx_njs        b5e47a364c02
+%define       V_nginx_njs        1944eaa4b2cf
 
 #   package information
 Name:         nginx
@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20161227
+Release:      20161229
 
 #   package options
 %option       with_ajp        no
