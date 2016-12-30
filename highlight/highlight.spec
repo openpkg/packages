@@ -47,8 +47,8 @@ Patch0:       highlight.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  boost, lua51
-PreReq:       boost, lua51
+BuildPreReq:  boost, lua
+PreReq:       boost, lua
 
 %description
     Highlight is a utility for applying syntax highlighting to a myriad
@@ -69,8 +69,8 @@ PreReq:       boost, lua51
 %build
     %{l_make} %{l_mflags} \
         CXX="%{l_cxx} -std=c++14" \
-        CFLAGS="%{l_cxxflags} %{l_cppflags lua51/lua lua51 .}" \
-        LDFLAGS="%{l_ldflags lua51 .}" \
+        CFLAGS="%{l_cxxflags} %{l_cppflags lua .}" \
+        LDFLAGS="%{l_ldflags lua .}" \
         data_dir=%{l_prefix}/share/highlight/ \
         conf_dir=%{l_prefix}/etc/highlight/
 
