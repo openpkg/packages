@@ -1,6 +1,6 @@
 Index: 3rdParty/V8/CMakeLists.txt
---- 3rdParty/V8/CMakeLists.txt.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/V8/CMakeLists.txt	2016-11-25 08:42:19.677547691 +0100
+--- 3rdParty/V8/CMakeLists.txt.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/V8/CMakeLists.txt	2016-12-16 20:46:53.185078000 +0100
 @@ -209,7 +209,7 @@
    list(APPEND V8_GYP_ARGS --format ninja)
    list(APPEND V8_GYP_ARGS -S.${V8_TARGET_ARCH})
@@ -38,8 +38,8 @@ Index: 3rdParty/V8/CMakeLists.txt
    set(ICU_LIBS
      "icui18n;icuuc;icudata"
 Index: 3rdParty/V8/V8-5.0.71.39/build/all.gyp
---- 3rdParty/V8/V8-5.0.71.39/build/all.gyp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/V8/V8-5.0.71.39/build/all.gyp	2016-11-25 08:42:19.677547691 +0100
+--- 3rdParty/V8/V8-5.0.71.39/build/all.gyp.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/V8/V8-5.0.71.39/build/all.gyp	2016-12-16 20:46:53.185241000 +0100
 @@ -8,11 +8,7 @@
        'target_name': 'All',
        'type': 'none',
@@ -54,8 +54,8 @@ Index: 3rdParty/V8/V8-5.0.71.39/build/all.gyp
        'conditions': [
          ['component!="shared_library"', {
 Index: 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc
---- 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc	2016-11-25 08:42:19.677547691 +0100
+--- 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc	2016-12-16 20:46:53.185413000 +0100
 @@ -8,6 +8,7 @@
  #include <pthread.h>
  #include <semaphore.h>
@@ -65,8 +65,8 @@ Index: 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-freebsd.cc
  #include <sys/resource.h>
  #include <sys/time.h>
 Index: 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc
---- 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc	2016-11-25 08:42:19.677547691 +0100
+--- 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc	2016-12-16 20:46:53.185608000 +0100
 @@ -26,6 +26,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
@@ -86,8 +86,8 @@ Index: 3rdParty/V8/V8-5.0.71.39/src/base/platform/platform-posix.cc
  #include "src/base/lazy-instance.h"
  #include "src/base/macros.h"
 Index: 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp
---- 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp	2016-11-25 08:42:19.677547691 +0100
+--- 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp	2016-12-16 20:46:53.185977000 +0100
 @@ -438,6 +438,9 @@
          'V8_IMMINENT_DEPRECATION_WARNINGS',
        ],
@@ -99,8 +99,8 @@ Index: 3rdParty/V8/V8-5.0.71.39/tools/gyp/v8.gyp
          '../../include/v8-experimental.h',
          '../../include/v8-platform.h',
 Index: 3rdParty/rocksdb/rocksdb/CMakeLists.txt
---- 3rdParty/rocksdb/rocksdb/CMakeLists.txt.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/CMakeLists.txt	2016-11-25 08:42:19.677547691 +0100
+--- 3rdParty/rocksdb/rocksdb/CMakeLists.txt.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/CMakeLists.txt	2016-12-16 20:46:53.186178000 +0100
 @@ -189,11 +189,7 @@
  
  
@@ -114,8 +114,8 @@ Index: 3rdParty/rocksdb/rocksdb/CMakeLists.txt
  
  
 Index: 3rdParty/rocksdb/rocksdb/Makefile
---- 3rdParty/rocksdb/rocksdb/Makefile.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/Makefile	2016-11-25 08:42:19.687500911 +0100
+--- 3rdParty/rocksdb/rocksdb/Makefile.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/Makefile	2016-12-16 20:46:53.186434000 +0100
 @@ -138,13 +138,7 @@
  include make_config.mk
  CLEAN_FILES += make_config.mk
@@ -140,8 +140,8 @@ Index: 3rdParty/rocksdb/rocksdb/Makefile
  static_lib: $(LIBRARY)
  
 Index: 3rdParty/rocksdb/rocksdb/port/port_posix.h
---- 3rdParty/rocksdb/rocksdb/port/port_posix.h.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/port/port_posix.h	2016-11-25 08:42:19.687500911 +0100
+--- 3rdParty/rocksdb/rocksdb/port/port_posix.h.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/port/port_posix.h	2016-12-16 20:46:53.186592000 +0100
 @@ -27,7 +27,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -161,8 +161,8 @@ Index: 3rdParty/rocksdb/rocksdb/port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc
---- 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc	2016-11-25 08:42:19.687500911 +0100
+--- 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc	2016-12-16 20:46:53.186981000 +0100
 @@ -213,7 +213,7 @@
    map<string, string>::const_iterator itr = option_map_.find(option);
    if (itr != option_map_.end()) {
@@ -191,8 +191,8 @@ Index: 3rdParty/rocksdb/rocksdb/tools/ldb_cmd.cc
  #else
        max_keys_scanned_ = stoi(itr->second);
 Index: 3rdParty/rocksdb/rocksdb/util/env_posix.cc
---- 3rdParty/rocksdb/rocksdb/util/env_posix.cc.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/util/env_posix.cc	2016-11-25 08:42:19.687500911 +0100
+--- 3rdParty/rocksdb/rocksdb/util/env_posix.cc.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/env_posix.cc	2016-12-16 20:46:53.187170000 +0100
 @@ -52,6 +52,11 @@
  #include "util/thread_local.h"
  #include "util/thread_status_updater.h"
@@ -206,8 +206,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: 3rdParty/rocksdb/rocksdb/util/options_builder.cc
---- 3rdParty/rocksdb/rocksdb/util/options_builder.cc.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/util/options_builder.cc	2016-11-25 08:42:19.687500911 +0100
+--- 3rdParty/rocksdb/rocksdb/util/options_builder.cc.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/options_builder.cc	2016-12-16 20:46:53.187317000 +0100
 @@ -27,7 +27,7 @@
    // Otherwise, calculate a score based on threshold and expected value of
    // two styles, weighing reads 4X important than writes.
@@ -229,8 +229,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/options_builder.cc
    int level0_stop_writes_trigger =
        read_amplification_threshold - expected_levels_one_level0_file;
 Index: 3rdParty/rocksdb/rocksdb/util/options_helper.cc
---- 3rdParty/rocksdb/rocksdb/util/options_helper.cc.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/util/options_helper.cc	2016-11-25 08:42:19.687500911 +0100
+--- 3rdParty/rocksdb/rocksdb/util/options_helper.cc.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/options_helper.cc	2016-12-16 20:46:53.187583000 +0100
 @@ -160,7 +160,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -259,8 +259,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: 3rdParty/rocksdb/rocksdb/util/string_util.h
---- 3rdParty/rocksdb/rocksdb/util/string_util.h.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/util/string_util.h	2016-11-25 08:42:19.687500911 +0100
+--- 3rdParty/rocksdb/rocksdb/util/string_util.h.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/string_util.h	2016-12-16 20:46:53.187700000 +0100
 @@ -16,7 +16,7 @@
  
  template <typename T>
@@ -271,8 +271,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/string_util.h
  #else
    // Andorid or cygwin doesn't support all of C++11, std::to_string() being
 Index: 3rdParty/rocksdb/rocksdb/util/thread_posix.cc
---- 3rdParty/rocksdb/rocksdb/util/thread_posix.cc.orig	2016-11-24 19:46:41.000000000 +0100
-+++ 3rdParty/rocksdb/rocksdb/util/thread_posix.cc	2016-11-25 08:42:19.687500911 +0100
+--- 3rdParty/rocksdb/rocksdb/util/thread_posix.cc.orig	2016-12-16 11:34:00.000000000 +0100
++++ 3rdParty/rocksdb/rocksdb/util/thread_posix.cc	2016-12-16 20:46:53.187864000 +0100
 @@ -10,6 +10,7 @@
  #include "util/thread_posix.h"
  #include <atomic>
@@ -282,8 +282,8 @@ Index: 3rdParty/rocksdb/rocksdb/util/thread_posix.cc
  #include <sys/syscall.h>
  #endif
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2016-11-24 19:46:41.000000000 +0100
-+++ CMakeLists.txt	2016-11-25 08:42:19.687500911 +0100
+--- CMakeLists.txt.orig	2016-12-16 11:34:00.000000000 +0100
++++ CMakeLists.txt	2016-12-16 20:46:53.188072000 +0100
 @@ -564,9 +564,10 @@
  ################################################################################
  
@@ -311,8 +311,8 @@ Index: CMakeLists.txt
    ${BT_LIBS}
    ${ZLIB_LIBS}
 Index: arangod/Aql/Condition.cpp
---- arangod/Aql/Condition.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Aql/Condition.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Aql/Condition.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Aql/Condition.cpp	2016-12-16 20:46:53.188354000 +0100
 @@ -32,6 +32,8 @@
  #include "Logger/Logger.h"
  #include "Utils/Transaction.h"
@@ -323,8 +323,8 @@ Index: arangod/Aql/Condition.cpp
  // turn off warnings about too long type name for debug symbols blabla in MSVC
  // only...
 Index: arangod/Aql/Expression.cpp
---- arangod/Aql/Expression.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Aql/Expression.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Aql/Expression.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Aql/Expression.cpp	2016-12-16 20:46:53.188623000 +0100
 @@ -592,7 +592,7 @@
  
        try {
@@ -335,8 +335,8 @@ Index: arangod/Aql/Expression.cpp
        } catch (...) {
          // no number found.
 Index: arangod/Aql/Functions.cpp
---- arangod/Aql/Functions.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Aql/Functions.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Aql/Functions.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Aql/Functions.cpp	2016-12-16 20:46:53.189133000 +0100
 @@ -296,10 +296,10 @@
          isValid = true;
          return 0.0;
@@ -352,7 +352,7 @@ Index: arangod/Aql/Functions.cpp
          if (c != ' ' && c != '\t' && c != '\r' && c != '\n' && c != '\f') {
            isValid = false;
            return 0.0;
-@@ -2835,7 +2835,7 @@
+@@ -2843,7 +2843,7 @@
    AqlValue value = ExtractFunctionParameterValue(trx, parameters, 0);
    
    double input = value.toDouble(trx);
@@ -361,7 +361,7 @@ Index: arangod/Aql/Functions.cpp
  }
  
  /// @brief function LOG10
-@@ -2871,7 +2871,7 @@
+@@ -2879,7 +2879,7 @@
    AqlValue value = ExtractFunctionParameterValue(trx, parameters, 0);
    
    double input = value.toDouble(trx);
@@ -371,8 +371,8 @@ Index: arangod/Aql/Functions.cpp
  
  /// @brief function SIN
 Index: arangod/Aql/ShortestPathNode.cpp
---- arangod/Aql/ShortestPathNode.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Aql/ShortestPathNode.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Aql/ShortestPathNode.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Aql/ShortestPathNode.cpp	2016-12-16 20:46:53.189292000 +0100
 @@ -437,6 +437,6 @@
  
      edgesCount += edges;
@@ -382,8 +382,8 @@ Index: arangod/Aql/ShortestPathNode.cpp
    return depCost + nrItems;
  }
 Index: arangod/Aql/SortNode.cpp
---- arangod/Aql/SortNode.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Aql/SortNode.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Aql/SortNode.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Aql/SortNode.cpp	2016-12-16 20:46:53.189419000 +0100
 @@ -189,5 +189,5 @@
    if (nrItems <= 3.0) {
      return depCost + nrItems;
@@ -392,8 +392,8 @@ Index: arangod/Aql/SortNode.cpp
 +  return depCost + nrItems * log2(static_cast<double>(nrItems));
  }
 Index: arangod/Indexes/Index.cpp
---- arangod/Indexes/Index.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Indexes/Index.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Indexes/Index.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Indexes/Index.cpp	2016-12-16 20:46:53.189610000 +0100
 @@ -534,7 +534,7 @@
    // by default, no sort conditions are supported
    coveredAttributes = 0;
@@ -404,8 +404,8 @@ Index: arangod/Indexes/Index.cpp
      estimatedCost = 0.0;
    }
 Index: arangod/Indexes/RocksDBIndex.cpp
---- arangod/Indexes/RocksDBIndex.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Indexes/RocksDBIndex.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Indexes/RocksDBIndex.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Indexes/RocksDBIndex.cpp	2016-12-16 20:46:53.189832000 +0100
 @@ -832,7 +832,7 @@
          return true;
        } else if (coveredAttributes > 0) {
@@ -425,8 +425,8 @@ Index: arangod/Indexes/RocksDBIndex.cpp
      // are in memory
      estimatedCost *= 1.05;
 Index: arangod/Indexes/SkiplistIndex.cpp
---- arangod/Indexes/SkiplistIndex.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Indexes/SkiplistIndex.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Indexes/SkiplistIndex.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Indexes/SkiplistIndex.cpp	2016-12-16 20:46:53.190108000 +0100
 @@ -34,6 +34,8 @@
  #include <velocypack/Iterator.h>
  #include <velocypack/velocypack-aliases.h>
@@ -455,8 +455,8 @@ Index: arangod/Indexes/SkiplistIndex.cpp
      estimatedCost = 0.0;
    }
 Index: arangod/Scheduler/ListenTask.cpp
---- arangod/Scheduler/ListenTask.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Scheduler/ListenTask.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Scheduler/ListenTask.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Scheduler/ListenTask.cpp	2016-12-16 20:46:53.190236000 +0100
 @@ -22,6 +22,11 @@
  /// @author Achim Brandt
  ////////////////////////////////////////////////////////////////////////////////
@@ -470,8 +470,8 @@ Index: arangod/Scheduler/ListenTask.cpp
  
  #include "GeneralServer/GeneralServerFeature.h"
 Index: arangod/Utils/Transaction.cpp
---- arangod/Utils/Transaction.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ arangod/Utils/Transaction.cpp	2016-11-25 08:42:19.687500911 +0100
+--- arangod/Utils/Transaction.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ arangod/Utils/Transaction.cpp	2016-12-16 20:46:53.190747000 +0100
 @@ -118,7 +118,7 @@
  
    // index does not support the sort condition
@@ -482,8 +482,8 @@ Index: arangod/Utils/Transaction.cpp
      estimatedCost = 0.0;
    }
 Index: etc/arangodb3/arango-dfdb.conf.in
---- etc/arangodb3/arango-dfdb.conf.in.orig	2016-11-24 19:46:41.000000000 +0100
-+++ etc/arangodb3/arango-dfdb.conf.in	2016-11-25 08:42:19.687500911 +0100
+--- etc/arangodb3/arango-dfdb.conf.in.orig	2016-12-16 11:34:00.000000000 +0100
++++ etc/arangodb3/arango-dfdb.conf.in	2016-12-16 20:46:53.190878000 +0100
 @@ -3,7 +3,7 @@
  [database]
  auto-upgrade = false
@@ -503,8 +503,8 @@ Index: etc/arangodb3/arango-dfdb.conf.in
  v8-contexts = 1
  
 Index: etc/arangodb3/arangod.conf.in
---- etc/arangodb3/arangod.conf.in.orig	2016-11-24 19:46:41.000000000 +0100
-+++ etc/arangodb3/arangod.conf.in	2016-11-25 08:42:19.697559732 +0100
+--- etc/arangodb3/arangod.conf.in.orig	2016-12-16 11:34:00.000000000 +0100
++++ etc/arangodb3/arangod.conf.in	2016-12-16 20:46:53.191012000 +0100
 @@ -5,7 +5,7 @@
  # 
  
@@ -534,8 +534,8 @@ Index: etc/arangodb3/arangod.conf.in
 \ No newline at end of file
 +[cluster]
 Index: lib/Basics/operating-system.h
---- lib/Basics/operating-system.h.orig	2016-11-24 19:46:41.000000000 +0100
-+++ lib/Basics/operating-system.h	2016-11-25 08:42:19.697559732 +0100
+--- lib/Basics/operating-system.h.orig	2016-12-16 11:34:00.000000000 +0100
++++ lib/Basics/operating-system.h	2016-12-16 20:46:53.191206000 +0100
 @@ -416,6 +416,7 @@
  
  #define TRI_GCC_THREAD_LOCAL_STORAGE 1
@@ -545,8 +545,8 @@ Index: lib/Basics/operating-system.h
  #define ARANGODB_HAVE_DOMAIN_SOCKETS 1
  #define TRI_HAVE_POSIX_MMAP 1
 Index: lib/Basics/socket-utils.h
---- lib/Basics/socket-utils.h.orig	2016-11-24 19:46:41.000000000 +0100
-+++ lib/Basics/socket-utils.h	2016-11-25 08:42:19.697559732 +0100
+--- lib/Basics/socket-utils.h.orig	2016-12-16 11:34:00.000000000 +0100
++++ lib/Basics/socket-utils.h	2016-12-16 20:46:53.191343000 +0100
 @@ -26,6 +26,11 @@
  
  #include "Basics/Common.h"
@@ -560,8 +560,8 @@ Index: lib/Basics/socket-utils.h
  #include <WinSock2.h>
  #include <WS2tcpip.h>
 Index: lib/Endpoint/EndpointIp.cpp
---- lib/Endpoint/EndpointIp.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ lib/Endpoint/EndpointIp.cpp	2016-11-25 08:42:19.697559732 +0100
+--- lib/Endpoint/EndpointIp.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ lib/Endpoint/EndpointIp.cpp	2016-12-16 20:46:53.191490000 +0100
 @@ -29,6 +29,10 @@
  
  #include "Endpoint/Endpoint.h"
@@ -573,9 +573,21 @@ Index: lib/Endpoint/EndpointIp.cpp
  using namespace arangodb;
  using namespace arangodb::basics;
  
+Index: lib/Logger/LogAppenderSyslog.cpp
+--- lib/Logger/LogAppenderSyslog.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ lib/Logger/LogAppenderSyslog.cpp	2016-12-16 21:51:27.960243000 +0100
+@@ -64,7 +64,7 @@
+   if ('0' <= facility[0] && facility[0] <= '9') {
+     value = StringUtils::int32(facility);
+   } else {
+-    CODE* ptr = reinterpret_cast<CODE*>(TRI_facilitynames);
++    CODE* ptr = static_cast<CODE*>((CODE *)TRI_facilitynames);
+ 
+     while (ptr->c_name != 0) {
+       if (strcmp(ptr->c_name, facility.c_str()) == 0) {
 Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
---- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2016-11-25 08:42:19.697559732 +0100
+--- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2016-12-16 20:46:53.191709000 +0100
 @@ -831,7 +831,7 @@
  
    try {
@@ -586,8 +598,8 @@ Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
      setErrorMessage("found invalid content-length", true);
      // reset connection
 Index: lib/Ssl/SslFeature.cpp
---- lib/Ssl/SslFeature.cpp.orig	2016-11-24 19:46:41.000000000 +0100
-+++ lib/Ssl/SslFeature.cpp	2016-11-25 08:42:19.697559732 +0100
+--- lib/Ssl/SslFeature.cpp.orig	2016-12-16 11:34:00.000000000 +0100
++++ lib/Ssl/SslFeature.cpp	2016-12-16 20:46:53.191824000 +0100
 @@ -34,10 +34,6 @@
  #include "Random/UniformCharacter.h"
  #include "Ssl/ssl-helper.h"
