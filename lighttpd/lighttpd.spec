@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      1.4.44
-Release:      20161224
+Release:      20161230
 
 #   package options
 %option       with_fsl    yes
@@ -85,8 +85,8 @@ BuildPreReq:  openssl
 PreReq:       openssl
 %endif
 %if "%{with_lua}" == "yes"
-BuildPreReq:  lua51
-PreReq:       lua51
+BuildPreReq:  lua
+PreReq:       lua
 %endif
 
 %description
@@ -117,13 +117,13 @@ PreReq:       lua51
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
 %if "%{with_lua}" == "yes"
-    export CPPFLAGS="%{l_cppflags lua51 lua51/lua .}"
+    export CPPFLAGS="%{l_cppflags lua .}"
 %else
     export CPPFLAGS="%{l_cppflags}"
 %endif
     export CXXFLAGS="%{l_cxxflags -O}"
 %if "%{with_lua}" == "yes"
-    export LDFLAGS="%{l_ldflags lua51 .} %{l_fsl_ldflags}"
+    export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
 %else
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
 %endif
