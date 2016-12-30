@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      LGPL
-Version:      0.9.51
-Release:      20160903
+Version:      0.9.52
+Release:      20161230
 
 #   package options
 %option       with_ssl  yes
@@ -77,7 +77,7 @@ PreReq:       gcrypt, gnutls
 %if "%{with_ssl}" == "yes"
     CPPFLAGS="$CPPFLAGS `pkg-config gnutls --cflags`"
     LDFLAGS="$LDFLAGS `pkg-config gnutls --libs-only-L`"
-    LIBS="$LIBS `pkg-config gnutls --libs-only-l`"
+    LIBS="$LIBS `pkg-config gnutls --libs-only-l` -liconv"
 %endif
     ./configure \
         --prefix=%{l_prefix} \
