@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base  1.1.2
+%define       V_base  2.0.5
 %define       V_snap  20161230
 
 #   package information
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog emqttd:base = {
         version   = %{V_base}
         url       = http://emqtt.io/downloads
-        regex     = emqttd-source-(__VER__)-beta
+        regex     = emqttd-[^-]+-v(__VER__)\.zip
     }
     prog emqttd:snap = {
         version   = %{V_snap}
