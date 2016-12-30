@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  1.1.2
-%define       V_snap  20160814
+%define       V_snap  20161230
 
 #   package information
 Name:         emqttd
@@ -36,13 +36,12 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20160814
+Release:      20161230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/emqttd/emqttd-%{V_snap}.tar.xz
 Source1:      emqttd.txt
 Source2:      rc.emqttd
-Patch0:       emqttd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, erlang, git
@@ -67,17 +66,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n emqttd
-    %patch -p0
 
 %build
-    #   remove empty plugin dirs
-    rm -rf plugins/emqttd_plugin_mysql
-    rm -rf plugins/emqttd_plugin_pgsql
-    rm -rf plugins/emqttd_plugin_template
-    rm -rf plugins/emqttd_recon
-
     #   build program
-    %{l_make} %{l_mflags} dist
+    %{l_make} %{l_mflags} app rel
 
 %install
     #   create installation hierarchy
@@ -93,7 +85,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/var/emqttd/data/mnesia
 
     #   install program
-    cp -rp rel/emqttd/* \
+    cp -rp _rel/emqttd/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/emqttd/
 
     #   provide wrapper scripts for executables
