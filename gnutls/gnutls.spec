@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      %{V_dist}
-Release:      20161211
+Release:      20161230
 
 #   package options
 %option       with_cxx   no
@@ -106,6 +106,8 @@ PreReq:       gcrypt, libtasn1, zlib, nettle, p11kit, libiconv, libidn
 %endif
         --disable-guile \
         --disable-tests \
+        --disable-doc \
+        --disable-gtk-doc \
         --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
