@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 1.6
-%define       V_minor 10
+%define       V_major 1.7
+%define       V_minor 1
 
 #   package information
 Name:         haproxy
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20161121
+Release:      20161230
 
 #   package options
 %option       with_fsl  yes
@@ -99,9 +99,9 @@ PreReq:       pcre
     #   build program
     target="generic"
     case "%{l_platform -t}" in
-        *-freebsd* ) target="freebsd" ;;
-        *-linux*   ) target="linux26" ;;
-        *-sunos*   ) target="solaris" ;;
+        *-freebsd* ) target="freebsd"   ;;
+        *-linux*   ) target="linux2628" ;;
+        *-sunos*   ) target="solaris"   ;;
     esac
     %{l_make} %{l_mflags} \
         TARGET=$target \
