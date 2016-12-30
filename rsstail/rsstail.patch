@@ -1,12 +1,12 @@
 Index: Makefile
---- Makefile.orig	2015-07-20 08:05:40.779470000 +0200
-+++ Makefile	2015-07-20 08:06:43.049473412 +0200
-@@ -1,15 +1,17 @@
- VERSION=2.0
+--- Makefile.orig	2016-02-28 20:46:48.532544000 +0100
++++ Makefile	2016-02-28 20:47:38.102677041 +0100
+@@ -1,8 +1,10 @@
+ VERSION=2.1
  
 -DEBUG=-g
--LDFLAGS=-liconv -lmrss $(DEBUG)
--CFLAGS=-O2 -Wall -DVERSION=\"$(VERSION)\" $(DEBUG)
+-LDFLAGS=-liconv_hook -lmrss $(DEBUG)
+-CFLAGS=-O3 -Wall -DVERSION=\"$(VERSION)\" $(DEBUG)
 +DEF=-DVERSION=\"$(VERSION)\"
 +CFLAGS=
 +CPPFLAGS=
@@ -15,12 +15,12 @@ Index: Makefile
  
  OBJS=r2t.o
  
+@@ -13,7 +15,7 @@
  all: rsstail
  
--rsstail: $(OBJS)
+ rsstail: $(OBJS)
 -	$(CC) -Wall -W $(OBJS) $(LDFLAGS) -o rsstail
-+rsstail:
-+	$(CC) $(CPPFLAGS) $(DEF) $(CFLAGS) r2t.c -o rsstail $(LDFLAGS) $(LIBS)
++	$(CC) $(CPPFLAGS) $(DEF) $(CFLAGS) $(OBJS) -o rsstail $(LDFLAGS) $(LIBS)
  
  install: rsstail
- 	cp rsstail $(DESTDIR)/usr/bin
+ 	mkdir -p $(bindir)

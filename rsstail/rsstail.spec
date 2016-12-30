@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      2.0
-Release:      20150720
+Version:      2.1
+Release:      20161230
 
 #   list of sources
 Source0:      http://www.vanheusden.com/rsstail/rsstail-%{version}.tgz
@@ -62,7 +62,7 @@ PreReq:       libmrss, libnxml, curl, libiconv
 %build
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} `pkg-config nxml mrss --cflags-only-other` `curl-config --cflags`" \
+        CFLAGS="%{l_cflags -O} `pkg-config nxml mrss --cflags-only-other` `curl-config --cflags` -DVERSION=\\\"%{version}\\\"" \
         CPPFLAGS="%{l_cppflags} `pkg-config nxml mrss --cflags-only-I`" \
         LDFLAGS="%{l_ldflags} `pkg-config nxml mrss --libs-only-other`" \
         LIBS="`pkg-config nxml mrss --libs-only-l` `curl-config --libs` -liconv"
