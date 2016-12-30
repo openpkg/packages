@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      5.2
-Release:      20150129
+Version:      5.3.2
+Release:      20161230
 
 #   list of sources
 Source0:      http://download.sourceforge.net/proguard/proguard%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     prog proguard = {
         version   = %{version}
         url       = http://sourceforge.net/projects/proguard/files/proguard/
-        regex     = (\d+\.\d+)
+        regex     = proguard(\d+\.\d+\.\d+)
     }
 
 %prep
