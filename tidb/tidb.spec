@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_tidb_opkg  1.0b2
-%define       V_tidb_base  Beta2
-%define       V_tidb_snap  20161101
+%define       V_tidb_opkg  1.0rc1
+%define       V_tidb_base  rc1
+%define       V_tidb_snap  20161230
 
 #   package information
 Name:         tidb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_tidb_opkg}
-Release:      20161101
+Release:      20161230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tidb/tidb-%{V_tidb_snap}.tar.xz
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog tidb:base = {
         version   = %{V_tidb_base}
         url       = https://github.com/pingcap/tidb/releases
-        regex     = v(__VER__(?:-alpha)?)\.tar\.gz
+        regex     = (__VER__|rc\d+)\.tar\.gz
     }
     prog tidb:snap = {
         version   = %{V_tidb_snap}
@@ -84,7 +84,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     PATH=$GOPATH/src/github.com/pingcap/goyacc:$GOPATH/src/github.com/qiuyesuifeng/golex:$PATH
     (   cd $GOPATH/src/github.com/pingcap/tidb
         %{l_make} %{l_mflags}
-        %{l_make} %{l_mflags} interpreter
         %{l_make} %{l_mflags} server
     ) || exit $?
 
@@ -102,9 +101,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/var/tidb/db/hint
 
     #   install program
-    %{l_shtool} install -c -s -m 755 \
-        src/github.com/pingcap/tidb/interpreter/interpreter \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/tidb-cli
     %{l_shtool} install -c -s -m 755 \
         src/github.com/pingcap/tidb/bin/tidb-server \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/tidb-server
