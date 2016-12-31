@@ -1,0 +1,17 @@
+##
+##  strider.cf -- StriderCD configuration
+##
+
+SERVER_NAME=http://127.0.0.1:3000
+HOST=127.0.0.1
+PORT=3000
+CONCURRENT_JOBS=1
+STRIDER_CLONE_DEST=@l_prefix@/var/strider/repo
+DB_URI=mongodb://strider:strider@127.0.0.1/strider
+SMTP_HOST=mail.example.com
+SMTP_PORT=587
+SMTP_USER=""
+SMTP_PASS=""
+SMTP_FROM="Strider <noreply@stridercd.com>"
+BODY_PARSER_LIMIT=16384
+
