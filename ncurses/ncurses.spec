@@ -72,7 +72,10 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20161225
+Release:      20161231
+
+#   package options
+%option       with_widechar  no
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -177,6 +180,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --includedir=%{l_prefix}/include/ncurses \
         --datadir=%{l_prefix}/share/ncurses \
         --mandir=%{l_prefix}/man \
+%if "%{with_widechar}" == "yes"
+        --enable-widec \
+%else
+        --disable-widec \
+%endif
         --enable-hashmap \
         --enable-safe-sprintf \
         --without-debug \
