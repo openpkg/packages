@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20160903
+Release:      20161231
 
 #   list of sources
 Source0:      http://www.apache.org/dist/hadoop/common/hadoop-%{V_dist}/hadoop-%{V_dist}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java
     prog hadoop = {
         version   = %{V_dist}
         url       = http://www.apache.org/dist/hadoop/common/
-        regex     = hadoop-(\d+\.\d+\.\d+(?:-alpha|beta|rc)?)
+        regex     = hadoop-(\d+\.\d+\.\d+)/
     }
 
 %prep
