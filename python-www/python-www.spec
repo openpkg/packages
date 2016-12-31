@@ -30,7 +30,7 @@
 %define       V_django        1.10.4
 %define       V_meld3         0.6.5
 %define       V_requests      2.12.4
-%define       V_werkzeug      0.11.11
+%define       V_werkzeug      0.11.15
 
 #   package information
 Name:         python-www
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20161214
+Release:      20161231
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
