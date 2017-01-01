@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_pkglink      0.7.9
-%define       V_pkglink_snap 20161229
+%define       V_pkglink_snap 20170101
 
 #   package information
 Name:         pkglink
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_pkglink}
-Release:      20161229
+Release:      20170101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pkglink/pkglink-%{V_pkglink}-%{V_pkglink_snap}.tar.gz
