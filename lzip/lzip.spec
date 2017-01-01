@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160702
+Release:      20170101
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{V_dist}.tar.gz
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog lzip = {
         version   = %{V_dist}
         url       = http://download.savannah.gnu.org/releases/lzip/
-        regex     = lzip-(__VER__)\.tar\.gz
+        regex     = lzip-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
