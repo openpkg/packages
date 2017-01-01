@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        MacroProcessor
 License:      GPL
-Version:      1.4.17
-Release:      20130923
+Version:      1.4.18
+Release:      20170101
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
