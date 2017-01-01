@@ -1,7 +1,7 @@
 Index: src/Makefile
---- src/Makefile.orig	2015-11-14 09:35:58.000000000 +0100
-+++ src/Makefile	2015-11-14 09:48:51.278967514 +0100
-@@ -4,7 +4,7 @@
+--- src/Makefile.orig	2017-01-01 14:22:28.000000000 +0100
++++ src/Makefile	2017-01-01 14:24:05.020642000 +0100
+@@ -7,7 +7,7 @@
      suffix := .debug
  else
      ifeq ($(debug),no)
@@ -10,22 +10,23 @@ Index: src/Makefile
          suffix := .opt
      else
          $(error debug should be either yes or no)
-@@ -19,32 +19,16 @@
- DESTDIR ?= # root dir
+@@ -30,41 +30,22 @@
+ NCURSESW_INCLUDE ?= /usr/include/ncursesw
  
  bindir := $(DESTDIR)$(PREFIX)/bin
 -sharedir := $(DESTDIR)$(PREFIX)/share/kak
 -docdir := $(DESTDIR)$(PREFIX)/share/doc/kak
+-mandir := $(DESTDIR)$(PREFIX)/share/man/man1
 +sharedir := $(DESTDIR)$(PREFIX)/share/kakoune
 +docdir := $(DESTDIR)$(PREFIX)/share/kakoune/doc
- 
--CXXFLAGS += -std=gnu++11 -g -Wall -Wno-reorder -Wno-sign-compare -pedantic
-+CXXFLAGS += -std=gnu++11 -Wno-reorder -Wno-sign-compare -Wno-deprecated-declarations
++mandir := $(DESTDIR)$(PREFIX)/man/man1
  
  os := $(shell uname)
  
 -ifeq ($(os),Darwin)
 -    LIBS += -lncurses -lboost_regex-mt
+-    CPPFLAGS += -I/usr/local/opt/ncurses/include
+-    LDFLAGS += -L/usr/local/opt/ncurses/lib
 -else ifeq ($(os),FreeBSD)
 -    LIBS += -ltinfow -lncursesw -lboost_regex
 -    CPPFLAGS += -I/usr/local/include
@@ -37,15 +38,24 @@ Index: src/Makefile
 -    CPPFLAGS += -I/usr/local/include
 -    LDFLAGS += -L/usr/local/lib
 -else ifneq (,$(findstring CYGWIN,$(os)))
+-    CPPFLAGS += -D_XOPEN_SOURCE=700
 -    LIBS += -lncursesw -lboost_regex -ldbghelp
 -else
 -    LIBS += -lncursesw -lboost_regex
--    CPPFLAGS += -I/usr/include/ncursesw
+-    CPPFLAGS += -I$(NCURSESW_INCLUDE)
 -    LDFLAGS += -rdynamic
 -endif
 +LIBS += -lncursesw -lboost_regex
 +CPPFLAGS += -I$(PREFIX)/include -I$(PREFIX)/include/ncurses
 +LDFLAGS += -L$(PREFIX)/lib
  
+ ifeq ($(static),yes)
+     LIBS += -ltinfo -lgpm
+     LDFLAGS += -static -pthread
+ endif
+ 
+-CXXFLAGS += -std=gnu++11 -g -Wall -Wno-reorder -Wno-sign-compare -Wno-address
++CXXFLAGS += -std=gnu++11 -Wno-reorder -Wno-sign-compare -Wno-address
+ 
+ all : kak
  kak : $(objects)
- 	$(CXX) $(LDFLAGS) $(CXXFLAGS) $(objects) $(LIBS) -o $@
