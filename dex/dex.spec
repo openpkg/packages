@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dex_base 2.0.0
-%define       V_dex_snap 20161230
+%define       V_dex_snap 20170101
 
 #   package information
 Name:         dex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_dex_base}
-Release:      20161230
+Release:      20170101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dex/dex-%{V_dex_snap}.tar.xz
