@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opennlp      2.0.2
-%define       V_opennlp_snap 20161003
+%define       V_opennlp_snap 20170101
 
 #   package information
 Name:         node-opennlp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_opennlp}
-Release:      20161003
+Release:      20170101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-opennlp/node-opennlp-%{V_opennlp}-%{V_opennlp_snap}.tar.xz
