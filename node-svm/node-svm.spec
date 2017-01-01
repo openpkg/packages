@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_svm      2.1.8
-%define       V_svm_snap 20161003
+%define       V_svm_snap 20170101
 
 #   package information
 Name:         node-svm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_svm}
-Release:      20161003
+Release:      20170101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-svm/node-svm-%{V_svm}-%{V_svm_snap}.tar.xz
