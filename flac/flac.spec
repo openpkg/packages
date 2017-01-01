@@ -24,18 +24,18 @@
 #   package information
 Name:         flac
 Summary:      Free Lossless Audio Codec
-URL:          http://flac.sourceforge.net/
+URL:          https://xiph.org/flac/
 Vendor:       Josh Coalson
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL/LGPL
-Version:      1.2.1
-Release:      20120808
+Version:      1.3.1
+Release:      20170101
 
 #   list of sources
-Source0:      http://download.sourceforge.net/flac/flac-%{version}.tar.gz
+Source0:      http://downloads.xiph.org/releases/flac/flac-%{version}.tar.xz
 Patch0:       flac.patch
 
 #   build information
@@ -56,8 +56,8 @@ PreReq:       vorbis-libs
 %track
     prog flac = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/flac/files/
-        regex     = flac-(__VER__)\.tar\.gz
+        url       = http://downloads.xiph.org/releases/flac/
+        regex     = flac-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -73,6 +73,7 @@ PreReq:       vorbis-libs
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --enable-ogg \
         --with-ogg=%{l_prefix} \
         --disable-shared
