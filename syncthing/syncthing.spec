@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_syncthing_base  0.14.17
+%define       V_syncthing_base  0.14.18
 %define       V_syncthing_snap  20170101
 
 #   package information
