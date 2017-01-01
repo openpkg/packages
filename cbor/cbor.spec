@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cbor      3.0.0
-%define       V_cbor_snap 20161230
+%define       V_cbor_snap 20170101
 
 #   package information
 Name:         cbor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT
 Version:      %{V_cbor}
-Release:      20161230
+Release:      20170101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cbor/cbor-%{V_cbor}-%{V_cbor_snap}.tar.gz
