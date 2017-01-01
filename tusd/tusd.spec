@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_tusd_base  0.7.0
-%define       V_tusd_snap  20161222
+%define       V_tusd_snap  20170101
 
 #   package information
 Name:         tusd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tusd_base}
-Release:      20161222
+Release:      20170101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tusd/tusd-%{V_tusd_snap}.tar.xz
