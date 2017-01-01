@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tyk_base 2.2.0.28
+%define       V_tyk_base 2.3.0.33
 %define       V_tyk_snap 20170101
 
 #   package information
