@@ -1,11 +1,11 @@
 Index: Makefile.in
---- Makefile.in.orig	2017-01-01 20:21:50.537429000 +0100
-+++ Makefile.in	2017-01-01 20:22:40.582829000 +0100
-@@ -382,7 +382,7 @@
+--- Makefile.in.orig	2017-01-02 09:30:56.643103000 +0100
++++ Makefile.in	2017-01-02 09:31:20.221453000 +0100
+@@ -397,7 +397,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
  ACLOCAL_AMFLAGS = -I m4
--SUBDIRS = doc include m4 man src examples test build objs
+-SUBDIRS = doc include m4 man src examples test build objs microbench
 +SUBDIRS = doc include m4 man src build objs
  EXTRA_DIST = \
  	COPYING.FDL \

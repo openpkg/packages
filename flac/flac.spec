@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL/LGPL
-Version:      1.3.1
-Release:      20170101
+Version:      1.3.2
+Release:      20170102
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/flac/flac-%{version}.tar.xz
