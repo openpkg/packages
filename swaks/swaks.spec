@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      20130209.0
-Release:      20130210
+Version:      20170101.0
+Release:      20170102
 
 #   list of sources
 Source0:      http://www.jetmore.org/john/code/swaks/swaks-%{version}.tar.gz
