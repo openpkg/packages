@@ -60,7 +60,7 @@
 %define       V_plugin_wpseo               4.0.2
 %define       V_plugin_wpsso               3.38.2-1
 %define       V_plugin_contactform7        4.6
-%define       V_plugin_yarpp               4.3.3
+%define       V_plugin_yarpp               4.3.6
 
 #   package information
 Name:         wordpress-plugins
