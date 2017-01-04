@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      5.3.3
-Release:      20161016
+Version:      5.3.4
+Release:      20170104
 
 #   list of sources
 Source0:      https://waterlan.home.xs4all.nl/wcd/wcd-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      https://waterlan.home.xs4all.nl/wcd/wcd-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  ncurses
-PreReq:       ncurses
+BuildPreReq:  ncurses, libiconv, gettext
+PreReq:       ncurses, libiconv, gettext
 
 %description
     WCD is another Norton Change Directory (NCD) clone for Unix -- with
@@ -66,7 +66,7 @@ PreReq:       ncurses
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
         NCFLAG="%{l_cppflags ncurses .}" \
-        NLFLAG="%{l_ldflags}"
+        NLFLAG="%{l_ldflags} -lintl -liconv"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
