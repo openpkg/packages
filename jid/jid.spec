@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_jid_base  0.7.0
+%define       V_jid_base  0.7.1
 %define       V_jid_snap  20170104
 
 #   package information
