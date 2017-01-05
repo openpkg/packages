@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      3.0.4
-Release:      20090206
+Version:      3.1
+Release:      20170105
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gperf/gperf-%{version}.tar.gz
