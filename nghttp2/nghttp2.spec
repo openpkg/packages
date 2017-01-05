@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      1.18.0
-Release:      20161227
+Version:      1.18.1
+Release:      20170105
 
 #   list of sources
 Source0:      https://github.com/tatsuhiro-t/nghttp2/releases/download/v%{version}/nghttp2-%{version}.tar.xz
@@ -75,7 +75,6 @@ PreReq:       libxml, boost
         --without-jemalloc \
         --without-spdylay \
         --without-cython \
-        --with-xml-prefix=%{l_prefix} \
         --with-boost=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
