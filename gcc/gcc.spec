@@ -169,6 +169,10 @@ PreReq:       zlib
 %endif
 
     #   configure the package
+    clocale="auto"
+    case "%{l_platform -t}" in
+        *-linux* ) clocale="generic" ;;
+    esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags}" \
@@ -196,7 +200,7 @@ PreReq:       zlib
         --disable-maintainer-mode \
         --disable-shared \
         --disable-nls \
-        --enable-clocale=generic \
+        --enable-clocale=$clocale \
         --with-pic \
 %if "%{with_java}" == "yes"
         --with-system-zlib \
