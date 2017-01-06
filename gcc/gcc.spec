@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20161222
+Release:      20170106
 
 #   package options
 %option       with_binutils  yes
@@ -179,9 +179,9 @@ PreReq:       zlib
 %endif
     CONFIG_SHELL="%{l_bash}" \
     ../configure \
+        --cache-file=./config.cache \
         --with-bugurl="http://openpkg.org/" \
         --with-pkgversion="GCC %{l_openpkg_release -F "OpenPKG-%%t"}" \
-        --cache-file=./config.cache \
         --srcdir=`pwd`/.. \
         --prefix=%{l_prefix} \
         --exec-prefix=%{l_prefix} \
@@ -196,6 +196,7 @@ PreReq:       zlib
         --disable-maintainer-mode \
         --disable-shared \
         --disable-nls \
+        --enable-clocale=generic \
         --with-pic \
 %if "%{with_java}" == "yes"
         --with-system-zlib \
@@ -207,6 +208,8 @@ PreReq:       zlib
 %endif
 %if "%{with_cxx}" == "yes"
         --with-libiconv-prefix=%{l_prefix} \
+%else
+        --without-libiconv-prefix \
 %endif
         --with-gmp=%{l_prefix} \
         --with-mpfr=%{l_prefix} \
