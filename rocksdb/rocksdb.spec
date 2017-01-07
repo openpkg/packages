@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      4.9
-Release:      20160729
+Version:      5.0.1
+Release:      20170107
 
 #   list of sources
 Source0:      https://github.com/facebook/rocksdb/archive/rocksdb-%{version}.tar.gz
@@ -63,8 +63,8 @@ PreReq:       snappy
 %build
     export CC="%{l_cc}"
     export CXX="%{l_cxx}"
-    export CFLAGS="%{l_cflags -O} %{l_cppflags}"
-    export CXXFLAGS="%{l_cxxflags -O} -std=c++14 %{l_cppflags}"
+    export CFLAGS="-I`pwd`/include %{l_cflags -O} %{l_cppflags}"
+    export CXXFLAGS="-I`pwd`/include %{l_cxxflags -O} -std=c++14 %{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     export DEBUG_LEVEL=0
     export DISABLE_JEMALLOC=1

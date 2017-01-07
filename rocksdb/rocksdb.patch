@@ -1,9 +1,9 @@
 Index: Makefile
---- Makefile.orig	2016-06-10 02:53:03.000000000 +0200
-+++ Makefile	2016-07-27 20:34:39.822152261 +0200
-@@ -138,13 +138,7 @@
- include make_config.mk
- CLEAN_FILES += make_config.mk
+--- Makefile.orig	2016-12-09 21:59:51.000000000 +0100
++++ Makefile	2016-12-10 10:52:44.152721511 +0100
+@@ -151,13 +151,7 @@
+ $(foreach path, $(missing_make_config_paths), \
+ 	$(warning Warning: $(path) dont exist))
  
 -ifneq ($(PLATFORM), IOS)
 -CFLAGS += -g
@@ -15,7 +15,7 @@ Index: Makefile
  
  ifeq ($(PLATFORM), OS_SOLARIS)
  	PLATFORM_CXXFLAGS += -D _GLIBCXX_USE_C99
-@@ -466,7 +460,7 @@
+@@ -492,7 +486,7 @@
  	analyze tools tools_lib
  
  
@@ -25,9 +25,9 @@ Index: Makefile
  static_lib: $(LIBRARY)
  
 Index: build_tools/build_detect_platform
---- build_tools/build_detect_platform.orig	2016-06-10 02:53:03.000000000 +0200
-+++ build_tools/build_detect_platform	2016-07-27 20:34:39.822152261 +0200
-@@ -240,78 +240,6 @@
+--- build_tools/build_detect_platform.orig	2016-12-09 21:59:51.000000000 +0100
++++ build_tools/build_detect_platform	2016-12-10 10:52:44.152721511 +0100
+@@ -239,89 +239,6 @@
        fi
      fi
  
@@ -79,13 +79,24 @@ Index: build_tools/build_detect_platform
 -    # Test whether numa is available
 -    $CXX $CFLAGS -x c++ - -o /dev/null -lnuma 2>/dev/null  <<EOF
 -      #include <numa.h>
--      #inlcude <numaif.h>
+-      #include <numaif.h>
 -      int main() {}
 -EOF
 -    if [ "$?" = 0 ]; then
 -        COMMON_FLAGS="$COMMON_FLAGS -DNUMA"
 -        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lnuma"
 -        JAVA_LDFLAGS="$JAVA_LDFLAGS -lnuma"
+-    fi
+-
+-    # Test whether tbb is available
+-    $CXX $CFLAGS $LDFLAGS -x c++ - -o /dev/null -ltbb 2>/dev/null  <<EOF
+-      #include <tbb/tbb.h>
+-      int main() {}
+-EOF
+-    if [ "$?" = 0 ]; then
+-        COMMON_FLAGS="$COMMON_FLAGS -DTBB"
+-        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -ltbb"
+-        JAVA_LDFLAGS="$JAVA_LDFLAGS -ltbb"
 -    fi
 -
 -    # Test whether jemalloc is available
@@ -107,20 +118,20 @@ Index: build_tools/build_detect_platform
      $CXX $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
        #include <malloc.h>
 Index: build_tools/fbcode_config.sh
---- build_tools/fbcode_config.sh.orig	2016-06-10 02:53:03.000000000 +0200
-+++ build_tools/fbcode_config.sh	2016-07-27 20:34:39.822152261 +0200
-@@ -127,7 +127,7 @@
- EXEC_LDFLAGS+=" $LIBUNWIND"
- EXEC_LDFLAGS+=" -Wl,-rpath=/usr/local/fbcode/gcc-4.9-glibc-2.20/lib"
+--- build_tools/fbcode_config.sh.orig	2016-12-09 21:59:51.000000000 +0100
++++ build_tools/fbcode_config.sh	2016-12-10 10:52:44.152721511 +0100
+@@ -138,7 +138,7 @@
+ # required by libtbb
+ EXEC_LDFLAGS+=" -ldl"
  
 -PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lgcc -lstdc++"
 +PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lstdc++"
  
- EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS"
+ EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS $TBB_LIBS"
  
 Index: port/port_posix.h
---- port/port_posix.h.orig	2016-06-10 02:53:03.000000000 +0200
-+++ port/port_posix.h	2016-07-27 20:34:39.822152261 +0200
+--- port/port_posix.h.orig	2016-12-09 21:59:51.000000000 +0100
++++ port/port_posix.h	2016-12-10 10:52:44.152721511 +0100
 @@ -27,7 +27,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -140,9 +151,9 @@ Index: port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: tools/ldb_cmd.cc
---- tools/ldb_cmd.cc.orig	2016-06-10 02:53:03.000000000 +0200
-+++ tools/ldb_cmd.cc	2016-07-27 20:34:39.822152261 +0200
-@@ -409,7 +409,7 @@
+--- tools/ldb_cmd.cc.orig	2016-12-09 21:59:51.000000000 +0100
++++ tools/ldb_cmd.cc	2016-12-10 10:52:44.152721511 +0100
+@@ -418,7 +418,7 @@
        option_map_.find(option);
    if (itr != option_map_.end()) {
      try {
@@ -151,7 +162,7 @@ Index: tools/ldb_cmd.cc
        value = strtol(itr->second.c_str(), 0, 10);
  #else
        value = std::stoi(itr->second);
-@@ -1279,7 +1279,7 @@
+@@ -1292,7 +1292,7 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -160,7 +171,7 @@ Index: tools/ldb_cmd.cc
        max_keys_ = strtol(itr->second.c_str(), 0, 10);
  #else
        max_keys_ = std::stoi(itr->second);
-@@ -2183,7 +2183,7 @@
+@@ -2197,7 +2197,7 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -170,11 +181,11 @@ Index: tools/ldb_cmd.cc
  #else
        max_keys_scanned_ = std::stoi(itr->second);
 Index: util/env_posix.cc
---- util/env_posix.cc.orig	2016-06-10 02:53:03.000000000 +0200
-+++ util/env_posix.cc	2016-07-27 20:34:39.822152261 +0200
+--- util/env_posix.cc.orig	2016-12-09 21:59:51.000000000 +0100
++++ util/env_posix.cc	2016-12-10 10:52:44.152721511 +0100
 @@ -52,6 +52,11 @@
- #include "util/thread_local.h"
  #include "util/thread_status_updater.h"
+ #include "util/threadpool_imp.h"
  
 +#if defined(OS_FREEBSD) || defined(__FreeBSD__)
 +#define fdatasync      fsync
@@ -185,9 +196,9 @@ Index: util/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: util/options_helper.cc
---- util/options_helper.cc.orig	2016-06-10 02:53:03.000000000 +0200
-+++ util/options_helper.cc	2016-07-27 20:34:39.822152261 +0200
-@@ -160,7 +160,7 @@
+--- util/options_helper.cc.orig	2016-12-09 21:59:51.000000000 +0100
++++ util/options_helper.cc	2016-12-10 10:52:44.152721511 +0100
+@@ -256,7 +256,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
    size_t endchar;
@@ -196,7 +207,7 @@ Index: util/options_helper.cc
    uint64_t num = std::stoull(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -198,7 +198,7 @@
+@@ -374,7 +374,7 @@
  
  int ParseInt(const std::string& value) {
    size_t endchar;
@@ -205,7 +216,7 @@ Index: util/options_helper.cc
    int num = std::stoi(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -220,7 +220,7 @@
+@@ -412,7 +412,7 @@
  }
  
  double ParseDouble(const std::string& value) {
@@ -214,21 +225,9 @@ Index: util/options_helper.cc
    return std::stod(value);
  #else
    return std::strtod(value.c_str(), 0);
-Index: util/string_util.h
---- util/string_util.h.orig	2016-06-10 02:53:03.000000000 +0200
-+++ util/string_util.h	2016-07-27 20:34:39.822152261 +0200
-@@ -16,7 +16,7 @@
- 
- template <typename T>
- inline std::string ToString(T value) {
--#if !(defined OS_ANDROID) && !(defined CYGWIN)
-+#if 0
-   return std::to_string(value);
- #else
-   // Andorid or cygwin doesn't support all of C++11, std::to_string() being
 Index: util/transaction_test_util.cc
---- util/transaction_test_util.cc.orig	2016-06-10 02:53:03.000000000 +0200
-+++ util/transaction_test_util.cc	2016-07-27 20:34:39.833160224 +0200
+--- util/transaction_test_util.cc.orig	2016-12-09 21:59:51.000000000 +0100
++++ util/transaction_test_util.cc	2016-12-10 10:52:44.152721511 +0100
 @@ -94,7 +94,7 @@
  
      if (s.ok()) {
@@ -247,12 +246,39 @@ Index: util/transaction_test_util.cc
        if (int_value == 0 || int_value == ULONG_MAX) {
          fprintf(stderr, "Iter returned unexpected value: %s\n",
                  value.ToString().c_str());
+Index: utilities/persistent_cache/block_cache_tier_file.h
+--- utilities/persistent_cache/block_cache_tier_file.h.orig	2016-12-09 21:59:51.000000000 +0100
++++ utilities/persistent_cache/block_cache_tier_file.h	2016-12-10 11:19:22.802640215 +0100
+@@ -23,6 +23,14 @@
+ #include "util/crc32c.h"
+ #include "util/mutexlock.h"
+ 
++#include <sstream>
++
++template <typename T> std::string my_to_string(const T& n) {
++    std::ostringstream stm;
++    stm << n;
++    return stm.str();
++}
++
+ // The io code path of persistent cache uses pipelined architecture
+ //
+ // client -> In Queue <-- BlockCacheTier --> Out Queue <-- Writer <--> Kernel
+@@ -115,7 +123,7 @@
+ 
+   // get file path
+   std::string Path() const {
+-    return dir_ + "/" + std::to_string(cache_id_) + ".rc";
++    return dir_ + "/" + my_to_string(cache_id_) + ".rc";
+   }
+   // get cache ID
+   uint32_t cacheid() const { return cache_id_; }
 Index: utilities/simulator_cache/sim_cache.cc
---- utilities/simulator_cache/sim_cache.cc.orig	2016-06-10 02:53:03.000000000 +0200
-+++ utilities/simulator_cache/sim_cache.cc	2016-07-29 21:53:40.712103350 +0200
-@@ -6,6 +6,14 @@
- #include "rocksdb/utilities/sim_cache.h"
- #include <atomic>
+--- utilities/simulator_cache/sim_cache.cc.orig	2016-12-09 21:59:51.000000000 +0100
++++ utilities/simulator_cache/sim_cache.cc	2016-12-10 10:52:44.152721511 +0100
+@@ -8,6 +8,14 @@
+ #include "port/port.h"
+ #include "util/statistics.h"
  
 +#include <sstream>
 +
@@ -265,15 +291,14 @@ Index: utilities/simulator_cache/sim_cache.cc
  namespace rocksdb {
  
  namespace {
-@@ -122,9 +130,9 @@
+@@ -134,8 +142,8 @@
  
    virtual std::string ToString() const override {
      std::string res;
--    res.append("SimCache LOOKUPs: " + std::to_string(get_lookup_counter()) +
-+    res.append("SimCache LOOKUPs: " + my_to_string(get_lookup_counter()) +
-                "\n");
+-    res.append("SimCache MISSes: " + std::to_string(get_miss_counter()) + "\n");
 -    res.append("SimCache HITs:    " + std::to_string(get_hit_counter()) + "\n");
++    res.append("SimCache MISSes: " + my_to_string(get_miss_counter()) + "\n");
 +    res.append("SimCache HITs:    " + my_to_string(get_hit_counter()) + "\n");
      char buff[100];
+     auto lookups = get_miss_counter() + get_hit_counter();
      snprintf(buff, sizeof(buff), "SimCache HITRATE: %.2f%%\n",
-              get_hit_rate() * 100);
