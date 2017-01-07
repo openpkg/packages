@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  0146
+%define       V_pl  0147
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20170106
+Release:      20170107
 
 #   package options
 %option       with_features   normal
@@ -200,6 +200,7 @@ Patch243:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0143
 Patch244:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0144
 Patch245:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0145
 Patch246:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0146
+Patch247:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0147
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
