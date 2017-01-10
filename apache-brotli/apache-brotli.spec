@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  0.3.0
-%define       V_snap  20170101
+%define       V_base  0.3.1
+%define       V_snap  20170110
 
 #   package information
 Name:         apache-brotli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_base}.%{V_snap}
-Release:      20170101
+Release:      20170110
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/apache-brotli/apache-brotli-%{V_snap}.tar.xz
