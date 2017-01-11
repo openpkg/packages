@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 5.2.0
-%define       V_dist 5.2.0
+%define       V_opkg 5.3.0
+%define       V_dist 5.3.0
 
 #   package information
 Name:         wso2is
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20161203
+Release:      20170111
 
 #   list of sources
 Source0:      http://product-dist.wso2.com/products/identity-server/%{version}/wso2is-%{version}.zip
