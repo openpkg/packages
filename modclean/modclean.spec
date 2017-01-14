@@ -41,6 +41,7 @@ Release:      20170114
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/modclean/modclean-%{V_modclean}-%{V_modclean_snap}.tar.xz
 Source1:      modclean.sh
+Patch0:       modclean.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -63,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
 
