@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_david      9.0.0
-%define       V_david_snap 20161002
+%define       V_david_snap 20170115
 
 #   package information
 Name:         david
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT
 Version:      %{V_david}
-Release:      20161002
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/david/david-%{V_david}-%{V_david_snap}.tar.gz
 Source1:      david.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -62,21 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    find . -name ".npmignore" -type f -print | xargs rm -f
-    find . -name ".travis.yml" -type f -print | xargs rm -f
-    find . -name ".npmrc" -type f -print | xargs rm -f
-    find . -name ".eslintrc" -type f -print | xargs rm -f
-    find . -name ".jshintrc" -type f -print | xargs rm -f
-    find . -name "Makefile" -type f -print | xargs rm -f
-    find . -name "README*" -type f -print | xargs rm -f
-    find . -name "readme*" -type f -print | xargs rm -f
-    find . -name "LICENCE*" -type f -print | xargs rm -f
-    find . -name "LICENSE*" -type f -print | xargs rm -f
-    find . -name "AUTHORS" -type f -print | xargs rm -f
-    find . -name "CONTRIB*" -type f -print | xargs rm -f
-    find . -name "test*" -type d -print | xargs rm -rf
-    find . -name "example*" -type d -print | xargs rm -rf
-    find . -name "script*" -type d -print | xargs rm -rf
+    %{l_prefix}/bin/node-openpkg squeeze
     rm -rf node_modules/npm/doc
     rm -rf node_modules/npm/html
     rm -rf node_modules/npm/man
@@ -88,9 +74,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE david.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/david
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/david/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/david/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
