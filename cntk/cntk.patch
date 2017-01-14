@@ -191,18 +191,6 @@ Index: Source/Math/BlockMultiplier.h
  #include <xmmintrin.h>
  #include <emmintrin.h>
  #include <tmmintrin.h>
-Index: Source/Readers/CNTKTextFormatReader/Indexer.cpp
---- Source/Readers/CNTKTextFormatReader/Indexer.cpp.orig	2016-12-26 19:55:31.000000000 +0100
-+++ Source/Readers/CNTKTextFormatReader/Indexer.cpp	2016-12-26 23:37:41.820368000 +0100
-@@ -160,7 +160,7 @@
- 
- void Indexer::AddSequenceIfIncluded(CorpusDescriptorPtr corpus, size_t sequenceId, SequenceDescriptor& sd)
- {
--    auto key = std::to_string(sequenceId);
-+    auto key = my_to_string(sequenceId);
-     if (corpus->IsIncluded(key))
-     {
-         sd.m_key.m_sequence = sequenceId;
 Index: Source/Readers/ImageReader/ImageDataDeserializer.cpp
 --- Source/Readers/ImageReader/ImageDataDeserializer.cpp.orig	2016-12-26 19:55:31.000000000 +0100
 +++ Source/Readers/ImageReader/ImageDataDeserializer.cpp	2016-12-26 23:37:41.820542000 +0100

@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      BSD-style
-Version:      20170101
-Release:      20170101
+Version:      20170114
+Release:      20170114
 
 #   package options
 %option       with_opencv  no
