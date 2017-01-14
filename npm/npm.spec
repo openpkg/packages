@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20170114
+Release:      20170115
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -109,7 +109,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         node_modules/nopt/bin/nopt.js
 
     #   reduce installation size
-    %{l_prefix}/bin/node-openpkg squeeze
+    %{l_prefix}/bin/node-openpkg squeeze "default:safe"
 
 %install
     #   create installation hierarchy
