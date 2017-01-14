@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_browserify}
-Release:      20170104
+Release:      20170114
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browserify/browserify-%{V_browserify}-%{V_browserify_snap}.tar.gz
 Source1:      browserify.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -62,6 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
+    %{l_prefix}/bin/node-openpkg squeeze
     rm -rf node_modules/browserify/node_modules/url/node_modules/punycode/vendor/requirejs/dist/fonts
 
 %install
@@ -71,9 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE browserify.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/browserify
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/browserify/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/browserify/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
