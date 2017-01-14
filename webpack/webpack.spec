@@ -44,7 +44,7 @@ Source0:      http://download.openpkg.org/components/versioned/webpack/webpack-%
 Source1:      webpack.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -64,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -72,9 +73,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE webpack.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/webpack
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/webpack/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/webpack/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
