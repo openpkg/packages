@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tslint      4.3.1
-%define       V_tslint_snap 20170106
+%define       V_tslint_snap 20170115
 
 #   package information
 Name:         tslint
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_tslint}
-Release:      20170106
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tslint/tslint-%{V_tslint}-%{V_tslint_snap}.tar.gz
 Source1:      tslint.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -61,6 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -71,9 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         $RPM_BUILD_ROOT%{l_prefix}/bin/tslint
     rm -rf node_modules/tslint/node_modules/optimist/test
     rm -rf node_modules/tslint/.tscache
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/tslint/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/tslint/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
