@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opencv      6.0.0
-%define       V_opencv_snap 20170101
+%define       V_opencv_snap 20170115
 
 #   package information
 Name:         node-opencv
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_opencv}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-opencv/node-opencv-%{V_opencv}-%{V_opencv_snap}.tar.xz
 Patch0:       node-opencv.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, npm
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, npm, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  node, OPENCV
 PreReq:       node, OPENCV
@@ -75,23 +75,8 @@ PreReq:       node, OPENCV
     rm -f [A-Z]*
     rm -f appveyor.yml binding.gyp* index.html js_code_style.xml native_code_style.xml publish-binaries.md
     rm -rf examples smoke src test utils vagrant
-    find node_modules -name test -type d -print | xargs rm -rf
-    find node_modules -name example -type d -print | xargs rm -rf
-    find node_modules -name examples -type d -print | xargs rm -rf
-    find node_modules -name ChangeLog -type f -print | xargs rm -f
-    find node_modules -name CHANGELOG.md -type f -print | xargs rm -f
-    find node_modules -name README.md -type f -print | xargs rm -f
-    find node_modules -name README.markdown -type f -print | xargs rm -f
-    find node_modules -name Readme.md -type f -print | xargs rm -f
-    find node_modules -name .npmignore -type f -print | xargs rm -f
-    find node_modules -name .travis.yml -type f -print | xargs rm -f
-    find node_modules -name LICENSE -type f -print | xargs rm -f
-    find node_modules -name LICENSE.txt -type f -print | xargs rm -f
-    find node_modules -name LICENCE -type f -print | xargs rm -f
-    find node_modules -name License -type f -print | xargs rm -f
-    find node_modules -name AUTHORS -type f -print | xargs rm -f
-    find node_modules -name CONTRIBUTING.md -type f -print | xargs rm -f
     find node_modules -name "*.orig" -type f -print | xargs rm -f
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     #   create installation hierarchy
