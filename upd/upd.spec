@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_upd}
-Release:      20170101
+Release:      20170114
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/upd/upd-%{V_upd}-%{V_upd_snap}.tar.gz
 Source1:      upd.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, modclean
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -63,18 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    find . -name ".npmignore" -print | xargs rm -f
-    find . -name ".travis.yml" -print | xargs rm -f
-    find . -name "Makefile" -print | xargs rm -f
-    find . -name "History*" -print | xargs rm -f
-    find . -name "Readme*" -print | xargs rm -f
-    find . -name "ReadMe*" -print | xargs rm -f
-    find . -name "README*" -print | xargs rm -f
-    find . -name "*LICENSE*" -print | xargs rm -f
-    find . -name "CHANGELOG*" -print | xargs rm -f
-    find . -name "GNU*" -print | xargs rm -f
-    find . -name "CNAME*" -print | xargs rm -f
-    find . -name "test" -type d -print | xargs rm -rf
+    modclean -p . -n default:safe,default:caution -r -P
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
