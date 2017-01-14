@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_browsersync}
-Release:      20170106
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browsersync/browsersync-%{V_browsersync}-%{V_browsersync_snap}.tar.xz
 Source1:      browsersync.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node, npm
 
 %description
@@ -61,19 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, npm
     %setup -q -c
 
 %build
-    #   remove useless files
-    find . -name ".npmignore" -print | xargs rm -f
-    find . -name ".travis.yml" -print | xargs rm -f
-    find . -name "Makefile" -print | xargs rm -f
-    find . -name "History*" -print | xargs rm -f
-    find . -name "readme*" -print | xargs rm -f
-    find . -name "Readme*" -print | xargs rm -f
-    find . -name "ReadMe*" -print | xargs rm -f
-    find . -name "README*" -print | xargs rm -f
-    find . -name "*LICENSE*" -print | xargs rm -f
-    find . -name "CHANGELOG*" -print | xargs rm -f
-    find . -name "CNAME*" -print | xargs rm -f
-    find . -name "test" -type d -print | xargs rm -rf
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -82,9 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, npm
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE browsersync.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/browser-sync
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/browsersync/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/browsersync/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
