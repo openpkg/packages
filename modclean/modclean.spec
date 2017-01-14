@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      MIT
 Version:      %{V_modclean}
-Release:      20170114
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/modclean/modclean-%{V_modclean}-%{V_modclean_snap}.tar.xz

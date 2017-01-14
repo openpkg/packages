@@ -1,6 +1,28 @@
+Index: node_modules/modclean-patterns-default/patterns.json
+--- node_modules/modclean-patterns-default/patterns.json.orig	2017-01-11 16:08:55.000000000 +0100
++++ node_modules/modclean-patterns-default/patterns.json	2017-01-15 00:17:30.949821000 +0100
+@@ -46,6 +46,8 @@
+             "draft-02",
+             "draft-03",
+             "draft-04",
++            "eslint.json",
++            "jshint.json",
+             ".eslintrc",
+             ".jamignore",
+             ".jscsrc",
+@@ -88,6 +90,9 @@
+             "desktop.ini",
+             "npm-debug.log",
+             "wercker.yml",
++            "gruntfile.js",
++            "gulpfile.js",
++            "Makefile",
+             ".flowconfig"
+         ],
+         
 Index: node_modules/modclean/bin/modclean.js
 --- node_modules/modclean/bin/modclean.js.orig	2017-01-12 18:42:09.000000000 +0100
-+++ node_modules/modclean/bin/modclean.js	2017-01-14 12:45:19.175504000 +0100
++++ node_modules/modclean/bin/modclean.js	2017-01-15 00:15:45.888736000 +0100
 @@ -3,7 +3,6 @@
  
  const chalk    = require('chalk');
