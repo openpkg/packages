@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_uglifyjs}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/uglifyjs/uglifyjs-%{V_uglifyjs}-%{V_uglifyjs_snap}.tar.gz
 Source1:      uglifyjs.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, discount, w3m
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg, discount, w3m
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -65,6 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         mkd2html README.md
         HOME=`pwd` w3m -dump README.html >uglifyjs.1
     ) || exit $?
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -76,8 +77,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         $RPM_BUILD_ROOT%{l_prefix}/bin/uglifyjs
     %{l_shtool} install -c -m 644 \
         node_modules/uglify-js/uglifyjs.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
-    cp -rp node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/uglifyjs/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/uglifyjs/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
