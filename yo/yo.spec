@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_yo}
-Release:      20170101
+Release:      20170114
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yeoman/yo-%{V_yo}-%{V_yo_snap}.tar.gz
 Source1:      yo.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -62,6 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %build
     mv  "node_modules/twig/docs/release checklist.md" \
         "node_modules/twig/docs/release-checklist.md"
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -70,14 +71,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE yo.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/yo
-    find . -name "attributes_test" -type d -print | xargs rm -rf
-    find . -name "tests" -type d -print | xargs rm -rf
-    find . -name "examples" -type d -print | xargs rm -rf
-    find . -name "readme.md" -type f -print | xargs rm -f
-    find . -name "README.md" -type f -print | xargs rm -f
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/yo/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/yo/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
