@@ -50,7 +50,7 @@ Source4:      http://nodejs.org/download/release/v%{V_node0}/node-v%{V_node0}-he
 Patch0:       npm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
+BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101, node, python
 
 %description
@@ -107,9 +107,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         node_modules/semver/bin/semver \
         node_modules/which/bin/which \
         node_modules/nopt/bin/nopt.js
-
-    #   reduce installation size
-    %{l_prefix}/bin/node-openpkg squeeze "default:safe"
 
 %install
     #   create installation hierarchy
