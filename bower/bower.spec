@@ -36,14 +36,14 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_bower}
-Release:      20170101
+Release:      20170114
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
 Source1:      bower.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node, git
 
 %description
@@ -68,6 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     %setup -q -c
 
 %build
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -76,9 +77,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE bower.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/bower
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/bower/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/bower/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
