@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_chalk}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/chalk/chalk-%{V_chalk}-%{V_chalk_snap}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -59,22 +59,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    find . -name test            -type d -print | xargs rm -rf
-    find . -name example         -type d -print | xargs rm -rf
-    find . -name license         -type f -print | xargs rm -f
-    find . -name LICENSE         -type f -print | xargs rm -f
-    find . -name readme.md       -type f -print | xargs rm -f
-    find . -name readme.markdown -type f -print | xargs rm -f
-    find . -name README          -type f -print | xargs rm -f
-    find . -name .travis.yml     -type f -print | xargs rm -f
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/chalk
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/chalk/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/chalk/
     ( echo "#!/bin/sh"
       echo "NODE_PATH=%{l_prefix}/lib/chalk; export NODE_PATH"
       echo "exec %{l_prefix}/lib/chalk/chalk-cli/cli.js \${1+\"\$@\"}"
