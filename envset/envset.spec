@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_envset      0.9.0
-%define       V_envset_snap 20170101
+%define       V_envset_snap 20170115
 
 #   package information
 Name:         envset
@@ -36,15 +36,15 @@ Class:        PLUS
 Group:        Shell
 License:      MIT
 Version:      %{V_envset}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/envset/envset-%{V_envset}-%{V_envset_snap}.tar.xz
 Source1:      envset.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, node, git
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     envset(1) runs another program with a custom environment according
@@ -63,13 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
 
 %build
     rm -rf "node_modules/gextend/.coverage"
-    find . -name .travis.yml -print | xargs rm -f
-    find . -name .npmignore -print | xargs rm -f
-    find . -name .gitmodules -print | xargs rm -f
-    find . -name LICENSE -print | xargs rm -f
-    find . -name LICENSE.md -print | xargs rm -f
-    find . -name LICENSE.txt -print | xargs rm -f
-    find . -name README.md -print | xargs rm -f
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -78,9 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE envset.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/envset
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/envset/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/envset/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
