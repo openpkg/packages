@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_watch}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/watch/watch-%{V_watch}-%{V_watch_snap}.tar.gz
 Source1:      watch.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node, git
 
 %description
@@ -66,6 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     %setup -q -c
 
 %build
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -74,9 +75,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE watch.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/watch
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/watch/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/watch/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
