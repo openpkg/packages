@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20170113
+Release:      20170114
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -50,7 +50,7 @@ Source4:      http://nodejs.org/download/release/v%{V_node0}/node-v%{V_node0}-he
 Patch0:       npm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node, python
 
 %description
@@ -108,6 +108,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         node_modules/which/bin/which \
         node_modules/nopt/bin/nopt.js
 
+    #   reduce installation size
+    %{l_prefix}/bin/node-openpkg squeeze
+
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -142,22 +145,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     rm -rf test
     rm -rf doc
     rm -rf html
-    find . -name test -type d -print | xargs rm -rf
-    find . -name example -type d -print | xargs rm -rf
-    find . -name examples -type d -print | xargs rm -rf
-    find . -name ChangeLog -type f -print | xargs rm -f
-    find . -name CHANGELOG.md -type f -print | xargs rm -f
-    find . -name README.md -type f -print | xargs rm -f
-    find . -name README.markdown -type f -print | xargs rm -f
-    find . -name Readme.md -type f -print | xargs rm -f
-    find . -name .npmignore -type f -print | xargs rm -f
-    find . -name .travis.yml -type f -print | xargs rm -f
-    find . -name LICENSE -type f -print | xargs rm -f
-    find . -name LICENSE.txt -type f -print | xargs rm -f
-    find . -name LICENCE -type f -print | xargs rm -f
-    find . -name License -type f -print | xargs rm -f
-    find . -name AUTHORS -type f -print | xargs rm -f
-    find . -name CONTRIBUTING.md -type f -print | xargs rm -f
+    rm -f AUTHORS CHANGELOG.md CONTRIBUTING.md LICENSE README.md
     rm -f node_modules/columnify/node_modules/.bin/strip-ansi
     rm -f node_modules/request/node_modules/har-validator/node_modules/chalk/node_modules/.bin/strip-ansi
     cp -rp * \
