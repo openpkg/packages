@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20170101
+Release:      20170114
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pm2/pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
@@ -45,7 +45,7 @@ Source2:      pm2.c
 Source3:      rc.pm2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -74,29 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_cc} %{l_cflags} %{l_ldflags} -o pm2 pm2.c
 
     #   remove useless content
-    rm -rf \
-        node_modules/pm2/node_modules/coffee-script/node_modules/mkdirp/test \
-        node_modules/pm2/node_modules/cron/tests \
-        node_modules/pm2/node_modules/pidusage/tests \
-        node_modules/pm2/node_modules/cli-table/test \
-        node_modules/pm2/node_modules/chokidar/node_modules/recursive-readdir/test \
-        node_modules/pm2/node_modules/pm2-interface/example \
-        node_modules/pm2/node_modules/pm2-multimeter/example \
-        node_modules/pm2/node_modules/pm2-multimeter/node_modules/charm/example \
-        node_modules/pm2/node_modules/babel/test \
-        node_modules/pm2/examples \
-        node_modules/pm2/test
-    find . -name ".npmignore" -print | xargs rm -f
-    find . -name ".travis.yml" -print | xargs rm -f
-    find . -name "Makefile" -print | xargs rm -f
-    find . -name "History*" -print | xargs rm -f
-    find . -name "Readme*" -print | xargs rm -f
-    find . -name "ReadMe*" -print | xargs rm -f
-    find . -name "README*" -print | xargs rm -f
-    find . -name "*LICENSE*" -print | xargs rm -f
-    find . -name "CHANGELOG*" -print | xargs rm -f
-    find . -name "GNU*" -print | xargs rm -f
-    find . -name "CNAME*" -print | xargs rm -f
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     #   create installation hierarchy
@@ -109,9 +87,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         $RPM_BUILD_ROOT%{l_prefix}/var/pm2/run
 
     #   install program parts
-    cp -rp \
-        node_modules/pm2/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/pm2/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/node/pkg/pm2/
 
     #   install setuid wrapper script
     %{l_shtool} install -c -m 755 \
