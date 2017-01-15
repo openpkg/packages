@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mqtt}
-Release:      20170107
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mqtt/mqtt-%{V_mqtt}-%{V_mqtt_snap}.tar.xz
 Source1:      mqtt.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -60,21 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    find . -name ".npmignore" -print | xargs rm -f
-    find . -name ".travis.yml" -print | xargs rm -f
-    find . -name ".jshint.rc" -print | xargs rm -f
-    find . -name "Makefile" -print | xargs rm -f
-    find . -name "History*" -print | xargs rm -f
-    find . -name "readme*" -print | xargs rm -f
-    find . -name "Readme*" -print | xargs rm -f
-    find . -name "ReadMe*" -print | xargs rm -f
-    find . -name "README*" -print | xargs rm -f
-    find . -name "*LICENSE*" -print | xargs rm -f
-    find . -name "CHANGELOG*" -print | xargs rm -f
-    find . -name "GNU*" -print | xargs rm -f
-    find . -name "CNAME*" -print | xargs rm -f
-    find . -name "test" -type d -print | xargs rm -rf
-    find . -name "examples" -type d -print | xargs rm -rf
+    %{l_prefix}/bin/node-openpkg squeeze "default:safe"
     rm -rf node_modules/help-me/fixture/shortnames
 
 %install
@@ -84,9 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE mqtt.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/mqtt
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mqtt/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/mqtt/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
