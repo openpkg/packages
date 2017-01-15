@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Network
 License:      MIT
 Version:      %{V_http_server}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/http-server/http-server-%{V_http_server}-%{V_http_server_snap}.tar.gz
 Source1:      http-server.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node, git
 
 %description
@@ -63,15 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     %setup -q -c
 
 %build
-    find . -name ".npmignore" -print | xargs rm -f
-    find . -name ".travis.yml" -print | xargs rm -f
-    find . -name "Readme*" -print | xargs rm -f
-    find . -name "ReadMe*" -print | xargs rm -f
-    find . -name "README*" -print | xargs rm -f
-    find . -name "*LICENSE*" -print | xargs rm -f
-    find . -name "CHANGELOG*" -print | xargs rm -f
-    find . -name "test" -type d -print | xargs rm -rf
-    find . -name "example" -type d -print | xargs rm -rf
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -80,9 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE http-server.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/http-server
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/http-server/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/http-server/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
