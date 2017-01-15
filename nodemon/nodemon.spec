@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_nodemon      1.11.0
-%define       V_nodemon_snap 20170101
+%define       V_nodemon_snap 20170115
 
 #   package information
 Name:         nodemon
