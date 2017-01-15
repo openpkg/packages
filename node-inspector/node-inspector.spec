@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_inspector      0.12.7
-%define       V_inspector_snap 20160304
+%define       V_inspector      0.12.8
+%define       V_inspector_snap 20170101
 
 #   package information
 Name:         node-inspector
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_inspector}
-Release:      20160304
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-inspector/node-inspector-%{V_inspector}-%{V_inspector_snap}.tar.gz
@@ -44,7 +44,7 @@ Source1:      node-inspector.sh
 Source2:      node-debugger.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -69,6 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
             npm run-script install
         ) || exit $?
     done
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -80,9 +81,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE node-debugger.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/node-debugger
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node-inspector/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/node-inspector/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
