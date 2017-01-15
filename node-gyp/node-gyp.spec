@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_node_gyp}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-gyp/node-gyp-%{V_node_gyp}-%{V_node_gyp_snap}.tar.gz
 Source1:      node-gyp.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node, python
 
 %description
@@ -67,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         -e 's;/bin/bash;%{l_bash};g' \
         -e 's;exec python;exec %{l_prefix}/bin/python;g' \
         node_modules/node-gyp/gyp/gyp
+    %{l_prefix}/bin/node-openpkg squeeze "default:safe"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -75,9 +76,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE node-gyp.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/node-gyp
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node-gyp/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/node-gyp/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
