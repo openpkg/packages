@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_upd      1.1.18
-%define       V_upd_snap 20170101
+%define       V_upd_snap 20170115
 
 #   package information
 Name:         upd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_upd}
-Release:      20170114
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/upd/upd-%{V_upd}-%{V_upd_snap}.tar.gz
@@ -63,7 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    %{l_prefix}/bin/node-openpkg squeeze
+    #   contained NPM is very sensible about its files, so this does not work.
+    #   %{l_prefix}/bin/node-openpkg squeeze "default:safe"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
