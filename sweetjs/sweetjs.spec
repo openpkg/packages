@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_sweetjs}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sweetjs/sweetjs-%{V_sweetjs}-%{V_sweetjs_snap}.tar.gz
 Source1:      sjs.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -62,22 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    find . -name example -type d -print | xargs rm -rf
-    find . -name test -type d -print | xargs rm -rf
-    find . -name .npmignore -type f -print | xargs rm -f
-    find . -name LICENCE -type f -print | xargs rm -f
-    find . -name LICENSE -type f -print | xargs rm -f
-    find . -name LICENSE.txt -type f -print | xargs rm -f
-    find . -name LICENSE.md -type f -print | xargs rm -f
-    find . -name license.md -type f -print | xargs rm -f
-    find . -name license -type f -print | xargs rm -f
-    find . -name CHANGELOG.md -type f -print | xargs rm -f
-    find . -name README -type f -print | xargs rm -f
-    find . -name README.md -type f -print | xargs rm -f
-    find . -name README.markdown -type f -print | xargs rm -f
-    find . -name readme.md -type f -print | xargs rm -f
-    find . -name .travis.yml -type f -print | xargs rm -f
-    find . -name .jshintrc -type f -print | xargs rm -f
+    %{l_prefix}/bin/node-openpkg squeeze
     rm -rf node_modules/sweet.js/doc
     rm -rf node_modules/sweet.js/_site
 
@@ -88,7 +73,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE sjs.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sjs
-    cp -rp node_modules/* $RPM_BUILD_ROOT%{l_prefix}/lib/sweetjs/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/sweetjs/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
