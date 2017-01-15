@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mosca}
-Release:      20170101
+Release:      20170115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosca/mosca-%{V_mosca}-%{V_mosca_snap}.tar.gz
@@ -46,7 +46,7 @@ Source3:      rc.mosca
 Patch0:       mosca.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, node, npm
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node, node-openpkg, npm
 PreReq:       OpenPKG, openpkg >= 20160101, node, x509, redis
 BuildPreReq:  zmq
 PreReq:       zmq
@@ -79,19 +79,6 @@ PreReq:       zmq
     rm -rf node_modules/zmq/windows
 
     #   remove more unneccessary files
-    find . -name "test*" -type d -print | xargs rm -rf
-    find . -name "example*" -type d -print | xargs rm -rf
-    find . -name ".bin" -type d -print | xargs rm -rf
-    find . -name ".jshintrc" -type f -print | xargs rm -f
-    find . -name ".npmignore" -type f -print | xargs rm -f
-    find . -name ".travis.yml" -type f -print | xargs rm -f
-    find . -name "README*" -type f -print | xargs rm -f
-    find . -name "History*" -type f -print | xargs rm -f
-    find . -name "HISTORY*" -type f -print | xargs rm -f
-    find . -name "CHANGELOG*" -type f -print | xargs rm -f
-    find . -name "LICENSE*" -type f -print | xargs rm -f
-
-    #   remove more unneccessary files
     rm -f node_modules/mosca/CONTRIBUTING.md
     rm -f node_modules/mosca/Docker*
 
@@ -105,6 +92,9 @@ PreReq:       zmq
         ) || exit $?
     done
 
+    #   remove more unneccessary files
+    %{l_prefix}/bin/node-openpkg squeeze
+
 %install
     #   create installation directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -116,13 +106,12 @@ PreReq:       zmq
         $RPM_BUILD_ROOT%{l_prefix}/var/mosca/log
 
     #   install program files
-    cp -rp \
-        node_modules/mosca/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mosca/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/mosca/
 
     #   provide wrapper
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/mosca/bin/mosca \${1+\"\$@\"}"
+      echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/mosca/mosca/bin/mosca \${1+\"\$@\"}"
     ) >mosca
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         mosca $RPM_BUILD_ROOT%{l_prefix}/sbin/mosca
