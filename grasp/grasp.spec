@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_version  0.2.1
-%define       V_date     20150102
+%define       V_version  0.5.0
+%define       V_date     20170115
 
 #   package information
 Name:         grasp
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        ShellUtils
 License:      MIT
 Version:      %{V_version}
-Release:      20150102
+Release:      20170115
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/grasp/grasp-%{V_version}-%{V_date}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/grasp/grasp-%{V_version}-%{V_date}.tar.xz
 Source1:      grasp.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -64,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
+    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -72,11 +73,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE grasp.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/grasp
-    cp -rp \
-        node_modules/grasp/bin \
-        node_modules/grasp/lib \
-        node_modules/grasp/node_modules \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/grasp/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/grasp/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
