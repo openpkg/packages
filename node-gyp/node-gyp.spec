@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_node_gyp      3.4.0
-%define       V_node_gyp_snap 20170101
+%define       V_node_gyp      3.5.0
+%define       V_node_gyp_snap 20170115
 
 #   package information
 Name:         node-gyp
