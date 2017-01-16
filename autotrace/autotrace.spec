@@ -62,12 +62,19 @@ PreReq:       imagemagick, zlib, png
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's|Magick-config|MagickWand-config|g' \
+        -e '/$PSTOEDIT_CONFIG/s|--version|--modversion|' \
+        -e 's|$PSTOEDIT_CONFIG $pstoedit_args|pkg-config pstoedit|' \
+        -e '/^PSTOEDIT_CONFIG=/s|=.*$|=pkg-config|' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags ImageMagick-7 .}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-magick \
         --with-pstoedit \
         --with-pstoedit-prefix=%{l_prefix} \
         --disable-shared
