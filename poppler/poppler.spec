@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      0.50.0
-Release:      20161216
+Version:      0.51.0
+Release:      20170116
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.xz
