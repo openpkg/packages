@@ -32,10 +32,11 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      0.31.1
-Release:      20101219
+Release:      20170116
 
 #   list of sources
 Source0:      http://download.sourceforge.net/autotrace/autotrace-%{version}.tar.gz
+Patch0:       autotrace.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pstoedit
@@ -58,6 +59,7 @@ PreReq:       imagemagick, zlib, png
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
