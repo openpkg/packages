@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170115
+Release:      20170117
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{V_typescript}-%{V_typescript_snap}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    %{l_prefix}/bin/node-openpkg squeeze "default:safe"
+    %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
