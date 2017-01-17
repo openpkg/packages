@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PD
 Version:      0
-Release:      20170114
+Release:      20170117
 
 #   list of sources
 Source0:      node-openpkg.sh

@@ -11,11 +11,11 @@ cmd="$1"; shift
 case "$cmd" in
     squeeze )
         #   reduce files
-        level="default:safe,default:caution"
-        if [ ".$1" != . ]; then
-            level="$1"
+        args="-p . -r -P -n default:safe,default:caution"
+        if [ $# -gt 0 ]; then
+            args="$args $@"
         fi
-        @l_prefix@/bin/modclean -p . -n "$level" -r -P
+        eval @l_prefix@/bin/modclean $args
         ;;
     install )
         #   install files
