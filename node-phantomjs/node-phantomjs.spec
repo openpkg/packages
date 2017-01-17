@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170115
+Release:      20170117
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-phantomjs/node-phantomjs-%{V_phantomjs}-%{V_phantomjs_snap}.tar.gz
@@ -78,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, phantomjs
         node_modules/phantomjs-server/lib/index.js
 
     #   remove unecessary files
-    %{l_prefix}/bin/node-openpkg squeeze "default:safe"
+    %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
     #   create installation directory
