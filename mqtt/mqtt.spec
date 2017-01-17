@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mqtt}
-Release:      20170115
+Release:      20170117
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mqtt/mqtt-%{V_mqtt}-%{V_mqtt_snap}.tar.xz
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    %{l_prefix}/bin/node-openpkg squeeze "default:safe"
+    %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
     rm -rf node_modules/help-me/fixture/shortnames
 
 %install
