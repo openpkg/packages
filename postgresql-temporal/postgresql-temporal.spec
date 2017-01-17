@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.1.0
-Release:      20160617
+Version:      1.1.1
+Release:      20170117
 
 #   list of sources
 Source0:      https://github.com/arkhipov/temporal_tables/archive/v%{version}.tar.gz
