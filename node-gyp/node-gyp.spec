@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_node_gyp}
-Release:      20170115
+Release:      20170117
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-gyp/node-gyp-%{V_node_gyp}-%{V_node_gyp_snap}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         -e 's;/bin/bash;%{l_bash};g' \
         -e 's;exec python;exec %{l_prefix}/bin/python;g' \
         node_modules/node-gyp/gyp/gyp
-    %{l_prefix}/bin/node-openpkg squeeze "default:safe"
+    %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
