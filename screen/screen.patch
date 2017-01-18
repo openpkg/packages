@@ -1,6 +1,6 @@
 Index: attacher.c
---- attacher.c.orig	2016-06-19 21:41:03.000000000 +0200
-+++ attacher.c	2016-06-20 08:44:29.993821967 +0200
+--- attacher.c.orig	2017-01-17 20:28:29.361404481 +0100
++++ attacher.c	2017-01-18 13:03:46.295949000 +0100
 @@ -721,7 +721,7 @@
    printf("\n");
  
@@ -24,8 +24,8 @@ Index: attacher.c
          }
        if (pid == -1)
 Index: configure
---- configure.orig	2016-06-19 22:12:54.000000000 +0200
-+++ configure	2016-06-20 08:44:29.993821967 +0200
+--- configure.orig	2017-01-17 20:29:21.885664935 +0100
++++ configure	2017-01-18 13:03:46.296845000 +0100
 @@ -5020,7 +5020,8 @@
  
  main()
@@ -90,8 +90,8 @@ Index: configure
  #include <utmp.h>
  #endif
 Index: os.h
---- os.h.orig	2016-06-19 21:41:03.000000000 +0200
-+++ os.h	2016-06-20 08:47:36.964031938 +0200
+--- os.h.orig	2017-01-17 20:28:29.389404620 +0100
++++ os.h	2017-01-18 13:03:46.296998000 +0100
 @@ -252,7 +252,9 @@
  #if defined(UTMPOK) || defined(BUGGYGETLOGIN)
  # if defined(SVR4) && !defined(DGUX) && !defined(__hpux) && !defined(linux)
@@ -111,8 +111,8 @@ Index: os.h
  #define MAXLOGINLEN	256
  
 Index: osdef.h.in
---- osdef.h.in.orig	2016-06-19 21:41:03.000000000 +0200
-+++ osdef.h.in	2016-06-20 08:44:29.993821967 +0200
+--- osdef.h.in.orig	2017-01-17 20:28:29.389404620 +0100
++++ osdef.h.in	2017-01-18 13:03:46.297112000 +0100
 @@ -111,7 +111,7 @@
  extern int   setpgid __P((int, int));
  extern int   tcsetpgrp __P((int, int));
@@ -123,8 +123,8 @@ Index: osdef.h.in
  extern int   kill __P((int, int));
  
 Index: pty.c
---- pty.c.orig	2016-06-19 21:41:03.000000000 +0200
-+++ pty.c	2016-06-20 08:50:55.894006628 +0200
+--- pty.c.orig	2017-01-17 20:28:29.393404640 +0100
++++ pty.c	2017-01-18 13:03:46.297241000 +0100
 @@ -57,6 +57,11 @@
  # include <sys/sysmacros.h>
  #endif /* sgi */
@@ -138,8 +138,8 @@ Index: pty.c
  
  /*
 Index: resize.c
---- resize.c.orig	2016-06-19 21:41:03.000000000 +0200
-+++ resize.c	2016-06-20 08:44:29.993821967 +0200
+--- resize.c.orig	2017-01-17 20:28:29.393404640 +0100
++++ resize.c	2017-01-18 13:03:46.297430000 +0100
 @@ -683,6 +683,17 @@
        he = MAXWIDTH;
      }
@@ -159,20 +159,20 @@ Index: resize.c
      {
        debug("ChangeWindowSize: No change.\n");
 Index: screen.c
---- screen.c.orig	2016-06-19 21:41:03.000000000 +0200
-+++ screen.c	2016-06-20 08:44:29.993821967 +0200
-@@ -2280,7 +2280,7 @@
+--- screen.c.orig	2017-01-17 20:28:29.397404660 +0100
++++ screen.c	2017-01-18 13:04:55.218656000 +0100
+@@ -2222,7 +2222,7 @@
+   pn2 = pn = p + padlen;
    r = winmsg_numrend;
-   while (p >= buf)
-     {
--      if (r && *p != 127 && p - buf == winmsg_rendpos[r - 1])
-+      if (r && p - buf == winmsg_rendpos[r - 1])
- 	{
- 	  winmsg_rendpos[--r] = pn - buf;
- 	  continue;
+   while (p >= buf) {
+-    if (r && *p != 127 && p - buf == winmsg_rendpos[r - 1]) {
++    if (r && p - buf == winmsg_rendpos[r - 1]) {
+       winmsg_rendpos[--r] = pn - buf;
+       continue;
+     }
 Index: termcap.c
---- termcap.c.orig	2016-06-19 21:41:03.000000000 +0200
-+++ termcap.c	2016-06-20 08:44:30.003917175 +0200
+--- termcap.c.orig	2017-01-17 20:28:29.397404660 +0100
++++ termcap.c	2017-01-18 13:03:46.298037000 +0100
 @@ -360,11 +360,7 @@
    if (D_CG0)
      {
@@ -187,8 +187,8 @@ Index: termcap.c
          D_CE0 = "\033(B";
        D_AC = 0;
 Index: terminfo/checktc.c
---- terminfo/checktc.c.orig	2014-04-25 21:08:40.000000000 +0200
-+++ terminfo/checktc.c	2016-06-20 08:44:30.003917175 +0200
+--- terminfo/checktc.c.orig	2017-01-17 20:27:18.977055464 +0100
++++ terminfo/checktc.c	2017-01-18 13:03:46.298168000 +0100
 @@ -171,6 +171,7 @@
    fflush(stdout);
  }
@@ -206,8 +206,8 @@ Index: terminfo/checktc.c
  void CCPutStr(s, x, y)
  char *s;
 Index: utmp.c
---- utmp.c.orig	2016-06-19 21:41:03.000000000 +0200
-+++ utmp.c	2016-06-20 08:49:52.774094949 +0200
+--- utmp.c.orig	2017-01-17 20:28:29.397404660 +0100
++++ utmp.c	2017-01-18 13:03:46.298363000 +0100
 @@ -26,6 +26,7 @@
   ****************************************************************
   */
