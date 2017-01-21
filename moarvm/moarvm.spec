@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2016.12
-%define       V_dist  2016.12
+%define       V_opkg  2017.01
+%define       V_dist  2017.01
 
 #   package information
 Name:         moarvm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20161217
+Release:      20170121
 
 #   list of sources
 Source0:      http://moarvm.com/releases/MoarVM-%{V_dist}.tar.gz
