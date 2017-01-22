@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      3.40
-Release:      20160921
+Release:      20170122
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/reposurgeon/reposurgeon-%{version}.tar.xz
@@ -65,7 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 \
         -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python;' \
-        reposurgeon $RPM_BUILD_ROOT%{l_prefix}/bin/
+        repocutter repodiffer repomapper reposurgeon repotool \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
