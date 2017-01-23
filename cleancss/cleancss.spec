@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cleancss      3.4.23
-%define       V_cleancss_snap 20170101
+%define       V_cleancss      4.0.0
+%define       V_cleancss_snap 20170123
 
 #   package information
 Name:         cleancss
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_cleancss}
-Release:      20170115
+Release:      20170123
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cleancss/cleancss-%{V_cleancss}-%{V_cleancss_snap}.tar.gz
