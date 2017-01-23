@@ -64,9 +64,9 @@ Index: aspell6-de-alt-2.1-1/configure
  echo "DESTDIR = $DESTDIR" >> Makefile
  echo "dictdir = $dictdir" >> Makefile
  echo "datadir = $datadir" >> Makefile
-Index: aspell6-en-2016.11.20-0/configure
---- aspell6-en-2016.11.20-0/configure.orig	2004-08-10 11:01:33 +0200
-+++ aspell6-en-2016.11.20-0/configure	2010-01-29 20:12:00 +0100
+Index: aspell6-en-2017.01.22-0/configure
+--- aspell6-en-2017.01.22-0/configure.orig	2004-08-10 11:01:33 +0200
++++ aspell6-en-2017.01.22-0/configure	2010-01-29 20:12:00 +0100
 @@ -66,9 +66,9 @@
  
  #echo $ASPELL
