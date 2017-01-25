@@ -59,7 +59,7 @@
 %define       V_plugin_metaslider          3.4.1
 %define       V_plugin_wpseo               4.1
 %define       V_plugin_wpsso               3.39.2-1
-%define       V_plugin_contactform7        4.6
+%define       V_plugin_contactform7        4.6.1
 %define       V_plugin_yarpp               4.3.6
 
 #   package information
