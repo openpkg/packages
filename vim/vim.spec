@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  0222
+%define       V_pl  0237
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20170122
+Release:      20170125
 
 #   package options
 %option       with_features   normal
@@ -276,6 +276,21 @@ Patch319:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0219
 Patch320:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0220
 Patch321:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0221
 Patch322:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0222
+Patch323:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0223
+Patch324:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0224
+Patch325:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0225
+Patch326:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0226
+Patch327:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0227
+Patch328:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0228
+Patch329:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0229
+Patch330:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0230
+Patch331:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0231
+Patch332:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0232
+Patch333:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0233
+Patch334:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0234
+Patch335:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0235
+Patch336:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0236
+Patch337:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0237
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
