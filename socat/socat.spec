@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  1.7.3
-%define       V_minor  1
+%define       V_minor  2
 
 #   package information
 Name:         socat
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160202
+Release:      20170125
 
 #   package options
 %option       with_readline yes
@@ -44,7 +44,6 @@ Release:      20160202
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{V_major}.%{V_minor}.tar.bz2
-Patch0:       socat.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -74,7 +73,6 @@ PreReq:       openssl
 
 %prep
     %setup -q -n socat-%{V_major}.%{V_minor}
-    %patch -p0
 
 %build
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
