@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    1.0.0rc3
-%define       V_release rc3
-%define       V_dist    20160716
+%define       V_opkg    1.0.0rc4
+%define       V_release rc4
+%define       V_dist    20170127
 
 #   package information
 Name:         caffe
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160716
+Release:      20170127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/caffe/caffe-%{V_dist}.tar.xz
@@ -46,8 +46,8 @@ Patch0:       caffe.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, openblas, libexecinfo
-PreReq:       gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, openblas, libexecinfo
+BuildPreReq:  gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, openblas, libexecinfo, hdf
+PreReq:       gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, openblas, libexecinfo, hdf
 
 %description
     Caffe is a deep learning framework made with expression, speed, and
@@ -91,9 +91,11 @@ PreReq:       gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, open
         -DUSE_OPENCV=ON \
         -DUSE_LEVELDB=ON \
         -DUSE_LMDB=ON \
+        -DUSE_HDF5=ON \
+        -DHDF5_ROOT=%{l_prefix} \
         -DBLAS=Open \
         ..
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     (   cd build

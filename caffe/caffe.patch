@@ -1,6 +1,6 @@
 Index: cmake/ConfigGen.cmake
---- cmake/ConfigGen.cmake.orig	2016-05-26 18:19:53.000000000 +0200
-+++ cmake/ConfigGen.cmake	2016-05-27 00:45:23.501493706 +0200
+--- cmake/ConfigGen.cmake.orig	2016-08-05 19:21:08.000000000 +0200
++++ cmake/ConfigGen.cmake	2016-08-05 19:24:02.862849927 +0200
 @@ -85,7 +85,6 @@
  
    # Add targets to the build-tree export set
@@ -10,8 +10,8 @@ Index: cmake/ConfigGen.cmake
    # ---[ Configure install-tree CaffeConfig.cmake file ]---
  
 Index: cmake/Dependencies.cmake
---- cmake/Dependencies.cmake.orig	2016-05-26 18:19:53.000000000 +0200
-+++ cmake/Dependencies.cmake	2016-05-27 00:46:12.371413556 +0200
+--- cmake/Dependencies.cmake.orig	2016-08-05 19:21:08.000000000 +0200
++++ cmake/Dependencies.cmake	2016-08-05 19:25:20.592149740 +0200
 @@ -13,7 +13,7 @@
  # ---[ Google-glog
  include("cmake/External/glog.cmake")
@@ -21,9 +21,21 @@ Index: cmake/Dependencies.cmake
  
  # ---[ Google-gflags
  include("cmake/External/gflags.cmake")
+@@ -24,9 +24,11 @@
+ include(cmake/ProtoBuf.cmake)
+ 
+ # ---[ HDF5
++if(USE_HDF5)
+ find_package(HDF5 COMPONENTS HL REQUIRED)
+ include_directories(SYSTEM ${HDF5_INCLUDE_DIRS} ${HDF5_HL_INCLUDE_DIR})
+ list(APPEND Caffe_LINKER_LIBS ${HDF5_LIBRARIES} ${HDF5_HL_LIBRARIES})
++endif()
+ 
+ # ---[ LMDB
+ if(USE_LMDB)
 Index: cmake/External/glog.cmake
---- cmake/External/glog.cmake.orig	2016-05-26 18:19:53.000000000 +0200
-+++ cmake/External/glog.cmake	2016-05-27 00:45:23.501493706 +0200
+--- cmake/External/glog.cmake.orig	2016-08-05 19:21:08.000000000 +0200
++++ cmake/External/glog.cmake	2016-08-05 19:24:02.862849927 +0200
 @@ -45,7 +45,7 @@
  
      set(GLOG_FOUND TRUE)
@@ -34,8 +46,8 @@ Index: cmake/External/glog.cmake
      set(GLOG_EXTERNAL TRUE)
  
 Index: cmake/Summary.cmake
---- cmake/Summary.cmake.orig	2016-05-26 18:19:53.000000000 +0200
-+++ cmake/Summary.cmake	2016-05-27 00:45:23.501493706 +0200
+--- cmake/Summary.cmake.orig	2016-08-05 19:21:08.000000000 +0200
++++ cmake/Summary.cmake	2016-08-05 19:24:02.862849927 +0200
 @@ -61,17 +61,6 @@
  #   caffe_extract_caffe_version()
  function(caffe_extract_caffe_version)
