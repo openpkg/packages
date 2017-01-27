@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libevent     2.0.22
+%define       V_libevent     2.1.8
 %define       V_libeventxx   1.0.1
 
 #   package information
@@ -36,11 +36,10 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_libevent}
-Release:      20150111
+Release:      20170127
 
 #   list of sources
 Source0:      https://github.com/libevent/libevent/archive/release-%{V_libevent}-stable.tar.gz
-Patch0:       libevent.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, automake, autoconf, libtool
@@ -60,7 +59,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n libevent-release-%{V_libevent}-stable
-    %patch -p0
 
 %build
     sh autogen.sh
