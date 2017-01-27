@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      2.1.2
-Release:      20161027
+Version:      2.1.3
+Release:      20170127
 
 #   list of sources
 Source0:      http://download.osgeo.org/gdal/%{version}/gdal-%{version}.tar.xz
