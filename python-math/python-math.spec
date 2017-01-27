@@ -37,15 +37,15 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20161217
+Release:      20170127
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/numpy-%{V_numpy}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/Theano-%{V_theano}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, gcc, gcc::with_fortran = yes
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}, gcc, gcc::with_fortran = yes
 BuildPreReq:  openblas
 PreReq:       openblas
 
@@ -77,7 +77,7 @@ PreReq:       openblas
         echo "include_dirs = %{l_prefix}/include"
         echo "runtime_library_dirs = %{l_prefix}/lib"
         echo "search_static_first = true"
-        echo "extra_link_args = -lm"
+        echo "extra_link_args = -lgfortran -lquadmath -lm"
         echo "openblas_libs = openblas"
       ) >site.cfg
       %{l_prefix}/bin/python \
