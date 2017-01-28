@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT
 Version:      %{V_yarn}
-Release:      20170122
+Release:      20170128
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yarn/yarn-%{V_yarn}-%{V_yarn_snap}.tar.gz
@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    %{l_prefix}/bin/node-openpkg squeeze -I "**/*license*.js"
+    #   %{l_prefix}/bin/node-openpkg squeeze -I "**/*license*.js"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
