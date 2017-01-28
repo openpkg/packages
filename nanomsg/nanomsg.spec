@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      0.8
-Release:      20160320
+Version:      1.0.0
+Release:      20170128
 
 #   list of sources
-Source0:      https://github.com/nanomsg/nanomsg/releases/download/%{version}-beta/nanomsg-%{version}-beta.tar.gz
+Source0:      https://github.com/nanomsg/nanomsg/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -61,27 +61,28 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog nanomsg = {
         version   = %{version}
         url       = https://github.com/nanomsg/nanomsg/releases
-        regex     = nanomsg-(__VER__)-beta\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n nanomsg-%{version}-beta
+    %setup -q -n nanomsg-%{version}
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --enable-nanocat \
-        --disable-debug \
-        --disable-doc \
-        --disable-shared
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DNN_STATIC_LIB=ON \
+        .
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/include/nanomsg
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
