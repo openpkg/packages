@@ -1,0 +1,14 @@
+[
+    {
+        "id": "sample",
+        "execute-command": "@l_prefix@/libexec/webhook/sample.sh",
+        "command-working-directory": "@l_prefix@/libexec/webhook",
+        "include-command-output-in-response": true,
+        "response-headers": [ { "name": "Access-Control-Allow-Origin", "value": "*" } ],
+        "pass-arguments-to-command": [
+              { "source": "header", "name": "X-Sample-Header" },
+              { "source": "url", "name": "foo" },
+              { "source": "payload", "name": "foo.bar" }
+        ]
+    }
+]
