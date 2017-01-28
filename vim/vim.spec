@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  0249
+%define       V_pl  0250
 
 #   package information
 Name:         vim
@@ -303,6 +303,7 @@ Patch346:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0246
 Patch347:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0247
 Patch348:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0248
 Patch349:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0249
+Patch350:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0250
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
