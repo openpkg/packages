@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         7
 %define       V_comp         7
-%define       V_snap         20170122
+%define       V_snap         20170129
 
 #   package information
 Name:         gcc7
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20170123
+Release:      20170130
 
 #   package options
 %option       with_binutils  yes
