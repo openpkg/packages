@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_telegraf_base  1.2.0
-%define       V_telegraf_snap  20170125
+%define       V_telegraf_base  1.2.1
+%define       V_telegraf_snap  20170201
 
 #   package information
 Name:         telegraf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_telegraf_base}
-Release:      20170125
+Release:      20170201
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/telegraf/telegraf-%{V_telegraf_snap}.tar.xz
