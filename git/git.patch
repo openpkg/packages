@@ -1,6 +1,6 @@
 Index: Documentation/Makefile
---- Documentation/Makefile.orig	2016-11-29 22:06:51.000000000 +0100
-+++ Documentation/Makefile	2016-11-30 08:44:06.597490430 +0100
+--- Documentation/Makefile.orig	2017-02-02 22:54:13.000000000 +0100
++++ Documentation/Makefile	2017-02-03 21:25:29.062178000 +0100
 @@ -117,11 +117,11 @@
  
  MAKEINFO = makeinfo
@@ -16,8 +16,8 @@ Index: Documentation/Makefile
  
  -include ../config.mak.autogen
 Index: Makefile
---- Makefile.orig	2016-11-29 22:06:51.000000000 +0100
-+++ Makefile	2016-11-30 08:44:06.597490430 +0100
+--- Makefile.orig	2017-02-02 22:54:13.000000000 +0100
++++ Makefile	2017-02-03 21:25:29.062719000 +0100
 @@ -428,12 +428,12 @@
  bindir = $(prefix)/$(bindir_relative)
  mandir = $(prefix)/share/man
@@ -47,7 +47,7 @@ Index: Makefile
  	endif
  	ifdef NEEDS_SSL_WITH_CURL
  		CURL_LIBCURL += -lssl
-@@ -2364,6 +2364,12 @@
+@@ -2377,6 +2377,12 @@
  	$(INSTALL) $(ALL_PROGRAMS) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(install_bindir_programs) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -61,8 +61,8 @@ Index: Makefile
  	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
  	$(INSTALL) -m 644 mergetools/* '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
 Index: builtin/index-pack.c
---- builtin/index-pack.c.orig	2016-11-29 22:06:51.000000000 +0100
-+++ builtin/index-pack.c	2016-11-30 08:44:06.597490430 +0100
+--- builtin/index-pack.c.orig	2017-02-02 22:54:13.000000000 +0100
++++ builtin/index-pack.c	2017-02-03 21:25:29.063114000 +0100
 @@ -186,6 +186,9 @@
  #define work_lock()
  #define work_unlock()
@@ -74,8 +74,8 @@ Index: builtin/index-pack.c
  #define deepest_delta_unlock()
  
 Index: config.mak.in
---- config.mak.in.orig	2016-11-29 22:06:51.000000000 +0100
-+++ config.mak.in	2016-11-30 08:44:06.597490430 +0100
+--- config.mak.in.orig	2017-02-02 22:54:13.000000000 +0100
++++ config.mak.in	2017-02-03 21:25:29.063275000 +0100
 @@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -89,8 +89,8 @@ Index: config.mak.in
  docdir = @docdir@
  
 Index: perl/Makefile.PL
---- perl/Makefile.PL.orig	2016-11-29 22:06:51.000000000 +0100
-+++ perl/Makefile.PL	2016-11-30 08:44:06.597490430 +0100
+--- perl/Makefile.PL.orig	2017-02-02 22:54:13.000000000 +0100
++++ perl/Makefile.PL	2017-02-03 21:25:29.063437000 +0100
 @@ -58,5 +58,6 @@
  	PM		=> \%pm,
  	PM_FILTER	=> qq[\$(PERL) -pe "s<\\Q++LOCALEDIR++\\E><$localedir>"],
@@ -100,19 +100,19 @@ Index: perl/Makefile.PL
 +	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3'
  );
 Index: sha1_file.c
---- sha1_file.c.orig	2016-11-30 08:44:06.597490000 +0100
-+++ sha1_file.c	2016-11-30 08:44:57.197914437 +0100
-@@ -26,6 +26,7 @@
- #include "mru.h"
+--- sha1_file.c.orig	2017-02-03 21:25:29.064395000 +0100
++++ sha1_file.c	2017-02-03 21:39:54.681668000 +0100
+@@ -27,6 +27,7 @@
  #include "list.h"
  #include "mergesort.h"
+ #include "quote.h"
 +#include <sys/resource.h>
  
  #ifndef O_NOATIME
  #if defined(__linux__) && (defined(__i386__) || defined(__PPC__))
 Index: templates/Makefile
---- templates/Makefile.orig	2016-11-29 22:06:51.000000000 +0100
-+++ templates/Makefile	2016-11-30 08:44:06.608148209 +0100
+--- templates/Makefile.orig	2017-02-02 22:54:13.000000000 +0100
++++ templates/Makefile	2017-02-03 21:25:29.064849000 +0100
 @@ -8,7 +8,7 @@
  TAR ?= tar
  RM ?= rm -f
