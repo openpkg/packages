@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2011-08-07 19:49:02.000000000 +0200
-+++ configure	2015-06-24 20:41:55.954025853 +0200
-@@ -4682,10 +4682,7 @@
+--- configure.orig	2017-01-02 00:02:55.000000000 +0100
++++ configure	2017-02-03 21:40:16.614954000 +0100
+@@ -4954,10 +4954,7 @@
  if $ac_preproc_ok; then :
  
  else
@@ -14,9 +14,9 @@ Index: configure
  
  ac_ext=c
 Index: libcharset/configure
---- libcharset/configure.orig	2011-08-07 19:49:19.000000000 +0200
-+++ libcharset/configure	2015-06-24 20:41:55.963976280 +0200
-@@ -3120,10 +3120,7 @@
+--- libcharset/configure.orig	2017-01-02 00:03:38.000000000 +0100
++++ libcharset/configure	2017-02-03 21:40:16.616948000 +0100
+@@ -3148,10 +3148,7 @@
  if $ac_preproc_ok; then :
  
  else
@@ -29,8 +29,8 @@ Index: libcharset/configure
  
  ac_ext=c
 Index: src/Makefile.in
---- src/Makefile.in.orig	2011-06-04 19:05:58.000000000 +0200
-+++ src/Makefile.in	2015-06-24 20:41:55.963976280 +0200
+--- src/Makefile.in.orig	2016-12-04 18:12:21.000000000 +0100
++++ src/Makefile.in	2017-02-03 21:40:16.617170000 +0100
 @@ -111,11 +111,7 @@
  # ../lib/libiconv.la entirely.
  install : all force
@@ -45,17 +45,13 @@ Index: src/Makefile.in
  install-strip : force
  	case '$(INSTALL_PROGRAM)' in \
 Index: srclib/stdio.in.h
---- srclib/stdio.in.h.orig	2011-08-07 15:42:06.000000000 +0200
-+++ srclib/stdio.in.h	2015-06-24 20:42:54.573961348 +0200
-@@ -691,11 +691,6 @@
- _GL_CXXALIAS_SYS (gets, char *, (char *s));
- #  undef gets
- # endif
--_GL_CXXALIASWARN (gets);
--/* It is very rare that the developer ever has full control of stdin,
--   so any use of gets warrants an unconditional warning.  Assume it is
--   always declared, since it is required by C89.  */
+--- srclib/stdio.in.h.orig	2017-01-02 00:02:22.000000000 +0100
++++ srclib/stdio.in.h	2017-02-03 21:41:32.897475000 +0100
+@@ -744,7 +744,6 @@
+    removed it.  */
+ #undef gets
+ #if HAVE_RAW_DECL_GETS && !defined __cplusplus
 -_GL_WARN_ON_USE (gets, "gets is a security hole - use fgets instead");
  #endif
  
- 
+ #if @GNULIB_OBSTACK_PRINTF@ || @GNULIB_OBSTACK_PRINTF_POSIX@
