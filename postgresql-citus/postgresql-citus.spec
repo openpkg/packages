@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      6.0.1
-Release:      20161129
+Release:      20170203
 
 #   list of sources
 Source0:      https://github.com/citusdata/citus/archive/v%{version}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       postgresql
     prog postgresql-citus = {
         version   = %{version}
         url       = https://github.com/citusdata/citus/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
