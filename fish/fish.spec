@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      2.4.0
-Release:      20161108
+Version:      2.5.0
+Release:      20170203
 
 #   list of sources
 Source0:      http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
@@ -57,10 +57,12 @@ PreReq:       libexecinfo
     }
 
 %prep
-    %setup -q
+    %setup -q -n fish-shell-%{version}
     %patch -p0
 
 %build
+    aclocal
+    autoconf
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
