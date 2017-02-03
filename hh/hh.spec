@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      Apache
-Version:      1.19
-Release:      20160305
+Version:      1.22
+Release:      20170203
 
 #   list of sources
 Source0:      https://github.com/dvorka/hstr/releases/download/%{version}/hh-%{version}-src.tgz
