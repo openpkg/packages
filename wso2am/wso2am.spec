@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.0
-%define       V_dist 2.0.0
+%define       V_opkg 2.1.0
+%define       V_dist 2.1.0
 
 #   package information
 Name:         wso2am
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20161203
+Release:      20170206
 
 #   list of sources
 Source0:      http://product-dist.wso2.com/products/api-manager/%{version}/wso2am-%{version}.zip
