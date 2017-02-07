@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      GPL
-Version:      2.27
-Release:      20161207
+Version:      2.28
+Release:      20170207
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
