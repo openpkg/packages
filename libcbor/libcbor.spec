@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT
-Version:      0.4.0
-Release:      20160307
+Version:      0.5.0
+Release:      20170207
 
 #   list of sources
 Source0:      https://github.com/PJK/libcbor/archive/v%{version}.tar.gz
@@ -68,7 +68,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCUSTOM_ALLOC=false \
         ..
     %{l_make} %{l_mflags}
 

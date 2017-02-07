@@ -1,13 +1,13 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2015-12-25 20:23:35.000000000 +0100
-+++ CMakeLists.txt	2016-02-27 19:12:02.482564154 +0100
-@@ -53,11 +53,11 @@
- include(CPack)
+--- CMakeLists.txt.orig	2017-02-06 07:46:13.179760000 +0100
++++ CMakeLists.txt	2017-02-07 22:54:58.272719000 +0100
+@@ -72,11 +72,11 @@
+     set(CBOR_RESTRICT_SPECIFIER "restrict")
  
- set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0 -Wall -pedantic -g -ggdb -DDEBUG=true")
--set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -pedantic -DNDEBUG")
-+set(CMAKE_C_FLAGS_RELEASE "-O2 -DNDEBUG")
- set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=c99")
+     set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0 -Wall -pedantic -g -ggdb -DDEBUG=true")
+-    set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -pedantic -DNDEBUG")
++    set(CMAKE_C_FLAGS_RELEASE "-O2 -DNDEBUG")
+ endif()
  
  set(CMAKE_EXE_LINKER_FLAGS_DEBUG "-g")
 -set(CMAKE_EXE_LINKER_FLAGS_RELEASE "-flto")
@@ -15,15 +15,18 @@ Index: CMakeLists.txt
  
  
  include(CheckTypeSize)
-@@ -100,5 +100,3 @@
- include_directories(${PROJECT_BINARY_DIR})
+@@ -122,8 +122,3 @@
  
  subdirs(src)
--subdirs(test)
+ 
+-if (WITH_TESTS)
+-    subdirs(test)
+-endif (WITH_TESTS)
+-
 -subdirs(examples)
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2016-02-27 19:12:02.482564000 +0100
-+++ src/CMakeLists.txt	2016-02-27 19:12:22.432576097 +0100
+--- src/CMakeLists.txt.orig	2017-02-06 07:46:13.180024000 +0100
++++ src/CMakeLists.txt	2017-02-07 22:55:26.806695000 +0100
 @@ -12,15 +12,12 @@
  endif()
  
@@ -36,8 +39,8 @@ Index: src/CMakeLists.txt
  
  #http://www.cmake.org/Wiki/CMake:Install_Commands
  
--install(TARGETS cbor cbor_shared
+-install(TARGETS cbor  cbor_shared
 +install(TARGETS cbor
- 	ARCHIVE DESTINATION lib
- 	LIBRARY DESTINATION lib
+ 	ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+ 	LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
  	RUNTIME DESTINATION bin)
