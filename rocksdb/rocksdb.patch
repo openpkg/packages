@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2016-12-09 21:59:51.000000000 +0100
-+++ Makefile	2016-12-10 10:52:44.152721511 +0100
-@@ -151,13 +151,7 @@
+--- Makefile.orig	2017-02-03 01:40:34.000000000 +0100
++++ Makefile	2017-02-07 23:03:32.072686000 +0100
+@@ -154,13 +154,7 @@
  $(foreach path, $(missing_make_config_paths), \
  	$(warning Warning: $(path) dont exist))
  
@@ -15,7 +15,7 @@ Index: Makefile
  
  ifeq ($(PLATFORM), OS_SOLARIS)
  	PLATFORM_CXXFLAGS += -D _GLIBCXX_USE_C99
-@@ -492,7 +486,7 @@
+@@ -528,7 +522,7 @@
  	analyze tools tools_lib
  
  
@@ -25,8 +25,8 @@ Index: Makefile
  static_lib: $(LIBRARY)
  
 Index: build_tools/build_detect_platform
---- build_tools/build_detect_platform.orig	2016-12-09 21:59:51.000000000 +0100
-+++ build_tools/build_detect_platform	2016-12-10 10:52:44.152721511 +0100
+--- build_tools/build_detect_platform.orig	2017-02-03 01:40:34.000000000 +0100
++++ build_tools/build_detect_platform	2017-02-07 23:03:32.072879000 +0100
 @@ -239,89 +239,6 @@
        fi
      fi
@@ -118,8 +118,8 @@ Index: build_tools/build_detect_platform
      $CXX $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
        #include <malloc.h>
 Index: build_tools/fbcode_config.sh
---- build_tools/fbcode_config.sh.orig	2016-12-09 21:59:51.000000000 +0100
-+++ build_tools/fbcode_config.sh	2016-12-10 10:52:44.152721511 +0100
+--- build_tools/fbcode_config.sh.orig	2017-02-03 01:40:34.000000000 +0100
++++ build_tools/fbcode_config.sh	2017-02-07 23:03:32.073019000 +0100
 @@ -138,7 +138,7 @@
  # required by libtbb
  EXEC_LDFLAGS+=" -ldl"
@@ -130,8 +130,8 @@ Index: build_tools/fbcode_config.sh
  EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS $TBB_LIBS"
  
 Index: port/port_posix.h
---- port/port_posix.h.orig	2016-12-09 21:59:51.000000000 +0100
-+++ port/port_posix.h	2016-12-10 10:52:44.152721511 +0100
+--- port/port_posix.h.orig	2017-02-03 01:40:34.000000000 +0100
++++ port/port_posix.h	2017-02-07 23:03:32.073166000 +0100
 @@ -27,7 +27,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -151,9 +151,9 @@ Index: port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: tools/ldb_cmd.cc
---- tools/ldb_cmd.cc.orig	2016-12-09 21:59:51.000000000 +0100
-+++ tools/ldb_cmd.cc	2016-12-10 10:52:44.152721511 +0100
-@@ -418,7 +418,7 @@
+--- tools/ldb_cmd.cc.orig	2017-02-03 01:40:34.000000000 +0100
++++ tools/ldb_cmd.cc	2017-02-07 23:03:32.073571000 +0100
+@@ -423,7 +423,7 @@
        option_map_.find(option);
    if (itr != option_map_.end()) {
      try {
@@ -162,7 +162,7 @@ Index: tools/ldb_cmd.cc
        value = strtol(itr->second.c_str(), 0, 10);
  #else
        value = std::stoi(itr->second);
-@@ -1292,7 +1292,7 @@
+@@ -1299,7 +1299,7 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -171,7 +171,7 @@ Index: tools/ldb_cmd.cc
        max_keys_ = strtol(itr->second.c_str(), 0, 10);
  #else
        max_keys_ = std::stoi(itr->second);
-@@ -2197,7 +2197,7 @@
+@@ -2212,7 +2212,7 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -181,9 +181,9 @@ Index: tools/ldb_cmd.cc
  #else
        max_keys_scanned_ = std::stoi(itr->second);
 Index: util/env_posix.cc
---- util/env_posix.cc.orig	2016-12-09 21:59:51.000000000 +0100
-+++ util/env_posix.cc	2016-12-10 10:52:44.152721511 +0100
-@@ -52,6 +52,11 @@
+--- util/env_posix.cc.orig	2017-02-03 01:40:34.000000000 +0100
++++ util/env_posix.cc	2017-02-07 23:03:32.073777000 +0100
+@@ -53,6 +53,11 @@
  #include "util/thread_status_updater.h"
  #include "util/threadpool_imp.h"
  
@@ -196,9 +196,9 @@ Index: util/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: util/options_helper.cc
---- util/options_helper.cc.orig	2016-12-09 21:59:51.000000000 +0100
-+++ util/options_helper.cc	2016-12-10 10:52:44.152721511 +0100
-@@ -256,7 +256,7 @@
+--- util/options_helper.cc.orig	2017-02-03 01:40:34.000000000 +0100
++++ util/options_helper.cc	2017-02-07 23:03:32.074061000 +0100
+@@ -259,7 +259,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
    size_t endchar;
@@ -207,7 +207,7 @@ Index: util/options_helper.cc
    uint64_t num = std::stoull(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -374,7 +374,7 @@
+@@ -377,7 +377,7 @@
  
  int ParseInt(const std::string& value) {
    size_t endchar;
@@ -216,7 +216,7 @@ Index: util/options_helper.cc
    int num = std::stoi(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -412,7 +412,7 @@
+@@ -415,7 +415,7 @@
  }
  
  double ParseDouble(const std::string& value) {
@@ -226,8 +226,8 @@ Index: util/options_helper.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: util/transaction_test_util.cc
---- util/transaction_test_util.cc.orig	2016-12-09 21:59:51.000000000 +0100
-+++ util/transaction_test_util.cc	2016-12-10 10:52:44.152721511 +0100
+--- util/transaction_test_util.cc.orig	2017-02-03 01:40:34.000000000 +0100
++++ util/transaction_test_util.cc	2017-02-07 23:03:32.074203000 +0100
 @@ -94,7 +94,7 @@
  
      if (s.ok()) {
@@ -247,8 +247,8 @@ Index: util/transaction_test_util.cc
          fprintf(stderr, "Iter returned unexpected value: %s\n",
                  value.ToString().c_str());
 Index: utilities/persistent_cache/block_cache_tier_file.h
---- utilities/persistent_cache/block_cache_tier_file.h.orig	2016-12-09 21:59:51.000000000 +0100
-+++ utilities/persistent_cache/block_cache_tier_file.h	2016-12-10 11:19:22.802640215 +0100
+--- utilities/persistent_cache/block_cache_tier_file.h.orig	2017-02-03 01:40:34.000000000 +0100
++++ utilities/persistent_cache/block_cache_tier_file.h	2017-02-07 23:03:32.074378000 +0100
 @@ -23,6 +23,14 @@
  #include "util/crc32c.h"
  #include "util/mutexlock.h"
@@ -274,8 +274,8 @@ Index: utilities/persistent_cache/block_cache_tier_file.h
    // get cache ID
    uint32_t cacheid() const { return cache_id_; }
 Index: utilities/simulator_cache/sim_cache.cc
---- utilities/simulator_cache/sim_cache.cc.orig	2016-12-09 21:59:51.000000000 +0100
-+++ utilities/simulator_cache/sim_cache.cc	2016-12-10 10:52:44.152721511 +0100
+--- utilities/simulator_cache/sim_cache.cc.orig	2017-02-03 01:40:34.000000000 +0100
++++ utilities/simulator_cache/sim_cache.cc	2017-02-07 23:04:08.285936000 +0100
 @@ -8,6 +8,14 @@
  #include "port/port.h"
  #include "util/statistics.h"
@@ -291,7 +291,7 @@ Index: utilities/simulator_cache/sim_cache.cc
  namespace rocksdb {
  
  namespace {
-@@ -134,8 +142,8 @@
+@@ -136,8 +144,8 @@
  
    virtual std::string ToString() const override {
      std::string res;
@@ -299,6 +299,6 @@ Index: utilities/simulator_cache/sim_cache.cc
 -    res.append("SimCache HITs:    " + std::to_string(get_hit_counter()) + "\n");
 +    res.append("SimCache MISSes: " + my_to_string(get_miss_counter()) + "\n");
 +    res.append("SimCache HITs:    " + my_to_string(get_hit_counter()) + "\n");
-     char buff[100];
+     char buff[350];
      auto lookups = get_miss_counter() + get_hit_counter();
      snprintf(buff, sizeof(buff), "SimCache HITRATE: %.2f%%\n",
