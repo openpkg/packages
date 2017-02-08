@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2016-04-27 13:03:36.000000000 +0200
-+++ configure	2016-04-27 19:05:34.464858287 +0200
-@@ -4585,9 +4585,9 @@
+--- configure.orig	2017-02-08 05:48:44.000000000 +0100
++++ configure	2017-02-08 20:26:56.567795000 +0100
+@@ -4647,9 +4647,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -13,7 +13,7 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -5741,9 +5741,9 @@
+@@ -5803,9 +5803,9 @@
    CXXFLAGS=$ac_save_CXXFLAGS
  elif test $ac_cv_prog_cxx_g = yes; then
    if test "$GXX" = yes; then
@@ -25,7 +25,7 @@ Index: configure
    fi
  else
    if test "$GXX" = yes; then
-@@ -6318,9 +6318,9 @@
+@@ -6380,9 +6380,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -37,7 +37,7 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -6935,7 +6935,7 @@
+@@ -6997,7 +6997,7 @@
  NO_STRICT_ALIASING_CFLAGS=""
  NO_FLOAT_EQUAL_CFLAGS=""
  NO_BAD_FUNCTION_CAST_CFLAGS=""
@@ -47,27 +47,27 @@ Index: configure
  
  
 Index: src/Makefile.in
---- src/Makefile.in.orig	2016-04-27 13:03:40.000000000 +0200
-+++ src/Makefile.in	2016-04-27 19:04:13.875232440 +0200
-@@ -530,8 +530,9 @@
+--- src/Makefile.in.orig	2017-02-08 05:48:48.000000000 +0100
++++ src/Makefile.in	2017-02-08 20:33:37.521450000 +0100
+@@ -553,8 +553,9 @@
  
  nodist_EXTRA_groonga_SOURCES = $(NONEXISTENT_CXX_SOURCE)
  groonga_CFLAGS = $(AM_CFLAGS) $(LIBEDIT_CFLAGS)
 -groonga_LDADD = \
 +groonga_LDADD = -static \
  	$(top_builddir)/lib/libgroonga.la	\
-+	$(top_builddir)/vendor/onigmo-source/libonig.la \
++	$(top_builddir)/vendor/onigmo-source/libonigmo.la \
  	$(LIBEDIT_LIBS)				\
  	$(MESSAGE_PACK_LIBS)
  
-@@ -539,16 +540,18 @@
+@@ -562,16 +563,18 @@
  	grnslap.c
  
  nodist_EXTRA_grnslap_SOURCES = $(NONEXISTENT_CXX_SOURCE)
 -grnslap_LDADD = \
 +grnslap_LDADD = -static \
  	$(top_builddir)/lib/libgroonga.la	\
-+	$(top_builddir)/vendor/onigmo-source/libonig.la \
++	$(top_builddir)/vendor/onigmo-source/libonigmo.la \
  	$(MESSAGE_PACK_LIBS)
  
  groonga_benchmark_SOURCES = \
@@ -77,14 +77,14 @@ Index: src/Makefile.in
 -groonga_benchmark_LDADD = \
 +groonga_benchmark_LDADD = -static \
  	$(top_builddir)/lib/libgroonga.la	\
-+	$(top_builddir)/vendor/onigmo-source/libonig.la \
++	$(top_builddir)/vendor/onigmo-source/libonigmo.la \
  	$(MESSAGE_PACK_LIBS)
  
  grndb_SOURCES = \
 Index: src/suggest/Makefile.in
---- src/suggest/Makefile.in.orig	2016-04-27 13:03:41.000000000 +0200
-+++ src/suggest/Makefile.in	2016-04-27 19:04:13.875232440 +0200
-@@ -538,8 +538,9 @@
+--- src/suggest/Makefile.in.orig	2017-02-08 05:48:48.000000000 +0100
++++ src/suggest/Makefile.in	2017-02-08 20:33:28.410190000 +0100
+@@ -554,8 +554,9 @@
  groonga_suggest_create_dataset_CFLAGS = \
  	$(AM_CFLAGS)
  
@@ -92,7 +92,7 @@ Index: src/suggest/Makefile.in
 -	$(top_builddir)/lib/libgroonga.la
 +groonga_suggest_create_dataset_LDADD = -static \
 +	$(top_builddir)/lib/libgroonga.la \
-+	$(top_builddir)/vendor/onigmo-source/libonig.la
++	$(top_builddir)/vendor/onigmo-source/libonigmo.la
  
  libutil_la_SOURCES = \
  	util.c					\
