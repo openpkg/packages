@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_here  3.15
-%define       V_real  3.15
+%define       V_here  3.16
+%define       V_real  3.16
 
 #   package information
 Name:         fping
@@ -36,11 +36,10 @@ Class:        PLUS
 Group:        Mapping
 License:      Open Source
 Version:      %{V_here}
-Release:      20170112
+Release:      20170209
 
 #   list of sources
 Source0:      http://fping.org/dist/fping-%{V_real}.tar.gz
-Patch0:       fping.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
@@ -68,7 +67,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n fping-%{V_real}
-    %patch -p0
     touch configure
 
 %build
