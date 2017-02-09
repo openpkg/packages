@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  0315
+%define       V_pl  0320
 
 #   package information
 Name:         vim
@@ -369,6 +369,11 @@ Patch412:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0312
 Patch413:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0313
 Patch414:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0314
 Patch415:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0315
+Patch416:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0316
+Patch417:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0317
+Patch418:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0318
+Patch419:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0319
+Patch420:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0320
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
