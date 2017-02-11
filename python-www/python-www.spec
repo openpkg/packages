@@ -31,6 +31,7 @@
 %define       V_meld3         0.6.5
 %define       V_requests      2.13.0
 %define       V_werkzeug      0.11.15
+%define       V_tornado       4.4.2
 
 #   package information
 Name:         python-www
@@ -43,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170125
+Release:      20170211
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
@@ -54,6 +55,7 @@ Source4:      https://github.com/django/django/archive/%{V_django}.tar.gz
 Source5:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
 Source7:      https://files.pythonhosted.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
+Source8:      https://pypi.python.org/packages/source/t/tornado/tornado-%{V_tornado}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -103,6 +105,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/Werkzeug
         regex     = Werkzeug-(__VER__)\.tar\.gz
     }
+    prog python-www:tornado = {
+        version   = %{V_tornado}
+        url       = http://www.tornadoweb.org/en/stable/
+        regex     = tornado-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -113,6 +120,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
 
 %build
 
@@ -167,6 +175,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd Werkzeug-%{V_werkzeug}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd tornado-%{V_tornado}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
