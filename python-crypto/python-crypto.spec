@@ -30,6 +30,7 @@
 %define       V_pyasn1_modules   0.0.8
 %define       V_ndg_httpsclient  0.4.2
 %define       V_pynacl           1.0.1
+%define       V_libnacl          1.5.0
 %define       V_service_identity 16.0.0
 
 #   package information
@@ -43,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170207
+Release:      20170211
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
@@ -53,7 +54,8 @@ Source3:      https://files.pythonhosted.org/packages/source/p/pyasn1/pyasn1-%{V
 Source4:      https://files.pythonhosted.org/packages/source/p/pyasn1-modules/pyasn1-modules-%{V_pyasn1_modules}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/n/ndg-httpsclient/ndg_httpsclient-%{V_ndg_httpsclient}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/P/PyNaCl/PyNaCl-%{V_pynacl}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/s/service_identity/service_identity-%{V_service_identity}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/l/libnacl/libnacl-%{V_libnacl}.tar.gz
+Source8:      https://files.pythonhosted.org/packages/source/s/service_identity/service_identity-%{V_service_identity}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -100,6 +102,11 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
         url       = https://pypi.python.org/pypi/PyNaCl/
         regex     = PyNaCl-(__VER__)\.tar\.gz
     }
+    prog python-crypto:libnacl = {
+        version   = %{V_libnacl}
+        url       = https://pypi.python.org/pypi/libnacl/
+        regex     = libnacl-(__VER__)\.tar\.gz
+    }
     prog python-crypto:service_identity = {
         version   = %{V_service_identity}
         url       = https://pypi.python.org/pypi/service_identity/
@@ -115,6 +122,7 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
 
 %build
 
@@ -166,6 +174,17 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd PyNaCl-%{V_pynacl}
+      SODIUM_INSTALL=system \
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python setup.py build_ext \
+          %{l_cppflags} %{l_ldflags}
+      SODIUM_INSTALL=system \
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd libnacl-%{V_libnacl}
       SODIUM_INSTALL=system \
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python setup.py build_ext \
