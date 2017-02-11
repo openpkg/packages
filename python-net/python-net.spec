@@ -25,7 +25,7 @@
 %define       V_python        2.7
 %define       V_pydns         2.3.6
 %define       V_dnspython     1.15.0
-%define       V_twisted_major 16.6
+%define       V_twisted_major 17.1
 %define       V_twisted_minor 0
 %define       V_celery        4.0.2
 %define       V_carrot        0.10.7
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170113
+Release:      20170211
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
