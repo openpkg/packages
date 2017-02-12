@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  005
-%define       V_dist  20170211
+%define       V_dist  20170212
 
 #   package information
 Name:         coredns
