@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      20170205
-Release:      20170205
+Version:      20170212
+Release:      20170212
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lzfse/lzfse-%{version}.tar.xz
+Patch0:       lzfse.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -57,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n lzfse
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
