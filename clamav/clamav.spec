@@ -118,7 +118,7 @@ PreReq:       milter
         -e 's;^#\(LogFile\) /.*;\1 %{l_prefix}/var/clamav/log/clamd.log;' \
         -e 's;^#\(LogTime.*\);\1;' \
         -e 's;^#\(PidFile\).*;\1 %{l_prefix}/var/clamav/run/clamd.pid;' \
-        -e 's;^\(LocalSocket\).*;\1 %{l_prefix}/var/clamav/run/clamd.sock;' \
+        -e 's;^#\(LocalSocket\) .*;\1 %{l_prefix}/var/clamav/run/clamd.sock;' \
         -e 's;^#\(FixStaleSocket.*\);\1;' \
         -e 's;^#\(DatabaseDirectory\).*;\1 %{l_prefix}/var/clamav/db;' \
         -e 's;^#\(User\).*;\1 %{l_rusr};' \
