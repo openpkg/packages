@@ -5,7 +5,7 @@
 
 %config
     consul_enable="$openpkg_rc_def"
-    consul_flags="-node node1 -dc dc1 -bootstrap -server"
+    consul_flags=""
     consul_log_prolog="true"
     consul_log_epilog="true"
     consul_log_numfiles="10"
@@ -39,9 +39,9 @@
             agent \
             --config-dir "$consul_cfgdir" \
             --data-dir "$consul_datdir" \
+            --pid-file "$consul_pidfile" \
             $consul_flags \
         </dev/null >>$consul_logfile 2>&1 &
-        echo $! >$consul_pidfile
     ) >/dev/null 2>&1
 
 %stop -u @l_rusr@

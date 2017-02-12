@@ -1,0 +1,19 @@
+{
+    "datacenter":           "dc1",
+    "node_name":            "node1",
+    "bootstrap":            true,
+    "server":               true,
+    "bind_addr":            "127.0.0.1",
+    "ports": {
+        "server":           8300,
+        "serf_lan":         8301,
+        "serf_wan":         8302,
+        "rpc":              8400,
+        "http":             8500,
+        "dns":              8600
+    },
+    "domain":               "example.consul.",
+    "log_level":            "INFO",
+    "ui":                   true,
+    "disable_update_check": false
+}

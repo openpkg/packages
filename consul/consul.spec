@@ -44,6 +44,7 @@ Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V
 Source1:      rc.consul
 Source2:      example-host.json
 Source3:      example-service.json
+Source4:      consul.json
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -95,6 +96,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE consul.json} \
         %{SOURCE example-host.json} \
         %{SOURCE example-service.json} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/consul/
