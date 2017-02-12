@@ -1,9 +1,11 @@
 {
     "datacenter":           "dc1",
     "node_name":            "node1",
-    "bootstrap":            true,
-    "server":               true,
     "bind_addr":            "127.0.0.1",
+    "server":               true,
+    "bootstrap_expect":     1,
+    "start_join":           [ "127.0.0.1" ],
+    "leave_on_terminate":   true,
     "ports": {
         "server":           8300,
         "serf_lan":         8301,
