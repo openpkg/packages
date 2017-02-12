@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      2.76
-Release:      20160518
+Release:      20170212
 
 #   list of sources
 Source0:      http://www.thekelleys.org.uk/dnsmasq/dnsmasq-%{version}.tar.xz
