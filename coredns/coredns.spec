@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170211
+Release:      20170212
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/coredns/coredns-%{V_dist}.tar.xz
@@ -60,8 +60,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     DNS data.
 
 %track
-    prog coredns = {
-        version   = %{version}
+    prog coredns:release = {
+        version   = %{V_opkg}
+        url       = https://github.com/miekg/coredns/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog coredns:snapshot = {
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/coredns/
         regex     = coredns-(__VER__)\.tar\.xz
     }
