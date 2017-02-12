@@ -1,7 +1,7 @@
 Index: errors/Makefile.in
---- errors/Makefile.in.orig	2009-11-23 04:10:30 +0100
-+++ errors/Makefile.in	2010-01-05 17:32:19 +0100
-@@ -545,7 +545,7 @@
+--- errors/Makefile.in.orig	2017-01-28 04:56:15.000000000 +0100
++++ errors/Makefile.in	2017-02-12 10:47:17.845922000 +0100
+@@ -766,7 +766,7 @@
  	$(INSTALL_DATA) $(srcdir)/TRANSLATORS $(DESTDIR)$(DEFAULT_ERROR_DIR)/TRANSLATORS; \
  	$(INSTALL_DATA) $(srcdir)/COPYRIGHT $(DESTDIR)$(DEFAULT_ERROR_DIR)/COPYRIGHT; \
  	$(INSTALL_DATA) $(srcdir)/errorpage.css $(DESTDIR)$(DEFAULT_STYLESHEET).default; \
@@ -10,19 +10,19 @@ Index: errors/Makefile.in
  
  uninstall-local:
  	for l in $(TRANSLATE_LANGUAGES) templates; do \
-@@ -572,7 +572,7 @@
+@@ -793,7 +793,7 @@
  	rm -f $(DESTDIR)$(DEFAULT_ERROR_DIR)/COPYRIGHT
  
  upgrade: install
 -	$(SHELL) $(srcdir)/alias-link.sh "$(LN)" "$(RM)" "$(DESTDIR)$(DEFAULT_ERROR_DIR)" "$(srcdir)/alias-upgrade" || exit 1 ;
 +	$(SHELL) $(srcdir)/alias-link.sh "$(LN)" "$(RM)" "$(DESTDIR)" "$(DEFAULT_ERROR_DIR)" "$(srcdir)/alias-upgrade" || exit 1 ;
  
- # undocumented hack.  You can use this target to create multi-lingual
- # error pages.  For example:
+ dist-hook: translate
+ 	for lang in $(TRANSLATE_LANGUAGES); do \
 Index: errors/alias-link.sh
---- errors/alias-link.sh.orig	2009-11-23 04:09:53 +0100
-+++ errors/alias-link.sh	2010-01-05 17:32:41 +0100
-@@ -8,8 +8,9 @@
+--- errors/alias-link.sh.orig	2017-01-28 04:54:46.000000000 +0100
++++ errors/alias-link.sh	2017-02-12 10:47:17.846055000 +0100
+@@ -16,8 +16,9 @@
  
  LN="${1}"
  RM="${2}"
@@ -34,7 +34,7 @@ Index: errors/alias-link.sh
  
  if ! test -f ${ALIASFILE} ; then
  	echo "FATAL: Alias file ${ALIASFILE} does not exist!"
-@@ -37,7 +38,7 @@
+@@ -45,7 +46,7 @@
  	# split aliases based on whitespace and create a symlink for each
  	# Remove and replace any pre-existing content/link
  	for alia in ${aliases}; do
@@ -45,21 +45,21 @@ Index: errors/alias-link.sh
  	done
  done
 Index: src/Debug.h
---- src/Debug.h.orig	2010-08-01 16:01:38.000000000 +0200
-+++ src/Debug.h	2010-08-02 20:03:29.000000000 +0200
-@@ -36,6 +36,8 @@
- 
- #include "config.h"
+--- src/Debug.h.orig	2017-01-28 04:54:46.000000000 +0100
++++ src/Debug.h	2017-02-12 10:47:17.846192000 +0100
+@@ -11,6 +11,8 @@
+ #ifndef SQUID_DEBUG_H
+ #define SQUID_DEBUG_H
  
 +#include <stdio.h>
 +
- #if HAVE_IOSTREAM
  #include <iostream>
- #endif
+ #undef assert
+ #include <sstream>
 Index: src/cf.data.pre
---- src/cf.data.pre.orig	2011-08-28 09:53:14.000000000 +0200
-+++ src/cf.data.pre	2011-09-17 11:52:55.000000000 +0200
-@@ -1242,7 +1242,7 @@
+--- src/cf.data.pre.orig	2017-01-28 04:54:46.000000000 +0100
++++ src/cf.data.pre	2017-02-12 10:47:17.847197000 +0100
+@@ -1932,7 +1932,7 @@
  NOCOMMENT_START
  
  # Squid normally listens to port 3128
@@ -67,16 +67,4 @@ Index: src/cf.data.pre
 +http_port 127.0.0.1:@DEFAULT_HTTP_PORT@
  NOCOMMENT_END
  DOC_END
- 
-Index: configure
---- configure.orig	2012-09-23 16:02:46.000000000 +0200
-+++ configure	2012-09-25 21:17:50.000000000 +0200
-@@ -17232,7 +17232,7 @@
- 
-   if test "X${ac_cv_test_checkforhugeobjects}" != Xno
-   then
--    HUGE_OBJECT_FLAG="-fhuge-objects"
-+    : # HUGE_OBJECT_FLAG="-fhuge-objects"
-   fi
-  fi #gcc
  

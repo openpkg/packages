@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_maj  3
-%define       V_min  1
-%define       V_rev  23
+%define       V_min  5
+%define       V_rev  24
 
 #   package information
 Name:         squid
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20130116
+Release:      20170212
 
 #   package options
 %option       with_fsl        yes
@@ -92,21 +92,25 @@ BuildPreReq:  libecap
 %prep
     %setup -q -n squid-%{V_maj}.%{V_min}.%{V_rev}
     %patch -p0
+
+%build
+    #   patch sources
+    find . -name "*.orig" -print | xargs rm -f
 %if "%{with_ntlm}" == "yes"
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
         -e 's;wbinfo;%{l_prefix}/bin/wbinfo;' \
         helpers/external_acl/wbinfo_group/wbinfo_group.pl
 %endif
-    find . -name "*.orig" -print | xargs rm -f
 
-%build
     #   configure package
     %{l_shtool} subst \
         -e 's;/cgi-bin/;/openpkg-cgi/;' \
         tools/cachemgr.cc
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} -pthread" \
+    CXXFLAGS="%{l_cxxflags -O} -pthread" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_fsl_ldflags} -pthread" \
 %if "%{with_ecap}" == "yes"
@@ -122,18 +126,21 @@ BuildPreReq:  libecap
         --localstatedir=%{l_prefix}/var/squid \
         --datadir=%{l_prefix}/share/squid \
         --with-default-user=%{l_rusr} \
+        --without-mit-krb5 \
+        --without-heimdal-krb5 \
+        --without-gnutls \
 %if "%{with_ssl}" == "yes"
         --enable-ssl \
         --with-openssl=%{l_prefix} \
+%else
+        --without-openssl \
 %endif
 %if "%{with_snmp}" == "yes"
         --enable-snmp \
 %endif
-%if "%{with_ntlm}" == "yes"
-        --enable-auth="ntlm basic digest" \
-        --enable-external-acl-helpers="wbinfo_group" \
-%else
-        --enable-auth="basic digest" \
+        --enable-auth \
+%if "%{with_ntlm}" != "yes"
+        --disable-auth-ntlm \
 %endif
 %if "%{with_largefile}" == "yes"
         --with-large-files \
@@ -147,8 +154,6 @@ BuildPreReq:  libecap
 %if "%{with_esi}" == "yes"
         --enable-esi \
 %endif
-        --enable-basic-auth-helpers="NCSA" \
-        --enable-digest-auth-helpers="password" \
         --enable-default-err-language=English \
         --enable-err-languages=English \
         --enable-storeio="ufs diskd" \
@@ -159,10 +164,13 @@ BuildPreReq:  libecap
         --enable-delay-pools \
         --enable-x-accelerator-vary \
         --enable-http-violations \
-        --disable-strict-error-checking
+        --disable-strict-error-checking \
+        --disable-inline \
+        --disable-stacktraces \
+        --disable-arch-native
 
     #   build package
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
 
