@@ -17,5 +17,5 @@
     "domain":               "example.consul.",
     "log_level":            "INFO",
     "ui":                   true,
-    "disable_update_check": false
+    "disable_update_check": true
 }
