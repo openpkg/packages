@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        AntiVirus
 License:      GPL
-Version:      0.99.1
-Release:      20160305
+Version:      0.99.2
+Release:      20170212
 
 #   package options
 %option       with_milter  no
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/clamav/clamav-%{version}.tar.gz
+Source0:      http://www.clamav.net/downloads/production/clamav-%{version}.tar.gz
 Source1:      rc.clamav
 Patch0:       clamav.patch
 
@@ -65,7 +65,7 @@ PreReq:       milter
 %track
     prog clamav = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/clamav/files/
+        url       = http://www.clamav.net/downloads
         regex     = clamav-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
@@ -89,9 +89,11 @@ PreReq:       milter
         --with-user=%{l_rusr} \
         --with-group=%{l_rgrp} \
         --without-tcpwrappers \
+        --disable-zlib-vcheck \
         --disable-clamav \
         --disable-clamuko \
         --disable-urandom \
+        --disable-llvm \
         --disable-cr \
 %if "%{with_milter}" == "yes"
         --enable-milter \
