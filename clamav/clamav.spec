@@ -108,7 +108,6 @@ PreReq:       milter
     %{l_make} %{l_mflags -O}
 
 %install
-
     #   perform standard package installation
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
@@ -116,19 +115,19 @@ PreReq:       milter
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/*
     %{l_shtool} install -c -m 644 \
         -e 's;^\(Example\);#\1;' \
-        -e 's;^#\(LogFile\) /.*;\1 %{l_prefix}/var/clamav/clamd.log;' \
+        -e 's;^#\(LogFile\) /.*;\1 %{l_prefix}/var/clamav/log/clamd.log;' \
         -e 's;^#\(LogTime.*\);\1;' \
-        -e 's;^#\(PidFile\).*;\1 %{l_prefix}/var/clamav/clamd.pid;' \
-        -e 's;^\(LocalSocket\).*;\1 %{l_prefix}/var/clamav/clamd.sock;' \
+        -e 's;^#\(PidFile\).*;\1 %{l_prefix}/var/clamav/run/clamd.pid;' \
+        -e 's;^\(LocalSocket\).*;\1 %{l_prefix}/var/clamav/run/clamd.sock;' \
         -e 's;^#\(FixStaleSocket.*\);\1;' \
-        -e 's;^#\(DatabaseDirectory\).*;\1 %{l_prefix}/share/clamav;' \
+        -e 's;^#\(DatabaseDirectory\).*;\1 %{l_prefix}/var/clamav/db;' \
         -e 's;^#\(User\).*;\1 %{l_rusr};' \
         etc/clamd.conf.sample \
         $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/clamd.conf
     %{l_shtool} install -c -m 644 \
         -e 's;^\(Example\);#\1;' \
-        -e 's;^#\(DatabaseDirectory\).*;\1 %{l_prefix}/share/clamav;' \
-        -e 's;^#\(UpdateLogFile\).*;\1 %{l_prefix}/var/clamav/freshclam.log;' \
+        -e 's;^#\(DatabaseDirectory\).*;\1 %{l_prefix}/var/clamav/db;' \
+        -e 's;^#\(UpdateLogFile\).*;\1 %{l_prefix}/var/clamav/log/freshclam.log;' \
         -e 's;^#\(NotifyClamd\).*;\1 %{l_prefix}/etc/clamav/clamd.conf;' \
         etc/freshclam.conf.sample \
         $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/freshclam.conf
@@ -148,13 +147,15 @@ PreReq:       milter
 
     #   create additional installation directory
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/clamav
+        $RPM_BUILD_ROOT%{l_prefix}/var/clamav/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/clamav/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/clamav/log
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/clamav/*.conf' \
-        '%attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/clamav'
+        '%attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/clamav/*'
 
 %files -f files
 
@@ -179,6 +180,8 @@ PreReq:       milter
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} clamav stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/clamav/*.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/clamav/log/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/clamav/run/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/clamav/db/*  >/dev/null 2>&1 || true
     exit 0
 

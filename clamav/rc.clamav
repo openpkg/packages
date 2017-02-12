@@ -17,8 +17,8 @@
 
 %common
     clamav_cfgfile="@l_prefix@/etc/clamav/clamd.conf"
-    clamav_pidfile_clamd="@l_prefix@/var/clamav/clamd.pid"
-    clamav_pidfile_clamav_milter="@l_prefix@/var/clamav/clamav-milter.pid"
+    clamav_pidfile_clamd="@l_prefix@/var/clamav/run/clamd.pid"
+    clamav_pidfile_clamav_milter="@l_prefix@/var/clamav/run/clamav-milter.pid"
     clamav_signal () {
         [ -f $clamav_pidfile_clamd ] \
             && kill -$1 `cat $clamav_pidfile_clamd`
@@ -96,7 +96,7 @@
     fi
     logfiles=""
     for daemon in freshclam $clamav_daemons; do
-        logfiles="$logfiles @l_prefix@/var/clamav/$daemon.log"
+        logfiles="$logfiles @l_prefix@/var/clamav/log/$daemon.log"
     done
     shtool rotate -f \
         -n $clamav_log_numfiles -s $clamav_log_minsize -d \
