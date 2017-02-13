@@ -142,3 +142,15 @@ Index: conf/logback.xml
        <minIndex>1</minIndex>
        <maxIndex>20</maxIndex>
      </rollingPolicy>
+Index: cassandra-driver-3.7.1/setup.py
+--- cassandra-driver-3.7.1/setup.py.orig	2017-02-13 23:12:54.399280000 +0100
++++ cassandra-driver-3.7.1/setup.py	2017-02-13 23:20:17.501009000 +0100
+@@ -388,7 +388,7 @@
+         # 1.) build_ext eats errors at compile time, letting the install complete while producing useful feedback
+         # 2.) there could be a case where the python environment has cython installed but the system doesn't have build tools
+         if pre_build_check():
+-            kw['setup_requires'] = ['Cython>=0.20,<0.25']
++            kw['setup_requires'] = ['Cython>=0.20']
+         else:
+             sys.stderr.write("Bypassing Cython setup requirement\n")
+ 
