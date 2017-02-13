@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_dkron_base}
-Release:      20170211
+Release:      20170213
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dkron/dkron-%{V_dkron_snap}.tar.xz
@@ -47,11 +47,12 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    Dcron is a system service that runs scheduled jobs at given
+    Dkron is a system service that runs scheduled jobs at given
     intervals or times, just like the cron unix service but distributed
     in several machines in a cluster. If a machine fails (the leader), a
     follower will take over and keep running the scheduled jobs without
-    human intervention. Dcron is based on EtcD or Consul.
+    human intervention. Dcron is based on EtcD or Consul for backend
+    storage.
 
 %track
     prog dkron:base = {
