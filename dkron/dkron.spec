@@ -36,11 +36,13 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_dkron_base}
-Release:      20170213
+Release:      20170214
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dkron/dkron-%{V_dkron_snap}.tar.xz
 Source1:      rc.dkron
+Source2:      dkron.json
+Patch0:       dkron.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -68,8 +70,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n dkron
+    %patch -p0
 
 %build
+    #   patch paths
+    %{l_shtool} subst %{l_value -s -a} \
+        src/github.com/victorcoder/dkron/dkron/config.go
+
     #   build program
     export GOPATH=`pwd`
     go build -x -o dkron src/github.com/victorcoder/dkron/*.go
@@ -78,6 +85,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dkron \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/dkron/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/dkron/log
@@ -90,9 +98,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.dkron} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE dkron.json} $RPM_BUILD_ROOT%{l_prefix}/etc/dkron/
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/dkron/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/dkron/*'
 
 %files -f files
