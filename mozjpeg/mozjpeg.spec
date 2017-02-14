@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      3.1
-Release:      20150607
+Version:      3.2
+Release:      20170214
 
 #   list of sources
-Source0:      https://github.com/mozilla/mozjpeg/releases/download/v%{version}/mozjpeg-%{version}-release-source.tar.gz
+Source0:      https://github.com/mozilla/mozjpeg/releases/download/v%{version}-pre/mozjpeg-%{version}-release-source.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, nasm
