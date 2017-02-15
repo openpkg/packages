@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      3.2.1
-Release:      20170129
+Version:      3.2.2
+Release:      20170215
 
 #   list of sources
 Source0:      https://github.com/fruux/sabre-dav/releases/download/%{version}/sabredav-%{version}.zip
