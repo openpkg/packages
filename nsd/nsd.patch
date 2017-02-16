@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2016-08-05 13:55:00.000000000 +0200
-+++ Makefile.in	2016-12-10 10:44:55.642736862 +0100
++++ Makefile.in	2017-02-16 18:31:40.496076000 +0100
 @@ -115,14 +115,14 @@
  	$(EDIT) $(srcdir)/nsd-control.8.in > nsd-control.8
  
@@ -25,8 +25,8 @@ Index: Makefile.in
  	$(INSTALL) nsd-control-setup.sh $(DESTDIR)$(sbindir)/nsd-control-setup
  	$(INSTALL) nsd-checkconf $(DESTDIR)$(sbindir)/nsd-checkconf
 Index: tsig.c
---- tsig.c.orig	2016-08-09 14:36:45.000000000 +0200
-+++ tsig.c	2016-12-10 10:44:55.642736862 +0100
+--- tsig.c.orig	2017-01-19 16:32:27.000000000 +0100
++++ tsig.c	2017-02-16 18:31:40.496261000 +0100
 @@ -345,11 +345,19 @@
  		time_t clock;
  
@@ -48,9 +48,9 @@ Index: tsig.c
  
  		log_msg(LOG_ERR,
 Index: util.c
---- util.c.orig	2016-01-29 09:58:16.000000000 +0100
-+++ util.c	2016-12-10 10:44:55.642736862 +0100
-@@ -827,7 +827,7 @@
+--- util.c.orig	2017-01-03 16:55:39.000000000 +0100
++++ util.c	2017-02-16 18:31:40.496464000 +0100
+@@ -831,7 +831,7 @@
     http://www.tsfr.org/~orc/Code/bsd/bsd-current/cksum/crc.c.
     or http://gobsd.com/code/freebsd/usr.bin/cksum/crc.c
     The polynomial is 0x04c11db7L. */
@@ -60,8 +60,8 @@ Index: util.c
  	0x04c11db7, 0x09823b6e, 0x0d4326d9, 0x130476dc, 0x17c56b6b,
  	0x1a864db2, 0x1e475005, 0x2608edb8, 0x22c9f00f, 0x2f8ad6d6,
 Index: xfrd-tcp.c
---- xfrd-tcp.c.orig	2016-10-25 15:17:54.000000000 +0200
-+++ xfrd-tcp.c	2016-12-10 10:44:55.642736862 +0100
+--- xfrd-tcp.c.orig	2017-01-19 16:32:27.000000000 +0100
++++ xfrd-tcp.c	2017-02-16 18:32:13.033430000 +0100
 @@ -13,6 +13,8 @@
  #include <fcntl.h>
  #include <unistd.h>
@@ -71,9 +71,9 @@ Index: xfrd-tcp.c
  #include "nsd.h"
  #include "xfrd-tcp.h"
  #include "buffer.h"
-@@ -47,6 +49,13 @@
- 	return (uintptr_t)x < (uintptr_t)y ? -1 : 1;
- }
+@@ -24,6 +26,13 @@
+ #include "xfrd-disk.h"
+ #include "util.h"
  
 +#ifndef PF_INET
 +#define PF_INET AF_INET
@@ -82,12 +82,12 @@ Index: xfrd-tcp.c
 +#define PF_INET6 AF_INET6
 +#endif
 +
- xfrd_tcp_set_t* xfrd_tcp_set_create(struct region* region)
- {
- 	int i;
+ /* sort tcppipe, first on IP address, for an IPaddresss, sort on num_unused */
+ static int
+ xfrd_pipe_cmp(const void* a, const void* b)
 Index: xfrd.c
---- xfrd.c.orig	2016-12-10 10:44:55.642736000 +0100
-+++ xfrd.c	2016-12-10 10:49:45.422711831 +0100
+--- xfrd.c.orig	2017-01-19 16:32:27.000000000 +0100
++++ xfrd.c	2017-02-16 18:31:40.497120000 +0100
 @@ -30,6 +30,13 @@
  #include "ipc.h"
  #include "remote.h"
