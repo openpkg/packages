@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  8055
-%define       V_dist  8055
+%define       V_opkg  8056
+%define       V_dist  8056
 
 #   package information
 Name:         plantuml
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170201
+Release:      20170216
 
 #   list of sources
 Source0:      http://download.sourceforge.net/plantuml/plantuml.%{V_dist}.jar
