@@ -1,0 +1,60 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.nsq -- Run-Commands
+##
+
+%config
+    nsq_enable="$openpkg_rc_def"
+    nsq_flags="-verbose"
+    nsq_log_prolog="true"
+    nsq_log_epilog="true"
+    nsq_log_numfiles="10"
+    nsq_log_minsize="1M"
+    nsq_log_complevel="9"
+
+%common
+    nsq_cfgfile="@l_prefix@/etc/nsq/hooks.json"
+    nsq_pidfile="@l_prefix@/var/nsq/run/nsq.pid"
+    nsq_logfile="@l_prefix@/var/nsq/log/nsq.log"
+    nsq_signal () {
+        [ -f $nsq_pidfile ] && kill -$1 `cat $nsq_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    nsq_usable="unknown"
+    nsq_active="no"
+    rcService nsq enable yes && \
+        nsq_signal 0 && nsq_active="yes"
+    echo "nsq_enable=\"$nsq_enable\""
+    echo "nsq_usable=\"$nsq_usable\""
+    echo "nsq_active=\"$nsq_active\""
+
+%start -u @l_rusr@
+    rcService nsq enable yes || exit 0
+    rcService nsq active yes && exit 0
+    (   nohup @l_prefix@/sbin/nsq -hooks "$nsq_cfgfile" $nsq_flags \
+        </dev/null >>$nsq_logfile 2>&1 &
+        echo $! >$nsq_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService nsq enable yes || exit 0
+    rcService nsq active no  && exit 0
+    nsq_signal TERM
+    sleep 2
+    rm -f $nsq_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService nsq enable yes || exit 0
+    rcService nsq active no  && exit 0
+    rc nsq stop start
+
+%daily -u @l_rusr@
+    rcService nsq enable yes || exit 0
+    shtool rotate -f \
+        -n ${nsq_log_numfiles} -s ${nsq_log_minsize} -d \
+        -z ${nsq_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${nsq_log_prolog}" \
+        -E "${nsq_log_epilog}; rc nsq restart" \
+        $nsq_logfile
+
