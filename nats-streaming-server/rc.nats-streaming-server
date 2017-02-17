@@ -1,64 +1,64 @@
 #!@l_prefix@/bin/openpkg rc
 ##
-##  rc.gnatsd-ss -- Run-Commands
+##  rc.nats-streaming-server -- Run-Commands
 ##
 
 %config
-    gnatsd_ss_enable="$openpkg_rc_def"
-    gnatsd_ss_flags=""
-    gnatsd_ss_log_prolog="true"
-    gnatsd_ss_log_epilog="true"
-    gnatsd_ss_log_numfiles="10"
-    gnatsd_ss_log_minsize="1M"
-    gnatsd_ss_log_complevel="9"
+    nats_streaming_server_enable="$openpkg_rc_def"
+    nats_streaming_server_flags=""
+    nats_streaming_server_log_prolog="true"
+    nats_streaming_server_log_epilog="true"
+    nats_streaming_server_log_numfiles="10"
+    nats_streaming_server_log_minsize="1M"
+    nats_streaming_server_log_complevel="9"
 
 %common
-    gnatsd_ss_cfgfile="@l_prefix@/etc/gnatsd-ss/gnatsd-ss.conf"
-    gnatsd_ss_pidfile="@l_prefix@/var/gnatsd-ss/run/gnatsd-ss.pid"
-    gnatsd_ss_logfile="@l_prefix@/var/gnatsd-ss/log/gnatsd-ss.log"
-    gnatsd_ss_signal () {
-        [ -f $gnatsd_ss_pidfile ] && kill -$1 `cat $gnatsd_ss_pidfile`
+    nats_streaming_server_cfgfile="@l_prefix@/etc/nats-streaming-server/nats-streaming-server.conf"
+    nats_streaming_server_pidfile="@l_prefix@/var/nats-streaming-server/run/nats-streaming-server.pid"
+    nats_streaming_server_logfile="@l_prefix@/var/nats-streaming-server/log/nats-streaming-server.log"
+    nats_streaming_server_signal () {
+        [ -f $nats_streaming_server_pidfile ] && kill -$1 `cat $nats_streaming_server_pidfile`
     }
 
 %status -u @l_rusr@ -o
-    gnatsd_ss_usable="unknown"
-    gnatsd_ss_active="no"
-    rcService gnatsd-ss enable yes && \
-        gnatsd_ss_signal 0 && gnatsd_ss_active="yes"
-    echo "gnatsd_ss_enable=\"$gnatsd_ss_enable\""
-    echo "gnatsd_ss_usable=\"$gnatsd_ss_usable\""
-    echo "gnatsd_ss_active=\"$gnatsd_ss_active\""
+    nats_streaming_server_usable="unknown"
+    nats_streaming_server_active="no"
+    rcService nats-streaming-server enable yes && \
+        nats_streaming_server_signal 0 && nats_streaming_server_active="yes"
+    echo "nats_streaming_server_enable=\"$nats_streaming_server_enable\""
+    echo "nats_streaming_server_usable=\"$nats_streaming_server_usable\""
+    echo "nats_streaming_server_active=\"$nats_streaming_server_active\""
 
 %start -u @l_rusr@
-    rcService gnatsd-ss enable yes || exit 0
-    rcService gnatsd-ss active yes && exit 0
+    rcService nats-streaming-server enable yes || exit 0
+    rcService nats-streaming-server active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/sbin/gnatsd-ss \
-           -sc "$gnatsd_ss_cfgfile" \
-           $gnatsd_ss_flags \
-        </dev/null >>$gnatsd_ss_logfile 2>&1 &
-        echo $! >$gnatsd_ss_pidfile
+        nohup @l_prefix@/sbin/nats-streaming-server \
+           -sc "$nats_streaming_server_cfgfile" \
+           $nats_streaming_server_flags \
+        </dev/null >>$nats_streaming_server_logfile 2>&1 &
+        echo $! >$nats_streaming_server_pidfile
     ) >/dev/null 2>&1
 
 %stop -u @l_rusr@
-    rcService gnatsd-ss enable yes || exit 0
-    rcService gnatsd-ss active no  && exit 0
-    gnatsd_ss_signal TERM
+    rcService nats-streaming-server enable yes || exit 0
+    rcService nats-streaming-server active no  && exit 0
+    nats_streaming_server_signal TERM
     sleep 2
-    rm -f $gnatsd_ss_pidfile >/dev/null 2>&1 || true
+    rm -f $nats_streaming_server_pidfile >/dev/null 2>&1 || true
 
 %restart -u @l_rusr@
-    rcService gnatsd-ss enable yes || exit 0
-    rcService gnatsd-ss active no  && exit 0
-    rc gnatsd_ss stop start
+    rcService nats-streaming-server enable yes || exit 0
+    rcService nats-streaming-server active no  && exit 0
+    rc nats_streaming_server stop start
 
 %daily -u @l_rusr@
-    rcService gnatsd-ss enable yes || exit 0
+    rcService nats-streaming-server enable yes || exit 0
     shtool rotate -f \
-        -n ${gnatsd_ss_log_numfiles} -s ${gnatsd_ss_log_minsize} -d \
-        -z ${gnatsd_ss_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
-        -P "${gnatsd_ss_log_prolog}" \
-        -E "${gnatsd_ss_log_epilog}; rc gnatsd_ss restart" \
-        $gnatsd_ss_logfile
+        -n ${nats_streaming_server_log_numfiles} -s ${nats_streaming_server_log_minsize} -d \
+        -z ${nats_streaming_server_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${nats_streaming_server_log_prolog}" \
+        -E "${nats_streaming_server_log_epilog}; rc nats_streaming_server restart" \
+        $nats_streaming_server_logfile
 
