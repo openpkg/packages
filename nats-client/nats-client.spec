@@ -39,14 +39,15 @@ Version:      %{V_nats_client_base}
 Release:      20170218
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/nats/go-nats-%{V_nats_client_snap}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/nats/nats-client-%{V_nats_client_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    ?
+    These are simple Command-Line Interface (CLI) clients for the NATS
+    messaging system.
 
 %track
     prog nats-client = {
@@ -56,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q -n go-nats
+    %setup -q -n nats-client
 
 %build
     #   build programs
