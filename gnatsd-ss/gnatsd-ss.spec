@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_gnatsd_ss_base  0.9.6
+%define       V_gnatsd_ss_base  0.3.8
 %define       V_gnatsd_ss_snap  20170217
 
 #   package information
