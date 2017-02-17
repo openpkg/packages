@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_nsq_base 0.3.8
-%define       V_nsq_snap 20170216
+%define       V_nsq_snap 20170217
 
 #   package information
 Name:         nsq
