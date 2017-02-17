@@ -39,7 +39,7 @@ Version:      %{V_nats_client_base}
 Release:      20170218
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/gnatsd/go-nats-%{V_nats_client_snap}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/nats/go-nats-%{V_nats_client_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
