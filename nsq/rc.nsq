@@ -13,7 +13,7 @@
     nsq_log_complevel="9"
 
 %common
-    nsq_cfgfile="@l_prefix@/etc/nsq/hooks.json"
+    nsq_cfgfile="@l_prefix@/etc/nsq/nsqd.cfg"
     nsq_pidfile="@l_prefix@/var/nsq/run/nsq.pid"
     nsq_logfile="@l_prefix@/var/nsq/log/nsq.log"
     nsq_signal () {
@@ -32,7 +32,7 @@
 %start -u @l_rusr@
     rcService nsq enable yes || exit 0
     rcService nsq active yes && exit 0
-    (   nohup @l_prefix@/sbin/nsq -hooks "$nsq_cfgfile" $nsq_flags \
+    (   nohup @l_prefix@/sbin/nsqd -config "$nsq_cfgfile" $nsq_flags \
         </dev/null >>$nsq_logfile 2>&1 &
         echo $! >$nsq_pidfile
     ) >/dev/null 2>&1

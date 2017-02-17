@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nsq_base}.%{V_nsq_snap}
-Release:      20170216
+Release:      20170217
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nsq/nsq-%{V_nsq_snap}.tar.xz
-Source2:      rc.nsq
+Source1:      rc.nsq
+Source2:      nsq.txt
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -80,6 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nsq \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nsq/data \
         $RPM_BUILD_ROOT%{l_prefix}/var/nsq/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/nsq/run
 
@@ -90,6 +92,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
             BINDIR=%{l_prefix}/sbin
     ) || exit $?
 
+    #   install default configuration
+    for name in `grep "^<file" %{SOURCE nsq.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE nsq.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/nsq/
+    done
+
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.nsq} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -97,7 +107,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/nsq' \
+        '%config %{l_prefix}/etc/nsq/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nsq/*'
 
 %files -f files
