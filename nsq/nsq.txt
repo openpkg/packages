@@ -1,20 +1,3 @@
-<file name="nsqadmin.cfg">
-##
-##  nsqadmin.cfg
-##
-
-http_address                       = "127.0.0.1:4171"
-nsqlookupd_http_addresses          = [ "127.0.0.1:4161" ]
-nsqd_http_addresses                = [ "127.0.0.1:4151" ]
-graphite_url                       = ""
-proxy_graphite                     = false
-statsd_prefix                      = "nsq.%s"
-statsd_counter_format              = "stats.counters.%s.count"
-statsd_gauge_format                = "stats.gauges.%s"
-statsd_interval                    = "60s"
-notification_http_endpoint         = ""
-
-</file>
 <file name="nsqd.cfg">
 ##
 ##  nsqd.cfg
@@ -67,9 +50,26 @@ snappy                             = true
 
 verbose                            = false
 tcp_address                        = "127.0.0.1:4160"
-http_address                       = "0.0.0.0:4161"
+http_address                       = "127.0.0.1:4161"
 #broadcast_address                 = ""
 inactive_producer_timeout          = "300s"
 tombstone_lifetime                 = "45s"
+
+</file>
+<file name="nsqadmin.cfg">
+##
+##  nsqadmin.cfg
+##
+
+http_address                       = "127.0.0.1:4171"
+nsqlookupd_http_addresses          = [ "127.0.0.1:4161" ]
+#nsqd_http_addresses               = [ "127.0.0.1:4151" ]
+graphite_url                       = ""
+proxy_graphite                     = false
+statsd_prefix                      = "nsq.%s"
+statsd_counter_format              = "stats.counters.%s.count"
+statsd_gauge_format                = "stats.gauges.%s"
+statsd_interval                    = "60s"
+notification_http_endpoint         = ""
 
 </file>
