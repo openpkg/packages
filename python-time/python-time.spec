@@ -26,6 +26,7 @@
 %define       V_pytz          2016.10
 %define       V_pyRFC3339     1.0
 %define       V_parsedatetime 2.1
+%define       V_dateutil      2.6.0
 
 #   package information
 Name:         python-time
@@ -38,12 +39,13 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20161206
+Release:      20170218
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/p/pyRFC3339/pyRFC3339-%{V_pyRFC3339}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/p/parsedatetime/parsedatetime-%{V_parsedatetime}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/p/python-dateutil/python-dateutil-%{V_dateutil}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -68,11 +70,17 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/parsedatetime
         regex     = parsedatetime-(__VER__)\.tar\.gz
     }
+    prog python-time:dateutil = {
+        version   = %{V_dateutil}
+        url       = https://pypi.python.org/pypi/python-dateutil
+        regex     = python-dateutil-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
 
 %build
 
@@ -92,6 +100,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd parsedatetime-%{V_parsedatetime}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd python-dateutil-%{V_dateutil}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
