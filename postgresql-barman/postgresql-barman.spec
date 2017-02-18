@@ -1,5 +1,5 @@
 ##
-##  barman.spec -- OpenPKG RPM Package Specification
+##  postgresql-barman.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -22,7 +22,7 @@
 ##
 
 #   package information
-Name:         barman
+Name:         postgresql-barman
 Summary:      PostgreSQL Backup and Recovery Manager
 URL:          http://www.pgbarman.org/
 Vendor:       Gabriele Bartolini et al.
@@ -48,14 +48,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
     as ordering a good espresso coffee.
 
 %track
-    prog barman = {
+    prog postgresql-barman = {
         version   = %{version}
         url       = https://sourceforge.net/projects/pgbarman/files/
         regex     = barman-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n barman-%{version}
 
 %build
     %{l_prefix}/bin/python setup.py build
