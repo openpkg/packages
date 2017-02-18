@@ -24,6 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_pil           1.1.7
+%define       V_pyqrcode      1.2.1
 
 #   package information
 Name:         python-gfx
@@ -36,10 +37,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100705
+Release:      20170218
 
 #   list of sources
 Source0:      http://effbot.org/media/downloads/Imaging-%{V_pil}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/P/PyQRCode/PyQRCode-%{V_pyqrcode}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -56,9 +58,15 @@ PreReq:       zlib, jpeg, tiff, png
         url       = http://www.pythonware.com/products/pil/
         regex     = Imaging-(__VER__)\.tar\.gz
     }
+    prog python-gfx:pyqrcode = {
+        version   = %{V_pyqrcode}
+        url       = https://pypi.python.org/pypi/PyQRCode
+        regex     = PyQRCode-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
 
@@ -74,6 +82,13 @@ PreReq:       zlib, jpeg, tiff, png
           -e 's;\(JPEG_ROOT *=\) *None;\1 "%{l_prefix}/lib", "%{l_prefix}/include";' \
           -e 's;\(ZLIB_ROOT *=\) *None;\1 "%{l_prefix}/lib", "%{l_prefix}/include";' \
           setup.py
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd PyQRCode-%{V_pyqrcode}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
