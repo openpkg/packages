@@ -31,17 +31,18 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      MPL
-Version:      3.5.7
-Release:      20151216
+Version:      3.6.6
+Release:      20170218
 
 #   list of sources
-Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.gz
+Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.xz
 Source1:      rc.rabbitmq
 Source2:      rabbitmq-env.conf
+Source3:      rabbitmq.config
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, erlang
-PreReq:       OpenPKG, openpkg >= 20160101, erlang
+PreReq:       OpenPKG, openpkg >= 20160101, erlang, x509
 
 %description
     The RabbitMQ server is an implementation of an AMQP (Advanced
@@ -53,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, erlang
     prog rabbitmq = {
         version   = %{version}
         url       = http://www.rabbitmq.com/download.html
-        regex     = rabbitmq-server-generic-unix-(__VER__)\.tar\.gz
+        regex     = rabbitmq-server-generic-unix-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -111,8 +112,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, erlang
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE rabbitmq-env.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rabbitmq/
-    %{l_shtool} install -c -m 644 \
-        etc/rabbitmq/rabbitmq.config.example \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE rabbitmq.config} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rabbitmq/rabbitmq.config
 
     #   determine installation files
