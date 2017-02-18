@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20170214
+Release:      20170218
 
 #   package options
 %option       with_ajp        no
@@ -58,6 +58,7 @@ Release:      20170214
 %option       with_fancyindex no
 %option       with_geoip2     no
 %option       with_njs        no
+%option       with_stream     no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -263,6 +264,13 @@ PreReq:       lua51
 %endif
 %if "%{with_njs}" == "yes"
         --add-module=`pwd`/ngx_njs_module/nginx \
+%endif
+%if "%{with_stream}" == "yes"
+        --with-stream \
+        --with-stream_ssl_module \
+        --with-stream_realip_module \
+        --with-stream_geoip_module \
+        --with-stream_ssl_preread_module \
 %endif
         --with-http_addition_module \
         --with-http_auth_request_module \
