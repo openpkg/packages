@@ -23,9 +23,9 @@
 
 #   package versions
 %define       V_python         2.7
-%define       V_zope_component 4.2.2
-%define       V_zope_interface 4.1.3
-%define       V_zope_event     4.1.0
+%define       V_zope_component 4.3.0
+%define       V_zope_interface 4.3.3
+%define       V_zope_event     4.2.0
 %define       V_futures        3.0.5
 %define       V_attrs          16.3.0
 %define       V_constantly     15.1.0
@@ -63,17 +63,17 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     prog python-util:zope_component = {
         version   = %{V_zope_component}
         url       = https://pypi.python.org/pypi/zope.component
-        regex     = zope.component-(__VER__)\.tgz
+        regex     = zope.component-(__VER__)\.tar\.gz
     }
     prog python-util:zope_interface = {
         version   = %{V_zope_interface}
         url       = https://pypi.python.org/pypi/zope.interface
-        regex     = zope.interface-(__VER__)\.tgz
+        regex     = zope.interface-(__VER__)\.tar\.gz
     }
     prog python-util:zope_event = {
         version   = %{V_zope_event}
         url       = https://pypi.python.org/pypi/zope.event
-        regex     = zope.event-(__VER__)\.tgz
+        regex     = zope.event-(__VER__)\.tar\.gz
     }
     prog python-util:futures = {
         version   = %{V_futures}
