@@ -27,6 +27,8 @@
 %define       V_ujson         1.35
 %define       V_cbor          1.0.0
 %define       V_msgpack       0.4.8
+%define       V_ubjson        0.8.5
+%define       V_umsgpack      2.3.0
 
 #   package information
 Name:         python-json
@@ -39,13 +41,15 @@ Class:        BASE
 Group:        Language
 License:      MIT
 Version:      %{V_python}
-Release:      20161028
+Release:      20170218
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/u/ujson/ujson-%{V_ujson}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/c/cbor/cbor-%{V_cbor}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/m/msgpack-python/msgpack-python-%{V_msgpack}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/p/py-ubjson/py-ubjson-%{V_ubjson}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/u/u-msgpack-python/u-msgpack-python-%{V_umsgpack}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -75,12 +79,24 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/msgpack-python
         regex     = msgpack-python-(__VER__)\.tar\.gz
     }
+    prog python-json:ubjson = {
+        version   = %{V_ubjson}
+        url       = https://pypi.python.org/pypi/py-ubjson
+        regex     = py-ubjson-(__VER__)\.tar\.gz
+    }
+    prog python-json:umsgpack = {
+        version   = %{V_umsgpack}
+        url       = https://pypi.python.org/pypi/u-msgpack-python
+        regex     = u-msgpack-python-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
 
 %build
 
@@ -107,6 +123,20 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd msgpack-python-%{V_msgpack}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd py-ubjson-%{V_ubjson}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd u-msgpack-python-%{V_umsgpack}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
