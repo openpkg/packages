@@ -39,6 +39,7 @@
             --config "$crossbar_cfgfile" \
             --logdir "$crossbar_logdir" \
             --loglevel "$crossbar_loglevel" \
+            --logtofile \
         </dev/null >>$crossbar_logfile 2>&1 &
         echo $! >$crossbar_pidfile
     ) >/dev/null 2>&1
