@@ -14,7 +14,7 @@
 
 %common
     crossbar_rundir="@l_prefix@/var/crossbar/run"
-    crossbar_cfgfile="@l_prefix@/etc/crossbar/config.json"
+    crossbar_cfgfile="@l_prefix@/etc/crossbar/crossbar.json"
     crossbar_pidfile="@l_prefix@/var/crossbar/run/crossbar.pid"
     crossbar_logdir="@l_prefix@/var/crossbar/log"
     crossbar_logfile="@l_prefix@/var/crossbar/log/crossbar.log"

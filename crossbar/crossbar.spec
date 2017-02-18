@@ -40,7 +40,7 @@ Release:      20170218
 
 #   list of sources
 Source0:      https://github.com/crossbario/crossbar/archive/v%{V_dist}.tar.gz
-Source1:      config.json
+Source1:      crossbar.json
 Source2:      rc.crossbar
 Patch0:       crossbar.patch
 
@@ -81,7 +81,7 @@ PreReq:       python-db, python-db::with_lmdb = yes
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/crossbar
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE config.json} $RPM_BUILD_ROOT%{l_prefix}/etc/crossbar/
+        %{SOURCE crossbar.json} $RPM_BUILD_ROOT%{l_prefix}/etc/crossbar/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
