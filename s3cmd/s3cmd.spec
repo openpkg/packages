@@ -24,7 +24,7 @@
 #   package information
 Name:         s3cmd
 Summary:      Command-Line Interface to AWS S3 or Minio
-URL:          http://s3tools.org/
+URL:          http://s3tools.org/s3cmd
 Vendor:       TGRMN Software
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
