@@ -58,18 +58,18 @@
                         "lp": {
                             "type": "longpoll",
                             "options": {
-                                "debug": true
+                                "session_timeout": 30
                             }
                         },
-                        "push": {
-                            "type": "pusher",
+                        "publish": {
+                            "type": "publisher",
                             "realm": "realm1",
                             "role": "anonymous",
                             "options": {
                                 "require_ip": [
                                     "127.0.0.1/255.0.0.0"
                                 ],
-                                "debug": true
+                                "debug": false
                             }
                         }
                     }
