@@ -24,7 +24,7 @@
 #   package version
 %define       V_vault_opkg 0.6.5
 %define       V_vault_base 0.6.5
-%define       V_vault_snap 20170216
+%define       V_vault_snap 20170218
 
 #   package information
 Name:         vault
