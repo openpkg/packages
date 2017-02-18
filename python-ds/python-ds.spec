@@ -22,10 +22,11 @@
 ##
 
 #   package versions
-%define       V_python        2.7
-%define       V_pytrie        0.3
-%define       V_enum34        1.1.6
-%define       V_bitstring     3.1.5
+%define       V_python           2.7
+%define       V_pytrie           0.3
+%define       V_enum34           1.1.6
+%define       V_bitstring        3.1.5
+%define       V_sortedcontainers 1.5.7
 
 #   package information
 Name:         python-ds
@@ -44,6 +45,7 @@ Release:      20170218
 Source0:      https://files.pythonhosted.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/e/enum34/enum34-%{V_enum34}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/b/bitstring/bitstring-%{V_bitstring}.zip
+Source3:      https://files.pythonhosted.org/packages/source/s/sortedcontainers/sortedcontainers-%{V_sortedcontainers}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
@@ -68,11 +70,17 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/bitstring
         regex     = bitstring-(__VER__)\.zip
     }
+    prog python-ds:sortedcontainers = {
+        version   = %{V_sortedcontainers}
+        url       = https://pypi.python.org/pypi/sortedcontainers
+        regex     = sortedcontainers-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
 
 %build
 
@@ -92,6 +100,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd bitstring-%{V_bitstring}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd sortedcontainers-%{V_sortedcontainers}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
