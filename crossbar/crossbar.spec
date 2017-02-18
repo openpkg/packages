@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20161108
+Release:      20170218
 
 #   list of sources
 Source0:      https://github.com/crossbario/crossbar/archive/v%{V_dist}.tar.gz
@@ -49,8 +49,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, config
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  python-net, python-setup, python-text, python-util, python-sys, python-yaml
 PreReq:       python-net, python-setup, python-text, python-util, python-sys, python-yaml
-BuildPreReq:  python-crypto, python-ds, python-xml, python-json
-PreReq:       python-crypto, python-ds, python-xml, python-json
+BuildPreReq:  python-crypto, python-ds, python-xml, python-json, python-gfx, python-parse
+PreReq:       python-crypto, python-ds, python-xml, python-json, python-gfx, python-parse
 BuildPreReq:  python-db, python-db::with_lmdb = yes
 PreReq:       python-db, python-db::with_lmdb = yes
 

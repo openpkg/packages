@@ -1,6 +1,6 @@
 Index: crossbar/controller/node.py
 --- crossbar/controller/node.py.orig	2016-11-07 23:06:08.000000000 +0100
-+++ crossbar/controller/node.py	2016-11-08 20:36:54.836057788 +0100
++++ crossbar/controller/node.py	2017-02-18 13:46:09.065718000 +0100
 @@ -559,14 +559,6 @@
                  self.log.info("Connecting to CDC at '{url}' ..", url=transport[u'url'])
                  yield runner.run(make, start_reactor=False, auto_reconnect=True)
@@ -16,9 +16,20 @@ Index: crossbar/controller/node.py
          except ApplicationError as e:
              panic = True
              self.log.error("{msg}", msg=e.error_message())
+Index: requirements-min.txt
+--- requirements-min.txt.orig	2016-11-07 23:06:08.000000000 +0100
++++ requirements-min.txt	2017-02-18 13:46:29.131674000 +0100
+@@ -10,7 +10,6 @@
+ Pygments>=2.1.3
+ PyYAML>=3.12
+ shutilwhich>=1.1.0
+-sdnotify>=0.3.1
+ psutil>=4.3.1
+ lmdb>=0.89
+ u-msgpack-python>=2.2
 Index: requirements.txt
---- requirements.txt.orig	2016-11-08 20:36:22.636064000 +0100
-+++ requirements.txt	2016-11-08 20:37:05.186096969 +0100
+--- requirements.txt.orig	2016-11-07 23:06:08.000000000 +0100
++++ requirements.txt	2017-02-18 13:46:09.065877000 +0100
 @@ -218,8 +218,6 @@
  requests==2.11.1 \
      --hash=sha256:545c4855cd9d7c12671444326337013766f4eea6068c3f0307fb2dc2696d580e \
