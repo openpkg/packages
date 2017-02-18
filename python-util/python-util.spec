@@ -28,6 +28,7 @@
 %define       V_zope_event     4.1.0
 %define       V_futures        3.0.5
 %define       V_attrs          16.3.0
+%define       V_constantly     15.1.0
 
 #   package information
 Name:         python-util
@@ -40,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20161124
+Release:      20170218
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
@@ -48,6 +49,7 @@ Source1:      https://files.pythonhosted.org/packages/source/z/zope.interface/zo
 Source2:      https://files.pythonhosted.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/f/futures/futures-%{V_futures}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/c/constantly/constantly-%{V_constantly}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -83,6 +85,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/attrs
         regex     = attrs-(__VER__)\.tar\.gz
     }
+    prog python-util:constantly = {
+        version   = %{V_constantly}
+        url       = https://pypi.python.org/pypi/constantly
+        regex     = constantly-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -90,6 +97,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
 
 %build
 
@@ -123,6 +131,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd attrs-%{V_attrs}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd constantly-%{V_constantly}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
