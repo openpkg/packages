@@ -84,6 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/var/syncthing/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/syncthing/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/syncthing/data \
+        $RPM_BUILD_ROOT%{l_prefix}/var/syncthing/state \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man7
 
@@ -126,9 +127,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} syncthing stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/syncthing/log/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/syncthing/run/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/syncthing/data/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/syncthing/log/*   >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/syncthing/run/*   >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/syncthing/data/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/syncthing/state/* >/dev/null 2>&1 || true
     fi
     exit 0
 

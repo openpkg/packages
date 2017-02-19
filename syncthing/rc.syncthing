@@ -5,7 +5,8 @@
 
 %config
     syncthing_enable="$openpkg_rc_def"
-    syncthing_flags="-gui-address=http://192.0.2.42:8443 -logflags=2"
+    syncthing_flags="-gui-address=http://127.0.0.1:8384 -logflags=2"
+    syncthing_datadir="@l_prefix@/var/syncthing/data"
     syncthing_log_prolog="true"
     syncthing_log_epilog="true"
     syncthing_log_numfiles="10"
@@ -13,7 +14,7 @@
     syncthing_log_complevel="9"
 
 %common
-    syncthing_datadir="@l_prefix@/var/syncthing/data"
+    syncthing_statedir="@l_prefix@/var/syncthing/state"
     syncthing_pidfile="@l_prefix@/var/syncthing/run/syncthing.pid"
     syncthing_logfile="@l_prefix@/var/syncthing/log/syncthing.log"
     syncthing_signal () {
@@ -37,7 +38,7 @@
         HOME=$syncthing_datadir
         export HOME
         nohup @l_prefix@/bin/syncthing \
-            -home="$syncthing_datadir" \
+            -home="$syncthing_statedir" \
             -logfile="$syncthing_logfile" \
             -no-browser \
             $syncthing_flags \
