@@ -41,6 +41,7 @@ Release:      20170219
 
 #   package options
 %option       with_server       yes
+%option       with_readline     yes
 %option       with_threads      no
 %option       with_kerberos     no
 %option       with_ldap         no
@@ -53,10 +54,14 @@ Source3:      pg_passwd
 Patch0:       postgresql.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, flex, bison, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, flex, bison, gzip, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  readline, zlib, openssl
-PreReq:       readline, zlib, openssl
+BuildPreReq:  zlib, openssl
+PreReq:       zlib, openssl
+%if "%{with_readline}" == "yes"
+BuildPreReq:  readline
+PreReq:       readline
+%endif
 %if "%{with_kerberos}" == "yes"
 BuildPreReq:  KERBEROS
 PreReq:       KERBEROS
@@ -111,9 +116,15 @@ PreReq:       openldap
     echo "ac_cv_func_isinf=no" >config.cache
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags readline .}"
+    export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
+%if "%{with_readline}" == "yes"
+    CFLAGS="$CFLAGS `pkg-config readline --cflags-only-other`"
+    CPPFLAGS="$CPPFLAGS %{l_cppflags readline .} `pkg-config readline --cflags-only-I`"
+    LDFLAGS="$LDFLAGS `pkg-config readline --libs-only-l`"
+    LIBS="$LIBS `pkg-config readline --libs-only-l`"
+%endif
 %if "%{with_kerberos}" == "yes"
     CPPFLAGS="$CPPFLAGS `krb5-config --cflags`"
     LIBS="$LIBS `krb5-config --libs`"
@@ -130,7 +141,11 @@ PreReq:       openldap
         --sysconfdir=%{l_prefix}/etc/postgresql \
         --includedir=%{l_prefix}/include/postgresql \
         --with-openssl \
+%if "%{with_readline}" == "yes"
         --with-readline \
+%else
+        --without-readline \
+%endif
         --with-zlib \
 %if "%{with_threads}" == "yes"
         --enable-thread-safety \
