@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   1.14.1rc1
-%define       V_dist   1.14.1rc1
+%define       V_opkg   1.14.1rc2
+%define       V_dist   1.14.1rc2
 %define       V_subdir 1.14.1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170208
+Release:      20170219
 
 #   list of sources
 Source0:      http://mdocml.bsd.lv/snapshots/mdocml-%{V_dist}.tar.gz
