@@ -14,7 +14,7 @@
         "http":             8500,
         "dns":              8600
     },
-    "domain":               "example.consul.",
+    "domain":               "consul.",
     "log_level":            "INFO",
     "ui":                   true,
     "disable_update_check": true
