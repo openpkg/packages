@@ -116,7 +116,25 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %clean
 
 %post
-    if [ $1 -eq 2 ]; then
+    if [ $1 -eq 1 ]; then
+        #   create initial configuration
+        datadir="$RPM_INSTALL_PREFIX/var/syncthing/data"
+        statedir="$RPM_INSTALL_PREFIX/var/syncthing/state"
+        su - %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/syncthing -generate=$statedir" | \
+        %{l_shtool} prop \
+            -p "Creating initial device state: $RPM_INSTALL_PREFIX/var/syncthing/state"
+        %{l_shtool} subst \
+            -e "s;\\( path=\"\\)[^\"]*\\(\"\\);\\1$datadir\\2;" \
+            $statedir/config.xml
+        (   echo "After starting SyncThing with"
+            echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc syncthing start"
+            echo "you can access the SyncThing GUI under"
+            echo "    http://127.0.0.1:8384/"
+            echo "and find the synchronized data folder under"
+            echo "    $RPM_INSTALL_PREFIX/var/syncthing/data"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} syncthing status 2>/dev/null`
         [ ".$syncthing_active" = .yes ] && %{l_rc} syncthing restart
