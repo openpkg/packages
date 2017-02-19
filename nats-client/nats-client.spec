@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_client_base  1.2.2
-%define       V_nats_client_snap  20170218
+%define       V_nats_client_snap  20170219
 
 #   package information
 Name:         nats-client
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_client_base}
-Release:      20170218
+Release:      20170219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-client-%{V_nats_client_snap}.tar.xz
