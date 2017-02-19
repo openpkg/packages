@@ -90,7 +90,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/syncthing/syncthing/bin/syncthing \
+        src/github.com/syncthing/syncthing/bin/* \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install manpages
