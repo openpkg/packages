@@ -38,15 +38,21 @@ License:      Apache
 Version:      %{V_dex_base}
 Release:      20170219
 
+#   package options
+%option       with_pgsql  no
+
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dex/dex-%{V_dex_snap}.tar.xz
 Source1:      rc.dex
 Source2:      dex-setup.sh
-Source3:      dex.txt
+Source3:      dex.yaml
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
+PreReq:       OpenPKG, openpkg >= 20160101, openssl
+%if "%{with_pgsql}" == "yes"
+PreReq:       postgresql
+%endif
 
 %description
     DEX is a federated identity management service. It provides OpenID
@@ -81,6 +87,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/dex \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dex \
         $RPM_BUILD_ROOT%{l_prefix}/var/dex/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/dex/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/dex/db
@@ -90,8 +97,18 @@ PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
         src/github.com/coreos/dex/bin/dex \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
+    #   install web files
+    cp -rp src/github.com/coreos/dex/web/* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dex/
+
     #   install setup script
+%if "%{with_pgsql}" == "yes"
+    db_type="pgsql"
+%else
+    db_type="sqlite"
+%endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@db_type@;$db_type;g" \
         %{SOURCE dex-setup.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/dex-setup
 
@@ -101,12 +118,17 @@ PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install default configuration
-    for name in `grep "^<file" %{SOURCE dex.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
-        (echo ""; cat %{SOURCE dex.txt}; echo "") |\
-            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
-        %{l_shtool} install -c -m 644 %{l_value -s -a} \
-            $name $RPM_BUILD_ROOT%{l_prefix}/etc/dex/
-    done
+%if "%{with_pgsql}" == "yes"
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e '/^#SQLITE#/d' \
+        -e 's/^#PGSQL#//' \
+        %{SOURCE dex.yaml} $RPM_BUILD_ROOT%{l_prefix}/etc/dex/
+%else
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e '/^#PGSQL#/d' \
+        -e 's/^#SQLITE#//' \
+        %{SOURCE dex.yaml} $RPM_BUILD_ROOT%{l_prefix}/etc/dex/
+%endif
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -122,19 +144,19 @@ PreReq:       OpenPKG, openpkg >= 20160101, postgresql, openssl
 %post
     if [ $1 -eq 1 ]; then
         #   on initial installation, give hints about next steps
-        ( echo "1. To complete this installation of DEX please start PostgreSQL and"
-          echo "   initialize the DEX database like this:"
+        ( echo "1. To complete this installation of DEX please"
+%if "%{with_pgsql}" == "yes"
+          echo "   start PostgreSQL and initialize the DEX database like this:"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/dex-setup install"
           echo "   This will create a database named 'dex' in the RDBMS"
           echo "   with the owner 'dex' and password 'dex'."
-          echo "2. Now start DEX and configure the initial connectors:"
+%else
+          echo "   initialize the DEX database like this:"
+          echo "     \$ $RPM_INSTALL_PREFIX/sbin/dex-setup install"
+%endif
+          echo "2. Now start DEX:"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc dex start"
-          echo "     \$ . $RPM_INSTALL_PREFIX/etc/dex/dex-config.sh"
-          echo "     \$ $RPM_INSTALL_PREFIX/sbin/dexctl \\%{l_nil}"
-          echo "       --db-url=\"\$DEX_COMMON_DB_URL\" \\%{l_nil}"
-          echo "       set-connector-configs \\%{l_nil}"
-          echo "       $RPM_INSTALL_PREFIX/etc/dex/dex-connectors.json"
           echo "3. Finally, you can access DEX unter the base URL:"
           echo "     http://127.0.0.1:5556/"
         ) | %{l_rpmtool} msg -b -t notice

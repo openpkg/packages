@@ -5,8 +5,7 @@
 
 %config
     dex_enable="$openpkg_rc_def"
-    dex_overlord_flags=""
-    dex_worker_flags=""
+    dex_flags=""
     dex_log_prolog="true"
     dex_log_epilog="true"
     dex_log_numfiles="10"
@@ -14,18 +13,11 @@
     dex_log_complevel="9"
 
 %common
-    dex_cfgfile="@l_prefix@/etc/dex/dex-config.sh"
-    dex_pidfile1="@l_prefix@/var/dex/run/dex-overlord.pid"
-    dex_pidfile2="@l_prefix@/var/dex/run/dex-worker.pid"
-    dex_logfile1="@l_prefix@/var/dex/log/dex-overlord.log"
-    dex_logfile2="@l_prefix@/var/dex/log/dex-worker.log"
+    dex_cfgfile="@l_prefix@/etc/dex/dex.yaml"
+    dex_pidfile="@l_prefix@/var/dex/run/dex.pid"
+    dex_logfile="@l_prefix@/var/dex/log/dex.log"
     dex_signal () {
-        local retcode=0
-        [ -f $dex_pidfile1 ] && kill -$1 `cat $dex_pidfile1`
-        retcode=$(($retcode + $?))
-        [ -f $dex_pidfile2 ] && kill -$1 `cat $dex_pidfile2`
-        retcode=$(($retcode + $?))
-        return $retcode
+        [ -f $dex_pidfile ] && kill -$1 `cat $dex_pidfile`
     }
 
 %status -u @l_rusr@ -o
@@ -42,44 +34,9 @@
     rcService dex active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        . $dex_cfgfile
-        nohup @l_prefix@/sbin/dex-overlord \
-            --log-timestamps \
-            --log-debug="$DEX_COMMON_LOG_DEBUG" \
-            --db-url="$DEX_COMMON_DB_URL" \
-            --key-secrets="$DEX_COMMON_KEY_SECRETS" \
-            --key-period="$DEX_OVERLORD_KEY_PERIOD" \
-            --admin-api-secret="$DEX_OVERLORD_ADMIN_API_SECRET" \
-            --local-connector="$DEX_OVERLORD_LOCAL_CONNECTOR" \
-            $dex_overlord_flags \
-        </dev/null >>$dex_logfile1 2>&1 &
-        echo $! >$dex_pidfile1
-        sleep 1
-        nohup @l_prefix@/sbin/dex-worker \
-            --log-timestamps \
-            --log-debug="$DEX_COMMON_LOG_DEBUG" \
-            --db-url="$DEX_COMMON_DB_URL" \
-            --key-secrets="$DEX_COMMON_KEY_SECRETS" \
-            --tls-cert-file="$DEX_WORKER_TLS_CERT_FILE" \
-            --tls-key-file="$DEX_WORKER_TLS_KEY_FILE" \
-            --email-cfg="@l_prefix@/etc/dex/dex-email.json" \
-            --email-templates="@l_prefix@/etc/dex/dex-email.d" \
-            --email-from="$DEX_WORKER_EMAIL_FORM" \
-            --users="@l_prefix@/etc/dex/dex-users.json" \
-            --connectors="@l_prefix@/etc/dex/dex-connectors.json" \
-            --html-assets="@l_prefix@/etc/dex/dex-html.d" \
-            --clients="@l_prefix@/etc/dex/dex-clients.json" \
-            --enable-registration="$DEX_WORKER_ENABLE_REGISTRATION" \
-            --enable-client-registration="$DEX_WORKER_ENABLE_CLIENT_REGISTRATION" \
-            --db-max-idle-conns="$DEX_WORKER_DB_MAX_IDLE_CONNS" \
-            --db-max-open-conns="$DEX_WORKER_DB_MAX_OPEN_CONNS" \
-            --listen="$DEX_WORKER_LISTEN" \
-            --issuer="$DEX_WORKER_ISSUER_LOCATION" \
-            --issuer-logo-url="$DEX_WORKER_ISSUER_LOGO" \
-            --issuer-name="$DEX_WORKER_ISSUER_NAME" \
-            $dex_worker_flags \
-        </dev/null >>$dex_logfile2 2>&1 &
-        echo $! >$dex_pidfile2
+        nohup @l_prefix@/sbin/dex serve $dex_cfgfile $dex_flags \
+            </dev/null >>$dex_logfile 2>&1 &
+        echo $! >$dex_pidfile
     ) >/dev/null 2>&1
 
 %stop -u @l_rusr@
@@ -87,8 +44,7 @@
     rcService dex active no  && exit 0
     dex_signal TERM
     sleep 2
-    rm -f $dex_pidfile1 >/dev/null 2>&1 || true
-    rm -f $dex_pidfile2 >/dev/null 2>&1 || true
+    rm -f $dex_pidfile >/dev/null 2>&1 || true
 
 %restart -u @l_rusr@
     rcService dex enable yes || exit 0
@@ -97,22 +53,10 @@
 
 %daily -u @l_susr@
     rcService dex enable yes || exit 0
-    rcTmp -i
-    hintfile=`rcTmp -f -n hint`
     shtool rotate -f \
-        -n ${dex_log_numfiles} -s ${dex_log_minsize} -d \
-        -z ${dex_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
-        -P "${dex_log_prolog}" \
-        -E "${dex_log_epilog}; echo 1 >$hintfile" \
-        $dex_logfile1
-    shtool rotate -f \
-        -n ${dex_log_numfiles} -s ${dex_log_minsize} -d \
-        -z ${dex_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
-        -P "${dex_log_prolog}" \
-        -E "${dex_log_epilog}; echo 1 >$hintfile" \
-        $dex_logfile2
-    if [ -s $hintfile ]; then
-        rc dex restart
-    fi
-    rcTmp -k
+        -n $dex_log_numfiles -s $dex_log_minsize -d \
+        -z $dex_log_complevel -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "$dex_log_prolog" \
+        -E "$dex_log_epilog; rc dex reload" \
+        $dex_logfile
 
