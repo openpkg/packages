@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_syncthing_base  0.14.23
-%define       V_syncthing_snap  20170207
+%define       V_syncthing_snap  20170219
 
 #   package information
 Name:         syncthing
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL
 Version:      %{V_syncthing_base}
-Release:      20170207
+Release:      20170219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/syncthing/syncthing-%{V_syncthing_snap}.tar.xz
@@ -83,12 +83,22 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/etc/syncthing \
         $RPM_BUILD_ROOT%{l_prefix}/var/syncthing/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/syncthing/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/syncthing/data
+        $RPM_BUILD_ROOT%{l_prefix}/var/syncthing/data \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man7
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/syncthing/syncthing/bin/syncthing \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install manpages
+    %{l_shtool} install -c -m 644 \
+        src/github.com/syncthing/syncthing/man/*.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -m 644 \
+        src/github.com/syncthing/syncthing/man/*.7 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man7/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
