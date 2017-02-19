@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20170209
+Release:      20170219
 
 #   package options
 %option       with_server       yes
@@ -111,7 +111,7 @@ PreReq:       openldap
     echo "ac_cv_func_isinf=no" >config.cache
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags readline}"
+    export CPPFLAGS="%{l_cppflags readline .}"
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
 %if "%{with_kerberos}" == "yes"
