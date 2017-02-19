@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_cockroach_base}
-Release:      20170218
+Release:      20170219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -46,6 +46,7 @@ Source3:      cockroach-psql.sh
 Source4:      cockroach-cert.sh
 Source5:      cockroach-user.sh
 Patch0:       cockroach.patch
+Patch1:       cockroach.patch.freebsd
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -79,6 +80,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %prep
     %setup -q -n cockroach
     %patch -p0
+    case "%{l_platform -t}" in
+        *-freebsd* )
+            %patch -p0 -P 1
+            ;;
+    esac
 
 %build
     #   bootstrap jemalloc
