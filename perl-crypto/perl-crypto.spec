@@ -58,7 +58,7 @@
 %define       V_crypt_twofish2        1.02
 %define       V_crypt_ciphersaber     1.01
 %define       V_crypt_dh              0.06
-%define       V_digest_crc            0.21
+%define       V_digest_crc            0.22.1
 %define       V_string_crc32          1.5
 %define       V_data_uuid             1.221
 %define       V_crypt_random          1.25
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160927
+Release:      20170219
 
 #   package options
 %option       with_pari  no
