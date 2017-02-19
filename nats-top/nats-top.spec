@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_top_base  0.3.2
-%define       V_nats_top_snap  20170218
+%define       V_nats_top_snap  20170219
 
 #   package information
 Name:         nats-top
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_nats_top_base}
-Release:      20170218
+Release:      20170219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-top-%{V_nats_top_snap}.tar.xz
