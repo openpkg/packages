@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, yaml2json, yaml-cli, njx
 PreReq:       bind, consul, nomad, dkron
 PreReq:       traefik, squid
 PreReq:       dex
-PreReq:       nats, redis
+PreReq:       nats-server, redis
 PreReq:       vault, cockroach, elasticsearch, minio
 PreReq:       influxdb, logstash
 %endif
