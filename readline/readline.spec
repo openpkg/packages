@@ -38,7 +38,10 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20161120
+Release:      20170219
+
+#   package options
+%option       with_ncurses  yes
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -49,6 +52,10 @@ Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readli
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
+%if "%{with_ncurses}" == "yes"
+BuildPreReq:  ncurses
+PreReq:       ncurses
+%endif
 
 %description
     Readline is a full-featured text terminal line editing library.
@@ -80,6 +87,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
+%if "%{with_ncurses}" == "yes"
+        --with-curses \
+%endif
         --disable-multibyte \
         --disable-shared
 
