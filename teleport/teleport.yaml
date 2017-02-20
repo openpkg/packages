@@ -32,10 +32,13 @@ ssh_service:
         db_type:         postgres
     commands:
         - name:          hostname
-          command:       [ /usr/bin/hostname ]
+          command:       [ @cmd_hostname@ ]
           period:        1m0s
         - name:          arch
-          command:       [ /usr/bin/uname, -p ]
+          command:       [ @cmd_uname@, -p ]
+          period:        1h0m0s
+        - name:          os
+          command:       [ @cmd_uname@, -s ]
           period:        1h0m0s
 
 proxy_service:

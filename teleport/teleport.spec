@@ -116,7 +116,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
         %{SOURCE rc.teleport} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install default configuration
+    cmd_hostname=`which hostname`
+    cmd_uname=`which uname`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@cmd_hostname@;$cmd_hostname;g" \
+        -e "s;@cmd_uname@;$cmd_uname;g" \
         %{SOURCE teleport.yaml} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/teleport/
 
