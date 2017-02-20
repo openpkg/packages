@@ -77,21 +77,18 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     #   configure paths
     %{l_shtool} subst \
         -e 's;/var/lib/teleport;%{l_prefix}/var/teleport/data;g' \
-        src/github.com/gravitational/teleport/build.assets/elease.mk \
-        src/github.com/gravitational/teleport/lib/service/cfg.go \
-        src/github.com/gravitational/teleport/lib/events/auditlog.go \
-        src/github.com/gravitational/teleport/lib/defaults/defaults.go \
-        src/github.com/gravitational/teleport/build/Makefile
-    %{l_shtool} subst \
         -e 's;/usr/local/share/teleport;%{l_prefix}/share/teleport;g' \
-        -e 's;/usr/share/teleport;%{l_prefix}/share/teleport;g' \
-        -e 's;/opt/teleport;%{l_prefix}/share/teleport;g' \
-        src/github.com/gravitational/teleport/lib/config/configuration.go
+        src/github.com/gravitational/teleport/Makefile \
+        src/github.com/gravitational/teleport/build.assets/release/Makefile \
+        src/github.com/gravitational/teleport/build.assets/release.mk \
+        src/github.com/gravitational/teleport/build.assets/pkg/etc/teleport.yaml \
+        src/github.com/gravitational/teleport/lib/defaults/defaults.go \
+        src/github.com/gravitational/teleport/lib/events/auditlog.go
 
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/gravitational/teleport
-        %{l_make} %{l_mflags} all \
+        %{l_make} %{l_mflags} release \
             BINDIR=%{l_prefix}/bin \
             DATADIR=%{l_prefix}/share/teleport
     ) || exit $?

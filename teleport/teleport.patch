@@ -1,6 +1,6 @@
 Index: src/github.com/gravitational/teleport/Makefile
---- src/github.com/gravitational/teleport/Makefile.orig	2017-02-11 20:43:35.437329000 +0100
-+++ src/github.com/gravitational/teleport/Makefile	2017-02-11 20:43:53.484486000 +0100
+--- src/github.com/gravitational/teleport/Makefile.orig	2017-02-20 21:15:15.000000000 +0100
++++ src/github.com/gravitational/teleport/Makefile	2017-02-20 23:48:22.903535000 +0100
 @@ -8,7 +8,7 @@
  BUILDDIR ?= build
  BINDIR ?= /usr/local/bin
@@ -10,9 +10,26 @@ Index: src/github.com/gravitational/teleport/Makefile
  PWD ?= `pwd`
  TELEPORT_DEBUG ?= no
  GITTAG=v$(VERSION)
+@@ -107,15 +107,8 @@
+ # make release - produces a binary release tarball 
+ #	
+ .PHONY: 
+-release: clean all $(BUILDDIR)/webassets.zip
+-	cp -f build.assets/release.mk $(BUILDDIR)/Makefile
++release: all $(BUILDDIR)/webassets.zip
+ 	cat $(BUILDDIR)/webassets.zip >> $(BUILDDIR)/teleport
+-	zip -q -A $(BUILDDIR)/teleport
+-	cp -rf $(BUILDDIR) teleport
+-	@echo $(GITTAG) > teleport/VERSION
+-	tar -czf $(RELEASE).tar.gz teleport
+-	rm -rf teleport
+-	@echo "\nCREATED: $(RELEASE).tar.gz"
+ 
+ # build/webassets.zip archive contains the web assets (UI) which gets
+ # appended to teleport binary
 Index: src/github.com/gravitational/teleport/version.mk
---- src/github.com/gravitational/teleport/version.mk.orig	2017-02-11 20:40:20.000000000 +0100
-+++ src/github.com/gravitational/teleport/version.mk	2017-02-11 20:43:35.437559000 +0100
+--- src/github.com/gravitational/teleport/version.mk.orig	2017-02-20 21:15:15.000000000 +0100
++++ src/github.com/gravitational/teleport/version.mk	2017-02-20 23:47:33.059507000 +0100
 @@ -1,4 +1,4 @@
 -GITREF=`git describe --dirty --long --tags`
 +GITREF=0000
