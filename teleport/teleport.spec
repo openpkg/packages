@@ -135,8 +135,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
 %clean
 
 %post
-    if [ $1 -eq 1 ]; then
-    elif [ $1 -eq 2 ]; then
+    if [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} teleport status 2>/dev/null`
         [ ".$teleport_active" = .yes ] && %{l_rc} teleport restart
