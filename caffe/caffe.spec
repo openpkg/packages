@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    1.0.0rc4
-%define       V_release rc4
-%define       V_dist    20170218
+%define       V_opkg    1.0.0rc5
+%define       V_release rc5
+%define       V_dist    20170221
 
 #   package information
 Name:         caffe
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      BSD
 Version:      %{V_opkg}
-Release:      20170218
+Release:      20170221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/caffe/caffe-%{V_dist}.tar.xz
