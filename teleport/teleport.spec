@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_teleport_base}
-Release:      20170220
+Release:      20170221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/teleport/teleport-%{V_teleport_snap}.tar.xz
@@ -45,7 +45,7 @@ Source2:      teleport.yaml
 Patch0:       teleport.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, infozip
 PreReq:       OpenPKG, openpkg >= 20160101, x509
 
 %description
