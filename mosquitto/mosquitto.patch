@@ -1,9 +1,9 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2016-06-02 23:20:22.000000000 +0200
-+++ CMakeLists.txt	2016-06-03 19:48:00.751562191 +0200
+--- CMakeLists.txt.orig	2017-02-20 23:06:57.000000000 +0100
++++ CMakeLists.txt	2017-02-21 22:08:46.319447000 +0100
 @@ -13,6 +13,9 @@
  
- set (VERSION 1.4.9)
+ set (VERSION 1.4.11)
  
 +include_directories(@l_prefix@/include)
 +link_directories(@l_prefix@/lib)
@@ -31,8 +31,8 @@ Index: CMakeLists.txt
  
  	if (${WITH_TLS_PSK} STREQUAL ON)
 Index: client/CMakeLists.txt
---- client/CMakeLists.txt.orig	2016-06-03 19:44:31.181490000 +0200
-+++ client/CMakeLists.txt	2016-06-03 19:48:21.741597447 +0200
+--- client/CMakeLists.txt.orig	2017-02-20 23:06:57.000000000 +0100
++++ client/CMakeLists.txt	2017-02-21 22:08:46.319582000 +0100
 @@ -14,5 +14,5 @@
  target_link_libraries(mosquitto_pub libmosquitto)
  target_link_libraries(mosquitto_sub libmosquitto)
@@ -42,9 +42,9 @@ Index: client/CMakeLists.txt
 +install(TARGETS mosquitto_pub RUNTIME DESTINATION "${BINDIR}" ARCHIVE DESTINATION "${LIBDIR}")
 +install(TARGETS mosquitto_sub RUNTIME DESTINATION "${BINDIR}" ARCHIVE DESTINATION "${LIBDIR}")
 Index: config.mk
---- config.mk.orig	2016-06-02 23:20:22.000000000 +0200
-+++ config.mk	2016-06-03 19:44:31.192376945 +0200
-@@ -223,7 +223,7 @@
+--- config.mk.orig	2017-02-20 23:06:57.000000000 +0100
++++ config.mk	2017-02-21 22:08:46.319727000 +0100
+@@ -230,7 +230,7 @@
  
  ifeq ($(WITH_WEBSOCKETS),yes)
  	BROKER_CFLAGS:=$(BROKER_CFLAGS) -DWITH_WEBSOCKETS
@@ -53,7 +53,7 @@ Index: config.mk
  endif
  
  ifeq ($(UNAME),SunOS)
-@@ -241,7 +241,7 @@
+@@ -253,7 +253,7 @@
  endif
  
  INSTALL?=install
@@ -65,9 +65,9 @@ Index: config.mk
 +localedir=${PREFIX}/share/locale
  STRIP?=strip
 Index: lib/CMakeLists.txt
---- lib/CMakeLists.txt.orig	2016-06-02 23:20:22.000000000 +0200
-+++ lib/CMakeLists.txt	2016-06-03 19:48:43.411573449 +0200
-@@ -20,7 +20,7 @@
+--- lib/CMakeLists.txt.orig	2017-02-20 23:06:57.000000000 +0100
++++ lib/CMakeLists.txt	2017-02-21 22:08:46.319853000 +0100
+@@ -25,7 +25,7 @@
  			${OPENSSL_INCLUDE_DIR} ${PTHREAD_INCLUDE_DIR})
  link_directories(${mosquitto_SOURCE_DIR}/lib)
  
@@ -76,7 +76,7 @@ Index: lib/CMakeLists.txt
  	logging_mosq.c logging_mosq.h
  	memory_mosq.c memory_mosq.h
  	messages_mosq.c messages_mosq.h
-@@ -70,9 +70,6 @@
+@@ -78,9 +78,6 @@
  	SOVERSION 1
  )
  
@@ -88,8 +88,8 @@ Index: lib/CMakeLists.txt
 -	install(CODE "EXEC_PROGRAM(/sbin/ldconfig)")
 -endif (UNIX)
 Index: lib/cpp/CMakeLists.txt
---- lib/cpp/CMakeLists.txt.orig	2016-06-02 23:20:22.000000000 +0200
-+++ lib/cpp/CMakeLists.txt	2016-06-03 19:49:00.041591021 +0200
+--- lib/cpp/CMakeLists.txt.orig	2017-02-20 23:06:57.000000000 +0100
++++ lib/cpp/CMakeLists.txt	2017-02-21 22:08:46.319971000 +0100
 @@ -2,7 +2,7 @@
  			${STDBOOL_H_PATH} ${STDINT_H_PATH})
  link_directories(${mosquitto_BINARY_DIR}/lib)
@@ -111,8 +111,8 @@ Index: lib/cpp/CMakeLists.txt
 -	install(CODE "EXEC_PROGRAM(/sbin/ldconfig)")
 -endif (UNIX)
 Index: lib/tls_mosq.c
---- lib/tls_mosq.c.orig	2016-06-02 23:20:22.000000000 +0200
-+++ lib/tls_mosq.c	2016-06-03 19:44:31.192376945 +0200
+--- lib/tls_mosq.c.orig	2017-02-20 23:06:57.000000000 +0100
++++ lib/tls_mosq.c	2017-02-21 22:08:46.320096000 +0100
 @@ -22,6 +22,7 @@
  #else
  #  include <arpa/inet.h>
@@ -122,8 +122,8 @@ Index: lib/tls_mosq.c
  
  #include <string.h>
 Index: lib/tls_mosq.h
---- lib/tls_mosq.h.orig	2016-06-02 23:20:22.000000000 +0200
-+++ lib/tls_mosq.h	2016-06-03 19:44:31.192376945 +0200
+--- lib/tls_mosq.h.orig	2017-02-20 23:06:57.000000000 +0100
++++ lib/tls_mosq.h	2017-02-21 22:08:46.320235000 +0100
 @@ -26,8 +26,9 @@
  #ifdef WITH_TLS
  
@@ -136,22 +136,22 @@ Index: lib/tls_mosq.h
  #  else
  #    warning "TLS-PSK not supported, openssl too old."
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2016-06-02 23:20:22.000000000 +0200
-+++ src/CMakeLists.txt	2016-06-03 19:49:18.791580545 +0200
-@@ -86,7 +86,11 @@
+--- src/CMakeLists.txt.orig	2017-02-20 23:06:57.000000000 +0100
++++ src/CMakeLists.txt	2017-02-21 22:35:33.910304000 +0100
+@@ -96,7 +96,11 @@
  	if (APPLE)
  		set (MOSQ_LIBS ${MOSQ_LIBS} dl m)
  	else (APPLE)
--		set (MOSQ_LIBS ${MOSQ_LIBS} rt dl m)
-+        if ("${CMAKE_SYSTEM}" MATCHES "Linux")
-+		    set (MOSQ_LIBS ${MOSQ_LIBS} rt dl m)
-+        else ("${CMAKE_SYSTEM}" MATCHES "Linux")
-+		    set (MOSQ_LIBS ${MOSQ_LIBS} m)
-+        endif ("${CMAKE_SYSTEM}" MATCHES "Linux")
- 	endif (APPLE)
- endif (UNIX)
- 
-@@ -95,7 +99,7 @@
+-		set (MOSQ_LIBS ${MOSQ_LIBS} dl m)
++		set (MOSQ_LIBS ${MOSQ_LIBS} m)
++		find_library(LIBDL dl)
++		if (LIBDL)
++			set (MOSQ_LIBS ${MOSQ_LIBS} dl)
++		endif (LIBDL)
+ 		find_library(LIBRT rt)
+ 		if (LIBRT)
+ 			set (MOSQ_LIBS ${MOSQ_LIBS} rt)
+@@ -109,7 +113,7 @@
  endif (WIN32)
  
  if (${WITH_WEBSOCKETS} STREQUAL ON)
@@ -160,7 +160,7 @@ Index: src/CMakeLists.txt
  endif (${WITH_WEBSOCKETS} STREQUAL ON)
  
  # Simple detect libuuid
-@@ -117,16 +121,12 @@
+@@ -131,16 +135,12 @@
  	endif (APPLE)
  endif (UNIX)
  
