@@ -10,7 +10,7 @@ Index: src/github.com/gravitational/teleport/Makefile
  PWD ?= `pwd`
  TELEPORT_DEBUG ?= no
  GITTAG=v$(VERSION)
-@@ -107,15 +107,8 @@
+@@ -107,15 +107,9 @@
  # make release - produces a binary release tarball 
  #	
  .PHONY: 
@@ -18,7 +18,7 @@ Index: src/github.com/gravitational/teleport/Makefile
 -	cp -f build.assets/release.mk $(BUILDDIR)/Makefile
 +release: all $(BUILDDIR)/webassets.zip
  	cat $(BUILDDIR)/webassets.zip >> $(BUILDDIR)/teleport
--	zip -q -A $(BUILDDIR)/teleport
+ 	zip -q -A $(BUILDDIR)/teleport
 -	cp -rf $(BUILDDIR) teleport
 -	@echo $(GITTAG) > teleport/VERSION
 -	tar -czf $(RELEASE).tar.gz teleport
