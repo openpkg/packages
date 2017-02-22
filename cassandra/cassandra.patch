@@ -1,6 +1,6 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2016-02-29 21:24:27.000000000 +0100
-+++ bin/cassandra.in.sh	2016-04-05 23:04:16.967330025 +0200
+--- bin/cassandra.in.sh.orig	2017-01-31 17:19:38.000000000 +0100
++++ bin/cassandra.in.sh	2017-02-22 08:29:53.708120000 +0100
 @@ -15,19 +15,19 @@
  # limitations under the License.
  
@@ -38,8 +38,8 @@ Index: bin/cassandra.in.sh
  done
  
 Index: bin/cqlsh
---- bin/cqlsh.orig	2016-04-05 23:04:16.967330000 +0200
-+++ bin/cqlsh	2016-04-05 23:05:00.697352417 +0200
+--- bin/cqlsh.orig	2017-01-31 17:19:38.000000000 +0100
++++ bin/cqlsh	2017-02-22 08:29:53.708246000 +0100
 @@ -17,8 +17,8 @@
  
  # bash code here; finds a suitable python interpreter and execs this file.
@@ -51,24 +51,21 @@ Index: bin/cqlsh
  for pyver in 2.7; do
      which python$pyver > /dev/null 2>&1 && exec python$pyver "`python$pyver -c "import os;print(os.path.dirname(os.path.realpath('$0')))"`/cqlsh.py" "$@"
  done
-Index: cassandra-driver-3.7.1/setup.py
---- cassandra-driver-3.7.1/setup.py.orig	2016-03-10 22:43:43.000000000 +0100
-+++ cassandra-driver-3.7.1/setup.py	2016-04-05 23:04:16.967330025 +0200
-@@ -146,9 +146,9 @@
- 
- libev_ext = Extension('cassandra.io.libevwrapper',
-                       sources=['cassandra/io/libevwrapper.c'],
--                      include_dirs=['/usr/include/libev', '/usr/local/include', '/opt/local/include'],
-+                      include_dirs=['@l_prefix@/include/ev'],
-                       libraries=['ev'],
--                      library_dirs=['/usr/local/lib', '/opt/local/lib'])
-+                      library_dirs=['@l_prefix@/lib'])
- 
- platform_unsupported_msg = \
- """
+Index: cassandra-driver-3.8.0/setup.py
+--- cassandra-driver-3.8.0/setup.py.orig	2017-02-22 08:29:53.709214000 +0100
++++ cassandra-driver-3.8.0/setup.py	2017-02-22 08:30:27.391049000 +0100
+@@ -388,7 +388,7 @@
+         # 1.) build_ext eats errors at compile time, letting the install complete while producing useful feedback
+         # 2.) there could be a case where the python environment has cython installed but the system doesn't have build tools
+         if pre_build_check():
+-            cython_dep = 'Cython>=0.20,<0.25'
++            cython_dep = 'Cython>=0.20'
+             user_specified_cython_version = os.environ.get('CASS_DRIVER_ALLOWED_CYTHON_VERSION')
+             if user_specified_cython_version is not None:
+                 cython_dep = 'Cython==%s' % (user_specified_cython_version,)
 Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2016-02-29 21:24:27.000000000 +0100
-+++ conf/cassandra-env.sh	2016-04-05 23:04:16.967330025 +0200
+--- conf/cassandra-env.sh.orig	2017-01-31 17:19:38.000000000 +0100
++++ conf/cassandra-env.sh	2017-02-22 08:29:53.708560000 +0100
 @@ -207,7 +207,7 @@
  JVM_OPTS="$JVM_OPTS -XX:CompileCommandFile=$CASSANDRA_CONF/hotspot_compiler"
  
@@ -79,9 +76,9 @@ Index: conf/cassandra-env.sh
  # set jvm HeapDumpPath with CASSANDRA_HEAPDUMP_DIR
  if [ "x$CASSANDRA_HEAPDUMP_DIR" != "x" ]; then
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2016-02-29 21:24:27.000000000 +0100
-+++ conf/cassandra.yaml	2016-04-05 23:04:16.967330025 +0200
-@@ -69,6 +69,7 @@
+--- conf/cassandra.yaml.orig	2017-01-31 17:19:38.000000000 +0100
++++ conf/cassandra.yaml	2017-02-22 08:29:53.708871000 +0100
+@@ -71,6 +71,7 @@
  # Directory where Cassandra should store hints.
  # If not set, the default directory is $CASSANDRA_HOME/data/hints.
  # hints_directory: /var/lib/cassandra/hints
@@ -89,7 +86,7 @@ Index: conf/cassandra.yaml
  
  # How often hints should be flushed from the internal buffers to disk.
  # Will *not* trigger fsync.
-@@ -185,13 +186,13 @@
+@@ -187,13 +188,13 @@
  # will spread data evenly across them, subject to the granularity of
  # the configured compaction strategy.
  # If not set, the default directory is $CASSANDRA_HOME/data/data.
@@ -104,9 +101,9 @@ Index: conf/cassandra.yaml
 -# commitlog_directory: /var/lib/cassandra/commitlog
 +commitlog_directory: @l_prefix@/var/cassandra/db/commitlog
  
- # policy for data disk failures:
- # die: shut down gossip and client transports and kill the JVM for any fs errors or
-@@ -303,7 +304,7 @@
+ # Enable / disable CDC functionality on a per-node basis. This modifies the logic used
+ # for write path allocation rejection (standard: never reject. cdc: reject Mutation
+@@ -365,7 +366,7 @@
  
  # saved caches
  # If not set, the default directory is $CASSANDRA_HOME/data/saved_caches.
@@ -116,9 +113,9 @@ Index: conf/cassandra.yaml
  # commitlog_sync may be either "periodic" or "batch." 
  # 
 Index: conf/logback.xml
---- conf/logback.xml.orig	2016-02-29 21:24:27.000000000 +0100
-+++ conf/logback.xml	2016-04-05 23:04:16.967330025 +0200
-@@ -32,9 +32,9 @@
+--- conf/logback.xml.orig	2017-01-31 17:19:38.000000000 +0100
++++ conf/logback.xml	2017-02-22 08:29:53.708996000 +0100
+@@ -33,9 +33,9 @@
      <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
        <level>INFO</level>
      </filter>
@@ -130,7 +127,7 @@ Index: conf/logback.xml
        <minIndex>1</minIndex>
        <maxIndex>20</maxIndex>
      </rollingPolicy>
-@@ -49,9 +49,9 @@
+@@ -50,9 +50,9 @@
    <!-- DEBUGLOG rolling file appender to debug.log (all levels) -->
  
    <appender name="DEBUGLOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
@@ -142,15 +139,3 @@ Index: conf/logback.xml
        <minIndex>1</minIndex>
        <maxIndex>20</maxIndex>
      </rollingPolicy>
-Index: cassandra-driver-3.7.1/setup.py
---- cassandra-driver-3.7.1/setup.py.orig	2017-02-13 23:12:54.399280000 +0100
-+++ cassandra-driver-3.7.1/setup.py	2017-02-13 23:20:17.501009000 +0100
-@@ -388,7 +388,7 @@
-         # 1.) build_ext eats errors at compile time, letting the install complete while producing useful feedback
-         # 2.) there could be a case where the python environment has cython installed but the system doesn't have build tools
-         if pre_build_check():
--            kw['setup_requires'] = ['Cython>=0.20,<0.25']
-+            kw['setup_requires'] = ['Cython>=0.20']
-         else:
-             sys.stderr.write("Bypassing Cython setup requirement\n")
- 
