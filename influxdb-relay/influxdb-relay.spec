@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_influxdb_relay_base  20170218
-%define       V_influxdb_relay_snap  20170218
+%define       V_influxdb_relay_base  20170222
+%define       V_influxdb_relay_snap  20170222
 
 #   package information
 Name:         influxdb-relay
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_relay_base}
-Release:      20170218
+Release:      20170222
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-relay-%{V_influxdb_relay_snap}.tar.xz
