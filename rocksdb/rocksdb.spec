@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      5.1.2
-Release:      20170207
+Release:      20170222
 
 #   list of sources
 Source0:      https://github.com/facebook/rocksdb/archive/rocksdb-%{version}.tar.gz
@@ -74,8 +74,8 @@ PreReq:       snappy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/rocksdb \
         $RPM_BUILD_ROOT%{l_prefix}/lib
-    %{l_shtool} install -c -m 644 \
-        include/rocksdb/*.h $RPM_BUILD_ROOT%{l_prefix}/include/rocksdb/
+    cp -rp \
+        include/rocksdb/* $RPM_BUILD_ROOT%{l_prefix}/include/rocksdb/
     %{l_shtool} install -c -m 644 \
         librocksdb.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
