@@ -25,17 +25,17 @@
 Name:         pssh
 Summary:      Parallel SSH
 URL:          http://www.theether.org/pssh/
-Vendor:       Brent Chun
+Vendor:       Brent Chun, Andrew McNabb
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      1.4.3
+Version:      2.3.1
 Release:      20170222
 
 #   list of sources
-Source0:      http://www.theether.org/pssh/pssh-%{version}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/pssh/pssh-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python, python-setup
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
 %track
     prog pssh = {
         version   = %{version}
-        url       = http://www.theether.org/pssh/
+        url       = https://pypi.python.org/pypi/pssh/2.3.1
         regex     = pssh-(__VER__)\.tar\.gz
     }
 
