@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  7.5.0
-%define       V_dist  7.5.0
+%define       V_opkg  7.6.0
+%define       V_dist  7.6.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20170201
+Release:      20170222
 
 #   package options
 %option       with_icu   yes
@@ -75,7 +75,9 @@ PreReq:       icu
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    includes="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include %{l_cppflags}"
+    includes="-I`pwd`/deps/v8_inspector -I`pwd`/deps/v8_inspector/include"
+    includes="$includes -I`pwd`/deps/v8 -I`pwd`/deps/v8/include"
+    includes="$includes %{l_cppflags}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
