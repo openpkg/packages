@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
-Release:      20170222
+Release:      20170224
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
@@ -77,7 +77,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/hashicorp/consul
-    go build -x -o bin/consul
+    go build \
+        -x \
+        -tags="consul" \
+        -ldflags "-X github.com/hashicorp/consul/version.GitCommit='%{V_consul_opkg}' \
+                  -X github.com/hashicorp/consul/version.GitDescribe='consul'" \
+        -o bin/consul
 
 %install
     #   create directory hierarchy
