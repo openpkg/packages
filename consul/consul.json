@@ -6,6 +6,7 @@
     "bootstrap_expect":     1,
     "start_join":           [ "127.0.0.1" ],
     "leave_on_terminate":   true,
+    "rejoin_after_leave":   true,
     "ports": {
         "server":           8300,
         "serf_lan":         8301,
