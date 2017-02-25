@@ -29,10 +29,10 @@ Vendor:       veraPDF Consortium
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Typography
+Group:        Typesetting
 License:      MPL/GPL
 Version:      1.0.12
-Release:      20170128
+Release:      20170225
 
 #   list of sources
 Source0:      http://downloads.verapdf.org/rel/verapdf-%{version}-PDFBOX-installer.zip
