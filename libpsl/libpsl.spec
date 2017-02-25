@@ -36,6 +36,7 @@ Release:      20170225
 
 #   list of sources
 Source0:      https://github.com/rockdaboot/libpsl/releases/download/libpsl-%{version}/libpsl-%{version}.tar.gz
+Patch0:       libpsl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -57,6 +58,7 @@ PreReq:       libidn, libunistring
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
