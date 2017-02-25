@@ -33,7 +33,7 @@ Vendor:       Spencer Kimball & Peter Mattis
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Networking
+Group:        Database
 License:      Apache
 Version:      %{V_cockroach_base}
 Release:      20170225
