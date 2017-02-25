@@ -29,10 +29,10 @@ Vendor:       Gabriele Bartolini et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        RDBMS
+Group:        Database
 License:      GPL
 Version:      2.1
-Release:      20170218
+Release:      20170225
 
 #   list of sources
 Source0:      https://download.sourceforge.net/pgbarman/barman-%{version}.tar.gz
