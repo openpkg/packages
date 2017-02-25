@@ -1,7 +1,7 @@
 Index: Documentation/Makefile
---- Documentation/Makefile.orig	2017-02-02 22:54:13.000000000 +0100
-+++ Documentation/Makefile	2017-02-03 21:25:29.062178000 +0100
-@@ -117,11 +117,11 @@
+--- Documentation/Makefile.orig	2017-02-24 20:17:39.000000000 +0100
++++ Documentation/Makefile	2017-02-25 09:52:12.308919000 +0100
+@@ -117,12 +117,12 @@
  
  MAKEINFO = makeinfo
  INSTALL_INFO = install-info
@@ -9,6 +9,7 @@ Index: Documentation/Makefile
 +DOCBOOK2X_TEXI = docbook2texi
  DBLATEX = dblatex
  ASCIIDOC_DBLATEX_DIR = /etc/asciidoc/dblatex
+ DBLATEX_COMMON = -p $(ASCIIDOC_DBLATEX_DIR)/asciidoc-dblatex.xsl -s $(ASCIIDOC_DBLATEX_DIR)/asciidoc-dblatex.sty
  ifndef PERL_PATH
 -	PERL_PATH = /usr/bin/perl
 +	PERL_PATH = perl
@@ -16,9 +17,9 @@ Index: Documentation/Makefile
  
  -include ../config.mak.autogen
 Index: Makefile
---- Makefile.orig	2017-02-02 22:54:13.000000000 +0100
-+++ Makefile	2017-02-03 21:25:29.062719000 +0100
-@@ -428,12 +428,12 @@
+--- Makefile.orig	2017-02-24 20:17:39.000000000 +0100
++++ Makefile	2017-02-25 09:52:12.309303000 +0100
+@@ -432,12 +432,12 @@
  bindir = $(prefix)/$(bindir_relative)
  mandir = $(prefix)/share/man
  infodir = $(prefix)/share/info
@@ -33,7 +34,7 @@ Index: Makefile
  htmldir = $(prefix)/share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -1094,10 +1094,10 @@
+@@ -1097,10 +1097,10 @@
  else
  	ifdef CURLDIR
  		# Try "-Wl,-rpath=$(CURLDIR)/$(lib)" in such a case.
@@ -47,7 +48,7 @@ Index: Makefile
  	endif
  	ifdef NEEDS_SSL_WITH_CURL
  		CURL_LIBCURL += -lssl
-@@ -2377,6 +2377,12 @@
+@@ -2382,6 +2382,12 @@
  	$(INSTALL) $(ALL_PROGRAMS) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(install_bindir_programs) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -60,22 +61,32 @@ Index: Makefile
  	$(MAKE) -C templates DESTDIR='$(DESTDIR_SQ)' install
  	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
  	$(INSTALL) -m 644 mergetools/* '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
-Index: builtin/index-pack.c
---- builtin/index-pack.c.orig	2017-02-02 22:54:13.000000000 +0100
-+++ builtin/index-pack.c	2017-02-03 21:25:29.063114000 +0100
-@@ -186,6 +186,9 @@
- #define work_lock()
- #define work_unlock()
+Index: builtin/grep.c
+--- builtin/grep.c.orig	2017-02-25 09:52:13.055823000 +0100
++++ builtin/grep.c	2017-02-25 10:01:36.586159000 +0100
+@@ -37,9 +37,6 @@
+ #define GREP_NUM_THREADS_DEFAULT 8
+ static int num_threads;
  
-+#define type_cas_lock()
-+#define type_cas_unlock()
+-#ifndef NO_PTHREADS
+-static pthread_t *threads;
+-
+ /* We use one producer thread and THREADS consumer
+  * threads. The producer adds struct work_items to 'todo' and the
+  * consumers pick work items from the same array.
+@@ -50,6 +47,9 @@
+ 	struct strbuf out;
+ };
+ 
++#ifndef NO_PTHREADS
++static pthread_t *threads;
 +
- #define deepest_delta_lock()
- #define deepest_delta_unlock()
- 
+ /* In the range [todo_done, todo_start) in 'todo' we have work_items
+  * that have been or are processed by a consumer thread. We haven't
+  * written the result for these to stdout yet.
 Index: config.mak.in
---- config.mak.in.orig	2017-02-02 22:54:13.000000000 +0100
-+++ config.mak.in	2017-02-03 21:25:29.063275000 +0100
+--- config.mak.in.orig	2017-02-24 20:17:39.000000000 +0100
++++ config.mak.in	2017-02-25 09:52:12.309676000 +0100
 @@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -89,8 +100,8 @@ Index: config.mak.in
  docdir = @docdir@
  
 Index: perl/Makefile.PL
---- perl/Makefile.PL.orig	2017-02-02 22:54:13.000000000 +0100
-+++ perl/Makefile.PL	2017-02-03 21:25:29.063437000 +0100
+--- perl/Makefile.PL.orig	2017-02-24 20:17:39.000000000 +0100
++++ perl/Makefile.PL	2017-02-25 09:52:12.309787000 +0100
 @@ -58,5 +58,6 @@
  	PM		=> \%pm,
  	PM_FILTER	=> qq[\$(PERL) -pe "s<\\Q++LOCALEDIR++\\E><$localedir>"],
@@ -99,20 +110,9 @@ Index: perl/Makefile.PL
 +	INSTALLDIRS	=> 'vendor',
 +	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3'
  );
-Index: sha1_file.c
---- sha1_file.c.orig	2017-02-03 21:25:29.064395000 +0100
-+++ sha1_file.c	2017-02-03 21:39:54.681668000 +0100
-@@ -27,6 +27,7 @@
- #include "list.h"
- #include "mergesort.h"
- #include "quote.h"
-+#include <sys/resource.h>
- 
- #ifndef O_NOATIME
- #if defined(__linux__) && (defined(__i386__) || defined(__PPC__))
 Index: templates/Makefile
---- templates/Makefile.orig	2017-02-02 22:54:13.000000000 +0100
-+++ templates/Makefile	2017-02-03 21:25:29.064849000 +0100
+--- templates/Makefile.orig	2017-02-24 20:17:39.000000000 +0100
++++ templates/Makefile	2017-02-25 09:52:12.310331000 +0100
 @@ -8,7 +8,7 @@
  TAR ?= tar
  RM ?= rm -f
