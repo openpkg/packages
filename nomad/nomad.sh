@@ -3,7 +3,7 @@
 #   provide NOMAD_ADDR for connecting to nomad instance
 bind_addr=`grep 'bind_addr *=' \
     @l_prefix@/etc/nomad/nomad.conf | \
-    sed -e 's;^.*";;' -e 's;".*$;;'`
+    sed -e 's;^[^"]*";;' -e 's;".*$;;'`
 port_http=`grep 'http *=' \
     @l_prefix@/etc/nomad/nomad.conf | \
     sed -e 's;^.*= *;;' -e 's; .*$;;'`
