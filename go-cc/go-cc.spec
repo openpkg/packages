@@ -29,10 +29,10 @@ Vendor:       OpenPKG Foundation e.V.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Languages
+Group:        Language
 License:      PD
 Version:      0
-Release:      20160325
+Release:      20170225
 
 #   list of sources
 Source0:      go-cc.pl
