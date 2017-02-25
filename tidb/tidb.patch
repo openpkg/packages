@@ -1,13 +1,13 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2017-02-17 20:37:40.000000000 +0100
-+++ src/github.com/pingcap/tidb/Makefile	2017-02-17 20:59:17.069976000 +0100
+--- src/github.com/pingcap/tidb/Makefile.orig	2017-02-25 17:01:03.000000000 +0100
++++ src/github.com/pingcap/tidb/Makefile	2017-02-25 17:05:08.305260000 +0100
 @@ -10,7 +10,7 @@
  export PATH := $(path_to_add):$(PATH)
  
  GO        := GO15VENDOREXPERIMENT="1" go
--GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) $(GO) build
-+GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) $(GO) build -x
- GOTEST    := GOPATH=$(CURDIR)/_vendor:$(GOPATH) $(GO) test
+-GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=0 $(GO) build
++GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=0 $(GO) build -x
+ GOTEST    := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 $(GO) test
  
  ARCH      := "`uname -s`"
 @@ -20,7 +20,7 @@
