@@ -32,17 +32,18 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.53.1
-Release:      20170224
+Release:      20170225
 
 #   package options
 %option       with_ssl       yes
 %option       with_zlib      yes
+%option       with_http2     yes
 %option       with_ssh       no
 %option       with_idn       no
 %option       with_ares      no
 %option       with_kerberos  no
 %option       with_ldap      no
-%option       with_http2     no
+%option       with_rtmp      no
 
 #   package option dependencies
 %if "%{with_ldap}" == "yes" && "%{with_ssl}" == "no"
@@ -88,6 +89,10 @@ PreReq:       openldap, openssl
 %if "%{with_http2}" == "yes"
 BuildPreReq:  nghttp2
 PreReq:       nghttp2
+%endif
+%if "%{with_rtmp}" == "yes"
+BuildPreReq:  librtmp
+PreReq:       librtmp
 %endif
 
 %description
@@ -176,6 +181,11 @@ PreReq:       nghttp2
         --with-nghttp2 \
 %else
         --without-nghttp2 \
+%endif
+%if "%{with_rtmp}" == "yes"
+        --with-librtmp \
+%else
+        --without-librtmp \
 %endif
         --disable-ipv6 \
         --disable-shared
