@@ -29,10 +29,10 @@ Vendor:       Lluís Batlle i Rossell
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Archive
+Group:        Archiver
 License:      GPL
 Version:      1.1.1
-Release:      20120731
+Release:      20170225
 
 #   list of sources
 Source0:      http://vicerveza.homeunix.net/~viric/soft/btar/btar-%{version}.tar.gz
