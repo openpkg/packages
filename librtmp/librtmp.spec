@@ -64,12 +64,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
         CFLAGS="%{l_cflags -O}" \
         CPPFLAGS="%{l_cppflags}" \
         LDFLAGS="%{l_ldflags}" \
-        librtmp.a
+        librtmp.a \
+        librtmp.pc
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/librtmp \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
     %{l_shtool} install -c -m 644 \
         librtmp/*.h $RPM_BUILD_ROOT%{l_prefix}/include/librtmp/
@@ -77,6 +78,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
         librtmp/librtmp.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
         librtmp/librtmp.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
+    %{l_shtool} install -c -m 644 \
+        librtmp/librtmp.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
