@@ -32,12 +32,12 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.83
 %define       V_netaddr       0.7.19
-%define       V_autobahn      0.17.1
+%define       V_autobahn      0.17.2
 %define       V_ipaddress     1.0.18
 %define       V_idna          2.2
 %define       V_wsaccel       0.6.2
 %define       V_treq          16.12.0
-%define       V_txaio         2.6.0
+%define       V_txaio         2.6.1
 %define       V_paramiko      2.0.2
 
 #   package information
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170211
+Release:      20170225
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
