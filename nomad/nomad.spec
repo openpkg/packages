@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.5.4
-%define       V_dist  20170222
+%define       V_dist  20170225
 
 #   package information
 Name:         nomad
@@ -36,13 +36,14 @@ Class:        EVAL
 Group:        Process
 License:      MPL/2.0
 Version:      %{V_opkg}
-Release:      20170222
+Release:      20170225
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nomad/nomad-%{V_dist}.tar.xz
 Source1:      rc.nomad
 Source2:      nomad.conf
-Source3:      example.nomad
+Source3:      nomad.sh
+Source4:      example.nomad
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -86,6 +87,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nomad \
         $RPM_BUILD_ROOT%{l_prefix}/share/nomad \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/nomad \
         $RPM_BUILD_ROOT%{l_prefix}/var/nomad/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/nomad/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/nomad/data
@@ -93,6 +95,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hashicorp/nomad/nomad.exe \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/nomad/nomad
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE nomad.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/nomad
 
     #   install default configuration
