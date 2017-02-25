@@ -29,10 +29,10 @@ Vendor:       2ndQuadrant
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        RDBMS
+Group:        Database
 License:      GPL
 Version:      3.3
-Release:      20170218
+Release:      20170225
 
 #   list of sources
 Source0:      http://repmgr.org/download/repmgr-%{version}.tar.gz
