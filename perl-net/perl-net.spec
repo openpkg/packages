@@ -33,7 +33,7 @@
 %define       V_net_netmask           1.9022
 %define       V_net_ftp_common        7.0.d
 %define       V_net_snmp              5.2.0
-%define       V_net_tftp              0.19
+%define       V_net_tftp              0.1901
 %define       V_net_telnet            3.04
 %define       V_net_telnet_cisco      1.10
 %define       V_plrpc                 0.2020
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160515
+Release:      20170225
 
 #   package options
 %option       with_pcap   no
