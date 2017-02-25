@@ -29,7 +29,7 @@ Vendor:       XOR Data Exchange, Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      20170101
 Release:      20170101

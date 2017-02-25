@@ -29,7 +29,7 @@ Vendor:       Ulli Horlacher
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      2.1b
 Release:      20160405

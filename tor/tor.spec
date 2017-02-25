@@ -33,7 +33,7 @@ Vendor:       R. Dingledine & N. Mathewson
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
 Release:      20170123

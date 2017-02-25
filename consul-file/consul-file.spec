@@ -33,7 +33,7 @@ Vendor:       Kosuke Adachi
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_consul_file_base}.%{V_consul_file_snap}
 Release:      20170118

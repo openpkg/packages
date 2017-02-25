@@ -34,7 +34,7 @@ Vendor:       Emile Vough
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_traefik}
 Release:      20170222

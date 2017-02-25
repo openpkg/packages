@@ -33,7 +33,7 @@ Vendor:       ASPL
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      LGPL
 Version:      %{V_external}
 Release:      20120726

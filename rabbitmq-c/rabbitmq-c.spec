@@ -29,7 +29,7 @@ Vendor:       Tony Garnock-Jones
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      0.8.0
 Release:      20161009

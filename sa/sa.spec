@@ -29,7 +29,7 @@ Vendor:       The OSSP Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      MIT/X11-style
 Version:      1.2.6
 Release:      20080101

@@ -33,7 +33,7 @@ Vendor:       Matt T. Proud, Julius Volz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      %{V_prometheus_statsd_base}.%{V_prometheus_statsd_snap}
 Release:      20170123

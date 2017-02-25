@@ -34,7 +34,7 @@ Vendor:       David L. Mills
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        CORE
-Group:        Network
+Group:        Networking
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
 Release:      20161121

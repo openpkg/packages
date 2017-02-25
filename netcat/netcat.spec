@@ -29,7 +29,7 @@ Vendor:       "Hobbit", OpenBSD
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Network
+Group:        Networking
 License:      BSD
 Version:      20150814
 Release:      20150814

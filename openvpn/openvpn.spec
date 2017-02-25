@@ -33,7 +33,7 @@ Vendor:       James Yonan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
 Release:      20161227

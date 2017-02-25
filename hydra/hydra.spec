@@ -34,7 +34,7 @@ Vendor:       Ory
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      %{V_hydra_opkg}
 Release:      20170216

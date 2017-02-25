@@ -33,7 +33,7 @@ Vendor:       CoreOS
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      %{V_dex_base}
 Release:      20170225

@@ -29,7 +29,7 @@ Vendor:       Marco Götze
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      Artistic
 Version:      1.2.1
 Release:      20130923

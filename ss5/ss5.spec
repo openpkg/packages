@@ -36,7 +36,7 @@ Vendor:       Matteo Ricchetti
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
 Release:      20120525

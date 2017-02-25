@@ -33,7 +33,7 @@ Vendor:       Charlie Robbins, Marak Squires
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_http_server}
 Release:      20170115

@@ -29,7 +29,7 @@ Vendor:       Wietse Venema, Steve Grubb
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      BSD
 Version:      7.6k
 Release:      20080101

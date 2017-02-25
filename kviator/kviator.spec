@@ -33,7 +33,7 @@ Vendor:       Acaleph
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      %{V_kviator_base}.%{V_kviator_snap}
 Release:      20170212

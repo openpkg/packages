@@ -29,7 +29,7 @@ Vendor:       Apache Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      1.7.1
 Release:      20150812

@@ -29,7 +29,7 @@ Vendor:       Code Factory
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      OSI
 Version:      0.9.1
 Release:      20120713

@@ -33,7 +33,7 @@ Vendor:       E. Lee, M. Meeks, M. McLouglin
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
 Release:      20120713

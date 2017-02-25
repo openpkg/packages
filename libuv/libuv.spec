@@ -29,7 +29,7 @@ Vendor:       Ryan Dahl et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      BSD
 Version:      1.11.0
 Release:      20170201

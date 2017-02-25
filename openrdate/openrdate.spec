@@ -29,7 +29,7 @@ Vendor:       D. Mazieres, T. Roessler, N.M. Maclaren, T. Glaser, C. Zoulas, D. 
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      BSD
 Version:      1.2
 Release:      20081123

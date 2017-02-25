@@ -29,7 +29,7 @@ Vendor:       Sean Middleditch
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Public Domain
 Version:      0.12
 Release:      20100110

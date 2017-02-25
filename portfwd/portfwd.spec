@@ -29,7 +29,7 @@ Vendor:       Everton da Silva Marques
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      0.29
 Release:      20080101

@@ -29,7 +29,7 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      1.9.4
 Release:      20150611

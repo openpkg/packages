@@ -29,7 +29,7 @@ Vendor:       Vanheusden
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Open Source
 Version:      1.0
 Release:      20090104

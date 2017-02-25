@@ -33,7 +33,7 @@ Vendor:       Aldo Cortesi
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_devd_base}.%{V_devd_snap}
 Release:      20170101

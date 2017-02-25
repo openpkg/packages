@@ -34,7 +34,7 @@ Vendor:       XOR Data Exchange, Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      %{V_consul_crypt_base}.%{V_consul_crypt_snap}
 Release:      20170118

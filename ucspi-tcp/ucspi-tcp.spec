@@ -29,7 +29,7 @@ Vendor:       D. J. Bernstein
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Open Source
 Version:      0.88
 Release:      20080101

@@ -33,7 +33,7 @@ Vendor:       Acaleph
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      %{V_consul_alerts_base}.%{V_consul_alerts_snap}
 Release:      20170218

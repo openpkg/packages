@@ -33,7 +33,7 @@ Vendor:       Hashicorp
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MPL
 Version:      %{V_consul_template_base}.%{V_consul_template_snap}
 Release:      20170207

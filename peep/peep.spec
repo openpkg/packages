@@ -29,7 +29,7 @@ Vendor:       Georgios D. Tsoukalas
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL?
 Version:      0.5.7
 Release:      20080101

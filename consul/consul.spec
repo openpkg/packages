@@ -34,7 +34,7 @@ Vendor:       Armon Dadgar, Mitchell Hashimoto
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
 Release:      20170225

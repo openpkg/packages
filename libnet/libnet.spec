@@ -33,7 +33,7 @@ Vendor:       Mike D. Schiffman, Sam Roberts
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Network
+Group:        Networking
 License:      BSD-style
 Version:      %{V_opkg}
 Release:      20161222

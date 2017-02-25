@@ -29,7 +29,7 @@ Vendor:       Yutaka Sato
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Freely distributable via publicly accessible on-line media
 Version:      9.9.7
 Release:      20100401

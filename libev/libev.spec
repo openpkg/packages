@@ -33,7 +33,7 @@ Vendor:       Marc Lehmann, Emanuele Giaquinta
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT-style
 Version:      %{V_libev}
 Release:      20161228

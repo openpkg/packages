@@ -33,7 +33,7 @@ Vendor:       Erik St. Martin, Brian Ketelsen, Miek Gieben, Michael Crosby
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_opkg}
 Release:      20170101

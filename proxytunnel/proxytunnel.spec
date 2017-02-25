@@ -29,7 +29,7 @@ Vendor:       Jos Visser, Mark Janssen et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      1.9.0
 Release:      20080304

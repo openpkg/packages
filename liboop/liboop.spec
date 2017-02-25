@@ -29,7 +29,7 @@ Vendor:       Dan Egnor
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      LGPL
 Version:      1.0
 Release:      20080101

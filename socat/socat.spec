@@ -33,7 +33,7 @@ Vendor:       Gerhard Rieger
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      %{V_major}.%{V_minor}
 Release:      20170125

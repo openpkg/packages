@@ -33,7 +33,7 @@ Vendor:       A. Graveley, D. Porter, M. De Icaza, J. Shaw, D. Winship
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
 Release:      20160515

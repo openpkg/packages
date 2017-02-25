@@ -31,7 +31,7 @@ Vendor:       G. Keating, M. Massar, D.V.P. Christiansen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      0.5.3
 Release:      20091104

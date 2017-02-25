@@ -33,7 +33,7 @@ Vendor:       Niels Provos
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      BSD
 Version:      %{V_libevent}
 Release:      20170127

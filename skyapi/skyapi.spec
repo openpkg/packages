@@ -33,7 +33,7 @@ Vendor:       Brian Picciano
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
 Release:      20170101

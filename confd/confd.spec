@@ -33,7 +33,7 @@ Vendor:       Kelsey Hightower
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_opkg}
 Release:      20160327

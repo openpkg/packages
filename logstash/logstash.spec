@@ -29,7 +29,7 @@ Vendor:       Jordan Sissel, Pete Fritchman
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      2.4.0
 Release:      20160903

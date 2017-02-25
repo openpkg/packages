@@ -34,7 +34,7 @@ Vendor:       eBay Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_fabio}
 Release:      20170217

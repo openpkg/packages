@@ -29,7 +29,7 @@ Vendor:       Dave Benson
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      BSD
 Version:      1.2.1
 Release:      20160513

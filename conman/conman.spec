@@ -29,7 +29,7 @@ Vendor:       Chris Dunlap
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      0.2.7
 Release:      20160305

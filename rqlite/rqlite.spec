@@ -33,7 +33,7 @@ Vendor:       Philip O'Toole
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_rqlite_base}
 Release:      20170213

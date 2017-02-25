@@ -33,7 +33,7 @@ Vendor:       Mailgun
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_vulcand_base}.%{V_vulcand_snap}
 Release:      20170211

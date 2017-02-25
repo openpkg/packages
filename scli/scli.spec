@@ -29,7 +29,7 @@ Vendor:       Juergen Schoenwaelder
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      0.4.0
 Release:      20120713

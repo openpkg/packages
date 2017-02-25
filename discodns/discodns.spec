@@ -33,7 +33,7 @@ Vendor:       DueDil Limited
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_discodns_base}.%{V_discodns_snap}
 Release:      20170101

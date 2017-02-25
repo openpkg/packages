@@ -29,7 +29,7 @@ Vendor:       Nick Maclaren
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      OSS-style
 Version:      1.6
 Release:      20080101

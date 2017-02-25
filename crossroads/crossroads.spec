@@ -32,7 +32,7 @@ Vendor:       Karel Kubat
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Open Source
 Version:      1.80
 Release:      20080519

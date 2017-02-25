@@ -29,7 +29,7 @@ Vendor:       Jem E. Berkes
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      2.0
 Release:      20140526

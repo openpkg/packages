@@ -33,7 +33,7 @@ Vendor:       Cisco
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      Apache
 Version:      %{V_consul_cli_base}.%{V_consul_cli_snap}
 Release:      20170218

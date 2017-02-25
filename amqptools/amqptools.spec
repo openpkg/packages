@@ -29,7 +29,7 @@ Vendor:       LShift Ltd
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MPL
 Version:      20140706
 Release:      20140830

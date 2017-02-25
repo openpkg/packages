@@ -29,7 +29,7 @@ Vendor:       Thomas Bernard
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      20150609
 Release:      20150611

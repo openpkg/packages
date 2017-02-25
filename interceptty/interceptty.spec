@@ -29,7 +29,7 @@ Vendor:       Scott Gifford
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      0.6
 Release:      20160327

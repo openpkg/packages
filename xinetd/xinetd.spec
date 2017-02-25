@@ -29,7 +29,7 @@ Vendor:       Panos
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      2.3.15
 Release:      20130116

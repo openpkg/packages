@@ -29,7 +29,7 @@ Vendor:       The NET-SNMP Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Network
+Group:        Networking
 License:      BSD
 Version:      5.7.3
 Release:      20141209

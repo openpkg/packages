@@ -29,7 +29,7 @@ Vendor:       Botond Botyanszki
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL/LGPL
 Version:      2.4.1054
 Release:      20130501

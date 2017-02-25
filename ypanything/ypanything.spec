@@ -29,7 +29,7 @@ Vendor:       Jeff McElroy
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      1.1
 Release:      20080101

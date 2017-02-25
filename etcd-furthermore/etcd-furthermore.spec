@@ -33,7 +33,7 @@ Vendor:       C. J. Silverio
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Network
+Group:        Networking
 License:      MIT
 Version:      %{V_furthermore}
 Release:      20170115

@@ -33,7 +33,7 @@ Vendor:       Tavendo GmbH
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      AGPL
 Version:      %{V_opkg}
 Release:      20170218

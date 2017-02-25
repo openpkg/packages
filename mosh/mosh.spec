@@ -29,7 +29,7 @@ Vendor:       K. Winstein, A. Kaseorg, Q. Smith, R. Tibbetts, K. McAllister
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      1.2.6
 Release:      20160812

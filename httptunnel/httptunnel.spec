@@ -29,7 +29,7 @@ Vendor:       Lars Brinkhoff
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      GPL
 Version:      3.3
 Release:      20080101

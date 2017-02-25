@@ -29,7 +29,7 @@ Vendor:       Pablo Astigarraga
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      BSD
 Version:      1.4.0
 Release:      20160619

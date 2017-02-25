@@ -29,7 +29,7 @@ Vendor:       Inferno Nettverk A/S
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      BSD/CMU-type
 Version:      1.4.1
 Release:      20141009

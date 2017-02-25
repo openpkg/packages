@@ -33,7 +33,7 @@ Vendor:       Tyk Technologies Ltd
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Network
+Group:        Networking
 License:      MPL
 Version:      %{V_tyk_base}
 Release:      20170223
