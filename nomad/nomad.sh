@@ -7,7 +7,7 @@ bind_addr=`grep 'bind_addr *=' \
 port_http=`grep 'http *=' \
     @l_prefix@/etc/nomad/nomad.conf | \
     sed -e 's;^.*= *;;' -e 's; .*$;;'`
-NOMAD_ADDR=http://${bind_addr}:${http_port}
+NOMAD_ADDR=http://${bind_addr}:${port_http}
 export NOMAD_ADDR
 
 #   pass-through execution
