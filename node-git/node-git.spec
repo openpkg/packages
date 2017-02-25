@@ -33,7 +33,7 @@ Vendor:       Tim Branyen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        SVM
+Group:        SCM
 License:      MIT
 Version:      %{V_nodegit}
 Release:      20160426
