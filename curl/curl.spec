@@ -44,6 +44,7 @@ Release:      20170225
 %option       with_kerberos  no
 %option       with_ldap      no
 %option       with_rtmp      no
+%option       with_psl       no
 
 #   package option dependencies
 %if "%{with_ldap}" == "yes" && "%{with_ssl}" == "no"
@@ -91,8 +92,12 @@ BuildPreReq:  nghttp2
 PreReq:       nghttp2
 %endif
 %if "%{with_rtmp}" == "yes"
-BuildPreReq:  librtmp
+BuildPreReq:  librtmp, pkgconfig
 PreReq:       librtmp
+%endif
+%if "%{with_psl}" == "yes"
+BuildPreReq:  libpsl, pkgconfig
+PreReq:       libpsl
 %endif
 
 %description
@@ -130,6 +135,10 @@ PreReq:       librtmp
 %endif
 %if "%{with_ldap}" == "yes"
     LIBS="-lldap -llber -lssl -lcrypto"
+%endif
+%if "%{with_psl}" == "yes"
+    CFLAGS="$CFLAGS `pkg-config --cflags libpsl`"
+    LIBS="$LIBS `pkg-config --libs libpsl`"
 %endif
     export GREP="grep"
     ./configure \
@@ -186,6 +195,11 @@ PreReq:       librtmp
         --with-librtmp \
 %else
         --without-librtmp \
+%endif
+%if "%{with_psl}" == "yes"
+        --with-libpsl \
+%else
+        --without-libpsl \
 %endif
         --disable-ipv6 \
         --disable-shared
