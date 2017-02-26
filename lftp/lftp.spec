@@ -24,18 +24,18 @@
 #   package information
 Name:         lftp
 Summary:      Interactive Client for FTP and HTTP protocol
-URL:          http://lftp.yar.ru/
+URL:          http://lftp.tech/
 Vendor:       Alexander V. Lukyanov
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      4.7.4
-Release:      20161211
+Version:      4.7.6
+Release:      20170226
 
 #   list of sources
-Source0:      http://lftp.yar.ru/ftp/lftp-%{version}.tar.bz2
+Source0:      http://lftp.yar.ru/ftp/lftp-%{version}.tar.xz
 Patch0:       lftp.patch
 
 #   build information
@@ -51,8 +51,8 @@ PreReq:       readline, libiconv, openssl, ncurses
 %track
     prog lftp = {
         version   = %{version}
-        url       = https://github.com/lavv17/lftp/releases
-        regex     = v(__VER__)\.tar\.gz
+        url       = http://lftp.tech/get.html
+        regex     = lftp-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -60,7 +60,6 @@ PreReq:       readline, libiconv, openssl, ncurses
     %patch -p0
 
 %build
-    srcdir=`pwd`
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -68,12 +67,16 @@ PreReq:       readline, libiconv, openssl, ncurses
     CPPFLAGS="%{l_cppflags readline .}" \
     GREP="grep" \
     ./configure \
-        --srcdir=$srcdir \
+        --srcdir=`pwd` \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/lftp \
         --with-openssl=%{l_prefix} \
         --without-gnutls
+    %{l_shtool} subst \
+        -e 's;-I/usr/include;;' \
+        -e 's;-L/usr/lib;;' \
+        src/Makefile
     %{l_make} %{l_mflags -O}
 
 %install
