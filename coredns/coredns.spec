@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  005
-%define       V_dist  20170212
+%define       V_opkg  006
+%define       V_dist  20170226
 
 #   package information
 Name:         coredns
@@ -36,13 +36,14 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170212
+Release:      20170226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/coredns/coredns-%{V_dist}.tar.xz
 Source1:      Corefile
 Source2:      coredns.txt
 Source3:      rc.coredns
+Patch0:       coredns.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -73,11 +74,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n coredns
+    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o coredns src/github.com/miekg/coredns/*.go
+    cd src/github.com/miekg/coredns
+    %{l_make} %{l_mflags} coredns
 
 %install
     #   create directory hierarchy
@@ -90,7 +93,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        coredns $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/miekg/coredns/coredns \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

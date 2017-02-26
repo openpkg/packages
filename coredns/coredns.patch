@@ -1,0 +1,20 @@
+Index: src/github.com/miekg/coredns/Makefile
+--- src/github.com/miekg/coredns/Makefile.orig	2017-02-26 13:47:56.000000000 +0100
++++ src/github.com/miekg/coredns/Makefile	2017-02-26 14:36:57.415243000 +0100
+@@ -1,4 +1,4 @@
+-BUILD_VERBOSE := -v
++BUILD_VERBOSE := -v -x
+ 
+ TEST_VERBOSE := -v
+ 
+@@ -10,8 +10,8 @@
+ # Phony this to ensure we always build the binary.
+ # TODO: Add .go file dependencies.
+ .PHONY: coredns
+-coredns: deps core/zmiddleware.go core/dnsserver/zdirectives.go
+-	go build $(BUILD_VERBOSE) -ldflags="-s -w"
++coredns: core/zmiddleware.go core/dnsserver/zdirectives.go
++	go build $(BUILD_VERBOSE)
+ 
+ .PHONY: docker
+ docker: deps
