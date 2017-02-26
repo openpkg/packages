@@ -35,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Process
 License:      MPL/2.0
-Version:      %{V_opkg}
+Version:      %{V_opkg}.%{V_dist}
 Release:      20170226
 
 #   list of sources
