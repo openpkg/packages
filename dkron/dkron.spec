@@ -35,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      %{V_dkron_base}
+Version:      %{V_dkron_base}.%{V_dkron_snap}
 Release:      20170226
 
 #   list of sources
