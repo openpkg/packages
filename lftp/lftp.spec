@@ -74,8 +74,8 @@ PreReq:       readline, libiconv, openssl, ncurses
         --with-openssl=%{l_prefix} \
         --without-gnutls
     %{l_shtool} subst \
-        -e 's;-I/usr/include;;' \
-        -e 's;-L/usr/lib;;' \
+        -e 's;-I/usr/include.*;;' \
+        -e 's;-L/usr/lib.*;;' \
         src/Makefile
     %{l_make} %{l_mflags -O}
 
