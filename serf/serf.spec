@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.3.9
-Release:      20161231
+Release:      20170227
 
 #   list of sources
 Source0:      https://archive.apache.org/dist/serf/serf-%{version}.tar.bz2
@@ -76,6 +76,9 @@ PreReq:       apr, openssl, zlib
         OPENSSL=%{l_prefix} \
         ZLIB=%{l_prefix} \
         .
+    %{l_shtool} subst \
+        -e 's; -R[^ ]*;;g' \
+        serf-1.pc
 
 %install
     TERM=vt100 scons \
