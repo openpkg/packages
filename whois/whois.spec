@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        WHOIS
 License:      GPL
-Version:      5.2.14
-Release:      20161230
+Version:      5.2.15
+Release:      20170227
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.xz
-Patch0:       whois.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl
@@ -54,7 +53,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_shtool} subst -e "s;perl;%{l_prefix}/bin/perl;" Makefile
