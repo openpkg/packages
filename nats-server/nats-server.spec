@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_server_base  0.9.6
-%define       V_nats_server_snap  20170219
+%define       V_nats_server_snap  20170301
 
 #   package information
 Name:         nats-server
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      %{V_nats_server_base}
-Release:      20170219
+Version:      %{V_nats_server_base}.%{V_nats_server_snap}
+Release:      20170301
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
