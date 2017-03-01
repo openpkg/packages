@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      2.5.0
-Release:      20161223
+Version:      2.5.0.20170228
+Release:      20170301
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/newlib/newlib-%{version}.tar.gz
