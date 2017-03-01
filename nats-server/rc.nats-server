@@ -51,7 +51,7 @@
 %restart -u @l_rusr@
     rcService nats-server enable yes || exit 0
     rcService nats-server active no  && exit 0
-    rc nats_server stop start
+    rc nats-server stop start
 
 %daily -u @l_rusr@
     rcService nats-server enable yes || exit 0
