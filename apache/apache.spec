@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.31
-Release:      20160430
+Release:      20170301
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -104,6 +104,9 @@ PreReq:       x509
 %if "%{with_mod_deflate}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
+%endif
+%if "%{with_mod_proxy_wstunnel}" == "yes"
+BuildPreReq:  autoconf
 %endif
 
 %description
