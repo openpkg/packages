@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.3.9
-Release:      20170227
+Release:      20170301
 
 #   list of sources
 Source0:      https://archive.apache.org/dist/serf/serf-%{version}.tar.bz2
