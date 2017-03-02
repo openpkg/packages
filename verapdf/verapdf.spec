@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MPL/GPL
-Version:      1.0.12
-Release:      20170225
+Version:      1.2.1
+Release:      20170302
 
 #   list of sources
 Source0:      http://downloads.verapdf.org/rel/verapdf-%{version}-PDFBOX-installer.zip
