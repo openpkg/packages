@@ -31,7 +31,7 @@
 %define       V_perl_yaml_libyaml   0.63
 %define       V_perl_yaml_active    1.100810
 %define       V_perl_yaml_object    0.04
-%define       V_perl_io_yaml        0.09
+%define       V_perl_io_yaml        0.10
 %define       V_yaml_javascript     0.03
 %define       V_yaml_spec           2004-12-28
 %define       V_java_jvyaml         0.2.1
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20170301
+Release:      20170303
 
 #   package options
 %option       with_perl   no
