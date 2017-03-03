@@ -1,6 +1,6 @@
 Index: build/config_vars.sh.in
 --- build/config_vars.sh.in.orig	2008-02-05 00:00:07.000000000 +0100
-+++ build/config_vars.sh.in	2017-03-03 20:27:51.970025000 +0100
++++ build/config_vars.sh.in	2017-03-03 21:13:53.228964000 +0100
 @@ -35,7 +35,7 @@
     APU_CONFIG=@APU_CONFIG@
  fi
@@ -12,7 +12,7 @@ Index: build/config_vars.sh.in
  
 Index: config.layout
 --- config.layout.orig	2012-02-27 23:57:18.000000000 +0100
-+++ config.layout	2017-03-03 20:27:51.970186000 +0100
++++ config.layout	2017-03-03 21:13:53.229125000 +0100
 @@ -50,7 +50,7 @@
      iconsdir:      ${datadir}/icons
      htdocsdir:     ${datadir}/htdocs
@@ -24,7 +24,7 @@ Index: config.layout
      runtimedir:    ${localstatedir}/run
 Index: configure
 --- configure.orig	2017-01-09 18:36:17.000000000 +0100
-+++ configure	2017-03-03 20:27:51.972078000 +0100
++++ configure	2017-03-03 21:13:53.231018000 +0100
 @@ -3891,6 +3891,11 @@
    as_fn_error $? "APR not found.  Please read the documentation." "$LINENO" 5
  fi
@@ -51,7 +51,7 @@ Index: configure
  reconfig.yes)
 Index: docs/conf/mime.types
 --- docs/conf/mime.types.orig	2016-06-30 19:10:32.000000000 +0200
-+++ docs/conf/mime.types	2017-03-03 20:27:51.972387000 +0100
++++ docs/conf/mime.types	2017-03-03 21:13:53.231317000 +0100
 @@ -1047,14 +1047,14 @@
  application/x-font-ghostscript			gsf
  # application/x-font-libgrx
@@ -83,7 +83,7 @@ Index: docs/conf/mime.types
 +
 Index: docs/docroot/index.html
 --- docs/docroot/index.html.orig	2004-11-20 21:16:24.000000000 +0100
-+++ docs/docroot/index.html	2017-03-03 20:27:51.972530000 +0100
++++ docs/docroot/index.html	2017-03-03 21:13:53.231435000 +0100
 @@ -1 +1,7 @@
 -<html><body><h1>It works!</h1></body></html>
 \ No newline at end of file
@@ -96,7 +96,7 @@ Index: docs/docroot/index.html
 +</html>
 Index: modules/generators/mod_autoindex.c
 --- modules/generators/mod_autoindex.c.orig	2011-02-10 16:24:20.000000000 +0100
-+++ modules/generators/mod_autoindex.c	2017-03-03 20:27:51.972923000 +0100
++++ modules/generators/mod_autoindex.c	2017-03-03 21:13:53.231795000 +0100
 @@ -1574,17 +1574,17 @@
  
              ++cols;
@@ -144,9 +144,28 @@ Index: modules/generators/mod_autoindex.c
              }
              ap_rputs("</td></tr>\n", r);
          }
+Index: modules/proxy/proxy_util.c
+--- modules/proxy/proxy_util.c.orig	2017-01-07 14:00:39.000000000 +0100
++++ modules/proxy/proxy_util.c	2017-03-03 21:16:01.739918000 +0100
+@@ -1398,7 +1398,6 @@
+     return max_worker;
+ }
+ 
+-#if APR_HAS_THREADS
+ static void socket_cleanup(proxy_conn_rec *conn)
+ {
+     conn->sock = NULL;
+@@ -1407,6 +1406,7 @@
+     apr_pool_clear(conn->scpool);
+ }
+ 
++#if APR_HAS_THREADS
+ static apr_status_t conn_pool_cleanup(void *theworker)
+ {
+     proxy_worker *worker = (proxy_worker *)theworker;
 Index: server/Makefile.in
 --- server/Makefile.in.orig	2011-04-14 18:37:58.000000000 +0200
-+++ server/Makefile.in	2017-03-03 20:27:51.973058000 +0100
++++ server/Makefile.in	2017-03-03 21:13:53.231925000 +0100
 @@ -56,7 +56,8 @@
  	tmp=export_files_unsorted.txt; \
  	rm -f $$tmp && touch $$tmp; \
@@ -159,7 +178,7 @@ Index: server/Makefile.in
  	    (ls $$dir/ap[ru].h $$dir/ap[ru]_*.h >> $$tmp 2>/dev/null); \
 Index: support/Makefile.in
 --- support/Makefile.in.orig	2011-04-16 21:09:47.000000000 +0200
-+++ support/Makefile.in	2017-03-03 20:27:51.973187000 +0100
++++ support/Makefile.in	2017-03-03 21:13:53.232047000 +0100
 @@ -22,12 +22,6 @@
  	        chmod 755 $(DESTDIR)$(sbindir)/$$i; \
  	    fi ; \
@@ -175,7 +194,7 @@ Index: support/Makefile.in
  htpasswd: $(htpasswd_OBJECTS)
 Index: support/ab.c
 --- support/ab.c.orig	2017-01-05 19:57:49.000000000 +0100
-+++ support/ab.c	2017-03-03 20:28:51.949901000 +0100
++++ support/ab.c	2017-03-03 21:13:53.232866000 +0100
 @@ -156,25 +156,8 @@
  #include "ap_config_auto.h"
  #endif
@@ -1305,7 +1324,7 @@ Index: support/ab.c
              fprintf(stderr, "error setting cipher list [%s]\n", ssl_cipher);
 Index: support/apachectl.in
 --- support/apachectl.in.orig	2006-07-12 05:38:44.000000000 +0200
-+++ support/apachectl.in	2017-03-03 20:27:51.974223000 +0100
++++ support/apachectl.in	2017-03-03 21:13:53.232983000 +0100
 @@ -43,11 +43,6 @@
  # the path to your httpd binary, including options if necessary
  HTTPD='@exp_sbindir@/@progname@'
@@ -1320,7 +1339,7 @@ Index: support/apachectl.in
  # programs may work.  
 Index: support/apxs.in
 --- support/apxs.in.orig	2010-05-10 22:02:56.000000000 +0200
-+++ support/apxs.in	2017-03-03 20:27:51.974407000 +0100
++++ support/apxs.in	2017-03-03 21:13:53.233161000 +0100
 @@ -80,6 +80,7 @@
  #   the "+" metacharacter at the format string to allow a list to be built by
  #   subsequent occurrences of the same option.
@@ -1360,7 +1379,7 @@ Index: support/apxs.in
  chomp($apr_includedir);
 Index: support/htdigest.c
 --- support/htdigest.c.orig	2013-04-26 16:58:20.000000000 +0200
-+++ support/htdigest.c	2017-03-03 20:27:51.974577000 +0100
++++ support/htdigest.c	2017-03-03 21:13:53.233337000 +0100
 @@ -122,7 +122,7 @@
  }
  
