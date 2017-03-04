@@ -1,7 +1,7 @@
 Index: source/common/putilimp.h
---- source/common/putilimp.h.orig	2014-10-03 18:11:20.000000000 +0200
-+++ source/common/putilimp.h	2014-10-26 14:21:19.427014111 +0100
-@@ -132,6 +132,8 @@
+--- source/common/putilimp.h.orig	2016-10-04 21:30:20.000000000 +0200
++++ source/common/putilimp.h	2017-03-04 19:46:20.093036000 +0100
+@@ -134,6 +134,8 @@
     /* not defined */
  #elif U_PLATFORM == U_PF_IPHONE
     /* not defined */
@@ -10,10 +10,22 @@ Index: source/common/putilimp.h
  #else
  #   define U_TIMEZONE timezone
  #endif
+Index: source/common/unicode/uconfig.h
+--- source/common/unicode/uconfig.h.orig	2016-06-15 20:58:17.000000000 +0200
++++ source/common/unicode/uconfig.h	2017-03-04 19:46:20.093912000 +0100
+@@ -89,7 +89,7 @@
+  * @internal
+  */
+ #ifndef U_DISABLE_RENAMING
+-#define U_DISABLE_RENAMING 0
++#define U_DISABLE_RENAMING 1
+ #endif
+ 
+ /**
 Index: source/config/Makefile.inc.in
---- source/config/Makefile.inc.in.orig	2014-10-03 18:11:56.000000000 +0200
-+++ source/config/Makefile.inc.in	2014-10-26 14:21:19.427014111 +0100
-@@ -118,7 +118,7 @@
+--- source/config/Makefile.inc.in.orig	2016-09-09 23:28:18.000000000 +0200
++++ source/config/Makefile.inc.in	2017-03-04 19:46:20.093208000 +0100
+@@ -117,7 +117,7 @@
  ICULIBS_BASE = -L$(libdir)
  
  # for icu-config to test with
@@ -23,9 +35,9 @@ Index: source/config/Makefile.inc.in
  
  # ICULIBS is the set of libraries your application should link
 Index: source/data/Makefile.in
---- source/data/Makefile.in.orig	2014-10-26 14:21:19.427014000 +0100
-+++ source/data/Makefile.in	2014-10-26 14:22:18.766998673 +0100
-@@ -196,16 +196,16 @@
+--- source/data/Makefile.in.orig	2016-06-15 20:58:17.000000000 +0200
++++ source/data/Makefile.in	2017-03-04 19:46:20.093442000 +0100
+@@ -200,16 +200,16 @@
  install-local: $(PKGDATA_LIST) ./icupkg.inc packagedata $(OS390INSTALL)
  	$(MKINSTALLDIRS) $(TMPDATADIR) $(DESTDIR)$(ICUPKGDATA_DIR)
  ifeq ($(PKGDATA_MODE),files)
@@ -53,9 +65,9 @@ Index: source/data/Makefile.in
  ifneq ($(ENABLE_STATIC),)
  ifeq ($(PKGDATA_MODE),dll)
 Index: source/icudefs.mk.in
---- source/icudefs.mk.in.orig	2014-10-03 18:18:36.000000000 +0200
-+++ source/icudefs.mk.in	2014-10-26 14:21:19.427014111 +0100
-@@ -149,7 +149,7 @@
+--- source/icudefs.mk.in.orig	2016-09-09 23:28:18.000000000 +0200
++++ source/icudefs.mk.in	2017-03-04 19:46:20.093597000 +0100
+@@ -151,7 +151,7 @@
  ifeq ($(ENABLE_RPATH),YES)
  RPATHLDFLAGS = $(LD_RPATH)$(LD_RPATH_PRE)$(libdir)
  endif
@@ -65,9 +77,9 @@ Index: source/icudefs.mk.in
  # What kind of libraries are we building and linking against?
  ENABLE_STATIC = @ENABLE_STATIC@
 Index: source/runConfigureICU
---- source/runConfigureICU.orig	2014-10-26 14:21:19.427014000 +0100
-+++ source/runConfigureICU	2014-10-26 14:22:59.927012355 +0100
-@@ -376,26 +376,10 @@
+--- source/runConfigureICU.orig	2016-06-15 20:58:17.000000000 +0200
++++ source/runConfigureICU	2017-03-04 19:46:20.093753000 +0100
+@@ -378,26 +378,10 @@
  
  if test $release -eq 1
  then
