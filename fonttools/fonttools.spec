@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base 3.7.2
+%define       V_base 3.8.0
 %define       V_snap 20170306
 
 #   package information
