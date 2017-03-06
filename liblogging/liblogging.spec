@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      BSD
-Version:      1.0.5
-Release:      20150103
+Version:      1.0.6
+Release:      20170306
 
 #   list of sources
 Source0:      http://download.rsyslog.com/liblogging/liblogging-%{version}.tar.gz
