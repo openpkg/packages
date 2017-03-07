@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.7
 %define       V_numpy         1.12.0b1
-%define       V_theano        0.8.2
+%define       V_theano        0.9.0rc3
 
 #   package information
 Name:         python-math
@@ -37,11 +37,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170127
+Release:      20170307
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/numpy-%{V_numpy}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/Theano-%{V_theano}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/T/Theano/Theano-%{V_theano}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, gcc, gcc::with_fortran = yes
