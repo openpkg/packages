@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      1.5.20170306
+Version:      1.5.20170307
 Release:      20170307
 
 #   list of sources
