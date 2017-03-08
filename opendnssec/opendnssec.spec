@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.3
-%define       V_dist 2.0.3
+%define       V_opkg 2.1.0
+%define       V_dist 2.1.0
 
 #   package information
 Name:         opendnssec
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      BSD/MIT
 Version:      %{V_opkg}
-Release:      20161017
+Release:      20170308
 
 #   list of sources
 Source0:      http://dist.opendnssec.org/source/opendnssec-%{V_dist}.tar.gz
