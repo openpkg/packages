@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      2.13
-Release:      20160621
+Version:      2.14
+Release:      20170309
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
@@ -40,6 +40,8 @@ Source0:      http://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  readline
+PreReq:       readline
 
 %description
     Units converts quantities expressed in various scales to their
@@ -62,8 +64,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} subst \
         -e 's;#!/usr/bin/python;#!%{l_prefix}/bin/python;g' \
         units_cur*
-    CC="%{l_cc}" \
+    CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
