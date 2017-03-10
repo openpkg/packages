@@ -27,10 +27,10 @@
 %define       V_cheetah       2.2.1
 %define       V_genshi        0.7
 %define       V_html5lib      1.0b10
-%define       V_django        1.11a1
+%define       V_django        1.11b1
 %define       V_meld3         0.6.5
 %define       V_requests      2.13.0
-%define       V_werkzeug      0.11.15
+%define       V_werkzeug      0.12
 %define       V_tornado       4.4.2
 
 #   package information
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170211
+Release:      20170310
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
