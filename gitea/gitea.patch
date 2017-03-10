@@ -1,7 +1,7 @@
 Index: src/github.com/go-gitea/gitea/models/repo.go
---- src/github.com/go-gitea/gitea/models/repo.go.orig	2016-12-28 12:13:43.000000000 +0100
-+++ src/github.com/go-gitea/gitea/models/repo.go	2016-12-28 12:18:54.463376000 +0100
-@@ -609,9 +609,17 @@
+--- src/github.com/go-gitea/gitea/models/repo.go.orig	2017-03-10 08:16:19.000000000 +0100
++++ src/github.com/go-gitea/gitea/models/repo.go	2017-03-10 19:06:49.877275000 +0100
+@@ -686,9 +686,17 @@
  	repo.Owner = repo.MustOwner()
  	cl := new(CloneLink)
  	if setting.SSH.Port != 22 {
@@ -22,18 +22,18 @@ Index: src/github.com/go-gitea/gitea/models/repo.go
  	cl.HTTPS = ComposeHTTPSCloneURL(repo.Owner.Name, repoName)
  	return cl
 Index: src/github.com/go-gitea/gitea/models/ssh_key.go
---- src/github.com/go-gitea/gitea/models/ssh_key.go.orig	2016-12-28 12:18:54.463698000 +0100
-+++ src/github.com/go-gitea/gitea/models/ssh_key.go	2016-12-28 12:19:56.299460000 +0100
-@@ -28,7 +28,7 @@
- )
+--- src/github.com/go-gitea/gitea/models/ssh_key.go.orig	2017-03-10 08:16:19.000000000 +0100
++++ src/github.com/go-gitea/gitea/models/ssh_key.go	2017-03-10 19:09:28.917135000 +0100
+@@ -30,7 +30,7 @@
  
  const (
--	tplPublicKey = `command="%s serv key-%d --config='%s'",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
-+	tplPublicKey = `command="%s key-%d --config='%s'",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
+ 	tplCommentPrefix = `# gitea public key`
+-	tplPublicKey     = tplCommentPrefix + "\n" + `command="%s serv key-%d --config='%s'",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
++	tplPublicKey     = tplCommentPrefix + "\n" + `command="%s key-%d --config='%s'",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
  )
  
  var sshOpLocker sync.Mutex
-@@ -90,7 +90,7 @@
+@@ -92,7 +92,7 @@
  
  // AuthorizedString returns formatted public key string for authorized_keys file.
  func (key *PublicKey) AuthorizedString() string {
