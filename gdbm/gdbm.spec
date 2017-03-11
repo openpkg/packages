@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.12
-Release:      20160517
+Version:      1.13
+Release:      20170312
 
 #   package options
 %option       with_ndbm    yes
@@ -70,6 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %else
         --disable-libgdbm-compat \
 %endif
+        --without-libiconv-prefix \
+        --without-libintl-prefix \
+        --without-readline \
         --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
