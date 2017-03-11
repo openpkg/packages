@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_kviator_base 0.0.7
-%define       V_kviator_snap 20170226
+%define       V_kviator_snap 20170311
 
 #   package information
 Name:         kviator
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_kviator_base}.%{V_kviator_snap}
-Release:      20170226
+Release:      20170311
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kviator/kviator-%{V_kviator_snap}.tar.xz
