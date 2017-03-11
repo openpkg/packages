@@ -30,7 +30,7 @@
 %define       V_psycopg2       2.7
 %define       V_mysql_python   1.2.5
 %define       V_cx_oracle      5.1.2
-%define       V_sqlobject      3.0.0
+%define       V_sqlobject      3.2.0
 
 #   package information
 Name:         python-db
@@ -43,7 +43,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170301
+Release:      20170312
 
 #   package options
 %option       with_lmdb       yes
