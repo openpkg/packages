@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_opkg       20160703
+%define       V_opkg       20170311
 %define       V_woffcode   20091004
-%define       V_wofftools  20160703
-%define       V_woff2      20160703
+%define       V_wofftools  20170311
+%define       V_woff2      20170311
 
 #   package information
 Name:         woff
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MPL/GPL
 Version:      %{V_opkg}
-Release:      20160703
+Release:      20170311
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/woff/woff-code-%{V_woffcode}.zip

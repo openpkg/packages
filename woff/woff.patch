@@ -29,17 +29,6 @@ Index: woff-private.h
 -#pragma pack(pop)
 -
  #endif
-Index: woff2/brotli/enc/streams.cc
---- woff2/brotli/enc/streams.cc.orig	2015-05-09 23:28:26.000000000 +0200
-+++ woff2/brotli/enc/streams.cc	2016-03-20 13:32:11.262559573 +0100
-@@ -19,6 +19,7 @@
- 
- #include <assert.h>
- #include <string.h>
-+#include <stdlib.h>
- 
- namespace brotli {
- 
 Index: woff2/src/woff2_compress.cc
 --- woff2/src/woff2_compress.cc.orig	2016-03-20 13:29:15.000000000 +0100
 +++ woff2/src/woff2_compress.cc	2016-03-20 13:32:11.262559573 +0100
