@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      1.5.20170308
-Release:      20170308
+Version:      1.5.20170309
+Release:      20170312
 
 #   list of sources
 Source0:      http://vorboss.dl.sourceforge.net/courier/courier-unicode-%{version}.tar.bz2
