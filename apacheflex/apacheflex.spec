@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Flash
 License:      Apache
-Version:      4.15.0
-Release:      20160112
+Version:      4.16.0
+Release:      20170314
 
 #   list of sources
 Source0:      http://www.us.apache.org/dist/flex/%{version}/binaries/apache-flex-sdk-%{version}-bin.tar.gz
