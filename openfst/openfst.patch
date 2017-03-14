@@ -1,18 +1,6 @@
-Index: src/include/fst/shortest-path.h
---- src/include/fst/shortest-path.h.orig	2017-02-06 20:09:22.000000000 +0100
-+++ src/include/fst/shortest-path.h	2017-02-07 22:53:46.853124000 +0100
-@@ -74,7 +74,7 @@
-   ofst->SetOutputSymbols(ifst.OutputSymbols());
-   StateId s_p = kNoStateId;
-   StateId d_p = kNoStateId;
--  for (auto state = f_parent, d = kNoStateId; state != kNoStateId;
-+  for (int state = f_parent, d = kNoStateId; state != kNoStateId;
-        d = state, state = parent[state].first) {
-     d_p = s_p;
-     s_p = ofst->AddState();
 Index: src/lib/symbol-table-ops.cc
---- src/lib/symbol-table-ops.cc.orig	2017-02-06 20:09:23.000000000 +0100
-+++ src/lib/symbol-table-ops.cc	2017-02-07 08:17:24.684213000 +0100
+--- src/lib/symbol-table-ops.cc.orig	2017-03-13 20:54:43.000000000 +0100
++++ src/lib/symbol-table-ops.cc	2017-03-14 08:18:37.871243000 +0100
 @@ -6,6 +6,14 @@
  
  #include <string>
@@ -30,7 +18,7 @@ Index: src/lib/symbol-table-ops.cc
  SymbolTable *MergeSymbolTable(const SymbolTable &left, const SymbolTable &right,
 @@ -111,7 +119,7 @@
                           int64 nlabels, SymbolTable *syms) {
-   for (auto i = 0; i < nlabels; ++i) {
+   for (int64 i = 0; i < nlabels; ++i) {
      auto index = i + start_label;
 -    if (index != syms->AddSymbol(prefix + std::to_string(i), index)) {
 +    if (index != syms->AddSymbol(prefix + my_to_string(i), index)) {
