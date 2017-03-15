@@ -30,7 +30,7 @@
 %define       V_django        1.11b1
 %define       V_meld3         0.6.5
 %define       V_requests      2.13.0
-%define       V_werkzeug      0.12
+%define       V_werkzeug      0.12.1
 %define       V_tornado       4.4.2
 
 #   package information
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170310
+Release:      20170315
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
