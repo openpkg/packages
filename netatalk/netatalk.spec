@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.1.10
-%define       V_dist 3.1.10
+%define       V_opkg 3.1.11
+%define       V_dist 3.1.11
 
 #   package information
 Name:         netatalk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_opkg}
-Release:      20161222
+Release:      20170315
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/netatalk/netatalk-%{V_dist}.tar.bz2
