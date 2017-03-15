@@ -1,7 +1,7 @@
 Index: common.gypi
---- common.gypi.orig	2017-01-31 23:19:40.000000000 +0100
-+++ common.gypi	2017-02-01 09:35:29.077416000 +0100
-@@ -270,7 +270,7 @@
+--- common.gypi.orig	2017-03-14 22:26:18.000000000 +0100
++++ common.gypi	2017-03-15 10:15:36.322845000 +0100
+@@ -281,7 +281,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android aix"', {
@@ -10,7 +10,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++0x' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -361,10 +361,7 @@
+@@ -372,10 +372,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -23,9 +23,9 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2017-01-31 23:19:44.000000000 +0100
-+++ deps/uv/uv.gyp	2017-02-01 09:35:29.077695000 +0100
-@@ -165,7 +165,7 @@
+--- deps/uv/uv.gyp.orig	2017-03-14 22:26:22.000000000 +0100
++++ deps/uv/uv.gyp	2017-03-15 10:15:36.323049000 +0100
+@@ -167,7 +167,7 @@
              'src/unix/udp.c',
            ],
            'link_settings': {
@@ -35,8 +35,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/gypfiles/toolchain.gypi
---- deps/v8/gypfiles/toolchain.gypi.orig	2017-01-31 23:19:44.000000000 +0100
-+++ deps/v8/gypfiles/toolchain.gypi	2017-02-01 09:35:29.078094000 +0100
+--- deps/v8/gypfiles/toolchain.gypi.orig	2017-03-14 22:26:22.000000000 +0100
++++ deps/v8/gypfiles/toolchain.gypi	2017-03-15 10:15:36.323346000 +0100
 @@ -1101,12 +1101,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -51,8 +51,8 @@ Index: deps/v8/gypfiles/toolchain.gypi
          'defines': [
            # Support for malloc(0)
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2017-01-31 23:19:44.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2017-02-01 09:35:29.078339000 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2017-03-14 22:26:22.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2017-03-15 10:15:36.323517000 +0100
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -62,8 +62,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/log-utils.cc
---- deps/v8/src/log-utils.cc.orig	2017-01-31 23:19:45.000000000 +0100
-+++ deps/v8/src/log-utils.cc	2017-02-01 09:35:29.078566000 +0100
+--- deps/v8/src/log-utils.cc.orig	2017-03-14 22:26:24.000000000 +0100
++++ deps/v8/src/log-utils.cc	2017-03-15 10:15:36.323671000 +0100
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -75,8 +75,8 @@ Index: deps/v8/src/log-utils.cc
  
  #include "src/assert-scope.h"
 Index: deps/v8/src/log-utils.h
---- deps/v8/src/log-utils.h.orig	2017-01-31 23:19:45.000000000 +0100
-+++ deps/v8/src/log-utils.h	2017-02-01 09:35:29.078746000 +0100
+--- deps/v8/src/log-utils.h.orig	2017-03-14 22:26:24.000000000 +0100
++++ deps/v8/src/log-utils.h	2017-03-15 10:15:36.323804000 +0100
 @@ -9,6 +9,7 @@
  
  #include <cstdarg>
@@ -86,9 +86,9 @@ Index: deps/v8/src/log-utils.h
  #include "src/base/compiler-specific.h"
  #include "src/base/platform/mutex.h"
 Index: deps/v8/src/v8.gyp
---- deps/v8/src/v8.gyp.orig	2017-01-31 23:19:45.000000000 +0100
-+++ deps/v8/src/v8.gyp	2017-02-01 09:35:29.079323000 +0100
-@@ -1907,7 +1907,7 @@
+--- deps/v8/src/v8.gyp.orig	2017-03-14 22:26:25.000000000 +0100
++++ deps/v8/src/v8.gyp	2017-03-15 10:15:36.324191000 +0100
+@@ -1937,7 +1937,7 @@
          ['OS=="freebsd"', {
              'link_settings': {
                'libraries': [
@@ -97,7 +97,7 @@ Index: deps/v8/src/v8.gyp
              ]},
              'sources': [
                'base/debug/stack_trace_posix.cc',
-@@ -1919,7 +1919,7 @@
+@@ -1949,7 +1949,7 @@
          ['OS=="openbsd"', {
              'link_settings': {
                'libraries': [
@@ -106,7 +106,7 @@ Index: deps/v8/src/v8.gyp
              ]},
              'sources': [
                'base/platform/platform-openbsd.cc',
-@@ -1930,7 +1930,7 @@
+@@ -1960,7 +1960,7 @@
          ['OS=="netbsd"', {
              'link_settings': {
                'libraries': [
@@ -116,9 +116,9 @@ Index: deps/v8/src/v8.gyp
              'sources': [
                'base/debug/stack_trace_posix.cc',
 Index: lib/dns.js
---- lib/dns.js.orig	2017-01-31 23:19:50.000000000 +0100
-+++ lib/dns.js	2017-02-01 09:35:29.079578000 +0100
-@@ -161,6 +161,10 @@
+--- lib/dns.js.orig	2017-03-14 22:26:46.000000000 +0100
++++ lib/dns.js	2017-03-15 10:15:36.324357000 +0100
+@@ -158,6 +158,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
  
@@ -130,23 +130,23 @@ Index: lib/dns.js
    if (err) {
      callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
---- lib/module.js.orig	2017-01-31 23:19:50.000000000 +0100
-+++ lib/module.js	2017-02-01 09:35:29.079824000 +0100
-@@ -617,7 +617,10 @@
-     homeDir = process.env.HOME;
+--- lib/module.js.orig	2017-03-15 10:15:36.324608000 +0100
++++ lib/module.js	2017-03-15 10:17:05.049496000 +0100
+@@ -626,7 +626,10 @@
+   } else {
+     prefixDir = path.resolve(process.execPath, '..', '..');
    }
- 
--  var paths = [path.resolve(process.execPath, '..', '..', 'lib', 'node')];
+-  var paths = [path.resolve(prefixDir, 'lib', 'node')];
 +  var paths = [
-+      path.resolve(process.execPath, '..', '..', '..', 'lib', 'node', 'usr'),
-+      path.resolve(process.execPath, '..', '..', '..', 'lib', 'node', 'pkg')
++      path.resolve(prefixDir, '..', 'lib', 'node', 'usr'),
++      path.resolve(prefixDir, '..', 'lib', 'node', 'pkg')
 +  ];
  
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2017-01-31 23:19:51.000000000 +0100
-+++ src/inspector_socket_server.cc	2017-02-01 09:38:15.013519000 +0100
+--- src/inspector_socket_server.cc.orig	2017-03-14 22:26:47.000000000 +0100
++++ src/inspector_socket_server.cc	2017-03-15 10:15:36.324908000 +0100
 @@ -14,7 +14,7 @@
  
  namespace {
@@ -157,8 +157,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2017-01-31 23:19:51.000000000 +0100
-+++ src/node_constants.cc	2017-02-01 09:35:29.080748000 +0100
+--- src/node_constants.cc.orig	2017-03-14 22:26:47.000000000 +0100
++++ src/node_constants.cc	2017-03-15 10:15:36.325125000 +0100
 @@ -16,10 +16,10 @@
  #include <limits>
  
@@ -174,9 +174,9 @@ Index: src/node_constants.cc
  #endif
  
 Index: src/node_crypto.cc
---- src/node_crypto.cc.orig	2017-01-31 23:19:51.000000000 +0100
-+++ src/node_crypto.cc	2017-02-01 09:35:29.081680000 +0100
-@@ -24,6 +24,8 @@
+--- src/node_crypto.cc.orig	2017-03-14 22:26:47.000000000 +0100
++++ src/node_crypto.cc	2017-03-15 10:15:36.325860000 +0100
+@@ -28,6 +28,8 @@
  #include <stdlib.h>
  #include <string.h>
  
@@ -185,7 +185,7 @@ Index: src/node_crypto.cc
  #define THROW_AND_RETURN_IF_NOT_STRING_OR_BUFFER(val, prefix)                  \
    do {                                                                         \
      if (!Buffer::HasInstance(val) && !val->IsString()) {                       \
-@@ -5364,7 +5366,7 @@
+@@ -5390,7 +5392,7 @@
    }
  
    raw_keylen = args[3]->NumberValue();
@@ -195,8 +195,8 @@ Index: src/node_crypto.cc
      type_error = "Bad key length";
      goto err;
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2017-01-31 23:19:51.000000000 +0100
-+++ src/node_crypto.h	2017-02-01 09:35:29.081970000 +0100
+--- src/node_crypto.h.orig	2017-03-14 22:26:47.000000000 +0100
++++ src/node_crypto.h	2017-03-15 10:15:36.326048000 +0100
 @@ -17,20 +17,20 @@
  
  #include "v8.h"
@@ -231,9 +231,9 @@ Index: src/node_crypto.h
  #define EVP_F_EVP_DECRYPTFINAL 101
  
 Index: src/node_internals.h
---- src/node_internals.h.orig	2017-01-31 23:19:51.000000000 +0100
-+++ src/node_internals.h	2017-02-01 09:35:29.082167000 +0100
-@@ -113,6 +113,7 @@
+--- src/node_internals.h.orig	2017-03-14 22:26:47.000000000 +0100
++++ src/node_internals.h	2017-03-15 10:15:36.326193000 +0100
+@@ -118,6 +118,7 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
  
@@ -242,8 +242,8 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  #else
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2017-01-31 23:19:51.000000000 +0100
-+++ src/tls_wrap.h	2017-02-01 09:35:29.082363000 +0100
+--- src/tls_wrap.h.orig	2017-03-14 22:26:48.000000000 +0100
++++ src/tls_wrap.h	2017-03-15 10:15:36.326323000 +0100
 @@ -12,7 +12,7 @@
  #include "util.h"
  #include "v8.h"
@@ -254,9 +254,9 @@ Index: src/tls_wrap.h
  namespace node {
  
 Index: src/util.h
---- src/util.h.orig	2017-01-31 23:19:51.000000000 +0100
-+++ src/util.h	2017-02-01 09:35:29.082612000 +0100
-@@ -62,9 +62,11 @@
+--- src/util.h.orig	2017-03-14 22:26:48.000000000 +0100
++++ src/util.h	2017-03-15 10:15:36.326484000 +0100
+@@ -63,9 +63,11 @@
  
  template <typename T> using remove_reference = std::remove_reference<T>;
  
@@ -268,7 +268,7 @@ Index: src/util.h
  #define DISALLOW_COPY_AND_ASSIGN(TypeName)                                    \
    void operator=(const TypeName&) = delete;                                   \
    void operator=(TypeName&&) = delete;                                        \
-@@ -110,12 +112,19 @@
+@@ -111,12 +113,19 @@
  #define CHECK assert
  #endif
  
@@ -288,7 +288,7 @@ Index: src/util.h
  #define ASSERT_EQ(a, b) ASSERT((a) == (b))
  #define ASSERT_GE(a, b) ASSERT((a) >= (b))
  #define ASSERT_GT(a, b) ASSERT((a) > (b))
-@@ -123,13 +132,20 @@
+@@ -124,13 +133,20 @@
  #define ASSERT_LT(a, b) ASSERT((a) < (b))
  #define ASSERT_NE(a, b) ASSERT((a) != (b))
  
@@ -310,8 +310,8 @@ Index: src/util.h
  
  #define ASSIGN_OR_RETURN_UNWRAP(ptr, obj, ...)                                \
 Index: tools/install.py
---- tools/install.py.orig	2017-01-31 23:19:57.000000000 +0100
-+++ tools/install.py	2017-02-01 09:35:29.082827000 +0100
+--- tools/install.py.orig	2017-03-14 22:26:52.000000000 +0100
++++ tools/install.py	2017-03-15 10:15:36.326619000 +0100
 @@ -134,10 +134,7 @@
  
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
