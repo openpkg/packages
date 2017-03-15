@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XML
 License:      Public Domain
 Version:      1.1.0
-Release:      20090725
+Release:      20170315
 
 #   list of sources
 Source0:      http://www.saunalahti.fi/~samiuus/toni/xmlproc/libparsifal-%{version}.tar.gz
