@@ -51,9 +51,9 @@ Index: bin/cqlsh
  for pyver in 2.7; do
      which python$pyver > /dev/null 2>&1 && exec python$pyver "`python$pyver -c "import os;print(os.path.dirname(os.path.realpath('$0')))"`/cqlsh.py" "$@"
  done
-Index: cassandra-driver-3.8.0/setup.py
---- cassandra-driver-3.8.0/setup.py.orig	2017-02-22 08:29:53.709214000 +0100
-+++ cassandra-driver-3.8.0/setup.py	2017-02-22 08:30:27.391049000 +0100
+Index: cassandra-driver-3.8.1/setup.py
+--- cassandra-driver-3.8.1/setup.py.orig	2017-02-22 08:29:53.709214000 +0100
++++ cassandra-driver-3.8.1/setup.py	2017-02-22 08:30:27.391049000 +0100
 @@ -388,7 +388,7 @@
          # 1.) build_ext eats errors at compile time, letting the install complete while producing useful feedback
          # 2.) there could be a case where the python environment has cython installed but the system doesn't have build tools
