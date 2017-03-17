@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 5.0.0
-%define       V_dist 5.0.0
+%define       V_opkg 5.1.1
+%define       V_dist 5.1.1
 
 #   package information
 Name:         varnish
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160917
+Release:      20170317
 
 #   list of sources
 Source0:      http://repo.varnish-cache.org/source/varnish-%{V_dist}.tar.gz
@@ -73,7 +73,7 @@ PreReq:       ncurses, pcre
     #   platform checks
     case "%{l_platform -t}" in
         *-sunos5.1[01]* ) ;;
-        *-freebsd[6-9]* ) ;;
+        *-freebsd* ) ;;
         *-linux2.6* | *-linux3.* ) ;;
         * )
             set +x
@@ -98,7 +98,7 @@ PreReq:       ncurses, pcre
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags ncurses .}"
     export LDFLAGS="%{l_ldflags}"
-    export LIBS=""
+    export LIBS="-lexecinfo -lm"
     case "%{l_platform -t}" in
         *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
     esac
