@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
-Version:      1.1.2
-Release:      20150119
+Version:      1.2
+Release:      20170317
 
 #   list of sources
 Source0:      https://github.com/ascii-boxes/boxes/archive/v%{version}.tar.gz
