@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.8.5
-Release:      20170118
+Version:      2.8.5.20170316
+Release:      20170317
 
 #   list of sources
 Source0:      http://vorboss.dl.sourceforge.net/courier/maildrop-%{version}.tar.bz2
-Patch0:       maildrop.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -61,7 +60,6 @@ PreReq:       pcre, db, libidn, libiconv, libunicode
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
