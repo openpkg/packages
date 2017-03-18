@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_eslint      3.17.1
-%define       V_eslint_snap 20170307
+%define       V_eslint      3.18.0
+%define       V_eslint_snap 20170318
 
 #   package information
 Name:         eslint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_eslint}
-Release:      20170307
+Release:      20170318
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/eslint/eslint-%{V_eslint}-%{V_eslint_snap}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog eslint = {
         version   = %{version}
         url       = https://github.com/eslint/eslint/releases
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
