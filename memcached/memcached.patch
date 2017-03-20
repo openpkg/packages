@@ -64,9 +64,9 @@ Index: libmemcached-1.0.18/support/libmemcached.pc.in
  Libs: -L${libdir} -lmemcached -lmemcachedutil
  Cflags: -I${includedir}
 +Requires: libevent sasl
-Index: memcached-1.4.35/configure
---- memcached-1.4.35/configure.orig	2015-01-01 08:53:30.000000000 +0100
-+++ memcached-1.4.35/configure	2015-01-11 11:11:47.756210449 +0100
+Index: memcached-1.4.36/configure
+--- memcached-1.4.36/configure.orig	2015-01-01 08:53:30.000000000 +0100
++++ memcached-1.4.36/configure	2015-01-11 11:11:47.756210449 +0100
 @@ -6435,7 +6435,6 @@
  elif test "$GCC" = "yes"
  then
@@ -75,9 +75,9 @@ Index: memcached-1.4.35/configure
    case $GCC_VERSION in
      4.4.*)
      CFLAGS="$CFLAGS -fno-strict-aliasing"
-Index: memcached-1.4.35/thread.c
---- memcached-1.4.35/thread.c.orig	2015-01-01 08:50:52.000000000 +0100
-+++ memcached-1.4.35/thread.c	2015-01-11 11:11:47.756210449 +0100
+Index: memcached-1.4.36/thread.c
+--- memcached-1.4.36/thread.c.orig	2015-01-01 08:50:52.000000000 +0100
++++ memcached-1.4.36/thread.c	2015-01-11 11:11:47.756210449 +0100
 @@ -814,6 +814,7 @@
          perror("Can't allocate thread descriptors");
          exit(1);
