@@ -1,6 +1,6 @@
 Index: auth2.c
---- auth2.c.orig	2016-12-19 05:59:41.000000000 +0100
-+++ auth2.c	2016-12-19 20:17:16.797348000 +0100
+--- auth2.c.orig	2017-03-20 03:39:27.000000000 +0100
++++ auth2.c	2017-03-21 19:02:14.676409000 +0100
 @@ -50,6 +50,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -11,7 +11,7 @@ Index: auth2.c
  
  #ifdef GSSAPI
  #include "ssh-gss.h"
-@@ -216,6 +219,10 @@
+@@ -217,6 +220,10 @@
  	Authmethod *m = NULL;
  	char *user, *service, *method, *style = NULL;
  	int authenticated = 0;
@@ -22,7 +22,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -229,6 +236,25 @@
+@@ -230,6 +237,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -49,8 +49,8 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2016-12-19 20:17:16.800246000 +0100
-+++ servconf.c	2016-12-19 20:18:13.719466000 +0100
+--- servconf.c.orig	2017-03-20 03:39:27.000000000 +0100
++++ servconf.c	2017-03-21 19:02:14.677428000 +0100
 @@ -164,6 +164,9 @@
  	options->version_addendum = NULL;
  	options->fingerprint_hash = -1;
@@ -81,7 +81,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1836,6 +1845,26 @@
+@@ -1842,6 +1851,26 @@
  			options->fingerprint_hash = value;
  		break;
  
@@ -109,8 +109,8 @@ Index: servconf.c
  	case sIgnore:
  	case sUnsupported:
 Index: servconf.h
---- servconf.h.orig	2016-12-19 05:59:41.000000000 +0100
-+++ servconf.h	2016-12-19 20:17:16.801518000 +0100
+--- servconf.h.orig	2017-03-20 03:39:27.000000000 +0100
++++ servconf.h	2017-03-21 19:02:14.677893000 +0100
 @@ -189,6 +189,14 @@
  	char   *auth_methods[MAX_AUTH_METHODS];
  
@@ -127,8 +127,8 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2016-12-19 05:59:41.000000000 +0100
-+++ sshd_config.5	2016-12-19 20:17:16.802829000 +0100
+--- sshd_config.5.orig	2017-03-20 03:39:27.000000000 +0100
++++ sshd_config.5	2017-03-21 19:02:14.678634000 +0100
 @@ -105,6 +105,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install

@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-12-19 05:59:41.000000000 +0100
-+++ Makefile.in	2016-12-19 20:15:44.476683000 +0100
-@@ -297,7 +297,7 @@
+--- Makefile.in.orig	2017-03-20 03:39:27.000000000 +0100
++++ Makefile.in	2017-03-21 19:01:58.679676000 +0100
+@@ -301,7 +301,7 @@
  	$(AUTORECONF)
  	-rm -rf autom4te.cache
  
@@ -11,8 +11,8 @@ Index: Makefile.in
  install-nosysconf: $(CONFIGFILES) $(MANPAGES) $(TARGETS) install-files
  
 Index: auth-pam.c
---- auth-pam.c.orig	2016-12-19 05:59:41.000000000 +0100
-+++ auth-pam.c	2016-12-19 20:16:26.440475000 +0100
+--- auth-pam.c.orig	2017-03-20 03:39:27.000000000 +0100
++++ auth-pam.c	2017-03-21 19:01:58.681242000 +0100
 @@ -68,7 +68,7 @@
  
  #if !defined(SSHD_PAM_SERVICE)
@@ -23,9 +23,9 @@ Index: auth-pam.c
  
  /* OpenGroup RFC86.0 and XSSO specify no "const" on arguments */
 Index: configure
---- configure.orig	2016-12-19 06:21:31.000000000 +0100
-+++ configure	2016-12-19 20:15:44.481231000 +0100
-@@ -10605,7 +10605,6 @@
+--- configure.orig	2017-03-20 10:53:05.000000000 +0100
++++ configure	2017-03-21 19:01:58.690337000 +0100
+@@ -10716,7 +10716,6 @@
  	strlcpy \
  	strmode \
  	strnlen \
@@ -34,8 +34,8 @@ Index: configure
  	strtonum \
  	strtoll \
 Index: openbsd-compat/bsd-openpty.c
---- openbsd-compat/bsd-openpty.c.orig	2016-12-19 05:59:41.000000000 +0100
-+++ openbsd-compat/bsd-openpty.c	2016-12-19 20:15:44.481626000 +0100
+--- openbsd-compat/bsd-openpty.c.orig	2017-03-20 03:39:27.000000000 +0100
++++ openbsd-compat/bsd-openpty.c	2017-03-21 19:01:58.691386000 +0100
 @@ -90,7 +90,7 @@
  	}
  	return (0);
@@ -46,10 +46,10 @@ Index: openbsd-compat/bsd-openpty.c
  	 * This code is used e.g. on Solaris 2.x.  (Note that Solaris 2.3
  	 * also has bsd-style ptys, but they simply do not work.)
 Index: version.h
---- version.h.orig	2016-12-19 05:59:41.000000000 +0100
-+++ version.h	2016-12-19 20:15:44.481880000 +0100
+--- version.h.orig	2017-03-20 03:39:27.000000000 +0100
++++ version.h	2017-03-21 19:01:58.692131000 +0100
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_7.4"
+ #define SSH_VERSION	"OpenSSH_7.5"
  
  #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE

@@ -20,17 +20,14 @@ Host *
     Ciphers                            aes256-ctr,aes192-ctr,aes128-ctr,aes256-cbc,aes192-cbc,aes128-cbc
     MACs                               hmac-sha1,hmac-md5,hmac-ripemd160,hmac-sha1-96,hmac-md5-96
     Compression                        yes
-    CompressionLevel                   4
     ConnectionAttempts                 2
     PubkeyAuthentication               yes
     DSAAuthentication                  yes
-    RSAAuthentication                  yes
     ChallengeResponseAuthentication    yes
     PasswordAuthentication             yes
     NumberOfPasswordPrompts            2
     NoHostAuthenticationForLocalhost   yes
     HostbasedAuthentication            no
-    RhostsRSAAuthentication            no
     StrictHostKeyChecking              no
     UsePrivilegedPort                  no
     EscapeChar                         ~

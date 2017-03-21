@@ -1,6 +1,6 @@
 Index: session.c
---- session.c.orig	2016-12-19 05:59:41.000000000 +0100
-+++ session.c	2016-12-19 20:21:13.868208000 +0100
+--- session.c.orig	2017-03-20 03:39:27.000000000 +0100
++++ session.c	2017-03-21 19:03:37.964949000 +0100
 @@ -109,6 +109,10 @@
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == ' ' || \
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == '\t'))

@@ -1,6 +1,6 @@
 Index: scp.c
---- scp.c.orig	2016-12-19 05:59:41.000000000 +0100
-+++ scp.c	2016-12-19 20:18:35.242518000 +0100
+--- scp.c.orig	2017-03-20 03:39:27.000000000 +0100
++++ scp.c	2017-03-21 19:02:29.475148000 +0100
 @@ -149,6 +149,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
@@ -58,8 +58,8 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2016-12-19 05:59:41.000000000 +0100
-+++ session.c	2016-12-19 20:18:35.244769000 +0100
+--- session.c.orig	2017-03-20 03:39:27.000000000 +0100
++++ session.c	2017-03-21 19:02:29.476040000 +0100
 @@ -1369,6 +1369,25 @@
  			options.chroot_directory = NULL;
  			in_chroot = 1;
@@ -87,8 +87,8 @@ Index: session.c
  #ifdef HAVE_LOGIN_CAP
  		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
 Index: sftp-server.c
---- sftp-server.c.orig	2016-12-19 05:59:41.000000000 +0100
-+++ sftp-server.c	2016-12-19 20:18:35.246397000 +0100
+--- sftp-server.c.orig	2017-03-20 03:39:27.000000000 +0100
++++ sftp-server.c	2017-03-21 19:02:29.476699000 +0100
 @@ -1609,6 +1609,38 @@
  	logit("session opened for local user %s from [%s]",
  	    pw->pw_name, client_addr);
