@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_jsinspect      0.10.0
+%define       V_jsinspect      0.10.1
 %define       V_jsinspect_snap 20170321
 
 #   package information
