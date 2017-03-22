@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dex_base 2.2.5
-%define       V_dex_snap 20170314
+%define       V_dex_snap 20170322
 
 #   package information
 Name:         dex
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      %{V_dex_base}
-Release:      20170314
+Version:      %{V_dex_base}.%{V_dex_snap}
+Release:      20170322
 
 #   package options
 %option       with_pgsql  no
