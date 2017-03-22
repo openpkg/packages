@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Apache
-Version:      1.0
-Release:      20170317
+Version:      1.0.1
+Release:      20170322
 
 #   list of sources
 Source0:      https://github.com/google/guetzli/archive/v%{version}.tar.gz
-Patch0:       guetzli.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -60,7 +59,6 @@ PreReq:       gflags
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
