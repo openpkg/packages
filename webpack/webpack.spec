@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg         2.3.0
-%define       V_webpack      2.3.0
+%define       V_opkg         2.3.1
+%define       V_webpack      2.3.1
 %define       V_webpack_snap 20170322
 
 #   package information
