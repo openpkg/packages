@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_uglifyjs      2.8.14
+%define       V_uglifyjs      2.8.15
 %define       V_uglifyjs_snap 20170323
 
 #   package information
