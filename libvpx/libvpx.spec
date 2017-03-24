@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      20170311
-Release:      20170311
+Version:      20170324
+Release:      20170324
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{version}.tar.xz
