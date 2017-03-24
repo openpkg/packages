@@ -67,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     #   %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
+    rm -f "node_modules/snyk/Contributor Agreement.md"
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/upd
