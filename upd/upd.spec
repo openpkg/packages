@@ -67,7 +67,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     #   %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
-    rm -f "node_modules/snyk/Contributor Agreement.md"
+    rm -f  "node_modules/snyk/Contributor Agreement.md"
+    rm -rf "node_modules/snyk-recursive-readdir/test"
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/upd
