@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20170101
-%define       V_dist  20170101
+%define       V_opkg  20170324
+%define       V_dist  20170324
 
 #   package information
 Name:         skyapi
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170101
+Release:      20170324
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/skyapi/skyapi-%{V_dist}.tar.gz
