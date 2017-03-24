@@ -32,7 +32,7 @@
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.4.1
 %define       V_nginx_geoip2     2.0
-%define       V_nginx_njs        243c9c96511a
+%define       V_nginx_njs        6887b2d46f87
 
 #   package information
 Name:         nginx
