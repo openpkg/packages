@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_rclone_base  1.35
+%define       V_rclone_base  1.36
 %define       V_rclone_snap  20170325
 
 #   package information
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog rclone:release = {
         version   = %{V_rclone_base}
         url       = https://github.com/ncw/rclone/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = v(\d+\.\d+)\.tar\.gz
     }
     prog rclone:snapshot = {
         version   = %{V_rclone_snap}
