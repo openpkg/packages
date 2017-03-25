@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Writing
 License:      BSD
 Version:      %{V_ispell}
-Release:      20161210
+Release:      20170325
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog ispell = {
         version   = %{version}
-        url       = http://fmg-www.cs.ucla.edu/geoff/tars/
+        url       = https://www.cs.hmc.edu/~geoff/ispell.html
         regex     = ispell-(__VER__)\.tar\.gz
     }
     prog ispell:igerman98 = {
