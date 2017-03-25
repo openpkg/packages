@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20161203
+Release:      20170325
 
 #   list of sources
 Source0:      http://product-dist.wso2.com/products/enterprise-service-bus/%{V_dist}/wso2esb-%{V_dist}.zip
@@ -63,7 +63,7 @@ PreReq:       wso2esb
 %track
     prog wso2esb = {
         version   = %{V_dist}
-        url       = http://wso2.com/products/api-manager/
+        url       = http://wso2.com/products/enterprise-service-bus/
         regex     = Version\s+(\d+\.\d+(?:\.\d+)*)
     }
 
