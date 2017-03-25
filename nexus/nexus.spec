@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20170216
+Release:      20170325
 
 #   list of sources
 Source0:      http://download.sonatype.com/nexus/3/nexus-%{V_dist}-unix.tar.gz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog nexus = {
         version   = %{V_dist}
-        url       = http://www.sonatype.com/download-oss-sonatype
+        url       = https://www.sonatype.com/download-oss-sonatype
         regex     = nexus-(\d+\.\d+\.\d+-\d+)-unix\.tar\.gz
     }
 
