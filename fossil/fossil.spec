@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   1.35
-%define       V_dist   1.35
-%define       V_subdir 1.35
+%define       V_opkg   1.37
+%define       V_dist   1.37
+%define       V_subdir 2017-01-16_205854_1669115ab9
 
 #   package information
 Name:         fossil
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160614
+Release:      20170325
 
 #   list of sources
-Source0:      http://www.fossil-scm.org/download/fossil-src-%{V_dist}.tar.gz
+Source0:      http://www.fossil-scm.org/fossil/uv/download/fossil-src-%{V_dist}.tar.gz
 Source1:      fossil.cgi
 
 #   build information
@@ -58,12 +58,12 @@ PreReq:       openssl
 %track
     prog fossil = {
         version   = %{V_dist}
-        url       = http://www.fossil-scm.org/download.html
+        url       = http://www.fossil-scm.org/fossil/uv/download.html
         regex     = fossil-src-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n fossil-%{V_subdir}
+    %setup -q -n Fossil_%{V_subdir}
 
 %build
     echo "D 2012-07-22 00:00:00" >manifest
