@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_seaweedfs_base  0.72
-%define       V_seaweedfs_snap  20170324
+%define       V_seaweedfs_base  0.74
+%define       V_seaweedfs_snap  20170325
 
 #   package information
 Name:         seaweedfs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_seaweedfs_base}
-Release:      20170324
+Release:      20170325
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/seaweedfs/seaweedfs-%{V_seaweedfs_snap}.tar.xz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog seaweedfs:base = {
         version   = %{V_seaweedfs_base}
         url       = https://github.com/chrislusf/seaweedfs/releases
-        regex     = v(\d+\.\d+)\.tar\.gz
+        regex     = (\d+\.\d+)\.tar\.gz
     }
     prog seaweedfs:snap = {
         version   = %{V_seaweedfs_snap}
