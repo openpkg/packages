@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg           1.9.17
-%define       V_phantomjs      1.9.17
-%define       V_phantomjs_snap 20150621
+%define       V_opkg           2.1.7
+%define       V_phantomjs      2.1.7
+%define       V_phantomjs_snap 20170325
 
 #   package information
 Name:         node-phantomjs
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170117
+Release:      20170325
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-phantomjs/node-phantomjs-%{V_phantomjs}-%{V_phantomjs_snap}.tar.gz
@@ -73,9 +73,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, phantomjs
     %{l_shtool} subst \
         -e 's;phantom/bin/phantomjs;%{l_prefix}/bin/phantomjs;' \
         node_modules/phantomjs/lib/location.js
-    %{l_shtool} subst \
-        -e 's;phantomjs/bin/phantomjs;%{l_prefix}/bin/phantomjs;' \
-        node_modules/phantomjs-server/lib/index.js
 
     #   remove unecessary files
     %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
