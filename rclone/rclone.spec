@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_rclone_base  1.35
-%define       V_rclone_snap  20170312
+%define       V_rclone_snap  20170325
 
 #   package information
 Name:         rclone
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      %{V_rclone_base}
-Release:      20170312
+Version:      %{V_rclone_base}.%{V_rclone_snap}
+Release:      20170325
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rclone/rclone-%{V_rclone_snap}.tar.xz
