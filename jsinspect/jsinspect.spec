@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_jsinspect      0.11.4
-%define       V_jsinspect_snap 20170324
+%define       V_jsinspect      0.12.0
+%define       V_jsinspect_snap 20170326
 
 #   package information
 Name:         jsinspect
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jsinspect}
-Release:      20170324
+Release:      20170326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jsinspect/jsinspect-%{V_jsinspect}-%{V_jsinspect_snap}.tar.gz
