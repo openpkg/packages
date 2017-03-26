@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      BSD-style
-Version:      0.9.27
-Release:      20150507
+Version:      0.9.28
+Release:      20170326
 
 #   list of sources
 Source0:      http://lionet.info/soft/asn1c-%{version}.tar.gz

@@ -1,28 +1,29 @@
 Index: Makefile.in
---- Makefile.in.orig	2014-09-11 17:42:18.291431000 +0200
-+++ Makefile.in	2014-09-11 18:19:41.031222634 +0200
-@@ -254,10 +254,10 @@
+--- Makefile.in.orig	2017-03-26 19:34:07.146543000 +0200
++++ Makefile.in	2017-03-26 19:34:47.406727000 +0200
+@@ -367,10 +367,10 @@
  SUBDIRS = \
  	libasn1parser libasn1fix	\
  	libasn1print libasn1compiler	\
 -	skeletons examples \
+-	doc tests asn1c
 +	skeletons \
- 	doc asn1c
++	doc asn1c
  
 -docsdir = $(datadir)/doc/asn1c
 +docsdir = $(datadir)/asn1c/doc
- docs_DATA = README FAQ COPYING ChangeLog BUGS TODO
- EXTRA_DIST = asn1c.spec.in FAQ BUGS MANIFEST tests/
- CLEANFILES = asn1c.spec
+ docs_DATA = README.md INSTALL.md FAQ ChangeLog BUGS TODO
+ EXTRA_DIST = README.md INSTALL.md FAQ LICENSE BUGS
+ all: config.h
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2014-09-10 21:08:06.000000000 +0200
-+++ doc/Makefile.in	2014-09-11 17:42:18.291431014 +0200
-@@ -235,7 +235,7 @@
+--- doc/Makefile.in.orig	2017-03-26 19:34:07.147060000 +0200
++++ doc/Makefile.in	2017-03-26 19:35:03.086119000 +0200
+@@ -336,7 +336,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
- SUBDIRS = docsrc
+ SUBDIRS = docsrc man
 -docsdir = $(datadir)/doc/asn1c
 +docsdir = $(datadir)/asn1c/doc
- docs_DATA = $(srcdir)/*.pdf
- EXTRA_DIST = $(srcdir)/*.pdf
+ docs_DATA = $(srcdir)/asn1c-*.pdf
+ EXTRA_DIST = $(srcdir)/asn1c-*.pdf
  all: all-recursive
