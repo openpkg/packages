@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_discodns_base 0.0.7
-%define       V_discodns_snap 20170101
+%define       V_discodns_base 0.0.8
+%define       V_discodns_snap 20170328
 
 #   package information
 Name:         discodns
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_discodns_base}.%{V_discodns_snap}
-Release:      20170101
+Release:      20170328
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/discodns/discodns-%{V_discodns_snap}.tar.xz
