@@ -37,7 +37,7 @@
 %define       V_idna          2.5
 %define       V_wsaccel       0.6.2
 %define       V_treq          17.3.1
-%define       V_txaio         2.6.1
+%define       V_txaio         2.6.2
 %define       V_paramiko      2.0.2
 
 #   package information
