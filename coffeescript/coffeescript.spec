@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      1.12.4
-Release:      20170218
+Release:      20170329
 
 #   list of sources
 Source0:      http://registry.npmjs.org/coffee-script/-/coffee-script-%{version}.tgz
@@ -70,6 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         -e 's;/usr/bin/env node;%{l_prefix}/bin/node;' \
         package/bin/cake $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
+        -e 's;\.\./\.\./package\.json;./package.json;' \
+        -e 's;\.\./\.\./bin/coffee;../../../bin/coffee;' \
+        package/package.json \
         package/lib/coffee-script/*.js \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/coffee-script/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
