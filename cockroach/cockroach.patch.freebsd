@@ -1,6 +1,6 @@
-Index: src/github.com/cockroachdb/cockroach/pkg/server/config.go
---- src/github.com/cockroachdb/cockroach/pkg/server/config.go.orig	2017-02-15 20:23:47.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/pkg/server/config.go	2017-02-15 20:43:00.140913000 +0100
+Index: src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go
+--- src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go.orig	2017-02-15 20:23:47.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go	2017-02-15 20:43:00.140913000 +0100
 @@ -287,7 +287,7 @@
  	}
  
