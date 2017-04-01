@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      CDDL/GPL
-Version:      4.1.1
-Release:      20151219
+Version:      4.1.2
+Release:      20170401
 
 #   list of sources
 Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
