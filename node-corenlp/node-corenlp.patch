@@ -22,8 +22,8 @@ Index: node_modules/stanford-simple-nlp/lib/StanfordSimpleNLP.coffee
 +java.classpath.push "@l_prefix@/lib/corenlp/slf4j-simple.jar"
 +java.classpath.push "@l_prefix@/lib/corenlp/javax.json.jar"
 +java.classpath.push "@l_prefix@/lib/corenlp/protobuf.jar"
-+java.classpath.push "@l_prefix@/lib/corenlp/stanford-corenlp-3.6.0-models.jar"
-+java.classpath.push "@l_prefix@/lib/corenlp/stanford-corenlp-3.6.0.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/stanford-corenlp-3.7.0-models.jar"
++java.classpath.push "@l_prefix@/lib/corenlp/stanford-corenlp-3.7.0.jar"
  
  
  getParsedTree = require './getParsedTree'

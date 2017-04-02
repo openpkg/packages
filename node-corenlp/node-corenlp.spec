@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_corenlp}
-Release:      20170115
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-corenlp/node-corenlp-%{V_corenlp}-%{V_corenlp_snap}.tar.xz
