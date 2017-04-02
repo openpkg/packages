@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_yaml_cli      1.1.8
-%define       V_yaml_cli_snap 20170218
+%define       V_yaml_cli_snap 20170402
 
 #   package information
 Name:         yaml-cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_yaml_cli}
-Release:      20170218
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yaml-cli/yaml-cli-%{V_yaml_cli}-%{V_yaml_cli_snap}.tar.gz
