@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_corenlp      0.2.2
-%define       V_corenlp_snap 20170101
+%define       V_corenlp_snap 20170402
 
 #   package information
 Name:         node-corenlp
