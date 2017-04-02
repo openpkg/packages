@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      1.0.27
-Release:      20160619
+Version:      1.0.28
+Release:      20170402
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/libsndfile/files/libsndfile-%{version}.tar.gz
@@ -65,6 +65,8 @@ PreReq:       vorbis-libs, flac
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
