@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_libcurl      1.0.0
-%define       V_libcurl_snap 20170101
+%define       V_libcurl      1.1.0
+%define       V_libcurl_snap 20170402
 
 #   package information
 Name:         node-libcurl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_libcurl}
-Release:      20170101
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-libcurl/node-libcurl-%{V_libcurl}-%{V_libcurl_snap}.tar.xz
