@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.4b5
-%define       V_dist  4.4-beta5
+%define       V_opkg  5.0.0a11
+%define       V_dist  5.0.0-alpha11
 
 #   package information
 Name:         premake
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160306
+Release:      20170402
 
 #   list of sources
-Source0:      http://download.sourceforge.net/premake/premake-%{V_dist}-src.zip
+Source0:      https://github.com/premake/premake-core/releases/download/v%{V_dist}/premake-%{V_dist}-src.zip
 Patch0:       premake.patch
 
 #   build information
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog premake = {
         version   = %{V_dist}
         url       = http://premake.github.io/download.html
-        regex     = premake-(\d+\.\d+(?:\.\d+)?(-beta\d+)?)-src\.zip
+        regex     = premake-(\d+\.\d+(?:\.\d+)?(-(?:alpha|beta)\d+)?)-src\.zip
     }
 
 %prep
@@ -78,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        bin/release/premake4 $RPM_BUILD_ROOT%{l_prefix}/bin/premake
+        bin/release/premake5 $RPM_BUILD_ROOT%{l_prefix}/bin/premake
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
