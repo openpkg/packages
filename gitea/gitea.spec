@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gitea_base  1.1.0
-%define       V_gitea_snap  20170310
+%define       V_gitea_snap  20170402
 
 #   package information
 Name:         gitea
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gitea_base}
-Release:      20170310
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/gitea-%{V_gitea_snap}.tar.xz
@@ -83,45 +83,7 @@ PreReq:       git
 
     #   remove spaces from filenames
     (   cd src/github.com/go-gitea/gitea/options/license
-        mv "Affero General Public License v1.0"      AGPL-1.0
-        mv "Apache License 1.0"                      Apache-1.0
-        mv "Apache License 1.1"                      Apache-1.1
-        mv "Apache License 2.0"                      Apache-2.0
-        mv "Artistic License 1.0"                    Artistic-1.0
-        mv "Artistic License 2.0"                    Artistic-2.0
-        mv "BSD 2-clause License"                    BSD-2C
-        mv "BSD 3-clause License"                    BSD-3C
-        mv "BSD 4-clause License"                    BSD-4C
-        mv "BSD license"                             BSD
-        mv "Creative Commons CC0 1.0 Universal"      CC0-1.0
-        mv "Eclipse Public License 1.0"              EPL-1.0
-        mv "GNU Affero General Public License v3.0"  AGPL-3.0
-        mv "GNU Free Documentation License v1.1"     FDL-1.1
-        mv "GNU Free Documentation License v1.2"     FDL-1.2
-        mv "GNU Free Documentation License v1.3"     FDL-1.3
-        mv "GNU General Public License v1.0"         GPL-1.0
-        mv "GNU General Public License v2.0"         GPL-2.0
-        mv "GNU General Public License v3.0"         GPL-3.0
-        mv "GNU Lesser General Public License v2.1"  LGPL-2.1
-        mv "GNU Lesser General Public License v3.0"  LGPL-3.0
-        mv "GNU Library General Public License v2.0" LGPL-2.0
-        mv "ISC license"                             ISC
-        mv "MIT License"                             MIT
-        mv "Mozilla Public License 1.0"              MPL-1.0
-        mv "Mozilla Public License 1.1"              MPL-1.1
-        mv "Mozilla Public License 2.0"              MPL-2.0
-        rm -f "Abstyles License"
-        rm -f "Academic Free License v1.1"
-        rm -f "Academic Free License v1.2"
-        rm -f "Academic Free License v2.0"
-        rm -f "Academic Free License v2.1"
-        rm -f "Academic Free License v3.0"
-        rm -f "Creative Commons Zero v1.0 Universal"
-        rm -f "Educational Community License v1.0"
-        rm -f "Educational Community License v2.0"
-    ) || exit $?
-    (   cd src/github.com/go-gitea/gitea/options/gitignore
-        mv "C Sharp" "C-Sharp"
+        rm -f "Updating the SPDX Licenses"
     ) || exit $?
 
 %install
