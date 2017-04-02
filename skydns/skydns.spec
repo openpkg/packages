@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  2.5.3a
-%define       V_dist  20170324
+%define       V_dist  20170402
 
 #   package information
 Name:         skydns
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170324
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/skydns/skydns-%{V_dist}.tar.gz
