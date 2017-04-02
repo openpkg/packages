@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      5.3.2
-Release:      20161230
+Version:      5.3.3
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.sourceforge.net/proguard/proguard%{version}.tar.gz
