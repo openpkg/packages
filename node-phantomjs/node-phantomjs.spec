@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg           2.1.7
 %define       V_phantomjs      2.1.7
-%define       V_phantomjs_snap 20170325
+%define       V_phantomjs_snap 20170402
 
 #   package information
 Name:         node-phantomjs
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170325
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-phantomjs/node-phantomjs-%{V_phantomjs}-%{V_phantomjs_snap}.tar.gz
