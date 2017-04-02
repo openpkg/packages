@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Open Source
-Version:      20170101
-Release:      20170101
+Version:      20170402
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd-env/etcd-env-%{version}.tar.xz
