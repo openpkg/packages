@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      1.06
-Release:      20080829
+Version:      1.07
+Release:      20170402
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
@@ -66,13 +66,16 @@ PreReq:       readline, ncurses
     CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \
+    MAKEINFO=true \
     ./configure \
-        --prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --with-readline
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
