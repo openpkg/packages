@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_njx      0.2.2
-%define       V_njx_snap 20170324
+%define       V_njx_snap 20170402
 
 #   package information
 Name:         njx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_njx}
-Release:      20170324
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/njx/njx-%{V_njx}-%{V_njx_snap}.tar.xz
