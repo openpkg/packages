@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160320
+Release:      20170402
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MH/MHOSKEN/Font-TTF-%{V_font_ttf}.tar.gz
@@ -124,6 +124,10 @@ PreReq:       perl-module, perl-sys, freetype
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE4} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE5} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/ttf2woff \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/ttf-to-woff
+    mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/ttf2woff.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/ttf-to-woff.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
