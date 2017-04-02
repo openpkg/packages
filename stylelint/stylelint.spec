@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_stylelint      7.10.0
+%define       V_stylelint      7.10.1
 %define       V_stylelint_snap 20170402
 
 #   package information
