@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_postman_base 1.0
-%define       V_postman_snap 20170204
+%define       V_postman_snap 20170402
 
 #   package information
 Name:         postman
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT
 Version:      %{V_postman_base}.%{V_postman_snap}
-Release:      20170204
+Release:      20170402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postman/postman-%{V_postman_snap}.tar.xz
