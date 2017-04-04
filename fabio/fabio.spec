@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_fabio      1.3.8
-%define       V_fabio_base 1.3.8
-%define       V_fabio_snap 20170402
+%define       V_fabio      1.4.1
+%define       V_fabio_base 1.4.1
+%define       V_fabio_snap 20170404
 
 #   package information
 Name:         fabio
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_fabio_base}.%{V_fabio_snap}
-Release:      20170402
+Release:      20170404
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fabio/fabio-%{V_fabio_snap}.tar.xz
