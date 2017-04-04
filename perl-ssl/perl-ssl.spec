@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl              5.22
 %define       V_net_ssleay        1.36
-%define       V_crypt_ssleay      0.73_04
+%define       V_crypt_ssleay      0.73_06
 %define       V_io_socket_ssl     1.94
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150603
+Release:      20170404
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/Net-SSLeay-%{V_net_ssleay}.tar.gz
