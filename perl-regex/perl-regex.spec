@@ -32,7 +32,7 @@
 %define       V_re_engine_onig           0.04
 %define       V_re_engine_re2            0.13
 %define       V_regexp_bind              0.05
-%define       V_regexp_common            2016060801
+%define       V_regexp_common            2017040401
 %define       V_regexp_copy              0.06
 %define       V_regexp_extended          0.01
 %define       V_regexp_keep              0.02
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20161231
+Release:      20170405
 
 #   package options
 %option       with_posix  no
