@@ -1,7 +1,7 @@
 Index: src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go
---- src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go.orig	2017-02-15 20:23:47.000000000 +0100
-+++ src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go	2017-02-15 20:43:00.140913000 +0100
-@@ -287,7 +287,7 @@
+--- src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go.orig	2017-04-06 08:41:22.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go	2017-04-06 08:51:20.956884000 +0200
+@@ -39,7 +39,7 @@
  	}
  
  	// The max open file descriptor limit is too low.
@@ -10,7 +10,7 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go
  		return 0, fmt.Errorf("hard open file descriptor limit of %d is under the minimum required %d\n%s",
  			rLimit.Max,
  			minimumOpenFileLimit,
-@@ -296,24 +296,24 @@
+@@ -48,24 +48,24 @@
  
  	// If current open file descriptor limit is higher than the recommended
  	// value, we can just use the default value.
@@ -37,10 +37,10 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go
  		}
 -		rLimit.Cur = newCurrent
 +		rLimit.Cur = int64(newCurrent)
- 		if err := syscall.Setrlimit(syscall.RLIMIT_NOFILE, &rLimit); err != nil {
+ 		if err := unix.Setrlimit(unix.RLIMIT_NOFILE, &rLimit); err != nil {
  			return 0, err
  		}
-@@ -328,7 +328,7 @@
+@@ -80,7 +80,7 @@
  	}
  
  	// The current open file descriptor limit is still too low.
@@ -49,7 +49,7 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go
  		return 0, fmt.Errorf("soft open file descriptor limit of %d is under the minimum required %d and cannot be increased\n%s",
  			rLimit.Cur,
  			minimumOpenFileLimit,
-@@ -336,7 +336,7 @@
+@@ -88,7 +88,7 @@
  	}
  
  	// If we have the desired number, just use the default values.
@@ -58,7 +58,7 @@ Index: src/github.com/cockroachdb/cockroach/pkg/server/config_unix.go
  		return engine.DefaultMaxOpenFiles, nil
  	}
  
-@@ -355,7 +355,7 @@
+@@ -107,7 +107,7 @@
  	// If we have more than enough file descriptors to hit the recommend number
  	// for each store, than only constrain the network ones by giving the stores
  	// their full recommended number.
