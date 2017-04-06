@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   0.6
-%define       V_minor   11
+%define       V_minor   12
 
 #   package information
 Name:         libcroco
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160323
+Release:      20170406
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroco-%{version}.tar.xz
