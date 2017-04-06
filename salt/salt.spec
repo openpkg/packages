@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      2016.11.3
-Release:      20170223
+Version:      2017.5
+Release:      20170406
 
 #   list of sources
 Source0:      https://github.com/saltstack/salt/archive/v%{version}.tar.gz
