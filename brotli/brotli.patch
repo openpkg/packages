@@ -1,0 +1,12 @@
+Index: Makefile
+--- Makefile.orig	2017-04-07 20:28:54.000000000 +0200
++++ Makefile	2017-04-07 20:30:29.743786000 +0200
+@@ -14,7 +14,7 @@
+   CPPFLAGS += -DOS_MACOSX
+ endif
+ 
+-all: test
++all: $(EXECUTABLE)
+ 	@:
+ 
+ .PHONY: all clean test
