@@ -33,6 +33,7 @@
 %define       V_nginx_fancyindex 0.4.1
 %define       V_nginx_geoip2     2.0
 %define       V_nginx_njs        6887b2d46f87
+%define       V_nginx_brotli     20170407
 
 #   package information
 Name:         nginx
@@ -45,7 +46,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20170404
+Release:      20170407
 
 #   package options
 %option       with_ajp        no
@@ -59,6 +60,7 @@ Release:      20170404
 %option       with_geoip2     no
 %option       with_njs        no
 %option       with_stream     no
+%option       with_brotli     no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -72,8 +74,9 @@ Source7:      http://download.openpkg.org/components/versioned/nginx/nginx-http-
 Source8:      https://github.com/aperezdc/ngx-fancyindex/archive/v%{V_nginx_fancyindex}.tar.gz
 Source9:      https://github.com/leev/ngx_http_geoip2_module/archive/%{V_nginx_geoip2}.tar.gz
 Source10:     http://hg.nginx.org/njs/archive/%{V_nginx_njs}.tar.gz
-Source11:     nginx.conf
-Source12:     rc.nginx
+Source11:     http://download.openpkg.org/components/versioned/nginx/ngx_brotli-%{V_nginx_brotli}.tar.xz
+Source12:     nginx.conf
+Source13:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -164,6 +167,11 @@ PreReq:       lua51
         url       = http://hg.nginx.org/njs/
         regex     = rev/([\da-f]+)
     }
+    prog nginx:nginx-brotli = {
+        version   = %{V_nginx_brotli}
+        url       = http://download.openpkg.org/components/versioned/nginx/
+        regex     = ngx_brotli-(__VER__)\.tar\.xz
+    }
 
 %prep
     %setup -q
@@ -205,6 +213,10 @@ PreReq:       lua51
 %if "%{with_njs}" == "yes"
     %setup -q -T -D -a 10
     mv njs-* ngx_njs_module
+%endif
+%if "%{with_brotli}" == "yes"
+    %setup -q -T -D -a 11
+    mv ngx_brotli nginx_brotli_module
 %endif
 
 %build
@@ -264,6 +276,9 @@ PreReq:       lua51
 %endif
 %if "%{with_njs}" == "yes"
         --add-module=`pwd`/ngx_njs_module/nginx \
+%endif
+%if "%{with_brotli}" == "yes"
+        --add-module=`pwd`/nginx_brotli_module \
 %endif
 %if "%{with_stream}" == "yes"
         --with-stream \
