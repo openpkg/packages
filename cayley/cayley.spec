@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_cayley_base  0.6.0
-%define       V_cayley_snap  20170402
+%define       V_cayley_snap  20170408
 
 #   package information
 Name:         cayley
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cayley_base}.%{V_cayley_snap}
-Release:      20170402
+Release:      20170408
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cayley/cayley-%{V_cayley_snap}.tar.xz
@@ -50,7 +50,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     Cayley is a graph inspired by the graph database behind Freebase
     and Google's Knowledge Graph. Its goal is to be a part of the
     developer's toolbox where Linked Data and graph-shaped data
-    (semantic webs, social networks, etc) in general are concerned.
+    (semantic webs, social networks, etc) in general are concerned. It
+    provides a REST API and a GraphQL query mechanism.
 
 %track
     prog cayley = {
