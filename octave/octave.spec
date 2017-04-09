@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      4.0.3
-Release:      20160702
+Version:      4.2.1
+Release:      20170409
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/octave/octave-%{version}.tar.xz
+Source0:      http://ftp.gnu.org/gnu/octave/octave-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_fortran = yes
@@ -58,7 +58,7 @@ PreReq:       pcre, readline, blas, lapack
     prog octave = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/octave/
-        regex     = octave-(__VER__)\.tar\.xz
+        regex     = octave-(__VER__)\.tar\.gz
     }
 
 %prep
