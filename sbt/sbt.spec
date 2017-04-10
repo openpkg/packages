@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      0.13.14
-Release:      20170407
+Version:      0.13.15
+Release:      20170410
 
 #   list of sources
 Source0:      https://dl.bintray.com/sbt/native-packages/sbt/%{version}/sbt-%{version}.tgz
