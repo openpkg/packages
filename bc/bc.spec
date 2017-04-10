@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      1.07
-Release:      20170402
+Version:      1.07.1
+Release:      20170410
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
