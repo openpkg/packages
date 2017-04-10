@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      2.1
-Release:      20160115
+Version:      2.2
+Release:      20170410
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xmlgraphics/fop/binaries/fop-%{version}-bin.tar.gz
@@ -70,10 +70,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/lib/fop \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fop/conf
     %{l_shtool} install -c -m 644 \
-        build/*.jar lib/*.jar \
+        fop/build/*.jar fop/lib/*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/fop/
     %{l_shtool} install -c -m 644 \
-        conf/* $RPM_BUILD_ROOT%{l_prefix}/etc/fop/conf/
+        fop/conf/* $RPM_BUILD_ROOT%{l_prefix}/etc/fop/conf/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE fop.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/fop
