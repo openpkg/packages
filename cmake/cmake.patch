@@ -1,6 +1,6 @@
 Index: Modules/Compiler/GNU.cmake
---- Modules/Compiler/GNU.cmake.orig	2016-11-12 08:15:17.786081000 +0100
-+++ Modules/Compiler/GNU.cmake	2016-11-12 08:16:16.156090209 +0100
+--- Modules/Compiler/GNU.cmake.orig	2017-04-10 17:23:06.000000000 +0200
++++ Modules/Compiler/GNU.cmake	2017-04-11 07:44:51.480972000 +0200
 @@ -37,8 +37,8 @@
    # Initial configuration flags.
    string(APPEND CMAKE_${lang}_FLAGS_INIT " ")
@@ -13,8 +13,8 @@ Index: Modules/Compiler/GNU.cmake
    set(CMAKE_${lang}_CREATE_PREPROCESSED_SOURCE "<CMAKE_${lang}_COMPILER> <DEFINES> <INCLUDES> <FLAGS> -E <SOURCE> > <PREPROCESSED_SOURCE>")
    set(CMAKE_${lang}_CREATE_ASSEMBLY_SOURCE "<CMAKE_${lang}_COMPILER> <DEFINES> <INCLUDES> <FLAGS> -S <SOURCE> -o <ASSEMBLY_SOURCE>")
 Index: Source/cmGlobalNinjaGenerator.cxx
---- Source/cmGlobalNinjaGenerator.cxx.orig	2016-11-12 08:15:17.786081000 +0100
-+++ Source/cmGlobalNinjaGenerator.cxx	2016-11-12 08:16:31.816062077 +0100
+--- Source/cmGlobalNinjaGenerator.cxx.orig	2017-04-10 17:23:07.000000000 +0200
++++ Source/cmGlobalNinjaGenerator.cxx	2017-04-11 07:44:51.481317000 +0200
 @@ -1,5 +1,11 @@
  /* Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
     file Copyright.txt or https://cmake.org/licensing for details.  */
@@ -26,14 +26,14 @@ Index: Source/cmGlobalNinjaGenerator.cxx
 +
  #include "cmGlobalNinjaGenerator.h"
  
- #include "cmAlgorithms.h"
+ #include <algorithm>
 Index: Source/kwsys/Encoding.h.in
---- Source/kwsys/Encoding.h.in.orig	2016-11-11 15:37:14.000000000 +0100
-+++ Source/kwsys/Encoding.h.in	2016-11-12 08:15:17.786081800 +0100
-@@ -13,6 +13,7 @@
- #define @KWSYS_NAMESPACE@_Encoding_h
+--- Source/kwsys/Encoding.h.in.orig	2017-04-11 07:44:51.481489000 +0200
++++ Source/kwsys/Encoding.h.in	2017-04-11 07:48:03.820448000 +0200
+@@ -5,6 +5,7 @@
  
  #include <@KWSYS_NAMESPACE@/Configure.h>
+ 
 +#include <stdlib.h>
  #include <wchar.h>
  
