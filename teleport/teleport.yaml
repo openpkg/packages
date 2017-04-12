@@ -24,13 +24,15 @@ auth_service:
     listen_addr:         127.0.0.1:3025
     advertise_ip:        127.0.0.1
     oidc_connectors:     []
+    authentication:
+        type:            local
+        second_factor:   off
 
 ssh_service:
     enabled:             "yes"
     listen_addr:         127.0.0.1:3022
     labels:
-        db_role:         master
-        db_type:         postgres
+        example:         example
     commands:
         - name:          hostname
           command:       [ @cmd_hostname@ ]
