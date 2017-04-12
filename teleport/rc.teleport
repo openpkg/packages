@@ -29,7 +29,7 @@
     echo "teleport_usable=\"$teleport_usable\""
     echo "teleport_active=\"$teleport_active\""
 
-%start -u @l_rusr@
+%start -u @l_susr@
     rcService teleport enable yes || exit 0
     rcService teleport active yes && exit 0
     (   GOMAXPROCS=32
@@ -40,7 +40,7 @@
         </dev/null >>$teleport_logfile 2>&1 &
     ) >/dev/null 2>&1
 
-%stop -u @l_rusr@
+%stop -u @l_susr@
     rcService teleport enable yes || exit 0
     rcService teleport active no  && exit 0
     teleport_signal TERM

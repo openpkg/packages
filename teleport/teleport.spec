@@ -84,6 +84,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
         src/github.com/gravitational/teleport/build.assets/pkg/etc/teleport.yaml \
         src/github.com/gravitational/teleport/lib/defaults/defaults.go \
         src/github.com/gravitational/teleport/lib/events/auditlog.go
+    %{l_shtool} subst %{l_value -s -a} \
+        src/github.com/gravitational/teleport/lib/srv/exec.go
 
     #   build program
     (   export GOPATH=`pwd`
