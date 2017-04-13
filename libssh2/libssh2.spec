@@ -24,7 +24,7 @@
 #   package version
 %define       V_libssh2    1.8.0
 %define       V_libssh_dir 0.5
-%define       V_libssh     0.7.4
+%define       V_libssh     0.7.5
 
 #   package information
 Name:         libssh2
@@ -37,15 +37,14 @@ Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20170203
+Release:      20170413
 
 #   package options
 %option       with_perl  no
-%option       with_v1    no
 
 #   list of sources
 Source0:      http://www.libssh2.org/download/libssh2-%{V_libssh2}.tar.gz
-Source1:      https://red.libssh.org/attachments/download/210/libssh-%{V_libssh}.tar.xz
+Source1:      https://red.libssh.org/attachments/download/218/libssh-%{V_libssh}.tar.xz
 Patch0:       libssh2.patch
 
 #   build information
