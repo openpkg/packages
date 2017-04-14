@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_wuzz_base 20170402
+%define       V_wuzz_base 0.3.0
 %define       V_wuzz_snap 20170402
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      AGPL
 Version:      %{V_wuzz_base}.%{V_wuzz_snap}
-Release:      20170402
+Release:      20170414
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wuzz/wuzz-%{V_wuzz_snap}.tar.xz
