@@ -25,7 +25,7 @@
 %define       V_base        7.5
 %define       V_portable    p1
 %define       V_connect     100
-%define       V_hpn         6.6p1-hpnssh14v5
+%define       V_hpn         7_5_P1-hpn-14.13
 
 #   package information
 Name:         openssh
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20170321
+Release:      20170414
 
 #   package options
 %option       with_fsl          yes
@@ -71,7 +71,7 @@ Patch1:       openssh.patch.chroot
 Patch2:       openssh.patch.alias
 Patch3:       openssh.patch.lpk
 Patch4:       openssh.patch.scpbindir
-Patch5:       http://download.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff.gz
+Patch5:       http://download.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
@@ -126,8 +126,8 @@ PreReq:       libedit
     }
     prog openssh:hpn = {
         version   = %{V_hpn}
-        url       = http://www.psc.edu/index.php/hpn-ssh
-        regex     = openssh-(__VER__-hpn__VER__)\.diff\.gz
+        url       = https://sourceforge.net/projects/hpnssh/files/
+        regex     = openssh-([0-9].+?)\.diff
     }
 
 %prep
@@ -147,7 +147,7 @@ PreReq:       libedit
     %patch -p0 -P 3
 %endif
 %if "%{with_hpn}" == "yes"
-    %{l_gzip} -d -c %{SOURCE openssh-%{V_hpn}.diff.gz} |\
+    cat %{SOURCE openssh-%{V_hpn}.diff} |\
     sed -e '/^diff.*\/version\.h/,$d' | %{l_patch} -p1 -b
     %{l_shtool} subst -e 's;\(SSH_VERSION SSH_PORTABLE\);\1 "-hpn";' version.h
 %endif
