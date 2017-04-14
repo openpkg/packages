@@ -32,7 +32,7 @@ Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.2.3
-Release:      20080101
+Release:      20170414
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
@@ -52,6 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog apg = {
+        disabled
+        comment   = "homepage is gone"
         version   = %{version}
         url       = http://www.adel.nursat.kz/apg/download.shtml
         regex     = apg-(\d+\.\d+\.\d+)\.tar\.gz
