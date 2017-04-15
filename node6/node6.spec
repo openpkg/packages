@@ -63,7 +63,7 @@ Provides:     node = %{version}
 %description
     Node.js (V6, LTS) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 5.1.281.84.
+    on Google V8 JavaScript virtual machine version 5.1.281.98.
 
 %track
     prog node6 = {
