@@ -161,6 +161,8 @@ Provides:     node = %{version}
     #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/node \
         $RPM_BUILD_ROOT%{l_prefix}/bin/node6
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/node \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/node6
     mv  $RPM_BUILD_ROOT%{l_prefix}/include/node \
         $RPM_BUILD_ROOT%{l_prefix}/include/node6
     mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/node.1 \
