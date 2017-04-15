@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20170404
+Release:      20170415
 
 #   package options
-%option       with_icu   yes
+%option       with_icu   no
 %option       with_node  no
 
 #   list of sources
