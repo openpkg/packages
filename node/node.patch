@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2017-03-14 22:26:18.000000000 +0100
-+++ common.gypi	2017-03-15 10:15:36.322845000 +0100
+--- common.gypi.orig	2017-04-11 17:48:38.000000000 +0200
++++ common.gypi	2017-04-15 11:32:41.934028000 +0200
 @@ -281,7 +281,7 @@
          'ldflags': [ '-pthread' ],
        }],
@@ -23,8 +23,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2017-03-14 22:26:22.000000000 +0100
-+++ deps/uv/uv.gyp	2017-03-15 10:15:36.323049000 +0100
+--- deps/uv/uv.gyp.orig	2017-04-11 17:48:41.000000000 +0200
++++ deps/uv/uv.gyp	2017-04-15 11:32:41.934228000 +0200
 @@ -167,7 +167,7 @@
              'src/unix/udp.c',
            ],
@@ -35,8 +35,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/gypfiles/toolchain.gypi
---- deps/v8/gypfiles/toolchain.gypi.orig	2017-03-14 22:26:22.000000000 +0100
-+++ deps/v8/gypfiles/toolchain.gypi	2017-03-15 10:15:36.323346000 +0100
+--- deps/v8/gypfiles/toolchain.gypi.orig	2017-04-11 17:48:41.000000000 +0200
++++ deps/v8/gypfiles/toolchain.gypi	2017-04-15 11:32:41.934510000 +0200
 @@ -1101,12 +1101,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -51,8 +51,8 @@ Index: deps/v8/gypfiles/toolchain.gypi
          'defines': [
            # Support for malloc(0)
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2017-03-14 22:26:22.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2017-03-15 10:15:36.323517000 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2017-04-11 17:48:42.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2017-04-15 11:32:41.934682000 +0200
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -62,8 +62,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/log-utils.cc
---- deps/v8/src/log-utils.cc.orig	2017-03-14 22:26:24.000000000 +0100
-+++ deps/v8/src/log-utils.cc	2017-03-15 10:15:36.323671000 +0100
+--- deps/v8/src/log-utils.cc.orig	2017-04-11 17:48:44.000000000 +0200
++++ deps/v8/src/log-utils.cc	2017-04-15 11:32:41.934839000 +0200
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -75,8 +75,8 @@ Index: deps/v8/src/log-utils.cc
  
  #include "src/assert-scope.h"
 Index: deps/v8/src/log-utils.h
---- deps/v8/src/log-utils.h.orig	2017-03-14 22:26:24.000000000 +0100
-+++ deps/v8/src/log-utils.h	2017-03-15 10:15:36.323804000 +0100
+--- deps/v8/src/log-utils.h.orig	2017-04-11 17:48:44.000000000 +0200
++++ deps/v8/src/log-utils.h	2017-04-15 11:32:41.934979000 +0200
 @@ -9,6 +9,7 @@
  
  #include <cstdarg>
@@ -85,9 +85,20 @@ Index: deps/v8/src/log-utils.h
  #include "src/allocation.h"
  #include "src/base/compiler-specific.h"
  #include "src/base/platform/mutex.h"
+Index: deps/v8/src/runtime/runtime-i18n.cc
+--- deps/v8/src/runtime/runtime-i18n.cc.orig	2017-04-11 17:48:44.000000000 +0200
++++ deps/v8/src/runtime/runtime-i18n.cc	2017-04-15 11:33:07.238369000 +0200
+@@ -42,6 +42,7 @@
+ #include "unicode/unistr.h"
+ #include "unicode/unum.h"
+ #include "unicode/uversion.h"
++#include "unicode/ustring.h"
+ 
+ 
+ namespace v8 {
 Index: deps/v8/src/v8.gyp
---- deps/v8/src/v8.gyp.orig	2017-03-14 22:26:25.000000000 +0100
-+++ deps/v8/src/v8.gyp	2017-03-15 10:15:36.324191000 +0100
+--- deps/v8/src/v8.gyp.orig	2017-04-11 17:48:44.000000000 +0200
++++ deps/v8/src/v8.gyp	2017-04-15 11:32:41.935383000 +0200
 @@ -1937,7 +1937,7 @@
          ['OS=="freebsd"', {
              'link_settings': {
@@ -116,8 +127,8 @@ Index: deps/v8/src/v8.gyp
              'sources': [
                'base/debug/stack_trace_posix.cc',
 Index: lib/dns.js
---- lib/dns.js.orig	2017-03-14 22:26:46.000000000 +0100
-+++ lib/dns.js	2017-03-15 10:15:36.324357000 +0100
+--- lib/dns.js.orig	2017-04-11 17:48:48.000000000 +0200
++++ lib/dns.js	2017-04-15 11:32:41.935553000 +0200
 @@ -158,6 +158,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -130,8 +141,8 @@ Index: lib/dns.js
    if (err) {
      callback(errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
---- lib/module.js.orig	2017-03-15 10:15:36.324608000 +0100
-+++ lib/module.js	2017-03-15 10:17:05.049496000 +0100
+--- lib/module.js.orig	2017-04-11 17:48:48.000000000 +0200
++++ lib/module.js	2017-04-15 11:32:41.935738000 +0200
 @@ -626,7 +626,10 @@
    } else {
      prefixDir = path.resolve(process.execPath, '..', '..');
@@ -145,8 +156,8 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2017-03-14 22:26:47.000000000 +0100
-+++ src/inspector_socket_server.cc	2017-03-15 10:15:36.324908000 +0100
+--- src/inspector_socket_server.cc.orig	2017-04-11 17:48:48.000000000 +0200
++++ src/inspector_socket_server.cc	2017-04-15 11:32:41.935915000 +0200
 @@ -14,7 +14,7 @@
  
  namespace {
@@ -157,8 +168,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2017-03-14 22:26:47.000000000 +0100
-+++ src/node_constants.cc	2017-03-15 10:15:36.325125000 +0100
+--- src/node_constants.cc.orig	2017-04-11 17:48:48.000000000 +0200
++++ src/node_constants.cc	2017-04-15 11:32:41.936139000 +0200
 @@ -16,10 +16,10 @@
  #include <limits>
  
@@ -174,8 +185,8 @@ Index: src/node_constants.cc
  #endif
  
 Index: src/node_crypto.cc
---- src/node_crypto.cc.orig	2017-03-14 22:26:47.000000000 +0100
-+++ src/node_crypto.cc	2017-03-15 10:15:36.325860000 +0100
+--- src/node_crypto.cc.orig	2017-04-11 17:48:48.000000000 +0200
++++ src/node_crypto.cc	2017-04-15 11:32:41.936850000 +0200
 @@ -28,6 +28,8 @@
  #include <stdlib.h>
  #include <string.h>
@@ -185,7 +196,7 @@ Index: src/node_crypto.cc
  #define THROW_AND_RETURN_IF_NOT_STRING_OR_BUFFER(val, prefix)                  \
    do {                                                                         \
      if (!Buffer::HasInstance(val) && !val->IsString()) {                       \
-@@ -5390,7 +5392,7 @@
+@@ -5383,7 +5385,7 @@
    }
  
    raw_keylen = args[3]->NumberValue();
@@ -195,8 +206,8 @@ Index: src/node_crypto.cc
      type_error = "Bad key length";
      goto err;
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2017-03-14 22:26:47.000000000 +0100
-+++ src/node_crypto.h	2017-03-15 10:15:36.326048000 +0100
+--- src/node_crypto.h.orig	2017-04-11 17:48:48.000000000 +0200
++++ src/node_crypto.h	2017-04-15 11:32:41.937047000 +0200
 @@ -17,20 +17,20 @@
  
  #include "v8.h"
@@ -231,8 +242,8 @@ Index: src/node_crypto.h
  #define EVP_F_EVP_DECRYPTFINAL 101
  
 Index: src/node_internals.h
---- src/node_internals.h.orig	2017-03-14 22:26:47.000000000 +0100
-+++ src/node_internals.h	2017-03-15 10:15:36.326193000 +0100
+--- src/node_internals.h.orig	2017-04-11 17:48:48.000000000 +0200
++++ src/node_internals.h	2017-04-15 11:32:41.937195000 +0200
 @@ -118,6 +118,7 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
@@ -242,8 +253,8 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  #else
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2017-03-14 22:26:48.000000000 +0100
-+++ src/tls_wrap.h	2017-03-15 10:15:36.326323000 +0100
+--- src/tls_wrap.h.orig	2017-04-11 17:48:48.000000000 +0200
++++ src/tls_wrap.h	2017-04-15 11:32:41.937328000 +0200
 @@ -12,7 +12,7 @@
  #include "util.h"
  #include "v8.h"
@@ -254,8 +265,8 @@ Index: src/tls_wrap.h
  namespace node {
  
 Index: src/util.h
---- src/util.h.orig	2017-03-14 22:26:48.000000000 +0100
-+++ src/util.h	2017-03-15 10:15:36.326484000 +0100
+--- src/util.h.orig	2017-04-11 17:48:48.000000000 +0200
++++ src/util.h	2017-04-15 11:32:41.937505000 +0200
 @@ -63,9 +63,11 @@
  
  template <typename T> using remove_reference = std::remove_reference<T>;
@@ -310,11 +321,11 @@ Index: src/util.h
  
  #define ASSIGN_OR_RETURN_UNWRAP(ptr, obj, ...)                                \
 Index: tools/install.py
---- tools/install.py.orig	2017-03-14 22:26:52.000000000 +0100
-+++ tools/install.py	2017-03-15 10:15:36.326619000 +0100
-@@ -134,10 +134,7 @@
- 
-   action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
+--- tools/install.py.orig	2017-04-11 17:48:50.000000000 +0200
++++ tools/install.py	2017-04-15 11:32:41.937662000 +0200
+@@ -136,10 +136,7 @@
+   action(['deps/v8/tools/lldbinit'], 'share/doc/node/')
+   action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
  
 -  if 'freebsd' in sys.platform or 'openbsd' in sys.platform:
 -    action(['doc/node.1'], 'man/man1/')
