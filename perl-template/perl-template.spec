@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                            5.22
-%define       V_template_toolkit                2.26
+%define       V_template_toolkit                2.27
 %define       V_template_plugin_clickable       0.06
 %define       V_template_plugin_clickable_email 0.01
 %define       V_template_plugin_number_format   1.06
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150603
+Release:      20170415
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/A/AB/ABW/Template-Toolkit-%{V_template_toolkit}.tar.gz
