@@ -168,9 +168,9 @@ Provides:     node = %{version}
 
 %if "%{with_node}" == "yes"
     #   shim as Node
-    ln -s node5   $RPM_BUILD_ROOT%{l_prefix}/bin/node
-    ln -s node5   $RPM_BUILD_ROOT%{l_prefix}/include/node
-    ln -s node5.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/node.1
+    ln -s node6   $RPM_BUILD_ROOT%{l_prefix}/bin/node
+    ln -s node6   $RPM_BUILD_ROOT%{l_prefix}/include/node
+    ln -s node6.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/node.1
 %endif
 
     #   determine installation files
