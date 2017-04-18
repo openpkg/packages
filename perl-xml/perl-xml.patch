@@ -42,9 +42,9 @@ Index: HTML-Prototype-Useful-0.05/Makefile.PL
 +    NAME => 'HTML::Prototype::Useful',
 +);
 +
-Index: HTML-TableParser-0.40/Makefile.PL
---- HTML-TableParser-0.40/Makefile.PL.orig	2014-10-04 11:46:56.290409555 +0200
-+++ HTML-TableParser-0.40/Makefile.PL	2014-10-04 11:49:24.750413688 +0200
+Index: HTML-TableParser-0.41/Makefile.PL
+--- HTML-TableParser-0.41/Makefile.PL.orig	2014-10-04 11:46:56.290409555 +0200
++++ HTML-TableParser-0.41/Makefile.PL	2014-10-04 11:49:24.750413688 +0200
 @@ -14,7 +14,8 @@
  
  author_tests( 'xt' );
