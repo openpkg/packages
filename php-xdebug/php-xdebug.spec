@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    2.5.2
-%define       V_subdir  2.5.2
-%define       V_tarball 2.5.2
+%define       V_opkg    2.5.3
+%define       V_subdir  2.5.3
+%define       V_tarball 2.5.3
 
 #   package information
 Name:         php-xdebug
