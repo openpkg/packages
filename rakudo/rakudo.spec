@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2017.04
-%define       V_dist  2017.04
+%define       V_opkg  2017.04.1
+%define       V_dist  2017.04.1
 
 #   package information
 Name:         rakudo
