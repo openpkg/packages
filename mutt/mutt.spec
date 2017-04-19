@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_mutt          1.8.2
-%define       V_mutt_patches  1.7.2
+%define       V_mutt_patches  1.8.0
 
 #   package information
 Name:         mutt
@@ -46,7 +46,6 @@ Release:      20170419
 %option       with_ssl       yes
 %option       with_ncurses   yes
 %option       with_hcache    no
-%option       with_comp      no
 %option       with_nntp      no
 %option       with_initials  no
 %option       with_quote     no
@@ -56,12 +55,11 @@ Release:      20170419
 Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}.tar.gz
 Source1:      mailcap
 Source2:      muttrc
-Patch0:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.rr.compressed.gz
-Patch1:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.gz
-Patch2:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
-Patch3:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
-Patch4:       mutt.patch.sidebar
-Patch5:       mutt.patch
+Patch0:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.gz
+Patch1:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
+Patch2:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
+Patch3:       mutt.patch.sidebar
+Patch4:       mutt.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl, pkgconfig
@@ -102,43 +100,27 @@ PreReq:       slang
     prog mutt:patches = {
         version   = %{V_mutt_patches}
         url       = http://mutt.org.ua/download/
-        regex     = mutt-(1\.7(\.\d+)+)
+        regex     = mutt-(1\.8(\.\d+)+)
     }
 
 %prep
     %setup -q -n mutt-%{V_mutt}
-%if "%{with_comp}" == "yes"
-    %{l_gzip} -d -c <%{PATCH0} |\
-        sed -e '/^diff.*Makefile\.am/,/^diff/d' \
-            -e '/^diff.*configure\.in /,/^diff/d' \
-            -e '/^diff.*acconfig\.h /,/^diff/d' |\
-        %{l_patch} -p1
-    #   add target without requiring autoconf(1) to rebuild Makefile.in
-    #   from Makefile.am since definitions of the patch are wrongly
-    #   placed at the very beginning of Makefile.in and get overwritten
-    #   latter.
-    %{l_shtool} subst -s \
-        -e 's;^\(	\| \{8,\}\)\(crypt.c cryptglue.c .*\)$;	compress.c \2;' \
-        -e 's;^\(	attach.h buffy.h charset.h \)\(copy.h .*\)$;\1compress.h \2;' \
-        -e 's;^\(	buffy.$(OBJEXT) color.$(OBJEXT) \)\(.*\)$;\1compress.$(OBJEXT) \2;' \
-        Makefile.in
-%endif
 %if "%{with_nntp}" == "yes"
-    %{l_gzip} -d -c <%{PATCH1} |\
+    %{l_gzip} -d -c <%{PATCH0} |\
         sed -e '/^diff.*configure\.in /,/^diff/d' \
             -e '/^diff.*acconfig\.h /,/^diff/d' |\
         %{l_patch} -p1
 %endif
 %if "%{with_initials}" == "yes"
-    %patch -p1 -P 2
+    %patch -p1 -P 1
 %endif
 %if "%{with_quote}" == "yes"
-    %patch -p1 -P 3
+    %patch -p1 -P 2
 %endif
 %if "%{with_sidebar}" == "yes"
-    %patch -p1 -P 4
+    %patch -p1 -P 3
 %endif
-    %patch -p0 -P 5
+    %patch -p0 -P 4
     %{l_shtool} subst \
         -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%t"};' \
         sendlib.c
@@ -193,9 +175,6 @@ PreReq:       slang
 %if "%{with_hcache}" == "yes"
         --enable-hcache \
         --with-qdbm=%{l_prefix} \
-%endif
-%if "%{with_comp}" == "yes"
-        --enable-compressed \
 %endif
 %if "%{with_nntp}" == "yes"
         --enable-nntp \
