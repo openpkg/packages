@@ -1,7 +1,7 @@
 Index: arguments.c
---- arguments.c.orig	2016-01-21 01:00:28.000000000 +0100
-+++ arguments.c	2016-09-30 08:29:45.719425502 +0200
-@@ -88,7 +88,9 @@
+--- arguments.c.orig	2017-04-19 14:49:29.000000000 +0200
++++ arguments.c	2017-04-20 18:59:49.772592000 +0200
+@@ -66,7 +66,9 @@
  
  	args = xcalloc(1, sizeof *args);
  
@@ -12,10 +12,10 @@ Index: arguments.c
  
  	while ((opt = getopt(argc, argv, template)) != -1) {
 Index: compat.h
---- compat.h.orig	2016-09-25 23:24:32.000000000 +0200
-+++ compat.h	2016-09-30 08:29:45.719425502 +0200
-@@ -196,6 +196,22 @@
- #define flock(fd, op) (0)
+--- compat.h.orig	2017-04-19 14:50:52.000000000 +0200
++++ compat.h	2017-04-20 18:59:49.772763000 +0200
+@@ -220,6 +220,22 @@
+ int		 getdtablecount(void);
  #endif
  
 +#ifndef MAXPATHLEN
@@ -38,8 +38,8 @@ Index: compat.h
  /* closefrom.c */
  void		 closefrom(int);
 Index: osdep-freebsd.c
---- osdep-freebsd.c.orig	2016-01-21 01:00:28.000000000 +0100
-+++ osdep-freebsd.c	2016-09-30 08:29:45.719425502 +0200
+--- osdep-freebsd.c.orig	2017-04-19 14:49:29.000000000 +0200
++++ osdep-freebsd.c	2017-04-20 18:59:49.772907000 +0200
 @@ -29,7 +29,9 @@
  #include <stdlib.h>
  #include <string.h>
@@ -67,9 +67,9 @@ Index: osdep-freebsd.c
  }
  
 Index: tmux.1
---- tmux.1.orig	2016-09-25 23:24:32.000000000 +0200
-+++ tmux.1	2016-09-30 08:29:45.719425502 +0200
-@@ -516,7 +516,7 @@
+--- tmux.1.orig	2017-04-20 12:29:06.000000000 +0200
++++ tmux.1	2017-04-20 18:59:49.773684000 +0200
+@@ -519,7 +519,7 @@
  .Ql -
  may be followed by an offset, for example:
  .Bd -literal -offset indent
@@ -78,7 +78,7 @@ Index: tmux.1
  .Ed
  .Pp
  In addition,
-@@ -633,13 +633,13 @@
+@@ -636,13 +636,13 @@
  .Nm
  commands include:
  .Bd -literal -offset indent
@@ -96,7 +96,7 @@ Index: tmux.1
  
  bind-key R source-file ~/.tmux.conf \e; \e
  	display-message "source-file done"
-@@ -648,11 +648,11 @@
+@@ -651,11 +651,11 @@
  Or from
  .Xr sh 1 :
  .Bd -literal -offset indent
@@ -111,18 +111,7 @@ Index: tmux.1
  .Ed
  .Sh CLIENTS AND SESSIONS
  The
-@@ -1141,8 +1141,8 @@
- .Pa /tmp
- as well as the paste buffer:
- .Bd -literal -offset indent
--bind-key -temacs-copy C-w copy-selection -x
--bind-key -temacs-copy C-q copy-pipe "cat >/tmp/out"
-+bind-key \-temacs-copy C-w copy-selection -x
-+bind-key \-temacs-copy C-q copy-pipe "cat >/tmp/out"
- .Ed
- .Pp
- The paste buffer key pastes the first line from the top paste buffer on the
-@@ -1343,7 +1343,7 @@
+@@ -1358,7 +1358,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -131,7 +120,7 @@ Index: tmux.1
  For the meaning of the
  .Fl F
  flag, see the
-@@ -1365,7 +1365,7 @@
+@@ -1380,7 +1380,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -140,7 +129,7 @@ Index: tmux.1
  For the meaning of the
  .Fl F
  flag, see the
-@@ -1412,7 +1412,7 @@
+@@ -1427,7 +1427,7 @@
  Note that
  .Ql %%
  can be used and will be replaced with the session name.
@@ -149,7 +138,7 @@ Index: tmux.1
  If
  .Fl c
  is given, will override the default window command.
-@@ -1455,7 +1455,7 @@
+@@ -1467,7 +1467,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -158,7 +147,7 @@ Index: tmux.1
  For the meaning of the
  .Fl F
  flag, see the
-@@ -1788,7 +1788,7 @@
+@@ -1802,7 +1802,7 @@
  option only opens a new pipe if no previous pipe exists, allowing a pipe to
  be toggled with a single key, for example:
  .Bd -literal -offset indent
@@ -167,7 +156,7 @@ Index: tmux.1
  .Ed
  .It Xo Ic previous-layout
  .Op Fl t Ar target-window
-@@ -2346,8 +2346,8 @@
+@@ -2327,8 +2327,8 @@
  and be set to any string.
  For example:
  .Bd -literal -offset indent
@@ -178,7 +167,7 @@ Index: tmux.1
  abc123
  .Ed
  .Pp
-@@ -2830,7 +2830,7 @@
+@@ -2811,7 +2811,7 @@
  Examples are:
  .Bd -literal -offset indent
  #(sysctl vm.loadavg)
@@ -187,7 +176,7 @@ Index: tmux.1
  .Ed
  .Pp
  The default is
-@@ -2998,7 +2998,7 @@
+@@ -2975,7 +2975,7 @@
  or with a terminal escape sequence.
  It may be switched off globally with:
  .Bd -literal -offset indent
@@ -196,7 +185,7 @@ Index: tmux.1
  .Ed
  .Pp
  .It Ic automatic-rename-format Ar format
-@@ -3936,7 +3936,7 @@
+@@ -3973,7 +3973,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -205,7 +194,7 @@ Index: tmux.1
  For the meaning of the
  .Fl F
  flag, see the
-@@ -4306,22 +4306,22 @@
+@@ -4358,22 +4358,22 @@
  .Pp
  Changing the default prefix key:
  .Bd -literal -offset indent
@@ -233,16 +222,3 @@ Index: tmux.1
  .Ed
  .Pp
  Creating new key bindings:
-Index: tmux.h
---- tmux.h.orig	2016-09-28 23:31:24.000000000 +0200
-+++ tmux.h	2016-09-30 08:29:45.719425502 +0200
-@@ -50,7 +50,9 @@
- struct tmuxproc;
- 
- /* Default global configuration file. */
-+#ifndef TMUX_CONF
- #define TMUX_CONF "/etc/tmux.conf"
-+#endif
- 
- /*
-  * Minimum layout cell size, NOT including separator line. The scroll region
