@@ -49,7 +49,7 @@
 %define       V_file_sharedir            1.03
 %define       V_cpan                     2.16
 %define       V_cpan_wait                0.27-2
-%define       V_version                  0.9917
+%define       V_version                  0.9918
 %define       V_devel_checklib           1.10
 
 #   package information
