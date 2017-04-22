@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_stmux      1.3.0
-%define       V_stmux_snap 20170421
+%define       V_stmux      1.4.0
+%define       V_stmux_snap 20170422
 
 #   package information
 Name:         stmux
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_stmux}
-Release:      20170421
+Release:      20170422
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/stmux/stmux-%{V_stmux}-%{V_stmux_snap}.tar.gz
@@ -49,12 +49,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %description
     This is a simple terminal multiplexing utility for Node.js
     environments. It is inspired by the awesome and unreachable tmux
-    native Unix utility. It is intended to provide a just very tiny
-    subset of the original functionality, but instead in a portable way
-    for bare Node.js environments. It's only nasty dependency is the
-    essential native Node.js module node-pty. As a consequence this
-    utility can be installed via just NPM and without any surrounding
-    Unix environments (like CygWin under Windows, etc).
+    native Unix utility. The stmux utility is intended to provide just
+    a very tiny subset of the original tmux functionality, but in a
+    portable way for bare Node.js environments and with some special
+    features for application build environments. Most notably, stmux
+    has a built-time error detection and notification feature, can
+    automatically restart terminated commands, and can automatically
+    close or wait after all spawned commands have successfully or
+    unsuccessfully terminated.
 
 %track
     prog stmux = {
