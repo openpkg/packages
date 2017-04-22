@@ -24,7 +24,7 @@
 #   package version
 %define       V_vault_opkg 0.7.0
 %define       V_vault_base 0.7.0
-%define       V_vault_snap 20170402
+%define       V_vault_snap 20170422
 
 #   package information
 Name:         vault
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_vault_opkg}.%{V_vault_snap}
-Release:      20170402
+Release:      20170422
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault/vault-%{V_vault_snap}.tar.xz
