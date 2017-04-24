@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.8
-Release:      20160531
+Version:      1.9
+Release:      20170424
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-%{version}.tar.gz
@@ -72,8 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
-        --mandir=%{l_prefix}/man \
-        --disable-shared
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
