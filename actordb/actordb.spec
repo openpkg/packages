@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.10.24
-%define       V_dist  20170422
+%define       V_opkg  0.10.25
+%define       V_dist  20170426
 
 #   package information
 Name:         actordb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      %{V_opkg}
-Release:      20170422
+Release:      20170426
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/actordb/actordb-%{V_dist}.tar.xz
