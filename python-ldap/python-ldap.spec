@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python       2.7
-%define       V_python_ldap  2.4.37
+%define       V_python_ldap  2.4.38
 
 #   package information
 Name:         python-ldap
