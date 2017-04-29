@@ -39,7 +39,7 @@ Source0:      https://github.com/FLIF-hub/FLIF/archive/v%{version}.tar.gz
 Patch0:       flif.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
