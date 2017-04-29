@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_stmux      1.4.1
+%define       V_stmux      1.4.2
 %define       V_stmux_snap 20170429
 
 #   package information
