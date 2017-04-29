@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20170425
+Release:      20170429
 
 #   package options
 %option       with_perl   no
@@ -50,8 +50,8 @@ Patch0:       imagemagick.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, grep, sed
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, liblqr, libxml, libiconv
-PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, liblqr, libxml, libiconv
+BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, flif, webp, freetype, fontconfig, lcms, liblqr, libxml, libiconv
+PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, flif, webp, freetype, fontconfig, lcms, liblqr, libxml, libiconv
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
@@ -91,13 +91,13 @@ PreReq:       perl
     case "%{l_platform -t}" in
         amd64-* ) cppflags="-DPNG_NO_ASSEMBLER_CODE" ;;
     esac
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
+    CC="%{l_cc} -pthread" \
+    CXX="%{l_cxx} -pthread" \
     CFLAGS="%{l_cflags -O} %{l_cppflags tiff}" \
     CPPFLAGS="%{l_cppflags tiff} $cppflags" \
     CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-liconv" \
+    LIBS="-lz -liconv -lstdc++" \
     CONFIG_SHELL="%{l_bash}" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
@@ -110,6 +110,8 @@ PreReq:       perl
         --with-tiff \
         --with-jpeg \
         --with-png \
+        --with-flif \
+        --with-webp \
         --with-xml \
         --with-lcms \
         --with-lqr \
