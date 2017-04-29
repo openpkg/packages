@@ -71,14 +71,14 @@ PreReq:       png, zlib
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/include/flif \
+        $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -s -m 755 \
         src/flif $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         src/libflif.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
-        src/*.hpp $RPM_BUILD_ROOT%{l_prefix}/include/flif/
+        src/library/*.h $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
