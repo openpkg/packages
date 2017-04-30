@@ -22,11 +22,12 @@
 ##
 
 #   package version
-%define       V_test_base  8.0.0
-%define       V_test_date  20170413
-%define       V_test_hash  f7de6431d7
-%define       V_opkg       %{V_test_base}.%{V_test_date}
-%define       V_dist       %{V_test_base}-test%{V_test_date}%{V_test_hash}
+%define       V_snap_base  8.0.0
+%define       V_snap_type  nightly
+%define       V_snap_date  20170429
+%define       V_snap_hash  97ec72b76d
+%define       V_opkg       %{V_snap_base}.%{V_snap_date}
+%define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
 #   package information
 Name:         node8
@@ -39,14 +40,14 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20170415
+Release:      20170430
 
 #   package options
 %option       with_icu   yes
 %option       with_node  no
 
 #   list of sources
-Source0:      https://nodejs.org/download/test/v%{V_dist}/node-v%{V_dist}.tar.xz
+Source0:      https://nodejs.org/download/%{V_snap_type}/v%{V_dist}/node-v%{V_dist}.tar.xz
 Source1:      node.c
 Patch0:       node8.patch
 
@@ -70,14 +71,19 @@ Provides:     node = %{version}
 
 %track
     prog node8:base = {
-        version   = %{V_test_base}
-        url       = https://nodejs.org/download/test/
-        regex     = v(\d+\.\d+\.\d+)-test\d+[\da-f]+/
+        version   = %{V_snap_base}
+        url       = https://nodejs.org/download/%{V_snap_type}/
+        regex     = v(\d+\.\d+\.\d+)-%{V_snap_type}\d{8}[\da-f]{10}/
     }
     prog node8:date = {
-        version   = %{V_test_date}
-        url       = https://nodejs.org/download/test/
-        regex     = v\d+\.\d+\.\d+-test(\d{8})[\da-f]{10}/
+        version   = %{V_snap_date}
+        url       = https://nodejs.org/download/%{V_snap_type}/
+        regex     = v\d+\.\d+\.\d+-%{V_snap_type}(\d{8})[\da-f]{10}/
+    }
+    prog node8:hash = {
+        version   = %{V_snap_hash}
+        url       = https://nodejs.org/download/%{V_snap_type}/
+        regex     = v\d+\.\d+\.\d+-%{V_snap_type}\d{8}([\da-f]{10})/
     }
 
 %prep
