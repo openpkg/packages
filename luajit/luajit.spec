@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      2.0.4
-Release:      20150827
+Version:      2.0.5
+Release:      20170502
 
 #   list of sources
 Source0:      http://luajit.org/download/LuaJIT-%{version}.tar.gz
