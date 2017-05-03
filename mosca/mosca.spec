@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mosca      2.3.0
-%define       V_mosca_snap 20170402
+%define       V_mosca      2.4.0
+%define       V_mosca_snap 20170503
 
 #   package information
 Name:         mosca
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mosca}
-Release:      20170402
+Release:      20170503
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosca/mosca-%{V_mosca}-%{V_mosca_snap}.tar.gz
