@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  8.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20170502
-%define       V_snap_hash  9802d466cc
+%define       V_snap_date  20170503
+%define       V_snap_hash  d56a7e640f
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20170503
+Release:      20170504
 
 #   package options
 %option       with_icu   yes
@@ -155,9 +155,9 @@ Provides:     node = %{version}
 
     #   install wrapper
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/node
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/node8
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/node \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/node/node
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/node8/node
     %{l_shtool} install -c -s -m 755 \
         node-wrapper $RPM_BUILD_ROOT%{l_prefix}/bin/node
 
@@ -177,8 +177,6 @@ Provides:     node = %{version}
     #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/node \
         $RPM_BUILD_ROOT%{l_prefix}/bin/node8
-    mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/node \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/node8
     mv  $RPM_BUILD_ROOT%{l_prefix}/include/node \
         $RPM_BUILD_ROOT%{l_prefix}/include/node8
     mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/node.1 \
