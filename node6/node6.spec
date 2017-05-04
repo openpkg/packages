@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  6.10.2
-%define       V_dist  6.10.2
+%define       V_opkg  6.10.3
+%define       V_dist  6.10.3
 
 #   package information
 Name:         node6
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20170415
+Release:      20170504
 
 #   package options
 %option       with_icu   no
@@ -161,8 +161,6 @@ Provides:     node = %{version}
     #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/node \
         $RPM_BUILD_ROOT%{l_prefix}/bin/node6
-    mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/node \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/node6
     mv  $RPM_BUILD_ROOT%{l_prefix}/include/node \
         $RPM_BUILD_ROOT%{l_prefix}/include/node6
     mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/node.1 \
