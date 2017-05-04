@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.8.2
-%define       V_dist  4.8.2
+%define       V_opkg  4.8.3
+%define       V_dist  4.8.3
 
 #   package information
 Name:         node4
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20170415
+Release:      20170504
 
 #   package options
 %option       with_icu   no
@@ -155,8 +155,6 @@ Provides:     node = %{version}
     #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/node \
         $RPM_BUILD_ROOT%{l_prefix}/bin/node4
-    mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/node \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/node4
     mv  $RPM_BUILD_ROOT%{l_prefix}/include/node \
         $RPM_BUILD_ROOT%{l_prefix}/include/node4
     mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/node.1 \
