@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT
-Version:      4.2.0
-Release:      20161008
+Version:      4.3.0
+Release:      20170505
 
 #   list of sources
 Source0:      https://github.com/tj/git-extras/archive/%{version}.tar.gz
