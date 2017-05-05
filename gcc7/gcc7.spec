@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_full         7
+%define       V_full         7.1.0
 %define       V_comp         7
-%define       V_snap         20170427
 
 #   package information
 Name:         gcc7
@@ -36,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      %{V_full}s%{V_snap}
-Release:      20170428
+Version:      %{V_full}
+Release:      20170505
 
 #   package options
 %option       with_binutils  yes
@@ -53,7 +52,7 @@ Release:      20170428
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_full}-%{V_snap}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc7.patch
 
 #   build information
@@ -96,13 +95,13 @@ Provides:     gcc::with_gcc = %{with_gcc}
 
 %track
     prog gcc7 = {
-        version   = %{V_full}-%{V_snap}
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (%{V_full}-\d{8})
+        version   = %{V_full}
+        url       = ftp://gcc.gnu.org/pub/gcc/release/
+        regex     = gcc-(7\.\d+\.\d+)
     }
 
 %prep
-    %setup -q -n gcc-%{V_full}-%{V_snap}
+    %setup -q -n gcc-%{V_full}
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
@@ -316,7 +315,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
     ) || exit $?
 
     #   cleanup installation tree
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/{lib*.a,*.spec} \
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/{lib*.so,lib*.so.*,lib*.a,*.spec} \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/ \
        >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/lib64/{lib*.a,*.spec} \
