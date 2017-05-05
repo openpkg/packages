@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20170106
+Release:      20170505
 
 #   package options
 %option       with_binutils  yes
@@ -301,7 +301,7 @@ PreReq:       zlib
     ) || exit $?
 
     #   cleanup installation tree
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/{lib*.a,*.spec} \
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/{lib*.so,lib*.so.*,lib*.a,*.spec} \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/ \
        >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/lib64/{lib*.a,*.spec} \
