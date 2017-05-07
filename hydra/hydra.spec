@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_hydra_opkg 0.7.12
-%define       V_hydra_base 0.7.12
-%define       V_hydra_snap 20170502
+%define       V_hydra_opkg 0.8.0
+%define       V_hydra_base 0.8.0
+%define       V_hydra_snap 20170507
 
 #   package information
 Name:         hydra
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_hydra_opkg}
-Release:      20170502
+Release:      20170507
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hydra/hydra-%{V_hydra_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog hydra:release = {
         version   = %{V_hydra_base}
-        url       = https://github.com/ory-am/hydra/releases
+        url       = https://github.com/ory/hydra/releases
         regex     = (__VER__|\d+\.\d+-beta\.\d+)\.tar\.gz
     }
     prog hydra:snapshot = {
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/ory-am/hydra
+    cd src/github.com/ory/hydra
     go build -x -o hydra
 
 %install
@@ -85,7 +85,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/ory-am/hydra/hydra \
+        src/github.com/ory/hydra/hydra \
         $RPM_BUILD_ROOT%{l_prefix}/bin/hydra
 
     #   install run-command script
