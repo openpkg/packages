@@ -1,16 +1,16 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2017-02-25 17:01:03.000000000 +0100
-+++ src/github.com/pingcap/tidb/Makefile	2017-02-25 17:05:08.305260000 +0100
-@@ -10,7 +10,7 @@
+--- src/github.com/pingcap/tidb/Makefile.orig	2017-05-07 12:17:19.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2017-05-07 12:22:26.562580000 +0200
+@@ -12,7 +12,7 @@
  export PATH := $(path_to_add):$(PATH)
  
  GO        := GO15VENDOREXPERIMENT="1" go
 -GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=0 $(GO) build
 +GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=0 $(GO) build -x
  GOTEST    := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 $(GO) test
- 
- ARCH      := "`uname -s`"
-@@ -20,7 +20,7 @@
+ OVERALLS  := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 overalls
+ GOVERALLS := goveralls
+@@ -24,7 +24,7 @@
  FILES     := $$(find . -name '*.go' | grep -vE 'vendor')
  
  LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBBuildTS=$(shell date -u '+%Y-%m-%d %I:%M:%S')"
@@ -19,7 +19,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  TARGET = ""
  
-@@ -66,20 +66,8 @@
+@@ -70,25 +70,10 @@
  	make parser
  
  check:
@@ -35,17 +35,32 @@ Index: src/github.com/pingcap/tidb/Makefile
 -	@echo "gofmt (simplify)"
 -	@ gofmt -s -l -w $(FILES) 2>&1 | grep -v "parser/parser.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
+ goword:
+-	go get github.com/chzchzchz/goword
+-	@echo "goword"
+-	@ goword $(FILES) | awk '{print} END{if(NR>0) {exit 1}}'
+ 
  errcheck:
 -	go get github.com/kisielk/errcheck
  	errcheck -blank $(PACKAGES)
  
  clean:
-@@ -95,15 +83,10 @@
- test: gotest
+@@ -104,25 +89,10 @@
+ test: checklist gotest
  
  gotest: parserlib
--	@export log_level=error;\
+-ifeq ("$(TRAVIS_COVERAGE)", "1")
+-	@echo "Running in TRAVIS_COVERAGE mode."
+-	@export log_level=error; \
+-	go get github.com/go-playground/overalls
+-	go get github.com/mattn/goveralls
+-	$(OVERALLS) -project=github.com/pingcap/tidb -covermode=count -ignore='.git,_vendor'
+-	$(GOVERALLS) -service=travis-ci -coverprofile=overalls.coverprofile
+-else
+-	@echo "Running in native mode."
+-	@export log_level=error; \
 -	$(GOTEST) -cover $(PACKAGES)
+-endif
  
  race: parserlib
 -	@export log_level=debug; \
