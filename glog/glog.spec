@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.3.4
-Release:      20160527
+Version:      0.3.5
+Release:      20170509
 
 #   list of sources
 Source0:      https://github.com/google/glog/archive/v%{version}.tar.gz
