@@ -24,15 +24,3 @@ Index: lib/util/Makefile.in
  
  # C preprocessor defines
  CPPDEFS = -D_PATH_SUDO_CONF=\"$(sysconfdir)/sudo.conf\"
-Index: lib/util/strtoid.c
---- lib/util/strtoid.c.orig	2016-12-18 14:52:23.000000000 +0100
-+++ lib/util/strtoid.c	2016-12-20 14:15:07.362208000 +0100
-@@ -80,7 +80,7 @@
-     }
-     if (errno == ERANGE) {
- 	if (errstr != NULL) {
--	    if (llval == LLONG_MAX)) {
-+	    if (llval == LLONG_MAX)
- 		*errstr = N_("value too large");
- 	    else
- 		*errstr = N_("value too small");
