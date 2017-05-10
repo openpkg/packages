@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_consul_template_base 0.18.2
-%define       V_consul_template_snap 20170402
+%define       V_consul_template_base 0.18.3
+%define       V_consul_template_snap 20170510
 
 #   package information
 Name:         consul-template
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_template_base}.%{V_consul_template_snap}
-Release:      20170402
+Release:      20170510
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-template-%{V_consul_template_snap}.tar.xz
