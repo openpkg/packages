@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                5.22
 %define       V_unix_syslog         1.1
-%define       V_archive_tar         2.24
+%define       V_archive_tar         2.26
 %define       V_archive_zip         1.31_04
 %define       V_archive_cpio        0.10
 %define       V_expect              1.21
@@ -32,7 +32,7 @@
 %define       V_ipc_sharelite       0.17
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
-%define       V_ipc_run             0.95
+%define       V_ipc_run             0.96
 %define       V_ipc_run3            0.048
 %define       V_ipc_signal          1.00
 %define       V_ipc_filter          0.004
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20170425
+Release:      20170512
 
 #   package options
 %option       with_pam   no
