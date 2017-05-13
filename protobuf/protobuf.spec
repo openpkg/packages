@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_protobuf   3.3.1
+%define       V_googletest 1.8.0
+
 #   package information
 Name:         protobuf
 Summary:      Protocol Buffers
@@ -31,14 +35,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD
-Version:      3.1.0
-Release:      20161226
+Version:      %{V_protobuf}
+Release:      20170513
 
 #   list of sources
-Source0:      https://github.com/google/protobuf/releases/download/v%{version}/protobuf-cpp-%{version}.tar.gz
+Source0:      https://github.com/google/protobuf/archive/v%{version}.tar.gz
+Source1:      https://github.com/google/googletest/archive/release-%{V_googletest}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, autoconf, automake, libtool
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -50,16 +55,26 @@ PreReq:       zlib
     the C++ variant.
 
 %track
-    prog protobuf = {
-        version   = %{version}
+    prog protobuf:protobuf = {
+        version   = %{V_protobuf}
         url       = https://github.com/google/protobuf/releases
         regex     = v(__VER__)\.tar\.gz
+    }
+    prog protobuf:googletest = {
+        version   = %{V_googletest}
+        url       = https://github.com/google/googletest/releases
+        regex     = release-(__VER__)\.zip
     }
 
 %prep
     %setup -q
+    %setup -q -T -D -a 1
+    mkdir gmock
+    mv googletest-release-%{V_googletest}/googlemock gmock
+    mv googletest-release-%{V_googletest}/googletest gmock/gtest
 
 %build
+    sh autogen.sh
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
