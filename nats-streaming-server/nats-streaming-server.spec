@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_streaming_server_base  0.4.0
-%define       V_nats_streaming_server_snap  20170411
+%define       V_nats_streaming_server_snap  20170514
 
 #   package information
 Name:         nats-streaming-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_streaming_server_base}.%{V_nats_streaming_server_snap}
-Release:      20170411
+Release:      20170514
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-streaming-server-%{V_nats_streaming_server_snap}.tar.xz
