@@ -1,6 +1,6 @@
 Index: RRDTool-OO-0.36/Makefile.PL
 --- RRDTool-OO-0.36/Makefile.PL.orig	2014-05-07 08:37:16.000000000 +0200
-+++ RRDTool-OO-0.36/Makefile.PL	2016-04-19 19:29:16.738804688 +0200
++++ RRDTool-OO-0.36/Makefile.PL	2017-05-16 20:42:09.905009000 +0200
 @@ -10,52 +10,12 @@
      }
  };
@@ -56,7 +56,7 @@ Index: RRDTool-OO-0.36/Makefile.PL
                           }, # e.g., Module::Name => 1.1
 Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
 --- RRDTool-OO-0.36/lib/RRDTool/OO.pm.orig	2015-05-13 08:21:50.000000000 +0200
-+++ RRDTool-OO-0.36/lib/RRDTool/OO.pm	2016-04-19 19:29:16.738804688 +0200
++++ RRDTool-OO-0.36/lib/RRDTool/OO.pm	2017-05-16 20:42:09.905517000 +0200
 @@ -7,7 +7,6 @@
  use RRDs;
  use Storable;
@@ -84,8 +84,8 @@ Index: RRDTool-OO-0.36/lib/RRDTool/OO.pm
              }
          }
 Index: bindings/perl-shared/Makefile.PL
---- bindings/perl-shared/Makefile.PL.orig	2016-04-19 19:29:16.738804000 +0200
-+++ bindings/perl-shared/Makefile.PL	2016-04-19 22:22:20.278721702 +0200
+--- bindings/perl-shared/Makefile.PL.orig	2016-05-23 17:58:55.000000000 +0200
++++ bindings/perl-shared/Makefile.PL	2017-05-16 20:42:09.905710000 +0200
 @@ -3,71 +3,18 @@
  # See lib/ExtUtils/MakeMaker.pm for details of how to influence
  # the contents of the Makefile that is written.
@@ -163,21 +163,21 @@ Index: bindings/perl-shared/Makefile.PL
 -}
  
 Index: bindings/python/setup.py
---- bindings/python/setup.py.orig	2015-11-10 16:07:11.000000000 +0100
-+++ bindings/python/setup.py	2016-04-19 19:29:16.738804688 +0200
-@@ -51,7 +51,7 @@
-           Extension(
-             "rrdtool",
-             ["rrdtoolmodule.c"],
--            libraries=['rrd'],
-+            libraries=['rrd', 'freetype', 'art_lgpl', 'png', 'z'],
-             library_dirs=[ os.path.join(TOP_BUILDDIR, 'src', '.libs') ],
-             include_dirs=[ os.path.join(TOP_BUILDDIR, 'src'),
-                            os.path.join(TOP_SRCDIR, 'src') ],
+--- bindings/python/setup.py.orig	2017-05-16 20:42:09.905913000 +0200
++++ bindings/python/setup.py	2017-05-16 20:43:52.377401000 +0200
+@@ -19,7 +19,7 @@
+                        library_dirs=[os.path.join(TOP_BUILDDIR, 'src', '.libs')],
+                        include_dirs=[os.path.join(TOP_BUILDDIR, 'src'),
+                                      os.path.join(TOP_SRCDIR, 'src')],
+-                       libraries=['rrd'])
++                       libraries=['rrd', 'freetype', 'art_lgpl', 'png', 'z'])
+ 
+     kwargs = dict(
+         name='rrdtool',
 Index: configure
---- configure.orig	2016-04-19 17:50:47.000000000 +0200
-+++ configure	2016-04-19 19:29:16.748766080 +0200
-@@ -19443,7 +19443,7 @@
+--- configure.orig	2017-05-16 13:55:23.000000000 +0200
++++ configure	2017-05-16 20:44:28.847924000 +0200
+@@ -19952,7 +19952,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -186,7 +186,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -19477,7 +19477,7 @@
+@@ -19986,7 +19986,7 @@
  
      ac_fn_c_check_header_mongrel "$LINENO" "glib.h" "ac_cv_header_glib_h" "$ac_includes_default"
  if test "x$ac_cv_header_glib_h" = xyes; then :
@@ -195,7 +195,7 @@ Index: configure
  fi
  
  
-@@ -19540,7 +19540,7 @@
+@@ -20049,7 +20049,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -204,7 +204,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -20181,7 +20181,7 @@
+@@ -20690,7 +20690,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -213,7 +213,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -20215,7 +20215,7 @@
+@@ -20724,7 +20724,7 @@
  
      ac_fn_c_check_header_mongrel "$LINENO" "pango/pango.h" "ac_cv_header_pango_pango_h" "$ac_includes_default"
  if test "x$ac_cv_header_pango_pango_h" = xyes; then :
@@ -222,7 +222,7 @@ Index: configure
  fi
  
  
-@@ -20278,7 +20278,7 @@
+@@ -20787,7 +20787,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -231,10 +231,10 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -21913,9 +21913,9 @@
+@@ -22422,9 +22422,9 @@
  $as_echo_n "checking for headers required to compile python extensions... " >&6; }
- py_prefix=`$PYTHON -c "import sys; print sys.prefix"`
- py_exec_prefix=`$PYTHON -c "import sys; print sys.exec_prefix"`
+ py_prefix=`$PYTHON -c "import sys; print(sys.prefix)"`
+ py_exec_prefix=`$PYTHON -c "import sys; print(sys.exec_prefix)"`
 -PYTHON_INCLUDES="-I${py_prefix}/include/python${PYTHON_VERSION}"
 +PYTHON_INCLUDES="-I${py_prefix}/include/python${PYTHON_VERSION} -I${py_prefix}/include/python"
  if test "$py_prefix" != "$py_exec_prefix"; then
@@ -244,9 +244,9 @@ Index: configure
  
  save_CPPFLAGS="$CPPFLAGS"
 Index: src/rrd_open.c
---- src/rrd_open.c.orig	2016-04-19 17:52:26.000000000 +0200
-+++ src/rrd_open.c	2016-04-19 19:29:16.748766080 +0200
-@@ -361,7 +361,7 @@
+--- src/rrd_open.c.orig	2017-05-16 14:26:46.000000000 +0200
++++ src/rrd_open.c	2017-05-16 20:42:09.910984000 +0200
+@@ -376,7 +376,7 @@
  #endif
      if (rdwr & RRD_CREAT)
          goto out_done;
@@ -255,7 +255,7 @@ Index: src/rrd_open.c
      if (rdwr & RRD_COPY) {
          /* We will read everything in a moment (copying) */
          madvise(data, rrd_file->file_len, MADV_SEQUENTIAL );
-@@ -634,7 +634,7 @@
+@@ -650,7 +650,7 @@
      }
  
      if (dontneed_start < rrd_file->file_len) {
