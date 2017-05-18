@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball   1.18.23
-%define       V_subdir    1.18.23
+%define       V_tarball   1.18.24
+%define       V_subdir    1.18.24
 
 #   package information
 Name:         dpkg
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_tarball}
-Release:      20170306
+Release:      20170518
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.xz
 Patch0:       dpkg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, perl, tar
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gettext, libiconv, bzip2, zlib
 PreReq:       gettext, libiconv, bzip2, zlib
