@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 7.4.4
-%define       V_dist 7_4_4
+%define       V_opkg 7.4.6
+%define       V_dist 7.4.6
 
 #   package information
 Name:         libatomicops
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160609
+Release:      20170518
 
 #   list of sources
-Source0:      https://github.com/ivmai/libatomic_ops/archive/libatomic_ops-%{V_dist}.tar.gz
+Source0:      https://github.com/ivmai/libatomic_ops/releases/download/v%{V_dist}/libatomic_ops-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, libtool, autoconf, automake
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q -n libatomic_ops-libatomic_ops-%{V_dist}
+    %setup -q -n libatomic_ops-%{V_dist}
 
 %build
     sh autogen.sh
