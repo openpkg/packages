@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      5.3.5
+Version:      5.3.6
 Release:      20170519
 
 #   list of sources
