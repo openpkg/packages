@@ -45,9 +45,11 @@ BuildPreReq:  snappy
 PreReq:       snappy
 
 %description
-    RocksDB is a fast key-value storage library. RocksDB is developed
-    and maintained by Facebook Database Engineering Team. It is built on
-    on earlier work on Google's LevelDB.
+    RocksDB is a fast embeddable key-value storage library. RocksDB is
+    developed and maintained by Facebook Database Engineering Team. It
+    is built on on earlier work on Google's LevelDB which in turn is is
+    inspired by BigTable. RocksDB internally uses a Log-Structured-Merge
+    (LSM) tree.
 
 %track
     prog rocksdb = {
