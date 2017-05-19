@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      5.3.4
-Release:      20170503
+Version:      5.3.5
+Release:      20170519
 
 #   list of sources
 Source0:      https://github.com/facebook/rocksdb/archive/rocksdb-%{version}.tar.gz
@@ -47,7 +47,7 @@ PreReq:       snappy
 %description
     RocksDB is a fast key-value storage library. RocksDB is developed
     and maintained by Facebook Database Engineering Team. It is built on
-    on earlier work on LevelDB.
+    on earlier work on Google's LevelDB.
 
 %track
     prog rocksdb = {
