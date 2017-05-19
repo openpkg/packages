@@ -31,7 +31,7 @@
 %define       V_html_tree               5.04
 %define       V_html_treebuilder_xpath  0.14
 %define       V_html_treebuilder_select 0.111
-%define       V_html_template           2.9
+%define       V_html_template           2.97
 %define       V_html_template_extension 0.26
 %define       V_html_email_obfuscate    1.00
 %define       V_html_prototype          1.48
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20170421
+Release:      20170519
 
 #   package options
 %option       with_libxml            no
