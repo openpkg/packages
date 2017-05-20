@@ -1,24 +1,19 @@
 Index: avahi-autoipd/main.c
---- avahi-autoipd/main.c.orig	2010-07-10 16:42:45.328366000 +0200
-+++ avahi-autoipd/main.c	2010-08-13 17:41:10.000000000 +0200
-@@ -59,12 +59,7 @@
+--- avahi-autoipd/main.c.orig	2017-05-20 18:26:00.362085000 +0200
++++ avahi-autoipd/main.c	2017-05-20 18:26:34.555885000 +0200
+@@ -62,7 +62,7 @@
  #include <unistd.h>
  
  #ifndef __linux__
 -#include <pcap.h>
--
--/* Old versions of PCAP defined it as D_IN */
--#ifndef PCAP_D_IN
--#define PCAP_D_IN D_IN
--#endif
 +#include "pcap.h"
- 
  #endif
  
+ #include <avahi-common/malloc.h>
 Index: configure
---- configure.orig	2010-07-13 05:06:31.373505000 +0200
-+++ configure	2010-08-13 17:40:50.000000000 +0200
-@@ -16802,7 +16802,7 @@
+--- configure.orig	2016-02-16 03:16:07.593116883 +0100
++++ configure	2017-05-20 18:26:00.365127000 +0200
+@@ -18243,7 +18243,7 @@
  # If using GCC specify some additional parameters
  if test "x$GCC" = "xyes" ; then
  
