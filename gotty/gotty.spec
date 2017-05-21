@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_gotty_base 0.0.13
-%define       V_gotty_snap 20170402
+%define       V_gotty_base 1.0.0
+%define       V_gotty_snap 20170521
 
 #   package information
 Name:         gotty
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_gotty_base}
-Release:      20170402
+Release:      20170521
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gotty/gotty-%{V_gotty_snap}.tar.xz
@@ -47,6 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
+    GoTTY is a simple command line tool that turns any CLI tool into a
+    web application.
 
 %track
     prog gotty:release = {
