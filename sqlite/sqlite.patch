@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2016-03-29 12:47:20.000000000 +0200
-+++ configure	2016-04-03 11:17:18.687286552 +0200
-@@ -6007,10 +6007,7 @@
+--- configure.orig	2017-05-22 17:30:59.000000000 +0200
++++ configure	2017-05-22 19:32:18.625616000 +0200
+@@ -6013,10 +6013,7 @@
  if $ac_preproc_ok; then :
  
  else
@@ -13,54 +13,9 @@ Index: configure
  fi
  
  ac_ext=c
-@@ -11333,7 +11330,7 @@
- fi
- 
- if test "${enable_fts3}" = "yes" ; then
--  OPT_FEATURE_FLAGS+=" -DSQLITE_ENABLE_FTS3"
-+  OPT_FEATURE_FLAGS="$OPT_FEATURE_FLAGS -DSQLITE_ENABLE_FTS3"
- fi
- # Check whether --enable-fts4 was given.
- if test "${enable_fts4+set}" = set; then :
-@@ -11343,7 +11340,7 @@
- fi
- 
- if test "${enable_fts4}" = "yes" ; then
--  OPT_FEATURE_FLAGS+=" -DSQLITE_ENABLE_FTS4"
-+  OPT_FEATURE_FLAGS="$OPT_FEATURE_FLAGS -DSQLITE_ENABLE_FTS4"
-   { $as_echo "$as_me:${as_lineno-$LINENO}: checking for library containing log" >&5
- $as_echo_n "checking for library containing log... " >&6; }
- if ${ac_cv_search_log+:} false; then :
-@@ -11409,7 +11406,7 @@
- fi
- 
- if test "${enable_fts5}" = "yes" ; then
--  OPT_FEATURE_FLAGS+=" -DSQLITE_ENABLE_FTS5"
-+  OPT_FEATURE_FLAGS="$OPT_FEATURE_FLAGS -DSQLITE_ENABLE_FTS5"
-   { $as_echo "$as_me:${as_lineno-$LINENO}: checking for library containing log" >&5
- $as_echo_n "checking for library containing log... " >&6; }
- if ${ac_cv_search_log+:} false; then :
-@@ -11478,7 +11475,7 @@
- fi
- 
- if test "${enable_json1}" = "yes" ; then
--  OPT_FEATURE_FLAGS+=" -DSQLITE_ENABLE_JSON1"
-+  OPT_FEATURE_FLAGS="$OPT_FEATURE_FLAGS -DSQLITE_ENABLE_JSON1"
- fi
- 
- #########
-@@ -11491,7 +11488,7 @@
- fi
- 
- if test "${enable_rtree}" = "yes" ; then
--  OPT_FEATURE_FLAGS+=" -DSQLITE_ENABLE_RTREE"
-+  OPT_FEATURE_FLAGS="$OPT_FEATURE_FLAGS -DSQLITE_ENABLE_RTREE"
- fi
- 
- #########
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2016-03-29 12:47:20.000000000 +0200
-+++ sqlite3.pc.in	2016-04-03 11:14:36.047250248 +0200
+--- sqlite3.pc.in.orig	2017-05-22 17:30:59.000000000 +0200
++++ sqlite3.pc.in	2017-05-22 19:32:18.625883000 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
