@@ -11,9 +11,11 @@ fi
 
 #   execute the standard pm2 wrapper script
 pm2_cmd () {
+    NODE_PATH=@l_prefix@/lib/node/pkg/pm2
+    export NODE_PATH
     @l_prefix@/bin/node \
         $PM2_NODE_OPTIONS \
-        @l_prefix@/lib/node/pkg/pm2/bin/pm2 \
+        @l_prefix@/lib/node/pkg/pm2/pm2/bin/pm2 \
         ${1+"$@"}
 }
 

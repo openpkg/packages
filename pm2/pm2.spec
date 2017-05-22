@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20170514
+Release:      20170522
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pm2/pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
@@ -74,7 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_cc} %{l_cflags} %{l_ldflags} -o pm2 pm2.c
 
     #   remove useless content
-    %{l_prefix}/bin/node-openpkg squeeze
+    #   %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     #   create installation hierarchy
