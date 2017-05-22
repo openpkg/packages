@@ -25,7 +25,7 @@
 %define       V_new        2.6.0
 %define       V_old        2.5.4a
 %define       V_old_maj    2.5.4
-%define       V_reflex     20131209
+%define       V_reflex     20170521
 
 #   package information
 Name:         flex
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20160627
+Release:      20170522
 
 #   package options
 %option       with_old     no
@@ -127,7 +127,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, m4
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man
       %{l_make} %{l_mflags}
     ) || exit $?
 %endif
