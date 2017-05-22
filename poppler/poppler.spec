@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      0.54.0
-Release:      20170421
+Version:      0.55.0
+Release:      20170522
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.xz
@@ -76,7 +76,7 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms
         --enable-libcurl \
         --enable-libpng \
         --enable-libjpeg \
-        --enable-libopenjpeg \
+        --enable-libopenjpeg=openjpeg2 \
         --enable-libtiff \
         --enable-splash-output \
         --enable-cairo-output \
