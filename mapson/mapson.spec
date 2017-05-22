@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      3.3
-Release:      20100225
+Version:      3.3.1
+Release:      20170522
 
 #   list of sources
 Source0:      http://download.sourceforge.net/mapson/mapson-%{version}.tar.gz
