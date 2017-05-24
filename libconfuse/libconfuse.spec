@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.0
-%define       V_dist 3.0
+%define       V_opkg 3.1
+%define       V_dist 3.1
 
 #   package information
 Name:         libconfuse
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20170524
 
 #   list of sources
 Source0:      https://github.com/martinh/libconfuse/archive/v%{V_dist}.tar.gz
