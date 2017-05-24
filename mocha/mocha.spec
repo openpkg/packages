@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mocha      3.4.1
-%define       V_mocha_snap 20170515
+%define       V_mocha      3.4.2
+%define       V_mocha_snap 20170524
 
 #   package information
 Name:         mocha
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_mocha}
-Release:      20170515
+Release:      20170524
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mocha/mocha-%{V_mocha}-%{V_mocha_snap}.tar.gz
