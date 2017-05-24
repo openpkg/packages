@@ -24,19 +24,18 @@
 #   package information
 Name:         cloc
 Summary:      Count Lines Of Code
-URL:          http://cloc.sourceforge.net/
+URL:          https://github.com/AlDanial/cloc
 Vendor:       Al Danial
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      1.64
-Release:      20160905
+Version:      1.72
+Release:      20170524
 
 #   list of sources
-Source0:      http://download.sourceforge.net/cloc/cloc-%{version}.pl
-Patch0:       cloc.patch
+Source0:      https://github.com/AlDanial/cloc/releases/download/v%{version}/cloc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -49,14 +48,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-crypto, perl-regex
 %track
     prog cloc = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/cloc/files/
-        regex     = cloc-(__VER__)\.pl
+        url       = https://github.com/AlDanial/cloc/releases
+        regex     = cloc-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -T -c
-    cp %{SOURCE0} cloc
-    %patch -p0
+    %setup -q
 
 %build
 
