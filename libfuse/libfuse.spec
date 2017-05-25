@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      LGPL
-Version:      2.9.7
-Release:      20161114
+Version:      3.0.2
+Release:      20170525
 
 #   list of sources
 Source0:      https://github.com/libfuse/libfuse/releases/download/fuse-%{version}/fuse-%{version}.tar.gz
