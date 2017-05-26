@@ -1,12 +1,14 @@
-Index: geoipupdate-2.3.1/bin/Makefile.in
---- geoipupdate-2.3.1/bin/Makefile.in.orig	2014-11-06 22:49:23.000000000 +0100
-+++ geoipupdate-2.3.1/bin/Makefile.in	2015-01-06 10:32:02.268383366 +0100
-@@ -278,7 +278,7 @@
+Index: geoipupdate-2.4.0/bin/Makefile.in
+--- geoipupdate-2.4.0/bin/Makefile.in.orig	2017-05-26 08:36:03.649422000 +0200
++++ geoipupdate-2.4.0/bin/Makefile.in	2017-05-26 08:36:46.937216000 +0200
+@@ -501,8 +501,8 @@
  top_build_prefix = @top_build_prefix@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
--AM_CPPFLAGS = -I$(top_srcdir)/src -DSYSCONFDIR=\"$(sysconfdir)\" -DDATADIR=\"$(datadir)/GeoIP\" -Wall
-+AM_CPPFLAGS = -I$(top_srcdir)/src -DSYSCONFDIR=\"$(sysconfdir)\" -DDATADIR=\"$(localstatedir)/geoip2/db\" -Wall
- geoipupdate_SOURCES = geoipupdate.c  md5.c base64.c geoipupdate_s.c product_s.c
- geoipupdate_LDFLAGS = 
- geoipupdate_LDADD = 
+-AM_CPPFLAGS = -I$(top_srcdir)/src -DSYSCONFDIR=\"$(sysconfdir)\" -DDATADIR=\"$(datadir)/GeoIP\" \
+-			  -std=c99 -Wall -Wextra
++AM_CPPFLAGS = -I$(top_srcdir)/src -DSYSCONFDIR=\"$(sysconfdir)\" -DDATADIR=\"$(datadir)/geoip2/db\" \
++			  -std=c99
+ 
+ geoipupdate_SOURCES = \
+ 					  geoipupdate.c geoipupdate.h \
