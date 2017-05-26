@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  8.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20170524
-%define       V_snap_hash  260cd411d4
+%define       V_snap_date  20170525
+%define       V_snap_hash  413691fde0
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20170525
+Release:      20170526
 
 #   package options
 %option       with_icu   yes
@@ -67,7 +67,7 @@ Provides:     node = %{version}
 %description
     Node.js (V8, LTS) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 5.8.283.38.
+    on Google V8 JavaScript virtual machine version 5.8.283.39.
 
 %track
     prog node8:base = {
