@@ -180,9 +180,9 @@ Index: tools/ldb_cmd.cc
        max_keys_scanned_ = strtol(itr->second.c_str(), 0, 10);
  #else
        max_keys_scanned_ = std::stoi(itr->second);
-Index: util/env_posix.cc
---- util/env_posix.cc.orig	2017-02-03 01:40:34.000000000 +0100
-+++ util/env_posix.cc	2017-02-07 23:03:32.073777000 +0100
+Index: env/env_posix.cc
+--- env/env_posix.cc.orig	2017-02-03 01:40:34.000000000 +0100
++++ env/env_posix.cc	2017-02-07 23:03:32.073777000 +0100
 @@ -53,6 +53,11 @@
  #include "util/thread_status_updater.h"
  #include "util/threadpool_imp.h"
@@ -195,9 +195,9 @@ Index: util/env_posix.cc
  #if !defined(TMPFS_MAGIC)
  #define TMPFS_MAGIC 0x01021994
  #endif
-Index: util/options_helper.cc
---- util/options_helper.cc.orig	2017-02-03 01:40:34.000000000 +0100
-+++ util/options_helper.cc	2017-02-07 23:03:32.074061000 +0100
+Index: util/string_util.cc.cc
+--- util/string_util.cc.orig	2017-02-03 01:40:34.000000000 +0100
++++ util/string_util.cc	2017-02-07 23:03:32.074061000 +0100
 @@ -259,7 +259,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
