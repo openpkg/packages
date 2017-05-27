@@ -29,7 +29,7 @@
 %define       V_html5lib      1.0b10
 %define       V_django        1.11.1
 %define       V_meld3         0.6.5
-%define       V_requests      2.16.2
+%define       V_requests      2.16.3
 %define       V_werkzeug      0.12.2
 %define       V_tornado       4.5.1
 
