@@ -74,17 +74,6 @@ Index: deps/v8/src/log-utils.cc
  #include "src/log-utils.h"
  
  #include "src/assert-scope.h"
-Index: deps/v8/src/log-utils.h
---- deps/v8/src/log-utils.h.orig	2017-04-11 17:48:44.000000000 +0200
-+++ deps/v8/src/log-utils.h	2017-04-15 11:32:41.934979000 +0200
-@@ -9,6 +9,7 @@
- 
- #include <cstdarg>
- 
-+#include <stdarg.h>
- #include "src/allocation.h"
- #include "src/base/compiler-specific.h"
- #include "src/base/platform/mutex.h"
 Index: deps/v8/src/runtime/runtime-i18n.cc
 --- deps/v8/src/runtime/runtime-i18n.cc.orig	2017-04-11 17:48:44.000000000 +0200
 +++ deps/v8/src/runtime/runtime-i18n.cc	2017-04-15 11:33:07.238369000 +0200
@@ -335,3 +324,14 @@ Index: tools/install.py
  
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
+Index: deps/v8/src/wasm/wasm-result.h
+--- deps/v8/src/wasm/wasm-result.h.orig	2017-05-30 19:31:40.000000000 +0200
++++ deps/v8/src/wasm/wasm-result.h	2017-05-31 20:20:39.968068000 +0200
+@@ -5,6 +5,7 @@
+ #ifndef V8_WASM_RESULT_H_
+ #define V8_WASM_RESULT_H_
+ 
++#include <cstdarg>
+ #include <memory>
+ 
+ #include "src/base/compiler-specific.h"
