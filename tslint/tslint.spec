@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tslint      5.4.0
+%define       V_tslint      5.4.1
 %define       V_tslint_snap 20170601
 
 #   package information
