@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      GPL
-Version:      2.2.6
-Release:      20170413
+Version:      2.2.7
+Release:      20170602
 
 #   list of sources
-Source0:      http://wiresharkdownloads.riverbed.com/wireshark/src/wireshark-%{version}.tar.bz2
+Source0:      https://1.eu.dl.wireshark.org/src/src/wireshark-%{version}.tar.bz2
 Patch0:       wireshark.patch
 
 #   build information
