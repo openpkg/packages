@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   0.0.1
-%define       V_dist   20170520
+%define       V_opkg   0.0.2
+%define       V_dist   20170602
 
 #   package information
 Name:         zetcd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170520
+Release:      20170602
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/zetcd/zetcd-%{V_dist}.tar.xz
