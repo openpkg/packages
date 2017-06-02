@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_kickout      0.9.4
+%define       V_kickout      0.9.6
 %define       V_kickout_snap 20170602
 
 #   package information
