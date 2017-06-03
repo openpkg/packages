@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.7.1
-Release:      20170520
+Version:      0.7.2
+Release:      20170603
 
 #   list of sources
 Source0:      https://github.com/Parchive/par2cmdline/archive/v%{version}.tar.gz
