@@ -43,7 +43,7 @@
 %define       V_css                     1.09
 %define       V_css_tiny                1.19
 %define       V_xml_dom                 1.46
-%define       V_xml_dom_lite            0.15
+%define       V_xml_dom_lite            0.16
 %define       V_xml_dtdparser           2.01
 %define       V_xml_easyobj             1.12
 %define       V_xml_filter_buffertext   1.01
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20170526
+Release:      20170603
 
 #   package options
 %option       with_libxml            no
