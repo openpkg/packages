@@ -1,6 +1,6 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2016-07-20 11:15:02.000000000 +0200
-+++ owncloud/config/config.sample.php	2016-07-22 19:09:39.152727954 +0200
+--- owncloud/config/config.sample.php.orig	2017-04-26 13:40:27.000000000 +0200
++++ owncloud/config/config.sample.php	2017-04-27 19:12:35.822800000 +0200
 @@ -71,7 +71,7 @@
   * directory. The SQLite database is also stored here, when you use SQLite.
   * (SQLite is not available in ownCloud Enterprise Edition)
@@ -10,21 +10,30 @@ Index: owncloud/config/config.sample.php
  
  /**
   * The current version number of your ownCloud installation. This is set up
-@@ -683,7 +683,7 @@
-  */
- 'apps_paths' => array(
- 	array(
--		'path'=> '/var/www/owncloud/apps',
-+		'path'=> '@l_prefix@/lib/owncloud/apps',
- 		'url' => '/apps',
- 		'writable' => true,
- 	),
-@@ -1056,7 +1056,7 @@
+@@ -714,7 +714,7 @@
+  'apps_paths' =>
+    array (
+      array (
+-       'path' => OC::$SERVERROOT.'/apps',
++       'path' => '@l_prefix@/lib/owncloud/apps',
+        'url' => '/apps',
+        'writable' => true,
+      )
+@@ -1113,7 +1113,7 @@
   * encryption in MySQL or specify a custom wait timeout on a cheap hoster.
   */
  'dbdriveroptions' => array(
 -	PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem',
-+    /* PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem', */
++	/* PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem', */
  	PDO::MYSQL_ATTR_INIT_COMMAND => 'SET wait_timeout = 28800'
  ),
  
+@@ -1270,7 +1270,7 @@
+  * Where ``mount.json`` file should be stored, defaults to ``data/mount.json``
+  * in the ownCloud directory.
+  */
+-'mount_file' => '/var/www/owncloud/data/mount.json',
++'mount_file' => '@l_prefix@/var/owncloud/data/mount.json',
+ 
+ /**
+  * When ``true``, prevent ownCloud from changing the cache due to changes in the

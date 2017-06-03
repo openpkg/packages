@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      AGPL
-Version:      9.1.5
-Release:      20170420
+Version:      10.0.2
+Release:      20170603
 
 #   package options
 %option       with_ldap  no
@@ -125,13 +125,9 @@ PreReq:       apache-php::with_openldap = yes
     rm -rf "owncloud/apps/gallery/build/documentation/reports/code coverage"
     rm -f "owncloud/settings/img/log Icon License"
     rm -f "owncloud/core/skeleton/photos/san francisco.jpg"
-    rm -f "owncloud/3rdparty/LICENSE INFO"
-    rm -f "owncloud/3rdparty/phpdocx/Faq and Docs.txt"
-    rm -f "owncloud/3rdparty/phpdocx/How to install.txt"
-    rm -f "owncloud/3rdparty/PHPExcel/Classes/PHPExcel/Chart/Renderer/PHP Charting Libraries.txt"
-    rm -f "owncloud/3rdparty/rackspace/php-opencloud/docs/changelog/Upgrading to 1.7.0.md"
     rm -f "owncloud/core/skeleton/Photos/San Francisco.jpg"
     rm -f "owncloud/core/skeleton/ownCloud Manual.pdf"
+    rm -f "owncloud/lib/composer/rackspace/php-opencloud/docs/changelog/Upgrading to 1.7.0.md"
 
     #   remove empty directories
     rm -rf owncloud/config owncloud/data
