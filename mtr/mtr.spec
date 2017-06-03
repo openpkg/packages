@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      0.87
-Release:      20160803
+Version:      0.92
+Release:      20170603
 
 #   list of sources
 Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
-Patch0:       mtr.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
@@ -55,7 +54,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_shtool} subst \
