@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      BSD
-Version:      3.3.1
-Release:      20160803
+Version:      3.3.2
+Release:      20170604
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/supervisor/supervisor-%{version}.tar.gz
