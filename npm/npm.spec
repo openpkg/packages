@@ -101,7 +101,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     #   ensure the right Node executable is used
     %{l_shtool} subst \
         -e 's;/usr/bin/env node;%{l_prefix}/bin/node;g' \
-        cli.js \
         bin/npm-cli.js \
         scripts/index-build.js \
         node_modules/semver/bin/semver \
