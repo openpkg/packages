@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_dkron_base 0.9.3
+%define       V_dkron_base 0.9.4
 %define       V_dkron_snap 20170607
 
 #   package information
