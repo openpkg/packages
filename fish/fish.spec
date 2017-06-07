@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      2.5.0
-Release:      20170203
+Version:      2.6.0
+Release:      20170607
 
 #   list of sources
 Source0:      http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
@@ -57,7 +57,7 @@ PreReq:       libexecinfo
     }
 
 %prep
-    %setup -q -n fish-shell-%{version}
+    %setup -q
     %patch -p0
 
 %build
