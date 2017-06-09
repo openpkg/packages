@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  8.0.0
-%define       V_dist  8.0.0
+%define       V_opkg  8.1.0
+%define       V_dist  8.1.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20170531
+Release:      20170609
 
 #   package options
 %option       with_icu   yes
@@ -65,7 +65,7 @@ PreReq:       icu
     prog node = {
         version   = %{V_dist}
         url       = https://nodejs.org/download/release/
-        regex     = v(\d+\.\d+\.\d+)/
+        regex     = v(8\.\d+\.\d+)/
     }
 
 %prep
