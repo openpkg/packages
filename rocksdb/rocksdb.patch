@@ -117,18 +117,6 @@ Index: build_tools/build_detect_platform
      # Test whether malloc_usable_size is available
      $CXX $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
        #include <malloc.h>
-Index: build_tools/fbcode_config.sh
---- build_tools/fbcode_config.sh.orig	2017-02-03 01:40:34.000000000 +0100
-+++ build_tools/fbcode_config.sh	2017-02-07 23:03:32.073019000 +0100
-@@ -138,7 +138,7 @@
- # required by libtbb
- EXEC_LDFLAGS+=" -ldl"
- 
--PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lgcc -lstdc++"
-+PLATFORM_LDFLAGS="$LIBGCC_LIBS $GLIBC_LIBS $STDLIBS -lstdc++"
- 
- EXEC_LDFLAGS_SHARED="$SNAPPY_LIBS $ZLIB_LIBS $BZIP_LIBS $LZ4_LIBS $ZSTD_LIBS $GFLAGS_LIBS $TBB_LIBS"
- 
 Index: port/port_posix.h
 --- port/port_posix.h.orig	2017-02-03 01:40:34.000000000 +0100
 +++ port/port_posix.h	2017-02-07 23:03:32.073166000 +0100
