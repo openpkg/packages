@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      20161003
-Release:      20161003
+Version:      20170610
+Release:      20170610
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql/pg_octopus-%{version}.tar.xz
