@@ -40,7 +40,7 @@
 %define       V_plugin_tablepress          1.8
 %define       V_plugin_breadcrumbnavxt     5.7.0
 %define       V_plugin_externallinks       6.7
-%define       V_plugin_youtube             11.8
+%define       V_plugin_youtube             11.8.1
 %define       V_plugin_youtubeadvanced     5.5
 %define       V_plugin_woocommerce         3.0.8
 %define       V_plugin_buddypress          2.8.2
