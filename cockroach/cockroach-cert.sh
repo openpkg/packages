@@ -16,25 +16,23 @@ if [ ".$cmd" = .ca ]; then
         usage
     fi
     echo "++ generating CA certificate/key pair"
-    echo "-- generating: @l_prefix@/etc/cockroach/cockroach-ca.crt"
-    echo "-- generating: @l_prefix@/etc/cockroach/cockroach-ca.key"
+    echo "-- generating: @l_prefix@/etc/cockroach/ca.crt"
+    echo "-- generating: @l_prefix@/etc/cockroach/ca.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-ca \
-            --ca-cert=@l_prefix@/etc/cockroach/cockroach-ca.crt \
-            --ca-key=@l_prefix@/etc/cockroach/cockroach-ca.key"
+            --certs-dir=@l_prefix@/etc/cockroach \
+            --ca-key=@l_prefix@/etc/cockroach/ca.key"
 elif [ ".$cmd" = .server ]; then
     if [ $# -lt 1 ]; then
         usage
     fi
     echo "++ generating server certificate/key pair"
-    echo "-- generating: @l_prefix@/etc/cockroach/cockroach-server.crt"
-    echo "-- generating: @l_prefix@/etc/cockroach/cockroach-server.key"
+    echo "-- generating: @l_prefix@/etc/cockroach/node.crt"
+    echo "-- generating: @l_prefix@/etc/cockroach/node.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-node \
-            --ca-cert=@l_prefix@/etc/cockroach/cockroach-ca.crt \
-            --ca-key=@l_prefix@/etc/cockroach/cockroach-ca.key \
-            --cert=@l_prefix@/etc/cockroach/cockroach-server.crt \
-            --key=@l_prefix@/etc/cockroach/cockroach-server.key \
+            --certs-dir=@l_prefix@/etc/cockroach \
+            --ca-key=@l_prefix@/etc/cockroach/ca.key \
             $*"
 elif [ ".$cmd" = .client ]; then
     if [ $# -lt 1 ]; then
@@ -43,14 +41,12 @@ elif [ ".$cmd" = .client ]; then
     username="$1"
     shift
     echo "++ generating client certificate/key pair"
-    echo "-- generating: @l_prefix@/etc/cockroach/cockroach-client-$username.crt"
-    echo "-- generating: @l_prefix@/etc/cockroach/cockroach-client-$username.key"
+    echo "-- generating: @l_prefix@/etc/cockroach/client.$username.crt"
+    echo "-- generating: @l_prefix@/etc/cockroach/client.$username.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-client \
-            --ca-cert=@l_prefix@/etc/cockroach/cockroach-ca.crt \
-            --ca-key=@l_prefix@/etc/cockroach/cockroach-ca.key \
-            --cert=@l_prefix@/etc/cockroach/cockroach-client-$username.crt \
-            --key=@l_prefix@/etc/cockroach/cockroach-client-$username.key \
+            --certs-dir=@l_prefix@/etc/cockroach \
+            --ca-key=@l_prefix@/etc/cockroach/ca.key \
             $username $*"
 fi
 

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 20170417
-%define       V_cockroach_snap 20170417
+%define       V_cockroach_base 1.0.1
+%define       V_cockroach_snap 20170609
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cockroach_base}
-Release:      20170417
+Release:      20170610
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -46,11 +46,12 @@ Source3:      cockroach-psql.sh
 Source4:      cockroach-cert.sh
 Source5:      cockroach-user.sh
 Patch0:       cockroach.patch
-Patch1:       cockroach.patch.freebsd
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  lzo, zlib
+PreReq:       lzo, zlib
 
 %description
     CockroachDB is a distributed SQL database built on top of a
@@ -69,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog cockroach:release = {
         version   = %{V_cockroach_base}
         url       = https://github.com/cockroachdb/cockroach/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog cockroach:snapshot = {
         version   = %{V_cockroach_snap}
@@ -80,28 +81,20 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %prep
     %setup -q -n cockroach
     %patch -p0
-    case "%{l_platform -t}" in
-        *-freebsd* )
-            %patch -p0 -P 1
-            ;;
-    esac
 
 %build
-    #   bootstrap jemalloc
-    (   cd src/github.com/cockroachdb/cockroach/vendor/github.com/cockroachdb/c-jemalloc/internal
-        sh autogen.sh
-    ) || exit $?
-
     #   build program
     export GOPATH=`pwd`
     export CGO_CFLAGS="%{l_cflags} -Wno-deprecated-declarations"
     export CGO_CXXFLAGS="%{l_cxxflags} -Wno-deprecated-declarations"
     export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
+    export GOFLAGS="-x"
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
     cd src/github.com/cockroachdb/cockroach
-    ldflags="-extldflags '-Wl,-zmuldefs'"
-    ldflags="$ldflags -X \"github.com/cockroachdb/cockroach/build.tag=%{V_cockroach_base}\""
-    ldflags="$ldflags -X \"github.com/cockroachdb/cockroach/build.time=`date -u '+%%Y-%%m-%%dT%%H:%%M:%%S'`\""
-    go build -x -ldflags "$ldflags" -o cockroach
+    %{l_make} %{l_mflags} build
 
     #   build manual pages
     ./cockroach gen man
@@ -182,7 +175,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
           echo "For production use, you can reconfigure it to listen on external"
           echo "IP address. But for this the server certificate has to be regenerated:"
           echo "    \$ vi $RPM_INSTALL_PREFIX/etc/rc.conf"
-          echo "    | cockroach_flags=\"--host=<ipaddress> --port=26257 --http-port=8080\""
+          echo "    | cockroach_flags=\"--host=<ipaddress> --port=26257"
+          echo "    | --http-host=<ipaddress> --http-port=8080\""
+          echo "    \$ rm -f $RPM_INSTALL_PREFIX/etc/cockroach/node.{crt,key}"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert server <ipaddress>"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach stop start"
           echo "Then you have to connect through the external IP address from now on:"
@@ -191,24 +186,24 @@ PreReq:       OpenPKG, openpkg >= 20160101
           echo "For production use, you usually also want to establish a non-privileged"
           echo "user with a dedicated database:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert client <username>"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-user root set <username>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-user root set <username> --password"
           echo "    | Enter password:   <password>"
           echo "    | Confirm password: <password>"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql root <ipaddress> system"
           echo "    | CREATE DATABASE <database>;"
           echo "    | GRANT ALL ON DATABASE <database> TO <username>;"
           echo "    | \\q"
-          echo "After this, the user <username> will be able to connect with:"
+          echo "After this, user <username> can connect with the CockroachDB CLI:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql <username> <ipaddress> <database>"
-          echo "Alternatively, you can also use the covenient PostgreSQL psql(1) CLI:"
+          echo "Alternatively, you can also use the more convenient PostgreSQL psql(1) CLI:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-psql <username> <ipaddress> <database>"
           echo ""
           echo "The CockroachDB admin interface you can reach under URL:"
           echo "    https://<ipaddress>:8080/"
           echo "CockroachDB uses the PostgreSQL protocol. The connection string is:"
           echo "    postgresql://<username>@<ipaddress>:26257/<database>?sslmode=require&%{l_nil}"
-          echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/cockroach-client-root.crt&%{l_nil}"
-          echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/cockroach-client-root.key"
+          echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/client.root.crt&%{l_nil}"
+          echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/client.root.key"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service

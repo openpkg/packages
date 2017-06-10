@@ -9,7 +9,7 @@ username="$1"; shift
 hostname="$1"; shift
 database="$1"; shift
 
-if [ ! -f @l_prefix@/etc/cockroach/cockroach-client-$username.crt ]; then
+if [ ! -f @l_prefix@/etc/cockroach/client.$username.crt -o ! -f @l_prefix@/etc/cockroach/client.$username.key ]; then
     echo "ERROR: no certificate/key pair found for user \"$username\"" 1>&2
     exit 1
 fi
@@ -18,8 +18,6 @@ exec @l_prefix@/bin/cockroach sql \
     --user=$username \
     --host=$hostname \
     --database=$database \
-    --ca-cert=@l_prefix@/etc/cockroach/cockroach-ca.crt \
-    --cert=@l_prefix@/etc/cockroach/cockroach-client-$username.crt \
-    --key=@l_prefix@/etc/cockroach/cockroach-client-$username.key \
+    --certs-dir=@l_prefix@/etc/cockroach \
     ${1+"$@"}
 
