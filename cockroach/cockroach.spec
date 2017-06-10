@@ -45,6 +45,7 @@ Source2:      cockroach-sql.sh
 Source3:      cockroach-psql.sh
 Source4:      cockroach-cert.sh
 Source5:      cockroach-user.sh
+Source6:      cockroach-haproxy.cfg
 Patch0:       cockroach.patch
 
 #   build information
@@ -142,6 +143,11 @@ PreReq:       lzo, zlib
         src/github.com/cockroachdb/cockroach/cockroach.bash \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
 
+    #   install haproxy configuration
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE cockroach-haproxy.cfg} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
+
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.cockroach} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -149,8 +155,8 @@ PreReq:       lzo, zlib
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/cockroach/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/cockroach' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/cockroach/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/cockroach/*'
 
 %files -f files
