@@ -22,11 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg        2.4.1
-%define       V_dist        2.4.1
-%define       V_httpbasic   1.5.1
-%define       V_sql         2.4.1.0
-%define       V_dejavu      0.8.0
+%define       V_opkg        5.4.0
+%define       V_dist        5.4.0
+%define       V_sql         5.4.0.0
 
 #   package information
 Name:         elasticsearch
@@ -39,16 +37,13 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20161004
+Release:      20170610
 
 #   list of sources
-Source0:      https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/%{V_dist}/elasticsearch-%{V_dist}.tar.gz
-Source1:      https://github.com/Asquera/elasticsearch-http-basic/releases/download/v%{V_httpbasic}/elasticsearch-http-basic-%{V_httpbasic}.jar
-Source2:      https://github.com/NLPchina/elasticsearch-sql/releases/download/%{V_sql}/elasticsearch-sql-%{V_sql}.zip
-Source3:      https://github.com/appbaseio/dejaVu/archive/v%{V_dejavu}.zip
-Source4:      rc.elasticsearch
-Source5:      elasticsearch.yml
-Source6:      logging.yml
+Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}.tar.gz
+Source1:      https://github.com/NLPchina/elasticsearch-sql/releases/download/%{V_sql}/elasticsearch-sql-%{V_sql}.zip
+Source2:      rc.elasticsearch
+Source3:      elasticsearch.yml
 Patch0:       elasticsearch.patch
 
 #   build information
@@ -65,20 +60,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
         url       = https://www.elastic.co/downloads/elasticsearch
         regex     = elasticsearch-(\d+\.\d+\.\d+)\.tar\.gz
     }
-    prog elasticsearch:httpbasic = {
-        version   = %{V_httpbasic}
-        url       = https://github.com/Asquera/elasticsearch-http-basic/releases
-        regex     = elasticsearch-http-basic-(__VER__)\.jar
-    }
     prog elasticsearch:sql = {
         version   = %{V_sql}
         url       = https://github.com/NLPchina/elasticsearch-sql/releases
         regex     = elasticsearch-sql-(__VER__)\.zip
-    }
-    prog elasticsearch:dejavu = {
-        version   = %{V_dejavu}
-        url       = https://github.com/appbaseio/dejaVu/releases
-        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
@@ -86,9 +71,17 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
     %patch -p0
 
 %build
+    #   patch files
+    %{l_shtool} subst \
+        -e 's;/bin/bash;%{l_bash};g' \
+        bin/elasticsearch \
+        bin/elasticsearch-systemd-pre-exec \
+        bin/elasticsearch-plugin \
+        bin/elasticsearch-translog \
+        bin/elasticsearch.in.sh
+
     #   strip down distribution
     rm -f [A-Z]*
-    rm -rf config
     find . -name "*.orig" -print | xargs rm -f
 
 %install
@@ -98,9 +91,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejaVu \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/plugins \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/scripts \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/tmp \
@@ -112,29 +104,31 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/
 
     #   install link to configuration files
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/config >/dev/null 2>&1 || true
     ln -s ../../etc/elasticsearch \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/config
 
     #   install link to plugins directory
-    ln -s ../../libexec/elasticsearch \
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/plugins >/dev/null 2>&1 || true
+    ln -s ../../libexec/elasticsearch/plugins \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/plugins
 
+    #   install link to scripts directory
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/scripts >/dev/null 2>&1 || true
+    ln -s ../../libexec/elasticsearch/scripts \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/scripts
+
     #   install additional plugins
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE elasticsearch-http-basic-%{V_httpbasic}.jar} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/http-basic/
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE elasticsearch-sql-%{V_sql}.zip} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/sql/
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE v%{V_dejavu}.zip} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/dejaVu/
+    $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/elasticsearch-plugin \
+        install --silent --batch \
+        file://%{SOURCE elasticsearch-sql-%{V_sql}.zip}
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE elasticsearch.yml} $RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch/
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE logging.yml} $RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch/
+    %{l_shtool} install -c -m 644 \
+        config/jvm.options config/log4j2.properties \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \

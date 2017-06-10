@@ -34,10 +34,9 @@
     rcService elasticsearch active yes && exit 0
     eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
     export ES_HOME="@l_prefix@/lib/elasticsearch"
-    export ES_MIN_MEM="$elasticsearch_minmem"
-    export ES_MAX_MEM="$elasticsearch_maxmem"
-    export ES_JAVA_OPTS="$elasticsearch_flags"
+    export ES_JAVA_OPTS="-Xms$elasticsearch_minmem -Xmx$elasticsearch_maxmem $elasticsearch_flags"
     @l_prefix@/lib/elasticsearch/bin/elasticsearch \
+        --daemonize \
         -p $elasticsearch_pidfile
 
 %stop -u @l_rusr@
