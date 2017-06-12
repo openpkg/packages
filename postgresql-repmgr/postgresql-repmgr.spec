@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      3.3.1
-Release:      20170322
+Version:      3.3.2
+Release:      20170612
 
 #   list of sources
 Source0:      http://repmgr.org/download/repmgr-%{version}.tar.gz
