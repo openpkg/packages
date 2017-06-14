@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2016-05-16 09:23:57.000000000 +0200
-+++ configure	2016-05-18 11:55:33.941429261 +0200
-@@ -4949,10 +4949,7 @@
+--- configure.orig	2017-06-14 08:10:57.000000000 +0200
++++ configure	2017-06-14 20:46:52.670275000 +0200
+@@ -5373,10 +5373,7 @@
  if $ac_preproc_ok; then :
  
  else
@@ -13,7 +13,7 @@ Index: configure
  fi
  
  ac_ext=c
-@@ -21174,7 +21171,7 @@
+@@ -21801,7 +21798,7 @@
    $as_echo_n "(cached) " >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -22,7 +22,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -21207,7 +21204,7 @@
+@@ -21834,7 +21831,7 @@
  #define `$as_echo "HAVE_LIB"$LDAPLIBNAME"" | $as_tr_cpp` 1
  _ACEOF
  
@@ -32,8 +32,8 @@ Index: configure
  else
  
 Index: curl-config.in
---- curl-config.in.orig	2016-03-22 08:15:38.000000000 +0100
-+++ curl-config.in	2016-05-18 11:55:33.941429261 +0200
+--- curl-config.in.orig	2016-11-07 10:18:17.000000000 +0100
++++ curl-config.in	2017-06-14 20:46:52.670424000 +0200
 @@ -137,7 +137,7 @@
          if test "X@includedir@" = "X/usr/include"; then
            echo "$CPPFLAG_CURL_STATICLIB"
@@ -43,3 +43,16 @@ Index: curl-config.in
          fi
          ;;
  
+Index: lib/vtls/openssl.c
+--- lib/vtls/openssl.c.orig	2017-06-13 12:51:05.000000000 +0200
++++ lib/vtls/openssl.c	2017-06-15 00:06:12.524613000 +0200
+@@ -87,6 +87,9 @@
+ #if defined(HAVE_OPENSSL_ENGINE_H)
+ #include <openssl/ui.h>
+ #endif
++#if defined(HAVE_ENGINE_LOAD_BUILTIN_ENGINES)
++#include <openssl/engine.h>
++#endif
+ 
+ #if OPENSSL_VERSION_NUMBER >= 0x00909000L
+ #define SSL_METHOD_QUAL const
