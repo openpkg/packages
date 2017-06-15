@@ -24,19 +24,18 @@
 #   package information
 Name:         nasm
 Summary:      Netwide Assembler
-URL:          http://nasm.sourceforge.net/
+URL:          http://www.nasm.us/
 Vendor:       J. Hall & S. Tatham et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      LGPL
-Version:      2.07
-Release:      20090722
+Version:      2.13.01
+Release:      20170615
 
 #   list of sources
-Source0:      http://download.sourceforge.net/nasm/nasm-%{version}.tar.bz2
-Patch0:       nasm.patch
+Source0:      http://www.nasm.us/pub/nasm/releasebuilds/%{version}/nasm-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -54,13 +53,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog nasm = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/nasm/files/
-        regex     = nasm-(\d+\.\d+)\.tar\.bz2
+        url       = http://www.nasm.us/
+        regex     = releasebuilds/(\d+\.\d+\.\d+)
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
