@@ -24,7 +24,7 @@
 #   package information
 %define       V_caddy_opkg  0.10.3
 %define       V_caddy_base  0.10.3
-%define       V_caddy_snap  20170604
+%define       V_caddy_snap  20170615
 
 #   package information
 Name:         caddy
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_caddy_opkg}
-Release:      20170604
+Release:      20170615
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/caddy/caddy-%{V_caddy_snap}.tar.xz
