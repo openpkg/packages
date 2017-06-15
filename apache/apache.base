@@ -241,10 +241,13 @@ DefaultType             text/plain
 <IfModule mime_module>
     TypesConfig         @l_prefix@/etc/apache/mime.types
     AddType             application/x-compress .Z
-    AddType             application/x-gzip     .gz .tgz
+    AddType             application/x-gzip     .gz  .tgz
+    AddType             application/x-bzip2    .bz2 .tbz2
+    AddType             application/x-xz       .xz  .txz
     AddType             application/x-tar      .tar
-    AddEncoding         x-compress   Z
-    AddEncoding         x-gzip       gz tgz
+    AddEncoding         compress     Z
+    AddEncoding         gzip         gz tgz
+    AddEncoding         br           br tbr
     AddLanguage         da           .dk
     AddLanguage         nl           .nl
     AddLanguage         en           .en
