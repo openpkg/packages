@@ -1,0 +1,16 @@
+##
+##  linkerd.yaml -- LinkerD Configuration
+##
+
+namers:
+    -   kind: io.l5d.fs
+        rootDir: @l_prefix@/etc/linkerd/disco
+
+routers:
+    -   protocol: http
+        servers:
+        -   ip: 0.0.0.0
+            port: 4140
+        dtab: |
+            /svc => /#/io.l5d.fs
+
