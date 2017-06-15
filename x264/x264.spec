@@ -44,7 +44,7 @@ Source1:      x264.1
 Patch0:       x264.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, yasm, make
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, nasm >= 2.13, make
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
