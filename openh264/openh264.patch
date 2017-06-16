@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2015-10-20 03:49:05.000000000 +0200
-+++ Makefile	2016-05-29 16:47:12.263950168 +0200
-@@ -205,12 +205,7 @@
+--- Makefile.orig	2017-06-16 06:20:14.000000000 +0200
++++ Makefile	2017-06-16 08:53:32.898076000 +0200
+@@ -218,12 +218,7 @@
  
  libraries: $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX)
  
@@ -10,12 +10,12 @@ Index: Makefile
 -libraries: $(LIBPREFIX)$(PROJECT_NAME).$(SHAREDLIBSUFFIX)
 -endif
 -
--LIBRARIES += $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX) $(LIBPREFIX)$(PROJECT_NAME).$(SHAREDLIBSUFFIXVER)
+-LIBRARIES += $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX) $(LIBPREFIX)$(PROJECT_NAME).$(SHAREDLIBSUFFIXFULLVER)
 +LIBRARIES += $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX)
  
  $(LIBPREFIX)$(PROJECT_NAME).$(LIBSUFFIX): $(ENCODER_OBJS) $(DECODER_OBJS) $(PROCESSING_OBJS) $(COMMON_OBJS)
  	$(QUIET)rm -f $@
-@@ -273,7 +268,7 @@
+@@ -312,7 +307,7 @@
  	install -m 644 $(EXTRA_LIBRARY) $(DESTDIR)$(PREFIX)/$(LIBDIR_NAME)
  endif
  
@@ -25,8 +25,8 @@ Index: Makefile
  
  ifneq ($(HAVE_GTEST),Yes)
 Index: codec/common/generate_version.sh
---- codec/common/generate_version.sh.orig	2015-10-20 03:49:05.000000000 +0200
-+++ codec/common/generate_version.sh	2016-05-29 16:45:46.131474671 +0200
+--- codec/common/generate_version.sh.orig	2017-06-16 06:20:14.000000000 +0200
++++ codec/common/generate_version.sh	2017-06-16 08:52:20.709399000 +0200
 @@ -1,19 +1,6 @@
  #!/bin/bash
 -git rev-list HEAD | sort > config.git-hash
