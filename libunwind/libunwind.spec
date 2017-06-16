@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.2rc1
-%define       V_dist  1.2-rc1
+%define       V_opkg  1.2.1
+%define       V_dist  1.2.1
 
 #   package information
 Name:         libunwind
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20160229
+Release:      20170616
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/libunwind/libunwind-%{V_dist}.tar.gz
+Patch0:       libunwind.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -62,6 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n libunwind-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
