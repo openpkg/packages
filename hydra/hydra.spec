@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_hydra_opkg 0.9.6
-%define       V_hydra_base 0.9.6
+%define       V_hydra_opkg 0.9.7
+%define       V_hydra_base 0.9.7
 %define       V_hydra_snap 20170616
 
 #   package information
