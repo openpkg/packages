@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_valgrind            3.12.0
+%define       V_valgrind            3.13.0
 %define       V_valgrind_bsd        3.10.1.20160113
 %define       V_valgrind_bsd_subdir ce1acb28953f
 
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Debugging
 License:      Development
 Version:      %{V_valgrind}
-Release:      20161023
+Release:      20170616
 
 #   list of sources
-Source0:      http://www.valgrind.org/downloads/valgrind-%{V_valgrind}.tar.bz2
+Source0:      ftp://sourceware.org/pub/valgrind/valgrind-%{V_valgrind}.tar.bz2
 Source1:      http://mirror.shatow.net/freebsd/valgrind/valgrind-freebsd-%{V_valgrind_bsd}.tar.gz
 
 #   build information
