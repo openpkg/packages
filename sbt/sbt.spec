@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.0.0m6
+%define       V_dist 1.0.0-M6
+
 #   package information
 Name:         sbt
 Summary:      Simple Build Tool
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      0.13.15
-Release:      20170410
+Version:      %{V_opkg}
+Release:      20170616
 
 #   list of sources
-Source0:      https://dl.bintray.com/sbt/native-packages/sbt/%{version}/sbt-%{version}.tgz
+Source0:      https://github.com/sbt/sbt/releases/download/v%{V_dist}/sbt-%{V_dist}.tgz
 Source1:      sbt.sh
 
 #   build information
@@ -48,7 +52,7 @@ PreReq:       java, JAVA-JDK
 
 %track
     prog sbt = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/sbt/sbt/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
