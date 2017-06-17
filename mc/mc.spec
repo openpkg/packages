@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.8.18
-Release:      20170416
+Version:      4.8.19
+Release:      20170617
 
 #   list of sources
 Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
+Patch0:       mc.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -58,11 +59,16 @@ PreReq:       ncurses, glib, pcre, gettext
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e "s;missing-parameter-type;unused-variable;" \
+        -e "s;but-set-variable;variable;" \
+        configure
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
-    CPPFLAGS="%{l_cppflags ncurses}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags ncurses .}" \
+    CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lpcre -lintl" \
     ./configure \
