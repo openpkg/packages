@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      3.2.1
-Release:      20170215
+Version:      3.2.2
+Release:      20170617
 
 #   list of sources
 Source0:      https://www.openinfosecfoundation.org/download/suricata-%{version}.tar.gz
@@ -58,8 +58,8 @@ PreReq:       pcre, yaml, libpcap, libiconv, zlib, lua, jansson, libhtp
 %track
     prog suricata = {
         version   = %{version}
-        url       = https://suricata-ids.org/
-        regex     = suricata-(__VER__)\.tar\.gz
+        url       = https://suricata-ids.org/download/
+        regex     = suricata-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
