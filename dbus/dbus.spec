@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        RPC
 License:      AFL/GPL
-Version:      1.11.10
-Release:      20170217
+Version:      1.11.12
+Release:      20170617
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
@@ -88,12 +88,9 @@ PreReq:       expat
         --disable-checks \
         --disable-xml-docs \
         --disable-doxygen-docs \
-        --disable-gcov \
         --disable-abstract-sockets \
         --disable-selinux \
-        --disable-dnotify \
         --disable-shared \
-        --with-xml=expat \
         --with-session-socket-dir=%{l_prefix}/var/dbus/run \
         --with-system-pid-file=%{l_prefix}/var/dbus/run/dbus.pid \
         --with-system-socket=%{l_prefix}/var/dbus/run/dbus.socket \
@@ -109,6 +106,7 @@ PreReq:       expat
 
     #   strip down package
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \

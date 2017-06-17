@@ -1,7 +1,19 @@
+Index: Makefile.in
+--- Makefile.in.orig	2017-04-07 17:00:34.000000000 +0200
++++ Makefile.in	2017-06-17 12:28:14.894817000 +0200
+@@ -497,7 +497,7 @@
+ top_build_prefix = @top_build_prefix@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-SUBDIRS = dbus bus tools test doc
++SUBDIRS = dbus bus tools doc
+ pkgconfigdir = $(libdir)/pkgconfig
+ pkgconfig_DATA = dbus-1.pc
+ cmakeconfigdir = $(libdir)/cmake/DBus1
 Index: dbus/dbus-internals.c
---- dbus/dbus-internals.c.orig	2016-02-28 20:29:36.962607000 +0100
-+++ dbus/dbus-internals.c	2016-02-28 20:30:20.122536200 +0100
-@@ -675,6 +675,14 @@
+--- dbus/dbus-internals.c.orig	2017-02-13 15:48:28.000000000 +0100
++++ dbus/dbus-internals.c	2017-06-17 11:41:44.135691000 +0200
+@@ -689,6 +689,14 @@
        return FALSE;
      }
  
@@ -17,9 +29,9 @@ Index: dbus/dbus-internals.c
  }
  
 Index: dbus/dbus-sysdeps-util-unix.c
---- dbus/dbus-sysdeps-util-unix.c.orig	2015-12-02 19:51:27.000000000 +0100
-+++ dbus/dbus-sysdeps-util-unix.c	2016-02-28 20:29:36.962607424 +0100
-@@ -34,6 +34,7 @@
+--- dbus/dbus-sysdeps-util-unix.c.orig	2017-02-22 12:04:17.000000000 +0100
++++ dbus/dbus-sysdeps-util-unix.c	2017-06-17 11:41:44.135996000 +0200
+@@ -35,6 +35,7 @@
  #include "dbus-test.h"
  
  #include <sys/types.h>
