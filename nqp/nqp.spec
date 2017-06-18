@@ -49,8 +49,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  moarvm >= 2016.10
-PreReq:       moarvm >= 2016.10
+BuildPreReq:  moarvm >= 2017.06
+PreReq:       moarvm >= 2017.06
 %if "%{with_parrot}" == "yes"
 BuildPreReq:  parrot
 PreReq:       parrot
