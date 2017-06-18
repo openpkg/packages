@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  0643
+%define       V_pl  0646
 
 #   package information
 Name:         vim
@@ -697,6 +697,9 @@ Patch740:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0640
 Patch741:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0641
 Patch742:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0642
 Patch743:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0643
+Patch744:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0644
+Patch745:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0645
+Patch746:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0646
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
