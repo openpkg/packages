@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         8
 %define       V_comp         8
-%define       V_snap         20170604
+%define       V_snap         20170618
 
 #   package information
 Name:         gcc8
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20170610
+Release:      20170619
 
 #   package options
 %option       with_binutils  yes
@@ -212,6 +212,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
         --with-local-prefix=%{l_prefix}/lib/gcc%{V_comp} \
         --enable-languages="${l_enable_languages}" \
         --enable-threads="${l_enable_threads}" \
+        --disable-werror \
         --disable-maintainer-mode \
         --disable-shared \
         --disable-nls \
