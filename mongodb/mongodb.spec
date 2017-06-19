@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      AGPL
-Version:      3.4.0
-Release:      20161201
+Version:      3.4.5
+Release:      20170619
 
 #   package options
 %option       with_ssl  no
@@ -92,13 +92,18 @@ PreReq:       openssl, x509
         src/mongo/shell/utils.js
 
     #   build program
+    %{l_shtool} mkdir -f -p -m 755 \
+        `pwd`/scons-cache
     TERM=vt100 \
     scons \
+        -Q -j 4 \
         --prefix=%{l_prefix} \
+        --cache-dir=`pwd`/scons-cache \
         --release \
         --allocator=system \
         --use-system-pcre \
         --use-system-snappy \
+        --disable-warnings-as-errors \
         --dbg=off \
         --opt=on \
 %if "%{with_ssl}" == "yes"
@@ -107,7 +112,7 @@ PreReq:       openssl, x509
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         CXX="%{l_cxx}" \
-        CXXFLAGS="%{l_cxxflags -O} -std=c++11" \
+        CXXFLAGS="%{l_cxxflags -O} -std=c++14" \
         CPPDEFINES="-D_GLIBCXX_USE_C99" \
         CPPPATH=%{l_prefix}/include \
         LINKFLAGS="%{l_ldflags}" \
@@ -119,14 +124,14 @@ PreReq:       openssl, x509
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        mongo mongobridge mongod mongoperf mongos mongosniff \
+        mongo mongobridge mongod mongoperf mongos \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install manual pages
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 644 \
-        debian/mongo.1 debian/mongod.1 debian/mongoperf.1 debian/mongos.1 debian/mongosniff.1 \
+        debian/mongo.1 debian/mongod.1 debian/mongoperf.1 debian/mongos.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install default configuration
