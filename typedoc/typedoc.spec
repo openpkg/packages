@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    %{l_prefix}/bin/node-openpkg squeeze
+    #   %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
