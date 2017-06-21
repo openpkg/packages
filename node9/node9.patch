@@ -117,28 +117,6 @@ Index: deps/v8/src/log-utils.cc
  #include "src/log-utils.h"
  
  #include "src/assert-scope.h"
-Index: deps/v8/src/log-utils.h
---- deps/v8/src/log-utils.h.orig	2017-06-08 20:18:54.000000000 +0200
-+++ deps/v8/src/log-utils.h	2017-06-09 19:23:47.813601000 +0200
-@@ -9,6 +9,7 @@
- 
- #include <cstdarg>
- 
-+#include <stdarg.h>
- #include "src/allocation.h"
- #include "src/base/compiler-specific.h"
- #include "src/base/platform/mutex.h"
-Index: deps/v8/src/runtime/runtime-i18n.cc
---- deps/v8/src/runtime/runtime-i18n.cc.orig	2017-06-08 20:18:56.000000000 +0200
-+++ deps/v8/src/runtime/runtime-i18n.cc	2017-06-09 19:23:47.813843000 +0200
-@@ -43,6 +43,7 @@
- #include "unicode/unum.h"
- #include "unicode/ustring.h"
- #include "unicode/uversion.h"
-+#include "unicode/ustring.h"
- 
- 
- namespace v8 {
 Index: deps/v8/src/v8.gyp
 --- deps/v8/src/v8.gyp.orig	2017-06-08 20:18:56.000000000 +0200
 +++ deps/v8/src/v8.gyp	2017-06-09 19:23:47.814230000 +0200
