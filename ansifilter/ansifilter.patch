@@ -1,18 +1,18 @@
 Index: src/makefile
---- src/makefile.orig	2016-09-14 22:27:26.000000000 +0200
-+++ src/makefile	2016-09-25 11:13:45.239465637 +0200
+--- src/makefile.orig	2017-06-21 15:09:04.685214000 +0200
++++ src/makefile	2017-06-21 15:10:10.653734000 +0200
 @@ -6,7 +6,7 @@
  CC=g++
  
  # Added -std=c++11 because of auto_ptr to unique_ptr transition
--CFLAGS= -c -Wall -O2 -DNDEBUG -std=c++11
-+CFLAGS= -c -O2 -DNDEBUG -std=c++11
+-CXXFLAGS= -Wall -O2 -DNDEBUG -std=c++11
++CXXFLAGS= -O2 -DNDEBUG -std=c++11
  
  LDFLAGS=
  
 Index: src/rtfgenerator.cpp
---- src/rtfgenerator.cpp.orig	2016-09-24 21:31:10.000000000 +0200
-+++ src/rtfgenerator.cpp	2016-09-25 11:15:02.140144005 +0200
+--- src/rtfgenerator.cpp.orig	2017-06-21 10:11:20.000000000 +0200
++++ src/rtfgenerator.cpp	2017-06-21 15:09:04.685506000 +0200
 @@ -29,6 +29,14 @@
  #include "rtfgenerator.h"
  #include "stylecolour.h"
