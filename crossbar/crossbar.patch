@@ -1,7 +1,7 @@
 Index: requirements-min.txt
---- requirements-min.txt.orig	2017-02-25 15:31:05.000000000 +0100
-+++ requirements-min.txt	2017-02-25 23:39:25.431989000 +0100
-@@ -10,7 +10,6 @@
+--- requirements-min.txt.orig	2017-06-24 19:32:54.000000000 +0200
++++ requirements-min.txt	2017-06-24 23:30:12.149491000 +0200
+@@ -13,7 +13,6 @@
  Pygments>=2.1.3
  PyYAML>=3.12
  shutilwhich>=1.1.0
@@ -10,14 +10,14 @@ Index: requirements-min.txt
  lmdb>=0.89
  u-msgpack-python>=2.2
 Index: requirements.txt
---- requirements.txt.orig	2017-02-25 23:39:25.432266000 +0100
-+++ requirements.txt	2017-02-25 23:39:41.083092000 +0100
-@@ -243,8 +243,6 @@
- requests==2.13.0 \
-     --hash=sha256:1a720e8862a41aa22e339373b526f508ef0c8988baf48b84d3fc891a8e237efb \
-     --hash=sha256:5722cd09762faa01276230270ff16af7acf7c5c45d623868d9ba116f15791ce8
+--- requirements.txt.orig	2017-06-24 23:30:12.150388000 +0200
++++ requirements.txt	2017-06-24 23:31:26.625230000 +0200
+@@ -262,8 +262,6 @@
+ requests==2.18.1 \
+     --hash=sha256:6afd3371c1f4c1970497cdcace5c5ecbbe58267bf05ca1abd93d99d170803ab7 \
+     --hash=sha256:c6f3bdf4a4323ac7b45d01e04a6f6c20e32a052cd04de81e05103abc049ad9b9
 -sdnotify==0.3.1 \
 -    --hash=sha256:e69220d4f6cbb02130f43f929350a80cf51033fde47dcb056fbda71e2dff2d5a
- service_identity==16.0.0 \
-     --hash=sha256:5c63e1532135f7171cb33e8b2f31c758c3ce0654e6eb198573e23d01128678d4 \
-     --hash=sha256:0630e222f59f91f3db498be46b1d879ff220955d7bbad719a5cb9ad14e3c3036
+ service_identity==17.0.0 \
+     --hash=sha256:0e76f3c042cc0f5c7e6da002cf646f59dc4023962d1d1166343ce53bdad39e17 \
+     --hash=sha256:4001fbb3da19e0df22c47a06d29681a398473af4aa9d745eca525b3b2c2302ab
