@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      1.3.1
-Release:      20160407
+Version:      2.1.0
+Release:      20170624
 
 #   list of sources
 Source0:      https://github.com/ColinH/PEGTL/archive/%{version}.tar.gz
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include
-    cp -rp pegtl.hh pegtl $RPM_BUILD_ROOT%{l_prefix}/include/
+    cp -rp include/tao/* $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
