@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      3.7.0
-Release:      20161225
+Version:      3.7.1
+Release:      20170625
 
 #   list of sources
 Source0:      http://www.netlib.org/lapack/lapack-%{version}.tgz
