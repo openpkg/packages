@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg             2.4.0
-%define       V_typescript       2.4.0
+%define       V_opkg             2.4.1
+%define       V_typescript       2.4.1
 %define       V_typescript_snap  20170627
 
 #   package information
