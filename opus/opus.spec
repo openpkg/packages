@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      BSD
-Version:      1.2
-Release:      20170620
+Version:      1.2.1
+Release:      20170627
 
 #   list of sources
-Source0:      http://downloads.xiph.org/releases/opus/opus-%{version}.tar.gz
+Source0:      https://archive.mozilla.org/pub/opus/opus-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
