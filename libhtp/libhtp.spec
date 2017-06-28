@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      0.5.24
-Release:      20170607
+Version:      0.5.25
+Release:      20170628
 
 #   list of sources
 Source0:      https://github.com/OISF/libhtp/archive/%{version}.tar.gz
