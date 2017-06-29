@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typography
 License:      Apache
-Version:      0.8.3
+Version:      0.8.4
 Release:      20170629
 
 #   list of sources
