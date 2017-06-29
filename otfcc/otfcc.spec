@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typography
 License:      Apache
-Version:      0.8.1
-Release:      20170624
+Version:      0.8.3
+Release:      20170629
 
 #   list of sources
 Source0:      https://github.com/caryll/otfcc/archive/v%{version}.tar.gz
