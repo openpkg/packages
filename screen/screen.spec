@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Terminal
 License:      GPL
-Version:      4.5.1
-Release:      20170225
+Version:      4.6.0
+Release:      20170629
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/screen/screen-%{version}.tar.gz
