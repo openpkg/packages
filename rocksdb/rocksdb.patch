@@ -1,11 +1,13 @@
 Index: Makefile
---- Makefile.orig	2017-02-03 01:40:34.000000000 +0100
-+++ Makefile	2017-02-07 23:03:32.072686000 +0100
-@@ -154,13 +154,7 @@
+--- Makefile.orig	2017-06-30 00:26:52.000000000 +0200
++++ Makefile	2017-06-30 09:45:49.850241000 +0200
+@@ -155,15 +155,7 @@
  $(foreach path, $(missing_make_config_paths), \
  	$(warning Warning: $(path) dont exist))
  
--ifneq ($(PLATFORM), IOS)
+-ifeq ($(PLATFORM), OS_AIX)
+-# no debug info
+-else ifneq ($(PLATFORM), IOS)
 -CFLAGS += -g
 -CXXFLAGS += -g
 -else
@@ -13,9 +15,9 @@ Index: Makefile
  OPT += -DNDEBUG
 -endif
  
- ifeq ($(PLATFORM), OS_SOLARIS)
- 	PLATFORM_CXXFLAGS += -D _GLIBCXX_USE_C99
-@@ -528,7 +522,7 @@
+ ifeq ($(PLATFORM), OS_AIX)
+ ARFLAGS = -X64 rs
+@@ -572,7 +564,7 @@
  	analyze tools tools_lib
  
  
@@ -25,9 +27,9 @@ Index: Makefile
  static_lib: $(LIBRARY)
  
 Index: build_tools/build_detect_platform
---- build_tools/build_detect_platform.orig	2017-02-03 01:40:34.000000000 +0100
-+++ build_tools/build_detect_platform	2017-02-07 23:03:32.072879000 +0100
-@@ -239,89 +239,6 @@
+--- build_tools/build_detect_platform.orig	2017-06-30 00:26:52.000000000 +0200
++++ build_tools/build_detect_platform	2017-06-30 09:44:49.443925000 +0200
+@@ -246,89 +246,6 @@
        fi
      fi
  
@@ -117,62 +119,11 @@ Index: build_tools/build_detect_platform
      # Test whether malloc_usable_size is available
      $CXX $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
        #include <malloc.h>
-Index: port/port_posix.h
---- port/port_posix.h.orig	2017-02-03 01:40:34.000000000 +0100
-+++ port/port_posix.h	2017-02-07 23:03:32.073166000 +0100
-@@ -27,7 +27,7 @@
-     #define PLATFORM_IS_LITTLE_ENDIAN \
-         (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
-   #endif
--#elif defined(OS_SOLARIS)
-+#elif defined(OS_SOLARIS) || defined(__sun)
-   #include <sys/isa_defs.h>
-   #ifdef _LITTLE_ENDIAN
-     #define PLATFORM_IS_LITTLE_ENDIAN true
-@@ -35,7 +35,7 @@
-     #define PLATFORM_IS_LITTLE_ENDIAN false
-   #endif
- #elif defined(OS_FREEBSD) || defined(OS_OPENBSD) || defined(OS_NETBSD) || \
--    defined(OS_DRAGONFLYBSD) || defined(OS_ANDROID)
-+    defined(OS_DRAGONFLYBSD) || defined(OS_ANDROID) || defined(__FreeBSD__)
-   #include <sys/endian.h>
-   #include <sys/types.h>
-   #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
-Index: tools/ldb_cmd.cc
---- tools/ldb_cmd.cc.orig	2017-02-03 01:40:34.000000000 +0100
-+++ tools/ldb_cmd.cc	2017-02-07 23:03:32.073571000 +0100
-@@ -423,7 +423,7 @@
-       option_map_.find(option);
-   if (itr != option_map_.end()) {
-     try {
--#if defined(CYGWIN)
-+#if 1
-       value = strtol(itr->second.c_str(), 0, 10);
- #else
-       value = std::stoi(itr->second);
-@@ -1299,7 +1299,7 @@
-   itr = options.find(ARG_MAX_KEYS);
-   if (itr != options.end()) {
-     try {
--#if defined(CYGWIN)
-+#if 1
-       max_keys_ = strtol(itr->second.c_str(), 0, 10);
- #else
-       max_keys_ = std::stoi(itr->second);
-@@ -2212,7 +2212,7 @@
-   itr = options.find(ARG_MAX_KEYS);
-   if (itr != options.end()) {
-     try {
--#if defined(CYGWIN)
-+#if 1
-       max_keys_scanned_ = strtol(itr->second.c_str(), 0, 10);
- #else
-       max_keys_scanned_ = std::stoi(itr->second);
 Index: env/env_posix.cc
---- env/env_posix.cc.orig	2017-02-03 01:40:34.000000000 +0100
-+++ env/env_posix.cc	2017-02-07 23:03:32.073777000 +0100
-@@ -53,6 +53,11 @@
- #include "util/thread_status_updater.h"
+--- env/env_posix.cc.orig	2017-06-30 00:26:52.000000000 +0200
++++ env/env_posix.cc	2017-06-30 09:44:49.444704000 +0200
+@@ -57,6 +57,11 @@
+ #include "util/thread_local.h"
  #include "util/threadpool_imp.h"
  
 +#if defined(OS_FREEBSD) || defined(__FreeBSD__)
@@ -183,10 +134,61 @@ Index: env/env_posix.cc
  #if !defined(TMPFS_MAGIC)
  #define TMPFS_MAGIC 0x01021994
  #endif
-Index: util/string_util.cc.cc
---- util/string_util.cc.orig	2017-02-03 01:40:34.000000000 +0100
-+++ util/string_util.cc	2017-02-07 23:03:32.074061000 +0100
-@@ -259,7 +259,7 @@
+Index: port/port_posix.h
+--- port/port_posix.h.orig	2017-06-30 00:26:52.000000000 +0200
++++ port/port_posix.h	2017-06-30 09:44:49.444070000 +0200
+@@ -30,7 +30,7 @@
+     #define PLATFORM_IS_LITTLE_ENDIAN \
+         (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
+   #endif
+-#elif defined(OS_SOLARIS)
++#elif defined(OS_SOLARIS) || defined(__sun)
+   #include <sys/isa_defs.h>
+   #ifdef _LITTLE_ENDIAN
+     #define PLATFORM_IS_LITTLE_ENDIAN true
+@@ -44,7 +44,7 @@
+   #define PLATFORM_IS_LITTLE_ENDIAN (BYTE_ORDER == LITTLE_ENDIAN)
+   #include <alloca.h>
+ #elif defined(OS_FREEBSD) || defined(OS_OPENBSD) || defined(OS_NETBSD) || \
+-    defined(OS_DRAGONFLYBSD) || defined(OS_ANDROID)
++    defined(OS_DRAGONFLYBSD) || defined(OS_ANDROID) || defined(__FreeBSD__)
+   #include <sys/endian.h>
+   #include <sys/types.h>
+   #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
+Index: tools/ldb_cmd.cc
+--- tools/ldb_cmd.cc.orig	2017-06-30 00:26:52.000000000 +0200
++++ tools/ldb_cmd.cc	2017-06-30 09:44:49.444479000 +0200
+@@ -465,7 +465,7 @@
+       option_map_.find(option);
+   if (itr != option_map_.end()) {
+     try {
+-#if defined(CYGWIN)
++#if 1
+       value = strtol(itr->second.c_str(), 0, 10);
+ #else
+       value = std::stoi(itr->second);
+@@ -1317,7 +1317,7 @@
+   itr = options.find(ARG_MAX_KEYS);
+   if (itr != options.end()) {
+     try {
+-#if defined(CYGWIN)
++#if 1
+       max_keys_ = strtol(itr->second.c_str(), 0, 10);
+ #else
+       max_keys_ = std::stoi(itr->second);
+@@ -2231,7 +2231,7 @@
+   itr = options.find(ARG_MAX_KEYS);
+   if (itr != options.end()) {
+     try {
+-#if defined(CYGWIN)
++#if 1
+       max_keys_scanned_ = strtol(itr->second.c_str(), 0, 10);
+ #else
+       max_keys_scanned_ = std::stoi(itr->second);
+Index: util/string_util.cc
+--- util/string_util.cc.orig	2017-06-30 00:26:52.000000000 +0200
++++ util/string_util.cc	2017-06-30 09:44:49.444866000 +0200
+@@ -282,7 +282,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
    size_t endchar;
@@ -195,7 +197,7 @@ Index: util/string_util.cc.cc
    uint64_t num = std::stoull(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -377,7 +377,7 @@
+@@ -307,7 +307,7 @@
  
  int ParseInt(const std::string& value) {
    size_t endchar;
@@ -204,7 +206,7 @@ Index: util/string_util.cc.cc
    int num = std::stoi(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -415,7 +415,7 @@
+@@ -329,7 +329,7 @@
  }
  
  double ParseDouble(const std::string& value) {
@@ -214,9 +216,9 @@ Index: util/string_util.cc.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: util/transaction_test_util.cc
---- util/transaction_test_util.cc.orig	2017-02-03 01:40:34.000000000 +0100
-+++ util/transaction_test_util.cc	2017-02-07 23:03:32.074203000 +0100
-@@ -94,7 +94,7 @@
+--- util/transaction_test_util.cc.orig	2017-06-30 00:26:52.000000000 +0200
++++ util/transaction_test_util.cc	2017-06-30 09:44:49.445018000 +0200
+@@ -95,7 +95,7 @@
  
      if (s.ok()) {
        // Found key, parse its value
@@ -225,7 +227,7 @@ Index: util/transaction_test_util.cc
  
        if (int_value == 0 || int_value == ULONG_MAX) {
          unexpected_error = true;
-@@ -205,7 +205,7 @@
+@@ -213,7 +213,7 @@
        }
  
        Slice value = iter->value();
@@ -235,10 +237,10 @@ Index: util/transaction_test_util.cc
          fprintf(stderr, "Iter returned unexpected value: %s\n",
                  value.ToString().c_str());
 Index: utilities/persistent_cache/block_cache_tier_file.h
---- utilities/persistent_cache/block_cache_tier_file.h.orig	2017-02-03 01:40:34.000000000 +0100
-+++ utilities/persistent_cache/block_cache_tier_file.h	2017-02-07 23:03:32.074378000 +0100
-@@ -23,6 +23,14 @@
- #include "util/crc32c.h"
+--- utilities/persistent_cache/block_cache_tier_file.h.orig	2017-06-30 00:26:52.000000000 +0200
++++ utilities/persistent_cache/block_cache_tier_file.h	2017-06-30 09:44:49.445182000 +0200
+@@ -26,6 +26,14 @@
+ #include "util/file_reader_writer.h"
  #include "util/mutexlock.h"
  
 +#include <sstream>
@@ -252,7 +254,7 @@ Index: utilities/persistent_cache/block_cache_tier_file.h
  // The io code path of persistent cache uses pipelined architecture
  //
  // client -> In Queue <-- BlockCacheTier --> Out Queue <-- Writer <--> Kernel
-@@ -115,7 +123,7 @@
+@@ -118,7 +126,7 @@
  
    // get file path
    std::string Path() const {
@@ -262,11 +264,11 @@ Index: utilities/persistent_cache/block_cache_tier_file.h
    // get cache ID
    uint32_t cacheid() const { return cache_id_; }
 Index: utilities/simulator_cache/sim_cache.cc
---- utilities/simulator_cache/sim_cache.cc.orig	2017-02-03 01:40:34.000000000 +0100
-+++ utilities/simulator_cache/sim_cache.cc	2017-02-07 23:04:08.285936000 +0100
-@@ -8,6 +8,14 @@
+--- utilities/simulator_cache/sim_cache.cc.orig	2017-06-30 00:26:52.000000000 +0200
++++ utilities/simulator_cache/sim_cache.cc	2017-06-30 09:44:49.445337000 +0200
+@@ -10,6 +10,14 @@
+ #include "monitoring/statistics.h"
  #include "port/port.h"
- #include "util/statistics.h"
  
 +#include <sstream>
 +
@@ -279,7 +281,7 @@ Index: utilities/simulator_cache/sim_cache.cc
  namespace rocksdb {
  
  namespace {
-@@ -136,8 +144,8 @@
+@@ -140,8 +148,8 @@
  
    virtual std::string ToString() const override {
      std::string res;
