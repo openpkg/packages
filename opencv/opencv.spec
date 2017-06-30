@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 3.3.0
+%define       V_dist 3.3.0-rc
+
 #   package information
 Name:         opencv
 Summary:      Computer Vision Library
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      3.2.0
-Release:      20161228
+Version:      %{V_opkg}
+Release:      20170630
 
 #   list of sources
-Source0:      https://github.com/Itseez/opencv/archive/%{version}.tar.gz
+Source0:      https://github.com/Itseez/opencv/archive/%{V_dist}.tar.gz
 Patch0:       opencv.patch
 
 #   build information
@@ -65,13 +69,13 @@ Provides:     OPENCV
 
 %track
     prog opencv = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/Itseez/opencv/releases
         regex     = (__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n opencv-%{V_dist}
     %patch -p0
 
 %build

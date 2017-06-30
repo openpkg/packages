@@ -1,7 +1,7 @@
 Index: cmake/OpenCVCompilerOptions.cmake
---- cmake/OpenCVCompilerOptions.cmake.orig	2016-12-23 13:54:44.000000000 +0100
-+++ cmake/OpenCVCompilerOptions.cmake	2016-12-28 19:31:44.567157000 +0100
-@@ -107,22 +107,6 @@
+--- cmake/OpenCVCompilerOptions.cmake.orig	2017-06-30 18:49:42.000000000 +0200
++++ cmake/OpenCVCompilerOptions.cmake	2017-06-30 19:45:18.445478000 +0200
+@@ -111,24 +111,6 @@
  
  if(CMAKE_COMPILER_IS_GNUCXX)
    # High level of warnings.
@@ -21,10 +21,12 @@ Index: cmake/OpenCVCompilerOptions.cmake
 -  add_extra_compiler_option(-Wpointer-arith)
 -  add_extra_compiler_option(-Wshadow)
 -  add_extra_compiler_option(-Wsign-promo)
+-  add_extra_compiler_option(-Wuninitialized)
+-  add_extra_compiler_option(-Winit-self)
  
    if(ENABLE_NOISY_WARNINGS)
      add_extra_compiler_option(-Wcast-align)
-@@ -130,7 +114,6 @@
+@@ -136,7 +118,6 @@
    else()
      add_extra_compiler_option(-Wno-narrowing)
      add_extra_compiler_option(-Wno-delete-non-virtual-dtor)
@@ -32,3 +34,15 @@ Index: cmake/OpenCVCompilerOptions.cmake
      add_extra_compiler_option(-Wno-comment)
    endif()
    add_extra_compiler_option(-fdiagnostics-show-option)
+Index: modules/dnn/src/torch/THGeneral.cpp
+--- modules/dnn/src/torch/THGeneral.cpp.orig	2017-06-30 18:49:42.000000000 +0200
++++ modules/dnn/src/torch/THGeneral.cpp	2017-06-30 20:13:13.717669000 +0200
+@@ -3,7 +3,7 @@
+ 
+ #if defined(TH_DISABLE_HEAP_TRACKING)
+ #elif (defined(__unix) || defined(_WIN32))
+-#include <malloc.h>
++#include <stdlib.h>
+ #elif defined(__APPLE__)
+ #include <malloc/malloc.h>
+ #endif
