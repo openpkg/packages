@@ -1,7 +1,7 @@
 Index: src/include/pv-internal.h
---- src/include/pv-internal.h.orig	2015-03-15 01:18:03.000000000 +0100
-+++ src/include/pv-internal.h	2015-05-16 09:31:36.785282485 +0200
-@@ -212,8 +212,8 @@
+--- src/include/pv-internal.h.orig	2015-10-11 00:53:50.000000000 +0200
++++ src/include/pv-internal.h	2017-07-01 23:49:14.133954000 +0200
+@@ -216,8 +216,8 @@
  	char file_fd[4096];		 /* path to /proc fd symlink  */
  	char file_fdpath[4096];		 /* path to file that was opened */
  	char display_name[512];		 /* name to show on progress bar */
@@ -13,8 +13,8 @@ Index: src/include/pv-internal.h
  	long long position;		 /* position last seen at */
  	struct timeval start_time;	 /* time we started watching the fd */
 Index: src/pv/file.c
---- src/pv/file.c.orig	2015-03-15 01:37:18.000000000 +0100
-+++ src/pv/file.c	2015-05-16 09:32:03.135175418 +0200
+--- src/pv/file.c.orig	2017-06-30 23:21:49.000000000 +0200
++++ src/pv/file.c	2017-07-01 23:49:14.134163000 +0200
 @@ -31,7 +31,7 @@
  unsigned long long pv_calc_total_size(pvstate_t state)
  {
@@ -151,8 +151,8 @@ Index: src/pv/file.c
  			 _("failed to stat output file"), strerror(errno));
  		close(fd);
 Index: src/pv/loop.c
---- src/pv/loop.c.orig	2015-03-15 01:37:18.000000000 +0100
-+++ src/pv/loop.c	2015-05-16 09:31:36.785282485 +0200
+--- src/pv/loop.c.orig	2017-06-30 23:21:49.000000000 +0200
++++ src/pv/loop.c	2017-07-01 23:49:32.672649000 +0200
 @@ -53,7 +53,7 @@
  	struct timeval start_time, next_update, next_ratecheck, cur_time;
  	struct timeval init_time, next_remotecheck;
@@ -166,14 +166,14 @@ Index: src/pv/loop.c
  	 * Set target buffer size if the initial file's block size can be
  	 * read and we weren't given a target buffer size.
  	 */
--	if (0 == fstat64(fd, &sb)) {
-+	if (0 == fstat(fd, &sb)) {
+-	if ((0 == fstat64(fd, &sb)) && (0 == state->target_buffer_size)) {
++	if ((0 == fstat(fd, &sb)) && (0 == state->target_buffer_size)) {
  		unsigned long long sz;
  		sz = sb.st_blksize * 32;
  		if (sz > BUFFER_SIZE_MAX)
 Index: src/pv/watchpid.c
---- src/pv/watchpid.c.orig	2015-03-15 01:37:18.000000000 +0100
-+++ src/pv/watchpid.c	2015-05-16 09:31:36.795141489 +0200
+--- src/pv/watchpid.c.orig	2017-06-30 23:21:49.000000000 +0200
++++ src/pv/watchpid.c	2017-07-01 23:49:14.134648000 +0200
 @@ -69,8 +69,8 @@
  		return 2;
  	}
