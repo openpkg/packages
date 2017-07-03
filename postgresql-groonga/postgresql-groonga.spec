@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pgroonga_base 1.1.9
-%define       V_pgroonga_snap 20161130
+%define       V_pgroonga_base 1.2.3
+%define       V_pgroonga_snap 20170703
 
 #   package information
 Name:         postgresql-groonga
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      PostgreSQL
 Version:      %{V_pgroonga_base}
-Release:      20161130
+Release:      20170703
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pgroonga/pgroonga-%{V_pgroonga_snap}.tar.xz
@@ -73,6 +73,7 @@ PreReq:       postgresql, groonga
         CFLAGS="%{l_cflags -O} \$(COPT)" \
         CPPFLAGS="%{l_cppflags groonga .} -I`pwd`/vendor/xxHash" \
         LDFLAGS="%{l_ldflags}" \
+        -f pgroonga.mk \
         pgroonga.so
 
 %install
@@ -84,7 +85,7 @@ PreReq:       postgresql, groonga
         $RPM_BUILD_ROOT%{l_prefix}/lib/postgresql/
     %{l_shtool} install -c -m 644 \
         pgroonga.control \
-        pgroonga-*.sql \
+        data/pgroonga-*.sql \
         $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/extension/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
