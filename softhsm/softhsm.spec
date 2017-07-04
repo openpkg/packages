@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      MIT
-Version:      2.2.0
-Release:      20161206
+Version:      2.3.0
+Release:      20170704
 
 #   list of sources
 Source0:      http://www.opendnssec.org/files/source/softhsm-%{version}.tar.gz
