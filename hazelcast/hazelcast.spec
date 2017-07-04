@@ -31,13 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      3.8.2
-Release:      20170518
+Version:      3.8.3
+Release:      20170704
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hazelcast/hazelcast-%{version}.tar.gz
-Source1:      hazelcast.xml
-Source2:      rc.hazelcast
+Source1:      http://download.hazelcast.com/management-center/management-center-%{version}.tar.gz
+Source2:      hazelcast.xml
+Source3:      rc.hazelcast
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -60,6 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %prep
     %setup -q
+    %setup -q -T -D -a 1
 
 %build
 
@@ -95,7 +97,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
         lib/hazelcast-all-*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/hazelcast/hazelcast.jar
     %{l_shtool} install -c -m 644 \
-        mancenter/*.war \
+        management-center-*/*.war \
         $RPM_BUILD_ROOT%{l_prefix}/lib/hazelcast/hazelcast-mancenter.war
 
     #   install run-command script
