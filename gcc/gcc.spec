@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         6.3.0
+%define       V_full         6.4.0
 %define       V_comp         6
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20170505
+Release:      20170704
 
 #   package options
 %option       with_binutils  yes
@@ -51,7 +51,7 @@ Release:      20170505
 %option       with_multilib  no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.xz
 Patch0:       gcc.patch
 
 #   build information
