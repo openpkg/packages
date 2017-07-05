@@ -39,7 +39,7 @@ Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
 Patch0:       fontconfig.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, grep, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, grep, pkgconfig, gperf
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv, freetype, expat, libxml
 PreReq:       libiconv, freetype, expat, libxml
