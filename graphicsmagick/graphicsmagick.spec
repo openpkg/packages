@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.3
-%define       V_minor 25
+%define       V_minor 26
 %define       V_dist  %{V_major}.%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20161203
+Release:      20170705
 
 #   list of sources
 Source0:      ftp://ftp.graphicsmagick.org/pub/GraphicsMagick/%{V_major}/GraphicsMagick-%{V_dist}.tar.xz
