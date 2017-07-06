@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      1.2.0
-Release:      20170505
+Version:      1.3.0
+Release:      20170706
 
 #   list of sources
 Source0:      https://github.com/facebook/zstd/archive/v%{version}.zip
