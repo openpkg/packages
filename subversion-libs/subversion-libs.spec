@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.9.5
-%define       V_opkg      1.9.5
+%define       V_dist      1.9.6
+%define       V_opkg      1.9.6
 
 #   package information
 Name:         subversion-libs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20161224
+Release:      20170707
 
 #   package options
 %option       with_sasl     no
