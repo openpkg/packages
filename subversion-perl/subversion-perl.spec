@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.9.5
-%define       V_opkg      1.9.5
+%define       V_dist      1.9.6
+%define       V_opkg      1.9.6
 
 #   package information
 Name:         subversion-perl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20161129
+Release:      20170707
 
 #   list of sources
 Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
