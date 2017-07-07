@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      PHP
-Version:      5.6.30
-Release:      20170120
+Version:      5.6.31
+Release:      20170707
 
 #   package options
 %option       with_bc                   no
@@ -298,6 +298,10 @@ PreReq:       gmp
     libs=""
 %if "%{with_freetype}" == "yes"
     cppflags="%{l_cppflags freetype .} $cppflags"
+%endif
+%if "%{with_mysql}" == "yes" || "%{with_mysqlnd}" == "yes"
+    cflags="$cflags -pthread"
+    ldflags="$ldflags -lmysqlclient -lstdc++"
 %endif
 %if "%{with_gdbm}" == "yes"
     libs="$libs -lndbm -lgdbm"
