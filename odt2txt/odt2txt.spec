@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      0.5
-Release:      20150103
+Release:      20170708
 
 #   list of sources
 Source0:      https://github.com/dstosberg/odt2txt/archive/v%{version}.tar.gz
@@ -58,7 +58,7 @@ PreReq:       zlib, libiconv
     prog odt2txt = {
         version   = %{version}
         url       = https://github.com/dstosberg/odt2txt/releases
-        regex     = v(__VER__)
+        regex     = v(0\.\d+)
     }
 
 %prep
