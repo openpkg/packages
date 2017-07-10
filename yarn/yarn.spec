@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_yarn      0.27.5
+%define       V_yarn      0.28.1
 %define       V_yarn_snap 20170710
 
 #   package information
