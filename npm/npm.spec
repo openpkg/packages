@@ -23,9 +23,9 @@
 
 #   package version
 %define       V_npm     5.2.0
-%define       V_node8   8.1.3
-%define       V_node6   6.11.0
-%define       V_node4   4.8.3
+%define       V_node8   8.1.4
+%define       V_node6   6.11.1
+%define       V_node4   4.8.4
 %define       V_node0   0.12.18
 
 #   package information
