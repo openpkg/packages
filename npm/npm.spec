@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_npm     5.1.0
+%define       V_npm     5.2.0
 %define       V_node8   8.1.3
 %define       V_node6   6.11.0
 %define       V_node4   4.8.3
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20170706
+Release:      20170711
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -102,6 +102,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     %{l_shtool} subst \
         -e 's;/usr/bin/env node;%{l_prefix}/bin/node;g' \
         bin/npm-cli.js \
+        bin/npx-cli.js \
         scripts/index-build.js \
         node_modules/semver/bin/semver \
         node_modules/which/bin/which \
@@ -123,6 +124,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     ) >npm.sh
     %{l_shtool} install -c -m 755 \
         npm.sh $RPM_BUILD_ROOT%{l_prefix}/bin/npm
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/bin/node \\%{l_nil}"
+        echo "    --max-old-space-size=4096 \\%{l_nil}"
+        echo "    %{l_prefix}/lib/node/pkg/npm/bin/npx-cli.js \\%{l_nil}"
+        echo "    \${1+\"\$@\"}"
+    ) >npx.sh
+    %{l_shtool} install -c -m 755 \
+        npx.sh $RPM_BUILD_ROOT%{l_prefix}/bin/npx
 
     #   install node-gyp wrapper
     (   echo "#!/bin/sh"
