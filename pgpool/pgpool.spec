@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_openpkg   3.6.4
-%define       V_pgpool    3.6.4
+%define       V_openpkg   3.6.5
+%define       V_pgpool    3.6.5
 
 #   package information
 Name:         pgpool
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20170511
+Release:      20170711
 
 #   list of sources
 Source0:      http://www.pgpool.net/mediawiki/images/pgpool-II-%{V_pgpool}.tar.gz
