@@ -67,7 +67,7 @@ Provides:     node = %{version}
 %description
     Node.js (V9) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 5.8.283.41.
+    on Google V8 JavaScript virtual machine version 5.9.211.37.
 
 %track
     prog node9:base = {
