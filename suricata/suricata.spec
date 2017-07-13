@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      3.2.2
-Release:      20170617
+Version:      3.2.3
+Release:      20170713
 
 #   list of sources
 Source0:      https://www.openinfosecfoundation.org/download/suricata-%{version}.tar.gz
