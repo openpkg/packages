@@ -1,7 +1,7 @@
 Index: deps/Makefile
---- deps/Makefile.orig	2016-05-06 09:11:36.000000000 +0200
-+++ deps/Makefile	2016-05-07 09:14:04.771482635 +0200
-@@ -59,7 +59,7 @@
+--- deps/Makefile.orig	2017-07-14 13:28:42.000000000 +0200
++++ deps/Makefile	2017-07-14 17:32:58.111948000 +0200
+@@ -58,7 +58,7 @@
  	LUA_CFLAGS= -D__C99FEATURES__=1
  endif
  
@@ -10,9 +10,21 @@ Index: deps/Makefile
  LUA_LDFLAGS+= $(LDFLAGS)
  # lua's Makefile defines AR="ar rcu", which is unusual, and makes it more
  # challenging to cross-compile lua (and redis).  These defines make it easier
+Index: deps/hiredis/net.h
+--- deps/hiredis/net.h.orig	2017-07-14 13:28:42.000000000 +0200
++++ deps/hiredis/net.h	2017-07-14 17:35:36.171112000 +0200
+@@ -37,7 +37,7 @@
+ 
+ #include "hiredis.h"
+ 
+-#if defined(__sun)
++#if defined(__sun) || defined(__FreeBSD__)
+ #define AF_LOCAL AF_UNIX
+ #endif
+ 
 Index: deps/linenoise/Makefile
---- deps/linenoise/Makefile.orig	2016-05-06 09:11:36.000000000 +0200
-+++ deps/linenoise/Makefile	2016-05-07 09:14:18.911506087 +0200
+--- deps/linenoise/Makefile.orig	2017-07-14 13:28:42.000000000 +0200
++++ deps/linenoise/Makefile	2017-07-14 17:32:58.112076000 +0200
 @@ -1,6 +1,6 @@
  STD=
 -WARN= -Wall
@@ -23,22 +35,22 @@ Index: deps/linenoise/Makefile
  R_CFLAGS= $(STD) $(WARN) $(OPT) $(DEBUG) $(CFLAGS)
  R_LDFLAGS= $(LDFLAGS)
 Index: src/Makefile
---- src/Makefile.orig	2016-05-06 09:11:36.000000000 +0200
-+++ src/Makefile	2016-05-07 09:13:22.901502511 +0200
-@@ -18,8 +18,8 @@
- DEPENDENCY_TARGETS=hiredis linenoise lua geohash-int
+--- src/Makefile.orig	2017-07-14 13:28:42.000000000 +0200
++++ src/Makefile	2017-07-14 17:32:58.112216000 +0200
+@@ -20,8 +20,8 @@
+ NODEPS:=clean distclean
  
  # Default settings
 -STD=-std=c99 -pedantic -DREDIS_STATIC=''
--WARN=-Wall -W
+-WARN=-Wall -W -Wno-missing-field-initializers
 +STD=-std=c99 -DREDIS_STATIC=''
-+WARN=
++WARN=-Wno-missing-field-initializers
  OPT=$(OPTIMIZATION)
  
  PREFIX?=/usr/local
 Index: src/mkreleasehdr.sh
---- src/mkreleasehdr.sh.orig	2016-05-06 09:11:36.000000000 +0200
-+++ src/mkreleasehdr.sh	2016-05-07 09:13:22.901502511 +0200
+--- src/mkreleasehdr.sh.orig	2017-07-14 13:28:42.000000000 +0200
++++ src/mkreleasehdr.sh	2017-07-14 17:32:58.112322000 +0200
 @@ -1,6 +1,6 @@
  #!/bin/sh
  GIT_SHA1=`(git show-ref --head --hash=8 2> /dev/null || echo 00000000) | head -n1`
