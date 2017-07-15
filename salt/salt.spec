@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      2017.7
-Release:      20170614
+Version:      2017.7.0
+Release:      20170715
 
 #   list of sources
 Source0:      https://github.com/saltstack/salt/archive/v%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       python, python-setup, python-yaml, python-text, python-xml, python
     prog salt = {
         version   = %{version}
         url       = https://github.com/saltstack/salt/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.d+)\.tar\.gz
     }
 
 %prep
