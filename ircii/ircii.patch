@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2014-08-25 07:36:10.000000000 +0200
-+++ Makefile.in	2014-08-27 08:33:57.122067705 +0200
+--- Makefile.in.orig	2017-07-04 05:57:08.000000000 +0200
++++ Makefile.in	2017-07-15 09:46:48.308931000 +0200
 @@ -64,7 +64,7 @@
  libdir = $(DESTDIR)@libdir@
  libexecdir = $(DESTDIR)@libexecdir@
@@ -11,8 +11,8 @@ Index: Makefile.in
  # Where the ircII binary will be installed.
  # 'make install' will compile and install the program
 Index: include/whois.h
---- include/whois.h.orig	2014-03-17 21:38:50.000000000 +0100
-+++ include/whois.h	2014-08-27 08:31:33.911404429 +0200
+--- include/whois.h.orig	2015-11-16 00:29:48.000000000 +0100
++++ include/whois.h	2017-07-15 09:46:48.309078000 +0200
 @@ -62,6 +62,7 @@
  	void	whois_name(u_char *, u_char **);
  	void	whowas_name(u_char *, u_char **);
@@ -22,9 +22,9 @@ Index: include/whois.h
  	void	whois_oper(u_char *, u_char **);
  	void	whois_lastcom(u_char *, u_char **);
 Index: source/numbers.c
---- source/numbers.c.orig	2014-08-14 03:51:25.000000000 +0200
-+++ source/numbers.c	2014-08-27 08:31:33.911404429 +0200
-@@ -479,6 +479,10 @@
+--- source/numbers.c.orig	2017-07-02 18:16:15.000000000 +0200
++++ source/numbers.c	2017-07-15 09:46:48.309264000 +0200
+@@ -480,6 +480,10 @@
  		funny_mode(from, ArgList);
  		break;
  
@@ -36,9 +36,9 @@ Index: source/numbers.c
  		invite(from, ArgList);
  		break;
 Index: source/translat.c
---- source/translat.c.orig	2014-03-17 21:38:52.000000000 +0100
-+++ source/translat.c	2014-08-27 08:31:33.911404429 +0200
-@@ -784,17 +784,29 @@
+--- source/translat.c.orig	2017-04-25 08:00:53.000000000 +0200
++++ source/translat.c	2017-07-15 09:46:48.309443000 +0200
+@@ -821,18 +821,30 @@
  u_char *
  current_irc_encoding(void)
  {
@@ -68,10 +68,11 @@ Index: source/translat.c
 +    return NULL;
 +#endif
  }
+ #endif /* HAVE_ICONV_OPEN */
 Index: source/whois.c
---- source/whois.c.orig	2014-03-17 21:38:52.000000000 +0100
-+++ source/whois.c	2014-08-27 08:31:33.911404429 +0200
-@@ -534,6 +534,28 @@
+--- source/whois.c.orig	2017-07-02 18:16:15.000000000 +0200
++++ source/whois.c	2017-07-15 09:47:37.075177000 +0200
+@@ -534,6 +534,27 @@
  }
  
  /*
@@ -86,7 +87,6 @@ Index: source/whois.c
 +{
 +	if (!ignore_whois_crap) {
 +		u_char *nick, *user;
-+		PasteArgs(ArgList, 2);
 +		if ((nick = ArgList[0]) && (user = ArgList[1]) &&
 +				do_hook(current_numeric, "%s %s %s %s", from,
 +					nick, user, ArgList[2])) {

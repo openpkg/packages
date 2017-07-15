@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        InstantMessaging
 License:      BSD
-Version:      20151120
-Release:      20151122
+Version:      20170704
+Release:      20170715
 
 #   list of sources
 Source0:      http://ircii.warped.com/ircii-%{version}.tar.bz2
@@ -65,7 +65,7 @@ PreReq:       openssl
     %{l_shtool} subst \
         -e 's;-lcrypto -lssl;-lssl -lcrypto;g' \
         configure
-    libs=""
+    libs="-liconv"
     case "%{l_platform -t}" in
         *-sunos* ) libs="-lsocket -lnsl" ;;
     esac
