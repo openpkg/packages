@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_svgicons2svgfont      5.0.2
+%define       V_svgicons2svgfont      6.0.0
 %define       V_svgicons2svgfont_snap 20170715
 
 #   package information
