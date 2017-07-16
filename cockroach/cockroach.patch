@@ -55,7 +55,7 @@ Index: src/github.com/cockroachdb/cockroach/Makefile
  .buildinfo/tag: | .buildinfo
 -	@{ git describe --tags --exact-match 2> /dev/null || git rev-parse --short HEAD; } | tr -d \\n > $@
 -	@git diff-index --quiet HEAD || echo -dirty >> $@
-+	@echo "1.0.1" >$@
++	@echo "1.0.3" >$@
  
  .buildinfo/rev: | .buildinfo
 -	@git rev-parse HEAD > $@
