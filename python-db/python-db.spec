@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_python         2.7
-%define       V_lmdb           0.92
+%define       V_lmdb           0.93
 %define       V_pysqlite       2.8.3
 %define       V_psycopg2       2.7.1
 %define       V_mysql_python   1.2.5
@@ -43,7 +43,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170508
+Release:      20170716
 
 #   package options
 %option       with_lmdb       yes
