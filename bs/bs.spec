@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Monitoring
 License:      GNU
-Version:      1.02
-Release:      20080101
+Version:      1.12
+Release:      20170717
 
 #   list of sources
 Source0:      http://download.sourceforge.net/bigsister/big-sister-%{version}.tar.gz
