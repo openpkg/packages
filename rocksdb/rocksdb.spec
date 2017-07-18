@@ -30,9 +30,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      BSD
-Version:      5.5.2
-Release:      20170714
+License:      Apache/GPL
+Version:      5.5.3
+Release:      20170718
 
 #   list of sources
 Source0:      https://github.com/facebook/rocksdb/archive/rocksdb-%{version}.tar.gz
