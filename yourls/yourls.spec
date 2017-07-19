@@ -37,8 +37,9 @@ Release:      20170719
 #   list of sources
 Source0:      https://github.com/YOURLS/YOURLS/archive/%{version}.tar.gz
 Source1:      yourls-apache.conf
-Source2:      yourls-setup.sh
-Source3:      rc.yourls
+Source2:      yourls-apache.htaccess
+Source3:      yourls-setup.sh
+Source4:      rc.yourls
 Patch0:       yourls.patch
 
 #   build information
@@ -47,6 +48,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
+PreReq:       apache-php::with_json = yes
+PreReq:       apache-php::with_session = yes
 
 %description
     YOURLS is a set of PHP scripts that will allow you to run Your Own
@@ -67,13 +70,19 @@ PreReq:       apache-php::with_mysql = yes
 %build
     #   remove unnecessary files
     rm -f [A-Z]*.md
+    rm -f sample-public-api.txt
+    rm -f sample-remote-api-call.txt
 
     #   replace cookie secret
     secret="`apg -n1 -a1 -m64 -x64 -M NCL`"
     %{l_shtool} subst \
         -e "s;modify this text with something random;$secret;" \
         user/config-sample.php
+
+    #   move files in place
     mv user/config-sample.php user/config.php
+    mv sample-public-front-page.txt index.php
+    mv sample-robots.txt robots.txt
 
 %install
     #   create installation hierarchy
@@ -98,6 +107,10 @@ PreReq:       apache-php::with_mysql = yes
     cp -rp * \
         $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/
 
+    #   install Apache local configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE yourls-apache.htaccess} $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/.htaccess
+
     #   install database setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE yourls-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/yourls-setup
@@ -111,6 +124,10 @@ PreReq:       apache-php::with_mysql = yes
         %{l_files_std} \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/yourls' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/yourls/*' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/config.php' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/*/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/yourls/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/yourls/*/*'
 
