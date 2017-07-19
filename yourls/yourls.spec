@@ -125,6 +125,7 @@ PreReq:       apache-php::with_session = yes
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/yourls' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/yourls/*' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/config.php' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/index.php' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/*/*' \
