@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_teleport_base  2.2.5
+%define       V_teleport_base  2.2.6
 %define       V_teleport_snap  20170719
 
 #   package information
