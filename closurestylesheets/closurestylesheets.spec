@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      1.4.0
-Release:      20160921
+Version:      1.5.0
+Release:      20170719
 
 #   list of sources
 Source0:      https://github.com/google/closure-stylesheets/releases/download/v%{version}/closure-stylesheets.jar
