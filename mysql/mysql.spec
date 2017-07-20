@@ -22,11 +22,10 @@
 ##
 
 #   package version
-%define       V_major   5.1
-%define       V_minor   73
+%define       V_major   5.7
+%define       V_minor   19
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
-%define       V_jdbc    5.1.35
 
 #   package information
 Name:         mysql
@@ -35,11 +34,11 @@ URL:          http://www.mysql.com/products/mysql/
 Vendor:       ORACLE
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        BASE
+Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20150515
+Release:      20170720
 
 #   package options
 %option       with_server      yes
@@ -47,40 +46,24 @@ Release:      20150515
 %option       with_archive     no
 %option       with_blackhole   no
 %option       with_federated   no
+%option       with_heap        no
 %option       with_ndbcluster  no
 %option       with_partition   no
-%option       with_ssl         no
-%option       with_embedded    no
 %option       with_charset     utf8
 %option       with_collation   utf8_unicode_ci
-%option       with_jdbc        no
-
-#   fixing implicit inter-plugin dependencies and correlations
-%if "%{with_ndbcluster}" == "yes"
-%undefine     with_partition
-%define       with_partition   yes
-%endif
 
 #   list of sources
 Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
-Source1:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc}.tar.gz
-Source2:      my.cnf
-Source3:      my.pwd
-Source4:      rc.mysql
+Source1:      my.cnf
+Source2:      my.pwd
+Source3:      rc.mysql
 Patch0:       mysql.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20160101, perl
-BuildPreReq:  zlib, readline, ncurses
-PreReq:       zlib, readline, ncurses
-%if "%{with_ssl}" == "yes"
-BuildPreReq:  openssl
-PreReq:       openssl
-%endif
-%if "%{with_jdbc}" == "yes"
-PreReq:       java, JAVA-JDK
-%endif
+PreReq:       OpenPKG, openpkg >= 20160101, perl, x509
+BuildPreReq:  zlib, readline, ncurses, boost, libevent, openssl
+PreReq:       zlib, readline, ncurses, boost, libevent, openssl
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),
@@ -95,186 +78,151 @@ PreReq:       java, JAVA-JDK
     prog mysql = {
         version   = %{V_mysql}
         url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
-        regex     = mysql-(__VER__)\.tar\.gz
-    }
-    prog mysql:connector-jdbc = {
-        version   = %{V_jdbc}
-        url       = http://dev.mysql.com/downloads/connector/j/%{V_major}.html
-        regex     = mysql-connector-java-(__VER__)\.tar\.gz
+        regex     = mysql-(\d+\.\d+\.\d+)
     }
 
 %prep
-    %setup -q
-%if "%{with_jdbc}" == "yes"
-    %setup -q -T -D -a 1
-%endif
+    %setup -q -n mysql-%{V_mysql}
     %patch -p0
 
 %build
-    #   patch file search path
-    %{l_shtool} subst %{l_value -s -a} \
-        mysys/default.c
-
     #   fix shebang on supplemental Perl scripts
-    rm -f scripts/*.orig
+    rm -rf scripts/systemd
+    find . -name "*.orig" -print | xargs rm -f
     %{l_shtool} subst \
-        -e 's;^#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
+        -e 's;^#! */usr/bin/perl;#!%{l_prefix}/bin/perl;' \
         scripts/*
 
-    #   determine additional configure options
-    case "%{l_platform -t}" in
-        *-freebsd* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
-        *-linux*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
-        *-sunos*   ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
-    esac
-
     #   configure source tree
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags ncurses}" \
-    LDFLAGS="-L`pwd`/libmysql %{l_ldflags}" \
-    LIBS="-lz" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --infodir=%{l_prefix}/info \
-        --sysconfdir=%{l_prefix}/etc/mysql \
-        --localstatedir=%{l_prefix}/var/mysql \
-        --libexecdir=%{l_prefix}/libexec/mysql \
-        --with-unix-socket-path=%{l_prefix}/var/mysql/mysql.sock \
-        --with-mysqld-user=%{l_musr} \
-        --enable-thread-safe-client \
-        --with-comment="%{l_openpkg_release}" \
-%if "%{with_server}" != "yes"
-        --without-server \
-%else
-        --with-server \
-        --with-plugin-csv \
-        --with-plugin-heap \
-        --with-plugin-myisam \
-        --with-plugin-myisammrg \
+    %{l_shtool} subst \
+        -e 's;-O3;-O2;g' \
+        cmake/build_configurations/compiler_options.cmake
+    mkdir build
+    cd build
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags} -Wno-deprecated-declarations" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags} -Wno-deprecated-declarations" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DFORCE_UNSUPPORTED_COMPILER=ON \
+        -DSYSCONFDIR="%{l_prefix}/etc/mysql" \
+        -DINSTALL_MYSQLDATADIR="var/mysql/db" \
+        -DINSTALL_MYSQLSHAREDIR="share/mysql" \
+        -DINSTALL_MYSQLKEYRINGDIR="etc/mysql" \
+        -DINSTALL_PLUGINDIR="libexec/mysql/plugin" \
+        -DINSTALL_SHAREDIR="share/mysql" \
+        -DMYSQL_UNIX_ADDR="%{l_prefix}/var/mysql/run/mysql.sock" \
+        -DDISABLE_SHARED=ON \
+        -DWITH_RAPID=OFF \
+        -DWITH_UNIT_TESTS=OFF \
+        -DWITH_SSL="%{l_prefix}" \
+        -DWITH_ZLIB="system" \
+        -DWITH_LIBEVENT="system" \
+        -DLIBEVENT_INCLUDE_PATH="%{l_prefix}/include" \
+        -DLIBEVENT_LIB_PATHS="%{l_prefix}/lib" \
 %if "%{with_innobase}" == "yes"
-        --with-plugin-innobase \
+        -DWITH_INNOBASE_STORAGE_ENGINE=ON \
 %else
-        --without-plugin-innobase \
+        -DWITH_INNOBASE_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_archive}" == "yes"
-        --with-plugin-archive \
+        -DWITH_ARCHIVE_STORAGE_ENGINE=ON \
 %else
-        --without-plugin-archive \
+        -DWITH_ARCHIVE_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_blackhole}" == "yes"
-        --with-plugin-blackhole \
+        -DWITH_BLACKHOLE_STORAGE_ENGINE=ON \
 %else
-        --without-plugin-blackhole \
+        -DWITH_BLACKHOLE_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_federated}" == "yes"
-        --with-plugin-federated \
+        -DWITH_FEDERATED_STORAGE_ENGINE=ON \
 %else
-        --without-plugin-federated \
+        -DWITH_FEDERATED_STORAGE_ENGINE=OFF \
+%endif
+%if "%{with_heap}" == "yes"
+        -DWITH_HEAP_STORAGE_ENGINE=ON \
+%else
+        -DWITH_HEAP_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_ndbcluster}" == "yes"
-        --with-plugin-ndbcluster \
+        -DWITH_NDBCLUSTER_STORAGE_ENGINE=ON \
 %else
-        --without-plugin-ndbcluster \
+        -DWITH_NDBCLUSTER_STORAGE_ENGINE=OFF \
 %endif
 %if "%{with_partition}" == "yes"
-        --with-plugin-partition \
+        -DWITH_PARTITION_STORAGE_ENGINE=ON \
 %else
-        --without-plugin-partition \
+        -DWITH_PARTITION_STORAGE_ENGINE=OFF \
 %endif
+        -DDEFAULT_CHARSET="%{with_charset}" \
+        -DDEFAULT_COLLATION="%{with_collation}" \
+%if "%{with_server}" != "yes"
+        -DWITHOUT_SERVER=ON \
 %endif
-        --with-zlib-dir=%{l_prefix} \
-%if "%{with_ssl}" == "yes"
-        --with-ssl=%{l_prefix} \
-%endif
-%if "%{with_embedded}" == "yes"
-        --with-embedded-server \
-%endif
-        --with-charset=%{with_charset} \
-        --with-collation=%{with_collation} \
-        --without-readline \
-        --without-libedit \
-        --with-big-tables \
-        --with-low-memory \
-        --disable-shared \
-        $opt
+        ..
 
     #   build source tree
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
-
-    #   patch init script
-    %{l_shtool} subst %{l_value -s -a} \
-        scripts/mysql_install_db.sh
-
     #   perform standard installation procedure
-    %{l_make} %{l_mflags} install \
-        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
-        DESTDIR=$RPM_BUILD_ROOT
+    (   cd build
+        %{l_make} %{l_mflags} install \
+            DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 
     #   cleanup mysql_config script
     %{l_shtool} subst \
         -e 's;^\(ldflags=.\).*\(.\)$;\1%{l_ldflags}\2;' \
         $RPM_BUILD_ROOT%{l_prefix}/bin/mysql_config
 
-    #   move utility 'replace', msql2mysql is patched for new path
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/replace \
-       $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/
+    #   rename some utilities with too generic names
+    for prog in lz4_decompress zlib_decompress innochecksum replace resolveip resolve_stack_dump perror; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/mysql-$prog
+        mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prog.1 \
+            $RPM_BUILD_ROOT%{l_prefix}/man/man1/mysql-$prog.1
+    done
 
     #   strip installation area
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/mysql-test
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/sql-bench
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/mysql-%{V_mysql}.spec
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/binary-configure
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/make_win_src_distribution
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/make_win_binary_distribution
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/comp_err
-    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
-%if "%{with_ndbcluster}" == "yes"
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/ndb*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/ndb*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man8/ndb*
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/mysql/storage/ndb
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/mysql/libndb*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/ndb*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/mysql/ndb-config-2-node.ini
-%endif
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/comp_err
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/comp_err.1
 
     #   install global configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
-    sed <%{SOURCE my.cnf} >my.cnf \
-%if "%{with_innobase}" == "yes"
-        -e '/<\/\{0,1\}with_innobase>/d'
-%else
-        -e '/<with_innobase>/,/<\/with_innobase>/d'
-%endif
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        my.cnf \
+        %{SOURCE my.cnf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
     %{l_shtool} install -c -m 600 \
         %{SOURCE my.pwd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
 
     #   install run-command script
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.mysql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.mysql} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   make sure the database directory exists
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/mysql
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/run
 
     #   directory for temporary tables
-    %{l_shtool} mkdir -f -p -m 700 $RPM_BUILD_ROOT%{l_prefix}/var/mysql/tmp
+    %{l_shtool} mkdir -f -p -m 700 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mysql/tmp
 
     #   optional client-only installation
 %if "%{with_server}" != "yes"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for bin in *; do
           case "$bin" in
@@ -293,15 +241,6 @@ PreReq:       java, JAVA-JDK
     ) || exit $?
 %endif
 
-    #   install JDBC driver
-%if "%{with_jdbc}" == "yes"
-    ( cd mysql-connector-java-%{V_jdbc}
-      %{l_shtool} install -c -m 644 \
-          mysql-connector-java-%{V_jdbc}-bin.jar \
-          $RPM_BUILD_ROOT%{l_prefix}/lib/mysql/mysql.jar
-    ) || exit $?
-%endif
-
     #   determine the package files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
 %if "%{with_server}" == "yes"
@@ -309,7 +248,7 @@ PreReq:       java, JAVA-JDK
         '%config %attr(644,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.cnf' \
         '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.pwd' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/tmp'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/*'
 %else
         %{l_files_std}
 %endif
@@ -320,10 +259,39 @@ PreReq:       java, JAVA-JDK
 
 %pre
 %if "%{with_server}" == "yes"
-    #   before upgrade, save status and stop service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} mysql status 2>/dev/null | tee %{l_tmpfile}`
-    %{l_rc} mysql stop 2>/dev/null
+    if [ $1 -eq 2 ]; then
+        #   sorry, on major uprade from MySQL 5.1, the user has to react manually!
+        if [ ! -d $RPM_INSTALL_PREFIX/var/mysql/db ]; then
+            ( echo "ATTENTION! You are attempting to perform a major upgrade"
+              echo "from MySQL 5.1 to MySQL %{V_major}. Sorry, this cannot be done"
+              echo "without your manual intervention as the administrator!"
+              echo ""
+              echo "1. Use old MySQL to perform a full dump of all your databases:"
+              echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
+              echo "  \$ $RPM_INSTALL_PREFIX/bin/mysqldump \\%{l_nil}"
+              echo "    --user=root --password --all-databases >/path/to/dump"
+              echo ""
+              echo "2. Remove the old MySQL (required, as it stores databases differently):"
+              echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rpm -e mysql --nodeps"
+              echo "  \$ rm -rf $RPM_INSTALL_PREFIX/var/mysql"
+              echo ""
+              echo "3. Install the new MySQL from scratch:"
+              echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg build mysql | sh"
+              echo ""
+              echo "4. Start new MySQL and restore all databases:"
+              echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
+              echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql \\%{l_nil}"
+              echo "    --user=root --password </path/to/dump"
+              echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql_upgrade \\%{l_nil}"
+              echo "    --user=root --password"
+            ) | %{l_rpmtool} msg -b -t error
+            exit 1
+        fi
+
+        #   before upgrade, save status and stop service
+        eval `%{l_rc} mysql status 2>/dev/null | tee %{l_tmpfile}`
+        %{l_rc} mysql stop 2>/dev/null
+    fi
 %endif
     exit 0
 
@@ -331,8 +299,12 @@ PreReq:       java, JAVA-JDK
 %if "%{with_server}" == "yes"
     if [ $1 -eq 1 ]; then
         #   after install, create initial database
-        $RPM_INSTALL_PREFIX/bin/mysql_install_db \
-            --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf >/dev/null 2>&1
+        $RPM_INSTALL_PREFIX/bin/mysqld \
+            --defaults-file=$RPM_INSTALL_PREFIX/etc/mysql/my.cnf \
+            --datadir=$RPM_INSTALL_PREFIX/var/mysql/db \
+            --initialize-insecure \
+            --user=%{l_rusr} \
+            >/dev/null 2>&1
         chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/*
         ( echo "An initial MySQL DB was created. The owner of the database"
           echo "is the DB user 'root'. Its initial password is empty."
@@ -351,6 +323,10 @@ PreReq:       java, JAVA-JDK
           echo "administrator account name and password:"
           echo ""
           echo "  \$ vi $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
+          echo ""
+          echo "Now you can connect to MySQL as the administrator with:"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql \\ "
+          echo "    --user=root --password='<new-password>'"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
@@ -363,11 +339,12 @@ PreReq:       java, JAVA-JDK
 
 %preun
 %if "%{with_server}" == "yes"
-    #   before erase, stop service and remove log files
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} mysql stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/mysql/*.log* >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/mysql/*.err* >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} mysql stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/var/mysql/log/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/mysql/run/* >/dev/null 2>&1 || true
+    fi
 %endif
     exit 0
 

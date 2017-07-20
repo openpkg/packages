@@ -1,87 +1,495 @@
-Index: configure
---- configure.orig	2010-10-11 22:40:59.000000000 +0200
-+++ configure	2010-11-03 13:05:31.000000000 +0100
-@@ -19652,7 +19652,7 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
++++ CMakeLists.txt	2017-04-30 18:02:06.966075000 +0200
+@@ -622,12 +622,10 @@
+ ENDIF()
  
- # Enable the abi_check rule only if gcc is available
+ IF(NOT WITHOUT_SERVER)
+-  ADD_SUBDIRECTORY(testclients)
+   ADD_SUBDIRECTORY(sql)
+   OPTION (WITH_EMBEDDED_SERVER "Compile MySQL with embedded server" OFF)
+   IF(WITH_EMBEDDED_SERVER) 
+    ADD_SUBDIRECTORY(libmysqld)
+-   ADD_SUBDIRECTORY(libmysqld/examples)
+   ENDIF(WITH_EMBEDDED_SERVER)
+ ENDIF()
  
--if test "$GCC" != "yes" || expr "$CC" : ".*icc.*"
-+if true
- then
-   ABI_CHECK=""
- else
-Index: include/Makefile.in
---- include/Makefile.in.orig	2010-10-11 22:40:17.000000000 +0200
-+++ include/Makefile.in	2010-11-03 13:07:11.000000000 +0100
-@@ -405,7 +405,8 @@
- 			decimal.h errmsg.h my_global.h my_net.h \
- 			my_getopt.h sslopt-longopts.h my_dir.h \
- 			sslopt-vars.h sslopt-case.h sql_common.h keycache.h \
--			m_ctype.h my_attribute.h my_compiler.h \
-+			m_ctype.h my_attribute.h my_compiler.h rijndael.h sha1.h \
-+			my_aes.h \
- 			$(HEADERS_GEN_CONFIGURE) \
- 			$(HEADERS_GEN_MAKE)
+@@ -636,18 +634,9 @@
+ ADD_SUBDIRECTORY(scripts)
  
-@@ -413,8 +414,7 @@
- 			heap.h my_bitmap.h my_uctype.h \
- 			myisam.h myisampack.h myisammrg.h ft_global.h\
- 			mysys_err.h my_base.h help_start.h help_end.h \
--			my_nosys.h my_alarm.h queues.h rijndael.h sha1.h \
--			my_aes.h my_tree.h my_trie.h hash.h thr_alarm.h \
-+			my_nosys.h my_alarm.h queues.h my_tree.h my_trie.h hash.h thr_alarm.h \
- 			thr_lock.h t_ctype.h violite.h my_md5.h base64.h \
- 			my_handler.h my_time.h my_vle.h my_user.h \
- 			my_libwrap.h my_stacktrace.h
-Index: mysys/default.c
---- mysys/default.c.orig	2010-10-11 22:34:24.000000000 +0200
-+++ mysys/default.c	2010-11-03 13:05:31.000000000 +0100
-@@ -1123,8 +1123,7 @@
+ IF(NOT WITHOUT_SERVER)
+-  ADD_SUBDIRECTORY(mysql-test)
+-  ADD_SUBDIRECTORY(mysql-test/lib/My/SafeProcess)
+-  ADD_SUBDIRECTORY(support-files)
+   IF(EXISTS ${CMAKE_SOURCE_DIR}/internal/CMakeLists.txt)
+     ADD_SUBDIRECTORY(internal)
+   ENDIF()
+-  ADD_SUBDIRECTORY(packaging/rpm-common)
+-  ADD_SUBDIRECTORY(packaging/rpm-oel)
+-  ADD_SUBDIRECTORY(packaging/rpm-fedora)
+-  ADD_SUBDIRECTORY(packaging/rpm-sles)
+-  ADD_SUBDIRECTORY(packaging/rpm-docker)
+-  ADD_SUBDIRECTORY(packaging/deb-in)
+ ENDIF()
  
+ INCLUDE(cmake/abi_check.cmake)
+@@ -694,6 +683,7 @@
+ #
+ # RPM installs documentation directly from the source tree
+ #
++IF(FALSE)
+ IF(NOT INSTALL_LAYOUT MATCHES "RPM")
+   INSTALL(FILES COPYING LICENSE.mysql 
+   DESTINATION ${INSTALL_DOCREADMEDIR} 
+@@ -716,6 +706,7 @@
+     PATTERN "sp-imp-spec.txt" EXCLUDE
+   )
+ ENDIF()
++ENDIF()
+ 
+ INCLUDE(CPack)
+ 
+Index: cmake/boost.cmake
+--- cmake/boost.cmake.orig	2017-03-18 08:45:14.000000000 +0100
++++ cmake/boost.cmake	2017-04-30 18:02:06.966251000 +0200
+@@ -262,9 +262,9 @@
+   COULD_NOT_FIND_BOOST()
+ ENDIF()
+ 
+-IF(NOT BOOST_MINOR_VERSION EQUAL 59)
++IF(NOT BOOST_MINOR_VERSION EQUAL 63)
+   MESSAGE(WARNING "Boost minor version found is ${BOOST_MINOR_VERSION} "
+-    "we need 59"
++    "we need 63"
+     )
+   COULD_NOT_FIND_BOOST()
+ ENDIF()
+Index: cmake/plugin.cmake
+--- cmake/plugin.cmake.orig	2017-03-18 08:45:14.000000000 +0100
++++ cmake/plugin.cmake	2017-04-30 18:02:06.966401000 +0200
+@@ -239,9 +239,6 @@
+     MYSQL_INSTALL_TARGETS(${target}
+       DESTINATION ${INSTALL_PLUGINDIR}
+       COMPONENT ${INSTALL_COMPONENT})
+-    INSTALL_DEBUG_TARGET(${target}
+-      DESTINATION ${INSTALL_PLUGINDIR}/debug
+-      COMPONENT ${INSTALL_COMPONENT})
+     # Add installed files to list for RPMs
+     FILE(APPEND ${CMAKE_BINARY_DIR}/support-files/plugins.files
+             "%attr(755, root, root) %{_prefix}/${INSTALL_PLUGINDIR}/${ARG_MODULE_OUTPUT_NAME}.so\n"
+Index: include/my_compare.h
+--- include/my_compare.h.orig	2017-03-18 08:45:14.000000000 +0100
++++ include/my_compare.h	2017-04-30 18:02:06.966546000 +0200
+@@ -40,7 +40,7 @@
+   But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
+ */
+ 
+-#define HA_MAX_KEY_LENGTH           1000        /* Max length in bytes */
++#define HA_MAX_KEY_LENGTH           4000        /* Max length in bytes */
+ #define HA_MAX_KEY_SEG              16          /* Max segments for key */
+ 
+ #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
+Index: include/my_global.h
+--- include/my_global.h.orig	2017-03-18 08:45:14.000000000 +0100
++++ include/my_global.h	2017-04-30 18:02:06.966763000 +0200
+@@ -673,7 +673,7 @@
+ }
+ #endif /* _WIN32 */
+ 
+-#ifndef HAVE_STRUCT_TIMESPEC /* Windows before VS2015 */
++#if !defined(HAVE_STRUCT_TIMESPEC) && !defined(__FreeBSD__) /* Windows before VS2015 */
+ /*
+   Declare a union to make sure FILETIME is properly aligned
+   so it can be used directly as a 64 bit value. The value
+@@ -698,7 +698,7 @@
+ 
+ static inline void set_timespec_nsec(struct timespec *abstime, ulonglong nsec)
+ {
+-#ifdef HAVE_STRUCT_TIMESPEC
++#if defined(HAVE_STRUCT_TIMESPEC) || defined(__FreeBSD__)
+   ulonglong now= my_getsystime() + (nsec / 100);
+   ulonglong tv_sec= now / 10000000ULL;
+ #if SIZEOF_TIME_T < SIZEOF_LONG_LONG
+@@ -734,7 +734,7 @@
+ */
+ static inline int cmp_timespec(struct timespec *ts1, struct timespec *ts2)
+ {
+-#ifdef HAVE_STRUCT_TIMESPEC
++#if defined(HAVE_STRUCT_TIMESPEC) || defined(__FreeBSD__)
+   if (ts1->tv_sec > ts2->tv_sec ||
+       (ts1->tv_sec == ts2->tv_sec && ts1->tv_nsec > ts2->tv_nsec))
+     return 1;
+@@ -752,7 +752,7 @@
+ 
+ static inline ulonglong diff_timespec(struct timespec *ts1, struct timespec *ts2)
+ {
+-#ifdef HAVE_STRUCT_TIMESPEC
++#if defined(HAVE_STRUCT_TIMESPEC) || defined(__FreeBSD__)
+   return (ts1->tv_sec - ts2->tv_sec) * 1000000000ULL +
+     ts1->tv_nsec - ts2->tv_nsec;
  #else
+Index: include/my_thread_os_id.h
+--- include/my_thread_os_id.h.orig	2017-03-18 08:45:14.000000000 +0100
++++ include/my_thread_os_id.h	2017-04-30 18:02:06.966892000 +0200
+@@ -76,7 +76,7 @@
+ #else
+ #ifdef HAVE_INTEGER_PTHREAD_SELF
+   /* Unknown platform, fallback. */
+-  return pthread_self();
++  return (my_thread_os_id_t)pthread_self();
+ #else
+   /* Feature not available. */
+   return 0;
+Index: include/myisam.h
+--- include/myisam.h.orig	2017-03-18 08:45:14.000000000 +0100
++++ include/myisam.h	2017-04-30 18:02:06.967050000 +0200
+@@ -45,7 +45,7 @@
+   The following defines can be increased if necessary.
+   But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
+ */
+-#define MI_MAX_KEY_LENGTH           1000            /* Max length in bytes */
++#define MI_MAX_KEY_LENGTH           4000            /* Max length in bytes */
+ #define MI_MAX_KEY_SEG              16              /* Max segments for key */
  
--  errors += add_directory(alloc, "/etc/", dirs);
--  errors += add_directory(alloc, "/etc/mysql/", dirs);
-+  errors += add_directory(alloc, "@l_prefix@/etc/mysql/", dirs);
+ #define MI_MAX_KEY_BUFF  (MI_MAX_KEY_LENGTH+MI_MAX_KEY_SEG*6+8+8)
+Index: man/CMakeLists.txt
+--- man/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
++++ man/CMakeLists.txt	2017-04-30 18:02:06.967186000 +0200
+@@ -15,8 +15,6 @@
  
- #if defined(DEFAULT_SYSCONFDIR)
-   if (DEFAULT_SYSCONFDIR[0])
+ # Copy man pages
+ FILE(GLOB MAN1_FILES *.1)
+-FILE(GLOB MAN1_EXCLUDE make_win_bin_dist.1)
+-FILE(GLOB MAN1_NDB ndb*.1)
+ FILE(GLOB MAN8_FILES *.8)
+ FILE(GLOB MAN8_NDB ndb*.8)
+ IF(MAN1_FILES)
+Index: mysys/CMakeLists.txt
+--- mysys/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
++++ mysys/CMakeLists.txt	2017-04-30 18:02:06.967322000 +0200
+@@ -74,18 +74,6 @@
+   TARGET_LINK_LIBRARIES(mysys pthread)
+ ENDIF()
+ 
+-ADD_EXECUTABLE(thr_lock thr_lock.c)
+-TARGET_LINK_LIBRARIES(thr_lock mysys)
+-SET_TARGET_PROPERTIES(thr_lock PROPERTIES COMPILE_FLAGS "-DMAIN")
+-ADD_EXECUTABLE(queues queues.c)
+-TARGET_LINK_LIBRARIES(queues mysys)
+-SET_TARGET_PROPERTIES(queues PROPERTIES COMPILE_FLAGS "-DMAIN")
+-ADD_TEST(queues_test queues)
+-
+-ADD_EXECUTABLE(base64_test base64.c)
+-SET_TARGET_PROPERTIES(base64_test PROPERTIES COMPILE_FLAGS "-DMAIN")
+-TARGET_LINK_LIBRARIES(base64_test mysys)
+-
+ IF(MSVC)
+    INSTALL_DEBUG_TARGET(mysys DESTINATION ${INSTALL_LIBDIR}/debug)
+ ENDIF()
+Index: mysys/charset-def.c
+--- mysys/charset-def.c.orig	2017-03-18 08:45:14.000000000 +0100
++++ mysys/charset-def.c	2017-04-30 18:02:06.967478000 +0200
+@@ -13,6 +13,8 @@
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301  USA */
+ 
++#include "my_global.h"
++
+ #include "mysys_priv.h"
+ #include "my_sys.h"
+ 
+Index: mysys/thr_lock.c
+--- mysys/thr_lock.c.orig	2017-03-18 08:45:14.000000000 +0100
++++ mysys/thr_lock.c	2017-04-30 18:02:06.967748000 +0200
+@@ -69,6 +69,7 @@
+ 
+ #include "mysys_priv.h"
+ #include "my_sys.h"
++#include "my_thread.h"
+ #include "thr_lock.h"
+ #include "mysql/psi/mysql_table.h"
+ #include <m_string.h>
+Index: mysys_ssl/my_default.cc
+--- mysys_ssl/my_default.cc.orig	2017-03-18 08:45:14.000000000 +0100
++++ mysys_ssl/my_default.cc	2017-04-30 18:02:06.968026000 +0200
+@@ -114,7 +114,7 @@
+ 
+ /* Which directories are searched for options (and in which order) */
+ 
+-#define MAX_DEFAULT_DIRS 6
++#define MAX_DEFAULT_DIRS 7
+ #define DEFAULT_DIRS_SIZE (MAX_DEFAULT_DIRS + 1)  /* Terminate with NULL */
+ static const char **default_directories = NULL;
+ 
+@@ -1492,7 +1492,7 @@
+   MY_STAT stat_info;
+ 
+   if (!my_stat(file_name,&stat_info,MYF(0)))
+-    return 1;
++    return 0;
+   /*
+     Ignore .mylogin.cnf file if not exclusively readable/writable
+     by current user.
+Index: plugin/keyring/CMakeLists.txt
+--- plugin/keyring/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
++++ plugin/keyring/CMakeLists.txt	2017-04-30 18:02:06.968158000 +0200
+@@ -27,6 +27,7 @@
+                  buffer.cc
+                  MODULE_ONLY
+                  MODULE_OUTPUT_NAME "keyring_file")
++add_library(keyring_file buffer.cc buffered_file_io.cc file_io.cc hash_to_buffer_serializer.cc keyring.cc)
+ 
+ IF(SSL_DEFINES)
+   ADD_DEFINITIONS(${SSL_DEFINES})
+Index: plugin/keyring/keyring.cc
+--- plugin/keyring/keyring.cc.orig	2017-03-18 08:45:14.000000000 +0100
++++ plugin/keyring/keyring.cc	2017-04-30 18:02:06.968295000 +0200
+@@ -13,6 +13,7 @@
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301  USA */
+ 
++#include <my_config.h>
+ #include <my_global.h>
+ #include <mysql/plugin_keyring.h>
+ #include "keyring.h"
+Index: plugin/password_validation/validate_password.cc
+--- plugin/password_validation/validate_password.cc.orig	2017-03-18 08:45:14.000000000 +0100
++++ plugin/password_validation/validate_password.cc	2017-04-30 18:02:06.968501000 +0200
+@@ -18,6 +18,8 @@
+ #include <mysql/plugin_validate_password.h>
+ #include <mysql/service_my_plugin_log.h>
+ #include <mysql/service_mysql_string.h>
++/* solve clash between libc++ bitset::test() and test macro from my_global.h */
++#undef test
+ #include <set>
+ #include <iostream>
+ #include <fstream>
+Index: scripts/CMakeLists.txt
+--- scripts/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
++++ scripts/CMakeLists.txt	2017-04-30 18:02:06.968673000 +0200
+@@ -348,8 +348,8 @@
+   GET_TARGET_PROPERTY(LIBMYSQL_OS_SHLIB_VERSION mysqlclient VERSION)
+   GET_TARGET_PROPERTY(LIBMYSQL_OS_OUTPUT_NAME mysqlclient OUTPUT_NAME)
+ ELSE()
+-  GET_TARGET_PROPERTY(LIBMYSQL_OS_SHLIB_VERSION libmysql VERSION)
+-  GET_TARGET_PROPERTY(LIBMYSQL_OS_OUTPUT_NAME libmysql OUTPUT_NAME)
++  GET_TARGET_PROPERTY(LIBMYSQL_OS_SHLIB_VERSION mysqlclient VERSION)
++  GET_TARGET_PROPERTY(LIBMYSQL_OS_OUTPUT_NAME mysqlclient OUTPUT_NAME)
+ ENDIF()
+ # See WITH_EMBEDDED_SHARED_LIBRARY, "mysqld" is generated from mysqlserver
+ IF(WITH_EMBEDDED_SERVER)
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2010-10-11 22:34:28.000000000 +0200
-+++ scripts/mysql_config.sh	2010-11-03 13:05:31.000000000 +0100
-@@ -104,9 +104,9 @@
+--- scripts/mysql_config.sh.orig	2017-03-18 08:45:14.000000000 +0100
++++ scripts/mysql_config.sh	2017-04-30 18:04:16.774423000 +0200
+@@ -111,12 +111,12 @@
  
  # Create options 
- # We intentionally add a space to the beginning and end of lib strings, simplifies replace later
--libs=" $ldflags -L$pkglibdir -lmysqlclient @ZLIB_DEPS@ @NON_THREADED_LIBS@"
-+libs=" $ldflags -L$pkglibdir -lmysqlclient -lmysys @ZLIB_DEPS@ @NON_THREADED_LIBS@"
- libs="$libs @openssl_libs@ @STATIC_NSS_FLAGS@ "
--libs_r=" $ldflags -L$pkglibdir -lmysqlclient_r @ZLIB_DEPS@ @LIBS@ @openssl_libs@ "
-+libs_r=" $ldflags -L$pkglibdir -lmysqlclient_r -lmysys @ZLIB_DEPS@ @LIBS@ @openssl_libs@ "
- embedded_libs=" $ldflags -L$pkglibdir -lmysqld @LIBDL@ @ZLIB_DEPS@ @LIBS@ @WRAPLIBS@ @innodb_system_libs@ @openssl_libs@ "
+ libs="@QUOTED_CMAKE_CXX_LINK_FLAGS@-L$pkglibdir@RPATH_OPTION@"
+-libs="$libs -l@LIBMYSQL_OS_OUTPUT_NAME@ @CONFIG_CLIENT_LIBS@"
++libs="$libs -l@LIBMYSQL_OS_OUTPUT_NAME@ -lstdc++ @CONFIG_CLIENT_LIBS@"
+ embedded_libs="@QUOTED_CMAKE_CXX_LINK_FLAGS@-L$pkglibdir@RPATH_OPTION@"
+ embedded_libs="$embedded_libs -l@LIBEMBED_OS_OUTPUT_NAME@ @CONFIG_EMBEDD_LIBS@"
  
- if [ -r "$pkglibdir/libmygcc.a" ]; then
-Index: scripts/mysql_system_tables_data.sql
---- scripts/mysql_system_tables_data.sql.orig	2010-10-11 22:34:29.000000000 +0200
-+++ scripts/mysql_system_tables_data.sql	2010-11-03 13:05:31.000000000 +0100
-@@ -11,8 +11,6 @@
- -- Fill "db" table with default grants for anyone to
- -- access database 'test' and 'test_%' if "db" table didn't exist
- CREATE TEMPORARY TABLE tmp_db LIKE db;
--INSERT INTO tmp_db VALUES ('%','test','','Y','Y','Y','Y','Y','Y','N','Y','Y','Y','Y','Y','Y','Y','Y','N','N','Y','Y');
--INSERT INTO tmp_db VALUES ('%','test\_%','','Y','Y','Y','Y','Y','Y','N','Y','Y','Y','Y','Y','Y','Y','Y','N','N','Y','Y');
- INSERT INTO db SELECT * FROM tmp_db WHERE @had_db_table=0;
- DROP TABLE tmp_db;
+-cflags="-I$pkgincludedir @CFLAGS@"
+-cxxflags="-I$pkgincludedir @CXXFLAGS@"
++cflags="-pthreads -I$pkgincludedir @CFLAGS@"
++cxxflags="-pthreads -I$pkgincludedir @CXXFLAGS@"
+ include="-I$pkgincludedir"
  
-Index: sql/Makefile.in
---- sql/Makefile.in.orig	2010-10-11 22:40:27.000000000 +0200
-+++ sql/Makefile.in	2010-11-03 13:05:31.000000000 +0100
-@@ -538,7 +538,7 @@
- 			$(top_builddir)/strings/libmystrings.a
  
- mysqld_DEPENDENCIES = @mysql_plugin_libs@ $(SUPPORTING_LIBS) libndb.la
--LDADD = $(SUPPORTING_LIBS) @ZLIB_LIBS@ @NDB_SCI_LIBS@
-+LDADD = $(SUPPORTING_LIBS) @NDB_SCI_LIBS@
- mysqld_LDADD = libndb.la \
- 			@MYSQLD_EXTRA_LDFLAGS@ \
- 			@pstack_libs@ \
+Index: scripts/mysqlclient.pc.in
+--- scripts/mysqlclient.pc.in.orig	2017-03-18 08:45:14.000000000 +0100
++++ scripts/mysqlclient.pc.in	2017-04-30 18:03:19.019322000 +0200
+@@ -20,7 +20,7 @@
+ Name: @LIBMYSQL_OS_OUTPUT_NAME@
+ Description: MySQL client library
+ Version: @LIBMYSQL_OS_SHLIB_VERSION@
+-Cflags: -I${includedir} @CFLAGS@
++Cflags: -pthreads -I${includedir} @CFLAGS@
+ Libs: -L${libdir} -l@LIBMYSQL_OS_OUTPUT_NAME@
+-Libs.private: @QUOTED_CMAKE_CXX_LINK_FLAGS@ @CONFIG_LIBS_PRIVATE@
++Libs.private: @QUOTED_CMAKE_CXX_LINK_FLAGS@ -lstdc++ @CONFIG_LIBS_PRIVATE@
+ Requires.private: @CONFIG_REQUIRES_PRIVATE@
+Index: sql/share/CMakeLists.txt
+--- sql/share/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
++++ sql/share/CMakeLists.txt	2017-04-30 18:02:06.968801000 +0200
+@@ -14,30 +14,7 @@
+ # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
+ 
+ SET (dirs 
+-danish
+-german 
+-slovak
+-dutch
+-greek
+-norwegian
+-spanish
+ english
+-hungarian
+-norwegian-ny
+-swedish
+-italian
+-polish
+-ukrainian
+-japanese
+-portuguese
+-romanian
+-estonian 
+-korean
+-russian
+-czech
+-french
+-serbian
+-bulgarian
+ )
+ 
+ SET(files 
+Index: sql/sql_view.cc
+--- sql/sql_view.cc.orig	2017-03-18 08:45:14.000000000 +0100
++++ sql/sql_view.cc	2017-04-30 18:02:06.969163000 +0200
+@@ -773,46 +773,46 @@
+ */
+ static File_option view_parameters[]=
+ {{{ C_STRING_WITH_LEN("query")},
+-  my_offsetof(TABLE_LIST, select_stmt),
++  static_cast<int>(my_offsetof(TABLE_LIST, select_stmt)),
+   FILE_OPTIONS_ESTRING},
+  {{ C_STRING_WITH_LEN("md5")},
+-  my_offsetof(TABLE_LIST, md5),
++  static_cast<int>(my_offsetof(TABLE_LIST, md5)),
+   FILE_OPTIONS_STRING},
+  {{ C_STRING_WITH_LEN("updatable")},
+-  my_offsetof(TABLE_LIST, updatable_view),
++  static_cast<int>(my_offsetof(TABLE_LIST, updatable_view)),
+   FILE_OPTIONS_ULONGLONG},
+  {{ C_STRING_WITH_LEN("algorithm")},
+-  my_offsetof(TABLE_LIST, algorithm),
++  static_cast<int>(my_offsetof(TABLE_LIST, algorithm)),
+   FILE_OPTIONS_ULONGLONG},
+  {{ C_STRING_WITH_LEN("definer_user")},
+-  my_offsetof(TABLE_LIST, definer.user),
++  static_cast<int>(my_offsetof(TABLE_LIST, definer.user)),
+   FILE_OPTIONS_STRING},
+  {{ C_STRING_WITH_LEN("definer_host")},
+-  my_offsetof(TABLE_LIST, definer.host),
++  static_cast<int>(my_offsetof(TABLE_LIST, definer.host)),
+   FILE_OPTIONS_STRING},
+  {{ C_STRING_WITH_LEN("suid")},
+-  my_offsetof(TABLE_LIST, view_suid),
++  static_cast<int>(my_offsetof(TABLE_LIST, view_suid)),
+   FILE_OPTIONS_ULONGLONG},
+  {{ C_STRING_WITH_LEN("with_check_option")},
+-  my_offsetof(TABLE_LIST, with_check),
++  static_cast<int>(my_offsetof(TABLE_LIST, with_check)),
+   FILE_OPTIONS_ULONGLONG},
+  {{ C_STRING_WITH_LEN("timestamp")},
+-  my_offsetof(TABLE_LIST, timestamp),
++  static_cast<int>(my_offsetof(TABLE_LIST, timestamp)),
+   FILE_OPTIONS_TIMESTAMP},
+  {{ C_STRING_WITH_LEN("create-version")},
+-  my_offsetof(TABLE_LIST, file_version),
++  static_cast<int>(my_offsetof(TABLE_LIST, file_version)),
+   FILE_OPTIONS_ULONGLONG},
+  {{ C_STRING_WITH_LEN("source")},
+-  my_offsetof(TABLE_LIST, source),
++  static_cast<int>(my_offsetof(TABLE_LIST, source)),
+   FILE_OPTIONS_ESTRING},
+  {{(char*) STRING_WITH_LEN("client_cs_name")},
+-  my_offsetof(TABLE_LIST, view_client_cs_name),
++  static_cast<int>(my_offsetof(TABLE_LIST, view_client_cs_name)),
+   FILE_OPTIONS_STRING},
+  {{(char*) STRING_WITH_LEN("connection_cl_name")},
+-  my_offsetof(TABLE_LIST, view_connection_cl_name),
++  static_cast<int>(my_offsetof(TABLE_LIST, view_connection_cl_name)),
+   FILE_OPTIONS_STRING},
+  {{(char*) STRING_WITH_LEN("view_body_utf8")},
+-  my_offsetof(TABLE_LIST, view_body_utf8),
++  static_cast<int>(my_offsetof(TABLE_LIST, view_body_utf8)),
+   FILE_OPTIONS_ESTRING},
+  {{NullS, 0},			0,
+   FILE_OPTIONS_STRING}
+Index: sql/sys_vars.cc
+--- sql/sys_vars.cc.orig	2017-03-18 08:45:14.000000000 +0100
++++ sql/sys_vars.cc	2017-04-30 18:02:06.969898000 +0200
+@@ -1736,7 +1736,7 @@
+        "connection before closing it",
+        SESSION_VAR(net_interactive_timeout),
+        CMD_LINE(REQUIRED_ARG),
+-       VALID_RANGE(1, LONG_TIMEOUT), DEFAULT(NET_WAIT_TIMEOUT), BLOCK_SIZE(1));
++       VALID_RANGE(1, INT_MAX32/1000), DEFAULT(NET_WAIT_TIMEOUT), BLOCK_SIZE(1));
+ 
+ static Sys_var_ulong Sys_join_buffer_size(
+        "join_buffer_size",
+@@ -2572,7 +2572,7 @@
+        "Number of seconds to wait for more data from a connection before "
+        "aborting the read",
+        SESSION_VAR(net_read_timeout), CMD_LINE(REQUIRED_ARG),
+-       VALID_RANGE(1, LONG_TIMEOUT), DEFAULT(NET_READ_TIMEOUT), BLOCK_SIZE(1),
++       VALID_RANGE(1, INT_MAX32/1000), DEFAULT(NET_READ_TIMEOUT), BLOCK_SIZE(1),
+        NO_MUTEX_GUARD, NOT_IN_BINLOG, ON_CHECK(0),
+        ON_UPDATE(fix_net_read_timeout));
+ 
+@@ -2596,7 +2596,7 @@
+        "Number of seconds to wait for a block to be written to a connection "
+        "before aborting the write",
+        SESSION_VAR(net_write_timeout), CMD_LINE(REQUIRED_ARG),
+-       VALID_RANGE(1, LONG_TIMEOUT), DEFAULT(NET_WRITE_TIMEOUT), BLOCK_SIZE(1),
++       VALID_RANGE(1, INT_MAX32/1000), DEFAULT(NET_WRITE_TIMEOUT), BLOCK_SIZE(1),
+        NO_MUTEX_GUARD, NOT_IN_BINLOG, ON_CHECK(0),
+        ON_UPDATE(fix_net_write_timeout));
+ 
+@@ -4119,7 +4119,7 @@
+        "The number of seconds the server waits for activity on a "
+        "connection before closing it",
+        SESSION_VAR(net_wait_timeout), CMD_LINE(REQUIRED_ARG),
+-       VALID_RANGE(1, IF_WIN(INT_MAX32/1000, LONG_TIMEOUT)),
++       VALID_RANGE(1, INT_MAX32/1000),
+        DEFAULT(NET_WAIT_TIMEOUT), BLOCK_SIZE(1));
+ 
+ static Sys_var_plugin Sys_default_storage_engine(
+Index: scripts/mysql_config.sh
+--- scripts/mysql_config.sh.orig	2017-07-19 09:56:26.519307000 +0200
++++ scripts/mysql_config.sh	2017-07-19 18:21:52.578562000 +0200
+@@ -115,8 +115,8 @@
+ embedded_libs="@QUOTED_CMAKE_CXX_LINK_FLAGS@-L$pkglibdir@RPATH_OPTION@"
+ embedded_libs="$embedded_libs -l@LIBEMBED_OS_OUTPUT_NAME@ @CONFIG_EMBEDD_LIBS@"
+ 
+-cflags="-pthreads -I$pkgincludedir @CFLAGS@"
+-cxxflags="-pthreads -I$pkgincludedir @CXXFLAGS@"
++cflags="-pthread -I$pkgincludedir @CFLAGS@"
++cxxflags="-pthread -I$pkgincludedir @CXXFLAGS@"
+ include="-I$pkgincludedir"
+ 
+ 
+Index: cmake/build_configurations/compiler_options.cmake
+--- cmake/build_configurations/compiler_options.cmake.orig	2017-07-19 18:22:18.165781000 +0200
++++ cmake/build_configurations/compiler_options.cmake	2017-07-19 18:35:23.364582000 +0200
+@@ -30,7 +30,7 @@
+ 
+   # Default GCC flags
+   IF(CMAKE_COMPILER_IS_GNUCC)
+-    SET(COMMON_C_FLAGS               "-g -fabi-version=2 -fno-omit-frame-pointer -fno-strict-aliasing")
++    SET(COMMON_C_FLAGS               "-g -fno-omit-frame-pointer -fno-strict-aliasing")
+     # Disable inline optimizations for valgrind testing to avoid false positives
+     IF(WITH_VALGRIND)
+       SET(COMMON_C_FLAGS             "-fno-inline ${COMMON_C_FLAGS}")
+@@ -54,7 +54,7 @@
+     SET(CMAKE_C_FLAGS_RELWITHDEBINFO "-O2 ${COMMON_C_FLAGS}")
+   ENDIF()
+   IF(CMAKE_COMPILER_IS_GNUCXX)
+-    SET(COMMON_CXX_FLAGS               "-g -fabi-version=2 -fno-omit-frame-pointer -fno-strict-aliasing")
++    SET(COMMON_CXX_FLAGS               "-g -fno-omit-frame-pointer -fno-strict-aliasing")
+     # GCC 6 has C++14 as default, set it explicitly to the old default.
+     EXECUTE_PROCESS(COMMAND ${CMAKE_CXX_COMPILER} -dumpversion
+                     OUTPUT_VARIABLE GXX_VERSION)
+Index: include/CMakeLists.txt
+--- include/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
++++ include/CMakeLists.txt	2017-07-19 18:36:29.286555000 +0200
+@@ -38,6 +38,7 @@
+ 
+ SET(HEADERS 
+   ${HEADERS_ABI} 
++  hash.h
+   my_dbug.h 
+   m_string.h
+   my_sys.h 
