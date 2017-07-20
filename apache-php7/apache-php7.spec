@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      7.1.7
-Release:      20170707
+Release:      20170720
 
 #   package options
 %option       with_bc                   no
@@ -62,7 +62,6 @@ Release:      20170707
 %option       with_mhash                no
 %option       with_mm                   no
 %option       with_mysql                no
-%option       with_mysqlnd              no
 %option       with_oci8                 no
 %option       with_odbc                 no
 %option       with_opcache              no
@@ -101,7 +100,7 @@ Release:      20170707
 %undefine     with_gd
 %define       with_gd            yes
 %endif
-%if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_dom}" == "yes" || "%{with_zip}" == "yes"
+%if "%{with_gd}" == "yes" || "%{with_dom}" == "yes" || "%{with_zip}" == "yes"
 %undefine     with_zlib
 %define       with_zlib          yes
 %endif
@@ -117,7 +116,7 @@ Release:      20170707
 %undefine     with_xml
 %define       with_xml           yes
 %endif
-%if "%{with_pgsql}" == "yes"
+%if "%{with_pgsql}" == "yes" || "%{with_mysql}" == "yes"
 %undefine     with_ssl
 %define       with_ssl           yes
 %endif
@@ -138,10 +137,6 @@ PreReq:       pcre
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
-%endif
-%if "%{with_mysql}" == "yes"
-BuildPreReq:  mysql
-PreReq:       mysql
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
@@ -359,18 +354,12 @@ Provides:     apache-php
 %else
         --without-pdo-sqlite \
 %endif
-%if "%{with_mysql}" == "yes" || "%{with_mysqlnd}" == "yes"
-%if "%{with_mysqlnd}" == "yes"
-        --with-mysql=mysqlnd \
-        --with-pdo-mysql=mysqlnd \
-%else
-        --with-mysql=%{l_prefix} \
-        --with-pdo-mysql=%{l_prefix} \
-%endif
+%if "%{with_mysql}" == "yes"
         --with-mysqli=mysqlnd \
+        --with-pdo-mysql=mysqlnd \
         --with-mysql-sock=%{l_prefix}/var/mysql/mysql.sock \
 %else
-        --without-mysql \
+        --without-mysqli \
         --without-pdo-mysql \
 %endif
 %if "%{with_pgsql}" == "yes"
