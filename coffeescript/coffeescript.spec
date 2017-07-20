@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.12.6
-Release:      20170515
+Version:      1.12.7
+Release:      20170720
 
 #   list of sources
 Source0:      http://registry.npmjs.org/coffee-script/-/coffee-script-%{version}.tgz
