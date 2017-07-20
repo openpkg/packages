@@ -1,34 +1,35 @@
 Index: bfd/elf-eh-frame.c
---- bfd/elf-eh-frame.c.orig	2012-05-25 03:12:19.000000000 +0200
-+++ bfd/elf-eh-frame.c	2012-10-28 13:24:35.000000000 +0100
-@@ -913,9 +913,11 @@
+--- bfd/elf-eh-frame.c.orig	2017-03-02 13:26:14.025122000 +0100
++++ bfd/elf-eh-frame.c	2017-03-02 13:27:21.301786000 +0100
+@@ -1028,10 +1028,12 @@
    goto success;
  
   free_no_table:
 +#if 0
    (*info->callbacks->einfo)
+     /* xgettext:c-format */
      (_("%P: error in %B(%A); no .eh_frame_hdr table will be created.\n"),
       abfd, sec);
 +#endif
-   hdr_info->table = FALSE;
+   hdr_info->u.dwarf.table = FALSE;
    if (sec_info)
      free (sec_info);
 Index: bfd/elf.c
---- bfd/elf.c.orig	2012-07-24 23:06:57.000000000 +0200
-+++ bfd/elf.c	2012-10-28 13:24:35.000000000 +0100
-@@ -1925,6 +1925,11 @@
-       elf_tdata (abfd)->dynverref_hdr = *hdr;
-       return _bfd_elf_make_section_from_shdr (abfd, hdr, name, shindex);
+--- bfd/elf.c.orig	2017-03-02 09:23:53.000000000 +0100
++++ bfd/elf.c	2017-03-02 13:26:14.026515000 +0100
+@@ -2404,6 +2404,11 @@
+       ret = _bfd_elf_make_section_from_shdr (abfd, hdr, name, shindex);
+       goto success;
  
 +    case SHT_SUNW_syminfo:
 +    /* case SHT_SUNW_signature: conflicts with new SHT_GNU_HASH in Binutils 2.18 */
 +    case SHT_SUNW_dof:
-+      return TRUE;
++      goto success;
 +
      case SHT_SHLIB:
-       return TRUE;
+       goto success;
  
-@@ -5199,6 +5204,12 @@
+@@ -6057,6 +6062,12 @@
    else
      i_ehdrp->e_type = ET_REL;
  
@@ -42,9 +43,9 @@ Index: bfd/elf.c
      {
      case bfd_arch_unknown:
 Index: bfd/elf64-x86-64.c
---- bfd/elf64-x86-64.c.orig	2012-06-29 23:54:44.000000000 +0200
-+++ bfd/elf64-x86-64.c	2012-10-28 13:27:44.000000000 +0100
-@@ -508,8 +508,13 @@
+--- bfd/elf64-x86-64.c.orig	2017-03-02 09:23:53.000000000 +0100
++++ bfd/elf64-x86-64.c	2017-03-02 13:26:14.027357000 +0100
+@@ -531,8 +531,13 @@
  /* The name of the dynamic interpreter.	 This is put in the .interp
     section.  */
  
@@ -59,8 +60,8 @@ Index: bfd/elf64-x86-64.c
  /* If ELIMINATE_COPY_RELOCS is non-zero, the linker will try to avoid
     copying dynamic variables from a shared lib into an app's dynbss
 Index: gas/asintl.h
---- gas/asintl.h.orig	2007-07-03 13:01:02.000000000 +0200
-+++ gas/asintl.h	2012-10-28 13:24:35.000000000 +0100
+--- gas/asintl.h.orig	2017-03-02 09:23:53.000000000 +0100
++++ gas/asintl.h	2017-03-02 13:26:14.027486000 +0100
 @@ -20,6 +20,11 @@
     Software Foundation, 51 Franklin Street - Fifth Floor, Boston, MA
     02110-1301, USA.  */
@@ -74,9 +75,9 @@ Index: gas/asintl.h
  # ifndef ENABLE_NLS
     /* The Solaris version of locale.h always includes libintl.h.  If we have
 Index: include/elf/common.h
---- include/elf/common.h.orig	2012-09-04 14:53:47.000000000 +0200
-+++ include/elf/common.h	2012-10-28 13:24:35.000000000 +0100
-@@ -479,6 +479,9 @@
+--- include/elf/common.h.orig	2017-03-02 09:23:54.000000000 +0100
++++ include/elf/common.h	2017-03-02 13:26:14.027728000 +0100
+@@ -510,6 +510,9 @@
  #define SHT_SUNW_verdef	0x6ffffffd	/* Versions defined by file */
  #define SHT_SUNW_verneed 0x6ffffffe	/* Versions needed by file */
  #define SHT_SUNW_versym	0x6fffffff	/* Symbol versions */
@@ -87,9 +88,9 @@ Index: include/elf/common.h
  #define SHT_GNU_verdef	SHT_SUNW_verdef
  #define SHT_GNU_verneed	SHT_SUNW_verneed
 Index: ld/Makefile.in
---- ld/Makefile.in.orig	2012-09-04 14:53:47.000000000 +0200
-+++ ld/Makefile.in	2012-10-28 13:24:35.000000000 +0100
-@@ -367,7 +367,7 @@
+--- ld/Makefile.in.orig	2017-03-02 09:23:54.000000000 +0100
++++ ld/Makefile.in	2017-03-02 13:26:14.028245000 +0100
+@@ -452,7 +452,7 @@
  # We put the scripts in the directory $(scriptdir)/ldscripts.
  # We can't put the scripts in $(datadir) because the SEARCH_DIR
  # directives need to be different for native and cross linkers.
@@ -99,9 +100,9 @@ Index: ld/Makefile.in
  BFDDIR = $(BASEDIR)/bfd
  INCDIR = $(BASEDIR)/include
 Index: ld/ld.h
---- ld/ld.h.orig	2012-07-10 08:50:55.000000000 +0200
-+++ ld/ld.h	2012-10-28 13:24:35.000000000 +0100
-@@ -23,6 +23,11 @@
+--- ld/ld.h.orig	2017-03-02 09:23:54.000000000 +0100
++++ ld/ld.h	2017-03-02 13:26:14.028386000 +0100
+@@ -21,6 +21,11 @@
  #ifndef LD_H
  #define LD_H
  
@@ -114,8 +115,8 @@ Index: ld/ld.h
  #endif
  #ifndef SEEK_CUR
 Index: libiberty/fibheap.c
---- libiberty/fibheap.c.orig	2009-05-29 05:01:15.000000000 +0200
-+++ libiberty/fibheap.c	2012-10-28 13:24:35.000000000 +0100
+--- libiberty/fibheap.c.orig	2013-11-04 16:33:40.000000000 +0100
++++ libiberty/fibheap.c	2017-03-02 13:26:14.028544000 +0100
 @@ -34,8 +34,11 @@
  #include "libiberty.h"
  #include "fibheap.h"
