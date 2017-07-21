@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_traefik_base 1.3.2
-%define       V_traefik_snap 20170705
+%define       V_traefik_base 1.3.3
+%define       V_traefik_snap 20170721
 
 #   package information
 Name:         traefik
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_traefik_base}.%{V_traefik_snap}
-Release:      20170705
+Release:      20170721
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traefik/traefik-%{V_traefik_snap}.tar.xz
@@ -74,6 +74,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/containous/traefik
+    rm -rf vendor/github.com/docker/docker/vendor/github.com/opencontainers
+    rm -rf vendor/github.com/docker/distribution/vendor/github.com/opencontainers
+    rm -rf vendor/github.com/docker/docker/vendor/github.com/docker
     %{l_bash} script/generate
     %{l_bash} script/binary
 
