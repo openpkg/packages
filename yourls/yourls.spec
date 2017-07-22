@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      1.7.2
-Release:      20170719
+Release:      20170722
 
 #   list of sources
 Source0:      https://github.com/YOURLS/YOURLS/archive/%{version}.tar.gz
@@ -50,6 +50,7 @@ PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_json = yes
 PreReq:       apache-php::with_session = yes
+PreReq:       mysql
 
 %description
     YOURLS is a set of PHP scripts that will allow you to run Your Own
