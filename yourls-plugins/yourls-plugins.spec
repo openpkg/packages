@@ -27,7 +27,6 @@
 %define       V_r302        90efec3b8dfabf2c326540baa202461f5b98f64e
 %define       V_aliases     c6db8471b96fee9c056cbd774c3d0375e873fa33
 %define       V_appendqs    5060c7a1753f312b7f833abc67a51195ff783dae
-%define       V_insensitive ebb440623e9106d5aa7aceda58c84650933f65b9
 %define       V_domain      af63f31b8e82ad496364e639c820032f3b9aa20f
 %define       V_iqrcodes    1.4.2
 %define       V_revproxy    63f90c1158629702f3f69c4679221f0f97829960
@@ -55,12 +54,11 @@ Source0:      https://github.com/k3a/yourls-ldap-plugin/archive/%{V_ldap}.zip
 Source1:      https://github.com/timcrockford/302-instead/archive/%{V_r302}.zip
 Source2:      https://github.com/adigitalife/yourls-allow-aliases/archive/%{V_aliases}.zip
 Source3:      https://github.com/drockney/append-qs/archive/%{V_appendqs}.zip
-Source4:      https://github.com/adigitalife/yourls-case-insensitive/archive/%{V_insensitive}.zip
-Source5:      https://github.com/nicwaller/yourls-domainlimit-plugin/archive/%{V_domain}.zip
-Source6:      https://github.com/joshp23/YOURLS-IQRCodes/archive/%{V_iqrcodes}.tar.gz
-Source7:      https://github.com/Diftraku/yourls_reverseproxy/archive/%{V_revproxy}.zip
-Source8:      https://github.com/ianbarber/Yourls-Separate-Users/archive/%{V_users}.zip
-Source9:      https://github.com/josheby/yourls-additional-charsets/archive/%{V_charset}.zip
+Source4:      https://github.com/nicwaller/yourls-domainlimit-plugin/archive/%{V_domain}.zip
+Source5:      https://github.com/joshp23/YOURLS-IQRCodes/archive/%{V_iqrcodes}.tar.gz
+Source6:      https://github.com/Diftraku/yourls_reverseproxy/archive/%{V_revproxy}.zip
+Source7:      https://github.com/ianbarber/Yourls-Separate-Users/archive/%{V_users}.zip
+Source8:      https://github.com/josheby/yourls-additional-charsets/archive/%{V_charset}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -85,7 +83,6 @@ PreReq:       apache-php::with_ldap = yes
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
-    %setup -q -T -D -a 9
 
 %build
 
@@ -119,13 +116,6 @@ PreReq:       apache-php::with_ldap = yes
     %{l_shtool} install -c -m 644 \
         append-qs-%{V_appendqs}/plugin.php \
         $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/user/plugins/append-qs/
-
-    #   install plugin "insensitive"
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/user/plugins/insensitive
-    %{l_shtool} install -c -m 644 \
-        yourls-*-%{V_insensitive}/*/plugin.php \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/user/plugins/insensitive/
 
     #   install plugin "domain-limit"
     %{l_shtool} mkdir -f -p -m 755 \
