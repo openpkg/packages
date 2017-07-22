@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170720
+Release:      20170722
 
 #   package options
 %option       with_server      yes
@@ -60,7 +60,7 @@ Source3:      rc.mysql
 Patch0:       mysql.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101, perl, x509
 BuildPreReq:  zlib, readline, ncurses, boost, libevent, openssl
 PreReq:       zlib, readline, ncurses, boost, libevent, openssl
