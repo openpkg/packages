@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.14
-Release:      20160702
+Version:      1.1
+Release:      20170722
 
 #   list of sources
 Source0:      http://wizard.ae.krakow.pl/~jb/ttf2woff/ttf2woff-%{version}.tar.gz
