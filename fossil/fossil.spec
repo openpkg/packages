@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   2.2
-%define       V_dist   2.2
-%define       V_subdir 2.2
+%define       V_opkg   2.3
+%define       V_dist   2.3
+%define       V_subdir 2.3
 
 #   package information
 Name:         fossil
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170414
+Release:      20170722
 
 #   list of sources
 Source0:      http://www.fossil-scm.org/fossil/uv/fossil-src-%{V_dist}.tar.gz
