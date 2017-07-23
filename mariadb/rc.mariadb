@@ -18,7 +18,7 @@
     mariadb_log_log=@l_prefix@/var/mariadb/log/mariadbd.log
     mariadb_admin () {
         HOME=@l_prefix@/etc/mariadb \
-        @l_prefix@/bin/mariadbadmin \
+        @l_prefix@/bin/mysqladmin \
             --defaults-extra-file=${mariadb_pwd_file} \
             "$@"
     }

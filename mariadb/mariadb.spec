@@ -123,7 +123,7 @@ PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thr
         -DINSTALL_SHAREDIR="%{l_prefix}/share/mariadb" \
         -DINSTALL_MYSQLTESTDIR="%{l_prefix}/share/mariadb/mysql-test" \
         -DINSTALL_SUPPORTFILESDIR="%{l_prefix}/share/mariadb/support-files" \
-        -DINSTALL_SCRIPTDIR="%{l_prefix}/share/mariadb/scripts" \
+        -DINSTALL_SCRIPTDIR="%{l_prefix}/bin" \
         -DINSTALL_UNIX_ADDRDIR="%{l_prefix}/var/mariadb/run/mariadb.sock" \
         -DMYSQL_DATADIR="%{l_prefix}/var/mariadb/db" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
@@ -257,8 +257,8 @@ PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thr
 
     #   strip installation area
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    #rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/comp_err
-    #rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/comp_err.1
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mariadb/mysql-test
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mariadb/support-files
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 \
@@ -337,7 +337,7 @@ PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thr
 %if "%{with_server}" == "yes"
     if [ $1 -eq 1 ]; then
         #   after install, create initial database
-        $RPM_INSTALL_PREFIX/bin/mariadb_install_db \
+        $RPM_INSTALL_PREFIX/bin/mysql_install_db \
             --defaults-file=$RPM_INSTALL_PREFIX/etc/mariadb/my.cnf >/dev/null 2>&1
         chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mariadb/*
         ( echo "An initial MariaDB DB was created. The owner of the database"
@@ -348,7 +348,7 @@ PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thr
           echo ""
           echo "...you should change the password as soon as possible with:"
           echo ""
-          echo "  \$ $RPM_INSTALL_PREFIX/bin/mariadbadmin \\ "
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/mysqladmin \\ "
           echo "    -u root password '<new-password>'"
           echo ""
           echo "Additionally, because the MariaDB package includes automated"
