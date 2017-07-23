@@ -34,7 +34,7 @@ URL:          http://www.mysql.com/products/mysql/
 Vendor:       ORACLE
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
