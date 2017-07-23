@@ -1,6 +1,6 @@
 ##
 ##  mariadb.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2013 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170722
+Release:      20170723
 
 #   package options
 %option       with_server      yes
@@ -62,12 +62,6 @@ Release:      20170722
 %option       with_tokudb      no
 %option       with_xtradb      yes
 
-#   fixing implicit inter-plugin dependencies and correlations
-%if "%{with_ndbcluster}" == "yes"
-%undefine     with_partition
-%define       with_partition   yes
-%endif
-
 #   list of sources
 Source0:      https://downloads.mariadb.org/interstitial/mariadb-%{V_mariadb}/source/mariadb-%{V_mariadb}.tar.gz
 Source1:      my.cnf
@@ -80,17 +74,18 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20140101, perl
 BuildPreReq:  zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thrift
 PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thrift
+Provides:     mysql = %{version}
 
 %description
     MariaDB is a multi-user Relational Database Management System
     (RDBMS), which is controlled through Structured Query Language (SQL)
     operating in full multi-threading mode. The main goals of MariaDB
-    are speed, robustness and ease of use. MariaDB is derived from MySQL
-    5.1, which was originally developed because of the need for a SQL
-    server that could handle very big databases with magnitude higher
-    speed than what any database vendor could offer. MariaDB contains
-    backported fixed from MySQL 5.5/5.6 plus many enhancements of its
-    own.
+    are speed, robustness and ease of use. MariaDB was derived from
+    MySQL 5.1, which was originally developed because of the need for
+    a SQL server that could handle very big databases with magnitude
+    higher speed than what any database vendor could offer. MariaDB
+    contains backported fixed from MySQL 5.5/5.6/5.7 plus many
+    enhancements of its own.
 
 %track
     prog mariadb = {
@@ -255,10 +250,27 @@ PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thr
             DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
 
+    #   rename some utilities with too generic names
+    for prog in mbstream innochecksum replace resolveip resolve_stack_dump perror; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/mysql_$prog
+        mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prog.1 \
+            $RPM_BUILD_ROOT%{l_prefix}/man/man1/mysql_$prog.1
+    done
+
     #   strip installation area
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/rcmysql
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/mariadb/init.d
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/mariadb/logrotate.d
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mariadb/mysql-test
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mariadb/support-files
+
+    #   post-adjusts paths
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/mariadb/pkgconfig \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 \
