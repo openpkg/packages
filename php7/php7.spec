@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      7.1.7
-Release:      20170720
+Release:      20170723
 
 #   package options
 %option       with_cgi                  no
@@ -359,7 +359,7 @@ Provides:     php
 %if "%{with_mysql}" == "yes"
         --with-mysqli=mysqlnd \
         --with-pdo-mysql=mysqlnd \
-        --with-mysql-sock=%{l_prefix}/var/mysql/mysql.sock \
+        --with-mysql-sock=%{l_prefix}/var/mysql/run/mysqld.sock \
 %else
         --without-mysqli \
         --without-pdo-mysql \
