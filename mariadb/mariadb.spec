@@ -117,15 +117,15 @@ PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thr
         -Wno-dev \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DMYSQL_DATADIR="%{l_prefix}/var/mariadb/db" \
         -DINSTALL_SYSCONFDIR="%{l_prefix}/etc/mariadb" \
-        -DINSTALL_MYSQLDATADIR="%{l_prefix}/var/mariadb" \
+        -DINSTALL_MYSQLDATADIR="%{l_prefix}/var/mariadb/db" \
         -DINSTALL_MYSQLSHAREDIR="%{l_prefix}/share/mariadb" \
         -DINSTALL_SHAREDIR="%{l_prefix}/share/mariadb" \
         -DINSTALL_MYSQLTESTDIR="%{l_prefix}/share/mariadb/mysql-test" \
         -DINSTALL_SUPPORTFILESDIR="%{l_prefix}/share/mariadb/support-files" \
         -DINSTALL_SCRIPTDIR="%{l_prefix}/bin" \
         -DINSTALL_UNIX_ADDRDIR="%{l_prefix}/var/mariadb/run/mariadb.sock" \
-        -DMYSQL_DATADIR="%{l_prefix}/var/mariadb/db" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
         -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/include -I`pwd`/../include %{l_cppflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
@@ -337,9 +337,13 @@ PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thr
 %if "%{with_server}" == "yes"
     if [ $1 -eq 1 ]; then
         #   after install, create initial database
-        $RPM_INSTALL_PREFIX/bin/mysql_install_db \
-            --defaults-file=$RPM_INSTALL_PREFIX/etc/mariadb/my.cnf >/dev/null 2>&1
-        chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mariadb/*
+        $RPM_INSTALL_PREFIX/bin/mysqld \
+            --defaults-file=$RPM_INSTALL_PREFIX/etc/mariadb/my.cnf \
+            --datadir=$RPM_INSTALL_PREFIX/var/mariadb/db \
+            --initialize-insecure \
+            --user=%{l_rusr} \
+            >/dev/null 2>&1
+        chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mariadb/db
         ( echo "An initial MariaDB DB was created. The owner of the database"
           echo "is the DB user 'root'. Its initial password is empty."
           echo "After starting MariaDB with..."
