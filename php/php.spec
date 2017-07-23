@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      5.6.31
-Release:      20170720
+Release:      20170723
 
 #   package options
 %option       with_cgi                  no
@@ -359,7 +359,7 @@ PreReq:       gmp
         --with-mysql=mysqlnd \
         --with-mysqli=mysqlnd \
         --with-pdo-mysql=mysqlnd \
-        --with-mysql-sock=%{l_prefix}/var/mysql/mysql.sock \
+        --with-mysql-sock=%{l_prefix}/var/mysql/run/mysqld.sock \
 %else
         --without-mysql \
         --without-mysqli \
