@@ -42,24 +42,25 @@ Release:      20170722
 
 #   package options
 %option       with_server      yes
-%option       with_innobase    yes
-%option       with_myisam      yes
 %option       with_archive     no
 %option       with_blackhole   no
 %option       with_connect     no
 %option       with_csv         no
 %option       with_federated   no
 %option       with_federatedx  no
-%option       with_heap        no
-%option       with_maria       no
+%option       with_heap        yes
+%option       with_innobase    yes
+%option       with_maria       yes
+%option       with_myisam      yes
 %option       with_oqgraph     no
 %option       with_partition   no
+%option       with_perfschema  yes
 %option       with_rocksdb     no
 %option       with_sequence    no
 %option       with_sphinx      no
 %option       with_spider      no
 %option       with_tokudb      no
-%option       with_xtradb      no
+%option       with_xtradb      yes
 
 #   fixing implicit inter-plugin dependencies and correlations
 %if "%{with_ndbcluster}" == "yes"
@@ -142,95 +143,102 @@ PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thr
         -DEXECINFO="%{l_prefix}/lib/libexecinfo.a" \
         -DWITH_PCRE="system" \
         -DWITH_ZLIB="system" \
-%if "%{with_innobase}" == "yes"
-        -DWITH_INNOBASE_STORAGE_ENGINE=ON \
-%else
-        -DWITH_INNOBASE_STORAGE_ENGINE=OFF \
-%endif
-%if "%{with_myisam}" == "yes"
-        -DWITH_MYISAM_STORAGE_ENGINE=ON \
-%else
-        -DWITH_MYISAM_STORAGE_ENGINE=OFF \
-%endif
 %if "%{with_archive}" == "yes"
         -DWITH_ARCHIVE_STORAGE_ENGINE=ON \
 %else
-        -DWITH_ARCHIVE_STORAGE_ENGINE=OFF \
+        -DWITHOUT_ARCHIVE_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_blackhole}" == "yes"
         -DWITH_BLACKHOLE_STORAGE_ENGINE=ON \
 %else
-        -DWITH_BLACKHOLE_STORAGE_ENGINE=OFF \
+        -DWITHOUT_BLACKHOLE_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_connect}" == "yes"
         -DWITH_CONNECT_STORAGE_ENGINE=ON \
 %else
-        -DWITH_CONNECT_STORAGE_ENGINE=OFF \
+        -DWITHOUT_CONNECT_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_csv}" == "yes"
         -DWITH_CSV_STORAGE_ENGINE=ON \
 %else
-        -DWITH_CSV_STORAGE_ENGINE=OFF \
+        -DWITHOUT_CSV_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_federated}" == "yes"
         -DWITH_FEDERATED_STORAGE_ENGINE=ON \
 %else
-        -DWITH_FEDERATED_STORAGE_ENGINE=OFF \
+        -DWITHOUT_FEDERATED_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_federatedx}" == "yes"
         -DWITH_FEDERATEDX_STORAGE_ENGINE=ON \
 %else
-        -DWITH_FEDERATEDX_STORAGE_ENGINE=OFF \
+        -DWITHOUT_FEDERATEDX_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_heap}" == "yes"
         -DWITH_HEAP_STORAGE_ENGINE=ON \
 %else
-        -DWITH_HEAP_STORAGE_ENGINE=OFF \
+        -DWITHOUT_HEAP_STORAGE_ENGINE=ON \
+%endif
+%if "%{with_innobase}" == "yes"
+        -DWITH_INNOBASE_STORAGE_ENGINE=ON \
+%else
+        -DWITHOUT_INNOBASE_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_maria}" == "yes"
         -DWITH_MARIA_STORAGE_ENGINE=ON \
 %else
-        -DWITH_MARIA_STORAGE_ENGINE=OFF \
+        -DWITHOUT_MARIA_STORAGE_ENGINE=ON \
+%endif
+%if "%{with_myisam}" == "yes"
+        -DWITH_MYISAM_STORAGE_ENGINE=ON \
+        -DWITH_MYISAMMRG_STORAGE_ENGINE=ON \
+%else
+        -DWITHOUT_MYISAM_STORAGE_ENGINE=ON \
+        -DWITHOUT_MYISAMMRG_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_oqgraph}" == "yes"
         -DWITH_OQGRAPH_STORAGE_ENGINE=ON \
 %else
-        -DWITH_OQGRAPH_STORAGE_ENGINE=OFF \
+        -DWITHOUT_OQGRAPH_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_partition}" == "yes"
         -DWITH_PARTITION_STORAGE_ENGINE=ON \
 %else
-        -DWITH_PARTITION_STORAGE_ENGINE=OFF \
+        -DWITHOUT_PARTITION_STORAGE_ENGINE=ON \
+%endif
+%if "%{with_perfschema}" == "yes"
+        -DWITH_PERFSCHEMA_STORAGE_ENGINE=ON \
+%else
+        -DWITHOUT_PERFSCHEMA_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_rocksdb}" == "yes"
         -DWITH_ROCKSDB_STORAGE_ENGINE=ON \
 %else
-        -DWITH_ROCKSDB_STORAGE_ENGINE=OFF \
+        -DWITHOUT_ROCKSDB_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_sequence}" == "yes"
         -DWITH_SEQUENCE_STORAGE_ENGINE=ON \
 %else
-        -DWITH_SEQUENCE_STORAGE_ENGINE=OFF \
+        -DWITHOUT_SEQUENCE_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_sphinx}" == "yes"
         -DWITH_SPHINX_STORAGE_ENGINE=ON \
 %else
-        -DWITH_SPHINX_STORAGE_ENGINE=OFF \
+        -DWITHOUT_SPHINX_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_spider}" == "yes"
         -DWITH_SPIDER_STORAGE_ENGINE=ON \
 %else
-        -DWITH_SPIDER_STORAGE_ENGINE=OFF \
+        -DWITHOUT_SPIDER_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_tokudb}" == "yes"
         -DWITH_TOKUDB_STORAGE_ENGINE=ON \
 %else
-        -DWITH_TOKUDB_STORAGE_ENGINE=OFF \
+        -DWITHOUT_TOKUDB_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_xtradb}" == "yes"
         -DWITH_XTRADB_STORAGE_ENGINE=ON \
 %else
-        -DWITH_XTRADB_STORAGE_ENGINE=OFF \
+        -DWITHOUT_XTRADB_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_server}" != "yes"
         -DWITHOUT_SERVER=ON \
