@@ -115,7 +115,7 @@ PreReq:       zlib, readline, ncurses, boost, libevent, openssl
         -DINSTALL_MYSQLKEYRINGDIR="etc/mysql" \
         -DINSTALL_PLUGINDIR="libexec/mysql/plugin" \
         -DINSTALL_SHAREDIR="share/mysql" \
-        -DMYSQL_UNIX_ADDR="%{l_prefix}/var/mysql/run/mysql.sock" \
+        -DMYSQL_UNIX_ADDR="%{l_prefix}/var/mysql/run/mysqld.sock" \
         -DDISABLE_SHARED=ON \
         -DWITH_RAPID=OFF \
         -DWITH_UNIT_TESTS=OFF \
