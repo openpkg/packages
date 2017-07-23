@@ -183,3 +183,46 @@ Index: support-files/mariadb.pc.in
 -Cflags: -I${includedir} -I${includedir}/.. @CFLAGS_FOR_CLIENTS@
 +Libs: -pthread -L${libdir} @LIBS_FOR_CLIENTS@ -lstdc++
 +Cflags: -pthread -I${includedir} -I${includedir}/.. @CFLAGS_FOR_CLIENTS@
+Index: scripts/mysql_install_db.sh
+--- scripts/mysql_install_db.sh.orig	2017-07-10 12:53:28.000000000 +0200
++++ scripts/mysql_install_db.sh	2017-07-23 14:47:55.817689000 +0200
+@@ -312,17 +312,17 @@
+     cannot_find_file mysqld $basedir/libexec $basedir/sbin $basedir/bin
+     exit 1
+   fi
+-  langdir=`find_in_basedir --dir errmsg.sys share/english share/mysql/english`
++  langdir=`find_in_basedir --dir errmsg.sys share/english share/mariadb/english`
+   if test -z "$langdir"
+   then
+-    cannot_find_file errmsg.sys $basedir/share/english $basedir/share/mysql/english
++    cannot_find_file errmsg.sys $basedir/share/english $basedir/share/mariadb/english
+     exit 1
+   fi
+-  srcpkgdatadir=`find_in_basedir --dir fill_help_tables.sql share share/mysql`
++  srcpkgdatadir=`find_in_basedir --dir fill_help_tables.sql share share/mariadb`
+   buildpkgdatadir=$srcpkgdatadir
+   if test -z "$srcpkgdatadir"
+   then
+-    cannot_find_file fill_help_tables.sql $basedir/share $basedir/share/mysql
++    cannot_find_file fill_help_tables.sql $basedir/share $basedir/share/mariadb
+     exit 1
+   fi
+   scriptdir="$basedir/scripts"
+@@ -377,14 +377,14 @@
+ # Check if hostname is valid
+ if test "$cross_bootstrap" -eq 0 -a "$in_rpm" -eq 0 -a "$force" -eq 0
+ then
+-  resolved=`"$extra_bindir/resolveip" $hostname 2>&1`
++  resolved=`"$extra_bindir/mysql_resolveip" $hostname 2>&1`
+   if test $? -ne 0
+   then
+-    resolved=`"$extra_bindir/resolveip" localhost 2>&1`
++    resolved=`"$extra_bindir/mysql_resolveip" localhost 2>&1`
+     if test $? -ne 0
+     then
+       echo "Neither host '$hostname' nor 'localhost' could be looked up with"
+-      echo "'$extra_bindir/resolveip'"
++      echo "'$extra_bindir/mysql_resolveip'"
+       echo "Please configure the 'hostname' command to return a correct"
+       echo "hostname."
+       echo "If you want to solve this at a later stage, restart this script"

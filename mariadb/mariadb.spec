@@ -120,7 +120,8 @@ Provides:     mysql = %{version}
         -DINSTALL_MYSQLTESTDIR="%{l_prefix}/share/mariadb/mysql-test" \
         -DINSTALL_SUPPORTFILESDIR="%{l_prefix}/share/mariadb/support-files" \
         -DINSTALL_SCRIPTDIR="%{l_prefix}/bin" \
-        -DINSTALL_UNIX_ADDRDIR="%{l_prefix}/var/mariadb/run/mariadb.sock" \
+        -DINSTALL_PLUGINDIR="%{l_prefix}/libexec/mariadb/plugin" \
+        -DINSTALL_UNIX_ADDRDIR="%{l_prefix}/var/mariadb/run/mysql.sock" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
         -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/include -I`pwd`/../include %{l_cppflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
@@ -254,8 +255,10 @@ Provides:     mysql = %{version}
     for prog in mbstream innochecksum replace resolveip resolve_stack_dump perror; do
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
             $RPM_BUILD_ROOT%{l_prefix}/bin/mysql_$prog
-        mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prog.1 \
-            $RPM_BUILD_ROOT%{l_prefix}/man/man1/mysql_$prog.1
+        if [ -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prog.1 ]; then
+            mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prog.1 \
+                $RPM_BUILD_ROOT%{l_prefix}/man/man1/mysql_$prog.1
+        fi
     done
 
     #   strip installation area
@@ -349,10 +352,10 @@ Provides:     mysql = %{version}
 %if "%{with_server}" == "yes"
     if [ $1 -eq 1 ]; then
         #   after install, create initial database
-        $RPM_INSTALL_PREFIX/bin/mysqld \
+        $RPM_INSTALL_PREFIX/bin/mysql_install_db \
+            --basedir=$RPM_INSTALL_PREFIX \
             --defaults-file=$RPM_INSTALL_PREFIX/etc/mariadb/my.cnf \
             --datadir=$RPM_INSTALL_PREFIX/var/mariadb/db \
-            --initialize-insecure \
             --user=%{l_rusr} \
             >/dev/null 2>&1
         chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mariadb/db
