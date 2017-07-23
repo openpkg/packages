@@ -292,8 +292,8 @@ Index: scripts/mysql_config.sh
  
 -cflags="-I$pkgincludedir @CFLAGS@"
 -cxxflags="-I$pkgincludedir @CXXFLAGS@"
-+cflags="-pthreads -I$pkgincludedir @CFLAGS@"
-+cxxflags="-pthreads -I$pkgincludedir @CXXFLAGS@"
++cflags="-pthread -I$pkgincludedir @CFLAGS@"
++cxxflags="-pthread -I$pkgincludedir @CXXFLAGS@"
  include="-I$pkgincludedir"
  
  
@@ -305,7 +305,7 @@ Index: scripts/mysqlclient.pc.in
  Description: MySQL client library
  Version: @LIBMYSQL_OS_SHLIB_VERSION@
 -Cflags: -I${includedir} @CFLAGS@
-+Cflags: -pthreads -I${includedir} @CFLAGS@
++Cflags: -pthread -I${includedir} @CFLAGS@
  Libs: -L${libdir} -l@LIBMYSQL_OS_OUTPUT_NAME@
 -Libs.private: @QUOTED_CMAKE_CXX_LINK_FLAGS@ @CONFIG_LIBS_PRIVATE@
 +Libs.private: @QUOTED_CMAKE_CXX_LINK_FLAGS@ -lstdc++ @CONFIG_LIBS_PRIVATE@

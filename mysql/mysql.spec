@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170722
+Release:      20170723
 
 #   package options
 %option       with_server      yes
