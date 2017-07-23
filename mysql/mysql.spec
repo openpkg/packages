@@ -305,7 +305,7 @@ PreReq:       zlib, readline, ncurses, boost, libevent, openssl
             --initialize-insecure \
             --user=%{l_rusr} \
             >/dev/null 2>&1
-        chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/*
+        chown -R %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/mysql/db
         ( echo "An initial MySQL DB was created. The owner of the database"
           echo "is the DB user 'root'. Its initial password is empty."
           echo "After starting MySQL with..."
