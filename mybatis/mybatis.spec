@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_mybatis       3.4.0
-%define       V_jdbc_mysql    5.1.39
-%define       V_jdbc_pgsql    9.4.1210
-%define       V_jdbc_h2       2016-05-26
+%define       V_mybatis       3.4.4
+%define       V_jdbc_mysql    5.1.43
+%define       V_jdbc_pgsql    42.1.3
+%define       V_jdbc_h2       2017-06-10
 
 #   package information
 Name:         mybatis
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_mybatis}
-Release:      20160907
+Release:      20170723
 
 #   list of sources
-Source0:      https://github.com/mybatis/mybatis-3/archive/mybatis-%{V_mybatis}.zip
+Source0:      https://github.com/mybatis/mybatis-3/releases/download/mybatis-%{V_mybatis}/mybatis-%{V_mybatis}.zip
 Source1:      http://www.h2database.com/h2-%{V_jdbc_h2}.zip
 Source2:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
 Source3:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jar
@@ -103,7 +103,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
         %{SOURCE mybatis.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/mybatis-migrate
     %{l_shtool} install -c -m 644 \
-        mybatis-%{version}.jar \
+        mybatis-%{V_mybatis}/mybatis-%{V_mybatis}.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mybatis/mybatis.jar
     %{l_shtool} install -c -m 644 \
         h2/bin/h2-*.jar \
