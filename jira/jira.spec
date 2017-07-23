@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_jira          7.2.4
-%define       V_jdbc_mysql    5.1.39
-%define       V_jdbc_pgsql    9.4.1208
+%define       V_jira          7.4.1
+%define       V_jdbc_mysql    5.1.43
+%define       V_jdbc_pgsql    42.1.3
 
 #   package information
 Name:         jira
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      %{V_jira}
-Release:      20161105
+Release:      20170723
 
 #   package options
 %option       with_mysql  no
@@ -49,6 +49,7 @@ Source1:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-conn
 Source2:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jar
 Source3:      rc.jira
 Source4:      jira-setup.sh
+Patch0:       jira.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -88,6 +89,7 @@ PreReq:       postgresql
 %prep
     %setup -q -n atlassian-jira-software-%{V_jira}-standalone
     %setup -q -n atlassian-jira-software-%{V_jira}-standalone -T -D -a 1
+    %patch -p0
 
 %build
     #   remove useless empty files
