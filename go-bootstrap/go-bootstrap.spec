@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.4.3
-Release:      20170720
+Release:      20170723
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -78,6 +78,7 @@ PreReq:       go-cc
     export GOROOT_FINAL="%{l_prefix}/lib/go-bootstrap"
     export GOOS=""
     export GOARCH=""
+    export CGO_ENABLED=0
     case "%{l_platform -t}" in
         *-freebsd* ) GOOS="freebsd" ;;
         *-linux*   ) GOOS="linux"   ;;
