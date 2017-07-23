@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      5.6.31
-Release:      20170707
+Release:      20170723
 
 #   package options
 %option       with_bc                   no
@@ -62,7 +62,6 @@ Release:      20170707
 %option       with_mhash                no
 %option       with_mm                   no
 %option       with_mysql                no
-%option       with_mysqlnd              no
 %option       with_oci8                 no
 %option       with_odbc                 no
 %option       with_opcache              no
@@ -138,10 +137,6 @@ PreReq:       pcre
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
-%endif
-%if "%{with_mysql}" == "yes"
-BuildPreReq:  mysql
-PreReq:       mysql
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
@@ -360,18 +355,14 @@ PreReq:       gmp
 %else
         --without-pdo-sqlite \
 %endif
-%if "%{with_mysql}" == "yes" || "%{with_mysqlnd}" == "yes"
-%if "%{with_mysqlnd}" == "yes"
+%if "%{with_mysql}" == "yes"
         --with-mysql=mysqlnd \
-        --with-pdo-mysql=mysqlnd \
-%else
-        --with-mysql=%{l_prefix} \
-        --with-pdo-mysql=%{l_prefix} \
-%endif
         --with-mysqli=mysqlnd \
-        --with-mysql-sock=%{l_prefix}/var/mysql/mysql.sock \
+        --with-pdo-mysql=mysqlnd \
+        --with-mysql-sock=%{l_prefix}/var/mysql/run/mysqld.sock \
 %else
         --without-mysql \
+        --without-mysqli \
         --without-pdo-mysql \
 %endif
 %if "%{with_pgsql}" == "yes"
