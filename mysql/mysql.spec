@@ -184,9 +184,9 @@ PreReq:       zlib, readline, ncurses, boost, libevent, openssl
     #   rename some utilities with too generic names
     for prog in lz4_decompress zlib_decompress innochecksum replace resolveip resolve_stack_dump perror; do
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
-            $RPM_BUILD_ROOT%{l_prefix}/bin/mysql-$prog
+            $RPM_BUILD_ROOT%{l_prefix}/bin/mysql_$prog
         mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$prog.1 \
-            $RPM_BUILD_ROOT%{l_prefix}/man/man1/mysql-$prog.1
+            $RPM_BUILD_ROOT%{l_prefix}/man/man1/mysql_$prog.1
     done
 
     #   strip installation area
