@@ -1,0 +1,69 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.mariadb -- Run-Commands
+##
+
+%config
+    mariadb_enable="$openpkg_rc_def"
+    mariadb_log_prolog="true"
+    mariadb_log_epilog="true"
+    mariadb_log_numfiles="10"
+    mariadb_log_minsize="1M"
+    mariadb_log_complevel="9"
+
+%common
+    mariadb_pwd_file=@l_prefix@/etc/mariadb/my.pwd
+    mariadb_cnf_file=@l_prefix@/etc/mariadb/my.cnf
+    mariadb_pid_file=@l_prefix@/var/mariadb/run/mariadbd.pid
+    mariadb_log_log=@l_prefix@/var/mariadb/log/mariadbd.log
+    mariadb_admin () {
+        HOME=@l_prefix@/etc/mariadb \
+        @l_prefix@/bin/mariadbadmin \
+            --defaults-extra-file=${mariadb_pwd_file} \
+            "$@"
+    }
+
+%status -u @l_susr@ -o
+    mariadb_usable="unknown"
+    mariadb_active="no"
+    mariadb_admin ping >/dev/null 2>&1 && mariadb_active="yes"
+    if [ $mariadb_active = "no" -a -f $mariadb_pid_file ] ; then
+        kill -0 `cat $mariadb_pid_file` && mariadb_active="unknown"
+    fi
+    echo "mariadb_enable=\"$mariadb_enable\""
+    echo "mariadb_usable=\"$mariadb_usable\""
+    echo "mariadb_active=\"$mariadb_active\""
+
+%start -p 400 -u @l_susr@
+    rcService mariadb enable yes || exit 0
+    rcService mariadb active yes && exit 0
+    su @l_rusr@ -c \
+        "cd @l_prefix@; @l_prefix@/bin/mariadbd_safe </dev/null >/dev/null 2>&1 &" \
+        </dev/null >/dev/null 2>&1
+
+%stop -p 600 -u @l_susr@
+    rcService mariadb enable yes || exit 0
+    rcService mariadb active no  && exit 0
+    mariadb_admin flush-logs
+    mariadb_admin shutdown
+
+%restart -p 400 -u @l_susr@
+    rcService mariadb enable yes || exit 0
+    rcService mariadb active no  && exit 0
+    rc mariadb stop start
+
+%daily -u @l_susr@
+    rcService mariadb enable yes || exit 0
+    rcTmp -i
+    hintfile=`rcTmp -f -n hint`
+    shtool rotate -f \
+        -n ${mariadb_log_numfiles} -s ${mariadb_log_minsize} -d \
+        -z ${mariadb_log_complevel} -m 660 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${mariadb_log_prolog}" \
+        -E "${mariadb_log_epilog}; echo 1 >$hintfile" \
+        ${mariadb_log_log}
+    if [ -s $hintfile ]; then
+        mariadb_admin flush-logs
+    fi
+    rcTmp -k
+

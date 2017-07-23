@@ -1,0 +1,8 @@
+##
+##  my.pwd -- MariaDB configuration (administrator password only)
+##
+
+[mysqladmin]
+user     = root
+password = 
+
