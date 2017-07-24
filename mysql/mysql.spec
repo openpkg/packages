@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170723
+Release:      20170724
 
 #   package options
 %option       with_server      yes

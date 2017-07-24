@@ -447,20 +447,6 @@ Index: sql/sys_vars.cc
         DEFAULT(NET_WAIT_TIMEOUT), BLOCK_SIZE(1));
  
  static Sys_var_plugin Sys_default_storage_engine(
-Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2017-07-19 09:56:26.519307000 +0200
-+++ scripts/mysql_config.sh	2017-07-19 18:21:52.578562000 +0200
-@@ -115,8 +115,8 @@
- embedded_libs="@QUOTED_CMAKE_CXX_LINK_FLAGS@-L$pkglibdir@RPATH_OPTION@"
- embedded_libs="$embedded_libs -l@LIBEMBED_OS_OUTPUT_NAME@ @CONFIG_EMBEDD_LIBS@"
- 
--cflags="-pthreads -I$pkgincludedir @CFLAGS@"
--cxxflags="-pthreads -I$pkgincludedir @CXXFLAGS@"
-+cflags="-pthread -I$pkgincludedir @CFLAGS@"
-+cxxflags="-pthread -I$pkgincludedir @CXXFLAGS@"
- include="-I$pkgincludedir"
- 
- 
 Index: cmake/build_configurations/compiler_options.cmake
 --- cmake/build_configurations/compiler_options.cmake.orig	2017-07-19 18:22:18.165781000 +0200
 +++ cmake/build_configurations/compiler_options.cmake	2017-07-19 18:35:23.364582000 +0200
