@@ -43,15 +43,3 @@ Index: Makefile.system
  #Don't include -lgfortran, when NO_LAPACK=1 or lsbcc
  ifneq ($(NO_LAPACK), 1)
  EXTRALIB += -lgfortran
-Index: driver/others/blas_server.c
---- driver/others/blas_server.c.orig	2016-03-12 20:50:45.332613000 +0100
-+++ driver/others/blas_server.c	2016-03-12 20:51:48.202643678 +0100
-@@ -70,7 +70,7 @@
- /*********************************************************************/
- 
- #include "common.h"
--#if defined(OS_LINUX) || defined(OS_NETBSD) || defined(OS_DARWIN) || defined(OS_ANDROID) || defined(OS_SUNOS)
-+#if defined(OS_LINUX) || defined(OS_NETBSD) || defined(OS_DARWIN) || defined(OS_ANDROID) || defined(OS_SUNOS) || defined(OS_FREEBSD)
- #include <dlfcn.h>
- #include <signal.h>
- #include <sys/resource.h>
