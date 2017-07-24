@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
-Version:      1.1.13
-Release:      20170714
+Version:      1.1.14
+Release:      20170724
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/spine/cacti-spine-%{version}.tar.gz
