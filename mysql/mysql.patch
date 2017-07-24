@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
-+++ CMakeLists.txt	2017-04-30 18:02:06.966075000 +0200
-@@ -622,12 +622,10 @@
+--- CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
++++ CMakeLists.txt	2017-07-24 21:23:05.986235000 +0200
+@@ -655,12 +655,10 @@
  ENDIF()
  
  IF(NOT WITHOUT_SERVER)
@@ -14,7 +14,7 @@ Index: CMakeLists.txt
    ENDIF(WITH_EMBEDDED_SERVER)
  ENDIF()
  
-@@ -636,18 +634,9 @@
+@@ -669,18 +667,9 @@
  ADD_SUBDIRECTORY(scripts)
  
  IF(NOT WITHOUT_SERVER)
@@ -33,7 +33,7 @@ Index: CMakeLists.txt
  ENDIF()
  
  INCLUDE(cmake/abi_check.cmake)
-@@ -694,6 +683,7 @@
+@@ -727,6 +716,7 @@
  #
  # RPM installs documentation directly from the source tree
  #
@@ -41,7 +41,7 @@ Index: CMakeLists.txt
  IF(NOT INSTALL_LAYOUT MATCHES "RPM")
    INSTALL(FILES COPYING LICENSE.mysql 
    DESTINATION ${INSTALL_DOCREADMEDIR} 
-@@ -716,6 +706,7 @@
+@@ -749,6 +739,7 @@
      PATTERN "sp-imp-spec.txt" EXCLUDE
    )
  ENDIF()
@@ -50,8 +50,8 @@ Index: CMakeLists.txt
  INCLUDE(CPack)
  
 Index: cmake/boost.cmake
---- cmake/boost.cmake.orig	2017-03-18 08:45:14.000000000 +0100
-+++ cmake/boost.cmake	2017-04-30 18:02:06.966251000 +0200
+--- cmake/boost.cmake.orig	2017-06-22 16:13:19.000000000 +0200
++++ cmake/boost.cmake	2017-07-24 21:23:05.986453000 +0200
 @@ -262,9 +262,9 @@
    COULD_NOT_FIND_BOOST()
  ENDIF()
@@ -64,9 +64,30 @@ Index: cmake/boost.cmake
      )
    COULD_NOT_FIND_BOOST()
  ENDIF()
+Index: cmake/build_configurations/compiler_options.cmake
+--- cmake/build_configurations/compiler_options.cmake.orig	2017-06-22 16:13:19.000000000 +0200
++++ cmake/build_configurations/compiler_options.cmake	2017-07-24 21:23:05.990484000 +0200
+@@ -30,7 +30,7 @@
+ 
+   # Default GCC flags
+   IF(CMAKE_COMPILER_IS_GNUCC)
+-    SET(COMMON_C_FLAGS               "-g -fabi-version=2 -fno-omit-frame-pointer -fno-strict-aliasing")
++    SET(COMMON_C_FLAGS               "-g -fno-omit-frame-pointer -fno-strict-aliasing")
+     # Disable inline optimizations for valgrind testing to avoid false positives
+     IF(WITH_VALGRIND)
+       SET(COMMON_C_FLAGS             "-fno-inline ${COMMON_C_FLAGS}")
+@@ -54,7 +54,7 @@
+     SET(CMAKE_C_FLAGS_RELWITHDEBINFO "-O3 ${COMMON_C_FLAGS}")
+   ENDIF()
+   IF(CMAKE_COMPILER_IS_GNUCXX)
+-    SET(COMMON_CXX_FLAGS               "-g -fabi-version=2 -fno-omit-frame-pointer -fno-strict-aliasing")
++    SET(COMMON_CXX_FLAGS               "-g -fno-omit-frame-pointer -fno-strict-aliasing")
+     # GCC 6 has C++14 as default, set it explicitly to the old default.
+     EXECUTE_PROCESS(COMMAND ${CMAKE_CXX_COMPILER} -dumpversion
+                     OUTPUT_VARIABLE GXX_VERSION)
 Index: cmake/plugin.cmake
---- cmake/plugin.cmake.orig	2017-03-18 08:45:14.000000000 +0100
-+++ cmake/plugin.cmake	2017-04-30 18:02:06.966401000 +0200
+--- cmake/plugin.cmake.orig	2017-06-22 16:13:19.000000000 +0200
++++ cmake/plugin.cmake	2017-07-24 21:23:05.986602000 +0200
 @@ -239,9 +239,6 @@
      MYSQL_INSTALL_TARGETS(${target}
        DESTINATION ${INSTALL_PLUGINDIR}
@@ -77,9 +98,20 @@ Index: cmake/plugin.cmake
      # Add installed files to list for RPMs
      FILE(APPEND ${CMAKE_BINARY_DIR}/support-files/plugins.files
              "%attr(755, root, root) %{_prefix}/${INSTALL_PLUGINDIR}/${ARG_MODULE_OUTPUT_NAME}.so\n"
+Index: include/CMakeLists.txt
+--- include/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
++++ include/CMakeLists.txt	2017-07-24 21:23:05.990607000 +0200
+@@ -38,6 +38,7 @@
+ 
+ SET(HEADERS 
+   ${HEADERS_ABI} 
++  hash.h
+   my_dbug.h 
+   m_string.h
+   my_sys.h 
 Index: include/my_compare.h
---- include/my_compare.h.orig	2017-03-18 08:45:14.000000000 +0100
-+++ include/my_compare.h	2017-04-30 18:02:06.966546000 +0200
+--- include/my_compare.h.orig	2017-06-22 16:13:19.000000000 +0200
++++ include/my_compare.h	2017-07-24 21:23:05.986748000 +0200
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -90,8 +122,8 @@ Index: include/my_compare.h
  
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/my_global.h
---- include/my_global.h.orig	2017-03-18 08:45:14.000000000 +0100
-+++ include/my_global.h	2017-04-30 18:02:06.966763000 +0200
+--- include/my_global.h.orig	2017-06-22 16:13:19.000000000 +0200
++++ include/my_global.h	2017-07-24 21:23:05.986964000 +0200
 @@ -673,7 +673,7 @@
  }
  #endif /* _WIN32 */
@@ -129,8 +161,8 @@ Index: include/my_global.h
      ts1->tv_nsec - ts2->tv_nsec;
  #else
 Index: include/my_thread_os_id.h
---- include/my_thread_os_id.h.orig	2017-03-18 08:45:14.000000000 +0100
-+++ include/my_thread_os_id.h	2017-04-30 18:02:06.966892000 +0200
+--- include/my_thread_os_id.h.orig	2017-06-22 16:13:19.000000000 +0200
++++ include/my_thread_os_id.h	2017-07-24 21:23:05.987092000 +0200
 @@ -76,7 +76,7 @@
  #else
  #ifdef HAVE_INTEGER_PTHREAD_SELF
@@ -141,8 +173,8 @@ Index: include/my_thread_os_id.h
    /* Feature not available. */
    return 0;
 Index: include/myisam.h
---- include/myisam.h.orig	2017-03-18 08:45:14.000000000 +0100
-+++ include/myisam.h	2017-04-30 18:02:06.967050000 +0200
+--- include/myisam.h.orig	2017-06-22 16:13:19.000000000 +0200
++++ include/myisam.h	2017-07-24 21:23:05.987253000 +0200
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -153,8 +185,8 @@ Index: include/myisam.h
  
  #define MI_MAX_KEY_BUFF  (MI_MAX_KEY_LENGTH+MI_MAX_KEY_SEG*6+8+8)
 Index: man/CMakeLists.txt
---- man/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
-+++ man/CMakeLists.txt	2017-04-30 18:02:06.967186000 +0200
+--- man/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
++++ man/CMakeLists.txt	2017-07-24 21:23:05.987389000 +0200
 @@ -15,8 +15,6 @@
  
  # Copy man pages
@@ -165,8 +197,8 @@ Index: man/CMakeLists.txt
  FILE(GLOB MAN8_NDB ndb*.8)
  IF(MAN1_FILES)
 Index: mysys/CMakeLists.txt
---- mysys/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
-+++ mysys/CMakeLists.txt	2017-04-30 18:02:06.967322000 +0200
+--- mysys/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
++++ mysys/CMakeLists.txt	2017-07-24 21:23:05.987527000 +0200
 @@ -74,18 +74,6 @@
    TARGET_LINK_LIBRARIES(mysys pthread)
  ENDIF()
@@ -187,8 +219,8 @@ Index: mysys/CMakeLists.txt
     INSTALL_DEBUG_TARGET(mysys DESTINATION ${INSTALL_LIBDIR}/debug)
  ENDIF()
 Index: mysys/charset-def.c
---- mysys/charset-def.c.orig	2017-03-18 08:45:14.000000000 +0100
-+++ mysys/charset-def.c	2017-04-30 18:02:06.967478000 +0200
+--- mysys/charset-def.c.orig	2017-06-22 16:13:19.000000000 +0200
++++ mysys/charset-def.c	2017-07-24 21:23:05.987682000 +0200
 @@ -13,6 +13,8 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301  USA */
@@ -199,8 +231,8 @@ Index: mysys/charset-def.c
  #include "my_sys.h"
  
 Index: mysys/thr_lock.c
---- mysys/thr_lock.c.orig	2017-03-18 08:45:14.000000000 +0100
-+++ mysys/thr_lock.c	2017-04-30 18:02:06.967748000 +0200
+--- mysys/thr_lock.c.orig	2017-06-22 16:13:19.000000000 +0200
++++ mysys/thr_lock.c	2017-07-24 21:23:05.987943000 +0200
 @@ -69,6 +69,7 @@
  
  #include "mysys_priv.h"
@@ -210,8 +242,8 @@ Index: mysys/thr_lock.c
  #include "mysql/psi/mysql_table.h"
  #include <m_string.h>
 Index: mysys_ssl/my_default.cc
---- mysys_ssl/my_default.cc.orig	2017-03-18 08:45:14.000000000 +0100
-+++ mysys_ssl/my_default.cc	2017-04-30 18:02:06.968026000 +0200
+--- mysys_ssl/my_default.cc.orig	2017-06-22 16:13:19.000000000 +0200
++++ mysys_ssl/my_default.cc	2017-07-24 21:23:05.988217000 +0200
 @@ -114,7 +114,7 @@
  
  /* Which directories are searched for options (and in which order) */
@@ -231,10 +263,10 @@ Index: mysys_ssl/my_default.cc
      Ignore .mylogin.cnf file if not exclusively readable/writable
      by current user.
 Index: plugin/keyring/CMakeLists.txt
---- plugin/keyring/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
-+++ plugin/keyring/CMakeLists.txt	2017-04-30 18:02:06.968158000 +0200
-@@ -27,6 +27,7 @@
-                  buffer.cc
+--- plugin/keyring/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
++++ plugin/keyring/CMakeLists.txt	2017-07-24 21:23:05.988356000 +0200
+@@ -34,6 +34,7 @@
+                  ${KEYRING_FILE_SOURCES}
                   MODULE_ONLY
                   MODULE_OUTPUT_NAME "keyring_file")
 +add_library(keyring_file buffer.cc buffered_file_io.cc file_io.cc hash_to_buffer_serializer.cc keyring.cc)
@@ -242,8 +274,8 @@ Index: plugin/keyring/CMakeLists.txt
  IF(SSL_DEFINES)
    ADD_DEFINITIONS(${SSL_DEFINES})
 Index: plugin/keyring/keyring.cc
---- plugin/keyring/keyring.cc.orig	2017-03-18 08:45:14.000000000 +0100
-+++ plugin/keyring/keyring.cc	2017-04-30 18:02:06.968295000 +0200
+--- plugin/keyring/keyring.cc.orig	2017-06-22 16:13:19.000000000 +0200
++++ plugin/keyring/keyring.cc	2017-07-24 21:23:05.988503000 +0200
 @@ -13,6 +13,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301  USA */
@@ -253,8 +285,8 @@ Index: plugin/keyring/keyring.cc
  #include <mysql/plugin_keyring.h>
  #include "keyring.h"
 Index: plugin/password_validation/validate_password.cc
---- plugin/password_validation/validate_password.cc.orig	2017-03-18 08:45:14.000000000 +0100
-+++ plugin/password_validation/validate_password.cc	2017-04-30 18:02:06.968501000 +0200
+--- plugin/password_validation/validate_password.cc.orig	2017-06-22 16:13:19.000000000 +0200
++++ plugin/password_validation/validate_password.cc	2017-07-24 21:23:05.988714000 +0200
 @@ -18,6 +18,8 @@
  #include <mysql/plugin_validate_password.h>
  #include <mysql/service_my_plugin_log.h>
@@ -265,9 +297,9 @@ Index: plugin/password_validation/validate_password.cc
  #include <iostream>
  #include <fstream>
 Index: scripts/CMakeLists.txt
---- scripts/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
-+++ scripts/CMakeLists.txt	2017-04-30 18:02:06.968673000 +0200
-@@ -348,8 +348,8 @@
+--- scripts/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
++++ scripts/CMakeLists.txt	2017-07-24 21:23:05.988913000 +0200
+@@ -354,8 +354,8 @@
    GET_TARGET_PROPERTY(LIBMYSQL_OS_SHLIB_VERSION mysqlclient VERSION)
    GET_TARGET_PROPERTY(LIBMYSQL_OS_OUTPUT_NAME mysqlclient OUTPUT_NAME)
  ELSE()
@@ -279,8 +311,8 @@ Index: scripts/CMakeLists.txt
  # See WITH_EMBEDDED_SHARED_LIBRARY, "mysqld" is generated from mysqlserver
  IF(WITH_EMBEDDED_SERVER)
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2017-03-18 08:45:14.000000000 +0100
-+++ scripts/mysql_config.sh	2017-04-30 18:04:16.774423000 +0200
+--- scripts/mysql_config.sh.orig	2017-06-22 16:13:19.000000000 +0200
++++ scripts/mysql_config.sh	2017-07-24 21:23:05.989043000 +0200
 @@ -111,12 +111,12 @@
  
  # Create options 
@@ -298,8 +330,8 @@ Index: scripts/mysql_config.sh
  
  
 Index: scripts/mysqlclient.pc.in
---- scripts/mysqlclient.pc.in.orig	2017-03-18 08:45:14.000000000 +0100
-+++ scripts/mysqlclient.pc.in	2017-04-30 18:03:19.019322000 +0200
+--- scripts/mysqlclient.pc.in.orig	2017-06-22 16:13:19.000000000 +0200
++++ scripts/mysqlclient.pc.in	2017-07-24 21:23:05.989158000 +0200
 @@ -20,7 +20,7 @@
  Name: @LIBMYSQL_OS_OUTPUT_NAME@
  Description: MySQL client library
@@ -311,8 +343,8 @@ Index: scripts/mysqlclient.pc.in
 +Libs.private: @QUOTED_CMAKE_CXX_LINK_FLAGS@ -lstdc++ @CONFIG_LIBS_PRIVATE@
  Requires.private: @CONFIG_REQUIRES_PRIVATE@
 Index: sql/share/CMakeLists.txt
---- sql/share/CMakeLists.txt.orig	2017-03-18 08:45:14.000000000 +0100
-+++ sql/share/CMakeLists.txt	2017-04-30 18:02:06.968801000 +0200
+--- sql/share/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
++++ sql/share/CMakeLists.txt	2017-07-24 21:23:05.989289000 +0200
 @@ -14,30 +14,7 @@
  # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
  
@@ -345,8 +377,8 @@ Index: sql/share/CMakeLists.txt
  
  SET(files 
 Index: sql/sql_view.cc
---- sql/sql_view.cc.orig	2017-03-18 08:45:14.000000000 +0100
-+++ sql/sql_view.cc	2017-04-30 18:02:06.969163000 +0200
+--- sql/sql_view.cc.orig	2017-06-22 16:13:19.000000000 +0200
++++ sql/sql_view.cc	2017-07-24 21:23:05.989621000 +0200
 @@ -773,46 +773,46 @@
  */
  static File_option view_parameters[]=
@@ -409,8 +441,8 @@ Index: sql/sql_view.cc
   {{NullS, 0},			0,
    FILE_OPTIONS_STRING}
 Index: sql/sys_vars.cc
---- sql/sys_vars.cc.orig	2017-03-18 08:45:14.000000000 +0100
-+++ sql/sys_vars.cc	2017-04-30 18:02:06.969898000 +0200
+--- sql/sys_vars.cc.orig	2017-06-22 16:13:19.000000000 +0200
++++ sql/sys_vars.cc	2017-07-24 21:23:05.990337000 +0200
 @@ -1736,7 +1736,7 @@
         "connection before closing it",
         SESSION_VAR(net_interactive_timeout),
@@ -438,7 +470,7 @@ Index: sql/sys_vars.cc
         NO_MUTEX_GUARD, NOT_IN_BINLOG, ON_CHECK(0),
         ON_UPDATE(fix_net_write_timeout));
  
-@@ -4119,7 +4119,7 @@
+@@ -4088,7 +4088,7 @@
         "The number of seconds the server waits for activity on a "
         "connection before closing it",
         SESSION_VAR(net_wait_timeout), CMD_LINE(REQUIRED_ARG),
@@ -447,35 +479,3 @@ Index: sql/sys_vars.cc
         DEFAULT(NET_WAIT_TIMEOUT), BLOCK_SIZE(1));
  
  static Sys_var_plugin Sys_default_storage_engine(
-Index: cmake/build_configurations/compiler_options.cmake
---- cmake/build_configurations/compiler_options.cmake.orig	2017-07-19 18:22:18.165781000 +0200
-+++ cmake/build_configurations/compiler_options.cmake	2017-07-19 18:35:23.364582000 +0200
-@@ -30,7 +30,7 @@
- 
-   # Default GCC flags
-   IF(CMAKE_COMPILER_IS_GNUCC)
--    SET(COMMON_C_FLAGS               "-g -fabi-version=2 -fno-omit-frame-pointer -fno-strict-aliasing")
-+    SET(COMMON_C_FLAGS               "-g -fno-omit-frame-pointer -fno-strict-aliasing")
-     # Disable inline optimizations for valgrind testing to avoid false positives
-     IF(WITH_VALGRIND)
-       SET(COMMON_C_FLAGS             "-fno-inline ${COMMON_C_FLAGS}")
-@@ -54,7 +54,7 @@
-     SET(CMAKE_C_FLAGS_RELWITHDEBINFO "-O2 ${COMMON_C_FLAGS}")
-   ENDIF()
-   IF(CMAKE_COMPILER_IS_GNUCXX)
--    SET(COMMON_CXX_FLAGS               "-g -fabi-version=2 -fno-omit-frame-pointer -fno-strict-aliasing")
-+    SET(COMMON_CXX_FLAGS               "-g -fno-omit-frame-pointer -fno-strict-aliasing")
-     # GCC 6 has C++14 as default, set it explicitly to the old default.
-     EXECUTE_PROCESS(COMMAND ${CMAKE_CXX_COMPILER} -dumpversion
-                     OUTPUT_VARIABLE GXX_VERSION)
-Index: include/CMakeLists.txt
---- include/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
-+++ include/CMakeLists.txt	2017-07-19 18:36:29.286555000 +0200
-@@ -38,6 +38,7 @@
- 
- SET(HEADERS 
-   ${HEADERS_ABI} 
-+  hash.h
-   my_dbug.h 
-   m_string.h
-   my_sys.h 
