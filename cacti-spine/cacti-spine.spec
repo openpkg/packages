@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
-Version:      1.1.14
+Version:      1.1.15
 Release:      20170724
 
 #   list of sources
