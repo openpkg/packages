@@ -47,7 +47,7 @@
 %define       V_plugin_bbpress             2.5.13
 %define       V_plugin_jetpack             5.1
 %define       V_plugin_jetpackmarkdown     3.9.6
-%define       V_plugin_googlesitemaps      4.0.8
+%define       V_plugin_googlesitemaps      4.0.9
 %define       V_plugin_twitterwidget       1.3
 %define       V_plugin_twitterconnect      1.6.1
 %define       V_plugin_twitterstream       2.7.1
@@ -59,7 +59,7 @@
 %define       V_plugin_metaslider          3.5.1
 %define       V_plugin_wpseo               5.1
 %define       V_plugin_wpsso               3.45.4
-%define       V_plugin_contactform7        4.8
+%define       V_plugin_contactform7        4.8.1
 %define       V_plugin_yarpp               4.4
 
 #   package information
