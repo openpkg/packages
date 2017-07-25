@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.78
-Release:      20150424
+Version:      2.80
+Release:      20170725
 
 #   package options
 %option       with_clamav    no
