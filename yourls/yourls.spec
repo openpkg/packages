@@ -128,11 +128,11 @@ PreReq:       mysql
         %{l_files_std} \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/yourls' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/yourls/*' \
-        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/config.php' \
-        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/index.php' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/*/*' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/config.php' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/index.php' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/yourls/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/yourls/*/*'
 
