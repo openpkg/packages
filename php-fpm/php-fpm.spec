@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      PHP
-Version:      5.6.31
-Release:      20170723
+Version:      7.1.7
+Release:      20170726
 
 #   package options
 %option       with_bc                   no
@@ -268,7 +268,7 @@ PreReq:       gmp
     prog php-fpm = {
         version   = %{version}
         url       = http://www.php.net/downloads.php
-        regex     = php-(5\.\d+\.\d+)\.tar\.(bz2|gz)
+        regex     = php-(\d+\.\d+\.\d+)\.tar\.(bz2|gz)
     }
 
 %prep
@@ -356,12 +356,10 @@ PreReq:       gmp
         --without-pdo-sqlite \
 %endif
 %if "%{with_mysql}" == "yes"
-        --with-mysql=mysqlnd \
         --with-mysqli=mysqlnd \
         --with-pdo-mysql=mysqlnd \
         --with-mysql-sock=%{l_prefix}/var/mysql/run/mysqld.sock \
 %else
-        --without-mysql \
         --without-mysqli \
         --without-pdo-mysql \
 %endif
