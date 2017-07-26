@@ -111,6 +111,16 @@ PreReq:       mysql
     cp -rp * \
         $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/
 
+    #   move files
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/index.php \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/yourls/yourls-index.php
+    ln -s ../../etc/yourls/yourls-index.php \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/index.php
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/user/config.php \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/yourls/yourls-config.php
+    ln -s ../../../etc/yourls/yourls-config.php \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/user/config.php
+
     #   install Apache local configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE yourls-apache.htaccess} $RPM_BUILD_ROOT%{l_prefix}/lib/yourls/.htaccess
@@ -128,11 +138,6 @@ PreReq:       mysql
         %{l_files_std} \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/yourls' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/yourls/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/*/*' \
-        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/user/config.php' \
-        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/yourls/index.php' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/yourls/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/yourls/*/*'
 
