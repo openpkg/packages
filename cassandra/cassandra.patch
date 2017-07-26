@@ -1,6 +1,6 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2017-01-31 17:19:38.000000000 +0100
-+++ bin/cassandra.in.sh	2017-02-22 08:29:53.708120000 +0100
+--- bin/cassandra.in.sh.orig	2017-06-20 00:49:02.000000000 +0200
++++ bin/cassandra.in.sh	2017-07-25 22:29:18.867996000 +0200
 @@ -15,19 +15,19 @@
  # limitations under the License.
  
@@ -38,8 +38,8 @@ Index: bin/cassandra.in.sh
  done
  
 Index: bin/cqlsh
---- bin/cqlsh.orig	2017-01-31 17:19:38.000000000 +0100
-+++ bin/cqlsh	2017-02-22 08:29:53.708246000 +0100
+--- bin/cqlsh.orig	2017-06-20 00:49:02.000000000 +0200
++++ bin/cqlsh	2017-07-25 22:29:18.868121000 +0200
 @@ -17,8 +17,8 @@
  
  # bash code here; finds a suitable python interpreter and execs this file.
@@ -51,21 +51,21 @@ Index: bin/cqlsh
  for pyver in 2.7; do
      which python$pyver > /dev/null 2>&1 && exec python$pyver "`python$pyver -c "import os;print(os.path.dirname(os.path.realpath('$0')))"`/cqlsh.py" "$@"
  done
-Index: cassandra-driver-3.9.0/setup.py
---- cassandra-driver-3.9.0/setup.py.orig	2017-02-22 08:29:53.709214000 +0100
-+++ cassandra-driver-3.9.0/setup.py	2017-02-22 08:30:27.391049000 +0100
-@@ -388,7 +388,7 @@
+Index: cassandra-driver-3.11.0/setup.py
+--- cassandra-driver-3.11.0/setup.py.orig	2017-07-25 22:29:18.868320000 +0200
++++ cassandra-driver-3.11.0/setup.py	2017-07-25 22:32:08.769893000 +0200
+@@ -395,7 +395,7 @@
          # 1.) build_ext eats errors at compile time, letting the install complete while producing useful feedback
          # 2.) there could be a case where the python environment has cython installed but the system doesn't have build tools
          if pre_build_check():
--            cython_dep = 'Cython>=0.20,<0.25'
+-            cython_dep = 'Cython>=0.20,!=0.25,<0.26'
 +            cython_dep = 'Cython>=0.20'
              user_specified_cython_version = os.environ.get('CASS_DRIVER_ALLOWED_CYTHON_VERSION')
              if user_specified_cython_version is not None:
                  cython_dep = 'Cython==%s' % (user_specified_cython_version,)
 Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2017-01-31 17:19:38.000000000 +0100
-+++ conf/cassandra-env.sh	2017-02-22 08:29:53.708560000 +0100
+--- conf/cassandra-env.sh.orig	2017-06-20 00:49:02.000000000 +0200
++++ conf/cassandra-env.sh	2017-07-25 22:29:18.868562000 +0200
 @@ -207,7 +207,7 @@
  JVM_OPTS="$JVM_OPTS -XX:CompileCommandFile=$CASSANDRA_CONF/hotspot_compiler"
  
@@ -76,8 +76,8 @@ Index: conf/cassandra-env.sh
  # set jvm HeapDumpPath with CASSANDRA_HEAPDUMP_DIR
  if [ "x$CASSANDRA_HEAPDUMP_DIR" != "x" ]; then
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2017-01-31 17:19:38.000000000 +0100
-+++ conf/cassandra.yaml	2017-02-22 08:29:53.708871000 +0100
+--- conf/cassandra.yaml.orig	2017-06-20 00:49:02.000000000 +0200
++++ conf/cassandra.yaml	2017-07-25 22:29:18.868822000 +0200
 @@ -71,6 +71,7 @@
  # Directory where Cassandra should store hints.
  # If not set, the default directory is $CASSANDRA_HOME/data/hints.
@@ -113,8 +113,8 @@ Index: conf/cassandra.yaml
  # commitlog_sync may be either "periodic" or "batch." 
  # 
 Index: conf/logback.xml
---- conf/logback.xml.orig	2017-01-31 17:19:38.000000000 +0100
-+++ conf/logback.xml	2017-02-22 08:29:53.708996000 +0100
+--- conf/logback.xml.orig	2017-06-20 00:49:02.000000000 +0200
++++ conf/logback.xml	2017-07-25 22:29:18.868946000 +0200
 @@ -33,9 +33,9 @@
      <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
        <level>INFO</level>
