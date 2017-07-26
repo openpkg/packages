@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      PHP
-Version:      5.6.31
-Release:      20170723
+Version:      7.1.7
+Release:      20170726
 
 #   package options
 %option       with_bc                   no
@@ -268,7 +268,7 @@ PreReq:       gmp
     prog apache-php = {
         version   = %{version}
         url       = http://www.php.net/downloads.php
-        regex     = php-(5\.\d+\.\d+)\.tar\.(bz2|gz)
+        regex     = php-(\d+\.\d+\.\d+)\.tar\.(bz2|gz)
     }
 
 %prep
@@ -354,12 +354,10 @@ PreReq:       gmp
         --without-pdo-sqlite \
 %endif
 %if "%{with_mysql}" == "yes"
-        --with-mysql=mysqlnd \
         --with-mysqli=mysqlnd \
         --with-pdo-mysql=mysqlnd \
         --with-mysql-sock=%{l_prefix}/var/mysql/run/mysqld.sock \
 %else
-        --without-mysql \
         --without-mysqli \
         --without-pdo-mysql \
 %endif
@@ -544,9 +542,16 @@ PreReq:       gmp
 
 %install
     #   install package
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache
+    ( echo "#"
+      echo "LoadModule dummy_module modules/dummy.so"
+      echo "#"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.conf
     %{l_make} %{l_mflags} install-sapi INSTALL_ROOT=$RPM_BUILD_ROOT
-    mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/libphp5.so \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/libphp7.so \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/mod_php.so
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.conf*
 
     #   install default configuration file
     %{l_shtool} mkdir -f -p -m 755 \
