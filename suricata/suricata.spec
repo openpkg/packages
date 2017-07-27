@@ -86,7 +86,9 @@ PreReq:       pcre, yaml, libpcap, libiconv, zlib, lua, jansson, libhtp
     %{l_make} %{l_mflags} install install-conf DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/suricata/*'
 
 %files -f files
 
