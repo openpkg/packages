@@ -115,7 +115,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %clean
 
 %post
-    if [ $1 -eq 2 ]; then
+    if [ $1 -eq 1 ]; then
+        #   display information about next steps
+        ( echo "After starting Monio with..."
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc minio start"
+          echo "...you can access the Minio service via one of:"
+          echo "    \$ open http://127.0.0.1:9000"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/mc"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} minio status 2>/dev/null`
         [ ".$minio_active" = .yes ] && %{l_rc} minio restart
