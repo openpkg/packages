@@ -1,10 +1,10 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2017-05-07 12:17:19.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2017-05-07 12:22:26.562580000 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2017-07-28 09:45:37.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2017-07-28 09:53:14.331706000 +0200
 @@ -12,7 +12,7 @@
  export PATH := $(path_to_add):$(PATH)
  
- GO        := GO15VENDOREXPERIMENT="1" go
+ GO        := go
 -GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=0 $(GO) build
 +GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=0 $(GO) build -x
  GOTEST    := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 $(GO) test
@@ -45,7 +45,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  	errcheck -blank $(PACKAGES)
  
  clean:
-@@ -104,25 +89,10 @@
+@@ -104,32 +89,12 @@
  test: checklist gotest
  
  gotest: parserlib
@@ -66,8 +66,15 @@ Index: src/github.com/pingcap/tidb/Makefile
 -	@export log_level=debug; \
 -	$(GOTEST) -race $(PACKAGES)
  
+ leak: parserlib
+-	@export log_level=debug; \
+-	for dir in $(PACKAGES); do \
+-		echo $$dir; \
+-		$(GOTEST) -tags leak $$dir | awk 'END{if($$1=="FAIL") {exit 1}}' || exit 1; \
+-	done;
+ 
  tikv_integration_test: parserlib
 -	$(GOTEST) ./store/tikv/. -with-tikv=true
  
- server: parserlib
- ifeq ($(TARGET), "")
+ RACE_FLAG = 
+ ifeq ("$(WITH_RACE)", "1")
