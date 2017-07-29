@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      3.7.11
-Release:      20160424
+Version:      3.11.2
+Release:      20170729
 
 #   package options
 %option       with_fuse  yes
@@ -43,7 +43,7 @@ Source1:      rc.glusterfs
 Patch0:       glusterfs.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex, pkgconfig, autoconf, automake, libtool
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, libexecinfo
 PreReq:       liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, libexecinfo
@@ -68,6 +68,7 @@ PreReq:       liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, 
 
 %build
     #   configure program
+    sh autogen.sh
     inc="-I`pwd`/libglusterfs/src"
     inc="$inc %{l_cppflags e2fs e2fs/uuid .}"
     CC="%{l_cc} $inc" \
