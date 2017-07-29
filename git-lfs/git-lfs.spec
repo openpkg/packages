@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20170402
-%define       V_dist  20170402
+%define       V_opkg  20170729
+%define       V_dist  20170729
 
 #   package information
 Name:         git-lfs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170402
+Release:      20170729
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-lfs/git-lfs-%{V_dist}.tar.xz
@@ -72,10 +72,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export GOPATH=`pwd`
 
     #   build program
-    (   cd src/github.com/github/git-lfs
+    (   cd src/github.com/git-lfs/git-lfs
         go build -x -o git-lfs git-lfs.go
     ) || exit $?
-    (   cd src/github.com/github/lfs-test-server
+    (   cd src/github.com/git-lfs/lfs-test-server
         go build -x -o git-lfs-server .
     ) || exit $?
 
@@ -92,10 +92,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/github/git-lfs/git-lfs \
+        src/github.com/git-lfs/git-lfs/git-lfs \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/github/lfs-test-server/git-lfs-server \
+        src/github.com/git-lfs/lfs-test-server/git-lfs-server \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install server configuration
