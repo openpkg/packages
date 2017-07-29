@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      20170402
-Release:      20170402
+Version:      20170729
+Release:      20170729
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-crypt/git-crypt-%{version}.zip
