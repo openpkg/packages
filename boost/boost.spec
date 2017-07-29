@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.63.0
-%define       V_dist       1_63_0
+%define       V_openpkg    1.64.0
+%define       V_dist       1_64_0
 
 #   package information
 Name:         boost
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20161227
+Release:      20170729
 
 #   package options
 %option       with_threads   yes
@@ -88,9 +88,9 @@ PreReq:       bzip2
 %build
     #   set compiler
     export CC="%{l_cc}"
-    export CFLAGS="%{l_cflags -O}"
+    export CFLAGS="%{l_cflags -O} -Wno-deprecated-declarations"
     export CXX="%{l_cxx}"
-    export CXXFLAGS="%{l_cxxflags -O}"
+    export CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated-declarations"
 
     #   bootstrap bjam(1), the boost build system
     ./bootstrap.sh \
