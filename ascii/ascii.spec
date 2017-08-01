@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Writing
 License:      GPL
-Version:      3.16
-Release:      20170718
+Version:      3.17
+Release:      20170801
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz
@@ -61,7 +61,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %setup -q
 
 %build
-    %{l_make} %{l_mflags -O}
+    echo "%{version}: xxx" >NEWS
+    %{l_make} %{l_mflags}
         CC="%{l_cc} %{l_cflags -O}"
 
 %install
