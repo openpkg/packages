@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      7.50
-Release:      20170614
+Version:      7.60
+Release:      20170802
 
 #   list of sources
 Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
