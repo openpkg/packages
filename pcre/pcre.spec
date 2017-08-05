@@ -32,7 +32,7 @@ Class:        BASE
 Group:        RegExp
 License:      BSD
 Version:      8.41
-Release:      20170705
+Release:      20170805
 
 #   package options
 %option       with_utf8  yes
@@ -73,6 +73,7 @@ BuildPreReq:  gcc, gcc::with_cxx = yes
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --enable-jit \
 %if "%{with_utf8}" == "yes"
         --enable-utf8 \
         --enable-unicode-properties \
