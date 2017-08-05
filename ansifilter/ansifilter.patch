@@ -1,18 +1,18 @@
 Index: src/makefile
---- src/makefile.orig	2017-06-21 15:09:04.685214000 +0200
-+++ src/makefile	2017-06-21 15:10:10.653734000 +0200
+--- src/makefile.orig	2017-08-05 08:35:27.982964000 +0200
++++ src/makefile	2017-08-05 08:42:46.228422000 +0200
 @@ -6,7 +6,7 @@
  CC=g++
  
  # Added -std=c++11 because of auto_ptr to unique_ptr transition
--CXXFLAGS= -Wall -O2 -DNDEBUG -std=c++11
-+CXXFLAGS= -O2 -DNDEBUG -std=c++11
+-CXXFLAGS= -Wall -O2 -DNDEBUG -std=c++11 -fPIC
++CXXFLAGS= -O2 -DNDEBUG -std=c++11 -fPIC
  
  LDFLAGS=
  
 Index: src/rtfgenerator.cpp
---- src/rtfgenerator.cpp.orig	2017-06-21 10:11:20.000000000 +0200
-+++ src/rtfgenerator.cpp	2017-06-21 15:09:04.685506000 +0200
+--- src/rtfgenerator.cpp.orig	2017-08-03 21:39:37.000000000 +0200
++++ src/rtfgenerator.cpp	2017-08-05 08:35:27.983372000 +0200
 @@ -29,6 +29,14 @@
  #include "rtfgenerator.h"
  #include "stylecolour.h"
@@ -28,7 +28,7 @@ Index: src/rtfgenerator.cpp
  namespace ansifilter
  {
  
-@@ -178,7 +186,7 @@
+@@ -179,7 +187,7 @@
      
      if (!utf8SeqLen){
        string m ( "\\u" );
@@ -37,7 +37,7 @@ Index: src/rtfgenerator.cpp
        m += '?';
        utf16Char=0L;
        return m;
-@@ -311,7 +319,7 @@
+@@ -312,7 +320,7 @@
    std::istringstream iss(hexCode);
  
    iss >> std::hex >> x;    
