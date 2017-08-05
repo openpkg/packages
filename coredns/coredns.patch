@@ -1,6 +1,6 @@
 Index: src/github.com/miekg/coredns/Makefile
---- src/github.com/miekg/coredns/Makefile.orig	2017-06-04 13:16:03.000000000 +0200
-+++ src/github.com/miekg/coredns/Makefile	2017-06-04 13:24:14.403798000 +0200
+--- src/github.com/miekg/coredns/Makefile.orig	2017-08-05 11:12:32.000000000 +0200
++++ src/github.com/miekg/coredns/Makefile	2017-08-05 11:17:17.362559000 +0200
 @@ -1,4 +1,4 @@
 -BUILD_VERBOSE := -v
 +BUILD_VERBOSE := -v -x
@@ -10,12 +10,12 @@ Index: src/github.com/miekg/coredns/Makefile
 @@ -8,14 +8,14 @@
  # TODO: Add .go file dependencies.
  .PHONY: coredns
- coredns: check caddy
--	go build $(BUILD_VERBOSE) -ldflags="-s -w"
-+	go build $(BUILD_VERBOSE)
+ coredns: check godeps
+-	CGO_ENABLED=0 go build $(BUILD_VERBOSE) -ldflags="-s -w"
++	CGO_ENABLED=0 go build $(BUILD_VERBOSE)
  
  .PHONY: deps
- deps: core/zmiddleware.go core/dnsserver/zdirectives.go caddy
+ deps: core/zmiddleware.go core/dnsserver/zdirectives.go godeps
  	go get -u github.com/golang/lint/golint
  
  .PHONY: check
