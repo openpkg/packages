@@ -22,7 +22,6 @@
 ##
 
 #   package version
-%define       V_hydra_opkg 0.9.12
 %define       V_hydra_base 0.9.12
 %define       V_hydra_snap 20170805
 
@@ -36,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      %{V_hydra_opkg}
+Version:      %{V_hydra_base}.%{V_hydra_snap}
 Release:      20170805
 
 #   list of sources
