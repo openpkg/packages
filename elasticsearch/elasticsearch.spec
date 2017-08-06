@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg        5.5.0
-%define       V_dist        5.5.0
-%define       V_sql         5.5.0.0
+%define       V_opkg        5.5.1
+%define       V_dist        5.5.1
+%define       V_sql         5.5.0.1
 
 #   package information
 Name:         elasticsearch
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170716
+Release:      20170806
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}.tar.gz
@@ -118,10 +118,26 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
     ln -s ../../libexec/elasticsearch/scripts \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/scripts
 
-    #   install additional plugins
+    #   install SQL plugin (with version enforcement)
+    %{l_prefix}/bin/unzip -q -x %{SOURCE elasticsearch-sql-%{V_sql}.zip}
+    %{l_shtool} subst \
+        -e 's;^\(elasticsearch\.version\)=.*;\1=%{V_dist};' \
+        elasticsearch/plugin-descriptor.properties
+    (   cd elasticsearch || exit 1
+        mkdir parent-join-client
+        cd parent-join-client
+        %{l_prefix}/bin/unzip -q -x ../parent-join-client.jar
+        %{l_shtool} subst \
+            -e 's;^\(Implementation-Version:\) .*;\1 %{V_dist};' \
+            META-INF/MANIFEST.MF
+        cd ..
+        rm -f parent-join-client.jar
+        %{l_prefix}/bin/zip -q -r parent-join-client.jar parent-join-client
+    ) || exit $?
+    %{l_prefix}/bin/zip -q -r elasticsearch.zip elasticsearch
     $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/elasticsearch-plugin \
         install --silent --batch \
-        file://%{SOURCE elasticsearch-sql-%{V_sql}.zip}
+        file://`pwd`/elasticsearch.zip
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
