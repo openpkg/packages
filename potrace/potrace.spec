@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.14
-Release:      20170220
+Version:      1.15
+Release:      20170806
 
 #   list of sources
 Source0:      http://potrace.sourceforge.net/download/%{version}/potrace-%{version}.tar.gz
