@@ -1,0 +1,12 @@
+Index: src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/walker_unix.go
+--- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/walker_unix.go.orig	2017-08-06 18:30:15.000000000 +0200
++++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/walker_unix.go	2017-08-06 18:42:25.220616000 +0200
+@@ -41,7 +41,7 @@
+ 			stat.Devminor = int64(minor(uint64(s.Rdev)))
+ 		}
+ 
+-		ino := s.Ino
++		ino := uint64(s.Ino)
+ 		if s.Nlink > 1 {
+ 			if oldpath, ok := seenFiles[ino]; ok {
+ 				stat.Linkname = oldpath
