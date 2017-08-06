@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 17.06.1rc3
-%define       V_dist v17.06.1-ce-rc3
+%define       V_opkg 17.07.0rc1
+%define       V_dist 17.07.0-ce-rc1
 %define       V_snap 20170806
 
 #   package information
@@ -54,9 +54,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog docker = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/docker/docker-ce/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = v(__VER__-ce(?:-rc\d+)?)\.tar\.gz
     }
 
 %prep
@@ -69,7 +69,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
     cd $GOPATH/src/github.com/docker/cli
     rm -f cmd/docker/docker_windows.go
     rm -f cmd/docker/daemon_unix.go
-    go build -x -o docker cmd/docker/*.go
+    date=`date "+%%a %%b %%d %%H:%%M:%%S %%Y"`
+    go build \
+        -x \
+        -ldflags "-X 'github.com/docker/cli/cli.GitCommit=000000' \
+            -X 'github.com/docker/cli/cli.BuildTime=$date' \
+            -X 'github.com/docker/cli/cli.Version=%{V_dist}'" \
+        -o docker \
+        cmd/docker/*.go
 
     #   build manpages
     (   cd man
