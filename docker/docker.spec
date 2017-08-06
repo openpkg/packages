@@ -40,7 +40,7 @@ Version:      %{V_opkg}
 Release:      20170806
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/docker-ce/docker-ce-%{V_snap}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
 Patch0:       docker.patch
 
 #   build information
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q -n docker-ce
+    %setup -q -n docker
     %patch -p0
 
 %build
