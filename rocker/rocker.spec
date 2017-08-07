@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170806
+Release:      20170807
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rocker/rocker-%{V_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog rocker = {
         version   = %{V_dist}
         url       = https://github.com/grammarly/rocker/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
