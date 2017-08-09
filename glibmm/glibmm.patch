@@ -10,15 +10,3 @@ Index: Makefile.in
  glibmm_includedir = $(includedir)/$(GLIBMM_MODULE_NAME)
  glibmm_include_HEADERS = glib/glibmm.h
  glibmm_libincludedir = $(libdir)/$(GLIBMM_MODULE_NAME)/include
-Index: glib/glibmm/date.h
---- glib/glibmm/date.h.orig	2009-09-16 16:29:55 +0200
-+++ glib/glibmm/date.h	2010-01-07 09:08:43 +0100
-@@ -162,7 +162,7 @@
-   void set_parse (const Glib::ustring& str);
- 
- 
--  #ifndef GLIBMM_DISABLE_DEPRECATED
-+  #if 0 // GLIBMM_DISABLE_DEPRECATED
- 
-   
-   //Avoid a build problem in the case that time_t is equivalent to guint32 (GTime is also guint32)
