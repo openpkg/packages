@@ -25,7 +25,7 @@
 %define       V_nginx            1.13.4
 %define       V_nginx_headmore   0.32
 %define       V_nginx_ajp        0.3.0
-%define       V_nginx_lua        0.10.9rc9
+%define       V_nginx_lua        0.10.10
 %define       V_nginx_redis      0.14
 %define       V_nginx_echo       0.61rc1
 %define       V_nginx_davext     0.1.0
@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20170808
+Release:      20170809
 
 #   package options
 %option       with_ajp        no
