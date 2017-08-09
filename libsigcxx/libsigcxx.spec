@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_libsigcxx        2.8.0
-%define       V_libsigcxx_major  2.8
+%define       V_libsigcxx        2.99.9
+%define       V_libsigcxx_major  2.99
 
 #   package information
 Name:         libsigcxx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_libsigcxx}
-Release:      20160318
+Release:      20170809
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/libsigc++-%{version}.tar.xz
@@ -83,16 +83,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/*/sigc++/macros
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/*/sigc++/adaptors/macros
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/*/sigc++/adaptors/lambda/macros
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/*/sigc++/functors/macros
-    mv $RPM_BUILD_ROOT%{l_prefix}/include/*/sigc++ \
-        $RPM_BUILD_ROOT%{l_prefix}/include
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/sigc++-*
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/sigc++-2.0/include/* \
-        $RPM_BUILD_ROOT%{l_prefix}/include
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/sigc++-2.0
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
