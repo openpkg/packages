@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 0.1
-%define       V_minor 6
+%define       V_major 0.20
+%define       V_minor 0
 
 #   package information
 Name:         vala-gee
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20120713
+Release:      20170809
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgee/%{V_major}/libgee-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgee/%{V_major}/libgee-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -69,7 +69,8 @@ PreReq:       vala, glib
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
