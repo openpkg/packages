@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Apache
-Version:      3.04.00
-Release:      20160306
+Version:      4.00
+Release:      20170809
 
 #   list of sources
 Source0:      https://github.com/tesseract-ocr/tessdata/archive/%{version}.tar.gz
