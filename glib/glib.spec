@@ -135,6 +135,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
         --disable-gtk-doc \
         --disable-dtrace \
         --disable-fam \
+        --disable-libmount \
         --disable-debug \
         --disable-shared
 
