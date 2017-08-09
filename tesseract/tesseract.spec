@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Apache
-Version:      3.04.01
-Release:      20160627
+Version:      3.05.01
+Release:      20170809
 
 #   list of sources
 Source0:      https://github.com/tesseract-ocr/tesseract/archive/%{version}.tar.gz
@@ -60,6 +60,7 @@ PreReq:       leptonica, glib, freetype, pango, icu
     %patch -p0
 
 %build
+    sh autogen.sh
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} -pthread" \
