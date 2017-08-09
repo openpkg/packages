@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      BSD-style
-Version:      5.4
-Release:      20170808
+Version:      5.4.1
+Release:      20170809
 
 #   package options
 %option       with_dynamic  no
