@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major  2.6
-%define       V_minor  23
+%define       V_major  3.0
+%define       V_minor  1
 %define       V_perl   1.6
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20170325
+Release:      20170809
 
 #   package options
 %option       with_perl  no
@@ -50,8 +50,8 @@ Patch0:       gmime.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  glib, libiconv, zlib
-PreReq:       glib, libiconv, zlib
+BuildPreReq:  glib, libiconv, libidn, zlib
+PreReq:       glib, libiconv, libidn, zlib
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
@@ -90,10 +90,7 @@ PreReq:       perl
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/gmime \
-        --with-libiconv-prefix=%{l_prefix} \
-        --disable-cryptography \
         --disable-gtk-doc \
-        --disable-mono \
         --disable-shared
     %{l_make} %{l_mflags -O}
 %if "%{with_perl}" == "yes"

@@ -49,36 +49,6 @@ Index: MIME-Fast-1.6/gmime-stream-perlio.h
  
  typedef struct _GMimeStreamPerlIO GMimeStreamPerlIO;
  typedef struct _GMimeStreamPerlIOClass GMimeStreamPerlIOClass;
-Index: gmime/gmime-gpg-context.c
---- gmime/gmime-gpg-context.c.orig	2011-06-12 21:01:30.000000000 +0200
-+++ gmime/gmime-gpg-context.c	2011-12-24 10:15:09.000000000 +0100
-@@ -34,6 +34,7 @@
- #include <string.h>
- #include <sys/time.h>
- #include <sys/types.h>
-+#include <sys/select.h>
- #include <sys/ioctl.h>
- #include <sys/stat.h>
- #include <sys/wait.h>
-Index: util/list.h
---- util/list.h.orig	2011-03-05 03:18:09.000000000 +0100
-+++ util/list.h	2011-12-24 10:15:09.000000000 +0100
-@@ -25,6 +25,15 @@
- #include <glib.h>
- #include <string.h>
- 
-+#define list_init         gmime_list_init
-+#define list_is_empty     gmime_list_is_empty
-+#define list_length       gmime_list_length
-+#define list_unlink_head  gmime_list_unlink_head
-+#define list_unlink_tail  gmime_list_unlink_tail
-+#define list_prepend_node gmime_list_prepend_node
-+#define list_append_node  gmime_list_append_node
-+#define list_node_unlink  gmime_list_node_unlink
-+
- G_BEGIN_DECLS
- 
- typedef struct _ListNode {
 Index: zentimer.h
 --- zentimer.h.orig	2011-04-23 17:57:00.000000000 +0200
 +++ zentimer.h	2011-12-24 10:15:09.000000000 +0100
