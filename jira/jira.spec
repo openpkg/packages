@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_jira          7.4.1
+%define       V_jira          7.4.2
 %define       V_jdbc_mysql    5.1.43
-%define       V_jdbc_pgsql    42.1.3
+%define       V_jdbc_pgsql    42.1.4
 
 #   package information
 Name:         jira
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      %{V_jira}
-Release:      20170723
+Release:      20170809
 
 #   package options
 %option       with_mysql  no
@@ -83,7 +83,7 @@ PreReq:       postgresql
     prog jira:jdbc-pgsql = {
         version   = %{V_jdbc_pgsql}
         url       = https://jdbc.postgresql.org/download.html
-        regex     = postgresql-(\d+\.\d+-\d+)\.jar
+        regex     = postgresql-(\d+\.\d+\.\d+)\.jar
     }
 
 %prep
