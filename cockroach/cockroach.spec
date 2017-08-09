@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cockroach_base 1.0.4
-%define       V_cockroach_snap 20170805
+%define       V_cockroach_snap 20170809
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cockroach_base}
-Release:      20170805
+Release:      20170809
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
