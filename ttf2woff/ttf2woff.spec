@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      1.1
-Release:      20170722
+Version:      1.2
+Release:      20170809
 
 #   list of sources
 Source0:      http://wizard.ae.krakow.pl/~jb/ttf2woff/ttf2woff-%{version}.tar.gz
@@ -47,16 +47,16 @@ PreReq:       zlib
 %description
     This is ttf2woff(1), a command line utility that converts TrueType
     and OpenType fonts to the WOFF format. It can extract from TTC
-    collections. It is possible to revert the operation (WOFF to TTF)
-    by specifying TTF as output. Accepts WOFF as both input and output
-    to perform recompression. Compression is provided by Zopfli, the
-    most-efficient DEFLATE compressor.
+    collections (and WOFF2). It is possible to revert the operation
+    (WOFF to TTF) by specifying TTF as output. Accepts WOFF as both
+    input and output to perform recompression. Compression is provided
+    by Zopfli, the most-efficient DEFLATE compressor.
 
 %track
     prog ttf2woff = {
         version   = %{version}
         url       = http://wizard.ae.krakow.pl/~jb/ttf2woff/
-        regex     = tff2woff-(__VER__)\.tar\.gz
+        regex     = ttf2woff-(__VER__)\.tar\.gz
     }
 
 %prep
