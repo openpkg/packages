@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        RPC
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160529
+Release:      20170809
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
 Patch0:       libidl.patch
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, glib >= 2.2.0
 %track
     prog libidl = {
         version   = %{version}
-        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/
         regex     = libIDL-(__VER__)\.tar\.gz
     }
 
