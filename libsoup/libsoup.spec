@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 2.54
-%define       V_minor 1
+%define       V_major 2.59
+%define       V_minor 90
 
 #   package information
 Name:         libsoup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160515
+Release:      20170809
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsoup/%{V_major}/libsoup-%{version}.tar.xz
