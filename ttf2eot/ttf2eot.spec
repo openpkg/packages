@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.0.2.2
-%define       V_dist 0.0.2-2
+%define       V_opkg 0.0.3
+%define       V_dist 0.0.3
 
 #   package information
 Name:         ttf2eot
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20120102
+Release:      20170809
 
 #   list of sources
-Source0:      http://ttf2eot.googlecode.com/files/ttf2eot-%{V_dist}.tar.gz
+Source0:      https://github.com/wget/ttf2eot/archive/v%{V_dist}.tar.gz
 Patch0:       ttf2eot.patch
 
 #   build information
@@ -55,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog ttf2eot = {
         version   = %{V_dist}
-        url       = http://code.google.com/p/ttf2eot/downloads/list
-        regex     = ttf2eot-(__VER__)\.tar\.gz
+        url       = https://github.com/wget/ttf2eot/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
