@@ -1,19 +1,19 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-08-19 22:25:02.000000000 +0200
-+++ Makefile.in	2015-08-23 23:04:02.633207886 +0200
-@@ -837,7 +837,7 @@
+--- Makefile.in.orig	2017-08-09 11:47:55.947317000 +0200
++++ Makefile.in	2017-08-09 11:48:09.949399000 +0200
+@@ -835,7 +835,7 @@
  
  @ENABLE_INSTALLED_TESTS_TRUE@installed_test_meta_DATA = $(installed_testcases:=.test)
  ACLOCAL_AMFLAGS = -I m4macros ${ACLOCAL_FLAGS}
 -SUBDIRS = . m4macros glib gmodule gthread gobject gio po docs tests
 +SUBDIRS = . m4macros glib gmodule gthread gobject gio po
- DIST_SUBDIRS = $(SUBDIRS) build
+ DIST_SUBDIRS = $(SUBDIRS) build win32
  bin_SCRIPTS = glib-gettextize
  AM_CPPFLAGS = \
 Index: gio/Makefile.in
---- gio/Makefile.in.orig	2015-08-19 22:25:03.000000000 +0200
-+++ gio/Makefile.in	2015-08-23 23:04:02.633207886 +0200
-@@ -1222,7 +1222,7 @@
+--- gio/Makefile.in.orig	2017-08-07 18:35:30.000000000 +0200
++++ gio/Makefile.in	2017-08-09 11:47:55.948379000 +0200
+@@ -1316,7 +1316,7 @@
  
  @ENABLE_INSTALLED_TESTS_TRUE@installed_test_meta_DATA = $(installed_testcases:=.test)
  SUBDIRS = gdbus-2.0/codegen $(am__append_15) $(am__append_19) \
@@ -23,9 +23,9 @@ Index: gio/Makefile.in
  @MS_LIB_AVAILABLE_TRUE@@OS_WIN32_AND_DLL_COMPILATION_TRUE@uninstall_ms_lib_cmd = -rm $(DESTDIR)$(libdir)/gio-2.0.lib
  AM_CPPFLAGS = \
 Index: gio/glib-compile-schemas.c
---- gio/glib-compile-schemas.c.orig	2015-08-19 05:35:30.000000000 +0200
-+++ gio/glib-compile-schemas.c	2015-08-23 23:04:02.633207886 +0200
-@@ -1566,7 +1566,7 @@
+--- gio/glib-compile-schemas.c.orig	2017-08-07 16:58:31.000000000 +0200
++++ gio/glib-compile-schemas.c	2017-08-09 11:47:55.948697000 +0200
+@@ -1576,7 +1576,7 @@
  }
  /* Text {{{2 */
  static void
@@ -34,7 +34,7 @@ Index: gio/glib-compile-schemas.c
        const gchar          *text,
        gsize                 text_len,
        gpointer              user_data,
-@@ -1731,7 +1731,7 @@
+@@ -1757,7 +1757,7 @@
  parse_gschema_files (gchar    **files,
                       gboolean   strict)
  {
@@ -44,8 +44,8 @@ Index: gio/glib-compile-schemas.c
    const gchar *filename;
    GError *error = NULL;
 Index: gio/tests/gdbus-peer.c
---- gio/tests/gdbus-peer.c.orig	2015-08-19 05:35:30.000000000 +0200
-+++ gio/tests/gdbus-peer.c	2015-08-23 23:04:02.633207886 +0200
+--- gio/tests/gdbus-peer.c.orig	2017-08-07 16:58:31.000000000 +0200
++++ gio/tests/gdbus-peer.c	2017-08-09 11:47:55.948985000 +0200
 @@ -27,6 +27,7 @@
  /* for open(2) */
  #include <sys/types.h>
@@ -56,8 +56,8 @@ Index: gio/tests/gdbus-peer.c
  
 Index: gio/tests/org.gtk.test.gschema.xml
 Index: gio/xdgmime/xdgmimecache.h
---- gio/xdgmime/xdgmimecache.h.orig	2014-12-19 22:49:48.000000000 +0100
-+++ gio/xdgmime/xdgmimecache.h	2015-08-23 23:04:02.643173119 +0200
+--- gio/xdgmime/xdgmimecache.h.orig	2017-07-14 01:03:39.000000000 +0200
++++ gio/xdgmime/xdgmimecache.h	2017-08-09 11:47:55.949112000 +0200
 @@ -44,6 +44,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -69,8 +69,8 @@ Index: gio/xdgmime/xdgmimecache.h
  
  extern XdgMimeCache **_caches;
 Index: glib/gatomic.c
---- glib/gatomic.c.orig	2015-08-19 05:35:30.000000000 +0200
-+++ glib/gatomic.c	2015-08-23 23:04:02.643173119 +0200
+--- glib/gatomic.c.orig	2017-07-14 01:03:39.000000000 +0200
++++ glib/gatomic.c	2017-08-09 11:47:55.949302000 +0200
 @@ -19,6 +19,7 @@
  
  #include "config.h"
@@ -80,8 +80,8 @@ Index: glib/gatomic.c
  
  /**
 Index: glib/gmem.c
---- glib/gmem.c.orig	2015-08-19 05:35:30.000000000 +0200
-+++ glib/gmem.c	2015-08-23 23:04:02.643173119 +0200
+--- glib/gmem.c.orig	2017-07-14 01:03:39.000000000 +0200
++++ glib/gmem.c	2017-08-09 11:47:55.949440000 +0200
 @@ -38,6 +38,7 @@
  #include "gbacktrace.h"
  #include "gtestutils.h"
@@ -91,9 +91,9 @@ Index: glib/gmem.c
  
  /* notes on macros:
 Index: glib/gthread-posix.c
---- glib/gthread-posix.c.orig	2015-08-19 05:35:30.000000000 +0200
-+++ glib/gthread-posix.c	2015-08-23 23:04:02.643173119 +0200
-@@ -98,7 +98,7 @@
+--- glib/gthread-posix.c.orig	2017-07-14 01:03:39.000000000 +0200
++++ glib/gthread-posix.c	2017-08-09 11:47:55.949663000 +0200
+@@ -96,7 +96,7 @@
    if G_UNLIKELY (mutex == NULL)
      g_thread_abort (errno, "malloc");
  
@@ -102,7 +102,7 @@ Index: glib/gthread-posix.c
    pthread_mutexattr_init (&attr);
    pthread_mutexattr_settype (&attr, PTHREAD_MUTEX_ADAPTIVE_NP);
    pattr = &attr;
-@@ -107,7 +107,7 @@
+@@ -105,7 +105,7 @@
    if G_UNLIKELY ((status = pthread_mutex_init (mutex, pattr)) != 0)
      g_thread_abort (status, "pthread_mutex_init");
  
@@ -112,9 +112,9 @@ Index: glib/gthread-posix.c
  #endif
  
 Index: gmodule/gmodule-dl.c
---- gmodule/gmodule-dl.c.orig	2014-12-19 22:49:48.000000000 +0100
-+++ gmodule/gmodule-dl.c	2015-08-23 23:04:02.643173119 +0200
-@@ -105,6 +105,7 @@
+--- gmodule/gmodule-dl.c.orig	2017-07-14 01:03:39.000000000 +0200
++++ gmodule/gmodule-dl.c	2017-08-09 11:47:55.949792000 +0200
+@@ -106,6 +106,7 @@
  static gpointer
  _g_module_self (void)
  {
@@ -122,7 +122,7 @@ Index: gmodule/gmodule-dl.c
    gpointer handle;
    
    /* to query symbols from the program itself, special link options
-@@ -120,6 +121,9 @@
+@@ -127,6 +128,9 @@
      g_module_set_error (fetch_dlerror (TRUE));
    
    return handle;
