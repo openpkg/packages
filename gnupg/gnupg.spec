@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        PGP
 License:      GPL
-Version:      2.1.22
-Release:      20170729
+Version:      2.1.23
+Release:      20170809
 
 #   package options
 %option       with_setuid yes
@@ -151,16 +151,6 @@ PreReq:       openldap, openssl
     #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
-    #   provide unversioned names
-    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/gpg2 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/gpg
-    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/gpgv2 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/gpgv
-    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpg2.1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpg.1
-    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpgv2.1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/gpgv.1
-
     #   strip down and post-adjust installation files
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/gnupg/* 2>/dev/null || true
@@ -171,11 +161,9 @@ PreReq:       openldap, openssl
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
 %if "%{with_setuid}" == "yes"
-        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg' \
-        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg2'
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg'
 %else
-        '%attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg' \
-        '%attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg2'
+        '%attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/gpg'
 %endif
 
 %files -f files
