@@ -51,6 +51,7 @@ PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_sendmail = yes
 PreReq:       apache-extfwd
+PreReq:       mysql
 
 %description
     WordPress is a state-of-the-art semantic personal publishing
