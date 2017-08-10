@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_hazelcast  3.8.4
+%define       V_management 3.8.3
+
 #   package information
 Name:         hazelcast
 Summary:      Data Distribution Platform
@@ -31,12 +35,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      3.8.3
-Release:      20170704
+Version:      %{V_hazelcast}
+Release:      20170810
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/hazelcast/hazelcast-%{version}.tar.gz
-Source1:      http://download.hazelcast.com/management-center/management-center-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/hazelcast/hazelcast-%{V_hazelcast}.tar.gz
+Source1:      http://download.hazelcast.com/management-center/management-center-%{V_management}.tar.gz
 Source2:      hazelcast.xml
 Source3:      rc.hazelcast
 
@@ -54,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %track
     prog hazelcast = {
-        version   = %{version}
+        version   = %{V_hazelcast}
         url       = http://hazelcast.org/download/
         regex     = hazelcast-(__VER__)\.jar
     }
