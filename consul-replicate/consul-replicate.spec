@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_consul_replicate_base 0.3.1
-%define       V_consul_replicate_snap 20170729
+%define       V_consul_replicate_base 0.4.0
+%define       V_consul_replicate_snap 20170810
 
 #   package information
 Name:         consul-replicate
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_replicate_base}.%{V_consul_replicate_snap}
-Release:      20170729
+Release:      20170810
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-replicate-%{V_consul_replicate_snap}.tar.xz
