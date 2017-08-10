@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT-style
 Version:      3.3.2
-Release:      20170711
+Release:      20170810
 
 #   package options
 %option       with_xz   yes
@@ -87,7 +87,6 @@ PreReq:       libxml, openssl
         --with-bz2lib \
         --without-lz4 \
         --without-lzo2 \
-        --without-lzmadec \
 %if "%{with_xz}" == "yes"
         --with-lzma \
 %else
