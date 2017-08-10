@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      4.8.1
-Release:      20170802
+Release:      20170810
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{version}.tar.gz
@@ -83,7 +83,6 @@ PreReq:       apache-extfwd
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/wordpress \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/wordpress \
         $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/run/wordpress-apache.session \
         $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/tmp
