@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_glib_major   2.53
+%define       V_glib_major   2.52
 %define       V_pango_major  1.40
 %define       V_pango_minor  9
 
