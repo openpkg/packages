@@ -54,6 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg-docker \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE openpkg-docker.sh} \

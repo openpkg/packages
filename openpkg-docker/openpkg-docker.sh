@@ -5,19 +5,32 @@
 
 prefix="@l_prefix@"
 
+if [ -f "$prefix/etc/openpkg-docker/local.sh" ]; then
+    source "$prefix/etc/openpkg-docker/local.sh"
+fi
+
 start () {
     echo "++ starting OpenPKG service(s)"
     $prefix/bin/openpkg rc all start
+    if [ ".$(type -t start_local)" = .function ]; then
+        start_local
+    fi
 }
 
 restart () {
     echo "++ restarting OpenPKG service(s)"
     $prefix/bin/openpkg rc all restart
+    if [ ".$(type -t restart_local)" = .function ]; then
+        restart_local
+    fi
 }
 
 stop () {
     echo "++ stopping OpenPKG service(s)"
     $prefix/bin/openpkg rc all stop
+    if [ ".$(type -t stop_local)" = .function ]; then
+        stop_local
+    fi
 }
 
 shell () {
