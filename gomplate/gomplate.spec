@@ -22,10 +22,6 @@
 ##
 
 #   package information
-%define       V_gomplate_base  2.0.0
-%define       V_gomplate_snap  20170811
-
-#   package information
 Name:         gomplate
 Summary:      Go Template Tool
 URL:          https://github.com/hairyhenderson/gomplate
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      %{V_gomplate_base}
+Version:      2.0.0
 Release:      20170811
 
 #   list of sources
-Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{V_gomplate_base}.tar.gz
+Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -50,9 +46,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog gomplate = {
-        version   = %{V_gomplate_snap}
-        url       = http://download.openpkg.org/components/versioned/gomplate/
-        regex     = gomplate-(__VER__)\.tar\.xz
+        version   = %{version}
+        url       = https://github.com/hairyhenderson/gomplate/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
@@ -71,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     cd src/github.com/hairyhenderson/gomplate
     go build \
         -x \
-        -ldflags "-X `go list ./version`.GitCommit=000000 -X `go list ./version`.Version=%{V_gomplate_base}" \
+        -ldflags "-X `go list ./version`.GitCommit=000000 -X `go list ./version`.Version=%{version}" \
         -o gomplate \
         .
 
