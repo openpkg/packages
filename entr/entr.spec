@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_main   3.7
-%define       V_subdir c5b62bde107d
+%define       V_main   3.8
+%define       V_subdir 592856d50559
 
 #   package information
 Name:         entr
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      ISC
 Version:      %{V_main}
-Release:      20170315
+Release:      20170811
 
 #   list of sources
 Source0:      http://entrproject.org/code/entr-%{V_main}.tar.gz
