@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20170809
+Release:      20170811
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.xz
@@ -88,16 +88,13 @@ PreReq:       gettext, libiconv, freetype, fontconfig, cairo, harfbuzz
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --without-x \
         --with-html-dir="%{l_prefix}/share/pango/doc" \
-        --with-xml-catalog="%{l_prefix}/share/sgml/catalog.xml" \
+        --without-xft \
         --disable-dependency-tracking \
         --disable-debug \
         --disable-rebuilds \
         --disable-shared \
-        --with-pic \
-        --with-included-modules="basic-fc"
-
+        --with-pic
     %{l_make} %{l_mflags -O}
 
 %install
