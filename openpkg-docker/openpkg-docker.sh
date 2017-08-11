@@ -11,38 +11,41 @@ fi
 
 start () {
     echo "++ starting OpenPKG service(s)"
-    $prefix/bin/openpkg rc all start
-    if [ ".$(type -t start_local)" = .function ]; then
-        start_local
+    if [ ".$(type -t start_before)" = .function ]; then
+        start_before
     fi
-}
-
-restart () {
-    echo "++ restarting OpenPKG service(s)"
-    $prefix/bin/openpkg rc all restart
-    if [ ".$(type -t restart_local)" = .function ]; then
-        restart_local
+    $prefix/bin/openpkg rc all start
+    if [ ".$(type -t start_after)" = .function ]; then
+        start_after
     fi
 }
 
 stop () {
     echo "++ stopping OpenPKG service(s)"
+    if [ ".$(type -t stop_before)" = .function ]; then
+        stop_before
+    fi
     $prefix/bin/openpkg rc all stop
-    if [ ".$(type -t stop_local)" = .function ]; then
-        stop_local
+    if [ ".$(type -t stop_after)" = .function ]; then
+        stop_after
     fi
 }
 
 shell () {
     echo "++ entering GNU Bash shell"
+    if [ ".$(type -t shell_before)" = .function ]; then
+        shell_before
+    fi
     $prefix/bin/bash
+    if [ ".$(type -t shell_after)" = .function ]; then
+        shell_after
+    fi
     echo "++ leaving GNU Bash shell"
 }
 
 help () {
     echo "++ available OpenPKG Docker shell commands:"
     echo "-- start ..... start   all OpenPKG services"
-    echo "-- restart ... restart all OpenPKG services"
     echo "-- stop ...... stop    all OpenPKG services"
     echo "-- shell ..... enter GNU Bash shell"
     echo "-- quit ...... quit from this shell"
@@ -59,7 +62,7 @@ trap "stop; quit" HUP INT QUIT TERM
 dispatch () {
     cmd="$1"
     case "$cmd" in
-        start | restart | stop | shell | help | quit )
+        start | stop | shell | help | quit )
             eval "$cmd"
             ;;
         * )
