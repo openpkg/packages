@@ -85,6 +85,9 @@ elif tty -s; then
         if [ ".$cmd" = . ]; then
             continue
         fi
+        if [ ".$cmd" = .quit ]; then
+            stop
+        fi
         dispatch "$cmd"
     done
 else
