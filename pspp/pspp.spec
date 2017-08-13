@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      0.10.2
-Release:      20170410
+Version:      0.11.0
+Release:      20170813
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/pspp/pspp-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       pspp.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  libiconv, gsl, zlib, cairo, libxml, ncurses, readline
-PreReq:       libiconv, gsl, zlib, cairo, libxml, ncurses, readline
+BuildPreReq:  libiconv, gsl, zlib, cairo, pango, libxml, ncurses, readline
+PreReq:       libiconv, gsl, zlib, cairo, pango, libxml, ncurses, readline
 
 %description
     GNU PSPP is a program for statistical analysis of sampled data. It
@@ -65,9 +65,11 @@ PreReq:       libiconv, gsl, zlib, cairo, libxml, ncurses, readline
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lreadline -lncurses" \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
         --without-gui \
         --without-libpq \
         --enable-shared \
@@ -77,8 +79,9 @@ PreReq:       libiconv, gsl, zlib, cairo, libxml, ncurses, readline
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locales
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/icons
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
