@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_base}.%{V_snap}
-Release:      20170805
+Release:      20170815
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/apache-brotli/apache-brotli-%{V_snap}.tar.xz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, apache
     %setup -q -n apache-brotli
 
 %build
-    ./autogen.sh
+    %{l_bash} ./autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
