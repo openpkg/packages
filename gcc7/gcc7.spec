@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         7.1.0
+%define       V_full         7.2.0
 %define       V_comp         7
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20170505
+Release:      20170815
 
 #   package options
 %option       with_binutils  yes
@@ -52,7 +52,7 @@ Release:      20170505
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
+Source0:      http://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.xz
 Patch0:       gcc7.patch
 
 #   build information
@@ -96,7 +96,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
 %track
     prog gcc7 = {
         version   = %{V_full}
-        url       = ftp://gcc.gnu.org/pub/gcc/release/
+        url       = http://gcc.gnu.org/pub/gcc/release/
         regex     = gcc-(7\.\d+\.\d+)
     }
 
