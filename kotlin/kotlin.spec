@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   1.1.3.2
-%define       V_dist   1.1.3-2
+%define       V_opkg   1.1.4
+%define       V_dist   1.1.4
 
 #   package information
 Name:         kotlin
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20170705
+Release:      20170815
 
 #   list of sources
 Source0:      https://github.com/JetBrains/kotlin/releases/download/v%{V_dist}/kotlin-compiler-%{V_dist}.zip
