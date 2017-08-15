@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_full         6.4.0
-%define       V_comp         6
+%define       V_full         7.2.0
+%define       V_comp         7
 
 #   package information
 Name:         gcc
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20170704
+Release:      20170815
 
 #   package options
 %option       with_binutils  yes
@@ -51,7 +51,7 @@ Release:      20170704
 %option       with_multilib  no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.xz
+Source0:      http://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.xz
 Patch0:       gcc.patch
 
 #   build information
@@ -82,8 +82,8 @@ PreReq:       zlib
 %track
     prog gcc = {
         version   = %{V_full}
-        url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = gcc-(6\.\d+\.\d+)
+        url       = http://gcc.gnu.org/pub/gcc/release/
+        regex     = gcc-(7\.\d+\.\d+)
     }
 
 %prep
