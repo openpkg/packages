@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.89
-Release:      20170712
+Version:      1.90
+Release:      20170815
 
 #   list of sources
 Source0:      https://github.com/kohler/gifsicle/archive/v%{version}.tar.gz
