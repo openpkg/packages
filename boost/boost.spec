@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20170729
+Release:      20170815
 
 #   package options
 %option       with_threads   yes
@@ -48,7 +48,7 @@ Release:      20170729
 %option       with_pch       no
 
 #   list of sources
-Source0:      http://download.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
+Source0:      https://dl.bintray.com/boostorg/release/%{V_openpkg}/source/boost_%{V_dist}.tar.bz2
 Patch0:       boost.patch
 
 #   build information
@@ -76,9 +76,9 @@ PreReq:       bzip2
 
 %track
     prog boost = {
-        version   = %{V_dist}
-        url       = http://sourceforge.net/projects/boost/files/
-        regex     = boost_(\d+_\d+\_\d+)\.tar\.bz2
+        version   = %{V_openpkg}
+        url       = http://www.boost.org/
+        regex     = https://dl.bintray.com/boostorg/release/(\d+\.\d+\.\d+)/source/
     }
 
 %prep
