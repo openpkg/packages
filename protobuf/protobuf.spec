@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        RPC
 License:      BSD
 Version:      %{V_protobuf}
-Release:      20170622
+Release:      20170815
 
 #   list of sources
 Source0:      https://github.com/google/protobuf/archive/v%{version}.tar.gz
@@ -58,7 +58,7 @@ PreReq:       zlib
     prog protobuf:protobuf = {
         version   = %{V_protobuf}
         url       = https://github.com/google/protobuf/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog protobuf:googletest = {
         version   = %{V_googletest}
