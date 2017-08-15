@@ -26,7 +26,7 @@
 %define       V_convert_asn1             0.27
 %define       V_convert_ber              1.32
 %define       V_convert_ebcdic           0.06
-%define       V_convert_scalar           1.11
+%define       V_convert_scalar           1.12
 %define       V_convert_units            0.43
 %define       V_convert_uulib            1.34
 %define       V_convert_tnef             0.18
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160925
+Release:      20170815
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/Convert-ASN1-%{V_convert_asn1}.tar.gz
