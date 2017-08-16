@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base  4.2.0
+%define       V_snap  20170816
+
 #   package information
 Name:         git-town
 Summary:      Git Branch Synchronization Commands
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT
-Version:      4.1.2
-Release:      20170609
+Version:      %{V_base}.%{V_snap}
+Release:      20170816
 
 #   list of sources
-Source0:      https://github.com/Originate/git-town/archive/v%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/git-town/git-town-%{V_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -46,20 +50,24 @@ PreReq:       OpenPKG, openpkg >= 20160101, git
     collaborative software development more efficient and safe.
 
 %track
-    prog git-town = {
-        version   = %{version}
+    prog git-town:base = {
+        version   = %{V_base}
         url       = https://github.com/Originate/git-town/releases
         regex     = (__VER__)\.tar\.gz
     }
+    prog git-town:snap = {
+        version   = %{V_snap}
+        url       = http://download.openpkg.org/components/versioned/git-town/
+        regex     = git-town-(__VER__)\.tar\.xz
+    }
 
 %prep
-    %setup -q
+    %setup -q -n git-town
 
 %build
     #   build program
     export GOPATH=`pwd`
-    mkdir -p src/github.com/Originate
-    ln -s ../../.. src/github.com/Originate/git-town
+    cd $GOPATH/src/github.com/Originate/git-town
     go build -x .
 
 %install
@@ -69,7 +77,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, git
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        git-town-* $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-town
+        src/github.com/Originate/git-town/git-town \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-town
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
