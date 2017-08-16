@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  9.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20170815
-%define       V_snap_hash  5f31d54720
+%define       V_snap_date  20170816
+%define       V_snap_hash  e9c0263696
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
