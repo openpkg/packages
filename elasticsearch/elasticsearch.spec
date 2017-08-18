@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        5.5.1
-%define       V_dist        5.5.1
+%define       V_opkg        5.5.2
+%define       V_dist        5.5.2
 %define       V_sql         5.5.1.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170809
+Release:      20170818
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}.tar.gz
