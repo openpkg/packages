@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      20170402
-Release:      20170402
+Version:      20170901
+Release:      20170901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd-backup/etcd-backup-%{version}.tar.xz
