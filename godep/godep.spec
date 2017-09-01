@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20170729
-%define       V_dist  20170729
+%define       V_opkg  20170901
+%define       V_dist  20170901
 
 #   package information
 Name:         godep
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      BSD
 Version:      %{V_opkg}
-Release:      20170729
+Release:      20170901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/godep/godep-%{V_dist}.tar.xz
