@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  5.0.0a11
-%define       V_dist  5.0.0-alpha11
+%define       V_opkg  5.0.0a12
+%define       V_dist  5.0.0-alpha12
 
 #   package information
 Name:         premake
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170402
+Release:      20170901
 
 #   list of sources
 Source0:      https://github.com/premake/premake-core/releases/download/v%{V_dist}/premake-%{V_dist}-src.zip
