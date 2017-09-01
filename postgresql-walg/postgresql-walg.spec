@@ -29,7 +29,7 @@
 Name:         postgresql-walg
 Summary:      PostgreSQL Extension: WAL-G Backup/Restore
 URL:          https://github.com/wal-g/wal-g
-Vendor:       Citus Data
+Vendor:       Katie Li, Daniel Farina
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
