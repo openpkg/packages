@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      20170729
-Release:      20170729
+Version:      20170901
+Release:      20170901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-crypt/git-crypt-%{version}.zip
@@ -63,7 +63,7 @@ PreReq:       git
 %build
     %{l_make} %{l_mflags} \
         CXX="%{l_cxx}" \
-        CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}" \
+        CXXFLAGS="%{l_cxxflags -O} %{l_cppflags} -Wno-deprecated-declarations" \
         LDFLAGS="%{l_ldflags} -lcrypto"
 
 %install
