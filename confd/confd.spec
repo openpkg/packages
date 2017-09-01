@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.12.0
-%define       V_dist  20170810
+%define       V_opkg  0.13.0
+%define       V_dist  20170901
 
 #   package information
 Name:         confd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170810
+Release:      20170901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/confd/confd-%{V_dist}.tar.xz
