@@ -1,73 +1,7 @@
-Index: libmemcached-1.0.18/Makefile.in
---- libmemcached-1.0.18/Makefile.in.orig	2014-02-09 12:52:56.000000000 +0100
-+++ libmemcached-1.0.18/Makefile.in	2015-01-11 11:11:47.736773342 +0100
-@@ -1791,7 +1791,7 @@
- @BUILD_WIN32_FALSE@	tests/memerror$(EXEEXT) \
- @BUILD_WIN32_FALSE@	tests/memslap$(EXEEXT) \
- @BUILD_WIN32_FALSE@	tests/memdump$(EXEEXT)
--PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
-+PROGRAMS = $(bin_PROGRAMS)
- am__clients_memaslap_SOURCES_DIST = clients/memaslap.c \
- 	clients/ms_conn.c clients/ms_setting.c clients/ms_sigsegv.c \
- 	clients/ms_stats.c clients/ms_task.c clients/ms_thread.c \
-Index: libmemcached-1.0.18/configure
---- libmemcached-1.0.18/configure.orig	2014-02-09 12:52:52.000000000 +0100
-+++ libmemcached-1.0.18/configure	2015-01-11 11:15:31.346332937 +0100
-@@ -29050,7 +29050,7 @@
- 
- 
- 
--for flag in -fPIE -pie; do
-+for flag in -fPIEx -piex; do
-   as_CACHEVAR=`$as_echo "ax_cv_check_cflags_-Werror_$flag" | $as_tr_sh`
- { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether C compiler accepts $flag" >&5
- $as_echo_n "checking whether C compiler accepts $flag... " >&6; }
-@@ -34906,7 +34906,7 @@
- 
- 
- 
--for flag in -fPIE -pie; do
-+for flag in -fPIEx -piex; do
-   as_CACHEVAR=`$as_echo "ax_cv_check_cxxflags_-Werror_$flag" | $as_tr_sh`
- { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether C++ compiler accepts $flag" >&5
- $as_echo_n "checking whether C++ compiler accepts $flag... " >&6; }
-Index: libmemcached-1.0.18/libmemcached/socket.hpp
---- libmemcached-1.0.18/libmemcached/socket.hpp.orig	2014-02-09 12:52:42.000000000 +0100
-+++ libmemcached-1.0.18/libmemcached/socket.hpp	2015-01-11 11:11:47.746694156 +0100
-@@ -65,15 +65,18 @@
- }
- #endif
- 
--#ifndef HAVE_MSG_NOSIGNAL
-+#include <sys/types.h>
-+#include <sys/socket.h>
-+
-+#ifndef MSG_NOSIGNAL
- # define MSG_NOSIGNAL 0
- #endif
- 
--#ifndef HAVE_MSG_DONTWAIT
-+#ifndef MSG_DONTWAIT
- # define MSG_DONTWAIT 0
- #endif
- 
--#ifndef HAVE_MSG_MORE
-+#ifndef MSG_MORE
- # define MSG_MORE 0
- #endif
- 
-Index: libmemcached-1.0.18/support/libmemcached.pc.in
---- libmemcached-1.0.18/support/libmemcached.pc.in.orig	2014-02-09 12:52:42.000000000 +0100
-+++ libmemcached-1.0.18/support/libmemcached.pc.in	2015-01-11 11:11:47.756210449 +0100
-@@ -9,3 +9,4 @@
- Version: @VERSION@
- Libs: -L${libdir} -lmemcached -lmemcachedutil
- Cflags: -I${includedir}
-+Requires: libevent sasl
-Index: memcached-1.5.0/configure
---- memcached-1.5.0/configure.orig	2015-01-01 08:53:30.000000000 +0100
-+++ memcached-1.5.0/configure	2015-01-11 11:11:47.756210449 +0100
-@@ -6435,7 +6435,6 @@
+Index: configure
+--- configure.orig	2017-08-25 06:36:03.000000000 +0200
++++ configure	2017-09-01 13:22:36.494574000 +0200
+@@ -6517,7 +6517,6 @@
  elif test "$GCC" = "yes"
  then
    GCC_VERSION=`$CC -dumpversion`
@@ -75,14 +9,14 @@ Index: memcached-1.5.0/configure
    case $GCC_VERSION in
      4.4.*)
      CFLAGS="$CFLAGS -fno-strict-aliasing"
-Index: memcached-1.5.0/thread.c
---- memcached-1.5.0/thread.c.orig	2015-01-01 08:50:52.000000000 +0100
-+++ memcached-1.5.0/thread.c	2015-01-11 11:11:47.756210449 +0100
-@@ -814,6 +814,7 @@
-         perror("Can't allocate thread descriptors");
-         exit(1);
+Index: thread.c
+--- thread.c.orig	2017-08-25 06:32:51.000000000 +0200
++++ thread.c	2017-09-01 13:22:36.494768000 +0200
+@@ -775,6 +775,7 @@
+     for (i = 0; i < nthreads; i++) {
+         create_worker(worker_libevent, &threads[i]);
      }
 +    memset(threads, 0, sizeof(LIBEVENT_THREAD) * nthreads);
  
-     dispatcher_thread.base = main_base;
-     dispatcher_thread.thread_id = pthread_self();
+     /* Wait for all the threads to set themselves up before returning. */
+     pthread_mutex_lock(&init_lock);

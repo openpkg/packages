@@ -21,11 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_memcached       1.5.0
-%define       V_libmemcached    1.0.18
-%define       V_cache_memcached 1.28
-
 #   package information
 Name:         memcached
 Summary:      Memory Caching Daemon
@@ -36,14 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      %{V_memcached}
-Release:      20170721
+Version:      1.5.1
+Release:      20170901
 
 #   list of sources
-Source0:      http://www.memcached.org/files/memcached-%{V_memcached}.tar.gz
-Source1:      http://launchpad.net/libmemcached/1.0/%{V_libmemcached}/+download/libmemcached-%{V_libmemcached}.tar.gz
-Source2:      http://www.cpan.org/authors/id/B/BR/BRADFITZ/Cache-Memcached-%{V_cache_memcached}.tar.gz
-Source3:      rc.memcached
+Source0:      http://www.memcached.org/files/memcached-%{version}.tar.gz
+Source1:      rc.memcached
 Patch0:       memcached.patch
 
 #   build information
@@ -55,98 +48,46 @@ PreReq:       libevent, sasl, libexecinfo
 %description
     Memcached is a high-performance, distributed memory object caching
     system, generic in nature, but intended for use in speeding up
-    dynamic web applications by alleviating database load. Additionally,
-    this package contains Perl and C client APIs to memcached.
+    dynamic web applications by alleviating database load.
 
 %track
-    prog memcached:memcached = {
-        version   = %{V_memcached}
+    prog memcached = {
+        version   = %{version}
         url       = http://www.memcached.org/
         regex     = memcached-(\d+(\.\d+)+)\.tar\.gz
     }
-    prog memcached:cache-memcached = {
-        version   = %{V_cache_memcached}
-        url       = http://www.cpan.org/authors/id/B/BR/BRADFITZ/
-        regex     = Cache-Memcached-(__VER__)\.tar\.gz
-    }
-    prog memcached:libmemcached = {
-        version   = %{V_libmemcached}
-        url       = https://launchpad.net/libmemcached/+download
-        regex     = libmemcached-(__VER__)\.tar\.gz
-    }
 
 %prep
-    %setup -q -c
-    %setup -q -T -D -a 1
-    %setup -q -T -D -a 2
+    %setup -q
     %patch -p0
 
 %build
-    #   build daemon
-    ( cd memcached-%{V_memcached}
-      libs=""
-      case "%{l_platform -t}" in
-          *-linux* ) libs="$libs -lrt" ;;
-      esac
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      LIBS="$libs" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --with-libevent=%{l_prefix} \
-          --enable-sasl \
-          --enable-sasl-pwdb
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-
-    #   build C client API
-    ( cd libmemcached-%{V_libmemcached}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      LIBS="-lexecinfo -lm" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --mandir=%{l_prefix}/man \
-          --without-memcached \
-          --enable-libevent \
-          --with-libevent-prefix=%{l_prefix} \
-          --enable-sasl \
-          --with-libsasl2-prefix=%{l_prefix} \
-          --without-libinnodb-prefix \
-          --enable-libmemcachedprotocol \
-          --disable-shared
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-
-    #   build Perl client API
-    %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d Cache-Memcached-%{V_cache_memcached} configure build
+    #   build package
+    libs=""
+    case "%{l_platform -t}" in
+        *-linux* ) libs="$libs -lrt" ;;
+    esac
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="$libs" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --with-libevent=%{l_prefix} \
+        --enable-sasl \
+        --enable-sasl-pwdb
+    %{l_make} %{l_mflags -O}
 
 %install
-
-    #   install daemon
-    ( cd memcached-%{V_memcached}
-      %{l_shtool} mkdir -f -p -m 775 \
-          $RPM_BUILD_ROOT%{l_prefix}/bin \
-          $RPM_BUILD_ROOT%{l_prefix}/man/man1
-      %{l_shtool} install -c -s -m 775 \
-          memcached $RPM_BUILD_ROOT%{l_prefix}/bin/
-      %{l_shtool} install -c -m 644 \
-          doc/memcached.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    ) || exit $?
-
-    #   install C client API
-    ( cd libmemcached-%{V_libmemcached}
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
-
-    #   install Perl client API
-    %{l_prefix}/bin/perl-openpkg -d Cache-Memcached-%{V_cache_memcached} install
-    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    #   install packge
+    %{l_shtool} mkdir -f -p -m 775 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -s -m 775 \
+        memcached $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        doc/memcached.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install daemon run-command script
     %{l_shtool} mkdir -f -p -m 755 \
