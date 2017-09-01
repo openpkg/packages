@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      20170501
-Release:      20170501
+Version:      20170901
+Release:      20170901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/goprotobuf/goprotobuf-%{version}.tar.xz
