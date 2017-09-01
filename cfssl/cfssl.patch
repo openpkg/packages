@@ -1,7 +1,7 @@
 Index: src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
---- src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go.orig	2015-10-04 09:24:07.695696000 +0200
-+++ src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go	2015-10-04 09:26:32.635951188 +0200
-@@ -104,7 +104,7 @@
+--- src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go.orig	2017-09-01 14:55:11.000000000 +0200
++++ src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go	2017-09-01 14:56:34.492945000 +0200
+@@ -112,7 +112,7 @@
  	}
  	if cert != "" {
  		outs = append(outs, outputFile{
@@ -10,7 +10,7 @@ Index: src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
  			Contents: cert,
  			Perms:    0664,
  		})
-@@ -117,7 +117,7 @@
+@@ -125,7 +125,7 @@
  	}
  	if key != "" {
  		outs = append(outs, outputFile{
@@ -19,12 +19,18 @@ Index: src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
  			Contents: key,
  			Perms:    0600,
  		})
-@@ -138,7 +138,7 @@
- 
- 	if contents, ok := input["bundle"]; ok {
- 		outs = append(outs, outputFile{
--			Filename: baseName + "-bundle.pem",
-+			Filename: baseName + "-bundle.crt",
- 			Contents: contents.(string),
- 			Perms:    0644,
- 		})
+@@ -158,12 +158,12 @@
+ 		if certificateBundle, ok := contents["bundle"].(string); ok {
+ 			if rootCertificate, ok := contents["root"].(string); ok {
+ 				outs = append(outs, outputFile{
+-					Filename: baseName + "-bundle.pem",
++					Filename: baseName + "-bundle.crt",
+ 					Contents: certificateBundle + "\n" + rootCertificate,
+ 					Perms:    0644,
+ 				})
+ 				outs = append(outs, outputFile{
+-					Filename: baseName + "-root.pem",
++					Filename: baseName + "-root.crt",
+ 					Contents: rootCertificate,
+ 					Perms:    0644,
+ 				})
