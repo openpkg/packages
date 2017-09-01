@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.1.3
-Release:      20170810
+Release:      20170901
 
 #   list of sources
 Source0:      https://github.com/linkerd/linkerd/releases/download/%{version}/linkerd-%{version}-exec
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     prog linkerd = {
         version   = %{version}
         url       = https://github.com/linkerd/linkerd/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
