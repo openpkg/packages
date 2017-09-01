@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT/X11-style
-Version:      2.2.3
-Release:      20170802
+Version:      2.2.4
+Release:      20170901
 
 #   list of sources
 Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.bz2
