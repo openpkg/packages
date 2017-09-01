@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.55.1
-Release:      20170815
+Release:      20170901
 
 #   package options
 %option       with_ssl       yes
@@ -202,6 +202,8 @@ PreReq:       libpsl
         --without-libpsl \
 %endif
         --disable-ipv6 \
+        --disable-threaded-resolver \
+        --disable-pthreads \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
