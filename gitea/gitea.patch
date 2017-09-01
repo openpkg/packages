@@ -1,11 +1,13 @@
 Index: src/github.com/go-gitea/gitea/models/repo.go
---- src/github.com/go-gitea/gitea/models/repo.go.orig	2017-03-10 08:16:19.000000000 +0100
-+++ src/github.com/go-gitea/gitea/models/repo.go	2017-03-10 19:06:49.877275000 +0100
-@@ -686,9 +686,17 @@
+--- src/github.com/go-gitea/gitea/models/repo.go.orig	2017-09-01 19:32:25.198990000 +0200
++++ src/github.com/go-gitea/gitea/models/repo.go	2017-09-01 19:37:32.748350000 +0200
+@@ -791,11 +791,17 @@
  	repo.Owner = repo.MustOwner()
  	cl := new(CloneLink)
  	if setting.SSH.Port != 22 {
 -		cl.SSH = fmt.Sprintf("ssh://%s@%s:%d/%s/%s.git", setting.RunUser, setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
+-	} else if setting.Repository.UseCompatSSHURI {
+-		cl.SSH = fmt.Sprintf("ssh://%s@%s/%s/%s.git", setting.RunUser, setting.SSH.Domain, repo.Owner.Name, repoName)
 +		if setting.SSH.StartBuiltinServer {
 +			cl.SSH = fmt.Sprintf("ssh://%s:%d/%s/%s.git", setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
 +		} else {
@@ -22,9 +24,9 @@ Index: src/github.com/go-gitea/gitea/models/repo.go
  	cl.HTTPS = ComposeHTTPSCloneURL(repo.Owner.Name, repoName)
  	return cl
 Index: src/github.com/go-gitea/gitea/models/ssh_key.go
---- src/github.com/go-gitea/gitea/models/ssh_key.go.orig	2017-03-10 08:16:19.000000000 +0100
-+++ src/github.com/go-gitea/gitea/models/ssh_key.go	2017-03-10 19:09:28.917135000 +0100
-@@ -30,7 +30,7 @@
+--- src/github.com/go-gitea/gitea/models/ssh_key.go.orig	2017-09-01 19:31:17.000000000 +0200
++++ src/github.com/go-gitea/gitea/models/ssh_key.go	2017-09-01 19:32:25.199370000 +0200
+@@ -29,7 +29,7 @@
  
  const (
  	tplCommentPrefix = `# gitea public key`
@@ -33,7 +35,7 @@ Index: src/github.com/go-gitea/gitea/models/ssh_key.go
  )
  
  var sshOpLocker sync.Mutex
-@@ -92,7 +92,7 @@
+@@ -91,7 +91,7 @@
  
  // AuthorizedString returns formatted public key string for authorized_keys file.
  func (key *PublicKey) AuthorizedString() string {
