@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      1.12.0
-Release:      20150923
+Version:      1.15.5
+Release:      20170901
 
 #   list of sources
 Source0:      http://cairographics.org/releases/cairomm-%{version}.tar.gz
