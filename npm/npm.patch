@@ -1,7 +1,7 @@
 Index: lib/build.js
---- lib/build.js.orig	2017-05-26 05:24:16.000000000 +0200
-+++ lib/build.js	2017-05-26 08:42:11.662542000 +0200
-@@ -230,7 +230,7 @@
+--- lib/build.js.orig	2017-08-23 02:53:03.000000000 +0200
++++ lib/build.js	2017-09-01 11:34:57.271139000 +0200
+@@ -218,7 +218,7 @@
  function linkMans (pkg, folder, parent, gtop, cb) {
    if (!pkg.man || !gtop || process.platform === 'win32') return cb()
  
@@ -11,8 +11,8 @@ Index: lib/build.js
  
    // make sure that the mans are unique.
 Index: lib/config/core.js
---- lib/config/core.js.orig	2017-05-26 05:24:16.000000000 +0200
-+++ lib/config/core.js	2017-05-26 08:42:55.433045000 +0200
+--- lib/config/core.js.orig	2017-08-23 02:53:03.000000000 +0200
++++ lib/config/core.js	2017-09-01 11:34:57.271300000 +0200
 @@ -298,7 +298,7 @@
        fs.writeFile(target.path, data, 'utf8', function (er) {
          if (er) return then(er)
@@ -23,8 +23,8 @@ Index: lib/config/core.js
            then()
          }
 Index: lib/npm.js
---- lib/npm.js.orig	2017-05-26 05:24:16.000000000 +0200
-+++ lib/npm.js	2017-05-26 08:42:11.662790000 +0200
+--- lib/npm.js.orig	2017-08-23 02:53:03.000000000 +0200
++++ lib/npm.js	2017-09-01 11:34:57.271446000 +0200
 @@ -400,9 +400,7 @@
    Object.defineProperty(npm, 'globalDir',
      {
@@ -37,8 +37,8 @@ Index: lib/npm.js
        enumerable: true
      })
 Index: lib/search/all-package-metadata.js
---- lib/search/all-package-metadata.js.orig	2017-05-26 05:24:16.000000000 +0200
-+++ lib/search/all-package-metadata.js	2017-05-26 08:43:14.455041000 +0200
+--- lib/search/all-package-metadata.js.orig	2017-08-23 02:53:03.000000000 +0200
++++ lib/search/all-package-metadata.js	2017-09-01 11:34:57.271612000 +0200
 @@ -3,7 +3,6 @@
  var fs = require('graceful-fs')
  var path = require('path')
@@ -57,8 +57,8 @@ Index: lib/search/all-package-metadata.js
    })
  }
 Index: lib/utils/correct-mkdir.js
---- lib/utils/correct-mkdir.js.orig	2017-05-26 05:24:16.000000000 +0200
-+++ lib/utils/correct-mkdir.js	2017-05-26 08:43:25.782771000 +0200
+--- lib/utils/correct-mkdir.js.orig	2017-08-23 02:53:03.000000000 +0200
++++ lib/utils/correct-mkdir.js	2017-09-01 11:34:57.271733000 +0200
 @@ -1,4 +1,3 @@
 -var chownr = require('chownr')
  var dezalgo = require('dezalgo')
@@ -74,14 +74,14 @@ Index: lib/utils/correct-mkdir.js
 -  })
 +  cb(null, st)
  }
-Index: lib/utils/lifecycle.js
---- lib/utils/lifecycle.js.orig	2017-05-26 05:24:16.000000000 +0200
-+++ lib/utils/lifecycle.js	2017-05-26 08:42:11.663441000 +0200
-@@ -166,7 +166,6 @@
+Index: node_modules/npm-lifecycle/index.js
+--- node_modules/npm-lifecycle/index.js.orig	2017-08-23 02:53:03.000000000 +0200
++++ node_modules/npm-lifecycle/index.js	2017-09-01 12:02:07.839912000 +0200
+@@ -156,7 +156,6 @@
    if (cfgsetting === 'warn-only') {
      if (isDifferentNodeInPath && !shouldPrependCurrentNodeDirToPATH.hasWarned) {
        if (foundExecPath) {
--        log.warn('lifecycle', 'The node binary used for scripts is', foundExecPath, 'but npm is using', process.execPath, 'itself. Use the `--scripts-prepend-node-path` option to include the path for the node binary npm was executed with.')
+-        opts.log.warn('lifecycle', 'The node binary used for scripts is', foundExecPath, 'but npm is using', process.execPath, 'itself. Use the `--scripts-prepend-node-path` option to include the path for the node binary npm was executed with.')
        } else {
-         log.warn('lifecycle', 'npm is using', process.execPath, 'but there is no node binary in the current PATH. Use the `--scripts-prepend-node-path` option to include the path for the node binary npm was executed with.')
+         opts.log.warn('lifecycle', 'npm is using', process.execPath, 'but there is no node binary in the current PATH. Use the `--scripts-prepend-node-path` option to include the path for the node binary npm was executed with.')
        }
