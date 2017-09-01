@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      9.6.4
-%define       V_postgresql_dist 9.6.4
-%define       V_postgresql_dir  9.6.4
+%define       V_postgresql      9.6.5
+%define       V_postgresql_dist 9.6.5
+%define       V_postgresql_dir  9.6.5
 
 #   package information
 Name:         postgresql
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20170810
+Release:      20170901
 
 #   package options
 %option       with_server       yes
@@ -47,7 +47,7 @@ Release:      20170810
 %option       with_ldap         no
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql_dir}/postgresql-%{V_postgresql_dist}.tar.bz2
+Source0:      https://ftp.postgresql.org/pub/source/v%{V_postgresql_dir}/postgresql-%{V_postgresql_dist}.tar.bz2
 Source1:      rc.postgresql
 Source2:      pg_migrate
 Source3:      pg_passwd
