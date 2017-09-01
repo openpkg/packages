@@ -28,7 +28,7 @@
 %define       V_cryptography     2.0.3
 %define       V_pyasn1           0.3.3
 %define       V_pyasn1_modules   0.1.1
-%define       V_ndg_httpsclient  0.4.2
+%define       V_ndg_httpsclient  0.4.3
 %define       V_pynacl           1.1.2
 %define       V_libnacl          1.5.2
 %define       V_service_identity 17.0.0
