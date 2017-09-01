@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      9.6.4
-Release:      20170810
+Version:      9.6.5
+Release:      20170901
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
+Source0:      https://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
