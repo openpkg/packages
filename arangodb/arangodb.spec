@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     3.1.25
-%define       V_tarball  3.1.25
+%define       V_opkg     3.2.2
+%define       V_tarball  3.2.2
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170712
+Release:      20170902
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -48,7 +48,7 @@ Source5:      arangomkdb.sh
 Patch0:       arangodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, bison, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc6, gcc6::with_cxx = yes, bison, python
 PreReq:       OpenPKG, openpkg >= 20160101, x509
 BuildPreReq:  readline, ncurses, openssl, libexecinfo, boost
 PreReq:       readline, ncurses, openssl, libexecinfo, boost
@@ -90,15 +90,15 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
     #   to all sub-directory build processes of ArangoDB
     iflags="-I `pwd`/3rdParty/rocksdb/rocksdb/include"
     iflags="$iflags -I `pwd`/3rdParty/snappy/google-snappy-*"
-    iflags="$iflags -I `pwd`/3rdParty/V8/V8-*/include"
-    iflags="$iflags -I `pwd`/3rdParty/V8/V8-*/third_party/icu/source/i18n"
+    iflags="$iflags -I `pwd`/3rdParty/V8/v5*/include"
+    iflags="$iflags -I `pwd`/3rdParty/V8/v5*/third_party/icu/source/i18n"
     iflags="$iflags -I `pwd`/3rdParty/libev/libev-*"
     iflags="$iflags -I `pwd`/3rdParty/zlib/zlib-*"
     iflags="$iflags -I `pwd`/3rdParty/curl/curl-*/include"
     lflags="-L `pwd`/build/3rdParty/rocksdb/rocksdb"
     lflags="$lflags -L `pwd`/build/3rdParty/snappy/google-snappy-*"
-    lflags="$lflags -L `pwd`/build/3rdParty/V8/v8/*.release/obj.target/third_party/icu"
-    lflags="$lflags -L `pwd`/build/3rdParty/V8/v8/*.release/obj.target/tools/gyp"
+    lflags="$lflags -L `pwd`/build/3rdParty/V8/v5*/*.release/obj.target/third_party/icu"
+    lflags="$lflags -L `pwd`/build/3rdParty/V8/v5*/*.release/obj.target/tools/gyp"
     lflags="$lflags -L `pwd`/build/3rdParty/libev"
     lflags="$lflags -L `pwd`/build/3rdParty/zlib/zlib-*"
     lflags="$lflags -L `pwd`/build/3rdParty/curl/curl-*"
@@ -117,10 +117,10 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
     cxxflags="$cxxflags %{l_ldflags}"
     mkdir tool
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/cc $cflags \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/gcc6 $cflags \${1+\"\$@\"}"
     ) >tool/cc
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/c++ $cxxflags \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/g++6 $cxxflags \${1+\"\$@\"}"
     ) >tool/c++
     chmod a+x tool/*
     PATH=`pwd`/tool:$PATH
@@ -145,7 +145,6 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
         -DUSE_MAINTAINER_MODE=off \
         -DUSE_BOOST_UNITTESTS=off \
         -DUSE_JEMALLOC=off \
-        -DUSE_TCMALLOC=off \
         -DASM686=off \
         -DAMD64=off \
         ..
