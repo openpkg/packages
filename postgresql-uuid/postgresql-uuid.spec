@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      9.6.5
-Release:      20170901
+Release:      20170902
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
