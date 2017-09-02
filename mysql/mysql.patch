@@ -57,10 +57,10 @@ Index: cmake/boost.cmake
  ENDIF()
  
 -IF(NOT BOOST_MINOR_VERSION EQUAL 59)
-+IF(NOT BOOST_MINOR_VERSION EQUAL 64)
++IF(NOT BOOST_MINOR_VERSION EQUAL 65)
    MESSAGE(WARNING "Boost minor version found is ${BOOST_MINOR_VERSION} "
 -    "we need 59"
-+    "we need 64"
++    "we need 65"
      )
    COULD_NOT_FIND_BOOST()
  ENDIF()
@@ -479,3 +479,44 @@ Index: sql/sys_vars.cc
         DEFAULT(NET_WAIT_TIMEOUT), BLOCK_SIZE(1));
  
  static Sys_var_plugin Sys_default_storage_engine(
+Index: storage/innobase/row/row0sel.cc
+--- storage/innobase/row/row0sel.cc.orig	2017-06-22 16:13:19.000000000 +0200
++++ storage/innobase/row/row0sel.cc	2017-09-02 10:18:05.078042000 +0200
+@@ -5175,7 +5175,7 @@
+ 		reporting due to search views etc. */
+ 		if (prev_rec != NULL
+ 		    && prebuilt->m_mysql_handler->end_range != NULL
+-		    && prebuilt->idx_cond == false && end_loop >= 100) {
++		    && !prebuilt->idx_cond && end_loop >= 100) {
+ 
+ 			dict_index_t*	key_index = prebuilt->index;
+ 			bool		clust_templ_for_sec = false;
+Index: sql-common/client_authentication.cc
+--- sql-common/client_authentication.cc.orig	2017-06-22 16:13:19.000000000 +0200
++++ sql-common/client_authentication.cc	2017-09-02 10:33:53.927425000 +0200
+@@ -84,7 +84,7 @@
+ 
+   if (mysql->options.extension != NULL &&
+       mysql->options.extension->server_public_key_path != NULL &&
+-      mysql->options.extension->server_public_key_path != '\0')
++      mysql->options.extension->server_public_key_path[0] != '\0')
+   {
+     pub_key_file= fopen(mysql->options.extension->server_public_key_path,
+                         "r");
+Index: sql/item_geofunc_internal.cc
+--- sql/item_geofunc_internal.cc.orig	2017-06-22 16:13:19.000000000 +0200
++++ sql/item_geofunc_internal.cc	2017-09-02 11:48:12.251197000 +0200
+@@ -34,11 +34,13 @@
+   {
+     my_error(ER_BOOST_GEOMETRY_TURN_INFO_EXCEPTION, MYF(0), funcname);
+   }
++#if 0
+   catch (const boost::geometry::detail::self_get_turn_points::self_ip_exception &)
+   {
+     my_error(ER_BOOST_GEOMETRY_SELF_INTERSECTION_POINT_EXCEPTION, MYF(0),
+              funcname);
+   }
++#endif
+   catch (const boost::geometry::empty_input_exception &)
+   {
+     my_error(ER_BOOST_GEOMETRY_EMPTY_INPUT_EXCEPTION, MYF(0), funcname);

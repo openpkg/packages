@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170729
+Release:      20170902
 
 #   package options
 %option       with_server      yes
@@ -62,8 +62,8 @@ Patch0:       mysql.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101, perl, x509
-BuildPreReq:  zlib, readline, ncurses, boost = 1.64.0, libevent, openssl
-PreReq:       zlib, readline, ncurses, boost = 1.64.0, libevent, openssl
+BuildPreReq:  zlib, readline, ncurses, boost >= 1.65.0, libevent, openssl
+PreReq:       zlib, readline, ncurses, boost >= 1.65.0, libevent, openssl
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),
@@ -95,7 +95,7 @@ PreReq:       zlib, readline, ncurses, boost = 1.64.0, libevent, openssl
 
     #   configure source tree
     %{l_shtool} subst \
-        -e 's;-O3;-O2;g' \
+        -e 's;-O3;-O1;g' \
         cmake/build_configurations/compiler_options.cmake
     mkdir build
     cd build
@@ -103,9 +103,9 @@ PreReq:       zlib, readline, ncurses, boost = 1.64.0, libevent, openssl
         -Wno-dev \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags} -Wno-deprecated-declarations" \
+        -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags} -Wno-deprecated-declarations -Wno-implicit-fallthrough" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags} -Wno-deprecated-declarations" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags} -Wno-deprecated-declarations -Wno-implicit-fallthrough" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DFORCE_UNSUPPORTED_COMPILER=ON \
