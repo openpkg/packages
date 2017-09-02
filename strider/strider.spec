@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_strider      1.9.4
-%define       V_strider_dist 1.9.4
-%define       V_strider_snap 20161231
+%define       V_strider      1.9.6
+%define       V_strider_dist 1.9.6
+%define       V_strider_snap 20170903
 
 #   package information
 Name:         strider
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_strider}
-Release:      20161231
+Release:      20170903
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/strider/strider-%{V_strider}-%{V_strider_snap}.tar.xz
@@ -45,7 +45,7 @@ Source1:      strider.sh
 Source2:      strider.cf
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
@@ -68,28 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %build
     #   remove unnecessary files
-    find . -name example -type d -print | xargs rm -rf
-    find . -name test -type d -print | xargs rm -rf
-    find . -name tests -type d -print | xargs rm -rf
-    find . -name failures -type d -print | xargs rm -rf
-    find . -name docs -type d -print | xargs rm -rf
-    find . -name .npmignore -type f -print | xargs rm -f
-    find . -name LICENCE -type f -print | xargs rm -f
-    find . -name LICENSE -type f -print | xargs rm -f
-    find . -name LICENSE.txt -type f -print | xargs rm -f
-    find . -name LICENSE.md -type f -print | xargs rm -f
-    find . -name license.md -type f -print | xargs rm -f
-    find . -name license -type f -print | xargs rm -f
-    find . -name CHANGELOG.md -type f -print | xargs rm -f
-    find . -name README -type f -print | xargs rm -f
-    find . -name README.md -type f -print | xargs rm -f
-    find . -name CONTRIBUTING.md -type f -print | xargs rm -f
-    find . -name readme.md -type f -print | xargs rm -f
-    find . -name .travis.yml -type f -print | xargs rm -f
-    find . -name .jshintrc -type f -print | xargs rm -f
-    find . -name .bower.json -type f -print | xargs rm -f
-    find . -name bower.json -type f -print | xargs rm -f
-    find . -name Gruntfile.js -type f -print | xargs rm -f
+    %{l_prefix}/bin/node-openpkg squeeze
 
     #   remove problematic files
     rm -f "./node_modules/strider/_docpress/guides/notifications-slack/Bildschirmfoto 2015-05-02 um 10.45.23.png"
@@ -109,9 +88,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         $RPM_BUILD_ROOT%{l_prefix}/var/strider/repo
 
     #   install program and all of its modules
-    cp -rp \
-        node_modules/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/strider/
+    %{l_prefix}/bin/node-openpkg install \
+        %{l_prefix}/lib/strider/
 
     #   install executable wrapper
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
