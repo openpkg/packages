@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      Apache
-Version:      20161101
-Release:      20161101
+Version:      20170902
+Release:      20170902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kaldi/kaldi-%{version}.tar.xz
@@ -92,16 +92,16 @@ PreReq:       openfst, openblas, speex, libexecinfo
     cd src
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O} -I%{l_prefix}/lib/openfst-kaldi/include" \
-    CXXFLAGS="%{l_cxxflags -O} -I%{l_prefix}/lib/openfst-kaldi/include" \
-    CPPFLAGS="-I%{l_nil}%{l_prefix}/lib/openfst-kaldi/include %{l_cppflags}" \
-    LDFLAGS="-L%{l_nil}%{l_prefix}/lib/openfst-kaldi/lib %{l_ldflags}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     %{l_bash} ./configure \
         --static \
         --mathlib=OPENBLAS \
         --openblas-root=%{l_prefix} \
         --static-fst=yes \
-        --fst-root=%{l_prefix}/lib/openfst-kaldi \
+        --fst-root=%{l_prefix} \
         --static-math=yes \
         --threaded-math=no \
         --use-cuda=no
