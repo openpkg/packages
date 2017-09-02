@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Networking
 License:      GPL
 Version:      2.2.9
-Release:      20170901
+Release:      20170902
 
 #   list of sources
 Source0:      https://1.eu.dl.wireshark.org/src/wireshark-%{version}.tar.bz2
