@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      20160525
-Release:      20160525
+Version:      20170903
+Release:      20170903
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sealcrypto/sealcrypto-%{version}.tar.xz
@@ -56,9 +56,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     cd SEAL
-    %{l_make} %{l_mflags -O} \
-        CXX="%{l_cxx}" \
-        CXXFLAGS="%{l_cxxflags -O} -Wno-unused-function -Wno-unused-variable -std=c++11 -O3 -I."
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
