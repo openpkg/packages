@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2017-08-06 10:13:50.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2017-08-06 10:22:16.432518000 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2017-09-03 01:00:23.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2017-09-03 01:18:48.085075000 +0200
 @@ -12,7 +12,7 @@
  export PATH := $(path_to_add):$(PATH)
  
@@ -10,20 +10,21 @@ Index: src/github.com/pingcap/tidb/Makefile
  GOTEST    := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 $(GO) test
  OVERALLS  := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 overalls
  GOVERALLS := goveralls
-@@ -25,7 +25,7 @@
+@@ -25,8 +25,8 @@
  TOPDIRS   := $$(ls -d */ | grep -vE "vendor")
  
  LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBBuildTS=$(shell date -u '+%Y-%m-%d %I:%M:%S')"
 -LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitHash=$(shell git rev-parse HEAD)"
+-LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitBranch=$(shell git rev-parse --abbrev-ref HEAD)"
 +LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitHash=000000"
++LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitBranch=master"
  
  TARGET = ""
  
-@@ -71,24 +71,10 @@
+@@ -72,23 +72,10 @@
  	make parser
  
  check:
--	bash gitcookie.sh
 -	go get github.com/golang/lint/golint
 -
 -	@echo "vet"
@@ -44,7 +45,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  	errcheck -blank $(PACKAGES)
  
  clean:
-@@ -104,32 +90,12 @@
+@@ -104,32 +91,12 @@
  test: checklist gotest
  
  gotest: parserlib
