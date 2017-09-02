@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tsuru_client_base 1.3.0
-%define       V_tsuru_client_snap 20170805
+%define       V_tsuru_client_snap 20170903
 
 #   package information
 Name:         tsuru-client
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_tsuru_client_base}.%{V_tsuru_client_snap}
-Release:      20170805
+Release:      20170903
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tsuru/tsuru-client-%{V_tsuru_client_snap}.tar.xz
