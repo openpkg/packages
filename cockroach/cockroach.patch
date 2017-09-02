@@ -1,45 +1,12 @@
-Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/db.cc
---- src/github.com/cockroachdb/cockroach/pkg/storage/engine/db.cc.orig	2017-04-27 09:18:29.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/db.cc	2017-04-27 10:28:07.868609000 +0200
-@@ -1975,10 +1975,10 @@
-     (int64_t)s->getTickerCount(rocksdb::BLOOM_FILTER_PREFIX_USEFUL);
-   stats->memtable_hits = (int64_t)s->getTickerCount(rocksdb::MEMTABLE_HIT);
-   stats->memtable_misses = (int64_t)s->getTickerCount(rocksdb::MEMTABLE_MISS);
--  stats->memtable_total_size = std::stoll(memtable_total_size);
-+  stats->memtable_total_size = std::strtol(memtable_total_size.c_str(), NULL, 10);
-   stats->flushes = (int64_t)event_listener->GetFlushes();
-   stats->compactions = (int64_t)event_listener->GetCompactions();
--  stats->table_readers_mem_estimate = std::stoll(table_readers_mem_estimate);
-+  stats->table_readers_mem_estimate = std::strtol(table_readers_mem_estimate.c_str(), NULL, 10);
-   return kSuccess;
- }
- 
-Index: src/github.com/cockroachdb/cockroach/build/common.mk
---- src/github.com/cockroachdb/cockroach/build/common.mk.orig	2017-06-09 19:37:13.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/build/common.mk	2017-06-09 22:21:46.921362000 +0200
-@@ -411,7 +411,7 @@
- 
- .PHONY: librocksdb
- librocksdb: $(ROCKSDB_DIR)/Makefile $(BOOTSTRAP_TARGET)
--	@$(MAKE) --no-print-directory -C $(ROCKSDB_DIR) -j$(NCPUS) rocksdb
-+	@$(MAKE) --no-print-directory -C $(ROCKSDB_DIR) -j$(NCPUS) rocksdb FORCE_GIT_SHA=0000
- 
- .PHONY: clean-c-deps
- clean-c-deps:
-Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go
---- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go.orig	2017-06-09 19:37:13.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go	2017-06-10 00:05:34.077071000 +0200
-@@ -56,6 +56,7 @@
- // #cgo LDFLAGS: -lrocksdb
- // #cgo LDFLAGS: -ljemalloc
- // #cgo LDFLAGS: -lsnappy
-+// #cgo LDFLAGS: -lstdc++
- // #cgo CXXFLAGS: -std=c++11 -Werror -Wall -Wno-sign-compare
- // #cgo linux LDFLAGS: -lrt -lm -lpthread
- // #cgo windows LDFLAGS: -lrpcrt4
+Index: src/github.com/cockroachdb/cockroach/.go-version
+--- src/github.com/cockroachdb/cockroach/.go-version.orig	2017-09-02 19:44:35.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/.go-version	2017-09-02 20:30:08.445258000 +0200
+@@ -1 +1 @@
+-GOVERS = go1\.8.*
++GOVERS = go1\.9.*
 Index: src/github.com/cockroachdb/cockroach/Makefile
---- src/github.com/cockroachdb/cockroach/Makefile.orig	2017-06-09 19:37:13.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/Makefile	2017-06-09 23:56:36.293688000 +0200
+--- src/github.com/cockroachdb/cockroach/Makefile.orig	2017-09-02 19:44:35.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/Makefile	2017-09-02 20:19:59.706324000 +0200
 @@ -110,7 +110,7 @@
  
  buildoss: BUILDTARGET = ./pkg/cmd/cockroach-oss
@@ -63,3 +30,42 @@ Index: src/github.com/cockroachdb/cockroach/Makefile
  
  ifneq ($(GIT_DIR),)
  # If we're in a Git checkout, we update the buildinfo information on every build
+Index: src/github.com/cockroachdb/cockroach/build/common.mk
+--- src/github.com/cockroachdb/cockroach/build/common.mk.orig	2017-09-02 19:44:35.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/build/common.mk	2017-09-02 20:19:59.705852000 +0200
+@@ -412,7 +412,7 @@
+ 
+ .PHONY: librocksdb
+ librocksdb: $(ROCKSDB_DIR)/Makefile $(BOOTSTRAP_TARGET)
+-	@$(MAKE) --no-print-directory -C $(ROCKSDB_DIR) -j$(NCPUS) rocksdb
++	@$(MAKE) --no-print-directory -C $(ROCKSDB_DIR) -j$(NCPUS) rocksdb FORCE_GIT_SHA=0000
+ 
+ .PHONY: clean-c-deps
+ clean-c-deps:
+Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/db.cc
+--- src/github.com/cockroachdb/cockroach/pkg/storage/engine/db.cc.orig	2017-09-02 19:44:40.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/db.cc	2017-09-02 20:19:59.705649000 +0200
+@@ -1975,10 +1975,10 @@
+     (int64_t)s->getTickerCount(rocksdb::BLOOM_FILTER_PREFIX_USEFUL);
+   stats->memtable_hits = (int64_t)s->getTickerCount(rocksdb::MEMTABLE_HIT);
+   stats->memtable_misses = (int64_t)s->getTickerCount(rocksdb::MEMTABLE_MISS);
+-  stats->memtable_total_size = std::stoll(memtable_total_size);
++  stats->memtable_total_size = std::strtol(memtable_total_size.c_str(), NULL, 10);
+   stats->flushes = (int64_t)event_listener->GetFlushes();
+   stats->compactions = (int64_t)event_listener->GetCompactions();
+-  stats->table_readers_mem_estimate = std::stoll(table_readers_mem_estimate);
++  stats->table_readers_mem_estimate = std::strtol(table_readers_mem_estimate.c_str(), NULL, 10);
+   return kSuccess;
+ }
+ 
+Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go
+--- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go.orig	2017-09-02 19:44:40.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go	2017-09-02 20:19:59.706151000 +0200
+@@ -56,6 +56,7 @@
+ // #cgo LDFLAGS: -lrocksdb
+ // #cgo LDFLAGS: -ljemalloc
+ // #cgo LDFLAGS: -lsnappy
++// #cgo LDFLAGS: -lstdc++
+ // #cgo CXXFLAGS: -std=c++11 -Werror -Wall -Wno-sign-compare
+ // #cgo linux LDFLAGS: -lrt -lm -lpthread
+ // #cgo windows LDFLAGS: -lrpcrt4
