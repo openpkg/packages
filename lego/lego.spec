@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_lego_base  20170101
-%define       V_lego_snap  20170101
+%define       V_lego_base  20170902
+%define       V_lego_snap  20170902
 
 #   package information
 Name:         lego
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_lego_base}
-Release:      20170101
+Release:      20170902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lego/lego-%{V_lego_snap}.tar.xz
