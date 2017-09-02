@@ -32,7 +32,7 @@ Class:        BASE
 Group:        WHOIS
 License:      GPL
 Version:      5.2.18
-Release:      20170901
+Release:      20170902
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.xz
