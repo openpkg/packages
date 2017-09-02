@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-08-30 19:24:26.000000000 +0200
-+++ Makefile.in	2015-09-20 17:36:36.687271799 +0200
-@@ -1338,11 +1338,6 @@
+--- Makefile.in.orig	2017-09-02 20:26:29.000000000 +0200
++++ Makefile.in	2017-09-02 23:53:27.387788000 +0200
+@@ -1359,11 +1359,6 @@
  		rm -f $(DESTDIR)$(bindir)/mutt.dotlock ;		\
  		ln -sf $(DESTDIR)$(bindir)/mutt_dotlock $(DESTDIR)$(bindir)/mutt.dotlock ; \
  	fi
@@ -14,9 +14,9 @@ Index: Makefile.in
  install-data-local:
  	$(MKDIR_P) $(DESTDIR)$(sysconfdir)
 Index: configure
---- configure.orig	2015-08-30 19:24:26.000000000 +0200
-+++ configure	2015-09-20 17:33:59.015688609 +0200
-@@ -10305,7 +10305,7 @@
+--- configure.orig	2017-09-02 20:20:40.000000000 +0200
++++ configure	2017-09-02 23:53:27.389163000 +0200
+@@ -10470,7 +10470,7 @@
            fi
  
            saved_LIBS="$LIBS"
@@ -25,15 +25,3 @@ Index: configure
  
            # OpenSolaris provides a SASL2 interface in libsasl
            sasl_libs="sasl2 sasl"
-Index: imap/message.c
---- imap/message.c.orig	2015-08-30 19:06:38.000000000 +0200
-+++ imap/message.c	2015-09-20 17:33:59.015688609 +0200
-@@ -288,7 +288,7 @@
-         continue;
-       }
-       /* May receive FLAGS updates in a separate untagged response (#2935) */
--      if (idx < ctx->msgcount)
-+      if (ctx->hdrs[idx] != NULL)
-       {
- 	dprint (2, (debugfile, "imap_read_headers: message %d is not new\n",
- 		    h.sid));
