@@ -1,6 +1,6 @@
 Index: src/Makefile
---- src/Makefile.orig	2017-04-02 17:07:31.000000000 +0200
-+++ src/Makefile	2017-04-02 17:08:33.427976000 +0200
+--- src/Makefile.orig	2017-09-02 17:16:36.000000000 +0200
++++ src/Makefile	2017-09-02 17:17:38.022165000 +0200
 @@ -6,7 +6,7 @@
      suffix := .debug
  else
@@ -24,7 +24,7 @@ Index: src/Makefile
  os := $(shell uname)
  
 -ifeq ($(os),Darwin)
--    LIBS += -lncurses -lboost_regex-mt
+-    LIBS += -lncurses -lboost_regex
 -    CPPFLAGS += -I$(PREFIX)/opt/ncurses/include -I$(PREFIX)/opt/boost/include -I/opt/local/include
 -    LDFLAGS += -L$(PREFIX)/opt/ncurses/lib -L$(PREFIX)/opt/boost/lib -L/opt/local/lib
 -else ifeq ($(os),FreeBSD)
@@ -54,8 +54,8 @@ Index: src/Makefile
      LDFLAGS += -static -pthread
  endif
  
--CXXFLAGS += -pedantic -std=gnu++11 -g -Wall -Wextra -Wno-unused-parameter -Wno-reorder -Wno-sign-compare -Wno-address
-+CXXFLAGS += -pedantic -std=gnu++11 -Wno-unused-parameter -Wno-reorder -Wno-sign-compare -Wno-address
+-CXXFLAGS += -pedantic -std=gnu++14 -g -Wall -Wextra -Wno-unused-parameter -Wno-reorder -Wno-sign-compare -Wno-address -Wno-noexcept-type -Wno-unknown-attributes -Wno-unknown-warning-option
++CXXFLAGS += -pedantic -std=gnu++14 -Wno-unused-parameter -Wno-reorder -Wno-sign-compare -Wno-address -Wno-noexcept-type -Wno-unknown-attributes -Wno-unknown-warning-option
  
  all : kak
  

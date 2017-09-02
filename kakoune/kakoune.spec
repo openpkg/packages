@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      MPL
-Version:      20170402
-Release:      20170402
+Version:      20170902
+Release:      20170902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kakoune/kakoune-%{version}.tar.xz
 Patch0:       kakoune.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, asciidoc
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost, ncurses
 PreReq:       boost, ncurses
