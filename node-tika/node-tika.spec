@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tika      1.6.1
-%define       V_tika_snap 20170402
+%define       V_tika_snap 20170902
 
 #   package information
 Name:         node-tika
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_tika}
-Release:      20170402
+Release:      20170902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-tika/node-tika-%{V_tika}-%{V_tika_snap}.tar.xz
@@ -48,7 +48,7 @@ BuildPreReq:  node, node-java
 PreReq:       node, node-java
 
 %description
-    This is a Node.js binding for Apache OpenNLP.
+    This is a Node.js binding for Apache Tika.
 
 %track
     prog node-tika:release = {
