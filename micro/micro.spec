@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20170524
-%define       V_dist  20170524
+%define       V_opkg  20170902
+%define       V_dist  20170902
 
 #   package information
 Name:         micro
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170524
+Release:      20170902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/micro/micro-%{V_dist}.tar.xz
@@ -72,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/zyedidia/micro
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags} build
 
 %install
     #   install program
