@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_corenlp      0.2.2
-%define       V_corenlp_snap 20170402
+%define       V_corenlp_snap 20170902
 
 #   package information
 Name:         node-corenlp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_corenlp}
-Release:      20170402
+Release:      20170902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-corenlp/node-corenlp-%{V_corenlp}-%{V_corenlp_snap}.tar.xz
