@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      2.14
-Release:      20161127
+Release:      20170903
 
 #   list of sources
 Source0:      http://links.twibright.com/download/links-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       links.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, pcre, bzip2, zlib
-PreReq:       openssl, pcre, bzip2, zlib
+BuildPreReq:  openssl, pcre, bzip2, zlib, xz, libevent
+PreReq:       openssl, pcre, bzip2, zlib, xz, libevent
 
 %description
     Links is a text browser for the World Wide Web.
@@ -69,10 +69,15 @@ PreReq:       openssl, pcre, bzip2, zlib
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/links \
+        --enable-debuglevel=0 \
         --enable-javascript \
+        --disable-graphics \
         --with-ssl=%{l_prefix} \
-        --without-bzip2 \
-        --without-zlib
+        --with-libevent \
+        --with-bzip2 \
+        --with-zlib \
+        --with-lzma \
+        --without-x
     %{l_make} %{l_mflags -O}
 
 %install
