@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20170705
-%define       V_dist  20170705
+%define       V_opkg  20170903
+%define       V_dist  20170903
 
 #   package information
 Name:         usql
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170705
+Release:      20170903
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/usql/usql-%{V_dist}.tar.xz
