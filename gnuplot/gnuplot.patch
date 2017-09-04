@@ -1,6 +1,6 @@
 Index: src/color.c
---- src/color.c.orig	2015-04-16 07:11:21.000000000 +0200
-+++ src/color.c	2016-01-08 20:02:57.435582211 +0100
+--- src/color.c.orig	2016-11-14 21:11:59.000000000 +0100
++++ src/color.c	2017-09-04 11:04:00.434955000 +0200
 @@ -62,7 +62,7 @@
  
  
@@ -12,7 +12,7 @@ Index: src/color.c
    sm_palette.colorFormulae = 37;  /* const */
 Index: src/color.h
 --- src/color.h.orig	2013-10-22 00:31:59.000000000 +0200
-+++ src/color.h	2016-01-08 20:02:57.435582211 +0100
++++ src/color.h	2017-09-04 11:04:00.435103000 +0200
 @@ -217,7 +217,7 @@
  /* ROUTINES */
  
@@ -22,10 +22,22 @@ Index: src/color.h
  
  
  /*
+Index: src/command.c
+--- src/command.c.orig	2017-08-30 20:48:26.000000000 +0200
++++ src/command.c	2017-09-04 11:09:20.185398000 +0200
+@@ -138,6 +138,8 @@
+ int vms_ktid;			/* key table id, for translating keystrokes */
+ #endif /* VMS */
+ 
++#include <sys/types.h>
++#include <sys/wait.h>
+ 
+ /* static prototypes */
+ static void command __PROTO((void));
 Index: src/set.c
---- src/set.c.orig	2016-01-01 05:13:24.000000000 +0100
-+++ src/set.c	2016-01-08 20:02:57.445605622 +0100
-@@ -3149,7 +3149,7 @@
+--- src/set.c.orig	2017-08-13 07:47:14.000000000 +0200
++++ src/set.c	2017-09-04 11:04:00.435797000 +0200
+@@ -3284,7 +3284,7 @@
      free_at(sm_palette.Afunc.at);
      free_at(sm_palette.Bfunc.at);
      free_at(sm_palette.Cfunc.at);
