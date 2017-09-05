@@ -1,7 +1,7 @@
 Index: requirements-min.txt
---- requirements-min.txt.orig	2017-08-07 19:54:11.843646000 +0200
-+++ requirements-min.txt	2017-08-07 19:55:30.191163000 +0200
-@@ -14,7 +14,6 @@
+--- requirements-min.txt.orig	2017-09-05 12:24:13.000000000 +0200
++++ requirements-min.txt	2017-09-05 23:29:27.255749000 +0200
+@@ -15,7 +15,6 @@
  Pygments>=2.2.0
  PyYAML>=3.12
  shutilwhich>=1.1.0
@@ -10,12 +10,12 @@ Index: requirements-min.txt
  lmdb>=0.92
  u-msgpack-python>=2.4.1
 Index: requirements.txt
---- requirements.txt.orig	2017-08-07 19:54:11.843967000 +0200
-+++ requirements.txt	2017-08-07 19:55:38.712219000 +0200
+--- requirements.txt.orig	2017-09-05 23:29:27.256067000 +0200
++++ requirements.txt	2017-09-05 23:30:23.684132000 +0200
 @@ -278,8 +278,6 @@
- requests==2.18.3 \
-     --hash=sha256:b62be4ec5999c24d10c98d248a136e7db20ca6616a2b65060cd9399417331e8a \
-     --hash=sha256:fb68a7baef4965c12d9cd67c0f5a46e6e28be3d8c7b6910c758fbcc99880b518
+ requests==2.18.4 \
+     --hash=sha256:6a1b267aa90cac58ac3a765d067950e7dbbf75b1da07e895d1f594193a40a38b \
+     --hash=sha256:9c443e7324ba5b85070c4a818ade28bfabedf16ea10206da1132edaa6dda237e
 -sdnotify==0.3.2 \
 -    --hash=sha256:73977fc746b36cc41184dd43c3fe81323e7b8b06c2bb0826c4f59a20c56bb9f1
  service_identity==17.0.0 \
