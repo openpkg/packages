@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20160621
-%define       V_dist 2c7344b758a9
+%define       V_opkg 20170905
+%define       V_dist 18c6739ae03a
 
 #   package information
 Name:         hsync
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}
-Release:      20170128
+Release:      20170905
 
 #   list of sources
 Source0:      https://bitbucket.org/ambrevar/hsync/get/%{V_dist}.zip
