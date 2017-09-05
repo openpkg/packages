@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      2.2
-Release:      20170717
+Version:      2.3
+Release:      20170905
 
 #   list of sources
 Source0:      https://download.sourceforge.net/pgbarman/barman-%{version}.tar.gz
