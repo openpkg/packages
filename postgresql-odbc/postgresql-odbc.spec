@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      09.06.0410
-Release:      20170727
+Version:      09.06.0500
+Release:      20170905
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/odbc/versions/src/psqlodbc-%{version}.tar.gz
