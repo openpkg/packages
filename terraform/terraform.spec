@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.10.2
-%define       V_dist  20170816
+%define       V_opkg  0.10.4
+%define       V_dist  20170907
 
 #   package information
 Name:         terraform
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL/2.0
 Version:      %{V_opkg}.%{V_dist}
-Release:      20170816
+Release:      20170907
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/terraform/terraform-%{V_dist}.tar.xz
