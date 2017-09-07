@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      BSD
-Version:      1.15.2
-Release:      20161107
+Version:      1.15.3
+Release:      20170907
 
 #   list of sources
 Source0:      ftp://ftp.troglobit.com/editline/editline-%{version}.tar.xz
