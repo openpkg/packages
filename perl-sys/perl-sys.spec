@@ -62,7 +62,7 @@
 %define       V_file_rsync          0.49
 %define       V_storable_amf        1.23
 %define       V_file_next           1.16
-%define       V_file_which          1.21
+%define       V_file_which          1.22
 
 #   package information
 Name:         perl-sys
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20170812
+Release:      20170909
 
 #   package options
 %option       with_pam   no
