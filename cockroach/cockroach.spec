@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cockroach_base 1.0.5
-%define       V_cockroach_snap 20170903
+%define       V_cockroach_snap 20170909
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cockroach_base}.%{V_cockroach_snap}
-Release:      20170903
+Release:      20170909
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -55,17 +55,18 @@ BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
 
 %description
-    CockroachDB is a distributed SQL database built on top of a
-    transactional and consistent key/value store. The primary design
-    goals are support for ACID transactions, horizontal scalability,
-    and survivability, hence the name. CockroachDB implements a
-    RAFT consensus algorithm for consistency. It aims to tolerate
-    disk, machine, rack, and even datacenter failures with minimal
-    latency disruption and no manual intervention. CockroachDB nodes
-    (RoachNodes) are symmetric; a design goal is homogenous deployment
-    (one binary) with minimal configuration. CockroachDB speaks the
-    PostgreSQL wire protocol and hence can be used with any PostgreSQL
-    client.
+    CockroachDB is a distributed SQL database built on top of the
+    transactional and consistent key/value store RocksDB. The primary
+    design goals are support for ACID transactions, horizontal
+    scalability, and survivability, hence the name. CockroachDB uses
+    the RAFT consensus algorithm for consistency across its nodes.
+    CockroachDB aims to tolerate disk, machine, rack, and even
+    datacenter failures with minimal latency disruption and no manual
+    intervention. CockroachDB nodes are symmetric; a design goal is
+    homogenous deployment with minimal configuration. CockroachDB
+    speaks the PostgreSQL wire protocol and hence can be used with
+    any PostgreSQL client. CockroachDB supports many PostgreSQL SQL
+    functionalities, too.
 
 %track
     prog cockroach:release = {
