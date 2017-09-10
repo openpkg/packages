@@ -1,11 +1,11 @@
 Index: src/github.com/coreos/etcd/build
---- src/github.com/coreos/etcd/build.orig	2017-06-10 13:09:09.984330000 +0200
-+++ src/github.com/coreos/etcd/build	2017-06-10 13:13:24.449322000 +0200
+--- src/github.com/coreos/etcd/build.orig	2017-09-10 13:38:52.212605000 +0200
++++ src/github.com/coreos/etcd/build	2017-09-10 13:39:37.805443000 +0200
 @@ -4,10 +4,7 @@
  ORG_PATH="github.com/coreos"
  REPO_PATH="${ORG_PATH}/etcd"
  
--GIT_SHA=`git rev-parse --short HEAD || echo "GitNotFound"`
+-GIT_SHA=$(git rev-parse --short HEAD || echo "GitNotFound")
 -if [ ! -z "$FAILPOINTS" ]; then
 -	GIT_SHA="$GIT_SHA"-FAILPOINTS
 -fi
