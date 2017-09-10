@@ -275,12 +275,8 @@ PreReq:       gmp
     %setup -q -n php-%{version}
     %patch -p0
     %{l_shtool} subst \
-        -e 's;-i -a -n php5;-i -n php5;' \
+        -e 's;-i -a -n php7;-i -n php7;' \
         configure
-    %{l_shtool} subst \
-        -e 's;\(/include/freetype\)2;\1;' \
-        configure \
-        ext/gd/config.m4
 
 %build
     #   configure package
