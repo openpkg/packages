@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      7.1.9
-Release:      20170901
+Release:      20170910
 
 #   package options
 %option       with_bc                   no
@@ -517,7 +517,7 @@ PreReq:       gmp
         --enable-mbstring \
 %endif
 %if "%{with_exif}" == "yes"
-        --with-exif \
+        --enable-exif \
 %endif
 %if "%{with_iconv}" == "yes"
         --with-iconv=%{l_prefix} \
