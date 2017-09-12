@@ -140,8 +140,8 @@ Provides:     node = %{version}
 %else
         --with-intl=small-icu \
 %endif
-        --without-npm \
-        --without-snapshot
+        --without-snapshot \
+        --without-npm
 
     #   build program
     %{l_make} %{l_mflags -O}
