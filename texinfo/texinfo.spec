@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 6.4
-%define       V_subdir  6.4
+%define       V_tarball 6.5
+%define       V_subdir  6.5
 
 #   package information
 Name:         texinfo
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_tarball}
-Release:      20170624
+Release:      20170913
 
 #   package options
 %option       with_perl no
