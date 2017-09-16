@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      20170728
-Release:      20170728
+Version:      20170916
+Release:      20170916
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, yasm
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, yasm, perl
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -65,7 +65,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
         configure \
         tools/gen_authors.sh \
         tools/author_first_release.sh \
-        build/make/gen_msvs_proj.sh \
         build/make/gen_msvs_vcxproj.sh \
         build/make/gen_msvs_def.sh \
         build/make/gen_msvs_sln.sh \
