@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      7.1.9
-Release:      20170910
+Release:      20170916
 
 #   package options
 %option       with_bc                   no
@@ -565,7 +565,8 @@ PreReq:       gmp
 
     #   install default configuration file
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/php-fpm
+        $RPM_BUILD_ROOT%{l_prefix}/etc/php-fpm \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/php-fpm/php-fpm.d
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE php-fpm.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/php-fpm/
