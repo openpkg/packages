@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.12.7
-Release:      20170720
+Version:      2.0.0
+Release:      20170918
 
 #   list of sources
-Source0:      http://registry.npmjs.org/coffee-script/-/coffee-script-%{version}.tgz
+Source0:      http://registry.npmjs.org/coffeescript/-/coffeescript-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, node
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/coffee-script
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/coffeescript
     %{l_shtool} install -c -m 755 \
         -e 's;/lib;/lib/node_modules;g' \
         -e 's;/usr/bin/env node;%{l_prefix}/bin/node;' \
@@ -73,8 +73,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         -e 's;\.\./\.\./package\.json;./package.json;' \
         -e 's;\.\./\.\./bin/coffee;../../../bin/coffee;' \
         package/package.json \
-        package/lib/coffee-script/*.js \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/coffee-script/
+        package/lib/coffeescript/*.js \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node_modules/coffeescript/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
