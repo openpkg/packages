@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_python_cloud  2.1.0
+%define       V_python_cloud  2.2.0
 
 #   package information
 Name:         python-cloud
