@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170916
+Release:      20170920
 
 #   package options
 %option       with_server      yes
@@ -103,9 +103,9 @@ PreReq:       zlib, readline, ncurses, boost >= 1.65.1, libevent, openssl
         -Wno-dev \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags} -Wno-deprecated-declarations -Wno-implicit-fallthrough" \
+        -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags ncurses .} -Wno-deprecated-declarations -Wno-implicit-fallthrough" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags} -Wno-deprecated-declarations -Wno-implicit-fallthrough" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/../include -I`pwd`/include %{l_cppflags ncurses .} -Wno-deprecated-declarations -Wno-implicit-fallthrough" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DFORCE_UNSUPPORTED_COMPILER=ON \
