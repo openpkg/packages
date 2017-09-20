@@ -1,7 +1,7 @@
 Index: src/github.com/gravitational/teleport/Makefile
---- src/github.com/gravitational/teleport/Makefile.orig	2017-09-01 11:00:16.000000000 +0200
-+++ src/github.com/gravitational/teleport/Makefile	2017-09-01 20:38:09.824198000 +0200
-@@ -8,7 +8,7 @@
+--- src/github.com/gravitational/teleport/Makefile.orig	2017-09-20 08:58:53.000000000 +0200
++++ src/github.com/gravitational/teleport/Makefile	2017-09-20 09:04:49.569580000 +0200
+@@ -16,7 +16,7 @@
  BUILDDIR ?= build
  BINDIR ?= /usr/local/bin
  DATADIR ?= /usr/local/share/teleport
@@ -10,23 +10,30 @@ Index: src/github.com/gravitational/teleport/Makefile
  PWD ?= `pwd`
  TELEPORT_DEBUG ?= no
  GITTAG=v$(VERSION)
-@@ -121,12 +121,7 @@
- # make release - produces a binary release tarball 
+@@ -78,19 +78,7 @@
  #	
  .PHONY: 
+ export
 -release: clean full
--	cp -rf $(BUILDDIR) teleport
--	cp -rf examples teleport/
+-	mkdir teleport
+-	cp -rf $(BUILDDIR)/* \
+-		examples \
+-		build.assets/install\
+-		README.md \
+-		CHANGELOG.md \
+-		teleport/
+-	echo $(GITTAG) > teleport/VERSION
 -	tar -czf $(RELEASE).tar.gz teleport
 -	rm -rf teleport
 -	@echo "\nCREATED: $(RELEASE).tar.gz"
+-	if [ -f e/Makefile ]; then $(MAKE) -C e release; fi
 +release: full
  
- 
  #
+ # Builds docs using containerized mkdocs
 Index: src/github.com/gravitational/teleport/lib/srv/exec.go
---- src/github.com/gravitational/teleport/lib/srv/exec.go.orig	2017-09-01 11:00:16.000000000 +0200
-+++ src/github.com/gravitational/teleport/lib/srv/exec.go	2017-09-01 20:36:33.698984000 +0200
+--- src/github.com/gravitational/teleport/lib/srv/exec.go.orig	2017-09-20 08:58:53.000000000 +0200
++++ src/github.com/gravitational/teleport/lib/srv/exec.go	2017-09-20 08:59:00.146523000 +0200
 @@ -17,11 +17,9 @@
  package srv
  
@@ -102,8 +109,8 @@ Index: src/github.com/gravitational/teleport/lib/srv/exec.go
  	return envPath
  }
 Index: src/github.com/gravitational/teleport/version.mk
---- src/github.com/gravitational/teleport/version.mk.orig	2017-09-01 11:00:16.000000000 +0200
-+++ src/github.com/gravitational/teleport/version.mk	2017-09-01 20:36:33.699103000 +0200
+--- src/github.com/gravitational/teleport/version.mk.orig	2017-09-20 08:58:54.000000000 +0200
++++ src/github.com/gravitational/teleport/version.mk	2017-09-20 08:59:00.146711000 +0200
 @@ -1,4 +1,4 @@
 -GITREF=`git describe --dirty --long --tags`
 +GITREF=0000
