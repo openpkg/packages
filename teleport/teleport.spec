@@ -79,8 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
         -e 's;/var/lib/teleport;%{l_prefix}/var/teleport/data;g' \
         -e 's;/usr/local/share/teleport;%{l_prefix}/share/teleport;g' \
         src/github.com/gravitational/teleport/Makefile \
-        src/github.com/gravitational/teleport/build.assets/release/Makefile \
-        src/github.com/gravitational/teleport/build.assets/release.mk \
+        src/github.com/gravitational/teleport/build.assets/Makefile \
         src/github.com/gravitational/teleport/build.assets/pkg/etc/teleport.yaml \
         src/github.com/gravitational/teleport/lib/defaults/defaults.go \
         src/github.com/gravitational/teleport/lib/events/auditlog.go
