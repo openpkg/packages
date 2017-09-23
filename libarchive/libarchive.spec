@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT-style
 Version:      3.3.2
-Release:      20170810
+Release:      20170923
 
 #   package options
 %option       with_xz   yes
