@@ -38,6 +38,7 @@
 %define       V_wsaccel       0.6.2
 %define       V_treq          17.8.0
 %define       V_txaio         2.8.2
+%define       V_txtorcon      0.19.3
 %define       V_paramiko      2.0.2
 
 #   package information
@@ -68,7 +69,8 @@ Source10:     https://files.pythonhosted.org/packages/source/i/idna/idna-%{V_idn
 Source11:     https://files.pythonhosted.org/packages/source/w/wsaccel/wsaccel-%{V_wsaccel}.tar.gz
 Source12:     https://files.pythonhosted.org/packages/source/t/treq/treq-%{V_treq}.tar.gz
 Source13:     https://files.pythonhosted.org/packages/source/t/txaio/txaio-%{V_txaio}.tar.gz
-Source14:     https://files.pythonhosted.org/packages/source/p/paramiko/paramiko-%{V_paramiko}.tar.gz
+Source14:     https://files.pythonhosted.org/packages/source/t/txtorcon/txtorcon-%{V_txtorcon}.tar.gz
+Source15:     https://files.pythonhosted.org/packages/source/p/paramiko/paramiko-%{V_paramiko}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -150,6 +152,11 @@ PreReq:       python-setup, python-util
         url       = https://pypi.python.org/pypi/txaio
         regex     = txaio-(__VER__)\.tar\.gz
     }
+    prog python-net:txtorcon = {
+        version   = %{V_txtorcon}
+        url       = https://pypi.python.org/pypi/txtorcon
+        regex     = txtorcon-(__VER__)\.tar\.gz
+    }
     prog python-net:paramiko = {
         version   = %{V_paramiko}
         url       = https://pypi.python.org/pypi/paramiko
@@ -172,6 +179,7 @@ PreReq:       python-setup, python-util
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
+    %setup -q -T -D -a 15
 
 %build
 
@@ -268,6 +276,13 @@ PreReq:       python-setup, python-util
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd txaio-%{V_txaio}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd txtorcon-%{V_txtorcon}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
