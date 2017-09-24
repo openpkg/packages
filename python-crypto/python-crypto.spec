@@ -32,6 +32,7 @@
 %define       V_pynacl           1.1.2
 %define       V_libnacl          1.5.2
 %define       V_service_identity 17.0.0
+%define       V_asn1crypto       0.23.0
 
 #   package information
 Name:         python-crypto
@@ -44,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170921
+Release:      20170924
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
@@ -56,6 +57,7 @@ Source5:      https://files.pythonhosted.org/packages/source/n/ndg-httpsclient/n
 Source6:      https://files.pythonhosted.org/packages/source/P/PyNaCl/PyNaCl-%{V_pynacl}.tar.gz
 Source7:      https://files.pythonhosted.org/packages/source/l/libnacl/libnacl-%{V_libnacl}.tar.gz
 Source8:      https://files.pythonhosted.org/packages/source/s/service_identity/service_identity-%{V_service_identity}.tar.gz
+Source9:      https://files.pythonhosted.org/packages/source/a/asn1crypto/asn1crypto-%{V_asn1crypto}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -112,6 +114,11 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
         url       = https://pypi.python.org/pypi/service_identity/
         regex     = service_identity-(__VER__)\.tar\.gz
     }
+    prog python-crypto:asn1crypto = {
+        version   = %{V_asn1crypto}
+        url       = https://pypi.python.org/pypi/asn1crypto/
+        regex     = asn1crypto-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -123,6 +130,7 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
 
 %build
 
@@ -196,6 +204,12 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd service_identity-%{V_service_identity}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd asn1crypto-%{V_asn1crypto}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python setup.py install \
           --root=$RPM_BUILD_ROOT \
