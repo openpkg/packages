@@ -33,6 +33,7 @@
 %define       V_libnacl          1.5.2
 %define       V_service_identity 17.0.0
 %define       V_asn1crypto       0.23.0
+%define       V_certifi          2017.7.27.1
 
 #   package information
 Name:         python-crypto
@@ -58,6 +59,7 @@ Source6:      https://files.pythonhosted.org/packages/source/P/PyNaCl/PyNaCl-%{V
 Source7:      https://files.pythonhosted.org/packages/source/l/libnacl/libnacl-%{V_libnacl}.tar.gz
 Source8:      https://files.pythonhosted.org/packages/source/s/service_identity/service_identity-%{V_service_identity}.tar.gz
 Source9:      https://files.pythonhosted.org/packages/source/a/asn1crypto/asn1crypto-%{V_asn1crypto}.tar.gz
+Source10:     https://files.pythonhosted.org/packages/source/c/certifi/certifi-%{V_certifi}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -119,6 +121,11 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
         url       = https://pypi.python.org/pypi/asn1crypto/
         regex     = asn1crypto-(__VER__)\.tar\.gz
     }
+    prog python-crypto:certifi = {
+        version   = %{V_certifi}
+        url       = https://pypi.python.org/pypi/certifi/
+        regex     = certifi-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -131,6 +138,7 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
 
 %build
 
@@ -210,6 +218,12 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd asn1crypto-%{V_asn1crypto}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd certifi-%{V_certifi}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python setup.py install \
           --root=$RPM_BUILD_ROOT \
