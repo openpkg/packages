@@ -25,7 +25,7 @@
 %define       V_python        2.7
 %define       V_pydns         2.3.6
 %define       V_dnspython     1.15.0
-%define       V_twisted_major 17.1
+%define       V_twisted_major 17.5
 %define       V_twisted_minor 0
 %define       V_celery        4.1.0
 %define       V_carrot        0.10.7
@@ -34,12 +34,17 @@
 %define       V_netaddr       0.7.19
 %define       V_autobahn      17.9.3
 %define       V_ipaddress     1.0.18
-%define       V_idna          2.6
+%define       V_idna          2.5
 %define       V_wsaccel       0.6.2
 %define       V_treq          17.8.0
 %define       V_txaio         2.8.2
 %define       V_txtorcon      0.19.3
 %define       V_paramiko      2.0.2
+%define       V_priority      1.3.0
+%define       V_hpack         3.0.0
+%define       V_hyperframe    5.1.0
+%define       V_h2            3.0.1
+%define       V_hyperlink     17.3.1
 
 #   package information
 Name:         python-net
@@ -71,6 +76,11 @@ Source12:     https://files.pythonhosted.org/packages/source/t/treq/treq-%{V_tre
 Source13:     https://files.pythonhosted.org/packages/source/t/txaio/txaio-%{V_txaio}.tar.gz
 Source14:     https://files.pythonhosted.org/packages/source/t/txtorcon/txtorcon-%{V_txtorcon}.tar.gz
 Source15:     https://files.pythonhosted.org/packages/source/p/paramiko/paramiko-%{V_paramiko}.tar.gz
+Source16:     https://files.pythonhosted.org/packages/source/p/priority/priority-%{V_priority}.tar.gz
+Source17:     https://files.pythonhosted.org/packages/source/h/hpack/hpack-%{V_hpack}.tar.gz
+Source18:     https://files.pythonhosted.org/packages/source/h/hyperframe/hyperframe-%{V_hyperframe}.tar.gz
+Source19:     https://files.pythonhosted.org/packages/source/h/h2/h2-%{V_h2}.tar.gz
+Source20:     https://files.pythonhosted.org/packages/source/h/hyperlink/hyperlink-%{V_hyperlink}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -162,6 +172,26 @@ PreReq:       python-setup, python-util
         url       = https://pypi.python.org/pypi/paramiko
         regex     = paramiko-(__VER__)\.tar\.gz
     }
+    prog python-net:hpack = {
+        version   = %{V_hpack}
+        url       = https://pypi.python.org/pypi/hpack
+        regex     = hpack-(__VER__)\.tar\.gz
+    }
+    prog python-net:hyperframe = {
+        version   = %{V_hyperframe}
+        url       = https://pypi.python.org/pypi/hyperframe
+        regex     = hyperframe-(__VER__)\.tar\.gz
+    }
+    prog python-net:h2 = {
+        version   = %{V_h2}
+        url       = https://pypi.python.org/pypi/h2
+        regex     = h2-(__VER__)\.tar\.gz
+    }
+    prog python-net:hyperlink = {
+        version   = %{V_hyperlink}
+        url       = https://pypi.python.org/pypi/hyperlink
+        regex     = hyperlink-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -180,6 +210,11 @@ PreReq:       python-setup, python-util
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
     %setup -q -T -D -a 15
+    %setup -q -T -D -a 16
+    %setup -q -T -D -a 17
+    %setup -q -T -D -a 18
+    %setup -q -T -D -a 19
+    %setup -q -T -D -a 20
 
 %build
 
@@ -290,6 +325,41 @@ PreReq:       python-setup, python-util
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd paramiko-%{V_paramiko}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd priority-%{V_priority}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd hpack-%{V_hpack}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd hyperframe-%{V_hyperframe}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd h2-%{V_h2}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd hyperlink-%{V_hyperlink}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
