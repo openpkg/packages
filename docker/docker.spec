@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 17.07.0
-%define       V_dist 17.07.0-ce
-%define       V_snap 20170901
+%define       V_opkg 17.09.0
+%define       V_dist 17.09.0-ce
+%define       V_snap 20170927
 
 #   package information
 Name:         docker
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170901
+Release:      20170927
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
@@ -67,8 +67,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/docker/cli
-    rm -f cmd/docker/docker_windows.go
-    rm -f cmd/docker/daemon_unix.go
+    cp  cli/config/credentials/default_store_linux.go \
+        cli/config/credentials/default_store_freebsd.go
+    cp  vendor/github.com/docker/docker-credential-helpers/pass/pass_linux.go \
+        vendor/github.com/docker/docker-credential-helpers/pass/pass_freebsd.go
     date=`date "+%%a %%b %%d %%H:%%M:%%S %%Y"`
     go build \
         -x \
@@ -76,10 +78,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
             -X 'github.com/docker/cli/cli.BuildTime=$date' \
             -X 'github.com/docker/cli/cli.Version=%{V_dist}'" \
         -o docker \
-        cmd/docker/*.go
+        github.com/docker/cli/cmd/docker
 
     #   build manpages
-    (   cd man
+    (   cd $GOPATH/src/github.com/docker/cli/man
         %{l_shtool} subst -e 's;go-md2man;md2man;g' md2man-all.sh
         sh md2man-all.sh
     ) || exit $?
