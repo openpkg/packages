@@ -25,7 +25,7 @@
 %define       V_perl                  5.22
 %define       V_par_dist              0.48
 %define       V_par                   1.002
-%define       V_par_packer            1.038
+%define       V_par_packer            1.039
 
 #   package information
 Name:         perl-par
