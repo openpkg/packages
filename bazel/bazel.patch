@@ -9,15 +9,6 @@
          --compilation_mode=opt \
          ${EXTRA_BAZEL_ARGS:-}"
  fi
-@@ -96,7 +96,7 @@ function bootstrap_test() {
-   local BAZEL_BIN=$1
-   local BAZEL_SUM=$2
-   local BAZEL_TARGET=${3:-src:bazel}
--  local STRATEGY="--strategy=Javac=worker --worker_quit_after_build"
-+  local STRATEGY="--strategy=Javac=standalone"
-   if [ "${JAVA_VERSION}" = "1.7" ]; then
-     STRATEGY=
-   fi
 --- src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt.orig	2017-03-31 21:28:24 UTC
 +++ src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt
 @@ -32,7 +32,7 @@ if IsWindows() and not PYTHON_BINARY.end
