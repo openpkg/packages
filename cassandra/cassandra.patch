@@ -143,16 +143,6 @@ Index: conf/cassandra.yaml
  
  # commitlog_sync may be either "periodic" or "batch." 
  # 
-Index: conf/jvm.options
---- conf/jvm.options.orig	2017-06-20 00:49:02.000000000 +0200
-+++ conf/jvm.options	2017-09-29 22:49:56.481147000 +0200
-@@ -243,3 +243,6 @@
- -XX:+UseGCLogFileRotation
- -XX:NumberOfGCLogFiles=10
- -XX:GCLogFileSize=10M
-+
-+-Dcassandra.boot_without_jna=true
-+
 Index: conf/logback.xml
 --- conf/logback.xml.orig	2017-06-20 00:49:02.000000000 +0200
 +++ conf/logback.xml	2017-09-29 22:49:56.481260000 +0200
