@@ -32,12 +32,13 @@
 %start -u @l_rusr@
     rcService cassandra enable yes || exit 0
     rcService cassandra active yes && exit 0
-    cmd="@l_prefix@/libexec/cassandra/cassandra"
+    cmd="CASSANDRA_CONF=@l_prefix@/etc/cassandra"
+    cmd="$cmd nohup @l_prefix@/libexec/cassandra/cassandra"
     cmd="$cmd -p $cassandra_pidfile"
     cmd="$cmd -H $cassandra_dmpfile"
     cmd="$cmd -E $cassandra_logfile"
     cmd="$cmd $cassandra_flags"
-    ( eval "nohup $cmd </dev/null >$cassandra_logfile 2>&1 &"
+    ( eval "$cmd </dev/null >$cassandra_logfile 2>&1 &"
     ) >/dev/null 2>&1
 
 %stop -u @l_rusr@

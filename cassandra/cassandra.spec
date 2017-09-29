@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cassandra}
-Release:      20170726
+Release:      20170930
 
 #   list of sources
 Source0:      http://www.apache.org/dist/cassandra/%{V_cassandra}/apache-cassandra-%{V_cassandra}-bin.tar.gz
@@ -47,7 +47,7 @@ Patch0:       cassandra.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-PreReq:       java, JAVA-JDK
+PreReq:       java, JAVA-JDK, jna
 BuildPreReq:  python, python-sys, python-util, python-setup
 PreReq:       python, python-sys, python-util
 BuildPreReq:  libev
@@ -112,14 +112,18 @@ PreReq:       libev
         $RPM_BUILD_ROOT%{l_prefix}/var/cassandra/log
 
     #   strip down installation files
+    rm -f lib/jna-*.jar
     rm -rf lib/licenses
     rm -f bin/*.bat bin/*.orig
     rm -f conf/README.txt
-    mv conf/cqlshrc.sample conf/cqlshrc
+    rm -f conf/cassandra-env.ps1
+    rm -f conf/cassandra-env.sh.orig
 
     #   install program components
     %{l_shtool} install -c -m 644 \
         lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/lib/cassandra/
+    ln -s ../jna.jar \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/cassandra/jna.jar
     %{l_shtool} install -c -m 755 \
         bin/* $RPM_BUILD_ROOT%{l_prefix}/libexec/cassandra/
     %{l_shtool} install -c -m 644 \
