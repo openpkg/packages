@@ -49,7 +49,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
 PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
 
 %description
-    Elasticsearch is a powerful distributed RESTful Indexing and Search
+    ElasticSearch is a powerful distributed RESTful Indexing and Search
     Server, built in top of the Apache Lucense search engine.
 
 %track
