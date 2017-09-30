@@ -98,7 +98,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
 
     #   replace JNA library
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/lib/jna-*.jar
-    ln -s %{l_prefix}/lib/jna.jar \
+    ln -s ../../jna.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/lib/jna.jar
 
     #   install link to configuration files
