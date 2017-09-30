@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        5.5.2
-%define       V_dist        5.5.2
-%define       V_sql         5.5.2.0
+%define       V_opkg        5.6.2
+%define       V_dist        5.6.2
 
 #   package information
 Name:         elasticsearch
@@ -37,13 +36,12 @@ Class:        PLUS
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170905
+Release:      20170930
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}.tar.gz
-Source1:      https://github.com/NLPchina/elasticsearch-sql/releases/download/%{V_sql}/elasticsearch-sql-%{V_sql}.zip
-Source2:      rc.elasticsearch
-Source3:      elasticsearch.yml
+Source1:      rc.elasticsearch
+Source2:      elasticsearch.yml
 Patch0:       elasticsearch.patch
 
 #   build information
@@ -59,11 +57,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
         version   = %{V_dist}
         url       = https://www.elastic.co/downloads/elasticsearch
         regex     = elasticsearch-(\d+\.\d+\.\d+)\.tar\.gz
-    }
-    prog elasticsearch:sql = {
-        version   = %{V_sql}
-        url       = https://github.com/NLPchina/elasticsearch-sql/releases
-        regex     = elasticsearch-sql-(__VER__)\.zip
     }
 
 %prep
@@ -117,27 +110,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl
     rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/scripts >/dev/null 2>&1 || true
     ln -s ../../libexec/elasticsearch/scripts \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/scripts
-
-    #   install SQL plugin (with version enforcement)
-    %{l_prefix}/bin/unzip -q -x %{SOURCE elasticsearch-sql-%{V_sql}.zip}
-    %{l_shtool} subst \
-        -e 's;^\(elasticsearch\.version\)=.*;\1=%{V_dist};' \
-        elasticsearch/plugin-descriptor.properties
-    (   cd elasticsearch || exit 1
-        mkdir parent-join-client
-        cd parent-join-client
-        %{l_prefix}/bin/unzip -q -x ../parent-join-client.jar
-        %{l_shtool} subst \
-            -e 's;^\(Implementation-Version:\) .*;\1 %{V_dist};' \
-            META-INF/MANIFEST.MF
-        cd ..
-        rm -f parent-join-client.jar
-        %{l_prefix}/bin/zip -q -r parent-join-client.jar parent-join-client
-    ) || exit $?
-    %{l_prefix}/bin/zip -q -r elasticsearch.zip elasticsearch
-    $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/elasticsearch-plugin \
-        install --silent --batch \
-        file://`pwd`/elasticsearch.zip
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
