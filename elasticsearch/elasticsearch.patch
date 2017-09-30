@@ -1,7 +1,7 @@
 Index: config/jvm.options
---- config/jvm.options.orig	2016-10-26 06:35:54.000000000 +0200
-+++ config/jvm.options	2016-11-10 20:24:36.856898976 +0100
-@@ -72,7 +72,7 @@
+--- config/jvm.options.orig	2017-09-23 15:15:13.000000000 +0200
++++ config/jvm.options	2017-09-30 11:17:17.189200000 +0200
+@@ -76,7 +76,7 @@
  
  # generate a heap dump when an allocation from the Java heap fails
  # heap dumps are created in the working directory of the JVM
