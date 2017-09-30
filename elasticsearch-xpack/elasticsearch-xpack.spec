@@ -29,7 +29,7 @@
 Name:         elasticsearch-xpack
 Summary:      X-Pack Extension for ElasticSearch
 URL:          https://www.elastic.co/products/x-pack
-Vendor:       ?
+Vendor:       ElasticSearch Community
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
