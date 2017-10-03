@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      PSF
-Version:      1.9.0
-Release:      20170417
+Version:      1.9.1
+Release:      20171003
 
 #   list of sources
 Source0:      https://github.com/jeffkaufman/icdiff/archive/release-%{version}.tar.gz
