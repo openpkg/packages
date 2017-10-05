@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      9.6.5
-%define       V_postgresql_dist 9.6.5
-%define       V_postgresql_dir  9.6.5
+%define       V_postgresql      10.0
+%define       V_postgresql_dist 10.0
+%define       V_postgresql_dir  10.0
 
 #   package information
 Name:         postgresql
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20170901
+Release:      20171005
 
 #   package options
 %option       with_server       yes
@@ -187,7 +187,7 @@ PreReq:       openldap
 
     #   namespace adjustments to installation
     for prog in \
-        createdb createlang createuser dropdb droplang clusterdb \
+        createdb createuser dropdb clusterdb \
         dropuser initdb vacuumdb reindexdb; do
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
             $RPM_BUILD_ROOT%{l_prefix}/bin/pg_$prog
