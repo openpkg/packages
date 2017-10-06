@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_hydra_base 0.10.0a6
+%define       V_hydra_base 0.10.0a7
 %define       V_hydra_snap 20171006
 
 #   package information
