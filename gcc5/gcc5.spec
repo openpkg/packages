@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         5.4.0
+%define       V_full         5.5.0
 %define       V_comp         5
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20160603
+Release:      20171010
 
 #   package options
 %option       with_binutils  yes
@@ -52,7 +52,7 @@ Release:      20160603
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
+Source0:      http://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.xz
 Patch0:       gcc5.patch
 
 #   build information
@@ -96,7 +96,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
 %track
     prog gcc5 = {
         version   = %{V_full}
-        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        url       = http://gcc.gnu.org/pub/gcc/releases/
         regex     = gcc-(5\.\d+\.\d+)
     }
 
