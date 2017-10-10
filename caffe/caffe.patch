@@ -1,17 +1,17 @@
 Index: cmake/ConfigGen.cmake
---- cmake/ConfigGen.cmake.orig	2017-02-18 19:32:46.000000000 +0100
-+++ cmake/ConfigGen.cmake	2017-02-18 19:32:52.755352000 +0100
+--- cmake/ConfigGen.cmake.orig	2017-10-10 20:48:57.000000000 +0200
++++ cmake/ConfigGen.cmake	2017-10-10 23:47:19.357527000 +0200
 @@ -34,7 +34,6 @@
  
    # Add targets to the build-tree export set
-   export(TARGETS caffe proto FILE "${PROJECT_BINARY_DIR}/CaffeTargets.cmake")
+   export(TARGETS caffe caffeproto FILE "${PROJECT_BINARY_DIR}/CaffeTargets.cmake")
 -  export(PACKAGE Caffe)
  
    # ---[ Configure install-tree CaffeConfig.cmake file ]---
  
 Index: cmake/Dependencies.cmake
---- cmake/Dependencies.cmake.orig	2017-02-18 19:32:52.755588000 +0100
-+++ cmake/Dependencies.cmake	2017-02-18 19:35:59.479234000 +0100
+--- cmake/Dependencies.cmake.orig	2017-10-10 20:48:57.000000000 +0200
++++ cmake/Dependencies.cmake	2017-10-10 23:48:11.444714000 +0200
 @@ -32,7 +32,7 @@
  # ---[ Google-glog
  include("cmake/External/glog.cmake")
@@ -21,21 +21,18 @@ Index: cmake/Dependencies.cmake
  
  # ---[ Google-gflags
  include("cmake/External/gflags.cmake")
-@@ -43,9 +43,11 @@
- include(cmake/ProtoBuf.cmake)
- 
+@@ -45,7 +45,7 @@
  # ---[ HDF5
-+if(USE_HDF5)
  find_package(HDF5 COMPONENTS HL REQUIRED)
  list(APPEND Caffe_INCLUDE_DIRS PUBLIC ${HDF5_INCLUDE_DIRS})
- list(APPEND Caffe_LINKER_LIBS PUBLIC ${HDF5_LIBRARIES} ${HDF5_HL_LIBRARIES})
-+endif()
+-list(APPEND Caffe_LINKER_LIBS PUBLIC ${HDF5_LIBRARIES} ${HDF5_HL_LIBRARIES})
++list(APPEND Caffe_LINKER_LIBS PUBLIC ${HDF5_HL_LIBRARIES} ${HDF5_LIBRARIES})
  
  # ---[ LMDB
  if(USE_LMDB)
 Index: cmake/External/glog.cmake
---- cmake/External/glog.cmake.orig	2017-02-18 19:32:46.000000000 +0100
-+++ cmake/External/glog.cmake	2017-02-18 19:32:52.755791000 +0100
+--- cmake/External/glog.cmake.orig	2017-10-10 20:48:57.000000000 +0200
++++ cmake/External/glog.cmake	2017-10-10 23:47:19.357786000 +0200
 @@ -46,7 +46,7 @@
  
      set(GLOG_FOUND TRUE)
@@ -46,8 +43,8 @@ Index: cmake/External/glog.cmake
      set(GLOG_EXTERNAL TRUE)
  
 Index: cmake/Summary.cmake
---- cmake/Summary.cmake.orig	2017-02-18 19:32:46.000000000 +0100
-+++ cmake/Summary.cmake	2017-02-18 19:32:52.755919000 +0100
+--- cmake/Summary.cmake.orig	2017-10-10 20:48:57.000000000 +0200
++++ cmake/Summary.cmake	2017-10-10 23:47:19.357907000 +0200
 @@ -61,17 +61,6 @@
  #   caffe_extract_caffe_version()
  function(caffe_extract_caffe_version)

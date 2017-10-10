@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    1.0.0rc5
-%define       V_release rc5
-%define       V_dist    20170402
+%define       V_opkg    1.0
+%define       V_release 1.0
+%define       V_dist    20171010
 
 #   package information
 Name:         caffe
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        Algorithm
 License:      BSD
 Version:      %{V_opkg}
-Release:      20170402
+Release:      20171010
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/caffe/caffe-%{V_dist}.tar.xz
 Patch0:       caffe.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, openblas, libexecinfo, hdf
 PreReq:       gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, openblas, libexecinfo, hdf
@@ -57,7 +57,7 @@ PreReq:       gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, open
     prog caffe:release = {
         version   = %{V_release}
         url       = https://github.com/BVLC/caffe/releases
-        regex     = (rc\d+|v__VER__)\.tar\.gz
+        regex     = (\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
     prog caffe:snapshot = {
         version   = %{V_dist}
@@ -80,8 +80,8 @@ PreReq:       gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, open
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags}" \
-        -DCMAKE_REQUIRED_LIBRARIES="-lexecinfo" \
-        -DCaffe_LINKER_LIBS="-lexecinfo" \
+        -DCMAKE_REQUIRED_LIBRARIES="-lexecinfo -lhdf5_hl -lhdf5" \
+        -DCaffe_LINKER_LIBS="-lexecinfo -lhdf5_hl -lhdf5" \
         -DBUILD_SHARED_LIBS=OFF \
         -DCPU_ONLY=ON \
         -DBUILD_python=OFF \
