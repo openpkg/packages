@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      BSD
 Version:      %{V_opkg}
-Release:      20171010
+Release:      20171011
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/caffe/caffe-%{V_dist}.tar.xz
@@ -91,7 +91,6 @@ PreReq:       gflags, glog, snappy, lmdb, leveldb, protobuf, boost, opencv, open
         -DUSE_OPENCV=ON \
         -DUSE_LEVELDB=ON \
         -DUSE_LMDB=ON \
-        -DUSE_HDF5=ON \
         -DHDF5_ROOT=%{l_prefix} \
         -DBLAS=Open \
         ..
