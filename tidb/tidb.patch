@@ -1,13 +1,13 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2017-09-03 01:00:23.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2017-09-03 01:18:48.085075000 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2017-10-10 20:43:29.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2017-10-10 20:54:33.035768000 +0200
 @@ -12,7 +12,7 @@
  export PATH := $(path_to_add):$(PATH)
  
  GO        := go
 -GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=0 $(GO) build
 +GOBUILD   := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=0 $(GO) build -x
- GOTEST    := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 $(GO) test
+ GOTEST    := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 $(GO) test -p 3
  OVERALLS  := GOPATH=$(CURDIR)/_vendor:$(GOPATH) CGO_ENABLED=1 overalls
  GOVERALLS := goveralls
 @@ -25,8 +25,8 @@
@@ -21,10 +21,10 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  TARGET = ""
  
-@@ -72,23 +72,10 @@
+@@ -69,23 +69,10 @@
  	make parser
  
- check:
+ check: errcheck
 -	go get github.com/golang/lint/golint
 -
 -	@echo "vet"
@@ -42,10 +42,10 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  errcheck:
 -	go get github.com/kisielk/errcheck
- 	errcheck -blank $(PACKAGES)
+ 	@ GOPATH=$(CURDIR)/_vendor:$(GOPATH) errcheck -blank $(PACKAGES) | grep -v "_test\.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
  clean:
-@@ -104,32 +91,12 @@
+@@ -101,29 +88,12 @@
  test: checklist gotest
  
  gotest: parserlib
@@ -68,10 +68,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  leak: parserlib
 -	@export log_level=debug; \
--	for dir in $(PACKAGES); do \
--		echo $$dir; \
--		$(GOTEST) -tags leak $$dir | awk 'END{if($$1=="FAIL") {exit 1}}' || exit 1; \
--	done;
+-	$(GOTEST) -tags leak $(PACKAGES)
  
  tikv_integration_test: parserlib
 -	$(GOTEST) ./store/tikv/. -with-tikv=true
