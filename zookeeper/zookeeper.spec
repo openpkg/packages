@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170330
+Release:      20171013
 
 #   list of sources
 Source0:      http://www.apache.org/dist/zookeeper/stable/zookeeper-%{V_dist}.tar.gz
