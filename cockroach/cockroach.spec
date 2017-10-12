@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cockroach_base 1.0.6
-%define       V_cockroach_snap 20171007
+%define       V_cockroach_base 1.1.0
+%define       V_cockroach_snap 20171012
 
 #   package information
 Name:         cockroach
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cockroach_base}.%{V_cockroach_snap}
-Release:      20171007
+Release:      20171012
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -87,12 +87,14 @@ PreReq:       lzo, zlib
 %build
     #   build program
     export GOPATH=`pwd`
-    export CGO_CFLAGS="%{l_cflags} -Wno-deprecated-declarations"
-    export CGO_CXXFLAGS="%{l_cxxflags} -Wno-deprecated-declarations"
+    export CGO_CFLAGS="%{l_cflags} %{l_cppflags} -Wno-deprecated-declarations"
+    export CGO_CXXFLAGS="%{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
     export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
     export GOFLAGS="-x"
     export CC="%{l_cc}"
+    export CXX="%{l_cxx}"
     export CFLAGS="%{l_cflags -O}"
+    export CXXFLAGS="%{l_cxxflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     cd src/github.com/cockroachdb/cockroach
