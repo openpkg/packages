@@ -45,7 +45,7 @@ Source2:      nats-server.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, x509
 
 %description
     NATS is an open source, lightweight, high-performance cloud native
@@ -77,6 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/nats-io/gnatsd
         go build -x
+        go build -x -o mkpasswd util/mkpasswd.go
     ) || exit $?
 
 %install
@@ -93,6 +94,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/github.com/nats-io/gnatsd/gnatsd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-server
+    %{l_shtool} install -c -s -m 755 \
+        src/github.com/nats-io/gnatsd/mkpasswd \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-mkpasswd
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
