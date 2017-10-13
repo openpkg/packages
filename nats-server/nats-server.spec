@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_server_base  1.0.4
-%define       V_nats_server_snap  20170928
+%define       V_nats_server_snap  20171013
 
 #   package information
 Name:         nats-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20170928
+Release:      20171013
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
@@ -49,11 +49,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     NATS is an open source, lightweight, high-performance cloud native
-    infrastructure messaging system. It implements a highly scalable and
-    elegant publish-subscribe (pub/sub) model. The performant nature of
-    NATS make it an ideal base for building modern, reliable, scalable
-    cloud native distributed systems. This is the high performance
-    server for NATS.
+    infrastructure messaging system. It implements a highly scalable
+    and elegant publish-subscribe (pub/sub) model with optional
+    request/response semantics. The performant nature of NATS make it
+    an ideal base for building modern, reliable, scalable cloud native
+    distributed systems. This is the high-performance server for NATS,
+    working as an in-memory message queue and optionally supporting
+    clustering.
 
 %track
     prog nats-server:base = {
