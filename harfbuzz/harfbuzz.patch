@@ -1,19 +1,19 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-02-28 20:27:49.472552000 +0100
-+++ Makefile.in	2016-02-28 20:28:14.062533252 +0100
-@@ -373,7 +373,7 @@
+--- Makefile.in.orig	2017-10-13 19:58:01.003838000 +0200
++++ Makefile.in	2017-10-13 19:59:03.714011000 +0200
+@@ -386,7 +386,7 @@
  top_srcdir = @top_srcdir@
  NULL = 
  ACLOCAL_AMFLAGS = -I m4
--SUBDIRS = src util test docs win32
+-SUBDIRS = src util test docs
 +SUBDIRS = src util docs
  EXTRA_DIST = \
  	autogen.sh \
  	harfbuzz.doap \
 Index: src/Makefile.in
---- src/Makefile.in.orig	2016-02-25 04:26:06.287296000 +0100
-+++ src/Makefile.in	2016-02-28 20:27:49.482535795 +0100
-@@ -145,9 +145,7 @@
+--- src/Makefile.in.orig	2017-10-13 16:07:37.000000000 +0200
++++ src/Makefile.in	2017-10-13 19:58:01.004465000 +0200
+@@ -156,9 +156,7 @@
  @HAVE_GOBJECT_TRUE@	$(HB_GOBJECT_ENUM_headers) \
  @HAVE_GOBJECT_TRUE@	$(NULL)
  
