@@ -1,0 +1,61 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.nats-board -- Run-Commands
+##
+
+%config
+    nats_board_enable="$openpkg_rc_def"
+    nats_board_flags="--addr 127.0.0.1 --port 3000 --nats-mon-url http://127.0.0.1:8222"
+    nats_board_log_prolog="true"
+    nats_board_log_epilog="true"
+    nats_board_log_numfiles="10"
+    nats_board_log_minsize="1M"
+    nats_board_log_complevel="9"
+
+%common
+    nats_board_pidfile="@l_prefix@/var/nats-board/run/nats-board.pid"
+    nats_board_logfile="@l_prefix@/var/nats-board/log/nats-board.log"
+    nats_board_signal () {
+        [ -f $nats_board_pidfile ] && kill -$1 `cat $nats_board_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    nats_board_usable="unknown"
+    nats_board_active="no"
+    rcService nats-board enable yes && \
+        nats_board_signal 0 && nats_board_active="yes"
+    echo "nats_board_enable=\"$nats_board_enable\""
+    echo "nats_board_usable=\"$nats_board_usable\""
+    echo "nats_board_active=\"$nats_board_active\""
+
+%start -u @l_rusr@
+    rcService nats-board enable yes || exit 0
+    rcService nats-board active yes && exit 0
+    (   nohup @l_prefix@/bin/node \
+           @l_prefix@/lib/nats-board/index.js \
+           $nats_board_flags \
+        </dev/null >>$nats_board_logfile 2>&1 &
+        echo $! >$nats_board_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService nats-board enable yes || exit 0
+    rcService nats-board active no  && exit 0
+    nats_board_signal TERM
+    sleep 2
+    rm -f $nats_board_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService nats-board enable yes || exit 0
+    rcService nats-board active no  && exit 0
+    rc nats-board stop start
+
+%daily -u @l_rusr@
+    rcService nats-board enable yes || exit 0
+    shtool rotate -f \
+        -n ${nats_board_log_numfiles} -s ${nats_board_log_minsize} -d \
+        -z ${nats_board_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${nats_board_log_prolog}" \
+        -E "${nats_board_log_epilog}; rc nats-board restart" \
+        $nats_board_logfile
+
