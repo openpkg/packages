@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 3.3.4
-%define       V_subdir  3.3.4
+%define       V_tarball 3.4
+%define       V_subdir  3.4
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20170912
+Release:      20171016
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
@@ -88,13 +88,11 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp
         --enable-libx265 \
         --enable-libwebp \
         --enable-libvpx \
-        --enable-libschroedinger \
         --enable-libmp3lame \
         --enable-libxvid \
         --enable-libtheora \
         --enable-libopus \
         --enable-libgsm \
-        --enable-libnut \
         --disable-libtesseract \
         --disable-libopenjpeg \
         --enable-bzlib \
