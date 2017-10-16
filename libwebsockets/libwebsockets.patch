@@ -1,19 +1,19 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2016-10-06 15:48:20.000000000 +0200
-+++ CMakeLists.txt	2016-10-06 21:18:59.309537418 +0200
-@@ -682,9 +682,9 @@
+--- CMakeLists.txt.orig	2017-10-16 14:09:58.000000000 +0200
++++ CMakeLists.txt	2017-10-16 20:07:41.985243000 +0200
+@@ -842,9 +842,9 @@
                  set(VISIBILITY_FLAG -fvisibility=hidden)
      endif()
-     if (UNIX OR LWS_WITH_ESP8266)
--               set(CMAKE_C_FLAGS "-Wall -Werror ${VISIBILITY_FLAG} ${CMAKE_C_FLAGS}" )
-+               set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} ${CMAKE_C_FLAGS}" )
+     if ((UNIX OR LWS_WITH_ESP8266) AND NOT LWS_WITH_ESP32)
+-	    set(CMAKE_C_FLAGS "-Wall -Werror ${VISIBILITY_FLAG} -Wundef ${CMAKE_C_FLAGS}" )
++	    set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} ${CMAKE_C_FLAGS}" )
      else()
 -               set(CMAKE_C_FLAGS "-Wall ${VISIBILITY_FLAG} ${CMAKE_C_FLAGS}" )
 +               set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} ${CMAKE_C_FLAGS}" )
      endif()
  endif ()
  
-@@ -1411,7 +1411,7 @@
+@@ -1718,7 +1718,7 @@
  Description: Websockets server and client library
  Version: ${CPACK_PACKAGE_VERSION_MAJOR}.${CPACK_PACKAGE_VERSION_MINOR}.${CPACK_PACKAGE_VERSION_PATCH}
  
@@ -22,7 +22,7 @@ Index: CMakeLists.txt
  Cflags: -I\${includedir}"
  )
  
-@@ -1434,7 +1434,6 @@
+@@ -1761,7 +1761,6 @@
  # Export targets (This is used for other CMake projects to easily find the libraries and include files).
  export(TARGETS ${LWS_LIBRARIES}
          FILE "${PROJECT_BINARY_DIR}/LibwebsocketsTargets.cmake")
