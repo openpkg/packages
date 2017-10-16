@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   5.7
-%define       V_minor   19
+%define       V_minor   20
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170920
+Release:      20171016
 
 #   package options
 %option       with_server      yes
@@ -53,7 +53,7 @@ Release:      20170920
 %option       with_collation   utf8_unicode_ci
 
 #   list of sources
-Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
+Source0:      https://dev.mysql.com/get/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
 Source1:      my.cnf
 Source2:      my.pwd
 Source3:      rc.mysql
