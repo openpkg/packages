@@ -42,7 +42,7 @@ Release:      20171016
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
 Source1:      rc.consul
-Source3:      consul.json
+Source3:      consul.hcl
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -99,7 +99,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE consul.json} \
+        %{SOURCE consul.hcl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/consul/
 
     #   install run-command script
