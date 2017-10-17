@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball   1.18.24
-%define       V_subdir    1.18.24
+%define       V_tarball   1.19.0
+%define       V_subdir    1.19.0
 
 #   package information
 Name:         dpkg
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_tarball}
-Release:      20170518
+Release:      20171017
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.xz
 Patch0:       dpkg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, perl, tar
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, perl, tar, patch
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gettext, libiconv, bzip2, zlib
 PreReq:       gettext, libiconv, bzip2, zlib
@@ -77,12 +77,13 @@ PreReq:       gettext, libiconv, bzip2, zlib
         --mandir=%{l_prefix}/man \
         --with-libiconv-prefix=%{l_prefix} \
         --with-libintl-prefix=%{l_prefix} \
-        --with-dselect \
-        --without-start-stop-daemon \
+        --enable-dselect \
+        --disable-start-stop-daemon \
         --with-admindir=%{l_prefix}/var/dpkg \
-        --with-zlib \
-        --with-bz2 \
-        --without-selinux
+        --with-libz \
+        --with-libbz2 \
+        --without-liblzma \
+        --without-libselinux
     %{l_make} %{l_mflags}
 
 %install
