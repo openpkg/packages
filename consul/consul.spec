@@ -78,8 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     go build \
         -x \
         -tags="consul" \
-        -ldflags "-X github.com/hashicorp/consul/version.GitCommit='0000' \
-                  -X github.com/hashicorp/consul/version.GitDescribe='consul'" \
+        -ldflags "-X github.com/hashicorp/consul/version.GitCommit='%{V_consul_snap}'" \
         -o bin/consul
 
 %install
