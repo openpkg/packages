@@ -1,23 +1,22 @@
 Index: Makefile
---- Makefile.orig	2017-07-05 20:05:17.000000000 +0200
-+++ Makefile	2017-07-06 07:38:52.041971000 +0200
-@@ -30,10 +30,9 @@
- 
- .PHONY: allmost
- allmost:
+--- Makefile.orig	2017-10-08 11:41:28.000000000 +0200
++++ Makefile	2017-10-18 07:33:26.050934000 +0200
+@@ -36,9 +36,9 @@
+ #skip zwrapper, can't build that on alternate architectures without the proper zlib installed
+ .PHONY: allzstd
+ allzstd:
 -	$(MAKE) -C $(ZSTDDIR) all
 -	$(MAKE) -C $(PRGDIR) all
 -	$(MAKE) -C $(TESTDIR) all
--	$(MAKE) -C $(ZWRAPDIR) all
 +	$(MAKE) $(MFLAGS) -C $(ZSTDDIR) all
 +	$(MAKE) $(MFLAGS) -C $(PRGDIR) all
-+	$(MAKE) $(MFLAGS) -C $(ZWRAPDIR) all
++	$(MAKE) $(MFLAGS) -C $(TESTDIR) all
  
- #skip zwrapper, can't build that on alternate architectures without the proper zlib installed
- .PHONY: allarch
-@@ -119,8 +118,8 @@
+ .PHONY: all32
+ all32:
+@@ -115,8 +115,8 @@
  
- .PHONY: install clangtest gpptest armtest usan asan uasan
+ .PHONY: install clangtest armtest usan asan uasan
  install:
 -	@$(MAKE) -C $(ZSTDDIR) $@
 -	@$(MAKE) -C $(PRGDIR) $@
@@ -27,9 +26,9 @@ Index: Makefile
  .PHONY: uninstall
  uninstall:
 Index: lib/Makefile
---- lib/Makefile.orig	2017-07-05 20:05:17.000000000 +0200
-+++ lib/Makefile	2017-07-06 07:40:24.604255000 +0200
-@@ -64,9 +64,9 @@
+--- lib/Makefile.orig	2017-10-08 11:41:28.000000000 +0200
++++ lib/Makefile	2017-10-18 07:34:11.626438000 +0200
+@@ -62,9 +62,9 @@
  
  .PHONY: default all clean install uninstall
  
@@ -41,7 +40,7 @@ Index: lib/Makefile
  
  libzstd.a: ARFLAGS = rcs
  libzstd.a: $(ZSTD_OBJ)
-@@ -145,14 +145,11 @@
+@@ -159,14 +159,11 @@
               -e 's|@VERSION@|$(VERSION)|' \
               $< >$@
  
@@ -51,21 +50,21 @@ Index: lib/Makefile
  	@$(INSTALL_DATA) libzstd.pc $(DESTDIR)$(PKGCONFIGDIR)/
  	@echo Installing libraries
  	@$(INSTALL_DATA) libzstd.a $(DESTDIR)$(LIBDIR)
--	@$(INSTALL_LIB) libzstd.$(SHARED_EXT_VER) $(DESTDIR)$(LIBDIR)
--	@ln -sf libzstd.$(SHARED_EXT_VER) $(DESTDIR)$(LIBDIR)/libzstd.$(SHARED_EXT_MAJOR)
--	@ln -sf libzstd.$(SHARED_EXT_VER) $(DESTDIR)$(LIBDIR)/libzstd.$(SHARED_EXT)
+-	@$(INSTALL_PROGRAM) $(LIBZSTD) $(DESTDIR)$(LIBDIR)
+-	@ln -sf $(LIBZSTD) $(DESTDIR)$(LIBDIR)/libzstd.$(SHARED_EXT_MAJOR)
+-	@ln -sf $(LIBZSTD) $(DESTDIR)$(LIBDIR)/libzstd.$(SHARED_EXT)
  	@echo Installing includes
  	@$(INSTALL_DATA) zstd.h $(DESTDIR)$(INCLUDEDIR)
  	@$(INSTALL_DATA) common/zstd_errors.h $(DESTDIR)$(INCLUDEDIR)
 Index: programs/Makefile
---- programs/Makefile.orig	2017-07-05 20:05:17.000000000 +0200
-+++ programs/Makefile	2017-07-06 07:38:52.042505000 +0200
-@@ -256,7 +256,7 @@
- ifneq (,$(filter $(shell uname),OpenBSD FreeBSD NetBSD DragonFly SunOS))
- MANDIR  ?= $(PREFIX)/man/man1
- else
--MANDIR  ?= $(PREFIX)/share/man/man1
-+MANDIR  ?= $(PREFIX)/man/man1
- endif
+--- programs/Makefile.orig	2017-10-18 07:32:37.288532000 +0200
++++ programs/Makefile	2017-10-18 07:34:32.903715000 +0200
+@@ -259,7 +259,7 @@
+ bindir      ?= $(exec_prefix)/bin
+ BINDIR      ?= $(bindir)
+ datarootdir ?= $(PREFIX)/share
+-mandir      ?= $(datarootdir)/man
++mandir      ?= $(PREFIX)/man
+ man1dir     ?= $(mandir)/man1
  
- INSTALL_PROGRAM ?= $(INSTALL) -m 755
+ ifneq (,$(filter $(shell uname),OpenBSD FreeBSD NetBSD DragonFly SunOS))
