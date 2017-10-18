@@ -117,6 +117,7 @@ $prefix/bin/csp $tag create
 $prefix/bin/shtool subst -q \
     -e "s;example\\.com;$domain;g" \
     csp/$tag/extensions.conf
+rm -f csp/$tag/extensions.conf.orig
 
 #   display processing information
 echo "++ generate CA private key and certificate"
