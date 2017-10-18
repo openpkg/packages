@@ -36,16 +36,17 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20171018
+Release:      20171019
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
 Source1:      rc.nats-server
 Source2:      nats-server.conf
+Source3:      nats-tls.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101, x509
+PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 
 %description
     NATS is an open source, lightweight, high-performance cloud native
@@ -97,6 +98,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     %{l_shtool} install -c -s -m 755 \
         src/github.com/nats-io/gnatsd/mkpasswd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-mkpasswd
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@l_bash@;%{l_bash};g' \
+        %{SOURCE nats-tls.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-tls
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -118,7 +122,17 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
 %clean
 
 %post
-    if [ $1 -eq 2 ]; then
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, generate TLS certificate/key pair
+        echo "Generating TLS Certificates/Keys" | %{l_rpmtool} msg -b -t notice
+        $RPM_INSTALL_PREFIX/sbin/nats-tls localhost 127.0.0.1
+        ( echo "NATS-Server was configured with a standard TLS certificate/key pair."
+          echo "for \"localhost\" and \"127.0.0.1\". For production use, you usually let"
+          echo "NATS-Server listen on an external IP address. For this the TLS"
+          echo "certificate/key pair has to be regenerated with for instance:"
+          echo "    \$ $RPM_INSTALL_PREFIX/sbin/nats-tls www.example.com 192.168.0.1"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} nats-server status 2>/dev/null`
         [ ".$nats_server_active" = .yes ] && %{l_rc} nats-server restart
@@ -129,8 +143,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} nats-server stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/nats-server/log/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/nats-server/run/*  >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/nats-server/ca.*     >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/nats-server/server.* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/nats-server/log/*    >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/nats-server/run/*    >/dev/null 2>&1 || true
     fi
     exit 0
 
