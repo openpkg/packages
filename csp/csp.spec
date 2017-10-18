@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      0.34
-Release:      20160305
+Release:      20171018
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz
@@ -41,7 +41,7 @@ Patch0:       csp.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-term, perl-time, perl-sys
+PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-term, perl-time, perl-sys, perl-util
 
 %description
     CSP is a Certificate Service Provider which allows running multiple
