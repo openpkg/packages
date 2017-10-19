@@ -2,7 +2,7 @@
 
 usage () {
     echo "USAGE: cockroach-cert ca" 1>&2
-    echo "USAGE: cockroach-cert server <host-name> [<ip-address>]" 1>&2
+    echo "USAGE: cockroach-cert server <host-name> [<ip-address> ...]" 1>&2
     echo "USAGE: cockroach-cert client <user-name>" 1>&2
     exit 1
 }

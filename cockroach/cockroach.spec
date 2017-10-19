@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cockroach_base}.%{V_cockroach_snap}
-Release:      20171017
+Release:      20171019
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
@@ -187,7 +187,7 @@ PreReq:       lzo, zlib
           echo "    | cockroach_flags=\"--host=<ipaddress> --port=26257"
           echo "    | --http-host=<ipaddress> --http-port=8080\""
           echo "    \$ rm -f $RPM_INSTALL_PREFIX/etc/cockroach/node.{crt,key}"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert server <ipaddress>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert server <hostname> <ipaddress> [...]"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach stop start"
           echo "Then you have to connect through the external IP address from now on:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql root <ipaddress> system"
