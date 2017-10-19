@@ -57,8 +57,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     Round-Robin, IPHash, LeastConn, LeasBandwidth).
 
 %track
-    prog gobetween = {
-        version   = %{version}
+    prog gobetween:release = {
+        version   = %{V_opkg}
+        url       = https://github.com/yyyar/gobetween/releases
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog gobetween:snapshot = {
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/gobetween/
         regex     = gobetween-(__VER__)\.tar\.xz
     }
