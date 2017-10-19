@@ -27,7 +27,7 @@
 %define       V_font_ttf_scripts        1.05
 %define       V_font_afm                1.20
 %define       V_font_tfm                1.01
-%define       V_font_freetype           0.08_1
+%define       V_font_freetype           0.09
 %define       V_font_glyphnames         1.00000
 
 #   package information
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20170502
+Release:      20171019
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MH/MHOSKEN/Font-TTF-%{V_font_ttf}.tar.gz
