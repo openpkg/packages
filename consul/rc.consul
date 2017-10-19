@@ -48,7 +48,7 @@
     rcService consul enable yes || exit 0
     rcService consul active no  && exit 0
     consul_signal TERM
-    sleep 2
+    sleep 4
     rm -f $consul_pidfile >/dev/null 2>&1 || true
 
 %restart -u @l_rusr@
