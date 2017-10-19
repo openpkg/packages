@@ -7,6 +7,7 @@ node_name            = "node1"
 
 client_addr          = "127.0.0.1"
 bind_addr            = "127.0.0.1"
+advertize_addr       = "127.0.0.1"
 
 server               = true
 bootstrap_expect     = 1
