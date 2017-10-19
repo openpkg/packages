@@ -23,9 +23,9 @@ if [ ! -f ca.crt ]; then
         echo "        }"
         echo "    ]"
         echo "}"
-    ) >ca.json
-    @l_prefix@/bin/cfssl genkey -initca ca.json | \
-        @l_prefix@/bin/cfssl-json -bare ca
+    ) | \
+    @l_prefix@/bin/cfssl genkey -loglevel=4 -initca - | \
+    @l_prefix@/bin/cfssl-json -bare ca
     rm -f ca.csr
     chmod 600 ca.key
     chmod 644 ca.crt
@@ -52,16 +52,12 @@ fi
     done
     echo "    ]"
     echo "}"
-) >server.json
-@l_prefix@/bin/cfssl gencert -ca ca.crt -ca-key ca.key server.json | \
-    @l_prefix@/bin/cfssl-json -bare server
+) | \
+@l_prefix@/bin/cfssl gencert -loglevel=4 -ca ca.crt -ca-key ca.key - | \
+@l_prefix@/bin/cfssl-json -bare server
 rm -f server.csr
 chmod 600 server.key
 chmod 644 server.crt
 chown @l_rusr@:@l_rgrp@ server.crt
 chown @l_rusr@:@l_rgrp@ server.key
-
-#   cleanup
-rm -f ca.json
-rm -f server.json
 
