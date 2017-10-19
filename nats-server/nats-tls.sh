@@ -31,6 +31,24 @@ if [ ! -f ca.crt ]; then
     chmod 644 ca.crt
     chown @l_rusr@:@l_rgrp@ ca.crt
     chown @l_rusr@:@l_rgrp@ ca.key
+    (   echo "{"
+        echo "    \"signing\": {"
+        echo "        \"profiles\": {"
+        echo "            \"peer\": {"
+        echo "                \"expiry\": \"87600h\","
+        echo "                \"usages\": ["
+        echo "                    \"signing\","
+        echo "                    \"key encipherment\","
+        echo "                    \"server auth\","
+        echo "                    \"client auth\""
+        echo "                ]"
+        echo "            }"
+        echo "        }"
+        echo "    }"
+        echo "}"
+    ) >ca.json
+    chmod 644 ca.json
+    chown @l_rusr@:@l_rgrp@ ca.json
 fi
 
 #   generate server certificate/key pair
@@ -53,7 +71,7 @@ fi
     echo "    ]"
     echo "}"
 ) | \
-@l_prefix@/bin/cfssl gencert -loglevel=4 -ca ca.crt -ca-key ca.key - | \
+@l_prefix@/bin/cfssl gencert -loglevel=4 -ca ca.crt -ca-key ca.key -config ca.json -profile=peer - | \
 @l_prefix@/bin/cfssl-json -bare server
 rm -f server.csr
 chmod 600 server.key
