@@ -6,30 +6,32 @@
 cd @l_prefix@/etc/nats-server || exit $?
 
 #   generate CA certificate/key pair
-(   echo "{"
-    echo "    \"key\": {"
-    echo "        \"algo\": \"rsa\","
-    echo "        \"size\": 4096"
-    echo "    },"
-    echo "    \"ca\": {"
-    echo "        \"expiry\": \"87600h\","
-    echo "        \"pathlen\": 1"
-    echo "    },"
-    echo "    \"CN\": \"CA\","
-    echo "    \"names\": ["
-    echo "        {"
-    echo "            \"OU\": \"Certificate Authority\""
-    echo "        }"
-    echo "    ]"
-    echo "}"
-) >ca.json
-@l_prefix@/bin/cfssl genkey -initca ca.json | \
-    @l_prefix@/bin/cfssl-json -bare ca
-rm -f ca.csr
-chmod 600 ca.key
-chmod 644 ca.crt
-chown @l_rusr@:@l_rgrp@ ca.crt
-chown @l_rusr@:@l_rgrp@ ca.key
+if [ ! -f ca.crt ]; then
+    (   echo "{"
+        echo "    \"key\": {"
+        echo "        \"algo\": \"rsa\","
+        echo "        \"size\": 4096"
+        echo "    },"
+        echo "    \"ca\": {"
+        echo "        \"expiry\": \"87600h\","
+        echo "        \"pathlen\": 1"
+        echo "    },"
+        echo "    \"CN\": \"CA\","
+        echo "    \"names\": ["
+        echo "        {"
+        echo "            \"OU\": \"Certificate Authority\""
+        echo "        }"
+        echo "    ]"
+        echo "}"
+    ) >ca.json
+    @l_prefix@/bin/cfssl genkey -initca ca.json | \
+        @l_prefix@/bin/cfssl-json -bare ca
+    rm -f ca.csr
+    chmod 600 ca.key
+    chmod 644 ca.crt
+    chown @l_rusr@:@l_rgrp@ ca.crt
+    chown @l_rusr@:@l_rgrp@ ca.key
+fi
 
 #   generate server certificate/key pair
 (   echo "{"
