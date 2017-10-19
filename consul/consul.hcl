@@ -27,4 +27,5 @@ log_level            = "INFO"
 
 ui                   = true
 disable_update_check = true
+enable_script_checks = true
 
