@@ -2,46 +2,40 @@
 ##  sshd_config -- OpenSSH Daemon Configuration
 ##
 
-Port                     22
-ListenAddress            127.0.0.1
+Port                            22
+ListenAddress                   127.0.0.1
 
-Subsystem                sftp @l_prefix@/libexec/openssh/sftp-server
+Subsystem                       sftp @l_prefix@/libexec/openssh/sftp-server
 
-Protocol                 2
-Ciphers                  aes256-ctr,aes192-ctr,aes128-ctr,aes256-cbc,aes192-cbc,aes128-cbc
-HostKey                  @l_prefix@/etc/openssh/ssh_host_key
-HostKey                  @l_prefix@/etc/openssh/ssh_host_rsa_key
-HostKey                  @l_prefix@/etc/openssh/ssh_host_dsa_key
-ServerKeyBits            768
-KeyRegenerationInterval  1h
+Protocol                        2
+Ciphers                         aes256-ctr,aes192-ctr,aes128-ctr,aes256-cbc,aes192-cbc,aes128-cbc
+HostKey                         @l_prefix@/etc/openssh/ssh_host_key
+HostKey                         @l_prefix@/etc/openssh/ssh_host_rsa_key
+HostKey                         @l_prefix@/etc/openssh/ssh_host_dsa_key
 
-PidFile                  @l_prefix@/var/openssh/openssh.pid
-SyslogFacility           AUTH
-LogLevel                 INFO
+PidFile                         @l_prefix@/var/openssh/openssh.pid
+SyslogFacility                  AUTH
+LogLevel                        INFO
 
-PubkeyAcceptedKeyTypes   ssh-rsa,ssh-dss,ssh-rsa-cert-v01@openssh.com,ssh-dss-cert-v01@openssh.com
-PubkeyAuthentication     yes
-RSAAuthentication        yes
-PasswordAuthentication   yes
-HostbasedAuthentication  no
-RhostsRSAAuthentication  no
+PubkeyAcceptedKeyTypes          ssh-rsa,ssh-dss,ssh-rsa-cert-v01@openssh.com,ssh-dss-cert-v01@openssh.com
+PubkeyAuthentication            yes
+PasswordAuthentication          yes
+HostbasedAuthentication         no
+ChallengeResponseAuthentication no
 
-StrictModes              yes
-IgnoreRhosts             yes
-KeepAlive                yes
-GatewayPorts             no
-AllowTcpForwarding       yes
-X11Forwarding            no
-Compression              yes
+StrictModes                     yes
+IgnoreRhosts                    yes
+KeepAlive                       yes
+GatewayPorts                    no
+AllowTcpForwarding              yes
+X11Forwarding                   no
+Compression                     yes
 
-UsePrivilegeSeparation   no
-LoginGraceTime           2m
-MaxStartups              10:30:60
-PermitRootLogin          no
-PermitEmptyPasswords     no
-UseLogin                 no
-UseDNS                   yes
-PrintMotd                yes
-PrintLastLog             yes
-PermitUserEnvironment    yes
+LoginGraceTime                  2m
+MaxStartups                     10:30:60
+PermitRootLogin                 no
+PermitEmptyPasswords            no
+UseDNS                          yes
+PrintMotd                       yes
+PermitUserEnvironment           yes
 
