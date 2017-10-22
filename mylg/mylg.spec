@@ -44,6 +44,8 @@ Source0:      http://download.openpkg.org/components/versioned/mylg/mylg-%{V_dis
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  libpcap
+PreReq:       libpcap
 
 %description
     myLG is a utility which combines the functions of the different
