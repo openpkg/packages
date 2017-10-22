@@ -35,7 +35,7 @@ fi
 
 #   display the run-command files in concatenated way
 display () {
-    cat $rcfiles | sed -e '/^#.*/d' -e '/^ *$/d'
+    cat $rcfiles | sed -e '/^ *#.*/d' -e '/^ *$/d'
 }
 
 #   interactively select lines
