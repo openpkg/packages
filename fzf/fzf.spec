@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_fzf_base  0.17.1
-%define       V_fzf_snap  20171016
+%define       V_fzf_snap  20171022
 
 #   package information
 Name:         fzf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_fzf_base}
-Release:      20171016
+Release:      20171022
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fzf/fzf-%{V_fzf_snap}.tar.xz
