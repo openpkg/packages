@@ -39,7 +39,7 @@ Source0:      bm.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, iselect, grep
+PreReq:       OpenPKG, openpkg >= 20160101, fzf
 
 %description
     bm(1) is a minimalistic Unix shell command bookmark manager.

@@ -35,31 +35,36 @@ fi
 
 #   display the run-command files in concatenated way
 display () {
-    cat $rcfiles | sed -e '/^##.*/d' -e 's;^\([^#_]\);<s>\1;'
+    cat $rcfiles | sed -e '/^#.*/d' -e '/^ *$/d'
 }
 
 #   interactively select lines
-xselect () {
-    iselect -n "bm(1)" -t "Select shell command to execute..." "$@"
+select () {
+    fzf --no-sort \
+        --no-mouse \
+        --height=5 \
+        --reverse \
+        --prompt='$ ' \
+        --color=bw \
+        --no-bold \
+        --inline-info \
+        --history="$HOME/.bmhistory" \
+        --bind="ctrl-k:kill-line" \
+        "$@"
 }
 
 #   dispatch according to commmand-line argument
 if [ ".$1" != . ]; then
     #   locate bookmark (with preselection by pattern)
-    line=`display | egrep -i -n -- "^<s>.*$1" | head -1 | sed -e 's;^\([0-9][0-9]*\).*;\1;'`
-    if [ ".$line" = . ]; then
-        cmd=""
-    else
-        cmd=`display | xselect -p $line`
-    fi
+    cmd=`display | select -q "$1"`
 else
     #   locate bookmark
-    cmd=`display | xselect`
+    cmd=`display | select`
 fi
 
 #   execute selected command
 if [ ".$cmd" != . ]; then
-    echo "$ $cmd"
+    echo "\$ $cmd"
     eval "$cmd"
 fi
 
