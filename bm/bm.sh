@@ -46,7 +46,7 @@ xselect () {
 #   dispatch according to commmand-line argument
 if [ ".$1" != . ]; then
     #   locate bookmark (with preselection by pattern)
-    line=`display | egrep -n -- "^<s>.*$1" | head -1 | sed -e 's;^\([0-9][0-9]*\).*;\1;'`
+    line=`display | egrep -i -n -- "^<s>.*$1" | head -1 | sed -e 's;^\([0-9][0-9]*\).*;\1;'`
     if [ ".$line" = . ]; then
         cmd=""
     else
