@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      7.1.10
-Release:      20170929
+Release:      20171022
 
 #   package options
 %option       with_bc                   no
