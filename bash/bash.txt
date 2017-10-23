@@ -53,6 +53,14 @@ HISTSIZE=1000
 HISTFILESIZE=1000
 HISTIGNORE="&"
 HISTTIMEFORMAT='%Y-%m-%d %H:%M:%S  '
+
+#   allow foreign packages to hook into processing
+for profile in @l_prefix@/etc/bash/profile.d/*; do
+    if [ ".$profile" != ".@l_prefix@/etc/bash/profile.d/*" ]; then
+        source "$profile"
+    fi
+done
+
 </file>
 <file name="bashrc">
 ##
