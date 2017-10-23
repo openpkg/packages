@@ -35,7 +35,7 @@
 %define       V_class_returnvalue        0.55
 %define       V_class_xpath              1.4
 %define       V_class_autouse            2.01
-%define       V_class_accessor           0.34
+%define       V_class_accessor           0.51
 %define       V_class_accessor_assert    1.41
 %define       V_class_accessor_chained   0.01
 %define       V_class_accessor_lvalue    0.11
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20170709
+Release:      20171023
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
