@@ -99,5 +99,23 @@ if [[ $- =~ .*i.* ]]; then
 
     #   provide additional Bash bookmarking functionality (CTRL-B)
     bind '"\C-b": "\C-a\C-k __fzf_bookmark\C-j"'
+
+    #   provide convenient command for bookmarking last command
+    #   and editing all bookmarked commands
+    bookmark () {
+        local rcfile=`__fzf_rcfiles | sed -e 's; .*;;'`
+        if [ ".$rcfile" = . ]; then
+            rcfile="$HOME/.bash_bookmark"
+        fi
+        if [ ".$1" = .-e ]; then
+            ${EDITOR-vi} $rcfile
+        elif [ ".$1" = .-a ]; then
+            fc -l -n -1 | sed -e 's;^[	 ]*;;' >>$rcfile
+        else
+            echo "bookmark: ERROR: invalid argument" 2>&1
+            echo "bookmark: USAGE: bookmark -a|-e" 2>&1
+            return 1
+        fi
+    }
 fi
 
