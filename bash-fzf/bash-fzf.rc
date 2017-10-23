@@ -75,28 +75,19 @@ if [[ $- =~ .*i.* ]]; then
 
     #   processing prolog
     __fzf_epilog () {
-        OIFS="$IFS"; IFS="
-    "
-        set -- $1
-        IFS="$OIFS"
-        if [ $# -eq 1 ]; then
-            key="return"
-            cmd="$1"
-        else
-            key="$1"
-            cmd="$2"
-        fi
-        if [ ".$key" = . ]; then
-            echo -n "[1A"
+        key=`echo "$1" | sed -e 1q`
+        cmd=`echo "$1" | sed -e 1d`
+        if [ ".$key" = . -a ".$cmd" = . ]; then
+            echo -n "^[[1A"
             history -s
             history -a
         elif [ ".$key" = .ctrl-e ]; then
             read -e -p "\$ " -i "$cmd" cmd
-            history -s $cmd
+            history -s -- $cmd
             history -a
             eval "$cmd"
         else
-            history -s $cmd
+            history -s -- $cmd
             history -a
             echo "\$ $cmd"
             eval "$cmd"
