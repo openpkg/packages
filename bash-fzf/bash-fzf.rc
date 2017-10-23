@@ -1,0 +1,112 @@
+##
+##  bash-fzf.bash -- improved Bash history and bookmarking
+##  Copyright (c) 2017 Ralf S. Engelschall <http://engelschall.com>
+##
+
+if [[ $- =~ .*i.* ]]; then
+    #   configure Bash history processing
+    shopt -s cmdhist
+    shopt -s histappend
+    shopt -s lithist
+    HISTSIZE=1000
+    HISTFILESIZE=1000
+    HISTCONTROL="ignorespace"
+    HISTIGNORE="&"
+    HISTTIMEFORMAT="%Y-%m-%d %H:%M:%S  "
+
+    #   processing prolog
+    __fzf_prolog () {
+        echo -n "[1A"
+    }
+
+    #   find all bookmarking run-command files
+    __fzf_rcfiles () {
+        local rcfiles=""
+        local dir=`pwd`
+        local homedir=`cd $HOME && pwd`
+        local homeseen=0
+        while [ ".$dir" != ./ ]; do
+            if [ -f "$dir/.bash_bookmark" ]; then
+                if [ ".$rcfiles" = . ]; then
+                    rcfiles="$dir/.bash_bookmark"
+                else
+                    rcfiles="$rcfiles $dir/.bash_bookmark"
+                fi
+                if [ ".$dir" = ".$homedir" ]; then
+                    homeseen=1
+                fi
+            fi
+            dir=`cd $dir/..; pwd`
+        done
+        if [ ".$homeseen" = .0 -a -f "$HOME/.bash_bookmark" ]; then
+            if [ ".$rcfiles" = . ]; then
+                rcfiles="$HOME/.bash_bookmark"
+            else
+                rcfiles="$rcfiles $HOME/.bash_bookmark"
+            fi
+        fi
+        echo "$rcfiles"
+    }
+
+    #   the improved history functionality
+    __fzf_history () {
+        __fzf_prolog
+        history -a
+        local cmd=`history | sort -rn | sed -e 1d | cut -c29- | \
+            fzf --no-sort --no-mouse --reverse --height=5 --prompt="\$ " --color=bw --no-bold \
+                --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e`
+        __fzf_epilog "$cmd"
+    }
+
+    #   the additional bookmarking functionality
+    __fzf_bookmark () {
+        __fzf_prolog
+        local rcfiles=`__fzf_rcfiles`
+        if [ ".$rcfiles" != . ]; then
+            cmd=`cat $rcfiles | \
+                sed -e '/^ *#.*/d' -e '/^ *$/d' | \
+                fzf --no-sort --no-mouse --reverse --height=5 --prompt='$ ' --color=bw --no-bold \
+                    --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e`
+            __fzf_epilog "$cmd"
+        else
+            echo "bash: ERROR: no .bash_bookmark in current, parent(s) and home directory found"
+        fi
+    }
+
+    #   processing prolog
+    __fzf_epilog () {
+        OIFS="$IFS"; IFS="
+    "
+        set -- $1
+        IFS="$OIFS"
+        if [ $# -eq 1 ]; then
+            key="return"
+            cmd="$1"
+        else
+            key="$1"
+            cmd="$2"
+        fi
+        if [ ".$key" = . ]; then
+            echo -n "[1A"
+            history -s
+            history -a
+        elif [ ".$key" = .ctrl-e ]; then
+            read -e -p "\$ " -i "$cmd" cmd
+            history -s $cmd
+            history -a
+            eval "$cmd"
+        else
+            history -s $cmd
+            history -a
+            echo "\$ $cmd"
+            eval "$cmd"
+        fi
+    }
+
+    #   override Bash history search (CTRL-R) with improved history functionality
+    bind '"\C-r": "\C-a\C-k __fzf_history\C-j"'
+
+    #   provide additional Bash bookmarking functionality (CTRL-B)
+    bind '"\C-b": "\C-a\C-k __fzf_bookmark\C-j"'
+fi
+
