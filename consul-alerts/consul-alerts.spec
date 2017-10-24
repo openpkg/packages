@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_alerts_base 0.5.0
-%define       V_consul_alerts_snap 20171020
+%define       V_consul_alerts_snap 20171024
 
 #   package information
 Name:         consul-alerts
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_consul_alerts_base}.%{V_consul_alerts_snap}
-Release:      20171020
+Release:      20171024
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-alerts-%{V_consul_alerts_snap}.tar.xz
