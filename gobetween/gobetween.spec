@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.5.0
-%define       V_dist  20171022
+%define       V_dist  20171024
 
 #   package information
 Name:         gobetween
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20171022
+Release:      20171024
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gobetween/gobetween-%{V_dist}.tar.xz
