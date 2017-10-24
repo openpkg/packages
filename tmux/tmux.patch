@@ -1,7 +1,7 @@
 Index: arguments.c
---- arguments.c.orig	2017-04-19 14:49:29.000000000 +0200
-+++ arguments.c	2017-04-20 18:59:49.772592000 +0200
-@@ -66,7 +66,9 @@
+--- arguments.c.orig	2017-08-24 08:52:01.000000000 +0200
++++ arguments.c	2017-10-24 20:49:11.767579000 +0200
+@@ -65,7 +65,9 @@
  
  	args = xcalloc(1, sizeof *args);
  
@@ -12,9 +12,9 @@ Index: arguments.c
  
  	while ((opt = getopt(argc, argv, template)) != -1) {
 Index: compat.h
---- compat.h.orig	2017-04-19 14:50:52.000000000 +0200
-+++ compat.h	2017-04-20 18:59:49.772763000 +0200
-@@ -220,6 +220,22 @@
+--- compat.h.orig	2017-09-10 10:03:16.000000000 +0200
++++ compat.h	2017-10-24 20:49:11.767754000 +0200
+@@ -221,6 +221,22 @@
  int		 getdtablecount(void);
  #endif
  
@@ -38,8 +38,8 @@ Index: compat.h
  /* closefrom.c */
  void		 closefrom(int);
 Index: osdep-freebsd.c
---- osdep-freebsd.c.orig	2017-04-19 14:49:29.000000000 +0200
-+++ osdep-freebsd.c	2017-04-20 18:59:49.772907000 +0200
+--- osdep-freebsd.c.orig	2017-06-02 21:29:34.000000000 +0200
++++ osdep-freebsd.c	2017-10-24 20:49:11.767887000 +0200
 @@ -29,7 +29,9 @@
  #include <stdlib.h>
  #include <string.h>
@@ -67,9 +67,9 @@ Index: osdep-freebsd.c
  }
  
 Index: tmux.1
---- tmux.1.orig	2017-04-20 12:29:06.000000000 +0200
-+++ tmux.1	2017-04-20 18:59:49.773684000 +0200
-@@ -519,7 +519,7 @@
+--- tmux.1.orig	2017-09-11 11:08:16.000000000 +0200
++++ tmux.1	2017-10-24 20:50:51.252537000 +0200
+@@ -534,7 +534,7 @@
  .Ql -
  may be followed by an offset, for example:
  .Bd -literal -offset indent
@@ -78,7 +78,7 @@ Index: tmux.1
  .Ed
  .Pp
  In addition,
-@@ -636,13 +636,13 @@
+@@ -651,13 +651,13 @@
  .Nm
  commands include:
  .Bd -literal -offset indent
@@ -96,7 +96,7 @@ Index: tmux.1
  
  bind-key R source-file ~/.tmux.conf \e; \e
  	display-message "source-file done"
-@@ -651,11 +651,11 @@
+@@ -666,11 +666,11 @@
  Or from
  .Xr sh 1 :
  .Bd -literal -offset indent
@@ -111,43 +111,34 @@ Index: tmux.1
  .Ed
  .Sh CLIENTS AND SESSIONS
  The
-@@ -1358,7 +1358,7 @@
+@@ -1397,7 +1397,7 @@
  and the result executed as a command.
  If
  .Ar template
 -is not given, "detach-client -t '%%'" is used.
 +is not given, "detach-client \-t '%%'" is used.
- For the meaning of the
- .Fl F
- flag, see the
-@@ -1380,7 +1380,7 @@
+ .Pp
+ .Fl O
+ specifies the initial sort order: one of
+@@ -1457,7 +1457,7 @@
  and the result executed as a command.
  If
  .Ar template
 -is not given, "switch-client -t '%%'" is used.
 +is not given, "switch-client \-t '%%'" is used.
- For the meaning of the
- .Fl F
- flag, see the
-@@ -1427,7 +1427,7 @@
- Note that
- .Ql %%
- can be used and will be replaced with the session name.
--The default option if not specified is "switch-client -t '%%'".
-+The default option if not specified is "switch-client \-t '%%'".
- If
- .Fl c
- is given, will override the default window command.
-@@ -1467,7 +1467,7 @@
- and the result executed as a command.
- If
+ .Pp
+ .Fl O
+ specifies the initial sort order: one of
+@@ -1508,7 +1508,7 @@
+ substituted by the pane ID.
+ The default
  .Ar template
--is not given, "select-window -t '%%'" is used.
-+is not given, "select-window \-t '%%'" is used.
- For the meaning of the
- .Fl F
- flag, see the
-@@ -1802,7 +1802,7 @@
+-is "select-pane -t '%%'".
++is "select-pane \-t '%%'".
+ .It Xo Ic find-window
+ .Op Fl CNT
+ .Op Fl t Ar target-pane
+@@ -1804,7 +1804,7 @@
  option only opens a new pipe if no previous pipe exists, allowing a pipe to
  be toggled with a single key, for example:
  .Bd -literal -offset indent
@@ -156,7 +147,16 @@ Index: tmux.1
  .Ed
  .It Xo Ic previous-layout
  .Op Fl t Ar target-window
-@@ -2327,8 +2327,8 @@
+@@ -1982,7 +1982,7 @@
+ sets the style for a single pane.
+ For example, to set the pane 1 background to red:
+ .Bd -literal -offset indent
+-select-pane -t:.1 -P 'bg=red'
++select-pane \-t:.1 -P 'bg=red'
+ .Ed
+ .Pp
+ .Fl g
+@@ -2339,8 +2339,8 @@
  and be set to any string.
  For example:
  .Bd -literal -offset indent
@@ -167,7 +167,7 @@ Index: tmux.1
  abc123
  .Ed
  .Pp
-@@ -2811,7 +2811,7 @@
+@@ -2861,7 +2861,7 @@
  Examples are:
  .Bd -literal -offset indent
  #(sysctl vm.loadavg)
@@ -176,7 +176,7 @@ Index: tmux.1
  .Ed
  .Pp
  The default is
-@@ -2975,7 +2975,7 @@
+@@ -3044,7 +3044,7 @@
  or with a terminal escape sequence.
  It may be switched off globally with:
  .Bd -literal -offset indent
@@ -185,16 +185,16 @@ Index: tmux.1
  .Ed
  .Pp
  .It Ic automatic-rename-format Ar format
-@@ -3973,7 +3973,7 @@
+@@ -4112,7 +4112,7 @@
  and the result executed as a command.
  If
  .Ar template
 -is not given, "paste-buffer -b '%%'" is used.
 +is not given, "paste-buffer \-b '%%'" is used.
- For the meaning of the
- .Fl F
- flag, see the
-@@ -4358,22 +4358,22 @@
+ .Pp
+ .Fl O
+ specifies the initial sort order: one of
+@@ -4526,22 +4526,22 @@
  .Pp
  Changing the default prefix key:
  .Bd -literal -offset indent
