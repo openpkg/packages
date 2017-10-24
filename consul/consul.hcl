@@ -14,6 +14,7 @@ bootstrap_expect     = 1
 start_join           = [ "127.0.0.1" ]
 leave_on_terminate   = true
 rejoin_after_leave   = true
+raft_protocol        = 3
 
 ports = {
     server           = 8300
