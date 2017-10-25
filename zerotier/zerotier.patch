@@ -1,0 +1,78 @@
+Index: make-bsd.mk
+--- make-bsd.mk.orig	2017-04-24 20:41:23.000000000 +0200
++++ make-bsd.mk	2017-10-25 22:41:30.812045000 +0200
+@@ -22,10 +22,10 @@
+ 	# C25519 in particular is almost UNUSABLE in heavy testing without it.
+ node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
+ else
+-	CFLAGS?=-O3 -fstack-protector
+-	CFLAGS+=-Wall -fPIE -fvisibility=hidden -fstack-protector -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	CFLAGS?=-O2
++	CFLAGS+=-fPIE -fvisibility=hidden -pthread $(INCLUDES) -DNDEBUG $(DEFS)
+ 	LDFLAGS+=-pie -Wl,-z,relro,-z,now
+-	STRIP=strip --strip-all
++	STRIP=true
+ endif
+ 
+ # Determine system build architecture from compiler target
+Index: make-linux.mk
+--- make-linux.mk.orig	2017-04-24 20:41:23.000000000 +0200
++++ make-linux.mk	2017-10-25 22:41:30.812186000 +0200
+@@ -63,10 +63,10 @@
+ 	# C25519 in particular is almost UNUSABLE in -O0 even on a 3ghz box!
+ node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
+ else
+-	CFLAGS?=-O3 -fstack-protector
+-	override CFLAGS+=-Wall -fPIE -pthread $(INCLUDES) -DNDEBUG $(DEFS)
+-	CXXFLAGS?=-O3 -fstack-protector
+-	override CXXFLAGS+=-Wall -Wno-unused-result -Wreorder -fPIE -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	CFLAGS?=-O2
++	override CFLAGS+=-fPIE -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	CXXFLAGS?=-O2
++	override CXXFLAGS+=-fPIE -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
+ 	override LDFLAGS+=-pie -Wl,-z,relro,-z,now
+ 	STRIP?=strip
+ 	STRIP+=--strip-all
+Index: osdep/OSUtils.cpp
+--- osdep/OSUtils.cpp.orig	2017-04-24 20:41:23.000000000 +0200
++++ osdep/OSUtils.cpp	2017-10-25 22:43:33.783403000 +0200
+@@ -355,38 +355,7 @@
+ 
+ std::string OSUtils::platformDefaultHomePath()
+ {
+-#ifdef __UNIX_LIKE__
+-
+-#ifdef __APPLE__
+-	// /Library/... on Apple
+-	return std::string("/Library/Application Support/ZeroTier/One");
+-#else
+-
+-#ifdef __BSD__
+-	// BSD likes /var/db instead of /var/lib
+-	return std::string("/var/db/zerotier-one");
+-#else
+-	// Use /var/lib for Linux and other *nix
+-	return std::string("/var/lib/zerotier-one");
+-#endif
+-
+-#endif
+-
+-#else // not __UNIX_LIKE__
+-
+-#ifdef __WINDOWS__
+-	// Look up app data folder on Windows, e.g. C:\ProgramData\...
+-	char buf[16384];
+-	if (SUCCEEDED(SHGetFolderPathA(NULL,CSIDL_COMMON_APPDATA,NULL,0,buf)))
+-		return (std::string(buf) + "\\ZeroTier\\One");
+-	else return std::string("C:\\ZeroTier\\One");
+-#else
+-
+-	return (std::string(ZT_PATH_SEPARATOR_S) + "ZeroTier" + ZT_PATH_SEPARATOR_S + "One"); // UNKNOWN PLATFORM
+-
+-#endif
+-
+-#endif // __UNIX_LIKE__ or not...
++	return std::string("@l_prefix@/var/zerotier/db");
+ }
+ 
+ // Inline these massive JSON operations in one place only to reduce binary footprint and compile time
