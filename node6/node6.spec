@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  6.11.4
-%define       V_dist  6.11.4
+%define       V_opkg  6.11.5
+%define       V_dist  6.11.5
 
 #   package information
 Name:         node6
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20171004
+Release:      20171025
 
 #   package options
 %option       with_icu   no
