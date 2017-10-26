@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      1.19.1
-Release:      20170212
+Version:      1.19.2
+Release:      20171026
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
