@@ -22,21 +22,21 @@
 ##
 
 #   package version
-%define       V_opkg  20171018
-%define       V_dist  20171018
+%define       V_opkg  1.2.0
+%define       V_dist  20171026
 
 #   package information
 Name:         cfssl
 Summary:      CloudFlare PKI Toolkit
-URL:          https://github.com/cloudflare/cfssl
+URL:          https://cfssl.org/
 Vendor:       CloudFlare
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      %{V_opkg}
-Release:      20171018
+Version:      %{V_opkg}.%{V_dist}
+Release:      20171026
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.xz
@@ -57,8 +57,13 @@ PreReq:       libtool
     bundling SSL/TLS X.509 certificates.
 
 %track
-    prog cfssl = {
-        version   = %{version}
+    prog cfssl:release = {
+        version   = %{V_opkg}
+        url       = https://github.com/cloudflare/cfssl/releases
+        regex     = (__VER__)\.tar\.gz
+    }
+    prog cfssl:snapshot = {
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/cfssl/
         regex     = cfssl-(__VER__)\.tar\.xz
     }
