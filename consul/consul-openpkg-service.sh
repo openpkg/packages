@@ -11,7 +11,7 @@ fi
 
 #   query package status
 package="$1"
-eval `openpkg rc -s "$package" status`
+eval `@l_prefix@/bin/openpkg rc -s "$package" status`
 if [ $? -ne 0 ]; then
     exit 1
 fi
