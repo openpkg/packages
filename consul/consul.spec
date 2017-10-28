@@ -98,7 +98,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin/consul
 
     #   install configuration files
+    key=`src/github.com/hashicorp/consul/bin/consul keygen`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@key@;$key;g" \
         %{SOURCE consul.hcl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/consul/
 
