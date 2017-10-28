@@ -124,6 +124,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, nats-server
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} nats-streaming-server stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/nats-streaming-server/data/* >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/nats-streaming-server/log/*  >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/nats-streaming-server/run/*  >/dev/null 2>&1 || true
     fi
