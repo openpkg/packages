@@ -37,12 +37,13 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
-Release:      20171027
+Release:      20171028
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
 Source1:      rc.consul
-Source3:      consul.hcl
+Source2:      consul.hcl
+Source3:      consul-openpkg-service.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -100,6 +101,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE consul.hcl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/consul/
+
+    #   install utility script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE consul-openpkg-service.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/consul-openpkg-service
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
