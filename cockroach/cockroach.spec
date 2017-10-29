@@ -115,6 +115,7 @@ PreReq:       lzo, zlib
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach \
+        $RPM_BUILD_ROOT%{l_prefix}/share/cockroach \
         $RPM_BUILD_ROOT%{l_prefix}/var/cockroach/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/cockroach/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/cockroach/db
@@ -148,17 +149,13 @@ PreReq:       lzo, zlib
     #   install bash autocomplete script
     %{l_shtool} install -c -m 644 \
         src/github.com/cockroachdb/cockroach/cockroach.bash \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
+        $RPM_BUILD_ROOT%{l_prefix}/share/cockroach/
 
-    #   install HAProxy configuration
+    #   install foreign tool configuration snippets
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE cockroach-haproxy.cfg} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
-
-    #   install Consul configuration
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE cockroach-consul.hcl} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
+        $RPM_BUILD_ROOT%{l_prefix}/share/cockroach/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
