@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20171029
+Release:      20171030
 
 #   package options
 %option       with_cluster  no
@@ -45,10 +45,12 @@ Release:      20171029
 Source0:      http://download.redis.io/releases/redis-%{V_dist}.tar.gz
 Source1:      rc.redis
 Source2:      redis.conf
+Source3:      redis.master.conf
+Source4:      redis.slave.conf
 Patch0:       redis.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, config
+BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_cluster}" == "yes"
 PreReq:       ruby
@@ -111,22 +113,36 @@ PreReq:       redis-libs::with_ruby = yes
 %endif
 
     #   install run-command script
+%if "%{with_cluster}" == "yes"
+    cluster=yes
+%else
+    cluster=no
+%endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@cluster@;$cluster;g" \
         %{SOURCE rc.redis} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install default configuration
+%if "%{with_cluster}" == "yes"
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE redis.master.conf} \
+        %{SOURCE redis.slave.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/redis/
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/redis/db/master \
+        $RPM_BUILD_ROOT%{l_prefix}/var/redis/db/slave
+%else
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE redis.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/redis/
-%if "%{with_cluster}" == "yes"
-    %{l_shtool} subst \
-        -e 's;^#cluster-;cluster-;g' \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/redis/redis.conf
 %endif
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/redis/*' \
+%if "%{with_cluster}" == "yes"
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/redis/*/*' \
+%endif
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/redis/*'
 
 %files -f files
@@ -140,8 +156,8 @@ PreReq:       redis-libs::with_ruby = yes
         ( echo "For setting up the Redis cluster, start Redis on all nodes"
           echo "and then perform the following command:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-trib create \\%{l_nil}"
-          echo "      --replicas 1 <node1>:6379 <node2>:6379 ..."
-          echo "The curret nodes in the Redis cluster can be checked with:"
+          echo "      --replicas <n> <node1>:6379 <node2>:6379 ..."
+          echo "The current nodes in the Redis cluster can be checked with:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-cli cluster nodes"
         ) | %{l_rpmtool} msg -b -t notice
     fi
