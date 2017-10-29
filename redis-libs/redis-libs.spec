@@ -68,6 +68,10 @@ PreReq:       perl
 BuildPreReq:  php, php::with_session = yes
 PreReq:       php, php::with_session = yes
 %endif
+%if "%{with_ruby}" == "yes"
+BuildPreReq:  ruby, ruby-gems
+PreReq:       ruby, ruby-gems
+%endif
 
 %description
     This is a set of Redis client libraries for the programming
