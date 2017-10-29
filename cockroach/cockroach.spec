@@ -46,6 +46,7 @@ Source3:      cockroach-psql.sh
 Source4:      cockroach-cert.sh
 Source5:      cockroach-user.sh
 Source6:      cockroach-haproxy.cfg
+Source7:      cockroach-consul.hcl
 Patch0:       cockroach.patch
 
 #   build information
@@ -146,9 +147,14 @@ PreReq:       lzo, zlib
         src/github.com/cockroachdb/cockroach/cockroach.bash \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
 
-    #   install haproxy configuration
-    %{l_shtool} install -c -m 644 \
+    #   install HAProxy configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE cockroach-haproxy.cfg} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
+
+    #   install Consul configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE cockroach-consul.hcl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
 
     #   install run-command script
