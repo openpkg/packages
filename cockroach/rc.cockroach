@@ -49,9 +49,16 @@
     rcService cockroach enable yes || exit 0
     rcService cockroach active no  && exit 0
     @l_prefix@/bin/cockroach quit
-    sleep 2
+    sleep 4
     cockroach_signal TERM
-    sleep 2
+    i=0
+    while [ $i -lt 10 ]; do
+        sleep 1
+        if ! cockroach_signal 0; then
+            break
+        fi
+        i=`expr $i + 1`
+    done
     rm -f $cockroach_pidfile >/dev/null 2>&1 || true
 
 %restart -u @l_rusr@
