@@ -38,6 +38,9 @@ License:      BSD
 Version:      %{V_opkg}
 Release:      20171029
 
+#   package options
+%option       with_cluster  no
+
 #   list of sources
 Source0:      http://download.redis.io/releases/redis-%{V_dist}.tar.gz
 Source1:      rc.redis
@@ -47,6 +50,11 @@ Patch0:       redis.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, config
 PreReq:       OpenPKG, openpkg >= 20160101
+%if "%{with_cluster}" == "yes"
+PreReq:       ruby
+PreReq:       redis-libs
+PreReq:       redis-libs::with_ruby = yes
+%endif
 
 %description
     Redis is an advanced key-value store. It is similar to memcached
@@ -96,6 +104,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
         src/redis-check-aof \
         src/redis-check-rdb \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+%if "%{with_cluster}" == "yes"
+    %{l_shtool} install -c -m 755 \
+        -e 's;/usr/bin/env ruby;%{l_prefix}/bin/ruby;g' \
+        src/redis-trib.rb $RPM_BUILD_ROOT%{l_prefix}/bin/redis-trib
+%endif
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
