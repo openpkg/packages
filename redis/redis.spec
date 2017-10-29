@@ -153,11 +153,14 @@ PreReq:       redis-libs::with_ruby = yes
 %if "%{with_cluster}" == "yes"
     if [ $1 -eq 1 ]; then
         #   display information about next steps
-        ( echo "For setting up the Redis cluster, start Redis on all nodes"
-          echo "and then perform the following command:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-trib create \\%{l_nil}"
-          echo "      --replicas <n> <node1>:6379 <node2>:6379 ..."
-          echo "The current nodes in the Redis cluster can be checked with:"
+        ( echo "For setting up the Redis cluster of N machines (N >= 3),"
+          echo "start Redis on all nodes and then perform the following command"
+          echo "one of the nodes:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-trib create\\%{l_nil}"
+          echo "      --replicas 1 \\%{l_nil}"
+          echo "      <node1>:6379 <node2>:6379 ... <nodeN>:6379 \\%{l_nil}"
+          echo "      <node2>:3680 ... <nodeN>:3680 <node1>:3680"
+          echo "The current nodes in the Redis cluster can then be checked with:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-cli cluster nodes"
         ) | %{l_rpmtool} msg -b -t notice
     fi
