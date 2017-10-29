@@ -52,7 +52,7 @@
     sleep 4
     cockroach_signal TERM
     i=0
-    while [ $i -lt 10 ]; do
+    while [ $i -lt 30 ]; do
         sleep 1
         if ! cockroach_signal 0; then
             break
