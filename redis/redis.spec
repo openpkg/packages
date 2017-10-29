@@ -141,6 +141,8 @@ PreReq:       redis-libs::with_ruby = yes
           echo "and then perform the following command:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-trib create \\%{l_nil}"
           echo "      --replicas 1 <node1>:6379 <node2>:6379 ..."
+          echo "The curret nodes in the Redis cluster can be checked with:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-cli cluster nodes"
         ) | %{l_rpmtool} msg -b -t notice
     fi
 %endif
