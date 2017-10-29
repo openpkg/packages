@@ -41,16 +41,12 @@
         cmd="$cmd --store=path=$cockroach_datdir,attrs=ssd"
         cmd="$cmd --certs-dir=$cockroach_cfgdir"
         cmd="$cmd --log-dir=$cockroach_logdir"
-        tmpfile=`rcTmp -f -n flags`
-        cat $cockroach_cfgfile | \
-        sed \
-            -e '/^[[:space:]]*#.*/d' \
-            -e '/^[[:space:]]*$/d' \
-            -e 's/^\([[:space:]]*\)\([a-zA-Z]\)/\1--\2/' | \
-        sed \
-            -e ':a; $!N; s/\n/ /; ta' \
-            -e 's;  *; ;g' >$tmpfile
-        cmd="$cmd `cat $tmpfile`"
+        cmd="$cmd `cat $cockroach_cfgfile | \
+            sed -e '/^[[:space:]]*#.*/d' \
+                -e '/^[[:space:]]*$/d' \
+                -e 's/^\([[:space:]]*\)\([a-zA-Z]\)/\1--\2/' | \
+            sed -e ':a; $!N; s/\n/ /; ta' \
+                -e 's;  *; ;g'`"
         cmd="$cmd $cockroach_flags"
         cmd="$cmd </dev/null >>$cockroach_logfile 2>&1 &"
         eval "$cmd"
