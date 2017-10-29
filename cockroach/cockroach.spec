@@ -45,8 +45,9 @@ Source2:      cockroach-sql.sh
 Source3:      cockroach-psql.sh
 Source4:      cockroach-cert.sh
 Source5:      cockroach-user.sh
-Source6:      cockroach-haproxy.cfg
-Source7:      cockroach-consul.hcl
+Source6:      cockroach-init.sh
+Source7:      cockroach-haproxy.cfg
+Source8:      cockroach-consul.hcl
 Patch0:       cockroach.patch
 
 #   build information
@@ -136,6 +137,9 @@ PreReq:       lzo, zlib
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cockroach-user.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-user
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE cockroach-init.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-init
 
     #   install manual pages
     %{l_shtool} install -c -m 644 \
@@ -219,6 +223,14 @@ PreReq:       lzo, zlib
           echo "    postgresql://<username>@<ipaddress>:26257/<database>?sslmode=require&%{l_nil}"
           echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/client.root.crt&%{l_nil}"
           echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/client.root.key"
+          echo ""
+          echo "For cluster usage, configure each(!) node with:"
+          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/rc.conf"
+          echo "    | cockroach_flags=\"--host=<ipaddress> --port=26257"
+          echo "    | --http-host=<ipaddress> --http-port=8080"
+          echo "    | --advertise-host=<ipaddress> --join=<otherip1>,<otherip2>\""
+          echo "Then initialize the cluster on one(!) of the machines with:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-init <ipaddress>"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
