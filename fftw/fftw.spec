@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      3.3.6
-Release:      20170116
+Version:      3.3.7
+Release:      20171029
 
 #   list of sources
 Source0:      http://www.fftw.org/fftw-%{version}.tar.gz
