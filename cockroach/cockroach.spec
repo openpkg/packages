@@ -114,7 +114,7 @@ PreReq:       lzo, zlib
         $RPM_BUILD_ROOT%{l_prefix}/libexec/cockroach \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/certs \
         $RPM_BUILD_ROOT%{l_prefix}/share/cockroach \
         $RPM_BUILD_ROOT%{l_prefix}/var/cockroach/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/cockroach/run \
@@ -164,8 +164,8 @@ PreReq:       lzo, zlib
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/cockroach' \
-        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/cockroach/*' \
+        '%config %{l_prefix}/etc/cockroach/cockroach.conf' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/cockroach/certs' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/cockroach/*'
 
 %files -f files

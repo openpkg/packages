@@ -16,23 +16,23 @@ if [ ".$cmd" = .ca ]; then
         usage
     fi
     echo "++ generating CA certificate/key pair"
-    echo "-- generating: @l_prefix@/etc/cockroach/ca.crt"
-    echo "-- generating: @l_prefix@/etc/cockroach/ca.key"
+    echo "-- generating: @l_prefix@/etc/cockroach/certs/ca.crt"
+    echo "-- generating: @l_prefix@/etc/cockroach/certs/ca.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-ca \
-            --certs-dir=@l_prefix@/etc/cockroach \
-            --ca-key=@l_prefix@/etc/cockroach/ca.key"
+            --certs-dir=@l_prefix@/etc/cockroach/certs \
+            --ca-key=@l_prefix@/etc/cockroach/certs/ca.key"
 elif [ ".$cmd" = .server ]; then
     if [ $# -lt 1 ]; then
         usage
     fi
     echo "++ generating server certificate/key pair"
-    echo "-- generating: @l_prefix@/etc/cockroach/node.crt"
-    echo "-- generating: @l_prefix@/etc/cockroach/node.key"
+    echo "-- generating: @l_prefix@/etc/cockroach/certs/node.crt"
+    echo "-- generating: @l_prefix@/etc/cockroach/certs/node.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-node \
-            --certs-dir=@l_prefix@/etc/cockroach \
-            --ca-key=@l_prefix@/etc/cockroach/ca.key \
+            --certs-dir=@l_prefix@/etc/cockroach/certs \
+            --ca-key=@l_prefix@/etc/cockroach/certs/ca.key \
             $*"
 elif [ ".$cmd" = .client ]; then
     if [ $# -lt 1 ]; then
@@ -41,12 +41,12 @@ elif [ ".$cmd" = .client ]; then
     username="$1"
     shift
     echo "++ generating client certificate/key pair"
-    echo "-- generating: @l_prefix@/etc/cockroach/client.$username.crt"
-    echo "-- generating: @l_prefix@/etc/cockroach/client.$username.key"
+    echo "-- generating: @l_prefix@/etc/cockroach/certs/client.$username.crt"
+    echo "-- generating: @l_prefix@/etc/cockroach/certs/client.$username.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-client \
-            --certs-dir=@l_prefix@/etc/cockroach \
-            --ca-key=@l_prefix@/etc/cockroach/ca.key \
+            --certs-dir=@l_prefix@/etc/cockroach/certs \
+            --ca-key=@l_prefix@/etc/cockroach/certs/ca.key \
             $username $*"
 fi
 

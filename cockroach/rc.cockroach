@@ -14,8 +14,6 @@
 
 %common
     cockroach_cfgfile="@l_prefix@/etc/cockroach/cockroach.conf"
-    cockroach_cfgdir="@l_prefix@/etc/cockroach"
-    cockroach_datdir="@l_prefix@/var/cockroach/db"
     cockroach_logdir="@l_prefix@/var/cockroach/log"
     cockroach_pidfile="@l_prefix@/var/cockroach/run/cockroach.pid"
     cockroach_logfile="@l_prefix@/var/cockroach/log/cockroach.log"
@@ -38,8 +36,6 @@
     (   GOMAXPROCS=32
         export GOMAXPROCS
         cmd="nohup @l_prefix@/bin/cockroach start"
-        cmd="$cmd --store=path=$cockroach_datdir,attrs=ssd"
-        cmd="$cmd --certs-dir=$cockroach_cfgdir"
         cmd="$cmd --log-dir=$cockroach_logdir"
         cmd="$cmd `cat $cockroach_cfgfile | \
             sed -e '/^[[:space:]]*#.*/d' \
