@@ -117,6 +117,11 @@ PreReq:       redis-libs::with_ruby = yes
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE redis.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/redis/
+%if "%{with_cluster}" == "yes"
+    %{l_shtool} subst \
+        -e 's;^#cluster-;cluster-;g' \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/redis/redis.conf
+%endif
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -129,16 +134,26 @@ PreReq:       redis-libs::with_ruby = yes
 %clean
 
 %post
-    #   after upgrade, restart service
+%if "%{with_cluster}" == "yes"
+    if [ $1 -eq 1 ]; then
+        #   display information about next steps
+        ( echo "For setting up the Redis cluster, start Redis on all nodes"
+          echo "and then perform the following command:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-trib create \\%{l_nil}"
+          echo "      --replicas 1 <node1>:6379 <node2>:6379 ..."
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+%endif
     if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
         eval `%{l_rc} redis status 2>/dev/null`
         [ ".$redis_active" = .yes ] && %{l_rc} redis restart
     fi
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
         %{l_rc} redis stop 2>/dev/null
         rm -f  $RPM_INSTALL_PREFIX/var/redis/run/* >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/redis/log/* >/dev/null 2>&1 || true
