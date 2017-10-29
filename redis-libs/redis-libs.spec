@@ -28,6 +28,7 @@
 %define       V_perl_redis_hiredis 0.11.0
 %define       V_predis             1.1.1
 %define       V_phpredis           3.1.4
+%define       V_rubyredis          4.0.1
 
 #   package information
 Name:         redis-libs
@@ -40,11 +41,12 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20170927
+Release:      20171029
 
 #   package options
 %option       with_perl   no
 %option       with_php    no
+%option       with_ruby   no
 
 #   list of sources
 Source0:      https://github.com/redis/hiredis/archive/v%{V_hiredis_tgz}.tar.gz
@@ -52,6 +54,7 @@ Source1:      http://www.cpan.org/authors/id/D/DA/DAMS/Redis-%{V_perl_redis}.tar
 Source2:      http://www.cpan.org/authors/id/N/NE/NEOPHENIX/Redis-hiredis-%{V_perl_redis_hiredis}.tar.gz
 Source3:      http://github.com/nrk/predis/archive/v%{V_predis}.tar.gz
 Source4:      https://github.com/phpredis/phpredis/archive/%{V_phpredis}.tar.gz
+Source5:      https://rubygems.org/downloads/redis-%{V_rubyredis}.gem
 Patch0:       redis-libs.patch
 
 #   build information
@@ -95,6 +98,11 @@ PreReq:       php, php::with_session = yes
         version   = %{V_phpredis}
         url       = https://github.com/phpredis/phpredis/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog redis-libs:rubyredis = {
+        version   = %{V_rubyredis}
+        url       = https://github.com/redis/redis-rb/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
@@ -168,6 +176,9 @@ PreReq:       php, php::with_session = yes
     %{l_shtool} install -c -m 755 \
         phpredis-%{V_phpredis}/.libs/redis.so \
         $RPM_BUILD_ROOT%{l_prefix}/lib/redis/phpredis.so
+%endif
+%if "%{with_ruby}" == "yes"
+    gem install --build-root $RPM_BUILD_ROOT %{SOURCE redis-%{V_rubyredis}.gem}
 %endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
