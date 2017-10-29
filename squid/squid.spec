@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20170901
+Release:      20171029
 
 #   package options
 %option       with_fsl        yes
@@ -53,6 +53,7 @@ Release:      20170901
 Source0:      http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/squid-%{V_maj}.%{V_min}.%{V_rev}.tar.gz
 Source1:      rc.squid
 Source2:      fsl.squid
+Source3:      squid.conf
 Patch0:       squid.patch
 
 #   build information
@@ -181,13 +182,17 @@ BuildPreReq:  libecap
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/squid \
-        $RPM_BUILD_ROOT%{l_prefix}/var/squid/logs \
+        $RPM_BUILD_ROOT%{l_prefix}/var/squid/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/squid/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/squid/cache
 
     #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   strip down installation
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/squid/cache/squid
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/squid/run/squid
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/squid/logs
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/Run*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/RunCache
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/squid/*.default
@@ -198,6 +203,11 @@ BuildPreReq:  libecap
     #   move cache manager CGI to correct location
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/squid/cachemgr.cgi \
         $RPM_BUILD_ROOT%{l_prefix}/cgi/cachemgr.cgi
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE squid.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/squid/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -233,19 +243,20 @@ BuildPreReq:  libecap
     if [ $1 -eq 1 ]; then
         #   initialize cache directory structure
         $RPM_INSTALL_PREFIX/sbin/squid -z >/dev/null 2>&1
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} squid status 2>/dev/null`
+        [ ".$squid_active" = .yes ] && %{l_rc} squid restart
     fi
-
-    #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} squid status 2>/dev/null`
-    [ ".$squid_active" = .yes ] && %{l_rc} squid restart
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} squid stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/squid/cache/[0-9ABCDEF][0-9ABCDEF] >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/squid/logs/* >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} squid stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/squid/cache/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/squid/run/*   >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/squid/log/*   >/dev/null 2>&1 || true
+    fi
     exit 0
 

@@ -23,7 +23,7 @@
 %start -u @l_susr@
     rcService squid enable yes || exit 0
     rcService squid active yes && exit 0
-    @l_prefix@/sbin/squid -D -s
+    @l_prefix@/sbin/squid -s
     sleep 2
 
 %stop -u @l_susr@
@@ -57,5 +57,5 @@
         -z ${squid_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${squid_log_prolog}" \
         -E "${squid_log_epilog}; rc squid reload" \
-        @l_prefix@/var/squid/logs/squid.log
+        @l_prefix@/var/squid/log/squid.log
 
