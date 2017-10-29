@@ -1,12 +1,11 @@
 #!/bin/sh
 
-if [ $# -lt 3 ]; then
-    echo "USAGE: cockroach-psql <username> <hostname> <database> [...]" 1>&2
+if [ $# -lt 2 ]; then
+    echo "USAGE: cockroach-psql <username> <database> [...]" 1>&2
     exit 1
 fi
 
 username="$1"; shift
-hostname="$1"; shift
 database="$1"; shift
 
 if [ ! -f @l_prefix@/etc/cockroach/client.$username.crt -o ! -f @l_prefix@/etc/cockroach/client.$username.key ]; then
@@ -19,8 +18,11 @@ if [ ! -x @l_prefix@/bin/psql ]; then
     exit 1
 fi
 
+host="`grep '^host=' @l_prefix@/etc/cockroach/cockroach.conf | sed -e 's;^[^=]*=;;'`"
+port="`grep '^port=' @l_prefix@/etc/cockroach/cockroach.conf | sed -e 's;^[^=]*=;;'`"
+
 exec @l_prefix@/bin/psql \
-    "user=$username host=$hostname port=26257 dbname=$database sslmode=require \
+    "host=$host port=$port user=$username dbname=$database sslmode=require \
     sslcert=@l_prefix@/etc/cockroach/client.$username.crt \
     sslkey=@l_prefix@/etc/cockroach/client.$username.key" \
     ${1+"$@"}

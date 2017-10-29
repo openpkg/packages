@@ -41,13 +41,12 @@ Release:      20171029
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach-%{V_cockroach_snap}.tar.xz
 Source1:      rc.cockroach
-Source2:      cockroach-sql.sh
+Source2:      cockroach.sh
 Source3:      cockroach-psql.sh
 Source4:      cockroach-cert.sh
-Source5:      cockroach-user.sh
-Source6:      cockroach-init.sh
-Source7:      cockroach-haproxy.cfg
-Source8:      cockroach-consul.hcl
+Source5:      cockroach-haproxy.cfg
+Source6:      cockroach-consul.hcl
+Source7:      cockroach.conf
 Patch0:       cockroach.patch
 
 #   build information
@@ -112,6 +111,7 @@ PreReq:       lzo, zlib
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/cockroach \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach \
@@ -122,29 +122,28 @@ PreReq:       lzo, zlib
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/cockroachdb/cockroach/cockroach \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/cockroach/cockroach
 
     #   install wrapper scripts
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE cockroach-sql.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-sql
+        %{SOURCE cockroach.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cockroach-psql.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-psql
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cockroach-cert.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-cert
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE cockroach-user.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-user
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE cockroach-init.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/cockroach-init
 
     #   install manual pages
     %{l_shtool} install -c -m 644 \
         src/github.com/cockroachdb/cockroach/man/man1/*.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+
+    #   install server configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE cockroach.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/cockroach/
 
     #   install bash autocomplete script
     %{l_shtool} install -c -m 644 \
@@ -189,48 +188,52 @@ PreReq:       lzo, zlib
           echo "certificate/key pairs. You can start CockroachDB and connect"
           echo "to it on \"localhost\" with database user \"root\":"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach start"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql root 127.0.0.1 system"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach sql \\%{l_nil}"
+          echo "      [--user=root] [--host=127.0.0.1] [--database=system]"
           echo ""
           echo "For production use, you can reconfigure it to listen on external"
           echo "IP address. But for this the server certificate has to be regenerated:"
-          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/rc.conf"
-          echo "    | cockroach_flags=\"--host=<ipaddress> --port=26257"
-          echo "    | --http-host=<ipaddress> --http-port=8080\""
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach stop"
+          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/cockroach/cockroach.conf"
+          echo "    | host=<ipaddress>"
+          echo "    | http-host=<ipaddress>"
           echo "    \$ rm -f $RPM_INSTALL_PREFIX/etc/cockroach/node.{crt,key}"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert server <hostname> <ipaddress> [...]"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach stop start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach stop"
           echo "Then you have to connect through the external IP address from now on:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql root <ipaddress> system"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach sql [--host=<ipaddress>]"
           echo ""
           echo "For production use, you usually also want to establish a non-privileged"
           echo "user with a dedicated database:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert client <username>"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-user root set <username> --password"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach user set <username> --password"
           echo "    | Enter password:   <password>"
           echo "    | Confirm password: <password>"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql root <ipaddress> system"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach sql"
           echo "    | CREATE DATABASE <database>;"
           echo "    | GRANT ALL ON DATABASE <database> TO <username>;"
           echo "    | \\q"
           echo "After this, user <username> can connect with the CockroachDB CLI:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-sql <username> <ipaddress> <database>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach sql --user=<username> --database=<database>"
           echo "Alternatively, you can also use the more convenient PostgreSQL psql(1) CLI:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-psql <username> <ipaddress> <database>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-psql <username> <database>"
           echo ""
           echo "The CockroachDB admin interface you can reach under URL:"
           echo "    https://<ipaddress>:8080/"
+          echo ""
           echo "CockroachDB uses the PostgreSQL protocol. The connection string is:"
           echo "    postgresql://<username>@<ipaddress>:26257/<database>?sslmode=require&%{l_nil}"
           echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/client.root.crt&%{l_nil}"
           echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/client.root.key"
           echo ""
           echo "For cluster usage, configure each(!) node with:"
-          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/rc.conf"
-          echo "    | cockroach_flags=\"--host=<ipaddress> --port=26257"
-          echo "    | --http-host=<ipaddress> --http-port=8080"
-          echo "    | --advertise-host=<ipaddress> --join=<otherip1>,<otherip2>\""
+          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/cockroach/cockroach.conf"
+          echo "    | advertise-host=<ipaddress>"
+          echo "    | join=<otherip1>,<otherip2>"
           echo "Then initialize the cluster on one(!) of the machines with:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-init <ipaddress>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach init"
+          echo "Finally, check the current cluster nodes with:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach node status"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service

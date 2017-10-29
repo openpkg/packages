@@ -5,7 +5,7 @@
 
 %config
     cockroach_enable="$openpkg_rc_def"
-    cockroach_flags="--host=127.0.0.1 --port=26257 --http-host=127.0.0.1 --http-port=8080"
+    cockroach_flags=""
     cockroach_log_prolog="true"
     cockroach_log_epilog="true"
     cockroach_log_numfiles="10"
@@ -13,6 +13,7 @@
     cockroach_log_complevel="9"
 
 %common
+    cockroach_cfgfile="@l_prefix@/etc/cockroach/cockroach.conf"
     cockroach_cfgdir="@l_prefix@/etc/cockroach"
     cockroach_datdir="@l_prefix@/var/cockroach/db"
     cockroach_logdir="@l_prefix@/var/cockroach/log"
@@ -36,12 +37,23 @@
     rcService cockroach active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/bin/cockroach start \
-            --store=path=$cockroach_datdir,attrs=ssd \
-            --certs-dir=$cockroach_cfgdir \
-            --log-dir=$cockroach_logdir \
-            $cockroach_flags \
-        </dev/null >>$cockroach_logfile 2>&1 &
+        cmd="nohup @l_prefix@/bin/cockroach start"
+        cmd="$cmd --store=path=$cockroach_datdir,attrs=ssd"
+        cmd="$cmd --certs-dir=$cockroach_cfgdir"
+        cmd="$cmd --log-dir=$cockroach_logdir"
+        tmpfile=`rcTmp -f -n flags`
+        cat $cockroach_cfgfile | \
+        sed \
+            -e '/^[[:space:]]*#.*/d' \
+            -e '/^[[:space:]]*$/d' \
+            -e 's/^\([[:space:]]*\)\([a-zA-Z]\)/\1--\2/' | \
+        sed \
+            -e ':a; $!N; s/\n/ /; ta' \
+            -e 's;  *; ;g' >$tmpfile
+        cmd="$cmd `cat $tmpfile`"
+        cmd="$cmd $cockroach_flags"
+        cmd="$cmd </dev/null >>$cockroach_logfile 2>&1 &"
+        eval "$cmd"
         echo $! >$cockroach_pidfile
     ) >/dev/null 2>&1
 
