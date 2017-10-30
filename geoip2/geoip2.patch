@@ -1,6 +1,6 @@
-Index: geoipupdate-2.4.0/bin/Makefile.in
---- geoipupdate-2.4.0/bin/Makefile.in.orig	2017-05-26 08:36:03.649422000 +0200
-+++ geoipupdate-2.4.0/bin/Makefile.in	2017-05-26 08:36:46.937216000 +0200
+Index: geoipupdate-2.5.0/bin/Makefile.in
+--- geoipupdate-2.5.0/bin/Makefile.in.orig	2017-05-26 08:36:03.649422000 +0200
++++ geoipupdate-2.5.0/bin/Makefile.in	2017-05-26 08:36:46.937216000 +0200
 @@ -501,8 +501,8 @@
  top_build_prefix = @top_build_prefix@
  top_builddir = @top_builddir@
