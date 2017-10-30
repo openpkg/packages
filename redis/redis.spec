@@ -155,13 +155,19 @@ PreReq:       redis-libs::with_ruby = yes
         #   display information about next steps
         ( echo "For setting up the Redis cluster of N machines (N >= 3),"
           echo "start Redis on all nodes and then perform the following command"
-          echo "one of the nodes:"
+          echo "on one of the nodes:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-trib create\\%{l_nil}"
           echo "      --replicas 1 \\%{l_nil}"
           echo "      <node1>:6379 <node2>:6379 ... <nodeN>:6379 \\%{l_nil}"
           echo "      <node2>:3680 ... <nodeN>:3680 <node1>:3680"
           echo "The current nodes in the Redis cluster can then be checked with:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/redis-cli cluster nodes"
+          echo "Notice: on each node, two Redis servers are started: one in master"
+          echo "mode, the other in slave mode. This is because a single Redis"
+          echo "instance can be just in one of the two possible modes per time."
+          echo "With this and the above redis-trib(8) schema you get N servers"
+          echo "which effectively act in a master/master fashion and where 1"
+          echo "server at maximum can break at an time."
         ) | %{l_rpmtool} msg -b -t notice
     fi
 %endif
