@@ -37,13 +37,14 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
-Release:      20171029
+Release:      20171031
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
 Source1:      rc.consul
 Source2:      consul.hcl
 Source3:      consul-openpkg-service.sh
+Source4:      consul-openpkg-service.c
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -75,12 +76,20 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/hashicorp/consul
-    go build \
-        -x \
-        -tags="consul" \
-        -ldflags "-X github.com/hashicorp/consul/version.GitCommit='%{V_consul_snap}'" \
-        -o bin/consul
+    (   cd src/github.com/hashicorp/consul
+        go build \
+            -x \
+            -tags="consul" \
+            -ldflags "-X github.com/hashicorp/consul/version.GitCommit='%{V_consul_snap}'" \
+            -o bin/consul
+    ) || exit $?
+
+    #   build helper program
+    %{l_shtool} install -c %{l_value -s -a} \
+        %{SOURCE consul-openpkg-service.c} .
+    %{l_cc} %{l_cflags -O} %{l_ldflags} \
+        -o consul-openpkg-service \
+        consul-openpkg-service.c
 
 %install
     #   create directory hierarchy
@@ -105,9 +114,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/etc/consul/
 
     #   install utility script
+    %{l_shtool} install -c -m 755 \
+        consul-openpkg-service \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE consul-openpkg-service.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/consul-openpkg-service
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -117,6 +129,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/consul/*' \
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/consul-openpkg-service' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/consul/*'
 
 %files -f files
