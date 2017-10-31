@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2017-10-25 20:31:03.000000000 +0200
-+++ common.gypi	2017-10-26 09:39:44.340082000 +0200
+--- common.gypi.orig	2017-10-30 19:23:05.000000000 +0100
++++ common.gypi	2017-10-31 10:25:26.048741000 +0100
 @@ -135,7 +135,7 @@
          'variables': {
            'v8_enable_handle_zapping': 0,
@@ -32,8 +32,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: configure
---- configure.orig	2017-10-25 20:31:03.000000000 +0200
-+++ configure	2017-10-26 09:39:44.340494000 +0200
+--- configure.orig	2017-10-30 19:23:05.000000000 +0100
++++ configure	2017-10-31 10:25:26.049151000 +0100
 @@ -667,6 +667,8 @@
  
    if is_clang:
@@ -44,8 +44,8 @@ Index: configure
    # Need xcode_version or gas_version when openssl asm files are compiled.
    if options.without_ssl or options.openssl_no_asm or options.shared_openssl:
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2017-10-25 20:31:06.000000000 +0200
-+++ deps/uv/common.gypi	2017-10-26 09:39:44.340712000 +0200
+--- deps/uv/common.gypi.orig	2017-10-30 19:23:09.000000000 +0100
++++ deps/uv/common.gypi	2017-10-31 10:25:26.049364000 +0100
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -56,8 +56,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2017-10-25 20:31:06.000000000 +0200
-+++ deps/uv/uv.gyp	2017-10-26 09:39:44.340952000 +0200
+--- deps/uv/uv.gyp.orig	2017-10-30 19:23:09.000000000 +0100
++++ deps/uv/uv.gyp	2017-10-31 10:25:26.049597000 +0100
 @@ -167,7 +167,7 @@
              'src/unix/udp.c',
            ],
@@ -68,8 +68,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/gypfiles/toolchain.gypi
---- deps/v8/gypfiles/toolchain.gypi.orig	2017-10-25 20:31:06.000000000 +0200
-+++ deps/v8/gypfiles/toolchain.gypi	2017-10-26 09:39:44.341368000 +0200
+--- deps/v8/gypfiles/toolchain.gypi.orig	2017-10-30 19:23:09.000000000 +0100
++++ deps/v8/gypfiles/toolchain.gypi	2017-10-31 10:25:26.049978000 +0100
 @@ -1079,12 +1079,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -106,8 +106,8 @@ Index: deps/v8/gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2017-10-25 20:31:07.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2017-10-26 09:39:44.341585000 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2017-10-30 19:23:10.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2017-10-31 10:25:26.050186000 +0100
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -117,8 +117,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/log-utils.cc
---- deps/v8/src/log-utils.cc.orig	2017-10-25 20:31:07.000000000 +0200
-+++ deps/v8/src/log-utils.cc	2017-10-26 09:39:44.341899000 +0200
+--- deps/v8/src/log-utils.cc.orig	2017-10-30 19:23:11.000000000 +0100
++++ deps/v8/src/log-utils.cc	2017-10-31 10:25:26.050516000 +0100
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -130,8 +130,8 @@ Index: deps/v8/src/log-utils.cc
  
  #include "src/assert-scope.h"
 Index: deps/v8/src/v8.gyp
---- deps/v8/src/v8.gyp.orig	2017-10-25 20:31:08.000000000 +0200
-+++ deps/v8/src/v8.gyp	2017-10-26 09:39:44.342463000 +0200
+--- deps/v8/src/v8.gyp.orig	2017-10-30 19:23:13.000000000 +0100
++++ deps/v8/src/v8.gyp	2017-10-31 10:25:26.051022000 +0100
 @@ -2026,7 +2026,7 @@
          ['OS=="freebsd"', {
              'link_settings': {
@@ -160,8 +160,8 @@ Index: deps/v8/src/v8.gyp
              'sources': [
                'base/debug/stack_trace_posix.cc',
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2017-10-25 20:31:08.000000000 +0200
-+++ deps/v8/src/wasm/wasm-result.cc	2017-10-26 09:39:44.342664000 +0200
+--- deps/v8/src/wasm/wasm-result.cc.orig	2017-10-30 19:23:13.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2017-10-31 10:25:26.051214000 +0100
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -172,8 +172,8 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/factory.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2017-10-25 20:31:15.000000000 +0200
-+++ lib/dns.js	2017-10-26 09:39:44.342914000 +0200
+--- lib/dns.js.orig	2017-10-30 19:23:28.000000000 +0100
++++ lib/dns.js	2017-10-31 10:25:26.051465000 +0100
 @@ -184,6 +184,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -186,9 +186,9 @@ Index: lib/dns.js
    if (err) {
      process.nextTick(callback, errnoException(err, 'getaddrinfo', hostname));
 Index: lib/module.js
---- lib/module.js.orig	2017-10-25 20:31:16.000000000 +0200
-+++ lib/module.js	2017-10-26 09:39:44.343174000 +0200
-@@ -678,7 +678,10 @@
+--- lib/module.js.orig	2017-10-30 19:23:28.000000000 +0100
++++ lib/module.js	2017-10-31 10:25:26.051746000 +0100
+@@ -679,7 +679,10 @@
    } else {
      prefixDir = path.resolve(process.execPath, '..', '..');
    }
@@ -201,8 +201,8 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2017-10-25 20:31:16.000000000 +0200
-+++ src/inspector_socket_server.cc	2017-10-26 09:39:44.343477000 +0200
+--- src/inspector_socket_server.cc.orig	2017-10-30 19:23:28.000000000 +0100
++++ src/inspector_socket_server.cc	2017-10-31 10:25:26.052054000 +0100
 @@ -36,7 +36,7 @@
  
  namespace {
@@ -213,8 +213,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2017-10-25 20:31:17.000000000 +0200
-+++ src/node_constants.cc	2017-10-26 09:39:44.343791000 +0200
+--- src/node_constants.cc.orig	2017-10-30 19:23:29.000000000 +0100
++++ src/node_constants.cc	2017-10-31 10:25:26.052370000 +0100
 @@ -35,10 +35,10 @@
  #include <limits>
  
@@ -230,21 +230,20 @@ Index: src/node_constants.cc
  #endif
  
 Index: src/node_crypto.cc
---- src/node_crypto.cc.orig	2017-10-25 20:31:17.000000000 +0200
-+++ src/node_crypto.cc	2017-10-26 09:39:44.345251000 +0200
-@@ -51,6 +51,8 @@
+--- src/node_crypto.cc.orig	2017-10-31 10:25:26.054084000 +0100
++++ src/node_crypto.cc	2017-10-31 10:33:39.367927000 +0100
+@@ -47,6 +47,7 @@
+ #include <math.h>
  #include <stdlib.h>
  #include <string.h>
- 
 +#include <cmath>
-+
- #define THROW_AND_RETURN_IF_NOT_STRING_OR_BUFFER(val, prefix)                  \
-   do {                                                                         \
-     if (!Buffer::HasInstance(val) && !val->IsString()) {                       \
+ 
+ #define THROW_AND_RETURN_IF_NOT_BUFFER(val, prefix)           \
+   do {                                                        \
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2017-10-25 20:31:18.000000000 +0200
-+++ src/node_crypto.h	2017-10-26 09:39:44.345613000 +0200
-@@ -38,20 +38,20 @@
+--- src/node_crypto.h.orig	2017-10-30 19:23:29.000000000 +0100
++++ src/node_crypto.h	2017-10-31 10:25:26.054832000 +0100
+@@ -36,20 +36,20 @@
  
  #include "v8.h"
  
@@ -278,9 +277,9 @@ Index: src/node_crypto.h
  #define EVP_F_EVP_DECRYPTFINAL 101
  
 Index: src/node_internals.h
---- src/node_internals.h.orig	2017-10-25 20:31:18.000000000 +0200
-+++ src/node_internals.h	2017-10-26 09:39:44.345818000 +0200
-@@ -177,6 +177,7 @@
+--- src/node_internals.h.orig	2017-10-30 19:23:29.000000000 +0100
++++ src/node_internals.h	2017-10-31 10:25:26.055048000 +0100
+@@ -175,6 +175,7 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
  
@@ -289,8 +288,8 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  #else
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2017-10-25 20:31:18.000000000 +0200
-+++ src/tls_wrap.h	2017-10-26 09:39:44.346007000 +0200
+--- src/tls_wrap.h.orig	2017-10-30 19:23:29.000000000 +0100
++++ src/tls_wrap.h	2017-10-31 10:25:26.055225000 +0100
 @@ -33,7 +33,7 @@
  #include "util.h"
  #include "v8.h"
@@ -301,8 +300,8 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/util.h
---- src/util.h.orig	2017-10-25 20:31:18.000000000 +0200
-+++ src/util.h	2017-10-26 09:39:44.346231000 +0200
+--- src/util.h.orig	2017-10-30 19:23:29.000000000 +0100
++++ src/util.h	2017-10-31 10:25:26.055456000 +0100
 @@ -84,9 +84,11 @@
  
  template <typename T> using remove_reference = std::remove_reference<T>;
@@ -337,9 +336,9 @@ Index: src/util.h
  
  #define ASSIGN_OR_RETURN_UNWRAP(ptr, obj, ...)                                \
 Index: tools/install.py
---- tools/install.py.orig	2017-10-25 20:31:26.000000000 +0200
-+++ tools/install.py	2017-10-26 09:39:44.346425000 +0200
-@@ -148,10 +148,7 @@
+--- tools/install.py.orig	2017-10-30 19:23:34.000000000 +0100
++++ tools/install.py	2017-10-31 10:25:26.055647000 +0100
+@@ -149,10 +149,7 @@
    action(['deps/v8/tools/lldbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
  
