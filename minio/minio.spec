@@ -117,11 +117,18 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %post
     if [ $1 -eq 1 ]; then
         #   display information about next steps
-        ( echo "After starting Monio with..."
+        ( echo "For finishing the Minio installation, please configure:"
+          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/minio/minio.cf"
+          echo "    | MINIO_ACCESS_KEY=\"<access-key>\""
+          echo "    | MINIO_SECRET_KEY=\"<secret-key>\""
+          echo "Then start Monio with..."
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc minio start"
-          echo "...you can access the Minio service via one of:"
+          echo "...and access the Minio UI service via:"
           echo "    \$ open http://127.0.0.1:9000"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/mc"
+          echo "Additionally, you can use the Minio client:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/mc mc config host add <name> \\%{l_nil}"
+          echo "      http://127.0.0.1:9000 <access-key> <secret-key>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/mc ..."
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
