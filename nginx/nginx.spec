@@ -32,7 +32,7 @@
 %define       V_nginx_digest     20150331
 %define       V_nginx_fancyindex 0.4.2
 %define       V_nginx_geoip2     2.0
-%define       V_nginx_njs        c347ea0bbdd6
+%define       V_nginx_njs        06aadeb164a3
 %define       V_nginx_brotli     20170902
 
 #   package information
