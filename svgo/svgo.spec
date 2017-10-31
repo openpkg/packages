@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_svgo      0.7.2
-%define       V_svgo_snap 20170903
+%define       V_svgo      1.0.0
+%define       V_svgo_snap 20171031
 
 #   package information
 Name:         svgo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svgo}
-Release:      20170903
+Release:      20171031
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svgo/svgo-%{V_svgo}-%{V_svgo_snap}.tar.xz
