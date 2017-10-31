@@ -42,7 +42,7 @@
 %define       V_file_rename         0.20
 %define       V_file_slurp          9999.19
 %define       V_freezethaw          0.5001
-%define       V_authen_sasl         2.15
+%define       V_authen_sasl         2.16
 %define       V_authen_pam          0.16
 %define       V_weakref             0.01
 %define       V_filehandle_deluxe   0.92
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20170909
+Release:      20171031
 
 #   package options
 %option       with_pam   no
