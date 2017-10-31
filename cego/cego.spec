@@ -24,7 +24,7 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_cego     2.36.2
+%define       V_cego     2.36.3
 %define       V_lfcbase  1.10.1
 %define       V_lfcxml   1.2.5
 %define       V_jdbc     1.7.0
