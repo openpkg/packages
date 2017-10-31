@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_tidb_opkg  1.0.0
-%define       V_tidb_base  1.0.0
-%define       V_tidb_snap  20171018
+%define       V_tidb_opkg  1.0.1
+%define       V_tidb_base  1.0.1
+%define       V_tidb_snap  20171031
 
 #   package information
 Name:         tidb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_tidb_opkg}
-Release:      20171018
+Release:      20171031
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tidb/tidb-%{V_tidb_snap}.tar.xz
@@ -83,8 +83,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ) || exit $?
     PATH=$GOPATH/src/github.com/pingcap/goyacc:$GOPATH/src/github.com/qiuyesuifeng/golex:$PATH
     (   cd $GOPATH/src/github.com/pingcap/tidb
-        %{l_make} %{l_mflags}
-        %{l_make} %{l_mflags} server
+        %{l_make} %{l_mflags} BUILD_FLAG=-x
+        %{l_make} %{l_mflags} BUILD_FLAG=-x server
     ) || exit $?
 
 %install
