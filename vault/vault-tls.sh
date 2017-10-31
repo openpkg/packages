@@ -45,14 +45,14 @@ echo "++ Vault SSL/TLS RSA private-key and X.509 certificate generation"
 
 #   generate Certificate Authority (CA) private-key/certificate pair
 echo "-- generate Certificate Authority (CA) private-key/certificate pair"
-@l_prefix@/bin/cfssl -loglevel 3 genkey -initca vault-tls-ca.json | \
+@l_prefix@/bin/cfssl genkey -loglevel 3 -initca vault-tls-ca.json | \
     @l_prefix@/bin/cfssl-json -bare vault-tls-ca
 echo ".. vault-tls-ca.key"
 echo ".. vault-tls-ca.crt"
 
 #   generate server private-key/certificate pair
 echo "-- generate server private-key/certificate pair"
-@l_prefix@/bin/cfssl -loglevel 3 gencert -ca vault-tls-ca.crt -ca-key vault-tls-ca.key vault-tls-sv.json | \
+@l_prefix@/bin/cfssl gencert -loglevel 3 -ca vault-tls-ca.crt -ca-key vault-tls-ca.key vault-tls-sv.json | \
     @l_prefix@/bin/cfssl-json -bare vault-tls-sv
 echo ".. vault-tls-sv.key"
 echo ".. vault-tls-sv.crt"
