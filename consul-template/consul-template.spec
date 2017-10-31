@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_template_base 0.19.4
-%define       V_consul_template_snap 20170912
+%define       V_consul_template_snap 20171031
 
 #   package information
 Name:         consul-template
