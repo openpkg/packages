@@ -1,6 +1,6 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2017-08-17 12:05:38.000000000 +0200
-+++ CMakeLists.txt	2017-09-01 11:52:12.003598000 +0200
+--- CMakeLists.txt.orig	2017-10-30 09:10:42.000000000 +0100
++++ CMakeLists.txt	2017-11-01 12:25:24.436195000 +0100
 @@ -381,21 +381,16 @@
  ADD_SUBDIRECTORY(sql/share)
  
@@ -24,8 +24,8 @@ Index: CMakeLists.txt
      ADD_SUBDIRECTORY(win/upgrade_wizard)
      ADD_SUBDIRECTORY(win/packaging)
 Index: include/CMakeLists.txt
---- include/CMakeLists.txt.orig	2017-08-17 12:05:38.000000000 +0200
-+++ include/CMakeLists.txt	2017-09-01 11:52:12.003745000 +0200
+--- include/CMakeLists.txt.orig	2017-10-30 09:10:43.000000000 +0100
++++ include/CMakeLists.txt	2017-11-01 12:25:24.436407000 +0100
 @@ -22,6 +22,7 @@
  )
  
@@ -35,8 +35,8 @@ Index: include/CMakeLists.txt
    mysql_com.h
    mysql_com_server.h
 Index: include/my_compare.h
---- include/my_compare.h.orig	2017-08-17 12:05:38.000000000 +0200
-+++ include/my_compare.h	2017-09-01 11:52:12.003875000 +0200
+--- include/my_compare.h.orig	2017-10-30 09:10:43.000000000 +0100
++++ include/my_compare.h	2017-11-01 12:25:24.436597000 +0100
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -47,8 +47,8 @@ Index: include/my_compare.h
  
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/myisam.h
---- include/myisam.h.orig	2017-08-17 12:05:38.000000000 +0200
-+++ include/myisam.h	2017-09-01 11:52:12.004029000 +0200
+--- include/myisam.h.orig	2017-10-30 09:10:43.000000000 +0100
++++ include/myisam.h	2017-11-01 12:25:24.436820000 +0100
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -59,8 +59,8 @@ Index: include/myisam.h
  
  #define MI_NAME_IEXT	".MYI"
 Index: include/mysql/service_encryption.h
---- include/mysql/service_encryption.h.orig	2017-08-17 12:05:38.000000000 +0200
-+++ include/mysql/service_encryption.h	2017-09-01 11:52:12.004186000 +0200
+--- include/mysql/service_encryption.h.orig	2017-10-30 09:10:43.000000000 +0100
++++ include/mysql/service_encryption.h	2017-11-01 12:25:24.437015000 +0100
 @@ -37,7 +37,7 @@
  #elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) || defined(__DragonFly__)
  #include <stdlib.h>
@@ -71,8 +71,8 @@ Index: include/mysql/service_encryption.h
  #endif
  
 Index: libmariadb/mariadb_config/libmariadb.pc.in
---- libmariadb/mariadb_config/libmariadb.pc.in.orig	2017-08-17 12:05:38.000000000 +0200
-+++ libmariadb/mariadb_config/libmariadb.pc.in	2017-09-01 11:52:12.004314000 +0200
+--- libmariadb/mariadb_config/libmariadb.pc.in.orig	2017-10-30 09:10:43.000000000 +0100
++++ libmariadb/mariadb_config/libmariadb.pc.in	2017-11-01 12:25:24.437212000 +0100
 @@ -13,7 +13,7 @@
  Name: libmariadb
  Version: @LIBMARIADB_VERSION@
@@ -84,8 +84,8 @@ Index: libmariadb/mariadb_config/libmariadb.pc.in
  
  
 Index: mysys/CMakeLists.txt
---- mysys/CMakeLists.txt.orig	2017-08-17 12:05:39.000000000 +0200
-+++ mysys/CMakeLists.txt	2017-09-01 11:52:12.004446000 +0200
+--- mysys/CMakeLists.txt.orig	2017-10-30 09:10:45.000000000 +0100
++++ mysys/CMakeLists.txt	2017-11-01 12:25:24.437408000 +0100
 @@ -89,18 +89,6 @@
    TARGET_LINK_LIBRARIES(mysys pthread)
  ENDIF()
@@ -106,8 +106,8 @@ Index: mysys/CMakeLists.txt
     INSTALL_DEBUG_TARGET(mysys DESTINATION ${INSTALL_LIBDIR}/debug)
  ENDIF()
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2017-08-17 12:05:39.000000000 +0200
-+++ scripts/mysql_config.sh	2017-09-01 11:52:12.004579000 +0200
+--- scripts/mysql_config.sh.orig	2017-10-30 09:10:45.000000000 +0100
++++ scripts/mysql_config.sh	2017-11-01 12:25:24.437625000 +0100
 @@ -105,14 +105,14 @@
  fi
  
@@ -123,55 +123,24 @@ Index: scripts/mysql_config.sh
 -cflags="$include @CFLAGS_FOR_CLIENTS@"
 +cflags="-pthread $include @CFLAGS_FOR_CLIENTS@"
  
- usage () {
-         cat <<EOF
+ mariadb_config="$basedir/bin/mariadb_config"
+ if test -x "$basedir/bin/mariadb_config"; then
 Index: scripts/mysql_install_db.sh
---- scripts/mysql_install_db.sh.orig	2017-08-17 12:05:39.000000000 +0200
-+++ scripts/mysql_install_db.sh	2017-09-01 11:52:12.005465000 +0200
-@@ -312,17 +312,17 @@
-     cannot_find_file mysqld $basedir/libexec $basedir/sbin $basedir/bin
-     exit 1
-   fi
--  langdir=`find_in_basedir --dir errmsg.sys share/english share/mysql/english`
-+  langdir=`find_in_basedir --dir errmsg.sys share/english share/mariadb/english`
-   if test -z "$langdir"
-   then
--    cannot_find_file errmsg.sys $basedir/share/english $basedir/share/mysql/english
-+    cannot_find_file errmsg.sys $basedir/share/english $basedir/share/mariadb/english
-     exit 1
-   fi
--  srcpkgdatadir=`find_in_basedir --dir fill_help_tables.sql share share/mysql`
-+  srcpkgdatadir=`find_in_basedir --dir fill_help_tables.sql share share/mariadb`
-   buildpkgdatadir=$srcpkgdatadir
-   if test -z "$srcpkgdatadir"
-   then
--    cannot_find_file fill_help_tables.sql $basedir/share $basedir/share/mysql
-+    cannot_find_file fill_help_tables.sql $basedir/share $basedir/share/mariadb
-     exit 1
-   fi
-   scriptdir="$basedir/scripts"
-@@ -377,14 +377,14 @@
- # Check if hostname is valid
- if test "$cross_bootstrap" -eq 0 -a "$in_rpm" -eq 0 -a "$force" -eq 0
- then
--  resolved=`"$extra_bindir/resolveip" $hostname 2>&1`
-+  resolved=`"$extra_bindir/mysql_resolveip" $hostname 2>&1`
-   if test $? -ne 0
-   then
--    resolved=`"$extra_bindir/resolveip" localhost 2>&1`
-+    resolved=`"$extra_bindir/mysql_resolveip" localhost 2>&1`
-     if test $? -ne 0
-     then
-       echo "Neither host '$hostname' nor 'localhost' could be looked up with"
--      echo "'$extra_bindir/resolveip'"
-+      echo "'$extra_bindir/mysql_resolveip'"
-       echo "Please configure the 'hostname' command to return a correct"
-       echo "hostname."
-       echo "If you want to solve this at a later stage, restart this script"
+--- scripts/mysql_install_db.sh.orig	2017-11-01 12:25:24.437991000 +0100
++++ scripts/mysql_install_db.sh	2017-11-01 12:26:44.939091000 +0100
+@@ -332,7 +332,7 @@
+ else
+   basedir="@prefix@"
+   bindir="@bindir@"
+-  resolveip="$bindir/resolveip"
++  resolveip="$bindir/mysql_resolveip"
+   mysqld="@libexecdir@/mysqld"
+   srcpkgdatadir="@pkgdatadir@"
+   buildpkgdatadir="@pkgdatadir@"
 Index: sql/CMakeLists.txt
---- sql/CMakeLists.txt.orig	2017-08-17 12:05:40.000000000 +0200
-+++ sql/CMakeLists.txt	2017-09-01 11:52:12.004873000 +0200
-@@ -388,10 +388,6 @@
+--- sql/CMakeLists.txt.orig	2017-10-30 09:10:45.000000000 +0100
++++ sql/CMakeLists.txt	2017-11-01 12:25:24.438860000 +0100
+@@ -398,10 +398,6 @@
  
  IF(INSTALL_LAYOUT STREQUAL "STANDALONE")
  
@@ -183,8 +152,8 @@ Index: sql/CMakeLists.txt
  IF(NOT CMAKE_CROSSCOMPILING)
    GET_TARGET_PROPERTY(MYSQLD_EXECUTABLE mysqld LOCATION)
 Index: sql/share/CMakeLists.txt
---- sql/share/CMakeLists.txt.orig	2017-09-01 11:52:12.005058000 +0200
-+++ sql/share/CMakeLists.txt	2017-09-01 12:11:50.627041000 +0200
+--- sql/share/CMakeLists.txt.orig	2017-10-30 09:10:45.000000000 +0100
++++ sql/share/CMakeLists.txt	2017-11-01 12:25:24.439096000 +0100
 @@ -15,30 +15,7 @@
  # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
  
@@ -217,8 +186,8 @@ Index: sql/share/CMakeLists.txt
  
  SET(files 
 Index: support-files/mariadb.pc.in
---- support-files/mariadb.pc.in.orig	2017-08-17 12:05:42.000000000 +0200
-+++ support-files/mariadb.pc.in	2017-09-01 11:52:12.005289000 +0200
+--- support-files/mariadb.pc.in.orig	2017-10-30 09:10:49.000000000 +0100
++++ support-files/mariadb.pc.in	2017-11-01 12:25:24.439286000 +0100
 @@ -19,5 +19,5 @@
  Description: @CPACK_PACKAGE_DESCRIPTION_SUMMARY@
  URL: @CPACK_PACKAGE_URL@
