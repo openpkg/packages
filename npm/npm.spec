@@ -23,7 +23,8 @@
 
 #   package version
 %define       V_npm     5.5.1
-%define       V_node8   8.8.1
+%define       V_node9   9.0.0
+%define       V_node8   8.9.0
 %define       V_node6   6.11.5
 %define       V_node4   4.8.5
 %define       V_node0   0.12.18
@@ -39,14 +40,15 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20171026
+Release:      20171101
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
-Source1:      http://nodejs.org/download/release/v%{V_node8}/node-v%{V_node8}-headers.tar.gz
-Source2:      http://nodejs.org/download/release/v%{V_node6}/node-v%{V_node6}-headers.tar.gz
-Source3:      http://nodejs.org/download/release/v%{V_node4}/node-v%{V_node4}-headers.tar.gz
-Source4:      http://nodejs.org/download/release/v%{V_node0}/node-v%{V_node0}-headers.tar.gz
+Source1:      http://nodejs.org/download/release/v%{V_node9}/node-v%{V_node9}-headers.tar.gz
+Source2:      http://nodejs.org/download/release/v%{V_node8}/node-v%{V_node8}-headers.tar.gz
+Source3:      http://nodejs.org/download/release/v%{V_node6}/node-v%{V_node6}-headers.tar.gz
+Source4:      http://nodejs.org/download/release/v%{V_node4}/node-v%{V_node4}-headers.tar.gz
+Source5:      http://nodejs.org/download/release/v%{V_node0}/node-v%{V_node0}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -62,10 +64,15 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         url       = https://github.com/npm/npm/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog npm:node9 = {
+        version   = %{V_node9}
+        url       = https://nodejs.org/download/release/
+        regex     = v(\d+\.\d+\.\d+)
+    }
     prog npm:node8 = {
         version   = %{V_node8}
         url       = https://nodejs.org/download/release/
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(8\.\d+\.\d+)
     }
     prog npm:node6 = {
         version   = %{V_node6}
@@ -159,15 +166,18 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm/node-gyp
         %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
+        mv node-v%{V_node9} %{V_node9}
+        echo "9" >%{V_node9}/installVersion
+        %{l_gzip} -d -c %{SOURCE2} | %{l_tar} xf -
         mv node-v%{V_node8} %{V_node8}
         echo "9" >%{V_node8}/installVersion
-        %{l_gzip} -d -c %{SOURCE2} | %{l_tar} xf -
+        %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
         mv node-v%{V_node6} %{V_node6}
         echo "9" >%{V_node6}/installVersion
-        %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
+        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
         mv node-v%{V_node4} %{V_node4}
         echo "9" >%{V_node4}/installVersion
-        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
+        %{l_gzip} -d -c %{SOURCE5} | %{l_tar} xf -
         mv node-v%{V_node0} %{V_node0}
         echo "9" >%{V_node0}/installVersion
     ) || exit $?
