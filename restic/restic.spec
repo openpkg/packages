@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog restic:release = {
         version   = %{V_opkg}
         url       = https://github.com/restic/restic/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog restic:snapshot = {
         version   = %{V_dist}
