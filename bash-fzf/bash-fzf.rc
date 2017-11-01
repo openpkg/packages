@@ -52,7 +52,7 @@ if [[ $- =~ .*i.* ]]; then
     __fzf_history () {
         __fzf_prolog
         history -a
-        local cmd=`history | sort -rn | sed -e 1d | cut -c29- | \
+        local cmd=`history | LC_ALL=C sort -rn | LC_ALL=C sed -e 1d | LC_ALL=C cut -c29- | \
             fzf --no-sort --no-mouse --reverse --height=5 --prompt="\$ " --color=bw --no-bold \
                 --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e`
         __fzf_epilog "$cmd"
@@ -64,7 +64,7 @@ if [[ $- =~ .*i.* ]]; then
         local rcfiles=`__fzf_rcfiles`
         if [ ".$rcfiles" != . ]; then
             cmd=`cat $rcfiles | \
-                sed -e '/^ *#.*/d' -e '/^ *$/d' | \
+                LC_ALL=C sed -e '/^ *#.*/d' -e '/^ *$/d' | \
                 fzf --no-sort --no-mouse --reverse --height=5 --prompt='$ ' --color=bw --no-bold \
                     --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e`
             __fzf_epilog "$cmd"
