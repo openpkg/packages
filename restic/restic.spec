@@ -47,7 +47,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    restic(1) is a Unix backup program that is fast, efficient and secure.
+    restic(1) is a Unix backup program that is fast, efficient and
+    secure. It supports snapshots and can store backups locally, or
+    remotely on an SFTP or AWS/Minio S3 storage.
 
 %track
     prog restic:release = {
