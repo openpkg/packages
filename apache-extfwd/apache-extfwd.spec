@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      2.0.2
-Release:      20080102
+Release:      20171105
 
 #   list of sources
 Source0:      http://www.openinfo.co.uk/apache/extract_forwarded-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source1:      apache-extfwd.conf
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  apache, apache::with_mod_proxy = yes, apr
-PreReq:       apache, apache::with_mod_proxy = yes, apr
+BuildPreReq:  apache, apr
+PreReq:       apache, apr
 
 %description
     This is the X-Forwarded-For header extraction extension module for
