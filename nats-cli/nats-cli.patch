@@ -1,0 +1,48 @@
+Index: src/github.com/starkandwayne/nats/nats.go
+--- src/github.com/starkandwayne/nats/nats.go.orig	2017-11-05 23:27:39.000000000 +0100
++++ src/github.com/starkandwayne/nats/nats.go	2017-11-06 21:49:19.169138000 +0100
+@@ -24,12 +24,12 @@
+ 
+ func printMsg(m *nats.Msg, i int){
+   index += 1
+-  fmt.Printf("[#%d] Received on [%s]: '%s'\n", i, m.Subject, string(m.Data))
++  fmt.Printf("[#%d] subject [%s]: received message \"%s\"\n", i, m.Subject, string(m.Data))
+ }
+ 
+ func printTimeMsg(m *nats.Msg, i int){
+   index += 1
+-  log.Printf("[#%d] Received on [%s]: '%s'\n", i, m.Subject, string(m.Data))
++  log.Printf("[#%d] subject [%s]: received message \"%s\"\n", i, m.Subject, string(m.Data))
+ }
+ 
+ func printRaw(m *nats.Msg){
+@@ -80,9 +80,10 @@
+         subj, msg := args[0], []byte(args[1])
+ 
+         nc.Publish(subj, msg)
++        nc.Flush()
+         nc.Close()
+ 
+-        fmt.Printf("Published [%s] : '%s'\n", subj, msg)
++        fmt.Printf("subject [%s]: published message \"%s\"\n", subj, msg)
+       },
+     },
+     {
+@@ -136,7 +137,7 @@
+             }
+             })
+ 
+-          fmt.Printf("Listening on [%s]\n", subj)
++            fmt.Printf("subject [%s]: listening for message\n", subj)
+         }
+         runtime.Goexit()
+       },
+@@ -184,7 +185,7 @@
+         if err != nil {
+           log.Fatal("Error during request:", err)
+         }
+-        fmt.Printf("Published [%s] : '%s'\n", subj, msg)
++        fmt.Printf("subject [%s]: published message \"%s\"\n", subj, msg)
+ 
+         if(rawoutput){
+           printRaw(resp)

@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_cli_base}.%{V_nats_cli_snap}
-Release:      20171105
+Release:      20171106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-cli-%{V_nats_cli_snap}.tar.xz
+Patch0:       nats-cli.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -58,6 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n nats-cli
+    %patch -p0
 
 %build
     #   build programs
