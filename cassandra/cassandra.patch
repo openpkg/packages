@@ -1,6 +1,6 @@
 Index: bin/cassandra.in.sh
---- bin/cassandra.in.sh.orig	2017-06-20 00:49:02.000000000 +0200
-+++ bin/cassandra.in.sh	2017-09-29 22:49:56.480338000 +0200
+--- bin/cassandra.in.sh.orig	2017-10-02 19:23:28.000000000 +0200
++++ bin/cassandra.in.sh	2017-11-06 21:29:14.162114000 +0100
 @@ -15,19 +15,19 @@
  # limitations under the License.
  
@@ -38,8 +38,8 @@ Index: bin/cassandra.in.sh
  done
  
 Index: bin/cqlsh
---- bin/cqlsh.orig	2017-06-20 00:49:02.000000000 +0200
-+++ bin/cqlsh	2017-09-29 22:49:56.480461000 +0200
+--- bin/cqlsh.orig	2017-10-02 19:23:28.000000000 +0200
++++ bin/cqlsh	2017-11-06 21:29:14.162291000 +0100
 @@ -17,8 +17,8 @@
  
  # bash code here; finds a suitable python interpreter and execs this file.
@@ -51,9 +51,9 @@ Index: bin/cqlsh
  for pyver in 2.7; do
      which python$pyver > /dev/null 2>&1 && exec python$pyver "`python$pyver -c "import os;print(os.path.dirname(os.path.realpath('$0')))"`/cqlsh.py" "$@"
  done
-Index: cassandra-driver-3.11.0/cassandra/io/libevwrapper.c
---- cassandra-driver-3.11.0/cassandra/io/libevwrapper.c.orig	2017-05-24 19:45:15.000000000 +0200
-+++ cassandra-driver-3.11.0/cassandra/io/libevwrapper.c	2017-09-29 22:50:23.280417000 +0200
+Index: cassandra-driver-3.12.0/cassandra/io/libevwrapper.c
+--- cassandra-driver-3.12.0/cassandra/io/libevwrapper.c.orig	2017-09-06 00:13:41.000000000 +0200
++++ cassandra-driver-3.12.0/cassandra/io/libevwrapper.c	2017-11-06 21:29:14.162554000 +0100
 @@ -1,5 +1,5 @@
  #include <Python.h>
 -#include <ev.h>
@@ -61,9 +61,9 @@ Index: cassandra-driver-3.11.0/cassandra/io/libevwrapper.c
  
  typedef struct libevwrapper_Loop {
      PyObject_HEAD
-Index: cassandra-driver-3.11.0/setup.py
---- cassandra-driver-3.11.0/setup.py.orig	2017-07-24 16:43:22.000000000 +0200
-+++ cassandra-driver-3.11.0/setup.py	2017-09-29 22:49:56.480614000 +0200
+Index: cassandra-driver-3.12.0/setup.py
+--- cassandra-driver-3.12.0/setup.py.orig	2017-10-24 22:27:37.000000000 +0200
++++ cassandra-driver-3.12.0/setup.py	2017-11-06 21:30:15.886233000 +0100
 @@ -146,9 +146,9 @@
  
  libev_ext = Extension('cassandra.io.libevwrapper',
@@ -80,14 +80,14 @@ Index: cassandra-driver-3.11.0/setup.py
          # 1.) build_ext eats errors at compile time, letting the install complete while producing useful feedback
          # 2.) there could be a case where the python environment has cython installed but the system doesn't have build tools
          if pre_build_check():
--            cython_dep = 'Cython>=0.20,!=0.25,<0.26'
+-            cython_dep = 'Cython>=0.20,!=0.25,<0.28'
 +            cython_dep = 'Cython>=0.20'
              user_specified_cython_version = os.environ.get('CASS_DRIVER_ALLOWED_CYTHON_VERSION')
              if user_specified_cython_version is not None:
                  cython_dep = 'Cython==%s' % (user_specified_cython_version,)
 Index: conf/cassandra-env.sh
---- conf/cassandra-env.sh.orig	2017-06-20 00:49:02.000000000 +0200
-+++ conf/cassandra-env.sh	2017-09-29 22:49:56.480767000 +0200
+--- conf/cassandra-env.sh.orig	2017-10-02 19:23:28.000000000 +0200
++++ conf/cassandra-env.sh	2017-11-06 21:29:14.163129000 +0100
 @@ -122,7 +122,7 @@
  esac
  
@@ -107,8 +107,8 @@ Index: conf/cassandra-env.sh
  # set jvm HeapDumpPath with CASSANDRA_HEAPDUMP_DIR
  if [ "x$CASSANDRA_HEAPDUMP_DIR" != "x" ]; then
 Index: conf/cassandra.yaml
---- conf/cassandra.yaml.orig	2017-06-20 00:49:02.000000000 +0200
-+++ conf/cassandra.yaml	2017-09-29 22:49:56.481022000 +0200
+--- conf/cassandra.yaml.orig	2017-10-02 19:23:28.000000000 +0200
++++ conf/cassandra.yaml	2017-11-06 21:29:14.163557000 +0100
 @@ -71,6 +71,7 @@
  # Directory where Cassandra should store hints.
  # If not set, the default directory is $CASSANDRA_HOME/data/hints.
@@ -144,8 +144,8 @@ Index: conf/cassandra.yaml
  # commitlog_sync may be either "periodic" or "batch." 
  # 
 Index: conf/logback.xml
---- conf/logback.xml.orig	2017-06-20 00:49:02.000000000 +0200
-+++ conf/logback.xml	2017-09-29 22:49:56.481260000 +0200
+--- conf/logback.xml.orig	2017-10-02 19:23:28.000000000 +0200
++++ conf/logback.xml	2017-11-06 21:29:14.163744000 +0100
 @@ -33,9 +33,9 @@
      <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
        <level>INFO</level>
