@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.14.0
-%define       V_dist  20171010
+%define       V_dist  20171106
 
 #   package information
 Name:         confd
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      %{V_opkg}
-Release:      20171010
+Version:      %{V_opkg}.%{V_dist}
+Release:      20171106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/confd/confd-%{V_dist}.tar.xz
