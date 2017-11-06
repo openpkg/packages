@@ -1,18 +1,31 @@
 Index: src/github.com/starkandwayne/nats/nats.go
 --- src/github.com/starkandwayne/nats/nats.go.orig	2017-11-05 23:27:39.000000000 +0100
-+++ src/github.com/starkandwayne/nats/nats.go	2017-11-06 21:49:19.169138000 +0100
++++ src/github.com/starkandwayne/nats/nats.go	2017-11-06 22:02:42.544161000 +0100
+@@ -13,9 +13,9 @@
+ )
+ 
+   var message = "Usage: nats sub or nats pub"
+-  var subMessage = "Usage: nats sub [-s server url] [--ssl] [-t] <subject> \n"
+-  var pubMessage = "Usage: nats pub [-s server url] [--ssl] [-t] <subject> <msg> \n"
+-  var reqMessage = "Usage: nats req [-s server url] [--ssl] [-t] [-w] <subject> <msg> \n"
++  var subMessage = "Usage: nats sub [-s url] [--ssl] [-t] [-r] <subject>\n"
++  var pubMessage = "Usage: nats pub [-s url] [--ssl] [-t] <subject> <msg>\n"
++  var reqMessage = "Usage: nats req [-s url] [--ssl] [-t] [-r] [-w] <subject> <msg>\n"
+   var index = 0
+ 
+ func usage() {
 @@ -24,12 +24,12 @@
  
  func printMsg(m *nats.Msg, i int){
    index += 1
 -  fmt.Printf("[#%d] Received on [%s]: '%s'\n", i, m.Subject, string(m.Data))
-+  fmt.Printf("[#%d] subject [%s]: received message \"%s\"\n", i, m.Subject, string(m.Data))
++  fmt.Printf("subject [%s]: [#%d]: received message \"%s\"\n", m.Subject, i, string(m.Data))
  }
  
  func printTimeMsg(m *nats.Msg, i int){
    index += 1
 -  log.Printf("[#%d] Received on [%s]: '%s'\n", i, m.Subject, string(m.Data))
-+  log.Printf("[#%d] subject [%s]: received message \"%s\"\n", i, m.Subject, string(m.Data))
++  log.Printf("subject [%s]: [#%d]: received message \"%s\"\n", m.Subject, i, string(m.Data))
  }
  
  func printRaw(m *nats.Msg){
@@ -37,9 +50,12 @@ Index: src/github.com/starkandwayne/nats/nats.go
          }
          runtime.Goexit()
        },
-@@ -184,7 +185,7 @@
+@@ -182,9 +183,9 @@
+ 
+         resp, err := nc.Request(subj, msg, timeout)
          if err != nil {
-           log.Fatal("Error during request:", err)
+-          log.Fatal("Error during request:", err)
++          log.Fatalf("Error during request: %v\n", err)
          }
 -        fmt.Printf("Published [%s] : '%s'\n", subj, msg)
 +        fmt.Printf("subject [%s]: published message \"%s\"\n", subj, msg)
