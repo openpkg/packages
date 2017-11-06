@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_cli_base  1.1.0
-%define       V_nats_cli_snap  20171105
+%define       V_nats_cli_snap  20171106
 
 #   package information
 Name:         nats-cli
