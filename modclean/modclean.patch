@@ -1,16 +1,36 @@
-Index: node_modules/modclean-patterns-default/patterns.json
---- node_modules/modclean-patterns-default/patterns.json.orig	2017-01-11 16:08:55.000000000 +0100
-+++ node_modules/modclean-patterns-default/patterns.json	2017-01-15 00:17:30.949821000 +0100
-@@ -46,6 +46,8 @@
+Index: node_modules/modclean/bin/modclean.js
+--- node_modules/modclean/bin/modclean.js.orig	2017-11-07 08:17:40.000000000 +0100
++++ node_modules/modclean/bin/modclean.js	2017-11-07 08:24:06.725549000 +0100
+@@ -3,7 +3,6 @@
+ 
+ const chalk = require('chalk');
+ const program = require('commander');
+-const notifier = require('update-notifier');
+ const clui = require('clui');
+ const path = require('path');
+ const os = require('os');
+@@ -13,8 +12,6 @@
+ const modclean = require('../lib/modclean');
+ const ModClean = modclean.ModClean;
+ 
+-notifier({ pkg }).notify();
+-
+ function list(val) {
+     return val.split(',');
+ }
+Index: node_modules/modclean/node_modules/modclean-patterns-default/patterns.json
+--- node_modules/modclean/node_modules/modclean-patterns-default/patterns.json.orig	2017-11-06 20:18:21.000000000 +0100
++++ node_modules/modclean/node_modules/modclean-patterns-default/patterns.json	2017-11-07 08:23:52.003638000 +0100
+@@ -53,6 +53,8 @@
              "draft-02",
              "draft-03",
              "draft-04",
 +            "eslint.json",
 +            "jshint.json",
              ".eslintrc",
+             ".eslintrc.*",
              ".jamignore",
-             ".jscsrc",
-@@ -88,6 +90,9 @@
+@@ -96,6 +98,9 @@
              "desktop.ini",
              "npm-debug.log",
              "wercker.yml",
@@ -20,23 +40,3 @@ Index: node_modules/modclean-patterns-default/patterns.json
              ".flowconfig"
          ],
          
-Index: node_modules/modclean/bin/modclean.js
---- node_modules/modclean/bin/modclean.js.orig	2017-01-12 18:42:09.000000000 +0100
-+++ node_modules/modclean/bin/modclean.js	2017-01-15 00:15:45.888736000 +0100
-@@ -3,7 +3,6 @@
- 
- const chalk    = require('chalk');
- const program  = require('commander');
--const notifier = require('update-notifier');
- const clui     = require('clui');
- const pad      = require('pad');
- const readline = require('readline');
-@@ -15,8 +14,6 @@
- const modclean = require('../lib/modclean');
- const ModClean = modclean.ModClean;
- 
--notifier({ pkg }).notify();
--
- function list(val) {
-     return val.split(',');
- }
