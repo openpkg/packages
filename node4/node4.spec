@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.8.5
-%define       V_dist  4.8.5
+%define       V_opkg  4.8.6
+%define       V_dist  4.8.6
 
 #   package information
 Name:         node4
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20171025
+Release:      20171107
 
 #   package options
 %option       with_icu   no
