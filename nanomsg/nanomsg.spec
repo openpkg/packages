@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      1.1.0
-Release:      20171018
+Version:      1.1.2
+Release:      20171107
 
 #   list of sources
 Source0:      https://github.com/nanomsg/nanomsg/archive/%{version}.tar.gz
