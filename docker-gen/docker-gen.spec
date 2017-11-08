@@ -42,6 +42,7 @@ Release:      20171108
 Source0:      http://download.openpkg.org/components/versioned/docker-gen/docker-gen-%{V_dist}.tar.xz
 Source1:      docker-gen.cfg
 Source2:      nginx.tmpl
+Source3:      rc.docker-gen
 Patch0:       docker-gen.patch
 
 #   build information
@@ -77,6 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, nginx
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nginx \
         $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen \
         $RPM_BUILD_ROOT%{l_prefix}/var/docker-gen/run \
@@ -93,6 +95,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, nginx
     %{l_shtool} install -c -m 644 \
         %{SOURCE nginx.tmpl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen/
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.docker-gen} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
