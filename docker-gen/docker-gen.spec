@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, nginx
     prog docker-gen:release = {
         version   = %{V_opkg}
         url       = https://github.com/jwilder/docker-gen/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog docker-gen:snapshot = {
         version   = %{V_dist}
