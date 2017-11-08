@@ -45,8 +45,8 @@ shell () {
 
 help () {
     echo "++ available OpenPKG Docker shell commands:"
-    echo "-- start ..... start   all OpenPKG services"
-    echo "-- stop ...... stop    all OpenPKG services"
+    echo "-- start ..... start all OpenPKG services"
+    echo "-- stop ...... stop  all OpenPKG services"
     echo "-- shell ..... enter GNU Bash shell"
     echo "-- quit ...... quit from this shell"
     echo "-- help ...... display this help message"

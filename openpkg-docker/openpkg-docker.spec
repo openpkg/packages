@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        System
 License:      PD
 Version:      0
-Release:      20170812
+Release:      20171108
 
 #   list of sources
 Source0:      openpkg-docker.sh
