@@ -1,0 +1,24 @@
+Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
+--- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2017-10-20 20:05:58.000000000 +0200
++++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2017-10-22 00:23:24.546644000 +0200
+@@ -62,7 +62,7 @@
+ 	s, ok := stat.(*syscall.Stat_t)
+ 
+ 	if ok {
+-		inode = s.Ino
++		inode = uint64(s.Ino)
+ 	}
+ 
+ 	return
+Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
+--- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2017-10-20 20:05:57.000000000 +0200
++++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2017-10-22 00:23:24.546764000 +0200
+@@ -29,7 +29,7 @@
+ }
+ 
+ func getIno(fi os.FileInfo) uint64 {
+-	return fi.Sys().(*syscall.Stat_t).Ino
++	return uint64(fi.Sys().(*syscall.Stat_t).Ino)
+ }
+ 
+ func hasHardlinks(fi os.FileInfo) bool {
