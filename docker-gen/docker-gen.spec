@@ -40,11 +40,13 @@ Release:      20171108
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-gen/docker-gen-%{V_dist}.tar.xz
+Source1:      docker-gen.cfg
+Source2:      nginx.tmpl
 Patch0:       docker-gen.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, nginx
 
 %description
     docker-gen(8) is a file generator that renders templates using
@@ -72,16 +74,50 @@ PreReq:       OpenPKG, openpkg >= 20160101
     go build -x -o docker-gen src/github.com/jwilder/docker-gen/cmd/docker-gen/main.go
 
 %install
-    #   install program
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/nginx \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen \
+        $RPM_BUILD_ROOT%{l_prefix}/var/docker-gen/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/docker-gen/log
+
+    #   install program
     %{l_shtool} install -c -s -m 755 \
         docker-gen $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
+    #   install default configuration
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE docker-gen.cfg} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE nginx.tmpl} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen/
+
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/docker-gen/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/docker-gen/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} docker-gen status 2>/dev/null`
+        [ ".$docker_gen_active" = .yes ] && %{l_rc} docker-gen restart
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    if [ $1 -eq 0 ]; then
+        %{l_rc} docker-gen stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/var/docker-gen/log/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/docker-gen/run/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 
