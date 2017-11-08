@@ -5,7 +5,7 @@
 
 %config
     docker_gen_enable="$openpkg_rc_def"
-    docker_gen_flags="-endpoint tls://127.0.0.1:2375"
+    docker_gen_flags="-endpoint tcp://127.0.0.1:2375"
     docker_gen_log_prolog="true"
     docker_gen_log_epilog="true"
     docker_gen_log_numfiles="10"
