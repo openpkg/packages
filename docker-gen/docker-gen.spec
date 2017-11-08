@@ -89,10 +89,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, nginx
         docker-gen $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configuration
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE docker-gen.cfg} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen/
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE nginx.tmpl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen/
 
