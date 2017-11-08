@@ -32,7 +32,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      4.8.3
-Release:      20171009
+Release:      20171108
 
 #   list of sources
 Source0:      http://lftp.yar.ru/ftp/lftp-%{version}.tar.xz
@@ -72,6 +72,9 @@ PreReq:       readline, libiconv, openssl, ncurses
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/lftp \
         --with-openssl=%{l_prefix} \
+        --with-readline=%{l_prefix} \
+        --with-readline-inc=%{l_prefix}/include \
+        --with-readline-lib=%{l_prefix}/lib \
         --without-gnutls
     %{l_shtool} subst \
         -e 's;-I/usr/include.*;;' \
