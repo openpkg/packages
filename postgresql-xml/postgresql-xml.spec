@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      9.6.5
-Release:      20170902
+Version:      10.1
+Release:      20171109
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
@@ -50,7 +50,7 @@ PreReq:       postgresql >= %{version}, libxml, libxslt
     prog postgresql-xml = {
         version   = %{version}
         url       = http://www.postgresql.org/ftp/source/
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+(?:\.\d+)?)
     }
 
 %prep
