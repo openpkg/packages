@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      10.0
-%define       V_postgresql_dist 10.0
-%define       V_postgresql_dir  10.0
+%define       V_postgresql      10.1
+%define       V_postgresql_dist 10.1
+%define       V_postgresql_dir  10.1
 
 #   package information
 Name:         postgresql
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20171005
+Release:      20171109
 
 #   package options
 %option       with_server       yes
@@ -93,7 +93,7 @@ PreReq:       openldap
     prog postgresql = {
         version   = %{V_postgresql_dist}
         url       = http://www.postgresql.org/ftp/source/
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+(?:\.\d+)?)
     }
 
 %prep
