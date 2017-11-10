@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tmuxp    1.3.4
-%define       V_libtmux  0.7.6
+%define       V_tmuxp    1.3.5
+%define       V_libtmux  0.7.7
 
 #   package information
 Name:         tmuxp
