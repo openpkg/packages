@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python           2.7
-%define       V_pyzmq            16.0.3
+%define       V_pyzmq            17.0.0b3
 
 #   package information
 Name:         python-zmq
@@ -36,10 +36,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20171030
+Release:      20171110
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pyzmq/pyzmq-%{V_pyzmq}.tar.gz
+Patch0:       python-zmq.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -59,6 +60,7 @@ PreReq:       zmq
 
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
 
