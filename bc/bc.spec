@@ -32,14 +32,14 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.07.1
-Release:      20170410
+Release:      20171110
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
 Patch0:       bc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, gcc, ed
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
