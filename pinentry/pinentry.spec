@@ -73,9 +73,7 @@ PreReq:       ncurses, libiconv, libassuan
         --enable-fallback-curses \
         --with-ncurses-include-dir=%{l_prefix}/include/ncurses \
         --disable-pinentry-gtk2 \
-        --disable-pinentry-gtk \
-        --disable-pinentry-qt \
-        --disable-threading
+        --disable-pinentry-qt
     %{l_make} %{l_mflags -O}
 
 %install
