@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      1.99pl1
-Release:      20171108
+Release:      20171110
 
 #   list of sources
 Source0:      http://www.han.de/~werner/ytree-%{version}.tar.gz
@@ -72,7 +72,7 @@ PreReq:       ncurses, readline
 
     #   determine standard set of build-time flags
     export CC="%{l_cc}"
-    export ADD_CFLAGS="%{l_cflags -O} %{l_cppflags} -DNCURSES"
+    export ADD_CFLAGS="%{l_cflags -O} %{l_cppflags ncurses .} -DNCURSES"
     export LDFLAGS="%{l_ldflags} -lreadline -lncurses $termlib"
 
     #   determine platform specific build-time flags extensions
