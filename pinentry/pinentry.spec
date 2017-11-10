@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      1.0.0
-Release:      20161122
+Release:      20171110
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/pinentry/pinentry-%{version}.tar.bz2
@@ -40,8 +40,8 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/pinentry/pinentry-%{version}.tar.bz2
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  ncurses, libiconv
-PreReq:       ncurses, libiconv
+BuildPreReq:  ncurses, libiconv, libassuan
+PreReq:       ncurses, libiconv, libassuan
 
 %description
     PINentry is a collection of simple PIN or passphrase entry dialogs
