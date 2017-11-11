@@ -75,7 +75,7 @@ elif tty -s; then
     while true; do
         read -e -p ">> " -a cmd
         if [ $? -ne 0 ]; then
-            echo ""
+            echo "quit"
             dispatch "stop"
             cmd=("quit")
         elif [ ".${cmd[*]}" = .quit ]; then
