@@ -27,11 +27,11 @@ cmd_shell () {
 }
 cmd_help () {
     echo "++ available OpenPKG Docker shell commands:"
-    echo "-- help ...... display this help message"
-    echo "-- quit ...... quit from this shell"
-    echo "-- start ..... start all OpenPKG services"
-    echo "-- stop ...... stop  all OpenPKG services"
-    echo "-- shell ..... enter GNU Bash shell"
+    echo "-- help ............ display this help message"
+    echo "-- quit ............ quit from this shell"
+    echo "-- start ........... start all OpenPKG services"
+    echo "-- stop ............ stop  all OpenPKG services"
+    echo "-- shell ........... enter GNU Bash shell"
 }
 cmd_quit () {
     echo "** leaving OpenPKG Docker shell"
