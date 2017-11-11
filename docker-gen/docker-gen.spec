@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.3
-%define       V_dist  20171108
+%define       V_dist  20171111
 
 #   package information
 Name:         docker-gen
