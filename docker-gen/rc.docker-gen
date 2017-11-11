@@ -29,7 +29,7 @@
     echo "docker_gen_usable=\"$docker_gen_usable\""
     echo "docker_gen_active=\"$docker_gen_active\""
 
-%start -u @l_susr@
+%start -p 150 -u @l_susr@
     rcService docker-gen enable yes || exit 0
     rcService docker-gen active yes && exit 0
     (   nohup @l_prefix@/sbin/docker-gen \
@@ -38,8 +38,9 @@
         </dev/null >>$docker_gen_logfile 2>&1 &
         echo $! >$docker_gen_pidfile
     ) >/dev/null 2>&1
+    sleep 2
 
-%stop -u @l_susr@
+%stop -p 850 -u @l_susr@
     rcService docker-gen enable yes || exit 0
     rcService docker-gen active no  && exit 0
     docker_gen_signal TERM
