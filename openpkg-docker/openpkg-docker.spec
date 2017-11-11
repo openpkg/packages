@@ -43,7 +43,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash
 
 %description
     This package contains a small shell for OpenPKG to be used as the
-    "entrypoint" in Docker containers.
+    ENTRYPOINT in Docker containers.
 
 %track
 

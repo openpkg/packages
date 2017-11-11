@@ -58,7 +58,14 @@ dispatch () {
 }
 
 #   gracefully shutdown on catched signals
-trap 'dispatch "stop"; dispatch "quit"' HUP INT QUIT TERM
+trap 'if [ $auto = yes ]; then dispatch "stop"; fi; dispatch "quit"' HUP INT QUIT TERM
+
+#   support suppression of automatic start/stop commands
+auto=yes
+if [ ".$1" = ".--no-auto" ]; then
+    shift
+    auto=no
+fi
 
 #   dispatch processing according to usage pattern
 if [ $# -ge 1 ]; then
@@ -70,16 +77,22 @@ if [ $# -ge 1 ]; then
 elif tty -s; then
     #   interative session
     echo "** entering OpenPKG Docker shell (interactive session, pid: $BASHPID)"
-    dispatch "start"
+    if [ $auto = yes ]; then
+        dispatch "start"
+    fi
     dispatch "help"
     while true; do
         read -e -p ">> " -a cmd
         if [ $? -ne 0 ]; then
             echo "quit"
-            dispatch "stop"
+            if [ $auto = yes ]; then
+                dispatch "stop"
+            fi
             cmd=("quit")
         elif [ ".${cmd[*]}" = .quit ]; then
-            dispatch "stop"
+            if [ $auto = yes ]; then
+                dispatch "stop"
+            fi
         elif [ ".${cmd[*]}" = . ]; then
             continue
         fi
@@ -88,7 +101,9 @@ elif tty -s; then
 else
     #   non-interactive service loop
     echo "** entering OpenPKG Docker shell (non-interactive service loop, pid: $BASHPID)"
-    dispatch "start"
+    if [ $auto = yes ]; then
+        dispatch "start"
+    fi
     while true; do
         sleep 600
     done
