@@ -3,47 +3,29 @@
 ##  openpkg-docker.sh -- OpenPKG Docker shell
 ##
 
+#   OpenPKG instance configuration
 prefix="@l_prefix@"
 
+#   allow images to hook command into this entrypoint shell
 if [ -f "$prefix/etc/openpkg-docker/local.sh" ]; then
     source "$prefix/etc/openpkg-docker/local.sh"
 fi
 
-start () {
+#   the default commands
+cmd_start () {
     echo "++ starting OpenPKG service(s)"
-    if [ ".$(type -t start_before)" = .function ]; then
-        start_before
-    fi
     $prefix/bin/openpkg rc all start
-    if [ ".$(type -t start_after)" = .function ]; then
-        start_after
-    fi
 }
-
-stop () {
+cmd_stop () {
     echo "++ stopping OpenPKG service(s)"
-    if [ ".$(type -t stop_before)" = .function ]; then
-        stop_before
-    fi
     $prefix/bin/openpkg rc all stop
-    if [ ".$(type -t stop_after)" = .function ]; then
-        stop_after
-    fi
 }
-
-shell () {
+cmd_shell () {
     echo "++ entering GNU Bash shell"
-    if [ ".$(type -t shell_before)" = .function ]; then
-        shell_before
-    fi
     $prefix/bin/bash
-    if [ ".$(type -t shell_after)" = .function ]; then
-        shell_after
-    fi
     echo "++ leaving GNU Bash shell"
 }
-
-help () {
+cmd_help () {
     echo "++ available OpenPKG Docker shell commands:"
     echo "-- start ..... start all OpenPKG services"
     echo "-- stop ...... stop  all OpenPKG services"
@@ -51,48 +33,62 @@ help () {
     echo "-- quit ...... quit from this shell"
     echo "-- help ...... display this help message"
 }
-
-quit () {
+cmd_quit () {
     echo "** leaving OpenPKG Docker shell"
     exit 0
 }
 
-trap "stop; quit" HUP INT QUIT TERM
-
+#   dispatch a particular command (with optional arguments)
 dispatch () {
-    cmd="$1"
-    case "$cmd" in
-        start | stop | shell | help | quit )
-            eval "$cmd"
-            ;;
-        * )
-            echo "** ERROR: invalid command \"$cmd\""
-            ;;
-    esac
+    name="$1"
+    shift
+    if [ ".$(type -t cmd_${name})" = .function ]; then
+        if [ ".$(type -t cmd_${name}_before)" = .function ]; then
+            eval "cmd_${name}_before" "$@"
+        fi
+        eval "cmd_${name}" "$@"
+        if [ $? -eq 0 ]; then
+            if [ ".$(type -t cmd_${name}_after)" = .function ]; then
+                eval "cmd_${name}_after" "$@"
+            fi
+        fi
+    else
+        echo "** ERROR: invalid command \"$name\""
+    fi
 }
 
+#   gracefully shutdown on catched signals
+trap 'dispatch "stop"; dispatch "quit"' HUP INT QUIT TERM
+
+#   dispatch processing according to usage pattern
 if [ $# -ge 1 ]; then
+    #   one-time command
     cmd="$1"
     shift
     echo "** entering OpenPKG Docker shell (one-time command \"$cmd\", pid: $BASHPID)"
-    dispatch "$cmd"
+    dispatch "$cmd" "$@"
 elif tty -s; then
+    #   interative session
     echo "** entering OpenPKG Docker shell (interactive session, pid: $BASHPID)"
-    start
-    help
+    dispatch "start"
+    dispatch "help"
     while true; do
-        read -e -p ">> " cmd
-        if [ ".$cmd" = . ]; then
+        read -e -p ">> " -a cmd
+        if [ $? -ne 0 ]; then
+            echo ""
+            dispatch "stop"
+            cmd=("quit")
+        elif [ ".${cmd[*]}" = .quit ]; then
+            dispatch "stop"
+        elif [ ".${cmd[*]}" = . ]; then
             continue
         fi
-        if [ ".$cmd" = .quit ]; then
-            stop
-        fi
-        dispatch "$cmd"
+        dispatch "${cmd[@]}"
     done
 else
-    echo "** entering OpenPKG Docker shell (non-interactive session, pid: $BASHPID)"
-    start
+    #   non-interactive service loop
+    echo "** entering OpenPKG Docker shell (non-interactive service loop, pid: $BASHPID)"
+    dispatch "start"
     while true; do
         sleep 600
     done
