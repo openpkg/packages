@@ -22,7 +22,7 @@ cmd_stop () {
 }
 cmd_shell () {
     echo "++ entering GNU Bash shell"
-    $prefix/bin/bash
+    $prefix/bin/bash "$@"
     echo "++ leaving GNU Bash shell"
 }
 cmd_help () {
