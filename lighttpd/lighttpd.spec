@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
-Version:      1.4.46
-Release:      20171022
+Version:      1.4.48
+Release:      20171112
 
 #   package options
 %option       with_fsl    yes
