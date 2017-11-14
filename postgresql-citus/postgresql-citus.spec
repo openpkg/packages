@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      7.0.3
-Release:      20171016
+Version:      7.1.0
+Release:      20171114
 
 #   list of sources
 Source0:      https://github.com/citusdata/citus/archive/v%{version}.tar.gz
@@ -69,7 +69,8 @@ PreReq:       postgresql
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_cppflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --without-libcurl
     %{l_make} %{l_mflags -O}
 
 %install
