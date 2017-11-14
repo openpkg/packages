@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_keras         2.0.9
+%define       V_keras         2.1.0
 %define       V_elektronn     1.0.14
 %define       V_blocks        0.2
 %define       V_lasagne       20170902
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20171102
+Release:      20171114
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
