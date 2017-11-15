@@ -35,6 +35,7 @@
         cd @l_prefix@/var/icescrum/db
         nohup @l_prefix@/bin/java \
             -Xmx512M \
+            -XX:MaxPermSize=256m \
             -jar @l_prefix@/libexec/icescrum/icescrum.jar \
             $icescrum_flags \
             </dev/null >$icescrum_logfile 2>&1 &
