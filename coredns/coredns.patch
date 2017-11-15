@@ -1,14 +1,19 @@
 Index: src/github.com/miekg/coredns/Makefile
---- src/github.com/miekg/coredns/Makefile.orig	2017-10-26 23:02:42.000000000 +0200
-+++ src/github.com/miekg/coredns/Makefile	2017-10-26 23:20:42.665048000 +0200
-@@ -7,11 +7,11 @@
- # Phony this to ensure we always build the binary.
- # TODO: Add .go file dependencies.
- .PHONY: coredns
--coredns: check godeps
--	CGO_ENABLED=0 $(SYSTEM) go build -v -ldflags="-s -w -X github.com/coredns/coredns/coremain.gitCommit=$(GITCOMMIT)" -o $(BINARY)
-+coredns: check
-+	CGO_ENABLED=0 $(SYSTEM) go build -x -v -ldflags="-s -w -X github.com/coredns/coredns/coremain.gitCommit=$(GITCOMMIT)" -o $(BINARY)
+--- src/github.com/miekg/coredns/Makefile.orig	2017-11-15 23:15:11.813868000 +0100
++++ src/github.com/miekg/coredns/Makefile	2017-11-15 23:16:12.125789000 +0100
+@@ -2,8 +2,8 @@
+ GITCOMMIT:=$(shell git describe --dirty --always)
+ BINARY:=coredns
+ SYSTEM:=
+-CHECKS:=check godeps
+-VERBOSE:=-v
++CHECKS:=check
++VERBOSE:=-v -x
+ 
+ all: coredns
+ 
+@@ -12,7 +12,7 @@
+ 	CGO_ENABLED=0 $(SYSTEM) go build $(VERBOSE) -ldflags="-s -w -X github.com/coredns/coredns/coremain.gitCommit=$(GITCOMMIT)" -o $(BINARY)
  
  .PHONY: check
 -check: linter core/zplugin.go core/dnsserver/zdirectives.go godeps
