@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_server_base  1.0.4
-%define       V_nats_server_snap  20171106
+%define       V_nats_server_snap  20171116
 
 #   package information
 Name:         nats-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20171106
+Release:      20171116
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
