@@ -1,7 +1,7 @@
 Index: wp-includes/canonical.php
---- wp-includes/canonical.php.orig	2015-12-05 00:11:26.000000000 +0100
-+++ wp-includes/canonical.php	2015-12-11 22:42:19.738875861 +0100
-@@ -374,6 +374,12 @@
+--- wp-includes/canonical.php.orig	2017-10-24 16:18:48.000000000 +0200
++++ wp-includes/canonical.php	2017-11-16 09:06:41.351374000 +0100
+@@ -383,6 +383,12 @@
  	if ( empty($user_home['path']) )
  		$user_home['path'] = '/';
  
@@ -14,22 +14,10 @@ Index: wp-includes/canonical.php
  	// Handle ports
  	if ( !empty($user_home['port']) )
  		$redirect['port'] = $user_home['port'];
-Index: wp-login.php
---- wp-login.php.orig	2015-12-11 22:42:19.738875000 +0100
-+++ wp-login.php	2015-12-11 22:43:17.518949306 +0100
-@@ -320,7 +320,7 @@
- 	}
- 
- 	$message = __('Someone has requested a password reset for the following account:') . "\r\n\r\n";
--	$message .= network_home_url( '/' ) . "\r\n\r\n";
-+	$message .= sprintf(__('Website:  %s'), network_home_url( '/' )) . "\r\n\r\n";
- 	$message .= sprintf(__('Username: %s'), $user_login) . "\r\n\r\n";
- 	$message .= __('If this was a mistake, just ignore this email and nothing will happen.') . "\r\n\r\n";
- 	$message .= __('To reset your password, visit the following address:') . "\r\n\r\n";
 Index: wp-mail.php
---- wp-mail.php.orig	2015-10-06 16:07:24.000000000 +0200
-+++ wp-mail.php	2015-12-11 22:42:19.738875861 +0100
-@@ -146,6 +146,7 @@
+--- wp-mail.php.orig	2017-01-11 06:13:43.000000000 +0100
++++ wp-mail.php	2017-11-16 09:06:41.351966000 +0100
+@@ -152,6 +152,7 @@
  		// Author not found in DB, set status to pending. Author already set to admin.
  		$post_status = 'pending';
  	}
