@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      2.4.0rc3
-Release:      20170927
+Version:      2.4.2
+Release:      20171116
 
 #   list of sources
 Source0:      http://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
@@ -61,6 +61,7 @@ PreReq:       postgresql, libiconv, libxml, libxslt, geos, proj
     %patch -p0
 
 %build
+    sh autogen.sh
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
     CXX="%{l_cxx} %{l_cxxflags -O} %{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
@@ -70,6 +71,7 @@ PreReq:       postgresql, libiconv, libxml, libxslt, geos, proj
     LIBS="-lgeos_c -lgeos -lstdc++" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-geosconfig=%{l_prefix}/bin/geos-config \
         --without-raster
     %{l_make} %{l_mflags -O}
 
