@@ -36,6 +36,7 @@ Release:      20171116
 
 #   list of sources
 Source0:      http://download.osgeo.org/geos/geos-%{version}.tar.bz2
+Patch0:       geos.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -57,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
