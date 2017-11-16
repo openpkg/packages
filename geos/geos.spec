@@ -24,7 +24,7 @@
 #   package information
 Name:         geos
 Summary:      Geometry Engine Open Source (GEOS)
-URL:          http://trac.osgeo.org/geos/
+URL:          http://geos.osgeo.org/
 Vendor:       Refractions Research Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      3.6.2
-Release:      20170725
+Release:      20171116
 
 #   list of sources
 Source0:      http://download.osgeo.org/geos/geos-%{version}.tar.bz2
