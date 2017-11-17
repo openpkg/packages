@@ -44,6 +44,11 @@ http {
     proxy_send_timeout                         240;
     proxy_read_timeout                         240;
 
+    map $http_upgrade $connection_upgrade {
+        default upgrade;
+        ''      close;
+    }
+
     server {
         server_name                            _;
 
@@ -103,7 +108,7 @@ http {
             proxy_pass                         http://{{ $upstreamName }}$request_uri;
             proxy_set_header Host              $http_host;
             proxy_set_header Upgrade           $http_upgrade;
-            proxy_set_header Connection        $proxy_connection;
+            proxy_set_header Connection        $connection_upgrade;
             proxy_set_header X-Real-IP         $remote_addr;
             proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto $scheme;
@@ -112,7 +117,7 @@ http {
 
     upstream {{ $upstreamName }} {
         {{ range $index, $container := $containers }}
-        {{ $network := index $container.Networks 0 }}
+        {{ $network := index (where $container.Networks "Name" "proxy_proxy") 0 }}
         {{ $address := index $container.Addresses 0 }}
         # {{ $container.Name }}
         server {{ $network.IP }}:{{ $address.Port }};
