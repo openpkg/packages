@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.8.2
-%define       V_dist 2.8.2
+%define       V_opkg 2.9.0
+%define       V_dist 2.9.0
 
 #   package information
 Name:         hadoop
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20171027
+Release:      20171118
 
 #   list of sources
 Source0:      http://www.apache.org/dist/hadoop/common/hadoop-%{V_dist}/hadoop-%{V_dist}.tar.gz
@@ -74,6 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java
     rm -rf src
     rm -f *.txt
     rm -f *.xml
+    rm -f "share/hadoop/yarn/webapps/ui2/assets/images/datatables/Sorting icons.psd"
 
 %install
     #   create installation hierarchy
