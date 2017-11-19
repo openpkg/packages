@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_major 1.7
-%define       V_minor 9
+%define       V_opkg  1.8rc4
+%define       V_dist  1.8-rc4
+%define       V_major 1.8
 
 #   package information
 Name:         haproxy
@@ -35,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
-Version:      %{V_major}.%{V_minor}
-Release:      20170928
+Version:      %{V_opkg}
+Release:      20171119
 
 #   package options
 %option       with_fsl  yes
@@ -46,7 +47,7 @@ Release:      20170928
 %option       with_pcre yes
 
 #   list of sources
-Source0:      http://www.haproxy.org/download/%{V_major}/src/haproxy-%{V_major}.%{V_minor}.tar.gz
+Source0:      http://www.haproxy.org/download/%{V_major}/src/haproxy-%{V_dist}.tar.gz
 Source1:      haproxy.cfg
 Source2:      fsl.haproxy
 Source3:      rc.haproxy
@@ -86,13 +87,13 @@ PreReq:       pcre
 
 %track
     prog haproxy = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.haproxy.org/
         regex     = haproxy-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n haproxy-%{V_major}.%{V_minor}
+    %setup -q -n haproxy-%{V_dist}
     %patch -p0
 
 %build
