@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      LGPL/GPL
-Version:      3.3
-Release:      20161002
+Version:      3.4
+Release:      20171119
 
 #   list of sources
 Source0:      http://www.lysator.liu.se/~nisse/archive/nettle-%{version}.tar.gz
