@@ -18,7 +18,7 @@ while true; do
         continue
     fi
 
-    #   login to localhost
+    #   login to host
     ssh -q \
         -o "UserKnownHostsFile /dev/null" \
         -o "CheckHostIP no" \
