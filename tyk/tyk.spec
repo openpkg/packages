@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tyk_base 2.3.12
-%define       V_tyk_snap 20171101
+%define       V_tyk_base 2.4.0
+%define       V_tyk_snap 20171120
 
 #   package information
 Name:         tyk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_tyk_base}
-Release:      20171101
+Release:      20171120
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tyk/tyk-%{V_tyk_snap}.tar.xz
@@ -81,7 +81,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, redis
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tyk \
-        $RPM_BUILD_ROOT%{l_prefix}/share/tyk \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tyk/apps \
         $RPM_BUILD_ROOT%{l_prefix}/var/tyk/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/tyk/run
@@ -97,9 +96,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, redis
         src/github.com/TykTechnologies/tyk/middleware \
         src/github.com/TykTechnologies/tyk/policies \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tyk/
-    cp -rp \
-        src/github.com/TykTechnologies/tyk/js \
-        $RPM_BUILD_ROOT%{l_prefix}/share/tyk/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
