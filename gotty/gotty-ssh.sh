@@ -1,9 +1,14 @@
 #!@l_bash@
 
+#   take given hostname
+hostname="${1-localhost}"
+
 #   loop forever on the terminal
 while true; do
     #   show the usual banner
     clear
+    echo ""
+    echo "$hostname (GoTTY/SSH)"
     echo ""
 
     #   provide authentication prompts
@@ -19,6 +24,6 @@ while true; do
         -o "CheckHostIP no" \
         -o "StrictHostKeyChecking no" \
         -l "$login" \
-        localhost
+        $hostname
 done
 
