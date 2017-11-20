@@ -5,7 +5,7 @@
 
 %config
     gotty_enable="$openpkg_rc_def"
-    gotty_flags=""
+    gotty_flags="-a 127.0.0.1 -p 8080 -w @l_prefix@/bin/gotty-ssh localhost"
     gotty_log_prolog="true"
     gotty_log_epilog="true"
     gotty_log_numfiles="10"
@@ -34,7 +34,12 @@
     rcService gotty active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
-        nohup @l_prefix@/bin/gotty $gotty_flags \
+        nohup env -i \
+            PATH="@l_prefix@/bin:@l_prefix@/sbin:/usr/bin:/usr/sbin:/bin:/sbin" \
+            MANPATH="@l_prefix@/man:/usr/share/man" \
+            TERM="xterm" \
+            @l_prefix@/bin/gotty \
+                $gotty_flags \
         </dev/null >>$gotty_logfile 2>&1 &
         echo $! >$gotty_pidfile
     ) >/dev/null 2>&1

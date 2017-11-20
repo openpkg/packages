@@ -41,12 +41,11 @@ Release:      20171120
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gotty/gotty-%{V_gotty_snap}.tar.xz
 Source1:      rc.gotty
-Source2:      gotty-login.sh
-Source3:      gotty-daemon.sh
+Source2:      gotty-ssh.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101, checkpassword-pam, tmux
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     GoTTY is a simple command line tool that turns any CLI tool into a
@@ -90,12 +89,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, checkpassword-pam, tmux
     #   install helper tools
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;@l_bash@;%{l_bash};g' \
-        %{SOURCE gotty-login.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/gotty-login
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e 's;@l_bash@;%{l_bash};g' \
-        %{SOURCE gotty-daemon.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/gotty-daemon
+        %{SOURCE gotty-ssh.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/gotty-ssh
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
