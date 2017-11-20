@@ -56,9 +56,9 @@
 %define       V_plugin_twittermentions     1.5.6
 %define       V_plugin_posttypesorder      1.9.3.5
 %define       V_plugin_wordpressimporter   0.6.3
-%define       V_plugin_metaslider          3.5.1
+%define       V_plugin_metaslider          3.6.4
 %define       V_plugin_wpseo               5.8
-%define       V_plugin_wpsso               3.48.3
+%define       V_plugin_wpsso               3.48.4
 %define       V_plugin_contactform7        4.9.1
 %define       V_plugin_yarpp               4.4
 
@@ -73,7 +73,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20171117
+Release:      20171120
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
@@ -368,6 +368,7 @@ PreReq:       apache-php::with_mhash = yes
 %build
     rm -f "download-manager/assets/file-type-icons/summer_download copy.png"
     rm -f "download-manager/assets/images/download-manager-16 copy.png"
+    rm -f "ml-slider/admin/images/features/automatically cleans.png"
 
 %install
     #   install plugins
