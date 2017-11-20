@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_gotty_base 1.0.1
-%define       V_gotty_snap 20171115
+%define       V_gotty_snap 20171120
 
 #   package information
 Name:         gotty
@@ -35,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      %{V_gotty_base}
+Version:      %{V_gotty_base}.%{V_gotty_snap}
 Release:      20171120
 
 #   list of sources
