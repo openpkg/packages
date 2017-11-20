@@ -1,7 +1,11 @@
 #!@l_bash@
 
 #   take given hostname
-hostname="${1-localhost}"
+hostname="localhost"
+if [ $# -ge 1 ]; then
+    hostname="$1"
+    shift
+fi
 
 #   loop forever on the terminal
 while true; do
@@ -20,10 +24,12 @@ while true; do
 
     #   login to host
     ssh -q \
+        -t \
         -o "UserKnownHostsFile /dev/null" \
         -o "CheckHostIP no" \
         -o "StrictHostKeyChecking no" \
         -l "$login" \
-        $hostname
+        $hostname \
+        "$@"
 done
 
