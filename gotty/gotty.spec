@@ -36,15 +36,17 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_gotty_base}
-Release:      20171115
+Release:      20171120
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gotty/gotty-%{V_gotty_snap}.tar.xz
 Source1:      rc.gotty
+Source2:      gotty-login.sh
+Source3:      gotty-daemon.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, checkpassword-pam, tmux
 
 %description
     GoTTY is a simple command line tool that turns any CLI tool into a
@@ -75,6 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/gotty/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/gotty/run
@@ -83,6 +86,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/github.com/yudai/gotty/gotty \
         $RPM_BUILD_ROOT%{l_prefix}/bin/gotty
+
+    #   install helper tools
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@l_bash@;%{l_bash};g' \
+        %{SOURCE gotty-login.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/gotty-login
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@l_bash@;%{l_bash};g' \
+        %{SOURCE gotty-daemon.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/gotty-daemon
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
