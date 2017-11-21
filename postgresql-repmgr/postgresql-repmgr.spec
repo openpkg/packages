@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg   4.0.0
+%define       V_subdir 4_0_0
+
 #   package information
 Name:         postgresql-repmgr
 Summary:      PostgreSQL Replication Manager
@@ -31,16 +35,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      3.3.2
-Release:      20170612
+Version:      %{V_opkg}
+Release:      20171122
 
 #   list of sources
-Source0:      http://repmgr.org/download/repmgr-%{version}.tar.gz
+Source0:      http://repmgr.org/download/repmgr-%{V_opkg}.tar.gz
 Patch0:       postgresql-repmgr.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, postgresql
+PreReq:       OpenPKG, openpkg >= 20160101, postgresql
 
 %description
     repmgr helps DBAs and System Administrators manage a cluster of
@@ -51,22 +55,23 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog postgresql-repmgr = {
-        version   = %{version}
+        version   = %{V_opkg}
         url       = http://repmgr.org/
         regex     = repmgr-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n repmgr-%{version}
+    %setup -q -n repmgr-REL%{V_subdir}
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags} \
-        USE_PGXS=1 \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
-        CPPFLAGS="%{l_cppflags}" \
-        LDFLAGS="%{l_ldflags}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}"
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install USE_PGXS=1 DESTDIR=$RPM_BUILD_ROOT
