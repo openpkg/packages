@@ -42,9 +42,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101, bash, fzf
 
 %description
-    This is an extension package for bash(1), providing improved
-    shell command history and additional shell command bookmarking
-    functionality with the help of fzf(1).
+    This is an extension package for bash(1), providing improved shell
+    command history, additional shell command bookmarking functionality
+    and improved "change directory" functionality -- all with the help
+    of the fuzzy searching utility fzf(1).
 
 %track
 

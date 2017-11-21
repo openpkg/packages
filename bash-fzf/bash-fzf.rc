@@ -1,5 +1,5 @@
 ##
-##  bash-fzf.bash -- improve bash(1) history and bookmarking with fzf(1)
+##  bash-fzf.rc -- improve bash(1) with fzf(1)
 ##  Copyright (c) 2017 Ralf S. Engelschall <http://engelschall.com>
 ##
 
