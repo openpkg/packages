@@ -54,7 +54,7 @@ if [[ $- =~ .*i.* ]]; then
         history -a
         local cmd=`history | LC_ALL=C sort -rn | LC_ALL=C sed -e 1d | LC_ALL=C cut -c29- | \
             fzf --no-sort --no-mouse --reverse --height=5 --prompt="\$ " --color=bw --no-bold \
-                --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e`
+                --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e --exact`
         __fzf_epilog "$cmd"
     }
 
@@ -66,10 +66,10 @@ if [[ $- =~ .*i.* ]]; then
             cmd=`cat $rcfiles | \
                 LC_ALL=C sed -e '/^ *#.*/d' -e '/^ *$/d' | \
                 fzf --no-sort --no-mouse --reverse --height=5 --prompt='$ ' --color=bw --no-bold \
-                    --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e`
+                    --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e --exact`
             __fzf_epilog "$cmd"
         else
-            echo "bash: ERROR: no .bash_bookmark in current, parent(s) and home directory found"
+            echo "bash: ERROR: no .bash_bookmark in current, parent(s) or home directory found"
         fi
     }
 
@@ -103,9 +103,17 @@ if [[ $- =~ .*i.* ]]; then
     #   provide convenient command for bookmarking last command
     #   and editing all bookmarked commands
     bookmark () {
+        local mode="global"
+        if [ ".$1" = .-l ]; then
+            mode="local"
+            shift
+        fi
         local rcfile=`__fzf_rcfiles | sed -e 's; .*;;'`
         if [ ".$rcfile" = . ]; then
             rcfile="$HOME/.bash_bookmark"
+        fi
+        if [ $mode = "local" ]; then
+            rcfile="$PWD/.bash_bookmark"
         fi
         if [ ".$1" = .-e ]; then
             ${EDITOR-vi} $rcfile
@@ -113,9 +121,150 @@ if [[ $- =~ .*i.* ]]; then
             fc -l -n -1 | sed -e 's;^[	 ]*;;' >>$rcfile
         else
             echo "bookmark: ERROR: invalid argument" 2>&1
-            echo "bookmark: USAGE: bookmark -a|-e" 2>&1
+            echo "bookmark: USAGE: bookmark [-l] -a|-e" 2>&1
             return 1
         fi
     }
+
+    #   configure Bash directory processing
+    shopt -s cdspell
+    shopt -s dirspell
+    shopt -s globstar
+    shopt -u direxpand
+    PROMPT_DIRTRIM=10
+
+    #   declare reverse DIRSTACK array
+    declare -a DIRSTACKREV=()
+
+    #   enhance change directory command
+    cd () {
+        #   change current working directory
+        if [ ".$1" = .- ]; then
+            #   go to previous working directory on forward directory stack
+            #   and move this directory onto the reverse directory stack
+            if [ ${#DIRSTACK[*]} -gt 1 ]; then
+                DIRSTACKREV[${#DIRSTACKREV[*]}]="${DIRSTACK[0]}"
+                builtin popd >/dev/null
+            else
+                echo "cd: ERROR: no more previous working directories on forward directory stack" 1>&2
+                return 1
+            fi
+        elif [ ".$1" = .+ ]; then
+            #   go to previous working directory on reverse directory stack
+            #   and move this directory onto the forward directory stack
+            if [ ${#DIRSTACKREV[*]} -gt 0 ]; then
+                local i=$((${#DIRSTACKREV[*]} - 1))
+                eval "builtin pushd ${DIRSTACKREV[$i]} >/dev/null"
+                unset DIRSTACKREV[$i]
+            else
+                echo "cd: ERROR: no more previous working directories on reverse directory stack" 1>&2
+                return 1
+            fi
+        else
+            #   support a quick "go to home directory" use case
+            if [ $# -eq 0 ]; then
+                set -- $HOME
+            fi
+
+            #   go to next working directory
+            #   (which implicitly pushed it onto the forward directory stack)
+            pushd ${1+"$@"} >/dev/null
+
+            #   avoid duplicates on forward directory stack
+            if [ "${#DIRSTACK[*]}" -ge 2 -a "${DIRSTACK[0]}" = "${DIRSTACK[1]}" ]; then
+                builtin popd -n >/dev/null
+            fi
+
+            #   erase reverse directory stack
+            DIRSTACKREV=()
+            return 0
+        fi
+    }
+
+    #   provide command for scanning directory trees
+    cdpaths () {
+        local mode="global"
+        if [ ".$1" = .-l ]; then
+            mode="local"
+            shift
+        fi
+        local ignore="${BASH_CDPATHS_IGNORE:-'/\\.'}"
+        if [ $mode = local ]; then
+            rm -f "$PWD/.bash_cdpaths"
+            find "$PWD" -type d -print 2>/dev/null | \
+                egrep -v "$ignore" | \
+                sed -e "s;^$PWD/*;;" -e '/^$/d' >"$PWD/.bash_cdpaths"
+            n=`wc -l "$PWD/.bash_cdpaths" | awk '{ print $1; }'`
+            echo "cached $n directory entries in $PWD/.bash_cdpaths"
+        else
+            rm -f "$HOME/.bash_cdpaths"
+            local cdpath="${BASH_CDPATHS:-$HOME}"
+            OIFS="$IFS"; IFS=":"
+            for dir in $cdpath; do
+                IFS="$OIFS"
+                find "$dir" -type d -print 2>/dev/null | \
+                    egrep -v "$ignore" | \
+                    sed -e "s;^$HOME/*;;" -e '/^$/d' >>"$HOME/.bash_cdpaths"
+            done
+            IFS="$OIFS"
+            n=`wc -l "$HOME/.bash_cdpaths" | awk '{ print $1; }'`
+            echo "cached $n directory entries in $HOME/.bash_cdpaths"
+        fi
+    }
+
+    #   find all cdpaths files
+    __fzf_cdpathfiles () {
+        local cdpathfiles=""
+        local dir=`pwd`
+        local homedir=`cd $HOME && pwd`
+        local homeseen=0
+        while [ ".$dir" != ./ ]; do
+            if [ -f "$dir/.bash_cdpaths" ]; then
+                if [ ".$cdpathfiles" = . ]; then
+                    cdpathfiles="$dir/.bash_cdpaths"
+                else
+                    cdpathfiles="$cdpathfiles $dir/.bash_cdpaths"
+                fi
+                if [ ".$dir" = ".$homedir" ]; then
+                    homeseen=1
+                fi
+            fi
+            dir=`cd $dir/..; pwd`
+        done
+        if [ ".$homeseen" = .0 -a -f "$HOME/.bash_cdpaths" ]; then
+            if [ ".$cdpathfiles" = . ]; then
+                cdpathfiles="$HOME/.bash_cdpaths"
+            else
+                cdpathfiles="$cdpathfiles $HOME/.bash_cdpaths"
+            fi
+        fi
+        echo "$cdpathfiles"
+    }
+
+    #   expand .bash_cdpaths files content
+    __fzf_expand_cdpaths () {
+        for cdpathfile in "$@"; do
+            cdpathdir=$(dirname $cdpathfile)
+            echo "cd $cdpathdir"
+            cat $cdpathfile | sed -e "s;^\\([^/]\\);$cdpathdir/\\1;" -e "s;^;cd ;"
+        done
+    }
+
+    #   the additional change directory functionality
+    __fzf_chdir () {
+        __fzf_prolog
+        local cdpathfiles=`__fzf_cdpathfiles`
+        if [ ".$cdpathfiles" != . ]; then
+            cmd=`__fzf_expand_cdpaths $cdpathfiles | \
+                fzf --no-sort --no-mouse --reverse --height=5 --prompt='$ cd ' --color=bw --no-bold \
+                    --inline-info --bind="ctrl-k:kill-line" --expect=ctrl-e --exact`
+            __fzf_epilog "$cmd"
+        else
+            echo "bash: ERROR: no .bash_cdpaths in current, parent(s) or home directory found"
+        fi
+    }
+
+    #   provide additional Bash change directory functionality (CTRL-G)
+    bind '"\C-g": "\C-a\C-k __fzf_chdir\C-j"'
 fi
 
