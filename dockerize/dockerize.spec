@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.5.0
-%define       V_dist  20171117
+%define       V_opkg  0.6.0
+%define       V_dist  20171122
 
 #   package information
 Name:         dockerize
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20171117
+Release:      20171122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dockerize/dockerize-%{V_dist}.tar.xz
