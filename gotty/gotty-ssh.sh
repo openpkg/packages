@@ -1,11 +1,12 @@
 #!@l_bash@
 
 #   take given hostname
-hostname="localhost"
-if [ $# -ge 1 ]; then
-    hostname="$1"
-    shift
+if [ $# -lt 2 ]; then
+    echo "gotty-ssh: ERROR: invalid number of argumnts" 1>&2
+    exit 1
 fi
+hostname="$1"
+address="$2"
 
 #   loop forever on the terminal
 while true; do
@@ -29,7 +30,7 @@ while true; do
         -o "CheckHostIP no" \
         -o "StrictHostKeyChecking no" \
         -l "$login" \
-        $hostname \
+        $address \
         "$@"
 done
 

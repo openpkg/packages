@@ -5,7 +5,7 @@
 
 %config
     gotty_enable="$openpkg_rc_def"
-    gotty_flags="-a 127.0.0.1 -p 8080 -w @l_prefix@/bin/gotty-ssh localhost"
+    gotty_flags="-a 127.0.0.1 -p 8080 -w @l_prefix@/bin/gotty-ssh localhost 127.0.0.1 tmux -l new-session -A -s gotty"
     gotty_log_prolog="true"
     gotty_log_epilog="true"
     gotty_log_numfiles="10"
