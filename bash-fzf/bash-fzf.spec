@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      MIT
-Version:      0.9.2
+Version:      2.0.0
 Release:      20171122
 
 #   list of sources
-Source0:      bash-fzf.rc
+Source0:      https://github.com/rse/bash-fzf/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, fzf
 %track
 
 %prep
-    %setup -c -T
+    %setup
 
 %build
 
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, fzf
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE bash-fzf.rc} $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d/
+        bash-fzf.rc $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
