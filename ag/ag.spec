@@ -32,13 +32,13 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      2.1.0
-Release:      20170901
+Release:      20171122
 
 #   list of sources
 Source0:      http://geoff.greer.fm/ag/releases/the_silver_searcher-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, xz, pcre
 PreReq:       zlib, xz, pcre
