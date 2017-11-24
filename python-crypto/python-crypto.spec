@@ -26,7 +26,7 @@
 %define       V_pycrypto         2.6.1
 %define       V_pyopenssl        17.4.0
 %define       V_cryptography     2.1.3
-%define       V_pyasn1           0.4.1
+%define       V_pyasn1           0.4.2
 %define       V_pyasn1_modules   0.2.1
 %define       V_ndg_httpsclient  0.4.3
 %define       V_pynacl           1.2.0
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20171123
+Release:      20171124
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
