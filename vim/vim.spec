@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  1340
+%define       V_pl  1341
 
 #   package information
 Name:         vim
@@ -1394,6 +1394,7 @@ Patch1437:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1337
 Patch1438:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1338
 Patch1439:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1339
 Patch1440:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1340
+Patch1441:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1341
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
