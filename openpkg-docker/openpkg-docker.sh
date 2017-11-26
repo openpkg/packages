@@ -72,7 +72,6 @@ if [ $# -ge 1 ]; then
     #   one-time command
     cmd="$1"
     shift
-    echo "** entering OpenPKG Docker shell (one-time command \"$cmd\", pid: $BASHPID)"
     dispatch "$cmd" "$@"
 elif tty -s; then
     #   interative session
