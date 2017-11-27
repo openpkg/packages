@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.3
-%define       V_dist  20171125
+%define       V_dist  20171127
 
 #   package information
 Name:         docker-gen
@@ -36,13 +36,14 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20171126
+Release:      20171127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-gen/docker-gen-%{V_dist}.tar.xz
 Source1:      docker-gen.cfg
 Source2:      nginx.tmpl
-Source3:      rc.docker-gen
+Source3:      index.tmpl
+Source4:      rc.docker-gen
 Patch0:       docker-gen.patch
 
 #   build information
@@ -94,6 +95,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, nginx
         $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE nginx.tmpl} \
+        %{SOURCE index.tmpl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/docker-gen/
 
     #   install run-command script

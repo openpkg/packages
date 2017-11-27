@@ -59,36 +59,29 @@ http {
         ssl_certificate_key                    @l_prefix@/etc/x509/example-server.key.pem;
         ssl_trusted_certificate                @l_prefix@/etc/x509/example-ca.crt.pem;
 
-        return                                 503;
+        location / {
+            root                               @l_prefix@/share/nginx/html;
+            index                              index.html;
+        }
     }
 
     {{ range $paramUrlHost, $containers := groupByMulti $ "Env.PROXY_URL_HOST" "," }}
 
     {{ $paramUrlHost := trim $paramUrlHost }}
-    {{ $upstreamName := when (hasPrefix "~" $paramUrlHost} (sha1 $paramUrlHost) $paramUrlHost }}
-
-    {{ $paramUrlHTTP  := or (first (groupByKeys $containers "Env.PROXY_URL_HTTP"))  "yes" }}
-    {{ $paramUrlHTTPS := or (first (groupByKeys $containers "Env.PROXY_URL_HTTPS")) "no" }}
-    {{ $paramUrlPath  := or (first (groupByKeys $containers "Env.PROXY_URL_PATH"))  "/" }}
-    {{ $paramCrtName  := or (first (groupByKeys $containers "Env.PROXY_CRT_NAME")) $paramUrlHost }}
-
-    {{ if (eq $paramUrlHTTPS "yes") }}
-    {{ $vhostCert := (closest (dir "@l_prefix@/etc/nginx/tls") (printf "%s.crt" $paramUrlHost)) }}
-    {{ $vhostCert := trimSuffix ".crt" $vhostCert }}
-    {{ $vhostCert := trimSuffix ".key" $vhostCert }}
-    {{ $certName := (coalesce $paramCrtName $vhostCert) }}
-    {{ $pathnameCrt := (printf "@l_prefix@/etc/nginx/tls/%s.crt" $certName) }}
-    {{ $pathnameKey := (printf "@l_prefix@/etc/nginx/tls/%s.key" $certName) }}
-    {{ $pathnameChn := (printf "@l_prefix@/etc/nginx/tls/%s.chn" $certName) }}
-    {{ $withHTTPS := (and (ne $certName "") (exists $pathnameCrt) (exists $pathnameKey)) }}
-    {{ else }}
-    {{ $withHTTPS := 0 }}
-    {{ end }}
 
     server {
         server_name                            {{ $paramUrlHost }};
         listen                                 0.0.0.0:80;
 
+        {{ $paramCrtName  := or (first (groupByKeys $containers "Env.PROXY_CRT_NAME")) $paramUrlHost }}
+        {{ $vhostCert := (closest (dir "/conf") (printf "%s.crt" $paramUrlHost)) }}
+        {{ $vhostCert := trimSuffix ".crt" $vhostCert }}
+        {{ $vhostCert := trimSuffix ".key" $vhostCert }}
+        {{ $certName := (coalesce $paramCrtName $vhostCert) }}
+        {{ $pathnameCrt := (printf "/conf/%s.crt" $certName) }}
+        {{ $pathnameKey := (printf "/conf/%s.key" $certName) }}
+        {{ $pathnameChn := (printf "/conf/%s.chn" $certName) }}
+        {{ $withHTTPS := (and (ne $certName "") (exists $pathnameCrt) (exists $pathnameKey)) }}
         {{ if $withHTTPS }}
         listen                                 0.0.0.0:443 ssl http2;
         ssl_certificate                        {{ $pathnameCrt }};
@@ -99,13 +92,32 @@ http {
         error_page 497                         https://$host$request_uri;
         {{ end }}
 
+        location / {
+            root                               @l_prefix@/share/nginx/html;
+            index                              index.html;
+        }
+
+        {{ range $index, $container := $containers }}
+
+        {{ $paramUrlPath := $container.Env.PROXY_URL_PATH }}
+        {{ $paramDstPath := or $container.Env.PROXY_DST_PATH $paramUrlPath }}
+        {{ $upstreamName := sha1 (printf "%s%s" $paramUrlHost $paramUrlPath) }}
+
+        {{ $paramUrlScheme := or (first (groupByKeys $containers "Env.PROXY_URL_SCHEME")) "http" }}
+
+        #   container: {{ $container.Name }}
         location {{ $paramUrlPath }} {
-            {{ if (and ($withHTTPS (eq $paramUrlHTTP "no")) }}
+            {{ if (and $withHTTPS (eq $paramUrlScheme "https")) }}
             if ($scheme = "http") {
                 rewrite                        ^ https://$http_host$request_uri? permanent;
             }
             {{ end }}
-            proxy_pass                         http://{{ $upstreamName }}$request_uri;
+            {{ if (and $withHTTPS (eq $paramUrlScheme "http")) }}
+            if ($scheme = "https") {
+                rewrite                        ^ http://$http_host$request_uri? permanent;
+            }
+            {{ end }}
+            proxy_pass                         http://{{ $upstreamName }}{{ $paramDstPath }};
             proxy_set_header Host              $http_host;
             proxy_set_header Upgrade           $http_upgrade;
             proxy_set_header Connection        $connection_upgrade;
@@ -113,16 +125,25 @@ http {
             proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto $scheme;
         }
-    }
 
-    upstream {{ $upstreamName }} {
-        {{ range $index, $container := $containers }}
-        {{ $network := index (where $container.Networks "Name" "proxy_proxy") 0 }}
-        {{ $address := index $container.Addresses 0 }}
-        # {{ $container.Name }}
-        server {{ $network.IP }}:{{ $address.Port }};
         {{ end }}
     }
+
+    {{ range $index, $container := $containers }}
+
+    {{ $paramUrlPath := $container.Env.PROXY_URL_PATH }}
+    {{ $upstreamName := sha1 (printf "%s%s" $paramUrlHost $paramUrlPath) }}
+
+    {{ $network := index (where $container.Networks "Name" "proxy_proxy") 0 }}
+    {{ $address := index $container.Addresses 0 }}
+    {{ $paramDstPort := or $container.Env.PROXY_DST_PORT $address.Port }}
+
+    #   container: {{ $container.Name }}
+    upstream {{ $upstreamName }} {
+        server {{ $network.IP }}:{{ $paramDstPort }};
+    }
+
+    {{ end }}
 
     {{ end }}
 }
