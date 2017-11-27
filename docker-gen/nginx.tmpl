@@ -6,7 +6,7 @@ user                                           @l_nusr@ @l_ngrp@;
 error_log                                      @l_prefix@/var/nginx/log/nginx.log notice;
 pid                                            @l_prefix@/var/nginx/run/nginx.pid;
 
-worker_processes                               4;
+worker_processes                               8;
 worker_rlimit_nofile                           8192;
 
 events {
