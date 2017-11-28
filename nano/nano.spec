@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   2.9.0
-%define       V_dist   2.9.0
+%define       V_opkg   2.9.1
+%define       V_dist   2.9.1
 %define       V_subdir 2.9
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20171118
+Release:      20171128
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_subdir}/nano-%{V_dist}.tar.gz
