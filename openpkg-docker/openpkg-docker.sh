@@ -99,7 +99,6 @@ elif tty -s; then
     done
 else
     #   non-interactive service loop
-    echo "** entering OpenPKG Docker shell (non-interactive service loop, pid: $BASHPID)"
     if [ $auto = yes ]; then
         dispatch "start"
     fi
