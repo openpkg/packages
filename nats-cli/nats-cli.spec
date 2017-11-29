@@ -47,8 +47,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    This is a simpl Command-Line Interface (CLI) client for the NATS
-    messaging system.
+    This is a simple Command-Line Interface (CLI) client for the NATS
+    messaging system. It supports publish, subscribe and request
+    methods.
 
 %track
     prog nats-cli = {
