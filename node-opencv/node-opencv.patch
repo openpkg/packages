@@ -19,15 +19,3 @@ Index: binding.gyp
              "cflags": [
                "<!@(node utils/find-opencv.js --cflags)",
                "-Wall"
-Index: package.json
---- package.json.orig	2016-05-14 16:43:29.000000000 +0200
-+++ package.json	2016-05-14 16:47:16.301599423 +0200
-@@ -21,7 +21,7 @@
-   "scripts": {
-     "build": "node-gyp build",
-     "test": "node test/unit.js",
--    "install": "node-pre-gyp install --fallback-to-build"
-+    "install": "node-pre-gyp install --build-from-source"
-   },
-   "keywords": [
-     "opencv",
