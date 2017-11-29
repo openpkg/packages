@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_client_base  1.3.0
-%define       V_nats_client_snap  20171105
+%define       V_nats_client_snap  20171129
 
 #   package information
 Name:         nats-client
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_client_base}.%{V_nats_client_snap}
-Release:      20171105
+Release:      20171129
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-client-%{V_nats_client_snap}.tar.xz
@@ -46,8 +46,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    These are simple Command-Line Interface (CLI) clients for the NATS
-    messaging system.
+    These are simple Command-Line Interface (CLI) clients for the
+    NATS messaging system. It supports publish, subscribe and request
+    methods.
 
 %track
     prog nats-client = {
