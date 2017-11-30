@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      MPL
-Version:      3.6.14
-Release:      20171107
+Version:      3.7.0
+Release:      20171130
 
 #   list of sources
-Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.xz
+Source0:      https://dl.bintray.com/rabbitmq/all/rabbitmq-server/%{version}/rabbitmq-server-generic-unix-%{version}.tar.xz
 Source1:      rc.rabbitmq
 Source2:      rabbitmq-env.conf
 Source3:      rabbitmq.config
