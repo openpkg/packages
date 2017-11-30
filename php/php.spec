@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      PHP
-Version:      7.1.12
-Release:      20171124
+Version:      7.2.0
+Release:      20171130
 
 #   package options
 %option       with_cgi                  no
