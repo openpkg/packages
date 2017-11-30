@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-08-05 13:55:00.000000000 +0200
-+++ Makefile.in	2017-02-16 18:31:40.496076000 +0100
+--- Makefile.in.orig	2017-07-17 15:39:53.000000000 +0200
++++ Makefile.in	2017-11-30 18:46:28.371866000 +0100
 @@ -115,14 +115,14 @@
  	$(EDIT) $(srcdir)/nsd-control.8.in > nsd-control.8
  
@@ -26,7 +26,7 @@ Index: Makefile.in
  	$(INSTALL) nsd-checkconf $(DESTDIR)$(sbindir)/nsd-checkconf
 Index: tsig.c
 --- tsig.c.orig	2017-01-19 16:32:27.000000000 +0100
-+++ tsig.c	2017-02-16 18:31:40.496261000 +0100
++++ tsig.c	2017-11-30 18:46:28.372035000 +0100
 @@ -345,11 +345,19 @@
  		time_t clock;
  
@@ -49,7 +49,7 @@ Index: tsig.c
  		log_msg(LOG_ERR,
 Index: util.c
 --- util.c.orig	2017-01-03 16:55:39.000000000 +0100
-+++ util.c	2017-02-16 18:31:40.496464000 +0100
++++ util.c	2017-11-30 18:46:28.372227000 +0100
 @@ -831,7 +831,7 @@
     http://www.tsfr.org/~orc/Code/bsd/bsd-current/cksum/crc.c.
     or http://gobsd.com/code/freebsd/usr.bin/cksum/crc.c
@@ -60,18 +60,18 @@ Index: util.c
  	0x04c11db7, 0x09823b6e, 0x0d4326d9, 0x130476dc, 0x17c56b6b,
  	0x1a864db2, 0x1e475005, 0x2608edb8, 0x22c9f00f, 0x2f8ad6d6,
 Index: xfrd-tcp.c
---- xfrd-tcp.c.orig	2017-01-19 16:32:27.000000000 +0100
-+++ xfrd-tcp.c	2017-02-16 18:32:13.033430000 +0100
+--- xfrd-tcp.c.orig	2017-08-29 14:42:20.000000000 +0200
++++ xfrd-tcp.c	2017-11-30 18:48:53.496329000 +0100
 @@ -13,6 +13,8 @@
  #include <fcntl.h>
  #include <unistd.h>
  #include <stdlib.h>
 +#include <sys/types.h>
 +#include <sys/socket.h>
+ #include <sys/uio.h>
  #include "nsd.h"
  #include "xfrd-tcp.h"
- #include "buffer.h"
-@@ -24,6 +26,13 @@
+@@ -25,6 +27,13 @@
  #include "xfrd-disk.h"
  #include "util.h"
  
@@ -86,8 +86,8 @@ Index: xfrd-tcp.c
  static int
  xfrd_pipe_cmp(const void* a, const void* b)
 Index: xfrd.c
---- xfrd.c.orig	2017-01-19 16:32:27.000000000 +0100
-+++ xfrd.c	2017-02-16 18:31:40.497120000 +0100
+--- xfrd.c.orig	2017-09-14 12:44:44.000000000 +0200
++++ xfrd.c	2017-11-30 18:46:28.372937000 +0100
 @@ -30,6 +30,13 @@
  #include "ipc.h"
  #include "remote.h"
