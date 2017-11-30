@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.0.3
-%define       V_dist 4.0.3
+%define       V_opkg 4.0.4
+%define       V_dist 4.0.4
 
 #   package information
 Name:         redis
