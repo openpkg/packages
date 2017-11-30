@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.0.2
-%define       V_dist 4.0.2
+%define       V_opkg 4.0.3
+%define       V_dist 4.0.3
 
 #   package information
 Name:         redis
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20171030
+Release:      20171130
 
 #   package options
 %option       with_cluster  no
