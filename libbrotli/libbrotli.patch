@@ -1,11 +1,11 @@
 Index: autogen.sh
---- autogen.sh.orig	2015-10-01 20:52:02.000000000 +0200
-+++ autogen.sh	2016-09-03 19:15:53.559409887 +0200
+--- autogen.sh.orig	2017-11-30 23:24:49.000000000 +0100
++++ autogen.sh	2017-11-30 23:33:02.790936000 +0100
 @@ -6,15 +6,6 @@
    exit 1
  fi
  
--GIT=`which git 2>/dev/null`
+-GIT=`command -v git 2>/dev/null`
 -if test $? -ne 0; then
 -  echo "No 'git' found. You must install the git package."
 -  exit 1
