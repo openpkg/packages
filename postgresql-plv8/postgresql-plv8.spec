@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      1.4.8
-Release:      20160617
+Version:      2.1.0
+Release:      20171201
 
 #   list of sources
 Source0:      https://github.com/plv8/plv8/archive/v%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       postgresql-plv8.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  postgresql, v8b316
-PreReq:       postgresql, v8b316
+BuildPreReq:  postgresql, v8b48
+PreReq:       postgresql, v8b48
 
 %description
     This is a PostgreSQL extension providing the V8 JavaScript Engine
@@ -62,7 +62,7 @@ PreReq:       postgresql, v8b316
 
 %build
     flags="$flags CUSTOM_CC=\"%{l_cxx} -std=c++11 %{l_cxxflags -O}\""
-    flags="$flags CPPFLAGS=\"%{l_cppflags v8b316 .}\" LDFLAGS=\"%{l_ldflags v8b316 .}\""
+    flags="$flags CPPFLAGS=\"%{l_cppflags v8b48 .}\" LDFLAGS=\"%{l_ldflags v8b48 .}\""
     flags="$flags DISABLE_DIALECT=1"
     eval %{l_make} %{l_mflags} $flags
     eval %{l_make} %{l_mflags} $flags plv8.so
