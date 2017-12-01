@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160325
+Release:      20171201
 
 #   list of sources
 Source0:      https://github.com/v8/v8-git-mirror/archive/%{V_opkg}.tar.gz
@@ -83,15 +83,21 @@ PreReq:       libexecinfo
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/include/v8b%{V_comp} \
+        $RPM_BUILD_ROOT%{l_prefix}/include/v8b%{V_comp}/libplatform \
         $RPM_BUILD_ROOT%{l_prefix}/lib/v8b%{V_comp}
     %{l_shtool} install -c -s -m 755 \
         out/native/d8 $RPM_BUILD_ROOT%{l_prefix}/bin/d8b%{V_comp}
     %{l_shtool} install -c -m 644 \
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/v8b%{V_comp}
     %{l_shtool} install -c -m 644 \
+        -e 's;include/v8-platform.h;v8-platform.h;' \
+        include/libplatform/*.h $RPM_BUILD_ROOT%{l_prefix}/include/v8b%{V_comp}/libplatform/
+    %{l_shtool} install -c -m 644 \
         out/native/obj.target/tools/gyp/libv8_base*.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/v8b%{V_comp}/libv8.a
+    %{l_shtool} install -c -m 644 \
+        out/native/obj.target/tools/gyp/libv8_libplatform.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/v8b%{V_comp}/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
