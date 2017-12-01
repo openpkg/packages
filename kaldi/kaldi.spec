@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      Apache
-Version:      20170902
-Release:      20170902
+Version:      20171130
+Release:      20171201
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kaldi/kaldi-%{version}.tar.xz
