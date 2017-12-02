@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_hostid      1.0.8
+%define       V_hostid      1.0.9
 %define       V_hostid_snap 20171202
 
 #   package information
