@@ -1,55 +1,55 @@
 #!@l_prefix@/bin/openpkg rc
 ##
-##  rc.wso2esb -- Run-Commands
+##  rc.wso2ei -- Run-Commands
 ##
 
 %config
-    wso2esb_enable="$openpkg_rc_def"
+    wso2ei_enable="$openpkg_rc_def"
 
 %common
-    wso2esb_homedir="@l_prefix@/libexec/wso2esb"
-    wso2esb_pidfile="@l_prefix@/libexec/wso2esb/wso2carbon.pid"
-    wso2esb_signal () {
-        [ -f $wso2esb_pidfile ] && kill -$1 `cat $wso2esb_pidfile`
+    wso2ei_homedir="@l_prefix@/libexec/wso2ei"
+    wso2ei_pidfile="@l_prefix@/libexec/wso2ei/wso2carbon.pid"
+    wso2ei_signal () {
+        [ -f $wso2ei_pidfile ] && kill -$1 `cat $wso2ei_pidfile`
     }
-    wso2esb_start () {
+    wso2ei_start () {
         eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
-        export CARBON_HOME="$wso2esb_homedir"
-        (   nohup $wso2esb_homedir/bin/wso2server.sh start \
+        export CARBON_HOME="$wso2ei_homedir"
+        (   nohup $wso2ei_homedir/bin/wso2server.sh start \
             </dev/null >/dev/null 2>&1 &
         ) >/dev/null 2>&1
     }
-    wso2esb_stop () {
+    wso2ei_stop () {
         eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
-        export CARBON_HOME="$wso2esb_homedir"
-        $wso2esb_homedir/bin/wso2server.sh stop
+        export CARBON_HOME="$wso2ei_homedir"
+        $wso2ei_homedir/bin/wso2server.sh stop
         sleep 2
-        wso2esb_signal TERM
+        wso2ei_signal TERM
         sleep 2
-        rm -f $wso2esb_pidfile >/dev/null 2>&1 || true
+        rm -f $wso2ei_pidfile >/dev/null 2>&1 || true
     }
 
 %status -u @l_rusr@ -o
-    wso2esb_usable="unknown"
-    wso2esb_active="no"
-    rcService wso2esb enable yes && \
-        wso2esb_signal 0 && wso2esb_active="yes"
-    echo "wso2esb_enable=\"$wso2esb_enable\""
-    echo "wso2esb_usable=\"$wso2esb_usable\""
-    echo "wso2esb_active=\"$wso2esb_active\""
+    wso2ei_usable="unknown"
+    wso2ei_active="no"
+    rcService wso2ei enable yes && \
+        wso2ei_signal 0 && wso2ei_active="yes"
+    echo "wso2ei_enable=\"$wso2ei_enable\""
+    echo "wso2ei_usable=\"$wso2ei_usable\""
+    echo "wso2ei_active=\"$wso2ei_active\""
 
 %start -u @l_rusr@
-    rcService wso2esb enable yes || exit 0
-    rcService wso2esb active yes && exit 0
-    wso2esb_start
+    rcService wso2ei enable yes || exit 0
+    rcService wso2ei active yes && exit 0
+    wso2ei_start
 
 %stop -u @l_rusr@
-    rcService wso2esb enable yes || exit 0
-    rcService wso2esb active no  && exit 0
-    wso2esb_stop
+    rcService wso2ei enable yes || exit 0
+    rcService wso2ei active no  && exit 0
+    wso2ei_stop
 
 %restart -u @l_rusr@
-    rcService wso2esb enable yes || exit 0
-    rcService wso2esb active no  && exit 0
-    rc wso2esb stop start
+    rcService wso2ei enable yes || exit 0
+    rcService wso2ei active no  && exit 0
+    rc wso2ei stop start
 
