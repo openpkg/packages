@@ -24,18 +24,18 @@
 #   package information
 Name:         txt2man
 Summary:      Text to Manual Page Conversion Tool
-URL:          http://mvertes.free.fr/
+URL:          https://github.com/mvertes/txt2man
 Vendor:       Marc Vertes
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
-Version:      1.5.6
-Release:      20110317
+Version:      1.6.0
+Release:      20171202
 
 #   list of sources
-Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz
+Source0:      https://github.com/mvertes/txt2man/archive/txt2man-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, bash, gawk
@@ -47,12 +47,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, gawk
 %track
     prog txt2man = {
         version   = %{version}
-        url       = http://mvertes.free.fr/download/
+        url       = https://github.com/mvertes/txt2man/releases
         regex     = txt2man-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n txt2man-txt2man-%{version}
 
 %build
     %{l_shtool} subst \
