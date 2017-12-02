@@ -24,18 +24,18 @@
 #   package information
 Name:         mxml
 Summary:      Minimal XML Parsing Library
-URL:          http://www.minixml.org/
+URL:          http://michaelrsweet.github.io/mxml/
 Vendor:       Michael Sweet
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL
-Version:      2.10
-Release:      20160613
+Version:      2.11
+Release:      20171202
 
 #   list of sources
-Source0:      http://www.msweet.org/files/project3/mxml-%{version}.tar.gz
+Source0:      https://github.com/michaelrsweet/mxml/releases/download/v%{version}/mxml-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -53,12 +53,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog mxml = {
         version   = %{version}
-        url       = http://www.minixml.org/software.php
+        url       = https://github.com/michaelrsweet/mxml/releases
         regex     = mxml-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -c
 
 %build
     CC="%{l_cc}" \
