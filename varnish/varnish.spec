@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg 5.1.3
-%define       V_dist 5.1.3
+%define       V_opkg 5.2.1
+%define       V_dist 5.2.1
 
 #   package information
 Name:         varnish
 Summary:      High-Performance HTTP Accelerator
-URL:          http://www.varnish-cache.org/
+URL:          http://varnish-cache.org/
 Vendor:       Poul-Henning Kamp et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20170802
+Release:      20171202
 
 #   list of sources
-Source0:      http://repo.varnish-cache.org/source/varnish-%{V_dist}.tar.gz
+Source0:      http://varnish-cache.org/_downloads/varnish-%{V_dist}.tgz
 Source1:      rc.varnish
 Source2:      varnish.vcl
 Patch0:       varnish.patch
@@ -65,8 +65,8 @@ PreReq:       ncurses, pcre
 %track
     prog varnish = {
         version   = %{V_dist}
-        url       = https://www.varnish-cache.org/releases
-        regex     = varnish-(\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://varnish-cache.org/releases
+        regex     = varnish-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
