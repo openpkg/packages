@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      0.3.0
-Release:      20170811
+Version:      0.7.1
+Release:      20171202
 
 #   list of sources
 Source0:      https://github.com/timescale/timescaledb/releases/download/%{version}/timescaledb-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  postgresql
 PreReq:       postgresql
@@ -51,22 +51,27 @@ PreReq:       postgresql
 %track
     prog postgresql-timescale = {
         version   = %{version}
-        url       = https://github.com/timescaledata/timescale/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://github.com/timescale/timescaledb/releases
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q -n timescaledb
 
 %build
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
-        CPPFLAGS="%{l_cppflags}" \
-        LDFLAGS="%{l_cppflags}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_cppflags}" \
+    %{l_bash} bootstrap
+    ( cd build
+      %{l_make} %{l_mflags}
+    ) || exit $?
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ( cd build
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
