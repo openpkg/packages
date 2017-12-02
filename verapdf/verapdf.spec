@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MPL/GPL
-Version:      1.2.1
-Release:      20170302
+Version:      1.10.3
+Release:      20171202
 
 #   list of sources
-Source0:      http://downloads.verapdf.org/rel/verapdf-%{version}-PDFBOX-installer.zip
+Source0:      http://software.verapdf.org/releases/1.10/verapdf-pdfbox-%{version}-installer.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, java, JAVA-JDK
@@ -50,12 +50,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog verapdf = {
         version   = %{version}
-        url       = http://downloads.verapdf.org/rel/
+        url       = http://software.verapdf.org/releases
         regex     = verapdf-(__VER__)-PDFBOX-installer\.zip
     }
 
 %prep
-    %setup -q -n verapdf-%{version}-PDFBOX
+    %setup -q -n verapdf-pdfbox-%{version}
 
 %build
 
