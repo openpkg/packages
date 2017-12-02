@@ -22,13 +22,13 @@
 ##
 
 #   package versions
-%define       V_gerrit       2.14.4
+%define       V_gerrit       2.14.6
 %define       V_bouncycastle 158
 
 #   package information
 Name:         gerrit
 Summary:      Code Review System
-URL:          https://code.google.com/p/gerrit/
+URL:          https://www.gerritcodereview.com/
 Vendor:       Google Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_gerrit}
-Release:      20170921
+Release:      20171202
 
 #   package source
 Source0:      http://gerrit-releases.storage.googleapis.com/gerrit-%{V_gerrit}.war
@@ -63,8 +63,8 @@ PreReq:       java, JAVA-JDK
 %track
     prog gerrit:gerrit = {
         version   = %{V_gerrit}
-        url       = https://gerrit.googlesource.com/gerrit/
-        regex     = v(\d+\.\d+(?:\.\d+)?)
+        url       = https://www.gerritcodereview.com/
+        regex     = Gerrit\s+(\d+\.\d+(?:\.\d+)?)
     }
     prog gerrit:bouncycastle = {
         version   = %{V_bouncycastle}
