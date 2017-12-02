@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      2.7
-Release:      20150127
+Release:      20171202
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       pound.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  pcre, openssl, openssl::with_threads = yes
-PreReq:       pcre, openssl, openssl::with_threads = yes
+BuildPreReq:  pcre, openssl-threads
+PreReq:       pcre, openssl-threads
 BuildPreReq:  pth, pth::with_pthread = yes
 PreReq:       pth, pth::with_pthread = yes
 %if "%{with_fsl}" == "yes"
@@ -97,8 +97,8 @@ PreReq:       fsl
 %build
     #   configure package
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pthread-config --all --cflags`" \
-    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/pthread-config --all --ldflags`" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags openssl-threads .} `%{l_prefix}/bin/pthread-config --all --cflags`" \
+    LDFLAGS="%{l_ldflags openssl-threads .} `%{l_prefix}/bin/pthread-config --all --ldflags`" \
     LIBS="`%{l_prefix}/bin/pthread-config --all --libs` %{l_fsl_libs} -lpcreposix -lpcre" \
     ./configure \
         --prefix=%{l_prefix} \
