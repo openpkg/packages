@@ -24,18 +24,18 @@
 #   package information
 Name:         rc
 Summary:      The Plan9 Shell
-URL:          http://www.libra-aries-books.co.uk/software/download/rc/
+URL:          http://tobold.org/article/rc
 Vendor:       Byron Rakitzis
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Shell
 License:      BSD
-Version:      1.7.1
-Release:      20090509
+Version:      1.7.4
+Release:      20171202
 
 #   list of sources
-Source0:      http://www.libra-aries-books.co.uk/software/download/rc/rc-%{version}.tar.gz
+Source0:      http://static.tobold.org/rc/rc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -51,7 +51,7 @@ PreReq:       vrl
 %track
     prog rc = {
         version   = %{version}
-        url       = http://www.libra-aries-books.co.uk/software/download/rc/
+        url       = http://tobold.org/article/rc
         regex     = rc-(__VER__)\.tar\.gz
     }
 
@@ -64,7 +64,8 @@ PreReq:       vrl
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-vrl
+        --mandir=%{l_prefix}/man \
+        --with-edit=vrl
     %{l_make} %{l_mflags -O}
 
 %install
