@@ -24,7 +24,7 @@
 #   package information
 Name:         httptunnel
 Summary:      HTTP Tunneling
-URL:          http://www.nocrew.org/software/httptunnel.html
+URL:          https://www.gnu.org/software/httptunnel/
 Vendor:       Lars Brinkhoff
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      3.3
-Release:      20080101
+Release:      20171202
 
 #   list of sources
-Source0:      http://www.nocrew.org/software/httptunnel/httptunnel-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/pub/gnu/httptunnel/httptunnel-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog httptunnel = {
         version   = %{version}
-        url       = http://www.nocrew.org/software/httptunnel.html
+        url       = ftp://ftp.gnu.org/pub/gnu/httptunnel/
         regex     = httptunnel-(__VER__)\.tar\.gz
     }
 
