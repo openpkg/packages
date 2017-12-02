@@ -1,7 +1,10 @@
 #!/bin/sh
 
 cp="@l_prefix@/etc/nexus"
-for jar in @l_prefix@/lib/nexus/* @l_prefix@/lib/nexus/boot/*; do
+for jar in \
+    @l_prefix@/lib/nexus/*.jar \
+    @l_prefix@/lib/nexus/boot/*.jar \
+    @l_prefix@/lib/nexus/support/*.jar; do
     cp="$cp:$jar"
 done
 exec @l_prefix@/bin/java \
