@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   10.2
-%define       V_minor   10
+%define       V_minor   11
 %define       V_mariadb %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20171101
+Release:      20171202
 
 #   package options
 %option       with_server      yes
@@ -51,6 +51,7 @@ Release:      20171101
 %option       with_heap        yes
 %option       with_innobase    yes
 %option       with_maria       yes
+%option       with_mroonga     no
 %option       with_myisam      yes
 %option       with_oqgraph     no
 %option       with_partition   no
@@ -190,6 +191,11 @@ Provides:     mysql = %{version}
 %else
         -DWITHOUT_MYISAM_STORAGE_ENGINE=ON \
         -DWITHOUT_MYISAMMRG_STORAGE_ENGINE=ON \
+%endif
+%if "%{with_mroonga}" == "yes"
+        -DWITH_MROONGA_STORAGE_ENGINE=ON \
+%else
+        -DWITHOUT_MROONGA_STORAGE_ENGINE=ON \
 %endif
 %if "%{with_oqgraph}" == "yes"
         -DWITH_OQGRAPH_STORAGE_ENGINE=ON \
