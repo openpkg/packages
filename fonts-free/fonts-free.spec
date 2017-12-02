@@ -35,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Open Source
-Version:      20140510
-Release:      20140510
+Version:      20171202
+Release:      20171202
 
 #   list of sources
-Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
+Source0:      https://releases.pagure.org/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
 Source1:      http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg-%{V_texgyre}otf.zip
 Source3:      fonts-free.conf
 
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, fontconfig
 %track
     prog fonts-free:liberation = {
         version   = %{V_liberation}
-        url       = http://fedorahosted.org/releases/l/i/liberation-fonts/
+        url       = https://pagure.io/liberation-fonts
         regex     = liberation-fonts-ttf-(__VER__)\.tar\.gz
     }
     prog fonts-free:texgyre = {
