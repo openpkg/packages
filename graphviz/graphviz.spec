@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20170325
+Release:      20171202
 
 #   package options
 %option       with_perl  no
@@ -74,7 +74,7 @@ PreReq:       pango, cairo
 %track
     prog graphviz = {
         version   = %{V_graphviz}
-        url       = http://www.graphviz.org/pub/graphviz/stable/SOURCES/
+        url       = https://graphviz.gitlab.io/_pages/Download/Download_source.html
         regex     = graphviz-(\d+\.\d+(\.\d+)*)\.tar.gz
     }
     prog graphviz:GraphViz = {
