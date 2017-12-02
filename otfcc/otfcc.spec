@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typography
 License:      Apache
 Version:      0.9.6
-Release:      20171020
+Release:      20171202
 
 #   list of sources
 Source0:      https://github.com/caryll/otfcc/archive/v%{version}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog otfcc = {
         version   = %{version}
         url       = https://github.com/caryll/otfcc/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
