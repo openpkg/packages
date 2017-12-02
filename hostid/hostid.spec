@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_hostid      1.0.5
-%define       V_hostid_snap 20170519
+%define       V_hostid      1.0.8
+%define       V_hostid_snap 20171202
 
 #   package information
 Name:         hostid
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      MIT
 Version:      %{V_hostid}
-Release:      20170519
+Release:      20171202
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hostid/hostid-%{V_hostid}-%{V_hostid_snap}.tar.gz
