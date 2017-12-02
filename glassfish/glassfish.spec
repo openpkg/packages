@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      CDDL/GPL
-Version:      4.1.2
-Release:      20170401
+Version:      5.0
+Release:      20171202
 
 #   list of sources
 Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     }
 
 %prep
-    %setup -q -n glassfish4
+    %setup -q -n glassfish5
     %patch -p0
 
 %build
