@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   2.6
-%define       V_subdir 3689
+%define       V_dist   2.7.1
+%define       V_subdir 4215
 
 #   package information
 Name:         minicom
@@ -36,10 +36,10 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      %{V_dist}
-Release:      20111229
+Release:      20171202
 
 #   list of sources
-Source0:      http://alioth.debian.org/frs/download.php/%{V_subdir}/minicom-%{V_dist}.tar.gz
+Source0:      http://alioth.debian.org/frs/download.php/file/%{V_subdir}/minicom-%{V_dist}.tar.gz
 Patch0:       minicom.patch
 
 #   build information
