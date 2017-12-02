@@ -1,5 +1,5 @@
 ##
-##  wso2esb.spec -- OpenPKG RPM Package Specification
+##  wso2ei.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_opkg   5.0.0
-%define       V_dist   5.0.0
-%define       V_subdir 5.0.0
+%define       V_opkg   6.1.1
+%define       V_dist   6.1.1
+%define       V_subdir 6.1.1
 
 #   package information
-Name:         wso2esb
-Summary:      WSO2 Enterprise Service Bus
-URL:          http://wso2.com/products/enterprise-service-bus/
+Name:         wso2ei
+Summary:      WSO2 Enterprise Integrator
+URL:          http://wso2.com/products/enterprise-integration/
 Vendor:       WSO2
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,38 +37,33 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}
-Release:      20170325
+Release:      20171202
 
 #   list of sources
-Source0:      http://product-dist.wso2.com/products/enterprise-service-bus/%{V_dist}/wso2esb-%{V_dist}.zip
-Source1:      rc.wso2esb
+Source0:      http://product-dist.wso2.com/products/enterprise-integrator/%{V_dist}/wso2ei-%{V_dist}.zip
+Source1:      rc.wso2ei
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
 PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       java, JAVA-JDK
-PreReq:       wso2esb
 
 %description
-    WSO2 Enterprise Service Bus is a lightweight, high performance,
-    and comprehensive ESB. 100% open source, the WSO2 ESB effectively
-    addresses integration standards and supports all integration
-    patterns, enabling interoperability among various heterogeneous
-    systems and business applications. With over a 100+ ready-made, easy
-    to use connectors (freely available at our Connectors Store) the
-    WSO2 ESB provides greater flexibility and agility to meet growing
-    enterprise demands. The cloud-enabled, multi-tenant WSO2 ESB is also
-    available on the cloud as a service (Private PaaS).
+    WSO2 Enterprise Integrator is a powerful, 100% open source
+    enterprise service bus. It mediates and transforms data between
+    legacy systems, SaaS applications, services, and APIs, providing
+    the fundamental capabilities of a connected service-oriented
+    architecture (SOA).
 
 %track
-    prog wso2esb = {
+    prog wso2ei = {
         version   = %{V_dist}
-        url       = http://wso2.com/products/enterprise-service-bus/
+        url       = http://wso2.com/products/enterprise-integrator/
         regex     = Version\s+(\d+\.\d+(?:\.\d+)*)
     }
 
 %prep
-    %setup -q -n wso2esb-%{V_subdir}
+    %setup -q -n wso2ei-%{V_subdir}
 
 %build
     rm -f "repository/resources/reports/Activity Search Report.jrxml"
@@ -77,29 +72,29 @@ PreReq:       wso2esb
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/wso2esb \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wso2esb \
-        $RPM_BUILD_ROOT%{l_prefix}/var/wso2esb/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/wso2esb/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/wso2esb
+        $RPM_BUILD_ROOT%{l_prefix}/etc/wso2ei \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wso2ei \
+        $RPM_BUILD_ROOT%{l_prefix}/var/wso2ei/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/wso2ei/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/wso2ei
 
     #   install application into application server area
-    cp -rp * $RPM_BUILD_ROOT%{l_prefix}/libexec/wso2esb/
+    cp -rp * $RPM_BUILD_ROOT%{l_prefix}/libexec/wso2ei/
 
     #   install rc script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.wso2esb} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.wso2ei} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2esb' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2esb/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2esb/*/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2esb/*/*/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2esb/*/*/*/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wso2esb' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wso2esb/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2ei' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2ei/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2ei/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2ei/*/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/wso2ei/*/*/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wso2ei' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wso2ei/*'
 
 %files -f files
 
@@ -110,9 +105,9 @@ PreReq:       wso2esb
         #   display final hint after initial installation
         ( echo "WSO2ESB is successfully installed and configured with its"
           echo "standalone server default configuration in:"
-          echo "    $RPM_INSTALL_PREFIX/libexec/wso2esb/"
+          echo "    $RPM_INSTALL_PREFIX/libexec/wso2ei/"
           echo "After starting WSO2ESB with"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc wso2esb start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc wso2ei start"
           echo "you may connect to its Web management interface under"
           echo "    https://127.0.0.1:9443/"
           echo "in order to further configure the WSO2ESB service."
@@ -120,15 +115,15 @@ PreReq:       wso2esb
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart application server
-        eval `%{l_rc} wso2esb status 2>/dev/null`
-        [ ".$wso2esb_active" = .yes ] && %{l_rc} wso2esb restart
+        eval `%{l_rc} wso2ei status 2>/dev/null`
+        [ ".$wso2ei_active" = .yes ] && %{l_rc} wso2ei restart
     fi
     exit 0
 
 %preun
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
-        rm -f  $RPM_INSTALL_PREFIX/var/wso2esb/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/wso2ei/* >/dev/null 2>&1 || true
     fi
     exit 0
 
