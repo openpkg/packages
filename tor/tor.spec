@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  0.2.9.10
-%define       V_opkg  0.2.9.10
+%define       V_dist  0.3.1.9
+%define       V_opkg  0.3.1.9
 
 #   package information
 Name:         tor
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20170301
+Release:      20171202
 
 #   list of sources
 Source0:      https://dist.torproject.org/tor-%{V_dist}.tar.gz
@@ -46,8 +46,8 @@ Source2:      torrc
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
 PreReq:       OpenPKG, openpkg >= 20160101, tsocks
-BuildPreReq:  openssl, openssl::with_threads = yes, libevent, zlib
-PreReq:       openssl, openssl::with_threads = yes, libevent, zlib
+BuildPreReq:  openssl-threads, libevent, zlib
+PreReq:       openssl-threads, libevent, zlib
 
 %description
    Tor is a toolset for a wide range of organizations and people
@@ -80,13 +80,13 @@ PreReq:       openssl, openssl::with_threads = yes, libevent, zlib
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags openssl-threads .}" \
+    LDFLAGS="%{l_ldflags openssl-threads .}" \
     LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-ssl-dir=%{l_prefix} \
+        --with-ssl-dir=%{l_prefix}/lib/openssl-threads \
         --with-libevent-dir=%{l_prefix} \
         --disable-asciidoc
     %{l_make} %{l_mflags -O}
