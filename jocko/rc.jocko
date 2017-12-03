@@ -5,7 +5,7 @@
 
 %config
     jocko_enable="$openpkg_rc_def"
-    jocko_flags="--id=1 --broker-addr=127.0.0.1:9001 --raft-addr=127.0.0.1:9002 --serf-addr=127.0.0.1:9003 --serf-members=127.0.0.1:9003"
+    jocko_flags=""
     jocko_log_prolog="true"
     jocko_log_epilog="true"
     jocko_log_numfiles="10"
@@ -13,6 +13,7 @@
     jocko_log_complevel="9"
 
 %common
+    jocko_cfgfile="@l_prefix@/etc/jocko/jocko.conf"
     jocko_datdir="@l_prefix@/var/jocko/db"
     jocko_logdir="@l_prefix@/var/jocko/log"
     jocko_pidfile="@l_prefix@/var/jocko/run/jocko.pid"
@@ -36,6 +37,8 @@
     (   GOMAXPROCS=32
         export GOMAXPROCS
         nohup @l_prefix@/sbin/jocko broker \
+            `sed -e "/^ *#/d" -e '/^ *$/d' -e "s;^;--;" <$jocko_cfgfile | \
+            sed -e ":a" -e "N" -e '$!ba' -e 's/\n/ /g'` \
             $jocko_flags \
             --log-dir=$jocko_datdir \
         </dev/null >>$jocko_logfile 2>&1 &

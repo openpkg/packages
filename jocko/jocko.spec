@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20171116
-%define       V_dist  20171116
+%define       V_opkg  0.0.1
+%define       V_dist  20171203
 
 #   package information
 Name:         jocko
@@ -35,12 +35,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      %{V_opkg}
-Release:      20171116
+Version:      %{V_opkg}.%{V_dist}
+Release:      20171203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jocko/jocko-%{V_dist}.tar.xz
 Source1:      rc.jocko
+Source2:      jocko.conf
 Patch0:       jocko.patch
 
 #   build information
@@ -55,8 +56,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     internally.
 
 %track
-    prog jocko = {
-        version   = %{version}
+    prog jocko:release = {
+        version   = %{V_opkg}
+        url       = https://github.com/travisjeffery/jocko/releases
+        regex     = (__VER__)\.tar\.gz
+    }
+    prog jocko:snapshot = {
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/jocko/
         regex     = jocko-(__VER__)\.tar\.xz
     }
@@ -74,6 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/jocko \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/var/jocko/log \
@@ -83,6 +90,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   install program
     %{l_shtool} install -c -s -m 755 \
         jocko $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    #   install configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE jocko.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/jocko/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
