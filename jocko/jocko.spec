@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog jocko:release = {
         version   = %{V_opkg}
         url       = https://github.com/travisjeffery/jocko/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog jocko:snapshot = {
         version   = %{V_dist}
