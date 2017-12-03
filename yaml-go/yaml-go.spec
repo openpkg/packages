@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_yaml_base  1.12
-%define       V_yaml_snap  20171112
+%define       V_yaml_snap  20171203
 
 #   package information
 Name:         yaml-go
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_yaml_base}.%{V_yaml_snap}
-Release:      20171113
+Release:      20171203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yaml-go/yaml-go-%{V_yaml_snap}.tar.xz
