@@ -34,6 +34,8 @@
 %define       V_nginx_geoip2     2.0
 %define       V_nginx_njs        c69b48375b90
 %define       V_nginx_brotli     20171124
+%define       V_nginx_rtmp       1.2.1
+%define       V_nginx_ts         0.1.1
 
 #   package information
 Name:         nginx
@@ -46,7 +48,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20171127
+Release:      20171203
 
 #   package options
 %option       with_ajp        no
@@ -61,6 +63,8 @@ Release:      20171127
 %option       with_njs        no
 %option       with_stream     no
 %option       with_brotli     no
+%option       with_rtmp       no
+%option       with_ts         no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -75,8 +79,10 @@ Source8:      https://github.com/aperezdc/ngx-fancyindex/archive/v%{V_nginx_fanc
 Source9:      https://github.com/leev/ngx_http_geoip2_module/archive/%{V_nginx_geoip2}.tar.gz
 Source10:     http://hg.nginx.org/njs/archive/%{V_nginx_njs}.tar.gz
 Source11:     http://download.openpkg.org/components/versioned/nginx/ngx_brotli-%{V_nginx_brotli}.tar.xz
-Source12:     nginx.conf
-Source13:     rc.nginx
+Source12:     https://github.com/arut/nginx-rtmp-module/archive/v%{V_nginx_rtmp}.tar.gz
+Source13:     https://github.com/arut/nginx-ts-module/archive/v%{V_nginx_ts}.tar.gz
+Source14:     nginx.conf
+Source15:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -172,6 +178,16 @@ PreReq:       lua51
         url       = http://download.openpkg.org/components/versioned/nginx/
         regex     = ngx_brotli-(__VER__)\.tar\.xz
     }
+    prog nginx:nginx-rtmp = {
+        version   = %{V_nginx_rtmp}
+        url       = https://github.com/arut/nginx-rtmp-module/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog nginx:nginx-ts = {
+        version   = %{V_nginx_ts}
+        url       = https://github.com/arut/nginx-ts-module/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -217,6 +233,14 @@ PreReq:       lua51
 %if "%{with_brotli}" == "yes"
     %setup -q -T -D -a 11
     mv ngx_brotli nginx_brotli_module
+%endif
+%if "%{with_rtmp}" == "yes"
+    %setup -q -T -D -a 12
+    mv nginx-rtmp-module-* nginx_rtmp_module
+%endif
+%if "%{with_ts}" == "yes"
+    %setup -q -T -D -a 13
+    mv nginx-ts-module-* nginx_ts_module
 %endif
 
 %build
@@ -279,6 +303,12 @@ PreReq:       lua51
 %endif
 %if "%{with_brotli}" == "yes"
         --add-module=`pwd`/nginx_brotli_module \
+%endif
+%if "%{with_rtmp}" == "yes"
+        --add-module=`pwd`/nginx_rtmp_module \
+%endif
+%if "%{with_ts}" == "yes"
+        --add-module=`pwd`/nginx_ts_module \
 %endif
 %if "%{with_stream}" == "yes"
         --with-stream \
