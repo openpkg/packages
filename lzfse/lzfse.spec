@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base 1.0
+%define       V_snap 20171203
+
 #   package information
 Name:         lzfse
 Summary:      Lempel-Ziv (LZ) Using Finite State Entropy (FSE) Library
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      20171116
-Release:      20171116
+Version:      %{V_base}.%{V_snap}
+Release:      20171203
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/lzfse/lzfse-%{version}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/lzfse/lzfse-%{V_snap}.tar.xz
 Patch0:       lzfse.patch
 
 #   build information
@@ -50,8 +54,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     compression and decompression speed compared to deflate using zlib.
 
 %track
-    prog lzfse = {
-        version   = %{version}
+    prog lzfse:base = {
+        version   = %{V_base}
+        url       = https://github.com/lzfse/lzfse/releases
+        regex     = lzfse-(__VER__)\.tar\.gz
+    }
+    prog lzfse:snap = {
+        version   = %{V_snap}
         url       = http://download.openpkg.org/components/versioned/lzfse/
         regex     = lzfse-(__VER__)\.tar\.xz
     }
