@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg   0.0.4
-%define       V_dist   20171116
+%define       V_dist   20171203
 
 #   package information
 Name:         zetcd
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      %{V_opkg}
-Release:      20171116
+Version:      %{V_opkg}.%{V_dist}
+Release:      20171203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/zetcd/zetcd-%{V_dist}.tar.xz
