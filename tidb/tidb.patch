@@ -1,7 +1,7 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2017-10-31 10:31:40.000000000 +0100
-+++ src/github.com/pingcap/tidb/Makefile	2017-10-31 12:33:53.736534000 +0100
-@@ -26,8 +26,8 @@
+--- src/github.com/pingcap/tidb/Makefile.orig	2017-12-03 20:26:23.000000000 +0100
++++ src/github.com/pingcap/tidb/Makefile	2017-12-03 20:40:06.737223000 +0100
+@@ -29,8 +29,8 @@
  
  LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
  LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBBuildTS=$(shell date -u '+%Y-%m-%d %I:%M:%S')"
@@ -12,7 +12,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  TARGET = ""
  
-@@ -70,23 +70,10 @@
+@@ -73,23 +73,10 @@
  	make parser
  
  check: errcheck
@@ -36,7 +36,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  	@ GOPATH=$(CURDIR)/_vendor:$(GOPATH) errcheck -blank $(PACKAGES) | grep -v "_test\.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
  clean:
-@@ -102,29 +89,12 @@
+@@ -105,32 +92,12 @@
  test: checklist gotest
  
  gotest: parserlib
@@ -49,8 +49,11 @@ Index: src/github.com/pingcap/tidb/Makefile
 -	$(GOVERALLS) -service=travis-ci -coverprofile=overalls.coverprofile
 -else
 -	@echo "Running in native mode."
+-	go get github.com/coreos/gofail
+-	@$(GOFAIL_ENABLE)
 -	@export log_level=error; \
--	$(GOTEST) -cover $(PACKAGES)
+-	$(GOTEST) -cover $(PACKAGES) || { $(GOFAIL_DISABLE); exit 1; }
+-	@$(GOFAIL_DISABLE)
 -endif
  
  race: parserlib
