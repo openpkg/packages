@@ -1,16 +1,16 @@
 Index: SConstruct
---- SConstruct.orig	2017-06-27 21:02:43.000000000 +0200
-+++ SConstruct	2017-07-07 22:29:54.611389000 +0200
-@@ -582,7 +582,6 @@
+--- SConstruct.orig	2017-12-01 18:04:06.000000000 +0100
++++ SConstruct	2017-12-06 16:04:25.915243000 +0100
+@@ -539,7 +539,6 @@
  def variable_tools_converter(val):
      tool_list = shlex.split(val)
      return tool_list + [
 -        "distsrc",
          "gziptool",
+         'idl_tool',
          "jsheader",
-         "mergelib",
-@@ -929,9 +928,9 @@
-     print env_vars.GenerateHelpText(env)
+@@ -922,9 +921,9 @@
+     print(env_vars.GenerateHelpText(env))
      Exit(0)
  
 -unknown_vars = env_vars.UnknownVariables()
@@ -22,7 +22,7 @@ Index: SConstruct
  
  def set_config_header_define(env, varname, varval = 1):
      env['CONFIG_HEADER_DEFINES'][varname] = varval
-@@ -1550,21 +1549,19 @@
+@@ -1612,21 +1611,19 @@
              # If runtime hardening is requested, then build anything
              # destined for an executable with the necessary flags for PIE.
              env.AppendUnique(
@@ -41,12 +41,12 @@ Index: SConstruct
                           "-Wno-unknown-pragmas",
                           "-Winvalid-pch"] )
      # env.Append( " -Wconversion" ) TODO: this doesn't really work yet
--    if env.TargetOSIs('linux', 'osx', 'solaris'):
-+    if env.TargetOSIs('linux', 'osx', 'solaris', 'freebsd'):
+-    if env.TargetOSIs('linux', 'darwin', 'solaris'):
++    if env.TargetOSIs('linux', 'darwin', 'solaris', 'freebsd'):
          if not has_option("disable-warnings-as-errors"):
              env.Append( CCFLAGS=["-Werror"] )
  
-@@ -1593,19 +1590,10 @@
+@@ -1662,19 +1659,10 @@
          env.Append( LINKFLAGS=["-fprofile-arcs", "-ftest-coverage"] )
  
      if optBuild:
@@ -57,26 +57,26 @@ Index: SConstruct
  
 -    # Promote linker warnings into errors. We can't yet do this on OS X because its linker considers
 -    # noall_load obsolete and warns about it.
--    if not env.TargetOSIs('osx'):
+-    if not has_option("disable-warnings-as-errors"):
 -        env.Append(
 -            LINKFLAGS=[
--                "-Wl,--fatal-warnings",
--            ],
+-                '-Wl,-fatal_warnings' if env.TargetOSIs('darwin') else "-Wl,--fatal-warnings",
+-            ]
 -        )
 -
  mmapv1 = False
  if get_option('mmapv1') == 'auto':
      # The mmapv1 storage engine is only supported on x86
-@@ -2461,7 +2449,7 @@
+@@ -2555,7 +2543,7 @@
          }}
-         """.format(storage_class)
-         context.Message('Checking for storage class {0} '.format(storage_class))
+         """
+         context.Message('Checking for storage class thread_local ')
 -        ret = context.TryLink(textwrap.dedent(test_body), ".cpp")
 +        ret = context.TryCompile(textwrap.dedent(test_body), ".cpp")
          context.Result(ret)
          return ret
  
-@@ -3013,8 +3001,6 @@
+@@ -3150,8 +3138,6 @@
              )
          )
  
@@ -85,7 +85,7 @@ Index: SConstruct
  env['SERVER_DIST_BASENAME'] = env.subst('mongodb-%s-$MONGO_DISTNAME' % (getSystemInstallName()))
  
  module_sconscripts = moduleconfig.get_module_sconscripts(mongo_modules)
-@@ -3049,20 +3035,12 @@
+@@ -3193,17 +3179,9 @@
  vcxprojFile = env.Command(
      "mongodb.vcxproj",
      compileCommands,
@@ -101,27 +101,33 @@ Index: SConstruct
 -env.Alias("distsrc-zip", env.DistSrc("mongodb-src-${MONGO_VERSION}.zip"))
 -env.Alias("distsrc", "distsrc-tgz")
 -
- env.SConscript('src/SConscript', variant_dir='$BUILD_DIR', duplicate=False)
+ env.SConscript(
+     dirs=[
+         'src',
+@@ -3215,7 +3193,7 @@
+     variant_dir='$BUILD_DIR',
+ )
  
 -all = env.Alias('all', ['core', 'tools', 'dbtest', 'unittests', 'integration_tests'])
-+all = env.Alias('all', ['core', 'tools'])
++all = env.Alias('all', ['core', 'tools' ])
  
- # If we can, load the dagger tool for build dependency graph introspection.
- # Dagger is only supported on Linux and OSX (not Windows or Solaris).
+ # run the Dagger tool if it's installed
+ if should_dagger:
 Index: site_scons/site_tools/mongo_integrationtest.py
---- site_scons/site_tools/mongo_integrationtest.py.orig	2017-06-27 21:02:43.000000000 +0200
-+++ site_scons/site_tools/mongo_integrationtest.py	2017-07-07 22:29:54.611731000 +0200
-@@ -5,8 +5,7 @@
-     return True
+--- site_scons/site_tools/mongo_integrationtest.py.orig	2017-12-01 18:04:06.000000000 +0100
++++ site_scons/site_tools/mongo_integrationtest.py	2017-12-06 16:03:54.877355000 +0100
+@@ -7,9 +7,7 @@
  
+ _integration_tests = []
  def register_integration_test(env, test):
 -    installed_test = env.Install("#/build/integration_tests/", test)
--    env['INTEGRATION_TEST_LIST_ENV']._IntegrationTestList('$INTEGRATION_TEST_LIST', installed_test)
+-    _integration_tests.append(installed_test[0].path)
+-    env.Alias('$INTEGRATION_TEST_ALIAS', installed_test)
 +    return True
  
  def integration_test_list_builder_action(env, target, source):
-     print "Generating " + str(target[0])
-@@ -19,14 +18,7 @@
+     ofile = open(str(target[0]), 'wb')
+@@ -21,14 +19,7 @@
          ofile.close()
  
  def build_cpp_integration_test(env, target, source, **kwargs):
@@ -136,21 +142,21 @@ Index: site_scons/site_tools/mongo_integrationtest.py
 +    return True
  
  def generate(env):
-     # Capture the top level env so we can use it to generate the integration test list file
+     env.Command('$INTEGRATION_TEST_LIST', env.Value(_integration_tests),
 Index: site_scons/site_tools/mongo_unittest.py
---- site_scons/site_tools/mongo_unittest.py.orig	2017-06-27 21:02:43.000000000 +0200
-+++ site_scons/site_tools/mongo_unittest.py	2017-07-07 22:29:54.611920000 +0200
-@@ -5,8 +5,7 @@
-     return True
+--- site_scons/site_tools/mongo_unittest.py.orig	2017-12-01 18:04:06.000000000 +0100
++++ site_scons/site_tools/mongo_unittest.py	2017-12-06 16:03:54.877485000 +0100
+@@ -7,8 +7,7 @@
  
+ _unittests = []
  def register_unit_test(env, test):
--    env['UNITTEST_LIST_ENV']._UnitTestList('$UNITTEST_LIST', test)
+-    _unittests.append(test.path)
 -    env.Alias('$UNITTEST_ALIAS', test)
 +    return True
  
  def unit_test_list_builder_action(env, target, source):
-     print "Generating " + str(target[0])
-@@ -19,15 +18,7 @@
+     ofile = open(str(target[0]), 'wb')
+@@ -20,15 +19,7 @@
          ofile.close()
  
  def build_cpp_unit_test(env, target, source, **kwargs):
@@ -161,26 +167,26 @@ Index: site_scons/site_tools/mongo_unittest.py
 -
 -    result = env.Program(target, source, **kwargs)
 -    env.RegisterUnitTest(result[0])
--    env.Install("#/build/unittests/", target)
+-    env.Install("#/build/unittests/", result[0])
 -    return result
 +    return True
  
  def generate(env):
-     # Capture the top level env so we can use it to generate the unit test list file
+     env.Command('$UNITTEST_LIST', env.Value(_unittests),
 Index: src/mongo/SConscript
---- src/mongo/SConscript.orig	2017-06-27 21:02:43.000000000 +0200
-+++ src/mongo/SConscript	2017-07-07 22:29:54.612290000 +0200
-@@ -32,7 +32,6 @@
-         'db',
+--- src/mongo/SConscript.orig	2017-12-01 18:04:06.000000000 +0100
++++ src/mongo/SConscript	2017-12-06 16:03:54.877687000 +0100
+@@ -28,7 +28,6 @@
          'dbtests',
          'executor',
+         'idl',
 -        'installer',
          'logger',
          'platform',
          'rpc',
 Index: src/mongo/crypto/SConscript
---- src/mongo/crypto/SConscript.orig	2017-07-07 22:29:54.612611000 +0200
-+++ src/mongo/crypto/SConscript	2017-07-07 22:32:07.481016000 +0200
+--- src/mongo/crypto/SConscript.orig	2017-12-01 18:04:06.000000000 +0100
++++ src/mongo/crypto/SConscript	2017-12-06 16:03:54.877828000 +0100
 @@ -2,6 +2,10 @@
  
  Import("env")
@@ -189,57 +195,39 @@ Index: src/mongo/crypto/SConscript
 +    optval = GetOption(name)
 +    return True if optval == () else bool(optval)
 +
- env.SConscript(
-     dirs=[
-         'tom',
-@@ -16,25 +20,26 @@
-         '$BUILD_DIR/mongo/base',
-     ])
+ env = env.Clone()
  
--env.Library(
--    target='sha1_block_tom',
+ env.Library('sha1_block',
+@@ -46,15 +50,16 @@
+         ]
+     )
+ 
+-env.Library('sha_block_openssl',
 -    source=[
--        'sha1_block_tom.cpp'
--    ],
--    LIBDEPS=[
-+if has_option("ssl"):
-+    env.Library('sha1_block_openssl',
-+        source=[
-+            'sha1_block_openssl.cpp'
-+        ],
-+        LIBDEPS=[
-             '$BUILD_DIR/mongo/base',
-             'sha1_block',
--            'tom/tomcrypt'
--    ])
--
--env.Library('sha1_block_openssl',
--    source=[
--        'sha1_block_openssl.cpp'
+-        'sha_block_openssl.cpp'
 -    ],
 -    LIBDEPS=[
 -        '$BUILD_DIR/mongo/base',
 -        'sha1_block',
+-        'sha256_block',
 -    ])
-+        ])
-+else:
-+    env.Library(
-+        target='sha1_block_tom',
++if has_option("ssl"):
++    env.Library('sha_block_openssl',
 +        source=[
-+            'sha1_block_tom.cpp'
++            'sha_block_openssl.cpp'
 +        ],
 +        LIBDEPS=[
-+                '$BUILD_DIR/mongo/base',
-+                'sha1_block',
-+                'tom/tomcrypt'
++            '$BUILD_DIR/mongo/base',
++            'sha1_block',
++            'sha256_block',
 +        ])
  
  env.Library('scramauth',
              ['mechanism_scram.cpp'],
 Index: src/mongo/db/pipeline/document_source_bucket_auto.cpp
---- src/mongo/db/pipeline/document_source_bucket_auto.cpp.orig	2017-06-27 21:02:43.000000000 +0200
-+++ src/mongo/db/pipeline/document_source_bucket_auto.cpp	2017-07-07 22:29:54.613198000 +0200
-@@ -169,7 +169,7 @@
+--- src/mongo/db/pipeline/document_source_bucket_auto.cpp.orig	2017-12-01 18:04:06.000000000 +0100
++++ src/mongo/db/pipeline/document_source_bucket_auto.cpp	2017-12-06 16:03:54.878031000 +0100
+@@ -167,7 +167,7 @@
  
      // Calculate the approximate bucket size. We attempt to fill each bucket with this many
      // documents.
@@ -249,8 +237,8 @@ Index: src/mongo/db/pipeline/document_source_bucket_auto.cpp
      if (approxBucketSize < 1) {
          // If the number of buckets is larger than the number of documents, then we try to make as
 Index: src/mongo/db/pipeline/expression.cpp
---- src/mongo/db/pipeline/expression.cpp.orig	2017-06-27 21:02:43.000000000 +0200
-+++ src/mongo/db/pipeline/expression.cpp	2017-07-07 22:29:54.614025000 +0200
+--- src/mongo/db/pipeline/expression.cpp.orig	2017-12-01 18:04:06.000000000 +0100
++++ src/mongo/db/pipeline/expression.cpp	2017-12-06 16:03:54.878737000 +0100
 @@ -35,6 +35,7 @@
  #include <boost/algorithm/string.hpp>
  #include <cstdio>
@@ -259,7 +247,7 @@ Index: src/mongo/db/pipeline/expression.cpp
  
  #include "mongo/db/jsobj.h"
  #include "mongo/db/pipeline/document.h"
-@@ -3878,7 +3879,7 @@
+@@ -4232,7 +4233,7 @@
              return Value(numericArg.getDecimal().quantize(Decimal128::kNormalizedZero,
                                                            Decimal128::kRoundTowardZero));
          case NumberDouble:
@@ -269,8 +257,8 @@ Index: src/mongo/db/pipeline/expression.cpp
              return numericArg;
      }
 Index: src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp
---- src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp.orig	2017-06-27 21:02:43.000000000 +0200
-+++ src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp	2017-07-07 22:29:54.614259000 +0200
+--- src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp.orig	2017-12-01 18:04:06.000000000 +0100
++++ src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp	2017-12-06 16:03:54.878883000 +0100
 @@ -67,7 +67,7 @@
  
      Value exp;
@@ -280,7 +268,7 @@ Index: src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp
      } else if (value.getType() == BSONType::NumberDecimal) {
          Decimal128 input = value.getDecimal();
          exp = Value(Decimal128(
-@@ -93,7 +93,7 @@
+@@ -92,7 +92,7 @@
  
      Value exp;
      if (value.getType() == BSONType::NumberDouble) {
@@ -290,8 +278,8 @@ Index: src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp
          Decimal128 input = value.getDecimal();
          exp = Value(Decimal128(
 Index: src/mongo/util/represent_as.h
---- src/mongo/util/represent_as.h.orig	2017-06-27 21:02:43.000000000 +0200
-+++ src/mongo/util/represent_as.h	2017-07-07 22:29:54.614677000 +0200
+--- src/mongo/util/represent_as.h.orig	2017-12-01 18:04:06.000000000 +0100
++++ src/mongo/util/represent_as.h	2017-12-06 16:03:54.879106000 +0100
 @@ -202,7 +202,7 @@
      // If Output is integral and number is a non-integral floating point value,
      // return a disengaged optional.
@@ -302,8 +290,8 @@ Index: src/mongo/util/represent_as.h
          }
      }
 Index: src/mongo/util/summation.h
---- src/mongo/util/summation.h.orig	2017-06-27 21:02:43.000000000 +0200
-+++ src/mongo/util/summation.h	2017-07-07 22:29:54.614876000 +0200
+--- src/mongo/util/summation.h.orig	2017-12-01 18:04:06.000000000 +0100
++++ src/mongo/util/summation.h	2017-12-06 16:03:54.879239000 +0100
 @@ -104,7 +104,7 @@
       * Returns whether the accumulated sum has a fractional part.
       */
@@ -314,9 +302,9 @@ Index: src/mongo/util/summation.h
  
      /**
 Index: src/third_party/SConscript
---- src/third_party/SConscript.orig	2017-06-27 21:02:43.000000000 +0200
-+++ src/third_party/SConscript	2017-07-07 22:29:54.615105000 +0200
-@@ -110,8 +110,8 @@
+--- src/third_party/SConscript.orig	2017-12-01 18:04:06.000000000 +0100
++++ src/third_party/SConscript	2017-12-06 16:03:54.879406000 +0100
+@@ -122,8 +122,8 @@
  if use_system_version_of_library("pcre"):
      pcreEnv = env.Clone(
          SYSLIBDEPS=[

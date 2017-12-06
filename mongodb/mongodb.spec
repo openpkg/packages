@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      AGPL
-Version:      3.4.10
-Release:      20171026
+Version:      3.6.0
+Release:      20171206
 
 #   package options
 %option       with_ssl  no
@@ -44,7 +44,7 @@ Source2:      mongodb.conf
 Patch0:       mongodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, scons, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, scons, python, python-util
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy
 PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy
