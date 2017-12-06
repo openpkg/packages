@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.3.1
-%define       V_dist 4.3.1
+%define       V_opkg 4.4
+%define       V_dist 4.4
 
 #   package information
 Name:         gradle
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20171108
+Release:      20171206
 
 #   list of sources
 Source0:      http://services.gradle.org/distributions/gradle-%{V_dist}-bin.zip
