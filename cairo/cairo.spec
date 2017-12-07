@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      MIT-style
-Version:      1.14.10
-Release:      20170616
+Version:      1.14.12
+Release:      20171207
 
 #   package options
 %option       with_pdf      yes
