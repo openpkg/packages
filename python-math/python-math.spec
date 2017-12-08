@@ -25,7 +25,7 @@
 %define       V_python        2.7
 %define       V_numpy         1.12.0b1
 %define       V_scipy         1.0.0
-%define       V_theano        1.0.0rc1
+%define       V_theano        1.0.1
 
 #   package information
 Name:         python-math
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20171101
+Release:      20171209
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.tar.gz
