@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_kapacitor_base  1.3.3
-%define       V_kapacitor_snap  20170902
+%define       V_kapacitor_base  1.4.0
+%define       V_kapacitor_snap  20171208
 
 #   package information
 Name:         kapacitor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_kapacitor_base}.%{V_kapacitor_snap}
-Release:      20170902
+Release:      20171208
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kapacitor/kapacitor-%{V_kapacitor_snap}.tar.xz
