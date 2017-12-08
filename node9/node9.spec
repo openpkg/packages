@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.2.0
-%define       V_dist  9.2.0
+%define       V_opkg  9.2.1
+%define       V_dist  9.2.1
 
 #   package information
 Name:         node9
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20171115
+Release:      20171208
 
 #   package options
 %option       with_icu   yes
