@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_jaeger_base 0.9.0
-%define       V_jaeger_snap 20171026
+%define       V_jaeger_base 1.0.0
+%define       V_jaeger_snap 20171209
 
 #   package information
 Name:         jaeger
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_jaeger_base}.%{V_jaeger_snap}
-Release:      20171026
+Release:      20171209
 
 #   package options
 %option       with_agent     yes
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
 %track
     prog jaeger:release = {
         version   = %{V_jaeger_base}
-        url       = https://github.com/uber/jaeger/releases
+        url       = https://github.com/jaegertracing/jaeger/releases
         regex     = (__VER__)\.tar\.gz
     }
     prog jaeger:snapshot = {
@@ -84,12 +84,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
     #   adjust sources
     %{l_shtool} subst \
         -e 's;jaeger-ui-build/build/;%{l_prefix}/share/jaeger/ui/;g' \
-        src/github.com/uber/jaeger/cmd/query/app/static_handler.go \
-        src/github.com/uber/jaeger/cmd/query/app/builder/builder_flags.go
+        src/github.com/jaegertracing/jaeger/cmd/query/app/static_handler.go \
+        src/github.com/jaegertracing/jaeger/cmd/query/app/builder/builder_flags.go
 
     #   build server program
     (   export GOPATH=`pwd`
-        cd src/github.com/uber/jaeger
+        cd src/github.com/jaegertracing/jaeger
         mkdir bin
 %if "%{with_query}" == "yes"
         go build -x -o bin/jaeger-query     ./cmd/query/main.go
@@ -104,7 +104,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
 
     #   build UI program
 %if "%{with_query}" == "yes"
-    (   cd src/github.com/uber/jaeger/jaeger-ui
+    (   cd src/github.com/jaegertracing/jaeger/jaeger-ui
         npm run build
         find build -name "*.map" -print | xargs rm -f
     ) || exit $?
@@ -127,21 +127,21 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/uber/jaeger/bin/* \
+        src/github.com/jaegertracing/jaeger/bin/* \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install UI part
 %if "%{with_query}" == "yes"
     cp -rp \
-        src/github.com/uber/jaeger/jaeger-ui/build/* \
+        src/github.com/jaegertracing/jaeger/jaeger-ui/build/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/jaeger/ui/
 %endif
 
     #   install DB scripts
 %if "%{with_collector}" == "yes"
     %{l_shtool} install -c -m 644 \
-        src/github.com/uber/jaeger/plugin/storage/cassandra/schema/create.sh \
-        src/github.com/uber/jaeger/plugin/storage/cassandra/schema/*.tmpl \
+        src/github.com/jaegertracing/jaeger/plugin/storage/cassandra/schema/create.sh \
+        src/github.com/jaegertracing/jaeger/plugin/storage/cassandra/schema/*.tmpl \
         $RPM_BUILD_ROOT%{l_prefix}/share/jaeger/db/
 %endif
 
