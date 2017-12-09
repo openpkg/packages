@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_gb_base  20170901
-%define       V_gb_snap  20170901
+%define       V_gb_base  20171209
+%define       V_gb_snap  20171209
 
 #   package information
 Name:         gb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_gb_base}
-Release:      20170901
+Release:      20171209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gb/gb-%{V_gb_snap}.tar.xz
