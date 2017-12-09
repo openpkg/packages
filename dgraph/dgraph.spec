@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dgraph_base  0.7.3
-%define       V_dgraph_snap  20170311
+%define       V_dgraph_base  0.9.3
+%define       V_dgraph_snap  20171209
 
 #   package information
 Name:         dgraph
@@ -36,12 +36,13 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}
-Release:      20170311
+Release:      20171209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dgraph/dgraph-%{V_dgraph_snap}.tar.xz
 Source1:      dgraph.cf
 Source2:      rc.dgraph
+Patch0:       dgraph.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -64,24 +65,22 @@ PreReq:       rocksdb
 
 %prep
     %setup -q -n dgraph
+    %patch -p0
 
 %build
     #   build program
-    (   export GOPATH=`pwd`
-        export CGO_CFLAGS="%{l_cflags -O} %{l_cppflags icu .}"
-        export CGO_CXXFLAGS="%{l_cxxflags -O} %{l_cppflags icu .}"
-        export CGO_LDFLAGS="%{l_ldflags .} -lm"
-        ( echo "#!/bin/sh"
-          echo "echo go-c++ \${1+\"\$@\"}"
-          echo "exec go-c++ \${1+\"\$@\"}"
-        ) >go-cc
-        chmod a+x go-cc
-        export CC=`pwd`/go-cc
-        cd $GOPATH/src/github.com/dgraph-io/dgraph
-        for cmd in dgraph dgraphloader; do
-            go build -x -o $cmd cmd/$cmd/main.go
-        done
-    ) || exit $?
+    export GOPATH=`pwd`
+    export CGO_CFLAGS="%{l_cflags -O} %{l_cppflags icu .}"
+    export CGO_CXXFLAGS="%{l_cxxflags -O} %{l_cppflags icu .}"
+    export CGO_LDFLAGS="%{l_ldflags .} -lm"
+    ( echo "#!/bin/sh"
+      echo "echo go-c++ \${1+\"\$@\"}"
+      echo "exec go-c++ \${1+\"\$@\"}"
+    ) >go-cc
+    chmod a+x go-cc
+    export CC=`pwd`/go-cc
+    cd $GOPATH/src/github.com/dgraph-io/dgraph
+    go build -x -o dgraph.exe dgraph/main.go
 
 %install
     #   create directory hierarchy
@@ -98,9 +97,8 @@ PreReq:       rocksdb
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/dgraph-io/dgraph/dgraph \
-        src/github.com/dgraph-io/dgraph/dgraphloader \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/dgraph-io/dgraph/dgraph.exe \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/dgraph
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
