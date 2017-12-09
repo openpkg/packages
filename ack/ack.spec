@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.18
-%define       V_dist 2.18
+%define       V_opkg 2.19.1
+%define       V_dist 2.19_01
 
 #   package information
 Name:         ack
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20170325
+Release:      20171209
 
 #   list of sources
 Source0:      http://ftp.hosteurope.de/pub/CPAN/authors/id/P/PE/PETDANCE/ack-%{V_dist}.tar.gz
