@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opencv      6.0.0
-%define       V_opencv_snap 20171129
+%define       V_opencv_snap 20171209
 
 #   package information
 Name:         node-opencv
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      %{V_opencv}
-Release:      20171129
+Version:      %{V_opencv}.%{V_opencv_snap}
+Release:      20171209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-opencv/node-opencv-%{V_opencv}-%{V_opencv_snap}.tar.xz
