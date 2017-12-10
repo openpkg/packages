@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      20171130
-Release:      20171130
+Version:      20171210
+Release:      20171210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pllua/pllua-%{version}.tar.xz
