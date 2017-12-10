@@ -33,7 +33,7 @@
 %define       V_nginx_fancyindex 0.4.2
 %define       V_nginx_geoip2     2.0
 %define       V_nginx_njs        c69b48375b90
-%define       V_nginx_brotli     20171203
+%define       V_nginx_brotli     20171210
 %define       V_nginx_rtmp       1.2.1
 %define       V_nginx_ts         0.1.1
 
@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20171203
+Release:      20171210
 
 #   package options
 %option       with_ajp        no
