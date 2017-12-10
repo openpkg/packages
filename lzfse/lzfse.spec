@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 1.0
-%define       V_snap 20171203
+%define       V_snap 20171210
 
 #   package information
 Name:         lzfse
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20171203
+Release:      20171210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lzfse/lzfse-%{V_snap}.tar.xz
