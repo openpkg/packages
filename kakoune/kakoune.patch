@@ -1,7 +1,7 @@
 Index: src/Makefile
---- src/Makefile.orig	2017-09-02 17:16:36.000000000 +0200
-+++ src/Makefile	2017-09-02 17:17:38.022165000 +0200
-@@ -6,7 +6,7 @@
+--- src/Makefile.orig	2017-12-10 14:00:48.000000000 +0100
++++ src/Makefile	2017-12-10 14:02:23.867360000 +0100
+@@ -13,7 +13,7 @@
      suffix := .debug
  else
      ifeq ($(debug),no)
@@ -10,8 +10,8 @@ Index: src/Makefile
          suffix := .opt
      else
          $(error debug should be either yes or no)
-@@ -25,41 +25,22 @@
- NCURSESW_INCLUDE ?= /usr/include/ncursesw
+@@ -30,41 +30,22 @@
+ DESTDIR ?= # root dir
  
  bindir := $(DESTDIR)$(PREFIX)/bin
 -sharedir := $(DESTDIR)$(PREFIX)/share/kak
@@ -24,25 +24,25 @@ Index: src/Makefile
  os := $(shell uname)
  
 -ifeq ($(os),Darwin)
--    LIBS += -lncurses -lboost_regex
--    CPPFLAGS += -I$(PREFIX)/opt/ncurses/include -I$(PREFIX)/opt/boost/include -I/opt/local/include
--    LDFLAGS += -L$(PREFIX)/opt/ncurses/lib -L$(PREFIX)/opt/boost/lib -L/opt/local/lib
+-    LIBS += -lncurses
+-    CPPFLAGS += -I$(PREFIX)/opt/ncurses/include -I/opt/local/include
+-    LDFLAGS += -L$(PREFIX)/opt/ncurses/lib -L/opt/local/lib
 -else ifeq ($(os),FreeBSD)
--    LIBS += -ltinfow -lncursesw -lboost_regex
+-    LIBS += -ltinfow -lncursesw
 -    CPPFLAGS += -I/usr/local/include
 -    LDFLAGS += -L/usr/local/lib
 -else ifeq ($(os),Haiku)
--    LIBS += -lncursesw -lboost_regex -lnetwork -lbe
+-    LIBS += -lncursesw -lnetwork -lbe
 -else ifeq ($(os),DragonFly)
--    LIBS += -lncursesw -lboost_regex
+-    LIBS += -lncursesw
 -    CPPFLAGS += -I/usr/local/include
 -    LDFLAGS += -L/usr/local/lib
 -else ifneq (,$(findstring CYGWIN,$(os)))
 -    CPPFLAGS += -D_XOPEN_SOURCE=700
--    LIBS += -lncursesw -lboost_regex -ldbghelp
+-    LIBS += -lncursesw -ldbghelp
 -else
--    LIBS += -lncursesw -lboost_regex
--    CPPFLAGS += -I$(NCURSESW_INCLUDE)
+-    LIBS += $(shell $(PKG_CONFIG) --libs ncursesw)
+-    CPPFLAGS += $(shell $(PKG_CONFIG) --cflags ncursesw)
 -    LDFLAGS += -rdynamic
 -endif
 +LIBS += -lncursesw -lboost_regex
