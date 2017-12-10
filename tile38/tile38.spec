@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_tile38_base  1.9.1
-%define       V_tile38_snap  20171116
+%define       V_tile38_snap  20171210
 
 #   package information
 Name:         tile38
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tile38_base}
-Release:      20171116
+Release:      20171210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tile38/tile38-%{V_tile38_snap}.tar.xz
