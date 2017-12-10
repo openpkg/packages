@@ -1,15 +1,12 @@
 Index: scripts/mk_util.py
---- scripts/mk_util.py.orig	2016-06-12 10:34:35.000000000 +0200
-+++ scripts/mk_util.py	2016-06-12 10:51:40.223828954 +0200
-@@ -2331,9 +2331,9 @@
+--- scripts/mk_util.py.orig	2017-12-10 15:16:18.939458000 +0100
++++ scripts/mk_util.py	2017-12-10 15:16:55.913509000 +0100
+@@ -2475,7 +2475,7 @@
              EXAMP_DEBUG_FLAG = '-g'
+             CPPFLAGS     = '%s -DZ3DEBUG -D_DEBUG' % CPPFLAGS
          else:
+-            CXXFLAGS     = '%s -O3' % CXXFLAGS
++            CXXFLAGS     = '%s -O2' % CXXFLAGS
              if GPROF:
--                CXXFLAGS     = '%s -O3 -D _EXTERNAL_RELEASE' % CXXFLAGS
-+                CXXFLAGS     = '%s -O2 -D _EXTERNAL_RELEASE' % CXXFLAGS
-             else:
--                CXXFLAGS     = '%s -O3 -D _EXTERNAL_RELEASE -fomit-frame-pointer' % CXXFLAGS
-+                CXXFLAGS     = '%s -O2 -D _EXTERNAL_RELEASE -fomit-frame-pointer' % CXXFLAGS
-         if is_CXX_clangpp():
-             CXXFLAGS   = '%s -Wno-unknown-pragmas -Wno-overloaded-virtual -Wno-unused-value' % CXXFLAGS
-         sysname = os.uname()[0]
+                 CXXFLAGS     += '-fomit-frame-pointer'
+             CPPFLAGS     = '%s -DNDEBUG -D_EXTERNAL_RELEASE' % CPPFLAGS
