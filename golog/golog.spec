@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_golog_base  20170101
-%define       V_golog_snap  20170101
+%define       V_golog_base  20171210
+%define       V_golog_snap  20171210
 
 #   package information
 Name:         golog
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_golog_base}
-Release:      20170101
+Release:      20171210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/golog/golog-%{V_golog_snap}.tar.xz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/mndrix/golog
-        go build -x -o golog bin/*.go
+        go build -x -o golog cmd/golog/*.go
     ) || exit $?
 
 %install
