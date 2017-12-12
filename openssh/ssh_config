@@ -16,7 +16,6 @@ Host *
     Protocol                           2,1
     HostKeyAlgorithms                  ssh-rsa,ssh-dss
     PreferredAuthentications           hostbased,publickey,keyboard-interactive,password
-    Cipher                             aes256-ctr
     Ciphers                            aes256-ctr,aes192-ctr,aes128-ctr,aes256-cbc,aes192-cbc,aes128-cbc
     MACs                               umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
     Compression                        yes
