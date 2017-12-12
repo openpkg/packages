@@ -22,16 +22,13 @@
 ##
 
 #   package versions
-%define       V_dtd_sgml       4.2
-%define       V_dtd_sgml_old   4.1
-%define       V_dtd_sgml_old_n 41
-%define       V_dtd_xml_new    4.5
-%define       V_dtd_xml        4.2
-%define       V_dtd_xml_old    4.1.2
-%define       V_dtd_xml_old_n  412
+%define       V_dtd_sgml       4.5
+%define       V_dtd_sgml_old   4.2
+%define       V_dtd_xml        4.5
+%define       V_dtd_xml_old    4.2
 %define       V_dtd_simple     1.0
 %define       V_ss_dsssl       1.79
-%define       V_ss_xsl         1.76.1
+%define       V_ss_xsl         1.79.1
 
 #   package information
 Name:         docbook
@@ -43,21 +40,20 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      BSD
-Version:      %{V_dtd_xml_new}
-Release:      20101102
+Version:      %{V_dtd_xml}
+Release:      20171212
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
-Source1:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml_old}/docbkx%{V_dtd_xml_old_n}.zip
+Source1:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml_old}/docbook-xml-%{V_dtd_xml_old}.zip
 Source2:      http://www.oasis-open.org/docbook/xml/simple/%{V_dtd_simple}/docbook-simple-%{V_dtd_simple}.zip
 Source3:      http://www.oasis-open.org/docbook/sgml/%{V_dtd_sgml}/docbook-%{V_dtd_sgml}.zip
-Source4:      http://www.oasis-open.org/docbook/sgml/%{V_dtd_sgml_old}/docbk%{V_dtd_sgml_old_n}.zip
+Source4:      http://www.oasis-open.org/docbook/sgml/%{V_dtd_sgml_old}/docbook-%{V_dtd_sgml_old}.zip
 Source5:      http://fallout.campusview.indiana.edu/ports/distfiles/isoENTS.zip
-Source6:      http://docbook.org/xml/%{V_dtd_xml_new}/docbook-xml-%{V_dtd_xml_new}.zip
-Source7:      http://download.sourceforge.net/docbook/docbook-xsl-%{V_ss_xsl}.tar.gz
-Source8:      http://download.sourceforge.net/docbook/docbook-dsssl-%{V_ss_dsssl}.tar.gz
-Source9:      isoENTS.catalog
-Source10:     simple.catalog
+Source6:      http://download.sourceforge.net/docbook/docbook-xsl-%{V_ss_xsl}.tar.bz2
+Source7:      http://download.sourceforge.net/docbook/docbook-dsssl-%{V_ss_dsssl}.tar.gz
+Source8:      isoENTS.catalog
+Source9:      simple.catalog
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip, sgml
@@ -89,7 +85,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, sgml
         regex     = docbook-simple-(__VER__)\.zip
     }
     prog docbook:docbook-xml = {
-        version   = %{version}
+        version   = %{V_dtd_xml}
         url       = http://docbook.org/xml/4.5/
         regex     = docbook-xml-(__VER__)\.zip
     }
@@ -101,32 +97,27 @@ PreReq:       OpenPKG, openpkg >= 20160101, sgml
 
 %prep
     %setup -c -T
-    for zip in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} %{SOURCE6}; do
+    for zip in %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5}; do
         base=`echo $zip | sed -e 's;^.*/\([^/]*\)\.zip$;\1;'`
         mkdir $base
         ( cd $base; %{l_prefix}/bin/unzip -q -x $zip ) || exit $?
     done
-    for tgz in %{SOURCE7} %{SOURCE8}; do
+    for tgz in %{SOURCE6}; do
+        %{l_bzip2} -d -c $tgz | %{l_tar} -xf -
+    done
+    for tgz in %{SOURCE7}; do
         %{l_gzip} -d -c $tgz | %{l_tar} -xf -
     done
 
 %build
 
 %install
-
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/sgml
 
     #   install DocBook XML DTD
-    ( cd docbook-xml-%{V_dtd_xml_new}
-      mv docbook.cat catalog
-      rm -f ChangeLog README
-      %{l_shtool} mkdir -f -p -m 755 \
-          $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-xml-new
-      cp -r * $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-xml-new/
-    ) || exit $?
     ( cd docbook-xml-%{V_dtd_xml}
       mv docbook.cat catalog
       rm -f ChangeLog README
@@ -134,7 +125,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, sgml
           $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-xml
       cp -r * $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-xml/
     ) || exit $?
-    ( cd docbkx%{V_dtd_xml_old_n}
+    ( cd docbook-xml-%{V_dtd_xml_old}
       mv docbook.cat catalog
       rm -f ChangeLog README
       %{l_shtool} mkdir -f -p -m 755 \
@@ -159,13 +150,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, sgml
           $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-sgml
       cp -r * $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-sgml/
     ) || exit $?
-    ( cd docbk%{V_dtd_sgml_old_n}
+    ( cd docbook-%{V_dtd_sgml_old}
       mv docbook.cat catalog
       rm -f ChangeLog README
       %{l_shtool} mkdir -f -p -m 755 \
           $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-sgml-old
-      chmod 644 *
-      cp * $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-sgml-old/
+      cp -r * $RPM_BUILD_ROOT%{l_prefix}/share/sgml/docbook-dtd-sgml-old/
     ) || exit $?
     ( cd isoENTS
       cp %{SOURCE isoENTS.catalog} catalog
@@ -238,10 +228,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, sgml
             -p "-//OASIS//DTD Simplified DocBook XML V1.0" \
             -p "-//OASIS//DTD Simplified DocBook RefEntry XML V1.0" \
             -i docbook-dtd-simple \
-            -p "-//OASIS//DTD DocBook V4.1" \
+            -p "-//OASIS//DTD DocBook V4.5" \
             -i docbook-dtd-sgml-old \
             -p "-//OASIS//DTD DocBook V4.2" \
-            -p "-//OASIS//DTD DocBook XML V4.2" \
             -i docbook-dtd-sgml \
             -p "-//Norman Walsh//DOCUMENT DocBook " \
             -p "-//Norman Walsh//DOCUMENT DSSSL " \
@@ -289,7 +278,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, sgml
             -d docbook-dtd-xml-old \
             -d docbook-dtd-xml \
             -d docbook-dtd-simple \
-            -d docbook-dtd-sgml-old \
             -d docbook-dtd-sgml \
             -d docbook-ss-dsssl \
             -d docbook-ss-xsl
