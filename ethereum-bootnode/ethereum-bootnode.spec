@@ -23,7 +23,7 @@
 
 #   package information
 Name:         ethereum-bootnode
-Summary:      Ethereum Blockchain Server (P2P Network Boot Node)
+Summary:      Ethereum Blockchain Service (P2P Network Boot Node)
 URL:          https://geth.ethereum.org/
 Vendor:       Ethereum Community
 Packager:     OpenPKG Foundation e.V.
