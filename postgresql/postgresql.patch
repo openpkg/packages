@@ -1,7 +1,7 @@
 Index: src/Makefile.shlib
---- src/Makefile.shlib.orig	2010-07-06 05:55:33.000000000 +0200
-+++ src/Makefile.shlib	2010-09-21 08:58:56.000000000 +0200
-@@ -329,7 +329,7 @@
+--- src/Makefile.shlib.orig	2017-11-07 01:46:52.000000000 +0100
++++ src/Makefile.shlib	2017-12-16 18:08:11.596062000 +0100
+@@ -259,7 +259,7 @@
  
  .PHONY: all-lib all-static-lib all-shared-lib
  
@@ -11,22 +11,22 @@ Index: src/Makefile.shlib
  # no static library when building a dynamically loadable module
  all-lib: all-static-lib
 Index: src/backend/Makefile
---- src/backend/Makefile.orig	2010-07-05 20:54:37.000000000 +0200
-+++ src/backend/Makefile	2010-09-21 08:58:56.000000000 +0200
-@@ -41,7 +41,7 @@
- LIBS := $(filter-out -lpgport, $(LIBS)) $(LDAP_LIBS_BE)
+--- src/backend/Makefile.orig	2017-11-07 01:46:52.000000000 +0100
++++ src/backend/Makefile	2017-12-16 18:08:11.596256000 +0100
+@@ -43,7 +43,7 @@
+ LIBS := $(filter-out -lpgport -lpgcommon, $(LIBS)) $(LDAP_LIBS_BE) $(ICU_LIBS)
  
  # The backend doesn't need everything that's in LIBS, however
 -LIBS := $(filter-out -lz -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
 +LIBS := $(filter-out -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
  
- ##########################################################################
- 
+ ifeq ($(with_systemd),yes)
+ LIBS += -lsystemd
 Index: src/include/port.h
---- src/include/port.h.orig	2010-05-15 16:44:13.000000000 +0200
-+++ src/include/port.h	2010-09-21 08:58:56.000000000 +0200
-@@ -374,7 +374,7 @@
- extern int	getopt(int nargc, char *const * nargv, const char *ostr);
+--- src/include/port.h.orig	2017-11-07 01:46:52.000000000 +0100
++++ src/include/port.h	2017-12-16 18:08:11.596454000 +0100
+@@ -380,7 +380,7 @@
+ extern int	getpeereid(int sock, uid_t *uid, gid_t *gid);
  #endif
  
 -#ifndef HAVE_ISINF
@@ -35,9 +35,9 @@ Index: src/include/port.h
  #endif
  
 Index: src/makefiles/Makefile.freebsd
---- src/makefiles/Makefile.freebsd.orig	2010-07-05 20:54:38.000000000 +0200
-+++ src/makefiles/Makefile.freebsd	2010-09-21 09:00:42.000000000 +0200
-@@ -17,7 +17,7 @@
+--- src/makefiles/Makefile.freebsd.orig	2017-11-07 01:46:52.000000000 +0100
++++ src/makefiles/Makefile.freebsd	2017-12-16 18:08:11.596586000 +0100
+@@ -13,7 +13,7 @@
  # Rule for building a shared library from a single .o file
  %.so: %.o
  ifdef ELF_SYSTEM
@@ -47,17 +47,17 @@ Index: src/makefiles/Makefile.freebsd
  	$(LD) $(LDREL) $(LDOUT) $<.obj -x $<
  	@echo building shared object $@
 Index: src/makefiles/Makefile.linux
---- src/makefiles/Makefile.linux.orig	2010-07-05 20:54:38.000000000 +0200
-+++ src/makefiles/Makefile.linux	2010-09-21 09:01:01.000000000 +0200
-@@ -14,4 +14,4 @@
+--- src/makefiles/Makefile.linux.orig	2017-11-07 01:46:52.000000000 +0100
++++ src/makefiles/Makefile.linux	2017-12-16 18:08:11.596702000 +0100
+@@ -12,4 +12,4 @@
  
  # Rule for building a shared library from a single .o file
  %.so: %.o
 -	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $<
 +	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $< $(SHLIB_LINK)
 Index: src/makefiles/Makefile.solaris
---- src/makefiles/Makefile.solaris.orig	2010-07-05 20:54:38.000000000 +0200
-+++ src/makefiles/Makefile.solaris	2010-09-21 09:01:22.000000000 +0200
+--- src/makefiles/Makefile.solaris.orig	2017-11-07 01:46:52.000000000 +0100
++++ src/makefiles/Makefile.solaris	2017-12-16 18:08:11.596816000 +0100
 @@ -19,9 +19,9 @@
  # Rule for building a shared library from a single .o file
  %.so: %.o
