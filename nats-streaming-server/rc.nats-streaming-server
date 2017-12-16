@@ -51,7 +51,7 @@
 %restart -u @l_rusr@
     rcService nats-streaming-server enable yes || exit 0
     rcService nats-streaming-server active no  && exit 0
-    rc nats_streaming_server stop start
+    rc nats-streaming-server stop start
 
 %daily -u @l_rusr@
     rcService nats-streaming-server enable yes || exit 0
@@ -59,6 +59,6 @@
         -n ${nats_streaming_server_log_numfiles} -s ${nats_streaming_server_log_minsize} -d \
         -z ${nats_streaming_server_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
         -P "${nats_streaming_server_log_prolog}" \
-        -E "${nats_streaming_server_log_epilog}; rc nats_streaming_server restart" \
+        -E "${nats_streaming_server_log_epilog}; rc nats-streaming-server restart" \
         $nats_streaming_server_logfile
 
