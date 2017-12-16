@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_madlib}
-Release:      20171212
+Release:      20171216
 
 #   list of sources
 Source0:      http://www.apache.org/dist/madlib/%{V_madlib}/apache-madlib-%{V_madlib}-src.tar.gz
@@ -48,8 +48,8 @@ Patch0:       postgresql-madlib.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, flex, bison, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  postgresql, python, boost
-PreReq:       postgresql, python, boost
+BuildPreReq:  postgresql, postgresql::with_python = yes, python, boost
+PreReq:       postgresql, postgresql::with_python = yes, python, boost
 
 %description
     This is a PostgreSQL extension providing MADlib, a SQL-based Machine
