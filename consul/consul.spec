@@ -24,7 +24,7 @@
 #   package version
 %define       V_consul_opkg 1.0.2
 %define       V_consul_base 1.0.2
-%define       V_consul_snap 20171215
+%define       V_consul_snap 20171216
 
 #   package information
 Name:         consul
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
-Release:      20171215
+Release:      20171216
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
@@ -51,12 +51,13 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    Consul is a tool for service discovery and configuration. Consul
-    is distributed, highly available, and extremely scalable. Consul
-    provides several key features: Service Discovery, Health Checking,
-    Key/Value Storage and Multi-Datacenter Support. It is internally
-    based on the excellent RAFT consensus protocol and the SWIM
-    gossip/membership protocol.
+    Consul is a tool for service discovery and configuration in a
+    cluster of machines. Consul is distributed, highly available, and
+    extremely scalable. Consul provides several key features: Service
+    Discovery (via REST or DNS interfaces), Health Checking, Key/Value
+    Storage and Multi-Datacenter Support. It is internally based on the
+    excellent RAFT consensus protocol and the SWIM gossip/membership
+    protocol.
 
 %track
     prog consul:release = {
