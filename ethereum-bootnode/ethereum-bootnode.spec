@@ -107,8 +107,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
         %{l_rc} ethereum-bootnode stop 2>/dev/null
         rm -f  $RPM_INSTALL_PREFIX/etc/ethereum-bootnode/*     >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/ethereum-bootnode/log/* >/dev/null 2>&1 || true
