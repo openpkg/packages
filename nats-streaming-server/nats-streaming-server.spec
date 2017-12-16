@@ -107,7 +107,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, nats-server
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/nats-streaming-server/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nats-streaming-server/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nats-streaming-server/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nats-streaming-server/*/*'
 
 %files -f files
 
