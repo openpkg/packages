@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   2.40
-%define       V_minor   19
+%define       V_minor   20
 
 #   package information
 Name:         librsvg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20171004
+Release:      20171216
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.xz
