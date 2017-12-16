@@ -45,6 +45,8 @@ Release:      20171216
 %option       with_threads      no
 %option       with_kerberos     no
 %option       with_ldap         no
+%option       with_perl         no
+%option       with_python       no
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/source/v%{V_postgresql_dir}/postgresql-%{V_postgresql_dist}.tar.bz2
@@ -69,6 +71,14 @@ PreReq:       KERBEROS
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
 PreReq:       openldap
+%endif
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl
+PreReq:       perl
+%endif
+%if "%{with_python}" == "yes"
+BuildPreReq:  python
+PreReq:       python
 %endif
 
 %description
@@ -159,6 +169,12 @@ PreReq:       openldap
 %if "%{with_ldap}" == "yes"
         --with-ldap \
 %endif
+%if "%{with_perl}" == "yes"
+        --with-perl \
+%endif
+%if "%{with_python}" == "yes"
+        --with-python \
+%endif
         --disable-shared
 
     #   build package
@@ -176,7 +192,11 @@ PreReq:       openldap
 %install
     #   perform standard installation procedure
     cp /dev/null register.txt
-    %{l_make} %{l_mflags} install install-docs DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    (   cd doc/src/sgml
+        touch man-stamp
+        %{l_make} %{l_mflags} install-man DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
