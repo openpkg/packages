@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Archiver
 License:      GPL
-Version:      1.29
-Release:      20160517
+Version:      1.30
+Release:      20171217
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz
