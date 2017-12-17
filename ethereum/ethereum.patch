@@ -1,6 +1,6 @@
 Index: build/ci.go
 --- build/ci.go.orig	2017-11-21 10:54:19.000000000 +0100
-+++ build/ci.go	2017-12-16 21:11:00.381343000 +0100
++++ build/ci.go	2017-12-17 10:42:50.358030000 +0100
 @@ -194,6 +194,7 @@
  
  	if *arch == "" || *arch == runtime.GOARCH {
@@ -25,3 +25,22 @@ Index: build/ci.go
  					gobuild.Args = append(gobuild.Args, "-v")
  					gobuild.Args = append(gobuild.Args, []string{"-o", executablePath(cmd.Name())}...)
  					gobuild.Args = append(gobuild.Args, "."+string(filepath.Separator)+filepath.Join("cmd", cmd.Name()))
+Index: node/config.go
+--- node/config.go.orig	2017-11-21 10:54:19.000000000 +0100
++++ node/config.go	2017-12-17 10:46:32.962354000 +0100
+@@ -410,13 +410,13 @@
+ 	if !conf.NoUSB {
+ 		// Start a USB hub for Ledger hardware wallets
+ 		if ledgerhub, err := usbwallet.NewLedgerHub(); err != nil {
+-			log.Warn(fmt.Sprintf("Failed to start Ledger hub, disabling: %v", err))
++			log.Debug(fmt.Sprintf("Failed to start Ledger hub, disabling: %v", err))
+ 		} else {
+ 			backends = append(backends, ledgerhub)
+ 		}
+ 		// Start a USB hub for Trezor hardware wallets
+ 		if trezorhub, err := usbwallet.NewTrezorHub(); err != nil {
+-			log.Warn(fmt.Sprintf("Failed to start Trezor hub, disabling: %v", err))
++			log.Debug(fmt.Sprintf("Failed to start Trezor hub, disabling: %v", err))
+ 		} else {
+ 			backends = append(backends, trezorhub)
+ 		}
