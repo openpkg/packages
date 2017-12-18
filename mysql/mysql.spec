@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20171016
+Release:      20171218
 
 #   package options
 %option       with_server      yes
@@ -62,8 +62,8 @@ Patch0:       mysql.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101, perl, x509
-BuildPreReq:  zlib, readline, ncurses, boost >= 1.65.1, libevent, openssl
-PreReq:       zlib, readline, ncurses, boost >= 1.65.1, libevent, openssl
+BuildPreReq:  zlib, readline, ncurses, boost >= 1.66.0, libevent, openssl
+PreReq:       zlib, readline, ncurses, boost >= 1.66.0, libevent, openssl
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),
