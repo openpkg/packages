@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      1.7.2
-Release:      20160618
+Version:      1.8.1
+Release:      20171220
 
 #   list of sources
 Source0:      https://pgbouncer.github.io/downloads/files/%{version}/pgbouncer-%{version}.tar.gz
