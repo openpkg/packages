@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 6.17
-%define       V_dist 617
+%define       V_opkg 7.03
+%define       V_dist 703
 
 #   package information
 Name:         camlp5
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20161214
+Release:      20171221
 
 #   list of sources
 Source0:      https://github.com/camlp5/camlp5/archive/rel%{V_dist}.tar.gz
@@ -46,14 +46,13 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, ocaml
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    Camlp5 is a preprocessor-pretty-printer of OCaml. It is compatible
-    with OCaml versions from 1.07 to 4.02.4.
+    Camlp5 is a preprocessor-pretty-printer of OCaml.
 
 %track
     prog camlp5 = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://camlp5.github.io/
-        regex     = (\d+\.\d+)\.tar\.gz
+        regex     = camlp5-rel(\d+)\.tar\.gz
     }
 
 %prep
