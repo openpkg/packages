@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      MIT
-Version:      3.4.1
-Release:      20170209
+Version:      3.4.2
+Release:      20171221
 
 #   package options
 %option       with_debug           no
