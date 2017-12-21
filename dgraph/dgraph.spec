@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_dgraph_base  1.0.1
-%define       V_dgraph_snap  20171220
+%define       V_dgraph_snap  20171221
 
 #   package information
 Name:         dgraph
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      %{V_dgraph_base}
-Release:      20171220
+Version:      %{V_dgraph_base}.%{V_dgraph_snap}
+Release:      20171221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dgraph/dgraph-%{V_dgraph_snap}.tar.xz
@@ -52,7 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     DGraph's goal is to provide production level scale and throughput,
     with low enough latency to be serving real time user queries, over
     terabytes of structured data. DGraph supports GraphQL as query
-    language, and responds in JSON.
+    language, and responds in JSON. DGraph is a distributed graph
+    database, based on the RAFT consensus protocol.
 
 %track
     prog dgraph = {
