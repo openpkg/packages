@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      1.3.2
-Release:      20171018
+Version:      1.3.3
+Release:      20171221
 
 #   list of sources
 Source0:      https://github.com/facebook/zstd/archive/v%{version}.zip
@@ -45,7 +45,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %description
     Zstd, short for Zstandard, is a fast lossless compression algorithm,
     targeting real-time compression scenarios at zlib-level and better
-    compression ratios.
+    compression ratios. It's backed by a very fast entropy stage,
+    provided by Huff0 and FSE library.
 
 %track
     prog zstd = {
