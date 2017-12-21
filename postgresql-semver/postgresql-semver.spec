@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      0.12.0
-Release:      20160617
+Version:      0.17.0
+Release:      20171221
 
 #   list of sources
 Source0:      https://github.com/theory/pg-semver/archive/v%{version}.tar.gz
@@ -50,7 +50,7 @@ PreReq:       postgresql
 %track
     prog postgresql-semver = {
         version   = %{version}
-        url       = https://github.com/theory/pg-semver/archive/v0.12.0.tar.gz
+        url       = https://github.com/theory/pg-semver/releases
         regex     = v(__VER__)\.tar\.gz
     }
 
