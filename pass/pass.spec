@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      1.7.1
-Release:      20170722
+Release:      20171221
 
 #   list of sources
-Source0:      https://git.zx2c4.com/password-store/snapshot/password-store-%{version}.tar.gz
+Source0:      https://git.zx2c4.com/password-store/snapshot/password-store-%{version}.tar.xz
 Patch0:       pass.patch
 
 #   build information
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog pass = {
         version   = %{version}
-        url       = http://example.com/template/
-        regex     = template-(__VER__)\.tar\.gz
+        url       = https://www.passwordstore.org/
+        regex     = password-store-(__VER__)\.tar\.xz
     }
 
 %prep
