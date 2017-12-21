@@ -24,7 +24,7 @@
 #   package information
 Name:         gcc-bootstrap
 Summary:      GNU Compiler Collection (Bootstrap Version)
-URL:          http://gcc.gnu.org/
+URL:          https://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      4.7.4
-Release:      20150223
+Release:      20171221
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
+Source0:      https://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
 Patch0:       gcc-bootstrap.patch
 
 #   build information
@@ -61,7 +61,7 @@ PreReq:       libiconv
 %track
     prog gcc-bootstrap = {
         version   = %{version}
-        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        url       = https://gcc.gnu.org/pub/gcc/releases/
         regex     = gcc-(4\.7\.\d+)
     }
 
