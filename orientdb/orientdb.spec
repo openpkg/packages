@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      2.2.18
-Release:      20170414
+Version:      2.2.31
+Release:      20171221
 
 #   list of sources
-Source0:      http://orientdb.com/downloads/orientdb-community-%{version}.zip
+Source0:      http://orientdb.com/downloads/orientdb-community-importers-%{version}.zip
 Source1:      orientdb-console.sh
 Source2:      orientdb-server.sh
 Source3:      rc.orientdb
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     }
 
 %prep
-    %setup -q -n orientdb-community-%{version}
+    %setup -q -n orientdb-community-importers-%{version}
 
 %build
 
