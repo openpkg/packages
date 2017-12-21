@@ -50,8 +50,8 @@ Patch0:       arangodb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc6, gcc6::with_cxx = yes, bison, python
 PreReq:       OpenPKG, openpkg >= 20160101, x509
-BuildPreReq:  readline, ncurses, openssl, libexecinfo, boost
-PreReq:       readline, ncurses, openssl, libexecinfo, boost
+BuildPreReq:  readline, ncurses, openssl-threads, libexecinfo, boost
+PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
 
 %description
     ArangoDB is a distributed database with four main features:
@@ -105,16 +105,16 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
     cflags="-std=gnu11 -Wno-sign-compare"
     cflags="$cflags %{l_cflags -O}"
     cflags="$cflags $iflags"
-    cflags="$cflags %{l_cppflags}"
+    cflags="$cflags %{l_cppflags openssl-threads .}"
     cflags="$cflags $lflags"
-    cflags="$cflags %{l_ldflags}"
+    cflags="$cflags %{l_ldflags openssl-threads .}"
     cxxflags="-std=gnu++14 -Wno-sign-compare"
     cxxflags="$cxxflags -D_GLIBCXX_USE_C99"
     cxxflags="$cxxflags %{l_cxxflags -O}"
     cxxflags="$cxxflags $iflags"
-    cxxflags="$cxxflags %{l_cppflags}"
+    cxxflags="$cxxflags %{l_cppflags openssl-threads .}"
     cxxflags="$cxxflags $lflags"
-    cxxflags="$cxxflags %{l_ldflags}"
+    cxxflags="$cxxflags %{l_ldflags openssl-threads .}"
     mkdir tool
     (   echo "#!/bin/sh"
         echo "exec %{l_prefix}/bin/gcc6 $cflags \${1+\"\$@\"}"
@@ -132,14 +132,14 @@ PreReq:       readline, ncurses, openssl, libexecinfo, boost
         -Wno-dev \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_C_COMPILER="cc" \
-        -DCMAKE_C_FLAGS="%{l_cflags -O} %{l_cppflags}" \
+        -DCMAKE_C_FLAGS="%{l_cflags -O} %{l_cppflags openssl-threads .}" \
         -DCMAKE_CXX_COMPILER="c++" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} %{l_cppflags}" \
-        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} %{l_cppflags openssl-threads .}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags openssl-threads .}" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_INSTALL_SYSCONFDIR_ARANGO="%{l_prefix}/etc/arangodb" \
         -DPYTHON_EXECUTABLE="%{l_prefix}/bin/python" \
-        -DOPENSSL_ROOT_DIR="%{l_prefix}" \
+        -DOPENSSL_ROOT_DIR="%{l_prefix}/lib/openssl-threads" \
         -DUSE_BACKTRACE=on \
         -DUSE_FAILURE_TESTS=off \
         -DUSE_MAINTAINER_MODE=off \

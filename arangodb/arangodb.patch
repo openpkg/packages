@@ -672,17 +672,3 @@ Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
    } catch (...) {
      setErrorMessage("found invalid Content-Length", true);
      // reset connection
-Index: lib/Ssl/SslFeature.cpp
---- lib/Ssl/SslFeature.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/Ssl/SslFeature.cpp	2017-12-21 18:50:03.783679000 +0100
-@@ -34,10 +34,6 @@
- #include "Random/UniformCharacter.h"
- #include "Ssl/ssl-helper.h"
- 
--#ifndef OPENSSL_THREADS
--#error missing thread support for openssl, please recomple OpenSSL with threads
--#endif
--
- using namespace arangodb;
- using namespace arangodb::basics;
- using namespace arangodb::options;
