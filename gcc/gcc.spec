@@ -28,7 +28,7 @@
 #   package information
 Name:         gcc
 Summary:      GNU Compiler Collection
-URL:          http://gcc.gnu.org/
+URL:          https://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20170815
+Release:      20171221
 
 #   package options
 %option       with_binutils  yes
@@ -51,7 +51,7 @@ Release:      20170815
 %option       with_multilib  no
 
 #   list of sources
-Source0:      http://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.xz
+Source0:      https://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.xz
 Patch0:       gcc.patch
 
 #   build information
@@ -82,7 +82,7 @@ PreReq:       zlib
 %track
     prog gcc = {
         version   = %{V_full}
-        url       = http://gcc.gnu.org/pub/gcc/release/
+        url       = https://gcc.gnu.org/pub/gcc/releases/
         regex     = gcc-(7\.\d+\.\d+)
     }
 
