@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.6.1
-Release:      20170810
+Release:      20171221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/orangescrum/orangescrum-%{version}.zip
@@ -62,8 +62,8 @@ PreReq:       mysql
 %track
     prog orangescrum = {
         version   = %{version}
-        url       = http://example.com/template/
-        regex     = template-(__VER__)\.tar\.gz
+        url       = https://www.orangescrum.org/free-download
+        regex     = OrangeScrum\s+\((__VER__)\)
     }
 
 %prep
