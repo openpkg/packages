@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major       2.2
-%define       V_minor       33
+%define       V_minor       33.2
 %define       V_pigeonhole  0.4.21
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20171013
+Release:      20171221
 
 #   package options
 %option       with_fsl          yes
@@ -99,8 +99,8 @@ PreReq:       sqlite
 %track
     prog dovecot = {
         version   = %{V_major}.%{V_minor}
-        url       = http://www.dovecot.org/download.html
-        regex     = dovecot-(\d+\.\d+(?:\.\d+))\.tar\.gz
+        url       = https://www.dovecot.org/download.html
+        regex     = dovecot-(\d+\.\d+(?:\.\d+)*)\.tar\.gz
     }
     prog dovecot:sieve = {
         version   = %{V_pigeonhole}
