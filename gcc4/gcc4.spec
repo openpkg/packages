@@ -28,7 +28,7 @@
 #   package information
 Name:         gcc4
 Summary:      GNU Compiler Collection
-URL:          http://gcc.gnu.org/
+URL:          https://gcc.gnu.org/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20160804
+Release:      20171221
 
 #   package options
 %option       with_binutils  yes
@@ -52,7 +52,7 @@ Release:      20160804
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
+Source0:      https://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc4.patch
 
 #   build information
@@ -96,7 +96,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
 %track
     prog gcc4 = {
         version   = %{V_full}
-        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        url       = https://gcc.gnu.org/pub/gcc/releases/
         regex     = gcc-(4\.\d+\.\d+)
     }
 
