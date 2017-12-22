@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_major       2.2
-%define       V_minor       33.2
-%define       V_pigeonhole  0.4.21
+%define       V_major       2.3
+%define       V_minor       0
+%define       V_pigeonhole  0.5.0.rc1
 
 #   package information
 Name:         dovecot
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20171221
+Release:      20171222
 
 #   package options
 %option       with_fsl          yes
@@ -50,11 +50,10 @@ Release:      20171221
 
 #   list of sources
 Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
-Source1:      http://pigeonhole.dovecot.org/releases/%{V_major}/dovecot-%{V_major}-pigeonhole-%{V_pigeonhole}.tar.gz
+Source1:      http://pigeonhole.dovecot.org/releases/%{V_major}/rc/dovecot-%{V_major}-pigeonhole-%{V_pigeonhole}.tar.gz
 Source2:      fsl.dovecot
 Source3:      rc.dovecot
 Source4:      dovecot.conf
-Patch0:       dovecot.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -109,11 +108,10 @@ PreReq:       sqlite
     }
 
 %prep
-    %setup -q
+    %setup -q -n dovecot-ce-%{version}
 %if "%{with_sieve}" == "yes"
-    %setup -q -T -D -a 1
+    %setup -q -n dovecot-ce-%{version} -T -D -a 1
 %endif
-    %{l_sed} <%{PATCH0} %{l_value -s -a} | %{l_patch} -p0 -b
 
 %build
     #   build Dovecot
