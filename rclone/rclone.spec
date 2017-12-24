@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_rclone_base  1.38
-%define       V_rclone_snap  20171210
+%define       V_rclone_base  1.39
+%define       V_rclone_snap  20171224
 
 #   package information
 Name:         rclone
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_rclone_base}.%{V_rclone_snap}
-Release:      20171210
+Release:      20171224
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rclone/rclone-%{V_rclone_snap}.tar.xz
