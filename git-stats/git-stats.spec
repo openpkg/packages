@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_git_stats      2.10.8
+%define       V_git_stats      2.10.9
 %define       V_git_stats_snap 20171224
 
 #   package information
