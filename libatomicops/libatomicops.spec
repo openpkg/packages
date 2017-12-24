@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 7.6.0
-%define       V_dist 7.6.0
+%define       V_opkg 7.6.2
+%define       V_dist 7.6.2
 
 #   package information
 Name:         libatomicops
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170519
+Release:      20171224
 
 #   list of sources
 Source0:      https://github.com/ivmai/libatomic_ops/releases/download/v%{V_dist}/libatomic_ops-%{V_dist}.tar.gz
@@ -71,6 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libatomic_ops
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
