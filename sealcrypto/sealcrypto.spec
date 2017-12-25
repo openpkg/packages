@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      20170903
-Release:      20170903
+Version:      20171225
+Release:      20171225
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sealcrypto/sealcrypto-%{version}.tar.xz
