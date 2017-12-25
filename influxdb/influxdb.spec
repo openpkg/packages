@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_influxdb_base  1.4.3
-%define       V_influxdb_snap  20171225
+%define       V_influxdb_snap  20171226
 
 #   package information
 Name:         influxdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_base}.%{V_influxdb_snap}
-Release:      20171225
+Release:      20171226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-%{V_influxdb_snap}.tar.xz
@@ -48,8 +48,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    InfluxDB is a distributed Time-Series, Metrics and Real-Time
-    Analytics Database based on the RAFT consensus algorithm.
+    InfluxDB is a Time-Series, Metrics and Real-Time Analytics Database.
 
 %track
     prog influxdb = {
