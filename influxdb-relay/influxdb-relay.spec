@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_influxdb_relay_base  20170728
-%define       V_influxdb_relay_snap  20170728
+%define       V_influxdb_relay_base  20171226
+%define       V_influxdb_relay_snap  20171226
 
 #   package information
 Name:         influxdb-relay
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_relay_base}
-Release:      20170728
+Release:      20171226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-relay-%{V_influxdb_relay_snap}.tar.xz
@@ -48,9 +48,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    InfluxDB is a distributed Time-Series, Metrics and Real-Time
-    Analytics Database based on the RAFT consensus algorithm. This is
-    the corresponding relay server for high-availability setups.
+    InfluxDB is a Time-Series, Metrics and Real-Time Analytics Database.
+    This is the corresponding relay server for high-availability setups.
 
 %track
     prog influxdb-relay:release = {
