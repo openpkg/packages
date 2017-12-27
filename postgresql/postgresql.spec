@@ -37,11 +37,12 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20171216
+Release:      20171227
 
 #   package options
 %option       with_server       yes
 %option       with_readline     yes
+%option       with_icu          no
 %option       with_threads      no
 %option       with_kerberos     no
 %option       with_ldap         no
@@ -63,6 +64,10 @@ PreReq:       zlib, openssl
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
 PreReq:       readline
+%endif
+%if "%{with_icu}" == "yes"
+BuildPreReq:  icu
+PreReq:       icu
 %endif
 %if "%{with_kerberos}" == "yes"
 BuildPreReq:  KERBEROS
@@ -150,13 +155,18 @@ PreReq:       python
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/postgresql \
         --includedir=%{l_prefix}/include/postgresql \
+        --with-zlib \
         --with-openssl \
 %if "%{with_readline}" == "yes"
         --with-readline \
 %else
         --without-readline \
 %endif
-        --with-zlib \
+%if "%{with_icu}" == "yes"
+        --with-icu \
+%else
+        --without-icu \
+%endif
 %if "%{with_threads}" == "yes"
         --enable-thread-safety \
 %else

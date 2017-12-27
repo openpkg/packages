@@ -1,6 +1,15 @@
 Index: configure
 --- configure.orig	2017-11-07 01:46:52.000000000 +0100
-+++ configure	2017-12-16 18:22:43.117578000 +0100
++++ configure	2017-12-27 10:23:46.698956000 +0100
+@@ -5671,7 +5671,7 @@
+ See \`config.log' for more details" "$LINENO" 5; }
+ else
+ 	ICU_CFLAGS=$pkg_cv_ICU_CFLAGS
+-	ICU_LIBS=$pkg_cv_ICU_LIBS
++	ICU_LIBS="$pkg_cv_ICU_LIBS -lstdc++"
+         { $as_echo "$as_me:${as_lineno-$LINENO}: result: yes" >&5
+ $as_echo "yes" >&6; }
+ 
 @@ -7852,12 +7852,6 @@
  test "$PORTNAME" = "win32" && perl_useshrplib=`echo $perl_useshrplib | sed 's,\\\\,/,g'`
  { $as_echo "$as_me:${as_lineno-$LINENO}: result: $perl_useshrplib" >&5
