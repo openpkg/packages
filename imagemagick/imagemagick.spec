@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 7.0.7
-%define       V_minor 17
+%define       V_minor 18
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20171228
+Release:      20171229
 
 #   package options
 %option       with_perl   no
