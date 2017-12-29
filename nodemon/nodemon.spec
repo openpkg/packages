@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_nodemon      1.14.3
-%define       V_nodemon_snap 20171223
+%define       V_nodemon      1.14.5
+%define       V_nodemon_snap 20171229
 
 #   package information
 Name:         nodemon
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_nodemon}
-Release:      20171223
+Release:      20171229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nodemon/nodemon-%{V_nodemon}-%{V_nodemon_snap}.tar.gz
