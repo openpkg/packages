@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      2.7.0
-Release:      20171125
+Version:      2.7.1
+Release:      20171230
 
 #   list of sources
-Source0:      http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
+Source0:      https://github.com/fish-shell/fish-shell/releases/download/%{version}/fish-%{version}.tar.gz
 Patch0:       fish.patch
 
 #   build information
