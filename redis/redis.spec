@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20171204
+Release:      20171231
 
 #   package options
 %option       with_cluster  no
