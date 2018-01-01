@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.3.3
-%define       V_dist  20171226
+%define       V_dist  20180101
 
 #   package information
 Name:         dalmatinerdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20171226
+Release:      20180101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dalmatinerdb/dalmatinerdb-%{V_dist}.tar.xz
