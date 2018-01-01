@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 3.41.5
-%define       V_dist 20170805
+%define       V_dist 20180101
 
 #   package information
 Name:         agrep
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Searching
 License:      ISC
 Version:      %{V_opkg}
-Release:      20170805
+Release:      20180101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/agrep/agrep-%{V_dist}.tar.xz
