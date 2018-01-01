@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_certigo_base  1.9.1
-%define       V_certigo_snap  20170805
+%define       V_certigo_base  1.9.2
+%define       V_certigo_snap  20180101
 
 #   package information
 Name:         certigo
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_certigo_base}
-Release:      20170805
+Release:      20180101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/certigo/certigo-%{V_certigo_snap}.tar.xz
+Patch0:       certigo.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -58,12 +59,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n certigo
+    %patch -p0
 
 %build
     #   build program
-    export GOPATH=`pwd`
-    cd $GOPATH/src/github.com/square/certigo
-    go build -x -o certigo .
+    (   cd src/github.com/square/certigo
+        %{l_bash} build
+    ) || exit $?
 
 %install
     #   create directory hierarchy
@@ -72,7 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/square/certigo/certigo \
+        src/github.com/square/certigo/bin/certigo \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
