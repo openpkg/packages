@@ -1,6 +1,6 @@
 ##
 ##  cloudvpn.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -29,7 +29,7 @@ Name:         cloudvpn
 Summary:      Cloud Virtual Private Networking
 URL:          http://dev.e-x-a.org/projects/cloudvpn/wiki
 Vendor:       EXA
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking

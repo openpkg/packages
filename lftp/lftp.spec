@@ -1,6 +1,6 @@
 ##
 ##  lftp.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -26,7 +26,7 @@ Name:         lftp
 Summary:      Interactive Client for FTP and HTTP protocol
 URL:          http://lftp.tech/
 Vendor:       Alexander V. Lukyanov
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP

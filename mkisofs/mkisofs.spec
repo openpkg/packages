@@ -1,6 +1,6 @@
 ##
 ##  mkisofs.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -30,7 +30,7 @@ Name:         mkisofs
 Summary:      ISO 9660 Filesystem Image Generation Tool
 URL:          http://www.fokus.gmd.de/research/cc/glone/employees/joerg.schilling/private/mkisofs.html
 Vendor:       Joerg Schilling
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem

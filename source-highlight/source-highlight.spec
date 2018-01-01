@@ -1,6 +1,6 @@
 ##
 ##  source-highlight.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -26,7 +26,7 @@ Name:         source-highlight
 Summary:      GNU Source Syntax Highlighting
 URL:          http://www.gnu.org/software/src-highlite/
 Vendor:       Lorenzo Bettini
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting

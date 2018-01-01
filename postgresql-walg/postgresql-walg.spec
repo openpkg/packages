@@ -1,6 +1,6 @@
 ##
 ##  postgresql-walg.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -30,7 +30,7 @@ Name:         postgresql-walg
 Summary:      PostgreSQL Extension: WAL-G Backup/Restore
 URL:          https://github.com/wal-g/wal-g
 Vendor:       Katie Li, Daniel Farina
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database

@@ -1,6 +1,6 @@
 ##
 ##  remind.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -30,7 +30,7 @@ Name:         remind
 Summary:      Sophisticated Calendar and Alarms
 URL:          http://www.roaringpenguin.com/en/penguin/openSourceProducts/remind
 Vendor:       David F. Skoll
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Calendar

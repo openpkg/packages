@@ -1,6 +1,6 @@
 ##
 ##  git-apache.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -25,8 +25,8 @@
 Name:         git-apache
 Summary:      Git Source Revision Control System (Apache Integration)
 URL:          http://git-scm.com/
-Vendor:       OpenPKG Foundation e.V.
-Packager:     OpenPKG Foundation e.V.
+Vendor:       OpenPKG Project
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM

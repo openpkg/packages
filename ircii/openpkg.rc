@@ -1,11 +1,11 @@
 ##
-##  ~/.irc/openpkg -- ircII run-commands for OpenPKG Foundation settings
-##  Copyright (c) 2005-2007 Ralf S. Engelschall <rse@engelschall.com>
+##  ~/.irc/openpkg -- ircII run-commands for OpenPKG settings
+##  Copyright (c) 2005-2018 Ralf S. Engelschall <rse@engelschall.com>
 ##
 
 #   Banner
 ^set display off
-echo *** Loading ircII configuration: openpkg (OpenPKG Foundation)
+echo *** Loading ircII configuration: openpkg (OpenPKG)
 
 #   Convenience Ratbox Services Login
 #   Usage: /login [[[<nickname>] <username>] <password>]

@@ -1,6 +1,6 @@
 ##
 ##  email.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -30,7 +30,7 @@ Name:         email
 Summary:      SMTP Message Sending Command Line Interface
 URL:          http://www.cleancode.org/projects/email
 Vendor:       Dean Jones, Ross Smith II
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail

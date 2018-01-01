@@ -1,6 +1,6 @@
 ##
 ##  discount.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -31,7 +31,7 @@ Name:         discount
 Summary:      Markdown/SmartyPants To HTML Translation Library
 URL:          http://www.pell.portland.or.us/~orc/Code/discount/
 Vendor:       David Loren Parsons
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Print

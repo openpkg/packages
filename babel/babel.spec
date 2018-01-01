@@ -1,6 +1,6 @@
 ##
 ##  babel.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -31,7 +31,7 @@ Name:         babel
 Summary:      ECMAScript 6 to ECMAScript 5 Transpiler
 URL:          https://babeljs.io/
 Vendor:       Sebastian McKenzie
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language

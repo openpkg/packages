@@ -1,6 +1,6 @@
 ##
 ##  harfbuzz.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -26,7 +26,7 @@ Name:         harfbuzz
 Summary:      OpenType Text Shaping Engine
 URL:          http://www.freedesktop.org/wiki/Software/HarfBuzz/
 Vendor:       B. Esfahbod, S. Hausmann, M. Hosken, J. Kew, L. Knoll, W. Lemberg, O. Taylor, D. Turner
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting

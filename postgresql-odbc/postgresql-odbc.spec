@@ -1,6 +1,6 @@
 ##
 ##  postgresql-odbc.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -26,7 +26,7 @@ Name:         postgresql-odbc
 Summary:      PostgreSQL Extension: ODBC Driver
 URL:          https://odbc.postgresql.org/
 Vendor:       Christian Czezatke, Dan McGuirk, Julie Ann Case
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database

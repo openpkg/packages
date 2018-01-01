@@ -1,6 +1,6 @@
 ##
 ##  gzip.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -26,7 +26,7 @@ Name:         gzip
 Summary:      De-/Compression with GZIP Algorithm
 URL:          http://www.gzip.org/
 Vendor:       Jean-loup Gailly, Mark Adler
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression

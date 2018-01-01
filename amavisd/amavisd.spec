@@ -1,6 +1,6 @@
 ##
 ##  amavisd.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -30,7 +30,7 @@ Name:         amavisd
 Summary:      Interface Daemon between MTA and Content Checker
 URL:          http://www.ijs.si/software/amavisd/
 Vendor:       Mark Martinec
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail

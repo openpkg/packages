@@ -1,6 +1,6 @@
 ##
 ##  java-jdk18.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2017 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -36,7 +36,7 @@ Name:         java-jdk18
 Summary:      Java Development Kit (JDK) Standard Edition
 URL:          https://www.oracle.com/java/
 Vendor:       ORACLE
-Packager:     OpenPKG Foundation e.V.
+Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
