@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg 0.4.34
 %define       V_dist 0.4.34
-%define       V_snap 20171230
+%define       V_snap 20180102
 
 #   package information
 Name:         fn
@@ -36,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      %{V_opkg}
-Release:      20171230
+Version:      %{V_opkg}.%{V_snap}
+Release:      20180102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fn/fn-%{V_snap}.tar.xz
