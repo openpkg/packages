@@ -22,12 +22,12 @@
 ##
 
 #   package information
-%define       V_golog_base  20171210
-%define       V_golog_snap  20171210
+%define       V_golog_base  20180102
+%define       V_golog_snap  20180102
 
 #   package information
 Name:         golog
-Summary:      Time-Series Database Server
+Summary:      PROLOG Interpreter in Go
 URL:          https://github.com/mndrix/golog
 Vendor:       Michael Hendricks
 Packager:     OpenPKG Project
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_golog_base}
-Release:      20171210
+Release:      20180102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/golog/golog-%{V_golog_snap}.tar.xz
