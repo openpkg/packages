@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   7.4.4
-%define       V_dist   7.4.4
-%define       V_subdir 7.4.4
+%define       V_opkg   7.6.2
+%define       V_dist   7.6.2
+%define       V_subdir 7.6.2
 
 #   package information
 Name:         gc
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20160608
+Release:      20180102
 
 #   package version
 %option       with_threads no
@@ -101,9 +101,9 @@ PreReq:       libatomicops
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/gc/gc.man \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/doc/gc/gc.man \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3/gc.3
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc/gc
 %if "%{with_threads}" == "yes"
     %{l_shtool} install -c -m 644 \
         libgcthread.a $RPM_BUILD_ROOT%{l_prefix}/lib/
