@@ -46,8 +46,8 @@ Patch0:       nano.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  slang >= 2.0.6-20060626
-PreReq:       slang >= 2.0.6-20060626
+BuildPreReq:  ncurses
+PreReq:       ncurses
 
 %description
     NANO is a clone of the popular PICO text editor from the PINE mail
@@ -67,14 +67,14 @@ PreReq:       slang >= 2.0.6-20060626
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="`pkg-config slang --cflags`" \
-    LIBS="`pkg-config slang --libs`" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
-        --with-slang=%{l_prefix} \
+        --without-slang \
         --enable-utf8 \
         --disable-nls
     %{l_make} %{l_mflags -O}
