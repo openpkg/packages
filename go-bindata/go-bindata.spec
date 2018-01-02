@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  3.0.7
-%define       V_dist  20171210
+%define       V_dist  20180102
 
 #   package information
 Name:         go-bindata
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      CC0
 Version:      %{V_opkg}
-Release:      20171210
+Release:      20180102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/go-bindata/go-bindata-%{V_dist}.tar.xz
