@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_grunt      1.0.1
-%define       V_grunt_snap 20171210
+%define       V_grunt_snap 20180102
 
 #   package information
 Name:         grunt
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      %{V_grunt}
-Release:      20171210
+Release:      20180102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/grunt/grunt-%{V_grunt}-%{V_grunt_snap}.tar.gz
