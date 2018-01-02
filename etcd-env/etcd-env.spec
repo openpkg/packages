@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      Open Source
 Version:      20170901
-Release:      20170901
+Release:      20180102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd-env/etcd-env-%{version}.tar.xz
@@ -46,7 +46,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     scripts to use configuration variables stored on an EtcD cluster.
 
 %track
-    prog etcdenv = {
+    prog etcd-env = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/etcd-env/
         regex     = etcd-env-(__VER__)\.tar\.xz
