@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_elasticsearch_sql 6.0.0.0
-%define       V_elasticsearch     6.0.0
+%define       V_elasticsearch_sql 6.1.1.0
+%define       V_elasticsearch     6.1.1
 
 #   package information
 Name:         elasticsearch-sql
