@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_java      0.9.0
-%define       V_java_snap 20170929
+%define       V_java_snap 20180103
 
 #   package information
 Name:         node-java
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_java}
-Release:      20170929
+Release:      20180103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-java/node-java-%{V_java}-%{V_java_snap}.tar.xz
@@ -100,6 +100,8 @@ PreReq:       node, java, JAVA-JDK
     cp -rp node_modules/java/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/java/
     rm -rf node_modules/java
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/java/node_modules
     cp -rp node_modules/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/java/node_modules/
 
