@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_moldova_base  2.0.1
-%define       V_moldova_snap  20170905
+%define       V_moldova_snap  20180103
 
 #   package information
 Name:         moldova
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_moldova_base}
-Release:      20170905
+Release:      20180103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/moldova/moldova-%{V_moldova_snap}.tar.xz
