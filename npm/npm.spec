@@ -27,7 +27,6 @@
 %define       V_node8   8.9.4
 %define       V_node6   6.12.3
 %define       V_node4   4.8.7
-%define       V_node0   0.12.18
 
 #   package information
 Name:         npm
@@ -48,7 +47,6 @@ Source1:      http://nodejs.org/download/release/v%{V_node9}/node-v%{V_node9}-he
 Source2:      http://nodejs.org/download/release/v%{V_node8}/node-v%{V_node8}-headers.tar.gz
 Source3:      http://nodejs.org/download/release/v%{V_node6}/node-v%{V_node6}-headers.tar.gz
 Source4:      http://nodejs.org/download/release/v%{V_node4}/node-v%{V_node4}-headers.tar.gz
-Source5:      http://nodejs.org/download/release/v%{V_node0}/node-v%{V_node0}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -56,7 +54,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101, node, python
 
 %description
-    NPM is the package manager for Node.js.
+    Node Package Manager (NPM) is the package manager for the
+    Node.js/JavaScript and Web/JavaScript ecosystems.
 
 %track
     prog npm:npm = {
@@ -83,11 +82,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         version   = %{V_node4}
         url       = https://nodejs.org/download/release/
         regex     = v(4\.\d+\.\d+)
-    }
-    prog npm:node0 = {
-        version   = %{V_node0}
-        url       = https://nodejs.org/download/release/
-        regex     = v(0\.\d+\.\d+)
     }
 
 %prep
@@ -177,9 +171,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
         mv node-v%{V_node4} %{V_node4}
         echo "9" >%{V_node4}/installVersion
-        %{l_gzip} -d -c %{SOURCE5} | %{l_tar} xf -
-        mv node-v%{V_node0} %{V_node0}
-        echo "9" >%{V_node0}/installVersion
     ) || exit $?
 
     #   determine installation files
