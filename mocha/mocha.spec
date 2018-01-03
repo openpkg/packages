@@ -23,11 +23,11 @@
 
 #   package version
 %define       V_mocha      4.1.0
-%define       V_mocha_snap 20171229
+%define       V_mocha_snap 20180103
 
 #   package information
 Name:         mocha
-Summary:      Node Process Manager
+Summary:      Node Test Framework
 URL:          http://mochajs.org/
 Vendor:       TJ Holowaychuk
 Packager:     OpenPKG Project
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_mocha}
-Release:      20171229
+Release:      20180103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mocha/mocha-%{V_mocha}-%{V_mocha_snap}.tar.gz
