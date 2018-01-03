@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20171213
+Release:      20180103
 
 #   package options
 %option       with_icu   yes
@@ -63,7 +63,7 @@ Provides:     node = %{version}
 %description
     Node.js (V9) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 6.2.414.32.
+    on Google V8 JavaScript virtual machine version 6.2.414.46.
 
 %track
     prog node9 = {
