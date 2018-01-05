@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      20171210
-Release:      20171210
+Version:      20180105
+Release:      20180105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/snowball/snowball-%{version}.tar.xz
