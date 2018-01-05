@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_veles_znicz       0.10.0
-%define       V_veles_znicz_snap  20170903
+%define       V_veles_znicz_snap  20180105
 
 #   package information
 Name:         veles-znicz
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Apache
 Version:      %{V_veles_znicz}
-Release:      20170903
+Release:      20180105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/veles/veles.znicz-%{V_veles_znicz_snap}.tar.xz
