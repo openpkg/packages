@@ -1,12 +1,12 @@
 Index: src/github.com/syncthing/syncthing/build.go
---- src/github.com/syncthing/syncthing/build.go.orig	2017-11-07 19:10:34.839943000 +0100
-+++ src/github.com/syncthing/syncthing/build.go	2017-11-07 19:28:17.857201000 +0100
-@@ -445,7 +445,7 @@
- 	tags = append(target.tags, tags...)
+--- src/github.com/syncthing/syncthing/build.go.orig	2018-01-05 13:51:28.936900000 +0100
++++ src/github.com/syncthing/syncthing/build.go	2018-01-05 13:52:23.170427000 +0100
+@@ -437,7 +437,7 @@
  
  	rmr(target.BinaryName())
--	args := []string{"build", "-i", "-v", "-ldflags", ldflags()}
-+	args := []string{"build", "-x", "-i", "-v", "-ldflags", ldflags()}
- 	if pkgdir != "" {
- 		args = append(args, "-pkgdir", pkgdir)
- 	}
+ 
+-	args := []string{"build", "-i", "-v"}
++	args := []string{"build", "-x", "-i", "-v"}
+ 	args = appendParameters(args, tags, target)
+ 
+ 	os.Setenv("GOOS", goos)
