@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      PHP
-Version:      5.6.32
-Release:      20171027
+Version:      5.6.33
+Release:      20180105
 
 #   package options
 %option       with_bc                   no
