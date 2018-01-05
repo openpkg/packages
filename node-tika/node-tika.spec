@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tika      1.6.1
-%define       V_tika_snap 20170902
+%define       V_tika_snap 20180105
 
 #   package information
 Name:         node-tika
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_tika}
-Release:      20170902
+Release:      20180105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-tika/node-tika-%{V_tika}-%{V_tika_snap}.tar.xz
