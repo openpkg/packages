@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      9.6.20170610
-Release:      20170610
+Version:      20180105
+Release:      20180105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql/redis_fdw-%{version}.tar.xz
