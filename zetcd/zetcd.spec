@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg   0.0.4
-%define       V_dist   20171225
+%define       V_dist   20180105
 
 #   package information
 Name:         zetcd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20171225
+Release:      20180105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/zetcd/zetcd-%{V_dist}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         url       = https://github.com/coreos/zetcd/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog etcd:zsnapshot = {
+    prog zetcd:snapshot = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/zetcd/
         regex     = zetcd-(__VER__)\.tar\.xz
