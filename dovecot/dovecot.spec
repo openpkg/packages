@@ -24,7 +24,7 @@
 #   package version
 %define       V_major       2.3
 %define       V_minor       0
-%define       V_pigeonhole  0.5.0.rc1
+%define       V_pigeonhole  0.5.0.1
 
 #   package information
 Name:         dovecot
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20171222
+Release:      20180105
 
 #   package options
 %option       with_fsl          yes
@@ -50,7 +50,7 @@ Release:      20171222
 
 #   list of sources
 Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
-Source1:      http://pigeonhole.dovecot.org/releases/%{V_major}/rc/dovecot-%{V_major}-pigeonhole-%{V_pigeonhole}.tar.gz
+Source1:      https://pigeonhole.dovecot.org/releases/%{V_major}/dovecot-%{V_major}-pigeonhole-%{V_pigeonhole}.tar.gz
 Source2:      fsl.dovecot
 Source3:      rc.dovecot
 Source4:      dovecot.conf
@@ -103,7 +103,7 @@ PreReq:       sqlite
     }
     prog dovecot:sieve = {
         version   = %{V_pigeonhole}
-        url       = http://pigeonhole.dovecot.org/download.html
+        url       = https://pigeonhole.dovecot.org/download.html
         regex     = dovecot-%{V_major}-pigeonhole-(__VER__)\.tar\.gz
     }
 
