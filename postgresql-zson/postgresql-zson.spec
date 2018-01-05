@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      20171202
-Release:      20171202
+Version:      20180105
+Release:      20180105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql/zson-%{version}.tar.xz
