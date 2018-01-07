@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      5.2.2
-Release:      20170720
+Version:      5.3.0
+Release:      20180107
 
 #   list of sources
-Source0:      https://github.com/johnkerl/miller/releases/download/v%{version}/mlr-%{version}.tar.gz
+Source0:      https://github.com/johnkerl/miller/releases/download/%{version}/mlr-%{version}.tar.gz
 Patch0:       miller.patch
 
 #   build information
