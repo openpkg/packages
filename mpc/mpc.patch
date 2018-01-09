@@ -1,6 +1,22 @@
+Index: src/mpc-impl.h
+--- src/mpc-impl.h.orig	2015-02-16 13:37:30.000000000 +0100
++++ src/mpc-impl.h	2018-01-09 20:18:54.292908000 +0100
+@@ -60,8 +60,10 @@
+    mpfr_setsign (x, y, 0, rnd) : \
+    mpfr_copysign (x, y, z, rnd))
+    /* work around spurious signs in nan */
+-#define MPFR_ADD_ONE_ULP(x) mpfr_add_one_ulp (x, GMP_RNDN)
+-#define MPFR_SUB_ONE_ULP(x) mpfr_sub_one_ulp (x, GMP_RNDN)
++#define MPFR_ADD_ONE_ULP(x) \
++   (mpfr_sgn (x) > 0 ? mpfr_nextabove (x) : mpfr_nextbelow (x))
++#define MPFR_SUB_ONE_ULP(x) \
++   (mpfr_sgn (x) > 0 ? mpfr_nextbelow (x) : mpfr_nextabove (x))
+    /* drop unused rounding mode from macroes */
+ #define MPFR_SWAP(a,b) do { mpfr_srcptr tmp; tmp = a; a = b; b = tmp; } while (0)
+ 
 Index: src/mul.c
 --- src/mul.c.orig	2015-02-16 13:37:30.000000000 +0100
-+++ src/mul.c	2018-01-09 18:48:50.714499000 +0100
++++ src/mul.c	2018-01-09 20:17:20.835829000 +0100
 @@ -172,7 +172,7 @@
  
  
