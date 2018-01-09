@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-04-04 12:45:50.000000000 +0200
-+++ Makefile.in	2016-04-04 23:29:48.899043068 +0200
-@@ -59,10 +59,10 @@
+--- Makefile.in.orig	2018-01-08 08:46:37.000000000 +0100
++++ Makefile.in	2018-01-09 08:43:31.810267000 +0100
+@@ -69,10 +69,10 @@
    test $$has_opt = yes
  am__make_dryrun = (target_option=n; $(am__make_running_with_option))
  am__make_keepgoing = (target_option=k; $(am__make_running_with_option))
@@ -16,9 +16,33 @@ Index: Makefile.in
  am__cd = CDPATH="$${ZSH_VERSION+.}$(PATH_SEPARATOR)" && cd
  install_sh_DATA = $(install_sh) -c -m 644
  install_sh_PROGRAM = $(install_sh) -c
+Index: configure
+--- configure.orig	2018-01-08 08:46:37.000000000 +0100
++++ configure	2018-01-09 08:43:31.811837000 +0100
+@@ -12303,7 +12303,7 @@
+ 
+ 
+ OLD_CFLAGS=$CFLAGS
+-CFLAGS="$CFLAGS -Wall"
++CFLAGS="$CFLAGS"
+ { $as_echo "$as_me:${as_lineno-$LINENO}: checking for -Wall option" >&5
+ $as_echo_n "checking for -Wall option... " >&6; }
+ if ${ac_cv_wall+:} false; then :
+Index: src/auth/pool_hba.c
+--- src/auth/pool_hba.c.orig	2018-01-08 08:46:37.000000000 +0100
++++ src/auth/pool_hba.c	2018-01-09 08:44:29.980456000 +0100
+@@ -29,6 +29,8 @@
+ #include <string.h>
+ #include <errno.h>
+ #include <netdb.h>
++#include <sys/types.h>
++#include <netinet/in.h>
+ 
+ #include "pool.h"
+ #include "auth/pool_hba.h"
 Index: src/parser/copyfuncs.c
---- src/parser/copyfuncs.c.orig	2016-04-04 12:45:50.000000000 +0200
-+++ src/parser/copyfuncs.c	2016-04-04 23:33:32.297402147 +0200
+--- src/parser/copyfuncs.c.orig	2018-01-08 08:46:37.000000000 +0100
++++ src/parser/copyfuncs.c	2018-01-09 08:43:31.812400000 +0100
 @@ -23,6 +23,7 @@
  
  #include "pool.h"
@@ -28,8 +52,8 @@ Index: src/parser/copyfuncs.c
  #include <stddef.h>
  #include "utils/palloc.h"
 Index: src/watchdog/wd_escalation.c
---- src/watchdog/wd_escalation.c.orig	2016-04-04 12:45:50.000000000 +0200
-+++ src/watchdog/wd_escalation.c	2016-04-04 23:33:32.297402147 +0200
+--- src/watchdog/wd_escalation.c.orig	2018-01-08 08:46:37.000000000 +0100
++++ src/watchdog/wd_escalation.c	2018-01-09 08:43:31.812555000 +0100
 @@ -26,6 +26,7 @@
  #include <stdlib.h>
  #include <unistd.h>
@@ -39,8 +63,8 @@ Index: src/watchdog/wd_escalation.c
  #ifdef __FreeBSD__
  #include <sys/wait.h>
 Index: src/watchdog/wd_if.c
---- src/watchdog/wd_if.c.orig	2016-04-04 12:45:50.000000000 +0200
-+++ src/watchdog/wd_if.c	2016-04-04 23:33:32.297402147 +0200
+--- src/watchdog/wd_if.c.orig	2018-01-08 08:46:37.000000000 +0100
++++ src/watchdog/wd_if.c	2018-01-09 08:43:31.812696000 +0100
 @@ -48,6 +48,7 @@
  #endif	/* __linux__ */
  #include <arpa/inet.h>
