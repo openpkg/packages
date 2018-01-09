@@ -36,14 +36,14 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20171211
+Release:      20180109
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
 Patch0:       ffmpeg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes, yasm
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes, yasm, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  x264, x265, dirac, vorbis-libs, lame, xvid, theora
 PreReq:       x264, x265, dirac, vorbis-libs, lame, xvid, theora
