@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_http_server      0.11.0
+%define       V_http_server      0.11.1
 %define       V_http_server_snap 20180110
 
 #   package information
