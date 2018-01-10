@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.0
-%define       V_snap  20171216
+%define       V_opkg  5.0
+%define       V_snap  20180110
 
 #   package information
 Name:         postgresql-unit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}.%{V_snap}
-Release:      20171216
+Release:      20180110
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql-unit/postgresql-unit-%{V_snap}.tar.xz
