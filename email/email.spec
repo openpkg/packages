@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_real}
-Release:      20130923
+Release:      20180111
 
 #   list of sources
 Source0:      http://www.cleancode.org/downloads/email/email-%{V_real}.tar.gz

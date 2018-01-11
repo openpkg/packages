@@ -1,8 +1,8 @@
 Index: configure
---- configure.orig	2008-04-05 18:21:15 +0200
-+++ configure	2008-04-06 10:01:54 +0200
-@@ -3021,9 +3021,6 @@
- 
+--- configure.orig	2010-10-31 18:13:38.000000000 +0100
++++ configure	2018-01-11 11:08:46.734001000 +0100
+@@ -3028,9 +3028,6 @@
+ fi
  
  
 -if test -n "$GCC"; then
@@ -10,10 +10,30 @@ Index: configure
 -fi
  
  # Checks for libraries.
+ { echo "$as_me:$LINENO: checking for library containing socket" >&5
+Index: dlib/src/dnet.c
+--- dlib/src/dnet.c.orig	2010-09-21 01:44:48.000000000 +0200
++++ dlib/src/dnet.c	2018-01-11 11:09:10.115027000 +0100
+@@ -15,11 +15,11 @@
+ #endif
  
+ #ifdef HAVE_LIBSSL
+-#include <openssl/ssl.h>
+-#include <openssl/crypto.h>
+-#include <openssl/x509.h>
+-#include <openssl/pem.h>
+-#include <openssl/rand.h>
++#include "openssl/ssl.h"
++#include "openssl/crypto.h"
++#include "openssl/x509.h"
++#include "openssl/pem.h"
++#include "openssl/rand.h"
+ #endif
+ 
+ #include "dutil.h"
 Index: email.address.template
---- email.address.template.orig	2008-02-21 19:10:21 +0100
-+++ email.address.template	2008-04-06 10:01:54 +0200
+--- email.address.template.orig	2010-10-31 18:09:15.000000000 +0100
++++ email.address.template	2018-01-11 11:08:46.734128000 +0100
 @@ -1,23 +1,10 @@
 -# This is the Address book for 'email'
 -# Groups should be comma delimited email addresses with 
@@ -47,8 +67,8 @@ Index: email.address.template
 +#                             'Mr. Quux'
  
 Index: email.conf
---- email.conf.orig	2008-04-05 16:37:11 +0200
-+++ email.conf	2008-04-06 10:01:54 +0200
+--- email.conf.orig	2010-10-31 18:09:15.000000000 +0100
++++ email.conf	2018-01-11 11:08:46.734249000 +0100
 @@ -1,8 +1,6 @@
 -# This is the DEFAULT configuration file for email. 
 -#
@@ -61,7 +81,7 @@ Index: email.conf
  
  ############################################################
  # SMTP Server and Port number you use
-@@ -49,7 +47,7 @@
+@@ -47,7 +45,7 @@
  # want address book functionality, just comment it out and
  # use regular email addresses.
  ############################################################
@@ -70,7 +90,7 @@ Index: email.conf
  
  ############################################################
  # If you would like to have a copy Of your final email saved
-@@ -78,7 +76,7 @@
+@@ -76,7 +74,7 @@
  # just putting "gpg" will suffice if GPG is in your PATH
  # environment variable path.
  ############################################################
@@ -80,8 +100,8 @@ Index: email.conf
  ###########################################################
  # You can bypass email asking you for a password for gpg
 Index: email.sig
---- email.sig.orig	2008-04-05 16:37:11 +0200
-+++ email.sig	2008-04-06 10:01:54 +0200
+--- email.sig.orig	2010-10-31 18:09:15.000000000 +0100
++++ email.sig	2018-01-11 11:08:46.734345000 +0100
 @@ -1,7 +1,5 @@
  
  --
@@ -94,8 +114,8 @@ Index: email.sig
 +Agent:  OpenPKG's Email %v
 +System: %h
 Index: install.sh
---- install.sh.orig	2008-02-21 19:10:21 +0100
-+++ install.sh	2008-04-06 10:01:54 +0200
+--- install.sh.orig	2010-10-31 18:09:15.000000000 +0100
++++ install.sh	2018-01-11 11:08:46.734463000 +0100
 @@ -251,16 +251,5 @@
      exit 2
  fi
