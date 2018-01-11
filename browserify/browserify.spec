@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_browserify      15.0.0
-%define       V_browserify_snap 20180105
+%define       V_browserify      15.1.0
+%define       V_browserify_snap 20180111
 
 #   package information
 Name:         browserify
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_browserify}.%{V_browserify_snap}
-Release:      20180105
+Release:      20180111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/browserify/browserify-%{V_browserify}-%{V_browserify_snap}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %track
     prog browserify = {
-        version   = %{version}
+        version   = %{V_browserify}
         url       = https://github.com/substack/node-browserify/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
