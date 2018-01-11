@@ -5,7 +5,7 @@
 
 %config
     webhook_enable="$openpkg_rc_def"
-    webhook_flags="-verbose"
+    webhook_flags="-ip 127.0.0.1 -port 9000 -verbose"
     webhook_log_prolog="true"
     webhook_log_epilog="true"
     webhook_log_numfiles="10"
