@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20180103
+Release:      20180112
 
 #   package options
 %option       with_icu   yes
@@ -49,8 +49,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser
-PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser
+BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
+PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -117,13 +117,22 @@ PreReq:       icu
         --shared-cares-includes=%{l_prefix}/include \
         --shared-cares-libpath=%{l_prefix}/lib \
         --shared-cares-libname="ares" \
+        --shared-libuv \
+        --shared-libuv-includes=%{l_prefix}/include \
+        --shared-libuv-libpath=%{l_prefix}/lib \
+        --shared-libuv-libname="uv" \
+        --shared-nghttp2 \
+        --shared-nghttp2-includes=%{l_prefix}/include \
+        --shared-nghttp2-libpath=%{l_prefix}/lib \
+        --shared-nghttp2-libname="nghttp2" \
 %if "%{with_icu}" == "yes"
         --with-intl=system-icu \
 %else
         --with-intl=small-icu \
 %endif
         --without-snapshot \
-        --without-npm
+        --without-npm \
+        --download=none
 
     #   build program
     %{l_make} %{l_mflags -O}
