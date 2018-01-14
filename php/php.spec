@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      7.2.1
-Release:      20180104
+Release:      20180114
 
 #   package options
 %option       with_cgi                  no
@@ -377,7 +377,6 @@ PreReq:       gmp
         --with-gmp=%{l_prefix} \
 %endif
 %if "%{with_freetype}" == "yes"
-        --enable-gd-native-ttf \
         --with-freetype-dir=%{l_prefix} \
 %endif
 %if "%{with_bdb}" == "yes"
