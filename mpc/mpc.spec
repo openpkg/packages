@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      1.0.3
-Release:      20180109
+Release:      20180115
 
 #   list of sources
 Source0:      http://www.multiprecision.org/mpc/download/mpc-%{version}.tar.gz
