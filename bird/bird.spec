@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Routing
 License:      GPL
-Version:      2.0.0
-Release:      20171211
+Version:      2.0.1
+Release:      20180116
 
 #   list of sources
 Source0:      ftp://bird.network.cz/pub/bird/bird-%{version}.tar.gz
