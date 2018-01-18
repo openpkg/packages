@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_jira          7.6.0
+%define       V_jira          7.7.0
 %define       V_jdbc_mysql    5.1.45
-%define       V_jdbc_pgsql    42.1.4
+%define       V_jdbc_pgsql    42.2.0
 
 #   package information
 Name:         jira
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      %{V_jira}
-Release:      20171130
+Release:      20180118
 
 #   package options
 %option       with_mysql  no
@@ -72,7 +72,7 @@ PreReq:       postgresql
 %track
     prog jira:jira = {
         version   = %{V_jira}
-        url       = http://www.atlassian.com/software/jira/download
+        url       = https://www.atlassian.com/software/jira/download
         regex     = atlassian-jira-software-(__VER__)\.tar\.gz
     }
     prog jira:jdbc-mysql = {
