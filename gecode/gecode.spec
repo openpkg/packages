@@ -97,6 +97,11 @@ PreReq:       gmp, mpfr
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ( echo "#!/bin/sh"
+      echo "exec \"%{l_prefix}/bin/fzn-gecode\" \"\${1+\$@}\""
+    ) >flatzinc
+    %{l_shtool} install -c -m 755 \
+        flatzinc $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
