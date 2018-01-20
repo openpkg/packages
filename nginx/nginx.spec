@@ -36,6 +36,7 @@
 %define       V_nginx_brotli     20180120
 %define       V_nginx_rtmp       1.2.1
 %define       V_nginx_ts         0.1.1
+%define       V_nginx_ldap       20180120
 
 #   package information
 Name:         nginx
@@ -65,6 +66,7 @@ Release:      20180120
 %option       with_brotli     no
 %option       with_rtmp       no
 %option       with_ts         no
+%option       with_ldap       no
 
 #   list of sources
 Source0:      http://nginx.org/download/nginx-%{V_nginx}.tar.gz
@@ -81,8 +83,9 @@ Source10:     http://hg.nginx.org/njs/archive/%{V_nginx_njs}.tar.gz
 Source11:     http://download.openpkg.org/components/versioned/nginx/ngx_brotli-%{V_nginx_brotli}.tar.xz
 Source12:     https://github.com/arut/nginx-rtmp-module/archive/v%{V_nginx_rtmp}.tar.gz
 Source13:     https://github.com/arut/nginx-ts-module/archive/v%{V_nginx_ts}.tar.gz
-Source14:     nginx.conf
-Source15:     rc.nginx
+Source14:     http://download.openpkg.org/components/versioned/nginx/nginx-auth-ldap-%{V_nginx_ldap}.tar.xz
+Source15:     nginx.conf
+Source16:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -105,6 +108,10 @@ PreReq:       geoip2
 %if "%{with_lua}" == "yes"
 BuildPreReq:  lua51
 PreReq:       lua51
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
 %endif
 
 %description
@@ -188,6 +195,11 @@ PreReq:       lua51
         url       = https://github.com/arut/nginx-ts-module/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog nginx:nginx-ldap = {
+        version   = %{V_nginx_ldap}
+        url       = http://download.openpkg.org/components/versioned/nginx/
+        regex     = nginx-auth-ldap-(__VER__)\.tar\.xz
+    }
 
 %prep
     %setup -q
@@ -241,6 +253,10 @@ PreReq:       lua51
 %if "%{with_ts}" == "yes"
     %setup -q -T -D -a 13
     mv nginx-ts-module-* nginx_ts_module
+%endif
+%if "%{with_ldap}" == "yes"
+    %setup -q -T -D -a 14
+    mv nginx-auth-ldap nginx_auth_ldap_module
 %endif
 
 %build
@@ -309,6 +325,9 @@ PreReq:       lua51
 %endif
 %if "%{with_ts}" == "yes"
         --add-module=`pwd`/nginx_ts_module \
+%endif
+%if "%{with_ldap}" == "yes"
+        --add-module=`pwd`/nginx_auth_ldap_module \
 %endif
 %if "%{with_stream}" == "yes"
         --with-stream \
