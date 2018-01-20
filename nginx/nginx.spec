@@ -22,22 +22,23 @@
 ##
 
 #   package version
-%define       V_nginx            1.13.8
-%define       V_nginx_headmore   0.33
-%define       V_nginx_ajp        0.3.0
-%define       V_nginx_lua        0.10.12rc2
-%define       V_nginx_lua_stream 0.0.4rc2
-%define       V_nginx_redis      0.15rc1
-%define       V_nginx_echo       0.61rc1
-%define       V_nginx_davext     0.1.0
-%define       V_nginx_digest     20180103
-%define       V_nginx_fancyindex 0.4.2
-%define       V_nginx_geoip2     2.0
-%define       V_nginx_njs        c69b48375b90
-%define       V_nginx_brotli     20180120
-%define       V_nginx_rtmp       1.2.1
-%define       V_nginx_ts         0.1.1
-%define       V_nginx_ldap       20180120
+%define       V_nginx              1.13.8
+%define       V_nginx_headmore     0.33
+%define       V_nginx_ajp          0.3.0
+%define       V_nginx_lua          0.10.12rc2
+%define       V_nginx_lua_stream   0.0.4rc2
+%define       V_nginx_lua_upstream 0.07
+%define       V_nginx_redis        0.15rc1
+%define       V_nginx_echo         0.61rc1
+%define       V_nginx_davext       0.1.0
+%define       V_nginx_digest       20180103
+%define       V_nginx_fancyindex   0.4.2
+%define       V_nginx_geoip2       2.0
+%define       V_nginx_njs          c69b48375b90
+%define       V_nginx_brotli       20180120
+%define       V_nginx_rtmp         1.2.1
+%define       V_nginx_ts           0.1.1
+%define       V_nginx_ldap         20180120
 
 #   package information
 Name:         nginx
@@ -86,8 +87,9 @@ Source12:     https://github.com/arut/nginx-rtmp-module/archive/v%{V_nginx_rtmp}
 Source13:     https://github.com/arut/nginx-ts-module/archive/v%{V_nginx_ts}.tar.gz
 Source14:     http://download.openpkg.org/components/versioned/nginx/nginx-auth-ldap-%{V_nginx_ldap}.tar.xz
 Source15:     https://github.com/openresty/stream-lua-nginx-module/archive/v%{V_nginx_lua_stream}.tar.gz
-Source16:     nginx.conf
-Source17:     rc.nginx
+Source16:     https://github.com/openresty/lua-upstream-nginx-module/archive/v%{V_nginx_lua_upstream}.tar.gz
+Source17:     nginx.conf
+Source18:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -150,6 +152,11 @@ PreReq:       openldap
     prog nginx:nginx-lua-stream = {
         version   = %{V_nginx_lua_stream}
         url       = https://github.com/openresty/stream-lua-nginx-module/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog nginx:nginx-lua-upstream = {
+        version   = %{V_nginx_lua_upstream}
+        url       = https://github.com/openresty/lua-upstream-nginx-module/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog nginx:nginx-redis = {
@@ -219,7 +226,9 @@ PreReq:       openldap
 %endif
 %if "%{with_lua}" == "yes"
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 16
     mv lua-nginx-module-* nginx_lua_module
+    mv lua-upstream-nginx-module-* nginx_lua_upstream_module
 %endif
 %if "%{with_redis}" == "yes"
     %setup -q -T -D -a 4
@@ -265,7 +274,7 @@ PreReq:       openldap
     %setup -q -T -D -a 14
     mv nginx-auth-ldap nginx_auth_ldap_module
 %endif
-%if "%{with_ldap}" == "yes" && "%{with_stream}" == "yes"
+%if "%{with_lua}" == "yes" && "%{with_stream}" == "yes"
     %setup -q -T -D -a 15
     mv stream-lua-nginx-module-* nginx_stream_lua_module
 %endif
@@ -306,6 +315,7 @@ PreReq:       openldap
 %endif
 %if "%{with_lua}" == "yes"
         --add-module=`pwd`/nginx_lua_module \
+        --add-module=`pwd`/nginx_lua_upstream_module \
 %endif
 %if "%{with_redis}" == "yes"
         --add-module=`pwd`/nginx_redis_module \
@@ -346,7 +356,7 @@ PreReq:       openldap
         --with-stream_realip_module \
         --with-stream_geoip_module \
         --with-stream_ssl_preread_module \
-%if "%{with_ldap}" == "yes"
+%if "%{with_lua}" == "yes"
         --add-module=`pwd`/nginx_stream_lua_module \
 %endif
 %endif
