@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_tarball}
-Release:      20170913
+Release:      20180120
 
 #   package options
 %option       with_perl no
