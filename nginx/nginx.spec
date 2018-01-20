@@ -26,6 +26,7 @@
 %define       V_nginx_headmore   0.33
 %define       V_nginx_ajp        0.3.0
 %define       V_nginx_lua        0.10.12rc2
+%define       V_nginx_lua_stream 0.0.4rc2
 %define       V_nginx_redis      0.15rc1
 %define       V_nginx_echo       0.61rc1
 %define       V_nginx_davext     0.1.0
@@ -84,8 +85,9 @@ Source11:     http://download.openpkg.org/components/versioned/nginx/ngx_brotli-
 Source12:     https://github.com/arut/nginx-rtmp-module/archive/v%{V_nginx_rtmp}.tar.gz
 Source13:     https://github.com/arut/nginx-ts-module/archive/v%{V_nginx_ts}.tar.gz
 Source14:     http://download.openpkg.org/components/versioned/nginx/nginx-auth-ldap-%{V_nginx_ldap}.tar.xz
-Source15:     nginx.conf
-Source16:     rc.nginx
+Source15:     https://github.com/openresty/stream-lua-nginx-module/archive/v%{V_nginx_lua_stream}.tar.gz
+Source16:     nginx.conf
+Source17:     rc.nginx
 Patch0:       nginx.patch
 
 #   build information
@@ -143,6 +145,11 @@ PreReq:       openldap
     prog nginx:nginx-lua = {
         version   = %{V_nginx_lua}
         url       = https://github.com/openresty/lua-nginx-module/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog nginx:nginx-lua-stream = {
+        version   = %{V_nginx_lua_stream}
+        url       = https://github.com/openresty/stream-lua-nginx-module/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog nginx:nginx-redis = {
@@ -258,6 +265,10 @@ PreReq:       openldap
     %setup -q -T -D -a 14
     mv nginx-auth-ldap nginx_auth_ldap_module
 %endif
+%if "%{with_ldap}" == "yes" && "%{with_stream}" == "yes"
+    %setup -q -T -D -a 15
+    mv stream-lua-nginx-module-* nginx_stream_lua_module
+%endif
 
 %build
     #   configure program
@@ -335,6 +346,9 @@ PreReq:       openldap
         --with-stream_realip_module \
         --with-stream_geoip_module \
         --with-stream_ssl_preread_module \
+%if "%{with_ldap}" == "yes"
+        --add-module=`pwd`/nginx_stream_lua_module \
+%endif
 %endif
         --with-http_addition_module \
         --with-http_auth_request_module \
