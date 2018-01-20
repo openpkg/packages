@@ -31,15 +31,22 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.6
-Release:      20141006
+Version:      2.1.7
+Release:      20180121
+
+#   package options
+%option       with_gecode no
 
 #   list of sources
-Source0:      http://www.minizinc.org/downloads/release-%{version}/minizinc-%{version}-i686-pc-linux-gnu.tar.gz
+Source0:      https://github.com/MiniZinc/libminizinc/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, mercury, gcc
-PreReq:       OpenPKG, openpkg >= 20160101, gecode
+PreReq:       OpenPKG, openpkg >= 20160101
+%if "%{with_gecode}" == "yes"
+BuildPreReq:  gecode
+PreReq:       gecode
+%endif
 
 %description
      MiniZinc is a medium-level constraint modelling language. It is
@@ -55,89 +62,39 @@ PreReq:       OpenPKG, openpkg >= 20160101, gecode
 %track
     prog minizinc = {
         version   = %{version}
-        url       = http://www.minizinc.org/downloads/
-        regex     = release-(\d+\.\d+)/
+        url       = https://github.com/MiniZinc/libminizinc/releases
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n libminizinc-%{version}
 
 %build
-    (   cd src/fzn-parser
-        %{l_make} %{l_mflags}
-    ) || exit $?
-    (   cd src/minizinc
-        mmc --make minizinc
-    ) || exit $?
-    (   cd src/xml2fzn
-        mmc --make xml2fzn
-    ) || exit $?
-    (   cd src/fzn2xcsp
-        mmc -f *.m ../frontend/*.m
-        mmc --make fzn2xcsp
-    ) || exit $?
-    (   cd src/fzn2xml
-        mmc -f *.m ../frontend/*.m
-        mmc --make fzn2xml
-    ) || exit $?
-    (   cd src/mzn2fzn
-        mmc -f *.m ../frontend/*.m
-        mmc --make mzn2fzn
-    ) || exit $?
-    (   cd src/solns2dzn
-        mmc --make solns2dzn
-    ) || exit $?
-    (   cd src/solns2out
-        mmc -f *.m ../frontend/*.m ../mzn2fzn/*.m
-        mmc --make solns2out
-    ) || exit $?
+    mkdir build
+    cd build
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
+        -DCMAKE_VERBOSE_MAKEFILE=ON \
+%if "%{with_gecode}" == "yes"
+        -DGECODE_HOME=%{l_prefix} \
+%endif
+        ..
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/minizinc
-    %{l_shtool} install -c -s -m 755 \
-        src/fzn-parser/fzp $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-        src/minizinc/minizinc $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-        src/xml2fzn/xml2fzn $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-        src/fzn2xcsp/fzn2xcsp $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-        src/fzn2xml/fzn2xml $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-        src/solns2dzn/solns2dzn $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-        src/solns2out/solns2out $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-        src/mzn2fzn/mzn2fzn $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc/
-    ( echo "#!/bin/sh"
-      echo "export MZN_STDLIB_DIR=\"%{l_prefix}/lib/minizinc\""
-      echo "exec \"%{l_prefix}/libexec/minizinc/mzn2fzn\" \"\${1+\$@}\""
-    ) >mzn2fzn
-    %{l_shtool} install -c -m 755 \
-        mzn2fzn $RPM_BUILD_ROOT%{l_prefix}/bin/
-    cp -rp lib/minizinc/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/minizinc/
-    ( echo "#!/bin/sh"
-      echo "exec \"%{l_prefix}/bin/fzn-gecode\" \"\${1+\$@}\""
-    ) >flatzinc
-    %{l_shtool} install -c -m 755 \
-        flatzinc $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        doc/man/man1/fzn2xcsp.1 \
-        doc/man/man1/fzn2xml.1 \
-        doc/man/man1/minizinc.1 \
-        doc/man/man1/mzn2fzn.1 \
-        doc/man/man1/xml2fzn.1 \
-        doc/man/man1/solns2dzn.1 \
-        doc/man/man1/solns2out.1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    ln -s ../../share/gecode/mznlib \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/minizinc/gecode
+    (   cd build
+        %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
+    ) || exit $?
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/mzn2fzn_test
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/cached
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/examples
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
