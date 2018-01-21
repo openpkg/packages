@@ -85,9 +85,20 @@ PreReq:       OpenPKG, openpkg >= 20160101, gecode
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/cached
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/examples
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc
+    for prog in mzn-fzn mzn2fzn mzn2doc solns2out; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
+            $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc/$prog
+        ( echo "#!/bin/sh"
+          echo "export MZN_STDLIB_DIR=\"%{l_prefix}/share/minizinc\""
+          echo "exec \"%{l_prefix}/libexec/minizinc/$prog\" \"\${1+\$@}\""
+        ) >$prog
+        %{l_shtool} install -c -m 755 \
+            $prog $RPM_BUILD_ROOT%{l_prefix}/bin/
+    done
     ( echo "#!/bin/sh"
-      echo "export MZN_STDLIB_DIR=\"%{l_prefix}/share/minizinc\""
-      echo "exec \"%{l_prefix}/bin/mzn2fzn\" \"\${1+\$@}\""
+      echo "exec \"%{l_prefix}/bin/mzn-fzn\" \"\${1+\$@}\""
     ) >minizinc
     %{l_shtool} install -c -m 755 \
         minizinc $RPM_BUILD_ROOT%{l_prefix}/bin/
