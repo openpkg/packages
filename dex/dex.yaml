@@ -8,7 +8,7 @@ storage:
 #SQLITE#    type:        sqlite3
 #SQLITE#    config:
 #SQLITE#        file:    @l_prefix@/var/dex/db/dex.db
-#PGSQL#    type:        postgres
+#PGSQL#    type:         postgres
 #PGSQL#    config:
 #PGSQL#        host:     127.0.0.1
 #PGSQL#        database: dex
