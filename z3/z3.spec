@@ -38,6 +38,9 @@ License:      MIT
 Version:      %{V_z3_base}.%{V_z3_snap}
 Release:      20180121
 
+#   package options
+%option       with_python  no
+
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/z3/z3-%{V_z3_snap}.tar.xz
 Patch0:       z3.patch
@@ -45,6 +48,11 @@ Patch0:       z3.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  gmp
+PreReq:       gmp
+%if "%{with_python}" == "yes"
+PreReq:       python
+%endif
 
 %description
     Z3 is a state-of-the-art theorem prover from Microsoft Research. It
@@ -78,17 +86,20 @@ PreReq:       OpenPKG, openpkg >= 20160101
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        --gmp \
+%if "%{with_python}" == "yes"
+        --python \
+        --pypkgdi=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+%endif
         --staticlib
     (   cd build
         %{l_make} %{l_mflags -O}
-    ) || exit %?
+    ) || exit $?
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/python2.7/dist-packages
     ( cd build
       %{l_make} %{l_mflags} install
-    ) || exit %?
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
