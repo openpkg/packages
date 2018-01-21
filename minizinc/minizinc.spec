@@ -91,13 +91,16 @@ PreReq:       OpenPKG, openpkg >= 20160101, gecode
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
             $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc/$prog
         ( echo "#!/bin/sh"
-          echo "export MZN_STDLIB_DIR=\"%{l_prefix}/share/minizinc\""
+          echo "MZN_STDLIB_DIR=\"%{l_prefix}/share/minizinc\""
+          echo "export MZN_STDLIB_DIR"
           echo "exec \"%{l_prefix}/libexec/minizinc/$prog\" \"\${1+\$@}\""
         ) >$prog
         %{l_shtool} install -c -m 755 \
             $prog $RPM_BUILD_ROOT%{l_prefix}/bin/
     done
     ( echo "#!/bin/sh"
+      echo "FLATZINC_CMD=\"%{l_prefix}/bin/flatzinc\""
+      echo "export FLATZINC_CMD"
       echo "exec \"%{l_prefix}/bin/mzn-fzn\" \"\${1+\$@}\""
     ) >minizinc
     %{l_shtool} install -c -m 755 \
