@@ -34,19 +34,12 @@ License:      BSD
 Version:      2.1.7
 Release:      20180121
 
-#   package options
-%option       with_gecode no
-
 #   list of sources
 Source0:      https://github.com/MiniZinc/libminizinc/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, mercury, gcc
-PreReq:       OpenPKG, openpkg >= 20160101
-%if "%{with_gecode}" == "yes"
-BuildPreReq:  gecode
-PreReq:       gecode
-%endif
+PreReq:       OpenPKG, openpkg >= 20160101, gecode
 
 %description
      MiniZinc is a medium-level constraint modelling language. It is
@@ -81,9 +74,6 @@ PreReq:       gecode
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
         -DCMAKE_VERBOSE_MAKEFILE=ON \
-%if "%{with_gecode}" == "yes"
-        -DGECODE_HOME=%{l_prefix} \
-%endif
         ..
     %{l_make} %{l_mflags -O}
 
@@ -95,6 +85,12 @@ PreReq:       gecode
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/cached
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/examples
+    ( echo "#!/bin/sh"
+      echo "export MZN_STDLIB_DIR=\"%{l_prefix}/share/minizinc\""
+      echo "exec \"%{l_prefix}/bin/mzn2fzn\" \"\${1+\$@}\""
+    ) >minizinc
+    %{l_shtool} install -c -m 755 \
+        minizinc $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
