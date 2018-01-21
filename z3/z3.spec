@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_z3_base 4.6.0
+%define       V_z3_snap 20180121
+
 #   package information
 Name:         z3
 Summary:      Z3 Theorem Prover
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      20180105
-Release:      20180105
+Version:      %{V_z3_base}.%{V_z3_snap}
+Release:      20180121
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/z3/z3-%{version}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/z3/z3-%{V_z3_snap}.tar.xz
 Patch0:       z3.patch
 
 #   build information
@@ -43,11 +47,20 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    Z3 is a theorem prover from Microsoft Research.
+    Z3 is a state-of-the-art theorem prover from Microsoft Research. It
+    can be used to check the satisfiability of logical formulas over one
+    or more theories. Z3 offers a compelling match for software analysis
+    and verification tools, since several common software constructs map
+    directly into supported theories.
 
 %track
-    prog z3 = {
-        version   = %{version}
+    prog z3:base = {
+        version   = %{V_z3_base}
+        url       = https://github.com/Z3Prover/z3/releases
+        regex     = z3-(__VER__)\.tar\.gz
+    }
+    prog z3:snap = {
+        version   = %{V_z3_snap}
         url       = http://download.openpkg.org/components/versioned/z3/
         regex     = z3-(__VER__)\.tar\.xz
     }
@@ -66,8 +79,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --staticlib
-    cd build
-    %{l_make} %{l_mflags -O}
+    (   cd build
+        %{l_make} %{l_mflags -O}
+    ) || exit %?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
