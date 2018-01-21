@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20180120
+Release:      20180121
 
 #   package options
 %option       with_ajp        no
@@ -157,7 +157,7 @@ PreReq:       openldap
     prog nginx:nginx-lua-upstream = {
         version   = %{V_nginx_lua_upstream}
         url       = https://github.com/openresty/lua-upstream-nginx-module/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+)\.tar\.gz
     }
     prog nginx:nginx-redis = {
         version   = %{V_nginx_redis}
