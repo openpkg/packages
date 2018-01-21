@@ -38,7 +38,7 @@ Release:      20180121
 Source0:      https://github.com/MiniZinc/libminizinc/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, mercury, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101, gecode
 
 %description
