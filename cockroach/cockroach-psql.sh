@@ -3,6 +3,11 @@
 ##  cockroach-psql.sh -- CockroachDB PostgreSQL CLI Wrapper
 ##
 
+if [ ! -x @l_prefix@/bin/psql ]; then
+    echo "ERROR: no psql(1) command available -- please install OpenPKG package \"postgresql\" first" 1>&2
+    exit 1
+fi
+
 if [ $# -lt 2 ]; then
     echo "USAGE: cockroach-psql <username> <database> [...]" 1>&2
     exit 1
@@ -13,11 +18,6 @@ database="$1"; shift
 
 if [ ! -f @l_prefix@/etc/cockroach/client.$username.crt -o ! -f @l_prefix@/etc/cockroach/client.$username.key ]; then
     echo "ERROR: no certificate/key pair found for user \"$username\"" 1>&2
-    exit 1
-fi
-
-if [ ! -x @l_prefix@/bin/psql ]; then
-    echo "ERROR: no psql(1) command available -- please install OpenPKG package \"postgresql\" first" 1>&2
     exit 1
 fi
 
