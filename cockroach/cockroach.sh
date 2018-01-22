@@ -1,4 +1,7 @@
 #!/bin/sh
+##
+##  cockroach.sh -- CockroachDB CLI Wrapper
+##
 
 if [ ".$COCKROACH_HOST" = . ]; then
     COCKROACH_HOST="`grep '^host=' @l_prefix@/etc/cockroach/cockroach.conf | sed -e 's;^[^=]*=;;'`"

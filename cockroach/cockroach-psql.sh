@@ -1,4 +1,7 @@
 #!/bin/sh
+##
+##  cockroach-psql.sh -- CockroachDB PostgreSQL CLI Wrapper
+##
 
 if [ $# -lt 2 ]; then
     echo "USAGE: cockroach-psql <username> <database> [...]" 1>&2

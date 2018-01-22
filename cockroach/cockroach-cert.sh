@@ -1,4 +1,7 @@
 #!/bin/sh
+##
+##  cockroach-cert.sh -- CockroachDB Certificate Generation Utility
+##
 
 usage () {
     echo "USAGE: cockroach-cert ca" 1>&2
