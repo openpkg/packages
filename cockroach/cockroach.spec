@@ -45,8 +45,9 @@ Source2:      cockroach.sh
 Source3:      cockroach-psql.sh
 Source4:      cockroach-cert.sh
 Source5:      cockroach-haproxy.cfg
-Source6:      cockroach-consul.hcl
-Source7:      cockroach.conf
+Source6:      cockroach-gobetween.toml
+Source7:      cockroach-consul.hcl
+Source8:      cockroach.conf
 Patch0:       cockroach.patch
 
 #   build information
@@ -154,6 +155,7 @@ PreReq:       lzo, zlib
     #   install foreign tool configuration snippets
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE cockroach-haproxy.cfg} \
+        %{SOURCE cockroach-gobetween.toml} \
         %{SOURCE cockroach-consul.hcl} \
         $RPM_BUILD_ROOT%{l_prefix}/share/cockroach/
 
