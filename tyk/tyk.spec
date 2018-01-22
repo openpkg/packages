@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tyk_base 2.4.3
-%define       V_tyk_snap 20180118
+%define       V_tyk_snap 20180122
 
 #   package information
 Name:         tyk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_tyk_base}.%{V_tyk_snap}
-Release:      20180118
+Release:      20180122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tyk/tyk-%{V_tyk_snap}.tar.xz
@@ -51,7 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, redis
     Tyk is a lightweight, open source API Gateway and enables you to
     control who accesses your API, when they access it and how they
     access it. Tyk will also record detailed analytics on how your users
-    are interacting with your API and when things go wrong.
+    are interacting with your API and when things go wrong. Tyk can act
+    as an OAUTH 2.0 provider for authorization.
 
 %track
     prog tyk:release = {
