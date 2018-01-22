@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT
-Version:      1.74.4
-Release:      20170625
+Version:      1.75.0
+Release:      20180122
 
 #   list of sources
 Source0:      http://leptonica.com/source/leptonica-%{version}.tar.gz
