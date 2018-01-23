@@ -27,6 +27,7 @@
 %define       V_configargparse 0.12.0
 %define       V_click          6.7
 %define       V_argh           0.26.2
+%define       V_confu          0.0.3
 
 #   package information
 Name:         python-parse
@@ -39,13 +40,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170705
+Release:      20180123
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/C/ConfigArgParse/ConfigArgParse-%{V_configargparse}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/c/click/click-%{V_click}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/a/argh/argh-%{V_argh}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/c/confu/confu-%{V_confu}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -75,12 +77,18 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/argh
         regex     = argh-(__VER__)\.tar\.gz
     }
+    prog python-parse:confu = {
+        version   = %{V_confu}
+        url       = https://pypi.python.org/pypi/confu
+        regex     = confu-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
 
 %build
 
@@ -107,6 +115,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd argh-%{V_argh}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd confu-%{V_confu}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
