@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      0.8.0
-Release:      20171220
+Release:      20180124
 
 #   list of sources
 Source0:      https://github.com/timescale/timescaledb/releases/download/%{version}/timescaledb-%{version}.tar.gz
@@ -45,8 +45,11 @@ PreReq:       postgresql
 
 %description
     TimescaleDB is the first time-series database specifically designed
-    for scale, ease of use, complex queries. It comes as a PostgreSQL
-    extension.
+    for scale, ease of use, complex queries. Technically, TimescaleDB
+    is just a PostgreSQL RDBMS extension. As such, it is designed to
+    make SQL scalable for time-series data and provides automatic
+    partitioning across time and space (partitioning key), as well as
+    full SQL support.
 
 %track
     prog postgresql-timescale = {
