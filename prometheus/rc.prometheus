@@ -38,10 +38,9 @@
     (   GOMAXPROCS=32
         export GOMAXPROCS
         nohup @l_prefix@/sbin/prometheus \
-            -config.file="$prometheus_cfgfile" \
-            -storage.local.path="$prometheus_datadir" \
-            -log_dir="$prometheus_logdir" \
-            -web.listen-address="$prometheus_listen" \
+            --config.file="$prometheus_cfgfile" \
+            --storage.tsdb.path="$prometheus_datadir" \
+            --web.listen-address="$prometheus_listen" \
             $prometheus_flags \
         </dev/null >>$prometheus_logfile 2>&1 &
         echo $! >$prometheus_pidfile

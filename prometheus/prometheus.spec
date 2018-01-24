@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_prometheus_base 1.6.2
-%define       V_prometheus_snap 20170511
+%define       V_prometheus_base 2.1.0
+%define       V_prometheus_snap 20180124
 
 #   package information
 Name:         prometheus
@@ -36,12 +36,13 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_prometheus_base}.%{V_prometheus_snap}
-Release:      20170511
+Release:      20180124
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/prometheus/prometheus-%{V_prometheus_snap}.tar.xz
 Source1:      rc.prometheus
 Source2:      prometheus.conf
+Patch0:       prometheus.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go, xxd
@@ -73,13 +74,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n prometheus
+    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/prometheus/prometheus
-    go build -x -o bin/prometheus cmd/prometheus/*.go
-    go build -x -o bin/promtool   cmd/promtool/*.go
+    %{l_make} %{l_mflags} build
 
 %install
     #   create directory hierarchy
@@ -94,10 +95,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/prometheus/prometheus/bin/prometheus \
+        src/github.com/prometheus/prometheus/prometheus \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/prometheus
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/prometheus/prometheus/bin/promtool \
+        src/github.com/prometheus/prometheus/promtool \
         $RPM_BUILD_ROOT%{l_prefix}/bin/promtool
 
     #   install default configuration
