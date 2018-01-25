@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  10.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20180120
-%define       V_snap_hash  e1c29f2c52
+%define       V_snap_date  20180124
+%define       V_snap_hash  2313424abc
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20180121
+Release:      20180125
 
 #   package options
 %option       with_icu   yes
@@ -54,8 +54,8 @@ Patch0:       node10.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser
-PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser
+BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
+PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -135,6 +135,14 @@ Provides:     node = %{version}
         --shared-cares-includes=%{l_prefix}/include \
         --shared-cares-libpath=%{l_prefix}/lib \
         --shared-cares-libname="ares" \
+        --shared-libuv \
+        --shared-libuv-includes=%{l_prefix}/include \
+        --shared-libuv-libpath=%{l_prefix}/lib \
+        --shared-libuv-libname="uv" \
+        --shared-nghttp2 \
+        --shared-nghttp2-includes=%{l_prefix}/include \
+        --shared-nghttp2-libpath=%{l_prefix}/lib \
+        --shared-nghttp2-libname="nghttp2" \
 %if "%{with_icu}" == "yes"
         --with-intl=system-icu \
 %else
