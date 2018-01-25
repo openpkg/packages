@@ -23,8 +23,7 @@
 
 #   package version
 %define       V_major 5
-%define       V_minor 1.10.0
-%define       V_micro 1
+%define       V_minor 1.10.1
 
 #   package information
 Name:         hdf
@@ -37,10 +36,10 @@ Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20170127
+Release:      20180125
 
 #   list of sources
-Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}-patch%{V_micro}.tar.gz
+Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}.tar.gz
 Patch0:       hdf.patch
 
 #   build information
@@ -61,13 +60,13 @@ PreReq:       zlib
 
 %track
     prog hdf = {
-        version   = %{V_minor}-patch%{V_micro}
-        url       = ftp://ftp.hdfgroup.org/HDF5/current/src/
-        regex     = hdf%{V_major}-(__VER__)\.tar\.gz
+        version   = %{V_minor}
+        url       = https://www.hdfgroup.org/downloads/hdf5/source-code/
+        regex     = HDF%{V_major}-(\d+\.\d+\.\d+)
     }
 
 %prep
-    %setup -q -n hdf%{V_major}-%{V_minor}-patch%{V_micro}
+    %setup -q -n hdf%{V_major}-%{V_minor}
     %patch -p0
 
 %build
