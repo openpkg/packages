@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_full         7.2.0
-%define       V_comp         7
+%define       V_full         7.3.0
+%define       V_comp         %nil
 
 #   package information
 Name:         gcc
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20171221
+Release:      20180126
 
 #   package options
 %option       with_binutils  yes
