@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.14.0
-%define       V_dist  20180120
+%define       V_opkg  0.15.0
+%define       V_dist  20180127
 
 #   package information
 Name:         confd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180120
+Release:      20180127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/confd/confd-%{V_dist}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, etcd
 
 %track
     prog confd = {
-        version   = %{version}
+        version   = %{V_opkg}
         url       = https://github.com/kelseyhightower/confd/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
