@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg 18.02.0
 %define       V_dist 18.02.0-ce-rc1
-%define       V_snap 20180125
+%define       V_snap 20180127
 
 #   package information
 Name:         docker
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180125
+Release:      20180127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
