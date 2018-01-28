@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_release   1.7.0
+%define       V_snapshot  20180128
+
 #   package information
 Name:         libvpx
 Summary:      VP8/VP9 Video Codec
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      20180114
-Release:      20180114
+Version:      %{V_release}.%{V_snapshot}
+Release:      20180128
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{version}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{V_snapshot}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, yasm, perl
@@ -50,8 +54,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     video is used together with Opus audio.
 
 %track
-    prog libvpx = {
-        version   = %{version}
+    prog libvpx:release = {
+        version   = %{V_release}
+        url       = https://chromium.googlesource.com/webm/libvpx
+        regex     = /v(\d+\.\d+\.\d+)
+    }
+    prog libvpx:snapshot = {
+        version   = %{V_snapshot}
         url       = http://download.openpkg.org/components/versioned/libvpx/
         regex     = libvpx-(__VER__)\.tar\.xz
     }
