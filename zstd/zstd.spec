@@ -32,11 +32,28 @@ Class:        EVAL
 Group:        Compression
 License:      BSD
 Version:      1.3.3
-Release:      20171221
+Release:      20180128
+
+#   package options
+%option       with_zlib  no
+%option       with_xz    no
+%option       with_lz4   no
 
 #   list of sources
 Source0:      https://github.com/facebook/zstd/archive/v%{version}.zip
 Patch0:       zstd.patch
+%if "%{with_zlib}" == "yes"
+BuildPreReq:  zlib
+PreReq:       zlib
+%endif
+%if "%{with_xz}" == "yes"
+BuildPreReq:  xz
+PreReq:       xz
+%endif
+%if "%{with_lz4}" == "yes"
+BuildPreReq:  lz4
+PreReq:       lz4
+%endif
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -60,16 +77,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc} %{l_cflags -O}"
+    %{l_make} %{l_mflags} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags} -O3 %{l_cppflags} %{l_ldflags}"
 
 %install
     %{l_make} %{l_mflags} -C lib install \
-        CC="%{l_cc} %{l_cflags -O}" \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
     %{l_make} %{l_mflags} -C programs install \
-        CC="%{l_cc} %{l_cflags -O}" \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
