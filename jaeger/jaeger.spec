@@ -147,13 +147,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
 
     #   install run-command script
 %if "%{with_collector}" == "yes"
-    daemons="${daemons+ }collector"
+    daemons="${daemons}${daemons+ }collector"
 %endif
 %if "%{with_agent}" == "yes"
-    daemons="${daemons+ }agent"
+    daemons="${daemons}${daemons+ }agent"
 %endif
 %if "%{with_query}" == "yes"
-    daemons="${daemons+ }query"
+    daemons="${daemons}${daemons+ }query"
 %endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@daemons@;$daemons;g" \
