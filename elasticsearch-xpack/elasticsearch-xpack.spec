@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_elasticsearch_xpack 6.1.2
+%define       V_elasticsearch_xpack 6.1.3
 %define       V_elasticsearch       6.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_elasticsearch_xpack}
-Release:      20180116
+Release:      20180130
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/packs/x-pack/x-pack-%{V_elasticsearch_xpack}.zip
