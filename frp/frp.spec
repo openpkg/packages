@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180129
+Release:      20180130
 
 #   package options
 %option       with_server    yes
@@ -60,8 +60,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     backward web services.
 
 %track
-    prog frp = {
-        version   = %{version}
+    prog frp:release = {
+        version   = %{V_opkg}
+        url       = https://github.com/fatedier/frp/releases
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog frp:snapshot = {
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/frp/
         regex     = frp-(__VER__)\.tar\.xz
     }
