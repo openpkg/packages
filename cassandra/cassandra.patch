@@ -51,9 +51,9 @@ Index: bin/cqlsh
  for pyver in 2.7; do
      which python$pyver > /dev/null 2>&1 && exec python$pyver "`python$pyver -c "import os;print(os.path.dirname(os.path.realpath('$0')))"`/cqlsh.py" "$@"
  done
-Index: cassandra-driver-3.12.0/cassandra/io/libevwrapper.c
---- cassandra-driver-3.12.0/cassandra/io/libevwrapper.c.orig	2017-09-06 00:13:41.000000000 +0200
-+++ cassandra-driver-3.12.0/cassandra/io/libevwrapper.c	2017-11-06 21:29:14.162554000 +0100
+Index: cassandra-driver-3.13.0/cassandra/io/libevwrapper.c
+--- cassandra-driver-3.13.0/cassandra/io/libevwrapper.c.orig	2017-09-06 00:13:41.000000000 +0200
++++ cassandra-driver-3.13.0/cassandra/io/libevwrapper.c	2017-11-06 21:29:14.162554000 +0100
 @@ -1,5 +1,5 @@
  #include <Python.h>
 -#include <ev.h>
@@ -61,9 +61,9 @@ Index: cassandra-driver-3.12.0/cassandra/io/libevwrapper.c
  
  typedef struct libevwrapper_Loop {
      PyObject_HEAD
-Index: cassandra-driver-3.12.0/setup.py
---- cassandra-driver-3.12.0/setup.py.orig	2017-10-24 22:27:37.000000000 +0200
-+++ cassandra-driver-3.12.0/setup.py	2017-11-06 21:30:15.886233000 +0100
+Index: cassandra-driver-3.13.0/setup.py
+--- cassandra-driver-3.13.0/setup.py.orig	2017-10-24 22:27:37.000000000 +0200
++++ cassandra-driver-3.13.0/setup.py	2017-11-06 21:30:15.886233000 +0100
 @@ -146,9 +146,9 @@
  
  libev_ext = Extension('cassandra.io.libevwrapper',
