@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 7.12
-%define       V_subdir  7.12
+%define       V_tarball 8.1
+%define       V_subdir  8.1
 
 #   package information
 Name:         gdb
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      %{V_tarball}
-Release:      20161008
+Release:      20180131
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gdb/gdb-%{V_tarball}.tar.gz
@@ -73,6 +73,7 @@ PreReq:       ncurses, libiconv
     CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="%{l_ldflags} -liconv" \
+    MAKEINFO="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
