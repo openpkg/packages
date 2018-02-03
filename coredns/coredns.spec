@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  011
-%define       V_dist  20180128
+%define       V_dist  20180203
 
 #   package information
 Name:         coredns
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180128
+Release:      20180203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/coredns/coredns-%{V_dist}.tar.xz
