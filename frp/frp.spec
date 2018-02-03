@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.16.0
-%define       V_dist  20180129
+%define       V_dist  20180203
 
 #   package information
 Name:         frp
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      %{V_opkg}
-Release:      20180130
+Version:      %{V_opkg}.%{V_dist}
+Release:      20180203
 
 #   package options
 %option       with_server    yes
