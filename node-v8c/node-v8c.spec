@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  10.0.0
 %define       V_snap_type  v8-canary
-%define       V_snap_date  20180130
-%define       V_snap_hash  8576878ae2
+%define       V_snap_date  20180201
+%define       V_snap_hash  e74b358c21
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20180131
+Release:      20180203
 
 #   package options
 %option       with_icu   yes
