@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.2.6
-%define       V_dist  20180103
+%define       V_dist  20180203
 
 #   package information
 Name:         mylg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180103
+Release:      20180203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mylg/mylg-%{V_dist}.tar.xz
