@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2018-01-14 12:33:06.000000000 +0100
-+++ src/github.com/pingcap/tidb/Makefile	2018-01-14 12:34:51.730993000 +0100
+--- src/github.com/pingcap/tidb/Makefile.orig	2018-02-03 13:58:05.000000000 +0100
++++ src/github.com/pingcap/tidb/Makefile	2018-02-03 13:59:58.563614000 +0100
 @@ -27,8 +27,8 @@
  
  LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
@@ -9,10 +9,10 @@ Index: src/github.com/pingcap/tidb/Makefile
 -LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitBranch=$(shell git rev-parse --abbrev-ref HEAD)"
 +LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitHash=000000"
 +LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitBranch=master"
+ LDFLAGS += -X "github.com/pingcap/tidb/util/printer.GoVersion=$(shell go version)"
  
  TARGET = ""
- 
-@@ -71,23 +71,10 @@
+@@ -72,23 +72,10 @@
  	make parser
  
  check: errcheck
@@ -36,7 +36,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  	@ GOPATH=$(GOPATH) errcheck -blank $(PACKAGES) | grep -v "_test\.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
  clean:
-@@ -103,32 +90,12 @@
+@@ -104,32 +91,12 @@
  test: checklist gotest
  
  gotest: parserlib
