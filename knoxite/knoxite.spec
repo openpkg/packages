@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20180127
-%define       V_dist  20180127
+%define       V_opkg  20180203
+%define       V_dist  20180203
 
 #   package information
 Name:         knoxite
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      AGPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180127
+Release:      20180203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/knoxite/knoxite-%{V_dist}.tar.xz
