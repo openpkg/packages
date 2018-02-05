@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_file_base 0.1.1
-%define       V_consul_file_snap 20180101
+%define       V_consul_file_snap 20180205
 
 #   package information
 Name:         consul-file
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_consul_file_base}.%{V_consul_file_snap}
-Release:      20180101
+Release:      20180205
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-file-%{V_consul_file_snap}.tar.xz
