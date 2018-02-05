@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_cockroach_base 1.1.4
+%define       V_cockroach_base 1.1.5
 %define       V_cockroach_snap 20180205
 
 #   package information
