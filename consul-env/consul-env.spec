@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_env_base 0.7.3
-%define       V_consul_env_snap 20180123
+%define       V_consul_env_snap 20180205
 
 #   package information
 Name:         consul-env
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_env_base}.%{V_consul_env_snap}
-Release:      20180123
+Release:      20180205
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-env-%{V_consul_env_snap}.tar.xz
