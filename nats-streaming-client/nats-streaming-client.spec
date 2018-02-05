@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_streaming_client_base  0.3.4
-%define       V_nats_streaming_client_snap  20180103
+%define       V_nats_streaming_client_snap  20180205
 
 #   package information
 Name:         nats-streaming-client
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_streaming_client_base}.%{V_nats_streaming_client_snap}
-Release:      20180103
+Release:      20180205
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-streaming-client-%{V_nats_streaming_client_snap}.tar.xz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/nats-io/go-nats-streaming/examples
         for util in stan-sub stan-pub; do
-            go build -x -o $util $util.go
+            go build -x -o $util.exe $util/main.go
         done
     ) || exit $?
 
@@ -77,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   install programs
     for util in stan-sub stan-pub; do
         %{l_shtool} install -c -s -m 755 \
-            src/github.com/nats-io/go-nats-streaming/examples/$util \
+            src/github.com/nats-io/go-nats-streaming/examples/$util.exe \
             $RPM_BUILD_ROOT%{l_prefix}/bin/nats-$util
     done
 
