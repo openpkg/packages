@@ -23,11 +23,11 @@
 
 #   package version
 %define       V_cockroach_base 1.1.4
-%define       V_cockroach_snap 20180204
+%define       V_cockroach_snap 20180205
 
 #   package information
 Name:         cockroach
-Summary:      Scalable, Geo-Replicated, Transactional SQL Database
+Summary:      Scalable, Distributed, Transactional SQL Database
 URL:          http://www.cockroachlabs.com/
 Vendor:       Spencer Kimball & Peter Mattis
 Packager:     OpenPKG Project
@@ -57,12 +57,12 @@ BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
 
 %description
-    CockroachDB is a distributed SQL database built on top of the
-    transactional and consistent key/value store RocksDB. The primary
-    design goals are support for ACID transactions, horizontal
-    scalability, and survivability, hence the name. CockroachDB uses
-    the RAFT consensus algorithm for consistency across its nodes.
-    CockroachDB aims to tolerate disk, machine, rack, and even
+    CockroachDB is a scalable and distributed SQL database built on top
+    of the transactional and consistent key/value store RocksDB. The
+    primary design goals are support for ACID transactions, horizontal
+    scalability, and survivability, hence the name. CockroachDB
+    uses the RAFT consensus algorithm for consistency across its
+    nodes. CockroachDB aims to tolerate disk, machine, rack, and even
     datacenter failures with minimal latency disruption and no manual
     intervention. CockroachDB nodes are symmetric; a design goal is
     homogenous deployment with minimal configuration. CockroachDB
