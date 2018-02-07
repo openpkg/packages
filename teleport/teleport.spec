@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_teleport_base  2.4.0
-%define       V_teleport_snap  20180205
+%define       V_teleport_base  2.4.1
+%define       V_teleport_snap  20180207
 
 #   package information
 Name:         teleport
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_teleport_base}.%{V_teleport_snap}
-Release:      20180205
+Release:      20180207
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/teleport/teleport-%{V_teleport_snap}.tar.xz
