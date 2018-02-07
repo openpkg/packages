@@ -1,0 +1,27 @@
+Index: Makefile
+--- Makefile.orig	2018-02-06 00:11:54.000000000 +0100
++++ Makefile	2018-02-07 19:20:07.168441000 +0100
+@@ -334,9 +334,9 @@
+ ifeq ($(SYSTEM),Darwin)
+ CXXFLAGS += -stdlib=libc++
+ endif
+-CPPFLAGS += -g -Wall -Wextra -Werror -Wno-long-long -Wno-unused-parameter -DOSATOMIC_USE_INLINED=1 -Wno-deprecated-declarations
++CPPFLAGS += -Wno-long-long -Wno-unused-parameter -DOSATOMIC_USE_INLINED=1 -Wno-deprecated-declarations
+ COREFLAGS += -fno-rtti -fno-exceptions
+-LDFLAGS += -g
++LDFLAGS += 
+ 
+ CPPFLAGS += $(CPPFLAGS_$(CONFIG))
+ CFLAGS += $(CFLAGS_$(CONFIG))
+@@ -2724,11 +2724,6 @@
+ 	$(Q) ln -sf $(SHARED_PREFIX)grpc_unsecure$(SHARED_VERSION_CORE).$(SHARED_EXT_CORE) $(prefix)/lib/libgrpc_unsecure.so.5
+ 	$(Q) ln -sf $(SHARED_PREFIX)grpc_unsecure$(SHARED_VERSION_CORE).$(SHARED_EXT_CORE) $(prefix)/lib/libgrpc_unsecure.so
+ endif
+-ifneq ($(SYSTEM),MINGW32)
+-ifneq ($(SYSTEM),Darwin)
+-	$(Q) ldconfig || true
+-endif
+-endif
+ 
+ 
+ install-shared_cxx: shared_cxx strip-shared_cxx install-shared_c install-pkg-config_cxx
