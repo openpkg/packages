@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2017-08-30 23:26:12.000000000 +0200
-+++ Makefile	2017-09-28 19:36:19.628152000 +0200
-@@ -167,15 +167,7 @@
+--- Makefile.orig	2018-01-31 02:15:39.000000000 +0100
++++ Makefile	2018-02-07 20:03:22.547844000 +0100
+@@ -177,15 +177,7 @@
  $(foreach path, $(missing_make_config_paths), \
  	$(warning Warning: $(path) dont exist))
  
@@ -17,7 +17,7 @@ Index: Makefile
  
  ifeq ($(PLATFORM), OS_AIX)
  ARFLAGS = -X64 rs
-@@ -589,7 +581,7 @@
+@@ -639,7 +631,7 @@
  	analyze tools tools_lib
  
  
@@ -26,105 +26,10 @@ Index: Makefile
  
  all_but_some_tests: $(LIBRARY) $(BENCHMARKS) tools tools_lib test_libs $(SUBSET)
  
-Index: build_tools/build_detect_platform
---- build_tools/build_detect_platform.orig	2017-08-30 23:26:12.000000000 +0200
-+++ build_tools/build_detect_platform	2017-09-28 19:37:03.980596000 +0200
-@@ -246,91 +246,6 @@
-       fi
-     fi
- 
--    # Test whether zlib library is installed
--    $CXX $CFLAGS $COMMON_FLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
--      #include <zlib.h>
--      int main() {}
--EOF
--    if [ "$?" = 0 ]; then
--        COMMON_FLAGS="$COMMON_FLAGS -DZLIB"
--        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lz"
--        JAVA_LDFLAGS="$JAVA_LDFLAGS -lz"
--    fi
--
--    # Test whether bzip library is installed
--    $CXX $CFLAGS $COMMON_FLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
--      #include <bzlib.h>
--      int main() {}
--EOF
--    if [ "$?" = 0 ]; then
--        COMMON_FLAGS="$COMMON_FLAGS -DBZIP2"
--        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lbz2"
--        JAVA_LDFLAGS="$JAVA_LDFLAGS -lbz2"
--    fi
--
--    # Test whether lz4 library is installed
--    $CXX $CFLAGS $COMMON_FLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
--      #include <lz4.h>
--      #include <lz4hc.h>
--      int main() {}
--EOF
--    if [ "$?" = 0 ]; then
--        COMMON_FLAGS="$COMMON_FLAGS -DLZ4"
--        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -llz4"
--        JAVA_LDFLAGS="$JAVA_LDFLAGS -llz4"
--    fi
--
--    # Test whether zstd library is installed
--    $CXX $CFLAGS $COMMON_FLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
--      #include <zstd.h>
--      int main() {}
--EOF
--    if [ "$?" = 0 ]; then
--        COMMON_FLAGS="$COMMON_FLAGS -DZSTD"
--        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lzstd"
--        JAVA_LDFLAGS="$JAVA_LDFLAGS -lzstd"
--    fi
--
--    # Test whether numa is available
--    $CXX $CFLAGS -x c++ - -o /dev/null -lnuma 2>/dev/null  <<EOF
--      #include <numa.h>
--      #include <numaif.h>
--      int main() {}
--EOF
--    if [ "$?" = 0 ]; then
--        COMMON_FLAGS="$COMMON_FLAGS -DNUMA"
--        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lnuma"
--        JAVA_LDFLAGS="$JAVA_LDFLAGS -lnuma"
--    fi
--
--    # Test whether tbb is available
--    $CXX $CFLAGS $LDFLAGS -x c++ - -o /dev/null -ltbb 2>/dev/null  <<EOF
--      #include <tbb/tbb.h>
--      int main() {}
--EOF
--    if [ "$?" = 0 ]; then
--        COMMON_FLAGS="$COMMON_FLAGS -DTBB"
--        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -ltbb"
--        JAVA_LDFLAGS="$JAVA_LDFLAGS -ltbb"
--    fi
--
--    # Test whether jemalloc is available
--    if echo 'int main() {}' | $CXX $CFLAGS -x c++ - -o /dev/null -ljemalloc \
--      2>/dev/null; then
--        # This will enable some preprocessor identifiers in the Makefile
--        JEMALLOC=1
--        # JEMALLOC can be enabled either using the flag (like here) or by
--        # providing direct link to the jemalloc library
--        WITH_JEMALLOC_FLAG=1
--    else
--        # jemalloc is not available. Let's try tcmalloc
--        if echo 'int main() {}' | $CXX $CFLAGS -x c++ - -o /dev/null \
--          -ltcmalloc 2>/dev/null; then
--            PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -ltcmalloc"
--            JAVA_LDFLAGS="$JAVA_LDFLAGS -ltcmalloc"
--        fi
--    fi
--
-     # Test whether malloc_usable_size is available
-     $CXX $CFLAGS -x c++ - -o /dev/null 2>/dev/null  <<EOF
-       #include <malloc.h>
 Index: env/env_posix.cc
---- env/env_posix.cc.orig	2017-08-30 23:26:12.000000000 +0200
-+++ env/env_posix.cc	2017-09-28 19:36:20.390221000 +0200
-@@ -55,6 +55,11 @@
+--- env/env_posix.cc.orig	2018-01-31 02:15:39.000000000 +0100
++++ env/env_posix.cc	2018-02-07 20:03:22.548052000 +0100
+@@ -56,6 +56,11 @@
  #include "util/thread_local.h"
  #include "util/threadpool_imp.h"
  
@@ -137,8 +42,8 @@ Index: env/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: port/port_posix.h
---- port/port_posix.h.orig	2017-08-30 23:26:12.000000000 +0200
-+++ port/port_posix.h	2017-09-28 19:36:20.390363000 +0200
+--- port/port_posix.h.orig	2018-01-31 02:15:39.000000000 +0100
++++ port/port_posix.h	2018-02-07 20:03:22.548190000 +0100
 @@ -28,7 +28,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -158,38 +63,44 @@ Index: port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: tools/ldb_cmd.cc
---- tools/ldb_cmd.cc.orig	2017-08-30 23:26:12.000000000 +0200
-+++ tools/ldb_cmd.cc	2017-09-28 19:36:20.390759000 +0200
-@@ -464,7 +464,7 @@
+--- tools/ldb_cmd.cc.orig	2018-01-31 02:15:39.000000000 +0100
++++ tools/ldb_cmd.cc	2018-02-07 20:05:30.080266000 +0100
+@@ -458,8 +458,8 @@
        option_map_.find(option);
    if (itr != option_map_.end()) {
      try {
 -#if defined(CYGWIN)
+-      value = strtol(itr->second.c_str(), 0, 10);
 +#if 1
-       value = strtol(itr->second.c_str(), 0, 10);
++      value = (int)strtol(itr->second.c_str(), 0, 10);
  #else
        value = std::stoi(itr->second);
-@@ -1316,7 +1316,7 @@
+ #endif
+@@ -1323,8 +1323,8 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
 -#if defined(CYGWIN)
+-      max_keys_ = strtol(itr->second.c_str(), 0, 10);
 +#if 1
-       max_keys_ = strtol(itr->second.c_str(), 0, 10);
++      max_keys_ = (int)strtol(itr->second.c_str(), 0, 10);
  #else
        max_keys_ = std::stoi(itr->second);
-@@ -2229,7 +2229,7 @@
+ #endif
+@@ -2249,8 +2249,8 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
 -#if defined(CYGWIN)
+-      max_keys_scanned_ = strtol(itr->second.c_str(), 0, 10);
 +#if 1
-       max_keys_scanned_ = strtol(itr->second.c_str(), 0, 10);
++      max_keys_scanned_ = (int)strtol(itr->second.c_str(), 0, 10);
  #else
        max_keys_scanned_ = std::stoi(itr->second);
+ #endif
 Index: util/string_util.cc
---- util/string_util.cc.orig	2017-08-30 23:26:12.000000000 +0200
-+++ util/string_util.cc	2017-09-28 19:36:20.390915000 +0200
+--- util/string_util.cc.orig	2018-01-31 02:15:39.000000000 +0100
++++ util/string_util.cc	2018-02-07 20:03:22.548730000 +0100
 @@ -280,7 +280,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
@@ -199,7 +110,7 @@ Index: util/string_util.cc
    uint64_t num = std::stoull(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -305,7 +305,7 @@
+@@ -305,11 +305,11 @@
  
  int ParseInt(const std::string& value) {
    size_t endchar;
@@ -208,6 +119,11 @@ Index: util/string_util.cc
    int num = std::stoi(value.c_str(), &endchar);
  #else
    char* endptr;
+-  int num = std::strtoul(value.c_str(), &endptr, 0);
++  int num = (int)std::strtoul(value.c_str(), &endptr, 0);
+   endchar = endptr - value.c_str();
+ #endif
+ 
 @@ -327,7 +327,7 @@
  }
  
@@ -218,29 +134,29 @@ Index: util/string_util.cc
  #else
    return std::strtod(value.c_str(), 0);
 Index: util/transaction_test_util.cc
---- util/transaction_test_util.cc.orig	2017-08-30 23:26:12.000000000 +0200
-+++ util/transaction_test_util.cc	2017-09-28 19:36:20.391040000 +0200
-@@ -96,7 +96,7 @@
+--- util/transaction_test_util.cc.orig	2018-01-31 02:15:39.000000000 +0100
++++ util/transaction_test_util.cc	2018-02-07 20:03:22.548897000 +0100
+@@ -100,7 +100,7 @@
  
-     if (s.ok()) {
-       // Found key, parse its value
--      int_value = std::stoull(value);
-+      int_value = strtol(value.c_str(), NULL, 10);
- 
-       if (int_value == 0 || int_value == ULONG_MAX) {
-         unexpected_error = true;
-@@ -214,7 +214,7 @@
-       }
- 
-       Slice value = iter->value();
--      uint64_t int_value = std::stoull(value.ToString());
-+      uint64_t int_value = strtol(value.ToString().c_str(), NULL, 10);
-       if (int_value == 0 || int_value == ULONG_MAX) {
-         fprintf(stderr, "Iter returned unexpected value: %s\n",
-                 value.ToString().c_str());
+   if (s.ok()) {
+     // Found key, parse its value
+-    *int_value = std::stoull(value);
++    *int_value = strtol(value.c_str(), NULL, 10);
+     if (*int_value == 0 || *int_value == ULONG_MAX) {
+       *unexpected_error = true;
+       fprintf(stderr, "Get returned unexpected value: %s\n", value.c_str());
+@@ -290,7 +290,7 @@
+           break;
+         }
+         Slice value = iter->value();
+-        uint64_t int_value = std::stoull(value.ToString());
++        uint64_t int_value = strtol(value.ToString().c_str(), NULL, 10);
+         if (int_value == 0 || int_value == ULONG_MAX) {
+           fprintf(stderr, "Iter returned unexpected value: %s\n",
+                   value.ToString().c_str());
 Index: utilities/persistent_cache/block_cache_tier_file.h
---- utilities/persistent_cache/block_cache_tier_file.h.orig	2017-08-30 23:26:12.000000000 +0200
-+++ utilities/persistent_cache/block_cache_tier_file.h	2017-09-28 19:36:20.391181000 +0200
+--- utilities/persistent_cache/block_cache_tier_file.h.orig	2018-01-31 02:15:39.000000000 +0100
++++ utilities/persistent_cache/block_cache_tier_file.h	2018-02-07 20:03:22.549042000 +0100
 @@ -24,6 +24,14 @@
  #include "util/file_reader_writer.h"
  #include "util/mutexlock.h"
@@ -266,8 +182,8 @@ Index: utilities/persistent_cache/block_cache_tier_file.h
    // get cache ID
    uint32_t cacheid() const { return cache_id_; }
 Index: utilities/simulator_cache/sim_cache.cc
---- utilities/simulator_cache/sim_cache.cc.orig	2017-08-30 23:26:12.000000000 +0200
-+++ utilities/simulator_cache/sim_cache.cc	2017-09-28 19:36:20.391341000 +0200
+--- utilities/simulator_cache/sim_cache.cc.orig	2018-01-31 02:15:39.000000000 +0100
++++ utilities/simulator_cache/sim_cache.cc	2018-02-07 20:03:22.549182000 +0100
 @@ -12,6 +12,14 @@
  #include "util/mutexlock.h"
  #include "util/string_util.h"
@@ -283,7 +199,7 @@ Index: utilities/simulator_cache/sim_cache.cc
  namespace rocksdb {
  
  namespace {
-@@ -278,8 +286,8 @@
+@@ -280,8 +288,8 @@
  
    virtual std::string ToString() const override {
      std::string res;

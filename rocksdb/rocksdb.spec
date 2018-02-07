@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache/GPL
-Version:      5.9.2
-Release:      20171219
+Version:      5.10.2
+Release:      20180207
 
 #   list of sources
 Source0:      https://github.com/facebook/rocksdb/archive/rocksdb-%{version}.tar.gz
@@ -70,6 +70,12 @@ PreReq:       snappy
     export LDFLAGS="%{l_ldflags}"
     export DEBUG_LEVEL=0
     export DISABLE_JEMALLOC=1
+    export ROCKSDB_DISABLE_ZLIB=1
+    export ROCKSDB_DISABLE_BZIP=1
+    export ROCKSDB_DISABLE_LZ4=1
+    export ROCKSDB_DISABLE_NUMA=1
+    export ROCKSDB_DISABLE_TBB=1
+    export ROCKSDB_DISABLE_JEMALLOC=1
     %{l_make} %{l_mflags -O}
 
 %install
