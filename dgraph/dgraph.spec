@@ -50,10 +50,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     DGraph's goal is to provide production level scale and throughput,
-    with low enough latency to be serving real time user queries, over
-    terabytes of structured data. DGraph supports GraphQL as query
-    language, and responds in JSON. DGraph is a distributed graph
-    database, based on the RAFT consensus protocol.
+    with low enough latency to be serving real time user queries,
+    over terabytes of structured data. DGraph supports GraphQL as
+    query language, and responds in JSON. DGraph is a distributed
+    graph database, based on ACID transactions and the RAFT consensus
+    protocol. DGraph stores data in the log structured merge (LSM) tree
+    based key-value store Badger.
 
 %track
     prog dgraph = {
