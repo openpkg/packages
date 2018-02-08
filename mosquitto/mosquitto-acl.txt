@@ -3,11 +3,11 @@
 ##
 
 #   this affects access control for clients with no username.
-topic   read $SYS/#
+topic   read      $SYS/#
 
 #   this only affects clients with username "example".
 user    example
-topic   readwrite example/foo
+topic   readwrite example/#
 
 #   this affects all clients.
 pattern readwrite %u/#
