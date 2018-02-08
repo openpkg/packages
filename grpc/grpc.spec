@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      1.9.1
-Release:      20180207
+Release:      20180208
 
 #   list of sources
 Source0:      https://github.com/grpc/grpc/archive/v%{version}.tar.gz
 Patch0:       grpc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  protobuf
 PreReq:       protobuf
