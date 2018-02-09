@@ -20,7 +20,7 @@
         [ -f $mosquitto_pidfile ] && kill -$1 `cat $mosquitto_pidfile`
     }
 
-%status -u @l_nusr@ -o
+%status -u @l_rusr@ -o
     mosquitto_usable="unknown"
     mosquitto_active="no"
     rcService mosquitto enable yes && \
@@ -29,28 +29,28 @@
     echo "mosquitto_usable=\"$mosquitto_usable\""
     echo "mosquitto_active=\"$mosquitto_active\""
 
-%start -u @l_nusr@
+%start -u @l_rusr@
     rcService mosquitto enable yes || exit 0
     rcService mosquitto active yes && exit 0
     @l_prefix@/sbin/mosquitto -d -c $mosquitto_cfgfile $mosquitto_flags
 
-%stop -u @l_nusr@
+%stop -u @l_rusr@
     rcService mosquitto enable yes || exit 0
     rcService mosquitto active no  && exit 0
     mosquitto_signal TERM
     sleep 2
     rm -f $mosquitto_pidfile >/dev/null 2>&1 || true
 
-%restart -u @l_nusr@
+%restart -u @l_rusr@
     rcService mosquitto enable yes || exit 0
     rcService mosquitto active no  && exit 0
     rc mosquitto stop start
 
-%daily -u @l_nusr@
+%daily -u @l_rusr@
     rcService mosquitto enable yes || exit 0
     shtool rotate -f \
         -n ${mosquitto_log_numfiles} -s ${mosquitto_log_minsize} -d \
-        -z ${mosquitto_log_complevel} -m 664 -o @l_nusr@ -g @l_ngrp@ \
+        -z ${mosquitto_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
         -P "${mosquitto_log_prolog}" \
         -E "${mosquitto_log_epilog}; rc mosquitto restart" \
         $mosquitto_logfile

@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      EPL
 Version:      1.4.14
-Release:      20180208
+Release:      20180209
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
@@ -122,8 +122,8 @@ PreReq:       openssl, libwebsockets, ares
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/mosquitto/*' \
-        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/mosquitto' \
-        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/mosquitto/*'
+        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mosquitto' \
+        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mosquitto/*'
 
 %files -f files
 
