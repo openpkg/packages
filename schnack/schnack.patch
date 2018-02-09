@@ -1,0 +1,47 @@
+Index: config.tpl.json
+--- config.tpl.json.orig	2018-02-09 16:01:07.000000000 +0100
++++ config.tpl.json	2018-02-09 16:02:06.187579000 +0100
+@@ -2,6 +2,7 @@
+     "schnack_host": "https://schnack.mysite.com",
+     "page_url": "https://blog.mysite.com/posts/%SLUG%",
+     "database": "comments.db",
++    "host": "127.0.0.1",
+     "port": 3000,
+     "admins": [1],
+     "oauth": {
+Index: node_modules/sqlite3/package.json
+--- node_modules/sqlite3/package.json.orig	2018-02-09 16:01:22.000000000 +0100
++++ node_modules/sqlite3/package.json	2018-02-09 16:02:06.187791000 +0100
+@@ -136,7 +136,7 @@
+     "url": "git://github.com/mapbox/node-sqlite3.git"
+   },
+   "scripts": {
+-    "install": "node-pre-gyp install --fallback-to-build",
++    "install": "node-pre-gyp install --build-from-source",
+     "prepublishOnly": "npm ls",
+     "pretest": "node test/support/createdb.js",
+     "test": "mocha -R spec --timeout 480000"
+Index: package.json
+--- package.json.orig	2018-02-09 16:02:06.188005000 +0100
++++ package.json	2018-02-09 16:06:29.821193000 +0100
+@@ -26,7 +26,7 @@
+   "scripts": {
+     "start": "node index.js",
+     "docs": "node docs/generate.js",
+-    "build": "rollup -cw",
++    "build": "rollup -c",
+     "test-server": "http-server test -o 'http://localhost:8080/' -P 'http://localhost:3000/'",
+     "server": "NODE_ENV=development nodemon index.js",
+     "import": "node src/importer.js",
+Index: src/server.js
+--- src/server.js.orig	2018-02-09 16:01:07.000000000 +0100
++++ src/server.js	2018-02-09 16:02:06.188298000 +0100
+@@ -163,7 +163,7 @@
+         db.run('INSERT OR IGNORE INTO user (id,name,blocked,trusted,created_at) VALUES (1,"dev",0,1,datetime())');
+     }
+ 
+-    var server = app.listen(config.port || process.env.PORT || 3000, (err) => {
++    var server = app.listen(config.port || process.env.PORT || 3000, config.host || process.env.HOST || "127.0.0.1", (err) => {
+         if (err) throw err;
+         console.log(`server listening on ${server.address().port}`);
+     });
