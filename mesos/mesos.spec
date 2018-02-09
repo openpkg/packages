@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      1.0.1
-Release:      20160903
+Version:      1.5.0
+Release:      20180209
 
 #   list of sources
 Source0:      http://archive.apache.org/dist/mesos/%{version}/mesos-%{version}.tar.gz
@@ -72,7 +72,7 @@ PreReq:       leveldb, zlib, openssl, libexecinfo, curl, sasl, subversion-libs, 
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags apr subversion .}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lssl -lcrypto -lsnappy" \
+    LIBS="-lssl -lcrypto -lsnappy `curl-config --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-java \
