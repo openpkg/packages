@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_postgresql_walg_base 0.1.4
+%define       V_postgresql_walg_base 0.1.5
 %define       V_postgresql_walg_snap 20180209
 
 #   package information
