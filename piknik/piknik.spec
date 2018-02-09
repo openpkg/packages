@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.9.1
-%define       V_dist  20180127
+%define       V_dist  20180209
 
 #   package information
 Name:         piknik
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      ISC
 Version:      %{V_opkg}
-Release:      20180127
+Release:      20180209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/piknik/piknik-%{V_dist}.tar.xz
