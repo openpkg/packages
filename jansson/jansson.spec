@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT
-Version:      2.10
-Release:      20170303
+Version:      2.11
+Release:      20180212
 
 #   list of sources
 Source0:      http://www.digip.org/jansson/releases/jansson-%{version}.tar.gz
