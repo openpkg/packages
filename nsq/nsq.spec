@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_nsq_base 0.3.8
-%define       V_nsq_snap 20180105
+%define       V_nsq_snap 20180212
 
 #   package information
 Name:         nsq
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nsq_base}.%{V_nsq_snap}
-Release:      20180105
+Release:      20180212
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nsq/nsq-%{V_nsq_snap}.tar.xz
