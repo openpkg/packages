@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_schnack_base  0.1.4
-%define       V_schnack_snap  20180209
+%define       V_schnack_snap  20180213
 
 #   package information
 Name:         schnack
@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_schnack_base}
-Release:      20180209
+Release:      20180213
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/schnack/schnack-%{V_schnack_base}-%{V_schnack_snap}.tar.xz
 Source1:      schnack.sh
+Source2:      rc.schnack
 Patch0:       schnack.patch
 
 #   build information
@@ -54,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %track
     prog schnack = {
         version   = %{version}
-        url       = https://github.com/TryGhost/Ghost/releases
-        regex     = schnack-(\d+\.\d+\.\d+)\.zip
+        url       = https://github.com/schn4ck/schnack/releases
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
@@ -63,6 +64,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %patch -p0
 
 %build
+    #   replace variables
+    %{l_shtool} subst %{l_value -s -a} \
+         config.tpl.json
+
     #   build native Node.js modules
     (   cd node_modules/sqlite3
         npm run install
@@ -81,8 +86,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/schnack \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/schnack
+        $RPM_BUILD_ROOT%{l_prefix}/lib/schnack \
+        $RPM_BUILD_ROOT%{l_prefix}/var/schnack/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/schnack/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/schnack/log
 
     #   install startup wrapper
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -97,12 +106,35 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     ln -s ../../etc/schnack/config.json \
         $RPM_BUILD_ROOT%{l_prefix}/lib/schnack/config.json
 
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.schnack} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/schnack/*'
+        '%config %{l_prefix}/etc/schnack/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/schnack/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} schnack status 2>/dev/null`
+        [ ".$schnack_active" = .yes ] && %{l_rc} schnack restart
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    if [ $1 -eq 0 ]; then
+        %{l_rc} schnack stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/schnack/log/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/schnack/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/schnack/db/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
 
