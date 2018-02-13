@@ -1,0 +1,33 @@
+Index: Release/makefile
+--- Release/makefile.orig	2017-11-28 10:37:46.000000000 +0100
++++ Release/makefile	2018-02-13 16:30:24.567796000 +0100
+@@ -36,12 +36,8 @@
+ 
+ # Tool invocations
+ libcleri: $(OBJS) $(USER_OBJS)
+-	@echo 'Building target: $@'
+-	@echo 'Invoking: Cross GCC Linker'
+-	gcc -shared -Wl,-soname,$(FN).$(MAJOR) -o $(FN) $(OBJS) $(USER_OBJS) $(LIBS) $(LDFLAGS)
+-	@chmod -x $(FN)
+-	@echo 'Finished building target: $@'
+-	@echo ' '
++	ar rc libcleri.a $(OBJS) $(USER_OBJS)
++	ranlib libcleri.a
+ 
+ # Other Targets
+ clean:
+Index: Release/src/subdir.mk
+--- Release/src/subdir.mk.orig	2017-11-28 10:37:46.000000000 +0100
++++ Release/src/subdir.mk	2018-02-13 16:29:31.453658000 +0100
+@@ -77,10 +77,5 @@
+ 
+ # Each subdirectory must supply rules for building sources it contributes
+ src/%.o: ../src/%.c
+-	@echo 'Building file: $<'
+-	@echo 'Invoking: Cross GCC Compiler'
+-	gcc -I../inc -O3 -Wall $(CFLAGS) -c -fmessage-length=0 -fPIC -MMD -MP -MF"$(@:%.o=%.d)" -MT"$(@)" -o "$@" "$<"
+-	@echo 'Finished building: $<'
+-	@echo ' '
+-
++	$(CC) -I../inc $(CFLAGS) $(CPPFLAGS) -c -o "$@" "$<"
+ 
