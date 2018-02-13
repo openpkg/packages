@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  1509
+%define       V_pl  1516
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20180212
+Release:      20180213
 
 #   package options
 %option       with_features   normal
@@ -1563,6 +1563,13 @@ Patch1606:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1506
 Patch1607:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1507
 Patch1608:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1508
 Patch1609:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1509
+Patch1610:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1510
+Patch1611:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1511
+Patch1612:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1512
+Patch1613:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1513
+Patch1614:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1514
+Patch1615:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1515
+Patch1616:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1516
 
 #   bui6d information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
