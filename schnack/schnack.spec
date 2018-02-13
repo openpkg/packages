@@ -35,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      %{V_schnack_base}
+Version:      %{V_schnack_base}.%{V_schnack_snap}
 Release:      20180213
 
 #   list of sources
