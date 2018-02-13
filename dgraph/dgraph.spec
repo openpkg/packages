@@ -34,14 +34,19 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      Apache
+License:      AGPL
 Version:      %{V_dgraph_base}.%{V_dgraph_snap}
 Release:      20180213
 
+#   package options
+%option       with_zero    yes
+%option       with_server  yes
+
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dgraph/dgraph-%{V_dgraph_snap}.tar.xz
-Source1:      dgraph.cf
-Source2:      rc.dgraph
+Source1:      dgraph-zero.yaml
+Source2:      dgraph-server.yaml
+Source3:      rc.dgraph
 Patch0:       dgraph.patch
 
 #   build information
@@ -93,8 +98,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/var/dgraph/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/dgraph/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/dgraph/db/postings \
-        $RPM_BUILD_ROOT%{l_prefix}/var/dgraph/db/mutations \
-        $RPM_BUILD_ROOT%{l_prefix}/var/dgraph/db/uids
+        $RPM_BUILD_ROOT%{l_prefix}/var/dgraph/db/export \
+        $RPM_BUILD_ROOT%{l_prefix}/var/dgraph/db/zwal \
+        $RPM_BUILD_ROOT%{l_prefix}/var/dgraph/db/wal
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
@@ -102,11 +108,26 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin/dgraph
 
     #   install default configuration
+%if "%{with_zero}" == "yes"
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE dgraph.cf} $RPM_BUILD_ROOT%{l_prefix}/etc/dgraph/
+        %{SOURCE dgraph-zero.yaml} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dgraph/
+%endif
+%if "%{with_server}" == "yes"
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE dgraph-server.yaml} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dgraph/
+%endif
 
     #   install run-command script
+%if "%{with_zero}" == "yes"
+    daemons="${daemons}${daemons+ }zero"
+%endif
+%if "%{with_server}" == "yes"
+    daemons="${daemons}${daemons+ }server"
+%endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@daemons@;$daemons;g" \
         %{SOURCE rc.dgraph} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files

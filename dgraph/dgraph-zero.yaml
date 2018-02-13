@@ -1,0 +1,10 @@
+##
+##  dgraph-zero.yaml -- DGraph Zero Daemon Configuration
+##
+
+idx:      1
+my:       127.0.0.1:5080
+#peer:    127.0.0.1:5081
+replicas: 1
+wal:      @l_prefix@/var/dgraph/db/zwal
+
