@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 7.7.2
-%define       V_dist 7.7.2
+%define       V_opkg 7.9.3
+%define       V_dist 7.9.3
 
 #   package information
 Name:         icescrum
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20171210
+Release:      20180213
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/icescrum/icescrum-%{V_dist}.jar
