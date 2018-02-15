@@ -1,0 +1,27 @@
+Index: src/github.com/cockroachdb/cockroach/Makefile
+--- src/github.com/cockroachdb/cockroach/Makefile.orig	2018-02-15 10:30:01.505809000 +0100
++++ src/github.com/cockroachdb/cockroach/Makefile	2018-02-15 10:31:43.131470000 +0100
+@@ -907,10 +907,10 @@
+ # For details, see the "Possible timestamp problems with diff-files?" thread on
+ # the Git mailing list (http://marc.info/?l=git&m=131687596307197).
+ .buildinfo/tag: | .buildinfo
+-	@{ git describe --tags --dirty 2> /dev/null || git rev-parse --short HEAD; } | tr -d \\n > $@
++	@echo "2.0.alpha" >$@
+ 
+ .buildinfo/rev: | .buildinfo
+-	@git rev-parse HEAD > $@
++	@echo "0000" >$@
+ 
+ ifneq ($(GIT_DIR),)
+ # If we're in a Git checkout, we update the buildinfo information on every build
+Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go
+--- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go.orig	2018-02-15 10:26:02.000000000 +0100
++++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go	2018-02-15 10:30:01.506392000 +0100
+@@ -54,6 +54,7 @@
+ // #cgo LDFLAGS: -lprotobuf
+ // #cgo LDFLAGS: -lrocksdb
+ // #cgo LDFLAGS: -lsnappy
++// #cgo LDFLAGS: -lstdc++
+ // #cgo linux LDFLAGS: -lrt -lpthread
+ // #cgo windows LDFLAGS: -lrpcrt4
+ //
