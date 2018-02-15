@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   4.0.2
-%define       V_subdir 4_0_2
+%define       V_opkg   4.0.3
+%define       V_subdir 4_0_3
 
 #   package information
 Name:         postgresql-repmgr
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180118
+Release:      20180215
 
 #   list of sources
 Source0:      http://repmgr.org/download/repmgr-%{V_opkg}.tar.gz
