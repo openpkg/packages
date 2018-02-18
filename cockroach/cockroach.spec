@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      1.1.5
-Release:      20180215
+Release:      20180218
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{version}.src.tgz
@@ -47,7 +47,7 @@ Source8:      cockroach.conf
 Patch0:       cockroach.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go19, pkgconfig, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
@@ -91,8 +91,9 @@ PreReq:       lzo, zlib
     export CXXFLAGS="%{l_cxxflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
+    export PATH="%{l_prefix}/lib/go19/bin:$PATH"
     cd src/github.com/cockroachdb/cockroach
-    %{l_make} %{l_mflags} build
+    %{l_make} %{l_mflags} build GOVERS=".*"
 
     #   build manual pages
     ./cockroach gen man
