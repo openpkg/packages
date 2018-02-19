@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      LGPL
-Version:      1.8.0
-Release:      20180214
+Version:      1.8.1
+Release:      20180219
 
 #   package options
 %option       with_private   yes
