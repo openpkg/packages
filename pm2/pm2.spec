@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_pm2      2.10.0
+%define       V_pm2      2.10.1
 %define       V_pm2_snap 20180220
 
 #   package information
