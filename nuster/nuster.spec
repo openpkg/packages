@@ -22,22 +22,22 @@
 ##
 
 #   package version
-%define       V_opkg  1.7.9.4
-%define       V_dist  1.7.9.4
+%define       V_opkg  1.7.9.5
+%define       V_dist  1.7.9.5
 %define       V_major 1.7
 
 #   package information
 Name:         nuster
 Summary:      Web-Caching Proxy Based on HAProxy
 URL:          https://github.com/jiangwenyuan/nuster
-Vendor:       ?
+Vendor:       Jiang Wenyuan
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20180205
+Release:      20180220
 
 #   package options
 %option       with_fsl  yes
