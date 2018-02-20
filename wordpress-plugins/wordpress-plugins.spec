@@ -34,7 +34,7 @@
 %define       V_plugin_stats               1.8.6
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
-%define       V_plugin_optimize            2.1.1
+%define       V_plugin_optimize            2.2.0
 %define       V_plugin_dlmanager           2.8.92
 %define       V_plugin_duplicatepost       3.2.1
 %define       V_plugin_tablepress          1.9
@@ -42,14 +42,14 @@
 %define       V_plugin_externallinks       6.7
 %define       V_plugin_youtube             11.8.5
 %define       V_plugin_youtubeadvanced     5.5
-%define       V_plugin_woocommerce         3.3.1
+%define       V_plugin_woocommerce         3.3.2
 %define       V_plugin_buddypress          2.9.3
 %define       V_plugin_bbpress             2.5.14
 %define       V_plugin_jetpack             5.8
 %define       V_plugin_jetpackmarkdown     3.9.6
 %define       V_plugin_googlesitemaps      4.0.9
 %define       V_plugin_twitterwidget       1.3
-%define       V_plugin_twitterconnect      1.6.1
+%define       V_plugin_twitterconnect      1.6.2
 %define       V_plugin_twitterstream       2.7.1
 %define       V_plugin_twitterbox          1.7
 %define       V_plugin_twittertools        3.1
@@ -73,7 +73,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20180219
+Release:      20180220
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
@@ -369,6 +369,7 @@ PreReq:       apache-php::with_mhash = yes
     rm -f "download-manager/assets/file-type-icons/summer_download copy.png"
     rm -f "download-manager/assets/images/download-manager-16 copy.png"
     rm -f "ml-slider/admin/images/features/automatically cleans.png"
+    rm -f "wp-optimize/images/features/automatically cleans.png"
 
 %install
     #   install plugins
