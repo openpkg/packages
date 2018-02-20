@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2018.01
-%define       V_dist  2018.01
+%define       V_opkg  2018.02
+%define       V_dist  2018.02
 
 #   package information
 Name:         rakudo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20180125
+Release:      20180220
 
 #   list of sources
 Source0:      http://rakudo.org/downloads/rakudo/rakudo-%{V_dist}.tar.gz
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, bison
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  moarvm >= 2017.12, nqp >= 2017.12, gmp, libffi
-PreReq:       moarvm >= 2017.12, nqp >= 2017.12, gmp, libffi
+BuildPreReq:  moarvm >= 2018.02, nqp >= 2018.02, gmp, libffi
+PreReq:       moarvm >= 2018.02, nqp >= 2018.02, gmp, libffi
 AutoReq:      no
 AutoReqProv:  no
 
