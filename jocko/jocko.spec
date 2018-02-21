@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.0.1
-%define       V_dist  20180209
+%define       V_dist  20180221
 
 #   package information
 Name:         jocko
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180209
+Release:      20180221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jocko/jocko-%{V_dist}.tar.xz
