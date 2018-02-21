@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cockroach_base 2.0.alpha
-%define       V_cockroach_snap 20180215
+%define       V_cockroach_snap 20180221
 
 #   package information
 Name:         cockroach20
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cockroach_base}.%{V_cockroach_snap}
-Release:      20180215
+Release:      20180221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach20-%{V_cockroach_snap}.tar.xz
@@ -51,7 +51,7 @@ Source8:      cockroach.conf
 Patch0:       cockroach20.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake, goimports
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go19, pkgconfig, cmake, goimports
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
@@ -97,6 +97,7 @@ Provides:     cockroachdb = %{version}
     export CXXFLAGS="%{l_cxxflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
+    export PATH="%{l_prefix}/lib/go19/bin:$PATH"
     cd src/github.com/cockroachdb/cockroach
     %{l_make} %{l_mflags} build
 
