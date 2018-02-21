@@ -67,7 +67,7 @@ Provides:     node = %{version}
 %description
     Node.js (V10, V8-Canary) provides an easy way to build scalable
     network servers in JavaScript. It is an event-driven I/O environment
-    based on Google V8 JavaScript virtual machine version 6.6.258. This
+    based on Google V8 JavaScript virtual machine version 6.6.266. This
     is the V8-Canary flavor of Node.js which always closely tracks the
     latest version of the V8 JavaScript virtual machine. It exists
     for testing purposes only and should not be used in production
