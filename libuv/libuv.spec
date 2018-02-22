@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      1.19.1
-Release:      20180120
+Version:      1.19.2
+Release:      20180222
 
 #   list of sources
 Source0:      http://dist.libuv.org/dist/v%{version}/libuv-v%{version}.tar.gz
