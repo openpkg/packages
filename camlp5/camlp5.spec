@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 7.04
-%define       V_dist 704
+%define       V_opkg 7.05
+%define       V_dist 705
 
 #   package information
 Name:         camlp5
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20180220
+Release:      20180223
 
 #   list of sources
 Source0:      https://github.com/camlp5/camlp5/archive/rel%{V_dist}.tar.gz
