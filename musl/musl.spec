@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT
-Version:      1.1.18
-Release:      20171101
+Version:      1.1.19
+Release:      20180223
 
 #   list of sources
 Source0:      http://www.musl-libc.org/releases/musl-%{version}.tar.gz
