@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_modclean      2.1.2
-%define       V_modclean_snap 20180103
+%define       V_modclean_snap 20180224
 
 #   package information
 Name:         modclean
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      MIT
 Version:      %{V_modclean}
-Release:      20180103
+Release:      20180224
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/modclean/modclean-%{V_modclean}-%{V_modclean_snap}.tar.xz

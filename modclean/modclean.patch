@@ -18,9 +18,9 @@ Index: node_modules/modclean/bin/modclean.js
  function list(val) {
      return val.split(',');
  }
-Index: node_modules/modclean/node_modules/modclean-patterns-default/patterns.json
---- node_modules/modclean/node_modules/modclean-patterns-default/patterns.json.orig	2017-11-06 20:18:21.000000000 +0100
-+++ node_modules/modclean/node_modules/modclean-patterns-default/patterns.json	2017-11-07 08:23:52.003638000 +0100
+Index: node_modules/modclean-patterns-default/patterns.json
+--- node_modules/modclean-patterns-default/patterns.json.orig	2017-11-06 20:18:21.000000000 +0100
++++ node_modules/modclean-patterns-default/patterns.json	2017-11-07 08:23:52.003638000 +0100
 @@ -53,6 +53,8 @@
              "draft-02",
              "draft-03",
