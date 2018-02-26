@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.4.0
-%define       V_dist 3.4.0-rc
+%define       V_opkg 3.4.1
+%define       V_dist 3.4.1
 
 #   package information
 Name:         opencv
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20171216
+Release:      20180226
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{V_dist}.tar.gz
