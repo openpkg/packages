@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.9.4
-Release:      20180218
+Release:      20180226
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -57,10 +57,10 @@ PreReq:       go-cc
     typed, interpreted language.
 
 %track
-    prog go = {
+    prog go19 = {
         version   = %{version}
         url       = http://golang.org/dl/
-        regex     = go(1.9(?:\.\d+)?)\.src\.tar\.gz
+        regex     = go(1\.9(?:\.\d+)?)\.src\.tar\.gz
     }
 
 %prep
