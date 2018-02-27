@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cockroach_base 2.0.alpha
-%define       V_cockroach_snap 20180221
+%define       V_cockroach_snap 20180227
 
 #   package information
 Name:         cockroach20
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cockroach_base}.%{V_cockroach_snap}
-Release:      20180221
+Release:      20180227
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cockroach/cockroach20-%{V_cockroach_snap}.tar.xz
