@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.4.0
-%define       V_dist 4.4.0
+%define       V_opkg 4.4.1
+%define       V_dist 4.4.1
 
 #   package information
 Name:         dhcpd
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
 Version:      %{V_opkg}
-Release:      20180131
+Release:      20180228
 
 #   package options
 %option       with_fsl  yes
