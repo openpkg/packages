@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major       2.3
-%define       V_minor       0
+%define       V_minor       0.1
 %define       V_pigeonhole  0.5.0.1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20180105
+Release:      20180301
 
 #   package options
 %option       with_fsl          yes
@@ -108,9 +108,9 @@ PreReq:       sqlite
     }
 
 %prep
-    %setup -q -n dovecot-ce-%{version}
+    %setup -q -n dovecot-%{version}
 %if "%{with_sieve}" == "yes"
-    %setup -q -n dovecot-ce-%{version} -T -D -a 1
+    %setup -q -n dovecot-%{version} -T -D -a 1
 %endif
 
 %build
