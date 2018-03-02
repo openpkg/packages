@@ -37,7 +37,7 @@
 %define       V_idna          2.5
 %define       V_wsaccel       0.6.2
 %define       V_treq          17.8.0
-%define       V_txaio         2.8.2
+%define       V_txaio         2.9.0
 %define       V_txtorcon      0.20.0
 %define       V_paramiko      2.0.2
 %define       V_priority      1.3.0
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180226
+Release:      20180302
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
