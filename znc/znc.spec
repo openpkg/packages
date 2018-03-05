@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      1.6.5
-Release:      20170313
+Version:      1.6.6
+Release:      20180305
 
 #   list of sources
 Source0:      http://znc.in/releases/znc-%{version}.tar.gz
