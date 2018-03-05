@@ -31,8 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      2.9.7
-Release:      20171103
+Version:      2.9.8
+Release:      20180305
+
+#   package options
+%option       with_python no
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
@@ -43,6 +46,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, make
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib, libiconv
 PreReq:       zlib, libiconv
+%if "%{with_python}" == "yes"
+BuildPreReq:  python
+PreReq:       python
+%endif
 
 %description
     LibXML is a Extensible Markup Language (XML) C library developped
@@ -79,7 +86,11 @@ PreReq:       zlib, libiconv
         --without-lzma \
         --disable-shared \
         --without-threads \
+%if "%{with_python}" == "yes"
+        --with-python
+%else
         --without-python
+%endif
     %{l_make} %{l_mflags -O}
 
 %install
