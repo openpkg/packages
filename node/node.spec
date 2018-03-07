@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  8.9.4
-%define       V_dist  8.9.4
+%define       V_opkg  8.10.0
+%define       V_dist  8.10.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20180112
+Release:      20180307
 
 #   package options
 %option       with_icu   yes
