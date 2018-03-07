@@ -28,7 +28,7 @@
 #   package information
 Name:         tile38
 Summary:      Geolocation Storage Engine
-URL:          https://github.com/tidwall/tile38
+URL:          http://tile38.com/
 Vendor:       Josh Baker
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tile38_base}.%{V_tile38_snap}
-Release:      20180306
+Release:      20180307
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tile38/tile38-%{V_tile38_snap}.tar.xz
