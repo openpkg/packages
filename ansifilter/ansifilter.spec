@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      2.9
-Release:      20171129
+Version:      2.10
+Release:      20180308
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.bz2
