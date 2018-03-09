@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2018-02-03 13:58:05.000000000 +0100
-+++ src/github.com/pingcap/tidb/Makefile	2018-02-03 13:59:58.563614000 +0100
+--- src/github.com/pingcap/tidb/Makefile.orig	2018-03-09 18:07:44.000000000 +0100
++++ src/github.com/pingcap/tidb/Makefile	2018-03-09 18:08:58.717753000 +0100
 @@ -27,8 +27,8 @@
  
  LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
@@ -22,7 +22,7 @@ Index: src/github.com/pingcap/tidb/Makefile
 -	@ go tool vet -all -shadow $(TOPDIRS) 2>&1 | awk '{print} END{if(NR>0) {exit 1}}'
 -	@ go tool vet -all -shadow *.go 2>&1 | awk '{print} END{if(NR>0) {exit 1}}'
 -	@echo "golint"
--	@ golint ./... 2>&1 | grep -vE 'vendor|context\.Context|LastInsertId|NewLexer|\.pb\.go' | awk '{print} END{if(NR>0) {exit 1}}'
+-	@ golint -set_exit_status $(PACKAGES)
 -	@echo "gofmt (simplify)"
 -	@ gofmt -s -l -w $(FILES) 2>&1 | grep -v "vendor|parser/parser.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
