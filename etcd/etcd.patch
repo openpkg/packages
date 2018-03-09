@@ -1,15 +1,15 @@
 Index: src/github.com/coreos/etcd/build
---- src/github.com/coreos/etcd/build.orig	2017-09-10 13:38:52.212605000 +0200
-+++ src/github.com/coreos/etcd/build	2017-09-10 13:39:37.805443000 +0200
+--- src/github.com/coreos/etcd/build.orig	2018-03-09 08:41:43.819940000 +0100
++++ src/github.com/coreos/etcd/build	2018-03-09 08:42:51.157575000 +0100
 @@ -4,10 +4,7 @@
  ORG_PATH="github.com/coreos"
  REPO_PATH="${ORG_PATH}/etcd"
  
 -GIT_SHA=$(git rev-parse --short HEAD || echo "GitNotFound")
--if [ ! -z "$FAILPOINTS" ]; then
+-if [[ ! -z "$FAILPOINTS" ]]; then
 -	GIT_SHA="$GIT_SHA"-FAILPOINTS
 -fi
 +GIT_SHA="000000"
  
  # Set GO_LDFLAGS="-s" for building without symbols for debugging.
- GO_LDFLAGS="$GO_LDFLAGS -X ${REPO_PATH}/cmd/vendor/${REPO_PATH}/version.GitSHA=${GIT_SHA}"
+ GO_LDFLAGS="$GO_LDFLAGS -X ${REPO_PATH}/internal/version.GitSHA=${GIT_SHA}"
