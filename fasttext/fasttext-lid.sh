@@ -8,9 +8,9 @@ fi
 input="$1"
 
 #   determine model to use
-model_ftz="@l_prefix@/share/fasttext/lid.176.ftz"
 model_bin="@l_prefix@/share/fasttext/lid.176.bin"
-if [ -f $model_bin ]; then
+model_ftz="@l_prefix@/share/fasttext/lid.176.ftz"
+if [ -f "$model_bin" ]; then
     model="$model_bin"
 else
     model="$model_ftz"
