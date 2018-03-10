@@ -20,5 +20,5 @@ fi
 
 #   predict the language
 @l_prefix@/bin/fasttext predict-prob "$model" "$input" "$k" "$th" | \
-    sed -e 's;^__label__;;'
+    sed -e 's;__label__;;g'
 
