@@ -40,6 +40,8 @@ Release:      20180310
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fasttext/fasttext-%{V_snap}.tar.xz
+Source1:      http://download.openpkg.org/components/versioned/fasttext/lid.176.ftz
+Source2:      fasttext-lid.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -69,13 +71,18 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     %{l_make} %{l_mflags -O} \
         CXX=%{l_cxx} \
-        CXXFLAGS="%{l_cxxflags -O} -I. -pthread -std=c++0x"
+        CXXFLAGS="%{l_cxxflags} -O3 -I. -pthread -std=c++0x"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fasttext
     %{l_shtool} install -c -s -m 755 \
         fasttext $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE lid.176.ftz} $RPM_BUILD_ROOT%{l_prefix}/share/fasttext/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE fasttext-lid.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/fasttext-lid
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
