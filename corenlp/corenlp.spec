@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      %{V_base}
-Release:      20180310
+Release:      20180311
 
 #   list of sources
 Source0:      http://nlp.stanford.edu/software/stanford-corenlp-full-%{V_date}.zip
@@ -82,8 +82,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     rm -f joda-time-2.9-sources.jar
     rm -f jollyday-0.4.7-sources.jar
     rm -f pom.xml
-    rm -f stanford-corenlp-3.6.0-javadoc.jar
-    rm -f stanford-corenlp-3.6.0-sources.jar
+    rm -f stanford-corenlp-*-javadoc.jar
+    rm -f stanford-corenlp-*-sources.jar
     rm -f xom-1.2.10-src.jar
 
 %install
