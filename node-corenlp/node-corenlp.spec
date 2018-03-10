@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_corenlp      0.2.2
-%define       V_corenlp_snap 20180103
+%define       V_corenlp_snap 20180311
 
 #   package information
 Name:         node-corenlp
 Summary:      Node Bindings to CoreNLP
-URL:          https://github.com/xissy/node-stanford-simple-nlp/blob/master/package.json
+URL:          https://github.com/xissy/node-stanford-simple-nlp
 Vendor:       Xissy
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_corenlp}
-Release:      20180103
+Release:      20180311
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-corenlp/node-corenlp-%{V_corenlp}-%{V_corenlp_snap}.tar.xz
