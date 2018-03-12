@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gogs_base  0.11.34
-%define       V_gogs_snap  20180311
+%define       V_gogs_snap  20180312
 
 #   package information
 Name:         gogs
