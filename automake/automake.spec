@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Building
 License:      GPL
-Version:      1.16
-Release:      20180226
+Version:      1.16.1
+Release:      20180312
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
