@@ -73,7 +73,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20180312
+Release:      20180313
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
@@ -130,7 +130,7 @@ PreReq:       apache-php::with_ctype = yes
 PreReq:       apache-php::with_mhash = yes
 
 %description
-    This is a collectin of WordPress plugins.
+    This is a collection of WordPress plugins.
 
 %track
     prog wordpress-plugins:plugin-dbmanager = {
