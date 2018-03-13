@@ -154,6 +154,14 @@ PreReq:       mysql
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc wordpress start"
           echo "   and initialize the Wordpress database by connecting to:"
           echo "     http://127.0.0.1:8081/wp-admin/install.php"
+          echo ""
+          echo "4. If Wordpress operates behind a HTTPS reverse proxy, enable"
+          echo "   the \"SetEnv\" directive in wordpress-apache.conf and force"
+          echo "   the Wordpress \"siteurl\" configuration variable via:"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/mysql --user=wordpress \\%{l_nil}"
+          echo "       --password=wordpress wordpress"
+          echo "     | UPDATE wp_options SET option_value = \"<url>\" \\%{l_nil}"
+          echo "     | WHERE option_name IN (\"siteurl\", \"home\");"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
