@@ -23,9 +23,9 @@
 
 #   package versions
 %define       V_wordpress                  4.5
-%define       V_plugin_dbmanager           2.79
+%define       V_plugin_dbmanager           2.79.1
 %define       V_plugin_pagenavi            2.92
-%define       V_plugin_polls               2.73
+%define       V_plugin_polls               2.73.8
 %define       V_plugin_postviews           1.75
 %define       V_plugin_print               2.58
 %define       V_plugin_relativedate        1.51
@@ -35,11 +35,11 @@
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
 %define       V_plugin_optimize            2.2.2
-%define       V_plugin_dlmanager           2.8.92
+%define       V_plugin_dlmanager           2.9.70
 %define       V_plugin_duplicatepost       3.2.1
 %define       V_plugin_tablepress          1.9
 %define       V_plugin_breadcrumbnavxt     6.0.4
-%define       V_plugin_externallinks       6.7
+%define       V_plugin_externallinks       6.8.1
 %define       V_plugin_youtube             11.8.5
 %define       V_plugin_youtubeadvanced     5.5
 %define       V_plugin_woocommerce         3.3.3
@@ -51,7 +51,7 @@
 %define       V_plugin_twitterwidget       1.3
 %define       V_plugin_twitterconnect      1.6.2
 %define       V_plugin_twitterstream       2.7.1
-%define       V_plugin_twitterbox          1.7
+%define       V_plugin_twitterbox          2.2
 %define       V_plugin_twittertools        3.1
 %define       V_plugin_twittermentions     1.5.6
 %define       V_plugin_posttypesorder      1.9.3.6
