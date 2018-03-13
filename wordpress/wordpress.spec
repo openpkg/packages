@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      4.9.4
-Release:      20180206
+Release:      20180313
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{version}.tar.gz
@@ -50,6 +50,7 @@ PreReq:       apache-php
 PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_sendmail = yes
+PreReq:       apache-php::with_zlib = yes
 PreReq:       apache-extfwd
 PreReq:       mysql
 
