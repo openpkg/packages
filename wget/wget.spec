@@ -32,14 +32,14 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.19.4
-Release:      20180121
+Release:      20180313
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
 Patch0:       wget.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
