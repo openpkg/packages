@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      4.2.1
-Release:      20170409
+Version:      4.2.2
+Release:      20180314
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/octave/octave-%{version}.tar.gz
