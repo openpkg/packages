@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_stylelint      9.1.1
-%define       V_stylelint_snap 20180222
+%define       V_stylelint      9.1.2
+%define       V_stylelint_snap 20180314
 
 #   package information
 Name:         stylelint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_stylelint}
-Release:      20180222
+Release:      20180314
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/stylelint/stylelint-%{V_stylelint}-%{V_stylelint_snap}.tar.gz
