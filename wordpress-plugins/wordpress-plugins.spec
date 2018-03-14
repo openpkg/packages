@@ -40,7 +40,7 @@
 %define       V_plugin_tablepress          1.9
 %define       V_plugin_breadcrumbnavxt     6.0.4
 %define       V_plugin_externallinks       6.8.1
-%define       V_plugin_youtube             11.8.6
+%define       V_plugin_youtube             11.8.6.1
 %define       V_plugin_youtubeadvanced     5.5
 %define       V_plugin_woocommerce         3.3.3
 %define       V_plugin_buddypress          2.9.3
@@ -56,7 +56,7 @@
 %define       V_plugin_twittermentions     1.5.6
 %define       V_plugin_posttypesorder      1.9.3.6
 %define       V_plugin_wordpressimporter   0.6.4
-%define       V_plugin_metaslider          3.7.0
+%define       V_plugin_metaslider          3.7.1
 %define       V_plugin_wpseo               7.0.3
 %define       V_plugin_wpsso               3.55.2
 %define       V_plugin_contactform7        5.0.1
