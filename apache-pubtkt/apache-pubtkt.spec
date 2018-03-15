@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD-style
-Version:      0.11
-Release:      20170325
+Version:      0.12
+Release:      20180315
 
 #   list of sources
 Source0:      https://github.com/manuelkasper/mod_auth_pubtkt/archive/v%{version}.tar.gz
