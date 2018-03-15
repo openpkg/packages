@@ -1,21 +1,7 @@
-Index: bin/varnishd/common/common.h
---- bin/varnishd/common/common.h.orig	2017-03-14 15:44:51.000000000 +0100
-+++ bin/varnishd/common/common.h	2017-03-17 18:08:12.428669000 +0100
-@@ -60,6 +60,10 @@
- /* varnishd.c */
- extern struct vsb *vident;		// XXX: -> heritage ?
- 
-+#ifndef NAN
-+#define NAN (__builtin_nanf(""))
-+#endif
-+
- /* Really belongs in mgt.h, but storage_file chokes on both */
- void MCH_Fd_Inherit(int fd, const char *what);
- 
 Index: configure
---- configure.orig	2017-03-16 14:06:10.000000000 +0100
-+++ configure	2017-03-17 18:08:12.432940000 +0100
-@@ -14304,6 +14304,7 @@
+--- configure.orig	2018-03-15 11:11:16.000000000 +0100
++++ configure	2018-03-15 23:25:49.745268000 +0100
+@@ -15991,6 +15991,7 @@
  /* end confdefs.h.  */
  
                          #define _XOPEN_SOURCE_EXTENDED 1
