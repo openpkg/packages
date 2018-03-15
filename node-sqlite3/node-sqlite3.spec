@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_sqlite3      3.1.13
-%define       V_sqlite3_snap 20180103
+%define       V_sqlite3      4.0.0
+%define       V_sqlite3_snap 20180315
 
 #   package information
 Name:         node-sqlite3
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_sqlite3}
-Release:      20180103
+Release:      20180315
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-sqlite3/node-sqlite3-%{V_sqlite3}-%{V_sqlite3_snap}.tar.xz
