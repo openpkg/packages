@@ -29,7 +29,7 @@ Vendor:       Naoaki Okazaki
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Algorithms
+Group:        Algorithm
 License:      MIT
 Version:      1.10
 Release:      20180315
