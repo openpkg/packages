@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Open Source
-Version:      4.6.0
-Release:      20180125
+Version:      4.6.1
+Release:      20180316
 
 #   list of sources
 Source0:      ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-%{version}.tar.gz
