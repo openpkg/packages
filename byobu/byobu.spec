@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      5.124
-Release:      20171204
+Version:      5.125
+Release:      20180316
 
 #   list of sources
 Source0:      https://launchpad.net/byobu/trunk/%{version}/+download/byobu_%{version}.orig.tar.gz
