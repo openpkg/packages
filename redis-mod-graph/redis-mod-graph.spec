@@ -1,5 +1,5 @@
 ##
-##  redis-graph.spec -- OpenPKG RPM Package Specification
+##  redis-mod-graph.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -22,8 +22,8 @@
 ##
 
 #   package information
-Name:         redis-graph
-Summary:      Redis Graph Extension Module
+Name:         redis-mod-graph
+Summary:      Redis Extension Module: Graph
 URL:          http://redisgraph.io/
 Vendor:       Roi Lipman
 Packager:     OpenPKG Project
@@ -36,7 +36,7 @@ Release:      20180318
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-graph/redis-graph-%{version}.tar.xz
-Patch0:       redis-graph.patch
+Patch0:       redis-mod-graph.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -51,7 +51,7 @@ PreReq:       redis
     can be labeled, and supports openCypher graph queries.
 
 %track
-    prog redis-graph = {
+    prog redis-mod-graph = {
         version   = %{version}
         url       = http://download.openpkg.org/components/versioned/redis-graph/
         regex     = redis-graph-(__VER__)\.tar\.xz
@@ -75,7 +75,7 @@ PreReq:       redis
 
     #   install extension module
     %{l_shtool} install -c -m 755 \
-        src/redisgraph.so $RPM_BUILD_ROOT%{l_prefix}/libexec/redis/
+        src/redisgraph.so $RPM_BUILD_ROOT%{l_prefix}/libexec/redis/graph.so
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -89,9 +89,9 @@ PreReq:       redis
         #   add hook to Redis configuration
         redisconf="$RPM_INSTALL_PREFIX/etc/redis/redis.conf"
         if [ -f $redisconf ]; then
-            echo "loadmodule $RPM_INSTALL_PREFIX/libexec/redis/redisgraph.so" |\
+            echo "loadmodule $RPM_INSTALL_PREFIX/libexec/redis/graph.so" |\
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
-                -a -i "$RPM_INSTALL_PREFIX:redis-graph" -p "#" $redisconf
+                -a -i "$RPM_INSTALL_PREFIX:redis-mod-graph" -p "#" $redisconf
         fi
     fi
 
@@ -101,7 +101,7 @@ PreReq:       redis
         redisconf="$RPM_INSTALL_PREFIX/etc/redis/redis.conf"
         if [ -f $redisconf ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
-                -r -i "$RPM_INSTALL_PREFIX:redis-graph" -p "#" $redisconf
+                -r -i "$RPM_INSTALL_PREFIX:redis-mod-graph" -p "#" $redisconf
         fi
     fi
 
