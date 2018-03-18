@@ -24,8 +24,8 @@
 #   package information
 Name:         redis-mod-bloom
 Summary:      Redis Extension Module: Bloom Filter
-URL:          https://github.com/RedisLabsModules/rebloom/
-Vendor:       ?
+URL:          https://rebloom.io/
+Vendor:       Redis Community
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
