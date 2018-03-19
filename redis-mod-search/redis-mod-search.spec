@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      1.0.8
-Release:      20180318
+Version:      1.0.9
+Release:      20180319
 
 #   list of sources
 Source0:      https://github.com/RedisLabsModules/RediSearch/archive/v%{version}.tar.gz
