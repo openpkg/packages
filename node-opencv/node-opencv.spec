@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_openpkg            20180319
+%define       V_openpkg            20180323
 %define       V_opencv             6.0.0
-%define       V_opencv_snap        20180319
-%define       V_opencv4nodejs      3.3.1
-%define       V_opencv4nodejs_snap 20180319
+%define       V_opencv_snap        20180323
+%define       V_opencv4nodejs      3.4.0
+%define       V_opencv4nodejs_snap 20180323
 
 #   package information
 Name:         node-opencv
@@ -38,8 +38,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      %{V_opencv}.%{V_opencv_snap}
-Release:      20180319
+Version:      %{V_openpkg}
+Release:      20180323
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-opencv/node-opencv-%{V_opencv}-%{V_opencv_snap}.tar.xz
@@ -68,8 +68,8 @@ PreReq:       node, opencv
     }
     prog node-opencv:opencv4nodejs-release = {
         version   = %{V_opencv4nodejs}
-        url       = https://github.com/justadudewhohacks/opencv4nodejs/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://www.npmjs.com/package/opencv4nodejs
+        regex     = "latest":"(\d+\.\d+\.\d+)"
     }
     prog node-opencv:sopencv4nodejs-napshot = {
         version   = %{V_opencv4nodejs}-%{V_opencv4nodejs_snap}
