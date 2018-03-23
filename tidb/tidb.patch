@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2018-03-09 18:07:44.000000000 +0100
-+++ src/github.com/pingcap/tidb/Makefile	2018-03-09 18:08:58.717753000 +0100
+--- src/github.com/pingcap/tidb/Makefile.orig	2018-03-23 08:44:20.000000000 +0100
++++ src/github.com/pingcap/tidb/Makefile	2018-03-23 08:50:10.349801000 +0100
 @@ -27,8 +27,8 @@
  
  LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
@@ -12,7 +12,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  LDFLAGS += -X "github.com/pingcap/tidb/util/printer.GoVersion=$(shell go version)"
  
  TARGET = ""
-@@ -72,23 +72,10 @@
+@@ -72,22 +72,10 @@
  	make parser
  
  check: errcheck
@@ -20,7 +20,6 @@ Index: src/github.com/pingcap/tidb/Makefile
 -
 -	@echo "vet"
 -	@ go tool vet -all -shadow $(TOPDIRS) 2>&1 | awk '{print} END{if(NR>0) {exit 1}}'
--	@ go tool vet -all -shadow *.go 2>&1 | awk '{print} END{if(NR>0) {exit 1}}'
 -	@echo "golint"
 -	@ golint -set_exit_status $(PACKAGES)
 -	@echo "gofmt (simplify)"
@@ -36,7 +35,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  	@ GOPATH=$(GOPATH) errcheck -blank $(PACKAGES) | grep -v "_test\.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
  clean:
-@@ -104,32 +91,12 @@
+@@ -103,41 +91,12 @@
  test: checklist gotest
  
  gotest: parserlib
@@ -57,15 +56,24 @@ Index: src/github.com/pingcap/tidb/Makefile
 -	@$(GOFAIL_DISABLE)
  
  race: parserlib
+-	go get github.com/coreos/gofail
+-	@$(GOFAIL_ENABLE)
 -	@export log_level=debug; \
--	$(GOTEST) -check.exclude="TestFail" -race $(PACKAGES)
+-	$(GOTEST) -race $(PACKAGES)
+-	@$(GOFAIL_DISABLE)
  
  leak: parserlib
+-	go get github.com/coreos/gofail
+-	@$(GOFAIL_ENABLE)
 -	@export log_level=debug; \
--	$(GOTEST) -check.exclude="TestFail" -tags leak $(PACKAGES)
+-	$(GOTEST) -tags leak $(PACKAGES)
+-	@$(GOFAIL_DISABLE)
  
  tikv_integration_test: parserlib
--	$(GOTEST) -check.exclude="TestFail" ./store/tikv/. -with-tikv=true
+-	go get github.com/coreos/gofail
+-	@$(GOFAIL_ENABLE)
+-	$(GOTEST) ./store/tikv/. -with-tikv=true
+-	@$(GOFAIL_DISABLE)
  
  RACE_FLAG = 
  ifeq ("$(WITH_RACE)", "1")
