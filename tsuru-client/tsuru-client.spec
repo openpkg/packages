@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tsuru_client_base 1.4.0
+%define       V_tsuru_client_base 1.5.0
 %define       V_tsuru_client_snap 20180324
 
 #   package information
