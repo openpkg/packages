@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_jid_base  0.7.2
-%define       V_jid_snap  20180102
+%define       V_jid_snap  20180324
 
 #   package information
 Name:         jid
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      %{V_jid_base}
-Release:      20180102
+Version:      %{V_jid_base}.%{V_jid_snap}
+Release:      20180324
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jid/jid-%{V_jid_snap}.tar.xz
