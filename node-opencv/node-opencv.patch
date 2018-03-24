@@ -6,7 +6,7 @@ Index: node-opencv/binding.gyp
              "cflags": [
                "<!@(node utils/find-opencv.js --cflags)",
 -              "-Wall"
-+              "-Wno-deprecated-declarations -Wno-unused-but-set-variable -Wunused-variable"
++              "-Wno-deprecated-declarations -Wno-unused-but-set-variable -Wunused-variable -Wno-sign-compare"
              ]
          }],
          [ "OS==\"win\"", {
