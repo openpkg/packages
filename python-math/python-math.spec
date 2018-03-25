@@ -24,8 +24,10 @@
 #   package versions
 %define       V_python        2.7
 %define       V_numpy         1.12.0b1
-%define       V_scipy         1.0.0
+%define       V_scipy         1.0.1
+%define       V_scikit        0.19.1
 %define       V_theano        1.0.1
+%define       V_pandas        0.22.0
 
 #   package information
 Name:         python-math
@@ -38,12 +40,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20171209
+Release:      20180325
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/s/scipy/scipy-%{V_scipy}.tar.gz
-Source2:      https://files.pythonhosted.org/packages/source/T/Theano/Theano-%{V_theano}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/s/scikit-learn/scikit-learn-%{V_scikit}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/T/Theano/Theano-%{V_theano}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/p/pandas/pandas-%{V_pandas}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, gcc, gcc::with_fortran = yes
@@ -65,16 +69,28 @@ PreReq:       openblas
         url       = https://pypi.python.org/pypi/scipy
         regex     = scipy-(__VER__)\.tar\.gz
     }
+    prog python-math:scikit = {
+        version   = %{V_scikit}
+        url       = https://pypi.python.org/pypi/scikit-learn
+        regex     = scikit-learn-(__VER__)\.tar\.gz
+    }
     prog python-math:theano = {
         version   = %{V_theano}
         url       = https://pypi.python.org/pypi/Theano
         regex     = Theano-(__VER__)\.tar\.gz
+    }
+    prog python-math:pandas = {
+        version   = %{V_pandas}
+        url       = https://pypi.python.org/pypi/pandas
+        regex     = pandas-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
 
 %build
 
@@ -99,12 +115,24 @@ PreReq:       openblas
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
+    ( cd scikit-learn-%{V_scikit}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
     ( cd Theano-%{V_theano}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
       chmod 644 $RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages/Theano-*.egg-info/PKG-INFO
+    ) || exit $?
+    ( cd pandas-%{V_pandas}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
