@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20180324
+Release:      20180325
 
 #   package options
 %option       with_features   normal
@@ -1741,6 +1741,7 @@ BuildPreReq:  autoconf
     #   unpack base distribution parts
     %setup -q -c
     %patch -p0
+    exit 0
 %if "%{with_shell}" == "yes"
     %patch -p0 -d vim%{V_vs} -P 1
 %endif
