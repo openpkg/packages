@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_upd      1.2.17
-%define       V_upd_snap 20180211
+%define       V_upd      2.0.2
+%define       V_upd_snap 20180326
 
 #   package information
 Name:         upd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_upd}
-Release:      20180211
+Release:      20180326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/upd/upd-%{V_upd}-%{V_upd_snap}.tar.gz
@@ -67,8 +67,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     #   %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
-    rm -f  "node_modules/snyk/Contributor Agreement.md"
-    rm -rf "node_modules/snyk-recursive-readdir/test"
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/upd
