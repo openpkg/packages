@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      0.10.0
-Release:      20160819
+Release:      20180326
 
 #   list of sources
 Source0:      https://github.com/pegjs/pegjs/archive/v%{version}.tar.gz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         %{SOURCE pegjs.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/pegjs
     %{l_shtool} install -c -m 644 \
-        -e 's;\.\./lib/peg;%{l_prefix}/lib/pegjs/peg.js;' \
+        -e 's;\.\./lib;%{l_prefix}/lib/pegjs;g' \
         bin/pegjs \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pegjs/cli.js
     cp -rp lib/* \
