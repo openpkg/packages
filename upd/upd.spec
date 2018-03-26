@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_upd      2.0.2
+%define       V_upd      2.0.4
 %define       V_upd_snap 20180326
 
 #   package information
@@ -63,7 +63,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    #   contained NPM is very sensible about its files, so this does not work.
     #   %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
