@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_upd      2.1.0
+%define       V_upd      2.1.1
 %define       V_upd_snap 20180326
 
 #   package information
@@ -47,10 +47,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
-    This is a small Command-Line Interface (CLI) around the excellent
-    npm-check-updates Node module for upgrading the package dependencies
-    in an NPM package.json or Bower bower.json configuration file while
-    strictly preserving the formatting of the existing JSON syntax.
+   This is a small Command-Line Interface (CLI) for upgrading the
+   package dependencies in an NPM "package.json" configuration file
+   while strictly preserving the formatting of the existing JSON syntax.
 
 %track
     prog upd = {
