@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Security
 License:      MIT
 Version:      2.4.0
-Release:      20180228
+Release:      20180327
 
 #   list of sources
 Source0:      http://www.opendnssec.org/files/source/softhsm-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       softhsm.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  botan, sqlite
-PreReq:       botan, sqlite
+BuildPreReq:  sqlite
+PreReq:       sqlite
 
 %description
     SoftHSM is an implementation of a cryptographic store accessible
