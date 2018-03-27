@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      3.5.5
-Release:      20180105
+Version:      3.5.6
+Release:      20180327
 
 #   list of sources
 Source0:      https://github.com/sass/sass/archive/%{version}.tar.gz
