@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      1.1
-Release:      20160323
+Release:      20180327
 
 #   list of sources
 Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.bz2
@@ -45,8 +45,8 @@ Source6:      monotone.man
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, texinfo, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101, apg, diffutils, perl, perl-mail, perl-term, less
-BuildPreReq:  boost, botan, sqlite, zlib, pcre, lua, libidn
-PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
+BuildPreReq:  boost, botan1, sqlite, zlib, pcre, lua, libidn
+PreReq:       boost, botan1, sqlite, zlib, pcre, lua, libidn
 
 %description
     Monotone is a distributed version control system. It provides
