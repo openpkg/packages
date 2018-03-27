@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     cryptographic algorithms, formats, and protocols.
 
 %track
-    prog botan = {
+    prog botan1 = {
         version   = %{version}
         url       = http://botan.randombit.net/download.html
         regex     = Botan-(__VER__)\.tgz
