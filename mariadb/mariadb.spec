@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major   10.2
-%define       V_minor   14
+%define       V_major   10.3
+%define       V_minor   5
 %define       V_mariadb %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
