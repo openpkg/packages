@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_upd      2.2.4
-%define       V_upd_snap 20180327
+%define       V_upd      2.2.5
+%define       V_upd_snap 20180328
 
 #   package information
 Name:         upd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_upd}
-Release:      20180327
+Release:      20180328
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/upd/upd-%{V_upd}-%{V_upd_snap}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    #   %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
+    %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
