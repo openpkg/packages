@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 1.10
-%define       V_minor 14
+%define       V_major 2.4
+%define       V_minor 0
 
 #   package information
 Name:         botan
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20161211
+Release:      20180327
 
 #   list of sources
 Source0:      http://botan.randombit.net/releases/Botan-%{version}.tgz
-Patch0:       botan.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python, perl
@@ -53,13 +52,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog botan = {
         version   = %{version}
-        url       = http://botan.randombit.net/download.html
+        url       = http://botan.randombit.net/
         regex     = Botan-(__VER__)\.tgz
     }
 
 %prep
     %setup -q -n Botan-%{version}
-    %patch -p0
 
 %build
     perl -p -i.bak -e \
@@ -69,21 +67,26 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} subst \
         -e 's;-mcpu=;-mtune=;g' \
         src/build-data/cc/gcc.txt
-    CC="gcc" \
+    CC="%{l_cc} %{l_cflags -O}" \
+    CXX="%{l_cxx} %{l_cxxflags -O}" \
     python ./configure.py \
+        --cc="gcc" \
+        --cxxflags="%{l_cxxflags -O}" \
+        --ldflags="%{l_ldflags}" \
+        --without-rst2man \
         --prefix=%{l_prefix} \
+        --mandir=man \
         --docdir=share/botan \
         --disable-shared
     %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install \
-        DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
+        DESTDIR=$RPM_BUILD_ROOT \
         OWNER=`%{l_shtool} echo -e '%u'` \
         GROUP=`%{l_shtool} echo -e '%g'`
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/botan/*.txt
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/botan/*.tex
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/botan/*.asc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/botan
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%doc %{l_prefix}/share/botan/*.pdf'
