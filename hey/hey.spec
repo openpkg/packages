@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_hey_base  20180203
-%define       V_hey_snap  20180203
+%define       V_hey_base  20180328
+%define       V_hey_snap  20180328
 
 #   package information
 Name:         hey
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_hey_base}
-Release:      20180203
+Release:      20180328
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hey/hey-%{V_hey_snap}.tar.xz
@@ -46,7 +46,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    Boom is a tiny program that sends some load to a web application.
+    Hey is a tiny program that sends some load to a web application.
 
 %track
     prog hey = {
