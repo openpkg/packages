@@ -27,7 +27,7 @@
 
 #   package information
 Name:         node
-Summary:      Node JavaScript Run-Time (V6)
+Summary:      Node JavaScript Run-Time (V8)
 URL:          http://nodejs.org/
 Vendor:       Node Foundation
 Packager:     OpenPKG Project
@@ -57,7 +57,7 @@ PreReq:       icu
 %endif
 
 %description
-    Node.js (V8, non-LTS) provides an easy way to build scalable network
+    Node.js (V8, LTS) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
     on Google V8 JavaScript virtual machine version 6.1.534.50.
 
