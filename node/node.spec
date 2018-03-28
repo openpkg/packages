@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_opkg  8.11.0
-%define       V_dist  8.11.0
+%define       V_opkg  9.10.0
+%define       V_dist  9.10.0
 
 #   package information
 Name:         node
-Summary:      Node JavaScript Run-Time (V8)
+Summary:      Node JavaScript Run-Time (V9)
 URL:          http://nodejs.org/
 Vendor:       Node Foundation
 Packager:     OpenPKG Project
@@ -57,15 +57,15 @@ PreReq:       icu
 %endif
 
 %description
-    Node.js (V8, LTS) provides an easy way to build scalable network
+    Node.js (V9, non-LTS) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 6.1.534.50.
+    on Google V8 JavaScript virtual machine version 6.2.414.50.
 
 %track
     prog node = {
         version   = %{V_dist}
         url       = https://nodejs.org/download/release/
-        regex     = v(8\.\d+\.\d+)/
+        regex     = v(9\.\d+\.\d+)/
     }
 
 %prep
