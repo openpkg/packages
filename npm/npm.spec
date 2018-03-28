@@ -26,7 +26,6 @@
 %define       V_node9   9.10.0
 %define       V_node8   8.11.0
 %define       V_node6   6.14.0
-%define       V_node4   4.9.0
 
 #   package information
 Name:         npm
@@ -46,7 +45,6 @@ Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
 Source1:      http://nodejs.org/download/release/v%{V_node9}/node-v%{V_node9}-headers.tar.gz
 Source2:      http://nodejs.org/download/release/v%{V_node8}/node-v%{V_node8}-headers.tar.gz
 Source3:      http://nodejs.org/download/release/v%{V_node6}/node-v%{V_node6}-headers.tar.gz
-Source4:      http://nodejs.org/download/release/v%{V_node4}/node-v%{V_node4}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -77,11 +75,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         version   = %{V_node6}
         url       = https://nodejs.org/download/release/
         regex     = v(6\.\d+\.\d+)
-    }
-    prog npm:node4 = {
-        version   = %{V_node4}
-        url       = https://nodejs.org/download/release/
-        regex     = v(4\.\d+\.\d+)
     }
 
 %prep
@@ -168,9 +161,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
         mv node-v%{V_node6} %{V_node6}
         echo "9" >%{V_node6}/installVersion
-        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
-        mv node-v%{V_node4} %{V_node4}
-        echo "9" >%{V_node4}/installVersion
     ) || exit $?
 
     #   determine installation files
