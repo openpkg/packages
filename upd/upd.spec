@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_upd      2.2.5
+%define       V_upd      2.2.6
 %define       V_upd_snap 20180328
 
 #   package information
