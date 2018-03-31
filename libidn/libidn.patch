@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2012-05-23 10:36:44.000000000 +0200
-+++ configure	2012-05-29 09:37:30.000000000 +0200
-@@ -4984,10 +4984,7 @@
+--- configure.orig	2018-03-31 16:45:21.000000000 +0200
++++ configure	2018-03-31 19:03:15.927118000 +0200
+@@ -5449,10 +5449,7 @@
  if $ac_preproc_ok; then :
  
  else
@@ -15,8 +15,8 @@ Index: configure
  ac_ext=c
 Index: contrib/doxygen/Doxyfile
 Index: gl/error.c
---- gl/error.c.orig	2012-04-27 10:18:42.000000000 +0200
-+++ gl/error.c	2012-05-29 09:37:03.000000000 +0200
+--- gl/error.c.orig	2018-02-03 19:03:00.000000000 +0100
++++ gl/error.c	2018-03-31 19:03:15.927287000 +0200
 @@ -28,7 +28,7 @@
  #include <stdlib.h>
  #include <string.h>
@@ -26,54 +26,9 @@ Index: gl/error.c
  # include "gettext.h"
  # define _(msgid) gettext (msgid)
  #endif
-Index: gl/gettext.h
---- gl/gettext.h.orig	2012-04-27 10:18:42.000000000 +0200
-+++ gl/gettext.h	2012-05-29 09:37:03.000000000 +0200
-@@ -19,7 +19,7 @@
- #define _LIBGETTEXT_H 1
- 
- /* NLS can be disabled through the configure --disable-nls option.  */
--#if ENABLE_NLS
-+#ifdef ENABLE_NLS
- 
- /* Get declarations of GNU message catalog functions.  */
- # include <libintl.h>
-Index: lib/gl/gettext.h
---- lib/gl/gettext.h.orig	2012-04-27 10:18:42.000000000 +0200
-+++ lib/gl/gettext.h	2012-05-29 09:37:03.000000000 +0200
-@@ -19,7 +19,7 @@
- #define _LIBGETTEXT_H 1
- 
- /* NLS can be disabled through the configure --disable-nls option.  */
--#if ENABLE_NLS
-+#ifdef ENABLE_NLS
- 
- /* Get declarations of GNU message catalog functions.  */
- # include <libintl.h>
-Index: lib/gl/stdint.in.h
---- lib/gl/stdint.in.h.orig	2012-05-22 19:55:38.000000000 +0200
-+++ lib/gl/stdint.in.h	2012-05-29 09:37:03.000000000 +0200
-@@ -105,7 +105,7 @@
- # include <sys/inttypes.h>
- #endif
- 
--#if @HAVE_SYS_BITYPES_H@ && ! defined __BIT_TYPES_DEFINED__
-+#if (@HAVE_SYS_BITYPES_H@ + 0) && ! defined __BIT_TYPES_DEFINED__
-   /* Linux libc4 >= 4.6.7 and libc5 have a <sys/bitypes.h> that defines
-      int{8,16,32,64}_t and __BIT_TYPES_DEFINED__.  In libc5 >= 5.2.2 it is
-      included by <sys/types.h>.  */
-@@ -535,7 +535,7 @@
- #  define SIZE_MAX  _STDINT_MAX (0, 32, 0ul)
- # endif
- #else
--# define SIZE_MAX  _STDINT_MAX (0, @BITSIZEOF_SIZE_T@, 0@SIZE_T_SUFFIX@)
-+# define SIZE_MAX  _STDINT_MAX (0, sizeof(size_t)*8, 0@SIZE_T_SUFFIX@)
- #endif
- 
- /* wchar_t limits */
 Index: lib/stringprep.c
---- lib/stringprep.c.orig	2012-04-27 12:48:08.000000000 +0200
-+++ lib/stringprep.c	2012-05-29 09:37:03.000000000 +0200
+--- lib/stringprep.c.orig	2017-07-12 21:40:56.000000000 +0200
++++ lib/stringprep.c	2018-03-31 19:03:15.928574000 +0200
 @@ -33,6 +33,14 @@
  
  #include <stdlib.h>

@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      LGPL
-Version:      1.33
-Release:      20160721
+Version:      1.34
+Release:      20180331
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libidn/libidn-%{version}.tar.gz
@@ -85,9 +85,12 @@ PreReq:       libiconv
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     MAKEINFO="true" \
+    AUTOMAKE="true" \
     GREP=grep \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --includedir=%{l_prefix}/include/libidn \
         --with-libiconv-prefix=%{l_prefix} \
         --disable-shared \
