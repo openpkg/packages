@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        P2P
 License:      LGPL
 Version:      1.8.3
-Release:      20180327
+Release:      20180331
 
 #   package options
 %option       with_private   yes
