@@ -70,14 +70,19 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     go build -x -o tendermint \
-        src/github.com/tendermint/tendermint/cmd/tendermint/main.go
+        src/github.com/tendermint/tendermint/cmd/tendermint/*.go
+    go build -x -o abci-cli \
+        src/github.com/tendermint/abci/cmd/abci-cli/*.go
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -s -m 755 \
-        tendermint $RPM_BUILD_ROOT%{l_prefix}/bin/
+        tendermint $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    %{l_shtool} install -c -s -m 755 \
+        abci-cli $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
