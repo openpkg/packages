@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.17.1
-%define       V_dist  20180331
+%define       V_dist  20180401
 
 #   package information
 Name:         tendermint
@@ -36,20 +36,21 @@ Class:        EVAL
 Group:        P2P
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180331
+Release:      20180401
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tendermint/tendermint-%{V_dist}.tar.xz
+Source1:      rc.tendermint
+Source2:      tendermint.toml
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    The Tendermint Blockchain Platform provides Byzantine fault-tolerant
-    replicated state machines. Tendermint Core is a Byzantine Fault
-    Tolerant (BFT) middleware that takes a state transition machine and
-    securely replicates it on many machines.
+    Tendermint Core is a Byzantine Fault Tolerant (BFT) middleware that
+    takes a state transition machine (the application) and securely
+    replicates it on many machines (the blockchain P2P network).
 
 %track
     prog tendermint:release = {
@@ -67,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %setup -q -n tendermint
 
 %build
-    #   build program
+    #   build programs
     export GOPATH=`pwd`
     go build -x -o tendermint \
         src/github.com/tendermint/tendermint/cmd/tendermint/*.go
@@ -75,19 +76,71 @@ PreReq:       OpenPKG, openpkg >= 20160101
         src/github.com/tendermint/abci/cmd/abci-cli/*.go
 
 %install
-    #   install program
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tendermint \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tendermint/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tendermint/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tendermint/db
+
+    #   install programs
     %{l_shtool} install -c -s -m 755 \
-        tendermint $RPM_BUILD_ROOT%{l_prefix}/sbin/
-    %{l_shtool} install -c -s -m 755 \
-        abci-cli $RPM_BUILD_ROOT%{l_prefix}/bin/
+        tendermint \
+        abci-cli \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.tendermint} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE tendermint.toml} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/tendermint/config.toml
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tendermint' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/tendermint/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tendermint/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   initialize node
+        echo "Initializing Tendermint node" | \
+            %{l_rpmtool} msg -b -t notice
+        su - %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/tendermint \
+                init --home $RPM_INSTALL_PREFIX/var/tendermint/db \
+                >>$RPM_INSTALL_PREFIX/var/tendermint/log/tendermint.log 2>&1; \
+            mv  $RPM_INSTALL_PREFIX/var/tendermint/db/config/*.json \
+                $RPM_INSTALL_PREFIX/etc/tendermint/; \
+            rm -rf $RPM_INSTALL_PREFIX/var/tendermint/db/config; \
+            ln -s ../../../etc/tendermint \
+                $RPM_INSTALL_PREFIX/var/tendermint/db/config"
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} tendermint status 2>/dev/null`
+        [ ".$tendermint_active" = .yes ] && %{l_rc} tendermint restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} tendermint stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/tendermint/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/tendermint/run/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/tendermint/db/*   >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/tendermint/*.json >/dev/null 2>&1 || true
+    fi
+    exit 0
 
