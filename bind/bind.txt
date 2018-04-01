@@ -60,6 +60,7 @@ options {
     #query-source        address 127.0.0.1 port *;
     #transfer-source     127.0.0.1;
     #notify-source       127.0.0.1;
+    #forwarders          { 1.1.1.1; 9.9.9.9; 8.8.8.8; };
 };
 
 zone "." IN {
