@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.10.1
-Release:      20180329
+Release:      20180401
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -83,7 +83,7 @@ PreReq:       go-cc
     else
         ( echo "ATTENTION! Because Go version 1.5 and higher is written in Go itself"
           echo "you either need an already (older) installed \"go\" package or you have"
-          echo "to install at least once the \"go-bootstap\" package for bootstrapping."
+          echo "to install at least once the \"go-bootstrap\" package for bootstrapping."
         ) | %{l_rpmtool} msg -b -t error
         exit 1
     fi
