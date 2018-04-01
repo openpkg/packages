@@ -42,6 +42,7 @@ Release:      20180401
 Source0:      http://download.openpkg.org/components/versioned/tendermint/tendermint-%{V_dist}.tar.xz
 Source1:      rc.tendermint
 Source2:      tendermint.toml
+Source3:      tendermint-init.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -91,6 +92,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
         abci-cli \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
+    #   install helper script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE tendermint-init.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/tendermint-init
+
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.tendermint} \
@@ -125,7 +131,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
                 $RPM_INSTALL_PREFIX/etc/tendermint/; \
             rm -rf $RPM_INSTALL_PREFIX/var/tendermint/db/config; \
             ln -s ../../../etc/tendermint \
-                $RPM_INSTALL_PREFIX/var/tendermint/db/config"
+                $RPM_INSTALL_PREFIX/var/tendermint/db/config; \
+            $RPM_INSTALL_PREFIX/bin/tendermint-init example example-node1"
+
+        #   display some initial hints, too
+        ( echo "An initial single-node Tendermint configuration was setup for you."
+          echo "You can re-generate the validator credentials and the genesis block with:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/tendermint-init \\%{l_nil}"
+          echo "      <chain-id> <local-validator-id> [<remote-validator-id> ...]"
+        ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} tendermint status 2>/dev/null`
