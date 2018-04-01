@@ -23,12 +23,12 @@
 
 #   package information
 %define       V_cayley_base  0.7.2
-%define       V_cayley_snap  20180329
+%define       V_cayley_snap  20180401
 
 #   package information
 Name:         cayley
 Summary:      Graph Database Server
-URL:          https://github.com/cayleygraph/cayley
+URL:          https://cayley.io/
 Vendor:       Barak Michener et al.
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cayley_base}.%{V_cayley_snap}
-Release:      20180329
+Release:      20180401
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cayley/cayley-%{V_cayley_snap}.tar.xz
@@ -51,7 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     and Google's Knowledge Graph. Its goal is to be a part of the
     developer's toolbox where Linked Data and graph-shaped data
     (semantic webs, social networks, etc) in general are concerned. It
-    provides a REST API and a GraphQL query mechanism.
+    provides a REST API and a GraphQL query mechanism. It is based on an
+    underlying embedded or external database.
 
 %track
     prog cayley = {
