@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_dgraph_base  1.0.4
-%define       V_dgraph_snap  20180329
+%define       V_dgraph_snap  20180401
 
 #   package information
 Name:         dgraph
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      %{V_dgraph_base}.%{V_dgraph_snap}
-Release:      20180329
+Release:      20180401
 
 #   package options
 %option       with_zero    yes
@@ -60,7 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     query language, and responds in JSON. DGraph is a distributed
     graph database, based on ACID transactions and the RAFT consensus
     protocol. DGraph stores data in the log structured merge (LSM) tree
-    based key-value store Badger.
+    based key-value store Badger. Clients communicate with DGraph via
+    GraphQL over gRPC or HTTP.
 
 %track
     prog dgraph = {
