@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Algorithm
 License:      LGPL
-Version:      1.0.3
-Release:      20180115
+Version:      1.1.0
+Release:      20180402
 
 #   list of sources
-Source0:      http://www.multiprecision.org/mpc/download/mpc-%{version}.tar.gz
-Patch0:       mpc.patch
+Source0:      https://ftp.gnu.org/gnu/mpc/mpc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -52,13 +51,12 @@ PreReq:       gmp, mpfr
 %track
     prog mpc = {
         version   = %{version}
-        url       = http://www.multiprecision.org/index.php?prog=mpc&page=download
+        url       = http://www.multiprecision.org/mpc/download.html
         regex     = mpc-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
