@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      20140305
-Release:      20170417
+Release:      20180402
 
 #   list of sources
-Source0:      ftp://invisible-island.net/vttest/vttest-%{version}.tgz
+Source0:      ftp://ftp.invisible-island.net/vttest/vttest-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog vttest = {
         version   = %{version}
-        url       = ftp://invisible-island.net/vttest/
+        url       = ftp://ftp.invisible-island.net/vttest/
         regex     = vttest-(__VER__)\.tgz
     }
 
