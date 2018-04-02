@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180331
+Release:      20180402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typedoc/typedoc-%{V_typedoc}-%{V_typedoc_snap}.tar.xz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog typedoc:snapshot = {
         version   = %{V_typedoc_snap}
         url       = http://download.openpkg.org/components/versioned/typedoc/
-        regex     = typedoc-__VER__-(\d+)\.tar\.gz
+        regex     = typedoc-__VER__-(\d+)\.tar\.xz
     }
 
 %prep
