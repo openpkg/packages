@@ -41,7 +41,8 @@
 %define       V_patch16 p
 %define       V_patch17 q
 %define       V_patch18 r
-%define       V_patchL  %{V_patch18}
+%define       V_patch19 s
+%define       V_patchL  %{V_patch19}
 
 #   package information
 Name:         vile
@@ -54,29 +55,30 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20160728
+Release:      20180402
 
 #   list of sources
-Source0:      ftp://invisible-island.net/vile/vile-%{V_base}.tgz
+Source0:      ftp://ftp.invisible-island.net/vile/vile-%{V_base}.tgz
 Patch0:       vile.patch
-Patch1:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch1}.patch.gz
-Patch2:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch2}.patch.gz
-Patch3:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch3}.patch.gz
-Patch4:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch4}.patch.gz
-Patch5:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch5}.patch.gz
-Patch6:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch6}.patch.gz
-Patch7:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch7}.patch.gz
-Patch8:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch8}.patch.gz
-Patch9:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch9}.patch.gz
-Patch10:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch10}.patch.gz
-Patch11:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch11}.patch.gz
-Patch12:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch12}.patch.gz
-Patch13:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch13}.patch.gz
-Patch14:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch14}.patch.gz
-Patch15:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch15}.patch.gz
-Patch16:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch16}.patch.gz
-Patch17:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch17}.patch.gz
-Patch18:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch18}.patch.gz
+Patch1:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch1}.patch.gz
+Patch2:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch2}.patch.gz
+Patch3:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch3}.patch.gz
+Patch4:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch4}.patch.gz
+Patch5:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch5}.patch.gz
+Patch6:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch6}.patch.gz
+Patch7:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch7}.patch.gz
+Patch8:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch8}.patch.gz
+Patch9:       ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch9}.patch.gz
+Patch10:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch10}.patch.gz
+Patch11:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch11}.patch.gz
+Patch12:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch12}.patch.gz
+Patch13:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch13}.patch.gz
+Patch14:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch14}.patch.gz
+Patch15:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch15}.patch.gz
+Patch16:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch16}.patch.gz
+Patch17:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch17}.patch.gz
+Patch18:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch18}.patch.gz
+Patch19:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch19}.patch.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, flex
@@ -96,12 +98,12 @@ PreReq:       ncurses
 %track
     prog vile = {
         version   = %{V_base}
-        url       = ftp://invisible-island.net/vile/
+        url       = ftp://ftp.invisible-island.net/vile/
         regex     = vile-(__VER__)\.tgz
     }
     prog vile:patches = {
         version   = %{V_base}%{V_patchL}
-        url       = ftp://invisible-island.net/vile/patches/
+        url       = ftp://ftp.invisible-island.net/vile/patches/
         regex     = vile-(__VER__)\.patch\.gz
     }
 
@@ -125,6 +127,8 @@ PreReq:       ncurses
     %patch -p1 -P 16
     %patch -p1 -P 17
     %patch -p1 -P 18
+    %patch -p1 -P 19
+    find . -name "*.orig" -print | xargs rm -f
     %patch -p0 -P 0
     chmod u+w filters/sql-filt.l*
     %{l_shtool} subst \
