@@ -23,7 +23,7 @@
 
 #   version information
 %define       V_maj 1.3
-%define       V_min 20170509
+%define       V_min 20171209
 
 #   package information
 Name:         dialog
@@ -36,10 +36,10 @@ Class:        BASE
 Group:        Terminal
 License:      LGPL
 Version:      %{V_maj}.%{V_min}
-Release:      20170510
+Release:      20180402
 
 #   list of sources
-Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
+Source0:      ftp://ftp.invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 %track
     prog dialog = {
         version   = %{V_maj}-%{V_min}
-        url       = ftp://invisible-island.net/dialog/
+        url       = ftp://ftp.invisible-island.net/dialog/
         regex     = dialog-(__VER__)\.tgz
     }
 
