@@ -25,7 +25,7 @@
 %define       V_new        2.6.0
 %define       V_old        2.5.4a
 %define       V_old_maj    2.5.4
-%define       V_reflex     20170521
+%define       V_reflex     20171231
 
 #   package information
 Name:         flex
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20170522
+Release:      20180402
 
 #   package options
 %option       with_old     no
@@ -46,7 +46,7 @@ Release:      20170522
 #   list of sources
 Source0:      http://download.sourceforge.net/flex/flex-%{V_new}.tar.gz
 Source1:      http://download.sourceforge.net/flex/flex-%{V_old}.tar.gz
-Source2:      ftp://invisible-island.net/reflex/reflex-%{V_reflex}.tgz
+Source2:      ftp://ftp.invisible-island.net/reflex/reflex-%{V_reflex}.tgz
 Patch0:       flex.patch
 
 #   build information
@@ -79,7 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, m4
     }
     prog flex:reflex = {
         version   = %{V_reflex}
-        url       = ftp://invisible-island.net/reflex/
+        url       = ftp://ftp.invisible-island.net/reflex/
         regex     = reflex-(__VER__)\.tgz
     }
 
