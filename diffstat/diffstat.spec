@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Patching
 License:      MIT-style
 Version:      1.61
-Release:      20160305
+Release:      20180402
 
 #   list of sources
-Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz
+Source0:      ftp://ftp.invisible-island.net/diffstat/diffstat-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog diffstat = {
         version   = %{version}
-        url       = ftp://invisible-island.net/diffstat/
+        url       = ftp://ftp.invisible-island.net/diffstat/
         regex     = diffstat-(__VER__)\.tgz
     }
 
