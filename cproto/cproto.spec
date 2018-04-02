@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Development
 License:      Public Domain
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20180402
 
 #   list of sources
-Source0:      ftp://invisible-island.net/cproto/cproto-%{V_dist}.tgz
+Source0:      ftp://ftp.invisible-island.net/cproto/cproto-%{V_dist}.tgz
 Patch0:       cproto.patch
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog cproto = {
         version   = %{V_dist}
-        url       = ftp://invisible-island.net/cproto/
+        url       = ftp://ftp.invisible-island.net/cproto/
         regex     = cproto-(__VER__)\.tgz
     }
 
