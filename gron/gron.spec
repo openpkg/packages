@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     Gron transforms JSON into discrete assignments to make it easier to
     grep(1) for what you want and see the absolute path to it. It eases
     the exploration of APIs that return large blobs of JSON but have
-    terrible documentation.
+    terrible documentation. Gron can both flatten and unflatten JSON.
 
 %track
     prog gron:release = {
