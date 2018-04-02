@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_devd_base 0.8
-%define       V_devd_snap 20180212
+%define       V_devd_snap 20180402
 
 #   package information
 Name:         devd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_devd_base}.%{V_devd_snap}
-Release:      20180212
+Release:      20180402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/devd/devd-%{V_devd_snap}.tar.xz
