@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_textql_base}
-Release:      20180105
+Release:      20180402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/textql/textql-%{V_textql_snap}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog textql:base = {
         version   = %{V_textql_base}
         url       = https://github.com/dinedal/textql/releases
-        regex     = (__VER__)\.tar\.xz
+        regex     = (__VER__)\.tar\.gz
     }
     prog textql:snap = {
         version   = %{V_textql_snap}
