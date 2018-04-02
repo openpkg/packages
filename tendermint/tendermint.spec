@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.17.1
-%define       V_dist  20180401
+%define       V_dist  20180402
 
 #   package information
 Name:         tendermint
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      Apache
-Version:      %{V_opkg}
-Release:      20180401
+Version:      %{V_opkg}.%{V_dist}
+Release:      20180402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tendermint/tendermint-%{V_dist}.tar.xz
@@ -49,9 +49,14 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    Tendermint Core is a Byzantine Fault Tolerant (BFT) middleware that
-    takes a state transition machine (the application) and securely
-    replicates it on many machines (the blockchain P2P network).
+    Tendermint Core is a Byzantine Fault Tolerant (BFT) and
+    Proof-of-Stake (PoS) based middleware that takes a state transition
+    machine (the application) and securely replicates it on many
+    machines (the blockchain P2P network). It provides just the lower
+    networking protocol and the middle consensus protocol and supports
+    arbitrary application protocols on top of it. The application
+    interacts with Tendermint Core through the Application Block-Chain
+    Interface (ABCI).
 
 %track
     prog tendermint:release = {
