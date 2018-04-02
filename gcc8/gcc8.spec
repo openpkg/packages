@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         8
 %define       V_comp         8
-%define       V_snap         20180325
+%define       V_snap         20180401
 
 #   package information
 Name:         gcc8
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20180326
+Release:      20180402
 
 #   package options
 %option       with_binutils  yes
