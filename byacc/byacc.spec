@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        CompilerCompiler
 License:      Public Domain
 Version:      20170709
-Release:      20170710
+Release:      20180402
 
 #   list of sources
-Source0:      ftp://invisible-island.net/byacc/byacc-%{version}.tgz
+Source0:      ftp://ftp.invisible-island.net/byacc/byacc-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog byacc = {
         version   = %{version}
-        url       = ftp://invisible-island.net/byacc/
+        url       = ftp://ftp.invisible-island.net/byacc/
         regex     = byacc-(__VER__)\.tgz
     }
 
