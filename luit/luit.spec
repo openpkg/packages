@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Charset
 License:      GPL
 Version:      20160508
-Release:      20160509
+Release:      20180402
 
 #   list of sources
-Source0:      ftp://invisible-island.net/luit/luit-%{version}.tgz
+Source0:      ftp://ftp.invisible-island.net/luit/luit-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog luit = {
         version   = %{version}
-        url       = ftp://invisible-island.net/luit/
+        url       = ftp://ftp.invisible-island.net/luit/
         regex     = luit-(__VER__)\.tgz
     }
 
