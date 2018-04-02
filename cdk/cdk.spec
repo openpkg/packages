@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_maj 5.0
-%define       V_min 20161210
+%define       V_min 20180306
 
 #   package information
 Name:         cdk
@@ -36,10 +36,10 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20161211
+Release:      20180402
 
 #   list of sources
-Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
+Source0:      ftp://ftp.invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses, make
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, ncurses
 %track
     prog cdk = {
         version   = %{V_maj}-%{V_min}
-        url       = ftp://invisible-island.net/cdk/
+        url       = ftp://ftp.invisible-island.net/cdk/
         regex     = cdk-(__VER__)\.tgz
     }
 
