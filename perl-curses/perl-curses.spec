@@ -28,7 +28,7 @@
 %define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
 %define       V_curses_forms    1.997
-%define       V_cdk_perl        20130816
+%define       V_cdk_perl        20150928
 
 #   package information
 Name:         perl-curses
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20150603
+Release:      20180402
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tgz
@@ -49,7 +49,7 @@ Source1:      http://www.cpan.org/authors/id/M/MD/MDXI/Curses-UI-%{V_curses_ui}.
 Source2:      http://www.cpan.org/authors/id/G/GS/GSAINIO/Curses-UI-DelimitedTextViewer-%{V_curses_ui_dtv}.tar.gz
 Source3:      http://www.cpan.org/authors/id/C/CO/CORLISS/CursesWidgets-%{V_curses_widgets}.tar.gz
 Source4:      http://www.cpan.org/authors/id/C/CO/CORLISS/CursesForms-%{V_curses_forms}.tar.gz
-Source5:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
+Source5:      ftp://ftp.invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
@@ -70,7 +70,7 @@ PreReq:       ncurses, cdk >= 4.9.11.20031210, perl-term
 %track
     prog perl-curses:cdk-perl = {
         version   = %{V_cdk_perl}
-        url       = ftp://invisible-island.net/cdk/
+        url       = ftp://ftp.invisible-island.net/cdk/
         regex     = cdk-perl-(__VER__)\.tgz
     }
     prog perl-curses:Curses = {
