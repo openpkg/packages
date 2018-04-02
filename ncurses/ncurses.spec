@@ -22,14 +22,18 @@
 ##
 
 #   package versions
-%define       V_base    6.0
-%define       V_patch0  20170930
-%define       V_patch1  20171007
-%define       V_patch2  20171014
-%define       V_patch3  20171021
+%define       V_base    6.1
+%define       V_patch0  20180203
+%define       V_patch1  20180210
+%define       V_patch2  20180217
+%define       V_patch3  20180224
+%define       V_patch4  20180303
+%define       V_patch5  20180317
+%define       V_patch6  20180324
+%define       V_patch7  20180331
 %define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch3}
-%define       V_patches 3
+%define       V_patchL  %{V_patch7}
+%define       V_patches 7
 
 #   package information
 Name:         ncurses
@@ -42,17 +46,21 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20171027
+Release:      20180402
 
 #   package options
 %option       with_widechar  no
 
 #   list of sources
-Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
-Patch0:       ftp://invisible-island.net/ncurses/%{V_base}/patch-%{V_base}-%{V_patch0}.sh.gz
-Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
-Patch2:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
-Patch3:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
+Source0:      ftp://ftp.invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
+Patch0:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch0}.patch.gz
+Patch1:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
+Patch2:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
+Patch3:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
+Patch4:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
+Patch5:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch5}.patch.gz
+Patch6:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch6}.patch.gz
+Patch7:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch7}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
@@ -74,12 +82,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog ncurses = {
         version   = %{V_base}
-        url       = ftp://invisible-island.net/ncurses/
+        url       = ftp://ftp.invisible-island.net/ncurses/
         regex     = ncurses-(__VER__)\.tar\.gz
     }
     prog ncurses:patchset = {
         version   = %{V_patchL}
-        url       = ftp://invisible-island.net/ncurses/%{V_base}/
+        url       = ftp://ftp.invisible-island.net/ncurses/%{V_base}/
         regex     = ncurses-%{V_base}-(\d+)\.patch\.gz
     }
 
