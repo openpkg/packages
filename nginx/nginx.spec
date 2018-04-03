@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nginx              1.13.10
+%define       V_nginx              1.13.11
 %define       V_nginx_headmore     0.33
 %define       V_nginx_ajp          0.3.0
 %define       V_nginx_lua          0.10.12rc2
@@ -34,7 +34,7 @@
 %define       V_nginx_digest       20180103
 %define       V_nginx_fancyindex   0.4.2
 %define       V_nginx_geoip2       2.0
-%define       V_nginx_njs          7a7160de8098
+%define       V_nginx_njs          c64c3f5b6328
 %define       V_nginx_brotli       20180120
 %define       V_nginx_rtmp         1.2.1
 %define       V_nginx_ts           0.1.1
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20180402
+Release:      20180403
 
 #   package options
 %option       with_ajp        no
