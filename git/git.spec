@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      2.16.3
-Release:      20180323
+Version:      2.17.0
+Release:      20180404
 
 #   package options
 %option       with_doc     no
@@ -158,6 +158,12 @@ PreReq:       subversion-perl, perl-sys
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-svn
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/perl/vendor_perl/*/Git/SVN
 %endif
+    version=`perl -V:version | sed -e "s;.*'\\(.*\\)'.*;\\1;"`
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/perl/vendor_perl/$version
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/perl5/* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/perl/vendor_perl/$version/
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/perl5
 
     #   install git-notify(1) addon utility
     %{l_shtool} install -c -m 755 \
@@ -206,6 +212,7 @@ PreReq:       subversion-perl, perl-sys
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/git-core/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/share >/dev/null 2>&1 || true
 
     #   create additional directories
     %{l_shtool} mkdir -f -p -m 755 \
