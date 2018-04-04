@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        P2P
 License:      LGPL
 Version:      1.8.3
-Release:      20180327
+Release:      20180404
 
 #   list of sources
 Source0:      https://github.com/ethereum/go-ethereum/archive/v%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog ethereum-bootnode = {
         version   = %{version}
         url       = https://github.com/ethereum/go-ethereum/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
