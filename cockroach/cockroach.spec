@@ -215,8 +215,8 @@ PreReq:       lzo, zlib
           echo ""
           echo "CockroachDB uses the PostgreSQL protocol. The connection string is:"
           echo "    postgresql://<username>@<ipaddress>:26257/<database>?sslmode=require&%{l_nil}"
-          echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/certs/client.root.crt&%{l_nil}"
-          echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/certs/client.root.key"
+          echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/certs/client.<username>.crt&%{l_nil}"
+          echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/certs/client.<username>.key"
           echo ""
           echo "For cluster usage, configure each(!) node with:"
           echo "    \$ vi $RPM_INSTALL_PREFIX/etc/cockroach/cockroach.conf"
@@ -238,11 +238,11 @@ PreReq:       lzo, zlib
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} cockroach stop 2>/dev/null
-        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/*.crt >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/*.key >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/log/* >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/run/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/cockroach/db/*  >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/certs/*.crt >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/certs/*.key >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/log/*       >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/run/*       >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/cockroach/db/*        >/dev/null 2>&1 || true
     fi
     exit 0
 
