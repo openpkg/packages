@@ -23,6 +23,7 @@ if [ ".$cmd" = .ca ]; then
     echo "-- generating: @l_prefix@/etc/cockroach/certs/ca.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-ca \
+            --overwrite \
             --certs-dir=@l_prefix@/etc/cockroach/certs \
             --ca-key=@l_prefix@/etc/cockroach/certs/ca.key"
 elif [ ".$cmd" = .server ]; then
@@ -34,6 +35,7 @@ elif [ ".$cmd" = .server ]; then
     echo "-- generating: @l_prefix@/etc/cockroach/certs/node.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-node \
+            --overwrite \
             --certs-dir=@l_prefix@/etc/cockroach/certs \
             --ca-key=@l_prefix@/etc/cockroach/certs/ca.key \
             $*"
@@ -48,6 +50,7 @@ elif [ ".$cmd" = .client ]; then
     echo "-- generating: @l_prefix@/etc/cockroach/certs/client.$username.key"
     su - @l_rusr@ -c \
         "@l_prefix@/bin/cockroach cert create-client \
+            --overwrite \
             --certs-dir=@l_prefix@/etc/cockroach/certs \
             --ca-key=@l_prefix@/etc/cockroach/certs/ca.key \
             $username $*"

@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      1.1.7
-Release:      20180327
+Version:      2.0.0
+Release:      20180404
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{version}.src.tgz
@@ -80,6 +80,7 @@ PreReq:       lzo, zlib
 
 %build
     #   build program
+    export HOME=`pwd`
     export GOPATH=`pwd`
     export CGO_CFLAGS="%{l_cflags} %{l_cppflags} -Wno-deprecated-declarations"
     export CGO_CXXFLAGS="%{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
@@ -93,7 +94,7 @@ PreReq:       lzo, zlib
     export LDFLAGS="%{l_ldflags}"
     export PATH="%{l_prefix}/lib/go19/bin:$PATH"
     cd src/github.com/cockroachdb/cockroach
-    %{l_make} %{l_mflags} build GOVERS=".*"
+    %{l_make} %{l_mflags} build IGNORE_GOVERS=1
 
     #   build manual pages
     ./cockroach gen man
@@ -189,9 +190,8 @@ PreReq:       lzo, zlib
           echo "    \$ vi $RPM_INSTALL_PREFIX/etc/cockroach/cockroach.conf"
           echo "    | host=<ipaddress>"
           echo "    | http-host=<ipaddress>"
-          echo "    \$ rm -f $RPM_INSTALL_PREFIX/etc/cockroach/node.{crt,key}"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert server <hostname> <ipaddress> [...]"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach stop"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach start"
           echo "Then you have to connect through the external IP address from now on:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach sql [--host=<ipaddress>]"
           echo ""
