@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        P2P
 License:      LGPL
 Version:      1.8.3
-Release:      20180331
+Release:      20180404
 
 #   package options
 %option       with_private   yes
@@ -63,7 +63,7 @@ PreReq:       ethereum-bootnode
     prog ethereum = {
         version   = %{version}
         url       = https://github.com/ethereum/go-ethereum/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
