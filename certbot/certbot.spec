@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   0.22.2
-%define       V_dist   0.22.2
+%define       V_opkg   0.23.0
+%define       V_dist   0.23.0
 
 #   package information
 Name:         certbot
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180320
+Release:      20180405
 
 #   list of sources
 Source0:      https://github.com/certbot/certbot/archive/v%{V_dist}.tar.gz
