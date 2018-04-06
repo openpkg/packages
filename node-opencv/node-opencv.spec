@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_openpkg            20180404
+%define       V_openpkg            20180406
 %define       V_opencv             6.0.0
-%define       V_opencv_snap        20180404
-%define       V_opencv4nodejs      4.0.0
-%define       V_opencv4nodejs_snap 20180404
+%define       V_opencv_snap        20180406
+%define       V_opencv4nodejs      4.1.0
+%define       V_opencv4nodejs_snap 20180406
 
 #   package information
 Name:         node-opencv
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_openpkg}
-Release:      20180404
+Release:      20180406
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-opencv/node-opencv-%{V_opencv}-%{V_opencv_snap}.tar.xz
