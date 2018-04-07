@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20180407
+Release:      20180408
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fasttext/fasttext-%{V_snap}.tar.xz
@@ -44,7 +44,7 @@ Source1:      http://download.openpkg.org/components/versioned/fasttext/lid.176.
 Source2:      fasttext-lid.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     %{l_make} %{l_mflags -O} \
         CXX=%{l_cxx} \
-        CXXFLAGS="%{l_cxxflags} -O3 -I. -pthread -std=c++0x"
+        CXXFLAGS="%{l_cxxflags} -O3 -I. -pthread -funroll-loops -std=c++17"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
