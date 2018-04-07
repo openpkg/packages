@@ -23,10 +23,12 @@
 
 #   package versions
 %define       V_python        2.7
-%define       V_keras         2.1.4
+%define       V_keras         2.1.5
 %define       V_elektronn     1.0.14
 %define       V_blocks        0.2
 %define       V_lasagne       20180103
+%define       V_pytorch       20180221
+%define       V_gensim        3.4.0
 
 #   package information
 Name:         python-ml
@@ -39,13 +41,16 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180214
+Release:      20180408
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
 Source1:      https://github.com/ELEKTRONN/ELEKTRONN/archive/v%{V_elektronn}.tar.gz
 Source2:      https://github.com/mila-udem/blocks/archive/%{V_blocks}.tar.gz
 Source3:      http://download.openpkg.org/components/versioned/lasagne/lasagne-%{V_lasagne}.tar.xz
+Source4:      http://download.openpkg.org/components/versioned/pytorch/pytorch-%{V_pytorch}.tar.xz
+Source5:      https://files.pythonhosted.org/packages/source/g/gensim/gensim-%{V_gensim}.tar.gz
+Patch0:       python-ml.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -77,12 +82,25 @@ PreReq:       python-math
         url       = http://download.openpkg.org/components/versioned/lasagne/
         regex     = lasagne-(__VER__)\.tar\.xz
     }
+    prog python-ml:pytorch = {
+        version   = %{V_pytorch}
+        url       = http://download.openpkg.org/components/versioned/lasagne/
+        regex     = pytorch-(__VER__)\.tar\.xz
+    }
+    prog python-math:gensim = {
+        version   = %{V_gensim}
+        url       = https://pypi.python.org/pypi/gensim
+        regex     = gensim-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
+    %patch -p0
 
 %build
 
@@ -106,6 +124,19 @@ PreReq:       python-math
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd lasagne
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd pytorch
+      export NO_CUDA=1
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd gensim-%{V_gensim}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
