@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  0.1.0
-%define       V_snap  20180311
+%define       V_snap  20180407
 
 #   package information
 Name:         fasttext
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20180311
+Release:      20180407
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fasttext/fasttext-%{V_snap}.tar.xz
