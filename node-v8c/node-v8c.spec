@@ -22,12 +22,8 @@
 ##
 
 #   package version
-%define       V_snap_base  10.0.0
-%define       V_snap_type  v8-canary
-%define       V_snap_date  20180306
-%define       V_snap_hash  870146ff63
-%define       V_opkg       %{V_snap_base}.%{V_snap_date}
-%define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
+%define       V_base     10.0.0
+%define       V_snap     20180409
 
 #   package information
 Name:         node-v8c
@@ -39,15 +35,15 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      MIT/BSD
-Version:      %{V_opkg}
-Release:      20180308
+Version:      %{V_base}.%{V_snap}
+Release:      20180409
 
 #   package options
 %option       with_icu   yes
 %option       with_node  no
 
 #   list of sources
-Source0:      https://nodejs.org/download/%{V_snap_type}/v%{V_dist}/node-v%{V_dist}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/node-v8c/node-v8c-%{V_snap}.tar.xz
 Source1:      node.c
 Patch0:       node-v8c.patch
 
@@ -67,31 +63,21 @@ Provides:     node = %{version}
 %description
     Node.js (V10, V8-Canary) provides an easy way to build scalable
     network servers in JavaScript. It is an event-driven I/O environment
-    based on Google V8 JavaScript virtual machine version 6.7.15. This
+    based on Google V8 JavaScript virtual machine version 6.7.241. This
     is the V8-Canary flavor of Node.js which always closely tracks the
     latest version of the V8 JavaScript virtual machine. It exists
     for testing purposes only and should not be used in production
     environments.
 
 %track
-    prog node-v8c:base = {
-        version   = %{V_snap_base}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v(\d+\.\d+\.\d+)-%{V_snap_type}\d{8}[\da-f]{10}/
-    }
-    prog node-v8c:date = {
-        version   = %{V_snap_date}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v\d+\.\d+\.\d+-%{V_snap_type}(\d{8})[\da-f]{10}/
-    }
-    prog node-v8c:hash = {
-        version   = %{V_snap_hash}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v\d+\.\d+\.\d+-%{V_snap_type}\d{8}([\da-f]{10})/
+    prog node-v8c = {
+        version   = %{V_snap}
+        url       = http://download.openpkg.org/components/versioned/node-v8c/
+        regex     = node-v8c-(__VER__)\.tar\.xz
     }
 
 %prep
-    %setup -q -n node-v%{V_dist}
+    %setup -q -n node-v8c
     %patch -p0
 
 %build

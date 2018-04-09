@@ -1,7 +1,7 @@
 Index: common.gypi
---- common.gypi.orig	2018-01-26 21:25:10.000000000 +0100
-+++ common.gypi	2018-01-27 09:50:03.886893000 +0100
-@@ -135,7 +135,7 @@
+--- common.gypi.orig	2018-04-09 20:42:39.000000000 +0200
++++ common.gypi	2018-04-09 20:46:19.489821000 +0200
+@@ -139,7 +139,7 @@
          'variables': {
            'v8_enable_handle_zapping': 0,
          },
@@ -10,7 +10,7 @@ Index: common.gypi
          'conditions': [
            ['target_arch=="x64"', {
              'msvs_configuration_platform': 'x64',
-@@ -292,7 +292,7 @@
+@@ -296,7 +296,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android aix cloudabi"', {
@@ -19,7 +19,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++1y' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -383,10 +383,7 @@
+@@ -388,10 +388,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -32,8 +32,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2018-01-26 21:25:13.000000000 +0100
-+++ deps/uv/common.gypi	2018-01-27 09:50:03.887150000 +0100
+--- deps/uv/common.gypi.orig	2018-04-09 20:42:36.000000000 +0200
++++ deps/uv/common.gypi	2018-04-09 20:46:19.489981000 +0200
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,9 +44,9 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2018-01-26 21:25:13.000000000 +0100
-+++ deps/uv/uv.gyp	2018-01-27 09:50:03.887418000 +0100
-@@ -168,7 +168,7 @@
+--- deps/uv/uv.gyp.orig	2018-04-09 20:42:36.000000000 +0200
++++ deps/uv/uv.gyp	2018-04-09 20:46:19.490133000 +0200
+@@ -173,7 +173,7 @@
              'src/unix/udp.c',
            ],
            'link_settings': {
@@ -56,9 +56,9 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/gypfiles/toolchain.gypi
---- deps/v8/gypfiles/toolchain.gypi.orig	2018-01-26 21:25:13.000000000 +0100
-+++ deps/v8/gypfiles/toolchain.gypi	2018-01-27 09:50:03.887865000 +0100
-@@ -1080,12 +1080,6 @@
+--- deps/v8/gypfiles/toolchain.gypi.orig	2018-04-09 20:42:39.000000000 +0200
++++ deps/v8/gypfiles/toolchain.gypi	2018-04-09 20:46:19.490441000 +0200
+@@ -1110,12 +1110,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
        }],
@@ -71,7 +71,7 @@ Index: deps/v8/gypfiles/toolchain.gypi
        ['OS=="aix"', {
          'defines': [
            # Support for malloc(0)
-@@ -1195,8 +1189,8 @@
+@@ -1225,8 +1219,8 @@
                # Don't use -O3 with sanitizers.
                ['asan==0 and msan==0 and lsan==0 \
                  and tsan==0 and ubsan==0 and ubsan_vptr==0', {
@@ -82,7 +82,7 @@ Index: deps/v8/gypfiles/toolchain.gypi
                  }, {
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
-@@ -1313,8 +1307,8 @@
+@@ -1343,8 +1337,8 @@
                # Don't use -O3 with sanitizers.
                ['asan==0 and msan==0 and lsan==0 \
                  and tsan==0 and ubsan==0 and ubsan_vptr==0', {
@@ -94,8 +94,8 @@ Index: deps/v8/gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2018-01-26 21:25:14.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2018-01-27 09:50:03.888087000 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2018-04-09 20:42:36.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2018-04-09 20:46:19.490592000 +0200
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -105,8 +105,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/log-utils.cc
---- deps/v8/src/log-utils.cc.orig	2018-01-26 21:25:14.000000000 +0100
-+++ deps/v8/src/log-utils.cc	2018-01-27 09:50:03.888412000 +0100
+--- deps/v8/src/log-utils.cc.orig	2018-04-09 20:42:37.000000000 +0200
++++ deps/v8/src/log-utils.cc	2018-04-09 20:46:19.490815000 +0200
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -118,8 +118,8 @@ Index: deps/v8/src/log-utils.cc
  
  #include "src/assert-scope.h"
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2018-01-26 21:25:15.000000000 +0100
-+++ deps/v8/src/wasm/wasm-result.cc	2018-01-27 09:50:03.888987000 +0100
+--- deps/v8/src/wasm/wasm-result.cc.orig	2018-04-09 20:42:37.000000000 +0200
++++ deps/v8/src/wasm/wasm-result.cc	2018-04-09 20:46:19.490953000 +0200
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -130,9 +130,9 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/factory.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2018-01-26 21:25:21.000000000 +0100
-+++ lib/dns.js	2018-01-27 09:50:03.889252000 +0100
-@@ -184,6 +184,10 @@
+--- lib/dns.js.orig	2018-04-09 20:42:38.000000000 +0200
++++ lib/dns.js	2018-04-09 20:46:19.491114000 +0200
+@@ -136,6 +136,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
  
@@ -142,11 +142,11 @@ Index: lib/dns.js
 +
    var err = cares.getaddrinfo(req, hostname, family, hints, verbatim);
    if (err) {
-     process.nextTick(callback, errnoException(err, 'getaddrinfo', hostname));
-Index: lib/module.js
---- lib/module.js.orig	2018-01-26 21:25:21.000000000 +0100
-+++ lib/module.js	2018-01-27 09:50:03.889528000 +0100
-@@ -723,7 +723,10 @@
+     process.nextTick(callback, dnsException(err, 'getaddrinfo', hostname));
+Index: lib/internal/modules/cjs/loader.js
+--- lib/internal/modules/cjs/loader.js.orig	2018-04-09 20:42:38.000000000 +0200
++++ lib/internal/modules/cjs/loader.js	2018-04-09 20:46:19.492626000 +0200
+@@ -743,7 +743,10 @@
    } else {
      prefixDir = path.resolve(process.execPath, '..', '..');
    }
@@ -159,10 +159,10 @@ Index: lib/module.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2018-01-26 21:25:22.000000000 +0100
-+++ src/inspector_socket_server.cc	2018-01-27 09:50:03.889850000 +0100
-@@ -35,7 +35,7 @@
- 
+--- src/inspector_socket_server.cc.orig	2018-04-09 20:42:38.000000000 +0200
++++ src/inspector_socket_server.cc	2018-04-09 20:46:19.491353000 +0200
+@@ -19,7 +19,7 @@
+                             bool include_protocol);
  namespace {
  
 -static const uint8_t PROTOCOL_JSON[] = {
@@ -171,8 +171,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2018-01-26 21:25:22.000000000 +0100
-+++ src/node_constants.cc	2018-01-27 09:50:03.890176000 +0100
+--- src/node_constants.cc.orig	2018-04-09 20:42:38.000000000 +0200
++++ src/node_constants.cc	2018-04-09 20:46:19.491591000 +0200
 @@ -35,10 +35,10 @@
  #include <limits>
  
@@ -188,8 +188,8 @@ Index: src/node_constants.cc
  #endif
  
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2018-01-26 21:25:22.000000000 +0100
-+++ src/node_crypto.h	2018-01-27 09:50:03.890452000 +0100
+--- src/node_crypto.h.orig	2018-04-09 20:42:38.000000000 +0200
++++ src/node_crypto.h	2018-04-09 20:46:19.491797000 +0200
 @@ -36,20 +36,20 @@
  
  #include "v8.h"
@@ -224,9 +224,9 @@ Index: src/node_crypto.h
  #if !defined(OPENSSL_NO_TLSEXT) && defined(SSL_CTX_set_tlsext_status_cb)
  # define NODE__HAVE_TLSEXT_STATUS_CB
 Index: src/node_internals.h
---- src/node_internals.h.orig	2018-01-26 21:25:22.000000000 +0100
-+++ src/node_internals.h	2018-01-27 09:50:03.890720000 +0100
-@@ -260,6 +260,7 @@
+--- src/node_internals.h.orig	2018-04-09 20:42:38.000000000 +0200
++++ src/node_internals.h	2018-04-09 20:46:19.491992000 +0200
+@@ -275,6 +275,7 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
  
@@ -235,8 +235,8 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  #else
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2018-01-26 21:25:22.000000000 +0100
-+++ src/tls_wrap.h	2018-01-27 09:50:03.890902000 +0100
+--- src/tls_wrap.h.orig	2018-04-09 20:42:39.000000000 +0200
++++ src/tls_wrap.h	2018-04-09 20:46:19.492117000 +0200
 @@ -33,7 +33,7 @@
  #include "util.h"
  #include "v8.h"
@@ -247,9 +247,9 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/util.h
---- src/util.h.orig	2018-01-26 21:25:22.000000000 +0100
-+++ src/util.h	2018-01-27 09:50:03.891133000 +0100
-@@ -84,9 +84,11 @@
+--- src/util.h.orig	2018-04-09 20:42:38.000000000 +0200
++++ src/util.h	2018-04-09 20:46:19.492285000 +0200
+@@ -86,9 +86,11 @@
  
  template <typename T> using remove_reference = std::remove_reference<T>;
  
@@ -261,7 +261,7 @@ Index: src/util.h
  #define DISALLOW_COPY_AND_ASSIGN(TypeName)                                    \
    void operator=(const TypeName&) = delete;                                   \
    void operator=(TypeName&&) = delete;                                        \
-@@ -124,13 +126,20 @@
+@@ -126,13 +128,20 @@
      }                                                                         \
    } while (0)
  
@@ -283,8 +283,8 @@ Index: src/util.h
  
  #define ASSIGN_OR_RETURN_UNWRAP(ptr, obj, ...)                                \
 Index: tools/install.py
---- tools/install.py.orig	2018-01-26 21:25:24.000000000 +0100
-+++ tools/install.py	2018-01-27 09:50:03.891354000 +0100
+--- tools/install.py.orig	2018-04-09 20:42:38.000000000 +0200
++++ tools/install.py	2018-04-09 20:46:19.492434000 +0200
 @@ -149,10 +149,7 @@
    action(['deps/v8/tools/lldbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
