@@ -49,7 +49,7 @@
 %define       V_file_sharedir            1.03
 %define       V_cpan                     2.16
 %define       V_cpan_wait                0.27-2
-%define       V_version                  0.9919
+%define       V_version                  0.9920
 %define       V_devel_checklib           1.11
 
 #   package information
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20180408
+Release:      20180409
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
