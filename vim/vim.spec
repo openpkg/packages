@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  1688
+%define       V_pl  1695
 
 #   package information
 Name:         vim
@@ -1742,6 +1742,13 @@ Patch1785:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1685
 Patch1786:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1686
 Patch1787:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1687
 Patch1788:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1688
+Patch1789:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1689
+Patch1790:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1690
+Patch1791:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1691
+Patch1792:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1692
+Patch1793:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1693
+Patch1794:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1694
+Patch1795:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1695
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
