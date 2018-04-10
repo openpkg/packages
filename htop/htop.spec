@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      2.1.0
-Release:      20180205
+Version:      2.2.0
+Release:      20180410
 
 #   list of sources
 Source0:      http://hisham.hm/htop/releases/%{version}/htop-%{version}.tar.gz
