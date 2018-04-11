@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_tiedot_base  3.3
-%define       V_tiedot_snap  20180105
+%define       V_tiedot_snap  20180411
 
 #   package information
 Name:         tiedot
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_tiedot_base}.%{V_tiedot_snap}
-Release:      20180105
+Release:      20180411
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tiedot/tiedot-%{V_tiedot_snap}.tar.xz
