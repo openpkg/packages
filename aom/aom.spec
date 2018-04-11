@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog aom = {
-        version   = %{version}
+        version   = %{V_snap}
         url       = http://download.openpkg.org/components/versioned/aom/
         regex     = aom-(__VER__)\.tar\.xz
     }
