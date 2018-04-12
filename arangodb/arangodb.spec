@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     3.3.3
-%define       V_tarball  3.3.3
+%define       V_opkg     3.3.7
+%define       V_tarball  3.3.7
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180126
+Release:      20180412
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -48,7 +48,7 @@ Source5:      arangomkdb.sh
 Patch0:       arangodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc6, gcc6::with_cxx = yes, bison, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, bison, python
 PreReq:       OpenPKG, openpkg >= 20160101, x509
 BuildPreReq:  readline, ncurses, openssl-threads, libexecinfo, boost
 PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
@@ -108,7 +108,7 @@ PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
     cflags="$cflags %{l_cppflags openssl-threads .}"
     cflags="$cflags $lflags"
     cflags="$cflags %{l_ldflags openssl-threads .}"
-    cxxflags="-std=gnu++14 -Wno-sign-compare"
+    cxxflags="-std=gnu++17 -Wno-sign-compare"
     cxxflags="$cxxflags -D_GLIBCXX_USE_C99"
     cxxflags="$cxxflags %{l_cxxflags -O}"
     cxxflags="$cxxflags $iflags"
@@ -117,10 +117,10 @@ PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
     cxxflags="$cxxflags %{l_ldflags openssl-threads .}"
     mkdir tool
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/gcc6 $cflags \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/gcc $cflags \${1+\"\$@\"}"
     ) >tool/cc
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/g++6 $cxxflags \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/g++ $cxxflags \${1+\"\$@\"}"
     ) >tool/c++
     chmod a+x tool/*
     PATH=`pwd`/tool:$PATH

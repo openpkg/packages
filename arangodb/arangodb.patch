@@ -1,6 +1,6 @@
 Index: 3rdParty/V8/CMakeLists.txt
---- 3rdParty/V8/CMakeLists.txt.orig	2017-12-14 14:48:16.000000000 +0100
-+++ 3rdParty/V8/CMakeLists.txt	2017-12-21 18:50:03.778361000 +0100
+--- 3rdParty/V8/CMakeLists.txt.orig	2018-04-11 17:16:11.000000000 +0200
++++ 3rdParty/V8/CMakeLists.txt	2018-04-12 07:38:43.021175000 +0200
 @@ -226,7 +226,7 @@
    list(APPEND V8_GYP_ARGS --format ninja)
    list(APPEND V8_GYP_ARGS -S.${V8_TARGET_ARCH})
@@ -38,8 +38,8 @@ Index: 3rdParty/V8/CMakeLists.txt
    set(ICU_LIBS
      "icui18n;icuuc"
 Index: 3rdParty/V8/v5.7.492.77/src/base/platform/platform-freebsd.cc
---- 3rdParty/V8/v5.7.492.77/src/base/platform/platform-freebsd.cc.orig	2017-12-14 14:48:16.000000000 +0100
-+++ 3rdParty/V8/v5.7.492.77/src/base/platform/platform-freebsd.cc	2017-12-21 18:50:03.778554000 +0100
+--- 3rdParty/V8/v5.7.492.77/src/base/platform/platform-freebsd.cc.orig	2018-04-11 17:16:11.000000000 +0200
++++ 3rdParty/V8/v5.7.492.77/src/base/platform/platform-freebsd.cc	2018-04-12 07:38:43.021354000 +0200
 @@ -8,6 +8,7 @@
  #include <pthread.h>
  #include <semaphore.h>
@@ -49,8 +49,8 @@ Index: 3rdParty/V8/v5.7.492.77/src/base/platform/platform-freebsd.cc
  #include <sys/resource.h>
  #include <sys/time.h>
 Index: 3rdParty/V8/v5.7.492.77/src/base/platform/platform-posix.cc
---- 3rdParty/V8/v5.7.492.77/src/base/platform/platform-posix.cc.orig	2017-12-14 14:48:16.000000000 +0100
-+++ 3rdParty/V8/v5.7.492.77/src/base/platform/platform-posix.cc	2017-12-21 18:50:03.778775000 +0100
+--- 3rdParty/V8/v5.7.492.77/src/base/platform/platform-posix.cc.orig	2018-04-11 17:16:11.000000000 +0200
++++ 3rdParty/V8/v5.7.492.77/src/base/platform/platform-posix.cc	2018-04-12 07:38:43.021566000 +0200
 @@ -26,6 +26,9 @@
      defined(__NetBSD__) || defined(__OpenBSD__)
  #include <sys/sysctl.h>  // NOLINT, for sysctl
@@ -70,8 +70,8 @@ Index: 3rdParty/V8/v5.7.492.77/src/base/platform/platform-posix.cc
  #include "src/base/lazy-instance.h"
  #include "src/base/macros.h"
 Index: 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.cc
---- 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.cc.orig	2017-12-14 14:48:16.000000000 +0100
-+++ 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.cc	2017-12-21 18:50:03.778924000 +0100
+--- 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.cc.orig	2018-04-11 17:16:11.000000000 +0200
++++ 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.cc	2018-04-12 07:38:43.021712000 +0200
 @@ -11,6 +11,8 @@
  
  #include "src/base/platform/platform.h"
@@ -82,8 +82,8 @@ Index: 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.cc
  namespace internal {
  namespace wasm {
 Index: 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.h
---- 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.h.orig	2017-12-14 14:48:16.000000000 +0100
-+++ 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.h	2017-12-21 18:50:03.779045000 +0100
+--- 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.h.orig	2018-04-11 17:16:11.000000000 +0200
++++ 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.h	2018-04-12 07:38:43.021836000 +0200
 @@ -6,6 +6,7 @@
  #define V8_WASM_RESULT_H_
  
@@ -93,8 +93,8 @@ Index: 3rdParty/V8/v5.7.492.77/src/wasm/wasm-result.h
  #include "src/base/compiler-specific.h"
  
 Index: 3rdParty/rocksdb/v5.6.X/Makefile
---- 3rdParty/rocksdb/v5.6.X/Makefile.orig	2017-12-14 14:48:16.000000000 +0100
-+++ 3rdParty/rocksdb/v5.6.X/Makefile	2017-12-21 18:50:03.779376000 +0100
+--- 3rdParty/rocksdb/v5.6.X/Makefile.orig	2018-04-11 17:16:11.000000000 +0200
++++ 3rdParty/rocksdb/v5.6.X/Makefile	2018-04-12 07:38:43.022213000 +0200
 @@ -155,15 +155,8 @@
  $(foreach path, $(missing_make_config_paths), \
  	$(warning Warning: $(path) dont exist))
@@ -121,8 +121,8 @@ Index: 3rdParty/rocksdb/v5.6.X/Makefile
  static_lib: $(LIBRARY)
  
 Index: 3rdParty/rocksdb/v5.6.X/port/port_posix.h
---- 3rdParty/rocksdb/v5.6.X/port/port_posix.h.orig	2017-12-14 14:48:16.000000000 +0100
-+++ 3rdParty/rocksdb/v5.6.X/port/port_posix.h	2017-12-21 18:50:03.779528000 +0100
+--- 3rdParty/rocksdb/v5.6.X/port/port_posix.h.orig	2018-04-11 17:16:11.000000000 +0200
++++ 3rdParty/rocksdb/v5.6.X/port/port_posix.h	2018-04-12 07:38:43.022410000 +0200
 @@ -30,7 +30,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
@@ -142,8 +142,8 @@ Index: 3rdParty/rocksdb/v5.6.X/port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: 3rdParty/rocksdb/v5.6.X/tools/ldb_cmd.cc
---- 3rdParty/rocksdb/v5.6.X/tools/ldb_cmd.cc.orig	2017-12-14 14:48:16.000000000 +0100
-+++ 3rdParty/rocksdb/v5.6.X/tools/ldb_cmd.cc	2017-12-21 18:50:03.779973000 +0100
+--- 3rdParty/rocksdb/v5.6.X/tools/ldb_cmd.cc.orig	2018-04-11 17:16:11.000000000 +0200
++++ 3rdParty/rocksdb/v5.6.X/tools/ldb_cmd.cc	2018-04-12 07:38:43.022867000 +0200
 @@ -465,7 +465,7 @@
        option_map_.find(option);
    if (itr != option_map_.end()) {
@@ -172,9 +172,9 @@ Index: 3rdParty/rocksdb/v5.6.X/tools/ldb_cmd.cc
  #else
        max_keys_scanned_ = std::stoi(itr->second);
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2017-12-14 14:48:16.000000000 +0100
-+++ CMakeLists.txt	2017-12-21 19:08:33.276182000 +0100
-@@ -370,7 +370,7 @@
+--- CMakeLists.txt.orig	2018-04-11 17:16:11.000000000 +0200
++++ CMakeLists.txt	2018-04-12 07:38:43.023131000 +0200
+@@ -377,7 +377,7 @@
  endif ()
  
  if (CMAKE_COMPILER_IS_CLANG)
@@ -183,20 +183,7 @@ Index: CMakeLists.txt
      set(BASE_CXX_FLAGS "${BASE_CXX_FLAGS} -stdlib=libc++")
      add_definitions("-Wno-deprecated-declarations")
    else ()
-@@ -505,7 +505,11 @@
-   if (MSVC)
-     set(BT_LIBS "Dbghelp" CACHE path "Debug Helper libraries")
-   else ()
--    set(BT_LIBS "" CACHE path "Debug Helper libraries")
-+    if (FREEBSD)
-+      set(BT_LIBS execinfo)
-+    else ()
-+      set(BT_LIBS "" CACHE path "Debug Helper libraries")
-+    endif ()
-   endif ()
- 
-   add_definitions("-DARANGODB_ENABLE_BACKTRACE=1")
-@@ -580,9 +584,10 @@
+@@ -594,9 +594,10 @@
  ################################################################################
  
  if (NOT WINDOWS)
@@ -210,7 +197,7 @@ Index: CMakeLists.txt
      set(SYS_LIBS ${SYS_LIBS} rt)
    endif ()
  endif ()
-@@ -649,19 +654,17 @@
+@@ -663,19 +664,17 @@
      message(STATUS "Compiler type GNU: ${CMAKE_CXX_COMPILER}")
    endif ()
  
@@ -236,7 +223,7 @@ Index: CMakeLists.txt
  
  elseif (CMAKE_COMPILER_IS_CLANG)
    if (VERBOSE)
-@@ -982,6 +985,11 @@
+@@ -996,6 +995,11 @@
  ## SUB-PROJECTS
  ################################################################################
  
@@ -249,8 +236,8 @@ Index: CMakeLists.txt
    ${BT_LIBS}
    ${ZLIB_LIBS}
 Index: arangod/Agency/Store.cpp
---- arangod/Agency/Store.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/Agency/Store.cpp	2017-12-21 18:50:03.780399000 +0100
+--- arangod/Agency/Store.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/Agency/Store.cpp	2018-04-12 07:38:43.023337000 +0200
 @@ -603,7 +603,7 @@
        auto ts = std::chrono::duration_cast<std::chrono::seconds>(
                      i.first.time_since_epoch())
@@ -261,8 +248,8 @@ Index: arangod/Agency/Store.cpp
    }
    {
 Index: arangod/Aql/Condition.cpp
---- arangod/Aql/Condition.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/Aql/Condition.cpp	2017-12-21 18:50:03.780646000 +0100
+--- arangod/Aql/Condition.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/Aql/Condition.cpp	2018-04-12 07:38:43.023633000 +0200
 @@ -34,6 +34,8 @@
  #include "Logger/Logger.h"
  #include "Transaction/Methods.h"
@@ -273,8 +260,8 @@ Index: arangod/Aql/Condition.cpp
  // turn off warnings about too long type name for debug symbols blabla in MSVC
  // only...
 Index: arangod/Aql/Expression.cpp
---- arangod/Aql/Expression.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/Aql/Expression.cpp	2017-12-21 18:50:03.780894000 +0100
+--- arangod/Aql/Expression.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/Aql/Expression.cpp	2018-04-12 07:38:43.023920000 +0200
 @@ -635,7 +635,7 @@
  
        try {
@@ -285,9 +272,9 @@ Index: arangod/Aql/Expression.cpp
        } catch (...) {
          // no number found.
 Index: arangod/Aql/Functions.cpp
---- arangod/Aql/Functions.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/Aql/Functions.cpp	2017-12-21 18:50:03.781345000 +0100
-@@ -194,10 +194,10 @@
+--- arangod/Aql/Functions.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/Aql/Functions.cpp	2018-04-12 07:38:43.024426000 +0200
+@@ -193,10 +193,10 @@
          isValid = true;
          return 0.0;
        }
@@ -302,7 +289,7 @@ Index: arangod/Aql/Functions.cpp
          if (c != ' ' && c != '\t' && c != '\r' && c != '\n' && c != '\f') {
            isValid = false;
            return 0.0;
-@@ -2814,7 +2814,7 @@
+@@ -2812,7 +2812,7 @@
    AqlValue value = ExtractFunctionParameterValue(trx, parameters, 0);
    
    double input = value.toDouble(trx);
@@ -311,7 +298,7 @@ Index: arangod/Aql/Functions.cpp
  }
  
  /// @brief function LOG10
-@@ -2850,7 +2850,7 @@
+@@ -2848,7 +2848,7 @@
    AqlValue value = ExtractFunctionParameterValue(trx, parameters, 0);
    
    double input = value.toDouble(trx);
@@ -321,8 +308,8 @@ Index: arangod/Aql/Functions.cpp
  
  /// @brief function SIN
 Index: arangod/Aql/SortNode.cpp
---- arangod/Aql/SortNode.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/Aql/SortNode.cpp	2017-12-21 18:50:03.781471000 +0100
+--- arangod/Aql/SortNode.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/Aql/SortNode.cpp	2018-04-12 07:38:43.024549000 +0200
 @@ -196,5 +196,5 @@
    if (nrItems <= 3.0) {
      return depCost + nrItems;
@@ -331,8 +318,8 @@ Index: arangod/Aql/SortNode.cpp
 +  return depCost + nrItems * log2(static_cast<double>(nrItems));
  }
 Index: arangod/Indexes/Index.cpp
---- arangod/Indexes/Index.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/Indexes/Index.cpp	2017-12-21 18:50:03.781657000 +0100
+--- arangod/Indexes/Index.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/Indexes/Index.cpp	2018-04-12 07:38:43.024755000 +0200
 @@ -574,7 +574,7 @@
    // by default, no sort conditions are supported
    coveredAttributes = 0;
@@ -343,20 +330,20 @@ Index: arangod/Indexes/Index.cpp
      estimatedCost = 0.0;
    }
 Index: arangod/RestHandler/RestAuthHandler.cpp
---- arangod/RestHandler/RestAuthHandler.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/RestHandler/RestAuthHandler.cpp	2017-12-21 18:50:03.781779000 +0100
-@@ -59,7 +59,7 @@
+--- arangod/RestHandler/RestAuthHandler.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/RestHandler/RestAuthHandler.cpp	2018-04-12 07:38:43.024883000 +0200
+@@ -54,7 +54,7 @@
      VPackObjectBuilder p(&bodyBuilder);
      bodyBuilder.add("preferred_username", VPackValue(username));
      bodyBuilder.add("iss", VPackValue("arangodb"));
 -    bodyBuilder.add("exp", VPackValue(exp.count()));
 +    bodyBuilder.add("exp", VPackValue((int64_t)exp.count()));
    }
-   return authentication->authInfo()->generateJwt(bodyBuilder);
- }
+   AuthenticationFeature* af = AuthenticationFeature::instance();
+   TRI_ASSERT(af != nullptr);
 Index: arangod/RocksDBEngine/RocksDBThrottle.cpp
---- arangod/RocksDBEngine/RocksDBThrottle.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/RocksDBEngine/RocksDBThrottle.cpp	2017-12-21 18:50:03.781935000 +0100
+--- arangod/RocksDBEngine/RocksDBThrottle.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/RocksDBEngine/RocksDBThrottle.cpp	2018-04-12 07:38:43.025056000 +0200
 @@ -509,7 +509,7 @@
  /// @brief Adjust the active thread's priority to match the work
  ///  it is performing.  The routine is called HEAVILY.
@@ -367,8 +354,8 @@ Index: arangod/RocksDBEngine/RocksDBThrottle.cpp
    if (!gThreadPriority._baseSet) {
      pid_t tid;
 Index: arangod/Scheduler/ListenTask.cpp
---- arangod/Scheduler/ListenTask.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ arangod/Scheduler/ListenTask.cpp	2017-12-21 18:50:03.782056000 +0100
+--- arangod/Scheduler/ListenTask.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ arangod/Scheduler/ListenTask.cpp	2018-04-12 07:38:43.025181000 +0200
 @@ -22,6 +22,11 @@
  /// @author Achim Brandt
  ////////////////////////////////////////////////////////////////////////////////
@@ -382,8 +369,8 @@ Index: arangod/Scheduler/ListenTask.cpp
  
  #include "Basics/MutexLocker.h"
 Index: etc/arangodb3/arango-dfdb.conf.in
---- etc/arangodb3/arango-dfdb.conf.in.orig	2017-12-14 14:48:16.000000000 +0100
-+++ etc/arangodb3/arango-dfdb.conf.in	2017-12-21 18:50:03.782176000 +0100
+--- etc/arangodb3/arango-dfdb.conf.in.orig	2018-04-11 17:16:11.000000000 +0200
++++ etc/arangodb3/arango-dfdb.conf.in	2018-04-12 07:38:43.025304000 +0200
 @@ -3,7 +3,7 @@
  [database]
  auto-upgrade = false
@@ -403,8 +390,8 @@ Index: etc/arangodb3/arango-dfdb.conf.in
  v8-contexts = 1
  
 Index: etc/arangodb3/arangod.conf.in
---- etc/arangodb3/arangod.conf.in.orig	2017-12-14 14:48:16.000000000 +0100
-+++ etc/arangodb3/arangod.conf.in	2017-12-21 18:50:03.782292000 +0100
+--- etc/arangodb3/arangod.conf.in.orig	2018-04-11 17:16:11.000000000 +0200
++++ etc/arangodb3/arangod.conf.in	2018-04-12 07:38:43.025424000 +0200
 @@ -5,7 +5,7 @@
  # 
  
@@ -432,9 +419,28 @@ Index: etc/arangodb3/arangod.conf.in
  
  [cluster]
  
+Index: lib/Basics/ArangoGlobalContext.cpp
+--- lib/Basics/ArangoGlobalContext.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/Basics/ArangoGlobalContext.cpp	2018-04-12 07:53:29.081762000 +0200
+@@ -143,6 +143,7 @@
+ #ifndef _WIN32
+ #ifndef __APPLE__
+ #ifndef __GLIBC__
++#ifndef __FreeBSD__
+   // Increase default stack size for libmusl:
+   pthread_attr_t a;
+   memset(&a, 0, sizeof(pthread_attr_t));
+@@ -152,6 +153,7 @@
+ #endif
+ #endif
+ #endif
++#endif
+ 
+ 
+   // allow failing memory allocations for the global context thread (i.e. main program thread)
 Index: lib/Basics/Endian.h
---- lib/Basics/Endian.h.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/Basics/Endian.h	2017-12-21 18:50:03.782476000 +0100
+--- lib/Basics/Endian.h.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/Basics/Endian.h	2018-04-12 07:38:43.025614000 +0200
 @@ -33,6 +33,8 @@
  #elif _WIN32
  #elif __linux__
@@ -553,8 +559,8 @@ Index: lib/Basics/Endian.h
  #elif _WIN32
    if(!isLittleEndian()){
 Index: lib/Basics/asio-helper.h
---- lib/Basics/asio-helper.h.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/Basics/asio-helper.h	2017-12-21 18:50:03.782586000 +0100
+--- lib/Basics/asio-helper.h.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/Basics/asio-helper.h	2018-04-12 07:38:43.025727000 +0200
 @@ -42,6 +42,7 @@
    const boost::system::error_category& unused4
      = boost::asio::error::misc_category;
@@ -572,8 +578,8 @@ Index: lib/Basics/asio-helper.h
  }
  #endif
 Index: lib/Basics/operating-system.h
---- lib/Basics/operating-system.h.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/Basics/operating-system.h	2017-12-21 18:50:03.782750000 +0100
+--- lib/Basics/operating-system.h.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/Basics/operating-system.h	2018-04-12 07:38:43.025894000 +0200
 @@ -440,6 +440,7 @@
  
  #define TRI_GCC_THREAD_LOCAL_STORAGE 1
@@ -583,8 +589,8 @@ Index: lib/Basics/operating-system.h
  #define ARANGODB_HAVE_DOMAIN_SOCKETS 1
  #define TRI_HAVE_POSIX_MMAP 1
 Index: lib/Basics/process-utils.cpp
---- lib/Basics/process-utils.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/Basics/process-utils.cpp	2017-12-21 18:50:03.782991000 +0100
+--- lib/Basics/process-utils.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/Basics/process-utils.cpp	2018-04-12 07:38:43.026138000 +0200
 @@ -23,7 +23,7 @@
  
  #include "process-utils.h"
@@ -620,8 +626,8 @@ Index: lib/Basics/process-utils.cpp
  static uint64_t GetPhysicalMemory() {
    int mib[2];
 Index: lib/Basics/socket-utils.h
---- lib/Basics/socket-utils.h.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/Basics/socket-utils.h	2017-12-21 18:50:03.783115000 +0100
+--- lib/Basics/socket-utils.h.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/Basics/socket-utils.h	2018-04-12 07:38:43.026265000 +0200
 @@ -26,6 +26,11 @@
  
  #include "Basics/Common.h"
@@ -635,8 +641,8 @@ Index: lib/Basics/socket-utils.h
  #include <WinSock2.h>
  #include <WS2tcpip.h>
 Index: lib/Endpoint/EndpointIp.cpp
---- lib/Endpoint/EndpointIp.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/Endpoint/EndpointIp.cpp	2017-12-21 18:50:03.783280000 +0100
+--- lib/Endpoint/EndpointIp.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/Endpoint/EndpointIp.cpp	2018-04-12 07:38:43.026438000 +0200
 @@ -29,6 +29,10 @@
  
  #include "Endpoint/Endpoint.h"
@@ -649,21 +655,21 @@ Index: lib/Endpoint/EndpointIp.cpp
  using namespace arangodb::basics;
  
 Index: lib/Logger/LogAppenderSyslog.cpp
---- lib/Logger/LogAppenderSyslog.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/Logger/LogAppenderSyslog.cpp	2017-12-21 18:50:03.783393000 +0100
-@@ -64,7 +64,7 @@
+--- lib/Logger/LogAppenderSyslog.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/Logger/LogAppenderSyslog.cpp	2018-04-12 07:38:43.026553000 +0200
+@@ -62,7 +62,7 @@
    if ('0' <= facility[0] && facility[0] <= '9') {
      value = StringUtils::int32(facility);
    } else {
--    CODE* ptr = reinterpret_cast<CODE*>(TRI_facilitynames);
-+    CODE* ptr = static_cast<CODE*>((CODE *)TRI_facilitynames);
+-    CODE* ptr = reinterpret_cast<CODE*>(facilitynames);
++    CODE* ptr = static_cast<CODE*>((CODE *)facilitynames);
  
      while (ptr->c_name != 0) {
        if (strcmp(ptr->c_name, facility.c_str()) == 0) {
 Index: lib/SimpleHttpClient/SimpleHttpClient.cpp
---- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2017-12-14 14:48:16.000000000 +0100
-+++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2017-12-21 18:50:03.783572000 +0100
-@@ -796,7 +796,7 @@
+--- lib/SimpleHttpClient/SimpleHttpClient.cpp.orig	2018-04-11 17:16:11.000000000 +0200
++++ lib/SimpleHttpClient/SimpleHttpClient.cpp	2018-04-12 07:38:43.026735000 +0200
+@@ -818,7 +818,7 @@
    uint32_t contentLength;
  
    try {
