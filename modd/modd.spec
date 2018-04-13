@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_modd_base 0.5
-%define       V_modd_snap 20180103
+%define       V_modd_base 0.6
+%define       V_modd_snap 20180413
 
 #   package information
 Name:         modd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_modd_base}.%{V_modd_snap}
-Release:      20180103
+Release:      20180413
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/modd/modd-%{V_modd_snap}.tar.xz
