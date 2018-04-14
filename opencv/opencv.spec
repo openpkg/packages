@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20180226
+Release:      20180414
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{V_dist}.tar.gz
@@ -98,6 +98,15 @@ Provides:     OPENCV
         -DINSTALL_C_EXAMPLES=OFF \
         -DOPENCV_WARNINGS_ARE_ERRORS=OFF \
         -DENABLE_PRECOMPILED_HEADERS=OFF \
+        -DZLIB_INCLUDE_DIRS="%{l_prefix}/include" \
+        -DZLIB_LIBRARY="%{l_prefix}/lib/libz.a" \
+        -DJPEG_INCLUDE_DIRS="%{l_prefix}/include" \
+        -DJPEG_LIBRARY="%{l_prefix}/lib/libjpeg.a" \
+        -DTIFF_INCLUDE_DIRS="%{l_prefix}/include/tiff" \
+        -DTIFF_LIBRARY="%{l_prefix}/lib/libtiff.a" \
+        -DPNG_INCLUDE_DIRS="%{l_prefix}/include" \
+        -DPNG_LIBRARY="%{l_prefix}/lib/libpng.a" \
+        -DPYTHON2_EXECUTABLE="%{l_prefix}/bin/python" \
         -DWITH_LAPACK=OFF \
         -DWITH_JASPER=OFF \
         -DWITH_JPEG=ON \
