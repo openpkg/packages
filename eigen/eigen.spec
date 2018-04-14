@@ -42,7 +42,7 @@ Release:      20180415
 Source0:      http://bitbucket.org/eigen/eigen/get/%{V_base}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
