@@ -24,18 +24,18 @@
 #   package information
 Name:         jasper
 Summary:      JPEG 2000 Codec Library
-URL:          http://www.ece.uvic.ca/~mdadams/jasper/
+URL:          http://www.ece.uvic.ca/~frodo/jasper/
 Vendor:       Michael D. Adams
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      1.900.1
-Release:      20080101
+Version:      2.0.14
+Release:      20180414
 
 #   list of sources
-Source0:      http://www.ece.uvic.ca/~mdadams/jasper/software/jasper-%{version}.zip
+Source0:      http://www.ece.uvic.ca/~frodo/jasper/software/jasper-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
@@ -51,42 +51,36 @@ PreReq:       jpeg
 %track
     prog jasper = {
         version   = %{version}
-        url       = http://www.ece.uvic.ca/~mdadams/jasper/
-        regex     = jasper-(__VER__)\.zip
+        url       = http://www.ece.uvic.ca/~frodo/jasper/
+        regex     = jasper-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -T -c
-    ( cd ..
-      %{l_prefix}/bin/unzip -q -x %{SOURCE0}
-    ) || exit $?
-    %{l_shtool} subst \
-        -e 's;[ \t]*/usr/local/lib${libsuff};;g' \
-        -e 's;[ \t]*-I/usr/local/include;;g' \
-        -e 's;[ \t]*/usr/local/include/X11R[4-6];;g' \
-        -e 's;[ \t]*/usr/local/include/X11;;g' \
-        -e 's;[ \t]*/usr/local/include;;g' \
-        -e 's;[ \t]*-L/usr/local/lib;;g' \
-        -e 's;[ \t]*/usr/local/lib;;g' \
-        -e 's;[ \t]*/usr/local/X11[^/]*/include;;g' \
-        -e 's;[ \t]*/usr/local/x11r5/include;;g' \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
+    %setup -q
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --disable-opengl \
-        --disable-shared
+    cd build
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DJPEG_INCLUDE_DIR="%{l_prefix}/include" \
+        -DJPEG_LIBRARY="%{l_prefix}/lib/libjpeg.a" \
+        -DJAS_ENABLE_OPENGL=OFF \
+        -DJAS_ENABLE_SHARED=OFF \
+        -DJAS_ENABLE_DOC=OFF \
+        ..
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    (   cd build
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
