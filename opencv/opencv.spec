@@ -128,13 +128,15 @@ Provides:     OPENCV
         -DWITH_JPEG=ON \
         -DWITH_PNG=ON \
         -DWITH_TIFF=ON \
+        -DWITH_TBB=ON \
         -DWITH_FFMPEG=OFF \
         -DWITH_IPP=OFF \
         -DWITH_GTK=OFF \
         -DWITH_GSTREAMER=OFF \
-        -DWITH_TBB=ON \
         -DWITH_OPENEXR=OFF \
         -DWITH_PROTOBUF=OFF \
+        -DWITH_EIGEN=OFF \
+        -DBUILD_JAVA=OFF \
 %if "%{with_contrib}" == "yes"
         -DOPENCV_EXTRA_MODULES_PATH="`pwd`/../contrib" \
 %endif
