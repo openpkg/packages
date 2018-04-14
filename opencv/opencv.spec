@@ -32,14 +32,18 @@ URL:          http://opencv.org/
 Vendor:       Intel, Willow Garage, Advanced Micro Devices, OpenCV Foundation, Itseez
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20180414
+Release:      20180415
+
+#   package options
+%option       with_contrib  no
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{V_dist}.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/opencv/opencv-contrib-%{V_dist}.tar.gz
 Patch0:       opencv.patch
 
 #   build information
@@ -76,9 +80,20 @@ Provides:     OPENCV
 
 %prep
     %setup -q -n opencv-%{V_dist}
+%if "%{with_contrib}" == "yes"
+    %setup -q -n opencv-%{V_dist} -T -D -a 1
+%endif
     %patch -p0
 
 %build
+%if "%{with_contrib}" == "yes"
+    mkdir contrib
+    for module in \
+        bgsegm dpm fuzzy hfs img_hash line_descriptor optflow reg \
+        rgbd saliency tracking ximgproc xobjdetect xphoto; do
+        mv opencv_contrib-%{V_dist}/modules/$module contrib/
+    done
+%endif
     mkdir build
     cd build
     cmake \
@@ -116,9 +131,13 @@ Provides:     OPENCV
         -DWITH_FFMPEG=OFF \
         -DWITH_IPP=OFF \
         -DWITH_GTK=OFF \
+        -DWITH_GSTREAMER=OFF \
         -DWITH_TBB=ON \
         -DWITH_OPENEXR=OFF \
         -DWITH_PROTOBUF=OFF \
+%if "%{with_contrib}" == "yes"
+        -DOPENCV_EXTRA_MODULES_PATH="`pwd`/../contrib" \
+%endif
         ..
     %{l_make} %{l_mflags}
 
