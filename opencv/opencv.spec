@@ -97,6 +97,7 @@ Provides:     OPENCV
         -DINSTALL_TESTS=OFF \
         -DINSTALL_C_EXAMPLES=OFF \
         -DOPENCV_WARNINGS_ARE_ERRORS=OFF \
+        -DENABLE_CXX11=ON \
         -DENABLE_PRECOMPILED_HEADERS=OFF \
         -DZLIB_INCLUDE_DIRS="%{l_prefix}/include" \
         -DZLIB_LIBRARY="%{l_prefix}/lib/libz.a" \
@@ -117,6 +118,7 @@ Provides:     OPENCV
         -DWITH_GTK=OFF \
         -DWITH_TBB=ON \
         -DWITH_OPENEXR=OFF \
+        -DWITH_PROTOBUF=OFF \
         ..
     %{l_make} %{l_mflags}
 
