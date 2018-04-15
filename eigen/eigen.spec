@@ -33,7 +33,7 @@ Vendor:       Benoit Jacob, Gael Guennebaud
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Algorithms
+Group:        Algorithm
 License:      MPL/LGPL
 Version:      %{V_base}
 Release:      20180415
