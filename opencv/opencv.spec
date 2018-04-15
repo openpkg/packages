@@ -49,8 +49,8 @@ Patch0:       opencv.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  jpeg, png, zlib, tiff
-PreReq:       jpeg, png, zlib, tiff
+BuildPreReq:  jpeg, png, zlib, tiff, webp
+PreReq:       jpeg, png, zlib, tiff, webp
 Provides:     OPENCV
 
 %description
@@ -122,17 +122,22 @@ Provides:     OPENCV
         -DTIFF_LIBRARY="%{l_prefix}/lib/libtiff.a" \
         -DPNG_INCLUDE_DIRS="%{l_prefix}/include" \
         -DPNG_LIBRARY="%{l_prefix}/lib/libpng.a" \
+        -DWEBP_INCLUDE_DIRS="%{l_prefix}/include" \
+        -DWEBP_LIBRARY="%{l_prefix}/lib/libwebp.a" \
         -DPYTHON2_EXECUTABLE="%{l_prefix}/bin/python" \
         -DWITH_LAPACK=OFF \
         -DWITH_JASPER=OFF \
         -DWITH_JPEG=ON \
         -DWITH_PNG=ON \
         -DWITH_TIFF=ON \
+        -DWITH_WEBP=ON \
         -DWITH_TBB=ON \
         -DWITH_FFMPEG=OFF \
         -DWITH_IPP=OFF \
         -DWITH_GTK=OFF \
         -DWITH_GSTREAMER=OFF \
+        -DWITH_GPHOTO2=OFF \
+        -DWITH_ITT=OFF \
         -DWITH_OPENEXR=OFF \
         -DWITH_PROTOBUF=OFF \
         -DWITH_EIGEN=OFF \
