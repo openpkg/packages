@@ -32,9 +32,10 @@
 %define       V_patch6  20180324
 %define       V_patch7  20180331
 %define       V_patch8  20180407
+%define       V_patch9  20180414
 %define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch8}
-%define       V_patches 8
+%define       V_patchL  %{V_patch9}
+%define       V_patches 9
 
 #   package information
 Name:         ncurses
@@ -47,7 +48,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20180408
+Release:      20180415
 
 #   package options
 %option       with_widechar  no
@@ -63,6 +64,7 @@ Patch5:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}
 Patch6:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch6}.patch.gz
 Patch7:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch7}.patch.gz
 Patch8:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch8}.patch.gz
+Patch9:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch9}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
