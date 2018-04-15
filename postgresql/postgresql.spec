@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20180301
+Release:      20180415
 
 #   package options
 %option       with_server       yes
@@ -379,7 +379,16 @@ PreReq:       python
           echo "you should immediately change this with the following command:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/pg_passwd postgresql template1"
           echo ""
-          echo "Then you usually create a database for a user <user> (assuming that"
+          echo "Then you usually create a database <database> for a user <user>"
+          echo "and with password <password>:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/psql -U $l_pguser -d template1"
+          echo "    template1=> CREATE ROLE <user>"
+          echo "                LOGIN ENCRYPTED PASSWORD '<password>'"
+          echo "                NOCREATEDB NOCREATEROLE;"
+          echo "    template1=> CREATE DATABASE <database> OWNER <user>;"
+          echo "    template1=> \\q"
+          echo ""
+          echo "Or you can create a database for a user <user> (assuming that"
           echo "his home directory is /u/<user>) with password <password> under"
           echo "path /u/<user>/rdbms with the commands:"
           echo "    \$ mkdir /u/<user>/rdbms"
@@ -394,10 +403,10 @@ PreReq:       python
           echo "    template1=> CREATE DATABASE <user> OWNER <user>"
           echo "                TABLESPACE <user>;"
           echo "    template1=> \\q"
-          echo "    \$ echo 'localhost:*:<user>:<user>:<password>' >>/u/<user>/.pgpass"
-          echo "    \$ chmod 600 <user> /u/<user>/.pgpass"
-          echo "    \$ chown <user> /u/<user>/.pgpass"
-          echo "After this the user <user> will be able to connect to his RDBMS with:"
+          echo ""
+          echo "The user <user> will be able to connect to his database with:"
+          echo "    \$ echo 'localhost:*:<database>:<user>:<password>' >>~/.pgpass"
+          echo "    \$ chmod 600 ~/.pgpass"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/psql"
         ) | %{l_rpmtool} msg -b -t notice
     fi
