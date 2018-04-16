@@ -39,7 +39,7 @@
 %define       V_treq          17.8.0
 %define       V_txaio         2.10.0
 %define       V_txtorcon      0.20.0
-%define       V_paramiko      2.0.2
+%define       V_paramiko      2.4.1
 %define       V_priority      1.3.0
 %define       V_hpack         3.0.0
 %define       V_hyperframe    5.1.0
