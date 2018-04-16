@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   10.3
-%define       V_minor   5
+%define       V_minor   6
 %define       V_mariadb %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180327
+Release:      20180416
 
 #   package options
 %option       with_server      yes
