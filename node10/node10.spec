@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  10.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20180409
-%define       V_snap_hash  244af7a9d5
+%define       V_snap_date  20180416
+%define       V_snap_hash  978e1524bb
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20180409
+Release:      20180416
 
 #   package options
 %option       with_icu   yes
@@ -54,8 +54,8 @@ Patch0:       node10.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
-PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
+BuildPreReq:  openssl11, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
+PreReq:       openssl11, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -67,7 +67,7 @@ Provides:     node = %{version}
 %description
     Node.js (V10) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 6.5.254.43.
+    on Google V8 JavaScript virtual machine version 6.6.346.
 
 %track
     prog node10:base = {
@@ -93,13 +93,12 @@ Provides:     node = %{version}
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    includes="-I`pwd`/deps/v8_inspector -I`pwd`/deps/v8_inspector/include"
-    includes="$includes -I`pwd`/deps/v8 -I`pwd`/deps/v8/include"
-    includes="$includes %{l_cppflags}"
+    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include %{l_cppflags openssl11 .}"
+    ldflags="%{l_ldflags openssl11 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
-          echo "exec %{l_prefix}/bin/$tool $includes \${1+\"\$@\"}"
+          echo "exec %{l_prefix}/bin/$tool $cflags $ldflags \${1+\"\$@\"}"
         ) >tool/$tool
         chmod a+x tool/$tool
     done
@@ -114,14 +113,14 @@ Provides:     node = %{version}
     CXX="g++" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated-declarations" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags openssl11 .}" \
+    LDFLAGS="%{l_ldflags openssl11 .}" \
     LIBS="$libs" \
     %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
         --shared-openssl \
-        --shared-openssl-includes=%{l_prefix}/include \
-        --shared-openssl-libpath=%{l_prefix}/lib \
+        --shared-openssl-includes=%{l_prefix}/include/openssl11 \
+        --shared-openssl-libpath=%{l_prefix}/lib/openssl11 \
         --shared-openssl-libname="ssl,crypto" \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
