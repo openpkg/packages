@@ -1,19 +1,19 @@
 Index: configure
---- configure.orig	2015-01-02 11:05:14.054140000 +0100
-+++ configure	2015-01-02 11:05:44.344635972 +0100
-@@ -17100,7 +17100,7 @@
+--- configure.orig	2018-04-16 08:33:07.838024000 +0200
++++ configure	2018-04-16 19:45:50.021950000 +0200
+@@ -17711,7 +17711,7 @@
      { $as_echo "$as_me:${as_lineno-$LINENO}: result: GNU" >&5
  $as_echo "GNU" >&6; }
  #   need to disable long long warning here because of ImageMagick using it
--    SPECIAL_CXXFLAGS="-DBUGGYGPP_NOLONGERNEEDE -pedantic -Wall -Wextra -Wuninitialized -Wswitch-default -Wunused -Wshadow -Wwrite-strings -Wcast-qual -Wpointer-arith -Wno-long-long"
-+    SPECIAL_CXXFLAGS="-DBUGGYGPP_NOLONGERNEEDE -Wno-long-long"
+-    SPECIAL_CXXFLAGS="-DBUGGYGPP_NOLONGERNEEDED -pedantic -Wall -Wextra -Wuninitialized -Wswitch-default -Wunused -Wshadow -Wwrite-strings -Wcast-qual -Wpointer-arith -Wno-long-long"
++    SPECIAL_CXXFLAGS="-DBUGGYGPP_NOLONGERNEEDED -Wno-long-long"
    fi
  elif test `echo "$CXX" | egrep -c 'xlC$'` -eq 1; then
    { $as_echo "$as_me:${as_lineno-$LINENO}: result: AIX xlC" >&5
 Index: src/Makefile.in
---- src/Makefile.in.orig	2014-12-28 21:39:54.000000000 +0100
-+++ src/Makefile.in	2015-01-02 11:05:14.094932309 +0100
-@@ -427,7 +427,7 @@
+--- src/Makefile.in.orig	2018-01-29 19:32:28.000000000 +0100
++++ src/Makefile.in	2018-04-16 08:33:07.838885000 +0200
+@@ -428,7 +428,7 @@
  	genericints.h 				\
  	version.h
  
