@@ -1,7 +1,7 @@
 Index: make-bsd.mk
---- make-bsd.mk.orig	2017-04-24 20:41:23.000000000 +0200
-+++ make-bsd.mk	2017-10-25 22:41:30.812045000 +0200
-@@ -22,10 +22,10 @@
+--- make-bsd.mk.orig	2018-04-17 22:32:39.000000000 +0200
++++ make-bsd.mk	2018-04-18 07:48:46.895749000 +0200
+@@ -21,10 +21,10 @@
  	# C25519 in particular is almost UNUSABLE in heavy testing without it.
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
@@ -14,32 +14,50 @@ Index: make-bsd.mk
 +	STRIP=true
  endif
  
- # Determine system build architecture from compiler target
+ ifeq ($(ZT_TRACE),1)
 Index: make-linux.mk
---- make-linux.mk.orig	2017-04-24 20:41:23.000000000 +0200
-+++ make-linux.mk	2017-10-25 22:41:30.812186000 +0200
-@@ -63,10 +63,10 @@
+--- make-linux.mk.orig	2018-04-18 07:48:46.895947000 +0200
++++ make-linux.mk	2018-04-18 07:50:27.245471000 +0200
+@@ -70,10 +70,10 @@
  	# C25519 in particular is almost UNUSABLE in -O0 even on a 3ghz box!
- node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
+ node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CXXFLAGS=-Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
 -	CFLAGS?=-O3 -fstack-protector
--	override CFLAGS+=-Wall -fPIE -pthread $(INCLUDES) -DNDEBUG $(DEFS)
+-	override CFLAGS+=-Wall -Wno-deprecated -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 -	CXXFLAGS?=-O3 -fstack-protector
--	override CXXFLAGS+=-Wall -Wno-unused-result -Wreorder -fPIE -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
+-	override CXXFLAGS+=-Wall -Wno-deprecated -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 +	CFLAGS?=-O2
-+	override CFLAGS+=-fPIE -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	override CFLAGS+=-Wno-deprecated -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 +	CXXFLAGS?=-O2
-+	override CXXFLAGS+=-fPIE -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
- 	override LDFLAGS+=-pie -Wl,-z,relro,-z,now
++	override CXXFLAGS+=-Wno-deprecated -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
  	STRIP?=strip
  	STRIP+=--strip-all
+ endif
 Index: osdep/OSUtils.cpp
---- osdep/OSUtils.cpp.orig	2017-04-24 20:41:23.000000000 +0200
-+++ osdep/OSUtils.cpp	2017-10-25 22:43:33.783403000 +0200
-@@ -355,38 +355,7 @@
+--- osdep/OSUtils.cpp.orig	2018-04-18 07:48:46.896315000 +0200
++++ osdep/OSUtils.cpp	2018-04-18 07:50:57.751534000 +0200
+@@ -380,56 +380,7 @@
  
  std::string OSUtils::platformDefaultHomePath()
  {
+-#ifdef __QNAP__
+-	char *cmd = "/sbin/getcfg zerotier Install_Path -f /etc/config/qpkg.conf";
+-    char buf[128];
+-    FILE *fp;
+-    if ((fp = popen(cmd, "r")) == NULL) {
+-        printf("Error opening pipe!\n");
+-        return NULL;
+-    }
+-    while (fgets(buf, 128, fp) != NULL) { }
+-    if(pclose(fp))  {
+-        printf("Command not found or exited with error status\n");
+-        return NULL;
+-    }
+-    std::string homeDir = std::string(buf);
+-    homeDir.erase(std::remove(homeDir.begin(), homeDir.end(), '\n'), homeDir.end());
+-    return homeDir;
+-#endif
+-
 -#ifdef __UNIX_LIKE__
 -
 -#ifdef __APPLE__
@@ -72,7 +90,7 @@ Index: osdep/OSUtils.cpp
 -#endif
 -
 -#endif // __UNIX_LIKE__ or not...
-+	return std::string("@l_prefix@/var/zerotier/db");
++    return std::string("@l_prefix@/var/zerotier/db");
  }
  
  // Inline these massive JSON operations in one place only to reduce binary footprint and compile time
