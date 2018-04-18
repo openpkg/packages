@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20180415
+Release:      20180418
 
 #   package options
 %option       with_server       yes
@@ -233,7 +233,8 @@ PreReq:       python
     #   create additional directories
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/db \
-        $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/run
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/log
 
     #   install addon utilities
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -279,7 +280,8 @@ PreReq:       python
 %if "%{with_server}" == "yes"
         %{l_files_std} \
         '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/db' \
-        '%attr(755,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/run'
+        '%attr(755,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/run' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql/log'
 %else
         %{l_files_std}
 %endif
@@ -465,7 +467,7 @@ PreReq:       python
     [ $1 -eq 0 ] || exit 0
     %{l_rc} postgresql stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/postgresql/run/* >/dev/null 2>&1 || true
-    #   optionally unlink from ODBC
+    rm -f $RPM_INSTALL_PREFIX/var/postgresql/log/* >/dev/null 2>&1 || true
     exit 0
 %endif
 

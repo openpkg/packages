@@ -8,6 +8,7 @@
     postgresql_flags=""
     postgresql_datadir="@l_prefix@/var/postgresql/db"
     postgresql_rundir="@l_prefix@/var/postgresql/run"
+    postgresql_logdir="@l_prefix@/var/postgresql/log"
     postgresql_shut_mode="fast"
     postgresql_socket_inet_host="127.0.0.1"
     postgresql_socket_inet_port="5432"
@@ -21,7 +22,7 @@
 %common
     postgresql_opts="-h $postgresql_socket_inet_host -p $postgresql_socket_inet_port -k $postgresql_socket_unix_path"
     postgresql_opts="$postgresql_opts $postgresql_flags"
-    postgresql_logfile="$postgresql_rundir/postgresql.log"
+    postgresql_logfile="$postgresql_logdir/postgresql.log"
     postgresql_pidfile="$postgresql_datadir/postgresql.pid"
     postgresql_ctl () {
         if [ -s $postgresql_pidfile ]; then
