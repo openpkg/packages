@@ -6,7 +6,7 @@ Index: src/github.com/cockroachdb/cockroach/Makefile
  # the Git mailing list (http://marc.info/?l=git&m=131687596307197).
  .buildinfo/tag: | .buildinfo
 -	@{ git describe --tags --dirty 2> /dev/null || git rev-parse --short HEAD; } | tr -d \\n > $@
-+	@echo "2.0.alpha" >$@
++	@echo "2.1.0.alpha" >$@
  
  .buildinfo/rev: | .buildinfo
 -	@git rev-parse HEAD > $@

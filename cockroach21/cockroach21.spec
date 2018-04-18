@@ -1,5 +1,5 @@
 ##
-##  cockroach20.spec -- OpenPKG RPM Package Specification
+##  cockroach21.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.beta.20180326
-%define       V_dist 2.0-beta.20180326
-%define       V_snap 20180326
+%define       V_opkg 2.1.0.alpha.20180416
+%define       V_dist 2.1.0-alpha.20180416
+%define       V_snap 20180416
 
 #   package information
-Name:         cockroach20
+Name:         cockroach21
 Summary:      Scalable, Distributed, Transactional SQL Database
 URL:          http://www.cockroachlabs.com/
 Vendor:       Spencer Kimball & Peter Mattis
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180330
+Release:      20180418
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
@@ -49,10 +49,10 @@ Source5:      cockroach-haproxy.cfg
 Source6:      cockroach-gobetween.toml
 Source7:      cockroach-consul.hcl
 Source8:      cockroach.conf
-Patch0:       cockroach20.patch
+Patch0:       cockroach21.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go19, pkgconfig, cmake, goimports
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake, goimports
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
@@ -74,10 +74,10 @@ Provides:     cockroachdb = %{version}
     PostgreSQL SQL functionalities.
 
 %track
-    prog cockroach20:snapshot = {
+    prog cockroach21:snapshot = {
         version   = %{V_snap}
         url       = https://www.cockroachlabs.com/docs/releases/
-        regex     = cockroach-v2\.0-(?:alpha|beta|rc).(\d+)\.src\.tgz
+        regex     = cockroach-v2\.1.0-(?:alpha|beta|rc).(\d+)\.src\.tgz
     }
 
 %prep
@@ -98,9 +98,8 @@ Provides:     cockroachdb = %{version}
     export CXXFLAGS="%{l_cxxflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
-    export PATH="%{l_prefix}/lib/go19/bin:$PATH"
     cd src/github.com/cockroachdb/cockroach
-    %{l_make} %{l_mflags} build IGNORE_GOVERS=1
+    %{l_make} %{l_mflags} build
 
     #   build manual pages
     ./cockroach gen man
