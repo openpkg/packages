@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.3.12
-Release:      20080821
+Release:      20180418
 
 #   list of sources
 Source0:      http://download.sourceforge.net/mtx/mtx-%{version}.tar.gz
@@ -72,7 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags}
 
 %install
@@ -80,7 +81,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
