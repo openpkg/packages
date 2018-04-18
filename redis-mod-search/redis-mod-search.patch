@@ -1,17 +1,17 @@
 Index: src/Makefile
---- src/Makefile.orig	2018-02-20 16:26:30.000000000 +0100
-+++ src/Makefile	2018-03-18 12:01:37.990746000 +0100
-@@ -2,31 +2,33 @@
+--- src/Makefile.orig	2018-04-18 14:37:38.782186000 +0200
++++ src/Makefile	2018-04-18 14:40:23.340379000 +0200
+@@ -2,32 +2,35 @@
  # find the OS
  uname_S := $(shell sh -c 'uname -s 2>/dev/null || echo not')
  
 -CC:=$(shell sh -c 'type $(CC) >/dev/null 2>/dev/null && echo $(CC) || echo gcc')
--export CC
 +CC:=cc
+ export CC
  
  # if DEBUG env var is set, we compile with "debug" cflags
 -DEBUGFLAGS = -g -ggdb -O3 
-+DEBUGFLAGS =
++DEBUGFLAGS = -O2
  ifeq ($(DEBUG), 1)
  	DEBUGFLAGS = -g -ggdb -O0
  endif
@@ -19,7 +19,7 @@ Index: src/Makefile
  # Default CFLAGS
 -CFLAGS += -Wall -Wno-unused-function -Wno-unused-variable -Wno-unused-result -fPIC \
 -	-Werror=implicit-function-declaration \
-+CFLAGS += -fPIC \
++CFLAGS += -Wno-unused-function -Wno-unused-variable -Wno-unused-result -fPIC \
   	-D_GNU_SOURCE -std=gnu99 -I"$(shell pwd)" -DREDIS_MODULE_TARGET \
  	-DREDISMODULE_EXPERIMENTAL_API 
  CFLAGS += $(DEBUGFLAGS)
@@ -29,6 +29,7 @@ Index: src/Makefile
 -ifneq ($(uname_S),Darwin)
 +ifeq ($(uname_S),Linux)
  	SHOBJ_LDFLAGS ?= -shared -Bsymbolic -Bsymbolic-functions -ldl -lpthread
+ 	CFLAGS += -mpopcnt
  else
 +ifeq ($(uname_S),FreeBSD)
 +	SHOBJ_LDFLAGS ?= -shared -Bsymbolic -Bsymbolic-functions -pthread
@@ -42,16 +43,16 @@ Index: src/Makefile
  
  
 Index: src/buffer.c
---- src/buffer.c.orig	2018-02-20 16:26:30.000000000 +0100
-+++ src/buffer.c	2018-03-18 12:01:37.990901000 +0100
+--- src/buffer.c.orig	2018-04-16 12:30:39.000000000 +0200
++++ src/buffer.c	2018-04-18 14:37:38.782471000 +0200
 @@ -1,3 +1,4 @@
 +#include <sys/types.h>
  #include "buffer.h"
  #include "rmalloc.h"
  #include <assert.h>
 Index: src/concurrent_ctx.c
---- src/concurrent_ctx.c.orig	2018-02-20 16:26:30.000000000 +0100
-+++ src/concurrent_ctx.c	2018-03-18 12:03:02.202241000 +0100
+--- src/concurrent_ctx.c.orig	2018-04-16 12:30:39.000000000 +0200
++++ src/concurrent_ctx.c	2018-04-18 14:37:38.782668000 +0200
 @@ -48,7 +48,11 @@
  /** Check the elapsed timer, and release the lock if enough time has passed */
  int ConcurrentSearch_CheckTimer(ConcurrentSearchCtx *ctx) {
@@ -84,9 +85,9 @@ Index: src/concurrent_ctx.c
 \ No newline at end of file
 +}
 Index: src/query.c
---- src/query.c.orig	2018-02-20 16:26:30.000000000 +0100
-+++ src/query.c	2018-03-18 12:03:44.579461000 +0100
-@@ -910,7 +910,11 @@
+--- src/query.c.orig	2018-04-16 12:30:39.000000000 +0200
++++ src/query.c	2018-04-18 14:37:38.782977000 +0200
+@@ -959,7 +959,11 @@
    if (RSGlobalConfig.queryTimeoutMS > 0) {
      // Check the elapsed processing time
      static struct timespec now;
@@ -98,7 +99,7 @@ Index: src/query.c
  
      long long durationNS = (long long)1000000000 * (now.tv_sec - q->execCtx.startTime.tv_sec) +
                             (now.tv_nsec - q->execCtx.startTime.tv_nsec);
-@@ -954,7 +958,11 @@
+@@ -1003,7 +1007,11 @@
                                         .state = QueryState_OK,
                                         .sctx = plan->ctx,
                                         .conc = plan->conc};
@@ -111,8 +112,8 @@ Index: src/query.c
      ConcurrentSearchCtx_Init(req->sctx->redisCtx, plan->conc);
      ConcurrentSearch_AddKey(plan->conc, plan->ctx->key, REDISMODULE_READ, plan->ctx->keyName,
 Index: src/rmutil/sdsalloc.h
---- src/rmutil/sdsalloc.h.orig	2018-02-20 16:26:30.000000000 +0100
-+++ src/rmutil/sdsalloc.h	2018-03-18 12:04:27.237835000 +0100
+--- src/rmutil/sdsalloc.h.orig	2018-04-16 12:30:39.000000000 +0200
++++ src/rmutil/sdsalloc.h	2018-04-18 14:37:38.783152000 +0200
 @@ -36,11 +36,7 @@
   * the include of your alternate allocator if needed (not needed in order
   * to use the default libc allocator). */
