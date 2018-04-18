@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20180417
+Release:      20180418
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
@@ -79,6 +79,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;/usr/local;%{l_prefix};g' \
+        Modules/*.cmake
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
