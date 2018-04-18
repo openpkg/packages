@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      0.59.0
-Release:      20170904
+Version:      0.64.0
+Release:      20180418
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.xz
@@ -61,38 +61,28 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms
     %patch -p0
 
 %build
-    %{l_shtool} subst -e 's;-Wall;;' configure
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O} -Wno-write-strings" \
-    CXXFLAGS="%{l_cxxflags -O} -Wno-write-strings" \
-    CPPFLAGS="%{l_cppflags tiff .}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="-ljpeg -lz -lm" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --enable-zlib \
-        --enable-libcurl \
-        --enable-libpng \
-        --enable-libjpeg \
-        --enable-libopenjpeg=openjpeg2 \
-        --enable-libtiff \
-        --enable-splash-output \
-        --enable-cairo-output \
-        --enable-poppler-glib \
-        --enable-xpdf-headers \
-        --disable-gtk-doc \
-        --disable-poppler-qt4 \
-        --disable-nss \
-        --enable-cms \
-        --enable-utils \
-        --enable-compile-warnings=no \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_shtool} subst %{l_value -s -a} \
+        poppler/GlobalParams.cc
+    mkdir build
+    cd build
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags cairo .}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags cairo .}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DBUILD_SHARED_LIBS=off \
+        -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include" \
+        -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
+        ..
+    %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    (   cd build
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
