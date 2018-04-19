@@ -1,0 +1,12 @@
+Index: build/lib/pgBackRestBuild/Config/Data.pm
+--- build/lib/pgBackRestBuild/Config/Data.pm.orig	2018-03-20 02:49:41.000000000 +0100
++++ build/lib/pgBackRestBuild/Config/Data.pm	2018-04-19 19:03:38.242673000 +0200
+@@ -1182,7 +1182,7 @@
+     {
+         &CFGDEF_SECTION => CFGDEF_SECTION_GLOBAL,
+         &CFGDEF_TYPE => CFGDEF_TYPE_STRING,
+-        &CFGDEF_DEFAULT => '/var/log/' . BACKREST_EXE,
++        &CFGDEF_DEFAULT => '/var/log/pgbackrest',
+         &CFGDEF_COMMAND =>
+         {
+             &CFGCMD_ARCHIVE_GET => {},
