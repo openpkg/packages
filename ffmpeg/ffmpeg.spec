@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 3.4.2
-%define       V_subdir  3.4.2
+%define       V_tarball 4.0
+%define       V_subdir  4.0
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20180212
+Release:      20180420
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
@@ -47,8 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  x264, x265, dirac, vorbis-libs, lame, xvid, theora
 PreReq:       x264, x265, dirac, vorbis-libs, lame, xvid, theora
-BuildPreReq:  libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp
-PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp
+BuildPreReq:  libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom
+PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom
 
 %description
     FFmpeg is a toolkit of various audio and video codecs.
@@ -67,17 +67,19 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O} -pthread" \
+    CXXFLAGS="%{l_cxxflags -O} -pthread" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} -pthread" \
+    LIBS="-lm" \
     ./configure \
         --cc="%{l_cc}" \
         --cxx="%{l_cxx}" \
         --ld="%{l_cc}" \
-        --extra-cflags="%{l_cflags -O} %{l_cppflags}" \
-        --extra-cxxflags="%{l_cxxflags -O} %{l_cppflags}" \
-        --extra-ldflags="%{l_ldflags}" \
+        --extra-cflags="%{l_cflags -O} -pthread %{l_cppflags}" \
+        --extra-cxxflags="%{l_cxxflags -O} -pthread %{l_cppflags}" \
+        --extra-ldflags="%{l_ldflags} -pthread" \
+        --extra-libs="-lm" \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --enable-gpl \
@@ -93,6 +95,7 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp
         --enable-libtheora \
         --enable-libopus \
         --enable-libgsm \
+        --enable-libaom \
         --disable-libtesseract \
         --disable-libopenjpeg \
         --enable-bzlib \
