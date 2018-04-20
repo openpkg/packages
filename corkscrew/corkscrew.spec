@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  2.0
-%define       V_snap  20180330
+%define       V_snap  20180420
 
 #   package information
 Name:         corkscrew
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_base}.%{V_snap}
-Release:      20180330
+Release:      20180420
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/corkscrew/corkscrew-%{V_snap}.tar.xz
