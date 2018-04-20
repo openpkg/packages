@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
-+++ CMakeLists.txt	2017-07-24 21:23:05.986235000 +0200
-@@ -655,12 +655,10 @@
+--- CMakeLists.txt.orig	2018-03-04 14:40:40.000000000 +0100
++++ CMakeLists.txt	2018-04-20 08:43:25.221638000 +0200
+@@ -670,12 +670,10 @@
  ENDIF()
  
  IF(NOT WITHOUT_SERVER)
@@ -14,7 +14,7 @@ Index: CMakeLists.txt
    ENDIF(WITH_EMBEDDED_SERVER)
  ENDIF()
  
-@@ -669,18 +667,9 @@
+@@ -684,18 +682,9 @@
  ADD_SUBDIRECTORY(scripts)
  
  IF(NOT WITHOUT_SERVER)
@@ -33,7 +33,7 @@ Index: CMakeLists.txt
  ENDIF()
  
  INCLUDE(cmake/abi_check.cmake)
-@@ -727,6 +716,7 @@
+@@ -744,6 +733,7 @@
  #
  # RPM installs documentation directly from the source tree
  #
@@ -41,7 +41,7 @@ Index: CMakeLists.txt
  IF(NOT INSTALL_LAYOUT MATCHES "RPM")
    INSTALL(FILES COPYING LICENSE.mysql 
    DESTINATION ${INSTALL_DOCREADMEDIR} 
-@@ -749,6 +739,7 @@
+@@ -766,6 +756,7 @@
      PATTERN "sp-imp-spec.txt" EXCLUDE
    )
  ENDIF()
@@ -50,8 +50,8 @@ Index: CMakeLists.txt
  INCLUDE(CPack)
  
 Index: cmake/boost.cmake
---- cmake/boost.cmake.orig	2017-06-22 16:13:19.000000000 +0200
-+++ cmake/boost.cmake	2017-07-24 21:23:05.986453000 +0200
+--- cmake/boost.cmake.orig	2018-03-04 14:40:40.000000000 +0100
++++ cmake/boost.cmake	2018-04-20 08:43:25.221923000 +0200
 @@ -262,9 +262,9 @@
    COULD_NOT_FIND_BOOST()
  ENDIF()
@@ -65,8 +65,8 @@ Index: cmake/boost.cmake
    COULD_NOT_FIND_BOOST()
  ENDIF()
 Index: cmake/build_configurations/compiler_options.cmake
---- cmake/build_configurations/compiler_options.cmake.orig	2017-06-22 16:13:19.000000000 +0200
-+++ cmake/build_configurations/compiler_options.cmake	2017-07-24 21:23:05.990484000 +0200
+--- cmake/build_configurations/compiler_options.cmake.orig	2018-03-04 14:40:40.000000000 +0100
++++ cmake/build_configurations/compiler_options.cmake	2018-04-20 08:43:25.222172000 +0200
 @@ -30,7 +30,7 @@
  
    # Default GCC flags
@@ -86,9 +86,9 @@ Index: cmake/build_configurations/compiler_options.cmake
      EXECUTE_PROCESS(COMMAND ${CMAKE_CXX_COMPILER} -dumpversion
                      OUTPUT_VARIABLE GXX_VERSION)
 Index: cmake/plugin.cmake
---- cmake/plugin.cmake.orig	2017-06-22 16:13:19.000000000 +0200
-+++ cmake/plugin.cmake	2017-07-24 21:23:05.986602000 +0200
-@@ -239,9 +239,6 @@
+--- cmake/plugin.cmake.orig	2018-03-04 14:40:40.000000000 +0100
++++ cmake/plugin.cmake	2018-04-20 08:43:25.222417000 +0200
+@@ -270,9 +270,6 @@
      MYSQL_INSTALL_TARGETS(${target}
        DESTINATION ${INSTALL_PLUGINDIR}
        COMPONENT ${INSTALL_COMPONENT})
@@ -99,8 +99,8 @@ Index: cmake/plugin.cmake
      FILE(APPEND ${CMAKE_BINARY_DIR}/support-files/plugins.files
              "%attr(755, root, root) %{_prefix}/${INSTALL_PLUGINDIR}/${ARG_MODULE_OUTPUT_NAME}.so\n"
 Index: include/CMakeLists.txt
---- include/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
-+++ include/CMakeLists.txt	2017-07-24 21:23:05.990607000 +0200
+--- include/CMakeLists.txt.orig	2018-03-04 14:40:40.000000000 +0100
++++ include/CMakeLists.txt	2018-04-20 08:43:25.222660000 +0200
 @@ -38,6 +38,7 @@
  
  SET(HEADERS 
@@ -110,8 +110,8 @@ Index: include/CMakeLists.txt
    m_string.h
    my_sys.h 
 Index: include/my_compare.h
---- include/my_compare.h.orig	2017-06-22 16:13:19.000000000 +0200
-+++ include/my_compare.h	2017-07-24 21:23:05.986748000 +0200
+--- include/my_compare.h.orig	2018-03-04 14:40:40.000000000 +0100
++++ include/my_compare.h	2018-04-20 08:43:25.222867000 +0200
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -122,8 +122,8 @@ Index: include/my_compare.h
  
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/my_global.h
---- include/my_global.h.orig	2017-06-22 16:13:19.000000000 +0200
-+++ include/my_global.h	2017-07-24 21:23:05.986964000 +0200
+--- include/my_global.h.orig	2018-03-04 14:40:40.000000000 +0100
++++ include/my_global.h	2018-04-20 08:43:25.223196000 +0200
 @@ -673,7 +673,7 @@
  }
  #endif /* _WIN32 */
@@ -161,9 +161,9 @@ Index: include/my_global.h
      ts1->tv_nsec - ts2->tv_nsec;
  #else
 Index: include/my_thread_os_id.h
---- include/my_thread_os_id.h.orig	2017-06-22 16:13:19.000000000 +0200
-+++ include/my_thread_os_id.h	2017-07-24 21:23:05.987092000 +0200
-@@ -76,7 +76,7 @@
+--- include/my_thread_os_id.h.orig	2018-03-04 14:40:40.000000000 +0100
++++ include/my_thread_os_id.h	2018-04-20 08:43:25.223394000 +0200
+@@ -82,7 +82,7 @@
  #else
  #ifdef HAVE_INTEGER_PTHREAD_SELF
    /* Unknown platform, fallback. */
@@ -173,8 +173,8 @@ Index: include/my_thread_os_id.h
    /* Feature not available. */
    return 0;
 Index: include/myisam.h
---- include/myisam.h.orig	2017-06-22 16:13:19.000000000 +0200
-+++ include/myisam.h	2017-07-24 21:23:05.987253000 +0200
+--- include/myisam.h.orig	2018-03-04 14:40:40.000000000 +0100
++++ include/myisam.h	2018-04-20 08:43:25.223651000 +0200
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -185,8 +185,8 @@ Index: include/myisam.h
  
  #define MI_MAX_KEY_BUFF  (MI_MAX_KEY_LENGTH+MI_MAX_KEY_SEG*6+8+8)
 Index: man/CMakeLists.txt
---- man/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
-+++ man/CMakeLists.txt	2017-07-24 21:23:05.987389000 +0200
+--- man/CMakeLists.txt.orig	2018-03-04 14:40:40.000000000 +0100
++++ man/CMakeLists.txt	2018-04-20 08:43:25.223875000 +0200
 @@ -15,8 +15,6 @@
  
  # Copy man pages
@@ -197,9 +197,9 @@ Index: man/CMakeLists.txt
  FILE(GLOB MAN8_NDB ndb*.8)
  IF(MAN1_FILES)
 Index: mysys/CMakeLists.txt
---- mysys/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
-+++ mysys/CMakeLists.txt	2017-07-24 21:23:05.987527000 +0200
-@@ -74,18 +74,6 @@
+--- mysys/CMakeLists.txt.orig	2018-04-20 08:43:25.224147000 +0200
++++ mysys/CMakeLists.txt	2018-04-20 08:45:25.302376000 +0200
+@@ -74,14 +74,3 @@
    TARGET_LINK_LIBRARIES(mysys pthread)
  ENDIF()
  
@@ -214,13 +214,9 @@ Index: mysys/CMakeLists.txt
 -ADD_EXECUTABLE(base64_test base64.c)
 -SET_TARGET_PROPERTIES(base64_test PROPERTIES COMPILE_FLAGS "-DMAIN")
 -TARGET_LINK_LIBRARIES(base64_test mysys)
--
- IF(MSVC)
-    INSTALL_DEBUG_TARGET(mysys DESTINATION ${INSTALL_LIBDIR}/debug)
- ENDIF()
 Index: mysys/charset-def.c
---- mysys/charset-def.c.orig	2017-06-22 16:13:19.000000000 +0200
-+++ mysys/charset-def.c	2017-07-24 21:23:05.987682000 +0200
+--- mysys/charset-def.c.orig	2018-03-04 14:40:40.000000000 +0100
++++ mysys/charset-def.c	2018-04-20 08:43:25.224499000 +0200
 @@ -13,6 +13,8 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301  USA */
@@ -231,8 +227,8 @@ Index: mysys/charset-def.c
  #include "my_sys.h"
  
 Index: mysys/thr_lock.c
---- mysys/thr_lock.c.orig	2017-06-22 16:13:19.000000000 +0200
-+++ mysys/thr_lock.c	2017-07-24 21:23:05.987943000 +0200
+--- mysys/thr_lock.c.orig	2018-03-04 14:40:40.000000000 +0100
++++ mysys/thr_lock.c	2018-04-20 08:43:25.224901000 +0200
 @@ -69,6 +69,7 @@
  
  #include "mysys_priv.h"
@@ -242,8 +238,8 @@ Index: mysys/thr_lock.c
  #include "mysql/psi/mysql_table.h"
  #include <m_string.h>
 Index: mysys_ssl/my_default.cc
---- mysys_ssl/my_default.cc.orig	2017-06-22 16:13:19.000000000 +0200
-+++ mysys_ssl/my_default.cc	2017-07-24 21:23:05.988217000 +0200
+--- mysys_ssl/my_default.cc.orig	2018-03-04 14:40:40.000000000 +0100
++++ mysys_ssl/my_default.cc	2018-04-20 08:43:25.225314000 +0200
 @@ -114,7 +114,7 @@
  
  /* Which directories are searched for options (and in which order) */
@@ -263,9 +259,9 @@ Index: mysys_ssl/my_default.cc
      Ignore .mylogin.cnf file if not exclusively readable/writable
      by current user.
 Index: plugin/keyring/CMakeLists.txt
---- plugin/keyring/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
-+++ plugin/keyring/CMakeLists.txt	2017-07-24 21:23:05.988356000 +0200
-@@ -34,6 +34,7 @@
+--- plugin/keyring/CMakeLists.txt.orig	2018-03-04 14:40:40.000000000 +0100
++++ plugin/keyring/CMakeLists.txt	2018-04-20 08:43:25.225521000 +0200
+@@ -35,6 +35,7 @@
                   ${KEYRING_FILE_SOURCES}
                   MODULE_ONLY
                   MODULE_OUTPUT_NAME "keyring_file")
@@ -274,8 +270,8 @@ Index: plugin/keyring/CMakeLists.txt
  IF(SSL_DEFINES)
    ADD_DEFINITIONS(${SSL_DEFINES})
 Index: plugin/keyring/keyring.cc
---- plugin/keyring/keyring.cc.orig	2017-06-22 16:13:19.000000000 +0200
-+++ plugin/keyring/keyring.cc	2017-07-24 21:23:05.988503000 +0200
+--- plugin/keyring/keyring.cc.orig	2018-03-04 14:40:40.000000000 +0100
++++ plugin/keyring/keyring.cc	2018-04-20 08:43:25.225718000 +0200
 @@ -13,6 +13,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301  USA */
@@ -285,8 +281,8 @@ Index: plugin/keyring/keyring.cc
  #include <mysql/plugin_keyring.h>
  #include "keyring.h"
 Index: plugin/password_validation/validate_password.cc
---- plugin/password_validation/validate_password.cc.orig	2017-06-22 16:13:19.000000000 +0200
-+++ plugin/password_validation/validate_password.cc	2017-07-24 21:23:05.988714000 +0200
+--- plugin/password_validation/validate_password.cc.orig	2018-03-04 14:40:40.000000000 +0100
++++ plugin/password_validation/validate_password.cc	2018-04-20 08:43:25.226009000 +0200
 @@ -18,6 +18,8 @@
  #include <mysql/plugin_validate_password.h>
  #include <mysql/service_my_plugin_log.h>
@@ -297,9 +293,9 @@ Index: plugin/password_validation/validate_password.cc
  #include <iostream>
  #include <fstream>
 Index: scripts/CMakeLists.txt
---- scripts/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
-+++ scripts/CMakeLists.txt	2017-07-24 21:23:05.988913000 +0200
-@@ -354,8 +354,8 @@
+--- scripts/CMakeLists.txt.orig	2018-03-04 14:40:40.000000000 +0100
++++ scripts/CMakeLists.txt	2018-04-20 08:43:25.226268000 +0200
+@@ -346,8 +346,8 @@
    GET_TARGET_PROPERTY(LIBMYSQL_OS_SHLIB_VERSION mysqlclient VERSION)
    GET_TARGET_PROPERTY(LIBMYSQL_OS_OUTPUT_NAME mysqlclient OUTPUT_NAME)
  ELSE()
@@ -311,8 +307,8 @@ Index: scripts/CMakeLists.txt
  # See WITH_EMBEDDED_SHARED_LIBRARY, "mysqld" is generated from mysqlserver
  IF(WITH_EMBEDDED_SERVER)
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2017-06-22 16:13:19.000000000 +0200
-+++ scripts/mysql_config.sh	2017-07-24 21:23:05.989043000 +0200
+--- scripts/mysql_config.sh.orig	2018-03-04 14:40:40.000000000 +0100
++++ scripts/mysql_config.sh	2018-04-20 08:43:25.226461000 +0200
 @@ -111,12 +111,12 @@
  
  # Create options 
@@ -330,8 +326,8 @@ Index: scripts/mysql_config.sh
  
  
 Index: scripts/mysqlclient.pc.in
---- scripts/mysqlclient.pc.in.orig	2017-06-22 16:13:19.000000000 +0200
-+++ scripts/mysqlclient.pc.in	2017-07-24 21:23:05.989158000 +0200
+--- scripts/mysqlclient.pc.in.orig	2018-03-04 14:40:40.000000000 +0100
++++ scripts/mysqlclient.pc.in	2018-04-20 08:43:25.226607000 +0200
 @@ -20,7 +20,7 @@
  Name: @LIBMYSQL_OS_OUTPUT_NAME@
  Description: MySQL client library
@@ -342,9 +338,26 @@ Index: scripts/mysqlclient.pc.in
 -Libs.private: @QUOTED_CMAKE_CXX_LINK_FLAGS@ @CONFIG_LIBS_PRIVATE@
 +Libs.private: @QUOTED_CMAKE_CXX_LINK_FLAGS@ -lstdc++ @CONFIG_LIBS_PRIVATE@
  Requires.private: @CONFIG_REQUIRES_PRIVATE@
+Index: sql/item_geofunc_internal.cc
+--- sql/item_geofunc_internal.cc.orig	2018-03-04 14:40:40.000000000 +0100
++++ sql/item_geofunc_internal.cc	2018-04-20 08:43:25.229058000 +0200
+@@ -34,11 +34,13 @@
+   {
+     my_error(ER_BOOST_GEOMETRY_TURN_INFO_EXCEPTION, MYF(0), funcname);
+   }
++#if 0
+   catch (const boost::geometry::detail::self_get_turn_points::self_ip_exception &)
+   {
+     my_error(ER_BOOST_GEOMETRY_SELF_INTERSECTION_POINT_EXCEPTION, MYF(0),
+              funcname);
+   }
++#endif
+   catch (const boost::geometry::empty_input_exception &)
+   {
+     my_error(ER_BOOST_GEOMETRY_EMPTY_INPUT_EXCEPTION, MYF(0), funcname);
 Index: sql/share/CMakeLists.txt
---- sql/share/CMakeLists.txt.orig	2017-06-22 16:13:19.000000000 +0200
-+++ sql/share/CMakeLists.txt	2017-07-24 21:23:05.989289000 +0200
+--- sql/share/CMakeLists.txt.orig	2018-03-04 14:40:40.000000000 +0100
++++ sql/share/CMakeLists.txt	2018-04-20 08:43:25.226775000 +0200
 @@ -14,30 +14,7 @@
  # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
  
@@ -377,8 +390,8 @@ Index: sql/share/CMakeLists.txt
  
  SET(files 
 Index: sql/sql_view.cc
---- sql/sql_view.cc.orig	2017-06-22 16:13:19.000000000 +0200
-+++ sql/sql_view.cc	2017-07-24 21:23:05.989621000 +0200
+--- sql/sql_view.cc.orig	2018-03-04 14:40:40.000000000 +0100
++++ sql/sql_view.cc	2018-04-20 08:43:25.227510000 +0200
 @@ -773,46 +773,46 @@
  */
  static File_option view_parameters[]=
@@ -441,8 +454,8 @@ Index: sql/sql_view.cc
   {{NullS, 0},			0,
    FILE_OPTIONS_STRING}
 Index: sql/sys_vars.cc
---- sql/sys_vars.cc.orig	2017-06-22 16:13:19.000000000 +0200
-+++ sql/sys_vars.cc	2017-07-24 21:23:05.990337000 +0200
+--- sql/sys_vars.cc.orig	2018-03-04 14:40:40.000000000 +0100
++++ sql/sys_vars.cc	2018-04-20 08:43:25.228754000 +0200
 @@ -1736,7 +1736,7 @@
         "connection before closing it",
         SESSION_VAR(net_interactive_timeout),
@@ -452,7 +465,7 @@ Index: sql/sys_vars.cc
  
  static Sys_var_ulong Sys_join_buffer_size(
         "join_buffer_size",
-@@ -2572,7 +2572,7 @@
+@@ -2584,7 +2584,7 @@
         "Number of seconds to wait for more data from a connection before "
         "aborting the read",
         SESSION_VAR(net_read_timeout), CMD_LINE(REQUIRED_ARG),
@@ -461,7 +474,7 @@ Index: sql/sys_vars.cc
         NO_MUTEX_GUARD, NOT_IN_BINLOG, ON_CHECK(0),
         ON_UPDATE(fix_net_read_timeout));
  
-@@ -2596,7 +2596,7 @@
+@@ -2608,7 +2608,7 @@
         "Number of seconds to wait for a block to be written to a connection "
         "before aborting the write",
         SESSION_VAR(net_write_timeout), CMD_LINE(REQUIRED_ARG),
@@ -470,7 +483,7 @@ Index: sql/sys_vars.cc
         NO_MUTEX_GUARD, NOT_IN_BINLOG, ON_CHECK(0),
         ON_UPDATE(fix_net_write_timeout));
  
-@@ -4088,7 +4088,7 @@
+@@ -4345,7 +4345,7 @@
         "The number of seconds the server waits for activity on a "
         "connection before closing it",
         SESSION_VAR(net_wait_timeout), CMD_LINE(REQUIRED_ARG),
@@ -479,20 +492,3 @@ Index: sql/sys_vars.cc
         DEFAULT(NET_WAIT_TIMEOUT), BLOCK_SIZE(1));
  
  static Sys_var_plugin Sys_default_storage_engine(
-Index: sql/item_geofunc_internal.cc
---- sql/item_geofunc_internal.cc.orig	2017-06-22 16:13:19.000000000 +0200
-+++ sql/item_geofunc_internal.cc	2017-09-02 11:48:12.251197000 +0200
-@@ -34,11 +34,13 @@
-   {
-     my_error(ER_BOOST_GEOMETRY_TURN_INFO_EXCEPTION, MYF(0), funcname);
-   }
-+#if 0
-   catch (const boost::geometry::detail::self_get_turn_points::self_ip_exception &)
-   {
-     my_error(ER_BOOST_GEOMETRY_SELF_INTERSECTION_POINT_EXCEPTION, MYF(0),
-              funcname);
-   }
-+#endif
-   catch (const boost::geometry::empty_input_exception &)
-   {
-     my_error(ER_BOOST_GEOMETRY_EMPTY_INPUT_EXCEPTION, MYF(0), funcname);
