@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 0.1.0
-%define       V_snap 20180420
+%define       V_snap 20180421
 
 #   package information
 Name:         aom
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20180420
+Release:      20180421
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/aom/aom-%{V_snap}.tar.xz
@@ -55,7 +55,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     Picture Experts Group.
 
 %track
-    prog aom = {
+    prog aom:base = {
+        version   = %{V_opkg}
+        url       = https://aomedia.googlesource.com/aom/
+        regex     = aom/\+/v(\d+\.\d+\.\d+)
+    }
+    prog aom:snap = {
         version   = %{V_snap}
         url       = http://download.openpkg.org/components/versioned/aom/
         regex     = aom-(__VER__)\.tar\.xz
