@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_jaeger_base 1.4.0
-%define       V_jaeger_snap 20180421
+%define       V_jaeger_base 1.4.1
+%define       V_jaeger_snap 20180422
 
 #   package information
 Name:         jaeger
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_jaeger_base}.%{V_jaeger_snap}
-Release:      20180421
+Release:      20180422
 
 #   package options
 %option       with_agent     yes
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
     prog jaeger:release = {
         version   = %{V_jaeger_base}
         url       = https://github.com/jaegertracing/jaeger/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog jaeger:snapshot = {
         version   = %{V_jaeger_snap}
