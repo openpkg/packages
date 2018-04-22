@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2018-03-23 08:44:20.000000000 +0100
-+++ src/github.com/pingcap/tidb/Makefile	2018-03-23 08:50:10.349801000 +0100
+--- src/github.com/pingcap/tidb/Makefile.orig	2018-04-22 08:37:14.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2018-04-22 08:39:04.027428000 +0200
 @@ -27,8 +27,8 @@
  
  LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
@@ -12,18 +12,8 @@ Index: src/github.com/pingcap/tidb/Makefile
  LDFLAGS += -X "github.com/pingcap/tidb/util/printer.GoVersion=$(shell go version)"
  
  TARGET = ""
-@@ -72,22 +72,10 @@
- 	make parser
- 
- check: errcheck
--	go get github.com/golang/lint/golint
--
--	@echo "vet"
--	@ go tool vet -all -shadow $(TOPDIRS) 2>&1 | awk '{print} END{if(NR>0) {exit 1}}'
--	@echo "golint"
--	@ golint -set_exit_status $(PACKAGES)
--	@echo "gofmt (simplify)"
--	@ gofmt -s -l -w $(FILES) 2>&1 | grep -v "vendor|parser/parser.go" | awk '{print} END{if(NR>0) {exit 1}}'
+@@ -78,23 +78,14 @@
+ 	@ gofmt -s -l -w $(FILES) 2>&1 | grep -v "vendor|parser/parser.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
  goword:
 -	go get github.com/chzchzchz/goword
@@ -32,10 +22,21 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  errcheck:
 -	go get github.com/kisielk/errcheck
+ 	@echo "errcheck"
  	@ GOPATH=$(GOPATH) errcheck -blank $(PACKAGES) | grep -v "_test\.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
+ lint:
+-	go get github.com/golang/lint/golint
+-	@echo "golint"
+-	@ golint -set_exit_status $(PACKAGES)
+ 
+ vet:
+-	@echo "vet"
+-	@ go tool vet -all -shadow $(TOPDIRS) 2>&1 | awk '{print} END{if(NR>0) {exit 1}}'
+ 
  clean:
-@@ -103,41 +91,12 @@
+ 	$(GO) clean -i ./...
+@@ -109,41 +100,12 @@
  test: checklist gotest
  
  gotest: parserlib
