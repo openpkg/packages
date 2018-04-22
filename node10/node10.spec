@@ -24,14 +24,14 @@
 #   package version
 %define       V_snap_base  10.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20180421
-%define       V_snap_hash  2a88f02f2f
+%define       V_snap_date  20180422
+%define       V_snap_hash  e5f53206dd
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
 #   package information
 Name:         node10
-Summary:      Node JavaScript Run-Time (V9)
+Summary:      Node JavaScript Run-Time (V10)
 URL:          http://nodejs.org/
 Vendor:       Node Foundation
 Packager:     OpenPKG Project
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20180421
+Release:      20180422
 
 #   package options
 %option       with_icu   yes
