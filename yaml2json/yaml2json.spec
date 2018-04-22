@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      20180105
-Release:      20180105
+Version:      20180422
+Release:      20180422
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yaml2json/yaml2json-%{version}.tar.xz
