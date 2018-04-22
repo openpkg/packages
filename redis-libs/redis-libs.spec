@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20180418
+Release:      20180422
 
 #   package options
 %option       with_perl   no
@@ -157,7 +157,7 @@ PreReq:       ruby, ruby-gems
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include/redis \
+        $RPM_BUILD_ROOT%{l_prefix}/include/redis/adapters \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 755 \
         hiredis-%{V_hiredis_dir}/libhiredis.a \
@@ -165,6 +165,9 @@ PreReq:       ruby, ruby-gems
     %{l_shtool} install -c -m 644 \
         hiredis-%{V_hiredis_dir}/*.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/redis/
+    %{l_shtool} install -c -m 644 \
+        hiredis-%{V_hiredis_dir}/adapters/*.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/redis/adapters/
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d Redis-%{V_perl_redis} install
     %{l_prefix}/bin/perl-openpkg -d Redis-hiredis-%{V_perl_redis_hiredis} install
