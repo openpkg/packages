@@ -32,14 +32,17 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      20160703
-Release:      20160703
+Release:      20180422
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-tools/redis-tools-%{version}.tar.gz
+Patch0:       redis-tools.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  redis-libs
+PreReq:       redis-libs
 
 %description
     A small set of additional Redis CLI tools.
@@ -53,10 +56,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n redis-tools
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O}" \
+        CC="%{l_cc} %{l_cflags -O} %{l_cppflags redis .} %{l_ldflags}" \
         DEBUG=""
 
 %install
