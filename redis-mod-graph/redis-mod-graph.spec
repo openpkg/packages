@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      20180318
-Release:      20180318
+Version:      20180422
+Release:      20180422
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-graph/redis-graph-%{version}.tar.xz
