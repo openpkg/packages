@@ -1,7 +1,7 @@
 Index: lib/config/core.js
---- lib/config/core.js.orig	2017-11-28 04:37:46.000000000 +0100
-+++ lib/config/core.js	2017-11-28 19:57:20.298797000 +0100
-@@ -297,7 +297,7 @@
+--- lib/config/core.js.orig	2018-04-24 07:41:37.000000000 +0200
++++ lib/config/core.js	2018-04-24 18:54:13.087767000 +0200
+@@ -292,7 +292,7 @@
        fs.writeFile(target.path, data, 'utf8', function (er) {
          if (er) return then(er)
          if (where === 'user' && myUid && myGid) {
@@ -11,22 +11,22 @@ Index: lib/config/core.js
            then()
          }
 Index: lib/npm.js
---- lib/npm.js.orig	2017-11-28 04:37:46.000000000 +0100
-+++ lib/npm.js	2017-11-28 19:57:20.299013000 +0100
-@@ -410,9 +410,7 @@
+--- lib/npm.js.orig	2018-04-24 18:54:13.088123000 +0200
++++ lib/npm.js	2018-04-24 18:57:54.409984000 +0200
+@@ -416,9 +416,7 @@
    Object.defineProperty(npm, 'globalDir',
      {
        get: function () {
 -        return (process.platform !== 'win32')
--             ? path.resolve(npm.globalPrefix, 'lib', 'node_modules')
--             : path.resolve(npm.globalPrefix, 'node_modules')
+-          ? path.resolve(npm.globalPrefix, 'lib', 'node_modules')
+-          : path.resolve(npm.globalPrefix, 'node_modules')
 +        return path.resolve(npm.globalPrefix, 'lib', 'node', 'usr')
        },
        enumerable: true
      })
 Index: lib/search/all-package-metadata.js
---- lib/search/all-package-metadata.js.orig	2017-11-28 04:37:46.000000000 +0100
-+++ lib/search/all-package-metadata.js	2017-11-28 19:57:20.299219000 +0100
+--- lib/search/all-package-metadata.js.orig	2018-04-24 07:41:37.000000000 +0200
++++ lib/search/all-package-metadata.js	2018-04-24 18:54:13.088465000 +0200
 @@ -3,7 +3,6 @@
  var fs = require('graceful-fs')
  var path = require('path')
@@ -45,8 +45,8 @@ Index: lib/search/all-package-metadata.js
    })
  }
 Index: lib/unbuild.js
---- lib/unbuild.js.orig	2017-11-28 04:37:46.000000000 +0100
-+++ lib/unbuild.js	2017-11-28 20:00:23.989689000 +0100
+--- lib/unbuild.js.orig	2018-04-24 07:41:37.000000000 +0200
++++ lib/unbuild.js	2018-04-24 18:54:13.088638000 +0200
 @@ -96,7 +96,7 @@
        !npm.config.get('global')) {
      return cb()
@@ -57,8 +57,8 @@ Index: lib/unbuild.js
    asyncMap(pkg.man, function (man, cb) {
      if (Array.isArray(man)) {
 Index: lib/utils/correct-mkdir.js
---- lib/utils/correct-mkdir.js.orig	2017-11-28 04:37:46.000000000 +0100
-+++ lib/utils/correct-mkdir.js	2017-11-28 19:57:20.299397000 +0100
+--- lib/utils/correct-mkdir.js.orig	2018-04-24 07:41:37.000000000 +0200
++++ lib/utils/correct-mkdir.js	2018-04-24 18:54:13.088845000 +0200
 @@ -1,4 +1,3 @@
 -var chownr = require('chownr')
  var dezalgo = require('dezalgo')
@@ -75,11 +75,11 @@ Index: lib/utils/correct-mkdir.js
 +  cb(null, st)
  }
 Index: node_modules/bin-links/index.js
---- node_modules/bin-links/index.js.orig	2017-11-28 04:37:46.000000000 +0100
-+++ node_modules/bin-links/index.js	2017-11-28 20:00:56.752077000 +0100
-@@ -151,7 +151,7 @@
- function linkMans (pkg, folder, parent, gtop, opts, cb) {
-   if (!pkg.man || !gtop || process.platform === 'win32') return cb()
+--- node_modules/bin-links/index.js.orig	2018-04-24 07:41:37.000000000 +0200
++++ node_modules/bin-links/index.js	2018-04-24 18:54:13.089046000 +0200
+@@ -117,7 +117,7 @@
+ function linkMans (pkg, folder, parent, gtop, opts) {
+   if (!pkg.man || !gtop || process.platform === 'win32') return
  
 -  var manRoot = path.resolve(opts.prefix, 'share', 'man')
 +  var manRoot = path.resolve(opts.prefix, 'man')
@@ -87,9 +87,9 @@ Index: node_modules/bin-links/index.js
  
    // make sure that the mans are unique.
 Index: node_modules/npm-lifecycle/index.js
---- node_modules/npm-lifecycle/index.js.orig	2017-11-28 04:37:46.000000000 +0100
-+++ node_modules/npm-lifecycle/index.js	2017-11-28 19:57:20.299620000 +0100
-@@ -161,7 +161,6 @@
+--- node_modules/npm-lifecycle/index.js.orig	2018-04-24 07:41:37.000000000 +0200
++++ node_modules/npm-lifecycle/index.js	2018-04-24 18:54:13.089266000 +0200
+@@ -159,7 +159,6 @@
    if (cfgsetting === 'warn-only') {
      if (isDifferentNodeInPath && !shouldPrependCurrentNodeDirToPATH.hasWarned) {
        if (foundExecPath) {
