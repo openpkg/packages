@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      MIT
-Version:      0.9
-Release:      20151231
+Version:      1.0
+Release:      20180424
 
 #   list of sources
 Source0:      http://dyncall.org/r%{version}/dyncall-%{version}.tar.gz
