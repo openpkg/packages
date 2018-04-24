@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_elasticsearch_sql 6.2.3.0
-%define       V_elasticsearch     6.2.3
+%define       V_elasticsearch_sql 6.2.4.0
+%define       V_elasticsearch     6.2.4
 
 #   package information
 Name:         elasticsearch-sql
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_elasticsearch_sql}
-Release:      20180325
+Release:      20180424
 
 #   list of sources
 Source0:      https://github.com/NLPchina/elasticsearch-sql/releases/download/%{V_elasticsearch_sql}/elasticsearch-sql-%{V_elasticsearch_sql}.zip
