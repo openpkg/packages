@@ -27,7 +27,7 @@
 %define       V_perl_redis         1.981
 %define       V_perl_redis_hiredis 0.11.0
 %define       V_predis             1.1.1
-%define       V_phpredis           4.0.1
+%define       V_phpredis           4.0.2
 %define       V_rubyredis          4.0.1
 
 #   package information
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20180422
+Release:      20180425
 
 #   package options
 %option       with_perl   no
