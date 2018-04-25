@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      GPL
-Version:      2.2.14
-Release:      20180404
+Version:      2.6.0
+Release:      20180425
 
 #   list of sources
-Source0:      https://1.eu.dl.wireshark.org/src/wireshark-%{version}.tar.bz2
+Source0:      https://1.eu.dl.wireshark.org/src/wireshark-%{version}.tar.xz
 Patch0:       wireshark.patch
 
 #   build information
@@ -56,7 +56,7 @@ PreReq:       libpcap, openssl, zlib, geoip, ares
     prog wireshark = {
         version   = %{version}
         url       = http://www.wireshark.org/download.html
-        regex     = wireshark-(\d+\.\d+\.\d+)\.tar\.bz2
+        regex     = wireshark-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
@@ -68,9 +68,12 @@ PreReq:       libpcap, openssl, zlib, geoip, ares
         configure \
         Makefile.in */Makefile.in
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lstdc++" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
