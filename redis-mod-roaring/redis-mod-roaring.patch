@@ -1,0 +1,13 @@
+Index: deps/CRoaring/include/roaring/portability.h
+--- deps/CRoaring/include/roaring/portability.h.orig	2018-04-25 23:19:53.000000000 +0200
++++ deps/CRoaring/include/roaring/portability.h	2018-04-25 23:30:57.575218000 +0200
+@@ -23,9 +23,6 @@
+ #include <stdbool.h>
+ #include <stdint.h>
+ #include <stdlib.h>  // will provide posix_memalign with _POSIX_C_SOURCE as defined above
+-#ifndef __APPLE__
+-#include <malloc.h>  // this should never be needed but there are some reports that it is needed.
+-#endif
+ 
+ 
+ #if defined(_MSC_VER) && !defined(__clang__) && !defined(_WIN64)
