@@ -34,7 +34,7 @@
 %define       V_nginx_digest       20180103
 %define       V_nginx_fancyindex   0.4.2
 %define       V_nginx_geoip2       2.0
-%define       V_nginx_njs          4f3424b390bd
+%define       V_nginx_njs          7f75ccba396e
 %define       V_nginx_brotli       20180120
 %define       V_nginx_rtmp         1.2.1
 %define       V_nginx_ts           0.1.1
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20180421
+Release:      20180425
 
 #   package options
 %option       with_ajp        no
@@ -360,6 +360,7 @@ PreReq:       openldap
         --add-module=`pwd`/nginx_stream_lua_module \
 %endif
 %endif
+        --with-http_realip_module \
         --with-http_addition_module \
         --with-http_auth_request_module \
         --with-http_dav_module \
@@ -374,6 +375,7 @@ PreReq:       openldap
         --with-http_ssl_module \
         --with-http_v2_module \
         --with-http_stub_status_module \
+        --with-http_slice_module \
         --with-http_sub_module
 
     #   build program
