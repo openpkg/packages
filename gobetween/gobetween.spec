@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.5.0
-%define       V_dist  20180421
+%define       V_dist  20180426
 
 #   package information
 Name:         gobetween
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180421
+Release:      20180426
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gobetween/gobetween-%{V_dist}.tar.xz
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     go build \
-        -x \
+        -v -x \
         -ldflags '-X main.version=%{V_opkg}' \
         -o gobetween \
         src/github.com/yyyar/gobetween/src/main.go
