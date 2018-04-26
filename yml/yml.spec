@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      2.5.5
-Release:      20160903
+Version:      2.5.7
+Release:      20180426
 
 #   list of sources
 Source0:      http://fdik.org/yml-%{version}.tar.bz2
