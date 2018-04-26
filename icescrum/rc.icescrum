@@ -34,7 +34,7 @@
     (   eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
         cd @l_prefix@/var/icescrum/db
         nohup @l_prefix@/bin/java \
-            -Xmx512M \
+            -Xmx1024M \
             -XX:MaxPermSize=256m \
             -jar @l_prefix@/libexec/icescrum/icescrum.jar \
             $icescrum_flags \
