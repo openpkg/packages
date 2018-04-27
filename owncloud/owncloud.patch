@@ -1,7 +1,7 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2017-04-26 13:40:27.000000000 +0200
-+++ owncloud/config/config.sample.php	2017-04-27 19:12:35.822800000 +0200
-@@ -71,7 +71,7 @@
+--- owncloud/config/config.sample.php.orig	2018-04-19 18:15:51.000000000 +0200
++++ owncloud/config/config.sample.php	2018-04-27 20:06:56.082620000 +0200
+@@ -80,7 +80,7 @@
   * directory. The SQLite database is also stored here, when you use SQLite.
   * (SQLite is not available in ownCloud Enterprise Edition)
   */
@@ -10,16 +10,23 @@ Index: owncloud/config/config.sample.php
  
  /**
   * The current version number of your ownCloud installation. This is set up
-@@ -714,7 +714,7 @@
-  'apps_paths' =>
-    array (
-      array (
--       'path' => OC::$SERVERROOT.'/apps',
-+       'path' => '@l_prefix@/lib/owncloud/apps',
-        'url' => '/apps',
-        'writable' => true,
-      )
-@@ -1113,7 +1113,7 @@
+@@ -752,13 +752,13 @@
+     array (
+       0 => 
+       array (
+-        'path' => OC::$SERVERROOT.'/apps',
++        'path' => '@l_prefix@/lib/owncloud/apps',
+         'url' => '/apps',
+         'writable' => false,
+       ),
+       1 => 
+       array (
+-        'path' => OC::$SERVERROOT.'/apps-external',
++        'path' => '@l_prefix@/lib/owncloud/apps-external',
+         'url' => '/apps-external',
+         'writable' => true,
+       ),
+@@ -1156,7 +1156,7 @@
   * encryption in MySQL or specify a custom wait timeout on a cheap hoster.
   */
  'dbdriveroptions' => array(
@@ -28,7 +35,7 @@ Index: owncloud/config/config.sample.php
  	PDO::MYSQL_ATTR_INIT_COMMAND => 'SET wait_timeout = 28800'
  ),
  
-@@ -1270,7 +1270,7 @@
+@@ -1333,7 +1333,7 @@
   * Where ``mount.json`` file should be stored, defaults to ``data/mount.json``
   * in the ownCloud directory.
   */
