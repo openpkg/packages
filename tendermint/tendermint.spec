@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.19.0
-%define       V_dist  20180426
+%define       V_dist  20180427
 
 #   package information
 Name:         tendermint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        P2P
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180426
+Release:      20180427
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tendermint/tendermint-%{V_dist}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog tendermint:release = {
         version   = %{V_opkg}
         url       = https://github.com/tendermint/tendermint/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog tendermint:snapshot = {
         version   = %{V_dist}
