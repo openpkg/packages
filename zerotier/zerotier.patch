@@ -1,41 +1,44 @@
 Index: make-bsd.mk
---- make-bsd.mk.orig	2018-04-17 22:32:39.000000000 +0200
-+++ make-bsd.mk	2018-04-18 07:48:46.895749000 +0200
+--- make-bsd.mk.orig	2018-04-27 22:52:33.000000000 +0200
++++ make-bsd.mk	2018-04-28 09:48:03.566463000 +0200
 @@ -21,10 +21,10 @@
  	# C25519 in particular is almost UNUSABLE in heavy testing without it.
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
 -	CFLAGS?=-O3 -fstack-protector
 -	CFLAGS+=-Wall -fPIE -fvisibility=hidden -fstack-protector -pthread $(INCLUDES) -DNDEBUG $(DEFS)
-+	CFLAGS?=-O2
-+	CFLAGS+=-fPIE -fvisibility=hidden -pthread $(INCLUDES) -DNDEBUG $(DEFS)
- 	LDFLAGS+=-pie -Wl,-z,relro,-z,now
+-	LDFLAGS+=-pie -Wl,-z,relro,-z,now
 -	STRIP=strip --strip-all
++	CFLAGS?=-O2
++	CFLAGS+=-fvisibility=hidden -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	LDFLAGS+=
 +	STRIP=true
  endif
  
  ifeq ($(ZT_TRACE),1)
 Index: make-linux.mk
---- make-linux.mk.orig	2018-04-18 07:48:46.895947000 +0200
-+++ make-linux.mk	2018-04-18 07:50:27.245471000 +0200
-@@ -70,10 +70,10 @@
+--- make-linux.mk.orig	2018-04-28 09:46:52.384474000 +0200
++++ make-linux.mk	2018-04-28 09:47:42.084376000 +0200
+@@ -71,11 +71,11 @@
  	# C25519 in particular is almost UNUSABLE in -O0 even on a 3ghz box!
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CXXFLAGS=-Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
--	CFLAGS?=-O3 -fstack-protector
+-	CFLAGS?=-O3 -fstack-protector -fPIE
 -	override CFLAGS+=-Wall -Wno-deprecated -pthread $(INCLUDES) -DNDEBUG $(DEFS)
--	CXXFLAGS?=-O3 -fstack-protector
+-	CXXFLAGS?=-O3 -fstack-protector -fPIE
 -	override CXXFLAGS+=-Wall -Wno-deprecated -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
+-	LDFLAGS=-pie -Wl,-z,relro,-z,now
 +	CFLAGS?=-O2
 +	override CFLAGS+=-Wno-deprecated -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 +	CXXFLAGS?=-O2
 +	override CXXFLAGS+=-Wno-deprecated -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	LDFLAGS=
  	STRIP?=strip
  	STRIP+=--strip-all
  endif
 Index: osdep/OSUtils.cpp
---- osdep/OSUtils.cpp.orig	2018-04-18 07:48:46.896315000 +0200
-+++ osdep/OSUtils.cpp	2018-04-18 07:50:57.751534000 +0200
+--- osdep/OSUtils.cpp.orig	2018-04-27 22:52:33.000000000 +0200
++++ osdep/OSUtils.cpp	2018-04-28 09:46:52.384901000 +0200
 @@ -380,56 +380,7 @@
  
  std::string OSUtils::platformDefaultHomePath()
