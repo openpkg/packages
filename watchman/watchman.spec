@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      4.7.0
-Release:      20160910
+Version:      4.9.0
+Release:      20180428
 
 #   list of sources
 Source0:      https://github.com/facebook/watchman/archive/v%{version}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
-    sh autogen.sh
+    %{l_bash} autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --prefix=%{l_prefix} \
         --enable-conffile=%{l_prefix}/etc/watchman/watchman.conf \
         --enable-statedir=%{l_prefix}/var/watchman/sockets
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} watchman
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
