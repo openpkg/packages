@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Algorithm
 License:      MIT-style
 Version:      6.0.0
-Release:      20180305
+Release:      20180428
 
 #   list of sources
-Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz
+Source0:      https://github.com/Gecode/gecode/archive/release-%{version}.tar.gz
 Patch0:       gecode.patch
 
 #   build information
@@ -53,11 +53,11 @@ PreReq:       gmp, mpfr
     prog gecode = {
         version   = %{version}
         url       = http://www.gecode.org/download.html
-        regex     = gecode-(__VER__)\.tar\.gz
+        regex     = release-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n gecode-release-%{version}
     %patch -p0
 
 %build
