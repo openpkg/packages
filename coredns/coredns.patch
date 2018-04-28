@@ -1,6 +1,6 @@
-Index: src/github.com/miekg/coredns/Makefile
---- src/github.com/miekg/coredns/Makefile.orig	2017-11-15 23:15:11.813868000 +0100
-+++ src/github.com/miekg/coredns/Makefile	2017-11-15 23:16:12.125789000 +0100
+Index: src/github.com/coredns/coredns/Makefile
+--- src/github.com/coredns/coredns/Makefile.orig	2018-04-28 10:49:19.000000000 +0200
++++ src/github.com/coredns/coredns/Makefile	2018-04-28 10:51:55.566043000 +0200
 @@ -2,8 +2,8 @@
  GITCOMMIT:=$(shell git describe --dirty --always)
  BINARY:=coredns
@@ -9,14 +9,14 @@ Index: src/github.com/miekg/coredns/Makefile
 -VERBOSE:=-v
 +CHECKS:=check
 +VERBOSE:=-v -x
+ GOPATH?=$(HOME)/go
+ PRESUBMIT:=core coremain plugin
  
- all: coredns
- 
-@@ -12,7 +12,7 @@
- 	CGO_ENABLED=0 $(SYSTEM) go build $(VERBOSE) -ldflags="-s -w -X github.com/coredns/coredns/coremain.gitCommit=$(GITCOMMIT)" -o $(BINARY)
+@@ -14,7 +14,7 @@
+ 	CGO_ENABLED=0 $(SYSTEM) go build $(VERBOSE) -ldflags="-s -w -X github.com/coredns/coredns/coremain.GitCommit=$(GITCOMMIT)" -o $(BINARY)
  
  .PHONY: check
--check: linter core/zplugin.go core/dnsserver/zdirectives.go godeps
+-check: presubmit goimports core/zplugin.go core/dnsserver/zdirectives.go godeps linter
 +check: core/zplugin.go core/dnsserver/zdirectives.go
  
  .PHONY: test

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  011
-%define       V_dist  20180203
+%define       V_opkg  1.1.2
+%define       V_dist  20180428
 
 #   package information
 Name:         coredns
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180203
+Release:      20180428
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/coredns/coredns-%{V_dist}.tar.xz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog coredns:release = {
         version   = %{V_opkg}
-        url       = https://github.com/miekg/coredns/releases
+        url       = https://github.com/coredns/coredns/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog coredns:snapshot = {
@@ -79,7 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/miekg/coredns
+    cd src/github.com/coredns/coredns
     %{l_make} %{l_mflags} coredns
 
 %install
@@ -93,7 +93,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/miekg/coredns/coredns \
+        src/github.com/coredns/coredns/coredns \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-command script
