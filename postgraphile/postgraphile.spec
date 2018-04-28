@@ -1,5 +1,5 @@
 ##
-##  postgraphql.spec -- OpenPKG RPM Package Specification
+##  postgraphile.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -22,46 +22,46 @@
 ##
 
 #   package version
-%define       V_postgraphql      3.5.4
-%define       V_postgraphql_dist 3.5.4
-%define       V_postgraphql_snap 20180218
+%define       V_postgraphile      4.0.0b5
+%define       V_postgraphile_dist 4.0.0-beta.5
+%define       V_postgraphile_snap 20180428
 
 #   package information
-Name:         postgraphql
+Name:         postgraphile
 Summary:      GraphSQL Frontend Service to PostgreSQL RDBMS
-URL:          https://github.com/calebmer/postgraphql
+URL:          https://github.com/graphile/postgraphile
 Vendor:       Sebastian McKenzie
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      %{V_postgraphql}
+Version:      %{V_postgraphile}
 Release:      20180218
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/postgraphql/postgraphql-%{V_postgraphql_dist}-%{V_postgraphql_snap}.tar.xz
-Source1:      rc.postgraphql
+Source0:      http://download.openpkg.org/components/versioned/postgraphile/postgraphile-%{V_postgraphile_dist}-%{V_postgraphile_snap}.tar.xz
+Source1:      rc.postgraphile
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
-    PostGraphQL is a frontend service to the PostgreSQL RDBMS. It
-    provides a GraphQL schema created by reflection over a PostgreSQL
-    schema.
+    PostGraphile (formerly PostGraphQL) is a frontend service to the
+    PostgreSQL RDBMS. It provides a GraphQL schema created by reflection
+    over a PostgreSQL schema.
 
 %track
-    prog postgraphql:dist = {
-        version   = %{V_postgraphql_dist}
-        url       = https://github.com/calebmer/postgraphql/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+    prog postgraphile:dist = {
+        version   = %{V_postgraphile_dist}
+        url       = https://github.com/graphile/postgraphile/releases
+        regex     = v(\d+\.\d+\.\d+(-beta\.\d+)?)\.tar\.gz
     }
-    prog postgraphql:snap = {
-        version   = %{V_postgraphql_snap}
-        url       = http://download.openpkg.org/components/versioned/postgraphql/
-        regex     = postgraphql-\d+\.\d+\.\d+-(\d+)\.tar\.xz
+    prog postgraphile:snap = {
+        version   = %{V_postgraphile_snap}
+        url       = http://download.openpkg.org/components/versioned/postgraphile/
+        regex     = postgraphile-\d+\.\d+\.\d+-(\d+)\.tar\.xz
     }
 
 %prep
@@ -76,30 +76,30 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/postgraphql \
-        $RPM_BUILD_ROOT%{l_prefix}/var/postgraphql/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/postgraphql/log
+        $RPM_BUILD_ROOT%{l_prefix}/lib/postgraphile \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgraphile/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgraphile/log
 
     #   install program
     %{l_prefix}/bin/node-openpkg install \
-        %{l_prefix}/lib/postgraphql/
+        %{l_prefix}/lib/postgraphile/
 
     #   create executable wrapper
     ( echo "#!/bin/sh"
-      echo "NODE_PATH=%{l_prefix}/lib/postgraphql; export NODE_PATH"
-      echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/postgraphql/postgraphql/dist/main.js \${1+\"\$@\"}"
-    ) >postgraphql
+      echo "NODE_PATH=%{l_prefix}/lib/postgraphile; export NODE_PATH"
+      echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/postgraphile/postgraphile/dist/main.js \${1+\"\$@\"}"
+    ) >postgraphile
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        postgraphql $RPM_BUILD_ROOT%{l_prefix}/bin/postgraphql
+        postgraphile $RPM_BUILD_ROOT%{l_prefix}/bin/postgraphile
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.postgraphql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.postgraphile} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/postgraphql/*'
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/postgraphile/*'
 
 %files -f files
 
@@ -108,15 +108,15 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %post
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} postgraphql status 2>/dev/null`
-    [ ".$postgraphql_active" = .yes ] && %{l_rc} postgraphql restart
+    eval `%{l_rc} postgraphile status 2>/dev/null`
+    [ ".$postgraphile_active" = .yes ] && %{l_rc} postgraphile restart
     exit 0
 
 %preun
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
-    %{l_rc} postgraphql stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/postgraphql/log/* >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/postgraphql/run/* >/dev/null 2>&1 || true
+    %{l_rc} postgraphile stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/postgraphile/log/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/postgraphile/run/* >/dev/null 2>&1 || true
     exit 0
 
