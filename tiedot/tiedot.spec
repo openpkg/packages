@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_tiedot_base  3.3
-%define       V_tiedot_snap  20180422
+%define       V_tiedot_base  3.4
+%define       V_tiedot_snap  20180428
 
 #   package information
 Name:         tiedot
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_tiedot_base}.%{V_tiedot_snap}
-Release:      20180422
+Release:      20180428
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tiedot/tiedot-%{V_tiedot_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog tiedot:base = {
         version   = %{V_tiedot_base}
         url       = https://github.com/HouzuoGuo/tiedot/releases
-        regex     = (__VER__)\.tar\.xz
+        regex     = (__VER__)\.tar\.gz
     }
     prog tiedot:snap = {
         version   = %{V_tiedot_snap}
