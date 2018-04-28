@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.3.4
-%define       V_dist  3.3.4
+%define       V_opkg  3.3.5
+%define       V_dist  3.3.5
 
 #   package information
 Name:         neo4j
@@ -36,17 +36,19 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20180402
+Release:      20180428
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
 Source1:      neo4j-server.sh
 Source2:      neo4j-shell.sh
-Source3:      neo4j-log4j.properties
-Source4:      neo4j.conf
-Source5:      neo4j.cert
-Source6:      neo4j.key
-Source7:      rc.neo4j
+Source3:      neo4j-admin.sh
+Source4:      neo4j-import.sh
+Source5:      neo4j-log4j.properties
+Source6:      neo4j.conf
+Source7:      neo4j.cert
+Source8:      neo4j.key
+Source9:      rc.neo4j
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -105,6 +107,12 @@ PreReq:       java, JAVA-JDK
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE neo4j-shell.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/neo4j-shell
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE neo4j-admin.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/neo4j-admin
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE neo4j-import.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/neo4j-import
 
     #   install configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -129,4 +137,33 @@ PreReq:       java, JAVA-JDK
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   display information about next steps
+        (   echo "Start Neo4J with..."
+            echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc neo4j start"
+            echo "...and connect to Neo4J Browser under:"
+            echo "    http://localhost:7474/browser/"
+            echo "The administrator user is \"neo4j\" with default password \"neo4j\"."
+            echo "You have to change this immediately after login."
+            echo ""
+            echo "The Neo4J Bolt endpoint is under:"
+            echo "    bolt://localhost:7687/"
+            echo "The Neo4J Transactional Cypher HTTP endpoint is under:"
+            echo "    http[s]://localhost:7474/db/data/transaction"
+            echo "The Neo4J Legacy Cypher HTTP endpoint is under:"
+            echo "    http[s]//localhost:7474/db/data/cypher"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} neo4j stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/var/neo4j/run/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/neo4j/log/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 
