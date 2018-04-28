@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     1.0.0m2
-%define       V_scalajs  1.0.0-M2
+%define       V_opkg     1.0.0m3
+%define       V_scalajs  1.0.0-M3
 %define       V_scala    2.12
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20171129
+Release:      20180428
 
 #   list of sources
 Source0:      http://www.scala-js.org/files/scalajs_%{V_scala}-%{V_scalajs}.tgz
