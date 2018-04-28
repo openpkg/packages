@@ -24,18 +24,18 @@
 #   package information
 Name:         libzip
 Summary:      Zip Manipulation Library
-URL:          http://www.nih.at/libzip/
+URL:          https://libzip.org/
 Vendor:       Dieter Baron, Thomas Klausner
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.3.0
-Release:      20170903
+Version:      1.5.1
+Release:      20180428
 
 #   list of sources
-Source0:      http://www.nih.at/libzip/libzip-%{version}.tar.xz
+Source0:      http://libzip.org/download/libzip-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -52,7 +52,7 @@ PreReq:       zlib
 %track
     prog libzip = {
         version   = %{version}
-        url       = http://www.nih.at/libzip/
+        url       = https://libzip.org/download/
         regex     = libzip-(__VER__)\.tar\.xz
     }
 
@@ -60,18 +60,23 @@ PreReq:       zlib
     %setup -q
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --disable-shared
+    mkdir build
+    cd build
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DBUILD_SHARED_LIBS=OFF \
+        ..
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    (   cd build
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
