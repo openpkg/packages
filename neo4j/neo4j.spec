@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20180428
+Release:      20180429
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
@@ -44,11 +44,12 @@ Source1:      neo4j-server.sh
 Source2:      neo4j-shell.sh
 Source3:      neo4j-admin.sh
 Source4:      neo4j-import.sh
-Source5:      neo4j-log4j.properties
-Source6:      neo4j.conf
-Source7:      neo4j.cert
-Source8:      neo4j.key
-Source9:      rc.neo4j
+Source5:      cypher-shell.sh
+Source6:      neo4j-log4j.properties
+Source7:      neo4j.conf
+Source8:      neo4j.cert
+Source9:      neo4j.key
+Source10:     rc.neo4j
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -90,6 +91,7 @@ PreReq:       java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/server \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/client \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/plugin \
         $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/data \
         $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/import \
@@ -99,6 +101,8 @@ PreReq:       java, JAVA-JDK
     #   install program components
     %{l_shtool} install -c -m 644 \
         lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/server/
+    %{l_shtool} install -c -m 644 \
+        bin/tools/cypher-shell-all.jar $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/client/
 
     #   install startup wrappers
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -113,6 +117,9 @@ PreReq:       java, JAVA-JDK
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE neo4j-import.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/neo4j-import
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE cypher-shell.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/cypher-shell
 
     #   install configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -145,6 +152,9 @@ PreReq:       java, JAVA-JDK
             echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc neo4j start"
             echo "...and connect to Neo4J Browser under:"
             echo "    http://localhost:7474/browser/"
+            echo "...or on the command-line with:"
+            echo "    \$ $RPM_INSTALL_PREFIX/bin/cypher-shell \\%{l_nil}"
+            echo "      -a bolt://127.0.0.1:7687 -u neo4j -p neo4j"
             echo "The administrator user is \"neo4j\" with default password \"neo4j\"."
             echo "You have to change this immediately after login."
             echo ""
