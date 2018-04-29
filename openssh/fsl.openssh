@@ -8,7 +8,7 @@ ident (ssh(d|-.+)?|scp|sftp(-server)?)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/openssh/openssh.log",
+            path="@l_prefix@/var/openssh/log/openssh.log",
             perm=0644
         )
     }

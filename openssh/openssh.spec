@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20180403
+Release:      20180429
 
 #   package options
 %option       with_fsl          yes
@@ -194,7 +194,7 @@ PreReq:       libedit
         --sysconfdir=%{l_prefix}/etc/openssh \
         --libexecdir=%{l_prefix}/libexec/openssh \
         --localstatedir=%{l_prefix}/var/openssh \
-        --with-pid-dir=%{l_prefix}/var/openssh \
+        --with-pid-dir=%{l_prefix}/var/openssh/run \
         --with-ssl-dir=%{l_prefix} \
 %if "%{with_skey}" == "yes"
         --with-skey=%{l_prefix} \
@@ -286,7 +286,9 @@ PreReq:       libedit
     #   make sure the state directory exists
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/openssh \
-        $RPM_BUILD_ROOT%{l_prefix}/var/openssh/empty
+        $RPM_BUILD_ROOT%{l_prefix}/var/openssh/empty \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openssh/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openssh/run
 
     #   install addons
     %{l_shtool} mkdir -f -p -m 755 \
@@ -329,6 +331,7 @@ PreReq:       libedit
         '%config %{l_prefix}/etc/fsl/fsl.openssh' \
         '%config %{l_prefix}/etc/openssh/*' \
         '%attr(4711,%{l_susr},%{l_mgrp}) %{l_prefix}/libexec/openssh/ssh-keysign' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/openssh/*' \
         '%dir %attr(700,%{l_susr},%{l_mgrp}) %{l_prefix}/var/openssh/empty'
 
 %files -f files
@@ -336,7 +339,7 @@ PreReq:       libedit
 %clean
 
 %post
-    #   generate server RSA (SSH2) key
+    #   generate server RSA key
     if [ ! -f "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_rsa_key" -o \
          ! -s "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_rsa_key" ]; then
         rm -f $RPM_INSTALL_PREFIX/etc/openssh/ssh_host_rsa_key 2>/dev/null || true
@@ -345,12 +348,30 @@ PreReq:       libedit
             -N '' -C `hostname` 1>&2
     fi
 
-    #   generate server DSA (SSH2) key
+    #   generate server DSA key
     if [ ! -f "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_dsa_key" -o \
          ! -s "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_dsa_key" ]; then
         rm -f $RPM_INSTALL_PREFIX/etc/openssh/ssh_host_dsa_key 2>/dev/null || true
         $RPM_INSTALL_PREFIX/bin/ssh-keygen -t dsa -b 1024 \
             -f $RPM_INSTALL_PREFIX/etc/openssh/ssh_host_dsa_key \
+            -N '' -C `hostname` 1>&2
+    fi
+
+    #   generate server ECDSA key
+    if [ ! -f "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_ecdsa_key" -o \
+         ! -s "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_ecdsa_key" ]; then
+        rm -f $RPM_INSTALL_PREFIX/etc/openssh/ssh_host_ecdsa_key 2>/dev/null || true
+        $RPM_INSTALL_PREFIX/bin/ssh-keygen -t ecdsa -b 521 \
+            -f $RPM_INSTALL_PREFIX/etc/openssh/ssh_host_ecdsa_key \
+            -N '' -C `hostname` 1>&2
+    fi
+
+    #   generate server ED25519 key
+    if [ ! -f "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_ed25519_key" -o \
+         ! -s "$RPM_INSTALL_PREFIX/etc/openssh/ssh_host_ed25519_key" ]; then
+        rm -f $RPM_INSTALL_PREFIX/etc/openssh/ssh_host_ed25519_key 2>/dev/null || true
+        $RPM_INSTALL_PREFIX/bin/ssh-keygen -t ed25519 \
+            -f $RPM_INSTALL_PREFIX/etc/openssh/ssh_host_ed25519_key \
             -N '' -C `hostname` 1>&2
     fi
 

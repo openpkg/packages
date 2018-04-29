@@ -12,7 +12,7 @@
     openssh_log_complevel="9"
 
 %common
-    openssh_pidfile="@l_prefix@/var/openssh/openssh.pid"
+    openssh_pidfile="@l_prefix@/var/openssh/run/openssh.pid"
     openssh_signal () {
         [ -f $openssh_pidfile ] && kill -$1 `cat $openssh_pidfile`
     }
@@ -49,5 +49,5 @@
         -z ${openssh_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
         -P "${openssh_log_prolog}" \
         -E "${openssh_log_epilog}; rc openssh restart" \
-        @l_prefix@/var/openssh/openssh.log
+        @l_prefix@/var/openssh/log/openssh.log
 
