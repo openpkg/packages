@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  6.0.2
-%define       V_dist  20180319
+%define       V_opkg  7.0.0
+%define       V_dist  20180429
 
 #   package information
 Name:         tj
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20180319
+Release:      20180429
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tj/tj-%{V_dist}.tar.xz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog tj:release = {
         version   = %{V_opkg}
         url       = https://github.com/sgreben/tj/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog tj:snapshot = {
         version   = %{V_dist}
