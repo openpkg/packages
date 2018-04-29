@@ -47,9 +47,7 @@ Source4:      neo4j-import.sh
 Source5:      cypher-shell.sh
 Source6:      neo4j-log4j.properties
 Source7:      neo4j.conf
-Source8:      neo4j.cert
-Source9:      neo4j.key
-Source10:     rc.neo4j
+Source8:      rc.neo4j
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -58,19 +56,19 @@ BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
 
 %description
-    Neo4j is a graph database, a fully transactional database that
+    Neo4J is a graph database, a fully transactional database that
     stores data structured as graphs. A graph is a flexible data
     structure that allows for a more agile and rapid style of
     development. You work with a flexible graph network consisting
-    of nodes, relationships and properties. Neo4j has a disk-based,
+    of nodes, relationships and properties. Neo4J has a disk-based,
     native storage manager completely optimized for storing graph
     structures for maximum performance and scalability. It allows
-    massive scalability. Neo4j can handle graphs of several billion
+    massive scalability. Neo4J can handle graphs of several billion
     nodes/relationships/properties on a single machine and can be
-    sharded to scale out across multiple machines. Neo4j also provides a
+    sharded to scale out across multiple machines. Neo4J also provides a
     powerful traversal framework for high-speed traversals in the node
-    space. Neo4j can be used an an embedded database or as a standlone
-    server speaking REST.
+    space. Neo4J can be used an an embedded database or as a standlone
+    server speaking Bolt and REST.
 
 %track
     prog neo4j = {
@@ -89,7 +87,9 @@ PreReq:       java, JAVA-JDK
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j/neo4j-tls.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j/neo4j-tls.trusted.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j/neo4j-tls.revoked.d \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/server \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/client \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/plugin \
@@ -125,8 +125,6 @@ PreReq:       java, JAVA-JDK
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE neo4j-log4j.properties} \
         %{SOURCE neo4j.conf} \
-        %{SOURCE neo4j.cert} \
-        %{SOURCE neo4j.key} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j/
 
     #   install run-command script
@@ -137,8 +135,10 @@ PreReq:       java, JAVA-JDK
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/neo4j/*' \
-        '%config %attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/neo4j/neo4j.key' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/neo4j' \
+        '%config %attr(644,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/neo4j/neo4j.conf' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/neo4j/neo4j-tls.d' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/neo4j/neo4j-tls.*.d' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/neo4j/*'
 
 %files -f files
@@ -152,18 +152,21 @@ PreReq:       java, JAVA-JDK
             echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc neo4j start"
             echo "...and connect to Neo4J Browser under:"
             echo "    http://localhost:7474/browser/"
+            echo "    https://localhost:7473/browser/"
             echo "...or on the command-line with:"
             echo "    \$ $RPM_INSTALL_PREFIX/bin/cypher-shell \\%{l_nil}"
             echo "      -a bolt://127.0.0.1:7687 -u neo4j -p neo4j"
             echo "The administrator user is \"neo4j\" with default password \"neo4j\"."
             echo "You have to change this immediately after login."
             echo ""
-            echo "The Neo4J Bolt endpoint is under:"
+            echo "The Neo4J Bolt (with/without TLS) endpoint is under:"
             echo "    bolt://localhost:7687/"
             echo "The Neo4J Transactional Cypher HTTP endpoint is under:"
-            echo "    http[s]://localhost:7474/db/data/transaction"
+            echo "    http://localhost:7474/db/data/transaction"
+            echo "    https://localhost:7473/db/data/transaction"
             echo "The Neo4J Legacy Cypher HTTP endpoint is under:"
-            echo "    http[s]//localhost:7474/db/data/cypher"
+            echo "    http://localhost:7474/db/data/cypher"
+            echo "    https://localhost:7473/db/data/cypher"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     exit 0
