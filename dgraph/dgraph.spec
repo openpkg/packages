@@ -143,7 +143,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %clean
 
 %post
-    if [ $1 -eq 2 ]; then
+    if [ $1 -eq 1 ]; then
+        #   display information about next steps
+        (   echo "Start DGraph with:"
+            echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc dgraph start"
+            echo "DGraph by default uses the following TCP ports:"
+            echo "    Zero=5080, Internal=7080, HTTP=8080, GRPC=9080"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} dgraph status 2>/dev/null`
         [ ".$dgraph_active" = .yes ] && %{l_rc} dgraph restart
