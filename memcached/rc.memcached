@@ -6,7 +6,7 @@
 %config
     memcached_enable="$openpkg_rc_def"
     memcached_daemon="yes"
-    memcached_flags="-l 127.0.0.1 -p 11211"
+    memcached_flags="-l 127.0.0.1 -p 11211 -S"
     memcached_log_prolog="true"
     memcached_log_epilog="true"
     memcached_log_numfiles="10"
@@ -32,7 +32,7 @@
     rcService memcached enable yes || exit 0
     rcService memcached active yes && exit 0
     rcVarIsYes memcached_daemon || exit 0
-    @l_prefix@/bin/memcached \
+    @l_prefix@/sbin/memcached \
         -d -u @l_nusr@ \
         -P $memcached_pidfile \
         $memcached_flags
