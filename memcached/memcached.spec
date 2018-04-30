@@ -42,8 +42,8 @@ Source3:      memcached-sasldb.sh
 Patch0:       memcached.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc, make
+PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  libevent, sasl, libexecinfo
 PreReq:       libevent, sasl, libexecinfo
 
@@ -85,8 +85,10 @@ PreReq:       libevent, sasl, libexecinfo
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 775 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/memcached \
         $RPM_BUILD_ROOT%{l_prefix}/etc/sasl/sasl.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/memcached/run \
@@ -96,7 +98,12 @@ PreReq:       libevent, sasl, libexecinfo
     %{l_shtool} install -c -s -m 775 \
         memcached $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
-        doc/memcached.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/memcached.1 $RPM_BUILD_ROOT%{l_prefix}/man/man8/memcached.8
+    %{l_shtool} install -c -m 775 \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
+        scripts/memcached-tool $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        scripts/memcached-tool.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install daemon run-command script
     %{l_shtool} mkdir -f -p -m 755 \
