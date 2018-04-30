@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_inline_assets      1.2.5
-%define       V_inline_assets_snap 20180327
+%define       V_inline_assets      1.2.6
+%define       V_inline_assets_snap 20180430
 
 #   package information
 Name:         inline-assets
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_inline_assets}
-Release:      20180327
+Release:      20180430
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/inline-assets/inline-assets-%{V_inline_assets}-%{V_inline_assets_snap}.tar.xz
