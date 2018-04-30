@@ -14,7 +14,7 @@
     memcached_log_complevel="9"
 
 %common
-    memcached_pidfile="@l_prefix@/var/memcached/memcached.pid"
+    memcached_pidfile="@l_prefix@/var/memcached/run/memcached.pid"
     memcached_signal () {
         [ -f $memcached_pidfile ] && kill -$1 `cat $memcached_pidfile`
     }

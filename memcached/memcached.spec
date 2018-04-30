@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.5.7
-Release:      20180329
+Release:      20180430
 
 #   list of sources
 Source0:      http://www.memcached.org/files/memcached-%{version}.tar.gz
@@ -76,14 +76,17 @@ PreReq:       libevent, sasl, libexecinfo
         --prefix=%{l_prefix} \
         --with-libevent=%{l_prefix} \
         --enable-sasl \
-        --enable-sasl-pwdb
+        --enable-sasl-pwdb \
+        --disable-coverage
     %{l_make} %{l_mflags -O}
 
 %install
-    #   install packge
+    #   install package
     %{l_shtool} mkdir -f -p -m 775 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/memcached/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/memcached/log
     %{l_shtool} install -c -s -m 775 \
         memcached $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
@@ -95,14 +98,10 @@ PreReq:       libevent, sasl, libexecinfo
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.memcached} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install daemon run-command script
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/memcached
-
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files` \
-        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/memcached'
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/memcached/*'
 
 %files -f files
 
@@ -119,6 +118,7 @@ PreReq:       libevent, sasl, libexecinfo
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} memcached stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/memcached/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/memcached/run/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/memcached/log/* >/dev/null 2>&1 || true
     exit 0
 
