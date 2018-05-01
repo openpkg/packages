@@ -1,6 +1,6 @@
 Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2017-11-25 19:54:31.000000000 +0100
-+++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2017-11-25 23:34:41.428155000 +0100
+--- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2018-05-01 12:10:27.000000000 +0200
++++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2018-05-01 12:14:41.712582000 +0200
 @@ -62,7 +62,7 @@
  	s, ok := stat.(*syscall.Stat_t)
  
@@ -11,8 +11,8 @@ Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
  
  	return
 Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2017-11-25 19:54:31.000000000 +0100
-+++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2017-11-25 23:34:41.428280000 +0100
+--- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2018-05-01 12:10:27.000000000 +0200
++++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2018-05-01 12:14:41.712712000 +0200
 @@ -29,7 +29,7 @@
  }
  
@@ -22,9 +22,21 @@ Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
  }
  
  func hasHardlinks(fi os.FileInfo) bool {
+Index: src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
+--- src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2018-05-01 12:10:27.000000000 +0200
++++ src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2018-05-01 12:17:31.988948000 +0200
+@@ -37,7 +37,7 @@
+ 
+ 		if filter != nil {
+ 			// filter out entries we're not interested in
+-			skip, stop = filter(p)
++			skip, stop = filter(&mountinfo)
+ 			if skip {
+ 				continue
+ 			}
 Index: src/github.com/jwilder/docker-gen/template.go
---- src/github.com/jwilder/docker-gen/template.go.orig	2017-11-25 19:53:49.000000000 +0100
-+++ src/github.com/jwilder/docker-gen/template.go	2017-11-26 00:00:54.533302000 +0100
+--- src/github.com/jwilder/docker-gen/template.go.orig	2018-05-01 12:09:49.000000000 +0200
++++ src/github.com/jwilder/docker-gen/template.go	2018-05-01 12:14:41.712906000 +0200
 @@ -16,6 +16,7 @@
  	"regexp"
  	"strconv"
@@ -33,7 +45,7 @@ Index: src/github.com/jwilder/docker-gen/template.go
  	"syscall"
  	"text/template"
  )
-@@ -402,6 +403,30 @@
+@@ -409,6 +410,30 @@
  	return strings.TrimSpace(s)
  }
  
@@ -64,7 +76,7 @@ Index: src/github.com/jwilder/docker-gen/template.go
  // when returns the trueValue when the condition is true and the falseValue otherwise
  func when(condition bool, trueValue, falseValue interface{}) interface{} {
  	if condition {
-@@ -440,6 +465,8 @@
+@@ -447,6 +472,8 @@
  		"trimPrefix":             trimPrefix,
  		"trimSuffix":             trimSuffix,
  		"trim":                   trim,
@@ -72,4 +84,4 @@ Index: src/github.com/jwilder/docker-gen/template.go
 +		"sortObjects":            sortObjects,
  		"when":                   when,
  		"where":                  where,
- 		"whereExist":             whereExist,
+ 		"whereNot":               whereNot,
