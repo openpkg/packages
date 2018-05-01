@@ -26,7 +26,7 @@
 %define       V_keras         2.1.6
 %define       V_elektronn     1.0.14
 %define       V_blocks        0.2
-%define       V_lasagne       20180103
+%define       V_lasagne       20180501
 %define       V_pytorch       20180221
 %define       V_gensim        3.4.0
 
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180424
+Release:      20180501
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
