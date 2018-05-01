@@ -54,8 +54,8 @@ Patch0:       subversion.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  diffutils, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
-PreReq:       diffutils, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
+BuildPreReq:  diffutils, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4
+PreReq:       diffutils, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
