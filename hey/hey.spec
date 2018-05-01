@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_hey_base  20180430
-%define       V_hey_snap  20180430
+%define       V_hey_base  20180501
+%define       V_hey_snap  20180501
 
 #   package information
 Name:         hey
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_hey_base}
-Release:      20180430
+Release:      20180501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hey/hey-%{V_hey_snap}.tar.xz
