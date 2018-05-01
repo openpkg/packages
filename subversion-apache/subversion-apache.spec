@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.9.7
-%define       V_opkg      1.9.7
+%define       V_dist      1.10.0
+%define       V_opkg      1.10.0
 
 #   package information
 Name:         subversion-apache
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20170811
+Release:      20180501
 
 #   package options
 %option       with_sasl     no
@@ -49,8 +49,8 @@ Patch0:       subversion-apache.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
-PreReq:       openssl, zlib, libiconv, expat, serf, neon, apr, sqlite
+BuildPreReq:  openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
+PreReq:       openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
 BuildPreReq:  apache >= 2.2.26
 PreReq:       apache >= 2.2.26, apache::with_mod_dav = yes
 %if "%{with_sasl}" == "yes"
@@ -98,18 +98,15 @@ PreReq:       sasl
         --mandir=%{l_prefix}/man \
         --without-berkeley-db \
         --with-sqlite=%{l_prefix} \
-        --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
         --with-apr=%{l_prefix} \
         --with-apr-util=%{l_prefix} \
-        --with-neon=%{l_prefix} \
         --with-serf=%{l_prefix} \
 %if "%{with_sasl}" == "yes"
         --with-sasl \
 %else
         --without-sasl \
 %endif
-        --without-gssapi \
         --with-apxs \
         --disable-mod-activation \
         --disable-nls \
