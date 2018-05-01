@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_version  0.6.0
-%define       V_date     20180102
+%define       V_date     20180501
 
 #   package information
 Name:         grasp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      MIT
 Version:      %{V_version}
-Release:      20180102
+Release:      20180501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/grasp/grasp-%{V_version}-%{V_date}.tar.xz
