@@ -44,8 +44,8 @@ Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig, swig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
-PreReq:       zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
+BuildPreReq:  zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4
+PreReq:       zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 
