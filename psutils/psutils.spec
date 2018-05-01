@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_psutils 1.23
-%define       V_gnulib  20180328
+%define       V_gnulib  20180501
 
 #   package information
 Name:         psutils
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_psutils}
-Release:      20180328
+Release:      20180501
 
 #   list of sources
 Source0:      https://github.com/rrthomas/psutils/archive/v%{V_psutils}.tar.gz
