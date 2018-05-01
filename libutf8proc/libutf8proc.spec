@@ -24,18 +24,18 @@
 #   package information
 Name:         libutf8proc
 Summary:      Unicode UTF-8 Processing Library
-URL:          http://www.public-software-group.org/utf8proc
+URL:          https://julialang.org/utf8proc/
 Vendor:       Jan Behrens
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      MIT-style
-Version:      1.1.6
-Release:      20131127
+Version:      2.1.1
+Release:      20180501
 
 #   list of sources
-Source0:      http://www.public-software-group.org/pub/projects/utf8proc/v%{version}/utf8proc-v%{version}.tar.gz
+Source0:      https://github.com/JuliaLang/utf8proc/archive/v%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -53,17 +53,17 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog libutf8proc = {
         version   = %{version}
-        url       = http://www.public-software-group.org/utf8proc
-        regex     = utf8proc-v(__VER__)\.tar\.gz
+        url       = https://github.com/JuliaLang/utf8proc/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n utf8proc-v%{version}
+    %setup -q -n utf8proc-%{version}
 
 %build
     %{l_make} %{l_mflags -O} \
-        cc="%{l_cc}" \
-        cflags="%{l_cflags -O}" \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
         libutf8proc.a
 
 %install
