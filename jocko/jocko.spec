@@ -85,7 +85,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/var/jocko/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/jocko/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/jocko/db
+        $RPM_BUILD_ROOT%{l_prefix}/var/jocko/db/logs
 
     #   install program
     %{l_shtool} install -c -s -m 755 \

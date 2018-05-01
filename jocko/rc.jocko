@@ -36,11 +36,12 @@
     rcService jocko active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
+        cd $jocko_datdir
         nohup @l_prefix@/sbin/jocko broker \
             `sed -e "/^ *#/d" -e '/^ *$/d' -e "s;^;--;" <$jocko_cfgfile | \
             sed -e ":a" -e "N" -e '$!ba' -e 's/\n/ /g'` \
             $jocko_flags \
-            --log-dir=$jocko_datdir \
+            --data-dir=$jocko_datdir/logs \
         </dev/null >>$jocko_logfile 2>&1 &
         echo $! >$jocko_pidfile
     ) >/dev/null 2>&1
