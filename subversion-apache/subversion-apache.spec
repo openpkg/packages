@@ -49,8 +49,8 @@ Patch0:       subversion-apache.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
-PreReq:       openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
+BuildPreReq:  openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4
+PreReq:       openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4
 BuildPreReq:  apache >= 2.2.26
 PreReq:       apache >= 2.2.26, apache::with_mod_dav = yes
 %if "%{with_sasl}" == "yes"
