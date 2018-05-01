@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.9.7
-%define       V_opkg      1.9.7
+%define       V_dist      1.10.0
+%define       V_opkg      1.10.0
 
 #   package information
 Name:         subversion-python
@@ -36,16 +36,16 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20170811
+Release:      20180501
 
 #   list of sources
 Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, swig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig, swig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  libiconv, expat
-PreReq:       libiconv, expat
+BuildPreReq:  zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
+PreReq:       zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
 BuildPreReq:  python
 PreReq:       python
 
