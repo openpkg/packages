@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_glyphs2font      1.1.8
-%define       V_glyphs2font_snap 20180326
+%define       V_glyphs2font_snap 20180501
 
 #   package information
 Name:         glyphs2font
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_glyphs2font}
-Release:      20180326
+Release:      20180501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/glyphs2font/glyphs2font-%{V_glyphs2font}-%{V_glyphs2font_snap}.tar.xz
