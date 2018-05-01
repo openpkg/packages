@@ -22,10 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.9.7
-%define       V_opkg      1.9.7
-%define       V_book_html 20140327
-%define       V_book_pdf  20140327
+%define       V_dist      1.10.0
+%define       V_opkg      1.10.0
 
 #   package information
 Name:         subversion
@@ -38,7 +36,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20170810
+Release:      20180501
 
 #   package options
 %option       with_fsl      yes
@@ -47,19 +45,17 @@ Release:      20170810
 
 #   list of sources
 Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
-Source1:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_html}.html
-Source2:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_pdf}.pdf
-Source3:      subversion.config
-Source4:      subversion.servers
-Source5:      rc.subversion
-Source6:      fsl.subversion
+Source1:      subversion.config
+Source2:      subversion.servers
+Source3:      rc.subversion
+Source4:      fsl.subversion
 Patch0:       subversion.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  diffutils, zlib, libiconv, expat, serf, apr, sqlite
-PreReq:       diffutils, zlib, libiconv, expat, serf, apr, sqlite
+BuildPreReq:  diffutils, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
+PreReq:       diffutils, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -173,16 +169,6 @@ PreReq:       sasl
         tools/client-side/bash_completion \
         $RPM_BUILD_ROOT%{l_prefix}/etc/subversion/bashrc
 
-    #   install Subversion book
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/subversion
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE svn-book-%{V_book_pdf}.pdf} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/subversion/svn-book.pdf
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE svn-book-%{V_book_html}.html} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/subversion/svn-book.html
-
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -206,8 +192,7 @@ PreReq:       sasl
         %{l_files_std} \
         '%config %{l_prefix}/etc/subversion/*' \
         '%config %{l_prefix}/etc/fsl/fsl.subversion' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/subversion' \
-        '%doc %{l_prefix}/share/subversion/svn-book.*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/subversion'
 
 %files -f files
 
