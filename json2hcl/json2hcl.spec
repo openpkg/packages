@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.0.6
-%define       V_dist  20180102
+%define       V_dist  20180501
 
 #   package information
 Name:         json2hcl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180102
+Release:      20180501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/json2hcl/json2hcl-%{V_dist}.tar.xz
