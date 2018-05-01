@@ -29,12 +29,12 @@
 Name:         kt
 Summary:      Kafka Command-Line Interface (CLI)
 URL:          https://github.com/fgeller/kt
-Vendor:       ?
+Vendor:       Felix Geller
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
-License:      ?
+License:      Open Source
 Version:      %{V_opkg}
 Release:      20180501
 
@@ -46,7 +46,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    kt(1) is a Kafka Command-Line Interface (CLI) client.
+    kt(1) is a Kafka Command-Line Interface (CLI) client, based on JSON
+    communication.
 
 %track
     prog kt:release = {
