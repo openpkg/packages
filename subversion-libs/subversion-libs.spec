@@ -48,8 +48,8 @@ Patch0:       subversion-libs.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
-PreReq:       openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc
+BuildPreReq:  openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4
+PreReq:       openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
 PreReq:       sasl
