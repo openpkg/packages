@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  4.0.1
-%define       V_patch 6
+%define       V_patch 06
 
 #   package information
 Name:         mpfr
