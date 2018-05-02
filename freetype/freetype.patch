@@ -1,6 +1,6 @@
 Index: builds/unix/freetype-config.in
---- builds/unix/freetype-config.in.orig	2018-01-03 19:00:18.000000000 +0100
-+++ builds/unix/freetype-config.in	2018-01-08 22:20:43.834355000 +0100
+--- builds/unix/freetype-config.in.orig	2018-04-22 11:41:36.000000000 +0200
++++ builds/unix/freetype-config.in	2018-05-02 20:15:30.230439000 +0200
 @@ -179,20 +179,20 @@
  fi
  
@@ -27,8 +27,8 @@ Index: builds/unix/freetype-config.in
  
  if test "$echo_libs" = "yes" ; then
 Index: builds/unix/freetype2.in
---- builds/unix/freetype2.in.orig	2018-01-02 09:28:56.000000000 +0100
-+++ builds/unix/freetype2.in	2018-01-08 22:20:43.834489000 +0100
+--- builds/unix/freetype2.in.orig	2018-04-22 11:41:36.000000000 +0200
++++ builds/unix/freetype2.in	2018-05-02 20:15:30.230600000 +0200
 @@ -11,4 +11,4 @@
  Requires.private: %REQUIRES_PRIVATE%
  Libs: -L${libdir} -lfreetype
@@ -36,18 +36,23 @@ Index: builds/unix/freetype2.in
 -Cflags: -I${includedir}/freetype2
 +Cflags: -I${includedir}/freetype
 Index: builds/unix/install.mk
---- builds/unix/install.mk.orig	2018-01-03 19:00:18.000000000 +0100
-+++ builds/unix/install.mk	2018-01-08 23:01:39.253075000 +0100
-@@ -38,7 +38,7 @@
+--- builds/unix/install.mk.orig	2018-05-02 20:15:30.230770000 +0200
++++ builds/unix/install.mk	2018-05-02 20:19:01.555346000 +0200
+@@ -34,11 +34,11 @@
+ # configured version overwrites the generic one.
+ #
+ install: $(PROJECT_LIBRARY)
+-	-$(DELDIR) $(DESTDIR)$(includedir)/freetype2
++	-$(DELDIR) $(DESTDIR)$(includedir)/freetype
  	-$(DELETE) $(DESTDIR)$(includedir)/ft2build.h
  	$(MKINSTALLDIRS) $(DESTDIR)$(libdir)                               \
                           $(DESTDIR)$(libdir)/pkgconfig                     \
 -                         $(DESTDIR)$(includedir)/freetype2/freetype/config \
 +                         $(DESTDIR)$(includedir)/freetype/config \
-                          $(DESTDIR)$(bindir)                               \
-                          $(DESTDIR)$(datadir)/aclocal                      \
-                          $(DESTDIR)$(mandir)/man1
-@@ -46,20 +46,20 @@
+                          $(DESTDIR)$(datadir)/aclocal
+ ifeq ($(INSTALL_FT2_CONFIG),TRUE)
+ 	$(MKINSTALLDIRS) $(DESTDIR)$(bindir)                               \
+@@ -48,20 +48,20 @@
                                    $(PROJECT_LIBRARY) $(DESTDIR)$(libdir)
  	-for P in $(PUBLIC_H) ; do                           \
            $(INSTALL_DATA)                                    \
@@ -59,7 +64,7 @@ Index: builds/unix/install.mk
 -            $$P $(DESTDIR)$(includedir)/freetype2/freetype/config ; \
 +            $$P $(DESTDIR)$(includedir)/freetype/config ; \
          done
- 	$(INSTALL_DATA) $(TOP_DIR)/include/ft2build.h  \
+ 	$(INSTALL_DATA) $(TOP_DIR)/include/ft2build.h                  \
 -          $(DESTDIR)$(includedir)/freetype2/ft2build.h
 +          $(DESTDIR)$(includedir)/freetype/ft2build.h
  	$(INSTALL_DATA) $(OBJ_BUILD)/ftconfig.h                        \
@@ -71,6 +76,6 @@ Index: builds/unix/install.mk
  	$(INSTALL_DATA) $(OBJ_BUILD)/ftoption.h                        \
 -          $(DESTDIR)$(includedir)/freetype2/freetype/config/ftoption.h
 +          $(DESTDIR)$(includedir)/freetype/config/ftoption.h
- 	$(INSTALL_SCRIPT) -m 755 $(OBJ_BUILD)/freetype-config \
-           $(DESTDIR)$(bindir)/freetype-config
- 	$(INSTALL_SCRIPT) -m 644 $(BUILD_DIR)/freetype2.m4 \
+ 	$(INSTALL_SCRIPT) -m 644 $(BUILD_DIR)/freetype2.m4             \
+           $(DESTDIR)$(datadir)/aclocal/freetype2.m4
+ 	$(INSTALL_SCRIPT) -m 644 $(OBJ_BUILD)/freetype2.pc             \
