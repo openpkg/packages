@@ -27,7 +27,7 @@
 %define       V_zope_interface 4.5.0
 %define       V_zope_event     4.3.0
 %define       V_futures        3.2.0
-%define       V_attrs          17.4.0
+%define       V_attrs          18.1.0
 %define       V_constantly     15.1.0
 %define       V_automat        0.6.0
 %define       V_monk           0.13.2
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180420
+Release:      20180503
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
