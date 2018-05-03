@@ -26,7 +26,7 @@
 %define       V_theme_sparkling            2.3.5
 %define       V_theme_ward                 1.0.7
 %define       V_theme_stargazer            4.0.0
-%define       V_theme_make                 1.9.9
+%define       V_theme_make                 1.9.10
 %define       V_theme_pinbin               1.4.7
 
 #   package information
