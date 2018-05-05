@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg   3.0
-%define       V_dist   20180121
+%define       V_dist   20180505
 
 #   package information
 Name:         opennn
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20180121
+Release:      20180505
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/opennn/opennn-%{V_dist}.tar.xz
