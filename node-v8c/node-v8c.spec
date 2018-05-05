@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base     10.0.0
-%define       V_snap     20180418
+%define       V_base     11.0.0
+%define       V_snap     20180505
 
 #   package information
 Name:         node-v8c
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20180418
+Release:      20180505
 
 #   package options
 %option       with_icu   yes
@@ -63,7 +63,7 @@ Provides:     node = %{version}
 %description
     Node.js (V10, V8-Canary) provides an easy way to build scalable
     network servers in JavaScript. It is an event-driven I/O environment
-    based on Google V8 JavaScript virtual machine version 6.7.290. This
+    based on Google V8 JavaScript virtual machine version 6.8.163. This
     is the V8-Canary flavor of Node.js which always closely tracks the
     latest version of the V8 JavaScript virtual machine. It exists
     for testing purposes only and should not be used in production
