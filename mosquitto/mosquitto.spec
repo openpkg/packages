@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      EPL
-Version:      1.4.15
-Release:      20180301
+Version:      1.5
+Release:      20180505
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
@@ -79,6 +79,8 @@ PreReq:       openssl, libwebsockets, ares
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DBUILD_SHARED_LIBS=OFF \
+        -DWITH_STATIC_LIBRARIES=ON \
+        -DWITH_PIC=ON \
         -DWITH_WEBSOCKETS=ON \
         -DWITH_TLS=ON \
         -DWITH_TLS_PSK=ON \
@@ -96,6 +98,8 @@ PreReq:       openssl, libwebsockets, ares
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/mosquitto/*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/man $RPM_BUILD_ROOT%{l_prefix}/man
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/share
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
