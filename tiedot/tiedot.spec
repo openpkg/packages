@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_tiedot_base  3.4
-%define       V_tiedot_snap  20180428
+%define       V_tiedot_snap  20180505
 
 #   package information
 Name:         tiedot
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_tiedot_base}.%{V_tiedot_snap}
-Release:      20180428
+Release:      20180505
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tiedot/tiedot-%{V_tiedot_snap}.tar.xz
@@ -46,7 +46,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    tiedot is a document database engine that uses JSON as document
+    Tiedot is a document database engine that uses JSON as document
     notation; it has a powerful query processor that supports advanced
     set operations; it can be embedded into your program, or run a
     stand-alone server using HTTP for an API.
