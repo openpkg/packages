@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20180425
+Release:      20180505
 
 #   list of sources
 Source0:      https://github.com/npm/npm/archive/v%{V_npm}.tar.gz
@@ -140,7 +140,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         echo "export NODE_GYP"
         echo "exec %{l_prefix}/bin/node \\%{l_nil}"
         echo "    --max-old-space-size=4096 \\%{l_nil}"
-        echo "    %{l_prefix}/lib/node/pkg/npm/node_modules/npm-lifecycle/node_modules/node-gyp/bin/node-gyp.js \\%{l_nil}"
+        echo "    %{l_prefix}/lib/node/pkg/npm/node_modules/node-gyp/bin/node-gyp.js \\%{l_nil}"
         echo "    \${1+\"\$@\"}"
     ) >npm-node-gyp.sh
     %{l_shtool} install -c -m 755 \
