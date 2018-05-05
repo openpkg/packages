@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_nci      1.0.21
-%define       V_nci_snap 20180420
+%define       V_nci_snap 20180505
 
 #   package information
 Name:         nci
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_nci}
-Release:      20180420
+Release:      20180505
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nci/nci-%{V_nci}-%{V_nci_snap}.tar.xz
