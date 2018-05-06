@@ -29,7 +29,7 @@
 %define       V_net_scp            0.08
 %define       V_net_scp_expect     0.16
 %define       V_net_sftp_foreign   1.89
-%define       V_net_openssh        0.77
+%define       V_net_openssh        0.78
 
 #   package information
 Name:         perl-ssh
@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20180215
+Release:      20180506
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RK/RKITOVER/Net-SSH2-%{V_net_ssh2}.tar.gz
