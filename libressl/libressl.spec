@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      OpenSSL
-Version:      2.7.2
-Release:      20180402
+Version:      2.7.3
+Release:      20180506
 
 #   package options
 %option       with_openssl  no
