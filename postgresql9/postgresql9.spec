@@ -106,7 +106,7 @@ Provides:     postgresql = %{version}
     users it can accommodate.
 
 %track
-    prog postgresql = {
+    prog postgresql9 = {
         version   = %{V_postgresql_dist}
         url       = http://www.postgresql.org/ftp/source/
         regex     = v(9\.\d+(?:\.\d+)?)
