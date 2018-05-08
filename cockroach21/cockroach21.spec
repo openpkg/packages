@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.0.alpha.20180416
-%define       V_dist 2.1.0-alpha.20180416
-%define       V_snap 20180416
+%define       V_opkg 2.1.0.alpha.20180507
+%define       V_dist 2.1.0-alpha.20180507
+%define       V_snap 20180507
 
 #   package information
 Name:         cockroach21
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180418
+Release:      20180508
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
