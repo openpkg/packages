@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.29.1
-%define       V_base  2.29.1
+%define       V_opkg  2.30
+%define       V_base  2.30
 
 #   package information
 Name:         binutils
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170926
+Release:      20180510
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/binutils/binutils-%{V_base}.tar.bz2
@@ -68,6 +68,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n binutils-%{V_base}
+    find . -name "*.orig" -print | xargs rm -f
+    find . -name "*.rej" -print | xargs rm -f
     %patch -p0
 
 %build
@@ -100,6 +102,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --infodir=%{l_prefix}/info \
         --includedir=%{l_prefix}/include/binutils \
         --libdir=%{l_prefix}/lib/binutils \
+        --enable-deterministic-archives \
+        --disable-x86-relax-relocations \
+        --disable-relro \
         --with-sysroot=/ \
         --disable-werror \
         --disable-nls \
