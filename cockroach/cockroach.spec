@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      2.0.1
-Release:      20180424
+Release:      20180510
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{version}.src.tgz
