@@ -34,6 +34,7 @@
 %define       V_service_identity 17.0.0
 %define       V_asn1crypto       0.24.0
 %define       V_certifi          2018.4.16
+%define       V_passlib          1.7.1
 
 #   package information
 Name:         python-crypto
@@ -46,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180424
+Release:      20180511
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
@@ -60,6 +61,7 @@ Source7:      https://files.pythonhosted.org/packages/source/l/libnacl/libnacl-%
 Source8:      https://files.pythonhosted.org/packages/source/s/service_identity/service_identity-%{V_service_identity}.tar.gz
 Source9:      https://files.pythonhosted.org/packages/source/a/asn1crypto/asn1crypto-%{V_asn1crypto}.tar.gz
 Source10:     https://files.pythonhosted.org/packages/source/c/certifi/certifi-%{V_certifi}.tar.gz
+Source11:     https://files.pythonhosted.org/packages/source/p/passlib/passlib-%{V_passlib}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -126,6 +128,11 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
         url       = https://pypi.python.org/pypi/certifi/
         regex     = certifi-(__VER__)\.tar\.gz
     }
+    prog python-crypto:passlib = {
+        version   = %{V_passlib}
+        url       = https://pypi.python.org/pypi/passlib/
+        regex     = passlib-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -139,6 +146,7 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
 
 %build
 
@@ -224,6 +232,12 @@ PreReq:       openssl, gmp, libsodium, python-sys, python-parse
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd certifi-%{V_certifi}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd passlib-%{V_passlib}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python setup.py install \
           --root=$RPM_BUILD_ROOT \
