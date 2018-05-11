@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      LGPL
-Version:      1.34
-Release:      20180331
+Version:      1.35
+Release:      20180511
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libidn/libidn-%{version}.tar.gz
