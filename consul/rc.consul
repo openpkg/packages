@@ -35,6 +35,7 @@
     rcService consul active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
+        export CONSUL_UI_BETA=1
         nohup @l_prefix@/sbin/consul \
             agent \
             --config-dir "$consul_cfgdir" \
