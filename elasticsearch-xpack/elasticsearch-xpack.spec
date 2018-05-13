@@ -67,6 +67,7 @@ PreReq:       elasticsearch
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch/x-pack \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/plugins
 
     #   setup copy of ElasticSearch environment
@@ -87,6 +88,8 @@ PreReq:       elasticsearch
         file:%{SOURCE0}
 
     #   post-adjust installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/x-pack/*.bat
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/x-pack/*.exe
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/x-pack/*
@@ -108,7 +111,9 @@ PreReq:       elasticsearch
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/plugins/x-pack/platform >/dev/null 2>&1 || true
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/elasticsearch/x-pack'
 
 %files -f files
 
@@ -119,14 +124,23 @@ PreReq:       elasticsearch
         #   add default config to ElasticSearch configuration
         conf="$RPM_INSTALL_PREFIX/etc/elasticsearch/elasticsearch.yml"
         if [ -f $conf ]; then
-            (   echo "xpack.security.enabled:       false"
-                echo "xpack.security.audit.enabled: false"
+            (   echo "xpack.security.enabled:       true"
                 echo "xpack.watcher.enabled:        false"
                 echo "xpack.graph.enabled:          false"
                 echo "xpack.ml.enabled:             false"
             ) | $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -a -i "$RPM_INSTALL_PREFIX:elasticsearch-xpack" -p "#" $conf
         fi
+
+        #   display final hints on initial installation
+        (   echo "You have to initially set ElasticSearch X-Pack authentication for the"
+            echo "three standard users \"elastic\", \"kibana\" and \"logstash_system\":"
+            echo "    \$ $RPM_INSTALL_PREFIX/bin/elasticsearch-xpack \\%{l_nil}"
+            echo "      setup-passwords interactive"
+            echo "Then you can setup your custom users with:"
+            echo "    \$ $RPM_INSTALL_PREFIX/bin/elasticsearch-xpack \\%{l_nil}"
+            echo "      users useradd [-p <password>] <user>"
+        ) | %{l_rpmtool} msg -b -t notice
     fi
 
 %postun
