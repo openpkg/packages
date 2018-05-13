@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180418
+Release:      20180513
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}.tar.gz
