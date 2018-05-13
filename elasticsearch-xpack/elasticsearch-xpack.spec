@@ -107,6 +107,10 @@ PreReq:       elasticsearch
     (   echo "#!/bin/sh"
         echo "cmd=\"\$1\""
         echo "shift"
+        echo "eval \`JAVA_PLATFORM=\"sun-jdk\" %{l_prefix}/bin/java-toolkit -e\`"
+        echo "export ES_HOME=\"%{l_prefix}/lib/elasticsearch\""
+        echo "export ES_PATH_CONF=\"%{l_prefix}/etc/elasticsearch\""
+        echo "export ES_TMPDIR=\"%{l_prefix}/var/elasticsearch/tmp\""
         echo "exec %{l_prefix}/lib/elasticsearch/bin/x-pack/\$cmd \${1+\"\$@\"}"
     ) >elasticsearch-xpack
     %{l_shtool} install -c -m 755 \
