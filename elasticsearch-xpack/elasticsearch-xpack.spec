@@ -36,14 +36,15 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_elasticsearch_xpack}
-Release:      20180513
+Release:      20180514
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/packs/x-pack/x-pack-%{V_elasticsearch_xpack}.zip
+Source1:      elasticsearch-tls.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 BuildPreReq:  elasticsearch
 PreReq:       elasticsearch
 
@@ -115,6 +116,10 @@ PreReq:       elasticsearch
     ) >elasticsearch-xpack
     %{l_shtool} install -c -m 755 \
         elasticsearch-xpack $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@l_bash@;%{l_bash};g' \
+        %{SOURCE elasticsearch-tls.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/x-pack/tls
 
     #   cleanup environment
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/* >/dev/null 2>&1 || true
@@ -140,35 +145,32 @@ PreReq:       elasticsearch
 %post
     if [ ".$1" = .1 ]; then
         #   create SSL/TLS files
-        echo "Create SSL/TLS CA/node certificates/keys" | \
-            %{l_rpmtool} msg -b -t notice
-        su - %{l_rusr} -c \
-            "LC_CTYPE=C; export LC_CTYPE; umask 077; \
-            cd $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack; \
-            $RPM_INSTALL_PREFIX/bin/elasticsearch-xpack certutil ca \
-                --out ca.p12 --pass elasticsearch >/dev/null; \
-            $RPM_INSTALL_PREFIX/bin/elasticsearch-xpack certutil cert \
-                --ca ca.p12 --ca-pass elasticsearch \
-                --out node.p12 --pass elasticsearch >/dev/null"
+        echo "Generating SSL/TLS Certificates/Keys" | %{l_rpmtool} msg -b -t notice
+        $RPM_INSTALL_PREFIX/bin/elasticsearch-xpack tls localhost 127.0.0.1
+        ( echo "ElasticSearch was configured with a standard TLS certificate/key pair."
+          echo "for \"localhost\" and \"127.0.0.1\". For production use, you usually let"
+          echo "ElasticSearch listen on an external IP address. For this the TLS"
+          echo "certificate/key pair has to be regenerated with for instance:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/elasticsearch-xpack tls \\%{l_nil}"
+          echo "      www.example.com 192.168.0.1"
+        ) | %{l_rpmtool} msg -b -t notice
 
         #   add default config to ElasticSearch configuration
         conf="$RPM_INSTALL_PREFIX/etc/elasticsearch/elasticsearch.yml"
         if [ -f $conf ]; then
-            (   echo "xpack.security.enabled:                           true"
+            (   echo "xpack.security.enabled:                               true"
                 echo ""
-                echo "xpack.security.http.ssl.enabled:                  true"
-                echo "xpack.security.http.ssl.verification_mode:        none"
-                echo "xpack.security.http.ssl.keystore.path:            $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/node.p12"
-                echo "xpack.security.http.ssl.keystore.password:        elasticsearch"
-                echo "xpack.security.http.ssl.truststore.path:          $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/node.p12"
-                echo "xpack.security.http.ssl.truststore.password:      elasticsearch"
+                echo "xpack.security.http.ssl.enabled:                      true"
+                echo "xpack.security.http.ssl.verification_mode:            none"
+                echo "xpack.security.http.ssl.certificate_authorities:      [ $RPM_INSTALL_PREFIX/etc/elasticsearch/ca.crt ]"
+                echo "xpack.security.http.ssl.certificate:                  $RPM_INSTALL_PREFIX/etc/elasticsearch/server.crt"
+                echo "xpack.security.http.ssl.key:                          $RPM_INSTALL_PREFIX/etc/elasticsearch/server.key"
                 echo ""
-                echo "xpack.security.transport.ssl.enabled:             true"
-                echo "xpack.security.transport.ssl.verification_mode:   none"
-                echo "xpack.security.transport.ssl.keystore.path:       $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/node.p12"
-                echo "xpack.security.transport.ssl.keystore.password:   elasticsearch"
-                echo "xpack.security.transport.ssl.truststore.path:     $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/node.p12"
-                echo "xpack.security.transport.ssl.truststore.password: elasticsearch"
+                echo "xpack.security.transport.ssl.enabled:                 true"
+                echo "xpack.security.transport.ssl.verification_mode:       none"
+                echo "xpack.security.transport.ssl.certificate_authorities: [ $RPM_INSTALL_PREFIX/etc/elasticsearch/ca.crt ]"
+                echo "xpack.security.transport.ssl.certificate:             $RPM_INSTALL_PREFIX/etc/elasticsearch/server.crt"
+                echo "xpack.security.transport.ssl.key:                     $RPM_INSTALL_PREFIX/etc/elasticsearch/server.key"
                 echo ""
                 echo "xpack.security.authc.realms:"
                 echo "    file:"
@@ -178,22 +180,12 @@ PreReq:       elasticsearch
                 echo "        type:  native"
                 echo "        order: 1"
                 echo ""
-                echo "xpack.watcher.enabled:                            false"
-                echo "xpack.graph.enabled:                              false"
-                echo "xpack.ml.enabled:                                 false"
+                echo "xpack.watcher.enabled:                                false"
+                echo "xpack.graph.enabled:                                  false"
+                echo "xpack.ml.enabled:                                     false"
                 echo ""
             ) | $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -a -i "$RPM_INSTALL_PREFIX:elasticsearch-xpack" -p "#" $conf
-            su - %{l_rusr} -c \
-                "LC_CTYPE=C; export LC_CTYPE; umask 077; \
-                echo -n elasticsearch | $RPM_INSTALL_PREFIX/bin/elasticsearch-keystore add \
-                    -s -x xpack.security.http.ssl.keystore.secure_password; \
-                echo -n elasticsearch | $RPM_INSTALL_PREFIX/bin/elasticsearch-keystore add \
-                    -s -x xpack.security.http.ssl.truststore.secure_password; \
-                echo -n elasticsearch | $RPM_INSTALL_PREFIX/bin/elasticsearch-keystore add \
-                    -s -x xpack.security.transport.ssl.keystore.secure_password; \
-                echo -n elasticsearch | $RPM_INSTALL_PREFIX/bin/elasticsearch-keystore add \
-                    -s -x xpack.security.transport.ssl.truststore.secure_password"
         fi
 
         #   display final hints on initial installation
@@ -219,6 +211,8 @@ PreReq:       elasticsearch
     if [ ".$1" = .0 ]; then
         #   before erase, remove runtime files
         rm -f $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/etc/elasticsearch/ca.*     >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/etc/elasticsearch/server.* >/dev/null 2>&1 || true
 
         #   remove default config from ElasticSearch configuration
         conf="$RPM_INSTALL_PREFIX/etc/elasticsearch/elasticsearch.yml"
