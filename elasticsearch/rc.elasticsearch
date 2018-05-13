@@ -32,14 +32,8 @@
 %start -u @l_rusr@
     rcService elasticsearch enable yes || exit 0
     rcService elasticsearch active yes && exit 0
-    eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
-    export ES_HOME="@l_prefix@/lib/elasticsearch"
-    export ES_PATH_CONF="@l_prefix@/etc/elasticsearch"
-    export ES_TMPDIR="@l_prefix@/var/elasticsearch/tmp"
     export ES_JAVA_OPTS="-Xms$elasticsearch_minmem -Xmx$elasticsearch_maxmem $elasticsearch_flags"
-    @l_prefix@/lib/elasticsearch/bin/elasticsearch \
-        --daemonize \
-        -p $elasticsearch_pidfile
+    @l_prefix@/bin/elasticsearch --daemonize -p $elasticsearch_pidfile
 
 %stop -u @l_rusr@
     rcService elasticsearch enable yes || exit 0

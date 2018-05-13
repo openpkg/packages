@@ -115,6 +115,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
     ln -s ../../libexec/elasticsearch/scripts \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/scripts
 
+    #   install link to log directory
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/logs >/dev/null 2>&1 || true
+    ln -s ../../var/elasticsearch/log \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/logs
+
     #   install wrapper commands
     for prog in elasticsearch elasticsearch-plugin elasticsearch-keystore elasticsearch-translog; do
         (   echo "#!/bin/sh"
