@@ -79,6 +79,7 @@ PreReq:       elasticsearch
     cp -p %{l_prefix}/lib/elasticsearch/bin/elasticsearch* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/config
+    mkdir $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/config
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/plugins
     ln -s $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/plugins \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/
@@ -109,6 +110,7 @@ PreReq:       elasticsearch
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/elasticsearch* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/x-pack/*.bat >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/x-pack/.in.bat >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/config >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/plugins/x-pack/platform >/dev/null 2>&1 || true
 
     #   determine installation files
