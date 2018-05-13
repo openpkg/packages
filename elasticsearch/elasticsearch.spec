@@ -68,10 +68,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
         bin/elasticsearch \
-        bin/elasticsearch-systemd-pre-exec \
         bin/elasticsearch-plugin \
-        bin/elasticsearch-translog \
-        bin/elasticsearch.in.sh
+        bin/elasticsearch-keystore \
+        bin/elasticsearch-translog
 
     #   strip down distribution
     rm -f [A-Z]*
@@ -116,6 +115,15 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
     ln -s ../../libexec/elasticsearch/scripts \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/scripts
 
+    #   install wrapper commands
+    for prog in elasticsearch elasticsearch-plugin elasticsearch-keystore elasticsearch-translog; do
+        (   echo "#!/bin/sh"
+            echo "exec %{l_prefix}/lib/elasticsearch/bin/$prog \${1+\"\$@\"}"
+        ) >$prog
+        %{l_shtool} install -c -m 755 \
+            $prog $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
+    done
+
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE elasticsearch.yml} $RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch/
@@ -130,6 +138,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/elasticsearch' \
         '%config %{l_prefix}/etc/elasticsearch/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/elasticsearch' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/elasticsearch/*'
@@ -140,12 +149,19 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
 
 %post
     if [ $1 -eq 1 ]; then
+        #   Create initial ElasticSearch keystore
+        echo "Create initial ElasticSearch keystore" | \
+            %{l_rpmtool} msg -b -t notice
+        su - %{l_rusr} -c \
+            "LC_CTYPE=C; export LC_CTYPE; umask 077; \
+            $RPM_INSTALL_PREFIX/bin/elasticsearch-keystore create"
+
         #   display final hints on initial installation
-        ( echo "By default, ElasticSearch runs its server process on IPv4 address"
-          echo "127.0.0.1, TCP port 9200. Start the ElasticSearch server by running:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc elasticsearch start"
-          echo "Connect to ElasticSearch via REST through the URL:"
-          echo "    http://localhost:9200/"
+        (   echo "By default, ElasticSearch runs its server process on IPv4 address"
+            echo "127.0.0.1, TCP port 9200. Start the ElasticSearch server by running:"
+            echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc elasticsearch start"
+            echo "Connect to ElasticSearch via REST through the URL:"
+            echo "    http://localhost:9200/"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
@@ -159,10 +175,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove runtime files
         %{l_rc} elasticsearch stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/elasticsearch/run/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/elasticsearch/log/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/elasticsearch/tmp/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/elasticsearch/db/*  >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/elasticsearch/*.keystore >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/elasticsearch/run/*      >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/elasticsearch/log/*      >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/elasticsearch/tmp/*      >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/elasticsearch/db/*       >/dev/null 2>&1 || true
     fi
     exit 0
 
