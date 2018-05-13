@@ -1,0 +1,18 @@
+##
+##  kibana.yml -- Kibana Server Configuration
+##
+
+server.port:                              5601
+server.host:                              "127.0.0.1"
+server.basePath:                          ""
+server.name:                              "elasticsearch.example.com"
+server.ssl.enabled:                       false
+server.ssl.certificate:                   @l_prefix@/etc/kibana/server.crt
+server.ssl.key:                           @l_prefix@/etc/kibana/server.key
+
+elasticsearch.url:                        "https://localhost:9200"
+elasticsearch.ssl.verificationMode:       certificate
+elasticsearch.ssl.certificateAuthorities: [ @l_prefix@/etc/elasticsearch/ca.crt ]
+elasticsearch.username:                   "elastic"
+elasticsearch.password:                   "elastic"
+
