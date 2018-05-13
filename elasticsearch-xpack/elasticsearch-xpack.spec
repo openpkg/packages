@@ -84,6 +84,13 @@ PreReq:       elasticsearch
     ln -s $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/plugins \
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/
 
+    #   provide run-time environment
+    eval `JAVA_PLATFORM="sun-jdk" %{l_prefix}/bin/java-toolkit -e`
+    export ES_HOME="$RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch"
+    export ES_PATH_CONF="$RPM_BUILD_ROOT%{l_prefix}/etc/elasticsearch"
+    export ES_TMPDIR="$RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/tmp"
+    %{l_shtool} mkdir -f -p -m 755 $ES_TMPDIR
+
     #   install SQL plugin
     $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/elasticsearch-plugin \
         install --verbose --batch \
@@ -112,6 +119,7 @@ PreReq:       elasticsearch
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/x-pack/.in.bat >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/config >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/elasticsearch/plugins/x-pack/platform >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/elasticsearch/tmp >/dev/null 2>&1 || true
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -132,10 +140,10 @@ PreReq:       elasticsearch
             "LC_CTYPE=C; export LC_CTYPE; umask 077; \
             cd $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack; \
             $RPM_INSTALL_PREFIX/bin/elasticsearch-xpack certutil ca \
-                --out ca.p12 --pass elasticsearch >/dev/null 2>&1; \
+                --out ca.p12 --pass elasticsearch >/dev/null; \
             $RPM_INSTALL_PREFIX/bin/elasticsearch-xpack certutil cert \
                 --ca ca.p12 --ca-pass elasticsearch \
-                --out node.p12 --pass elasticsearch >/dev/null 2>&1"
+                --out node.p12 --pass elasticsearch >/dev/null"
 
         #   add default config to ElasticSearch configuration
         conf="$RPM_INSTALL_PREFIX/etc/elasticsearch/elasticsearch.yml"
