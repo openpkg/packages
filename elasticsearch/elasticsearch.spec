@@ -118,6 +118,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
     #   install wrapper commands
     for prog in elasticsearch elasticsearch-plugin elasticsearch-keystore elasticsearch-translog; do
         (   echo "#!/bin/sh"
+            echo "eval \`JAVA_PLATFORM=\"sun-jdk\" %{l_prefix}/bin/java-toolkit -e\`"
+            echo "export ES_HOME=\"%{l_prefix}/lib/elasticsearch\""
+            echo "export ES_PATH_CONF=\"%{l_prefix}/etc/elasticsearch\""
+            echo "export ES_TMPDIR=\"%{l_prefix}/var/elasticsearch/tmp\""
             echo "exec %{l_prefix}/lib/elasticsearch/bin/$prog \${1+\"\$@\"}"
         ) >$prog
         %{l_shtool} install -c -m 755 \
