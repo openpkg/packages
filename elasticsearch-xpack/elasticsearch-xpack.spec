@@ -145,6 +145,9 @@ PreReq:       elasticsearch
 
 %postun
     if [ ".$1" = .0 ]; then
+        #   before erase, remove runtime files
+        rm -f  $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/* >/dev/null 2>&1 || true
+
         #   remove default config from ElasticSearch configuration
         conf="$RPM_INSTALL_PREFIX/etc/elasticsearch/elasticsearch.yml"
         if [ -f $conf ]; then
@@ -152,4 +155,5 @@ PreReq:       elasticsearch
                 -r -i "$RPM_INSTALL_PREFIX:elasticsearch-xpack" -p "#" $conf
         fi
     fi
+    exit 0
 
