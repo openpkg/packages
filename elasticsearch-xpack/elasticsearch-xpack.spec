@@ -48,7 +48,8 @@ BuildPreReq:  elasticsearch
 PreReq:       elasticsearch
 
 %description
-    This is the X-Pack extension for Elasticsearch, providing access control.
+    This is the X-Pack extension for Elasticsearch, providing access
+    control and additional functionality.
 
 %track
     prog elasticsearch-xpack = {
@@ -141,16 +142,16 @@ PreReq:       elasticsearch
                 echo ""
                 echo "xpack.security.http.ssl.enabled:                  false"
                 echo "xpack.security.http.ssl.verification_mode:        certificate"
-                echo "xpack.security.http.ssl.keystore.path:            x-pack/node.p12"
+                echo "xpack.security.http.ssl.keystore.path:            $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/node.p12"
                 echo "xpack.security.http.ssl.keystore.type:            PKCS12"
-                echo "xpack.security.http.ssl.truststore.path:          x-pack/node.p12"
+                echo "xpack.security.http.ssl.truststore.path:          $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/node.p12"
                 echo "xpack.security.http.ssl.truststore.type:          PKCS12"
                 echo ""
                 echo "xpack.security.transport.ssl.enabled:             false"
                 echo "xpack.security.transport.ssl.verification_mode:   certificate"
-                echo "xpack.security.transport.ssl.keystore.path:       x-pack/node.p12"
+                echo "xpack.security.transport.ssl.keystore.path:       $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/node.p12"
                 echo "xpack.security.transport.ssl.keystore.type:       PKCS12"
-                echo "xpack.security.transport.ssl.truststore.path:     x-pack/node.p12"
+                echo "xpack.security.transport.ssl.truststore.path:     $RPM_INSTALL_PREFIX/etc/elasticsearch/x-pack/node.p12"
                 echo "xpack.security.transport.ssl.truststore.type:     PKCS12"
                 echo ""
                 echo "xpack.security.authc.realms:"
