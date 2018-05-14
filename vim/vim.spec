@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.0
 %define       V_vs  80
-%define       V_pl  1826
+%define       V_pl  1839
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20180513
+Release:      20180514
 
 #   package options
 %option       with_features   normal
@@ -1880,6 +1880,19 @@ Patch1923:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1823
 Patch1924:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1824
 Patch1925:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1825
 Patch1926:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1826
+Patch1927:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1827
+Patch1928:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1828
+Patch1929:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1829
+Patch1930:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1830
+Patch1931:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1831
+Patch1932:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1832
+Patch1933:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1833
+Patch1934:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1834
+Patch1935:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1835
+Patch1936:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1836
+Patch1937:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1837
+Patch1938:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1838
+Patch1939:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1839
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
