@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      0.92
-Release:      20170603
+Release:      20180515
 
 #   list of sources
 Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
@@ -92,7 +92,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, ncurses
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,%{l_susr},%{l_musr}) %{l_prefix}/sbin/mtr'
+        '%attr(4755,%{l_susr},%{l_musr}) %{l_prefix}/sbin/mtr-packet'
 
 %files -f files
 
