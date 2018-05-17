@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  0
+%define       V_pl  1
 
 #   package information
 Name:         vim
@@ -54,6 +54,7 @@ Source2:      rc.vim
 Source3:      vimrc
 Patch0:       vim.patch
 Patch1:       vim.patch.shell
+Patch101:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0001
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
@@ -103,7 +104,6 @@ BuildPreReq:  autoconf
     #   unpack base distribution parts
     %setup -q -c
     %patch -p0
-    exit 0
 %if "%{with_shell}" == "yes"
     %patch -p0 -d vim%{V_vs} -P 1
 %endif
