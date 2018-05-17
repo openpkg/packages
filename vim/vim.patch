@@ -1,9 +1,9 @@
 The following patch adjust the RPM .spec syntax highlighting
 a little bit to better highlight OpenPKG RPM .spec files.
 
-Index: vim80/runtime/syntax/spec.vim
---- vim80/runtime/syntax/spec.vim.orig	2016-08-31 21:53:08.000000000 +0200
-+++ vim80/runtime/syntax/spec.vim	2016-09-12 19:55:57.279496833 +0200
+Index: vim81/runtime/syntax/spec.vim
+--- vim81/runtime/syntax/spec.vim.orig	2016-08-31 21:53:08.000000000 +0200
++++ vim81/runtime/syntax/spec.vim	2016-09-12 19:55:57.279496833 +0200
 @@ -80,7 +80,7 @@
  
  "One line macros - valid in all ScriptAreas
@@ -54,9 +54,9 @@ Index: vim80/runtime/syntax/spec.vim
 
 Activate additional language files.
 
-Index: vim80/runtime/filetype.vim
---- vim80/runtime/filetype.vim.orig	2013-08-03 17:50:05.000000000 +0200
-+++ vim80/runtime/filetype.vim	2013-12-27 17:08:28.997948852 +0100
+Index: vim81/runtime/filetype.vim
+--- vim81/runtime/filetype.vim.orig	2013-08-03 17:50:05.000000000 +0200
++++ vim81/runtime/filetype.vim	2013-12-27 17:08:28.997948852 +0100
 @@ -2374,7 +2374,7 @@
  au BufNewFile,BufRead *.csproj,*.csproj.user	setf xml
  
@@ -88,9 +88,9 @@ Markdown Language Support
 http://plasticboy.com/markdown-vim-mode/
 http://github.com/plasticboy/vim-markdown/
 
-Index: vim80/runtime/syntax/mkd.vim
---- vim80/runtime/syntax/mkd.vim.orig	2010-08-10 12:57:36.000000000 +0200
-+++ vim80/runtime/syntax/mkd.vim	2010-08-10 12:57:41.000000000 +0200
+Index: vim81/runtime/syntax/mkd.vim
+--- vim81/runtime/syntax/mkd.vim.orig	2010-08-10 12:57:36.000000000 +0200
++++ vim81/runtime/syntax/mkd.vim	2010-08-10 12:57:41.000000000 +0200
 @@ -0,0 +1,104 @@
 +" Vim syntax file
 +" Language:	Markdown
@@ -203,9 +203,9 @@ SCSS Language Support
 http://scss-lang.com/
 http://github.com/cakebaker/scss-syntax.vim/blob/master/syntax/scss.vim
 
-Index: vim80/runtime/syntax/scss.vim
---- vim80/runtime/syntax/scss.vim.orig	2010-07-26 01:38:18.000000000 +0200
-+++ vim80/runtime/syntax/scss.vim	2010-08-29 15:44:54.000000000 +0200
+Index: vim81/runtime/syntax/scss.vim
+--- vim81/runtime/syntax/scss.vim.orig	2010-07-26 01:38:18.000000000 +0200
++++ vim81/runtime/syntax/scss.vim	2010-08-29 15:44:54.000000000 +0200
 @@ -1,20 +1,87 @@
  " Vim syntax file
 -" Language:	SCSS
@@ -310,9 +310,9 @@ Index: vim80/runtime/syntax/scss.vim
 TypeScript Language Support
 http://blogs.msdn.com/b/interoperability/archive/2012/10/01/sublime-text-vi-emacs-typescript-enabled.aspx
 
-Index: vim80/runtime/syntax/typescript.vim
---- vim80/runtime/syntax/typescript.vim.orig	2012-12-01 12:27:01.000000000 +0100
-+++ vim80/runtime/syntax/typescript.vim	2012-12-01 12:26:44.000000000 +0100
+Index: vim81/runtime/syntax/typescript.vim
+--- vim81/runtime/syntax/typescript.vim.orig	2012-12-01 12:27:01.000000000 +0100
++++ vim81/runtime/syntax/typescript.vim	2012-12-01 12:26:44.000000000 +0100
 @@ -0,0 +1,321 @@
 +" Vim syntax file
 +" Language: TypeScript
@@ -635,9 +635,9 @@ Index: vim80/runtime/syntax/typescript.vim
 +endif
 +
 +" vim: ts=4
-Index: vim80/runtime/compiler/typescript.vim
---- vim80/runtime/compiler/typescript.vim.orig	2012-12-01 12:36:49.000000000 +0100
-+++ vim80/runtime/compiler/typescript.vim	2012-12-01 12:36:45.000000000 +0100
+Index: vim81/runtime/compiler/typescript.vim
+--- vim81/runtime/compiler/typescript.vim.orig	2012-12-01 12:36:49.000000000 +0100
++++ vim81/runtime/compiler/typescript.vim	2012-12-01 12:36:45.000000000 +0100
 @@ -0,0 +1,10 @@
 +
 +if exists("current_compiler")
@@ -649,9 +649,9 @@ Index: vim80/runtime/compiler/typescript.vim
 +CompilerSet makeprg=tsc\ $*\ %
 +CompilerSet errorformat=\ %#%f\ %#(%l\\\,%c):\ %m
 +
-Index: vim80/runtime/ftplugin/typescript.vim
---- vim80/runtime/ftplugin/typescript.vim.orig	2012-12-01 12:44:59.000000000 +0100
-+++ vim80/runtime/ftplugin/typescript.vim	2012-12-01 12:44:54.000000000 +0100
+Index: vim81/runtime/ftplugin/typescript.vim
+--- vim81/runtime/ftplugin/typescript.vim.orig	2012-12-01 12:44:59.000000000 +0100
++++ vim81/runtime/ftplugin/typescript.vim	2012-12-01 12:44:54.000000000 +0100
 @@ -0,0 +1,10 @@
 +
 +compiler typescript
@@ -668,9 +668,9 @@ Index: vim80/runtime/ftplugin/typescript.vim
 
 JavaScript ECMAScript 2018 Language Support
 
-Index: vim80/runtime/syntax/javascript.vim
---- vim80/runtime/syntax/javascript.vim.orig	2016-08-31 21:51:58.000000000 +0200
-+++ vim80/runtime/syntax/javascript.vim	2018-03-25 18:04:56.551202000 +0200
+Index: vim81/runtime/syntax/javascript.vim
+--- vim81/runtime/syntax/javascript.vim.orig	2016-08-31 21:51:58.000000000 +0200
++++ vim81/runtime/syntax/javascript.vim	2018-03-25 18:04:56.551202000 +0200
 @@ -55,6 +55,7 @@
  syn keyword javaScriptMember		document event location 
  syn keyword javaScriptDeprecated	escape unescape
