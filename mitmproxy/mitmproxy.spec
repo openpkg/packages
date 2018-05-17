@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      4.0.0
+Version:      4.0.1
 Release:      20180517
 
 #   list of sources
