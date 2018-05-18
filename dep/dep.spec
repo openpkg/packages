@@ -28,7 +28,7 @@
 #   package information
 Name:         dep
 Summary:      Go Dependency Manager
-URL:          https://github.com/golang/dep
+URL:          https://golang.github.io/dep/
 Vendor:       The Go Authors
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
