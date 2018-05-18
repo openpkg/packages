@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg  20180518
+%define       V_opkg  0.4.1
 %define       V_dist  20180518
 
 #   package information
@@ -49,8 +49,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     dep(1) helps Go based programs to reproduce their dependencies.
 
 %track
-    prog dep = {
-        version   = %{version}
+    prog dep:release = {
+        version   = %{V_opkg}
+        url       = https://github.com/golang/dep/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog dep:snapshot = {
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/dep/
         regex     = dep-(__VER__)\.tar\.xz
     }
