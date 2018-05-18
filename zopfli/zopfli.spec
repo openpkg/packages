@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      Apache
-Version:      1.0.1
-Release:      20160702
+Version:      1.0.2
+Release:      20180518
 
 #   package options
 %option       with_png  no
