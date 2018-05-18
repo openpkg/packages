@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  11.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20180517
-%define       V_snap_hash  0d9500daed
+%define       V_snap_date  20180518
+%define       V_snap_hash  0419adc771
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20180517
+Release:      20180519
 
 #   package options
 %option       with_icu   yes
@@ -67,7 +67,7 @@ Provides:     node = %{version}
 %description
     Node.js (V10) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 6.6.346.27.
+    on Google V8 JavaScript virtual machine version 6.6.346.31.
 
 %track
     prog node11:base = {
