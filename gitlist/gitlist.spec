@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_gitlist      0.7.0
-%define       V_gitlist_snap 20180501
+%define       V_gitlist      1.0.0
+%define       V_gitlist_snap 20180519
 
 #   package information
 Name:         gitlist
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_gitlist}
-Release:      20180501
+Release:      20180519
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitlist/gitlist-%{V_gitlist_snap}.tar.gz
