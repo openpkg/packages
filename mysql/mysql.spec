@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180420
+Release:      20180519
 
 #   package options
 %option       with_server      yes
@@ -309,24 +309,32 @@ PreReq:       zlib, readline, ncurses, boost >= 1.66.0, libevent, openssl
         ( echo "An initial MySQL DB was created. The owner of the database"
           echo "is the DB user 'root'. Its initial password is empty."
           echo "After starting MySQL with..."
-          echo ""
           echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
           echo ""
           echo "...you should change the password as soon as possible with:"
-          echo ""
-          echo "  \$ $RPM_INSTALL_PREFIX/bin/mysqladmin \\ "
-          echo "    -u root password '<new-password>'"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/mysqladmin \\%{l_nil}"
+          echo "    --user=root password <root-password>"
           echo ""
           echo "Additionally, because the MySQL package includes automated"
           echo "maintenance procedures that require administrator access to"
           echo "the database, you must maintain a (plain text) copy of the"
           echo "administrator account name and password:"
-          echo ""
           echo "  \$ vi $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
           echo ""
           echo "Now you can connect to MySQL as the administrator with:"
-          echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql \\ "
-          echo "    --user=root --password='<new-password>'"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql \\%{l_nil}"
+          echo "    --user=root --password=<new-password>"
+          echo ""
+          echo "Then you usually create a database <database> for a user <user>"
+          echo "and with password <password>:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/mysqladmin \\%{l_nil}"
+          echo "      --user=root --password=<root-password> create <database>"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/mysql \\%{l_nil}"
+          echo "      --user=root --password=<root-password> mysql"
+          echo "    mysql> GRANT ALL PRIVILEGES ON <database>.*"
+          echo "           TO <username>@localhost IDENTIFIED BY '<password>';"
+          echo "    mysql> FLUSH PRIVILEGES;"
+          echo "    mysql> \\q"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
