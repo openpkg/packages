@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_mutt          1.9.5
+%define       V_mutt          1.10.0
 %define       V_mutt_patches  1.9.5
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20180428
+Release:      20180520
 
 #   build options
 %option       with_pop       yes
