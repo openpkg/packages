@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20180518
+Release:      20180519
 
 #   package options
 %option       with_features   normal
@@ -46,14 +46,13 @@ Release:      20180518
 %option       with_python     no
 %option       with_tcl        no
 %option       with_ruby       no
-%option       with_shell      no
+%option       with_terminal   no
 
 #   list of sources
 Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}.tar.bz2
 Source2:      rc.vim
 Source3:      vimrc
 Patch0:       vim.patch
-Patch1:       vim.patch.shell
 Patch101:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0001
 
 #   build information
@@ -74,9 +73,6 @@ PreReq:       tcl
 %if "%{with_ruby}" == "yes"
 BuildPreReq:  ruby
 PreReq:       ruby
-%endif
-%if "%{with_shell}" == "yes"
-BuildPreReq:  autoconf
 %endif
 
 %description
@@ -104,15 +100,6 @@ BuildPreReq:  autoconf
     #   unpack base distribution parts
     %setup -q -c
     %patch -p0
-%if "%{with_shell}" == "yes"
-    %patch -p0 -d vim%{V_vs} -P 1
-%endif
-
-    #   apply bundle patchsets
-    #   for patchset in 0001-1000; do
-    #       %{l_gzip} -d -c $RPM_SOURCE_DIR/%{V_vl}.$patchset.gz |\
-    #       %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
-    #   done
 
     #   apply remaining single patches
     i=1
@@ -143,9 +130,6 @@ BuildPreReq:  autoconf
 %build
     #   configure package
     cd vim%{V_vs}/src
-%if "%{with_shell}" == "yes"
-    %{l_make} %{l_mflags} autoconf
-%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -196,6 +180,11 @@ BuildPreReq:  autoconf
         --enable-rubyinterp \
 %else
         --disable-rubyinterp \
+%endif
+%if "%{with_terminal}" == "yes"
+        --enable-terminal \
+%else
+        --disable-terminal \
 %endif
         --disable-nls
     %{l_shtool} subst \
