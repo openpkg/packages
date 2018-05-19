@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180519
+Release:      20180520
 
 #   package options
 %option       with_server      yes
@@ -323,7 +323,7 @@ PreReq:       zlib, readline, ncurses, boost >= 1.66.0, libevent, openssl
           echo ""
           echo "Now you can connect to MySQL as the administrator with:"
           echo "  \$ $RPM_INSTALL_PREFIX/bin/mysql \\%{l_nil}"
-          echo "    --user=root --password=<new-password>"
+          echo "    --user=root --password=<root-password>"
           echo ""
           echo "Then you usually create a database <database> for a user <user>"
           echo "and with password <password>:"
