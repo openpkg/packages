@@ -100,7 +100,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %post
     if [ $1 -eq 1 ]; then
-        :
+        ( echo "You can connect to PgWeb via the URL:"
+          echo "    http://localhost:8081/"
+        ) | %{l_rpmtool} msg -b -t info
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} pgweb status 2>/dev/null`

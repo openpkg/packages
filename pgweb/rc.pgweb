@@ -5,7 +5,7 @@
 
 %config
     pgweb_enable="$openpkg_rc_def"
-    pgweb_flags="--url postgres://example:example@localhost/example --sessions"
+    pgweb_flags="--url postgres://postgresql:postgresql@localhost/template1 --sessions"
     pgweb_log_prolog="true"
     pgweb_log_epilog="true"
     pgweb_log_numfiles="10"
