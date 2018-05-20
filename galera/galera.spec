@@ -92,8 +92,6 @@ PreReq:       boost, check
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 644 \
         libgalera_smm.so $RPM_BUILD_ROOT%{l_prefix}/lib/
-    ln  $RPM_BUILD_ROOT%{l_prefix}/lib/libgalera_smm.so \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libgalera.so
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
