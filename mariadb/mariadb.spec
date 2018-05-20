@@ -62,6 +62,7 @@ Release:      20180520
 %option       with_spider      no
 %option       with_tokudb      no
 %option       with_xtradb      yes
+%option       with_galera      no
 
 #   list of sources
 Source0:      https://downloads.mariadb.org/interstitial/mariadb-%{V_mariadb}/source/mariadb-%{V_mariadb}.tar.gz
@@ -75,6 +76,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20140101, perl
 BuildPreReq:  zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thrift
 PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thrift
+%if "%{with_galera}" == "yes"
+PreReq:       galera
+%endif
 Provides:     mysql = %{version}
 
 %description
@@ -242,6 +246,12 @@ Provides:     mysql = %{version}
 %else
         -DWITHOUT_XTRADB_STORAGE_ENGINE=ON \
 %endif
+%if "%{with_galera}" == "yes"
+        -DWITH_WSREP=ON \
+        -DWITH_INNODB_DISALLOW_WRITES=ON \
+%else
+        -DWITH_WSREP=OFF \
+%endif
 %if "%{with_server}" != "yes"
         -DWITHOUT_SERVER=ON \
 %endif
@@ -256,6 +266,11 @@ Provides:     mysql = %{version}
         %{l_make} %{l_mflags} install \
             DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
+
+    #   post-adjust installation
+%if "%{with_galera}" == "yes"
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/wsrep_sst_common
+%endif
 
     #   rename some utilities with too generic names
     for prog in mbstream innochecksum replace resolveip resolve_stack_dump perror; do
@@ -284,9 +299,15 @@ Provides:     mysql = %{version}
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mariadb
+%if "%{with_galera}" == "yes"
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE my.cnf} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/mariadb/
+        -e 's/^@with_galera@://' \
+        %{SOURCE my.cnf} $RPM_BUILD_ROOT%{l_prefix}/etc/mariadb/
+%else
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e '/@with_galera@:/d' \
+        %{SOURCE my.cnf} $RPM_BUILD_ROOT%{l_prefix}/etc/mariadb/
+%endif
     %{l_shtool} install -c -m 600 \
         %{SOURCE my.pwd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mariadb/
