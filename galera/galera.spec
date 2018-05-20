@@ -23,7 +23,7 @@
 
 #   package information
 Name:         galera
-Summary:      Galera Cluster for MySQL/MariaDB
+Summary:      Cluster Daemon and API for Write Set Replication (WSREP)
 URL:          http://galeracluster.com/
 Vendor:       Codership Oy
 Packager:     OpenPKG Project
@@ -36,6 +36,8 @@ Release:      20180520
 
 #   list of sources
 Source0:      http://releases.galeracluster.com/galera-3/source/galera-3-%{version}.tar.gz
+Source1:      rc.galera
+Source2:      galera.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, scons
@@ -44,8 +46,8 @@ BuildPreReq:  boost, check
 PreReq:       boost, check
 
 %description
-    Galera replication is an implementation of the write set replication
-    (wsrep) API. It provides clustering to the MySQL/MariaDB RDBMS.
+    Galera replication is an implementation of the Write Set Replication
+    (WSREP) API. It provides clustering to the MySQL/MariaDB RDBMS.
 
 %track
     prog galera = {
@@ -89,14 +91,45 @@ PreReq:       boost, check
 
     #   install library
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
+        $RPM_BUILD_ROOT%{l_prefix}/lib/galera
     %{l_shtool} install -c -m 644 \
-        libgalera_smm.so $RPM_BUILD_ROOT%{l_prefix}/lib/
+        libgalera_smm.so $RPM_BUILD_ROOT%{l_prefix}/lib/galera/
+
+    #   install garbd(8) default configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/galera
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE galera.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/galera/
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.galera} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/galera/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} galera status 2>/dev/null`
+        [ ".$galera_active" = .yes ] && %{l_rc} galera restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} galera stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/galera/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/galera/run/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
 
