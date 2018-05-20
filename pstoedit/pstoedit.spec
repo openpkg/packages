@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      3.71
-Release:      20180416
+Version:      3.72
+Release:      20180520
 
 #   list of sources
 Source0:      http://download.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
 Patch0:       pstoedit.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, ghostscript, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, ghostscript, gcc, latex2man
 PreReq:       OpenPKG, openpkg >= 20160101, ghostscript
 BuildPreReq:  png, zlib, libemf, libming, plotutils
 PreReq:       png, zlib, libemf, libming, plotutils

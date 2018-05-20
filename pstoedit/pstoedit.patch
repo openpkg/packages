@@ -1,21 +1,33 @@
 Index: configure
---- configure.orig	2018-04-16 08:33:07.838024000 +0200
-+++ configure	2018-04-16 19:45:50.021950000 +0200
-@@ -17711,7 +17711,7 @@
+--- configure.orig	2018-05-13 17:40:14.000000000 +0200
++++ configure	2018-05-20 18:51:59.937057000 +0200
+@@ -17697,7 +17697,7 @@
      { $as_echo "$as_me:${as_lineno-$LINENO}: result: GNU" >&5
  $as_echo "GNU" >&6; }
  #   need to disable long long warning here because of ImageMagick using it
--    SPECIAL_CXXFLAGS="-DBUGGYGPP_NOLONGERNEEDED -pedantic -Wall -Wextra -Wuninitialized -Wswitch-default -Wunused -Wshadow -Wwrite-strings -Wcast-qual -Wpointer-arith -Wno-long-long"
-+    SPECIAL_CXXFLAGS="-DBUGGYGPP_NOLONGERNEEDED -Wno-long-long"
+-    SPECIAL_CXXFLAGS="-Wall -Wextra -Wuninitialized -Wswitch-default -Wunused -Wshadow -Wwrite-strings -Wcast-qual -Wpointer-arith -Wno-long-long"
++    SPECIAL_CXXFLAGS="-Wno-long-long"
    fi
  elif test `echo "$CXX" | egrep -c 'xlC$'` -eq 1; then
    { $as_echo "$as_me:${as_lineno-$LINENO}: result: AIX xlC" >&5
+Index: doc/Makefile.in
+--- doc/Makefile.in.orig	2018-05-13 17:40:11.000000000 +0200
++++ doc/Makefile.in	2018-05-20 18:54:24.318234000 +0200
+@@ -463,7 +463,7 @@
+ 
+ all : alldoc
+ gendocs : alldoc
+-alldoc : pstoedit.1 pstoedit.htm pstoedit.txt pstoedit.pdf
++alldoc : pstoedit.1
+ 
+ generalhelplong.tex: $P
+ 	$P -doculong | grep -v "DLL interface" > generalhelplong.tex
 Index: src/Makefile.in
---- src/Makefile.in.orig	2018-01-29 19:32:28.000000000 +0100
-+++ src/Makefile.in	2018-04-16 08:33:07.838885000 +0200
-@@ -428,7 +428,7 @@
- 	genericints.h 				\
- 	version.h
+--- src/Makefile.in.orig	2018-05-13 17:40:12.000000000 +0200
++++ src/Makefile.in	2018-05-20 18:51:59.937279000 +0200
+@@ -429,7 +429,7 @@
+ 	psfront.h				\
+ 	genericints.h
  
 -libpstoedit_la_LIBADD = ${CXX_STD_LIB} ${CXX_RUNTIME_LIB} -ldl -lm
 +libpstoedit_la_LIBADD = ${CXX_STD_LIB} ${CXX_RUNTIME_LIB} @LIBLD_LDFLAGS@ -lm
