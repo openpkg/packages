@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2018-05-01 23:51:32.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2018-05-01 23:58:37.763169000 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2018-05-21 12:24:14.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2018-05-21 14:25:22.363949000 +0200
 @@ -27,8 +27,8 @@
  
  LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
@@ -23,7 +23,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  errcheck:
 -	go get github.com/kisielk/errcheck
  	@echo "errcheck"
- 	@ GOPATH=$(GOPATH) errcheck -blank $(PACKAGES) | grep -v "_test\.go" | awk '{print} END{if(NR>0) {exit 1}}'
+ 	@ GOPATH=$(GOPATH) errcheck -exclude errcheck_excludes.txt -blank $(PACKAGES) | grep -v "_test\.go" | awk '{print} END{if(NR>0) {exit 1}}'
  
  lint:
 -	go get golang.org/x/lint/golint
@@ -36,8 +36,8 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  clean:
  	$(GO) clean -i ./...
-@@ -109,41 +100,12 @@
- test: checklist gotest
+@@ -112,41 +103,12 @@
+ 	@cd cmd/explaintest && ./run-tests.sh -s ../../bin/tidb-server
  
  gotest: parserlib
 -	go get github.com/coreos/gofail
