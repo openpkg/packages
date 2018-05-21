@@ -1,0 +1,12 @@
+<file name="example.yaml">
+##
+##  example.yaml -- Example OPA YAML data
+##
+
+</file>
+<file name="example.rego">
+##
+##  example.rego -- Example OPA Rego policy
+##
+
+</file>
