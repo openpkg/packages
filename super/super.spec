@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL/Artistic
-Version:      3.30.0
-Release:      20120310
+Version:      3.30.1
+Release:      20180522
 
 #   list of sources
 Source0:      ftp://ftp.ucolick.org/pub/users/will/super-%{version}-tar.gz
