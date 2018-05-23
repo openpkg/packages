@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.19.5
-%define       V_dist  20180522
+%define       V_dist  20180523
 
 #   package information
 Name:         tendermint
