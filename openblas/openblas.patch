@@ -1,13 +1,13 @@
 Index: Makefile.generic
---- Makefile.generic.orig	2016-02-24 00:29:21.000000000 +0100
-+++ Makefile.generic	2016-03-12 20:50:45.332613688 +0100
+--- Makefile.generic.orig	2018-05-23 15:12:20.000000000 +0200
++++ Makefile.generic	2018-05-23 20:12:15.368795000 +0200
 @@ -1 +1 @@
 -COPT	= -Wall -O2 # -DGEMMTEST
 +COPT	= -O2 # -DGEMMTEST
 Index: Makefile.system
---- Makefile.system.orig	2016-02-24 00:29:21.000000000 +0100
-+++ Makefile.system	2016-03-12 20:50:45.332613688 +0100
-@@ -492,7 +492,7 @@
+--- Makefile.system.orig	2018-05-23 15:12:20.000000000 +0200
++++ Makefile.system	2018-05-23 20:22:13.159186000 +0200
+@@ -536,7 +536,7 @@
  # ifeq logical or. GCC or CLANG or LSB
  # http://stackoverflow.com/questions/7656425/makefile-ifeq-logical-or
  ifeq ($(C_COMPILER), $(filter $(C_COMPILER),GCC CLANG LSB))
@@ -16,25 +16,37 @@ Index: Makefile.system
  COMMON_PROF += -fno-inline
  NO_UNINITIALIZED_WARN =  -Wno-uninitialized
  
-@@ -559,7 +559,7 @@
+@@ -639,9 +639,9 @@
+ FCOMMON_OPT += -i8
+ endif
+ endif
+-FCOMMON_OPT += -Wall
++FCOMMON_OPT +=
+ else
+-FCOMMON_OPT += -Wall
++FCOMMON_OPT +=
+ endif
+ ifeq ($(USE_OPENMP), 1)
+ FCOMMON_OPT += -fopenmp
+@@ -650,7 +650,7 @@
  
  ifeq ($(F_COMPILER), G77)
  CCOMMON_OPT += -DF_INTERFACE_G77
 -FCOMMON_OPT += -Wall
 +FCOMMON_OPT += 
  ifndef NO_BINARY_MODE
+ ifneq ($(OSNAME), AIX)
  ifdef BINARY64
- FCOMMON_OPT += -m64
-@@ -571,7 +571,7 @@
+@@ -664,7 +664,7 @@
  
  ifeq ($(F_COMPILER), G95)
  CCOMMON_OPT += -DF_INTERFACE_G95
 -FCOMMON_OPT += -Wall
-+FCOMMON_OPT += 
++FCOMMON_OPT +=
+ ifneq ($(OSNAME), AIX)
  ifndef NO_BINARY_MODE
  ifdef BINARY64
- FCOMMON_OPT += -m64
-@@ -583,7 +583,7 @@
+@@ -678,7 +678,7 @@
  
  ifeq ($(F_COMPILER), GFORTRAN)
  CCOMMON_OPT += -DF_INTERFACE_GFORT
