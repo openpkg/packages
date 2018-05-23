@@ -42,7 +42,7 @@
 %define       V_plugin_externallinks       6.8.1
 %define       V_plugin_youtube             11.8.7
 %define       V_plugin_youtubeadvanced     5.5
-%define       V_plugin_woocommerce         3.3.5
+%define       V_plugin_woocommerce         3.4.0
 %define       V_plugin_buddypress          3.0.0
 %define       V_plugin_bbpress             2.5.14
 %define       V_plugin_jetpack             6.1.1
