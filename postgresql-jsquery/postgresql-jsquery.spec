@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      PostgreSQL
-Version:      1.0.1
-Release:      20171228
+Version:      1.1
+Release:      20180523
 
 #   list of sources
 Source0:      https://github.com/postgrespro/jsquery/archive/ver_%{version}.tar.gz
