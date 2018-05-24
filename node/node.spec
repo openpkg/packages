@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  10.2.0
-%define       V_dist  10.2.0
+%define       V_opkg  10.2.1
+%define       V_dist  10.2.1
 
 #   package information
 Name:         node
