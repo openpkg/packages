@@ -32,7 +32,7 @@
 %define       V_ipc_sharelite       0.17
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
-%define       V_ipc_run             0.99
+%define       V_ipc_run             20180523.0
 %define       V_ipc_run3            0.048
 %define       V_ipc_signal          1.00
 %define       V_ipc_filter          0.005
@@ -56,7 +56,7 @@
 %define       V_io_util             1.5
 %define       V_io_mux              0.08
 %define       V_boulder             1.30
-%define       V_error               0.17025
+%define       V_error               0.17026
 %define       V_file_fnmatch        0.02
 %define       V_user                1.9
 %define       V_file_rsync          0.49
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20180331
+Release:      20180524
 
 #   package options
 %option       with_pam   no
