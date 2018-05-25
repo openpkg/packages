@@ -61,6 +61,7 @@
 %define       V_plugin_wpsso               4.3.2
 %define       V_plugin_contactform7        5.0.2
 %define       V_plugin_yarpp               4.4
+%define       V_plugin_gdpr_core           1.5.7
 
 #   package information
 Name:         wordpress-plugins
@@ -73,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20180524
+Release:      20180526
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
@@ -114,6 +115,7 @@ Source35:     http://downloads.wordpress.org/plugin/wordpress-seo.%{V_plugin_wps
 Source36:     http://downloads.wordpress.org/plugin/wpsso.%{V_plugin_wpsso}.zip
 Source37:     http://downloads.wordpress.org/plugin/contact-form-7.%{V_plugin_contactform7}.zip
 Source38:     http://downloads.wordpress.org/plugin/yet-another-related-posts-plugin.%{V_plugin_yarpp}.zip
+Source39:     http://downloads.wordpress.org/plugin/wp-gdpr-core.%{V_plugin_gdpr_core}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -318,10 +320,15 @@ PreReq:       apache-php::with_mhash = yes
         url       = https://wordpress.org/plugins/contact-form-7/
         regex     = contact-form-7\.(__VER__)\.zip
     }
-    prog wordpress-plugins:yarpp = {
+    prog wordpress-plugins:plugin-yarpp = {
         version   = %{V_plugin_yarpp}
         url       = http://wordpress.org/plugins/yet-another-related-posts-plugin/
         regex     = yet-another-related-posts-plugin\.(__VER__)\.zip
+    }
+    prog wordpress-plugins:plugin-gdpr-core = {
+        version   = %{V_plugin_gdpr_core}
+        url       = http://wordpress.org/plugins/wp-gdpr-core/
+        regex     = wp-gdpr-core\.(__VER__)\.zip
     }
 
 %prep
@@ -364,6 +371,7 @@ PreReq:       apache-php::with_mhash = yes
     %setup -q -T -D -a 36
     %setup -q -T -D -a 37
     %setup -q -T -D -a 38
+    %setup -q -T -D -a 39
 
 %build
     rm -f "download-manager/assets/file-type-icons/summer_download copy.png"
@@ -411,7 +419,8 @@ PreReq:       apache-php::with_mhash = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wordpress-seo \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wpsso \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/contact-form-7 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/yet-another-related-posts-plugin
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/yet-another-related-posts-plugin \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wp-gdpr-core
     cp -rp wp-dbmanager/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wp-dbmanager/
     cp -rp wp-pagenavi/* \
@@ -488,6 +497,8 @@ PreReq:       apache-php::with_mhash = yes
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/contact-form-7/
     cp -rp yet-another-related-posts-plugin/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/yet-another-related-posts-plugin/
+    cp -rp wp-gdpr-core/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/wp-gdpr-core/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
