@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_emitter_base 20180506
-%define       V_emitter_snap 20180506
+%define       V_emitter_base 2.0.437
+%define       V_emitter_snap 20180525
 
 #   package information
 Name:         emitter
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      AGPL
 Version:      %{V_emitter_base}.%{V_emitter_snap}
-Release:      20180506
+Release:      20180525
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/emitter/emitter-%{V_emitter_snap}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog emitter:release = {
         version   = %{V_emitter_base}
         url       = https://github.com/emitter-io/emitter/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
     prog emitter:snapshot = {
         version   = %{V_emitter_snap}
