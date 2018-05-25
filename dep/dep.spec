@@ -35,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      BSD
-Version:      %{V_opkg}
+Version:      %{V_opkg}.%{V_dist}
 Release:      20180525
 
 #   list of sources
