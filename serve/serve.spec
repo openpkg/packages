@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_serve      6.5.8
-%define       V_serve_snap 20180522
+%define       V_serve      7.0.1
+%define       V_serve_snap 20180528
 
 #   package information
 Name:         serve
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_serve}
-Release:      20180522
+Release:      20180528
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/serve/serve-%{V_serve}-%{V_serve_snap}.tar.xz
