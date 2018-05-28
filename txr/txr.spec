@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      BSD
-Version:      194
-Release:      20180430
+Version:      197
+Release:      20180528
 
 #   list of sources
 Source0:      http://www.kylheku.com/cgit/txr/snapshot/txr-%{version}.tar.bz2
@@ -66,6 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --prefix=%{l_prefix} \
         --install_prefix=$RPM_BUILD_ROOT \
         --mandir=%{l_prefix}/man
+    export TXR_INST_PATH=`pwd`/txr
     %{l_make} %{l_mflags}
 
 %install
