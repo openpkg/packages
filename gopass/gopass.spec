@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_gopass_base 1.7.1
-%define       V_gopass_snap 20180525
+%define       V_gopass_base 1.7.2
+%define       V_gopass_snap 20180528
 
 #   package information
 Name:         gopass
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_gopass_base}.%{V_gopass_snap}
-Release:      20180525
+Release:      20180528
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gopass/gopass-%{V_gopass_snap}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog gopass:release = {
         version   = %{V_gopass_base}
-        url       = https://github.com/justwatchcom/gopass/releases
+        url       = https://github.com/gopasspw/gopass/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog gopass:snapshot = {
@@ -72,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/justwatchcom/gopass
+    cd src/github.com/gopasspw/gopass
     go build -x -o gopass
 
 %install
@@ -82,7 +82,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/justwatchcom/gopass/gopass \
+        src/github.com/gopasspw/gopass/gopass \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
