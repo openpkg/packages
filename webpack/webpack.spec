@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg         4.10.0
-%define       V_webpack      4.10.0
+%define       V_opkg         4.10.1
+%define       V_webpack      4.10.1
 %define       V_webpack_snap 20180529
 
 #   package information
