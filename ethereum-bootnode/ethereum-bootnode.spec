@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      LGPL
-Version:      1.8.9
-Release:      20180528
+Version:      1.8.10
+Release:      20180530
 
 #   list of sources
 Source0:      https://github.com/ethereum/go-ethereum/archive/v%{version}.tar.gz
@@ -86,7 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/ethereum-bootnode/' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/ethereum-bootnode' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/ethereum-bootnode/*'
 
 %files -f files
