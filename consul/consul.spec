@@ -46,8 +46,7 @@ Source2:      consul.hcl
 Source3:      consul-openpkg-service.sh
 Source4:      consul-openpkg-service.c
 Source5:      consul-acl-update.sh
-Source6:      client.hcl
-Source7:      client.sh
+Source6:      consul-acl.txt
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, uuid, go
@@ -124,12 +123,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, uuid, jq, curl, sed
         $RPM_BUILD_ROOT%{l_prefix}/etc/consul/
 
     #   install client ACL management
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE client.hcl} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/consul/acl.d/
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE client.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/consul/acl.d/
+    for name in `grep "^<file" %{SOURCE consul-acl.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        name_escaped=`echo "$name" | sed -e 's;/;\\\\/;g'`
+        (echo ""; cat %{SOURCE consul-acl.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name_escaped\">/d" -e "/<\/file>/,\$d" >tmp.txt
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            tmp.txt $RPM_BUILD_ROOT%{l_prefix}/etc/consul/acl.d/$name
+    done
 
     #   install utility script
     %{l_shtool} install -c -m 755 \
