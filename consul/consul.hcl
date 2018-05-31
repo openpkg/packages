@@ -35,3 +35,8 @@ ui                      = true
 disable_update_check    = true
 enable_script_checks    = true
 
+acl_datacenter          = "dc1"
+acl_master_token        = "@token@"
+acl_default_policy      = "allow"
+acl_down_policy         = "extend-cache"
+

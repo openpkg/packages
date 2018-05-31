@@ -6,7 +6,7 @@
 
 #define COS_BINDIR  "@l_prefix@/bin"
 #define COS_SBINDIR "@l_prefix@/bin"
-#define COS_BIN     "@l_prefix@/sbin/consul-openpkg-service.sh"
+#define COS_BIN     "@l_prefix@/libexec/consul/consul-openpkg-service.sh"
 
 int main(int argn, char **argv)
 {
