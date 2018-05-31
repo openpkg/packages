@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2018-05-05 10:41:06.000000000 +0200
-+++ common.gypi	2018-05-05 10:44:33.534978000 +0200
+--- common.gypi.orig	2018-05-31 10:44:55.000000000 +0200
++++ common.gypi	2018-05-31 12:22:43.224959000 +0200
 @@ -163,7 +163,7 @@
          'variables': {
            'v8_enable_handle_zapping': 0,
@@ -10,7 +10,7 @@ Index: common.gypi
          'conditions': [
            ['target_arch=="x64"', {
              'msvs_configuration_platform': 'x64',
-@@ -320,7 +320,7 @@
+@@ -328,7 +328,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android aix cloudabi"', {
@@ -19,7 +19,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++1y' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -419,10 +419,7 @@
+@@ -427,10 +427,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -32,8 +32,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2018-05-05 10:41:04.000000000 +0200
-+++ deps/uv/common.gypi	2018-05-05 10:44:33.535280000 +0200
+--- deps/uv/common.gypi.orig	2018-05-31 10:44:53.000000000 +0200
++++ deps/uv/common.gypi	2018-05-31 12:22:43.225142000 +0200
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,8 +44,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2018-05-05 10:41:04.000000000 +0200
-+++ deps/uv/uv.gyp	2018-05-05 10:44:33.535507000 +0200
+--- deps/uv/uv.gyp.orig	2018-05-31 10:44:53.000000000 +0200
++++ deps/uv/uv.gyp	2018-05-31 12:22:43.225301000 +0200
 @@ -173,7 +173,7 @@
              'src/unix/udp.c',
            ],
@@ -56,8 +56,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/gypfiles/toolchain.gypi
---- deps/v8/gypfiles/toolchain.gypi.orig	2018-05-05 10:41:06.000000000 +0200
-+++ deps/v8/gypfiles/toolchain.gypi	2018-05-05 10:44:33.535978000 +0200
+--- deps/v8/gypfiles/toolchain.gypi.orig	2018-05-31 10:44:55.000000000 +0200
++++ deps/v8/gypfiles/toolchain.gypi	2018-05-31 12:22:43.225636000 +0200
 @@ -1110,12 +1110,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -94,8 +94,8 @@ Index: deps/v8/gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2018-05-05 10:41:04.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2018-05-05 10:44:33.536186000 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2018-05-31 10:44:53.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2018-05-31 12:22:43.225802000 +0200
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -105,8 +105,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/log-utils.cc
---- deps/v8/src/log-utils.cc.orig	2018-05-05 10:41:04.000000000 +0200
-+++ deps/v8/src/log-utils.cc	2018-05-05 10:44:33.536386000 +0200
+--- deps/v8/src/log-utils.cc.orig	2018-05-31 10:44:53.000000000 +0200
++++ deps/v8/src/log-utils.cc	2018-05-31 12:22:43.226061000 +0200
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -118,8 +118,8 @@ Index: deps/v8/src/log-utils.cc
  
  #include "src/assert-scope.h"
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2018-05-05 10:41:07.000000000 +0200
-+++ deps/v8/src/wasm/wasm-result.cc	2018-05-05 10:44:33.536585000 +0200
+--- deps/v8/src/wasm/wasm-result.cc.orig	2018-05-31 10:44:55.000000000 +0200
++++ deps/v8/src/wasm/wasm-result.cc	2018-05-31 12:22:43.226224000 +0200
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -130,8 +130,8 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/heap/factory.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2018-05-05 10:41:05.000000000 +0200
-+++ lib/dns.js	2018-05-05 10:44:33.536814000 +0200
+--- lib/dns.js.orig	2018-05-31 10:44:54.000000000 +0200
++++ lib/dns.js	2018-05-31 12:22:43.226421000 +0200
 @@ -136,6 +136,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -144,9 +144,9 @@ Index: lib/dns.js
    if (err) {
      process.nextTick(callback, dnsException(err, 'getaddrinfo', hostname));
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2018-05-05 10:41:05.000000000 +0200
-+++ lib/internal/modules/cjs/loader.js	2018-05-05 10:44:33.537094000 +0200
-@@ -743,7 +743,10 @@
+--- lib/internal/modules/cjs/loader.js.orig	2018-05-31 10:44:54.000000000 +0200
++++ lib/internal/modules/cjs/loader.js	2018-05-31 12:22:43.226663000 +0200
+@@ -768,7 +768,10 @@
    } else {
      prefixDir = path.resolve(process.execPath, '..', '..');
    }
@@ -159,8 +159,8 @@ Index: lib/internal/modules/cjs/loader.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2018-05-05 10:41:05.000000000 +0200
-+++ src/inspector_socket_server.cc	2018-05-05 10:44:33.537344000 +0200
+--- src/inspector_socket_server.cc.orig	2018-05-31 10:44:54.000000000 +0200
++++ src/inspector_socket_server.cc	2018-05-31 12:22:43.226856000 +0200
 @@ -19,7 +19,7 @@
                              bool include_protocol);
  namespace {
@@ -171,8 +171,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2018-05-05 10:41:05.000000000 +0200
-+++ src/node_constants.cc	2018-05-05 10:44:33.537651000 +0200
+--- src/node_constants.cc.orig	2018-05-31 10:44:54.000000000 +0200
++++ src/node_constants.cc	2018-05-31 12:22:43.227087000 +0200
 @@ -35,10 +35,10 @@
  #include <limits>
  
@@ -188,8 +188,8 @@ Index: src/node_constants.cc
  #endif
  
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2018-05-05 10:44:33.538028000 +0200
-+++ src/node_crypto.h	2018-05-05 10:45:43.869368000 +0200
+--- src/node_crypto.h.orig	2018-05-31 10:44:54.000000000 +0200
++++ src/node_crypto.h	2018-05-31 12:22:43.227269000 +0200
 @@ -36,22 +36,22 @@
  
  #include "v8.h"
@@ -227,9 +227,9 @@ Index: src/node_crypto.h
  #if !defined(OPENSSL_NO_TLSEXT) && defined(SSL_CTX_set_tlsext_status_cb)
  # define NODE__HAVE_TLSEXT_STATUS_CB
 Index: src/node_internals.h
---- src/node_internals.h.orig	2018-05-05 10:41:05.000000000 +0200
-+++ src/node_internals.h	2018-05-05 10:44:33.538458000 +0200
-@@ -282,6 +282,7 @@
+--- src/node_internals.h.orig	2018-05-31 10:44:54.000000000 +0200
++++ src/node_internals.h	2018-05-31 12:22:43.227463000 +0200
+@@ -280,6 +280,7 @@
  # define ROUND_UP(a, b) ((a) % (b) ? ((a) + (b)) - ((a) % (b)) : (a))
  #endif
  
@@ -238,8 +238,8 @@ Index: src/node_internals.h
  # define MUST_USE_RESULT __attribute__((warn_unused_result))
  #else
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2018-05-05 10:41:05.000000000 +0200
-+++ src/tls_wrap.h	2018-05-05 10:44:33.538644000 +0200
+--- src/tls_wrap.h.orig	2018-05-31 10:44:54.000000000 +0200
++++ src/tls_wrap.h	2018-05-31 12:22:43.227594000 +0200
 @@ -32,7 +32,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
@@ -250,8 +250,8 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/util.h
---- src/util.h.orig	2018-05-05 10:41:07.000000000 +0200
-+++ src/util.h	2018-05-05 10:44:33.538909000 +0200
+--- src/util.h.orig	2018-05-31 10:44:55.000000000 +0200
++++ src/util.h	2018-05-31 12:23:18.739494000 +0200
 @@ -83,9 +83,11 @@
  NO_RETURN void Assert(const char* const (*args)[4]);
  void DumpBacktrace(FILE* fp);
@@ -264,7 +264,7 @@ Index: src/util.h
  #define DISALLOW_COPY_AND_ASSIGN(TypeName)                                    \
    void operator=(const TypeName&) = delete;                                   \
    void operator=(TypeName&&) = delete;                                        \
-@@ -123,13 +125,20 @@
+@@ -123,16 +125,26 @@
      }                                                                         \
    } while (0)
  
@@ -280,14 +280,20 @@ Index: src/util.h
  #define CHECK_LT(a, b) CHECK((a) < (b))
 +#undef  CHECK_NE
  #define CHECK_NE(a, b) CHECK((a) != (b))
++#undef  CHECK_NULL
+ #define CHECK_NULL(val) CHECK((val) == nullptr)
++#undef  CHECK_NOT_NULL
+ #define CHECK_NOT_NULL(val) CHECK((val) != nullptr)
++#undef  CHECK_IMPLIES
+ #define CHECK_IMPLIES(a, b) CHECK(!(a) || (b))
  
 +#undef  UNREACHABLE
  #define UNREACHABLE() ABORT()
  
  // TAILQ-style intrusive list node.
 Index: tools/install.py
---- tools/install.py.orig	2018-05-05 10:41:05.000000000 +0200
-+++ tools/install.py	2018-05-05 10:44:33.539137000 +0200
+--- tools/install.py.orig	2018-05-31 10:44:54.000000000 +0200
++++ tools/install.py	2018-05-31 12:22:43.228063000 +0200
 @@ -149,10 +149,7 @@
    action(['deps/v8/tools/lldbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
