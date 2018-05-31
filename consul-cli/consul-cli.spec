@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_consul_cli_base 0.3.1
-%define       V_consul_cli_snap 20180501
+%define       V_consul_cli_snap 20180531
 
 #   package information
 Name:         consul-cli
 Summary:      Command-Line Interface (CLI) to Consul Discovery Service
-URL:          https://github.com/CiscoCloud/consul-cli
+URL:          https://github.com/mantl/consul-cli
 Vendor:       Cisco
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_consul_cli_base}.%{V_consul_cli_snap}
-Release:      20180501
+Release:      20180531
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-cli-%{V_consul_cli_snap}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, consul
 %track
     prog consul-cli:release = {
         version   = %{V_consul_cli_base}
-        url       = https://github.com/CiscoCloud/consul-cli/releases
+        url       = https://github.com/mantl/consul-cli/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog consul-cli:snapshot = {
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, consul
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/CiscoCloud/consul-cli
+    cd src/github.com/mantl/consul-cli
     go build -x -o bin/consul-cli
 
 %install
@@ -78,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, consul
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/CiscoCloud/consul-cli/bin/consul-cli \
+        src/github.com/mantl/consul-cli/bin/consul-cli \
         $RPM_BUILD_ROOT%{l_prefix}/bin/consul-cli
 
     #   determine installation files
