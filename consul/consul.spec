@@ -45,10 +45,13 @@ Source1:      rc.consul
 Source2:      consul.hcl
 Source3:      consul-openpkg-service.sh
 Source4:      consul-openpkg-service.c
+Source5:      consul-acl-update.sh
+Source6:      client.hcl
+Source7:      client.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, uuid, go
+PreReq:       OpenPKG, openpkg >= 20160101, uuid, jq, curl, sed
 
 %description
     Consul is a tool for service discovery and configuration in a
@@ -98,7 +101,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/consul \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/consul \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/consul/acl.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/consul/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/consul/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/consul/data
@@ -107,6 +110,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hashicorp/consul/bin/consul \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/consul
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE consul-acl-update.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/consul-acl-update
 
     #   install configuration files
     key=`src/github.com/hashicorp/consul/bin/consul keygen`
@@ -116,6 +122,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -e "s;@token@;$token;g" \
         %{SOURCE consul.hcl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/consul/
+
+    #   install client ACL management
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE client.hcl} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/consul/acl.d/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE client.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/consul/acl.d/
 
     #   install utility script
     %{l_shtool} install -c -m 755 \
@@ -133,6 +147,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/consul/*' \
+        '%config %{l_prefix}/etc/consul/*/*' \
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/consul-openpkg-service' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/consul/*'
 
