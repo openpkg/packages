@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      MIT
-Version:      2.0.3
-Release:      20180219
+Version:      2.0.4
+Release:      20180602
 
 #   list of sources
 Source0:      https://github.com/rse/bash-fzf/archive/%{version}.tar.gz
