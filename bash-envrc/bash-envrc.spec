@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        bash-envrc.rc $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d/
+        bash-envrc.rc $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d/2-bash-envrc.rc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
