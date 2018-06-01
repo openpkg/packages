@@ -1,17 +1,19 @@
---- scripts/bootstrap/bootstrap.sh.orig	2017-03-07 08:07:48 UTC
-+++ scripts/bootstrap/bootstrap.sh
-@@ -43,7 +43,7 @@ else
-         --host_java_toolchain=//src/java_tools/buildjar:bootstrap_toolchain \
-         --spawn_strategy=standalone \
-         --nojava_header_compilation \
--        --strategy=Javac=worker --worker_quit_after_build --ignore_unsupported_sandboxing \
-+        --strategy=Javac=standalone --ignore_unsupported_sandboxing \
-         --compilation_mode=opt \
-         ${EXTRA_BAZEL_ARGS:-}"
- fi
---- src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt.orig	2017-03-31 21:28:24 UTC
-+++ src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt
-@@ -32,7 +32,7 @@ if IsWindows() and not PYTHON_BINARY.end
+Index: scripts/bootstrap/bootstrap.sh
+--- scripts/bootstrap/bootstrap.sh.orig	2018-06-01 16:28:58.899538000 +0200
++++ scripts/bootstrap/bootstrap.sh	2018-06-01 16:29:39.054422000 +0200
+@@ -35,7 +35,7 @@
+       --host_java_toolchain=//src/java_tools/buildjar:bootstrap_toolchain \
+       --spawn_strategy=standalone \
+       --nojava_header_compilation \
+-      --strategy=Javac=worker --worker_quit_after_build --ignore_unsupported_sandboxing \
++      --strategy=Javac=standalone --ignore_unsupported_sandboxing \
+       --compilation_mode=opt \
+       --experimental_distdir=derived/distdir \
+       ${EXTRA_BAZEL_ARGS:-}"
+Index: src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt
+--- src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt.orig	1980-01-01 00:00:00.000000000 +0100
++++ src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt	2018-06-01 16:28:58.899816000 +0200
+@@ -38,7 +38,7 @@
  
  # Find a file in a given search path.
  def SearchPath(name):
