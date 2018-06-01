@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 7.0
 %define       V_base_comp 70
-%define       V_plvl_raw  3
-%define       V_plvl_pad  003
+%define       V_plvl_raw  5
+%define       V_plvl_pad  005
 
 #   package information
 Name:         readline
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20170325
+Release:      20180601
 
 #   package options
 %option       with_ncurses  yes
@@ -50,6 +50,8 @@ Patch0:       readline.patch
 Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-001
 Patch2:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-002
 Patch3:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-003
+Patch4:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-004
+Patch5:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-005
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -80,6 +82,8 @@ PreReq:       ncurses
     %patch -p0 -P 1
     %patch -p0 -P 2
     %patch -p0 -P 3
+    %patch -p0 -P 4
+    %patch -p0 -P 5
 
 %build
     #   configure package
