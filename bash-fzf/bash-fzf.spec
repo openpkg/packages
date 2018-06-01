@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, fzf
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        bash-fzf.rc $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d/
+        bash-fzf.rc $RPM_BUILD_ROOT%{l_prefix}/etc/bash/profile.d/1-bash-fzf.rc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
