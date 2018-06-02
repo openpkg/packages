@@ -1,6 +1,6 @@
-Index: src/github.com/gogits/gogs/models/repo.go
---- src/github.com/gogits/gogs/models/repo.go.orig	2017-02-10 20:16:17.000000000 +0100
-+++ src/github.com/gogits/gogs/models/repo.go	2017-02-10 23:27:50.657968000 +0100
+Index: src/github.com/gogs/gogs/models/repo.go
+--- src/github.com/gogs/gogs/models/repo.go.orig	2017-02-10 20:16:17.000000000 +0100
++++ src/github.com/gogs/gogs/models/repo.go	2017-02-10 23:27:50.657968000 +0100
 @@ -567,9 +567,17 @@
  	repo.Owner = repo.MustOwner()
  	cl := new(CloneLink)
@@ -21,9 +21,9 @@ Index: src/github.com/gogits/gogs/models/repo.go
  	}
  	cl.HTTPS = ComposeHTTPSCloneURL(repo.Owner.Name, repoName)
  	return cl
-Index: src/github.com/gogits/gogs/models/ssh_key.go
---- src/github.com/gogits/gogs/models/ssh_key.go.orig	2017-02-10 20:16:17.000000000 +0100
-+++ src/github.com/gogits/gogs/models/ssh_key.go	2017-02-10 23:30:52.795096000 +0100
+Index: src/github.com/gogs/gogs/models/ssh_key.go
+--- src/github.com/gogs/gogs/models/ssh_key.go.orig	2017-02-10 20:16:17.000000000 +0100
++++ src/github.com/gogs/gogs/models/ssh_key.go	2017-02-10 23:30:52.795096000 +0100
 @@ -29,7 +29,7 @@
  )
  

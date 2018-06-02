@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gogs_base  0.11.43
-%define       V_gogs_snap  20180526
+%define       V_gogs_snap  20180602
 
 #   package information
 Name:         gogs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gogs_base}.%{V_gogs_snap}
-Release:      20180526
+Release:      20180602
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gogs/gogs-%{V_gogs_snap}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       git
 %track
     prog gogs = {
         version   = %{V_gogs_base}
-        url       = https://github.com/gogits/gogs/releases
+        url       = https://github.com/gogs/gogs/releases
         regex     = v(__VER__)\.tar\.gz
     }
 
@@ -68,11 +68,11 @@ PreReq:       git
 %build
     #   patch sources
     %{l_shtool} subst %{l_value -s -a} \
-        src/github.com/gogits/gogs/models/ssh_key.go
+        src/github.com/gogs/gogs/models/ssh_key.go
 
     #   build program
     (   export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/gogits/gogs
+        cd $GOPATH/src/github.com/gogs/gogs
         go build -tags "sqlite" -x -o gogs
     ) || exit $?
 
@@ -82,7 +82,7 @@ PreReq:       git
     %{l_cc} %{l_cflags} %{l_ldflags} -o gogs-serv gogs-serv.c
 
     #   remove spaces from filenames
-    (   cd src/github.com/gogits/gogs/conf/license
+    (   cd src/github.com/gogs/gogs/conf/license
         mv "Affero General Public License v1.0"      AGPL-1.0
         mv "Apache License 1.0"                      Apache-1.0
         mv "Apache License 1.1"                      Apache-1.1
@@ -120,7 +120,7 @@ PreReq:       git
         rm -f "Educational Community License v1.0"
         rm -f "Educational Community License v2.0"
     ) || exit $?
-    (   cd src/github.com/gogits/gogs/conf/gitignore
+    (   cd src/github.com/gogs/gogs/conf/gitignore
         rm -f Clojure.gitignore
         rm -f Fortran.gitignore
         mv "C Sharp" "C-Sharp.gitignore"
@@ -143,7 +143,7 @@ PreReq:       git
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/gogits/gogs/gogs \
+        src/github.com/gogs/gogs/gogs \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install setuid wrapper script
@@ -151,7 +151,7 @@ PreReq:       git
         gogs-serv $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-time files
-    (   cd src/github.com/gogits/gogs
+    (   cd src/github.com/gogs/gogs
         cp -r conf public templates \
             $RPM_BUILD_ROOT%{l_prefix}/share/gogs/
     ) || exit $?
