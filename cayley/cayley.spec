@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_cayley_base  0.7.3
+%define       V_cayley_base  0.7.4
 %define       V_cayley_snap  20180603
 
 #   package information
