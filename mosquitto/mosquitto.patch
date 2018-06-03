@@ -1,6 +1,6 @@
 Index: client/CMakeLists.txt
 --- client/CMakeLists.txt.orig	2018-05-03 08:55:54.000000000 +0200
-+++ client/CMakeLists.txt	2018-05-05 10:19:10.153913000 +0200
++++ client/CMakeLists.txt	2018-06-04 00:00:09.641414000 +0200
 @@ -11,8 +11,8 @@
  add_executable(mosquitto_pub pub_client.c ${shared_src})
  add_executable(mosquitto_sub sub_client.c sub_client_output.c ${shared_src})
@@ -16,7 +16,7 @@ Index: client/CMakeLists.txt
 +install(TARGETS mosquitto_sub RUNTIME DESTINATION "${BINDIR}" ARCHIVE DESTINATION "${LIBDIR}")
 Index: config.mk
 --- config.mk.orig	2018-05-03 08:55:54.000000000 +0200
-+++ config.mk	2018-05-05 10:19:10.154064000 +0200
++++ config.mk	2018-06-04 00:00:09.641571000 +0200
 @@ -243,7 +243,7 @@
  
  ifeq ($(WITH_WEBSOCKETS),yes)
@@ -41,7 +41,7 @@ Index: config.mk
  ifeq ($(WITH_STRIP),yes)
 Index: lib/CMakeLists.txt
 --- lib/CMakeLists.txt.orig	2018-05-03 08:55:54.000000000 +0200
-+++ lib/CMakeLists.txt	2018-05-05 10:19:10.154187000 +0200
++++ lib/CMakeLists.txt	2018-06-04 00:00:09.641697000 +0200
 @@ -95,21 +95,6 @@
  	endif (ARES_HEADER)
  endif (${WITH_SRV} STREQUAL ON)
@@ -74,7 +74,7 @@ Index: lib/CMakeLists.txt
 -
 Index: lib/cpp/CMakeLists.txt
 --- lib/cpp/CMakeLists.txt.orig	2018-05-03 08:55:54.000000000 +0200
-+++ lib/cpp/CMakeLists.txt	2018-05-05 10:19:10.154300000 +0200
++++ lib/cpp/CMakeLists.txt	2018-06-04 00:00:09.641815000 +0200
 @@ -4,17 +4,6 @@
  
  set(CPP_SRC mosquittopp.cpp mosquittopp.h)
@@ -103,7 +103,7 @@ Index: lib/cpp/CMakeLists.txt
 -
 Index: lib/mosquitto.c
 --- lib/mosquitto.c.orig	2018-05-03 08:55:54.000000000 +0200
-+++ lib/mosquitto.c	2018-05-05 10:19:56.169556000 +0200
++++ lib/mosquitto.c	2018-06-04 00:00:09.641958000 +0200
 @@ -16,6 +16,10 @@
  
  #include "config.h"
@@ -117,7 +117,7 @@ Index: lib/mosquitto.c
  #include <string.h>
 Index: lib/tls_mosq.c
 --- lib/tls_mosq.c.orig	2018-05-03 08:55:54.000000000 +0200
-+++ lib/tls_mosq.c	2018-05-05 10:19:10.154415000 +0200
++++ lib/tls_mosq.c	2018-06-04 00:00:09.642079000 +0200
 @@ -24,6 +24,7 @@
  #else
  #  include <arpa/inet.h>
@@ -128,7 +128,7 @@ Index: lib/tls_mosq.c
  
 Index: lib/tls_mosq.h
 --- lib/tls_mosq.h.orig	2018-05-03 08:55:54.000000000 +0200
-+++ lib/tls_mosq.h	2018-05-05 10:19:10.154516000 +0200
++++ lib/tls_mosq.h	2018-06-04 00:00:09.642185000 +0200
 @@ -26,6 +26,7 @@
  #ifdef WITH_TLS
  
@@ -139,7 +139,7 @@ Index: lib/tls_mosq.h
  int mosquitto__verify_certificate_hostname(X509 *cert, const char *hostname);
 Index: src/CMakeLists.txt
 --- src/CMakeLists.txt.orig	2018-05-03 08:55:54.000000000 +0200
-+++ src/CMakeLists.txt	2018-05-05 10:19:10.154647000 +0200
++++ src/CMakeLists.txt	2018-06-04 00:00:09.642320000 +0200
 @@ -128,7 +128,11 @@
  	if (APPLE)
  		set (MOSQ_LIBS ${MOSQ_LIBS} dl m)
@@ -184,7 +184,7 @@ Index: src/CMakeLists.txt
 -
 Index: src/conf.c
 --- src/conf.c.orig	2018-05-03 08:55:54.000000000 +0200
-+++ src/conf.c	2018-05-05 10:19:10.154955000 +0200
++++ src/conf.c	2018-06-04 00:00:09.642643000 +0200
 @@ -114,6 +114,9 @@
  	int rc;
  
@@ -197,7 +197,7 @@ Index: src/conf.c
  	gai_hints.ai_socktype = SOCK_STREAM;
 Index: src/mosquitto.c
 --- src/mosquitto.c.orig	2018-05-03 08:55:54.000000000 +0200
-+++ src/mosquitto.c	2018-05-05 10:19:10.155112000 +0200
++++ src/mosquitto.c	2018-06-04 00:00:09.642796000 +0200
 @@ -16,6 +16,11 @@
  
  #include "config.h"
@@ -218,9 +218,30 @@ Index: src/mosquitto.c
  #  include <sys/time.h>
  #endif
  
+@@ -39,6 +45,8 @@
+ #include <signal.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <sys/types.h>
++#include <sys/socket.h>
+ #ifdef WITH_SYSTEMD
+ #  include <systemd/sd-daemon.h>
+ #endif
+Index: src/mosquitto_broker_internal.h
+--- src/mosquitto_broker_internal.h.orig	2018-05-03 08:55:54.000000000 +0200
++++ src/mosquitto_broker_internal.h	2018-06-04 00:00:09.642951000 +0200
+@@ -20,6 +20,8 @@
+ 
+ #include "config.h"
+ #include <stdio.h>
++#include <sys/types.h>
++#include <sys/socket.h>
+ 
+ #ifdef WITH_WEBSOCKETS
+ #  include <libwebsockets.h>
 Index: src/net.c
 --- src/net.c.orig	2018-05-03 08:55:54.000000000 +0200
-+++ src/net.c	2018-05-05 10:19:10.155271000 +0200
++++ src/net.c	2018-06-04 00:00:09.643100000 +0200
 @@ -353,6 +353,9 @@
  
  	snprintf(service, 10, "%d", listener->port);
@@ -231,10 +252,31 @@ Index: src/net.c
  	hints.ai_family = PF_UNSPEC;
  	hints.ai_flags = AI_PASSIVE;
  	hints.ai_socktype = SOCK_STREAM;
+Index: src/signals.c
+--- src/signals.c.orig	2018-05-03 08:55:54.000000000 +0200
++++ src/signals.c	2018-06-04 00:00:59.881951000 +0200
+@@ -39,6 +39,8 @@
+ #include <signal.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <sys/types.h>
++#include <sys/socket.h>
+ #ifdef WITH_SYSTEMD
+ #  include <systemd/sd-daemon.h>
+ #endif
 Index: src/websockets.c
 --- src/websockets.c.orig	2018-05-03 08:55:54.000000000 +0200
-+++ src/websockets.c	2018-05-05 10:19:10.155432000 +0200
-@@ -41,6 +41,9 @@
++++ src/websockets.c	2018-06-04 00:01:17.724478000 +0200
+@@ -31,6 +31,8 @@
+ 
+ #include "config.h"
+ 
++#include <sys/types.h>
++#include <sys/socket.h>
+ #include <libwebsockets.h>
+ #include "mosquitto_internal.h"
+ #include "mosquitto_broker_internal.h"
+@@ -41,6 +43,9 @@
  
  #include <stdlib.h>
  #include <errno.h>
