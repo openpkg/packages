@@ -61,7 +61,7 @@
 %define       V_plugin_wpsso               4.4.0
 %define       V_plugin_contactform7        5.0.2
 %define       V_plugin_yarpp               4.4
-%define       V_plugin_gdpr_core           2.0.1
+%define       V_plugin_gdpr_core           2.0.2
 
 #   package information
 Name:         wordpress-plugins
