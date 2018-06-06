@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      LPPL
-Version:      1.26
-Release:      20180520
+Version:      1.27
+Release:      20180606
 
 #   list of sources
 Source0:      http://www.informatik-vollmer.de/software/latex2man-%{version}.tar.gz
