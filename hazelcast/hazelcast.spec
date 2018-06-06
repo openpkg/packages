@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_hazelcast  3.10
-%define       V_management 3.9.4
+%define       V_hazelcast  3.10.2
+%define       V_management 3.10
 
 #   package information
 Name:         hazelcast
@@ -36,11 +36,11 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_hazelcast}
-Release:      20180424
+Release:      20180606
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hazelcast/hazelcast-%{V_hazelcast}.tar.gz
-Source1:      http://download.hazelcast.com/management-center/management-center-%{V_management}.tar.gz
+Source1:      http://download.hazelcast.com/management-center/hazelcast-management-center-%{V_management}.tar.gz
 Source2:      hazelcast.xml
 Source3:      rc.hazelcast
 
@@ -101,7 +101,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
         lib/hazelcast-all-*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/hazelcast/hazelcast.jar
     %{l_shtool} install -c -m 644 \
-        management-center-*/*.war \
+        hazelcast-management-center-*/*.war \
         $RPM_BUILD_ROOT%{l_prefix}/lib/hazelcast/hazelcast-mancenter.war
 
     #   install run-command script
