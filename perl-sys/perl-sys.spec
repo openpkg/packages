@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                5.22
 %define       V_unix_syslog         1.1
-%define       V_archive_tar         2.26
+%define       V_archive_tar         2.28
 %define       V_archive_zip         1.31_04
 %define       V_archive_cpio        0.10
 %define       V_expect              1.21
@@ -39,7 +39,7 @@
 %define       V_file_tail           1.3
 %define       V_file_temp           0.23
 %define       V_file_remove         1.52
-%define       V_file_rename         0.31
+%define       V_file_rename         0.32
 %define       V_file_slurp          9999.19
 %define       V_freezethaw          0.5001
 %define       V_authen_sasl         2.16
