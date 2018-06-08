@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      1.0.0
-Release:      20160601
+Version:      1.1.0
+Release:      20180608
 
 #   list of sources
 Source0:      https://github.com/tatsuhiro-t/wslay/archive/release-%{version}.tar.gz
