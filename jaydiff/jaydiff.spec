@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.1.4
-%define       V_dist  20180501
+%define       V_dist  20180610
 
 #   package information
 Name:         jaydiff
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_opkg}
-Release:      20180501
+Release:      20180610
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jaydiff/jaydiff-%{V_dist}.tar.xz
