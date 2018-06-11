@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         9
 %define       V_comp         9
-%define       V_snap         20180603
+%define       V_snap         20180610
 
 #   package information
 Name:         gcc9
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20180604
+Release:      20180611
 
 #   package options
 %option       with_binutils  yes
