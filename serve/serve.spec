@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_serve      8.1.4
+%define       V_serve      8.2.0
 %define       V_serve_snap 20180612
 
 #   package information
