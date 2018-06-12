@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache
-Version:      1.4.1
-Release:      20180526
+Version:      1.4.2
+Release:      20180612
 
 #   list of sources
 Source0:      https://github.com/linkerd/linkerd/releases/download/%{version}/linkerd-%{version}-exec
