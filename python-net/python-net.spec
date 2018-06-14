@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180611
+Release:      20180614
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
@@ -303,6 +303,7 @@ PreReq:       python-setup, python-util
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
+      chmod a+r $RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages/idna*/*
     ) || exit $?
     ( cd wsaccel-%{V_wsaccel}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
