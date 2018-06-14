@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      1.7.1
-Release:      20171221
+Version:      1.7.2
+Release:      20180614
 
 #   list of sources
 Source0:      https://git.zx2c4.com/password-store/snapshot/password-store-%{version}.tar.xz
