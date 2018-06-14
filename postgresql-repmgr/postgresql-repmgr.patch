@@ -1,10 +1,10 @@
 Index: dbutils.c
---- dbutils.c.orig	2017-11-22 00:22:08.516800000 +0100
-+++ dbutils.c	2017-11-22 00:22:23.595476000 +0100
-@@ -23,6 +23,7 @@
- #include <sys/time.h>
+--- dbutils.c.orig	2018-06-14 20:12:25.763669000 +0200
++++ dbutils.c	2018-06-14 20:13:23.785759000 +0200
+@@ -24,6 +24,7 @@
  #include <sys/stat.h>
  #include <dirent.h>
+ #include <arpa/inet.h>
 +#include <netinet/in.h>
  
  #include "repmgr.h"
