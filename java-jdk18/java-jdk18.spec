@@ -22,11 +22,11 @@
 ##
 
 #   package versions
-%define       V_base    1.8.0.20
-%define       V_openpkg 1.8.0.20
-%define       V_subdir  8u20-b01
-%define       V_sundist 8u20
-%define       V_sunfsys 1.8.0_20
+%define       V_base    1.8.0.172
+%define       V_openpkg 1.8.0.172
+%define       V_subdir  8u172-b11
+%define       V_sundist 8u172
+%define       V_sunfsys 1.8.0_172
 %define       V_sunsupp 8
 %define       V_jdk     java-jdk18
 %define       V_jce     JDK8
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20141012
+Release:      20180615
 
 #   package options
 %option       with_jce      yes
