@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.0
-%define       V_dist  20180526
+%define       V_dist  20180616
 
 #   package information
 Name:         usql
