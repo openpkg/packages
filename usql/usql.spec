@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg  20180526
+%define       V_opkg  0.7.0
 %define       V_dist  20180526
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}
-Release:      20180526
+Release:      20180616
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/usql/usql-%{V_dist}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog usql = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/usql/
         regex     = usql-(__VER__)\.tar\.xz
     }
