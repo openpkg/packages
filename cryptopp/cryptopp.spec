@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Boost License
 Version:      %{V_base}
-Release:      20180615
+Release:      20180616
 
 #   list of sources
 Source0:      https://www.cryptopp.com/cryptopp%{V_dist}.zip
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog cryptopp = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://www.cryptopp.com/
         regex     = cryptopp(\d+)\.zip
     }
