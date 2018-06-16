@@ -1,12 +1,89 @@
-<file name="example.yaml">
+<file name="Makefile">
 ##
-##  example.yaml -- Example OPA YAML data
+##  Makefile
 ##
 
+CONSUL_ACL_UPDATE = @l_prefix@/sbin/consul-acl-update
+
+all: anonymous client
+
+anonymous:
+	@echo "++ updating \"anonymous\":"; \
+	$(CONSUL_ACL_UPDATE) -i "anonymous" -n "Anonymous" anonymous.hcl
+
+client:
+	@echo "++ updating \"client\":";
+	$(CONSUL_ACL_UPDATE) -i "`(cat client.token) 2>/dev/null`" -n "Client" client.hcl | \
+		tee client.token.new; mv client.token.new client.token
+
 </file>
-<file name="example.rego">
-##
-##  example.rego -- Example OPA Rego policy
-##
+<file name="anonymous.hcl">
+
+agent "" {
+    policy = "read"
+}
+
+event "" {
+    policy = "read"
+}
+
+key "" {
+    policy = "read"
+}
+
+keyring    = "read"
+
+node "" {
+    policy = "read"
+}
+
+operator   = "read"
+
+query "" {
+    policy = "read"
+}
+
+service "" {
+    policy = "read"
+}
+
+session "" {
+    policy = "read"
+}
+
+</file>
+<file name="client.hcl">
+
+agent "" {
+    policy = "write"
+}
+
+event "" {
+    policy = "write"
+}
+
+key "" {
+    policy = "write"
+}
+
+keyring    = "write"
+
+node "" {
+    policy = "write"
+}
+
+operator   = "write"
+
+query "" {
+    policy = "write"
+}
+
+service "" {
+    policy = "write"
+}
+
+session "" {
+    policy = "write"
+}
 
 </file>
