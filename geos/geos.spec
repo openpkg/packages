@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      3.6.2
-Release:      20171116
+Release:      20180617
 
 #   list of sources
 Source0:      http://download.osgeo.org/geos/geos-%{version}.tar.bz2
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog geos = {
         version   = %{version}
         url       = http://trac.osgeo.org/geos/
-        regex     = geos-(__VER__)\.tar\.bz2
+        regex     = geos-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
