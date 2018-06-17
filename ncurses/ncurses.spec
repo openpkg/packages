@@ -23,25 +23,7 @@
 
 #   package versions
 %define       V_base    6.1
-%define       V_patch0  20180203
-%define       V_patch1  20180210
-%define       V_patch2  20180217
-%define       V_patch3  20180224
-%define       V_patch4  20180303
-%define       V_patch5  20180317
-%define       V_patch6  20180324
-%define       V_patch7  20180331
-%define       V_patch8  20180407
-%define       V_patch9  20180414
-%define       V_patch10 20180428
-%define       V_patch11 20180505
-%define       V_patch12 20180512
-%define       V_patch13 20180519
-%define       V_patch14 20180526
-%define       V_patch15 20180602
-%define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch15}
-%define       V_patches 15
+%define       V_patches 0
 
 #   package information
 Name:         ncurses
@@ -53,30 +35,14 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Terminal
 License:      MIT-style
-Version:      %{V_base}.%{V_patchL}
-Release:      20180615
+Version:      %{V_base}
+Release:      20180617
 
 #   package options
 %option       with_widechar  no
 
 #   list of sources
 Source0:      ftp://ftp.invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
-Patch0:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch0}.patch.gz
-Patch1:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
-Patch2:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
-Patch3:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
-Patch4:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
-Patch5:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch5}.patch.gz
-Patch6:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch6}.patch.gz
-Patch7:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch7}.patch.gz
-Patch8:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch8}.patch.gz
-Patch9:       ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch9}.patch.gz
-Patch10:      ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch10}.patch.gz
-Patch11:      ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch11}.patch.gz
-Patch12:      ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch12}.patch.gz
-Patch13:      ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch13}.patch.gz
-Patch14:      ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch14}.patch.gz
-Patch15:      ftp://ftp.invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch15}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
@@ -101,11 +67,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
         url       = ftp://ftp.invisible-island.net/ncurses/
         regex     = ncurses-(__VER__)\.tar\.gz
     }
-    prog ncurses:patchset = {
-        version   = %{V_patchL}
-        url       = ftp://ftp.invisible-island.net/ncurses/%{V_base}/
-        regex     = ncurses-%{V_base}-(\d+)\.patch\.gz
-    }
 
 %prep
     %setup -q -n ncurses-%{V_base}
@@ -113,22 +74,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
         echo "prerequisite system command uudecode(1) missing" | %{l_rpmtool} msg -b -t error 1>&2
         exit 1
     fi
-    for patchfile in \
-        %{expand:%(i=0; while [ $i -le %{V_patches} ]; do %{l_shtool} echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
-    do
-        case "$patchfile" in
-            *-patch.sh.bz2 ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
-            *-patch.sh.gz  ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
-            *.sh.bz2       ) %{l_bzip2} -d -c $patchfile | sed -e 's;gzip -dc;%{l_gzip} -dc;' -e 's;patch -p1;%{l_patch} -p1 -f;' | sh - || true ;;
-            *.sh.gz        ) %{l_gzip}  -d -c $patchfile | sed -e 's;gzip -dc;%{l_gzip} -dc;' -e 's;patch -p1;%{l_patch} -p1 -f;' | sh - || true ;;
-            *.patch.bz2    ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
-            *.patch.gz     ) %{l_gzip}  -d -c $patchfile | %{l_patch} -p1 -f || true ;;
-            * )
-                echo "Unknown patch format" | %{l_rpmtool} msg -b -t error 1>&2
-                exit 1
-                ;;
-        esac
-    done
     find . -name "*.orig" -print | xargs rm -f
     %patch -p0 -P 100
 
