@@ -9,7 +9,7 @@ service = {
     address              = "127.0.0.1"
     port                 = 26257
     checks = [ {
-        script           = "@l_prefix@/sbin/consul-openpkg-service cockroach"
+        script           = [ "@l_prefix@/sbin/consul-openpkg-service", "cockroach" ]
         interval         = "2s"
     } ]
 }
