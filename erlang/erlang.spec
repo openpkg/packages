@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   20.3
-%define       V_real   20.3
-%define       V_subdir 20.3
+%define       V_opkg   21.0
+%define       V_real   21.0
+%define       V_subdir 21.0
 
 #   package information
 Name:         erlang
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20180314
+Release:      20180619
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
