@@ -40,7 +40,7 @@ Source1:      rc.cratedb
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, python
 
 %description
     CrateDB is a distributed SQL database built on top of a NoSQL
