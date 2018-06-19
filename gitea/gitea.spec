@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_gitea_base  1.1.3
-%define       V_gitea_snap  20170901
+%define       V_gitea_base  1.4.2
+%define       V_gitea_snap  20180619
 
 #   package information
 Name:         gitea
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gitea_base}
-Release:      20170901
+Release:      20180619
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/gitea-%{V_gitea_snap}.tar.xz
@@ -93,7 +93,7 @@ PreReq:       git
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/gitea \
-        $RPM_BUILD_ROOT%{l_prefix}/share/gitea \
+        $RPM_BUILD_ROOT%{l_prefix}/share/gitea/conf \
         $RPM_BUILD_ROOT%{l_prefix}/var/gitea/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/gitea/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/gitea/home \
@@ -113,7 +113,7 @@ PreReq:       git
 
     #   install run-time files
     (   cd src/github.com/go-gitea/gitea
-        cp -r conf options public templates \
+        cp -r options public templates \
             $RPM_BUILD_ROOT%{l_prefix}/share/gitea/
     ) || exit $?
 
@@ -123,7 +123,6 @@ PreReq:       git
         $RPM_BUILD_ROOT%{l_prefix}/etc/gitea/
 
     #   provide links to final location
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/gitea/conf/app.ini
     ln -s ../../../etc/gitea/app.ini \
         $RPM_BUILD_ROOT%{l_prefix}/share/gitea/conf/app.ini
     ln -s ../../var/gitea/data \
