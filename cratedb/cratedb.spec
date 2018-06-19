@@ -30,7 +30,7 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      GPL
+License:      Apache
 Version:      3.0.2
 Release:      20180619
 
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog cratedb = {
         version   = %{version}
-        url       = https://crate.io/download/#stable
+        url       = https://crate.io/download/
         regex     = cratedb-(__VER__)\.tar\.gz
     }
 
@@ -67,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cratedb \
         $RPM_BUILD_ROOT%{l_prefix}/lib/cratedb \
@@ -89,6 +90,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
         -e 's;^#network\.host: 192\.168\.0\.1$;network.host: 127.0.0.1;' \
         config/* $RPM_BUILD_ROOT%{l_prefix}/etc/cratedb/
 
+    #   install wrapper for shell
+    (   echo "#!/bin/sh"
+        echo "PYTHON_EXECUTABLE=%{l_prefix}/bin/python; export PYTHON_EXECUTABLE"
+        echo "exec \$PYTHON_EXECUTABLE %{l_prefix}/lib/cratedb/bin/crash_standalone \"\${1+\"\$@\"}\""
+    ) >crash.sh
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        crash.sh $RPM_BUILD_ROOT%{l_prefix}/bin/crash
+
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.cratedb} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -102,4 +111,22 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    if [ $1 -eq 2 ]; then
+        eval `%{l_rc} cratedb status 2>/dev/null`
+        [ ".$cratedb_active" = .yes ] && %{l_rc} cratedb restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} cratedb stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/cratedb/log/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/cratedb/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/cratedb/db/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
 
