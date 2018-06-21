@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MPL
-Version:      11.29.3
-Release:      20180329
+Version:      11.29.7
+Release:      20180621
 
 #   list of sources
 Source0:      https://www.monetdb.org/downloads/sources/Latest/MonetDB-%{version}.tar.xz
