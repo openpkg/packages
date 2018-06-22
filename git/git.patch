@@ -1,7 +1,7 @@
 Index: Documentation/Makefile
---- Documentation/Makefile.orig	2018-04-02 19:44:04.000000000 +0200
-+++ Documentation/Makefile	2018-04-03 09:39:03.275145000 +0200
-@@ -122,12 +122,12 @@
+--- Documentation/Makefile.orig	2018-06-21 19:18:50.000000000 +0200
++++ Documentation/Makefile	2018-06-22 08:54:05.104012000 +0200
+@@ -123,12 +123,12 @@
  
  MAKEINFO = makeinfo
  INSTALL_INFO = install-info
@@ -17,12 +17,12 @@ Index: Documentation/Makefile
  
  -include ../config.mak.autogen
 Index: Makefile
---- Makefile.orig	2018-04-02 19:44:04.000000000 +0200
-+++ Makefile	2018-04-03 09:39:37.782344000 +0200
-@@ -476,15 +476,15 @@
+--- Makefile.orig	2018-06-21 19:18:50.000000000 +0200
++++ Makefile	2018-06-22 08:55:27.257239000 +0200
+@@ -518,15 +518,15 @@
+ 
  prefix = $(HOME)
- bindir_relative = bin
- bindir = $(prefix)/$(bindir_relative)
+ bindir = $(prefix)/bin
 -mandir = $(prefix)/share/man
 +mandir = $(prefix)/man
  infodir = $(prefix)/share/info
@@ -38,7 +38,7 @@ Index: Makefile
  htmldir = $(prefix)/share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -1210,10 +1210,10 @@
+@@ -1269,10 +1269,10 @@
  else
  	ifdef CURLDIR
  		# Try "-Wl,-rpath=$(CURLDIR)/$(lib)" in such a case.
@@ -52,7 +52,7 @@ Index: Makefile
  	endif
  	ifdef NEEDS_SSL_WITH_CURL
  		CURL_LIBCURL += -lssl
-@@ -2582,6 +2582,12 @@
+@@ -2724,6 +2724,12 @@
  	$(INSTALL) $(ALL_PROGRAMS) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(install_bindir_programs) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -66,9 +66,9 @@ Index: Makefile
  	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
  	$(INSTALL) -m 644 mergetools/* '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
 Index: builtin/grep.c
---- builtin/grep.c.orig	2018-04-02 19:44:04.000000000 +0200
-+++ builtin/grep.c	2018-04-03 09:39:03.276020000 +0200
-@@ -33,9 +33,6 @@
+--- builtin/grep.c.orig	2018-06-21 19:18:50.000000000 +0200
++++ builtin/grep.c	2018-06-22 08:54:05.104856000 +0200
+@@ -34,9 +34,6 @@
  #define GREP_NUM_THREADS_DEFAULT 8
  static int num_threads;
  
@@ -78,7 +78,7 @@ Index: builtin/grep.c
  /* We use one producer thread and THREADS consumer
   * threads. The producer adds struct work_items to 'todo' and the
   * consumers pick work items from the same array.
-@@ -46,6 +43,9 @@
+@@ -47,6 +44,9 @@
  	struct strbuf out;
  };
  
@@ -89,8 +89,8 @@ Index: builtin/grep.c
   * that have been or are processed by a consumer thread. We haven't
   * written the result for these to stdout yet.
 Index: config.mak.in
---- config.mak.in.orig	2018-04-02 19:44:04.000000000 +0200
-+++ config.mak.in	2018-04-03 09:39:03.276132000 +0200
+--- config.mak.in.orig	2018-06-21 19:18:50.000000000 +0200
++++ config.mak.in	2018-06-22 08:54:05.104964000 +0200
 @@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -104,8 +104,8 @@ Index: config.mak.in
  docdir = @docdir@
  
 Index: templates/Makefile
---- templates/Makefile.orig	2018-04-02 19:44:04.000000000 +0200
-+++ templates/Makefile	2018-04-03 09:39:03.276258000 +0200
+--- templates/Makefile.orig	2018-06-21 19:18:50.000000000 +0200
++++ templates/Makefile	2018-06-22 08:54:05.105079000 +0200
 @@ -8,7 +8,7 @@
  TAR ?= tar
  RM ?= rm -f
