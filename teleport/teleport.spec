@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_teleport_base  2.5.2
-%define       V_teleport_snap  20180317
+%define       V_teleport_base  2.6.3
+%define       V_teleport_snap  20180622
 
 #   package information
 Name:         teleport
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_teleport_base}.%{V_teleport_snap}
-Release:      20180317
+Release:      20180622
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/teleport/teleport-%{V_teleport_snap}.tar.xz
@@ -90,6 +90,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/gravitational/teleport
         %{l_make} %{l_mflags} release \
+            SHELL="%{l_bash}" \
             BINDIR=%{l_prefix}/bin \
             DATADIR=%{l_prefix}/share/teleport
     ) || exit $?
