@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Open Source
-Version:      4.0.0
+Version:      4.0.1
 Release:      20180624
 
 #   list of sources
