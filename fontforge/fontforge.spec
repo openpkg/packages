@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_fontforge  20180501
-%define       V_gnulib     20180501
+%define       V_fontforge  20180624
+%define       V_gnulib     20180624
 
 #   package information
 Name:         fontforge
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20180501
+Release:      20180624
 
 #   package options
 %option       with_python no
@@ -91,9 +91,6 @@ PreReq:       python
         -e 's;/usr/X11R6;%{l_prefix};g' \
         -e 's;-O2;;' \
         configure
-    ( echo "ac_cv_lib_pthread_pthread_create=no"
-      echo "ac_cv_header_pthread_h=no"
-    ) >config.cache
     CC="%{l_cc}" \
 %if "%{with_python}" == "yes"
     CFLAGS="%{l_cflags} %{l_cppflags tiff libpng16 python .} `pkg-config glib-2.0 --cflags`" \
