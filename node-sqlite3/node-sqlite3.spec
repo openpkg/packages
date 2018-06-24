@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_sqlite3      4.0.0
-%define       V_sqlite3_snap 20180315
+%define       V_sqlite3      4.0.1
+%define       V_sqlite3_snap 20180624
 
 #   package information
 Name:         node-sqlite3
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_sqlite3}
-Release:      20180315
+Release:      20180624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-sqlite3/node-sqlite3-%{V_sqlite3}-%{V_sqlite3_snap}.tar.xz
@@ -69,7 +69,7 @@ PreReq:       node, sqlite
 
 %build
     #   build native parts
-    ./node_modules/.bin/node-pre-gyp install \
+    npx node-pre-gyp install \
         --build-from-source --sqlite=%{l_prefix}
 
     #   prune source tree
