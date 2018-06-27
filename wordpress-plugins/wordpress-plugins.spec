@@ -57,11 +57,11 @@
 %define       V_plugin_posttypesorder      1.9.3.6
 %define       V_plugin_wordpressimporter   0.6.4
 %define       V_plugin_metaslider          3.8.1
-%define       V_plugin_wpseo               7.7
+%define       V_plugin_wpseo               7.7.1
 %define       V_plugin_wpsso               4.5.2
 %define       V_plugin_contactform7        5.0.2
 %define       V_plugin_yarpp               4.4
-%define       V_plugin_gdpr_core           2.0.3
+%define       V_plugin_gdpr_core           2.0.4
 
 #   package information
 Name:         wordpress-plugins
