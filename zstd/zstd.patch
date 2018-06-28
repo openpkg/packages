@@ -1,20 +1,7 @@
 Index: Makefile
---- Makefile.orig	2017-12-21 10:16:40.000000000 +0100
-+++ Makefile	2018-01-28 10:08:09.507181000 +0100
-@@ -36,9 +36,9 @@
- #skip zwrapper, can't build that on alternate architectures without the proper zlib installed
- .PHONY: allzstd
- allzstd:
--	$(MAKE) -C $(ZSTDDIR) all
--	$(MAKE) -C $(PRGDIR) all
--	$(MAKE) -C $(TESTDIR) all
-+	$(MAKE) $(MFLAGS) -C $(ZSTDDIR) all
-+	$(MAKE) $(MFLAGS) -C $(PRGDIR) all
-+	$(MAKE) $(MFLAGS) -C $(TESTDIR) all
- 
- .PHONY: all32
- all32:
-@@ -118,8 +118,8 @@
+--- Makefile.orig	2018-06-28 10:55:26.000000000 +0200
++++ Makefile	2018-06-28 20:51:29.619336000 +0200
+@@ -121,8 +121,8 @@
  
  .PHONY: install clangtest armtest usan asan uasan
  install:
@@ -26,9 +13,9 @@ Index: Makefile
  .PHONY: uninstall
  uninstall:
 Index: lib/Makefile
---- lib/Makefile.orig	2017-12-21 10:16:40.000000000 +0100
-+++ lib/Makefile	2018-01-28 10:10:17.006952000 +0100
-@@ -62,14 +62,14 @@
+--- lib/Makefile.orig	2018-06-28 10:55:26.000000000 +0200
++++ lib/Makefile	2018-06-28 20:53:22.318543000 +0200
+@@ -96,14 +96,14 @@
  
  .PHONY: default all clean install uninstall
  
@@ -46,38 +33,37 @@ Index: lib/Makefile
  
  libzstd.a-mt: CPPFLAGS += -DZSTD_MULTITHREAD
  libzstd.a-mt: libzstd.a
-@@ -134,11 +134,7 @@
+@@ -168,17 +168,9 @@
  includedir  ?= $(PREFIX)/include
  INCLUDEDIR  ?= $(includedir)
  
--ifneq (,$(filter $(shell uname),OpenBSD FreeBSD NetBSD DragonFly))
+-ifneq (,$(filter $(shell uname),FreeBSD NetBSD DragonFly))
 -PKGCONFIGDIR ?= $(PREFIX)/libdata/pkgconfig
 -else
  PKGCONFIGDIR ?= $(LIBDIR)/pkgconfig
 -endif
  
- ifneq (,$(filter $(shell uname),SunOS))
- INSTALL ?= ginstall
-@@ -159,14 +155,11 @@
+-ifneq (,$(filter $(shell uname),SunOS))
+-INSTALL ?= ginstall
+-else
+ INSTALL ?= install
+-endif
+ 
+ INSTALL_PROGRAM ?= $(INSTALL)
+ INSTALL_DATA    ?= $(INSTALL) -m 644
+@@ -193,7 +185,7 @@
               -e 's|@VERSION@|$(VERSION)|' \
               $< >$@
  
--install: libzstd.a libzstd libzstd.pc
-+install: libzstd.a libzstd.pc
- 	@$(INSTALL) -d -m 755 $(DESTDIR)$(PKGCONFIGDIR)/ $(DESTDIR)$(INCLUDEDIR)/
- 	@$(INSTALL_DATA) libzstd.pc $(DESTDIR)$(PKGCONFIGDIR)/
- 	@echo Installing libraries
- 	@$(INSTALL_DATA) libzstd.a $(DESTDIR)$(LIBDIR)
--	@$(INSTALL_PROGRAM) $(LIBZSTD) $(DESTDIR)$(LIBDIR)
--	@ln -sf $(LIBZSTD) $(DESTDIR)$(LIBDIR)/libzstd.$(SHARED_EXT_MAJOR)
--	@ln -sf $(LIBZSTD) $(DESTDIR)$(LIBDIR)/libzstd.$(SHARED_EXT)
- 	@echo Installing includes
- 	@$(INSTALL_DATA) zstd.h $(DESTDIR)$(INCLUDEDIR)
- 	@$(INSTALL_DATA) common/zstd_errors.h $(DESTDIR)$(INCLUDEDIR)
+-install: install-pc install-static install-shared install-includes
++install: install-pc install-static install-includes
+ 	@echo zstd static and shared library installed
+ 
+ install-pc: libzstd.pc
 Index: programs/Makefile
---- programs/Makefile.orig	2017-12-21 10:16:40.000000000 +0100
-+++ programs/Makefile	2018-01-28 10:08:09.507492000 +0100
-@@ -259,7 +259,7 @@
+--- programs/Makefile.orig	2018-06-28 10:55:26.000000000 +0200
++++ programs/Makefile	2018-06-28 20:51:29.620081000 +0200
+@@ -261,7 +261,7 @@
  bindir      ?= $(exec_prefix)/bin
  BINDIR      ?= $(bindir)
  datarootdir ?= $(PREFIX)/share
