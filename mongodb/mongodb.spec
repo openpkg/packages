@@ -23,16 +23,16 @@
 
 #   package information
 Name:         mongodb
-Summary:      Mongo Database
+Summary:      MongoDB Document Database
 URL:          http://www.mongodb.org/
-Vendor:       10gen, Inc.
+Vendor:       MongoDB, Inc.
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      AGPL
-Version:      3.6.5
-Release:      20180522
+Version:      4.0.0
+Release:      20180629
 
 #   package options
 %option       with_ssl  no
@@ -46,8 +46,8 @@ Patch0:       mongodb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, scons, python, python-util
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy
-PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy
+BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, curl
+PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, curl
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl, x509
 PreReq:       openssl, x509
@@ -77,9 +77,7 @@ PreReq:       openssl, x509
     #   patch paths
     %{l_shtool} subst \
         -e 's;/data/db;%{l_prefix}/var/mongo/db;g' \
-        buildscripts/cleanbb.py \
         buildscripts/resmokelib/config.py \
-        buildscripts/smoke.py \
         debian/mongod.1 \
         etc/evergreen.yml \
         jstests/disk/filesize.js \
@@ -117,6 +115,7 @@ PreReq:       openssl, x509
         CPPPATH=%{l_prefix}/include \
         LINKFLAGS="%{l_ldflags}" \
         LIBPATH=%{l_prefix}/lib \
+        LIBS="curl nghttp2 ssl crypto z" \
         .
 
 %install
@@ -124,14 +123,14 @@ PreReq:       openssl, x509
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        mongo mongobridge mongod mongoperf mongos \
+        mongo mongobridge mongod mongoed mongos \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install manual pages
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 644 \
-        debian/mongo.1 debian/mongod.1 debian/mongoperf.1 debian/mongos.1 \
+        debian/*.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install default configuration
