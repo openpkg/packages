@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      1.12.1
-Release:      20180605
+Version:      1.13.0
+Release:      20180629
 
 #   list of sources
 Source0:      https://github.com/grpc/grpc/archive/v%{version}.tar.gz
