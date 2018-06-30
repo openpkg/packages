@@ -1,6 +1,6 @@
 Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2018-04-26 16:59:59.000000000 +0200
-+++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2018-04-26 18:10:15.100465000 +0200
+--- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2018-06-30 14:38:07.000000000 +0200
++++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2018-06-30 14:41:42.489580000 +0200
 @@ -62,7 +62,7 @@
  	s, ok := stat.(*syscall.Stat_t)
  
@@ -11,8 +11,8 @@ Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
  
  	return
 Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2018-04-26 16:59:59.000000000 +0200
-+++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2018-04-26 18:10:15.100588000 +0200
+--- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2018-06-30 14:38:07.000000000 +0200
++++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2018-06-30 14:41:42.489787000 +0200
 @@ -29,7 +29,7 @@
  }
  
@@ -23,8 +23,8 @@ Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
  
  func hasHardlinks(fi os.FileInfo) bool {
 Index: src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
---- src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2018-04-26 16:59:59.000000000 +0200
-+++ src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2018-04-26 18:53:07.897070000 +0200
+--- src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2018-06-30 14:38:07.000000000 +0200
++++ src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2018-06-30 14:41:42.489987000 +0200
 @@ -37,7 +37,7 @@
  
  		if filter != nil {
@@ -34,3 +34,15 @@ Index: src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
  			if skip {
  				continue
  			}
+Index: src/github.com/yyyar/gobetween/src/logging/log.go
+--- src/github.com/yyyar/gobetween/src/logging/log.go.orig	2018-06-30 14:37:03.000000000 +0200
++++ src/github.com/yyyar/gobetween/src/logging/log.go	2018-06-30 14:42:39.698470000 +0200
+@@ -9,7 +9,7 @@
+ import (
+ 	"bytes"
+ 	"fmt"
+-	"github.com/Sirupsen/logrus"
++	"github.com/sirupsen/logrus"
+ 	"os"
+ 	"strings"
+ )
