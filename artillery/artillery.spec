@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_artillery      1.6.0.19
-%define       V_artillery_base 1.6.0-19
-%define       V_artillery_snap 20180617
+%define       V_artillery      1.6.0.21
+%define       V_artillery_base 1.6.0-21
+%define       V_artillery_snap 20180701
 
 #   package information
 Name:         artillery
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_artillery}
-Release:      20180617
+Release:      20180701
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/artillery/artillery-%{V_artillery_base}-%{V_artillery_snap}.tar.xz
