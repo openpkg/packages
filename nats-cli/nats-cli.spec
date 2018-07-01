@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_cli_base  1.2.0
-%define       V_nats_cli_snap  20180612
+%define       V_nats_cli_snap  20180701
 
 #   package information
 Name:         nats-cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_cli_base}.%{V_nats_cli_snap}
-Release:      20180612
+Release:      20180701
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-cli-%{V_nats_cli_snap}.tar.xz
