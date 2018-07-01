@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dist 0.12.0rc1
-%define       V_snap 20180627
+%define       V_snap 20180701
 
 #   package information
 Name:         elvish
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      BSD
 Version:      %{V_dist}
-Release:      20180627
+Release:      20180701
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/elvish/elvish-%{V_snap}.tar.xz
