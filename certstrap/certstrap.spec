@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_certstrap_base  1.1.1
-%define       V_certstrap_snap  20180501
+%define       V_certstrap_snap  20180701
 
 #   package information
 Name:         certstrap
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_certstrap_base}
-Release:      20180501
+Release:      20180701
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/certstrap/certstrap-%{V_certstrap_snap}.tar.xz
