@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_gb_base  20180102
-%define       V_gb_snap  20180102
+%define       V_gb_base  20180701
+%define       V_gb_snap  20180701
 
 #   package information
 Name:         gb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_gb_base}
-Release:      20180102
+Release:      20180701
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gb/gb-%{V_gb_snap}.tar.xz
@@ -61,10 +61,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    ( cd $GOPATH/src/github.com/constabulary/gb && go build -x -work ./... ) 2>&1 | tee log
-    eval `grep "^WORK=" log`
-    cp $WORK/github.com/constabulary/gb/cmd/gb/_obj/exe/a.out gb
-    cp $WORK/github.com/constabulary/gb/cmd/gb-vendor/_obj/exe/a.out gb-vendor
+    cd $GOPATH/src/github.com/constabulary/gb
+    rm -f cmd/gb/signal_notunix.go
+    go build -x -o gb cmd/gb/*.go
+    go build -x -o gb-vendor cmd/gb-vendor/*.go
 
 %install
     #   create directory hierarchy
@@ -73,7 +73,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        gb gb-vendor $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/constabulary/gb/gb \
+        src/github.com/constabulary/gb/gb-vendor \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
