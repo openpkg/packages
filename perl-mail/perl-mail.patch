@@ -1,6 +1,6 @@
-Index: Mail-Mbox-MessageParser-1.5105/inc/Module/Install/Bugtracker.pm
---- Mail-Mbox-MessageParser-1.5105/inc/Module/Install/Bugtracker.pm.orig	2015-05-03 04:44:17.000000000 +0200
-+++ Mail-Mbox-MessageParser-1.5105/inc/Module/Install/Bugtracker.pm	2015-06-05 12:22:44.895215212 +0200
+Index: Mail-Mbox-MessageParser-1.5106/inc/Module/Install/Bugtracker.pm
+--- Mail-Mbox-MessageParser-1.5106/inc/Module/Install/Bugtracker.pm.orig	2015-05-03 04:44:17.000000000 +0200
++++ Mail-Mbox-MessageParser-1.5106/inc/Module/Install/Bugtracker.pm	2015-06-05 12:22:44.895215212 +0200
 @@ -3,7 +3,6 @@
  use 5.006;
  use strict;
