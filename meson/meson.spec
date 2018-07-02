@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      0.46.1
-Release:      20180517
+Version:      0.47.0
+Release:      20180702
 
 #   list of sources
 Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
@@ -76,7 +76,7 @@ PreReq:       python3, ninja
         --prefix=%{l_prefix}
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
         $RPM_BUILD_ROOT%{l_prefix}/man
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/share
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
