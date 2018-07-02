@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  2.3.9
-%define       V_snap  20180701
+%define       V_base  2.3.10
+%define       V_snap  20180702
 
 #   package information
 Name:         emqttd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20180701
+Release:      20180702
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/emqttd/emqttd-%{V_snap}.tar.xz
