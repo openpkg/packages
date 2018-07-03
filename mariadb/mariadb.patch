@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2017-10-30 09:10:42.000000000 +0100
-+++ CMakeLists.txt	2017-11-01 12:25:24.436195000 +0100
-@@ -381,21 +381,16 @@
+--- CMakeLists.txt.orig	2018-07-03 08:09:37.982778000 +0200
++++ CMakeLists.txt	2018-07-03 08:10:30.409256000 +0200
+@@ -392,22 +392,16 @@
  ADD_SUBDIRECTORY(sql/share)
  
  IF(NOT WITHOUT_SERVER)
@@ -11,6 +11,7 @@ Index: CMakeLists.txt
    IF(WITH_EMBEDDED_SERVER) 
     ADD_SUBDIRECTORY(libmysqld)
 -   ADD_SUBDIRECTORY(libmysqld/examples)
+-   ADD_SUBDIRECTORY(unittest/embedded)
    ENDIF(WITH_EMBEDDED_SERVER)
  
    IF(WITH_WSREP)
@@ -24,8 +25,8 @@ Index: CMakeLists.txt
      ADD_SUBDIRECTORY(win/upgrade_wizard)
      ADD_SUBDIRECTORY(win/packaging)
 Index: include/CMakeLists.txt
---- include/CMakeLists.txt.orig	2017-10-30 09:10:43.000000000 +0100
-+++ include/CMakeLists.txt	2017-11-01 12:25:24.436407000 +0100
+--- include/CMakeLists.txt.orig	2018-07-02 09:34:09.000000000 +0200
++++ include/CMakeLists.txt	2018-07-03 08:09:37.983072000 +0200
 @@ -22,6 +22,7 @@
  )
  
@@ -35,8 +36,8 @@ Index: include/CMakeLists.txt
    mysql_com.h
    mysql_com_server.h
 Index: include/my_compare.h
---- include/my_compare.h.orig	2017-10-30 09:10:43.000000000 +0100
-+++ include/my_compare.h	2017-11-01 12:25:24.436597000 +0100
+--- include/my_compare.h.orig	2018-07-02 09:34:09.000000000 +0200
++++ include/my_compare.h	2018-07-03 08:09:37.983195000 +0200
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -47,8 +48,8 @@ Index: include/my_compare.h
  
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/myisam.h
---- include/myisam.h.orig	2017-10-30 09:10:43.000000000 +0100
-+++ include/myisam.h	2017-11-01 12:25:24.436820000 +0100
+--- include/myisam.h.orig	2018-07-02 09:34:09.000000000 +0200
++++ include/myisam.h	2018-07-03 08:09:37.983341000 +0200
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -59,8 +60,8 @@ Index: include/myisam.h
  
  #define MI_NAME_IEXT	".MYI"
 Index: include/mysql/service_encryption.h
---- include/mysql/service_encryption.h.orig	2017-10-30 09:10:43.000000000 +0100
-+++ include/mysql/service_encryption.h	2017-11-01 12:25:24.437015000 +0100
+--- include/mysql/service_encryption.h.orig	2018-07-02 09:34:09.000000000 +0200
++++ include/mysql/service_encryption.h	2018-07-03 08:09:37.983466000 +0200
 @@ -37,7 +37,7 @@
  #elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) || defined(__DragonFly__)
  #include <stdlib.h>
@@ -71,8 +72,8 @@ Index: include/mysql/service_encryption.h
  #endif
  
 Index: libmariadb/mariadb_config/libmariadb.pc.in
---- libmariadb/mariadb_config/libmariadb.pc.in.orig	2017-10-30 09:10:43.000000000 +0100
-+++ libmariadb/mariadb_config/libmariadb.pc.in	2017-11-01 12:25:24.437212000 +0100
+--- libmariadb/mariadb_config/libmariadb.pc.in.orig	2018-07-02 09:34:09.000000000 +0200
++++ libmariadb/mariadb_config/libmariadb.pc.in	2018-07-03 08:09:37.983589000 +0200
 @@ -13,7 +13,7 @@
  Name: libmariadb
  Version: @LIBMARIADB_VERSION@
@@ -84,9 +85,9 @@ Index: libmariadb/mariadb_config/libmariadb.pc.in
  
  
 Index: mysys/CMakeLists.txt
---- mysys/CMakeLists.txt.orig	2017-10-30 09:10:45.000000000 +0100
-+++ mysys/CMakeLists.txt	2017-11-01 12:25:24.437408000 +0100
-@@ -89,18 +89,6 @@
+--- mysys/CMakeLists.txt.orig	2018-07-02 09:34:11.000000000 +0200
++++ mysys/CMakeLists.txt	2018-07-03 08:09:37.983719000 +0200
+@@ -90,18 +90,6 @@
    TARGET_LINK_LIBRARIES(mysys pthread)
  ENDIF()
  
@@ -106,9 +107,9 @@ Index: mysys/CMakeLists.txt
     INSTALL_DEBUG_TARGET(mysys DESTINATION ${INSTALL_LIBDIR}/debug)
  ENDIF()
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2017-10-30 09:10:45.000000000 +0100
-+++ scripts/mysql_config.sh	2017-11-01 12:25:24.437625000 +0100
-@@ -105,14 +105,14 @@
+--- scripts/mysql_config.sh.orig	2018-07-02 09:34:11.000000000 +0200
++++ scripts/mysql_config.sh	2018-07-03 08:09:37.983858000 +0200
+@@ -86,14 +86,14 @@
  fi
  
  # Create options 
@@ -126,9 +127,9 @@ Index: scripts/mysql_config.sh
  mariadb_config="$basedir/bin/mariadb_config"
  if test -x "$basedir/bin/mariadb_config"; then
 Index: scripts/mysql_install_db.sh
---- scripts/mysql_install_db.sh.orig	2017-11-01 12:25:24.437991000 +0100
-+++ scripts/mysql_install_db.sh	2017-11-01 12:26:44.939091000 +0100
-@@ -332,7 +332,7 @@
+--- scripts/mysql_install_db.sh.orig	2018-07-02 09:34:11.000000000 +0200
++++ scripts/mysql_install_db.sh	2018-07-03 08:09:37.984016000 +0200
+@@ -340,7 +340,7 @@
  else
    basedir="@prefix@"
    bindir="@bindir@"
@@ -138,9 +139,9 @@ Index: scripts/mysql_install_db.sh
    srcpkgdatadir="@pkgdatadir@"
    buildpkgdatadir="@pkgdatadir@"
 Index: sql/CMakeLists.txt
---- sql/CMakeLists.txt.orig	2017-10-30 09:10:45.000000000 +0100
-+++ sql/CMakeLists.txt	2017-11-01 12:25:24.438860000 +0100
-@@ -398,10 +398,6 @@
+--- sql/CMakeLists.txt.orig	2018-07-02 09:34:11.000000000 +0200
++++ sql/CMakeLists.txt	2018-07-03 08:09:37.984178000 +0200
+@@ -416,10 +416,6 @@
  
  IF(INSTALL_LAYOUT STREQUAL "STANDALONE")
  
@@ -152,8 +153,8 @@ Index: sql/CMakeLists.txt
  IF(NOT CMAKE_CROSSCOMPILING)
    GET_TARGET_PROPERTY(MYSQLD_EXECUTABLE mysqld LOCATION)
 Index: sql/share/CMakeLists.txt
---- sql/share/CMakeLists.txt.orig	2017-10-30 09:10:45.000000000 +0100
-+++ sql/share/CMakeLists.txt	2017-11-01 12:25:24.439096000 +0100
+--- sql/share/CMakeLists.txt.orig	2018-07-02 09:34:11.000000000 +0200
++++ sql/share/CMakeLists.txt	2018-07-03 08:09:37.984322000 +0200
 @@ -15,30 +15,7 @@
  # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
  
@@ -186,8 +187,8 @@ Index: sql/share/CMakeLists.txt
  
  SET(files 
 Index: support-files/mariadb.pc.in
---- support-files/mariadb.pc.in.orig	2017-10-30 09:10:49.000000000 +0100
-+++ support-files/mariadb.pc.in	2017-11-01 12:25:24.439286000 +0100
+--- support-files/mariadb.pc.in.orig	2018-07-02 09:34:14.000000000 +0200
++++ support-files/mariadb.pc.in	2018-07-03 08:09:37.984433000 +0200
 @@ -19,5 +19,5 @@
  Description: @CPACK_PACKAGE_DESCRIPTION_SUMMARY@
  URL: @CPACK_PACKAGE_URL@
