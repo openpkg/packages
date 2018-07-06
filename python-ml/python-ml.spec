@@ -28,7 +28,7 @@
 %define       V_blocks        0.2
 %define       V_lasagne       20180501
 %define       V_pytorch       20180221
-%define       V_gensim        3.4.0
+%define       V_gensim        3.5.0
 
 #   package information
 Name:         python-ml
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180607
+Release:      20180706
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
@@ -87,7 +87,7 @@ PreReq:       python-math
         url       = http://download.openpkg.org/components/versioned/lasagne/
         regex     = pytorch-(__VER__)\.tar\.xz
     }
-    prog python-math:gensim = {
+    prog python-ml:gensim = {
         version   = %{V_gensim}
         url       = https://pypi.python.org/pypi/gensim
         regex     = gensim-(__VER__)\.tar\.gz
