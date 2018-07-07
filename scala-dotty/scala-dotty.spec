@@ -28,7 +28,7 @@
 #   package information
 Name:         scala-dotty
 Summary:      Research Language Becoming Scala 3
-URL:          https://github.com/lampepfl/dotty/
+URL:          http://dotty.epfl.ch/
 Vendor:       LAMP EPFL
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
