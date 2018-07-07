@@ -1,11 +1,11 @@
 Index: src/Makefile
---- src/Makefile.orig	2018-04-22 08:49:51.692574000 +0200
-+++ src/Makefile	2018-04-22 08:50:47.484187000 +0200
+--- src/Makefile.orig	2018-07-07 18:07:42.000000000 +0200
++++ src/Makefile	2018-07-07 18:10:03.207367000 +0200
 @@ -5,13 +5,13 @@
  export CC
  
  # if DEBUG env var is set, we compile with "debug" cflags
--DEBUGFLAGS = -g -ggdb -O3 
+-DEBUGFLAGS = -g -ggdb -O3
 +DEBUGFLAGS = -O2
  ifeq ($(DEBUG), 1)
 -	DEBUGFLAGS = -g -ggdb3 -O0
@@ -34,8 +34,8 @@ Index: src/Makefile
  
  # Sources
 Index: src/parser/token.h
---- src/parser/token.h.orig	2018-04-22 08:49:29.000000000 +0200
-+++ src/parser/token.h	2018-04-22 08:49:51.692759000 +0200
+--- src/parser/token.h.orig	2018-07-07 18:07:42.000000000 +0200
++++ src/parser/token.h	2018-07-07 18:09:27.589836000 +0200
 @@ -1,5 +1,6 @@
  #ifndef __TOKEN_H__
  #define __TOKEN_H__
@@ -51,8 +51,8 @@ Index: src/parser/token.h
 \ No newline at end of file
 +#endif
 Index: src/value.h
---- src/value.h.orig	2018-04-22 08:49:29.000000000 +0200
-+++ src/value.h	2018-04-22 08:49:51.692869000 +0200
+--- src/value.h.orig	2018-07-07 18:07:42.000000000 +0200
++++ src/value.h	2018-07-07 18:09:27.589951000 +0200
 @@ -1,5 +1,6 @@
  #ifndef __SECONDARY_VALUE_H__
  #define __SECONDARY_VALUE_H__
