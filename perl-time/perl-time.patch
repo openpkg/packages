@@ -1,6 +1,6 @@
-Index: Benchmark-Timer-0.7108/inc/Module/Install/Bugtracker.pm
---- Benchmark-Timer-0.7108/inc/Module/Install/Bugtracker.pm.orig	2015-05-03 04:31:50.000000000 +0200
-+++ Benchmark-Timer-0.7108/inc/Module/Install/Bugtracker.pm	2015-05-03 14:20:15.111645714 +0200
+Index: Benchmark-Timer-0.7110/inc/Module/Install/Bugtracker.pm
+--- Benchmark-Timer-0.7110/inc/Module/Install/Bugtracker.pm.orig	2015-05-03 04:31:50.000000000 +0200
++++ Benchmark-Timer-0.7110/inc/Module/Install/Bugtracker.pm	2015-05-03 14:20:15.111645714 +0200
 @@ -3,7 +3,6 @@
  use 5.006;
  use strict;
