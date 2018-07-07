@@ -36,14 +36,13 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20180429
+Release:      20180707
 
 #   package options
 %option       with_binutils  yes
 %option       with_cxx       yes
 %option       with_objc      no
 %option       with_go        no
-%option       with_java      no
 %option       with_fortran   no
 %option       with_optimize  no
 %option       with_profile   no
@@ -68,10 +67,6 @@ PreReq:       mpc, mpfr, gmp
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  libiconv
 PreReq:       libiconv
-%endif
-%if "%{with_java}" == "yes"
-BuildPreReq:  zlib
-PreReq:       zlib
 %endif
 
 %description
@@ -149,11 +144,8 @@ PreReq:       zlib
 %if "%{with_go}" == "yes"
     l_enable_languages="${l_enable_languages},go"
 %endif
-%if "%{with_java}" == "yes"
-    l_enable_languages="${l_enable_languages},java"
-%endif
 %if "%{with_fortran}" == "yes"
-    l_enable_languages="${l_enable_languages},f95"
+    l_enable_languages="${l_enable_languages},fortran"
 %endif
 
     #   disable GNU gettext usage
@@ -177,7 +169,7 @@ PreReq:       zlib
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags}" \
     CXXFLAGS="%{l_cxxflags}" \
-%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
+%if "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
 %endif
@@ -202,9 +194,6 @@ PreReq:       zlib
         --disable-nls \
         --enable-clocale=$clocale \
         --with-pic \
-%if "%{with_java}" == "yes"
-        --with-system-zlib \
-%endif
 %if "%{with_multilib}" == "yes"
         --enable-multilib \
 %else
@@ -267,7 +256,7 @@ PreReq:       zlib
         ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC"; l_libcflags="$l_libcflags -fPIC"; l_libcxxflags="$l_libcxxflags -fPIC" ;;
         sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC"; l_libcflags="$l_libcflags -fPIC"; l_libcxxflags="$l_libcxxflags -fPIC" ;;
     esac
-%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
+%if "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
     l_cflags="$l_cflags %{l_cppflags}"
     l_cxxflags="$l_cxxflags %{l_cppflags}"
     l_libcflags="$l_libcflags %{l_cppflags}"
