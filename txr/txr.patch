@@ -1,6 +1,6 @@
 Index: combi.c
---- combi.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ combi.c	2018-05-28 08:29:43.963230000 +0200
+--- combi.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ combi.c	2018-07-08 10:18:11.658594000 +0200
 @@ -25,6 +25,7 @@
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   */
@@ -10,9 +10,9 @@ Index: combi.c
  #include <wchar.h>
  #include <signal.h>
 Index: configure
---- configure.orig	2018-05-18 15:38:20.000000000 +0200
-+++ configure	2018-05-28 08:29:43.963627000 +0200
-@@ -886,6 +886,7 @@
+--- configure.orig	2018-07-07 04:59:10.000000000 +0200
++++ configure	2018-07-08 10:18:11.658978000 +0200
+@@ -887,6 +887,7 @@
  #include <sys/wait.h>
  #include <time.h>
  #include <unistd.h>
@@ -20,7 +20,7 @@ Index: configure
  #include <wchar.h>
  #include <wctype.h>
  
-@@ -1059,13 +1060,6 @@
+@@ -1060,13 +1061,6 @@
  broken128=
  output=$($make conftest.ccver)
  set -- $output
@@ -34,7 +34,7 @@ Index: configure
  
  superlong=
  
-@@ -2149,6 +2143,7 @@
+@@ -2163,6 +2157,7 @@
  cat > conftest.c <<!
  #include "config.h"
  #include <process.h>
@@ -42,7 +42,7 @@ Index: configure
  #include <wchar.h>
  
  int main(int argc, char **argv)
-@@ -2528,7 +2523,7 @@
+@@ -2542,7 +2537,7 @@
  
  printf "Checking for alloca ... "
  
@@ -52,8 +52,8 @@ Index: configure
  #include <$try_header>
  
 Index: eval.c
---- eval.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ eval.c	2018-05-28 08:29:43.964319000 +0200
+--- eval.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ eval.c	2018-07-08 10:18:11.659670000 +0200
 @@ -35,7 +35,6 @@
  #include <time.h>
  #include <assert.h>
@@ -63,19 +63,19 @@ Index: eval.c
  #include "gc.h"
  #include "args.h"
 Index: hash.c
---- hash.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ hash.c	2018-05-28 08:29:43.964541000 +0200
+--- hash.c.orig	2018-07-08 10:18:11.659997000 +0200
++++ hash.c	2018-07-08 10:48:21.912534000 +0200
 @@ -33,7 +33,6 @@
  #include <limits.h>
  #include <signal.h>
  #include "config.h"
 -#include ALLOCA_H
- #include "lib.h"
- #include "gc.h"
- #include "args.h"
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
 Index: lib.c
---- lib.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ lib.c	2018-05-28 08:29:43.965569000 +0200
+--- lib.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ lib.c	2018-07-08 10:18:11.661197000 +0200
 @@ -38,10 +38,12 @@
  #include <math.h>
  #include <time.h>
@@ -91,8 +91,8 @@ Index: lib.c
  #define NOMINMAX
  #include <windows.h>
 Index: match.c
---- match.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ match.c	2018-05-28 08:29:43.966065000 +0200
+--- match.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ match.c	2018-07-08 10:18:11.661693000 +0200
 @@ -33,7 +33,6 @@
  #include <wchar.h>
  #include <signal.h>
@@ -102,8 +102,8 @@ Index: match.c
  #include "gc.h"
  #include "args.h"
 Index: parser.y
---- parser.y.orig	2018-05-18 15:38:20.000000000 +0200
-+++ parser.y	2018-05-28 08:29:43.966374000 +0200
+--- parser.y.orig	2018-07-07 04:59:10.000000000 +0200
++++ parser.y	2018-07-08 10:18:11.661952000 +0200
 @@ -37,8 +37,8 @@
  #include <setjmp.h>
  #include <wchar.h>
@@ -115,8 +115,8 @@ Index: parser.y
  #include "signal.h"
  #include "unwind.h"
 Index: signal.c
---- signal.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ signal.c	2018-05-28 08:29:43.966525000 +0200
+--- signal.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ signal.c	2018-07-08 10:18:11.662088000 +0200
 @@ -30,6 +30,9 @@
  #include <stdarg.h>
  #include <errno.h>
@@ -128,8 +128,8 @@ Index: signal.c
  #include "config.h"
  #if HAVE_SYS_TIME
 Index: socket.c
---- socket.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ socket.c	2018-05-28 08:29:43.966743000 +0200
+--- socket.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ socket.c	2018-07-08 10:18:11.662320000 +0200
 @@ -36,6 +36,9 @@
  #include <errno.h>
  #include <unistd.h>
@@ -141,8 +141,8 @@ Index: socket.c
  #include <netdb.h>
  #include "config.h"
 Index: stream.c
---- stream.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ stream.c	2018-05-28 08:29:43.967193000 +0200
+--- stream.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ stream.c	2018-07-08 10:18:11.662820000 +0200
 @@ -35,8 +35,12 @@
  #include <ctype.h>
  #include <wchar.h>
@@ -165,8 +165,8 @@ Index: stream.c
  #include "gc.h"
  #include "signal.h"
 Index: struct.c
---- struct.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ struct.c	2018-05-28 08:29:43.967471000 +0200
+--- struct.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ struct.c	2018-07-08 10:18:11.663043000 +0200
 @@ -35,7 +35,6 @@
  #include <signal.h>
  #include <assert.h>
@@ -176,8 +176,8 @@ Index: struct.c
  #include "hash.h"
  #include "eval.h"
 Index: sysif.c
---- sysif.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ sysif.c	2018-05-28 08:29:43.967758000 +0200
+--- sysif.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ sysif.c	2018-07-08 10:18:11.663291000 +0200
 @@ -28,6 +28,7 @@
  #include <stddef.h>
  #include <stdio.h>
@@ -186,7 +186,7 @@ Index: sysif.c
  #include <string.h>
  #include <wchar.h>
  #include <signal.h>
-@@ -74,7 +75,6 @@
+@@ -77,7 +78,6 @@
  #if HAVE_DLOPEN
  #include <dlfcn.h>
  #endif
@@ -195,8 +195,8 @@ Index: sysif.c
  #include "stream.h"
  #include "hash.h"
 Index: syslog.c
---- syslog.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ syslog.c	2018-05-28 08:29:43.967884000 +0200
+--- syslog.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ syslog.c	2018-07-08 10:18:11.663416000 +0200
 @@ -34,7 +34,6 @@
  #include <dirent.h>
  #include <syslog.h>
@@ -206,8 +206,8 @@ Index: syslog.c
  #include "stream.h"
  #include "gc.h"
 Index: termios.c
---- termios.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ termios.c	2018-05-28 08:29:43.968105000 +0200
+--- termios.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ termios.c	2018-07-08 10:18:11.663568000 +0200
 @@ -452,13 +452,21 @@
    reg_varl(intern(lit("ocrnl"), user_package), num_fast(OCRNL));
    reg_varl(intern(lit("onocr"), user_package), num_fast(ONOCR));
@@ -248,8 +248,8 @@ Index: termios.c
    reg_varl(intern(lit("bsdly"), user_package), num_fast(BSDLY));
    reg_varl(intern(lit("bs0"), user_package), num_fast(BS0));
 Index: txr.c
---- txr.c.orig	2018-05-18 15:38:20.000000000 +0200
-+++ txr.c	2018-05-28 18:54:28.826107000 +0200
+--- txr.c.orig	2018-07-07 04:59:10.000000000 +0200
++++ txr.c	2018-07-08 10:18:11.663755000 +0200
 @@ -30,6 +30,7 @@
  #include <limits.h>
  #include <dirent.h>
