@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_pm2      2.10.4
-%define       V_pm2_snap 20180624
+%define       V_pm2      3.0.0
+%define       V_pm2_snap 20180708
 
 #   package information
 Name:         pm2
 Summary:      Node Process Manager
-URL:          http://pm2.keymetrics.io/
+URL:          http://pm2.io/
 Vendor:       UnitTech
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MIT
 Version:      %{V_pm2}
-Release:      20180624
+Release:      20180708
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pm2/pm2-%{V_pm2}-%{V_pm2_snap}.tar.gz
