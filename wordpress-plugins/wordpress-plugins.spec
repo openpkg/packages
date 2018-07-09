@@ -54,7 +54,7 @@
 %define       V_plugin_twitterbox          2.2
 %define       V_plugin_twittertools        3.1
 %define       V_plugin_twittermentions     1.5.6
-%define       V_plugin_posttypesorder      1.9.3.6
+%define       V_plugin_posttypesorder      1.9.3.9
 %define       V_plugin_wordpressimporter   0.6.4
 %define       V_plugin_metaslider          3.8.1
 %define       V_plugin_wpseo               7.7.3
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20180706
+Release:      20180709
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
