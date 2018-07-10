@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   2.8.8.2
-%define       V_dist   2.8.8rel.2
-%define       V_subdir 2-8-8
+%define       V_opkg   2.8.9.1
+%define       V_dist   2.8.9rel.1
+%define       V_subdir 2.8.9rel.1
 
 #   package information
 Name:         lynx
@@ -37,14 +37,14 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20160305
+Release:      20180710
 
 #   package options
 %option       with_ssl  yes
 %option       with_cgi  no
 
 #   list of sources
-Source0:      http://lynx.isc.org/release/lynx%{V_dist}.tar.bz2
+Source0:      https://invisible-mirror.net/archives/lynx/tarballs/lynx%{V_dist}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
