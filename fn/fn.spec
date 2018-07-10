@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 0.4.118
-%define       V_dist 0.4.118
-%define       V_snap 20180709
+%define       V_opkg 0.4.120
+%define       V_dist 0.4.120
+%define       V_snap 20180710
 
 #   package information
 Name:         fn
