@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nodemon      1.18.0
+%define       V_nodemon      1.18.1
 %define       V_nodemon_snap 20180711
 
 #   package information
