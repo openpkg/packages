@@ -1,24 +1,18 @@
-Index: Mail-Mbox-MessageParser-1.5108/inc/Module/Install/Bugtracker.pm
---- Mail-Mbox-MessageParser-1.5108/inc/Module/Install/Bugtracker.pm.orig	2015-05-03 04:44:17.000000000 +0200
-+++ Mail-Mbox-MessageParser-1.5108/inc/Module/Install/Bugtracker.pm	2015-06-05 12:22:44.895215212 +0200
-@@ -3,7 +3,6 @@
- use 5.006;
- use strict;
- use warnings;
--use URI::Escape;
- use base qw(Module::Install::Base);
- 
- our $VERSION = sprintf "%d.%02d%02d", q/0.3.0/ =~ /(\d+)/g;
-@@ -11,11 +10,9 @@
+Index: Mail-Mbox-MessageParser-1.5111/inc/Module/Install/Bugtracker.pm
+--- Mail-Mbox-MessageParser-1.5111/inc/Module/Install/Bugtracker.pm.orig	2018-07-12 05:46:16.000000000 +0200
++++ Mail-Mbox-MessageParser-1.5111/inc/Module/Install/Bugtracker.pm	2018-07-12 17:44:45.572806000 +0200
+@@ -10,13 +10,12 @@
  sub auto_set_bugtracker {
      my $self = shift;
      if ($self->name) {
--        $self->configure_requires('URI::Escape', 0);
--
+-        $self->include_deps('URI::Escape');
+ 
+         require URI::Escape;
+ 
          $self->bugtracker(
              sprintf 'http://rt.cpan.org/Public/Dist/Display.html?Name=%s',
--            uri_escape($self->name),
-+            $self->name,
+-              URI::Escape::uri_escape($self->name),
++              $self->name,
          );
      } else {
          warn "can't set bugtracker if 'name' is not set\n";
