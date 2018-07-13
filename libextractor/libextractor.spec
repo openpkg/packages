@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.3
-Release:      20131223
+Version:      1.7
+Release:      20180713
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
