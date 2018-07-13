@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      1.2
-Release:      20180628
+Version:      1.3
+Release:      20180713
 
 #   list of sources
 Source0:      https://github.com/nginx/unit/archive/%{version}.tar.gz
