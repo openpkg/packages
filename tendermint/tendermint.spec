@@ -147,6 +147,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
           echo "You can re-generate the validator credentials and the genesis block with:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/tendermint-init \\%{l_nil}"
           echo "      <chain-id> <local-validator-id> [<remote-validator-id> ...]"
+          echo "The <chain-id> is the identifier of the blockchain, while the"
+          echo "<local-validator-id> (and <remote-validator-id>) are identifiers"
+          echo "of the involved networking nodes, acting as validators."
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service

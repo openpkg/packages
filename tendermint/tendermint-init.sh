@@ -32,7 +32,7 @@ for validatorid in "$@"; do
     if [ $i -gt 0 ]; then
         validators="${validators},"
     fi
-    validators="${validators}{ \"name\": \"$validatorid\", \"power\": 10, \"pub_key\": $pubkey }"
+    validators="${validators}{ \"name\": \"$validatorid\", \"power\": \"10\", \"pub_key\": $pubkey }"
 
     i=`expr $i + 1`
 done
