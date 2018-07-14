@@ -78,6 +78,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export GOPATH=`pwd`
     go build -x -o tendermint \
         src/github.com/tendermint/tendermint/cmd/tendermint/*.go
+    go build -x -o tm-monitor \
+        src/github.com/tendermint/tendermint/tools/tm-monitor/*.go
+    go build -x -o tm-bench \
+        src/github.com/tendermint/tendermint/tools/tm-bench/*.go
     go build -x -o abci-cli \
         src/github.com/tendermint/abci/cmd/abci-cli/*.go
 
@@ -93,8 +97,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install programs
     %{l_shtool} install -c -s -m 755 \
-        tendermint \
-        abci-cli \
+        tendermint tm-monitor tm-bench abci-cli \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install helper script
