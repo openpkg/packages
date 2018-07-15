@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_opkg 18.06.0
-%define       V_dist 18.06.0-ce-rc1
-%define       V_snap 20180701
+%define       V_dist 18.06.0-ce-rc3
+%define       V_snap 20180715
 
 #   package information
 Name:         docker
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20180701
+Release:      20180715
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
@@ -69,8 +69,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     cd $GOPATH/src/github.com/docker/cli
     cp  cli/config/credentials/default_store_linux.go \
         cli/config/credentials/default_store_freebsd.go
-    cp  vendor/github.com/docker/docker-credential-helpers/pass/pass_linux.go \
-        vendor/github.com/docker/docker-credential-helpers/pass/pass_freebsd.go
     date=`date "+%%a %%b %%d %%H:%%M:%%S %%Y"`
     go build \
         -x \
