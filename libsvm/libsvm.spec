@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.22
-%define       V_dist  322
+%define       V_opkg  3.23
+%define       V_dist  323
 
 #   package information
 Name:         libsvm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      BSD
 Version:      %{V_opkg}
-Release:      20180314
+Release:      20180715
 
 #   list of sources
 Source0:      https://github.com/cjlin1/libsvm/archive/v%{V_dist}.tar.gz
