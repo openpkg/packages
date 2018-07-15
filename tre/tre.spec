@@ -32,7 +32,7 @@ Class:        BASE
 Group:        RegExp
 License:      GPL
 Version:      0.8.0
-Release:      20090920
+Release:      20180715
 
 #   package options
 %option       with_agrep  no
@@ -66,7 +66,7 @@ PreReq:       libutf8
 %track
     prog tre = {
         version   = %{version}
-        url       = http://laurikari.net/tre/download.html
+        url       = https://laurikari.net/tre/download/
         regex     = tre-(__VER__)\.tar\.bz2
     }
 
