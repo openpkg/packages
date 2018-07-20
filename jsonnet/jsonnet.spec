@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Languages
 License:      Apache
-Version:      0.10.0
-Release:      20180624
+Version:      0.11.2
+Release:      20180720
 
 #   list of sources
 Source0:      https://github.com/google/jsonnet/archive/v%{version}.tar.gz
