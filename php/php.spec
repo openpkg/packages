@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      7.2.8
-Release:      20180719
+Release:      20180720
 
 #   package options
 %option       with_cgi                  no
@@ -121,6 +121,10 @@ Release:      20180719
 %if "%{with_pgsql}" == "yes" || "%{with_mysql}" == "yes"
 %undefine     with_ssl
 %define       with_ssl           yes
+%endif
+%if "%{with_mysql}" == "yes"
+%undefine     with_mhash
+%define       with_mhash         yes
 %endif
 
 #   list of sources
