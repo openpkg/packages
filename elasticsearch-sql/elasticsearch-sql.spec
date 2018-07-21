@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_elasticsearch_sql 6.3.0.0
-%define       V_elasticsearch     6.3.0
+%define       V_elasticsearch_sql 6.3.1.0
+%define       V_elasticsearch     6.3.1
 
 #   package information
 Name:         elasticsearch-sql
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_elasticsearch_sql}
-Release:      20180618
+Release:      20180721
 
 #   list of sources
 Source0:      https://github.com/NLPchina/elasticsearch-sql/releases/download/%{V_elasticsearch_sql}/elasticsearch-sql-%{V_elasticsearch_sql}.zip
@@ -76,12 +76,14 @@ PreReq:       elasticsearch
         $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/
 
     #   patch SQL plugin (for version enforcement)
-    unzip -x %{SOURCE0}
+    mkdir elasticsearch
+    (  cd elasticsearch
+       unzip -x %{SOURCE0}
+    ) || exit $?
     %{l_shtool} subst \
         -e 's;^\(elasticsearch\.version\)=.*;\1=%{V_elasticsearch};' \
         elasticsearch/plugin-descriptor.properties
     ( cd elasticsearch || exit $?
-
       mkdir parent-join-client
       cd parent-join-client
       %{l_prefix}/bin/unzip -q -x ../parent-join-client-*.jar
@@ -105,9 +107,10 @@ PreReq:       elasticsearch
       rm -f reindex-client-*.jar
       %{l_prefix}/bin/zip -q -r reindex-client.jar reindex-client
       rm -rf reindex-client
-
     ) || exit $?
-    %{l_prefix}/bin/zip -q -r elasticsearch.zip elasticsearch
+    ( cd elasticsearch || exit $?
+      %{l_prefix}/bin/zip -q -r ../elasticsearch.zip *
+    ) || exit $?
 
     #   install SQL plugin
     $RPM_BUILD_ROOT%{l_prefix}/lib/elasticsearch/bin/elasticsearch-plugin \
