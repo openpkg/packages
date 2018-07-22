@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jaeger_base 1.6.0
-%define       V_jaeger_snap 20180710
+%define       V_jaeger_snap 20180722
 
 #   package information
 Name:         jaeger
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_jaeger_base}.%{V_jaeger_snap}
-Release:      20180710
+Release:      20180722
 
 #   package options
 %option       with_agent     yes
@@ -105,8 +105,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
     #   build UI program
 %if "%{with_query}" == "yes"
     (   cd src/github.com/jaegertracing/jaeger/jaeger-ui
+        HOME=`pwd`
         npm run build
-        find build -name "*.map" -print | xargs rm -f
+        find packages/jaeger-ui/build -name "*.map" -print | xargs rm -f
     ) || exit $?
 %endif
 
@@ -133,7 +134,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
     #   install UI part
 %if "%{with_query}" == "yes"
     cp -rp \
-        src/github.com/jaegertracing/jaeger/jaeger-ui/build/* \
+        src/github.com/jaegertracing/jaeger/jaeger-ui/packages/jaeger-ui/build/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/jaeger/ui/
 %endif
 
