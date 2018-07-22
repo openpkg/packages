@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-10-26 02:07:59.000000000 +0200
-+++ Makefile.in	2016-12-22 15:11:22.514149000 +0100
-@@ -45,7 +45,7 @@
+--- Makefile.in.orig	2018-07-22 19:08:39.000000000 +0200
++++ Makefile.in	2018-07-22 23:34:19.209689000 +0200
+@@ -47,7 +47,7 @@
  LD = /usr/bin/ld
  CC = @CC@
  AR = @AR@
@@ -9,28 +9,28 @@ Index: Makefile.in
 +LN_S = ln
  MKDEP = @MKDEP@
  CCOPT = @V_CCOPT@
- INCLS = -I. @V_INCLS@
-@@ -358,7 +358,7 @@
+ SHLIB_CCOPT = @V_SHLIB_CCOPT@
+@@ -379,7 +379,7 @@
  	Win32/Prj/wpcap.vcxproj \
  	Win32/Prj/wpcap.vcxproj.filters
  
--all: libpcap.a shared pcap-config
-+all: libpcap.a pcap-config
+-all: libpcap.a shared $(BUILD_RPCAPD) libpcap.pc pcap-config
++all: libpcap.a $(BUILD_RPCAPD) libpcap.pc pcap-config
  
  libpcap.a: $(OBJ)
  	@rm -f $@
-@@ -550,7 +550,7 @@
- valgrindtest: tests/valgrindtest.c libpcap.a
- 	$(CC) $(FULL_CFLAGS) -I. -L. -o valgrindtest $(srcdir)/tests/valgrindtest.c libpcap.a $(LIBS)
+@@ -538,7 +538,7 @@
  
--install: install-shared install-archive pcap-config
-+install: install-archive pcap-config
+ FORCE:
+ 
+-install: install-shared install-archive libpcap.pc pcap-config @INSTALL_RPCAPD@
++install: install-archive libpcap.pc pcap-config @INSTALL_RPCAPD@
  	[ -d $(DESTDIR)$(libdir) ] || \
  	    (mkdir -p $(DESTDIR)$(libdir); chmod 755 $(DESTDIR)$(libdir))
  	[ -d $(DESTDIR)$(includedir) ] || \
 Index: pcap.h
---- pcap.h.orig	2016-10-26 02:07:59.000000000 +0200
-+++ pcap.h	2016-12-22 15:11:32.956048000 +0100
+--- pcap.h.orig	2018-06-24 19:54:20.000000000 +0200
++++ pcap.h	2018-07-22 23:28:09.852874000 +0200
 @@ -40,4 +40,4 @@
   * OSes that have "helpfully" moved pcap.h to <pcap/pcap.h> without
   * leaving behind a <pcap.h> file.
@@ -38,9 +38,9 @@ Index: pcap.h
 -#include <pcap/pcap.h>
 +#include "pcap/pcap.h"
 Index: scanner.l
---- scanner.l.orig	2016-10-26 02:07:59.000000000 +0200
-+++ scanner.l	2016-12-22 15:11:22.514314000 +0100
-@@ -148,13 +148,6 @@
+--- scanner.l.orig	2018-06-24 19:54:20.000000000 +0200
++++ scanner.l	2018-07-22 23:28:09.853088000 +0200
+@@ -162,13 +162,6 @@
  B2		([0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f])
  W		([0-9A-Fa-f][0-9A-Fa-f]?[0-9A-Fa-f]?[0-9A-Fa-f]?)
  
