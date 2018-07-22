@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  9.0.0
-%define       V_dist  20180711
+%define       V_dist  20180722
 
 #   package information
 Name:         vegeta
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      %{V_opkg}
-Release:      20180711
+Version:      %{V_opkg}.%{V_dist}
+Release:      20180722
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vegeta/vegeta-%{V_dist}.tar.xz
