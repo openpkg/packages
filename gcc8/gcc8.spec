@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         8.1.0
+%define       V_full         8.2.0
 %define       V_comp         8
 
 #   package information
@@ -36,14 +36,13 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20180505
+Release:      20180726
 
 #   package options
 %option       with_binutils  yes
 %option       with_cxx       yes
 %option       with_objc      no
 %option       with_go        no
-%option       with_java      no
 %option       with_fortran   no
 %option       with_optimize  no
 %option       with_profile   no
@@ -70,17 +69,12 @@ PreReq:       mpc, mpfr, gmp
 BuildPreReq:  libiconv
 PreReq:       libiconv
 %endif
-%if "%{with_java}" == "yes"
-BuildPreReq:  zlib
-PreReq:       zlib
-%endif
 %if "%{with_gcc}" == "yes"
 Provides:     gcc = %{version}-%{release}
 Provides:     gcc = %{version}-%{release}
 Provides:     gcc::with_binutils = %{with_binutils}
 Provides:     gcc::with_cxx = %{with_cxx}
 Provides:     gcc::with_objc = %{with_objc}
-Provides:     gcc::with_java = %{with_java}
 Provides:     gcc::with_fortran = %{with_fortran}
 Provides:     gcc::with_profile = %{with_profile}
 Provides:     gcc::with_threads = %{with_threads}
@@ -163,11 +157,8 @@ Provides:     gcc::with_gcc = %{with_gcc}
 %if "%{with_go}" == "yes"
     l_enable_languages="${l_enable_languages},go"
 %endif
-%if "%{with_java}" == "yes"
-    l_enable_languages="${l_enable_languages},java"
-%endif
 %if "%{with_fortran}" == "yes"
-    l_enable_languages="${l_enable_languages},f95"
+    l_enable_languages="${l_enable_languages},fortran"
 %endif
 
     #   disable GNU gettext usage
@@ -191,7 +182,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags}" \
     CXXFLAGS="%{l_cxxflags}" \
-%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
+%if "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
 %endif
@@ -217,9 +208,6 @@ Provides:     gcc::with_gcc = %{with_gcc}
         --disable-nls \
         --enable-clocale=$clocale \
         --with-pic \
-%if "%{with_java}" == "yes"
-        --with-system-zlib \
-%endif
 %if "%{with_multilib}" == "yes"
         --enable-multilib \
 %else
@@ -282,7 +270,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
         ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC"; l_libcflags="$l_libcflags -fPIC"; l_libcxxflags="$l_libcxxflags -fPIC" ;;
         sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC"; l_libcflags="$l_libcflags -fPIC"; l_libcxxflags="$l_libcxxflags -fPIC" ;;
     esac
-%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
+%if "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
     l_cflags="$l_cflags %{l_cppflags}"
     l_cxxflags="$l_cxxflags %{l_cppflags}"
     l_libcflags="$l_libcflags %{l_cppflags}"
@@ -316,7 +304,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
     ) || exit $?
 
     #   cleanup installation tree
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/{lib*.a,*.spec} \
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/{lib*.so,lib*.so.*,lib*.a,*.spec} \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/ \
        >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/lib64/{lib*.a,*.spec} \
