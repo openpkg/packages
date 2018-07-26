@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      1.6.0
-Release:      20180601
+Version:      1.6.1
+Release:      20180726
 
 #   list of sources
 Source0:      http://archive.apache.org/dist/mesos/%{version}/mesos-%{version}.tar.gz
