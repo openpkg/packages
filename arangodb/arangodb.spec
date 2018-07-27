@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180726
+Release:      20180727
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -48,7 +48,7 @@ Source5:      arangomkdb.sh
 Patch0:       arangodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, bison, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc7, gcc7::with_cxx = yes, bison, python
 PreReq:       OpenPKG, openpkg >= 20160101, x509
 BuildPreReq:  readline, ncurses, openssl-threads, libexecinfo, boost
 PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
@@ -117,10 +117,10 @@ PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
     cxxflags="$cxxflags %{l_ldflags openssl-threads .}"
     mkdir tool
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/gcc $cflags \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/gcc7 $cflags \${1+\"\$@\"}"
     ) >tool/cc
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/g++ $cxxflags \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/g++7 $cxxflags \${1+\"\$@\"}"
     ) >tool/c++
     chmod a+x tool/*
     PATH=`pwd`/tool:$PATH
