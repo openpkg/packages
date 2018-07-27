@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      8.0.4
-Release:      20180629
+Version:      8.0.5
+Release:      20180727
 
 #   package options
 %option       with_zlib     no
@@ -101,7 +101,7 @@ PreReq:       msgpack
         --without-ssl \
         --without-zeromq \
         --disable-groonga-httpd \
-        --enable-shared \
+        --disable-shared \
         --enable-static \
         --disable-nls
 
