@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         7.3.0
+%define       V_full         8.2.0
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20180707
+Release:      20180727
 
 #   package options
 %option       with_binutils  yes
@@ -189,6 +189,7 @@ PreReq:       libiconv
         --with-local-prefix=%{l_prefix}/lib/gcc%{V_comp} \
         --enable-languages="${l_enable_languages}" \
         --enable-threads="${l_enable_threads}" \
+        --disable-werror \
         --disable-maintainer-mode \
         --disable-shared \
         --disable-nls \
