@@ -60,6 +60,6 @@
         -n $nginx_log_numfiles -s $nginx_log_minsize -d \
         -z $nginx_log_complevel -m 664 -o @l_nusr@ -g @l_ngrp@ \
         -P "$nginx_log_prolog" \
-        -E "$nginx_log_epilog; rc nginx reload" \
+        -E "$nginx_log_epilog; @l_prefix@/sbin/nginx -s reopen" \
         $nginx_logfile
 
