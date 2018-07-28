@@ -34,7 +34,7 @@
 %define       V_nginx_digest       20180103
 %define       V_nginx_fancyindex   0.4.3
 %define       V_nginx_geoip2       3.0
-%define       V_nginx_njs          c56687caf3a5
+%define       V_nginx_njs          058162fce59a
 %define       V_nginx_brotli       20180629
 %define       V_nginx_rtmp         1.2.1
 %define       V_nginx_ts           0.1.1
