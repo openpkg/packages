@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python           2.7
-%define       V_pytrie           0.3
+%define       V_pytrie           0.3.1
 %define       V_enum34           1.1.6
 %define       V_bitstring        3.1.5
 %define       V_sortedcontainers 2.0.4
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180607
+Release:      20180729
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
