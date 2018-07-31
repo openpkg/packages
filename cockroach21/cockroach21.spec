@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.0.alpha.20180702
-%define       V_dist 2.1.0-alpha.20180702
-%define       V_snap 20180702
+%define       V_opkg 2.1.0.alpha.20180730
+%define       V_dist 2.1.0-alpha.20180730
+%define       V_snap 20180731
 
 #   package information
 Name:         cockroach21
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180702
+Release:      20180731
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
@@ -52,7 +52,7 @@ Source8:      cockroach.conf
 Patch0:       cockroach21.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake, goimports
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake, goimports, gcc7
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
@@ -92,8 +92,8 @@ Provides:     cockroachdb = %{version}
     export CGO_CXXFLAGS="%{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
     export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
     export GOFLAGS="-x"
-    export CC="%{l_cc}"
-    export CXX="%{l_cxx}"
+    export CC="gcc7"
+    export CXX="g++7"
     export CFLAGS="%{l_cflags -O}"
     export CXXFLAGS="%{l_cxxflags -O}"
     export CPPFLAGS="%{l_cppflags}"
