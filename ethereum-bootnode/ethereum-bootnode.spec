@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      LGPL
-Version:      1.8.12
-Release:      20180706
+Version:      1.8.13
+Release:      20180801
 
 #   list of sources
 Source0:      https://github.com/ethereum/go-ethereum/archive/v%{version}.tar.gz
