@@ -1,0 +1,60 @@
+Index: build.sh
+--- build.sh.orig	2018-03-01 22:11:11.000000000 +0100
++++ build.sh	2018-08-01 22:19:26.626611000 +0200
+@@ -40,7 +40,7 @@
+ 
+ CC="gcc"
+ LINKER="gcc"
+-COMP_FLAGS="${CPPFLAGS:-} ${CFLAGS:-} -w -O3 -fno-strict-aliasing$extraBuildArgs"
++COMP_FLAGS="${CPPFLAGS:-} ${CFLAGS:-} -fno-strict-aliasing$extraBuildArgs"
+ LINK_FLAGS="${LDFLAGS:-} "
+ PS4=""
+ # platform detection
+@@ -85,8 +85,6 @@
+     ;;
+   *freebsd* )
+     myos="freebsd"
+-    CC="clang"
+-    LINKER="clang"
+     LINK_FLAGS="$LINK_FLAGS -lm"
+     ;;
+   *openbsd* )
+@@ -99,8 +97,6 @@
+     ;;
+   *darwin* )
+     myos="macosx"
+-    CC="clang"
+-    LINKER="clang"
+     LINK_FLAGS="$LINK_FLAGS -ldl -lm"
+     if [ "$HOSTTYPE" = "x86_64" ] ; then
+       ucpu="amd64"
+Index: install.sh
+--- install.sh.orig	2018-03-01 22:11:11.000000000 +0100
++++ install.sh	2018-08-01 22:18:11.894353000 +0200
+@@ -52,15 +52,19 @@
+       mkdir -p $configdir
+       ;;
+     *)
+-      bindir="$1/nim/bin"
+-      configdir="$1/nim/config"
+-      libdir="$1/nim/lib"
+-      docdir="$1/nim/doc"
+-      datadir="$1/nim/data"
+-      nimbleDir="$1/nim"
+-      mkdir -p $1/nim
++      bindir="$1/bin"
++      configdir="$1/etc/nim"
++      libdir="$1/lib/nim"
++      docdir="$1/share/nim/doc"
++      datadir="$1/share/nim/data"
++      nimbleDir="$1/libexec/nim/nimble"
++      mkdir -p $1
+       mkdir -p $bindir
+       mkdir -p $configdir
++      mkdir -p $libdir
++      mkdir -p $docdir
++      mkdir -p $datadir
++      mkdir -p $nimbleDir
+       ;;
+   esac
+ 
