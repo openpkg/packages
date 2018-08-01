@@ -71,8 +71,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ./koch tools
 
 %install
-    sh install.sh $RPM_BUILD_ROOT%{l_prefix}
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    sh install.sh $RPM_BUILD_ROOT%{l_prefix}/libexec
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/nim/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/libexec/nim/bin/nim \${1+\"\$@\"}"
+    ) >nim.sh
+    %{l_shtool} install -c -m 755 \
+        nim.sh $RPM_BUILD_ROOT%{l_prefix}/bin/nim
     %{l_shtool} install -c -s -m 755 \
         koch bin/nimsuggest bin/nimble bin/nimgrep \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
