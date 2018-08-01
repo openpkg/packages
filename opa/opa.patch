@@ -1,12 +1,12 @@
 Index: src/github.com/open-policy-agent/opa/Makefile
---- src/github.com/open-policy-agent/opa/Makefile.orig	2018-05-21 22:54:51.000000000 +0200
-+++ src/github.com/open-policy-agent/opa/Makefile	2018-05-21 23:03:31.072277000 +0200
-@@ -51,7 +51,7 @@
- 	$(GO) generate
+--- src/github.com/open-policy-agent/opa/Makefile.orig	2018-08-01 09:12:35.624165000 +0200
++++ src/github.com/open-policy-agent/opa/Makefile	2018-08-01 09:17:41.003576000 +0200
+@@ -53,7 +53,7 @@
  
+ .PHONY: build
  build: generate
--	$(DISABLE_CGO) $(GO) build -o $(BIN) -ldflags $(LDFLAGS)
-+	$(DISABLE_CGO) $(GO) build -x -o $(BIN) -ldflags $(LDFLAGS)
+-	$(GO) build -o $(BIN) -ldflags $(LDFLAGS)
++	$(GO) build -x -o $(BIN) -ldflags $(LDFLAGS)
  
+ .PHONY: image
  image:
- 	@$(MAKE) build GOOS=linux
