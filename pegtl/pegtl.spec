@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      2.6.1
-Release:      20180722
+Version:      2.7.0
+Release:      20180801
 
 #   list of sources
 Source0:      https://github.com/ColinH/PEGTL/archive/%{version}.tar.gz
