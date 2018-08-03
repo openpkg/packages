@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        RPC
 License:      AFL/GPL
-Version:      1.13.4
-Release:      20180430
+Version:      1.13.6
+Release:      20180803
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
