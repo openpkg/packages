@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20180707
+Release:      20180804
 
 #   list of sources
 Source0:      https://github.com/lampepfl/dotty/releases/download/%{V_dist}/dotty-%{V_dist}.tar.gz
@@ -55,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog scala-dotty = {
         version   = %{version}
-        url       = http://example.com/template/
-        regex     = template-(__VER__)\.tar\.gz
+        url       = https://github.com/lampepfl/dotty/releases/
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
