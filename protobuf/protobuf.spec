@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_protobuf   3.6.1
+%define       V_protobuf   3.5.2
 %define       V_googletest 1.8.0
 
 #   package information
@@ -36,12 +36,11 @@ Class:        EVAL
 Group:        RPC
 License:      BSD
 Version:      %{V_protobuf}
-Release:      20180801
+Release:      20180804
 
 #   list of sources
 Source0:      https://github.com/google/protobuf/archive/v%{version}.tar.gz
 Source1:      https://github.com/google/googletest/archive/release-%{V_googletest}.tar.gz
-Patch0:       protobuf.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, autoconf, automake, libtool
@@ -70,7 +69,6 @@ PreReq:       zlib
 %prep
     %setup -q
     %setup -q -T -D -a 1
-    %patch -p0
     mkdir gmock
     mv googletest-release-%{V_googletest}/googlemock gmock
     mv googletest-release-%{V_googletest}/googletest gmock/gtest
