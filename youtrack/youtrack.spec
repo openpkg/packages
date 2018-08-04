@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2018.2.43142
-%define       V_dist 2018.2.43142
+%define       V_opkg 2018.2.44329
+%define       V_dist 2018.2.44329
 
 #   package information
 Name:         youtrack
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      %{V_opkg}
-Release:      20180715
+Release:      20180804
 
 #   list of sources
 Source0:      http://download.jetbrains.com/charisma/youtrack-%{V_dist}.zip
