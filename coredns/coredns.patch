@@ -1,6 +1,6 @@
 Index: src/github.com/coredns/coredns/Makefile
---- src/github.com/coredns/coredns/Makefile.orig	2018-07-01 10:02:37.000000000 +0200
-+++ src/github.com/coredns/coredns/Makefile	2018-07-01 10:05:14.102907000 +0200
+--- src/github.com/coredns/coredns/Makefile.orig	2018-08-04 08:50:06.000000000 +0200
++++ src/github.com/coredns/coredns/Makefile	2018-08-04 08:52:46.653246000 +0200
 @@ -2,8 +2,8 @@
  GITCOMMIT:=$(shell git describe --dirty --always)
  BINARY:=coredns
@@ -16,7 +16,7 @@ Index: src/github.com/coredns/coredns/Makefile
  	CGO_ENABLED=0 $(SYSTEM) go build $(VERBOSE) -ldflags="-s -w -X github.com/coredns/coredns/coremain.GitCommit=$(GITCOMMIT)" -o $(BINARY)
  
  .PHONY: check
--check: presubmit goimports core/zplugin.go core/dnsserver/zdirectives.go godeps
+-check: presubmit core/zplugin.go core/dnsserver/zdirectives.go godeps
 +check: core/zplugin.go core/dnsserver/zdirectives.go
  
  .PHONY: test
