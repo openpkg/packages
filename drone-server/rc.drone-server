@@ -1,0 +1,68 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.drone-server -- Run-Commands
+##
+
+%config
+    drone_server_enable="$openpkg_rc_def"
+    drone_server_flags=""
+    drone_server_log_prolog="true"
+    drone_server_log_epilog="true"
+    drone_server_log_numfiles="10"
+    drone_server_log_minsize="1M"
+    drone_server_log_complevel="9"
+
+%common
+    drone_server_cfgfile="@l_prefix@/etc/drone-server/drone-server.sh"
+    drone_server_pidfile="@l_prefix@/var/drone-server/run/drone-server.pid"
+    drone_server_tmpfile="@l_prefix@/var/drone-server/run/drone-server.tmp"
+    drone_server_logfile="@l_prefix@/var/drone-server/log/drone-server.log"
+    drone_server_signal () {
+        [ -f $drone_server_pidfile ] && kill -$1 `cat $drone_server_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    drone_server_usable="unknown"
+    drone_server_active="no"
+    rcService drone_server enable yes && \
+        drone_server_signal 0 && drone_server_active="yes"
+    echo "drone_server_enable=\"$drone_server_enable\""
+    echo "drone_server_usable=\"$drone_server_usable\""
+    echo "drone_server_active=\"$drone_server_active\""
+
+%start -u @l_rusr@
+    rcService drone-server enable yes || exit 0
+    rcService drone-server active yes && exit 0
+    (   GOMAXPROCS=32
+        export GOMAXPROCS
+        sed -e 's/^\([A-Z][^=]*\)=\(.*\)$/\1=\2; export \1/' \
+            <@l_prefix@/etc/drone-server/drone-server.sh >$drone_server_tmpfile
+        . $drone_server_tmpfile
+        rm -f $drone_server_tmpfile
+        nohup @l_prefix@/sbin/drone-server \
+            $drone_server_flags \
+        </dev/null >>$drone_server_logfile 2>&1 &
+        echo $! >$drone_server_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService drone-server enable yes || exit 0
+    rcService drone-server active no  && exit 0
+    drone_server_signal TERM
+    sleep 2
+    rm -f $drone_server_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService drone-server enable yes || exit 0
+    rcService drone-server active no  && exit 0
+    rc drone_server stop start
+
+%daily -u @l_susr@
+    rcService drone-server enable yes || exit 0
+    shtool rotate -f \
+        -n ${drone_server_log_numfiles} -s ${drone_server_log_minsize} -d \
+        -z ${drone_server_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${drone_server_log_prolog}" \
+        -E "${drone_server_log_epilog}; rc drone-server restart" \
+        $drone_server_logfile
+
