@@ -31,11 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache/GPL
-Version:      5.11.3
-Release:      20180313
+Version:      5.14.2
+Release:      20180804
+
+#   package options
+%option       with_java  no
 
 #   list of sources
-Source0:      https://github.com/facebook/rocksdb/archive/rocksdb-%{version}.tar.gz
+Source0:      https://github.com/facebook/rocksdb/archive/v%{version}.tar.gz
 Patch0:       rocksdb.patch
 
 #   build information
@@ -43,6 +46,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  snappy
 PreReq:       snappy
+%if "%{with_java}" == "yes"
+BuildPreReq:  java, JAVA-JDK
+PreReq:       java, JAVA-JDK
+%endif
 
 %description
     RocksDB is a fast embeddable key-value storage library. RocksDB is
@@ -55,11 +62,11 @@ PreReq:       snappy
     prog rocksdb = {
         version   = %{version}
         url       = https://github.com/facebook/rocksdb/releases
-        regex     = rocksdb-(__VER__)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n rocksdb-rocksdb-%{version}
+    %setup -q
     %patch -p0
 
 %build
@@ -77,6 +84,12 @@ PreReq:       snappy
     export ROCKSDB_DISABLE_TBB=1
     export ROCKSDB_DISABLE_JEMALLOC=1
     %{l_make} %{l_mflags -O}
+%if "%{with_java}" == "yes"
+    eval `JAVA_PLATFORM="sun-jdk" %{l_prefix}/bin/java-toolkit -e`
+    CXXFLAGS="$CXXFLAGS -I$JAVA_HOME/include"
+    CFLAGS="$CFLAGS -I$JAVA_HOME/include"
+    %{l_make} %{l_mflags -O} rocksdbjavastaticrelease
+%endif
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
