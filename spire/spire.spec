@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.1
-%define       V_dist  20180730
+%define       V_dist  20180804
 
 #   package information
 Name:         spire
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180730
+Release:      20180804
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/spire/spire-%{V_dist}.tar.xz
