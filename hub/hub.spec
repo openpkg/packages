@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_hub_base  2.5.0
-%define       V_hub_snap  20180707
+%define       V_hub_snap  20180804
 
 #   package information
 Name:         hub
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      %{V_hub_base}
-Release:      20180707
+Version:      %{V_hub_base}.%{V_hub_snap}
+Release:      20180804
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hub/hub-%{V_hub_snap}.tar.xz
