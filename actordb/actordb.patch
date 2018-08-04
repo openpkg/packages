@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2017-09-01 14:08:49.000000000 +0200
-+++ Makefile	2017-09-01 14:42:55.209087000 +0200
+--- Makefile.orig	2018-08-04 08:38:27.000000000 +0200
++++ Makefile	2018-08-04 08:39:56.957845000 +0200
 @@ -1,5 +1,5 @@
  REPO ?= actordb
 -PKG_REVISION ?= $(shell git describe --tags)
@@ -15,7 +15,7 @@ Index: Makefile
 -ifeq ($(uname_S),Darwin)
 -	SHELLCMD = gcc c_src/cmdshell.c -I/usr/local/opt/readline/include/ /usr/local/opt/readline/lib/libreadline.a -lncurses  -o priv/cmdshell
 -else
--	SHELLCMD = gcc c_src/cmdshell.c -lreadline -lncurses  -o priv/cmdshell
+-	SHELLCMD = gcc c_src/cmdshell.c -static -Wl,-Bdynamic,-lgcc_s,-Bstatic -lreadline -lncurses -ltinfo  -o priv/cmdshell
 -endif
 +SHELLCMD = $(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) c_src/cmdshell.c -lreadline -lncurses  -o priv/cmdshell
  
@@ -46,8 +46,8 @@ Index: Makefile
  distdir/$(PKG_ID): distdir/$(CLONEDIR)/$(MANIFEST_FILE)
  		$(call build_clean_dir)
 Index: c_src/cmdshell.c
---- c_src/cmdshell.c.orig	2017-09-01 14:08:49.000000000 +0200
-+++ c_src/cmdshell.c	2017-09-01 14:41:40.766022000 +0200
+--- c_src/cmdshell.c.orig	2018-08-04 08:38:27.000000000 +0200
++++ c_src/cmdshell.c	2018-08-04 08:39:12.207988000 +0200
 @@ -10,9 +10,7 @@
  #endif
  #include <fcntl.h>
