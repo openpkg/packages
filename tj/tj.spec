@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  7.0.0
-%define       V_dist  20180526
+%define       V_dist  20180805
 
 #   package information
 Name:         tj
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20180526
+Release:      20180805
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tj/tj-%{V_dist}.tar.xz
