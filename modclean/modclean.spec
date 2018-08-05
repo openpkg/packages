@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_modclean      2.1.2
-%define       V_modclean_snap 20180504
+%define       V_modclean_opkg 3.0.0b1
+%define       V_modclean_base 3.0.0-beta.1
+%define       V_modclean_snap 20180805
 
 #   package information
 Name:         modclean
@@ -35,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      MIT
-Version:      %{V_modclean}
-Release:      20180504
+Version:      %{V_modclean_opkg}
+Release:      20180805
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/modclean/modclean-%{V_modclean}-%{V_modclean_snap}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/modclean/modclean-%{V_modclean_base}-%{V_modclean_snap}.tar.xz
 Source1:      modclean.sh
 Patch0:       modclean.patch
 
@@ -57,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %track
     prog modclean = {
-        version   = %{version}
+        version   = %{V_modclean_base}
         url       = https://github.com/ModClean/modclean/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
