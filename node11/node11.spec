@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  11.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20180804
-%define       V_snap_hash  a2ec80851c
+%define       V_snap_date  20180805
+%define       V_snap_hash  a196aa2e24
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20180804
+Release:      20180805
 
 #   package options
 %option       with_icu   yes
@@ -83,7 +83,7 @@ Provides:     node = %{version}
     prog node11:hash = {
         version   = %{V_snap_hash}
         url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v\d+\.\d+\.\d+-%{V_snap_type}\d{8}([\da-f]{10})/
+        regex     = v\d+\.\d+\.\d+-%{V_snap_type}(\d{8}[\da-f]{10})/
     }
 
 %prep
