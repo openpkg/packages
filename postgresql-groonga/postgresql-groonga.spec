@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_pgroonga_base 2.1.0
+%define       V_pgroonga_base 2.1.1
 %define       V_pgroonga_snap 20180808
 
 #   package information
