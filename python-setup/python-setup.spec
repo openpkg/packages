@@ -25,7 +25,7 @@
 %define       V_python         2.7
 %define       V_setuptools     40.0.0
 %define       V_setuptools_git 1.2
-%define       V_setuptools_scm 3.0.6
+%define       V_setuptools_scm 3.1.0
 %define       V_pip            18.0
 %define       V_pbr            4.2.0
 %define       V_cython         0.28.5
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20180803
+Release:      20180809
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.zip
