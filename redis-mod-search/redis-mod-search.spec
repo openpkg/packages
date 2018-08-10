@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.3.0rc3
+%define       V_dist 1.3.0-preview3
+
 #   package information
 Name:         redis-mod-search
 Summary:      Redis Extension Module: Full-Text Search (FTS)
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      1.2.0
-Release:      20180514
+Version:      %{V_opkg}
+Release:      20180810
 
 #   list of sources
-Source0:      https://github.com/RedisLabsModules/RediSearch/archive/v%{version}.tar.gz
+Source0:      https://github.com/RedisLabsModules/RediSearch/archive/v%{V_dist}.tar.gz
 Patch0:       redis-mod-search.patch
 
 #   build information
@@ -48,20 +52,28 @@ PreReq:       redis
 
 %track
     prog redis-mod-search = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/RedisLabsModules/RediSearch/releases
         regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n RediSearch-%{version}
+    %setup -q -n RediSearch-%{V_dist}
     %patch -p0
 
 %build
     #   build extension module
-    cd src
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc} %{l_cflags -O}"
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags -O}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        .
+    %{l_make} %{l_mflags -O}
 
 %install
     #   create installation hierarchy
@@ -70,7 +82,7 @@ PreReq:       redis
 
     #   install extension module
     %{l_shtool} install -c -m 755 \
-        src/redisearch.so $RPM_BUILD_ROOT%{l_prefix}/libexec/redis/search.so
+        redisearch.so $RPM_BUILD_ROOT%{l_prefix}/libexec/redis/search.so
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
