@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_yarn      1.9.2
-%define       V_yarn_snap 20180804
+%define       V_yarn      1.9.4
+%define       V_yarn_snap 20180810
 
 #   package information
 Name:         yarn
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT
 Version:      %{V_yarn}.%{V_yarn_snap}
-Release:      20180804
+Release:      20180810
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yarn/yarn-%{V_yarn}-%{V_yarn_snap}.tar.gz
