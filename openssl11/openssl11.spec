@@ -22,7 +22,8 @@
 ##
 
 #   package version
-%define       V_openssl 1.1.0h
+%define       V_opkg    1.1.1pre8
+%define       V_openssl 1.1.1-pre8
 %define       V_zlib    1.2.11
 
 #   package information
@@ -35,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      BSD-style
-Version:      %{V_openssl}
-Release:      20180415
+Version:      %{V_opkg}
+Release:      20180811
 
 #   package options
 %option       with_zlib     no

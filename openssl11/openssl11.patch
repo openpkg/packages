@@ -1,16 +1,16 @@
 Index: Configurations/unix-Makefile.tmpl
---- Configurations/unix-Makefile.tmpl.orig	2018-03-27 15:50:37.000000000 +0200
-+++ Configurations/unix-Makefile.tmpl	2018-04-15 20:19:36.895516000 +0200
-@@ -154,14 +154,14 @@
-           our $libdir = $config{libdir} || "lib$multilib";
-           $libdir -}
- ENGINESDIR={- use File::Spec::Functions;
--              catdir($prefix,$libdir,"engines-$sover") -}
-+              catdir($prefix,$libdir,"openssl/engines") -}
+--- Configurations/unix-Makefile.tmpl.orig	2018-06-20 16:48:09.000000000 +0200
++++ Configurations/unix-Makefile.tmpl	2018-08-11 17:07:43.889163000 +0200
+@@ -166,14 +166,14 @@
+ # $(libdir) is chosen to be compatible with the GNU coding standards
+ libdir={- file_name_is_absolute($libdir)
+           ? $libdir : '$(INSTALLTOP)/$(LIBDIR)' -}
+-ENGINESDIR=$(libdir)/engines-{- $sover_dirname -}
++ENGINESDIR=$(libdir)/openssl/engines
  
  # Convenience variable for those who want to set the rpath in shared
  # libraries and applications
- LIBRPATH=$(INSTALLTOP)/$(LIBDIR)
+ LIBRPATH=$(libdir)
  
 -MANDIR=$(INSTALLTOP)/share/man
 -DOCDIR=$(INSTALLTOP)/share/doc/$(BASENAME)
@@ -19,7 +19,7 @@ Index: Configurations/unix-Makefile.tmpl
  HTMLDIR=$(DOCDIR)/html
  
  # MANSUFFIX is for the benefit of anyone who may want to have a suffix
-@@ -327,7 +327,7 @@
+@@ -437,7 +437,7 @@
  
  uninstall_sw: uninstall_runtime uninstall_engines uninstall_dev
  
@@ -28,28 +28,28 @@ Index: Configurations/unix-Makefile.tmpl
  
  uninstall_docs: uninstall_man_docs uninstall_html_docs
  	$(RM) -r -v $(DESTDIR)$(DOCDIR)
-@@ -703,7 +703,7 @@
- 	    echo 'exec_prefix=$${prefix}'; \
- 	    echo 'libdir=$${exec_prefix}/$(LIBDIR)'; \
+@@ -846,7 +846,7 @@
+ 	        echo 'libdir=$(libdir)'; \
+ 	    fi; \
  	    echo 'includedir=$${prefix}/include'; \
--	    echo 'enginesdir=$${libdir}/engines-{- $sover -}'; \
+-	    echo 'enginesdir=$${libdir}/engines-{- $sover_dirname -}'; \
 +	    echo 'enginesdir=$${libdir}/openssl/engines'; \
  	    echo ''; \
  	    echo 'Name: OpenSSL-libcrypto'; \
  	    echo 'Description: OpenSSL cryptography library'; \
 Index: util/process_docs.pl
---- util/process_docs.pl.orig	2018-03-27 15:50:41.000000000 +0200
-+++ util/process_docs.pl	2018-04-15 20:24:07.725939000 +0200
-@@ -81,7 +81,7 @@
+--- util/process_docs.pl.orig	2018-06-20 16:48:15.000000000 +0200
++++ util/process_docs.pl	2018-08-11 17:05:55.704625000 +0200
+@@ -78,7 +78,7 @@
          if defined $options{"dry-run"};
  }
  
 -my $symlink_exists = eval { symlink("",""); 1 };
 +my $link_exists = eval { link("",""); 1 };
  
- foreach my $subdir (keys %{$options{subdir}}) {
-     my $section = $options{subdir}->{$subdir};
-@@ -147,11 +147,11 @@
+ foreach my $section (sort @{$options{section}}) {
+     my $subdir = "man$section";
+@@ -170,11 +170,11 @@
              my $link_file = $_ . $suffix;
              my $link_path = catfile($output_dir, $link_file);
              if (! $options{remove}) {
