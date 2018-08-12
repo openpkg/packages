@@ -1,5 +1,5 @@
 ##
-##  hyperledger.spec -- OpenPKG RPM Package Specification
+##  hyperledger-fabric.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -26,7 +26,7 @@
 %define       V_dist  20180812
 
 #   package information
-Name:         hyperledger
+Name:         hyperledger-fabric
 Summary:      Hyperledger Fabric Blockchain Platform
 URL:          https://www.hyperledger.org/projects/fabric
 Vendor:       Hyperledger Project
@@ -39,8 +39,8 @@ Version:      %{V_opkg}
 Release:      20180812
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/hyperledger/hyperledger-%{V_dist}.tar.xz
-Patch0:       hyperledger.patch
+Source0:      http://download.openpkg.org/components/versioned/hyperledger-fabric/hyperledger-fabric-%{V_dist}.tar.xz
+Patch0:       hyperledger-fabric.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -59,19 +59,19 @@ PreReq:       OpenPKG, openpkg >= 20160101
     open source architecture; Hyperledger Fabric is your starting point.
 
 %track
-    prog hyperledger:release = {
+    prog hyperledger-fabric:release = {
         version   = %{V_opkg}
         url       = https://github.com/hyperledger/fabric/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
-    prog hyperledger:snapshot = {
+    prog hyperledger-fabric:snapshot = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/hyperledger/
-        regex     = hyperledger-(__VER__)\.tar\.xz
+        regex     = hyperledger-fabric-(__VER__)\.tar\.xz
     }
 
 %prep
-    %setup -q -n hyperledger
+    %setup -q -n hyperledger-fabric
     %patch -p0
 
 %build
