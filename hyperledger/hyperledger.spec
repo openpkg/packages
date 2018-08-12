@@ -28,7 +28,7 @@
 #   package information
 Name:         hyperledger
 Summary:      Hyperledger Fabric Blockchain Platform
-URL:          https://github.com/hyperledger/fabric
+URL:          https://www.hyperledger.org/projects/fabric
 Vendor:       Hyperledger Project
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
