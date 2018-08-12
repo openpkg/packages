@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opa_base 0.9.0
-%define       V_opa_snap 20180804
+%define       V_opa_snap 20180813
 
 #   package information
 Name:         opa
