@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180812
+Release:      20180813
 
 #   package options
 %option       with_agent   yes
@@ -45,10 +45,13 @@ Release:      20180812
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/spire/spire-%{V_dist}.tar.xz
 Source1:      rc.spire
+Source2:      spire-server.conf
+Source3:      spire-agent.conf
+Source4:      spire-ca.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 
 %description
     SPIRE (the SPIFFE Runtime Environment) is a tool-chain for
@@ -84,10 +87,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/spire \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spire/spire-server.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spire/spire-agent.d \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/var/spire/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/spire/log
+        $RPM_BUILD_ROOT%{l_prefix}/var/spire/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/spire/data/spire-server.d \
+        $RPM_BUILD_ROOT%{l_prefix}/var/spire/data/spire-agent.d
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
@@ -95,12 +101,23 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         spire-server $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
+    #   install utility
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@l_bash@;%{l_bash};g' \
+        %{SOURCE spire-ca.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/spire-ca
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE spire-server.conf} \
+        %{SOURCE spire-agent.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spire/
+
     #   install run-command script
-%if "%{with_agent}" == "yes"
-    daemons="${daemons}${daemons+ }agent"
-%endif
 %if "%{with_server}" == "yes"
     daemons="${daemons}${daemons+ }server"
+%endif
+%if "%{with_agent}" == "yes"
+    daemons="${daemons}${daemons+ }agent"
 %endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@daemons@;$daemons;g" \
@@ -110,14 +127,19 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/spire/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/spire/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/spire/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/spire/*/*'
 
 %files -f files
 
 %clean
 
 %post
-    if [ $1 -eq 2 ]; then
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, generate CA certificate/key pair
+        echo "Generating SPIRE CA Certificates/Keys" | %{l_rpmtool} msg -b -t notice
+        $RPM_INSTALL_PREFIX/sbin/spire-ca
+    elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} spire status 2>/dev/null`
         [ ".$spire_active" = .yes ] && %{l_rc} spire restart
@@ -130,6 +152,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         %{l_rc} spire stop 2>/dev/null
         rm -rf $RPM_INSTALL_PREFIX/var/spire/log/*  >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/spire/run/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/spire/data/* >/dev/null 2>&1 || true
     fi
     exit 0
 

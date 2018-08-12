@@ -15,20 +15,20 @@
     spire_log_complevel="9"
 
 %common
-    spire_cfgfile_agent="@l_prefix@/etc/spire/spire-agent.yaml"
+    spire_cfgfile_agent="@l_prefix@/etc/spire/spire-agent.conf"
     spire_pidfile_agent="@l_prefix@/var/spire/run/spire-agent.pid"
     spire_logfile_agent="@l_prefix@/var/spire/log/spire-agent.log"
-    spire_cfgfile_server="@l_prefix@/etc/spire/spire-server.yaml"
+    spire_cfgfile_server="@l_prefix@/etc/spire/spire-server.conf"
     spire_pidfile_server="@l_prefix@/var/spire/run/spire-server.pid"
     spire_logfile_server="@l_prefix@/var/spire/log/spire-server.log"
     spire_signal () {
-        [ -f $spire_pidfile_zero ] && \
-            kill -$1 `cat $spire_pidfile_zero`
-        local spire_pid_zero=$?
+        [ -f $spire_pidfile_agent ] && \
+            kill -$1 `cat $spire_pidfile_agent`
+        local spire_pid_agent=$?
         [ -f $spire_pidfile_server ] && \
             kill -$1 `cat $spire_pidfile_server`
         local spire_pid_server=$?
-        [    $spire_pid_zero -eq 0 \
+        [    $spire_pid_agent -eq 0 \
           -o $spire_pid_server -eq 0 ]
     }
 
@@ -46,14 +46,23 @@
     rcService spire active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
+        join_token=""
         for daemon in $spire_daemons; do
             cmd="nohup @l_prefix@/sbin/spire-$daemon"
-            cmd="$cmd \$spire_flags_$daemon"
+            cmd="$cmd run"
             cmd="$cmd --config \$spire_cfgfile_$daemon"
+            if [ ".$daemon" = .agent -a ".$join_token" != . ]; then
+                cmd="$cmd -joinToken \"$join_token\""
+            fi
+            cmd="$cmd \$spire_flags_$daemon"
             cmd="$cmd </dev/null >>\$spire_logfile_$daemon 2>&1 &"
             eval "$cmd"
             eval "echo \$! >\$spire_pidfile_$daemon"
             sleep 1
+            if [ ".$daemon" = .server ]; then
+                sleep 3
+                join_token=`@l_prefix@/sbin/spire-server token generate -serverAddr 127.0.0.1:8081 | awk '{ print $2; }'`
+            fi
         done
     ) >/dev/null 2>&1
 
