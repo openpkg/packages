@@ -1,0 +1,132 @@
+Index: src/github.com/hyperledger/fabric/Makefile
+--- src/github.com/hyperledger/fabric/Makefile.orig	2018-08-12 09:43:12.000000000 +0200
++++ src/github.com/hyperledger/fabric/Makefile	2018-08-12 10:06:26.464621000 +0200
+@@ -64,8 +64,8 @@
+ GO_TAGS += experimental
+ endif
+ 
+-EXTRA_VERSION ?= $(shell git rev-parse --short HEAD)
+-PROJECT_VERSION=$(BASE_VERSION)-snapshot-$(EXTRA_VERSION)
++EXTRA_VERSION ?=
++PROJECT_VERSION=$(BASE_VERSION)-snapshot
+ 
+ PKGNAME = github.com/$(PROJECT_NAME)
+ CGO_FLAGS = CGO_CFLAGS=" "
+@@ -89,18 +89,16 @@
+ 
+ export GO_LDFLAGS GO_TAGS
+ 
+-EXECUTABLES ?= go docker git curl
++EXECUTABLES ?= go
+ K := $(foreach exec,$(EXECUTABLES),\
+ 	$(if $(shell which $(exec)),some string,$(error "No $(exec) in PATH: Check dependencies")))
+ 
+ GOSHIM_DEPS = $(shell ./scripts/goListFiles.sh $(PKGNAME)/core/chaincode/shim)
+-JAVASHIM_DEPS =  $(shell git ls-files core/chaincode/shim/java)
+-PROTOS = $(shell git ls-files *.proto | grep -v vendor)
++JAVASHIM_DEPS =
++PROTOS =
+ # No sense rebuilding when non production code is changed
+-PROJECT_FILES = $(shell git ls-files  | grep -v ^test | grep -v ^unit-test | \
+-	grep -v ^.git | grep -v ^examples | grep -v ^devenv | grep -v .png$ | \
+-	grep -v ^LICENSE | grep -v ^vendor )
+-RELEASE_TEMPLATES = $(shell git ls-files | grep "release/templates")
++PROJECT_FILES =
++RELEASE_TEMPLATES =
+ IMAGES = peer orderer ccenv buildenv testenv tools
+ RELEASE_PLATFORMS = windows-amd64 darwin-amd64 linux-amd64 linux-ppc64le linux-s390x
+ RELEASE_PKGS = configtxgen cryptogen idemixgen discover configtxlator peer orderer
+@@ -255,7 +253,7 @@
+ $(BUILD_DIR)/bin/%: $(PROJECT_FILES)
+ 	@mkdir -p $(@D)
+ 	@echo "$@"
+-	$(CGO_FLAGS) GOBIN=$(abspath $(@D)) go install -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
++	$(CGO_FLAGS) GOBIN=$(abspath $(@D)) go install -v -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
+ 	@echo "Binary available as $@"
+ 	@touch $@
+ 
+@@ -353,41 +351,41 @@
+ release/%/bin/configtxlator: $(PROJECT_FILES)
+ 	@echo "Building $@ for $(GOOS)-$(GOARCH)"
+ 	mkdir -p $(@D)
+-	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
++	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -v -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
+ 
+ release/%/bin/configtxgen: $(PROJECT_FILES)
+ 	@echo "Building $@ for $(GOOS)-$(GOARCH)"
+ 	mkdir -p $(@D)
+-	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
++	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -v -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
+ 
+ release/%/bin/cryptogen: $(PROJECT_FILES)
+ 	@echo "Building $@ for $(GOOS)-$(GOARCH)"
+ 	mkdir -p $(@D)
+-	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
++	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -v -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
+ 
+ release/%/bin/idemixgen: $(PROJECT_FILES)
+ 	@echo "Building $@ for $(GOOS)-$(GOARCH)"
+ 	mkdir -p $(@D)
+-	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
++	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -v -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
+ 
+ release/%/bin/discover: $(PROJECT_FILES)
+ 	@echo "Building $@ for $(GOOS)-$(GOARCH)"
+ 	mkdir -p $(@D)
+-	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
++	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -v -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
+ 
+ release/%/bin/orderer: GO_LDFLAGS = $(patsubst %,-X $(PKGNAME)/common/metadata.%,$(METADATA_VAR))
+ 
+ release/%/bin/orderer: $(PROJECT_FILES)
+ 	@echo "Building $@ for $(GOOS)-$(GOARCH)"
+ 	mkdir -p $(@D)
+-	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
++	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -v -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
+ 
+ release/%/bin/peer: GO_LDFLAGS = $(patsubst %,-X $(PKGNAME)/common/metadata.%,$(METADATA_VAR))
+ 
+ release/%/bin/peer: $(PROJECT_FILES)
+ 	@echo "Building $@ for $(GOOS)-$(GOARCH)"
+ 	mkdir -p $(@D)
+-	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
++	$(CGO_FLAGS) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -v -o $(abspath $@) -tags "$(GO_TAGS)" -ldflags "$(GO_LDFLAGS)" $(pkgmap.$(@F))
+ 
+ release/%/install: $(PROJECT_FILES)
+ 	mkdir -p $(@D)/bin
+Index: src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
+--- src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2018-08-12 09:43:12.000000000 +0200
++++ src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2018-08-12 10:04:16.890737000 +0200
+@@ -62,7 +62,7 @@
+ 	s, ok := stat.(*syscall.Stat_t)
+ 
+ 	if ok {
+-		inode = s.Ino
++		inode = uint64(s.Ino)
+ 	}
+ 
+ 	return
+Index: src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
+--- src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2018-08-12 09:43:12.000000000 +0200
++++ src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2018-08-12 10:04:16.890859000 +0200
+@@ -29,7 +29,7 @@
+ }
+ 
+ func getIno(fi os.FileInfo) uint64 {
+-	return fi.Sys().(*syscall.Stat_t).Ino
++	return uint64(fi.Sys().(*syscall.Stat_t).Ino)
+ }
+ 
+ func hasHardlinks(fi os.FileInfo) bool {
+Index: src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
+--- src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2018-08-12 09:43:12.000000000 +0200
++++ src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2018-08-12 10:04:16.890997000 +0200
+@@ -37,7 +37,7 @@
+ 
+ 		if filter != nil {
+ 			// filter out entries we're not interested in
+-			skip, stop = filter(p)
++			skip, stop = filter(&mountinfo)
+ 			if skip {
+ 				continue
+ 			}
