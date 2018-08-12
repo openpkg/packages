@@ -40,6 +40,7 @@ Release:      20180812
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hyperledger-burrow/hyperledger-burrow-%{V_dist}.tar.xz
+Source1:      rc.hyperledger-burrow
 Patch0:       hyperledger-burrow.patch
 
 #   build information
@@ -78,15 +79,51 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/var/hyperledger-burrow/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/hyperledger-burrow/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/hyperledger-burrow/db
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hyperledger/burrow/bin/burrow \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.hyperledger-burrow} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/hyperledger-burrow/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   initialize node
+        echo "Initializing Hyperledger Burrow node" | \
+            %{l_rpmtool} msg -b -t notice
+        su - %{l_rusr} -c \
+            "cd $RPM_INSTALL_PREFIX/var/hyperledger-burrow/db; \
+            $RPM_INSTALL_PREFIX/sbin/burrow spec -p1 -f1 -n Example -t | \
+            $RPM_INSTALL_PREFIX/sbin/burrow configure -s- \
+            >$RPM_INSTALL_PREFIX/var/hyperledger-burrow/db/burrow.toml"
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} hyperledger-burrow status 2>/dev/null`
+        [ ".$hyperledger_burrow_active" = .yes ] && %{l_rc} hyperledger-burrow restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} hyperledger-burrow stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/hyperledger-burrow/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/hyperledger-burrow/run/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/hyperledger-burrow/db/*   >/dev/null 2>&1 || true
+    fi
+    exit 0
 
