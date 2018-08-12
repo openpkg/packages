@@ -1,6 +1,6 @@
 #!@l_bash@
 ##
-##  spire-tls -- SPIRE Server TLS certificate/key generation
+##  spire-ca -- SPIRE CA certificate/key generation
 ##
 
 cd @l_prefix@/etc/spire || exit $?
