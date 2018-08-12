@@ -38,8 +38,13 @@ License:      Apache
 Version:      %{V_opkg}.%{V_dist}
 Release:      20180812
 
+#   package options
+%option       with_agent   yes
+%option       with_server  yes
+
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/spire/spire-%{V_dist}.tar.xz
+Source1:      rc.spire
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -76,19 +81,55 @@ PreReq:       OpenPKG, openpkg >= 20160101
     go build -x -o spire-server src/github.com/spiffe/spire/cmd/spire-server/main.go
 
 %install
-    #   install program
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/spire \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/var/spire/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/spire/log
+
+    #   install program
     %{l_shtool} install -c -s -m 755 \
-        spire-agent $RPM_BUILD_ROOT%{l_prefix}/bin/
+        spire-agent $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -s -m 755 \
         spire-server $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
+    #   install run-command script
+%if "%{with_agent}" == "yes"
+    daemons="${daemons}${daemons+ }agent"
+%endif
+%if "%{with_server}" == "yes"
+    daemons="${daemons}${daemons+ }server"
+%endif
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@daemons@;$daemons;g" \
+        %{SOURCE rc.spire} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/spire/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/spire/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} spire status 2>/dev/null`
+        [ ".$spire_active" = .yes ] && %{l_rc} spire restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} spire stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/spire/log/*  >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/spire/run/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
 
