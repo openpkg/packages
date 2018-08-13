@@ -3,51 +3,38 @@
 ##  spire-ca -- SPIRE CA certificate/key generation
 ##
 
+domain="${1-example.com}"
+
 cd @l_prefix@/etc/spire || exit $?
 
-#   generate CA certificate/key pair
-if [ ! -f spire-ca.crt ]; then
-    (   echo "{"
-        echo "    \"key\": {"
-        echo "        \"algo\": \"ecdsa\","
-        echo "        \"size\": 256"
-        echo "    },"
-        echo "    \"ca\": {"
-        echo "        \"expiry\": \"87600h\","
-        echo "        \"pathlen\": 1"
-        echo "    },"
-        echo "    \"CN\": \"CA\","
-        echo "    \"names\": ["
-        echo "        {"
-        echo "            \"OU\": \"Certificate Authority\""
-        echo "        }"
-        echo "    ]"
-        echo "}"
-    ) | \
-    @l_prefix@/bin/cfssl genkey -loglevel=4 -initca - | \
-    @l_prefix@/bin/cfssl-json -bare spire-ca
-    rm -f spire-ca.csr
-    chmod 600 spire-ca.key
-    chmod 644 spire-ca.crt
-    chown @l_rusr@:@l_rgrp@ spire-ca.crt
-    chown @l_rusr@:@l_rgrp@ spire-ca.key
-    (   echo "{"
-        echo "    \"signing\": {"
-        echo "        \"profiles\": {"
-        echo "            \"peer\": {"
-        echo "                \"expiry\": \"87600h\","
-        echo "                \"usages\": ["
-        echo "                    \"signing\","
-        echo "                    \"key encipherment\","
-        echo "                    \"server auth\","
-        echo "                    \"client auth\""
-        echo "                ]"
-        echo "            }"
-        echo "        }"
-        echo "    }"
-        echo "}"
-    ) >spire-ca.json
-    chmod 644 spire-ca.json
-    chown @l_rusr@:@l_rgrp@ spire-ca.json
-fi
+(   echo "[req]"
+    echo "prompt                 = no"
+    echo "distinguished_name     = req_distinguished_name"
+    echo "x509_extensions        = req_v3"
+    echo ""
+    echo "[req_distinguished_name]"
+    echo "CN                     = TD-CA"
+    echo "OU                     = Trust Domain Certificate Authority"
+    echo ""
+    echo "[req_v3]"
+    echo "subjectKeyIdentifier   = hash"
+    echo "authorityKeyIdentifier = keyid:always, issuer:always"
+    echo "basicConstraints       = critical, CA:TRUE, pathlen:1"
+    echo "keyUsage               = critical, cRLSign, digitalSignature, keyCertSign, keyEncipherment, dataEncipherment"
+    echo "subjectAltName         = @alt_names"
+    echo ""
+    echo "[alt_names]"
+    echo "URI.1                  = spiffe://${domain}"
+    echo "DNS.1                  = ${domain}"
+) >spire-ca.cnf
+
+@l_prefix@/bin/openssl ecparam -name secp384r1 -genkey | openssl ec -out spire-ca.key
+@l_prefix@/bin/openssl req -x509 -days 3650 -key spire-ca.key -out spire-ca.crt -config spire-ca.cnf
+
+chmod 600 spire-ca.key
+chmod 644 spire-ca.crt
+chown @l_rusr@:@l_rgrp@ spire-ca.crt
+chown @l_rusr@:@l_rgrp@ spire-ca.key
+
+rm -f spire-ca.cnf
 

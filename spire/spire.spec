@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.1
-%define       V_dist  20180812
+%define       V_dist  20180813
 
 #   package information
 Name:         spire
@@ -51,7 +51,7 @@ Source4:      spire-ca.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101, cfssl
+PreReq:       OpenPKG, openpkg >= 20160101, openssl
 
 %description
     SPIRE (the SPIFFE Runtime Environment) is a tool-chain for
@@ -78,6 +78,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     %setup -q -n spire
 
 %build
+    #   adjust paths
+    %{l_shtool} subst \
+        -e 's;/tmp/agent\.sock;%{l_prefix}/var/spire/run/spire-agent.sock;g' \
+        src/github.com/spiffe/spire/cmd/spire-agent/cli/api/fetch_cli.go \
+        src/github.com/spiffe/spire/cmd/spire-agent/cli/api/watch_cli.go \
+        src/github.com/spiffe/spire/functional/tools/workload/main.go
+
     #   build program
     export GOPATH=`pwd`
     go build -x -o spire-agent  src/github.com/spiffe/spire/cmd/spire-agent/main.go
@@ -138,7 +145,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     if [ $1 -eq 1 ]; then
         #   on initial installation, generate CA certificate/key pair
         echo "Generating SPIRE CA Certificates/Keys" | %{l_rpmtool} msg -b -t notice
-        $RPM_INSTALL_PREFIX/sbin/spire-ca
+        $RPM_INSTALL_PREFIX/sbin/spire-ca example.com
+        ( echo "SPIRE was configured with a standard CA certificate/key pair."
+          echo "for \"example.com\". For production use, you usually let"
+          echo "SPIRE use a real SPIFFE Trust Domain name For this the SPIRE"
+          echo "CA certificate/key pair has to be regenerated with:"
+          echo "    \$ $RPM_INSTALL_PREFIX/sbin/spire-ca <domain>"
+        ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} spire status 2>/dev/null`
@@ -150,9 +163,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} spire stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/spire/log/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/spire/run/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/spire/data/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/spire/spire-ca.* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/spire/log/*      >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/spire/run/*      >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/spire/data/*     >/dev/null 2>&1 || true
     fi
     exit 0
 
