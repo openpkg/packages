@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_packer_base 1.2.5
-%define       V_packer_snap 20180717
+%define       V_packer_snap 20180813
 
 #   package information
 Name:         packer
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL
 Version:      %{V_packer_base}.%{V_packer_snap}
-Release:      20180717
+Release:      20180813
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/packer/packer-%{V_packer_snap}.tar.xz
@@ -47,7 +47,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Packer is a tool for creating identical machine images for multiple
-    platforms from a single source configuration.
+    platforms from a single source configuration. A machine image is a
+    single static unit that contains a pre-configured operating system
+    and installed software which is used to quickly create new running
+    machines.
 
 %track
     prog packer:release = {
