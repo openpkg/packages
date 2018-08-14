@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      1.3.0
-Release:      20170806
+Version:      1.3.1
+Release:      20180814
 
 #   list of sources
 Source0:      https://github.com/protobuf-c/protobuf-c/releases/download/v%{version}/protobuf-c-%{version}.tar.gz
