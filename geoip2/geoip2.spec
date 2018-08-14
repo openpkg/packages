@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_geoipupdate   3.0.0
+%define       V_geoipupdate   3.0.1
 %define       V_libmaxminddb  1.3.2
 
 #   package information
