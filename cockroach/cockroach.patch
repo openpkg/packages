@@ -1,6 +1,6 @@
 Index: src/github.com/cockroachdb/cockroach/Makefile
---- src/github.com/cockroachdb/cockroach/Makefile.orig	2018-05-21 16:45:29.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/Makefile	2018-05-22 20:48:54.801416000 +0200
+--- src/github.com/cockroachdb/cockroach/Makefile.orig	2018-08-13 19:50:07.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/Makefile	2018-08-14 11:10:05.939113000 +0200
 @@ -706,7 +706,7 @@
  $(COCKROACH) build go-install gotestdashi generate lint lintshort: $(C_LIBS_CCL)
  $(COCKROACH) build go-install generate: $(UI_ROOT)/distccl/bindata.go
@@ -23,9 +23,21 @@ Index: src/github.com/cockroachdb/cockroach/Makefile
  
  ifneq ($(GIT_DIR),)
  # If we're in a Git checkout, we update the buildinfo information on every build
+Index: src/github.com/cockroachdb/cockroach/c-deps/rocksdb/CMakeLists.txt
+--- src/github.com/cockroachdb/cockroach/c-deps/rocksdb/CMakeLists.txt.orig	2018-08-13 19:50:25.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/c-deps/rocksdb/CMakeLists.txt	2018-08-14 11:11:06.028994000 +0200
+@@ -209,7 +209,7 @@
+   add_definitions(-DROCKSDB_SUPPORT_THREAD_LOCAL)
+ endif()
+ 
+-option(FAIL_ON_WARNINGS "Treat compile warnings as errors" ON)
++option(FAIL_ON_WARNINGS "Treat compile warnings as errors" OFF)
+ if(FAIL_ON_WARNINGS)
+   if(MSVC)
+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /WX")
 Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go
---- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go.orig	2018-05-21 16:45:29.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go	2018-05-22 20:23:15.270593000 +0200
+--- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go.orig	2018-08-13 19:50:08.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go	2018-08-14 11:10:05.939493000 +0200
 @@ -54,6 +54,7 @@
  // #cgo LDFLAGS: -lprotobuf
  // #cgo LDFLAGS: -lrocksdb
@@ -35,8 +47,8 @@ Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go
  // #cgo windows LDFLAGS: -lrpcrt4
  //
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go
---- src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go.orig	2018-05-21 16:45:46.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go	2018-05-22 20:23:15.270849000 +0200
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go.orig	2018-08-13 19:50:25.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go	2018-08-14 11:10:05.939669000 +0200
 @@ -12,11 +12,9 @@
  	"github.com/knz/go-libedit/unix/sigtramp"
  )
