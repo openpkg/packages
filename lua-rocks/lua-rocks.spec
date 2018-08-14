@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_lua      5.3
-%define       V_luarocks 2.4.4
+%define       V_luarocks 3.0.1
 
 #   package information
 Name:         lua-rocks
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_luarocks}
-Release:      20180313
+Release:      20180814
 
 #   list of sources
 Source0:      http://luarocks.org/releases/luarocks-%{V_luarocks}.tar.gz
@@ -73,9 +73,7 @@ PreReq:       lua, curl, openssl
         --with-lua=%{l_prefix} \
         --with-lua-bin=%{l_prefix}/bin \
         --with-lua-include=%{l_prefix}/include/lua \
-        --with-lua-lib=%{l_prefix}/lib \
-        --with-downloader=curl \
-        --with-md5-checker=openssl
+        --with-lua-lib=%{l_prefix}/lib
     %{l_make} %{l_mflags -O}
 
 %install
