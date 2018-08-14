@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.3.0rc3
-%define       V_dist 1.3.0-preview3
+%define       V_opkg 1.4.0rc1
+%define       V_dist 1.4.0-rc1
 
 #   package information
 Name:         redis-mod-search
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20180810
+Release:      20180814
 
 #   list of sources
 Source0:      https://github.com/RedisLabsModules/RediSearch/archive/v%{V_dist}.tar.gz
