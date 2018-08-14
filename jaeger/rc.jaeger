@@ -58,6 +58,7 @@
             cmd="nohup @l_prefix@/sbin/jaeger-$daemon"
             cmd="$cmd \$jaeger_flags_$daemon"
             eval "cfgfile=\$jaeger_cfgfile_$daemon"
+            rcTmp -i
             tmpfile=`rcTmp -f -n flags`
             sed \
                 -e '/^[[:space:]]*#.*/d' \
@@ -70,6 +71,7 @@
             eval "$cmd"
             eval "echo \$! >\$jaeger_pidfile_$daemon"
             sleep 1
+            rcTmp -k
         done
     ) >/dev/null 2>&1
 
