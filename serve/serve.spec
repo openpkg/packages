@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_serve      9.5.0
+%define       V_serve      9.6.0
 %define       V_serve_snap 20180814
 
 #   package information
