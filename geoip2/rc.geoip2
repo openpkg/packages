@@ -15,5 +15,5 @@
 
 %daily -u @l_rusr@
     rcService geoip2 enable yes || exit 0
-    @l_prefix@/bin/geoipupdate
+    @l_prefix@/bin/geoipupdate; [ $? -ge 2 ] && exit $?
 

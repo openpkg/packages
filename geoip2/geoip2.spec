@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_geoipupdate   2.5.0
+%define       V_geoipupdate   3.0.0
 %define       V_libmaxminddb  1.3.2
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mapping
 License:      CC-BY-SA/GPL/Apache
 Version:      %{V_libmaxminddb}
-Release:      20180118
+Release:      20180814
 
 #   list of sources
 Source0:      https://github.com/maxmind/geoipupdate/releases/download/v%{V_geoipupdate}/geoipupdate-%{V_geoipupdate}.tar.gz
@@ -127,7 +127,7 @@ PreReq:       zlib, curl
 
     #   provide default configuration
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/geoip2/*.default
-    %{l_shtool} install -c -m 644 \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE geoipupdate.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/geoip2/GeoIP.conf
 
