@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_minio_base  20180814
+%define       V_minio_opkg  2018.08.14
 %define       V_minio_snap  20180814
 
 #   package information
@@ -35,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      %{V_minio_base}
+Version:      %{V_minio_opkg}
 Release:      20180814
 
 #   list of sources
