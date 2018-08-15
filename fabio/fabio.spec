@@ -29,7 +29,7 @@
 #   package information
 Name:         fabio
 Summary:      Reverse Proxy Based on Consul
-URL:          https://github.com/eBay/fabio
+URL:          https://fabiolb.net/
 Vendor:       eBay Software Foundation
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_fabio_base}.%{V_fabio_snap}
-Release:      20180810
+Release:      20180815
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fabio/fabio-%{V_fabio_snap}.tar.xz
