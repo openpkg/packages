@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2018-08-04 23:21:48.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2018-08-04 23:24:40.576878000 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2018-08-16 13:16:22.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2018-08-16 13:18:08.730642000 +0200
 @@ -30,8 +30,8 @@
  
  LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
@@ -11,8 +11,8 @@ Index: src/github.com/pingcap/tidb/Makefile
 +LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitBranch=master"
  LDFLAGS += -X "github.com/pingcap/tidb/util/printer.GoVersion=$(shell go version)"
  
- TARGET = ""
-@@ -89,7 +89,6 @@
+ TEST_LDFLAGS =  -X "github.com/pingcap/tidb/config.checkBeforeDropLDFlag=1"
+@@ -95,7 +95,6 @@
  	@gofmt -s -l -w $(FILES) 2>&1 | grep -v "vendor|parser/parser.go" | $(FAIL_ON_STDOUT)
  
  goword:
@@ -20,7 +20,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  check-static:
  	@ # vet and fmt have problems with vendor when ran through metalinter
-@@ -106,12 +105,8 @@
+@@ -112,12 +111,8 @@
  	CGO_ENABLED=0 retool do gosec $$($(PACKAGE_DIRECTORIES))
  
  lint:
@@ -33,11 +33,11 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  clean:
  	$(GO) clean -i ./...
-@@ -129,41 +124,12 @@
+@@ -135,41 +130,12 @@
  	@cd cmd/explaintest && ./run-tests.sh -s ../../bin/tidb-server
  
  gotest: parserlib
--	go get github.com/coreos/gofail
+-	go get github.com/etcd-io/gofail
 -	@$(GOFAIL_ENABLE)
 -ifeq ("$(TRAVIS_COVERAGE)", "1")
 -	@echo "Running in TRAVIS_COVERAGE mode."
@@ -49,28 +49,28 @@ Index: src/github.com/pingcap/tidb/Makefile
 -else
 -	@echo "Running in native mode."
 -	@export log_level=error; \
--	$(GOTEST) -cover $(PACKAGES) || { $(GOFAIL_DISABLE); exit 1; }
+-	$(GOTEST) -ldflags '$(TEST_LDFLAGS)' -cover $(PACKAGES) || { $(GOFAIL_DISABLE); exit 1; }
 -endif
 -	@$(GOFAIL_DISABLE)
  
  race: parserlib
--	go get github.com/coreos/gofail
+-	go get github.com/etcd-io/gofail
 -	@$(GOFAIL_ENABLE)
 -	@export log_level=debug; \
--	$(GOTEST) -race $(PACKAGES)
+-	$(GOTEST) -timeout 20m -race $(PACKAGES) || { $(GOFAIL_DISABLE); exit 1; }
 -	@$(GOFAIL_DISABLE)
  
  leak: parserlib
--	go get github.com/coreos/gofail
+-	go get github.com/etcd-io/gofail
 -	@$(GOFAIL_ENABLE)
 -	@export log_level=debug; \
--	$(GOTEST) -tags leak $(PACKAGES)
+-	$(GOTEST) -tags leak $(PACKAGES) || { $(GOFAIL_DISABLE); exit 1; }
 -	@$(GOFAIL_DISABLE)
  
  tikv_integration_test: parserlib
--	go get github.com/coreos/gofail
+-	go get github.com/etcd-io/gofail
 -	@$(GOFAIL_ENABLE)
--	$(GOTEST) ./store/tikv/. -with-tikv=true
+-	$(GOTEST) ./store/tikv/. -with-tikv=true || { $(GOFAIL_DISABLE); exit 1; }
 -	@$(GOFAIL_DISABLE)
  
  RACE_FLAG = 
