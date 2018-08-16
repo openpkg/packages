@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_opkg   0.0.5
-%define       V_dist   20180714
+%define       V_dist   20180816
 
 #   package information
 Name:         zetcd
 Summary:      Zookeeper Emulation on top of EtcD
-URL:          https://github.com/coreos/zetcd/
+URL:          https://github.com/etcd-io/zetcd/
 Vendor:       CoreOS Project
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180714
+Release:      20180816
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/zetcd/zetcd-%{V_dist}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog zetcd:release = {
         version   = %{V_opkg}
-        url       = https://github.com/coreos/zetcd/releases
+        url       = https://github.com/etcd-io/zetcd/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog zetcd:snapshot = {
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/coreos/zetcd
+    cd src/github.com/etcd-io/zetcd
     go build -x -o zetcd cmd/zetcd/zetcd.go
     go build -x -o zkboom cmd/zkboom/zkboom.go
     go build -x -o zkctl cmd/zkctl/*.go
@@ -85,9 +85,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/coreos/zetcd/zetcd \
-        src/github.com/coreos/zetcd/zkboom \
-        src/github.com/coreos/zetcd/zkctl \
+        src/github.com/etcd-io/zetcd/zetcd \
+        src/github.com/etcd-io/zetcd/zkboom \
+        src/github.com/etcd-io/zetcd/zkctl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
