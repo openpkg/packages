@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   10.3
-%define       V_minor   8
+%define       V_minor   9
 %define       V_mariadb %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180703
+Release:      20180816
 
 #   package options
 %option       with_server      yes
@@ -270,6 +270,9 @@ Provides:     mysql = %{version}
     #   post-adjust installation
 %if "%{with_galera}" == "yes"
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/wsrep_sst_common
+%else
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/bin/wsrep_sst_rsync_wan
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/wsrep_sst_*
 %endif
 
     #   rename some utilities with too generic names
