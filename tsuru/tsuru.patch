@@ -34,3 +34,15 @@ Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/ch
  }
  
  func hasHardlinks(fi os.FileInfo) bool {
+Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
+--- src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig 13:22:33.000000000 +0200
++++ src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go 13:39:17.643070000 +0200
+@@ -37,7 +37,7 @@
+ 
+ 		if filter != nil {
+ 			// filter out entries we're not interested in
+-			skip, stop = filter(p)
++			skip, stop = filter(&mountinfo)
+ 			if skip {
+ 				continue
+ 			}
