@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  0338
+%define       V_pl  0341
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20180831
+Release:      20180901
 
 #   package options
 %option       with_features   normal
@@ -391,6 +391,9 @@ Patch435:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0335
 Patch436:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0336
 Patch437:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0337
 Patch438:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0338
+Patch439:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0339
+Patch440:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0340
+Patch441:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0341
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
