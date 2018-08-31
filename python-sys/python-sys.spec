@@ -31,7 +31,7 @@
 %define       V_shutilwhich    1.1.0
 %define       V_watchdog       0.9.0
 %define       V_pathtools      0.1.2
-%define       V_typing         3.6.4
+%define       V_typing         3.6.6
 
 #   package information
 Name:         python-sys
