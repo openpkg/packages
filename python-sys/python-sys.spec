@@ -29,7 +29,7 @@
 %define       V_funcsigs       1.0.2
 %define       V_six            1.11.0
 %define       V_shutilwhich    1.1.0
-%define       V_watchdog       0.8.3
+%define       V_watchdog       0.9.0
 %define       V_pathtools      0.1.2
 %define       V_typing         3.6.4
 
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180815
+Release:      20180831
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
