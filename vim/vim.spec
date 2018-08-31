@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  0290
+%define       V_pl  0338
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20180817
+Release:      20180831
 
 #   package options
 %option       with_features   normal
@@ -343,6 +343,54 @@ Patch387:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0287
 Patch388:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0288
 Patch389:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0289
 Patch390:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0290
+Patch391:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0291
+Patch392:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0292
+Patch393:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0293
+Patch394:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0294
+Patch395:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0295
+Patch396:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0296
+Patch397:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0297
+Patch398:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0298
+Patch399:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0299
+Patch400:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0300
+Patch401:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0301
+Patch402:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0302
+Patch403:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0303
+Patch404:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0304
+Patch405:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0305
+Patch406:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0306
+Patch407:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0307
+Patch408:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0308
+Patch409:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0309
+Patch410:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0310
+Patch411:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0311
+Patch412:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0312
+Patch413:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0313
+Patch414:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0314
+Patch415:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0315
+Patch416:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0316
+Patch417:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0317
+Patch418:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0318
+Patch419:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0319
+Patch420:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0320
+Patch421:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0321
+Patch422:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0322
+Patch423:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0323
+Patch424:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0324
+Patch425:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0325
+Patch426:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0326
+Patch427:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0327
+Patch428:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0328
+Patch429:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0329
+Patch430:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0330
+Patch431:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0331
+Patch432:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0332
+Patch433:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0333
+Patch434:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0334
+Patch435:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0335
+Patch436:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0336
+Patch437:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0337
+Patch438:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0338
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
