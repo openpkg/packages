@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      GPL
-Version:      0.09
-Release:      20120520
+Version:      0.10
+Release:      20180831
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/wordprocessing/unix/xfpt/xfpt-%{version}.tar.bz2
