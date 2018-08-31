@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_protobuf   3.5.2
-%define       V_googletest 1.8.0
+%define       V_googletest 1.8.1
 
 #   package information
 Name:         protobuf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        RPC
 License:      BSD
 Version:      %{V_protobuf}
-Release:      20180804
+Release:      20180831
 
 #   list of sources
 Source0:      https://github.com/google/protobuf/archive/v%{version}.tar.gz
