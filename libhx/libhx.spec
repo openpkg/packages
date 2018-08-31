@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL/LGPL
-Version:      3.22
-Release:      20141008
+Version:      3.23
+Release:      20180831
 
 #   list of sources
 Source0:      http://download.sourceforge.net/libhx/libHX-%{version}.tar.xz
