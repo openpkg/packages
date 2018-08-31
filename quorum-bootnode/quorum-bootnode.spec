@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      LGPL
-Version:      2.0.2
-Release:      20180404
+Version:      2.1.0
+Release:      20180831
 
 #   list of sources
 Source0:      https://github.com/jpmorganchase/quorum/archive/v%{version}.tar.gz
