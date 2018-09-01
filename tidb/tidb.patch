@@ -1,6 +1,6 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2018-08-16 13:16:22.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2018-08-16 13:18:08.730642000 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2018-09-01 16:27:09.000000000 +0200
++++ src/github.com/pingcap/tidb/Makefile	2018-09-01 16:32:28.132432000 +0200
 @@ -30,8 +30,8 @@
  
  LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
@@ -29,7 +29,7 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  vet:
 -	@echo "vet"
--	@retool do govet -all -shadow $$($(PACKAGE_DIRECTORIES)) 2>&1 | $(FAIL_ON_STDOUT)
+-	@go vet -all -shadow $(PACKAGES) 2>&1 | $(FAIL_ON_STDOUT)
  
  clean:
  	$(GO) clean -i ./...
