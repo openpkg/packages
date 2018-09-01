@@ -1,6 +1,6 @@
 Index: src/Makefile
---- src/Makefile.orig	2018-05-01 14:48:55.000000000 +0200
-+++ src/Makefile	2018-05-01 14:50:19.793896000 +0200
+--- src/Makefile.orig	2018-09-01 14:17:09.000000000 +0200
++++ src/Makefile	2018-09-01 14:19:15.989150000 +0200
 @@ -13,7 +13,7 @@
      suffix := .debug
  else
@@ -10,7 +10,7 @@ Index: src/Makefile
          suffix := .opt
      else
          $(error debug should be either yes or no)
-@@ -37,36 +37,17 @@
+@@ -37,40 +37,17 @@
  DESTDIR ?= # root dir
  
  bindir := $(DESTDIR)$(PREFIX)/bin
@@ -33,6 +33,10 @@ Index: src/Makefile
 -    LDFLAGS += -L/usr/local/lib
 -else ifeq ($(os),Haiku)
 -    LIBS += -lncursesw -lnetwork -lbe
+-else ifeq ($(os),OpenBSD)
+-    LIBS += -lncursesw
+-    CPPFLAGS += -D'KAK_BIN_PATH="$(bindir)/kak"' -I/usr/local/include
+-    LDFLAGS += -L/usr/local/lib
 -else ifneq (,$(findstring CYGWIN,$(os)))
 -    CPPFLAGS += -D_XOPEN_SOURCE=700
 -    LIBS += -lncursesw -ldbghelp

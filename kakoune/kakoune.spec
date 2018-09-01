@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      MPL
-Version:      20180501
-Release:      20180501
+Version:      20180901
+Release:      20180901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kakoune/kakoune-%{version}.tar.xz
