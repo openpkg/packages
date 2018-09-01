@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20180804
-%define       V_dist  20180804
+%define       V_opkg  20180901
+%define       V_dist  20180901
 
 #   package information
 Name:         chroma
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_opkg}
-Release:      20180804
+Release:      20180901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/chroma/chroma-%{V_dist}.tar.xz
