@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_ttf2svg      1.2.0
-%define       V_ttf2svg_snap 20180505
+%define       V_ttf2svg_snap 20180901
 
 #   package information
 Name:         ttf2svg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_ttf2svg}
-Release:      20180505
+Release:      20180901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ttf2svg/ttf2svg-%{V_ttf2svg}-%{V_ttf2svg_snap}.tar.xz
