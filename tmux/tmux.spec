@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      2.7
-Release:      20180817
+Release:      20180901
 
 #   list of sources
 Source0:      https://github.com/tmux/tmux/releases/download/%{version}/tmux-%{version}.tar.gz
@@ -57,7 +57,7 @@ PreReq:       libevent, ncurses
     prog tmux = {
         version   = %{version}
         url       = https://github.com/tmux/tmux/releases
-        regex     = (\d+(?:\.\d+)+)\.tar\.gz
+        regex     = tmux-(\d+(?:\.\d+)+)\.tar\.gz
     }
 
 %prep
