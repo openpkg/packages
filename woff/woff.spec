@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_opkg       20170311
+%define       V_opkg       20180902
 %define       V_woffcode   20091004
-%define       V_wofftools  20170311
+%define       V_wofftools  20180902
 %define       V_woff2      20180902
 
 #   package information
