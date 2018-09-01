@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.8.6
-%define       V_dist  20180804
+%define       V_dist  20180901
 
 #   package information
 Name:         drone-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180804
+Release:      20180901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-server-%{V_dist}.tar.xz
