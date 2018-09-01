@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.2.0
-%define       V_dist  20180812
+%define       V_dist  20180901
 
 #   package information
 Name:         hyperledger-fabric
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        P2P
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180812
+Release:      20180901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hyperledger-fabric/hyperledger-fabric-%{V_dist}.tar.xz
