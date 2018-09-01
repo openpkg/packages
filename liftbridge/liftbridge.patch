@@ -1,0 +1,12 @@
+Index: src/github.com/liftbridge-io/liftbridge/vendor/github.com/tysontate/gommap/mmap_freebsd_amd64.go
+--- src/github.com/liftbridge-io/liftbridge/vendor/github.com/tysontate/gommap/mmap_freebsd_amd64.go.orig	2018-09-01 13:03:17.177406000 +0200
++++ src/github.com/liftbridge-io/liftbridge/vendor/github.com/tysontate/gommap/mmap_freebsd_amd64.go	2018-09-01 13:02:36.430300000 +0200
+@@ -0,0 +1,8 @@
++package gommap
++
++import "syscall"
++
++func mmap_syscall(addr, length, prot, flags, fd uintptr, offset int64) (uintptr, error) {
++	addr, _, err := syscall.Syscall6(syscall.SYS_MMAP, addr, length, prot, flags, fd, uintptr(offset))
++	return addr, err
++}
