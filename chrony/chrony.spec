@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      3.3
-Release:      20180404
+Release:      20180901
 
 #   list of sources
 Source0:      https://download.tuxfamily.org/chrony/chrony-%{version}.tar.gz
@@ -57,7 +57,7 @@ PreReq:       ncurses, readline
     prog chrony = {
         version   = %{version}
         url       = https://chrony.tuxfamily.org/download.html
-        regex     = chrony-(__VER__)\.tar\.gz
+        regex     = chrony-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
