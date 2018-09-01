@@ -1,20 +1,20 @@
 Index: auth2.c
---- auth2.c.orig	2017-10-02 21:34:26.000000000 +0200
-+++ auth2.c	2017-10-04 08:58:13.139799000 +0200
-@@ -51,6 +51,9 @@
- #include "dispatch.h"
+--- auth2.c.orig	2018-08-23 07:41:42.000000000 +0200
++++ auth2.c	2018-09-01 10:12:20.709881000 +0200
+@@ -52,6 +52,9 @@
  #include "pathnames.h"
- #include "buffer.h"
+ #include "sshbuf.h"
+ #include "ssherr.h"
 +#ifdef USE_ALIAS
 +#include "match.h"
 +#endif
  
  #ifdef GSSAPI
  #include "ssh-gss.h"
-@@ -221,6 +224,10 @@
- 	Authmethod *m = NULL;
+@@ -258,6 +261,10 @@
  	char *user, *service, *method, *style = NULL;
  	int authenticated = 0;
+ 	double tstart = monotime_double();
 +#ifdef USE_ALIAS
 +	int i, n;
 +	char *cp;
@@ -22,7 +22,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -234,6 +241,25 @@
+@@ -271,6 +278,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -49,9 +49,9 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2017-10-02 21:34:26.000000000 +0200
-+++ servconf.c	2017-10-04 08:58:52.981126000 +0200
-@@ -165,6 +165,9 @@
+--- servconf.c.orig	2018-08-23 07:41:42.000000000 +0200
++++ servconf.c	2018-09-01 10:12:43.858285000 +0200
+@@ -179,6 +179,9 @@
  	options->fingerprint_hash = -1;
  	options->disable_forwarding = -1;
  	options->expose_userauth_info = -1;
@@ -61,29 +61,29 @@ Index: servconf.c
  }
  
  /* Returns 1 if a string option is unset or set to "none" or 0 otherwise. */
-@@ -422,6 +425,9 @@
+@@ -493,6 +496,9 @@
  	sStreamLocalBindMask, sStreamLocalBindUnlink,
  	sAllowStreamLocalForwarding, sFingerprintHash, sDisableForwarding,
- 	sExposeAuthInfo,
+ 	sExposeAuthInfo, sRDomain,
 +#ifdef USE_ALIAS
 +	sAlias,
 +#endif
  	sDeprecated, sIgnore, sUnsupported
  } ServerOpCodes;
  
-@@ -566,6 +572,9 @@
- 	{ "fingerprinthash", sFingerprintHash, SSHCFG_GLOBAL },
+@@ -640,6 +646,9 @@
  	{ "disableforwarding", sDisableForwarding, SSHCFG_ALL },
  	{ "exposeauthinfo", sExposeAuthInfo, SSHCFG_ALL },
+ 	{ "rdomain", sRDomain, SSHCFG_ALL },
 +#ifdef USE_ALIAS
 + 	{ "alias", sAlias },
 +#endif
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1883,6 +1892,26 @@
- 		intptr = &options->expose_userauth_info;
- 		goto parse_flag;
+@@ -2140,6 +2149,26 @@
+ 			*charptr = xstrdup(arg);
+ 		break;
  
 +#ifdef USE_ALIAS
 +	case sAlias:
@@ -109,12 +109,12 @@ Index: servconf.c
  	case sIgnore:
  	case sUnsupported:
 Index: servconf.h
---- servconf.h.orig	2017-10-04 08:58:13.141895000 +0200
-+++ servconf.h	2017-10-04 08:59:16.357929000 +0200
-@@ -198,6 +198,14 @@
- 
+--- servconf.h.orig	2018-09-01 10:07:54.166385000 +0200
++++ servconf.h	2018-09-01 10:12:58.979187000 +0200
+@@ -209,6 +209,14 @@
  	int	fingerprint_hash;
  	int	expose_userauth_info;
+ 	u_int64_t timing_secret;
 +#ifdef USE_ALIAS
 +#define MAX_ALIAS 256
 +	u_int num_alias;
@@ -127,9 +127,9 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2017-10-02 21:34:26.000000000 +0200
-+++ sshd_config.5	2017-10-04 08:58:13.142721000 +0200
-@@ -103,6 +103,15 @@
+--- sshd_config.5.orig	2018-08-23 07:41:42.000000000 +0200
++++ sshd_config.5	2018-09-01 10:07:54.167149000 +0200
+@@ -106,6 +106,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
  their own forwarders.

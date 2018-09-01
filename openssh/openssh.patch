@@ -1,9 +1,9 @@
 Index: Makefile.in
---- Makefile.in.orig	2017-10-02 21:34:26.000000000 +0200
-+++ Makefile.in	2017-10-04 08:57:56.689111000 +0200
-@@ -302,7 +302,7 @@
+--- Makefile.in.orig	2018-08-23 07:41:42.000000000 +0200
++++ Makefile.in	2018-09-01 10:07:36.727798000 +0200
+@@ -319,7 +319,7 @@
  	$(AUTORECONF)
- 	-rm -rf autom4te.cache
+ 	-rm -rf autom4te.cache .depend.bak
  
 -install: $(CONFIGFILES) $(MANPAGES) $(TARGETS) install-files install-sysconf host-key check-config
 +install: $(CONFIGFILES) $(MANPAGES) $(TARGETS) install-files install-sysconf host-key
@@ -11,8 +11,8 @@ Index: Makefile.in
  install-nosysconf: $(CONFIGFILES) $(MANPAGES) $(TARGETS) install-files
  
 Index: auth-pam.c
---- auth-pam.c.orig	2017-10-02 21:34:26.000000000 +0200
-+++ auth-pam.c	2017-10-04 08:57:56.689596000 +0200
+--- auth-pam.c.orig	2018-08-23 07:41:42.000000000 +0200
++++ auth-pam.c	2018-09-01 10:07:36.728312000 +0200
 @@ -68,7 +68,7 @@
  
  #if !defined(SSHD_PAM_SERVICE)
@@ -23,19 +23,19 @@ Index: auth-pam.c
  
  /* OpenGroup RFC86.0 and XSSO specify no "const" on arguments */
 Index: configure
---- configure.orig	2017-10-03 18:06:08.000000000 +0200
-+++ configure	2017-10-04 08:57:56.693511000 +0200
-@@ -10916,7 +10916,6 @@
- 	strlcpy \
+--- configure.orig	2018-08-23 09:09:30.000000000 +0200
++++ configure	2018-09-01 10:07:36.732197000 +0200
+@@ -11202,7 +11202,6 @@
  	strmode \
+ 	strndup \
  	strnlen \
 -	strnvis \
  	strptime \
  	strsignal \
  	strtonum \
 Index: openbsd-compat/bsd-openpty.c
---- openbsd-compat/bsd-openpty.c.orig	2017-10-02 21:34:26.000000000 +0200
-+++ openbsd-compat/bsd-openpty.c	2017-10-04 08:57:56.693935000 +0200
+--- openbsd-compat/bsd-openpty.c.orig	2018-08-23 07:41:42.000000000 +0200
++++ openbsd-compat/bsd-openpty.c	2018-09-01 10:07:36.732633000 +0200
 @@ -90,7 +90,7 @@
  	}
  	return (0);
@@ -46,10 +46,10 @@ Index: openbsd-compat/bsd-openpty.c
  	 * This code is used e.g. on Solaris 2.x.  (Note that Solaris 2.3
  	 * also has bsd-style ptys, but they simply do not work.)
 Index: version.h
---- version.h.orig	2017-10-02 21:34:26.000000000 +0200
-+++ version.h	2017-10-04 08:57:56.694264000 +0200
+--- version.h.orig	2018-08-23 07:41:42.000000000 +0200
++++ version.h	2018-09-01 10:07:36.732951000 +0200
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_7.6"
+ #define SSH_VERSION	"OpenSSH_7.8"
  
  #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
