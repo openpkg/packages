@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_rclone_base  1.42
+%define       V_rclone_base  1.43
 %define       V_rclone_snap  20180901
 
 #   package information
