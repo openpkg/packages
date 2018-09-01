@@ -24,7 +24,7 @@
 #   package version
 %define       V_lebab      2.7.7
 %define       V_lebab_dist 2.7.7
-%define       V_lebab_snap 20180501
+%define       V_lebab_snap 20180901
 
 #   package information
 Name:         lebab
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_lebab}
-Release:      20180501
+Release:      20180901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lebab/lebab-%{V_lebab_dist}-%{V_lebab_snap}.tar.xz
