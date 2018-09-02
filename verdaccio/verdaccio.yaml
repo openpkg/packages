@@ -1,0 +1,60 @@
+##
+##  verdaccio.yaml -- Verdaccio Server Configuration
+##
+
+listen:                https://127.0.0.1:4873
+url_prefix:            https://127.0.0.1:4873
+
+https:
+    key:               @l_prefix@/etc/verdaccio/server.key
+    cert:              @l_prefix@/etc/verdaccio/server.crt
+    ca:                @l_prefix@/etc/verdaccio/ca.crt
+
+#http_proxy:            http://127.0.0.1:3128/
+#https_proxy:           https://127.0.0.1:3128/
+#no_proxy:              example.com,localhost,127.0.0.1
+
+max_body_size:         20mb
+
+storage:               @l_prefix@/var/verdaccio/pkg
+
+auth:
+    htpasswd:
+        file:          @l_prefix@/var/verdaccio/etc/htpasswd
+
+logs:
+    - type:            file
+      path:            @l_prefix@/var/verdaccio/log/verdaccio.log
+      level:           info
+
+web:
+    enable:            true
+    title:             Verdaccio
+    logo:              logo.png
+    scope:
+
+middlewares:
+    audit:
+        enabled:       true
+
+uplinks:
+    npmjs:
+        url:           https://registry.npmjs.org/
+        timeout:       30s
+        maxage:        2m
+        max_fails:     2
+        fail_timeout:  5m
+
+packages:
+    '@example-*/*':
+        allow_access:  $all
+        allow_publish: $authenticated
+    '@*/*':
+        allow_access:  $all
+        allow_publish: $authenticated
+        proxy:         npmjs
+    '*':
+        allow_access:  $all
+        allow_publish: $authenticated
+        proxy:         npmjs
+

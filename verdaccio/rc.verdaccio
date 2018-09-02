@@ -1,0 +1,60 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.verdaccio -- Run-Commands
+##
+
+%config
+    verdaccio_enable="$openpkg_rc_def"
+    verdaccio_flags=""
+    verdaccio_log_prolog="true"
+    verdaccio_log_epilog="true"
+    verdaccio_log_numfiles="10"
+    verdaccio_log_minsize="1M"
+    verdaccio_log_complevel="9"
+
+%common
+    verdaccio_cfgfile="@l_prefix@/etc/verdaccio/verdaccio.yaml"
+    verdaccio_pidfile="@l_prefix@/var/verdaccio/run/verdaccio.pid"
+    verdaccio_logfile="@l_prefix@/var/verdaccio/log/verdaccio.log"
+    verdaccio_signal () {
+        [ -f $verdaccio_pidfile ] && kill -$1 `cat $verdaccio_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    verdaccio_usable="unknown"
+    verdaccio_active="no"
+    rcService verdaccio enable yes && \
+        verdaccio_signal 0 && verdaccio_active="yes"
+    echo "verdaccio_enable=\"$verdaccio_enable\""
+    echo "verdaccio_usable=\"$verdaccio_usable\""
+    echo "verdaccio_active=\"$verdaccio_active\""
+
+%start -u @l_rusr@
+    rcService verdaccio enable yes || exit 0
+    rcService verdaccio active yes && exit 0
+    (   nohup @l_prefix@/sbin/verdaccio --config "$verdaccio_cfgfile" $verdaccio_flags \
+        </dev/null >>$verdaccio_logfile 2>&1 &
+        echo $! >$verdaccio_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService verdaccio enable yes || exit 0
+    rcService verdaccio active no  && exit 0
+    verdaccio_signal TERM
+    sleep 2
+    rm -f $verdaccio_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService verdaccio enable yes || exit 0
+    rcService verdaccio active no  && exit 0
+    rc verdaccio stop start
+
+%daily -u @l_rusr@
+    rcService verdaccio enable yes || exit 0
+    shtool rotate -f \
+        -n ${verdaccio_log_numfiles} -s ${verdaccio_log_minsize} -d \
+        -z ${verdaccio_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${verdaccio_log_prolog}" \
+        -E "${verdaccio_log_epilog}; rc verdaccio restart" \
+        $verdaccio_logfile
+
