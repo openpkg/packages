@@ -2,13 +2,13 @@
 ##  verdaccio.yaml -- Verdaccio Server Configuration
 ##
 
-listen:                https://127.0.0.1:4873
-url_prefix:            https://127.0.0.1:4873
+listen:                http://127.0.0.1:4873
+url_prefix:            http://127.0.0.1:4873
 
-https:
-    key:               @l_prefix@/etc/verdaccio/server.key
-    cert:              @l_prefix@/etc/verdaccio/server.crt
-    ca:                @l_prefix@/etc/verdaccio/ca.crt
+#https:
+#    key:               @l_prefix@/etc/verdaccio/server.key
+#    cert:              @l_prefix@/etc/verdaccio/server.crt
+#    ca:                @l_prefix@/etc/verdaccio/ca.crt
 
 #http_proxy:            http://127.0.0.1:3128/
 #https_proxy:           https://127.0.0.1:3128/
