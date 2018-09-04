@@ -31,16 +31,3 @@ Index: cpio/cmdline.c
  	const char *p, *long_prefix = "--";
  	size_t optlength;
  	int opt = '?';
-Index: libarchive/archive_disk_acl_freebsd.c
---- libarchive/archive_disk_acl_freebsd.c.orig	2017-05-08 02:38:09.000000000 +0200
-+++ libarchive/archive_disk_acl_freebsd.c	2017-09-23 09:47:50.280192000 +0200
-@@ -93,7 +93,9 @@
- 	{ARCHIVE_ENTRY_ACL_ENTRY_INHERIT_ONLY, ACL_ENTRY_INHERIT_ONLY},
- 	{ARCHIVE_ENTRY_ACL_ENTRY_SUCCESSFUL_ACCESS, ACL_ENTRY_SUCCESSFUL_ACCESS},
- 	{ARCHIVE_ENTRY_ACL_ENTRY_FAILED_ACCESS, ACL_ENTRY_FAILED_ACCESS},
-+#ifdef ACL_ENTRY_INHERITED
- 	{ARCHIVE_ENTRY_ACL_ENTRY_INHERITED, ACL_ENTRY_INHERITED}
-+#endif
- };
- 
- static const int acl_nfs4_flag_map_size =
