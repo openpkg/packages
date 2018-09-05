@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      2.0.5
-Release:      20180814
+Release:      20180905
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{version}.src.tgz
@@ -80,20 +80,26 @@ PreReq:       lzo, zlib
 
 %build
     #   build program
+    go_env_cc=`go env CC`
+    platform=`$go_env_cc -dumpmachine`
+    native="`pwd`/native/$platform"
+    cdeps=`cd src/github.com/cockroachdb/cockroach/c-deps && pwd`
+    cppflags="-I$cdeps/crypropp -I$cdeps/jemalloc/include -I$cdeps/protobuf/src -I$cdeps/rocksdb/include -I$cdeps"
+    ldflags="-L$native/cryptopp -L$native/jemalloc/src -L$native/protobuf -L$native/rocksdb"
     export HOME=`pwd`
     export GOPATH=`pwd`
-    export CGO_CFLAGS="%{l_cflags} %{l_cppflags} -Wno-deprecated-declarations"
-    export CGO_CXXFLAGS="%{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
-    export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
+    export CGO_CFLAGS="$cppflags %{l_cflags} %{l_cppflags} -Wno-deprecated-declarations"
+    export CGO_CXXFLAGS="$cppflags %{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
+    export CGO_LDFLAGS="$ldflags %{l_ldflags} -lstdc++ -lm"
     export GOFLAGS="-x"
     export CC="%{l_cc}"
     export CXX="%{l_cxx}"
     export CFLAGS="%{l_cflags -O}"
     export CXXFLAGS="%{l_cxxflags -O}"
-    export CPPFLAGS="%{l_cppflags}"
-    export LDFLAGS="%{l_ldflags}"
+    export CPPFLAGS="$cppflags %{l_cppflags}"
+    export LDFLAGS="$ldflags %{l_ldflags}"
     cd src/github.com/cockroachdb/cockroach
-    %{l_make} %{l_mflags} build IGNORE_GOVERS=1
+    %{l_make} %{l_mflags} build
 
     #   build manual pages
     ./cockroach gen man
