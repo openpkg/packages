@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.0.beta.20180827
-%define       V_dist 2.1.0-beta.20180827
-%define       V_snap 20180827
+%define       V_opkg 2.1.0.beta.20180904
+%define       V_dist 2.1.0-beta.20180904
+%define       V_snap 20180904
 
 #   package information
 Name:         cockroach21
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180901
+Release:      20180905
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
@@ -52,7 +52,7 @@ Source8:      cockroach.conf
 Patch0:       cockroach21.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake, goimports, gcc7
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
@@ -86,18 +86,24 @@ Provides:     cockroachdb = %{version}
 
 %build
     #   build program
+    go_env_cc=`go env CC`
+    platform=`$go_env_cc -dumpmachine`
+    native="`pwd`/native/$platform"
+    cdeps=`cd src/github.com/cockroachdb/cockroach/c-deps && pwd`
+    cppflags="-I$cdeps/crypropp -I$cdeps/jemalloc/include -I$cdeps/protobuf/src -I$cdeps/rocksdb/include -I$cdeps"
+    ldflags="-L$native/cryptopp -L$native/jemalloc/src -L$native/protobuf -L$native/rocksdb"
     export HOME=`pwd`
     export GOPATH=`pwd`
-    export CGO_CFLAGS="%{l_cflags} %{l_cppflags} -Wno-deprecated-declarations"
-    export CGO_CXXFLAGS="%{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
-    export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
+    export CGO_CFLAGS="$cppflags %{l_cflags} %{l_cppflags} -Wno-deprecated-declarations"
+    export CGO_CXXFLAGS="$cppflags %{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
+    export CGO_LDFLAGS="$ldflags %{l_ldflags} -lstdc++ -lm"
     export GOFLAGS="-x"
-    export CC="gcc7"
-    export CXX="g++7"
+    export CC="%{l_cc}"
+    export CXX="%{l_cxx}"
     export CFLAGS="%{l_cflags -O}"
     export CXXFLAGS="%{l_cxxflags -O}"
-    export CPPFLAGS="%{l_cppflags}"
-    export LDFLAGS="%{l_ldflags}"
+    export CPPFLAGS="$cppflags %{l_cppflags}"
+    export LDFLAGS="$ldflags %{l_ldflags}"
     cd src/github.com/cockroachdb/cockroach
     %{l_make} %{l_mflags} build
 
@@ -195,9 +201,8 @@ Provides:     cockroachdb = %{version}
           echo "    \$ vi $RPM_INSTALL_PREFIX/etc/cockroach/cockroach.conf"
           echo "    | host=<ipaddress>"
           echo "    | http-host=<ipaddress>"
-          echo "    \$ rm -f $RPM_INSTALL_PREFIX/etc/cockroach/node.{crt,key}"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach-cert server <hostname> <ipaddress> [...]"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach stop"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cockroach start"
           echo "Then you have to connect through the external IP address from now on:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/cockroach sql [--host=<ipaddress>]"
           echo ""
@@ -221,8 +226,8 @@ Provides:     cockroachdb = %{version}
           echo ""
           echo "CockroachDB uses the PostgreSQL protocol. The connection string is:"
           echo "    postgresql://<username>@<ipaddress>:26257/<database>?sslmode=require&%{l_nil}"
-          echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/certs/client.root.crt&%{l_nil}"
-          echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/certs/client.root.key"
+          echo "    sslcert=$RPM_INSTALL_PREFIX/etc/cockroach/certs/client.<username>.crt&%{l_nil}"
+          echo "    sslkey=$RPM_INSTALL_PREFIX/etc/cockroach/certs/client.<username>.key"
           echo ""
           echo "For cluster usage, configure each(!) node with:"
           echo "    \$ vi $RPM_INSTALL_PREFIX/etc/cockroach/cockroach.conf"
@@ -244,11 +249,11 @@ Provides:     cockroachdb = %{version}
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} cockroach stop 2>/dev/null
-        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/*.crt >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/*.key >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/log/* >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/run/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/cockroach/db/*  >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/certs/*.crt >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/cockroach/certs/*.key >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/log/*       >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/cockroach/run/*       >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/cockroach/db/*        >/dev/null 2>&1 || true
     fi
     exit 0
 
