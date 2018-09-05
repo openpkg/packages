@@ -22,8 +22,7 @@
 ##
 
 #   package version
-%define       V_base     0.5.5.1
-%define       V_revision 2
+%define       V_base     0.5.10.2
 
 #   package information
 Name:         dash
@@ -35,16 +34,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      %{V_base}.%{V_revision}
-Release:      20100227
+Version:      %{V_base}
+Release:      20180905
 
 #   package options
 %option       with_libedit  no
 
 #   list of sources
 Source0:      http://ftp.de.debian.org/debian/pool/main/d/dash/dash_%{V_base}.orig.tar.gz
-Patch0:       http://ftp.de.debian.org/debian/pool/main/d/dash/dash_%{V_base}-%{V_revision}.diff.gz
-Patch1:       dash.patch
+Patch0:       dash.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -67,8 +65,7 @@ PreReq:       libedit
 
 %prep
     %setup -q -n dash-%{V_base}
-    %patch -p0 -P 0
-    %patch -p0 -P 1
+    %patch -p0
 
 %build
     export CC="%{l_cc}"
