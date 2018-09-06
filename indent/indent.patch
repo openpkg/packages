@@ -1,19 +1,9 @@
-Index: man/texinfo2man.c
---- man/texinfo2man.c.orig	2008-03-11 19:50:42 +0100
-+++ man/texinfo2man.c	2009-02-15 20:31:39 +0100
-@@ -1,6 +1,5 @@
- #include <stdio.h>
- #include <stdlib.h>
--#include <malloc.h>
- #include <string.h>
- #include <ctype.h>
- 
 Index: src/globs.c
---- src/globs.c.orig	2008-03-11 19:50:42 +0100
-+++ src/globs.c	2009-02-15 20:26:23 +0100
-@@ -25,9 +25,6 @@
- #include "indent.h"
+--- src/globs.c.orig	2018-09-02 09:47:27.000000000 +0200
++++ src/globs.c	2018-09-06 20:23:35.120366000 +0200
+@@ -24,9 +24,6 @@
  #include "globs.h"
+ #include "parse.h"
  
 -#ifdef HAVE_MALLOC_H
 -#include <malloc.h>
@@ -21,10 +11,27 @@ Index: src/globs.c
  #include <stdlib.h>
  #include <errno.h>
  
+Index: src/indent.c
+--- src/indent.c.orig	2018-09-02 09:47:27.000000000 +0200
++++ src/indent.c	2018-09-06 20:30:37.883820000 +0200
+@@ -1058,11 +1058,13 @@
+     BOOLEAN using_stdin = false;
+     exit_values_ty exit_status;
+ 
++#if defined(ENABLE_NLS)
+ #if defined (HAVE_SETLOCALE)
+     setlocale(LC_ALL, "");
+ #endif
+     bindtextdomain(PACKAGE, LOCALEDIR);
+     textdomain(PACKAGE);
++#endif
+ 
+ #if defined (_WIN32) && !defined (__CYGWIN__)
+     /* wildcard expansion of commandline arguments, see wildexp.c */
 Index: src/wildexp.c
---- src/wildexp.c.orig	2008-03-11 19:50:42 +0100
-+++ src/wildexp.c	2009-02-15 20:26:23 +0100
-@@ -46,7 +46,6 @@
+--- src/wildexp.c.orig	2018-09-02 09:47:27.000000000 +0200
++++ src/wildexp.c	2018-09-06 20:23:35.120617000 +0200
+@@ -48,7 +48,6 @@
  #include <string.h>
  #include <stdlib.h>
  #include <direct.h>
