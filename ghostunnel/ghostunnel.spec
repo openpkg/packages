@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      Apache
-Version:      1.2.1
-Release:      20180730
+Version:      1.2.2
+Release:      20180906
 
 #   list of sources
 Source0:      https://github.com/square/ghostunnel/archive/v%{version}.tar.gz
