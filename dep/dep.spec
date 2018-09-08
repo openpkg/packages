@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.5.0
-%define       V_dist  20180901
+%define       V_dist  20180908
 
 #   package information
 Name:         dep
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180901
+Release:      20180908
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dep/dep-%{V_dist}.tar.xz
