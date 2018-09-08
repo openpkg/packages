@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_verdaccio_base  3.8.0
-%define       V_verdaccio_snap  20180906
+%define       V_verdaccio_snap  20180908
 
 #   package information
 Name:         verdaccio
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      WTFPL
-Version:      %{V_verdaccio_base}
-Release:      20180906
+Version:      %{V_verdaccio_base}.%{V_verdaccio_snap}
+Release:      20180908
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/verdaccio/verdaccio-%{V_verdaccio_base}-%{V_verdaccio_snap}.tar.xz
