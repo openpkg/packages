@@ -119,6 +119,9 @@ PreReq:       apache-php::with_openldap = yes
     rm -f "nextcloud/3rdparty/rackspace/php-opencloud/docs/changelog/Upgrading to 1.7.0.md"
     rm -rf "nextcloud/apps/gallery/build/documentation/reports/code coverage"
     rm -f "nextcloud/apps/files_texteditor/css/DroidSansMono/Google Android License.txt"
+    rm -f "nextcloud/core/skeleton/Documents/Nextcloud Flyer.pdf"
+    rm -f "nextcloud/core/skeleton/Nextcloud Community.jpeg"
+    rm -f "nextcloud/apps/support/resources/Why the Nextcloud Subscription?.pdf"
 
     #   remove empty directories
     rm -rf nextcloud/config nextcloud/data
