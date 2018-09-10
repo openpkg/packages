@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  0.3.3.9
-%define       V_opkg  0.3.3.9
+%define       V_dist  0.3.4.8
+%define       V_opkg  0.3.4.8
 
 #   package information
 Name:         tor
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20180714
+Release:      20180910
 
 #   list of sources
 Source0:      https://dist.torproject.org/tor-%{V_dist}.tar.gz
