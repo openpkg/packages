@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      AGPL
-Version:      13.0.6
-Release:      20180903
+Version:      14.0.0
+Release:      20180910
 
 #   package options
 %option       with_ldap  no
