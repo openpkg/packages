@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.8.3
-%define       V_dist  20180401
+%define       V_opkg  0.10.0
+%define       V_dist  20180911
 
 #   package information
 Name:         metrictank
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180401
+Release:      20180911
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/metrictank/metrictank-%{V_dist}.tar.xz
+Patch0:       metrictank.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -64,18 +65,21 @@ PreReq:       cassandra
 
 %prep
     %setup -q -n metrictank
+    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o metrictank github.com/grafana/metrictank
+    cd src/github.com/grafana/metrictank
+    %{l_make} %{l_mflags} bin
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -s -m 755 \
-        metrictank $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/grafana/metrictank/build/* \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
