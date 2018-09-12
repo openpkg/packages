@@ -24,7 +24,7 @@
 #   package information
 %define       V_tidb_opkg  2.1.0rc1
 %define       V_tidb_base  2.1.0-rc.1
-%define       V_tidb_snap  20180901
+%define       V_tidb_snap  20180912
 
 #   package information
 Name:         tidb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_tidb_opkg}.%{V_tidb_snap}
-Release:      20180901
+Release:      20180912
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tidb/tidb-%{V_tidb_snap}.tar.xz
