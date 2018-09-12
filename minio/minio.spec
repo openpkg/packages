@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_minio_opkg  2018.08.14
-%define       V_minio_snap  20180814
+%define       V_minio_opkg  2018.09.12
+%define       V_minio_snap  20180912
 
 #   package information
 Name:         minio
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_minio_opkg}
-Release:      20180814
+Release:      20180912
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/minio/minio-%{V_minio_snap}.tar.xz
