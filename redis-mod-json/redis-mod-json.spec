@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      1.0.2
-Release:      20180423
+Version:      1.0.3
+Release:      20180912
 
 #   list of sources
 Source0:      https://github.com/RedisLabsModules/rejson/archive/v%{version}.tar.gz
