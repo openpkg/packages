@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT-style
-Version:      1.9
-Release:      20150413
+Version:      1.9.1
+Release:      20180912
 
 #   list of sources
 Source0:      http://tamentis.com/projects/prwd/files/prwd-%{version}.tar.gz
