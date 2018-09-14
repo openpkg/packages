@@ -23,12 +23,12 @@
 
 #   package version
 %define       V_gopass_base 1.8.2
-%define       V_gopass_snap 20180901
+%define       V_gopass_snap 20180915
 
 #   package information
 Name:         gopass
 Summary:      Password Manager
-URL:          https://www.justwatch.com/gopass
+URL:          https://www.gopass.pw/
 Vendor:       JustWatch GmbH
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_gopass_base}.%{V_gopass_snap}
-Release:      20180901
+Release:      20180915
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gopass/gopass-%{V_gopass_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, gnupg, git
 
 %description
     Password management should be simple and follow Unix philosophy.
