@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      10.7.0
-Release:      20160122
+Version:      10.7.4
+Release:      20180915
 
 #   list of sources
-Source0:      http://www.newlisp.org/downloads/newlisp-%{version}.tgz
+Source0:      http://www.newlisp.org/downloads/development/newlisp-%{version}.tgz
 Patch0:       newlisp.patch
 
 #   build information
