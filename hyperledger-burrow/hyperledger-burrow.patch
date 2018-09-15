@@ -1,7 +1,7 @@
 Index: src/github.com/hyperledger/burrow/Makefile
---- src/github.com/hyperledger/burrow/Makefile.orig	2018-08-12 10:31:59.000000000 +0200
-+++ src/github.com/hyperledger/burrow/Makefile	2018-08-12 10:42:17.416955000 +0200
-@@ -116,11 +116,11 @@
+--- src/github.com/hyperledger/burrow/Makefile.orig	2018-09-15 20:01:23.673632000 +0200
++++ src/github.com/hyperledger/burrow/Makefile	2018-09-15 20:02:27.318105000 +0200
+@@ -111,11 +111,11 @@
  # Output commit_hash but only if we have the git repo (e.g. not in docker build
  .PHONY: commit_hash
  commit_hash:
@@ -10,15 +10,15 @@ Index: src/github.com/hyperledger/burrow/Makefile
  
  # build all targets in github.com/hyperledger/burrow
  .PHONY: build
--build:	check build_db
-+build:	build_db
+-build:	check build_burrow
++build:	build_burrow
  
  # build all targets in github.com/hyperledger/burrow with checks for race conditions
  .PHONY: build_race
-@@ -129,7 +129,7 @@
+@@ -124,7 +124,7 @@
  # build burrow
- .PHONY: build_db
- build_db: commit_hash
+ .PHONY: build_burrow
+ build_burrow: commit_hash
 -	go build -ldflags "-extldflags '-static' \
 +	go build -x -ldflags "-extldflags '-static' \
  	-X github.com/hyperledger/burrow/project.commit=$(shell cat commit_hash.txt)" \
