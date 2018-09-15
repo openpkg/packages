@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180831
+Release:      20180915
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}.tar.gz
@@ -68,9 +68,32 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
         bin/elasticsearch \
-        bin/elasticsearch-plugin \
+        bin/elasticsearch-certgen \
+        bin/elasticsearch-certutil \
+        bin/elasticsearch-cli \
+        bin/elasticsearch-croneval \
+        bin/elasticsearch-env \
         bin/elasticsearch-keystore \
-        bin/elasticsearch-translog
+        bin/elasticsearch-migrate \
+        bin/elasticsearch-plugin \
+        bin/elasticsearch-saml-metadata \
+        bin/elasticsearch-setup-passwords \
+        bin/elasticsearch-sql-cli \
+        bin/elasticsearch-syskeygen \
+        bin/elasticsearch-translog \
+        bin/elasticsearch-users \
+        bin/x-pack-env \
+        bin/x-pack-security-env \
+        bin/x-pack-watcher-env \
+        bin/x-pack/certgen \
+        bin/x-pack/certutil \
+        bin/x-pack/croneval \
+        bin/x-pack/migrate \
+        bin/x-pack/saml-metadata \
+        bin/x-pack/setup-passwords \
+        bin/x-pack/sql-cli \
+        bin/x-pack/syskeygen \
+        bin/x-pack/users
 
     #   strip down distribution
     rm -f [A-Z]*
