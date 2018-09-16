@@ -1,14 +1,14 @@
-Index: src/github.com/victorcoder/dkron/dkron/config.go
---- src/github.com/victorcoder/dkron/dkron/config.go.orig	2017-02-11 20:47:01.000000000 +0100
-+++ src/github.com/victorcoder/dkron/dkron/config.go	2017-02-14 23:46:22.748826000 +0100
-@@ -54,9 +54,8 @@
+Index: src/github.com/victorcoder/dkron/cmd/dkron.go
+--- src/github.com/victorcoder/dkron/cmd/dkron.go.orig	2018-09-01 11:12:09.000000000 +0200
++++ src/github.com/victorcoder/dkron/cmd/dkron.go	2018-09-01 11:20:33.197067000 +0200
+@@ -46,9 +46,8 @@
+ 		viper.SetConfigFile(cfgFile)
+ 	} else {
+ 		viper.SetConfigName("dkron")        // name of config file (without extension)
+-		viper.AddConfigPath("/etc/dkron")   // call multiple times to add many search paths
++		viper.AddConfigPath("@l_prefix@/etc/dkron")
+ 		viper.AddConfigPath("$HOME/.dkron") // call multiple times to add many search paths
+-		viper.AddConfigPath("./config")     // call multiple times to add many search paths
+ 	}
  
- func init() {
- 	viper.SetConfigName("dkron")        // name of config file (without extension)
--	viper.AddConfigPath("/etc/dkron")   // call multiple times to add many search paths
-+	viper.AddConfigPath("@l_prefix@/etc/dkron")
- 	viper.AddConfigPath("$HOME/.dkron") // call multiple times to add many search paths
--	viper.AddConfigPath("./config")     // call multiple times to add many search paths
- 	viper.SetEnvPrefix("dkron")         // will be uppercased automatically
- 	viper.AutomaticEnv()
- }
+ 	viper.SetEnvPrefix("dkron")

@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dkron_base 0.10.4
-%define       V_dkron_snap 20180814
+%define       V_dkron_snap 20180916
 
 #   package information
 Name:         dkron
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_dkron_base}.%{V_dkron_snap}
-Release:      20180814
+Release:      20180916
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dkron/dkron-%{V_dkron_snap}.tar.xz
@@ -75,7 +75,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   patch paths
     %{l_shtool} subst %{l_value -s -a} \
-        src/github.com/victorcoder/dkron/dkron/config.go
+        src/github.com/victorcoder/dkron/cmd/dkron.go
 
     #   build program
     export GOPATH=`pwd`
