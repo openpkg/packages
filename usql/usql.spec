@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.0
-%define       V_dist  20180901
+%define       V_dist  20180916
 
 #   package information
 Name:         usql
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      %{V_opkg}
-Release:      20180901
+Version:      %{V_opkg}.%{V_dist}
+Release:      20180916
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/usql/usql-%{V_dist}.tar.xz
