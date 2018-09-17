@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_svgo      1.1.0
+%define       V_svgo      1.1.1
 %define       V_svgo_snap 20180917
 
 #   package information
