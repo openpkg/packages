@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   7.6.4
-%define       V_dist   7.6.4
-%define       V_subdir 7.6.4
+%define       V_opkg   8.0.0
+%define       V_dist   8.0.0
+%define       V_subdir 8.0.0
 
 #   package information
 Name:         gc
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20180129
+Release:      20180917
 
 #   package version
 %option       with_threads no
@@ -90,6 +90,7 @@ PreReq:       libatomicops
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-threads \
         --enable-cplusplus \
         --disable-shared
@@ -99,11 +100,7 @@ PreReq:       libatomicops
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/doc/gc/gc.man \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3/gc.3
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc/gc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
 %if "%{with_threads}" == "yes"
     %{l_shtool} install -c -m 644 \
         libgcthread.a $RPM_BUILD_ROOT%{l_prefix}/lib/
