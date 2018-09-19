@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_liberation 2.00.1
+%define       V_liberation 2.00.3
 %define       V_texgyre    2.005
 
 #   package information
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      20171202
-Release:      20171202
+Release:      20180919
 
 #   list of sources
-Source0:      https://releases.pagure.org/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
+Source0:      https://github.com/liberationfonts/liberation-fonts/files/2012634/liberation-fonts-ttf-%{V_liberation}.tar.gz
 Source1:      http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg-%{V_texgyre}otf.zip
 Source3:      fonts-free.conf
 
