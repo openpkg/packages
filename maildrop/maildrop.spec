@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.9.3.20180801
-Release:      20180802
+Version:      3.0.0
+Release:      20180919
 
 #   list of sources
 Source0:      http://vorboss.dl.sourceforge.net/courier/maildrop-%{version}.tar.bz2
