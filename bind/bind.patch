@@ -1,6 +1,6 @@
 Index: bin/Makefile.in
---- bin/Makefile.in.orig	2018-05-25 20:02:48.367356000 +0200
-+++ bin/Makefile.in	2018-05-25 20:03:23.435571000 +0200
+--- bin/Makefile.in.orig	2018-09-06 02:15:26.000000000 +0200
++++ bin/Makefile.in	2018-09-20 07:37:09.832468000 +0200
 @@ -12,7 +12,7 @@
  top_srcdir =	@top_srcdir@
  
@@ -11,12 +11,12 @@ Index: bin/Makefile.in
  
  @BIND9_MAKE_RULES@
 Index: bin/named/main.c
---- bin/named/main.c.orig	2018-05-23 01:42:35.000000000 +0200
-+++ bin/named/main.c	2018-05-25 20:02:48.367842000 +0200
-@@ -984,25 +984,6 @@
- 		      "running as: %s%s",
- 		      program_name, saved_command_line);
- 
+--- bin/named/main.c.orig	2018-09-06 02:15:26.000000000 +0200
++++ bin/named/main.c	2018-09-20 07:38:17.262826000 +0200
+@@ -1044,24 +1044,6 @@
+ 		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
+ 		      "linked to zlib version: %s", zlibVersion());
+ #endif
 -	isc_log_write(named_g_lctx, NAMED_LOGCATEGORY_GENERAL,
 -		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
 -		      "----------------------------------------------------");
@@ -35,14 +35,13 @@ Index: bin/named/main.c
 -	isc_log_write(named_g_lctx, NAMED_LOGCATEGORY_GENERAL,
 -		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
 -		      "----------------------------------------------------");
--
+ 
  	dump_symboltable();
  
- 	/*
 Index: bin/named/unix/os.c
---- bin/named/unix/os.c.orig	2018-05-23 01:42:35.000000000 +0200
-+++ bin/named/unix/os.c	2018-05-25 20:02:48.368145000 +0200
-@@ -278,6 +278,13 @@
+--- bin/named/unix/os.c.orig	2018-09-06 02:15:26.000000000 +0200
++++ bin/named/unix/os.c	2018-09-20 07:37:14.711153000 +0200
+@@ -217,6 +217,13 @@
  	SET_CAP(CAP_SETGID);
  
  	/*
@@ -57,11 +56,11 @@ Index: bin/named/unix/os.c
  	 * owned by a non-root user and non-world-readable on startup.
  	 */
 Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2018-05-23 01:42:35.000000000 +0200
-+++ bin/rndc/rndc.c	2018-05-25 20:02:48.368447000 +0200
-@@ -580,9 +580,11 @@
+--- bin/rndc/rndc.c.orig	2018-09-06 02:15:26.000000000 +0200
++++ bin/rndc/rndc.c	2018-09-20 07:37:14.711402000 +0200
+@@ -582,9 +582,11 @@
  			      admin_conffile, admin_keyfile);
- 		key_only = ISC_TRUE;
+ 		key_only = true;
  	} else if (! c_flag && isc_file_exists(admin_keyfile)) {
 +		/*
  		fprintf(stderr, "WARNING: key file (%s) exists, but using "
