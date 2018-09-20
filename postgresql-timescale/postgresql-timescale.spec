@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      0.12.0
-Release:      20180911
+Version:      0.12.1
+Release:      20180920
 
 #   list of sources
 Source0:      https://github.com/timescale/timescaledb/releases/download/%{version}/timescaledb-%{version}.tar.gz
