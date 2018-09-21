@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.4.1
-%define       V_dist  3.4.1
+%define       V_opkg  3.4.7
+%define       V_dist  3.4.7
 
 #   package information
 Name:         neo4j
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20180615
+Release:      20180921
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
@@ -73,8 +73,8 @@ PreReq:       java, JAVA-JDK
 %track
     prog neo4j = {
         version   = %{V_dist}
-        url       = http://neo4j.com/download/other-releases/
-        regex     = Neo4j\s(\d+\.\d+\.\d+)[^-]
+        url       = https://neo4j.com/download-center/
+        regex     = release=(\d+\.\d+\.\d+)[^-]
     }
 
 %prep
