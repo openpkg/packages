@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.0.0rc1
+%define       V_dist 1.0.0-rc1
+
 #   package information
 Name:         postgresql-timescale
 Summary:      PostgreSQL Extension: Timescale
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      0.12.1
-Release:      20180920
+Version:      %{V_opkg}
+Release:      20180922
 
 #   list of sources
-Source0:      https://github.com/timescale/timescaledb/releases/download/%{version}/timescaledb-%{version}.tar.gz
+Source0:      https://github.com/timescale/timescaledb/releases/download/%{V_dist}/timescaledb-%{V_dist}.tar.gz
 Patch0:       postgresql-timescale.patch
 
 #   build information
@@ -54,7 +58,7 @@ PreReq:       postgresql
 
 %track
     prog postgresql-timescale = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/timescale/timescaledb/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
