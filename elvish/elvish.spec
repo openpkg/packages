@@ -23,20 +23,20 @@
 
 #   package version
 %define       V_dist 0.12
-%define       V_snap 20180901
+%define       V_snap 20180923
 
 #   package information
 Name:         elvish
 Summary:      Elvish Shell
-URL:          https://elvish.io/
+URL:          https://elv.sh/
 Vendor:       Elvish Developers
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      %{V_dist}
-Release:      20180901
+Version:      %{V_dist}.%{V_snap}
+Release:      20180923
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/elvish/elvish-%{V_snap}.tar.xz
