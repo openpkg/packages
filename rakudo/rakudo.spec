@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, bison
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  moarvm >= 2018.08, nqp >= 2018.08, gmp, libffi
-PreReq:       moarvm >= 2018.08, nqp >= 2018.08, gmp, libffi
+BuildPreReq:  moarvm >= 2018.09, nqp >= 2018.09, gmp, libffi
+PreReq:       moarvm >= 2018.09, nqp >= 2018.09, gmp, libffi
 AutoReq:      no
 AutoReqProv:  no
 
