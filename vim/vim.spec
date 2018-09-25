@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  0431
+%define       V_pl  0433
 
 #   package information
 Name:         vim
@@ -484,6 +484,8 @@ Patch528:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0428
 Patch529:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0429
 Patch530:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0430
 Patch531:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0431
+Patch532:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0432
+Patch533:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0433
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
