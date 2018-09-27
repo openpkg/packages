@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tmuxp    1.4.0
+%define       V_tmuxp    1.4.1
 %define       V_libtmux  0.8.0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      %{V_tmuxp}
-Release:      20180312
+Release:      20180927
 
 #   list of sources
 Source0:      https://github.com/tony/libtmux/archive/v%{V_libtmux}.tar.gz
