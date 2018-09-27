@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.4.2
+%define       V_dist 1.4-2
+
 #   package information
 Name:         unit
 Summary:      NGINX Unit Server
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      1.4
-Release:      20180920
+Version:      %{V_opkg}
+Release:      20180927
 
 #   list of sources
-Source0:      https://github.com/nginx/unit/archive/%{version}.tar.gz
+Source0:      https://github.com/nginx/unit/archive/%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -50,13 +54,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog unit = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/nginx/unit/releases
         regex     = (__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n unit-%{V_dist}
 
 %build
     CC="%{l_cc}" \
