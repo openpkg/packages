@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      20180901
-Release:      20180901
+Version:      20180928
+Release:      20180928
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-roaring/redis-roaring-%{version}.tar.xz
-Patch0:       redis-mod-roaring.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -55,7 +54,6 @@ PreReq:       redis
 
 %prep
     %setup -q -n redis-roaring
-    %patch -p0
 
 %build
     #   build extension module
