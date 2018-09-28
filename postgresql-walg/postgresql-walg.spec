@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_postgresql_walg_base 0.1.12
-%define       V_postgresql_walg_snap 20180906
+%define       V_postgresql_walg_snap 20180928
 
 #   package information
 Name:         postgresql-walg
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_postgresql_walg_base}.%{V_postgresql_walg_snap}
-Release:      20180906
+Release:      20180928
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql-walg/postgresql-walg-%{V_postgresql_walg_snap}.tar.xz
+Patch0:       postgresql-walg.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -61,12 +62,13 @@ PreReq:       postgresql
 
 %prep
     %setup -q -n postgresql-walg
+    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
-    cd $GOPATH/src/github.com/wal-g/wal-g/cmd/wal-g
-    go build -x
+    cd $GOPATH/src/github.com/wal-g/wal-g
+    sh build.sh
 
 %install
     #   create directory hierarchy
