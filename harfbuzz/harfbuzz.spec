@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      1.9.0
-Release:      20180910
+Release:      20180929
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-%{version}.tar.bz2
 Patch0:       harfbuzz.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  freetype, glib, cairo
 PreReq:       freetype, glib, cairo
