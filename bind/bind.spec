@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20180920
+Release:      20180929
 
 #   package options
 %option       with_dnssec    yes
@@ -164,6 +164,7 @@ Conflicts:    powerdns
         --without-readline \
 %endif
         --disable-libbind \
+        --disable-linux-caps \
         --without-libxml2 \
         --without-gssapi \
         --with-libtool \
