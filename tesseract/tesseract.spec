@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  4.0.0rc1
+%define       V_dist  4.0.0-rc1
+
 #   package information
 Name:         tesseract
 Summary:      Optical Character Recognition (OCR) Engine
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Apache
-Version:      3.05.01
-Release:      20170809
+Version:      %{V_opkg}
+Release:      20181001
 
 #   list of sources
-Source0:      https://github.com/tesseract-ocr/tesseract/archive/%{version}.tar.gz
+Source0:      https://github.com/tesseract-ocr/tesseract/archive/%{V_dist}.tar.gz
 Patch0:       tesseract.patch
 
 #   build information
@@ -50,13 +54,13 @@ PreReq:       leptonica, glib, freetype, pango, icu
 
 %track
     prog tesseract = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = https://github.com/tesseract-ocr/tesseract/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (__VER__(?:-RC\d+)?)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n tesseract-%{V_dist}
     %patch -p0
 
 %build
