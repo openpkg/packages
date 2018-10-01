@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 2.7
+%define       V_major 2.8
 %define       V_minor 0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20180702
+Release:      20181001
 
 #   list of sources
 Source0:      http://botan.randombit.net/releases/Botan-%{version}.tgz
