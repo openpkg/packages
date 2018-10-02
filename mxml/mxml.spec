@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL
-Version:      2.11
-Release:      20171202
+Version:      2.12
+Release:      20181002
 
 #   list of sources
 Source0:      https://github.com/michaelrsweet/mxml/releases/download/v%{version}/mxml-%{version}.tar.gz
