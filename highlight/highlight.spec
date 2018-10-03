@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.44
-%define       V_dist   3.44
-%define       V_subdir 3.44
+%define       V_opkg   3.45
+%define       V_dist   3.45
+%define       V_subdir 3.45
 
 #   package information
 Name:         highlight
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180721
+Release:      20181003
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
@@ -80,7 +80,7 @@ PreReq:       boost, lua
         INSTALL_PROGRAM="%{l_shtool} install -m 755 -c" \
         data_dir=$RPM_BUILD_ROOT%{l_prefix}/share/highlight/ \
         bin_dir=$RPM_BUILD_ROOT%{l_prefix}/bin/ \
-        man_dir=$RPM_BUILD_ROOT%{l_prefix}/man/man1/ \
+        man_dir=$RPM_BUILD_ROOT%{l_prefix}/man/ \
         doc_dir=$RPM_BUILD_ROOT%{l_prefix}/share/highlight/doc/ \
         examples_dir=$RPM_BUILD_ROOT%{l_prefix}/share/highlight/examples/ \
         conf_dir=$RPM_BUILD_ROOT%{l_prefix}/etc/highlight/
