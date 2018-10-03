@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.1
-Release:      20150607
+Release:      20181003
 
 #   package options
 %option       with_fontconfig  no
@@ -42,7 +42,7 @@ Source0:      https://bitbucket.org/libgd/gd-libgd/downloads/libgd-%{version}.ta
 Patch0:       gd.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101, perl
 BuildPreReq:  png, zlib, jpeg, freetype
 PreReq:       png, zlib, jpeg, freetype
