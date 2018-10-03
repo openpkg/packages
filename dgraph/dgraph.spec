@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dgraph_base  1.0.8
-%define       V_dgraph_snap  20180927
+%define       V_dgraph_base  1.0.9
+%define       V_dgraph_snap  20181003
 
 #   package information
 Name:         dgraph
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      %{V_dgraph_base}.%{V_dgraph_snap}
-Release:      20180927
+Release:      20181003
 
 #   package options
 %option       with_zero    yes
