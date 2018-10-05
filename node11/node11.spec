@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  11.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20181003
-%define       V_snap_hash  37e8381150
+%define       V_snap_date  20181004
+%define       V_snap_hash  cd40d7afac
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20181003
+Release:      20181005
 
 #   package options
 %option       with_icu   yes
