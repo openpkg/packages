@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      15
-Release:      20180519
+Version:      16
+Release:      20181006
 
 #   list of sources
 Source0:      http://www.byronknoll.com/cmix-v%{version}.zip
