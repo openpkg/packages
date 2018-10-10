@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg             3.1.1
-%define       V_typescript       3.1.1
-%define       V_typescript_snap  20180927
+%define       V_opkg             3.1.2
+%define       V_typescript       3.1.2
+%define       V_typescript_snap  20181010
 
 #   package information
 Name:         typescript
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180927
+Release:      20181010
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{V_typescript}-%{V_typescript_snap}.tar.gz
