@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python         2.7
-%define       V_zope_component 4.4.1
+%define       V_zope_component 4.5
 %define       V_zope_interface 4.5.0
 %define       V_zope_event     4.4
 %define       V_futures        3.2.0
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181005
+Release:      20181010
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
