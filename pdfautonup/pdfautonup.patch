@@ -1,0 +1,11 @@
+Index: pdfautonup-1.0.0/bin/pdfautonup
+--- pdfautonup-1.0.0/bin/pdfautonup.orig	2017-05-25 22:09:45.000000000 +0200
++++ pdfautonup-1.0.0/bin/pdfautonup	2018-10-10 10:18:54.224277000 +0200
+@@ -1,5 +1,2 @@
+-#!/bin/bash
+-
+-# Helper file for development tests: call `pdfautonup`.
+-export PYTHONPATH="$(cd $(dirname $0)/.. && pwd):$PYTHONPATH"
+-python3 -m pdfautonup $*
++#!/bin/sh
++@l_prefix@/bin/python3 -m pdfautonup "$@"
