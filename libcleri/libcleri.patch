@@ -1,13 +1,13 @@
 Index: Release/makefile
---- Release/makefile.orig	2017-11-28 10:37:46.000000000 +0100
-+++ Release/makefile	2018-02-13 16:30:24.567796000 +0100
-@@ -36,12 +36,8 @@
+--- Release/makefile.orig	2018-10-11 23:45:24.614110000 +0200
++++ Release/makefile	2018-10-11 23:46:09.140987000 +0200
+@@ -38,12 +38,8 @@
  
  # Tool invocations
  libcleri: $(OBJS) $(USER_OBJS)
 -	@echo 'Building target: $@'
 -	@echo 'Invoking: Cross GCC Linker'
--	gcc -shared -Wl,-soname,$(FN).$(MAJOR) -o $(FN) $(OBJS) $(USER_OBJS) $(LIBS) $(LDFLAGS)
+-	gcc -shared -Wl,-$(SO_NAME),$(FN).$(MAJOR) -o $(FN) $(OBJS) $(USER_OBJS) $(LIBS) $(LDFLAGS)
 -	@chmod -x $(FN)
 -	@echo 'Finished building target: $@'
 -	@echo ' '
@@ -16,16 +16,23 @@ Index: Release/makefile
  
  # Other Targets
  clean:
+@@ -56,4 +52,4 @@
+ -include ../makefile.targets
+ 
+ test:
+-	@cd ../test && ./test.sh
+\ No newline at end of file
++	@cd ../test && ./test.sh
 Index: Release/src/subdir.mk
---- Release/src/subdir.mk.orig	2017-11-28 10:37:46.000000000 +0100
-+++ Release/src/subdir.mk	2018-02-13 16:29:31.453658000 +0100
+--- Release/src/subdir.mk.orig	2018-10-11 23:45:24.614354000 +0200
++++ Release/src/subdir.mk	2018-10-11 23:46:23.956394000 +0200
 @@ -77,10 +77,5 @@
  
  # Each subdirectory must supply rules for building sources it contributes
  src/%.o: ../src/%.c
 -	@echo 'Building file: $<'
 -	@echo 'Invoking: Cross GCC Compiler'
--	gcc -I../inc -O3 -Wall $(CFLAGS) -c -fmessage-length=0 -fPIC -MMD -MP -MF"$(@:%.o=%.d)" -MT"$(@)" -o "$@" "$<"
+-	gcc -DNDEBUG -I../inc -O3 -Wall $(CPPFLAGS) $(CFLAGS) -c -fmessage-length=0 -fPIC -MMD -MP -MF"$(@:%.o=%.d)" -MT"$(@)" -o "$@" "$<"
 -	@echo 'Finished building: $<'
 -	@echo ' '
 -
