@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg     3.3.16
-%define       V_tarball  3.3.16
+%define       V_opkg     3.3.18
+%define       V_tarball  3.3.18
 
 #   package information
 Name:         arangodb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180919
+Release:      20181012
 
 #   list of sources
 Source0:      https://github.com/arangodb/arangodb/archive/v%{V_tarball}.tar.gz
@@ -77,8 +77,8 @@ PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
 %build
     #   patch sources
     %{l_shtool} subst \
-        -e 's;/bin/bash;%{l_bash};g' \
-        3rdParty/V8-*/build/gyp/gyp
+        -e 's;#!/bin/bash;#!%{l_bash};g' \
+        `grep -r '#!/bin/bash' . | sed -e 's;:.*;;'`
 
     #   remove binary symlinks (which point to not existing files anyway)
     rm -rf js/node/node_modules/mocha/node_modules/.bin
@@ -90,7 +90,10 @@ PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
     #   to all sub-directory build processes of ArangoDB
     iflags="-I `pwd`/3rdParty/rocksdb/rocksdb/include"
     iflags="$iflags -I `pwd`/3rdParty/snappy/google-snappy-*"
+    iflags="$iflags -I `pwd`/3rdParty/rocksdb/v5.6.X/include/rocksdb"
+    iflags="$iflags -I `pwd`/3rdParty/rocksdb/v5.6.X/include"
     iflags="$iflags -I `pwd`/3rdParty/V8/v5*/include"
+    iflags="$iflags -I `pwd`/3rdParty/V8/v5*/third_party/icu/source/common"
     iflags="$iflags -I `pwd`/3rdParty/V8/v5*/third_party/icu/source/i18n"
     iflags="$iflags -I `pwd`/3rdParty/libev/libev-*"
     iflags="$iflags -I `pwd`/3rdParty/zlib/zlib-*"
@@ -108,7 +111,7 @@ PreReq:       readline, ncurses, openssl-threads, libexecinfo, boost
     cflags="$cflags %{l_cppflags openssl-threads .}"
     cflags="$cflags $lflags"
     cflags="$cflags %{l_ldflags openssl-threads .}"
-    cxxflags="-std=gnu++17 -Wno-sign-compare"
+    cxxflags="-std=gnu++11 -Wno-sign-compare"
     cxxflags="$cxxflags -D_GLIBCXX_USE_C99"
     cxxflags="$cxxflags %{l_cxxflags -O}"
     cxxflags="$cxxflags $iflags"
