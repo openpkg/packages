@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.9.2
-%define       V_dist  20180807
+%define       V_opkg  0.9.3
+%define       V_dist  20181013
 
 #   package information
 Name:         restic
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}
-Release:      20180807
+Release:      20181013
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/restic/restic-%{V_dist}.tar.xz
@@ -70,6 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
+    export HOME=`pwd`
     cd src/github.com/restic/restic
     go run build.go -v
 

@@ -1,7 +1,7 @@
 Index: src/github.com/restic/restic/build.go
---- src/github.com/restic/restic/build.go.orig	2017-11-01 17:11:31.000000000 +0100
-+++ src/github.com/restic/restic/build.go	2017-11-01 17:22:02.096507000 +0100
-@@ -254,7 +254,7 @@
+--- src/github.com/restic/restic/build.go.orig	2018-09-01 16:07:42.000000000 +0200
++++ src/github.com/restic/restic/build.go	2018-09-01 16:11:07.192317000 +0200
+@@ -328,7 +328,7 @@
  // available).
  func getVersion() string {
  	versionFile := getVersionFromFile()
@@ -10,7 +10,7 @@ Index: src/github.com/restic/restic/build.go
  
  	verbosePrintf("version from file 'VERSION' is %q, version from git %q\n",
  		versionFile, versionGit)
-@@ -422,10 +422,11 @@
+@@ -558,7 +558,7 @@
  	if version != "" {
  		constants["main.version"] = version
  	}
@@ -18,8 +18,12 @@ Index: src/github.com/restic/restic/build.go
 +	ldflags := constants.LDFlags()
  	verbosePrintf("ldflags: %s\n", ldflags)
  
- 	args := []string{
+ 	var (
+@@ -614,6 +614,7 @@
+ 	verbosePrintf("environment:\n  go: %v\n  build: %v\n", goEnv, buildEnv)
+ 
+ 	buildArgs = append(buildArgs,
 +		"-x",
  		"-tags", strings.Join(buildTags, " "),
  		"-ldflags", ldflags,
- 		"-o", output, config.Main,
+ 		"-o", output, buildTarget,
