@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_rclone_base  1.43
-%define       V_rclone_snap  20180916
+%define       V_rclone_base  1.43.1
+%define       V_rclone_snap  20181013
 
 #   package information
 Name:         rclone
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_rclone_base}.%{V_rclone_snap}
-Release:      20180916
+Release:      20181013
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rclone/rclone-%{V_rclone_snap}.tar.xz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog rclone:release = {
         version   = %{V_rclone_base}
         url       = https://github.com/ncw/rclone/releases
-        regex     = v(\d+\.\d+)\.tar\.gz
+        regex     = v(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
     prog rclone:snapshot = {
         version   = %{V_rclone_snap}
