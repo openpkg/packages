@@ -36,18 +36,19 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20181004
+Release:      20181014
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
 Source1:      neo4j-server.sh
 Source2:      neo4j-shell.sh
 Source3:      neo4j-admin.sh
-Source4:      neo4j-import.sh
-Source5:      cypher-shell.sh
-Source6:      neo4j-log4j.properties
-Source7:      neo4j.conf
-Source8:      rc.neo4j
+Source4:      neo4j-admin-password.sh
+Source5:      neo4j-import.sh
+Source6:      cypher-shell.sh
+Source7:      neo4j-log4j.properties
+Source8:      neo4j.conf
+Source9:      rc.neo4j
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -115,6 +116,9 @@ PreReq:       java, JAVA-JDK
         %{SOURCE neo4j-admin.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/neo4j-admin
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE neo4j-admin-password.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/neo4j-admin-password
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE neo4j-import.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/neo4j-import
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -148,16 +152,18 @@ PreReq:       java, JAVA-JDK
 %post
     if [ $1 -eq 1 ]; then
         #   display information about next steps
-        (   echo "Start Neo4J with..."
+        (   echo "The Neo4J administrator is \"neo4j\" with default password \"neo4j\"."
+            echo "You should change this with the following command before starting Neo4J:"
+            echo "    \$ $RPM_INSTALL_PREFIX/bin/neo4j-admin-password <password>"
+            echo ""
+            echo "Then start Neo4J with..."
             echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc neo4j start"
             echo "...and connect to Neo4J Browser under:"
             echo "    http://localhost:7474/browser/"
             echo "    https://localhost:7473/browser/"
             echo "...or on the command-line with:"
             echo "    \$ $RPM_INSTALL_PREFIX/bin/cypher-shell \\%{l_nil}"
-            echo "      -a bolt://127.0.0.1:7687 -u neo4j -p neo4j"
-            echo "The administrator user is \"neo4j\" with default password \"neo4j\"."
-            echo "You have to change this immediately after login."
+            echo "      -a bolt://127.0.0.1:7687 -u neo4j [-p <password>]"
             echo ""
             echo "The Neo4J Bolt (with/without TLS) endpoint is under:"
             echo "    bolt://localhost:7687/"
@@ -175,8 +181,10 @@ PreReq:       java, JAVA-JDK
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} neo4j stop 2>/dev/null
-        rm -f $RPM_INSTALL_PREFIX/var/neo4j/run/* >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/neo4j/log/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/etc/neo4j/neo4j-tls.d/*   >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/etc/neo4j/neo4j-tls.*.d/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/neo4j/run/*           >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/neo4j/log/*           >/dev/null 2>&1 || true
     fi
     exit 0
 
