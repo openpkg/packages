@@ -49,7 +49,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %description
     restic(1) is a Unix backup program that is fast, efficient and
     secure. It supports snapshots and can store backups locally, or
-    remotely on an SFTP or AWS/Minio S3 storage.
+    remotely on an SFTP or AWS/Minio S3 storage. Additionally, it can
+    use rclone(1) as its storage backend and this way access over 30
+    cloud storage providers, too.
 
 %track
     prog restic:release = {
