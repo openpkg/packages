@@ -1,6 +1,6 @@
-Index: node_modules/modclean/node_modules/modclean-patterns-default/patterns.json
---- node_modules/modclean/node_modules/modclean-patterns-default/patterns.json.orig	1985-10-26 09:15:00.000000000 +0100
-+++ node_modules/modclean/node_modules/modclean-patterns-default/patterns.json	2018-08-05 16:49:08.280152000 +0200
+Index: node_modules/modclean-patterns-default/patterns.json
+--- node_modules/modclean-patterns-default/patterns.json.orig	1985-10-26 09:15:00.000000000 +0100
++++ node_modules/modclean-patterns-default/patterns.json	2018-08-05 16:49:08.280152000 +0200
 @@ -49,6 +49,8 @@
              "draft-02",
              "draft-03",
