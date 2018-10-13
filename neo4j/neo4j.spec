@@ -93,7 +93,7 @@ PreReq:       java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/etc/neo4j/neo4j-tls.revoked.d \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/server \
         $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/client \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/plugin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/neo4j/plugins \
         $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/data \
         $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/import \
         $RPM_BUILD_ROOT%{l_prefix}/var/neo4j/run \
