@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.4.8
-%define       V_dist  3.4.8
+%define       V_opkg  3.4.9
+%define       V_dist  3.4.9
 
 #   package information
 Name:         neo4j
