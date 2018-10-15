@@ -33,7 +33,7 @@
 %define       V_libnacl          1.6.1
 %define       V_service_identity 17.0.0
 %define       V_asn1crypto       0.24.0
-%define       V_certifi          2018.8.24
+%define       V_certifi          2018.10.15
 %define       V_passlib          1.7.1
 
 #   package information
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20180927
+Release:      20181015
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
