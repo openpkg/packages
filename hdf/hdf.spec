@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_major 5
-%define       V_minor 1.10.2
+%define       V_major  5
+%define       V_minor  1.10.4
+%define       V_subdir 1_10_4
 
 #   package information
 Name:         hdf
@@ -36,10 +37,10 @@ Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20180331
+Release:      20181015
 
 #   list of sources
-Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}.tar.gz
+Source0:      https://s3.amazonaws.com/hdf-wordpress-1/wp-content/uploads/manual/HDF5/HDF%{V_major}_%{V_subdir}/hdf%{V_major}-%{V_minor}.tar.gz
 Patch0:       hdf.patch
 
 #   build information

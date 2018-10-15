@@ -1,6 +1,6 @@
 Index: config/gnu-cxxflags
---- config/gnu-cxxflags.orig	2018-03-15 15:18:59.000000000 +0100
-+++ config/gnu-cxxflags	2018-03-31 10:05:39.931646000 +0200
+--- config/gnu-cxxflags.orig	2018-09-04 04:54:44.000000000 +0200
++++ config/gnu-cxxflags	2018-10-15 18:21:27.142188000 +0200
 @@ -92,10 +92,10 @@
      esac
  
@@ -15,26 +15,26 @@ Index: config/gnu-cxxflags
      # Production
      # NDEBUG is handled explicitly by the configure script
 Index: config/gnu-flags
---- config/gnu-flags.orig	2018-03-31 10:05:39.932008000 +0200
-+++ config/gnu-flags	2018-03-31 10:09:34.921132000 +0200
-@@ -101,12 +101,7 @@
+--- config/gnu-flags.orig	2018-10-15 18:21:27.142551000 +0200
++++ config/gnu-flags	2018-10-15 18:22:00.654535000 +0200
+@@ -113,12 +113,7 @@
      # NOTE: Don't add -Wpadded here since we can't/won't fix the (many)
      # warnings that are emitted. If you need it, add it from the 
      # environment variable at configure time.
--    H5_CFLAGS="$H5_CFLAGS $arch -std=c99 -pedantic -Wall -Wextra -Wbad-function-cast -Wc++-compat -Wcast-align"
+-    H5_CFLAGS="$H5_CFLAGS $arch -pedantic -Wall -Wextra -Wbad-function-cast -Wc++-compat -Wcast-align"
 -    H5_CFLAGS="$H5_CFLAGS -Wcast-qual -Wconversion -Wdeclaration-after-statement -Wdisabled-optimization -Wfloat-equal"
 -    H5_CFLAGS="$H5_CFLAGS -Wformat=2 -Winit-self -Winvalid-pch -Wmissing-declarations -Wmissing-include-dirs"
 -    H5_CFLAGS="$H5_CFLAGS -Wmissing-prototypes -Wnested-externs -Wold-style-definition -Wpacked -Wpointer-arith"
 -    H5_CFLAGS="$H5_CFLAGS -Wredundant-decls -Wshadow -Wstrict-prototypes -Wswitch-default -Wswitch-enum"
 -    H5_CFLAGS="$H5_CFLAGS -Wundef -Wunused-macros -Wunsafe-loop-optimizations -Wwrite-strings"
-+    H5_CFLAGS="$H5_CFLAGS $arch -std=c99"
++    H5_CFLAGS="$H5_CFLAGS $arch"
  
      # Production
      # NDEBUG is handled explicitly by the configure script
 Index: java/test/h5ex_g_iterate
 Index: src/H5FDdirect.c
---- src/H5FDdirect.c.orig	2018-03-24 05:06:07.000000000 +0100
-+++ src/H5FDdirect.c	2018-03-31 10:05:39.932601000 +0200
+--- src/H5FDdirect.c.orig	2018-09-04 04:54:44.000000000 +0200
++++ src/H5FDdirect.c	2018-10-15 18:21:27.143104000 +0200
 @@ -484,7 +484,9 @@
      if (H5F_ACC_EXCL & flags) o_flags |= O_EXCL;
  
