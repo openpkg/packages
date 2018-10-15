@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      0.17.2
-Release:      20180921
+Version:      0.18.0
+Release:      20181015
 
 #   list of sources
 Source0:      https://github.com/bazelbuild/bazel/releases/download/%{version}/bazel-%{version}-dist.zip
