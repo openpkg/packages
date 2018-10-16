@@ -1,7 +1,7 @@
 Index: src/current/iozone.c
---- src/current/iozone.c.orig	2010-12-11 15:49:07.000000000 +0100
-+++ src/current/iozone.c	2010-12-12 19:16:48.000000000 +0100
-@@ -19617,6 +19617,9 @@
+--- src/current/iozone.c.orig	2018-10-15 18:35:57.000000000 +0200
++++ src/current/iozone.c	2018-10-16 18:29:24.457516000 +0200
+@@ -21061,6 +21061,9 @@
                          sizeof(struct sockaddr_in));
          if (rc < 0)
          {
@@ -10,4 +10,16 @@ Index: src/current/iozone.c
 +#endif
                  if((ecount++ < 200) && (errno != EISCONN))
                  {
-                         sleep(1);
+ 			nanosleep(&req,&rem);
+Index: src/current/libasync.c
+--- src/current/libasync.c.orig	2018-10-15 18:35:57.000000000 +0200
++++ src/current/libasync.c	2018-10-16 18:34:45.181709000 +0200
+@@ -1170,7 +1170,7 @@
+  *************************************************************************/
+ #ifdef HAVE_ANSIC_C
+ size_t
+-async_write_no_copy(struct cache *gc,long long fd,char *buffer,long long size,long long offset,long long depth,char *free_addr)
++async_write_no_copy(struct cache *gc,long long fd,char *buffer,long long size,off64_t offset,long long depth,char *free_addr)
+ #else
+ size_t
+ async_write_no_copy(gc,fd,buffer,size,offset,depth,free_addr)
