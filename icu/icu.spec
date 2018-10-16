@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  62.1
-%define       V_dist  62_1
+%define       V_opkg  63.1
+%define       V_dist  63_1
 
 #   package information
 Name:         icu
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20180621
+Release:      20181016
 
 #   list of sources
 Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
       CXX="%{l_cxx}" \
       CFLAGS="%{l_cflags}" \
       CXXFLAGS="%{l_cxxflags}" \
-      CPPFLAGS="%{l_cppflags}" \
+      CPPFLAGS="-I`pwd`/common -I. %{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
