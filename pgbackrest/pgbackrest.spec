@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RDBMS
 License:      GPL
-Version:      2.05
-Release:      20180901
+Version:      2.06
+Release:      20181016
 
 #   list of sources
 Source0:      https://github.com/pgbackrest/pgbackrest/archive/release/%{version}.tar.gz
