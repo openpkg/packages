@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20160406
+Release:      20181017
 
 #   list of sources
 Source0:      https://github.com/uclouvain/openjpeg/archive/version.%{V_dist}.tar.gz
@@ -44,6 +44,8 @@ Source0:      https://github.com/uclouvain/openjpeg/archive/version.%{V_dist}.ta
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  zlib, png, jpeg, lcms
+PreReq:       zlib, png, jpeg, lcms
 
 %description
     JPEG (pronounced "jay-peg") is a standardized image compression
@@ -68,12 +70,21 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -DCMAKE_C_COMPILER="%{l_cc}" \
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
-        -DBUILD_SHARED_LIBS=false \
-        -DBUILD_THIRDPARTY=false \
+        -DCMAKE_C_STANDARD_LIBRARIES="-ljpeg" \
+        -DBUILD_SHARED_LIBS=OFF \
+        -DBUILD_THIRDPARTY=OFF \
         -DOPENJPEG_INSTALL_INCLUDE_DIR=%{l_prefix}/include \
         -DOPENJPEG_INSTALL_SHARE_DIR=%{l_prefix}/share/openjpeg \
         -DOPENJPEG_INSTALL_MAN_DIR=%{l_prefix}/man \
         -DOPENJPEG_INSTALL_DOC_DIR=%{l_prefix}/share/openjpeg/doc \
+        -DZLIB_LIBRARY="%{l_prefix}/lib/libz.a" \
+        -DZLIB_INCLUDE_DIR="%{l_prefix}/include" \
+        -DPNG_LIBRARY="%{l_prefix}/lib/libpng.a" \
+        -DPNG_INCLUDE_DIR="%{l_prefix}/include" \
+        -DTIFF_LIBRARY="%{l_prefix}/lib/libtiff.a" \
+        -DTIFF_INCLUDE_DIR="%{l_prefix}/include" \
+        -DLCMS2_LIBRARY="%{l_prefix}/lib/liblcms2.a" \
+        -DLCMS2_INCLUDE_DIR="%{l_prefix}/include" \
         .
     %{l_make} %{l_mflags}
 
