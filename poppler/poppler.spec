@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      0.69.0
-Release:      20181010
+Release:      20181017
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.xz
@@ -76,7 +76,6 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, cairo, freetype, fontconfig, lcms
         -DBUILD_SHARED_LIBS=off \
         -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include" \
         -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
-        -DENABLE_GLIB=OFF \
         ..
     %{l_make} %{l_mflags}
 
