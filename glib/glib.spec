@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major  2.55
-%define       V_minor  2
+%define       V_major  2.58
+%define       V_minor  1
 
 #   package information
 Name:         glib
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20180910
+Release:      20181017
 
 #   package options
 %option       with_threads  yes
@@ -46,8 +46,8 @@ Source0:      http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/glib-%{vers
 Patch0:       glib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make
-PreReq:       OpenPKG, openpkg >= 20160101, perl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python, make, automake, autoconf, libtool
+PreReq:       OpenPKG, openpkg >= 20160101, python
 BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 
@@ -70,41 +70,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 
 %build
     #   configure package
-    %{l_shtool} subst \
-        -e 's;\$export_dynamic_flag_spec;;g' \
-        -e 's;eval echo \\\\;eval echo ;' \
-        configure
-    %{l_shtool} subst \
-        -e 's;/glib-2\.0\.pc;/glib-x.x.pc;g' \
-        -e 's;/gobject-2\.0\.pc;/gobject-x.x.pc;g' \
-        -e 's;/gthread-2\.0\.pc;/gthread-x.x.pc;g' \
-        -e 's;/gmodule-2\.0\.pc;/gmodule-x.x.pc;g' \
-        -e 's;/gio-unix-2\.0\.pc;/gio-unix-x.x.pc;g' \
-        -e 's;/gio-2\.0\.pc;/gio-x.x.pc;g' \
-        -e 's;/glib-2\.0;/glib;g' \
-        -e 's;/gobject-2\.0;/gobject;g' \
-        -e 's;/gthread-2\.0;/gthread;g' \
-        -e 's;/gmodule-2\.0;/gmodule;g' \
-        -e 's;/gio-unix-2\.0;/gio-unix;g' \
-        -e 's;/gio-2\.0;/gio;g' \
-        -e 's;/glib-x\.x\.pc;/glib-2.0.pc;g' \
-        -e 's;/gobject-x\.x\.pc;/gobject-2.0.pc;g' \
-        -e 's;/gthread-x\.x\.pc;/gthread-2.0.pc;g' \
-        -e 's;/gmodule-x\.x\.pc;/gmodule-2.0.pc;g' \
-        -e 's;/gio-unix-x\.x\.pc;/gio-unix-2.0.pc;g' \
-        -e 's;/gio-x\.x\.pc;/gio-2.0.pc;g' \
-        -e 's;lib\(g[a-z]*\)-2\.0;lib\1;g' \
-        `find . -name Makefile.in -print` \
-        m4macros/glib-2.0.m4
-    %{l_shtool} subst \
-        -e 's;/glib-2\.0;/glib;g' \
-        -e 's;/gobject-2\.0;/gobject;g' \
-        -e 's;/gthread-2\.0;/gthread;g' \
-        -e 's;/gmodule-2\.0;/gmodule;g' \
-        -e 's;/gio-unix-2\.0;/gio-unix;g' \
-        -e 's;/gio-2\.0;/gio;g' \
-        -e 's;-l\(g[a-z]*\)-2\.0;-l\1;g' \
-        *-2.0.pc.in
+    sh autogen.sh
     libs=""
 %if "%{with_threads}" == "yes"
     case "%{l_platform -t}" in
@@ -128,12 +94,13 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
         --mandir=%{l_prefix}/man \
         --with-libiconv=gnu \
         --with-pcre=system \
-        --with-python=true \
+        --with-python=%{l_prefix}/bin/python \
 %if "%{with_threads}" == "yes"
         --with-threads=posix \
 %endif
-        --disable-gtk-doc \
+        --disable-compile-warnings \
         --disable-dtrace \
+        --disable-xattr \
         --disable-fam \
         --disable-libmount \
         --disable-debug \
