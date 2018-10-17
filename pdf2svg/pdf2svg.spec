@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      0.2.3
-Release:      20151022
+Release:      20181017
 
 #   list of sources
 Source0:      pdf2svg.c
@@ -42,8 +42,8 @@ Source2:      pdf2svg.1
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  poppler, glib, cairo
-PreReq:       poppler, glib, cairo
+BuildPreReq:  poppler, glib, cairo, cairo::with_svg = yes
+PreReq:       poppler, glib, cairo, cairo::with_svg = yes
 
 %description
     This is a small utility to convert Portable Document Format (PDF)
