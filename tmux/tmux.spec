@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      BSD
-Version:      2.7
-Release:      20180901
+Version:      2.8
+Release:      20181018
 
 #   list of sources
 Source0:      https://github.com/tmux/tmux/releases/download/%{version}/tmux-%{version}.tar.gz
