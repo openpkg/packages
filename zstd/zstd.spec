@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      1.3.5
-Release:      20180628
+Version:      1.3.7
+Release:      20181021
 
 #   package options
 %option       with_zlib  no
@@ -79,7 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags} -O3 %{l_cppflags} %{l_ldflags}"
+        CFLAGS="%{l_cflags} -O3 -I`pwd`/lib -I`pwd`/lib/common -I`pwd`/lib/legacy %{l_cppflags} %{l_ldflags}"
 
 %install
     %{l_make} %{l_mflags} -C lib install \
