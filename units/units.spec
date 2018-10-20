@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      2.17
-Release:      20180626
+Version:      2.18
+Release:      20181020
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
@@ -67,7 +67,8 @@ PreReq:       readline
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} `pkg-config readline --libs-only-L`" \
+    LIBS="`pkg-config readline --libs-only-l`" \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
