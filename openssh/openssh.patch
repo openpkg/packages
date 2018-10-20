@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2018-08-23 07:41:42.000000000 +0200
-+++ Makefile.in	2018-09-01 10:07:36.727798000 +0200
+--- Makefile.in.orig	2018-10-17 02:01:20.000000000 +0200
++++ Makefile.in	2018-10-21 00:16:06.440229000 +0200
 @@ -319,7 +319,7 @@
  	$(AUTORECONF)
  	-rm -rf autom4te.cache .depend.bak
@@ -11,8 +11,8 @@ Index: Makefile.in
  install-nosysconf: $(CONFIGFILES) $(MANPAGES) $(TARGETS) install-files
  
 Index: auth-pam.c
---- auth-pam.c.orig	2018-08-23 07:41:42.000000000 +0200
-+++ auth-pam.c	2018-09-01 10:07:36.728312000 +0200
+--- auth-pam.c.orig	2018-10-17 02:01:20.000000000 +0200
++++ auth-pam.c	2018-10-21 00:16:06.440684000 +0200
 @@ -68,7 +68,7 @@
  
  #if !defined(SSHD_PAM_SERVICE)
@@ -23,9 +23,9 @@ Index: auth-pam.c
  
  /* OpenGroup RFC86.0 and XSSO specify no "const" on arguments */
 Index: configure
---- configure.orig	2018-08-23 09:09:30.000000000 +0200
-+++ configure	2018-09-01 10:07:36.732197000 +0200
-@@ -11202,7 +11202,6 @@
+--- configure.orig	2018-10-19 03:06:30.000000000 +0200
++++ configure	2018-10-21 00:16:06.443002000 +0200
+@@ -11109,7 +11109,6 @@
  	strmode \
  	strndup \
  	strnlen \
@@ -34,8 +34,8 @@ Index: configure
  	strsignal \
  	strtonum \
 Index: openbsd-compat/bsd-openpty.c
---- openbsd-compat/bsd-openpty.c.orig	2018-08-23 07:41:42.000000000 +0200
-+++ openbsd-compat/bsd-openpty.c	2018-09-01 10:07:36.732633000 +0200
+--- openbsd-compat/bsd-openpty.c.orig	2018-10-17 02:01:20.000000000 +0200
++++ openbsd-compat/bsd-openpty.c	2018-10-21 00:16:06.443249000 +0200
 @@ -90,7 +90,7 @@
  	}
  	return (0);
@@ -46,10 +46,10 @@ Index: openbsd-compat/bsd-openpty.c
  	 * This code is used e.g. on Solaris 2.x.  (Note that Solaris 2.3
  	 * also has bsd-style ptys, but they simply do not work.)
 Index: version.h
---- version.h.orig	2018-08-23 07:41:42.000000000 +0200
-+++ version.h	2018-09-01 10:07:36.732951000 +0200
+--- version.h.orig	2018-10-17 02:01:20.000000000 +0200
++++ version.h	2018-10-21 00:16:06.443465000 +0200
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_7.8"
+ #define SSH_VERSION	"OpenSSH_7.9"
  
  #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE

@@ -1,6 +1,6 @@
 Index: session.c
---- session.c.orig	2018-08-23 07:41:42.000000000 +0200
-+++ session.c	2018-09-01 10:16:31.259450000 +0200
+--- session.c.orig	2018-10-17 02:01:20.000000000 +0200
++++ session.c	2018-10-21 00:17:15.005722000 +0200
 @@ -111,6 +111,10 @@
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == ' ' || \
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == '\t'))
@@ -33,7 +33,7 @@ Index: session.c
  
  	if (options.adm_forced_command) {
  		original_command = command;
-@@ -755,6 +773,8 @@
+@@ -757,6 +775,8 @@
  		ret = do_exec_no_pty(ssh, s, command);
  
  	original_command = NULL;
