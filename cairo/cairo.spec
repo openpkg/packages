@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      MIT-style
-Version:      1.15.12
-Release:      20181017
+Version:      1.16.0
+Release:      20181021
 
 #   package options
 %option       with_pdf      yes
@@ -42,7 +42,7 @@ Release:      20181017
 %option       with_threads  no
 
 #   list of sources
-Source0:      http://cairographics.org/snapshots/cairo-%{version}.tar.xz
+Source0:      http://cairographics.org/releases/cairo-%{version}.tar.xz
 Patch0:       cairo.patch
 
 #   build information
