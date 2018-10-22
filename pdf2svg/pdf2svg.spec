@@ -24,57 +24,41 @@
 #   package information
 Name:         pdf2svg
 Summary:      PDF to SVG Conversion Tool
-URL:          http://www.cityinthesky.co.uk/pdf2svg.html
-Vendor:       David Barton et al.
+URL:          http://www.openpkg.org/
+Vendor:       OpenPKG Project
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
-License:      GPL
-Version:      0.2.3
-Release:      20181017
+License:      MIT
+Version:      20181022
+Release:      20181022
 
 #   list of sources
-Source0:      pdf2svg.c
-Source1:      pdf2svg.mk
-Source2:      pdf2svg.1
+Source0:      pdf2svg.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  poppler, glib, cairo, cairo::with_svg = yes
-PreReq:       poppler, glib, cairo, cairo::with_svg = yes
+PreReq:       poppler
 
 %description
     This is a small utility to convert Portable Document Format (PDF)
-    files to Scalable Vector Graphics (SVG) files. It is based on the
-    Poppler PDF rendering engine.
+    files to Scalable Vector Graphics (SVG) files with the help of the
+    Poppler engine and Cairo's underlying SVG renderer.
 
 %track
-    prog pdf2svg = {
-        version   = %{version}
-        url       = http://www.cityinthesky.co.uk/pdf2svg.html
-        regex     = pdf2svg-(__VER__)\.tar\.gz
-    }
 
 %prep
     %setup -q -T -c
 
 %build
-    cp %{SOURCE pdf2svg.c} .
-    cp %{SOURCE pdf2svg.mk} Makefile
-    %{l_make} %{l_mflags} \
-         PREFIX="%{l_prefix}" \
-         CC="%{l_cc} %{l_cflags -O}"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 \
-        pdf2svg $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE pdf2svg.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE pdf2svg.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/pdf2svg
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
