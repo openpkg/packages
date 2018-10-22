@@ -41,6 +41,7 @@ Source0:      pdf2svg.sh
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       poppler
+PreReq:       cairo, cairo::with_svg = yes
 
 %description
     This is a small utility to convert Portable Document Format (PDF)
