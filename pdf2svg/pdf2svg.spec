@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      20181022
-Release:      20181022
+Release:      20181023
 
 #   list of sources
 Source0:      pdf2svg.sh
@@ -41,7 +41,7 @@ Source0:      pdf2svg.sh
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       poppler
-PreReq:       cairo, cairo::with_svg = yes
+PreReq:       poppler::with_svg = yes
 
 %description
     This is a small utility to convert Portable Document Format (PDF)
