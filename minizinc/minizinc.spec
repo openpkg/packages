@@ -31,15 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      2.1.7
-Release:      20180121
+Version:      2.2.2
+Release:      20181026
 
 #   list of sources
 Source0:      https://github.com/MiniZinc/libminizinc/archive/%{version}.tar.gz
+Patch0:       minizinc.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20160101, gecode
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, flex, bison, cmake
+PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       gecode, chuffed
 
 %description
      MiniZinc is a medium-level constraint modelling language. It is
@@ -61,10 +63,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, gecode
 
 %prep
     %setup -q -n libminizinc-%{version}
+    %patch -p0
 
 %build
+    #   configure program
     mkdir build
     cd build
+    export HOME=`pwd`
     cmake \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
@@ -74,37 +79,68 @@ PreReq:       OpenPKG, openpkg >= 20160101, gecode
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
         -DCMAKE_VERBOSE_MAKEFILE=ON \
+        -DGECODE_HOME="%{l_prefix}" \
         ..
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     (   cd build
+        export HOME=`pwd`
         %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
     ) || exit $?
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/mzn2fzn_test
+
+    #   strip down installation
+    find $RPM_BUILD_ROOT%{l_prefix} -name "*.orig" -print | xargs rm -f
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/cached
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/examples
+
+    #   provide wrapper scripts for executables
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc
-    for prog in mzn-fzn mzn2fzn mzn2doc solns2out; do
+    for prog in minizinc mzn2fzn mzn2doc solns2out; do
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
             $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc/$prog
         ( echo "#!/bin/sh"
           echo "MZN_STDLIB_DIR=\"%{l_prefix}/share/minizinc\""
           echo "export MZN_STDLIB_DIR"
-          echo "exec \"%{l_prefix}/libexec/minizinc/$prog\" \"\${1+\$@}\""
+          if [ ".$prog" = .minizinc ]; then
+              echo "FLATZINC_CMD=\"%{l_prefix}/bin/flatzinc\""
+              echo "export FLATZINC_CMD"
+          fi
+          echo "exec \"%{l_prefix}/libexec/minizinc/$prog\" \${1+\"\$@\"}"
         ) >$prog
         %{l_shtool} install -c -m 755 \
             $prog $RPM_BUILD_ROOT%{l_prefix}/bin/
     done
-    ( echo "#!/bin/sh"
-      echo "FLATZINC_CMD=\"%{l_prefix}/bin/flatzinc\""
-      echo "export FLATZINC_CMD"
-      echo "exec \"%{l_prefix}/bin/mzn-fzn\" \"\${1+\$@}\""
-    ) >minizinc
+
+    #   provide solver configurations
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/minizinc/solvers
+    (   echo "{"
+        echo "    \"name\":       \"Gecode Solver\","
+        echo "    \"version\":    \"1.0\","
+        echo "    \"id\":         \"gecode\","
+        echo "    \"mznlib\":     \"%{l_prefix}/share/gecode/mznlib\","
+        echo "    \"executable\": \"%{l_prefix}/bin/fzn-gecode\""
+        echo "}"
+    ) >fzn-gecode.msc
     %{l_shtool} install -c -m 755 \
-        minizinc $RPM_BUILD_ROOT%{l_prefix}/bin/
+        fzn-gecode.msc $RPM_BUILD_ROOT%{l_prefix}/share/minizinc/solvers/
+    (   echo "{"
+        echo "    \"name\":       \"Chuffed Solver\","
+        echo "    \"version\":    \"1.0\","
+        echo "    \"id\":         \"chuffed\","
+        echo "    \"mznlib\":     \"%{l_prefix}/share/chuffed/mznlib\","
+        echo "    \"executable\": \"%{l_prefix}/bin/fzn-chuffed\""
+        echo "}"
+    ) >fzn-chuffed.msc
+    %{l_shtool} install -c -m 755 \
+        fzn-chuffed.msc $RPM_BUILD_ROOT%{l_prefix}/share/minizinc/solvers/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
