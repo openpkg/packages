@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_emitter_base 2.0.437
+%define       V_emitter_base 2.0.516
 %define       V_emitter_snap 20181028
 
 #   package information
