@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.4.0.93
-%define       V_dist 4.4-0.93
+%define       V_opkg 4.4.1.0.0
+%define       V_dist 4.4-1.0.0
 
 #   package information
 Name:         bashdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Debugging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170805
+Release:      20181028
 
 #   list of sources
 Source0:      http://download.sourceforge.net/bashdb/bashdb-%{V_dist}.tar.bz2
