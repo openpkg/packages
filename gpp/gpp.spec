@@ -24,7 +24,7 @@
 #   package information
 Name:         gpp
 Summary:      Generic Preprocessor
-URL:          http://en.nothingisreal.com/wiki/GPP
+URL:          https://logological.org/gpp
 Vendor:       Denis Auroux
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        BASE
 Group:        MacroProcessor
 License:      LGPL
 Version:      2.25
-Release:      20180418
+Release:      20181028
 
 #   list of sources
 Source0:      http://files.nothingisreal.com/software/gpp/gpp-%{version}.tar.bz2
