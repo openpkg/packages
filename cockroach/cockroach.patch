@@ -1,21 +1,12 @@
 Index: src/github.com/cockroachdb/cockroach/Makefile
---- src/github.com/cockroachdb/cockroach/Makefile.orig	2018-10-01 15:51:18.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/Makefile	2018-10-01 21:13:56.487475000 +0200
-@@ -706,7 +706,7 @@
- $(COCKROACH) build go-install gotestdashi generate lint lintshort: $(C_LIBS_CCL)
- $(COCKROACH) build go-install generate: $(UI_ROOT)/distccl/bindata.go
- 
--$(COCKROACH) build buildoss buildshort: BUILDMODE = build -i -o $(COCKROACH)
-+$(COCKROACH) build buildoss buildshort: BUILDMODE = build -o $(COCKROACH)
- 
- BUILDINFO = .buildinfo/tag .buildinfo/rev
- BUILD_TAGGED_RELEASE =
-@@ -912,10 +912,10 @@
+--- src/github.com/cockroachdb/cockroach/Makefile.orig	2018-08-27 19:28:14.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/Makefile	2018-09-01 09:55:54.180753000 +0200
+@@ -972,10 +972,10 @@
  # For details, see the "Possible timestamp problems with diff-files?" thread on
  # the Git mailing list (http://marc.info/?l=git&m=131687596307197).
  .buildinfo/tag: | .buildinfo
 -	@{ git describe --tags --dirty 2> /dev/null || git rev-parse --short HEAD; } | tr -d \\n > $@
-+	@echo "2.0.alpha" >$@
++	@echo "2.1.0.alpha" >$@
  
  .buildinfo/rev: | .buildinfo
 -	@git rev-parse HEAD > $@
@@ -23,32 +14,20 @@ Index: src/github.com/cockroachdb/cockroach/Makefile
  
  ifneq ($(GIT_DIR),)
  # If we're in a Git checkout, we update the buildinfo information on every build
-Index: src/github.com/cockroachdb/cockroach/c-deps/rocksdb/CMakeLists.txt
---- src/github.com/cockroachdb/cockroach/c-deps/rocksdb/CMakeLists.txt.orig	2018-10-01 15:51:20.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/c-deps/rocksdb/CMakeLists.txt	2018-10-01 21:13:56.487799000 +0200
-@@ -209,7 +209,7 @@
-   add_definitions(-DROCKSDB_SUPPORT_THREAD_LOCAL)
- endif()
- 
--option(FAIL_ON_WARNINGS "Treat compile warnings as errors" ON)
-+option(FAIL_ON_WARNINGS "Treat compile warnings as errors" OFF)
- if(FAIL_ON_WARNINGS)
-   if(MSVC)
-     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /WX")
 Index: src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go
---- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go.orig	2018-10-01 15:51:18.000000000 +0200
-+++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go	2018-10-01 21:13:56.488310000 +0200
-@@ -54,6 +54,7 @@
+--- src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go.orig	2018-08-27 19:28:15.000000000 +0200
++++ src/github.com/cockroachdb/cockroach/pkg/storage/engine/rocksdb.go	2018-09-01 09:55:54.181344000 +0200
+@@ -56,6 +56,7 @@
  // #cgo LDFLAGS: -lprotobuf
  // #cgo LDFLAGS: -lrocksdb
  // #cgo LDFLAGS: -lsnappy
 +// #cgo LDFLAGS: -lstdc++
  // #cgo linux LDFLAGS: -lrt -lpthread
- // #cgo windows LDFLAGS: -lrpcrt4
+ // #cgo windows LDFLAGS: -lshlwapi -lrpcrt4
  //
 Index: src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go
---- src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go.orig	2018-10-01 21:13:56.488623000 +0200
-+++ src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go	2018-10-01 21:21:01.685055000 +0200
+--- src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go.orig	2018-09-01 09:55:54.181581000 +0200
++++ src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/editline_unix.go	2018-09-01 10:04:02.182929000 +0200
 @@ -12,11 +12,9 @@
  	"github.com/knz/go-libedit/unix/sigtramp"
  )
