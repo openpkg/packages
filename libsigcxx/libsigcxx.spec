@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libsigcxx        2.99.11
+%define       V_libsigcxx        2.99.12
 %define       V_libsigcxx_major  2.99
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_libsigcxx}
-Release:      20180410
+Release:      20181030
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/libsigc++-%{version}.tar.xz
