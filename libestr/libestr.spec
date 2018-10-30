@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      0.1.10
-Release:      20150308
+Version:      0.1.11
+Release:      20181030
 
 #   list of sources
 Source0:      http://libestr.adiscon.com/files/download/libestr-%{version}.tar.gz
