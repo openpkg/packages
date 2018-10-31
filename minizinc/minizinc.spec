@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      2.2.2
-Release:      20181026
+Version:      2.2.3
+Release:      20181031
 
 #   list of sources
 Source0:      https://github.com/MiniZinc/libminizinc/archive/%{version}.tar.gz
