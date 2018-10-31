@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
-Version:      7.61.1
-Release:      20180905
+Version:      7.62.0
+Release:      20181031
 
 #   package options
 %option       with_ssl       yes
@@ -53,7 +53,7 @@ Release:      20180905
 %endif
 
 #   list of sources
-Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
+Source0:      http://curl.haxx.se/download/curl-%{version}.tar.xz
 Patch0:       curl.patch
 
 #   build information
@@ -111,7 +111,7 @@ PreReq:       libpsl
     prog curl = {
         version   = %{version}
         url       = http://curl.haxx.se/download/
-        regex     = curl-(__VER__)\.tar\.gz
+        regex     = curl-(__VER__)\.tar\.xz
     }
 
 %prep
