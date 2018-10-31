@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      2.0.2
-Release:      20181021
+Version:      2.1.0
+Release:      20181031
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-%{version}.tar.bz2
