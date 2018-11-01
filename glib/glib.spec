@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20181017
+Release:      20181101
 
 #   package options
 %option       with_threads  yes
@@ -46,7 +46,7 @@ Source0:      http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/glib-%{vers
 Patch0:       glib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python, make, automake, autoconf, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python, make, automake, autoconf, libtool, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101, python
 BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
