@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.8.7
-%define       V_dist  20181025
+%define       V_dist  20181101
 
 #   package information
 Name:         drone-cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181025
+Release:      20181101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-cli-%{V_dist}.tar.xz
