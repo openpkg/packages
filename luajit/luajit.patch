@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2015-05-14 20:30:00.000000000 +0200
-+++ Makefile	2015-07-31 22:41:03.794502915 +0200
+--- Makefile.orig	2017-05-01 20:11:00.000000000 +0200
++++ Makefile	2018-11-02 00:02:22.022523000 +0100
 @@ -32,15 +32,16 @@
  INSTALL_BIN=   $(DPREFIX)/bin
  INSTALL_LIB=   $(DPREFIX)/$(MULTILIB)
@@ -22,8 +22,8 @@ Index: Makefile
  
  INSTALL_TNAME= luajit-$(VERSION)
 Index: etc/luajit.pc
---- etc/luajit.pc.orig	2015-05-14 20:30:00.000000000 +0200
-+++ etc/luajit.pc	2015-07-31 22:43:35.503110294 +0200
+--- etc/luajit.pc.orig	2017-05-01 20:11:00.000000000 +0200
++++ etc/luajit.pc	2018-11-02 00:02:47.948327000 +0100
 @@ -10,7 +10,7 @@
  exec_prefix=${prefix}
  libdir=${exec_prefix}/${multilib}
@@ -33,3 +33,22 @@ Index: etc/luajit.pc
  
  INSTALL_LMOD=${prefix}/share/lua/${abiver}
  INSTALL_CMOD=${prefix}/${multilib}/lua/${abiver}
+@@ -21,5 +21,5 @@
+ Version: ${version}
+ Requires:
+ Libs: -L${libdir} -l${libname}
+-Libs.private: -Wl,-E -lm -ldl
++Libs.private: -Wl,-E -lm
+ Cflags: -I${includedir}
+Index: src/Makefile
+--- src/Makefile.orig	2017-05-01 20:11:00.000000000 +0200
++++ src/Makefile	2018-11-02 00:02:22.022788000 +0100
+@@ -478,7 +478,7 @@
+ 
+ LUAJIT_O= luajit.o
+ LUAJIT_A= libluajit.a
+-LUAJIT_SO= libluajit.so
++LUAJIT_SO=
+ LUAJIT_T= luajit
+ 
+ ALL_T= $(LUAJIT_T) $(LUAJIT_A) $(LUAJIT_SO) $(HOST_T)

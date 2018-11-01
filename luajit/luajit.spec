@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      2.0.5
-Release:      20170502
+Release:      20181102
 
 #   list of sources
 Source0:      http://luajit.org/download/LuaJIT-%{version}.tar.gz
@@ -63,6 +63,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         CFLAGS="%{l_cflags -O}" \
         CPPFLAGS="%{l_cppflags}" \
         LDFLAGS="%{l_ldflags}"
+    case "%{l_platform -t}" in
+        *-linux* ) %{l_shtool} subst -e 's;-lm;-lm -ldl;g' etc/luajit.pc ;;
+    esac
 
 %install
     %{l_make} %{l_mflags} \
