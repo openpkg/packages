@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20181101
+Release:      20181102
 
 #   package options
 %option       with_threads  yes
@@ -46,8 +46,8 @@ Source0:      http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/glib-%{vers
 Patch0:       glib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python, make, automake, autoconf, libtool, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20160101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python3, make, automake, autoconf, libtool, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20160101, python3
 BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 
@@ -94,7 +94,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
         --mandir=%{l_prefix}/man \
         --with-libiconv=gnu \
         --with-pcre=system \
-        --with-python=%{l_prefix}/bin/python \
+        --with-python=%{l_prefix}/bin/python3 \
 %if "%{with_threads}" == "yes"
         --with-threads=posix \
 %endif
