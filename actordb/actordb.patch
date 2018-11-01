@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2018-08-04 08:38:27.000000000 +0200
-+++ Makefile	2018-08-04 08:39:56.957845000 +0200
+--- Makefile.orig	2018-11-01 15:07:53.000000000 +0100
++++ Makefile	2018-11-01 15:12:08.590174000 +0100
 @@ -1,5 +1,5 @@
  REPO ?= actordb
 -PKG_REVISION ?= $(shell git describe --tags)
@@ -8,12 +8,14 @@ Index: Makefile
  PKG_BUILD = 1
  BASE_DIR = $(shell pwd)
  ERLANG_BIN = $(shell dirname $(shell which erl))
-@@ -7,17 +7,9 @@
+@@ -7,19 +7,9 @@
  OVERLAY_VARS    ?=
  uname_S := $(shell sh -c 'uname -s 2>/dev/null || echo not')
  
 -ifeq ($(uname_S),Darwin)
 -	SHELLCMD = gcc c_src/cmdshell.c -I/usr/local/opt/readline/include/ /usr/local/opt/readline/lib/libreadline.a -lncurses  -o priv/cmdshell
+-else ifeq ($(shell cat /etc/redhat-release | cut -d' ' -f1),CentOS)
+-	SHELLCMD = gcc c_src/cmdshell.c -lreadline -lncurses  -o priv/cmdshell
 -else
 -	SHELLCMD = gcc c_src/cmdshell.c -static -Wl,-Bdynamic,-lgcc_s,-Bstatic -lreadline -lncurses -ltinfo  -o priv/cmdshell
 -endif
@@ -28,7 +30,7 @@ Index: Makefile
  
  $(if $(ERLANG_BIN),,$(warning "Warning: No Erlang found in your path, this will probably not work"))
  
-@@ -74,7 +66,7 @@
+@@ -76,7 +66,7 @@
  # Last tag: actordb-1.1.0pre1
  # Commits since tag: 27
  # Hash of commit: g1170096
@@ -37,7 +39,7 @@ Index: Makefile
  
  # Split off repo name
  # Changes to 1.0.3 or 1.1.0pre1-27-g1170096 from example above
-@@ -151,7 +143,6 @@
+@@ -153,7 +143,6 @@
  
  
  distdir/$(CLONEDIR)/$(MANIFEST_FILE):
@@ -46,8 +48,8 @@ Index: Makefile
  distdir/$(PKG_ID): distdir/$(CLONEDIR)/$(MANIFEST_FILE)
  		$(call build_clean_dir)
 Index: c_src/cmdshell.c
---- c_src/cmdshell.c.orig	2018-08-04 08:38:27.000000000 +0200
-+++ c_src/cmdshell.c	2018-08-04 08:39:12.207988000 +0200
+--- c_src/cmdshell.c.orig	2018-11-01 15:07:53.000000000 +0100
++++ c_src/cmdshell.c	2018-11-01 15:11:10.662217000 +0100
 @@ -10,9 +10,7 @@
  #endif
  #include <fcntl.h>
