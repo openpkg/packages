@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_bonjour      1.0.1
-%define       V_bonjour_snap 20181005
+%define       V_bonjour_snap 20181102
 
 #   package information
 Name:         bonjour
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_bonjour}
-Release:      20181005
+Release:      20181102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bonjour/bonjour-%{V_bonjour}-%{V_bonjour_snap}.tar.gz
