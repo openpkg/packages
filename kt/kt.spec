@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  12.1.0
-%define       V_dist  20181006
+%define       V_dist  20181102
 
 #   package information
 Name:         kt
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Open Source
-Version:      %{V_opkg}
-Release:      20181006
+Version:      %{V_opkg}.%{V_dist}
+Release:      20181102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kt/kt-%{V_dist}.tar.xz
