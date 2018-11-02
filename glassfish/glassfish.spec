@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 5.1.0rc1
+%define       V_dist 5.1.0-RC1
+
 #   package information
 Name:         glassfish
 Summary:      Java Enterprise Edition Application Server
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      CDDL/GPL
-Version:      5.0
-Release:      20171202
+Version:      %{V_opkg}
+Release:      20181102
 
 #   list of sources
-Source0:      http://download.java.net/glassfish/%{version}/release/glassfish-%{version}.zip
+Source0:      https://repo1.maven.org/maven2/org/glassfish/main/distributions/glassfish/%{V_dist}/glassfish-%{V_dist}.zip
 Source1:      rc.glassfish
 Patch0:       glassfish.patch
 
