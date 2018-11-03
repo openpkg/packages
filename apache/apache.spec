@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.34
-Release:      20180510
+Release:      20181104
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -277,7 +277,7 @@ BuildPreReq:  autoconf
     #   adjust GNU libtool configuration for apxs(1) runtime
     %{l_shtool} install -c -m 755 \
         -e 's;^build_libtool_libs=no;build_libtool_libs=yes;' \
-        %{l_prefix}/share/apr/build-1/libtool \
+        %{l_prefix}/share/apr/build/libtool \
         $RPM_BUILD_ROOT%{l_prefix}/share/apache/build/libtool
 
     #   install shell environment script
