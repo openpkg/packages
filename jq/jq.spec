@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      1.5
-Release:      20150816
+Version:      1.6
+Release:      20181103
 
 #   list of sources
 Source0:      https://github.com/stedolan/jq/releases/download/jq-%{version}/jq-%{version}.tar.gz
@@ -67,7 +67,6 @@ PreReq:       onig
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --disable-shared
-    cp -p jq.1 jq.1.prebuilt
     %{l_make} %{l_mflags -O}
 
 %install
