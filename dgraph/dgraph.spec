@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_dgraph_base  1.0.9
-%define       V_dgraph_snap  20181030
+%define       V_dgraph_snap  20181103
 
 #   package information
 Name:         dgraph
@@ -34,9 +34,9 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      AGPL
+License:      Apache
 Version:      %{V_dgraph_base}.%{V_dgraph_snap}
-Release:      20181030
+Release:      20181103
 
 #   package options
 %option       with_zero    yes
