@@ -45,7 +45,7 @@
 %define       V_hyperframe    5.1.0
 %define       V_h2            3.0.1
 %define       V_hyperlink     18.0.0
-%define       V_urllib3       1.24
+%define       V_urllib3       1.24.1
 
 #   package information
 Name:         python-net
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181020
+Release:      20181104
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
