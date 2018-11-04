@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20181017
+Release:      20181104
 
 #   list of sources
 Source0:      https://github.com/uclouvain/openjpeg/archive/version.%{V_dist}.tar.gz
+Patch0:       openjpeg.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, cmake
@@ -61,6 +62,7 @@ PreReq:       zlib, png, jpeg, lcms
 
 %prep
     %setup -q -n openjpeg-version.%{V_dist}
+    %patch -p0
 
 %build
     DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
@@ -82,7 +84,7 @@ PreReq:       zlib, png, jpeg, lcms
         -DPNG_LIBRARY="%{l_prefix}/lib/libpng.a" \
         -DPNG_INCLUDE_DIR="%{l_prefix}/include" \
         -DTIFF_LIBRARY="%{l_prefix}/lib/libtiff.a" \
-        -DTIFF_INCLUDE_DIR="%{l_prefix}/include" \
+        -DTIFF_INCLUDE_DIR="%{l_prefix}/include/tiff" \
         -DLCMS2_LIBRARY="%{l_prefix}/lib/liblcms2.a" \
         -DLCMS2_INCLUDE_DIR="%{l_prefix}/include" \
         .
