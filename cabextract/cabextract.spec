@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      GPL
-Version:      1.8
-Release:      20181022
+Version:      1.9
+Release:      20181107
 
 #   list of sources
 Source0:      http://www.cabextract.org.uk/cabextract-%{version}.tar.gz
