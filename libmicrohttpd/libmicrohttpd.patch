@@ -1,13 +1,13 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2016-09-03 10:11:46.579425000 +0200
-+++ src/Makefile.in	2016-09-03 10:13:44.739496324 +0200
-@@ -338,8 +338,7 @@
+--- src/Makefile.in.orig	2018-11-07 07:29:41.069874000 +0100
++++ src/Makefile.in	2018-11-07 07:30:25.670451000 +0100
+@@ -391,8 +391,7 @@
  # This Makefile.am is in the public domain
  @HAVE_CURL_TRUE@curltests = testcurl
  @HAVE_CURL_TRUE@@HAVE_SOCAT_TRUE@@HAVE_ZZUF_TRUE@zzuftests = testzzuf
 -SUBDIRS = include microhttpd $(curltests) $(zzuftests) . \
--	$(am__append_1)
-+SUBDIRS = include microhttpd .
+-	$(am__append_1) $(am__append_2)
++SUBDIRS = include microhttpd
  EXTRA_DIST = \
   datadir/cert-and-key.pem \
   datadir/cert-and-key-for-wireshark.pem 
