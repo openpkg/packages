@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_seaweedfs_base  1.02
+%define       V_seaweedfs_base  1.03
 %define       V_seaweedfs_snap  20181108
 
 #   package information
