@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.2.4
-Release:      20180707
+Version:      1.3.0
+Release:      20181109
 
 #   list of sources
 Source0:      https://github.com/pramsey/pgsql-http/archive/v%{version}.tar.gz
