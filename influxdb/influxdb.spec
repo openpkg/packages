@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_influxdb_base  1.7.0
-%define       V_influxdb_snap  20181102
+%define       V_influxdb_snap  20181109
 
 #   package information
 Name:         influxdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_base}.%{V_influxdb_snap}
-Release:      20181102
+Release:      20181109
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-%{V_influxdb_snap}.tar.xz
