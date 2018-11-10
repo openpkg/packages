@@ -37,11 +37,10 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20181110
+Release:      20181111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
-Source1:      docker-compose.sh
 Patch0:       docker.patch
 
 #   build information
@@ -96,12 +95,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/github.com/docker/cli/docker \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
-
-    #   install utility
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e 's;@l_bash@;%{l_bash};g' \
-        %{SOURCE docker-compose.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/docker-compose
 
     #   install manpages
     %{l_shtool} install -c -m 644 \
