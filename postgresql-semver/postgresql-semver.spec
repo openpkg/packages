@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      0.20.2
-Release:      20181021
+Version:      0.20.3
+Release:      20181111
 
 #   list of sources
 Source0:      https://github.com/theory/pg-semver/archive/v%{version}.tar.gz
