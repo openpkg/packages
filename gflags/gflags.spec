@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      2.2.1
-Release:      20170711
+Version:      2.2.2
+Release:      20181112
 
 #   list of sources
 Source0:      https://github.com/gflags/gflags/archive/v%{version}.tar.gz
