@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.07.1
-Release:      20171110
+Release:      20181115
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
@@ -66,6 +66,7 @@ PreReq:       readline, ncurses
     CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lncurses" \
     MAKEINFO=true \
     ./configure \
         --prefix=%{l_prefix} \
