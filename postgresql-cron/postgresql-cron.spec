@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.1.2
-Release:      20180922
+Version:      1.1.3
+Release:      20181116
 
 #   list of sources
 Source0:      https://github.com/citusdata/pg_cron/archive/v%{version}.tar.gz
