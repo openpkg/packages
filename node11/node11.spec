@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       11.1.0
-%define       V_dist       11.1.0
+%define       V_opkg       11.2.0
+%define       V_dist       11.2.0
 
 #   package information
 Name:         node11
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20181102
+Release:      20181116
 
 #   package options
 %option       with_icu   yes
@@ -63,7 +63,7 @@ Provides:     node = %{version}
 %description
     Node.js (V11) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 7.0.276.32.
+    on Google V8 JavaScript virtual machine version 7.0.276.38.
 
 %track
     prog node11 = {
