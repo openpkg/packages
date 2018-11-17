@@ -1,12 +1,16 @@
 Index: cmake/OpenCVCompilerOptions.cmake
---- cmake/OpenCVCompilerOptions.cmake.orig	2018-07-04 13:05:47.000000000 +0200
-+++ cmake/OpenCVCompilerOptions.cmake	2018-07-04 20:56:03.526184000 +0200
-@@ -85,24 +85,6 @@
+--- cmake/OpenCVCompilerOptions.cmake.orig	2018-11-17 11:22:17.000000000 +0100
++++ cmake/OpenCVCompilerOptions.cmake	2018-11-17 20:45:46.262950000 +0100
+@@ -85,43 +85,12 @@
  
  if(CV_GCC OR CV_CLANG)
    # High level of warnings.
 -  add_extra_compiler_option(-W)
--  add_extra_compiler_option(-Wall)
+-  if (NOT MSVC)
+-    # clang-cl interprets -Wall as MSVC would: -Weverything, which is more than
+-    # we want.
+-    add_extra_compiler_option(-Wall)
+-  endif()
 -  add_extra_compiler_option(-Werror=return-type)
 -  add_extra_compiler_option(-Werror=non-virtual-dtor)
 -  add_extra_compiler_option(-Werror=address)
@@ -23,10 +27,17 @@ Index: cmake/OpenCVCompilerOptions.cmake
 -  add_extra_compiler_option(-Wsign-promo)
 -  add_extra_compiler_option(-Wuninitialized)
 -  add_extra_compiler_option(-Winit-self)
-   if(HAVE_CXX11)
-     if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT ENABLE_PRECOMPILED_HEADERS)
-       add_extra_compiler_option(-Wsuggest-override)
-@@ -117,7 +99,6 @@
+-  if(HAVE_CXX11)
+-    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT ENABLE_PRECOMPILED_HEADERS)
+-      add_extra_compiler_option(-Wsuggest-override)
+-    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+-      add_extra_compiler_option(-Winconsistent-missing-override)
+-    endif()
+-  endif()
+-
+   if(ENABLE_NOISY_WARNINGS)
+     add_extra_compiler_option(-Wcast-align)
+     add_extra_compiler_option(-Wstrict-aliasing=2)
    else()
      add_extra_compiler_option(-Wno-narrowing)
      add_extra_compiler_option(-Wno-delete-non-virtual-dtor)
@@ -35,8 +46,8 @@ Index: cmake/OpenCVCompilerOptions.cmake
      if(NOT OPENCV_SKIP_IMPLICIT_FALLTHROUGH
          AND NOT " ${CMAKE_CXX_FLAGS} ${OPENCV_EXTRA_FLAGS} ${OPENCV_EXTRA_CXX_FLAGS}" MATCHES "implicit-fallthrough"
 Index: modules/core/src/utils/filesystem.cpp
---- modules/core/src/utils/filesystem.cpp.orig	2018-07-04 20:50:14.254953000 +0200
-+++ modules/core/src/utils/filesystem.cpp	2018-07-04 20:57:15.022796000 +0200
+--- modules/core/src/utils/filesystem.cpp.orig	2018-11-17 11:22:17.000000000 +0100
++++ modules/core/src/utils/filesystem.cpp	2018-11-17 20:44:47.076508000 +0100
 @@ -34,7 +34,7 @@
  #include <errno.h>
  #include <io.h>
@@ -46,16 +57,16 @@ Index: modules/core/src/utils/filesystem.cpp
  #include <sys/types.h>
  #include <sys/stat.h>
  #include <fcntl.h>
-@@ -161,7 +161,7 @@
-     sz = GetCurrentDirectoryA((DWORD)buf.size(), (char*)buf);
-     return cv::String((char*)buf, (size_t)sz);
+@@ -178,7 +178,7 @@
+     sz = GetCurrentDirectoryA((DWORD)buf.size(), buf.data());
+     return cv::String(buf.data(), (size_t)sz);
  #endif
 -#elif defined __linux__ || defined __APPLE__ || defined __HAIKU__
 +#elif defined __linux__ || defined __APPLE__ || defined __HAIKU__ || defined __FreeBSD__
      for(;;)
      {
-         char* p = ::getcwd((char*)buf, buf.size());
-@@ -195,7 +195,7 @@
+         char* p = ::getcwd(buf.data(), buf.size());
+@@ -212,7 +212,7 @@
  #else
      int result = _mkdir(path.c_str());
  #endif
@@ -64,7 +75,7 @@ Index: modules/core/src/utils/filesystem.cpp
      int result = mkdir(path.c_str(), 0777);
  #else
      int result = -1;
-@@ -310,7 +310,7 @@
+@@ -327,7 +327,7 @@
      Impl& operator=(const Impl&); // disabled
  };
  
@@ -74,8 +85,8 @@ Index: modules/core/src/utils/filesystem.cpp
  struct FileLock::Impl
  {
 Index: modules/dnn/src/torch/THGeneral.cpp
---- modules/dnn/src/torch/THGeneral.cpp.orig	2018-07-04 13:05:47.000000000 +0200
-+++ modules/dnn/src/torch/THGeneral.cpp	2018-07-04 20:50:14.255169000 +0200
+--- modules/dnn/src/torch/THGeneral.cpp.orig	2018-11-17 11:22:17.000000000 +0100
++++ modules/dnn/src/torch/THGeneral.cpp	2018-11-17 20:44:47.076690000 +0100
 @@ -2,7 +2,7 @@
  
  #if defined(TH_DISABLE_HEAP_TRACKING)
