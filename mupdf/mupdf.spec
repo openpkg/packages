@@ -49,9 +49,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
      fidelity in reproducing the look of a printed page on screen. MuPDF
      is also small, fast, and yet complete. It supports PDF 1.7 with
      transparency, encryption, hyperlinks, annotations, searching and
-     more. It also reads XPS and OpenXPS documents. MuPDF is written
-     modularly, so features can be added on by integrators if they so
-     desire.
+     more. It also reads XPS and OpenXPS documents. The command line
+     tools allow you to annotate, edit, and convert documents to other
+     formats such as HTML, SVG, PDF, and CBZ. You can also write scripts
+     to manipulate documents using Javascript.
 
 %track
     prog mupdf = {
