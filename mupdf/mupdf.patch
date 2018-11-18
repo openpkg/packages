@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2016-04-21 13:14:32.000000000 +0200
-+++ Makefile	2016-05-16 09:40:42.571476454 +0200
-@@ -340,8 +340,8 @@
+--- Makefile.orig	2018-10-04 11:19:28.000000000 +0200
++++ Makefile	2018-11-18 10:01:58.062999000 +0100
+@@ -326,8 +326,8 @@
  bindir ?= $(prefix)/bin
  libdir ?= $(prefix)/lib
  incdir ?= $(prefix)/include
@@ -11,16 +11,4 @@ Index: Makefile
 +docdir ?= $(prefix)/share/mupdf
  
  third: $(THIRD_LIB)
- extra: $(CURL_LIB) $(GLFW_LIB)
-Index: Makerules
---- Makerules.orig	2016-04-21 13:14:32.000000000 +0200
-+++ Makerules	2016-05-16 09:41:11.911428110 +0200
-@@ -7,7 +7,7 @@
- 
- HAVE_LIBDL ?= yes
- 
--CFLAGS += -Wall
-+CFLAGS += 
- 
- ifeq "$(build)" "debug"
- CFLAGS += -pipe -g -DDEBUG
+ extra-libs: $(CURL_LIB) $(GLUT_LIB)
