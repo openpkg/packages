@@ -32,7 +32,7 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           0.83
 %define       V_netaddr       0.7.19
-%define       V_autobahn      18.11.1
+%define       V_autobahn      18.11.2
 %define       V_ipaddress     1.0.22
 %define       V_idna          2.7
 %define       V_wsaccel       0.6.2
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181106
+Release:      20181122
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
