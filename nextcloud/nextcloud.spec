@@ -121,7 +121,7 @@ PreReq:       apache-php::with_openldap = yes
     rm -f "nextcloud/apps/files_texteditor/css/DroidSansMono/Google Android License.txt"
     rm -f "nextcloud/core/skeleton/Documents/Nextcloud Flyer.pdf"
     rm -f "nextcloud/core/skeleton/Nextcloud Community.jpeg"
-    rm -f "nextcloud/apps/support/resources/Why the Nextcloud Subscription?.pdf"
+    rm -f "nextcloud/apps/support/resources/Why the Nextcloud Subscription.pdf"
 
     #   remove empty directories
     rm -rf nextcloud/config nextcloud/data
