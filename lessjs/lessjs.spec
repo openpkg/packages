@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      3.8.1
-Release:      20180808
+Version:      3.9.0
+Release:      20181129
 
 #   list of sources
 Source0:      https://github.com/less/less.js/archive/v%{version}.tar.gz
