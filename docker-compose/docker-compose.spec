@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      1.23.1
-Release:      20181111
+Version:      1.23.2
+Release:      20181129
 
 #   list of sources
 Source0:      docker-compose.bash
