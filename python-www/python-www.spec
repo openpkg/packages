@@ -32,7 +32,7 @@
 %define       V_requests      2.20.1
 %define       V_werkzeug      0.14
 %define       V_tornado       4.5.1
-%define       V_bottle        0.12.14
+%define       V_bottle        0.12.15
 
 #   package information
 Name:         python-www
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181129
+Release:      20181201
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
