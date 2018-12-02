@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181201
+Release:      20181202
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdftilecut/pdftilecut-%{V_dist}.tar.xz
@@ -54,12 +54,12 @@ PreReq:       qpdf
     home printers) and tile cropping. It is based on QPDF.
 
 %track
-    prog dep:release = {
+    prog pdftilecut:release = {
         version   = %{V_opkg}
         url       = https://github.com/oxplot/pdftilecut/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog dep:snapshot = {
+    prog pdftilecut:snapshot = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/pdftilecut/
         regex     = pdftilecut-(__VER__)\.tar\.xz
