@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20180901
-%define       V_dist  20180901
+%define       V_opkg  20181202
+%define       V_dist  20181202
 
 #   package information
 Name:         vndr
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20180901
+Release:      20181202
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vndr/vndr-%{V_dist}.tar.xz
