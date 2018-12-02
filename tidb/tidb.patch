@@ -1,9 +1,18 @@
 Index: src/github.com/pingcap/tidb/Makefile
---- src/github.com/pingcap/tidb/Makefile.orig	2018-09-01 16:27:09.000000000 +0200
-+++ src/github.com/pingcap/tidb/Makefile	2018-09-01 16:32:28.132432000 +0200
+--- src/github.com/pingcap/tidb/Makefile.orig	2018-12-02 09:39:06.000000000 +0100
++++ src/github.com/pingcap/tidb/Makefile	2018-12-02 09:48:29.976731000 +0100
+@@ -11,7 +11,7 @@
+ path_to_add := $(addsuffix /bin,$(subst :,/bin:,$(GOPATH)))
+ export PATH := $(path_to_add):$(PATH)
+ 
+-GO        := GO111MODULE=on go
++GO        := go
+ GOBUILD   := CGO_ENABLED=0 $(GO) build $(BUILD_FLAG)
+ GOTEST    := CGO_ENABLED=1 $(GO) test -p 3
+ OVERALLS  := CGO_ENABLED=1 overalls
 @@ -30,8 +30,8 @@
  
- LDFLAGS += -X "github.com/pingcap/tidb/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
+ LDFLAGS += -X "github.com/pingcap/parser/mysql.TiDBReleaseVersion=$(shell git describe --tags --dirty)"
  LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBBuildTS=$(shell date -u '+%Y-%m-%d %I:%M:%S')"
 -LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitHash=$(shell git rev-parse HEAD)"
 -LDFLAGS += -X "github.com/pingcap/tidb/util/printer.TiDBGitBranch=$(shell git rev-parse --abbrev-ref HEAD)"
@@ -12,15 +21,15 @@ Index: src/github.com/pingcap/tidb/Makefile
  LDFLAGS += -X "github.com/pingcap/tidb/util/printer.GoVersion=$(shell go version)"
  
  TEST_LDFLAGS =  -X "github.com/pingcap/tidb/config.checkBeforeDropLDFlag=1"
-@@ -95,7 +95,6 @@
- 	@gofmt -s -l -w $(FILES) 2>&1 | grep -v "vendor|parser/parser.go" | $(FAIL_ON_STDOUT)
+@@ -74,7 +74,6 @@
+ 	@gofmt -s -l -w $(FILES) 2>&1 | $(FAIL_ON_STDOUT)
  
  goword:
 -	retool do goword $(FILES) 2>&1 | $(FAIL_ON_STDOUT)
  
  check-static:
  	@ # vet and fmt have problems with vendor when ran through metalinter
-@@ -112,12 +111,8 @@
+@@ -91,12 +90,8 @@
  	CGO_ENABLED=0 retool do gosec $$($(PACKAGE_DIRECTORIES))
  
  lint:
@@ -29,15 +38,15 @@ Index: src/github.com/pingcap/tidb/Makefile
  
  vet:
 -	@echo "vet"
--	@go vet -all -shadow $(PACKAGES) 2>&1 | $(FAIL_ON_STDOUT)
+-	$(GO) vet -all -shadow $(PACKAGES) 2>&1 | $(FAIL_ON_STDOUT)
  
  clean:
  	$(GO) clean -i ./...
-@@ -135,41 +130,12 @@
+@@ -109,41 +104,12 @@
  	@cd cmd/explaintest && ./run-tests.sh -s ../../bin/tidb-server
  
- gotest: parserlib
--	go get github.com/etcd-io/gofail
+ gotest:
+-	$(GO) get github.com/etcd-io/gofail
 -	@$(GOFAIL_ENABLE)
 -ifeq ("$(TRAVIS_COVERAGE)", "1")
 -	@echo "Running in TRAVIS_COVERAGE mode."
@@ -53,25 +62,25 @@ Index: src/github.com/pingcap/tidb/Makefile
 -endif
 -	@$(GOFAIL_DISABLE)
  
- race: parserlib
--	go get github.com/etcd-io/gofail
+ race:
+-	$(GO) get github.com/etcd-io/gofail
 -	@$(GOFAIL_ENABLE)
 -	@export log_level=debug; \
 -	$(GOTEST) -timeout 20m -race $(PACKAGES) || { $(GOFAIL_DISABLE); exit 1; }
 -	@$(GOFAIL_DISABLE)
  
- leak: parserlib
--	go get github.com/etcd-io/gofail
+ leak:
+-	$(GO) get github.com/etcd-io/gofail
 -	@$(GOFAIL_ENABLE)
 -	@export log_level=debug; \
 -	$(GOTEST) -tags leak $(PACKAGES) || { $(GOFAIL_DISABLE); exit 1; }
 -	@$(GOFAIL_DISABLE)
  
- tikv_integration_test: parserlib
--	go get github.com/etcd-io/gofail
+ tikv_integration_test:
+-	$(GO) get github.com/etcd-io/gofail
 -	@$(GOFAIL_ENABLE)
 -	$(GOTEST) ./store/tikv/. -with-tikv=true || { $(GOFAIL_DISABLE); exit 1; }
 -	@$(GOFAIL_DISABLE)
  
- RACE_FLAG = 
+ RACE_FLAG =
  ifeq ("$(WITH_RACE)", "1")
