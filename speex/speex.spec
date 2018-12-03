@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_dist 1.2rc3
-%define       V_opkg 1.2rc3
+%define       V_opkg          1.2.0
+%define       V_dist_speex    1.2.0
+%define       V_dist_speexdsp 1.2rc3
 
 #   package information
 Name:         speex
@@ -36,10 +37,11 @@ Class:        BASE
 Group:        Audio
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20160130
+Release:      20181203
 
 #   list of sources
-Source0:      http://downloads.xiph.org/releases/speex/speexdsp-%{V_dist}.tar.gz
+Source0:      http://downloads.xiph.org/releases/speex/speex-%{V_dist_speex}.tar.gz
+Source1:      http://downloads.xiph.org/releases/speex/speexdsp-%{V_dist_speexdsp}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -54,27 +56,51 @@ PreReq:       OpenPKG, openpkg >= 20160101
     features that are not present in most other codecs.
 
 %track
-    prog speex = {
-        version   = %{V_dist}
+    prog speex:speex = {
+        version   = %{V_dist_speex}
+        url       = http://www.speex.org/downloads/
+        regex     = speex-(__VER__)\.tar\.gz
+    }
+    prog speex:speexdsp = {
+        version   = %{V_dist_speexdsp}
         url       = http://www.speex.org/downloads/
         regex     = speexdsp-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n speexdsp-%{V_dist}
+    %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --disable-shared
-    %{l_make} %{l_mflags}
+    (   cd speex-%{V_dist_speex}
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        ./configure \
+            --prefix=%{l_prefix} \
+            --mandir=%{l_prefix}/man \
+            --enable-binaries \
+            --disable-shared
+        %{l_make} %{l_mflags -O}
+    ) || exit $?
+    (   cd speexdsp-%{V_dist_speexdsp}
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        ./configure \
+            --prefix=%{l_prefix} \
+            --mandir=%{l_prefix}/man \
+            --disable-shared
+        %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
-    %{l_make} %{l_mflags} install \
-        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    (   cd speex-%{V_dist_speex}
+        %{l_make} %{l_mflags} install \
+            AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
+    (   cd speexdsp-%{V_dist_speexdsp}
+        %{l_make} %{l_mflags} install \
+            AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
