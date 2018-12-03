@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.9b7
-%define       V_dist  20181111
+%define       V_dist  20181203
 
 #   package information
 Name:         dry
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181112
+Release:      20181203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dry/dry-%{V_dist}.tar.xz
