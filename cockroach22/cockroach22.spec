@@ -1,5 +1,5 @@
 ##
-##  cockroach21.spec -- OpenPKG RPM Package Specification
+##  cockroach22.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.0rc2
-%define       V_dist 2.1.0-rc.2
+%define       V_opkg 2.2.0a20181119
+%define       V_dist 2.2.0-alpha.20181119
 
 #   package information
-Name:         cockroach21
+Name:         cockroach22
 Summary:      Scalable, Distributed, Transactional SQL Database
 URL:          http://www.cockroachlabs.com/
 Vendor:       Spencer Kimball & Peter Mattis
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20181028
+Release:      20181203
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
@@ -48,7 +48,7 @@ Source5:      cockroach-haproxy.cfg
 Source6:      cockroach-gobetween.toml
 Source7:      cockroach-consul.hcl
 Source8:      cockroach.conf
-Patch0:       cockroach21.patch
+Patch0:       cockroach22.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake
@@ -73,7 +73,7 @@ Provides:     cockroachdb = %{version}
     PostgreSQL SQL functionalities.
 
 %track
-    prog cockroach21:snapshot = {
+    prog cockroach22:snapshot = {
         version   = %{V_dist}
         url       = https://www.cockroachlabs.com/docs/releases/
         regex     = cockroach-v2\.1.0-(?:alpha|beta|rc).(\d+)\.src\.tgz
