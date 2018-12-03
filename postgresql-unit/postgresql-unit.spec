@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  7.0
-%define       V_snap  20180928
+%define       V_opkg  7.1
+%define       V_snap  20181203
 
 #   package information
 Name:         postgresql-unit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}.%{V_snap}
-Release:      20180928
+Release:      20181203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql-unit/postgresql-unit-%{V_snap}.tar.xz
@@ -52,7 +52,7 @@ PreReq:       postgresql
 
 %track
     prog postgresql-unit = {
-        version   = %{version}
+        version   = %{V_opkg}
         url       = https://github.com/ChristophBerg/postgresql-unit/releases
         regex     = (\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
