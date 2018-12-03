@@ -24,18 +24,18 @@
 #   package information
 Name:         sealcrypto
 Summary:      Simple Encrypted Arithmetic Library (SEAL)
-URL:          https://sealcrypto.codeplex.com/
+URL:          https://github.com/Microsoft/SEAL
 Vendor:       Microsoft Research
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
-License:      Open Source
-Version:      20180901
-Release:      20180901
+License:      MIT
+Version:      3.1.0
+Release:      20181203
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/sealcrypto/sealcrypto-%{version}.tar.xz
+Source0:      https://github.com/Microsoft/SEAL/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -47,22 +47,23 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog sealcrypto = {
         version   = %{version}
-        url       = http://download.openpkg.org/components/versioned/sealcrypto/
-        regex     = sealcrypto-(__VER__)\.tar\.xz
+        url       = https://github.com/Microsoft/SEAL/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n sealcrypto
+    %setup -q -n SEAL-%{version}
 
 %build
-    cd SEAL
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix}
+    cd src
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        .
     %{l_make} %{l_mflags -O}
 
 %install
@@ -70,11 +71,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/include/seal/util \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 644 \
-        SEAL/*.h $RPM_BUILD_ROOT%{l_prefix}/include/seal/
+        src/seal/*.h $RPM_BUILD_ROOT%{l_prefix}/include/seal/
     %{l_shtool} install -c -m 644 \
-        SEAL/util/*.h $RPM_BUILD_ROOT%{l_prefix}/include/seal/util/
+        src/seal/util/*.h $RPM_BUILD_ROOT%{l_prefix}/include/seal/util/
     %{l_shtool} install -c -m 644 \
-        bin/libseal.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+        lib/libseal.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
