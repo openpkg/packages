@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_canvas      2.1.0
-%define       V_canvas_snap 20181117
+%define       V_canvas      2.2.0
+%define       V_canvas_snap 20181204
 
 #   package information
 Name:         node-canvas
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_canvas}
-Release:      20181117
+Release:      20181204
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-canvas/node-canvas-%{V_canvas}-%{V_canvas_snap}.tar.xz
