@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_major 2.2
-%define       V_minor 14
+%define       V_major 2.7
+%define       V_minor 0
 
 #   package information
 Name:         jabberd
 Summary:      Jabber Instant Messaging Daemon
-URL:          http://jabberd2.xiaoka.com/
+URL:          http://jabberd2.org/
 Vendor:       Jabber Software Foundation
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        InstantMessaging
 License:      JOSL/GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20110602
+Release:      20181204
 
 #   package options
 %option       with_sqlite no
@@ -45,7 +45,7 @@ Release:      20110602
 %option       with_pam    no
 
 #   list of sources
-Source0:      http://codex.xiaoka.com/pub/jabberd2/releases/jabberd-%{version}.tar.gz
+Source0:      https://github.com/jabberd2/jabberd2/releases/download/jabberd-%{version}/jabberd-%{version}.tar.xz
 Source1:      rc.jabberd
 Patch0:       jabberd.patch
 
@@ -81,7 +81,7 @@ PreReq:       PAM
 %track
     prog jabberd = {
         version   = %{version}
-        url       = http://codex.xiaoka.com/pub/jabberd2/releases/
+        url       = https://github.com/jabberd2/jabberd2/releases
         regex     = jabberd-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
