@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20181203
+Release:      20181204
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
@@ -76,7 +76,7 @@ Provides:     cockroachdb = %{version}
     prog cockroach22:snapshot = {
         version   = %{V_dist}
         url       = https://www.cockroachlabs.com/docs/releases/
-        regex     = cockroach-v2\.1.0-(?:alpha|beta|rc).(\d+)\.src\.tgz
+        regex     = cockroach-v(2\.2.0-(?:alpha|beta|rc).\d+)\.src\.tgz
     }
 
 %prep
