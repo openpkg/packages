@@ -43,7 +43,7 @@
 %define       V_plugin_youtube             12.2
 %define       V_plugin_youtubeadvanced     5.5
 %define       V_plugin_woocommerce         3.5.2
-%define       V_plugin_buddypress          4.0.0
+%define       V_plugin_buddypress          4.1.0
 %define       V_plugin_bbpress             2.5.14
 %define       V_plugin_jetpack             6.8
 %define       V_plugin_jetpackmarkdown     3.9.6
