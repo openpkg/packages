@@ -1,6 +1,6 @@
 Index: requirements-min.txt
---- requirements-min.txt.orig	2018-10-20 22:50:45.435469000 +0200
-+++ requirements-min.txt	2018-10-20 22:52:07.149535000 +0200
+--- requirements-min.txt.orig	2018-12-05 16:34:23.000000000 +0100
++++ requirements-min.txt	2018-12-05 16:45:04.477887000 +0100
 @@ -24,7 +24,6 @@
  pyqrcode>=1.2.1
  pytrie>=0.3
@@ -10,14 +10,14 @@ Index: requirements-min.txt
  setproctitle>=1.1.10
  setuptools>=36.0.1
 Index: requirements.txt
---- requirements.txt.orig	2018-10-20 22:50:45.436783000 +0200
-+++ requirements.txt	2018-10-20 22:51:54.903667000 +0200
-@@ -215,8 +215,6 @@
- requests==2.20.0 \
-     --hash=sha256:99dcfdaaeb17caf6e526f32b6a7b780461512ab3f1d992187801694cba42770c \
-     --hash=sha256:a84b8c9ab6239b578f22d1c21d51b696dcfe004032bb80ea832398d6909d7279
+--- requirements.txt.orig	2018-12-05 16:45:04.478096000 +0100
++++ requirements.txt	2018-12-05 16:45:19.239357000 +0100
+@@ -242,8 +242,6 @@
+ requests==2.20.1 \
+     --hash=sha256:65b3a120e4329e33c9889db89c80976c5272f56ea92d3e74da8a463992e3ff54 \
+     --hash=sha256:ea881206e59f41dbd0bd445437d792e43906703fff75ca8ff43ccdb11f33f263
 -sdnotify==0.3.2 \
 -    --hash=sha256:73977fc746b36cc41184dd43c3fe81323e7b8b06c2bb0826c4f59a20c56bb9f1
- service_identity==17.0.0 \
-     --hash=sha256:0e76f3c042cc0f5c7e6da002cf646f59dc4023962d1d1166343ce53bdad39e17 \
-     --hash=sha256:4001fbb3da19e0df22c47a06d29681a398473af4aa9d745eca525b3b2c2302ab
+ service_identity==18.1.0 \
+     --hash=sha256:001c0707759cb3de7e49c078a7c0c9cd12594161d3bf06b9c254fdcb1a60dc36 \
+     --hash=sha256:0858a54aabc5b459d1aafa8a518ed2081a285087f349fe3e55197989232e2e2d
