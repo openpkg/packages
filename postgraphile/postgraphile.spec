@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_postgraphile      4.0.1
-%define       V_postgraphile_dist 4.0.1
-%define       V_postgraphile_snap 20181008
+%define       V_postgraphile      4.1.0
+%define       V_postgraphile_dist 4.1.0
+%define       V_postgraphile_snap 20181207
 
 #   package information
 Name:         postgraphile
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_postgraphile}
-Release:      20181008
+Release:      20181207
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgraphile/postgraphile-%{V_postgraphile_dist}-%{V_postgraphile_snap}.tar.xz
