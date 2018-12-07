@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      7.3.0
-Release:      20181206
+Release:      20181207
 
 #   package options
 %option       with_cgi                  no
@@ -156,6 +156,10 @@ PreReq:       db
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
+%endif
+%if "%{with_zip}" == "yes"
+BuildPreReq:  libzip, pkgconfig
+PreReq:       libzip
 %endif
 %if "%{with_bzip2}" == "yes"
 BuildPreReq:  bzip2
@@ -322,6 +326,9 @@ PreReq:       gmp
 %if "%{with_oci8}" == "yes"
     ORACLE_HOME="`%{l_rc} --query oracle_home`"
     export ORACLE_HOME
+%endif
+%if "%{with_zip}" == "yes"
+    libs="$libs `pkg-config libzip --libs`"
 %endif
     CC="%{l_cc}" \
     CFLAGS="$cflags" \
@@ -530,6 +537,8 @@ PreReq:       gmp
 %endif
 %if "%{with_zip}" == "yes"
         --enable-zip \
+%else
+        --disable-zip \
 %endif
 %if "%{with_opcache}" == "yes"
         --enable-opcache \
