@@ -132,8 +132,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apache
 PreReq:       apache
-BuildPreReq:  pcre
-PreReq:       pcre
+BuildPreReq:  pcre2
+PreReq:       pcre2
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
