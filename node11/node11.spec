@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       11.3.0
-%define       V_dist       11.3.0
+%define       V_opkg       11.4.0
+%define       V_dist       11.4.0
 
 #   package information
 Name:         node11
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20181128
+Release:      20181207
 
 #   package options
 %option       with_icu   yes
@@ -50,8 +50,8 @@ Patch0:       node11.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl11, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
-PreReq:       openssl11, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
+BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
+PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -112,10 +112,6 @@ Provides:     node = %{version}
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
         --shared-zlib-libname="z" \
-        --shared-http-parser \
-        --shared-http-parser-includes=%{l_prefix}/include \
-        --shared-http-parser-libpath=%{l_prefix}/lib \
-        --shared-http-parser-libname="http_parser" \
         --shared-cares \
         --shared-cares-includes=%{l_prefix}/include \
         --shared-cares-libpath=%{l_prefix}/lib \
