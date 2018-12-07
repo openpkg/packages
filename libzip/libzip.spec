@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      1.5.1
-Release:      20180428
+Release:      20181207
 
 #   list of sources
 Source0:      http://libzip.org/download/libzip-%{version}.tar.xz
@@ -40,8 +40,8 @@ Source0:      http://libzip.org/download/libzip-%{version}.tar.xz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  zlib, bzip2
+PreReq:       zlib, bzip2
 
 %description
     LibZIP is a C library for reading, creating, and modifying ZIP
@@ -68,7 +68,6 @@ PreReq:       zlib
         -DCMAKE_C_COMPILER="%{l_cc}" \
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
-        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DBUILD_SHARED_LIBS=OFF \
         ..
     %{l_make} %{l_mflags -O}
