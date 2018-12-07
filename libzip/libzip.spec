@@ -69,6 +69,8 @@ PreReq:       zlib, bzip2
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DBUILD_SHARED_LIBS=OFF \
+        -DENABLE_GNUTLS=OFF \
+        -DENABLE_OPENSSL=OFF \
         ..
     %{l_make} %{l_mflags -O}
 
