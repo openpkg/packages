@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      0.71.0
-Release:      20181031
+Version:      0.72.0
+Release:      20181208
 
 #   package options
 %option       with_svg  no
@@ -78,15 +78,15 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl,
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags cairo .}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags cairo .} -Wno-cast-function-type" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags cairo .}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags cairo .} -Wno-cast-function-type" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DBUILD_SHARED_LIBS=off \
         -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include" \
         -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
         ..
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     (   cd build
