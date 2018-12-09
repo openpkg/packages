@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.4.1
-%define       V_dist  20181203
+%define       V_opkg  0.5.0
+%define       V_dist  20181209
 
 #   package information
 Name:         dive
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181203
+Release:      20181209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dive/dive-%{V_dist}.tar.xz
