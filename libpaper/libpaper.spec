@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.1.24
-%define       V_dist  1.1.24+nmu4
+%define       V_opkg  1.1.25
+%define       V_dist  1.1.25
 
 #   package information
 Name:         libpaper
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20141210
+Release:      20181210
 
 #   list of sources
 Source0:      http://ftp.de.debian.org/debian/pool/main/libp/libpaper/libpaper_%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, libtool, automake
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -61,6 +61,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %setup -q -n libpaper-%{V_dist}
 
 %build
+    aclocal
+    libtoolize
+    autoconf
+    autoheader
+    automake --add-missing
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
