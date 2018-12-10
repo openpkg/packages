@@ -27,7 +27,7 @@
 %define       V_setproctitle   1.1.10
 %define       V_cffi           1.11.5
 %define       V_funcsigs       1.0.2
-%define       V_six            1.11.0
+%define       V_six            1.12.0
 %define       V_shutilwhich    1.1.0
 %define       V_watchdog       0.9.0
 %define       V_pathtools      0.1.2
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181030
+Release:      20181210
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
