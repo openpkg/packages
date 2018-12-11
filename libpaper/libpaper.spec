@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.1.25
-%define       V_dist  1.1.25
+%define       V_opkg  1.1.26
+%define       V_dist  1.1.26
 
 #   package information
 Name:         libpaper
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20181210
+Release:      20181212
 
 #   list of sources
 Source0:      http://ftp.de.debian.org/debian/pool/main/libp/libpaper/libpaper_%{V_dist}.tar.gz
