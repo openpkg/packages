@@ -59,9 +59,9 @@
 %define       V_plugin_metaslider          3.10.3
 %define       V_plugin_wpseo               9.2.1
 %define       V_plugin_wpsso               4.17.3.1
-%define       V_plugin_contactform7        5.0.5
+%define       V_plugin_contactform7        5.1
 %define       V_plugin_yarpp               4.4
-%define       V_plugin_gdpr_core           2.0.8
+%define       V_plugin_gdpr_core           2.1.0
 
 #   package information
 Name:         wordpress-plugins
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20181210
+Release:      20181212
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
