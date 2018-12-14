@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.13.3
-%define       V_dist  9.13.3
+%define       V_opkg  9.13.5
+%define       V_dist  9.13.5
 
 #   package information
 Name:         bind
@@ -36,11 +36,10 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20181003
+Release:      20181214
 
 #   package options
-%option       with_dnssec    yes
-%option       with_threads   no
+%option       with_dnssec    no
 %option       with_pgsql     no
 %option       with_mysql     no
 %option       with_odbc      no
@@ -132,13 +131,9 @@ Conflicts:    powerdns
         --localstatedir=%{l_prefix}/var/bind \
 %if "%{with_dnssec}" == "yes"
         --with-openssl=%{l_prefix} \
+        --with-python=%{l_prefix}/bin/python \
 %else
-        --without-openssl \
-%endif
-%if "%{with_threads}" == "yes"
-        --enable-threads \
-%else
-        --disable-threads \
+        --without-python \
 %endif
 %if "%{with_pgsql}" == "yes"
         --with-dlz-postgres=%{l_prefix} \
@@ -164,6 +159,7 @@ Conflicts:    powerdns
         --without-readline \
 %endif
         --disable-libbind \
+        --disable-backtrace \
         --without-libxml2 \
         --without-gssapi \
         --with-libtool \

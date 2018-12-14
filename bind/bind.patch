@@ -1,19 +1,19 @@
 Index: bin/Makefile.in
---- bin/Makefile.in.orig	2018-09-06 02:15:26.000000000 +0200
-+++ bin/Makefile.in	2018-09-20 07:37:09.832468000 +0200
+--- bin/Makefile.in.orig	2018-12-14 00:59:38.611436000 +0100
++++ bin/Makefile.in	2018-12-14 01:01:24.777848000 +0100
 @@ -12,7 +12,7 @@
  top_srcdir =	@top_srcdir@
  
  SUBDIRS =	named rndc dig delv dnssec tools nsupdate check confgen \
--		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@ tests
-+		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@
+-		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@ plugins tests
++		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@ plugins
  TARGETS =
  
  @BIND9_MAKE_RULES@
 Index: bin/named/main.c
---- bin/named/main.c.orig	2018-09-06 02:15:26.000000000 +0200
-+++ bin/named/main.c	2018-09-20 07:38:17.262826000 +0200
-@@ -1044,24 +1044,6 @@
+--- bin/named/main.c.orig	2018-12-07 19:44:21.000000000 +0100
++++ bin/named/main.c	2018-12-14 00:59:38.611751000 +0100
+@@ -1041,24 +1041,6 @@
  		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
  		      "linked to zlib version: %s", zlibVersion());
  #endif
@@ -39,9 +39,9 @@ Index: bin/named/main.c
  	dump_symboltable();
  
 Index: bin/named/unix/os.c
---- bin/named/unix/os.c.orig	2018-09-06 02:15:26.000000000 +0200
-+++ bin/named/unix/os.c	2018-09-20 07:37:14.711153000 +0200
-@@ -217,6 +217,13 @@
+--- bin/named/unix/os.c.orig	2018-12-07 19:44:21.000000000 +0100
++++ bin/named/unix/os.c	2018-12-14 00:59:38.611932000 +0100
+@@ -162,6 +162,13 @@
  	SET_CAP(CAP_SETGID);
  
  	/*
@@ -56,8 +56,8 @@ Index: bin/named/unix/os.c
  	 * owned by a non-root user and non-world-readable on startup.
  	 */
 Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2018-09-06 02:15:26.000000000 +0200
-+++ bin/rndc/rndc.c	2018-09-20 07:37:14.711402000 +0200
+--- bin/rndc/rndc.c.orig	2018-12-07 19:44:21.000000000 +0100
++++ bin/rndc/rndc.c	2018-12-14 00:59:38.612126000 +0100
 @@ -582,9 +582,11 @@
  			      admin_conffile, admin_keyfile);
  		key_only = true;
