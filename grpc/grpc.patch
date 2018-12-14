@@ -1,10 +1,10 @@
 Index: Makefile
---- Makefile.orig	2018-08-02 08:00:03.000000000 +0200
-+++ Makefile	2018-08-04 13:48:54.122711000 +0200
-@@ -352,9 +352,9 @@
- ifeq ($(SYSTEM),Darwin)
+--- Makefile.orig	2018-12-13 00:49:38.000000000 +0100
++++ Makefile	2018-12-14 01:00:27.569455000 +0100
+@@ -353,9 +353,9 @@
  CXXFLAGS += -stdlib=libc++
  endif
+ CXXFLAGS += -Wnon-virtual-dtor
 -CPPFLAGS += -g -Wall -Wextra -Werror -Wno-long-long -Wno-unused-parameter -DOSATOMIC_USE_INLINED=1 -Wno-deprecated-declarations -Ithird_party/nanopb -DPB_FIELD_32BIT
 +CPPFLAGS += -Wno-long-long -Wno-unused-parameter -DOSATOMIC_USE_INLINED=1 -Wno-deprecated-declarations -Ithird_party/nanopb -DPB_FIELD_32BIT
  COREFLAGS += -fno-rtti -fno-exceptions
@@ -13,7 +13,7 @@ Index: Makefile
  
  CPPFLAGS += $(CPPFLAGS_$(CONFIG))
  CFLAGS += $(CFLAGS_$(CONFIG))
-@@ -863,7 +863,7 @@
+@@ -873,7 +873,7 @@
  .SECONDARY = %.pb.h %.pb.cc
  
  ifeq ($(DEP_MISSING),)
@@ -22,7 +22,7 @@ Index: Makefile
  dep_error:
  	@echo "You shouldn't see this message - all of your dependencies are correct."
  else
-@@ -2891,9 +2891,9 @@
+@@ -2943,9 +2943,9 @@
  
  install: install_c install_cxx install-plugins install-certs
  
@@ -34,8 +34,8 @@ Index: Makefile
  
  install_csharp: install-shared_csharp install_c
  
-@@ -2995,11 +2995,6 @@
- 	$(Q) ln -sf $(SHARED_PREFIX)grpc_unsecure$(SHARED_VERSION_CORE).$(SHARED_EXT_CORE) $(prefix)/lib/libgrpc_unsecure.so.6
+@@ -3050,11 +3050,6 @@
+ 	$(Q) ln -sf $(SHARED_PREFIX)grpc_unsecure$(SHARED_VERSION_CORE).$(SHARED_EXT_CORE) $(prefix)/lib/libgrpc_unsecure.so.7
  	$(Q) ln -sf $(SHARED_PREFIX)grpc_unsecure$(SHARED_VERSION_CORE).$(SHARED_EXT_CORE) $(prefix)/lib/libgrpc_unsecure.so
  endif
 -ifneq ($(SYSTEM),MINGW32)
@@ -46,3 +46,18 @@ Index: Makefile
  
  
  install-shared_cxx: shared_cxx strip-shared_cxx install-shared_c install-pkg-config_cxx
+Index: src/compiler/ruby_generator.cc
+--- src/compiler/ruby_generator.cc.orig	2018-12-13 00:49:38.000000000 +0100
++++ src/compiler/ruby_generator.cc	2018-12-14 12:14:19.100089000 +0100
+@@ -162,11 +162,7 @@
+ 
+     std::string package_name;
+ 
+-    if (file->options().has_ruby_package()) {
+-      package_name = file->options().ruby_package();
+-    } else {
+       package_name = file->package();
+-    }
+ 
+     // Write out a file header.
+     std::map<grpc::string, grpc::string> header_comment_vars = ListToDict({
