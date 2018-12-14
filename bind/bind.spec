@@ -58,8 +58,8 @@ Patch0:       bind.patch
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_dnssec}" == "yes"
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, python
+PreReq:       openssl, python
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, openssl
