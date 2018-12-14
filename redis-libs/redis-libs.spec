@@ -28,7 +28,7 @@
 %define       V_perl_redis_hiredis 0.11.0
 %define       V_predis             1.1.1
 %define       V_phpredis           4.2.0
-%define       V_rubyredis          4.0.3
+%define       V_rubyredis          4.1.0
 
 #   package information
 Name:         redis-libs
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Database
 License:      Open Source
 Version:      0
-Release:      20181118
+Release:      20181214
 
 #   package options
 %option       with_perl   no
