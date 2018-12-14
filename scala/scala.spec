@@ -34,9 +34,9 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
-License:      BSD
+License:      Apache
 Version:      %{V_opkg}
-Release:      20181206
+Release:      20181215
 
 #   list of sources
 Source0:      http://www.scala-lang.org/files/archive/scala-%{V_dist}.tgz
