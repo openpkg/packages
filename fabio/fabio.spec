@@ -24,7 +24,7 @@
 #   package version
 %define       V_fabio      1.5.10
 %define       V_fabio_base 1.5.10
-%define       V_fabio_snap 20181203
+%define       V_fabio_snap 20181219
 
 #   package information
 Name:         fabio
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_fabio_base}.%{V_fabio_snap}
-Release:      20181203
+Release:      20181219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fabio/fabio-%{V_fabio_snap}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog fabio:release = {
         version   = %{V_fabio_base}
-        url       = https://github.com/eBay/fabio/releases
+        url       = https://github.com/fabiolb/fabio/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog fabio:snapshot = {
@@ -72,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/eBay/fabio
+    cd src/github.com/fabiolb/fabio
     go build -x -o fabio .
 
 %install
@@ -86,7 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/eBay/fabio/fabio \
+        src/github.com/fabiolb/fabio/fabio \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-command script
