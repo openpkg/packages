@@ -23,20 +23,20 @@
 
 #   package version
 %define       V_opkg   0.0.5
-%define       V_dist   20181202
+%define       V_dist   20181219
 
 #   package information
 Name:         zetcd
 Summary:      Zookeeper Emulation on top of EtcD
 URL:          https://github.com/etcd-io/zetcd/
-Vendor:       CoreOS Project
+Vendor:       Cloud Native Computing Foundation (CNCF)
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181202
+Release:      20181219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/zetcd/zetcd-%{V_dist}.tar.xz
