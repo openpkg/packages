@@ -47,7 +47,7 @@
 %define       V_plugin_bbpress             2.5.14
 %define       V_plugin_jetpack             6.8.1
 %define       V_plugin_jetpackmarkdown     3.9.6
-%define       V_plugin_googlesitemaps      4.0.9
+%define       V_plugin_googlesitemaps      4.1.0
 %define       V_plugin_twitterwidget       1.3
 %define       V_plugin_twitterconnect      1.6.2
 %define       V_plugin_twitterstream       2.7.1
@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.6.4
 %define       V_plugin_metaslider          3.10.3
 %define       V_plugin_wpseo               9.3
-%define       V_plugin_wpsso               4.18.0
+%define       V_plugin_wpsso               4.18.1
 %define       V_plugin_contactform7        5.1.1
 %define       V_plugin_yarpp               4.4
 %define       V_plugin_gdpr_core           2.1.0
