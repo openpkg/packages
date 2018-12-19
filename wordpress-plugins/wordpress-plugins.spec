@@ -25,7 +25,7 @@
 %define       V_wordpress                  4.5
 %define       V_plugin_dbmanager           2.79.1
 %define       V_plugin_pagenavi            2.93
-%define       V_plugin_polls               2.73.8
+%define       V_plugin_polls               2.74
 %define       V_plugin_postviews           1.75
 %define       V_plugin_print               2.58
 %define       V_plugin_relativedate        1.51
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20181218
+Release:      20181219
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
