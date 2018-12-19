@@ -1,6 +1,6 @@
-Index: src/github.com/coreos/etcd/build
---- src/github.com/coreos/etcd/build.orig	2018-03-09 08:41:43.819940000 +0100
-+++ src/github.com/coreos/etcd/build	2018-03-09 08:42:51.157575000 +0100
+Index: src/github.com/etcd-io/etcd/build
+--- src/github.com/etcd-io/etcd/build.orig	2018-03-09 08:41:43.819940000 +0100
++++ src/github.com/etcd-io/etcd/build	2018-03-09 08:42:51.157575000 +0100
 @@ -4,10 +4,7 @@
  ORG_PATH="github.com/coreos"
  REPO_PATH="${ORG_PATH}/etcd"

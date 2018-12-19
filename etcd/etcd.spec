@@ -23,20 +23,20 @@
 
 #   package version
 %define       V_opkg   3.3.10
-%define       V_dist   20181203
+%define       V_dist   20181219
 
 #   package information
 Name:         etcd
 Summary:      High-Availability Distributed Key/Value Store
-URL:          http://coreos.com/using-coreos/etcd/
-Vendor:       CoreOS Project
+URL:          https://coreos.com/etcd/
+Vendor:       Cloud Native Computing Foundation (CNCF)
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181203
+Release:      20181219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd/etcd-%{V_dist}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog etcd:release = {
         version   = %{V_opkg}
-        url       = https://github.com/coreos/etcd/releases
+        url       = https://github.com/etcd-io/etcd/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog etcd:snapshot = {
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/coreos/etcd
+    cd src/github.com/etcd-io/etcd
     GO_BUILD_FLAGS="-x" %{l_bash} ./build
 
 %install
@@ -88,8 +88,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/coreos/etcd/bin/etcd \
-        src/github.com/coreos/etcd/bin/etcdctl \
+        src/github.com/etcd-io/etcd/bin/etcd \
+        src/github.com/etcd-io/etcd/bin/etcdctl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
