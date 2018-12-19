@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      3.1.4
+Version:      3.2.0
 Release:      20181219
 
 #   list of sources
