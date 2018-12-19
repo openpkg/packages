@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      AGPL
 Version:      15.0.0
-Release:      20181210
+Release:      20181219
 
 #   package options
 %option       with_ldap  no
@@ -66,6 +66,9 @@ PreReq:       apache-php::with_iconv = yes
 %if "%{with_ldap}" == "yes"
 PreReq:       apache-php::with_openldap = yes
 %endif
+PreReq:       redis
+PreReq:       redis-libs
+PreReq:       redis-libs::with_php = yes
 
 %description
     NextCloud enables universal access to files through the widely
