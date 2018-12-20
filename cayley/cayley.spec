@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_cayley_base  0.7.5
-%define       V_cayley_snap  20181214
+%define       V_cayley_snap  20181221
 
 #   package information
 Name:         cayley
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cayley_base}.%{V_cayley_snap}
-Release:      20181214
+Release:      20181221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cayley/cayley-%{V_cayley_snap}.tar.xz
