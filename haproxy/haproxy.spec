@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  1.8.15
-%define       V_dist  1.8.15
-%define       V_major 1.8
+%define       V_opkg  1.9.0
+%define       V_dist  1.9.0
+%define       V_major 1.9
 
 #   package information
 Name:         haproxy
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20181213
+Release:      20181220
 
 #   package options
 %option       with_fsl  yes
@@ -107,7 +107,7 @@ PreReq:       pcre
     %{l_make} %{l_mflags} \
         TARGET=$target \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
+        CFLAGS="%{l_cflags -O} -Wno-sign-compare -Wno-unused-parameter" \
         ADDINC="%{l_cppflags}" \
         LDFLAGS="%{l_ldflags}" \
         ADDLIB="%{l_fsl_ldflags} %{l_fsl_libs}" \
