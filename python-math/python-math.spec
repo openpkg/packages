@@ -25,7 +25,7 @@
 %define       V_python        2.7
 %define       V_numpy         1.12.0b1
 %define       V_scipy         1.2.0
-%define       V_scikit        0.20.1
+%define       V_scikit        0.20.2
 %define       V_theano        1.0.3
 %define       V_pandas        0.23.4
 
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181218
+Release:      20181221
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.tar.gz
