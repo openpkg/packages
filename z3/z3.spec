@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_z3_base 4.8.3
-%define       V_z3_snap 20181220
+%define       V_z3_base 4.8.4
+%define       V_z3_snap 20181221
 
 #   package information
 Name:         z3
