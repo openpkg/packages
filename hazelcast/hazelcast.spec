@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_hazelcast  3.11
-%define       V_management 3.10
+%define       V_hazelcast  3.11.1
+%define       V_management 3.11.2
 
 #   package information
 Name:         hazelcast
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_hazelcast}
-Release:      20181023
+Release:      20181221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hazelcast/hazelcast-%{V_hazelcast}.tar.gz
