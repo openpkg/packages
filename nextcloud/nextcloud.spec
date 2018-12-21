@@ -41,6 +41,7 @@ Release:      20181221
 Source0:      http://download.nextcloud.com/server/releases/nextcloud-%{version}.zip
 Source1:      nextcloud-apache.conf
 Source2:      rc.nextcloud
+Source3:      nextcloud-config.php
 Patch0:       nextcloud.patch
 
 #   build information
@@ -66,9 +67,6 @@ PreReq:       apache-php::with_iconv = yes
 %if "%{with_ldap}" == "yes"
 PreReq:       apache-php::with_openldap = yes
 %endif
-PreReq:       redis
-PreReq:       redis-libs
-PreReq:       redis-libs::with_php = yes
 
 %description
     NextCloud enables universal access to files through the widely
@@ -101,11 +99,12 @@ PreReq:       redis-libs::with_php = yes
         $RPM_BUILD_ROOT%{l_prefix}/var/nextcloud/data \
         $RPM_BUILD_ROOT%{l_prefix}/var/nextcloud/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/nextcloud/run/session \
-        $RPM_BUILD_ROOT%{l_prefix}/var/nextcloud/log
+        $RPM_BUILD_ROOT%{l_prefix}/var/nextcloud/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nextcloud/tmp
 
     #   install default ownCloud configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        nextcloud/config/config.sample.php \
+        %{SOURCE nextcloud-config.php} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nextcloud/config.php
 
     #   install default Apache webserver configuration
