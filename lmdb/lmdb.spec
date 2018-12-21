@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD-style
-Version:      0.9.22
-Release:      20180330
+Version:      0.9.23
+Release:      20181221
 
 #   list of sources
 Source0:      https://github.com/LMDB/lmdb/archive/LMDB_%{version}.tar.gz
