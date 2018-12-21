@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_clojure 1.1.0
-%define       V_jline   1.0
+%define       V_clojure    1.10.0
+%define       V_spec_alpha 0.2.176
+%define       V_jline      1.0
 
 #   package information
 Name:         clojure
@@ -36,12 +37,13 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_clojure}
-Release:      20160320
+Release:      20181221
 
 #   list of sources
-Source0:      https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/clojure/clojure-%{V_clojure}.zip
-Source1:      http://download.sourceforge.net/jline/jline-%{V_jline}.zip
-Source2:      clojure.sh
+Source0:      https://repo1.maven.org/maven2/org/clojure/clojure/%{V_clojure}/clojure-%{V_clojure}.jar
+Source1:      https://repo1.maven.org/maven2/org/clojure/spec.alpha/%{V_spec_alpha}/spec.alpha-%{V_spec_alpha}.jar
+Source2:      http://download.sourceforge.net/jline/jline-%{V_jline}.zip
+Source3:      clojure.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
@@ -66,10 +68,15 @@ PreReq:       OpenPKG, openpkg >= 20160101, java
     designs.
 
 %track
-    prog clojure = {
+    prog clojure:clojure = {
         version   = %{V_clojure}
-        url       = http://code.google.com/p/clojure/downloads/list
-        regex     = clojure_(\d+\.\d+\.\d+)\.zip
+        url       = https://clojure.org/community/downloads
+        regex     = clojure/(\d+\.\d+\.\d+)/
+    }
+    prog clojure:spec.alpha = {
+        version   = %{V_spec_alpha}
+        url       = https://repo1.maven.org/maven2/org/clojure/spec.alpha/
+        regex     = (\d+\.\d+\.\d+)/
     }
     prog clojure:jline = {
         version   = %{V_jline}
@@ -79,8 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java
 
 %prep
     %setup -q -T -c
-    unzip -q -x %{SOURCE0}
-    unzip -q -x %{SOURCE1}
+    unzip -q -x %{SOURCE2}
 
 %build
 
@@ -91,7 +97,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, java
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE clojure.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/clojure
     %{l_shtool} install -c -m 644 \
-        clojure-*/clojure.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/clojure/clojure.jar
+        %{SOURCE clojure-%{V_clojure}.jar} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/clojure/clojure.jar
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE spec.alpha-%{V_spec_alpha}.jar} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/clojure/spec.alpha.jar
     %{l_shtool} install -c -m 644 \
         jline-*/jline-*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/clojure/jline.jar
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

@@ -1,5 +1,6 @@
 #!/bin/sh
 @l_prefix@/bin/java \
-    -classpath @l_prefix@/libexec/clojure/clojure.jar:@l_prefix@/libexec/clojure/jline.jar \
+    -classpath @l_prefix@/libexec/clojure/jline.jar:@l_prefix@/libexec/clojure/clojure.jar:@l_prefix@/libexec/clojure/spec.alpha.jar \
     jline.ConsoleRunner \
-    clojure.lang.Repl
+    clojure.main \
+    ${1+"$@"}
