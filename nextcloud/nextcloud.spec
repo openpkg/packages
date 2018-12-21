@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      AGPL
 Version:      15.0.0
-Release:      20181219
+Release:      20181221
 
 #   package options
 %option       with_ldap  no
