@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20180901
-%define       V_dist  20180901
+%define       V_opkg  20181221
+%define       V_dist  20181221
 
 #   package information
 Name:         micro
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180901
+Release:      20181221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/micro/micro-%{V_dist}.tar.xz
