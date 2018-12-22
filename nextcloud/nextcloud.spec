@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      AGPL
 Version:      15.0.0
-Release:      20181221
+Release:      20181222
 
 #   package options
 %option       with_ldap  no
@@ -104,6 +104,7 @@ PreReq:       apache-php::with_openldap = yes
 
     #   install default ownCloud configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@l_version@;%{version};g" \
         %{SOURCE nextcloud-config.php} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nextcloud/config.php
 
