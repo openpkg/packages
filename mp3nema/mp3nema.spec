@@ -21,25 +21,21 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg 0.4
-%define       V_dist 0_4
-
 #   package information
 Name:         mp3nema
 Summary:      MP3 Steganography Tool
-URL:          http://www.757labs.com/projects/mp3nema/
+URL:          https://github.com/enferex/mp3nema
 Vendor:       Matt Davis
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      %{V_opkg}
-Release:      20150308
+Version:      0.4
+Release:      20181223
 
 #   list of sources
-Source0:      http://www.757labs.com/projects/mp3nema/releases/mp3nema-v%{V_dist}.tar.gz
+Source0:      https://github.com/enferex/mp3nema/archive/v%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -54,12 +50,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog mp3nema = {
         version   = %{version}
-        url       = http://www.757labs.com/projects/mp3nema/
-        regex     = mp3nema-v(__VER__)\.tar\.gz
+        url       = https://github.com/enferex/mp3nema/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n mp3nema-v%{V_dist}
+    %setup -q
 
 %build
     CC="%{l_cc}" \
