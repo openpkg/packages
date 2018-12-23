@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL/Apache
-Version:      5.1.0
-Release:      20181116
+Version:      5.2.0
+Release:      20181223
 
 #   list of sources
 Source0:      https://github.com/java-native-access/jna/archive/%{version}.tar.gz
