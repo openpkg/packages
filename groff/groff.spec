@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
-Version:      1.22.3
-Release:      20141104
+Version:      1.22.4
+Release:      20181223
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
-Patch0:       groff.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, bison, texinfo, grep, ghostscript
@@ -55,7 +54,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl, ghostscript
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
