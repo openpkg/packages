@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_babel      6.26.3
-%define       V_babel_dist 6.26.3
-%define       V_babel_snap 20180804
+%define       V_babel      7.2.2
+%define       V_babel_dist 7.2.2
+%define       V_babel_snap 20181223
 
 #   package information
 Name:         babel
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_babel}
-Release:      20180804
+Release:      20181223
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/babel/babel-%{V_babel}-%{V_babel_snap}.tar.gz
@@ -71,13 +71,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         %{l_prefix}/lib/babel/
     ( echo "#!/bin/sh"
       echo "NODE_PATH=%{l_prefix}/lib/babel; export NODE_PATH"
-      echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/babel/babel-cli/bin/babel.js \${1+\"\$@\"}"
+      echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/babel/@babel/cli/bin/babel.js \${1+\"\$@\"}"
     ) >babel
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         babel $RPM_BUILD_ROOT%{l_prefix}/bin/babel
     ( echo "#!/bin/sh"
       echo "NODE_PATH=%{l_prefix}/lib/babel; export NODE_PATH"
-      echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/babel/babel-cli/bin/babel-node.js \${1+\"\$@\"}"
+      echo "exec %{l_prefix}/bin/node %{l_prefix}/lib/babel/@babel/node/bin/babel-node.js \${1+\"\$@\"}"
     ) >babel-node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         babel-node $RPM_BUILD_ROOT%{l_prefix}/bin/babel-node
