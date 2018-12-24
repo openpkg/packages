@@ -1,0 +1,9 @@
+Index: src/github.com/dreadl0ck/netcap/collector/live.go
+--- src/github.com/dreadl0ck/netcap/collector/live.go.orig	2018-12-24 09:47:51.000000000 +0100
++++ src/github.com/dreadl0ck/netcap/collector/live.go	2018-12-24 09:52:32.050722000 +0100
+@@ -1,4 +1,4 @@
+-// +build darwin
++// +build darwin freebsd
+ 
+ /*
+  * NETCAP - Traffic Analysis Framework
