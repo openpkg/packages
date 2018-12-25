@@ -21,25 +21,21 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg   3.3.10
-%define       V_dist   20181225
-
 #   package information
 Name:         etcd
 Summary:      High-Availability Distributed Key/Value Store
-URL:          https://coreos.com/etcd/
+URL:          http://etcd.io/
 Vendor:       Cloud Native Computing Foundation (CNCF)
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      %{V_opkg}.%{V_dist}
+Version:      3.3.10
 Release:      20181225
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/etcd/etcd-%{V_dist}.tar.xz
+Source0:      https://github.com/etcd-io/etcd/releases/download/v%{version}/v%{version}.tar.gz
 Source1:      etcd.conf
 Source2:      rc.etcd
 Patch0:       etcd.patch
@@ -55,25 +51,18 @@ PreReq:       OpenPKG, openpkg >= 20160101
     usually used as the cluster manager for distributed applications.
 
 %track
-    prog etcd:release = {
-        version   = %{V_opkg}
+    prog etcd = {
+        version   = %{version}
         url       = https://github.com/etcd-io/etcd/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog etcd:snapshot = {
-        version   = %{V_dist}
-        url       = http://download.openpkg.org/components/versioned/etcd/
-        regex     = etcd-(__VER__)\.tar\.xz
-    }
 
 %prep
-    %setup -q -n etcd
+    %setup -q
     %patch -p0
 
 %build
     #   build program
-    export GOPATH=`pwd`
-    cd src/go.etcd.io/etcd
     GO_BUILD_FLAGS="-v" %{l_bash} ./build
 
 %install
@@ -89,8 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/go.etcd.io/etcd/bin/etcd \
-        src/go.etcd.io/etcd/bin/etcdctl \
+        bin/etcd bin/etcdctl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
