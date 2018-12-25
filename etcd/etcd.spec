@@ -105,7 +105,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         #   display information about next steps
         ( echo "You are advised to use authentication for EtcD. For this,"
           echo "after starting EtcD with..."
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc etcd start"
           echo "...create the special user \"root\" and enable authentication with:"
           echo "    \$ $RPM_INSTALL_PREFIX/sbin/etcdctl user add root:<password>"
           echo "    \$ $RPM_INSTALL_PREFIX/sbin/etcdctl user grant-role root root"
