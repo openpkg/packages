@@ -33,14 +33,7 @@
     rcService etcd enable yes || exit 0
     rcService etcd active yes && exit 0
     rcVarIsYes etcd_daemon || exit 0
-    cmd="@l_prefix@/sbin/etcd"
-    while read line; do
-        case "$line" in
-            --* ) cmd="$cmd $line" ;;
-            * ) ;;
-        esac
-    done <$etcd_cfgfile
-    (   eval "nohup $cmd </dev/null >>$etcd_logfile 2>&1 &"
+    (   eval "nohup @l_prefix@/sbin/etcd --config-file $etcd_cfgfile </dev/null >>$etcd_logfile 2>&1 &"
         echo $! >$etcd_pidfile
     ) >/dev/null 2>&1
 
