@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nginx              1.15.7
+%define       V_nginx              1.15.8
 %define       V_nginx_headmore     0.33
 %define       V_nginx_ajp          0.3.0
 %define       V_nginx_lua          0.10.14rc3
@@ -30,7 +30,7 @@
 %define       V_nginx_lua_upstream 0.07
 %define       V_nginx_redis        0.15rc1
 %define       V_nginx_echo         0.61rc1
-%define       V_nginx_davext       2.0.0
+%define       V_nginx_davext       3.0.0
 %define       V_nginx_digest       20180103
 %define       V_nginx_fancyindex   0.4.3
 %define       V_nginx_geoip2       3.2
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20181203
+Release:      20181225
 
 #   package options
 %option       with_ajp        no
@@ -290,6 +290,9 @@ PreReq:       openldap
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags openssl .}" \
     LDFLAGS="%{l_ldflags}" \
+%if "%{with_davext}" == "yes"
+    LIBS="`pkg-config libxslt --libs`" \
+%endif
 %if "%{with_lua}" == "yes"
     LUAJIT_INC=%{l_prefix}/include/luajit \
     LUAJIT_LIB=%{l_prefix}/lib \
