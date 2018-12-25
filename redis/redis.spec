@@ -36,10 +36,11 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20181214
+Release:      20181225
 
 #   package options
 %option       with_cluster  no
+%option       with_tls      no
 
 #   list of sources
 Source0:      http://download.redis.io/releases/redis-%{V_dist}.tar.gz
@@ -47,6 +48,8 @@ Source1:      rc.redis
 Source2:      redis.conf
 Source3:      redis.master.conf
 Source4:      redis.slave.conf
+Source5:      redis-tls.conf
+Source6:      redis-tls.sh
 Patch0:       redis.patch
 
 #   build information
@@ -56,6 +59,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       ruby
 PreReq:       redis-libs
 PreReq:       redis-libs::with_ruby = yes
+%endif
+%if "%{with_tls}" == "yes"
+PreReq:       stunnel
 %endif
 
 %description
@@ -118,8 +124,14 @@ PreReq:       redis-libs::with_ruby = yes
 %else
     cluster=no
 %endif
+%if "%{with_tls}" == "yes"
+    tls=yes
+%else
+    tls=no
+%endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e "s;@cluster@;$cluster;g" \
+        -e "s;@tls@;$tls;g" \
         %{SOURCE rc.redis} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install default configuration
@@ -134,6 +146,12 @@ PreReq:       redis-libs::with_ruby = yes
 %else
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE redis.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/redis/
+%endif
+%if "%{with_tls}" == "yes"
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE redis-tls.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/redis/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE redis-tls.sh} $RPM_BUILD_ROOT%{l_prefix}/etc/redis/
 %endif
 
     #   determine installation files
@@ -150,6 +168,14 @@ PreReq:       redis-libs::with_ruby = yes
 %clean
 
 %post
+%if "%{with_tls}" == "yes"
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, generate initial credentials
+        echo "Generate initial TLS credentials..." | \
+            %{l_rpmtool} msg -b -t notice
+        ( cd $RPM_INSTALL_PREFIX/etc/redis && %{l_bash} redis-tls.sh ) || exit $?
+    fi
+%endif
 %if "%{with_cluster}" == "yes"
     if [ $1 -eq 1 ]; then
         #   display information about next steps
