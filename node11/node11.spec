@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       11.5.0
-%define       V_dist       11.5.0
+%define       V_opkg       11.6.0
+%define       V_dist       11.6.0
 
 #   package information
 Name:         node11
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20181218
+Release:      20181226
 
 #   package options
 %option       with_icu   yes
@@ -79,7 +79,7 @@ Provides:     node = %{version}
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include %{l_cppflags openssl11 .}"
+    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include -I`pwd`/deps/http_parser %{l_cppflags openssl11 .}"
     ldflags="%{l_ldflags openssl11 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
@@ -130,7 +130,8 @@ Provides:     node = %{version}
         --with-intl=small-icu \
 %endif
         --without-snapshot \
-        --without-npm
+        --without-npm \
+        --download=none
 
     #   build program
     %{l_make} %{l_mflags -O}
