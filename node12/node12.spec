@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  12.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20181204
-%define       V_snap_hash  0c65314e0e
+%define       V_snap_date  20181226
+%define       V_snap_hash  ae73b73eeb
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20181204
+Release:      20181226
 
 #   package options
 %option       with_icu   yes
@@ -54,8 +54,8 @@ Patch0:       node12.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl11, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
-PreReq:       openssl11, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
+BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
+PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -93,7 +93,7 @@ Provides:     node = %{version}
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include %{l_cppflags openssl11 .}"
+    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include -I`pwd`/deps/llhttp/include -I`pwd`/deps/http_parser %{l_cppflags openssl11 .}"
     ldflags="%{l_ldflags openssl11 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
@@ -126,10 +126,6 @@ Provides:     node = %{version}
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
         --shared-zlib-libname="z" \
-        --shared-http-parser \
-        --shared-http-parser-includes=%{l_prefix}/include \
-        --shared-http-parser-libpath=%{l_prefix}/lib \
-        --shared-http-parser-libname="http_parser" \
         --shared-cares \
         --shared-cares-includes=%{l_prefix}/include \
         --shared-cares-libpath=%{l_prefix}/lib \
