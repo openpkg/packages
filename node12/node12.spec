@@ -144,7 +144,8 @@ Provides:     node = %{version}
         --with-intl=small-icu \
 %endif
         --without-snapshot \
-        --without-npm
+        --without-npm \
+        --download=none
 
     #   build program
     %{l_make} %{l_mflags -O}
