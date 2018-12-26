@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  10.14.2
-%define       V_dist  10.14.2
+%define       V_opkg  10.15.0
+%define       V_dist  10.15.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20181212
+Release:      20181226
 
 #   package options
 %option       with_icu   yes
@@ -49,8 +49,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl11, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
-PreReq:       openssl11, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
+BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
+PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -75,7 +75,7 @@ PreReq:       icu
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include %{l_cppflags openssl11 .}"
+    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include -I`pwd`/deps/http_parser %{l_cppflags openssl11 .}"
     ldflags="%{l_ldflags openssl11 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
@@ -108,10 +108,6 @@ PreReq:       icu
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
         --shared-zlib-libname="z" \
-        --shared-http-parser \
-        --shared-http-parser-includes=%{l_prefix}/include \
-        --shared-http-parser-libpath=%{l_prefix}/lib \
-        --shared-http-parser-libname="http_parser" \
         --shared-cares \
         --shared-cares-includes=%{l_prefix}/include \
         --shared-cares-libpath=%{l_prefix}/lib \
