@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  8.14.1
-%define       V_dist  8.14.1
+%define       V_opkg  8.15.0
+%define       V_dist  8.15.0
 
 #   package information
 Name:         node8
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20181218
+Release:      20181226
 
 #   package options
 %option       with_icu   yes
@@ -50,8 +50,8 @@ Patch0:       node8.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
-PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, http-parser, libuv, nghttp2
+BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, libuv, nghttp2
+PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -81,6 +81,7 @@ Provides:     node = %{version}
     #   reliably pass the includes via configure variables
     includes="-I`pwd`/deps/v8_inspector -I`pwd`/deps/v8_inspector/include"
     includes="$includes -I`pwd`/deps/v8 -I`pwd`/deps/v8/include"
+    includes="$includes -I`pwd`/deps/http_parser"
     includes="$includes %{l_cppflags}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
@@ -113,10 +114,6 @@ Provides:     node = %{version}
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
         --shared-zlib-libname="z" \
-        --shared-http-parser \
-        --shared-http-parser-includes=%{l_prefix}/include \
-        --shared-http-parser-libpath=%{l_prefix}/lib \
-        --shared-http-parser-libname="http_parser" \
         --shared-cares \
         --shared-cares-includes=%{l_prefix}/include \
         --shared-cares-libpath=%{l_prefix}/lib \
