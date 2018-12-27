@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.0.0
-%define       V_dist  20181224
+%define       V_opkg  0.3.6
+%define       V_dist  20181227
 
 #   package information
 Name:         netcap
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181224
+Release:      20181227
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/netcap/netcap-%{V_dist}.tar.xz
