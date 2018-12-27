@@ -1,12 +1,12 @@
 Index: src/github.com/syncthing/syncthing/build.go
---- src/github.com/syncthing/syncthing/build.go.orig	2018-01-05 13:51:28.936900000 +0100
-+++ src/github.com/syncthing/syncthing/build.go	2018-01-05 13:52:23.170427000 +0100
-@@ -437,7 +437,7 @@
+--- src/github.com/syncthing/syncthing/build.go.orig	2018-12-27 10:26:10.952013000 +0100
++++ src/github.com/syncthing/syncthing/build.go	2018-12-27 10:26:45.973119000 +0100
+@@ -420,7 +420,7 @@
  
  	rmr(target.BinaryName())
  
--	args := []string{"build", "-i", "-v"}
-+	args := []string{"build", "-x", "-i", "-v"}
+-	args := []string{"build", "-v"}
++	args := []string{"build", "-v", "-x"}
  	args = appendParameters(args, tags, target)
  
  	os.Setenv("GOOS", goos)
