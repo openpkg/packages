@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.2.99
-%define       V_dist  20181220
+%define       V_dist  20181228
 
 #   package information
 Name:         beehive
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      AGPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181220
+Release:      20181228
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/beehive/beehive-%{V_dist}.tar.xz
