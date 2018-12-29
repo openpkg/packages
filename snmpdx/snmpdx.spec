@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Networking
 License:      GPL
 Version:      1.0.0
-Release:      20080101
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
 Source1:      rc.snmpdx
 
 #   build information
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl, snmp
 %track
     prog snmpdx = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/tool/snmpdx/
+        url       = http://www.ossp.org/pkg/tool/snmpdx/
         regex     = snmpdx-(__VER__)\.tar\.gz
     }
 
