@@ -32,13 +32,13 @@ Class:        CORE
 Group:        Libraries
 License:      MIT-style
 Version:      1.7.0
-Release:      20100418
+Release:      20181229
 
 #   package options
 %option       with_fsl_debuglogcode   no
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
 Source1:      rc.fsl
 Source2:      fsl.fsl
 
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog fsl = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/fsl/
+        url       = http://www.ossp.org/pkg/lib/fsl/
         regex     = fsl-(__VER__)\.tar\.gz
     }
 
