@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_webhook_base 2.6.9
-%define       V_webhook_snap 20181223
+%define       V_webhook_snap 20181229
 
 #   package information
 Name:         webhook
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_webhook_base}.%{V_webhook_snap}
-Release:      20181223
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webhook/webhook-%{V_webhook_snap}.tar.xz
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/adnanh/webhook
-    go build -x -o webhook
+    go build -v -o webhook
 
 %install
     #   create directory hierarchy
