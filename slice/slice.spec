@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      1.3.8
-Release:      20130704
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/slice/slice-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/tool/slice/slice-%{version}.tar.gz
 Patch0:       slice.patch
 
 #   build information
@@ -55,7 +55,7 @@ PreReq:       perl, perl-ds
 %track
     prog slice = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/tool/slice/
+        url       = http://www.ossp.org/pkg/tool/slice/
         regex     = slice-(__VER__)\.tar\.gz
     }
 
