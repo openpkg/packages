@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Auditing
 License:      GPL
 Version:      0.9.1
-Release:      20110209
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz
 Patch0:       flow2rrd.patch
 
 #   build information
@@ -54,7 +54,7 @@ PreReq:       rrdtool, rrdtool::with_perl = yes, apache
 %track
     prog flow2rrd = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/tool/flow2rrd/
+        url       = http://www.ossp.org/pkg/tool/flow2rrd/
         regex     = flow2rrd-(__VER__)\.tar\.gz
     }
 
