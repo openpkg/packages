@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT/BSD-style
 Version:      0.9.12
-Release:      20080101
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/str/str-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/str/str-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog str = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/str/
+        url       = http://www.ossp.org/pkg/lib/str/
         regex     = str-(__VER__)\.tar\.gz
     }
 
