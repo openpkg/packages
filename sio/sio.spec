@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT/X11-style
 Version:      0.9.3
-Release:      20080101
+Release:      20181229
 
 #   package options
 %option       with_ex    no
@@ -41,7 +41,7 @@ Release:      20080101
 %option       with_zlib  no
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/sio/sio-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/sio/sio-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -73,7 +73,7 @@ PreReq:       zlib
 %track
     prog sio = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/sio/
+        url       = http://www.ossp.org/pkg/lib/sio/
         regex     = sio-(__VER__)\.tar\.gz
     }
 
