@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT-style
 Version:      0.9.13
-Release:      20090710
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/l2/l2-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/l2/l2-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog l2 = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/l2/
+        url       = http://www.ossp.org/pkg/lib/l2/
         regex     = l2-(__VER__)\.tar\.gz
     }
 
