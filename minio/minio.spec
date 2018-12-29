@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_minio_opkg  2018.12.21
-%define       V_minio_snap  20181221
+%define       V_minio_opkg  2018.12.29
+%define       V_minio_snap  20181229
 
 #   package information
 Name:         minio
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_minio_opkg}
-Release:      20181221
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/minio/minio-%{V_minio_snap}.tar.xz
@@ -70,12 +70,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/minio/minio
-        go build -x .
+        go build -v .
     ) || exit $?
     (   cd mc
         export GOPATH=`pwd`
         cd $GOPATH/src/github.com/minio/mc
-        go build -x .
+        go build -v .
     ) || exit $?
 
 %install
