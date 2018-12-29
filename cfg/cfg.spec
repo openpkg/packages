@@ -32,13 +32,13 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT-style
 Version:      0.9.11
-Release:      20080101
+Release:      20181229
 
 #   package options
 %option       with_perl no
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -66,7 +66,7 @@ PreReq:       perl
 %track
     prog cfg = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/cfg/
+        url       = http://www.ossp.org/pkg/lib/cfg/
         regex     = cfg-(__VER__)\.tar\.gz
     }
 
