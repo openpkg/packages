@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.0.0
-%define       V_dist 4.0.0
+%define       V_opkg 4.0.1
+%define       V_dist 4.0.1
 
 #   package information
 Name:         opencv
@@ -36,14 +36,14 @@ Class:        PLUS
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20181119
+Release:      20181229
 
 #   package options
 %option       with_contrib  no
 
 #   list of sources
 Source0:      https://github.com/Itseez/opencv/archive/%{V_dist}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/opencv/opencv-contrib-%{V_dist}.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/opencv/opencv_contrib-%{V_dist}.tar.gz
 Patch0:       opencv.patch
 
 #   build information
