@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.27.4
-%define       V_dist  20181227
+%define       V_dist  20181229
 
 #   package information
 Name:         tendermint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        P2P
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181227
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tendermint/tendermint-%{V_dist}.tar.xz
@@ -76,13 +76,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build programs
     export GOPATH=`pwd`
-    go build -x -o tendermint \
+    go build -v -o tendermint \
         src/github.com/tendermint/tendermint/cmd/tendermint/*.go
-    go build -x -o tm-monitor \
+    go build -v -o tm-monitor \
         src/github.com/tendermint/tendermint/tools/tm-monitor/*.go
-    go build -x -o tm-bench \
+    go build -v -o tm-bench \
         src/github.com/tendermint/tendermint/tools/tm-bench/*.go
-    go build -x -o abci-cli \
+    go build -v -o abci-cli \
         src/github.com/tendermint/abci/cmd/abci-cli/*.go
 
 %install
