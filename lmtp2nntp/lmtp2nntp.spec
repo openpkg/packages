@@ -32,10 +32,10 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.4.1
-Release:      20080101
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
 Source1:      rc.lmtp2nntp
 Source2:      lmtp2nntp.conf
 
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog lmtp2nntp = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/
+        url       = http://www.ossp.org/pkg/tool/lmtp2nntp/
         regex     = lmtp2nntp-(__VER__)\.tar\.gz
     }
 
