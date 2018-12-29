@@ -1,22 +1,22 @@
 Index: bin/Makefile.in
---- bin/Makefile.in.orig	2018-12-29 10:40:29.826629000 +0100
-+++ bin/Makefile.in	2018-12-29 10:41:37.866733000 +0100
+--- bin/Makefile.in.orig	2018-12-29 13:51:50.536821000 +0100
++++ bin/Makefile.in	2018-12-29 13:52:09.718711000 +0100
 @@ -12,7 +12,7 @@
  top_srcdir =	@top_srcdir@
  
  SUBDIRS =	named rndc dig delv dnssec tools nsupdate check confgen \
--		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@ plugins tests
-+		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@ plugins
+-		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@ tests
++		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@
  TARGETS =
  
  @BIND9_MAKE_RULES@
 Index: bin/named/main.c
---- bin/named/main.c.orig	2018-12-17 23:27:19.000000000 +0100
-+++ bin/named/main.c	2018-12-29 10:40:29.826956000 +0100
-@@ -1041,24 +1041,6 @@
- 		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
- 		      "linked to zlib version: %s", zlibVersion());
+--- bin/named/main.c.orig	2018-12-07 21:37:48.000000000 +0100
++++ bin/named/main.c	2018-12-29 13:52:36.507082000 +0100
+@@ -1166,25 +1166,6 @@
+ 		      "threads support is disabled");
  #endif
+ 
 -	isc_log_write(named_g_lctx, NAMED_LOGCATEGORY_GENERAL,
 -		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
 -		      "----------------------------------------------------");
@@ -35,13 +35,14 @@ Index: bin/named/main.c
 -	isc_log_write(named_g_lctx, NAMED_LOGCATEGORY_GENERAL,
 -		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
 -		      "----------------------------------------------------");
- 
+-
  	dump_symboltable();
  
+ 	/*
 Index: bin/named/unix/os.c
---- bin/named/unix/os.c.orig	2018-12-17 23:27:19.000000000 +0100
-+++ bin/named/unix/os.c	2018-12-29 10:40:29.827123000 +0100
-@@ -162,6 +162,13 @@
+--- bin/named/unix/os.c.orig	2018-12-07 21:37:48.000000000 +0100
++++ bin/named/unix/os.c	2018-12-29 13:51:54.135945000 +0100
+@@ -308,6 +308,13 @@
  	SET_CAP(CAP_SETGID);
  
  	/*
@@ -56,8 +57,8 @@ Index: bin/named/unix/os.c
  	 * owned by a non-root user and non-world-readable on startup.
  	 */
 Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2018-12-17 23:27:19.000000000 +0100
-+++ bin/rndc/rndc.c	2018-12-29 10:40:29.827304000 +0100
+--- bin/rndc/rndc.c.orig	2018-12-07 21:37:48.000000000 +0100
++++ bin/rndc/rndc.c	2018-12-29 13:51:54.136139000 +0100
 @@ -582,9 +582,11 @@
  			      admin_conffile, admin_keyfile);
  		key_only = true;
