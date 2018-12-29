@@ -18,7 +18,8 @@ exec @l_prefix@/bin/java \
     -Dsun.net.inetaddr.ttl=3600 \
     -Djava.io.tmpdir=@l_prefix@/var/nexus/tmp \
     -Djava.util.logging.config.file=@l_prefix@/etc/nexus/java.util.logging.properties \
-    -Dkaraf.home=@l_prefix@/lib/nexus \
+    -Djava.util.prefs.userRoot=@l_prefix@/var/nexus/data \
+    -Dkaraf.home=@l_prefix@/share/nexus \
     -Dkaraf.base=@l_prefix@/lib/nexus \
     -Dkaraf.etc=@l_prefix@/etc/nexus \
     -Dkaraf.data=@l_prefix@/var/nexus/data \

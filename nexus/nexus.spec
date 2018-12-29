@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.10.0
-%define       V_dist   3.10.0-04
-%define       V_subdir 3.10.0-04
+%define       V_opkg   3.14.0
+%define       V_dist   3.14.0-04
+%define       V_subdir 3.14.0-04
 
 #   package information
 Name:         nexus
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20180428
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.sonatype.com/nexus/3/nexus-%{V_dist}-unix.tar.gz
@@ -70,6 +70,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %build
     #   cleanup
     rm -f etc/*.orig
+
+    #   patch configuration
+    %{l_shtool} subst \
+        -e 's;^reference.:file.:;;g' \
+        etc/karaf/startup.properties
 
 %install
     #   create installation hierarchy
