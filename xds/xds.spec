@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT/X11-style
 Version:      0.9.3
-Release:      20080101
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
 Patch0:       xds.patch
 
 #   build information
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog xds = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/xds/
+        url       = http://www.ossp.org/pkg/lib/xds/
         regex     = xds-(__VER__)\.tar\.gz
     }
 
