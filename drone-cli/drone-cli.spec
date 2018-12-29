@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.0.4
-%define       V_dist  20181222
+%define       V_dist  20181229
 
 #   package information
 Name:         drone-cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181222
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-cli-%{V_dist}.tar.xz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o drone $GOPATH/src/github.com/drone/drone-cli/drone/main.go
+    go build -v -o drone $GOPATH/src/github.com/drone/drone-cli/drone/main.go
 
 %install
     #   create installation hierarchy
