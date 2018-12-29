@@ -24,7 +24,7 @@
 #   package information
 Name:         getopt
 Summary:      OSSP's GNU getopt Library
-URL:          ftp://ftp.ossp.org/pkg/lib/getopt/
+URL:          http://www.ossp.org/pkg/lib/getopt/
 Vendor:       FSF/OSSP
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
