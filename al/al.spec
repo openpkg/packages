@@ -32,13 +32,13 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT/X11-style
 Version:      0.9.3
-Release:      20080101
+Release:      20181229
 
 #   package options
 %option       with_ex  no
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/al/al-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/al/al-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -60,7 +60,7 @@ PreReq:       ex
 %track
     prog al = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/al/
+        url       = http://www.ossp.org/pkg/lib/al/
         regex     = al-(__VER__)\.tar\.gz
     }
 
