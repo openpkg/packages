@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.8.10
-%define       V_dist  20181222
+%define       V_dist  20181229
 
 #   package information
 Name:         drone-agent
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181222
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-agent-%{V_dist}.tar.xz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o drone-agent github.com/drone/drone/cmd/drone-agent
+    go build -v -o drone-agent github.com/drone/drone/cmd/drone-agent
 
 %install
     #   create installation hierarchy
