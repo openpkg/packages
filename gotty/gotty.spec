@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_gotty_base 1.0.1
-%define       V_gotty_snap 20181225
+%define       V_gotty_snap 20181229
 
 #   package information
 Name:         gotty
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_gotty_base}.%{V_gotty_snap}
-Release:      20181225
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gotty/gotty-%{V_gotty_snap}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/yudai/gotty
-    go build -x .
+    go build -v .
 
 %install
     #   create directory hierarchy
