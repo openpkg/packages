@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT/X11-style
 Version:      1.1.3
-Release:      20080101
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/var/var-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/var/var-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog var = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/var/
+        url       = http://www.ossp.org/pkg/lib/var/
         regex     = var-(__VER__)\.tar\.gz
     }
 
