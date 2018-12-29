@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_gitea_base  1.6.1
-%define       V_gitea_snap  20181209
+%define       V_gitea_base  1.6.2
+%define       V_gitea_snap  20181229
 
 #   package information
 Name:         gitea
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gitea_base}.%{V_gitea_snap}
-Release:      20181209
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/gitea-%{V_gitea_snap}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       git
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/go-gitea/gitea
-        go build -tags "sqlite" -x -o gitea main.go
+        go build -tags "sqlite" -v -o gitea main.go
     ) || exit $?
 
     #   build the setuid wrapper
