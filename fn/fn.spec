@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 0.5.38
-%define       V_dist 0.5.38
-%define       V_snap 20181227
+%define       V_opkg 0.5.39
+%define       V_dist 0.5.39
+%define       V_snap 20181229
 
 #   package information
 Name:         fn
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20181227
+Release:      20181229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fn/fn-%{V_snap}.tar.xz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     (   cd $GOPATH/src/github.com/fnproject/cli
-        go build -x -o fn .
+        go build -v -o fn .
     ) || exit $?
 
 %install
