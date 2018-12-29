@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT/X11-style
 Version:      1.6.2
-Release:      20150112
+Release:      20181229
 
 #   package options
 %option       with_dce   no
@@ -42,7 +42,7 @@ Release:      20150112
 %option       with_pgsql no
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
 Patch0:       uuid.patch
 
 #   build information
@@ -86,7 +86,7 @@ PreReq:       postgresql >= 8.1.2-20060115
 %track
     prog uuid = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/uuid/
+        url       = http://www.ossp.org/pkg/lib/uuid/
         regex     = uuid-(__VER__)\.tar\.gz
     }
 
