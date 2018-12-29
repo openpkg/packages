@@ -98,7 +98,7 @@ Conflicts:    powerdns
     prog bind = {
         version   = %{V_dist}
         url       = ftp://ftp.isc.org/isc/bind9/
-        regex     = (\d+\.\d+\.\d+(?:-P\d+)?)[^br]
+        regex     = (9.1[02468]\.\d+(?:-P\d+)?)[^br]
     }
 
 %prep
