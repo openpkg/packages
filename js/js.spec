@@ -43,7 +43,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20111103
+Release:      20181229
 
 #   package options
 %option       with_file        yes
@@ -54,7 +54,7 @@ Release:      20111103
 %option       with_utf8        no
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/js/js-%{V_js}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/js/js-%{V_js}.tar.gz
 Source1:      http://www.cpan.org/modules/by-authors/id/C/CL/CLAESJAC/JavaScript-%{V_javascript}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Squish-%{V_javascript_squish}.tar.gz
@@ -92,7 +92,7 @@ BuildPreReq:  flex, bison
 %track
     prog js = {
         version   = %{V_js}
-        url       = ftp://ftp.ossp.org/pkg/lib/js/
+        url       = http://www.ossp.org/pkg/lib/js/
         regex     = js-(__VER__)\.tar\.gz
     }
     prog js:JavaScript = {
