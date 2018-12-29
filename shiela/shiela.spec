@@ -32,10 +32,10 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.1.7
-Release:      20080207
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
 Patch0:       shiela.patch
 
 #   build information
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl, cvs, diffutils, xdelta, sharut
 %track
     prog shiela = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/tool/shiela/
+        url       = http://www.ossp.org/pkg/tool/shiela/
         regex     = shiela-(__VER__)\.tar\.gz
     }
 
