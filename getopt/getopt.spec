@@ -32,10 +32,10 @@ Class:        BASE
 Group:        Libraries
 License:      LGPL
 Version:      20051005
-Release:      20080101
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/getopt/getopt-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/getopt/getopt-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog getopt = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/getopt/
+        url       = http://www.ossp.org/pkg/lib/getopt/
         regex     = getopt-(__VER__)\.tar\.gz
     }
 
