@@ -37,13 +37,13 @@ Class:        BASE
 Group:        Libraries
 License:      BSD
 Version:      1.4.2
-Release:      20091121
+Release:      20181229
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{V_mm}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/mm/mm-%{V_mm}.tar.gz
 Source1:      http://www.cpan.org/authors/id/A/AC/ACHOUNG/IPC-MM-%{V_ipc_mm}.tar.gz
 Source2:      http://www.cpan.org/authors/id/M/MA/MACKENNA/IPC-MMA-%{V_ipc_mma}.tar.gz
 Patch0:       mm.patch
@@ -69,7 +69,7 @@ PreReq:       perl
 %track
     prog mm = {
         version   = %{V_mm}
-        url       = ftp://ftp.ossp.org/pkg/lib/mm/
+        url       = http://www.ossp.org/pkg/lib/mm/
         regex     = mm-(__VER__)\.tar\.gz
     }
     prog mm:IPC-MM = {
