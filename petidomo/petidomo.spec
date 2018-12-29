@@ -32,13 +32,13 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20080101
+Release:      20181229
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/petidomo/petidomo-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/tool/petidomo/petidomo-%{version}.tar.gz
 Source1:      petidomo.txt
 Source2:      fsl.petidomo
 Source3:      rc.petidomo
@@ -61,7 +61,7 @@ PreReq:       fsl
 %track
     prog petidomo = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/tool/petidomo/
+        url       = http://www.ossp.org/pkg/tool/petidomo/
         regex     = petidomo-(__VER__)\.tar\.gz
     }
 
