@@ -32,10 +32,10 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      1.4.0
-Release:      20080101
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/iselect/iselect-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/tool/iselect/iselect-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -54,7 +54,7 @@ PreReq:       ncurses
 %track
     prog iselect = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/tool/iselect/
+        url       = http://www.ossp.org/pkg/tool/iselect/
         regex     = iselect-(__VER__)\.tar\.gz
     }
 
