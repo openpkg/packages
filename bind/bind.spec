@@ -208,7 +208,8 @@ Conflicts:    powerdns
 
     #   create an empty var directory
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/bind
+        $RPM_BUILD_ROOT%{l_prefix}/var/bind/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/bind/run
 
     #   determine the installed files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -216,7 +217,8 @@ Conflicts:    powerdns
         '%config %attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bind/*.conf' \
         '%config %attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bind/named.db' \
         '%config %attr(644,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bind/named.db/*' \
-        '%dir %attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bind'
+        '%dir %attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bind' \
+        '%dir %attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bind/*'
 
 %files -f files
 
@@ -244,6 +246,6 @@ Conflicts:    powerdns
     [ $1 -eq 0 ] || exit 0
     %{l_rc} bind stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/etc/bind/rndc.key
-    rm -f $RPM_INSTALL_PREFIX/var/bind/*
+    rm -f $RPM_INSTALL_PREFIX/var/bind/*/*
     exit 0
 

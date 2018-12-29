@@ -4,7 +4,7 @@
 ##
 
 controls {
-    unix "@l_prefix@/var/bind/named.ctl"
+    unix "@l_prefix@/var/bind/run/named.ctl"
          perm 0600 owner @l_ruid@ group @l_rgid@
          keys { "rndc-key"; };
     #inet 127.0.0.1 port 953
@@ -16,7 +16,7 @@ include "@l_prefix@/etc/bind/rndc.key";
 
 logging {
     channel logfile {
-        file "@l_prefix@/var/bind/named.log";
+        file "@l_prefix@/var/bind/log/named.log";
         severity info;
         print-category yes;
         print-severity no;
@@ -43,9 +43,9 @@ logging {
 };
 
 options {
-    pid-file             "@l_prefix@/var/bind/named.pid";
+    pid-file             "@l_prefix@/var/bind/run/named.pid";
+    statistics-file      "@l_prefix@/var/bind/run/named.stats";
     directory            "@l_prefix@/etc/bind/named.db";
-    statistics-file      "@l_prefix@/var/bind/named.stats";
     allow-query          { any; };
     allow-transfer       { any; };
     allow-recursion      { localnets; };
@@ -103,7 +103,7 @@ options {
 };
 
 server localhost-unix {
-    addresses { "@l_prefix@/var/bind/named.ctl"; };
+    addresses { "@l_prefix@/var/bind/run/named.ctl"; };
     key "rndc-key";
 };
 
@@ -119,7 +119,7 @@ include "@l_prefix@/etc/bind/rndc.key";
 <file name="named.db/db.root">
 ;;
 ;;  db.root -- Internet Root Nameservers
-;;  DO NOT EDIT, IT WAS AUTOMATICALLY CREATED ON 2018-02-26 BY db.root.sh!
+;;  DO NOT EDIT, IT WAS AUTOMATICALLY CREATED ON 2018-12-29 BY db.root.sh!
 ;;
 
 .                    99999999  IN  NS   A.ROOT-SERVERS.NET.
@@ -237,6 +237,7 @@ $TTL    86400
                     )
 
         IN  NS      @
+        IN  A       127.0.0.1
 1       IN  PTR     localhost.
 
 </file>
@@ -256,6 +257,7 @@ $TTL    86400
                     )
 
         IN  NS      @
+        IN  AAAA    ::1
         IN  PTR     localhost.
 
 </file>
