@@ -32,13 +32,13 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT/X11-style
 Version:      0.9.4
-Release:      20080101
+Release:      20181229
 
 #   package options
 %option       with_ex  no
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/lib/val/val-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/lib/val/val-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -63,7 +63,7 @@ PreReq:       ex
 %track
     prog val = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/lib/val/
+        url       = http://www.ossp.org/pkg/lib/val/
         regex     = val-(__VER__)\.tar\.gz
     }
 
