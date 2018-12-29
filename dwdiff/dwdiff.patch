@@ -1,14 +1,38 @@
 Index: Makefile.in
---- Makefile.in.orig	2017-04-16 21:28:32.202677000 +0200
-+++ Makefile.in	2017-04-16 21:29:45.180184000 +0200
+--- Makefile.in.orig	2018-12-10 19:25:15.000000000 +0100
++++ Makefile.in	2018-12-29 10:36:03.391792000 +0100
 @@ -54,8 +54,8 @@
  
  # Miscelaneous install paths
  bindir=$(prefix)/bin
--docdir=$(prefix)/share/doc/dwdiff-2.1.1
+-docdir=$(prefix)/share/doc/dwdiff-2.1.2
 -mandir=$(prefix)/share/man
 +docdir=$(prefix)/share/dwdiff
 +mandir=$(prefix)/man
  
  all: dwdiff $(DWFILTER:yes=dwfilter) linguas
  
+Index: src/option.c
+--- src/option.c.orig	2018-12-10 19:25:15.000000000 +0100
++++ src/option.c	2018-12-29 10:36:46.065838000 +0100
+@@ -468,7 +468,7 @@
+ 	option.output = stdout;
+ 
+ 	initOptions();
+-  UErrorCode error = U_ZERO_ERROR;
++  ONLY_UNICODE(UErrorCode error = U_ZERO_ERROR;)
+ 	ONLY_UNICODE(option.decomposition = unorm2_getNFDInstance(&error);)
+ 
+ 	option.needStartStop = true;
+Index: src/profile.c
+--- src/profile.c.orig	2018-12-10 19:25:15.000000000 +0100
++++ src/profile.c	2018-12-29 10:36:03.391922000 +0100
+@@ -12,6 +12,8 @@
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
++#define _WITH_GETLINE
++
+ #include <stdlib.h>
+ #include <errno.h>
+ #include <string.h>
