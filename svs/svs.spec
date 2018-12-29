@@ -32,10 +32,10 @@ Class:        BASE
 Group:        Patching
 License:      MIT-style
 Version:      1.1.0
-Release:      20091018
+Release:      20181229
 
 #   list of sources
-Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
+Source0:      http://www.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog svs = {
         version   = %{version}
-        url       = ftp://ftp.ossp.org/pkg/tool/svs/
+        url       = http://www.ossp.org/pkg/tool/svs/
         regex     = svs-(__VER__)\.tar\.gz
     }
 
