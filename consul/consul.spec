@@ -24,7 +24,7 @@
 #   package version
 %define       V_consul_opkg 1.4.0
 %define       V_consul_base 1.4.0
-%define       V_consul_snap 20181227
+%define       V_consul_snap 20181230
 
 #   package information
 Name:         consul
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
-Release:      20181227
+Release:      20181230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
@@ -81,7 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, uuid, jq, curl, sed
     export GOPATH=`pwd`
     (   cd src/github.com/hashicorp/consul
         go build \
-            -x \
+            -v \
             -tags="consul" \
             -ldflags "-X github.com/hashicorp/consul/version.GitCommit='%{V_consul_snap}'" \
             -o bin/consul
