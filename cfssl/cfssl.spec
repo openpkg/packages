@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.3.2
-%define       V_dist  20181228
+%define       V_dist  20181230
 
 #   package information
 Name:         cfssl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181228
+Release:      20181230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.xz
@@ -90,9 +90,9 @@ PreReq:       libtool
     export GOPATH=`pwd`
 
     #   build program
-    go build -x -o cfssl src/github.com/cloudflare/cfssl/cmd/cfssl/cfssl.go
-    go build -x -o cfssl-mkbundle src/github.com/cloudflare/cfssl/cmd/mkbundle/mkbundle.go
-    go build -x -o cfssl-json src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
+    go build -v -o cfssl src/github.com/cloudflare/cfssl/cmd/cfssl/cfssl.go
+    go build -v -o cfssl-mkbundle src/github.com/cloudflare/cfssl/cmd/mkbundle/mkbundle.go
+    go build -v -o cfssl-json src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
 
 %install
     #   create directory hierarchy
