@@ -23,7 +23,7 @@ Index: src/github.com/restic/restic/build.go
  	verbosePrintf("environment:\n  go: %v\n  build: %v\n", goEnv, buildEnv)
  
  	buildArgs = append(buildArgs,
-+		"-x",
++		"-v",
  		"-tags", strings.Join(buildTags, " "),
  		"-ldflags", ldflags,
  		"-o", output, buildTarget,
