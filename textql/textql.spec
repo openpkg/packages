@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_textql_base  2.0.3
-%define       V_textql_snap  20181202
+%define       V_textql_snap  20181230
 
 #   package information
 Name:         textql
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_textql_base}
-Release:      20181202
+Release:      20181230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/textql/textql-%{V_textql_snap}.tar.xz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/dinedal/textql
-    go build -x -o textql.exe textql/main.go
+    go build -v -o textql.exe textql/main.go
 
 %install
     #   create directory hierarchy
