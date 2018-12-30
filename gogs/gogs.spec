@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_gogs_base  0.11.79
-%define       V_gogs_snap  20181228
+%define       V_gogs_snap  20181230
 
 #   package information
 Name:         gogs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gogs_base}.%{V_gogs_snap}
-Release:      20181228
+Release:      20181230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gogs/gogs-%{V_gogs_snap}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       git
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/gogs/gogs
-        go build -tags "sqlite" -x -o gogs
+        go build -tags "sqlite" -v -o gogs
     ) || exit $?
 
     #   build the setuid wrapper
