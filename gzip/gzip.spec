@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      GPL
-Version:      1.9
-Release:      20180108
+Version:      1.10
+Release:      20181230
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
