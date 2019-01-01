@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      0.18.0
-Release:      20180801
+Version:      0.19.2
+Release:      20190101
 
 #   list of sources
 Source0:      https://nim-lang.org/download/nim-%{version}.tar.xz
@@ -65,12 +65,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
+    export HOME=`pwd`
     sh build.sh
     ./bin/nim c koch
     ./koch boot -d:release
     ./koch tools
 
 %install
+    export HOME=`pwd`
     sh install.sh $RPM_BUILD_ROOT%{l_prefix}/libexec
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/nim/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
