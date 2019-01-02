@@ -1,28 +1,12 @@
-Index: popt/poptint.h
---- popt/poptint.h.orig	2004-02-08 00:17:57.000000000 +0100
-+++ popt/poptint.h	2006-10-24 11:33:43.515166764 +0200
-@@ -64,24 +64,8 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig	2018-02-27 11:08:36.000000000 +0100
++++ CMakeLists.txt	2019-01-02 10:22:49.945312000 +0100
+@@ -339,7 +339,7 @@
+     src/whole.c
+     ${blake2_SRCS})
  
- #define	xfree(_a)	free((void *)_a)
+-add_library(rsync SHARED ${rsync_LIB_SRCS})
++add_library(rsync STATIC ${rsync_LIB_SRCS})
+ target_link_libraries(rsync ${blake2_LIBS})
  
--#ifdef HAVE_LIBINTL_H
--#include <libintl.h>
--#endif
--
--#if defined(HAVE_GETTEXT) && !defined(__LCLINT__)
--#define _(foo) gettext(foo)
--#else
--#define _(foo) (foo)
--#endif
--
--#if defined(HAVE_DGETTEXT) && !defined(__LCLINT__)
--#define D_(dom, str) dgettext(dom, str)
--#define POPT_(foo) D_("popt", foo)
--#else
- #define POPT_(foo) (foo)
- #define D_(dom, str) (str)
--#endif
--
- #define N_(foo) (foo)
- 
- #endif
+ # Optionally link zlib and bzip2 if

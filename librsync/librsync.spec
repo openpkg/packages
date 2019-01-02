@@ -24,25 +24,32 @@
 #   package information
 Name:         librsync
 Summary:      Delta Compression of Octet Streams
-URL:          http://librsync.sourceforge.net/
+URL:          https://github.com/librsync/librsync
 Vendor:       Martin Pool
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      LGPL
-Version:      0.9.7
-Release:      20120713
+Version:      2.0.2
+Release:      20190102
+
+#   package options
+%option       with_compression  no
 
 #   list of sources
-Source0:      http://download.sourceforge.net/librsync/librsync-%{version}.tar.gz
+Source0:      https://github.com/librsync/librsync/archive/v%{version}.tar.gz
 Patch0:       librsync.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  popt
+PreReq:       popt
+%if "%{with_compression}" == "yes"
 BuildPreReq:  zlib, bzip2
 PreReq:       zlib, bzip2
+%endif
 
 %description
     The librsync library implements network delta-compression of
@@ -50,14 +57,14 @@ PreReq:       zlib, bzip2
     rsync(1) and xdelta(2) programs, but specialized for transfer of
     arbitrary-length octet streams. Unlike most diff programs, librsync
     does not require access to both of the files on the same machine,
-    but rather only a short ``signature'' of the old file and the
+    but rather only a short "signature" of the old file and the
     complete contents of the new file.
 
 %track
     prog librsync = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/librsync/files/
-        regex     = librsync-(__VER__)\.tar\.gz
+        url       = https://github.com/librsync/librsync/releases
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
@@ -65,19 +72,46 @@ PreReq:       zlib, bzip2
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --disable-trace \
-        --with-included-popt
-    %{l_make} %{l_mflags -O}
+    mkdir build
+    cd build
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DPOPT_INCLUDE_DIRS=%{l_prefix}/include \
+        -DPOPT_LIBRARIES=%{l_prefix}/lib/libpopt.a \
+%if "%{with_compression}" == "yes"
+        -DENABLE_COMPRESSION=ON \
+        -DBZIP2_INCLUDE_DIR=%{l_prefix}/include \
+        -DBZIP2_LIBRARIES=%{l_prefix}/lib/libbz2.a \
+        -DZLIB_INCLUDE_DIRS=%{l_prefix}/include \
+        -DZLIB_LIBRARIES=%{l_prefix}/lib/libz.a \
+%else
+        -DENABLE_COMPRESSION=OFF \
+%endif
+        ..
+    %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/include \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    %{l_shtool} install -c -s -m 775 \
+        build/rdiff $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        doc/rdiff.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -m 644 \
+        build/librsync.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_shtool} install -c -m 644 \
+        doc/librsync.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
+    %{l_shtool} install -c -m 644 \
+        src/librsync.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
