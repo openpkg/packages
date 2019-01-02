@@ -24,7 +24,7 @@
 #   package information
 Name:         librsync
 Summary:      Delta Compression of Octet Streams
-URL:          https://github.com/librsync/librsync
+URL:          https://librsync.github.io/
 Vendor:       Martin Pool
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
