@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      AGPL
-Version:      2.1.24
-Release:      20171201
+Version:      2.2.16
+Release:      20190102
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/burp/burp-%{version}.tar.bz2
@@ -44,8 +44,8 @@ BuildPreReq:  zlib, librsync, ncurses, libiconv, uthash, openssl
 PreReq:       zlib, librsync, ncurses, libiconv, uthash, openssl
 
 %description
-    Burp is a network backup and restore program. It uses librsyncync
-    in order to save network traffic and to save on the amount of space
+    Burp is a network backup and restore program. It uses librsync in
+    order to save network traffic and to save on the amount of space
     that is used by each backup.
 
 %track
@@ -59,9 +59,6 @@ PreReq:       zlib, librsync, ncurses, libiconv, uthash, openssl
     %setup -q
 
 %build
-    %{l_shtool} subst \
-        -e 's;#!/bin/bash;#!%{l_bash};' \
-        configs/install
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
