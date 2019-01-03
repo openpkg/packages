@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_opkg          0.13.0
-%define       V_typedoc       0.13.0
-%define       V_typedoc_snap  20181220
+%define       V_opkg          0.14.0
+%define       V_typedoc       0.14.0
+%define       V_typedoc_snap  20190103
 
 #   package information
 Name:         typedoc
 Summary:      TypeScript API Documentation Generator
-URL:          http://typedoc.io/
+URL:          https://typedoc.org/
 Vendor:       Sebastian Lenz
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20181220
+Release:      20190103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typedoc/typedoc-%{V_typedoc}-%{V_typedoc_snap}.tar.xz
