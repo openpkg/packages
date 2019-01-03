@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_cayley_base  0.7.5
-%define       V_cayley_snap  20181221
+%define       V_cayley_snap  20190103
 
 #   package information
 Name:         cayley
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_cayley_base}.%{V_cayley_snap}
-Release:      20181221
+Release:      20190103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cayley/cayley-%{V_cayley_snap}.tar.xz
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/cayleygraph/cayley
-        go build -x -o cayley cmd/cayley/cayley.go
+        go build -v -o cayley cmd/cayley/cayley.go
     ) || exit $?
 
 %install
