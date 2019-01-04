@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      20181203
-Release:      20181203
+Version:      20190104
+Release:      20190104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd-crypt/etcd-crypt-%{version}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, gnupg
 
 %build
     export GOPATH=`pwd`
-    go build -x -o etcd-crypt src/github.com/xordataexchange/crypt/bin/crypt/*.go
+    go build -v -o etcd-crypt src/github.com/xordataexchange/crypt/bin/crypt/*.go
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
