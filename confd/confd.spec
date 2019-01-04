@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.16.0
-%define       V_dist  20181203
+%define       V_dist  20190104
 
 #   package information
 Name:         confd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181203
+Release:      20190104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/confd/confd-%{V_dist}.tar.xz
@@ -75,7 +75,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, etcd
     export GOPATH=`pwd`
     ( cd src/github.com/kelseyhightower/confd
       mkdir bin
-      go build -x -o bin/confd .
+      go build -v -o bin/confd .
     ) || exit $?
 
 %install
