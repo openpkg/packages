@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20181102
-%define       V_dist  20181102
+%define       V_opkg  20190104
+%define       V_dist  20190104
 
 #   package information
 Name:         git-lfs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_opkg}
-Release:      20181102
+Release:      20190104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-lfs/git-lfs-%{V_dist}.tar.xz
@@ -73,10 +73,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   build program
     (   cd src/github.com/git-lfs/git-lfs
-        go build -x -o git-lfs git-lfs.go
+        go build -v -o git-lfs git-lfs.go
     ) || exit $?
     (   cd src/github.com/git-lfs/lfs-test-server
-        go build -x -o git-lfs-server .
+        go build -v -o git-lfs-server .
     ) || exit $?
 
 %install
