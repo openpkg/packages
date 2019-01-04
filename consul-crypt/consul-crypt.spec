@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_crypt_base 0.0.2
-%define       V_consul_crypt_snap 20181203
+%define       V_consul_crypt_snap 20190104
 
 #   package information
 Name:         consul-crypt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_consul_crypt_base}.%{V_consul_crypt_snap}
-Release:      20181203
+Release:      20190104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-crypt-%{V_consul_crypt_snap}.tar.xz
