@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_gest      1.5.1
-%define       V_gest_snap 20180901
+%define       V_gest      1.5.2
+%define       V_gest_snap 20190104
 
 #   package information
 Name:         gest
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Networking
 License:      MIT
 Version:      %{V_gest}
-Release:      20180901
+Release:      20190104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gest/gest-%{V_gest}-%{V_gest_snap}.tar.gz
