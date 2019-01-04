@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg 18.09.0
 %define       V_dist 18.09.0-ce
-%define       V_snap 20181227
+%define       V_snap 20190104
 
 #   package information
 Name:         docker
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20181227
+Release:      20190104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         cli/config/credentials/default_store_freebsd.go
     date=`date "+%%a %%b %%d %%H:%%M:%%S %%Y"`
     go build \
-        -x \
+        -v \
         -ldflags "-X 'github.com/docker/cli/cli.GitCommit=000000' \
             -X 'github.com/docker/cli/cli.BuildTime=$date' \
             -X 'github.com/docker/cli/cli.Version=%{V_dist}'" \
