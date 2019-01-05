@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20180501
-%define       V_dist  20180501
+%define       V_opkg  20190105
+%define       V_dist  20190105
 
 #   package information
 Name:         goimports
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Languages
 License:      BSD
 Version:      %{V_opkg}
-Release:      20180501
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/goimports/goimports-%{V_dist}.tar.xz
