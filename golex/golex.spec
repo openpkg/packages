@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20180501
-%define       V_dist  20180501
+%define       V_opkg  20190105
+%define       V_dist  20190105
 
 #   package information
 Name:         golex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_opkg}
-Release:      20180501
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/golex/golex-%{V_dist}.tar.xz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o golex src/github.com/qiuyesuifeng/golex/*.go
+    go build -v -o golex src/github.com/qiuyesuifeng/golex/*.go
 
 %install
     #   install program
