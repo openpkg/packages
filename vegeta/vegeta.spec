@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  12.0.0
-%define       V_dist  20181010
+%define       V_opkg  12.2.0
+%define       V_dist  20190105
 
 #   package information
 Name:         vegeta
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181010
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vegeta/vegeta-%{V_dist}.tar.xz
@@ -68,7 +68,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     rm -f src/github.com/tsenart/vegeta/attack_windows.go
-    go build -x -o vegeta src/github.com/tsenart/vegeta/*.go
+    rm -f src/github.com/tsenart/vegeta/report_windows.go
+    go build -v -o vegeta src/github.com/tsenart/vegeta/*.go
 
 %install
     #   install program
