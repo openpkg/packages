@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      20181102
-Release:      20181102
+Version:      20190105
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/goprotobuf/goprotobuf-%{version}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     export GOPATH=`pwd`
-    go build -x -o protoc-gen-gogo src/github.com/gogo/protobuf/protoc-gen-gogo/main.go
+    go build -v -o protoc-gen-gogo src/github.com/gogo/protobuf/protoc-gen-gogo/main.go
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
