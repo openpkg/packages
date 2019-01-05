@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_govendor_base  1.0.9
-%define       V_govendor_snap  20180501
+%define       V_govendor_snap  20190105
 
 #   package information
 Name:         govendor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_govendor_base}
-Release:      20180501
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/govendor/govendor-%{V_govendor_snap}.tar.xz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/kardianos/govendor
-    go build -x -o govendor main.go
+    go build -v -o govendor main.go
 
 %install
     #   create directory hierarchy
