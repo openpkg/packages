@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  3.0.7
-%define       V_dist  20180501
+%define       V_dist  20190105
 
 #   package information
 Name:         go-bindata
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      CC0
 Version:      %{V_opkg}
-Release:      20180501
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/go-bindata/go-bindata-%{V_dist}.tar.xz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/jteeuwen/go-bindata/go-bindata
-    go build -x -o go-bindata *.go
+    go build -v -o go-bindata *.go
 
 %install
     #   install program
