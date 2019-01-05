@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20181102
-%define       V_dist  20181102
+%define       V_opkg  20190105
+%define       V_dist  20190105
 
 #   package information
 Name:         kaniko
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20181102
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kaniko/kaniko-%{V_dist}.tar.xz
