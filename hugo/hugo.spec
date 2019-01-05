@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_hugo_base  0.53
-%define       V_hugo_snap  20181225
+%define       V_hugo_snap  20190105
 
 #   package information
 Name:         hugo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_hugo_base}.%{V_hugo_snap}
-Release:      20181225
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hugo/hugo-%{V_hugo_snap}.tar.xz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/spf13/hugo
-    go build -x \
+    go build -v \
         -ldflags "-X github.com/spf13/hugo/hugolib.CommitHash=000000 -X github.com/spf13/hugo/hugolib.BuildDate=`date +%FT%T%z`" \
         -o hugo main.go
 
