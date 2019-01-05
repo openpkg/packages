@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.0
-%define       V_dist  20180901
+%define       V_dist  20190105
 
 #   package information
 Name:         gron
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180901
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gron/gron-%{V_dist}.tar.xz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o gron src/github.com/tomnomnom/gron/*.go
+    go build -v -o gron src/github.com/tomnomnom/gron/*.go
 
 %install
     #   install program
