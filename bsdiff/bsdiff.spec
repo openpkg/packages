@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Patching
 License:      BSD Protection License
 Version:      4.3
-Release:      20080101
+Release:      20190105
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
@@ -62,8 +62,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, bzip2
     %patch -p0
 
 %build
-    %{l_cc} %{l_cppflags} %{l_cflags -O} -g -I. -o bsdiff  bsdiff.c  %{l_ldflags} -lbz2
-    %{l_cc} %{l_cppflags} %{l_cflags -O} -g -I. -o bspatch bspatch.c %{l_ldflags} -lbz2
+    %{l_cc} %{l_cppflags} %{l_cflags -O} -I. -o bsdiff  bsdiff.c  %{l_ldflags} -lbz2
+    %{l_cc} %{l_cppflags} %{l_cflags -O} -I. -o bspatch bspatch.c %{l_ldflags} -lbz2
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
