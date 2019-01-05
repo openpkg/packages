@@ -20,7 +20,7 @@ Index: src/github.com/hyperledger/burrow/Makefile
  .PHONY: build_burrow
  build_burrow: commit_hash
 -	go build -ldflags "-extldflags '-static' \
-+	go build -x -ldflags "-extldflags '-static' \
++	go build -v -ldflags "-extldflags '-static' \
  	-X github.com/hyperledger/burrow/project.commit=$(shell cat commit_hash.txt) \
  	-X github.com/hyperledger/burrow/project.date=$(shell date -I)" \
  	-o ${REPO}/bin/burrow ./cmd/burrow
