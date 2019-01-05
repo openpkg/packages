@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  12.1.0
-%define       V_dist  20181102
+%define       V_dist  20190105
 
 #   package information
 Name:         kt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Open Source
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181102
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kt/kt-%{V_dist}.tar.xz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o kt src/github.com/fgeller/kt/*.go
+    go build -v -o kt src/github.com/fgeller/kt/*.go
 
 %install
     #   install program
