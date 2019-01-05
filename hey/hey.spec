@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_hey_base  20181221
-%define       V_hey_snap  20181221
+%define       V_hey_base  20190105
+%define       V_hey_snap  20190105
 
 #   package information
 Name:         hey
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_hey_base}
-Release:      20181221
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hey/hey-%{V_hey_snap}.tar.xz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/rakyll/hey
-        go build -x -o hey hey.go
+        go build -v -o hey hey.go
     ) || exit $?
 
 %install
