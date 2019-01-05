@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_glide_base  0.10.2
-%define       V_glide_snap  20181203
+%define       V_glide_snap  20190105
 
 #   package information
 Name:         glide
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_glide_base}
-Release:      20181203
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/glide/glide-%{V_glide_snap}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/Masterminds/glide
-    go build -x -o glide glide.go
+    go build -v -o glide glide.go
 
 %install
     #   create directory hierarchy
