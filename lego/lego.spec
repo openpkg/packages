@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_lego_base  20180901
-%define       V_lego_snap  20180901
+%define       V_lego_base  20190105
+%define       V_lego_snap  20190105
 
 #   package information
 Name:         lego
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_lego_base}
-Release:      20180901
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lego/lego-%{V_lego_snap}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/xenolf/lego
-    go build -x -o lego .
+    go build -v -o lego.exe cmd/lego/main.go
 
 %install
     #   create directory hierarchy
@@ -71,8 +71,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/xenolf/lego/lego \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/xenolf/lego/lego.exe \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/lego
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
