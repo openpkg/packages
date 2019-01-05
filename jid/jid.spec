@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_jid_base  0.7.2
-%define       V_jid_snap  20181102
+%define       V_jid_snap  20190105
 
 #   package information
 Name:         jid
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_jid_base}.%{V_jid_snap}
-Release:      20181102
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jid/jid-%{V_jid_snap}.tar.xz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/simeji/jid
-    go build -x -o jid cmd/jid/jid.go
+    go build -v -o jid cmd/jid/jid.go
 
 %install
     #   create directory hierarchy
