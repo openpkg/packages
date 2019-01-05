@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_hub_base  2.7.0
-%define       V_hub_snap  20181228
+%define       V_hub_snap  20190105
 
 #   package information
 Name:         hub
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_hub_base}.%{V_hub_snap}
-Release:      20181228
+Release:      20190105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hub/hub-%{V_hub_snap}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         cd $GOPATH/src/github.com/github/hub
         go build \
             -ldflags "-X github.com/github/hub/commands.Version=%{V_hub_base}" \
-            -x -o hub
+            -v -o hub
     ) || exit $?
 
 %install
