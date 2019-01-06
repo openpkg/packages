@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_client_base  1.7.0
-%define       V_nats_client_snap  20181212
+%define       V_nats_client_snap  20190106
 
 #   package information
 Name:         nats-client
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_client_base}.%{V_nats_client_snap}
-Release:      20181212
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-client-%{V_nats_client_snap}.tar.xz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/nats-io/go-nats/examples
         for util in nats-bench nats-pub nats-qsub nats-req nats-rply nats-sub; do
-            go build -x -o $util.exe $util/main.go
+            go build -v -o $util.exe $util/main.go
         done
     ) || exit $?
 
