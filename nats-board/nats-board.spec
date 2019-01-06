@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_board_base  5.0.0
-%define       V_nats_board_snap  20181118
+%define       V_nats_board_snap  20190106
 
 #   package information
 Name:         nats-board
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_nats_board_base}.%{V_nats_board_snap}
-Release:      20181118
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-board-%{V_nats_board_snap}.tar.xz
