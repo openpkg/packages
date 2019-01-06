@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 0.1.3
-%define       V_snap 20181220
+%define       V_snap 20190106
 
 #   package information
 Name:         mosquitto-auth
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20181220
+Release:      20190106
 
 #   package options
 %option       with_sqlite no
