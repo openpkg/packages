@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.1
-%define       V_dist  20181215
+%define       V_dist  20190106
 
 #   package information
 Name:         notary
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181215
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/notary/notary-%{V_dist}.tar.xz
@@ -82,7 +82,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         >src/github.com/theupdateframework/notary/trustmanager/yubikey/pkcs11_freebsd.go
     rm -f src/github.com/theupdateframework/notary/cmd/notary/keys_nonpkcs11.go
     rm -f src/github.com/theupdateframework/notary/cmd/notary/util_windows.go
-    go build -x \
+    go build -v \
         -ldflags="-X github.com/theupdateframework/notary/version.GitCommit=000000 -X github.com/theupdateframework/notary/version.NotaryVersion=%{V_opkg}" \
         -tags pkcs11 \
         -o notary \
