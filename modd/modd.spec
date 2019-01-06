@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_modd_base 0.7
-%define       V_modd_snap 20180901
+%define       V_modd_snap 20190106
 
 #   package information
 Name:         modd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_modd_base}.%{V_modd_snap}
-Release:      20180901
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/modd/modd-%{V_modd_snap}.tar.xz
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/cortesi/modd
-    go build -x -o modd cmd/modd/main.go
+    go build -v -o modd cmd/modd/main.go
 
 %install
     #   create directory hierarchy
