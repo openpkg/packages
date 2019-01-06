@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_cli_base  1.2.0
-%define       V_nats_cli_snap  20181118
+%define       V_nats_cli_snap  20190106
 
 #   package information
 Name:         nats-cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_cli_base}.%{V_nats_cli_snap}
-Release:      20181118
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-cli-%{V_nats_cli_snap}.tar.xz
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build programs
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/starkandwayne/nats
-        go build -x -o nats nats.go
+        go build -v -o nats nats.go
     ) || exit $?
 
 %install
