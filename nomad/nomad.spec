@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.8.6
-%define       V_dist  20181230
+%define       V_dist  20190106
 
 #   package information
 Name:         nomad
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MPL/2.0
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181230
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nomad/nomad-%{V_dist}.tar.xz
@@ -80,7 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     cd src/github.com/hashicorp/nomad
     rm -f client/fingerprint/network_windows.go
     rm -f client/fingerprint/network_test.go
-    go build -x -v -o nomad.exe
+    go build -v -o nomad.exe
 
 %install
     #   create directory hierarchy
