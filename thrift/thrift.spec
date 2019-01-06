@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      Apache
-Version:      0.11.0
-Release:      20171208
+Version:      0.12.0
+Release:      20190106
 
 #   package options
 %option       with_java no
@@ -97,12 +97,15 @@ PreReq:       java, JAVA-JDK
         --without-php \
         --without-php_extension \
         --without-ruby \
+        --without-rs \
         --without-go \
         --without-d \
         --without-haskell \
         --disable-shared \
+        --disable-tests \
+        --disable-tutorial \
         --disable-nls
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
