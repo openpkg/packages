@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_nsq_base 1.0.0
-%define       V_nsq_snap 20180901
+%define       V_nsq_base 1.1.0
+%define       V_nsq_snap 20190106
 
 #   package information
 Name:         nsq
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nsq_base}.%{V_nsq_snap}
-Release:      20180901
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nsq/nsq-%{V_nsq_snap}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog nsq:release = {
         version   = %{V_nsq_base}
         url       = https://github.com/nsqio/nsq/releases
-        regex     = (0\.\d+\.\d+)\.tar\.gz
+        regex     = v(1\.[0-9]\.\d+)\.tar\.gz
     }
     prog nsq:snapshot = {
         version   = %{V_nsq_snap}
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/nsqio/nsq
-    %{l_make} %{l_mflags} GOFLAGS="-x"
+    %{l_make} %{l_mflags} GOFLAGS="-v"
 
 %install
     #   create directory hierarchy
