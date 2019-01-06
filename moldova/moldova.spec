@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_moldova_base  2.0.1
-%define       V_moldova_snap  20181115
+%define       V_moldova_snap  20190106
 
 #   package information
 Name:         moldova
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_moldova_base}
-Release:      20181115
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/moldova/moldova-%{V_moldova_snap}.tar.xz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/StabbyCutyou/moldova
-        go build -x -o moldova cmd/moldova/moldova.go
+        go build -v -o moldova cmd/moldova/moldova.go
     ) || exit $?
 
 %install
