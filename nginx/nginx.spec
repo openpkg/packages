@@ -34,11 +34,11 @@
 %define       V_nginx_digest       20180103
 %define       V_nginx_fancyindex   0.4.3
 %define       V_nginx_geoip2       3.2
-%define       V_nginx_njs          058162fce59a
-%define       V_nginx_brotli       20180804
+%define       V_nginx_njs          74776ba6a1a2
+%define       V_nginx_brotli       20190106
 %define       V_nginx_rtmp         1.2.1
 %define       V_nginx_ts           0.1.1
-%define       V_nginx_ldap         20180804
+%define       V_nginx_ldap         20190106
 
 #   package information
 Name:         nginx
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20181225
+Release:      20190106
 
 #   package options
 %option       with_ajp        no
