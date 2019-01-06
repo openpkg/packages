@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.6.1
-Release:      20171221
+Version:      3.0.201810
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/orangescrum/orangescrum-%{version}.zip
