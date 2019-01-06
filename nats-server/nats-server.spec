@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_server_base  1.3.0
-%define       V_nats_server_snap  20181229
+%define       V_nats_server_snap  20190106
 
 #   package information
 Name:         nats-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20181229
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
@@ -77,8 +77,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/nats-io/gnatsd
-        go build -x
-        go build -x -o mkpasswd util/mkpasswd.go
+        go build -v
+        go build -v -o mkpasswd util/mkpasswd.go
     ) || exit $?
 
 %install
