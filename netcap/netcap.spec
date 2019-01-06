@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.3.6
-%define       V_dist  20181227
+%define       V_dist  20190106
 
 #   package information
 Name:         netcap
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181227
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/netcap/netcap-%{V_dist}.tar.xz
-Patch0:       netcap.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -71,12 +70,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n netcap
-    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o netcap src/github.com/dreadl0ck/netcap/cmd/*.go
+    go build -v -o netcap src/github.com/dreadl0ck/netcap/cmd/*.go
 
 %install
     #   install program
