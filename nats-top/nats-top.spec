@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_top_base  0.3.2
-%define       V_nats_top_snap  20181118
+%define       V_nats_top_snap  20190106
 
 #   package information
 Name:         nats-top
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_nats_top_base}.%{V_nats_top_snap}
-Release:      20181118
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-top-%{V_nats_top_snap}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build programs
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/nats-io/nats-top
-        go build -x
+        go build -v
     ) || exit $?
 
 %install
