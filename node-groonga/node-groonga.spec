@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_groonga      0.3.3
-%define       V_groonga_snap 20180529
+%define       V_groonga_snap 20190106
 
 #   package information
 Name:         node-groonga
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_groonga}
-Release:      20180529
+Release:      20190106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/node-groonga/node-groonga-%{V_groonga}-%{V_groonga_snap}.tar.xz
