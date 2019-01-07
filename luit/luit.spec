@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      GPL
-Version:      20181211
-Release:      20181213
+Version:      20190106
+Release:      20190107
 
 #   list of sources
 Source0:      ftp://ftp.invisible-island.net/luit/luit-%{version}.tgz
