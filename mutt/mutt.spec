@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mutt          1.11.1
-%define       V_mutt_patches  1.10.0
+%define       V_mutt          1.11.2
+%define       V_mutt_patches  1.11.1
 
 #   package information
 Name:         mutt
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20181201
+Release:      20190109
 
 #   build options
 %option       with_pop       yes
@@ -55,9 +55,9 @@ Release:      20181201
 Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}.tar.gz
 Source1:      mailcap
 Source2:      muttrc
-Patch0:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.gz
-Patch1:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
-Patch2:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
+Patch0:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.xz
+Patch1:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.xz
+Patch2:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.xz
 Patch3:       mutt.patch.sidebar
 Patch4:       mutt.patch
 
@@ -100,7 +100,7 @@ PreReq:       slang
     prog mutt:patches = {
         version   = %{V_mutt_patches}
         url       = http://mutt.org.ua/download/
-        regex     = mutt-(1\.8(\.\d+)+)
+        regex     = mutt-(1\.1\d+(\.\d+)+)
     }
 
 %prep
