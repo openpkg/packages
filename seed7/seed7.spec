@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 05.20181125
-%define       V_dist 05_20181125
+%define       V_opkg 05.20190107
+%define       V_dist 05_20190107
 
 #   package information
 Name:         seed7
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20181125
+Release:      20190109
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/seed7/seed7_%{V_dist}.tgz
