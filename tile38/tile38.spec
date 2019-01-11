@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_tile38_base  1.14.4
-%define       V_tile38_snap  20181221
+%define       V_tile38_snap  20190112
 
 #   package information
 Name:         tile38
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tile38_base}.%{V_tile38_snap}
-Release:      20181221
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tile38/tile38-%{V_tile38_snap}.tar.xz
@@ -70,8 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/tidwall/tile38
-    go build -x -o tile38-cli cmd/tile38-cli/*.go
-    go build -x -o tile38-server cmd/tile38-server/*.go
+    go build -v -o tile38-cli cmd/tile38-cli/*.go
+    go build -v -o tile38-server cmd/tile38-server/*.go
 
 %install
     #   create directory hierarchy
