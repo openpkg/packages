@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_stmux      1.6.1
-%define       V_stmux_snap 20181223
+%define       V_stmux_snap 20190112
 
 #   package information
 Name:         stmux
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_stmux}
-Release:      20181223
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/stmux/stmux-%{V_stmux}-%{V_stmux_snap}.tar.gz
