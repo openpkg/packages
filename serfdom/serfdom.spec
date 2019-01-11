@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_serfdom_base  0.7.0
-%define       V_serfdom_snap  20160806
+%define       V_serfdom_snap  20190111
 
 #   package information
 Name:         serfdom
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_serfdom_snap}
-Release:      20160806
+Release:      20190111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/serfdom/serfdom-%{V_serfdom_snap}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/hashicorp/serf
-    go build -ldflags "-X main.GitCommit master" -x -o bin/serf
+    go build -ldflags "-X main.GitCommit=master" -o bin/serf -v cmd/serf/*.go
 
 %install
     #   create directory hierarchy
