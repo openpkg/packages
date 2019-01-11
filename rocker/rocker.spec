@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg 1.3.2
 %define       V_dist 1.3.2
-%define       V_snap 20181202
+%define       V_snap 20190111
 
 #   package information
 Name:         rocker
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20181202
+Release:      20190111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rocker/rocker-%{V_snap}.tar.xz
