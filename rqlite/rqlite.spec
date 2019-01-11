@@ -76,8 +76,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/rqlite/rqlite
-    ( cd cmd/rqlite  && go build -x . ) || exit $?
-    ( cd cmd/rqlited && go build -x . ) || exit $?
+    ( cd cmd/rqlite  && go build -v . ) || exit $?
+    ( cd cmd/rqlited && go build -v . ) || exit $?
 
 %install
     #   create directory hierarchy
