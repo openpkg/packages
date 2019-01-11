@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_s3git_base  0.9.2
-%define       V_s3git_snap  20181202
+%define       V_s3git_snap  20190111
 
 #   package information
 Name:         s3git
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache
 Version:      %{V_s3git_base}.%{V_s3git_snap}
-Release:      20181202
+Release:      20190111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/s3git/s3git-%{V_s3git_snap}.tar.xz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/s3git/s3git
-    go build -x
+    go build -v
 
 %install
     #   create directory hierarchy
