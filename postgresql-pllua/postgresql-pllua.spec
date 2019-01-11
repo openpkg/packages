@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      20181229
-Release:      20181229
+Version:      20190111
+Release:      20190111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pllua/pllua-%{version}.tar.xz
@@ -58,6 +58,9 @@ PreReq:       postgresql, lua
     %setup -q -n pllua
 
 %build
+    %{l_shtool} subst \
+        -e 's;<lua\.h>;"lua.h";' \
+        *.[ch]
     %{l_make} %{l_mflags} pllua.so \
         LUA_INCDIR="%{l_prefix}/include/lua" \
         LUALIB="%{l_ldflags} -llua"
