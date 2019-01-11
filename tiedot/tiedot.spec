@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_tiedot_base  3.4
-%define       V_tiedot_snap  20181202
+%define       V_tiedot_snap  20190112
 
 #   package information
 Name:         tiedot
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_tiedot_base}.%{V_tiedot_snap}
-Release:      20181202
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tiedot/tiedot-%{V_tiedot_snap}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/HouzuoGuo/tiedot
-    go build -x .
+    go build -v .
 
 %install
     #   create directory hierarchy
