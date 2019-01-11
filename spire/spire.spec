@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.1
-%define       V_dist  20181226
+%define       V_dist  20190112
 
 #   package information
 Name:         spire
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181226
+Release:      20190112
 
 #   package options
 %option       with_agent   yes
@@ -87,8 +87,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, openssl
 
     #   build program
     export GOPATH=`pwd`
-    go build -x -o spire-agent  src/github.com/spiffe/spire/cmd/spire-agent/main.go
-    go build -x -o spire-server src/github.com/spiffe/spire/cmd/spire-server/main.go
+    go build -v -o spire-agent  src/github.com/spiffe/spire/cmd/spire-agent/main.go
+    go build -v -o spire-server src/github.com/spiffe/spire/cmd/spire-server/main.go
 
 %install
     #   create installation hierarchy
