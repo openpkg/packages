@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  7.0.0
-%define       V_dist  20181202
+%define       V_dist  20190112
 
 #   package information
 Name:         tj
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20181202
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tj/tj-%{V_dist}.tar.xz
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o tj src/github.com/sgreben/tj/cmd/tj/*.go
+    go build -v -o tj src/github.com/sgreben/tj/cmd/tj/*.go
 
 %install
     #   install program
