@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_kubernetes_base 1.13.1
-%define       V_kubernetes_snap 20190105
+%define       V_kubernetes_base 1.13.2
+%define       V_kubernetes_snap 20190111
 
 #   package information
 Name:         kubernetes
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kubernetes_base}.%{V_kubernetes_snap}
-Release:      20190105
+Release:      20190111
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubernetes/kubernetes-%{V_kubernetes_snap}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/k8s.io/kubernetes
-    go build -x -o kubectl cmd/kubectl/kubectl.go
+    go build -v -o kubectl cmd/kubectl/kubectl.go
 
 %install
     #   create directory hierarchy
