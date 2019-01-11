@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.11.0
-%define       V_opkg      1.11.0
+%define       V_dist      1.11.1
+%define       V_opkg      1.11.1
 
 #   package information
 Name:         subversion-apache
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20181031
+Release:      20190111
 
 #   package options
 %option       with_sasl     no
