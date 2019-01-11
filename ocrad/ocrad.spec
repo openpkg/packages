@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.26
-Release:      20170401
+Version:      0.27
+Release:      20190111
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/ocrad/ocrad-%{version}.tar.lz
