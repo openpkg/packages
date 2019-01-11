@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.11.11
-%define       V_dist  20181230
+%define       V_dist  20190112
 
 #   package information
 Name:         terraform
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL/2.0
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181230
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/terraform/terraform-%{V_dist}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export GOPATH=`pwd`
     cd src/github.com/hashicorp/terraform
     rm -f config_windows.go signal_windows.go config_test.go
-    go build -x -o terraform.exe *.go
+    go build -v -o terraform.exe *.go
 
 %install
     #   install program
