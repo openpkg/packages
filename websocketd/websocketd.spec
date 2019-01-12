@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_websocketd_base 0.3.0
-%define       V_websocketd_snap 20181202
+%define       V_websocketd_snap 20190112
 
 #   package information
 Name:         websocketd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_websocketd_base}.%{V_websocketd_snap}
-Release:      20181202
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/websocketd/websocketd-%{V_websocketd_snap}.tar.xz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/joewalnes/websocketd
-    go build -x -o bin/websocketd
+    go build -v -o bin/websocketd
 
 %install
     #   create directory hierarchy
