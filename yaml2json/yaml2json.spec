@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      20181220
-Release:      20181220
+Version:      20190112
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yaml2json/yaml2json-%{version}.tar.xz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/bronze1man/yaml2json
-    go build -x -o yaml2json main.go
+    go build -v -o yaml2json main.go
 
 %install
     #   create directory hierarchy
