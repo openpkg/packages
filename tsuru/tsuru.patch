@@ -6,7 +6,7 @@ Index: src/github.com/tsuru/tsuru/Makefile
  
  $(TSR_BIN):
 -	go build -o $(TSR_BIN) $(TSR_SRC)
-+	go build -x -o $(TSR_BIN) $(TSR_SRC)
++	go build -v -o $(TSR_BIN) $(TSR_SRC)
  
  run-tsurud-api: $(TSR_BIN)
  	$(TSR_BIN) api
