@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.0
-%define       V_dist  20181230
+%define       V_dist  20190112
 
 #   package information
 Name:         usql
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20181230
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/usql/usql-%{V_dist}.tar.xz
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   build program
     cd src/github.com/xo/usql
-    go build -x -o usql
+    go build -v -o usql
 
 %install
     #   create directory hierarchy
