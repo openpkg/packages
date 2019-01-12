@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      3.3.10
-Release:      20181225
+Version:      3.3.11
+Release:      20190112
 
 #   list of sources
-Source0:      https://github.com/etcd-io/etcd/releases/download/v%{version}/v%{version}.tar.gz
+Source0:      https://github.com/etcd-io/etcd/archive/v%{version}/v%{version}.tar.gz
 Source1:      etcd.conf
 Source2:      rc.etcd
 Patch0:       etcd.patch
