@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20181202
-%define       V_dist  20181202
+%define       V_opkg  20190112
+%define       V_dist  20190112
 
 #   package information
 Name:         vndr
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20181202
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vndr/vndr-%{V_dist}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o vndr src/github.com/LK4D4/vndr/*.go
+    go build -v -o vndr src/github.com/LK4D4/vndr/*.go
 
 %install
     #   install program
