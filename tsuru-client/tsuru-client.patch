@@ -15,7 +15,7 @@ Index: src/github.com/tsuru/tsuru-client/Makefile
  
  build:
 -	go build -o ./bin/tsuru ./tsuru
-+	go build -x -o ./bin/tsuru ./tsuru
++	go build -v -o ./bin/tsuru ./tsuru
  
  check-docs: build
  	./misc/check-all-cmds-docs.sh
