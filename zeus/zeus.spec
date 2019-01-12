@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20170903
-%define       V_dist  20170903
+%define       V_opkg  20190112
+%define       V_dist  20190112
 
 #   package information
 Name:         zeus
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20170903
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/zeus/zeus-%{V_dist}.tar.xz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/dreadl0ck/zeus
-    go build -x -o zeus.exe .
+    go build -v -o zeus.exe
 
 %install
     #   install program
