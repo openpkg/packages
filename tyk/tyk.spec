@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tyk_base 2.7.4
-%define       V_tyk_snap 20181230
+%define       V_tyk_snap 20190112
 
 #   package information
 Name:         tyk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_tyk_base}.%{V_tyk_snap}
-Release:      20181230
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tyk/tyk-%{V_tyk_snap}.tar.xz
@@ -74,7 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, redis
     export GOPATH=`pwd`
     cd src/github.com/TykTechnologies/tyk
     %{l_shtool} subst -e 's;/etc/tyk/tyk\.conf;%{l_prefix}/etc/tyk/tyk.conf;g' main.go
-    go build -x -o tyk
+    go build -v -o tyk
 
 %install
     #   create directory hierarchy
