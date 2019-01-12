@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_tusd_base  0.7.0
-%define       V_tusd_snap  20181202
+%define       V_tusd_snap  20190112
 
 #   package information
 Name:         tusd
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      %{V_tusd_base}
-Release:      20181202
+Version:      %{V_tusd_base}.%{V_tusd_snap}
+Release:      20190112
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tusd/tusd-%{V_tusd_snap}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/tus/tusd
-        go build -x -o tusd cmd/tusd/main.go
+        go build -v -o tusd cmd/tusd/main.go
     ) || exit $?
 
 %install
