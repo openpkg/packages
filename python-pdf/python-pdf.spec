@@ -27,6 +27,7 @@
 %define       V_pypdf         1.13
 %define       V_pypdf2        1.26.0
 %define       V_papersize     1.0.1
+%define       V_pdfrw         0.4
 
 #   package information
 Name:         python-pdf
@@ -39,13 +40,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181130
+Release:      20190113
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
 Source1:      http://pybrary.net/pyPdf/pyPdf-%{V_pypdf}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/P/PyPDF2/PyPDF2-%{V_pypdf2}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/p/papersize/papersize-%{V_papersize}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/p/pdfrw/pdfrw-%{V_pdfrw}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -75,12 +77,18 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = https://pypi.org/project/papersize/
         regex     = papersize-(__VER__)\.tar\.gz
     }
+    prog python-pdf:pdfrw = {
+        version   = %{V_pdfrw}
+        url       = https://pypi.org/project/pdfrw/
+        regex     = pdfrw-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
 
 %build
 
@@ -107,6 +115,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd papersize-%{V_papersize}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd pdfrw-%{V_pdfrw}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
