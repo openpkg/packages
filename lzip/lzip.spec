@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.20
-%define       V_dist  1.20
+%define       V_opkg  1.21
+%define       V_dist  1.21
 
 #   package information
 Name:         lzip
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180215
+Release:      20190113
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{V_dist}.tar.gz
