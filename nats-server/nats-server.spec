@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_nats_server_base  1.3.0
-%define       V_nats_server_snap  20190112
+%define       V_nats_server_base  1.4.0
+%define       V_nats_server_snap  20190116
 
 #   package information
 Name:         nats-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20190112
+Release:      20190116
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
