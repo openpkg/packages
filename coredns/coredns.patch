@@ -1,6 +1,6 @@
 Index: src/github.com/coredns/coredns/Makefile
---- src/github.com/coredns/coredns/Makefile.orig	2018-12-15 18:17:04.000000000 +0100
-+++ src/github.com/coredns/coredns/Makefile	2018-12-15 18:30:11.183382000 +0100
+--- src/github.com/coredns/coredns/Makefile.orig	2019-01-16 23:31:34.000000000 +0100
++++ src/github.com/coredns/coredns/Makefile	2019-01-16 23:36:19.365468000 +0100
 @@ -1,8 +1,8 @@
  # Makefile for building CoreDNS
 -GITCOMMIT:=$(shell git describe --dirty --always)
@@ -12,12 +12,12 @@ Index: src/github.com/coredns/coredns/Makefile
  BUILDOPTS:=-v
  GOPATH?=$(HOME)/go
  PRESUBMIT:=core coremain plugin test request
-@@ -16,23 +16,10 @@
+@@ -17,23 +17,10 @@
  	CGO_ENABLED=$(CGO_ENABLED) $(SYSTEM) go build $(BUILDOPTS) -ldflags="-s -w -X github.com/coredns/coredns/coremain.GitCommit=$(GITCOMMIT)" -o $(BINARY)
  
  .PHONY: check
--check: presubmit core/zplugin.go core/dnsserver/zdirectives.go godeps
-+check: core/zplugin.go core/dnsserver/zdirectives.go
+-check: presubmit core/plugin/zplugin.go core/dnsserver/zdirectives.go godeps
++check: core/plugin/zplugin.go core/dnsserver/zdirectives.go
  
  .PHONY: godeps
  godeps:
@@ -32,7 +32,7 @@ Index: src/github.com/coredns/coredns/Makefile
 -	go get -u github.com/prometheus/client_golang/prometheus/promhttp
 -	go get -u github.com/prometheus/client_golang/prometheus
 -	(cd $(GOPATH)/src/github.com/mholt/caddy              && git checkout -q v0.11.1)
--	(cd $(GOPATH)/src/github.com/miekg/dns                && git checkout -q v1.1.1)
+-	(cd $(GOPATH)/src/github.com/miekg/dns                && git checkout -q v1.1.3)
 -	(cd $(GOPATH)/src/github.com/prometheus/client_golang && git checkout -q v0.9.1)
  
  .PHONY: travis
