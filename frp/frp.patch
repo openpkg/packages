@@ -6,12 +6,12 @@ Index: src/github.com/fatedier/frp/Makefile
  	
  frps:
 -	go build -o bin/frps ./cmd/frps
-+	go build -x -o bin/frps ./cmd/frps
++	go build -v -o bin/frps ./cmd/frps
  	@cp -rf ./assets/static ./bin
  
  frpc:
 -	go build -o bin/frpc ./cmd/frpc
-+	go build -x -o bin/frpc ./cmd/frpc
++	go build -v -o bin/frpc ./cmd/frpc
  
  test: gotest
  
