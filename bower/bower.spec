@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_bower      1.8.4
-%define       V_bower_snap 20190101
+%define       V_bower      1.8.6
+%define       V_bower_snap 20190118
 
 #   package information
 Name:         bower
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_bower}
-Release:      20190101
+Release:      20190118
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
