@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        InstantMessaging
 License:      BSD
-Version:      20190116
-Release:      20190117
+Version:      20190117
+Release:      20190118
 
 #   list of sources
 Source0:      http://ircii.warped.com/ircii-%{version}.tar.bz2
