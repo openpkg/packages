@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_stylelint      9.9.0
-%define       V_stylelint_snap 20181202
+%define       V_stylelint      9.10.0
+%define       V_stylelint_snap 20190118
 
 #   package information
 Name:         stylelint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_stylelint}
-Release:      20181202
+Release:      20190118
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/stylelint/stylelint-%{V_stylelint}-%{V_stylelint_snap}.tar.gz
@@ -62,6 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %build
     %{l_prefix}/bin/node-openpkg squeeze
+    rm -rf "node_modules/jison-gho/tmp2/sandbox"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
