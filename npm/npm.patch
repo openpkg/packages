@@ -1,6 +1,6 @@
 Index: lib/config/core.js
---- lib/config/core.js.orig	2018-04-24 07:41:37.000000000 +0200
-+++ lib/config/core.js	2018-04-24 18:54:13.087767000 +0200
+--- lib/config/core.js.orig	2019-01-17 23:01:14.000000000 +0100
++++ lib/config/core.js	2019-01-18 09:35:37.768622000 +0100
 @@ -292,7 +292,7 @@
        fs.writeFile(target.path, data, 'utf8', function (er) {
          if (er) return then(er)
@@ -11,9 +11,9 @@ Index: lib/config/core.js
            then()
          }
 Index: lib/npm.js
---- lib/npm.js.orig	2018-04-24 18:54:13.088123000 +0200
-+++ lib/npm.js	2018-04-24 18:57:54.409984000 +0200
-@@ -416,9 +416,7 @@
+--- lib/npm.js.orig	2019-01-17 23:01:14.000000000 +0100
++++ lib/npm.js	2019-01-18 09:35:37.768915000 +0100
+@@ -404,9 +404,7 @@
    Object.defineProperty(npm, 'globalDir',
      {
        get: function () {
@@ -25,28 +25,30 @@ Index: lib/npm.js
        enumerable: true
      })
 Index: lib/search/all-package-metadata.js
---- lib/search/all-package-metadata.js.orig	2018-04-24 07:41:37.000000000 +0200
-+++ lib/search/all-package-metadata.js	2018-04-24 18:54:13.088465000 +0200
+--- lib/search/all-package-metadata.js.orig	2019-01-18 09:35:37.769261000 +0100
++++ lib/search/all-package-metadata.js	2019-01-18 09:37:13.610366000 +0100
 @@ -3,7 +3,6 @@
- var fs = require('graceful-fs')
- var path = require('path')
- var mkdir = require('mkdirp')
--var chownr = require('chownr')
- var npm = require('../npm.js')
- var log = require('npmlog')
- var cacheFile = require('npm-cache-filename')
-@@ -240,7 +239,7 @@
-     if (er) return cb(er)
-     mkdir(cacheBase, function (er, made) {
-       if (er) return cb(er)
--      chownr(made || cacheBase, st.uid, st.gid, cb)
-+      cb(null)
-     })
+ const BB = require('bluebird')
+ 
+ const cacheFile = require('npm-cache-filename')
+-const chownr = BB.promisify(require('chownr'))
+ const correctMkdir = BB.promisify(require('../utils/correct-mkdir.js'))
+ const figgyPudding = require('figgy-pudding')
+ const fs = require('graceful-fs')
+@@ -241,9 +240,7 @@
+   var cacheBase = path.dirname(cacheFile)
+   log.silly('all-package-metadata', 'making sure cache dir exists at', cacheBase)
+   return correctMkdir(opts.cache).then(st => {
+-    return mkdir(cacheBase).then(made => {
+-      return chownr(made || cacheBase, st.uid, st.gid)
+-    })
++    return mkdir(cacheBase)
    })
  }
+ 
 Index: lib/unbuild.js
---- lib/unbuild.js.orig	2018-04-24 07:41:37.000000000 +0200
-+++ lib/unbuild.js	2018-04-24 18:54:13.088638000 +0200
+--- lib/unbuild.js.orig	2019-01-17 23:01:14.000000000 +0100
++++ lib/unbuild.js	2019-01-18 09:35:37.769754000 +0100
 @@ -96,7 +96,7 @@
        !npm.config.get('global')) {
      return cb()
@@ -57,8 +59,8 @@ Index: lib/unbuild.js
    asyncMap(pkg.man, function (man, cb) {
      if (Array.isArray(man)) {
 Index: lib/utils/correct-mkdir.js
---- lib/utils/correct-mkdir.js.orig	2018-04-24 07:41:37.000000000 +0200
-+++ lib/utils/correct-mkdir.js	2018-04-24 18:54:13.088845000 +0200
+--- lib/utils/correct-mkdir.js.orig	2019-01-17 23:01:14.000000000 +0100
++++ lib/utils/correct-mkdir.js	2019-01-18 09:35:37.769961000 +0100
 @@ -1,4 +1,3 @@
 -var chownr = require('chownr')
  var dezalgo = require('dezalgo')
@@ -75,8 +77,8 @@ Index: lib/utils/correct-mkdir.js
 +  cb(null, st)
  }
 Index: node_modules/bin-links/index.js
---- node_modules/bin-links/index.js.orig	2018-04-24 07:41:37.000000000 +0200
-+++ node_modules/bin-links/index.js	2018-04-24 18:54:13.089046000 +0200
+--- node_modules/bin-links/index.js.orig	2019-01-17 23:01:14.000000000 +0100
++++ node_modules/bin-links/index.js	2019-01-18 09:35:37.770178000 +0100
 @@ -117,7 +117,7 @@
  function linkMans (pkg, folder, parent, gtop, opts) {
    if (!pkg.man || !gtop || process.platform === 'win32') return
@@ -87,9 +89,9 @@ Index: node_modules/bin-links/index.js
  
    // make sure that the mans are unique.
 Index: node_modules/npm-lifecycle/index.js
---- node_modules/npm-lifecycle/index.js.orig	2018-04-24 07:41:37.000000000 +0200
-+++ node_modules/npm-lifecycle/index.js	2018-04-24 18:54:13.089266000 +0200
-@@ -159,7 +159,6 @@
+--- node_modules/npm-lifecycle/index.js.orig	2019-01-17 23:01:14.000000000 +0100
++++ node_modules/npm-lifecycle/index.js	2019-01-18 09:35:37.770448000 +0100
+@@ -178,7 +178,6 @@
    if (cfgsetting === 'warn-only') {
      if (isDifferentNodeInPath && !shouldPrependCurrentNodeDirToPATH.hasWarned) {
        if (foundExecPath) {
