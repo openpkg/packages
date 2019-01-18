@@ -6,7 +6,7 @@ Index: src/github.com/gravitational/teleport/Makefile
  BINDIR ?= /usr/local/bin
  DATADIR ?= /usr/local/share/teleport
 -ADDFLAGS ?=
-+ADDFLAGS ?= -x
++ADDFLAGS ?= -v
  PWD ?= `pwd`
  GOCACHEDIR ?= `go env GOCACHE`
  TELEPORT_DEBUG ?= no
