@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.38.23
-Release:      20190111
+Version:      1.38.24
+Release:      20190118
 
 #   list of sources
 Source0:      https://github.com/kripken/emscripten/archive/%{version}.tar.gz
