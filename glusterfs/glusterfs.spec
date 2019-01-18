@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      5.0
-Release:      20181022
+Version:      5.3
+Release:      20190118
 
 #   package options
 %option       with_fuse  yes
@@ -47,6 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, bison, flex, pkgconfig, autocon
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, libexecinfo
 PreReq:       liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, libexecinfo
+BuildPreReq:  python3
+PreReq:       python3
 
 %description
     GlusterFS is a scalable network filesystem. Using common
@@ -76,6 +78,7 @@ PreReq:       liburcu, libuuid, openssl, argp, readline, ncurses, sqlite, zlib, 
     CPPFLAGS="$inc" \
     LDFLAGS="%{l_ldflags e2fs .}" \
     LIBS="-largp -lreadline -lncurses -lexecinfo" \
+    PYTHON="python3" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
