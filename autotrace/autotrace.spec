@@ -21,28 +21,31 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 0.40.0.20190108
+%define       V_dist 20190108.39
+
 #   package information
 Name:         autotrace
 Summary:      Bitmap to Vector Graphics Conversion
-URL:          http://autotrace.sf.net/
+URL:          https://github.com/autotrace/autotrace
 Vendor:       Martin Weber
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      GPL
-Version:      0.31.1
-Release:      20170116
+Version:      %{V_opkg}
+Release:      20190119
 
 #   list of sources
-Source0:      http://download.sourceforge.net/autotrace/autotrace-%{version}.tar.gz
-Patch0:       autotrace.patch
+Source0:      https://github.com/autotrace/autotrace/archive/travis-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pstoedit
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, pstoedit, autoconf, libtool, automake
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  imagemagick, zlib, png
-PreReq:       imagemagick, zlib, png
+BuildPreReq:  zlib, png
+PreReq:       zlib, png
 
 %description
     AutoTrace is a program for converting bitmap to vector graphics.
@@ -52,37 +55,34 @@ PreReq:       imagemagick, zlib, png
 
 %track
     prog autotrace = {
-        version   = %{version}
-        url       = http://sourceforge.net/projects/autotrace/files/AutoTrace/
-        regex     = autotrace-(__VER__)\.tar\.gz
+        version   = %{V_dist}
+        url       = https://github.com/autotrace/autotrace/releases
+        regex     = travis-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n autotrace-travis-%{V_dist}
 
 %build
-    %{l_shtool} subst \
-        -e 's|Magick-config|MagickWand-config|g' \
-        -e '/$PSTOEDIT_CONFIG/s|--version|--modversion|' \
-        -e 's|$PSTOEDIT_CONFIG $pstoedit_args|pkg-config pstoedit|' \
-        -e '/^PSTOEDIT_CONFIG=/s|=.*$|=pkg-config|' \
-        configure
+    sh autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags ImageMagick-7 .}" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-magick \
+        --mandir=%{l_prefix}/man \
+        --with-png \
         --with-pstoedit \
         --with-pstoedit-prefix=%{l_prefix} \
+        --without-magick \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
