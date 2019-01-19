@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      4.0.9
-Release:      20171119
+Version:      4.0.10
+Release:      20190119
 
 #   package options
 %option       with_cxx  no
 
 #   list of sources
-Source0:      ftp://download.osgeo.org/libtiff/tiff-%{version}.tar.gz
+Source0:      http://download.osgeo.org/libtiff/tiff-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -58,7 +58,7 @@ PreReq:       gcc
 %track
     prog tiff = {
         version   = %{version}
-        url       = ftp://download.osgeo.org/libtiff/
+        url       = http://download.osgeo.org/libtiff/
         regex     = tiff-((\d+\.)*\d+)\.tar\.gz
     }
 
