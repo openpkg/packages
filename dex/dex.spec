@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dex_base 2.14.0
-%define       V_dex_snap 20190111
+%define       V_dex_snap 20190119
 
 #   package information
 Name:         dex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_dex_base}.%{V_dex_snap}
-Release:      20190111
+Release:      20190119
 
 #   package options
 %option       with_pgsql  no
@@ -79,7 +79,7 @@ PreReq:       postgresql
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/dexidp/dex
-    go build -x -ldflags "-X main.version=%{V_dex_base}" -o bin/dex ./cmd/dex/
+    go build -v -ldflags "-X main.version=%{V_dex_base}" -o bin/dex ./cmd/dex/
 
 %install
     #   create directory hierarchy
