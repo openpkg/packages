@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_major 0.40
-%define       V_minor 6
+%define       V_major 0.51
+%define       V_minor 0
 
 #   package information
 Name:         intltool
 Summary:      Internationalization Tools
-URL:          http://ftp.gnome.org/pub/GNOME/sources/intltool/
+URL:          https://www.freedesktop.org/wiki/Software/intltool/
 Vendor:       Rodney Dawes, Danilo Aegan et al.
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Charset
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20160305
+Release:      20190119
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/GNOME/sources/intltool/%{V_major}/intltool-%{version}.tar.bz2
+Source0:      https://launchpad.net/intltool/trunk/%{version}/+download/intltool-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -57,8 +57,8 @@ PreReq:       perl, perl-xml
 %track
     prog intltool = {
         version   = %{version}
-        url       = http://ftp.gnome.org/pub/GNOME/sources/intltool/%{V_major}/
-        regex     = intltool-(__VER__)\.tar\.bz2
+        url       = https://launchpad.net/intltool/+download
+        regex     = intltool-(__VER__)\.tar\.gz
     }
 
 %prep
