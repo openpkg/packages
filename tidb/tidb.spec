@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_tidb_opkg  2.1.2
-%define       V_tidb_base  2.1.2
-%define       V_tidb_snap  20181221
+%define       V_tidb_opkg  3.0.0
+%define       V_tidb_base  3.0.0
+%define       V_tidb_snap  20190119
 
 #   package information
 Name:         tidb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_tidb_opkg}.%{V_tidb_snap}
-Release:      20181221
+Release:      20190119
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tidb/tidb-%{V_tidb_snap}.tar.xz
@@ -76,15 +76,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     (   cd $GOPATH/src/github.com/pingcap/goyacc
-        go build -x -o goyacc main.go
+        go build -v -o goyacc main.go
     ) || exit $?
     (   cd $GOPATH/src/github.com/qiuyesuifeng/golex
-        go build -x -o golex *.go
+        go build -v -o golex *.go
     ) || exit $?
     PATH=$GOPATH/src/github.com/pingcap/goyacc:$GOPATH/src/github.com/qiuyesuifeng/golex:$PATH
     (   cd $GOPATH/src/github.com/pingcap/tidb
-        %{l_make} %{l_mflags} BUILD_FLAG=-x
-        %{l_make} %{l_mflags} BUILD_FLAG=-x server
+        %{l_make} %{l_mflags} BUILD_FLAG=-v
+        %{l_make} %{l_mflags} BUILD_FLAG=-v server
     ) || exit $?
 
 %install
