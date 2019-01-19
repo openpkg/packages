@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      1.23.2
-Release:      20181129
+Release:      20190119
 
 #   list of sources
 Source0:      docker-compose.bash
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, docker
     prog docker-compose = {
         version   = %{version}
         url       = https://github.com/docker/compose/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
