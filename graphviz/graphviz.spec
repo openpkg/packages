@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_graphviz                     2.40.1
+%define       V_graphviz                     2.41.20171026.1811
 %define       V_graphviz_perl_base           2.24
-%define       V_graphviz_perl_data_structure 0.19
+%define       V_graphviz_perl_data_structure 0.20
 
 #   package information
 Name:         graphviz
@@ -37,14 +37,14 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20171202
+Release:      20190119
 
 #   package options
 %option       with_perl  no
 %option       with_pango no
 
 #   list of sources
-Source0:      http://www.graphviz.org/pub/graphviz/stable/SOURCES/graphviz-%{V_graphviz}.tar.gz
+Source0:      http://204.178.9.49/pub/graphviz/development/SOURCES/graphviz-%{V_graphviz}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-%{V_graphviz_perl_base}.tgz
 Source2:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-Data-Structure-%{V_graphviz_perl_data_structure}.tar.gz
 Patch0:       graphviz.patch
