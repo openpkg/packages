@@ -22,9 +22,10 @@
 ##
 
 #   package versions
-%define       V_dist   2.5.1
-%define       V_subdir 2.5.1
-%define       V_opkg   2.5.1
+%define       V_opkg   2.6.0
+%define       V_dist   2.6.0
+%define       V_subdir 2.6.0
+%define       V_major  2.6
 
 #   package information
 Name:         ruby
@@ -37,10 +38,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180329
+Release:      20190119
 
 #   list of sources
-Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.xz
+Source0:      https://cache.ruby-lang.org/pub/ruby/%{V_major}/ruby-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
@@ -57,7 +58,7 @@ PreReq:       ncurses, openssl, readline, zlib
 %track
     prog ruby = {
         version   = %{V_dist}
-        url       = ftp://ftp.ruby-lang.org/pub/ruby/
+        url       = http://www.ruby-lang.org/en/downloads/
         regex     = ruby-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
