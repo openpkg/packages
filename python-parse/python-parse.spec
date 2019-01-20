@@ -54,8 +54,8 @@ Source5:      https://files.pythonhosted.org/packages/source/p/parse/parse-%{V_p
 Source6:      https://files.pythonhosted.org/packages/source/p/ply/ply-%{V_ply}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
+PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
 
 %description
     This is a set of Python extension modules for parsing.
