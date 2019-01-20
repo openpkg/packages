@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20181229
+Release:      20190120
 
 #   package options
 %option       with_dnssec    no
@@ -58,8 +58,8 @@ Patch0:       bind.patch
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_dnssec}" == "yes"
-BuildPreReq:  openssl, python
-PreReq:       openssl, python
+BuildPreReq:  openssl, python, python-parse
+PreReq:       openssl, python, python-parse
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, openssl
