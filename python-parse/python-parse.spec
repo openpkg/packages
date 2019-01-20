@@ -29,6 +29,7 @@
 %define       V_argh           0.26.2
 %define       V_confu          0.0.3
 %define       V_parse          1.9.0
+%define       V_ply            3.11
 
 #   package information
 Name:         python-parse
@@ -41,7 +42,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190116
+Release:      20190120
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
@@ -50,6 +51,7 @@ Source2:      https://files.pythonhosted.org/packages/source/c/click/click-%{V_c
 Source3:      https://files.pythonhosted.org/packages/source/a/argh/argh-%{V_argh}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/c/confu/confu-%{V_confu}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/p/parse/parse-%{V_parse}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/p/ply/ply-%{V_ply}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -89,6 +91,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = https://pypi.python.org/pypi/parse
         regex     = parse-(__VER__)\.tar\.gz
     }
+    prog python-parse:ply = {
+        version   = %{V_ply}
+        url       = https://pypi.python.org/pypi/ply
+        regex     = ply-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -97,6 +104,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
 
 %build
 
@@ -137,6 +145,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd parse-%{V_parse}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd ply-%{V_ply}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
