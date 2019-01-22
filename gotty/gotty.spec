@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_gotty_base 1.0.1
-%define       V_gotty_snap 20190105
+%define       V_gotty_snap 20190122
 
 #   package information
 Name:         gotty
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_gotty_base}.%{V_gotty_snap}
-Release:      20190105
+Release:      20190122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gotty/gotty-%{V_gotty_snap}.tar.xz
