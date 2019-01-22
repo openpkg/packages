@@ -1,47 +1,63 @@
 Index: src/github.com/wal-g/wal-g/Makefile
---- src/github.com/wal-g/wal-g/Makefile.orig	2018-10-27 13:42:37.000000000 +0200
-+++ src/github.com/wal-g/wal-g/Makefile	2018-10-27 13:54:52.065585000 +0200
-@@ -1,12 +1,14 @@
- CMD_FILES = $(wildcard cmd/wal-g/*.go)
- PKG_FILES = $(wildcard *.go)
+--- src/github.com/wal-g/wal-g/Makefile.orig	2018-12-18 19:10:55.000000000 +0100
++++ src/github.com/wal-g/wal-g/Makefile	2018-12-18 20:02:14.702612000 +0100
+@@ -2,12 +2,14 @@
+ PKG_FILES = $(wildcard internal/**/*.go internal/**/**/*.go internal/*.go)
+ TEST_FILES = $(wildcard test/*.go testtools/*.go)
  
--.PHONY : fmt test install all clean
-+.PHONY : all
+-.PHONY: test fmt lint all install clean
++.PHONY: all
  
  ifdef GOTAGS
  override GOTAGS := -tags $(GOTAGS)
  endif
  
-+all: cmd/wal-g/wal-g
++all: build
 +
- test: cmd/wal-g/wal-g
- 	go list ./... | grep -v 'vendor/' | xargs go vet
- 	go test -v ./walg_test/
-@@ -15,8 +17,6 @@
- fmt: $(CMD_FILES) $(PKG_FILES)
- 	gofmt -s -w $(CMD_FILES) $(PKG_FILES)
+ test: build
+ 	go list ./... | grep -Ev 'vendor|submodules|tmp' | xargs go vet
+ 	go test -v ./test/
+@@ -19,11 +21,7 @@
+ lint: $(CMD_FILES) $(PKG_FILES) $(TEST_FILES)
+ 	go list ./... | grep -Ev 'vendor|submodules|tmp' | xargs golint
  
--all: cmd/wal-g/wal-g
+-all: build
 -
+ deps:
+-	git submodule update --init
+-	dep ensure
+ 
  install:
  	(cd cmd/wal-g && go install)
- 
-@@ -26,4 +26,4 @@
+@@ -32,4 +30,4 @@
  	(cd cmd/wal-g && go clean)
  
- cmd/wal-g/wal-g: $(CMD_FILES) $(PKG_FILES)
+ build: $(CMD_FILES) $(PKG_FILES)
 -	(cd cmd/wal-g && go build $(GOTAGS) -ldflags "-s -w -X main.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X main.GitRevision=`git rev-parse --short HEAD` -X main.WalgVersion=`git tag -l --points-at HEAD`")
-+	(cd cmd/wal-g && go build $(GOTAGS) -x -ldflags "-s -w -X main.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X main.GitRevision=`git rev-parse --short HEAD` -X main.WalgVersion=`git tag -l --points-at HEAD`")
++	(cd cmd/wal-g && go build -v $(GOTAGS) -ldflags "-s -w -X main.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X main.GitRevision=000000 -X main.WalgVersion=master")
 Index: src/github.com/wal-g/wal-g/build.sh
---- src/github.com/wal-g/wal-g/build.sh.orig	2018-10-27 13:42:37.000000000 +0200
-+++ src/github.com/wal-g/wal-g/build.sh	2018-10-27 13:43:30.405816000 +0200
-@@ -19,9 +19,3 @@
- cd $CWD
+--- src/github.com/wal-g/wal-g/build.sh.orig	2018-12-18 19:10:55.000000000 +0100
++++ src/github.com/wal-g/wal-g/build.sh	2018-12-18 20:01:47.905704000 +0100
+@@ -1,12 +1,6 @@
+ #!/bin/sh
+ set -e -x
  
+-if ! which dep > /dev/null; then
+-    go get -u github.com/golang/dep/cmd/dep  # install dependencies management system
+-fi
+-
+-make deps  # install dependencies
+-
+ test -d tmp  || mkdir tmp
+ 
+ cp -rf vendor/github.com/google/brotli/* tmp/
+@@ -32,9 +26,3 @@
+ cd ${CWD}
  make
--cp ./cmd/wal-g/wal-g ./docker/pg
--docker-compose build
--docker-compose up --exit-code-from pg
+ 
 -rm -rf vendor/github.com/google/brotli/*
--mv .brotli.tmp/* vendor/github.com/google/brotli/
--rm -rf .brotli.tmp
+-mv tmp/* vendor/github.com/google/brotli/
+-rm -rf tmp/
+-
+-docker-compose build
+-docker-compose up --exit-code-from pg pg
