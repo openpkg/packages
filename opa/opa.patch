@@ -17,7 +17,7 @@ Index: src/github.com/open-policy-agent/opa/Makefile
  .PHONY: go-build
  go-build: generate
 -	$(GO) build -o $(BIN) -ldflags $(LDFLAGS)
-+	$(GO) build -x -o $(BIN) -ldflags $(LDFLAGS)
++	$(GO) build -v -o $(BIN) -ldflags $(LDFLAGS)
  
  .PHONY: image
  image:
