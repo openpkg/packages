@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_fzf_base  0.17.5
-%define       V_fzf_snap  20190119
+%define       V_fzf_snap  20190122
 
 #   package information
 Name:         fzf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_fzf_base}.%{V_fzf_snap}
-Release:      20190119
+Release:      20190122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fzf/fzf-%{V_fzf_snap}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, rsync
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/junegunn/fzf
-        go build -x -o bin/fzf main.go
+        go build -v -o bin/fzf main.go
     ) || exit $?
 
 %install
