@@ -6,7 +6,7 @@ Index: src/github.com/containous/traefik/script/binary
  rm -f dist/traefik
  
 -FLAGS=""
-+FLAGS="-x"
++FLAGS="-v"
  if [ -n "$VERBOSE" ]; then
      FLAGS="${FLAGS} -v"
  fi
