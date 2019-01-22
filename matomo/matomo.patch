@@ -1,7 +1,7 @@
 Index: config/manifest.inc.php
---- config/manifest.inc.php.orig	2018-11-19 04:20:45.000000000 +0100
-+++ config/manifest.inc.php	2018-11-19 18:45:28.996363000 +0100
-@@ -717,7 +717,7 @@
+--- config/manifest.inc.php.orig	2019-01-21 21:28:33.000000000 +0100
++++ config/manifest.inc.php	2019-01-22 07:21:47.908196000 +0100
+@@ -726,7 +726,7 @@
  		"libs/bower_components/html5shiv/dist/html5shiv-printshiv.js" => array("16268", "87ab03595191d555da6261d11d2b2e32"),
  		"libs/bower_components/html5shiv/dist/html5shiv-printshiv.min.js" => array("4366", "9f03100ab5ce18e0049c25c6c4916802"),
  		"libs/bower_components/html5shiv/Gruntfile.js" => array("1177", "a6418754499f873e31aff73c8d2dc8e3"),
@@ -10,21 +10,21 @@ Index: config/manifest.inc.php
  		"libs/bower_components/html5shiv/package.json" => array("352", "53e1a50f0c8a4773dab7926bdb37da37"),
  		"libs/bower_components/html5shiv/readme.md" => array("8391", "f171e499e475e391e1ad0bdc49175863"),
  		"libs/bower_components/iframe-resizer/bower.json" => array("1011", "f16521c77ed7dac9a5cda1a0592ce485"),
-@@ -1416,7 +1416,7 @@
+@@ -1431,7 +1431,7 @@
  		"misc/cron/.htaccess" => array("103", "9430d4c88b1d229030349569fefc7b35"),
  		"misc/cron/updatetoken.php" => array("1835", "beb0978225abf68c8160fb8bfbb5aa2b"),
  		"misc/gpl-3.0.txt" => array("35147", "d32239bcb673463ab874e80d47fae504"),
--		"misc/How to install Matomo.html" => array("339", "51762adeca599c8239c571eeeb71b4a3"),
-+		"misc/How-to-install-Matomo.html" => array("339", "51762adeca599c8239c571eeeb71b4a3"),
- 		"misc/internal-docs/content-tracking.md" => array("38554", "b551592df18d4710e0abac08b6fd42f9"),
+-		"misc/How to install Matomo.html" => array("341", "ba1d7c94ccc5ceff13ab4cd2b59d07d0"),
++		"misc/How-to-install-Matomo.html" => array("341", "ba1d7c94ccc5ceff13ab4cd2b59d07d0"),
  		"misc/log-analytics/CONTRIBUTING.md" => array("349", "7992f705ce8c7f34fc1f995293a37ecd"),
- 		"misc/log-analytics/import_logs.py" => array("104732", "28b6c5b73fcc4b2598aaf43401ce1d2d"),
-@@ -4088,7 +4088,7 @@
- 		"plugins/Morpheus/icons/dist/brand/Cat.png" => array("455", "9b52914b40e6d3b868736aaac60a84f3"),
- 		"plugins/Morpheus/icons/dist/brand/Celkon.png" => array("275", "e2e3236cbd71ea9c4fd6d722ee8f543a"),
- 		"plugins/Morpheus/icons/dist/brand/Cherry_Mobile.png" => array("469", "56c316f813d77c42d185b26425e3ce91"),
--		"plugins/Morpheus/icons/dist/brand/China Mobile.png" => array("1507", "b7e786f2393e8711d4b5d3b72cc1bbb3"),
-+		"plugins/Morpheus/icons/dist/brand/China_Mobile.png" => array("1507", "b7e786f2393e8711d4b5d3b72cc1bbb3"),
- 		"plugins/Morpheus/icons/dist/brand/CnM.png" => array("308", "a9b5304d841eb0b9eb8066fec94513c2"),
- 		"plugins/Morpheus/icons/dist/brand/Compal.png" => array("1115", "c5146310566ed946c7d8188d4e9b814b"),
- 		"plugins/Morpheus/icons/dist/brand/Compaq.png" => array("1078", "5bbec0d612221c2465429a18ea0250b9"),
+ 		"misc/log-analytics/import_logs.py" => array("105343", "f2766745cc5dc97553dc6a749c941c53"),
+ 		"misc/log-analytics/LEGALNOTICE" => array("673", "14274b30750d923df08a2cc2dca6b261"),
+@@ -4135,7 +4135,7 @@
+ 		"plugins/Morpheus/icons/dist/brand/Cat.png" => array("374", "77f3314a14ebb993c26f6c324787de97"),
+ 		"plugins/Morpheus/icons/dist/brand/Celkon.png" => array("223", "9ea5316b77c801995d39fc1cbff51005"),
+ 		"plugins/Morpheus/icons/dist/brand/Cherry_Mobile.png" => array("398", "56e895fff2d0c9e606dac34de4a0e4c7"),
+-		"plugins/Morpheus/icons/dist/brand/China Mobile.png" => array("1352", "279b02f35514103928b0b96190864bb9"),
++		"plugins/Morpheus/icons/dist/brand/China-Mobile.png" => array("1352", "279b02f35514103928b0b96190864bb9"),
+ 		"plugins/Morpheus/icons/dist/brand/CnM.png" => array("263", "78d2e8f4eec83adf8a45626451751ea9"),
+ 		"plugins/Morpheus/icons/dist/brand/Comio.png" => array("1777", "e2f7c9a5a91921b89ada16272f97f802"),
+ 		"plugins/Morpheus/icons/dist/brand/Compal.png" => array("1026", "c3e1b11103f4533b33136f0ce170f9d1"),
