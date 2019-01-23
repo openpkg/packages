@@ -43,7 +43,7 @@
 %define       V_priority      1.3.0
 %define       V_hpack         3.0.0
 %define       V_hyperframe    5.2.0
-%define       V_h2            3.0.1
+%define       V_h2            3.1.0
 %define       V_hyperlink     18.0.0
 %define       V_urllib3       1.24.1
 
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190118
+Release:      20190123
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
