@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist    2.9
-%define       V_subdir  2.9
+%define       V_dist    3.0
+%define       V_subdir  3.0
 
 #   package information
 Name:         x265
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_dist}
-Release:      20181005
+Release:      20190124
 
 #   list of sources
 Source0:      https://bitbucket.org/multicoreware/x265/downloads/x265_%{V_dist}.tar.gz
