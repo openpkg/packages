@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dkron_base 1.0.0
-%define       V_dkron_snap 20190104
+%define       V_dkron_base 1.1.0
+%define       V_dkron_snap 20190126
 
 #   package information
 Name:         dkron
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_dkron_base}.%{V_dkron_snap}
-Release:      20190104
+Release:      20190126
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dkron/dkron-%{V_dkron_snap}.tar.xz
@@ -79,7 +79,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   build program
     export GOPATH=`pwd`
-    go build -x -o dkron src/github.com/victorcoder/dkron/*.go
+    export GO111MODULE=on
+    export GOCACHE=on
+    cd src/github.com/victorcoder/dkron
+    go build -v -o dkron.exe main.go
 
 %install
     #   create installation hierarchy
@@ -92,7 +95,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        dkron $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/victorcoder/dkron/dkron.exe \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/dkron
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
