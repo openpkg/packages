@@ -30,9 +30,9 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
-License:      AGPL
+License:      SSPL
 Version:      4.0.5
-Release:      20181222
+Release:      20190125
 
 #   package options
 %option       with_ssl  no
