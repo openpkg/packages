@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_dgraph_base  1.0.11
-%define       V_dgraph_snap  20190119
+%define       V_dgraph_snap  20190126
 
 #   package information
 Name:         dgraph
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}.%{V_dgraph_snap}
-Release:      20190119
+Release:      20190126
 
 #   package options
 %option       with_zero    yes
@@ -87,7 +87,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     chmod a+x go-cc
     export CC=`pwd`/go-cc
     cd $GOPATH/src/github.com/dgraph-io/dgraph
-    go build -x -o dgraph.exe dgraph/main.go
+    go build -v -o dgraph.exe dgraph/main.go
 
 %install
     #   create directory hierarchy
