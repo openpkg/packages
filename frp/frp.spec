@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.23.1
-%define       V_dist  20190118
+%define       V_opkg  0.23.2
+%define       V_dist  20190126
 
 #   package information
 Name:         frp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190118
+Release:      20190126
 
 #   package options
 %option       with_server    yes
