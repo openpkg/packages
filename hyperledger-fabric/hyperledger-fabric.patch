@@ -1,9 +1,9 @@
 Index: src/github.com/hyperledger/fabric/Makefile
---- src/github.com/hyperledger/fabric/Makefile.orig	2018-08-12 09:43:12.000000000 +0200
-+++ src/github.com/hyperledger/fabric/Makefile	2018-08-12 10:06:26.464621000 +0200
-@@ -64,8 +64,8 @@
- GO_TAGS += experimental
- endif
+--- src/github.com/hyperledger/fabric/Makefile.orig	2019-01-26 10:42:33.000000000 +0100
++++ src/github.com/hyperledger/fabric/Makefile	2019-01-26 10:43:12.061223000 +0100
+@@ -61,8 +61,8 @@
+ BUILD_DIR ?= .build
+ NEXUS_REPO = nexus3.hyperledger.org:10001/hyperledger
  
 -EXTRA_VERSION ?= $(shell git rev-parse --short HEAD)
 -PROJECT_VERSION=$(BASE_VERSION)-snapshot-$(EXTRA_VERSION)
@@ -12,7 +12,7 @@ Index: src/github.com/hyperledger/fabric/Makefile
  
  PKGNAME = github.com/$(PROJECT_NAME)
  CGO_FLAGS = CGO_CFLAGS=" "
-@@ -89,18 +89,16 @@
+@@ -85,17 +85,15 @@
  
  export GO_LDFLAGS GO_TAGS
  
@@ -22,9 +22,7 @@ Index: src/github.com/hyperledger/fabric/Makefile
  	$(if $(shell which $(exec)),some string,$(error "No $(exec) in PATH: Check dependencies")))
  
  GOSHIM_DEPS = $(shell ./scripts/goListFiles.sh $(PKGNAME)/core/chaincode/shim)
--JAVASHIM_DEPS =  $(shell git ls-files core/chaincode/shim/java)
--PROTOS = $(shell git ls-files *.proto | grep -v vendor)
-+JAVASHIM_DEPS =
+-PROTOS = $(shell git ls-files *.proto | grep -Ev 'vendor/|testdata/')
 +PROTOS =
  # No sense rebuilding when non production code is changed
 -PROJECT_FILES = $(shell git ls-files  | grep -v ^test | grep -v ^unit-test | \
@@ -33,10 +31,10 @@ Index: src/github.com/hyperledger/fabric/Makefile
 -RELEASE_TEMPLATES = $(shell git ls-files | grep "release/templates")
 +PROJECT_FILES =
 +RELEASE_TEMPLATES =
- IMAGES = peer orderer ccenv buildenv testenv tools
- RELEASE_PLATFORMS = windows-amd64 darwin-amd64 linux-amd64 linux-ppc64le linux-s390x
+ IMAGES = peer orderer ccenv buildenv tools
+ RELEASE_PLATFORMS = windows-amd64 darwin-amd64 linux-amd64 linux-s390x linux-ppc64le
  RELEASE_PKGS = configtxgen cryptogen idemixgen discover configtxlator peer orderer
-@@ -255,7 +253,7 @@
+@@ -259,7 +257,7 @@
  $(BUILD_DIR)/bin/%: $(PROJECT_FILES)
  	@mkdir -p $(@D)
  	@echo "$@"
@@ -45,7 +43,7 @@ Index: src/github.com/hyperledger/fabric/Makefile
  	@echo "Binary available as $@"
  	@touch $@
  
-@@ -353,41 +351,41 @@
+@@ -352,41 +350,41 @@
  release/%/bin/configtxlator: $(PROJECT_FILES)
  	@echo "Building $@ for $(GOOS)-$(GOARCH)"
  	mkdir -p $(@D)
@@ -94,33 +92,9 @@ Index: src/github.com/hyperledger/fabric/Makefile
  
  release/%/install: $(PROJECT_FILES)
  	mkdir -p $(@D)/bin
-Index: src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2018-08-12 09:43:12.000000000 +0200
-+++ src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2018-08-12 10:04:16.890737000 +0200
-@@ -62,7 +62,7 @@
- 	s, ok := stat.(*syscall.Stat_t)
- 
- 	if ok {
--		inode = s.Ino
-+		inode = uint64(s.Ino)
- 	}
- 
- 	return
-Index: src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2018-08-12 09:43:12.000000000 +0200
-+++ src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2018-08-12 10:04:16.890859000 +0200
-@@ -29,7 +29,7 @@
- }
- 
- func getIno(fi os.FileInfo) uint64 {
--	return fi.Sys().(*syscall.Stat_t).Ino
-+	return uint64(fi.Sys().(*syscall.Stat_t).Ino)
- }
- 
- func hasHardlinks(fi os.FileInfo) bool {
 Index: src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
---- src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2018-08-12 09:43:12.000000000 +0200
-+++ src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2018-08-12 10:04:16.890997000 +0200
+--- src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2019-01-26 10:42:33.000000000 +0100
++++ src/github.com/hyperledger/fabric/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2019-01-26 10:46:05.893580000 +0100
 @@ -37,7 +37,7 @@
  
  		if filter != nil {
