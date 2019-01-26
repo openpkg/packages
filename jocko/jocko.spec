@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.0.1
-%define       V_dist  20190105
+%define       V_dist  20190126
 
 #   package information
 Name:         jocko
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190105
+Release:      20190126
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jocko/jocko-%{V_dist}.tar.xz
@@ -74,7 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o jocko \
+    go build -v -o jocko \
         src/github.com/travisjeffery/jocko/cmd/jocko/*.go
 
 %install
