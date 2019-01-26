@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_emitter_base 2.0.540
-%define       V_emitter_snap 20190104
+%define       V_emitter_snap 20190126
 
 #   package information
 Name:         emitter
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      AGPL
 Version:      %{V_emitter_base}.%{V_emitter_snap}
-Release:      20190104
+Release:      20190126
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/emitter/emitter-%{V_emitter_snap}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build server program
     (   export GOPATH=`pwd`
         cd src/github.com/emitter-io/emitter
-        go build -x
+        go build -v
     ) || exit $?
 
     #   generate secrets
