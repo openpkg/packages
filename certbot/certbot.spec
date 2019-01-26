@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   0.30.1
-%define       V_dist   0.30.1
+%define       V_opkg   0.30.2
+%define       V_dist   0.30.2
 
 #   package information
 Name:         certbot
