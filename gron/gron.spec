@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.0
-%define       V_dist  20190105
+%define       V_dist  20190126
 
 #   package information
 Name:         gron
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190105
+Release:      20190126
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gron/gron-%{V_dist}.tar.xz
