@@ -1,6 +1,19 @@
+Index: args.c
+--- args.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ args.c	2019-01-27 09:58:26.952354000 +0100
+@@ -29,8 +29,8 @@
+ #include <signal.h>
+ #include <string.h>
+ #include <stdarg.h>
++#include <stdlib.h>
+ #include "config.h"
+-#include "alloca.h"
+ #include "lib.h"
+ #include "signal.h"
+ #include "unwind.h"
 Index: combi.c
---- combi.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ combi.c	2018-07-08 10:18:11.658594000 +0200
+--- combi.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ combi.c	2019-01-27 09:55:03.716979000 +0100
 @@ -25,6 +25,7 @@
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   */
@@ -10,9 +23,9 @@ Index: combi.c
  #include <wchar.h>
  #include <signal.h>
 Index: configure
---- configure.orig	2018-07-07 04:59:10.000000000 +0200
-+++ configure	2018-07-08 10:18:11.658978000 +0200
-@@ -887,6 +887,7 @@
+--- configure.orig	2019-01-26 23:21:41.000000000 +0100
++++ configure	2019-01-27 09:55:03.717323000 +0100
+@@ -896,6 +896,7 @@
  #include <sys/wait.h>
  #include <time.h>
  #include <unistd.h>
@@ -20,7 +33,7 @@ Index: configure
  #include <wchar.h>
  #include <wctype.h>
  
-@@ -1060,13 +1061,6 @@
+@@ -1069,13 +1070,6 @@
  broken128=
  output=$($make conftest.ccver)
  set -- $output
@@ -34,7 +47,7 @@ Index: configure
  
  superlong=
  
-@@ -2163,6 +2157,7 @@
+@@ -2204,6 +2198,7 @@
  cat > conftest.c <<!
  #include "config.h"
  #include <process.h>
@@ -42,95 +55,111 @@ Index: configure
  #include <wchar.h>
  
  int main(int argc, char **argv)
-@@ -2542,7 +2537,7 @@
- 
- printf "Checking for alloca ... "
- 
--for try_header in alloca.h malloc.h ; do
-+for try_header in stdlib.h alloca.h malloc.h ; do
-   cat > conftest.c <<!
- #include <$try_header>
- 
 Index: eval.c
---- eval.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ eval.c	2018-07-08 10:18:11.659670000 +0200
-@@ -35,7 +35,6 @@
+--- eval.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ eval.c	2019-01-27 09:57:51.337465000 +0100
+@@ -34,7 +34,6 @@
  #include <time.h>
  #include <assert.h>
  #include "config.h"
--#include ALLOCA_H
+-#include "alloca.h"
+ #include "lib.h"
+ #include "gc.h"
+ #include "args.h"
+Index: ffi.c
+--- ffi.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ ffi.c	2019-01-27 09:58:47.089238000 +0100
+@@ -43,7 +43,6 @@
+ #if HAVE_SYS_TYPES_H
+ #include <sys/types.h>
+ #endif
+-#include "alloca.h"
+ #include "lib.h"
+ #include "stream.h"
+ #include "gc.h"
+Index: ftw.c
+--- ftw.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ ftw.c	2019-01-27 09:59:17.158171000 +0100
+@@ -32,7 +32,6 @@
+ #include <stddef.h>
+ #include <ftw.h>
+ #include "config.h"
+-#include "alloca.h"
  #include "lib.h"
  #include "gc.h"
  #include "args.h"
 Index: hash.c
---- hash.c.orig	2018-07-08 10:18:11.659997000 +0200
-+++ hash.c	2018-07-08 10:48:21.912534000 +0200
-@@ -33,7 +33,6 @@
+--- hash.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ hash.c	2019-01-27 09:57:42.393297000 +0100
+@@ -32,7 +32,6 @@
  #include <limits.h>
  #include <signal.h>
  #include "config.h"
--#include ALLOCA_H
+-#include "alloca.h"
  #if HAVE_UNISTD_H
  #include <unistd.h>
  #endif
 Index: lib.c
---- lib.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ lib.c	2018-07-08 10:18:11.661197000 +0200
-@@ -38,10 +38,12 @@
- #include <math.h>
- #include <time.h>
- #include <signal.h>
-+#ifdef __FreeBSD__
-+#define __XSI_VISIBLE 1
-+#endif
+--- lib.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ lib.c	2019-01-27 09:56:33.300318000 +0100
+@@ -40,7 +40,6 @@
  #include <sys/time.h>
  #include <assert.h>
  #include "config.h"
--#include ALLOCA_H
+-#include "alloca.h"
  #ifdef HAVE_GETENVIRONMENTSTRINGS
  #define NOMINMAX
  #include <windows.h>
 Index: match.c
---- match.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ match.c	2018-07-08 10:18:11.661693000 +0200
-@@ -33,7 +33,6 @@
+--- match.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ match.c	2019-01-27 09:56:20.926239000 +0100
+@@ -32,7 +32,6 @@
  #include <wchar.h>
  #include <signal.h>
  #include "config.h"
--#include ALLOCA_H
+-#include "alloca.h"
  #include "lib.h"
  #include "gc.h"
  #include "args.h"
+Index: parser.c
+--- parser.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ parser.c	2019-01-27 09:58:05.026784000 +0100
+@@ -37,7 +37,6 @@
+ #include <wctype.h>
+ #include <errno.h>
+ #include "config.h"
+-#include "alloca.h"
+ #ifdef __CYGWIN__
+ #include <sys/utsname.h>
+ #endif
 Index: parser.y
---- parser.y.orig	2018-07-07 04:59:10.000000000 +0200
-+++ parser.y	2018-07-08 10:18:11.661952000 +0200
+--- parser.y.orig	2019-01-26 23:21:41.000000000 +0100
++++ parser.y	2019-01-27 09:56:06.076968000 +0100
 @@ -37,8 +37,8 @@
  #include <setjmp.h>
  #include <wchar.h>
  #include <signal.h>
 +#include <string.h>
  #include "config.h"
--#include ALLOCA_H
+-#include "alloca.h"
  #include "lib.h"
  #include "signal.h"
  #include "unwind.h"
-Index: signal.c
---- signal.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ signal.c	2018-07-08 10:18:11.662088000 +0200
-@@ -30,6 +30,9 @@
- #include <stdarg.h>
- #include <errno.h>
- #include <wchar.h>
-+#ifdef __FreeBSD__
-+#define __XSI_VISIBLE 1
-+#endif
+Index: regex.c
+--- regex.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ regex.c	2019-01-27 09:56:53.807409000 +0100
+@@ -34,7 +34,6 @@
  #include <signal.h>
+ #include <stdarg.h>
  #include "config.h"
- #if HAVE_SYS_TIME
+-#include "alloca.h"
+ #include "lib.h"
+ #include "parser.h"
+ #include "signal.h"
 Index: socket.c
---- socket.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ socket.c	2018-07-08 10:18:11.662320000 +0200
-@@ -36,6 +36,9 @@
+--- socket.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ socket.c	2019-01-27 09:59:24.020449000 +0100
+@@ -35,10 +35,12 @@
  #include <errno.h>
  #include <unistd.h>
  #include <fcntl.h>
@@ -140,10 +169,14 @@ Index: socket.c
  #include <sys/un.h>
  #include <netdb.h>
  #include "config.h"
+-#include "alloca.h"
+ #if HAVE_SYS_SELECT_H
+ #include <sys/select.h>
+ #endif
 Index: stream.c
---- stream.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ stream.c	2018-07-08 10:18:11.662820000 +0200
-@@ -35,8 +35,12 @@
+--- stream.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ stream.c	2019-01-27 09:57:31.156207000 +0100
+@@ -35,8 +35,13 @@
  #include <ctype.h>
  #include <wchar.h>
  #include <wctype.h>
@@ -151,33 +184,34 @@ Index: stream.c
  #include <signal.h>
  #include "config.h"
 +#ifdef __FreeBSD__
++#undef  __XSI_VISIBLE
 +#define __XSI_VISIBLE 1
 +#endif
  #if HAVE_UNISTD_H
  #include <unistd.h>
  #endif
-@@ -56,7 +60,6 @@
+@@ -56,7 +61,6 @@
  #if HAVE_SOCKETS
  #include <sys/socket.h>
  #endif
--#include ALLOCA_H
+-#include "alloca.h"
  #include "lib.h"
  #include "gc.h"
  #include "signal.h"
 Index: struct.c
---- struct.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ struct.c	2018-07-08 10:18:11.663043000 +0200
-@@ -35,7 +35,6 @@
+--- struct.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ struct.c	2019-01-27 09:58:36.390604000 +0100
+@@ -34,7 +34,6 @@
  #include <signal.h>
  #include <assert.h>
  #include "config.h"
--#include ALLOCA_H
+-#include "alloca.h"
  #include "lib.h"
  #include "hash.h"
  #include "eval.h"
 Index: sysif.c
---- sysif.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ sysif.c	2018-07-08 10:18:11.663291000 +0200
+--- sysif.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ sysif.c	2019-01-27 09:58:13.903003000 +0100
 @@ -28,6 +28,7 @@
  #include <stddef.h>
  #include <stdio.h>
@@ -186,29 +220,37 @@ Index: sysif.c
  #include <string.h>
  #include <wchar.h>
  #include <signal.h>
-@@ -77,7 +78,6 @@
+@@ -76,7 +77,6 @@
  #if HAVE_DLOPEN
  #include <dlfcn.h>
  #endif
--#include ALLOCA_H
+-#include "alloca.h"
  #include "lib.h"
  #include "stream.h"
  #include "hash.h"
 Index: syslog.c
---- syslog.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ syslog.c	2018-07-08 10:18:11.663416000 +0200
-@@ -34,7 +34,6 @@
- #include <dirent.h>
+--- syslog.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ syslog.c	2019-01-27 09:59:09.530789000 +0100
+@@ -33,7 +33,6 @@
+ #include <signal.h>
  #include <syslog.h>
  #include "config.h"
--#include ALLOCA_H
+-#include "alloca.h"
  #include "lib.h"
  #include "stream.h"
  #include "gc.h"
 Index: termios.c
---- termios.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ termios.c	2018-07-08 10:18:11.663568000 +0200
-@@ -452,13 +452,21 @@
+--- termios.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ termios.c	2019-01-27 09:59:33.289848000 +0100
+@@ -35,7 +35,6 @@
+ #include <errno.h>
+ #include <termios.h>
+ #include "config.h"
+-#include "alloca.h"
+ #include "lib.h"
+ #include "gc.h"
+ #include "args.h"
+@@ -451,13 +450,21 @@
    reg_varl(intern(lit("ocrnl"), user_package), num_fast(OCRNL));
    reg_varl(intern(lit("onocr"), user_package), num_fast(ONOCR));
    reg_varl(intern(lit("onlret"), user_package), num_fast(ONLRET));
@@ -230,7 +272,7 @@ Index: termios.c
  #ifdef NLDLY
    reg_varl(intern(lit("nldly"), user_package), num_fast(NLDLY));
    reg_varl(intern(lit("nl0"), user_package), num_fast(NL0));
-@@ -474,10 +482,16 @@
+@@ -473,10 +480,16 @@
  #ifdef TABDLY
    reg_varl(intern(lit("tabdly"), user_package), num_fast(TABDLY));
    reg_varl(intern(lit("tab0"), user_package), num_fast(TAB0));
@@ -248,17 +290,17 @@ Index: termios.c
    reg_varl(intern(lit("bsdly"), user_package), num_fast(BSDLY));
    reg_varl(intern(lit("bs0"), user_package), num_fast(BS0));
 Index: txr.c
---- txr.c.orig	2018-07-07 04:59:10.000000000 +0200
-+++ txr.c	2018-07-08 10:18:11.663755000 +0200
-@@ -30,6 +30,7 @@
+--- txr.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ txr.c	2019-01-27 09:55:03.718515000 +0100
+@@ -29,6 +29,7 @@
+ #include <stdlib.h>
  #include <limits.h>
- #include <dirent.h>
  #include <stdarg.h>
 +#include <stdlib.h>
  #include <wchar.h>
  #include <signal.h>
  #include "config.h"
-@@ -254,6 +255,9 @@
+@@ -257,6 +258,9 @@
  #else
  static val get_self_path(void)
  {
@@ -268,3 +310,25 @@ Index: txr.c
    return lit(TXR_INST_PATH);
  }
  #endif
+Index: unwind.c
+--- unwind.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ unwind.c	2019-01-27 09:57:04.393258000 +0100
+@@ -45,7 +45,6 @@
+ #include "eval.h"
+ #include "struct.h"
+ #include "cadr.h"
+-#include "alloca.h"
+ #include "unwind.h"
+ 
+ #define UW_CONT_FRAME_BEFORE (32 * sizeof (val))
+Index: vm.c
+--- vm.c.orig	2019-01-26 23:21:41.000000000 +0100
++++ vm.c	2019-01-27 09:58:59.069458000 +0100
+@@ -34,7 +34,6 @@
+ #include <signal.h>
+ #include <assert.h>
+ #include "config.h"
+-#include "alloca.h"
+ #include "lib.h"
+ #include "eval.h"
+ #include "signal.h"
