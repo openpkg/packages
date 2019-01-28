@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg  0.10.159
+%define       V_opkg  0.10.160
 %define       V_dist  20190128
 
 #   package information
