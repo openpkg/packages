@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 3.36.0
-%define       V_snap 20190118
+%define       V_base 3.37.0
+%define       V_snap 20190129
 
 #   package information
 Name:         fonttools
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20190118
+Release:      20190129
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fonttools/fonttools-%{V_snap}.tar.xz
