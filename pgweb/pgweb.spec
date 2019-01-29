@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pgweb_base 0.11.0
-%define       V_pgweb_snap 20190106
+%define       V_pgweb_base 0.11.1
+%define       V_pgweb_snap 20190129
 
 #   package information
 Name:         pgweb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_pgweb_base}.%{V_pgweb_snap}
-Release:      20190106
+Release:      20190129
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pgweb/pgweb-%{V_pgweb_snap}.tar.xz
