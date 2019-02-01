@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Apache
-Version:      1.6.9
-Release:      20180724
+Version:      1.7.1
+Release:      20190201
 
 #   list of sources
 Source0:      http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-%{version}.tar.gz
