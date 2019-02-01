@@ -1,7 +1,7 @@
 Index: src/aggregate/aggregate_exec.c
---- src/aggregate/aggregate_exec.c.orig	2018-08-06 14:34:21.000000000 +0200
-+++ src/aggregate/aggregate_exec.c	2018-08-10 20:49:22.796195000 +0200
-@@ -108,7 +108,11 @@
+--- src/aggregate/aggregate_exec.c.orig	2019-01-31 20:10:05.000000000 +0100
++++ src/aggregate/aggregate_exec.c	2019-02-01 17:14:27.982364000 +0100
+@@ -110,7 +110,11 @@
      }
    }
    req->plan->opts.chunksize = num;
@@ -14,19 +14,19 @@ Index: src/aggregate/aggregate_exec.c
    RedisModule_ReplyWithArray(outputCtx, 2);
    AggregateRequest_Run(req, outputCtx);
 Index: src/buffer.c
---- src/buffer.c.orig	2018-08-06 14:34:21.000000000 +0200
-+++ src/buffer.c	2018-08-10 20:49:22.796323000 +0200
+--- src/buffer.c.orig	2019-01-31 20:10:05.000000000 +0100
++++ src/buffer.c	2019-02-01 17:14:27.982610000 +0100
 @@ -1,3 +1,4 @@
 +#include <sys/types.h>
  #include "buffer.h"
  #include "rmalloc.h"
  #include <assert.h>
 Index: src/buffer.h
---- src/buffer.h.orig	2018-08-06 14:34:21.000000000 +0200
-+++ src/buffer.h	2018-08-10 20:50:18.664777000 +0200
-@@ -5,6 +5,8 @@
- #include <stdlib.h>
+--- src/buffer.h.orig	2019-01-31 20:10:05.000000000 +0100
++++ src/buffer.h	2019-02-01 17:14:27.982857000 +0100
+@@ -6,6 +6,8 @@
  #include <string.h>
+ #include <stdint.h>
  #include <arpa/inet.h>
 +#include <sys/types.h>
 +#include <inttypes.h>
@@ -34,8 +34,8 @@ Index: src/buffer.h
  #define BUFFER_READ 0
  #define BUFFER_WRITE 1
 Index: src/concurrent_ctx.c
---- src/concurrent_ctx.c.orig	2018-08-06 14:34:21.000000000 +0200
-+++ src/concurrent_ctx.c	2018-08-10 20:49:22.796464000 +0200
+--- src/concurrent_ctx.c.orig	2019-01-31 20:10:05.000000000 +0100
++++ src/concurrent_ctx.c	2019-02-01 17:14:27.983194000 +0100
 @@ -126,7 +126,11 @@
  /** Check the elapsed timer, and release the lock if enough time has passed */
  int ConcurrentSearch_CheckTimer(ConcurrentSearchCtx *ctx) {
@@ -60,16 +60,9 @@ Index: src/concurrent_ctx.c
    ctx->ticker = 0;
  }
  
-@@ -232,4 +240,4 @@
-   ConcurrentSearch_CloseKeys(ctx);
-   RedisModule_ThreadSafeContextUnlock(ctx->ctx);
-   ctx->isLocked = 0;
--}
-\ No newline at end of file
-+}
 Index: src/cursor.c
---- src/cursor.c.orig	2018-08-06 14:34:21.000000000 +0200
-+++ src/cursor.c	2018-08-10 20:49:22.796593000 +0200
+--- src/cursor.c.orig	2019-01-31 20:10:05.000000000 +0100
++++ src/cursor.c	2019-02-01 17:14:27.983543000 +0100
 @@ -8,7 +8,11 @@
  
  static uint64_t curTimeNs() {
@@ -83,8 +76,8 @@ Index: src/cursor.c
  }
  
 Index: src/query_plan.c
---- src/query_plan.c.orig	2018-08-06 14:34:21.000000000 +0200
-+++ src/query_plan.c	2018-08-10 20:49:22.796729000 +0200
+--- src/query_plan.c.orig	2019-01-31 20:10:05.000000000 +0100
++++ src/query_plan.c	2019-02-01 17:14:27.983822000 +0100
 @@ -194,7 +194,11 @@
    if (RSGlobalConfig.queryTimeoutMS > 0) {
      // Check the elapsed processing time
@@ -97,7 +90,7 @@ Index: src/query_plan.c
  
      long long durationNS = (long long)1000000000 * (now.tv_sec - q->execCtx.startTime.tv_sec) +
                             (now.tv_nsec - q->execCtx.startTime.tv_nsec);
-@@ -289,7 +293,11 @@
+@@ -294,7 +298,11 @@
        .sctx = plan->ctx,
        .conc = plan->conc,
    };
@@ -110,23 +103,24 @@ Index: src/query_plan.c
      ConcurrentSearchCtx_Init(ctx->redisCtx, plan->conc);
      if (plan->ctx->key) {
 Index: src/rmutil/sdsalloc.h
---- src/rmutil/sdsalloc.h.orig	2018-08-06 14:34:21.000000000 +0200
-+++ src/rmutil/sdsalloc.h	2018-08-10 20:49:22.796841000 +0200
-@@ -36,11 +36,7 @@
+--- src/rmutil/sdsalloc.h.orig	2019-02-01 17:14:27.984099000 +0100
++++ src/rmutil/sdsalloc.h	2019-02-01 17:15:59.806779000 +0100
+@@ -36,12 +36,7 @@
   * the include of your alternate allocator if needed (not needed in order
   * to use the default libc allocator). */
  
--#if defined(__MACH__)
+-#if defined(__MACH__) || defined(__FreeBSD__)
  #include <stdlib.h>
 -#else
 -#include <malloc.h>
 -#endif
- //#include "zmalloc.h"
+-//#include "zmalloc.h"
  #define s_malloc malloc
  #define s_realloc realloc
+ #define s_free free
 Index: src/tests/test_quantile.c
---- src/tests/test_quantile.c.orig	2018-08-06 14:34:21.000000000 +0200
-+++ src/tests/test_quantile.c	2018-08-10 20:49:22.796954000 +0200
+--- src/tests/test_quantile.c.orig	2019-01-31 20:10:05.000000000 +0100
++++ src/tests/test_quantile.c	2019-02-01 17:14:27.984456000 +0100
 @@ -5,6 +5,7 @@
  #include <stdint.h>
  #include <assert.h>
