@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_kubernetes_base 1.13.2
-%define       V_kubernetes_snap 20190111
+%define       V_kubernetes_base 1.13.3
+%define       V_kubernetes_snap 20190202
 
 #   package information
 Name:         kubernetes
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kubernetes_base}.%{V_kubernetes_snap}
-Release:      20190111
+Release:      20190202
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubernetes/kubernetes-%{V_kubernetes_snap}.tar.xz
@@ -85,11 +85,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/k8s.io/kubernetes/kubectl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
-
-    #   install manual page
-    %{l_shtool} install -c -m 644 \
-        src/k8s.io/kubernetes/docs/man/man1/kubectl* \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
