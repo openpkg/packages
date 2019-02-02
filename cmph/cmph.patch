@@ -1,21 +1,20 @@
 Index: configure
---- configure.orig	2012-06-03 09:18:37.000000000 +0200
-+++ configure	2012-06-03 19:46:43.000000000 +0200
-@@ -11856,7 +11856,7 @@
+--- configure.orig	2019-02-02 10:19:54.528732000 +0100
++++ configure	2019-02-02 10:21:26.056722000 +0100
+@@ -12669,7 +12669,6 @@
  
  
- LDFLAGS="$LIBM $LDFLAGS"
--CFLAGS="-Wall"
-+CFLAGS=""
+ LDFLAGS="$LIBS $LIBM $LDFLAGS"
+-CFLAGS="-Wall $CFLAGS"
  
  ac_ext=cpp
  ac_cpp='$CXXCPP $CPPFLAGS'
-@@ -15456,7 +15456,7 @@
+@@ -16371,7 +16370,7 @@
  ac_compiler_gnu=$ac_cv_c_compiler_gnu
  
  
--CXXFLAGS="$CXXFLAGS -Wall -Wno-unused-function -DNDEBUG -O3 -fomit-frame-pointer"
-+CXXFLAGS="$CXXFLAGS -DNDEBUG -O2 -fomit-frame-pointer"
+-CXXFLAGS="-Wall -Wno-unused-function -DNDEBUG -O3 -fomit-frame-pointer $CXXFLAGS"
++CXXFLAGS="-Wno-unused-function -DNDEBUG -O2 -fomit-frame-pointer $CXXFLAGS"
  # Check whether --enable-cxxmph was given.
  if test "${enable_cxxmph+set}" = set; then :
    enableval=$enable_cxxmph; case "${enableval}" in
