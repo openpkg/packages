@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_jira          7.13.0
+%define       V_jira          7.13.1
 %define       V_jdbc_mysql    5.1.47
 %define       V_jdbc_pgsql    42.2.5
 
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      %{V_jira}
-Release:      20190126
+Release:      20190203
 
 #   package options
 %option       with_mysql  no
 %option       with_pgsql  no
 
 #   package source
-Source0:      http://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-%{V_jira}.tar.gz
+Source0:      http://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-%{V_jira}.tar.gz
 Source1:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc_mysql}.tar.gz
 Source2:      http://jdbc.postgresql.org/download/postgresql-%{V_jdbc_pgsql}.jar
 Source3:      rc.jira
