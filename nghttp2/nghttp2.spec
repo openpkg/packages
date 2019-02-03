@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      1.36.0
-Release:      20190126
+Release:      20190203
 
 #   list of sources
 Source0:      https://github.com/tatsuhiro-t/nghttp2/releases/download/v%{version}/nghttp2-%{version}.tar.xz
@@ -73,7 +73,6 @@ PreReq:       libxml, boost
         --disable-threads \
         --with-libxml2 \
         --without-jemalloc \
-        --without-spdylay \
         --without-cython \
         --with-boost=%{l_prefix}
     %{l_make} %{l_mflags -O}
