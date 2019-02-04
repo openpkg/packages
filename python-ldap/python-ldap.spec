@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python       3.7
-%define       V_python_ldap  2.5.2
+%define       V_ldap3        2.5.2
 
 #   package information
 Name:         python-ldap
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20171120
+Release:      20190204
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/p/python-ldap/python-ldap-%{V_python_ldap}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/l/ldap3/ldap3-%{V_ldap3}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
@@ -51,10 +51,10 @@ PreReq:       openldap, sasl
     This is a set of Python extension modules for LDAP.
 
 %track
-    prog python-ldap:python-ldap = {
-        version   = %{V_python_ldap}
-        url       = http://pypi.python.org/pypi/python-ldap/
-        regex     = python-ldap\s+(\d+\.\d+\.\d+)
+    prog python-ldap:ldap3 = {
+        version   = %{V_ldap3}
+        url       = http://pypi.python.org/pypi/ldap3/
+        regex     = ldap3\s+(\d+\.\d+\.\d+)
     }
 
 %prep
@@ -63,7 +63,7 @@ PreReq:       openldap, sasl
 %build
 
 %install
-    ( cd python-ldap-%{V_python_ldap}
+    ( cd ldap3-%{V_ldap3}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_shtool} subst \
           -e 's;^\(library_dirs =\).*;\1 %{l_prefix}/lib;' \
