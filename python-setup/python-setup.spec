@@ -132,56 +132,48 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     ) || exit $?
 
 %install
+    export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     (   cd setuptools-%{V_setuptools}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd pip-%{V_pip}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd pbr-%{V_pbr}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd Cython-%{V_cython}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd setuptools-git-%{V_setuptools_git}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd setuptools_scm-%{V_setuptools_scm}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd incremental-%{V_incremental}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd dev-%{V_dev}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd wheel-%{V_wheel}
-        PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
