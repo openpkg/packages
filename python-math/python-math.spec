@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.7
-%define       V_numpy         1.12.0b1
+%define       V_numpy         1.16.1
 %define       V_scipy         1.2.0
 %define       V_scikit        0.20.2
 %define       V_theano        1.0.4
@@ -40,10 +40,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190116
+Release:      20190204
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.zip
 Source1:      https://files.pythonhosted.org/packages/source/s/scipy/scipy-%{V_scipy}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/s/scikit-learn/scikit-learn-%{V_scikit}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/T/Theano/Theano-%{V_theano}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       openblas
     prog python-math:numpy = {
         version   = %{V_numpy}
         url       = https://pypi.python.org/pypi/numpy
-        regex     = numpy-(__VER__)\.tar\.gz
+        regex     = numpy-(__VER__)\.zip
     }
     prog python-math:scipy = {
         version   = %{V_scipy}
@@ -95,14 +95,18 @@ PreReq:       openblas
 %build
 
 %install
+    export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
+    ( echo "#!/bin/sh"
+      echo "exec %{l_prefix}/bin/gcc \"\$@\" -lgfortran -lquadmath -lm"
+    ) >gcc
+    chmod a+x gcc
+    PATH=`pwd`:$PATH
     ( cd numpy-%{V_numpy}
       ( echo "[openblas]"
         echo "library_dirs = %{l_prefix}/lib"
         echo "include_dirs = %{l_prefix}/include"
         echo "runtime_library_dirs = %{l_prefix}/lib"
         echo "search_static_first = true"
-        echo "extra_link_args = -lgfortran -lquadmath -lm"
-        echo "openblas_libs = openblas"
       ) >site.cfg
       %{l_prefix}/bin/python \
           setup.py install \
@@ -126,7 +130,7 @@ PreReq:       openblas
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
-      chmod 644 $RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages/Theano-*.egg-info/PKG-INFO
+      chmod 644 $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/Theano-*.egg-info/PKG-INFO
     ) || exit $?
     ( cd pandas-%{V_pandas}
       %{l_prefix}/bin/python \
