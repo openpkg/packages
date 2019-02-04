@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Shell
 License:      BSD
 Version:      0.8.9
-Release:      20190201
+Release:      20190204
 
 #   list of sources
 Source0:      https://github.com/xonsh/xonsh/releases/download/%{version}/%{version}.tar.gz
@@ -61,13 +61,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
     rm -rf ply/test ply/example
 
 %install
-    libdir=`python3 -c 'import sys; print(sys.path[2])'`
+    libdir=`python -c 'import sys; print(sys.path[2])'`
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT$libdir/xonsh
     cp -rp * $RPM_BUILD_ROOT$libdir/xonsh/
     (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/python3 -m xonsh \${1+\"\$@\"}"
+        echo "exec %{l_prefix}/bin/python -m xonsh \${1+\"\$@\"}"
     ) >xonsh
     %{l_shtool} install -c -m 755 \
         xonsh $RPM_BUILD_ROOT%{l_prefix}/bin/
