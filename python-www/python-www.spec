@@ -23,8 +23,7 @@
 
 #   package versions
 %define       V_python        3.7
-%define       V_webpy         0.38
-%define       V_cheetah       2.2.1
+%define       V_cheetah3      3.1.0
 %define       V_genshi        0.7
 %define       V_html5lib      1.0.1
 %define       V_django        1.11.5
@@ -45,19 +44,18 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181214
+Release:      20190204
 
 #   list of sources
-Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
-Source1:      http://download.sourceforge.net/cheetahtemplate/Cheetah-%{V_cheetah}.tar.gz
-Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.gz
-Source3:      https://github.com/html5lib/html5lib-python/archive/%{V_html5lib}.tar.gz
-Source4:      https://github.com/django/django/archive/%{V_django}.tar.gz
-Source5:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
-Source6:      https://files.pythonhosted.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
-Source8:      https://pypi.python.org/packages/source/t/tornado/tornado-%{V_tornado}.tar.gz
-Source9:      https://pypi.python.org/packages/source/b/bottle/bottle-%{V_bottle}.tar.gz
+Source0:      https://pypi.python.org/packages/source/C/Cheetah3/Cheetah3-%{V_cheetah3}.tar.gz
+Source1:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.gz
+Source2:      https://github.com/html5lib/html5lib-python/archive/%{V_html5lib}.tar.gz
+Source3:      https://github.com/django/django/archive/%{V_django}.tar.gz
+Source4:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
+Source7:      https://pypi.python.org/packages/source/t/tornado/tornado-%{V_tornado}.tar.gz
+Source8:      https://pypi.python.org/packages/source/b/bottle/bottle-%{V_bottle}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -67,14 +65,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     This is a set of Python extension modules for WWW.
 
 %track
-    prog python-www:webpy = {
-        version   = %{V_webpy}
-        url       = http://webpy.org/
-        regex     = web\.py-(__VER__)\.tar\.gz
-    }
-    prog python-www:cheetah = {
-        version   = %{V_cheetah}
-        url       = http://sourceforge.net/projects/cheetahtemplate/files/
+    prog python-www:cheetah3 = {
+        version   = %{V_cheetah3}
+        url       = https://pypi.org/project/Cheetah3/
         regex     = Cheetah-(__VER__)\.tar\.gz
     }
     prog python-www:genshi = {
@@ -128,76 +121,60 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
-    %setup -q -T -D -a 9
 
 %build
 
 %install
-    ( cd web.py-%{V_webpy}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd Cheetah-%{V_cheetah}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+    export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
+    ( cd Cheetah3-%{V_cheetah3}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd Genshi-%{V_genshi}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd html5lib-python-%{V_html5lib}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd django-%{V_django}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd meld3-%{V_meld3}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd requests-%{V_requests}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd Werkzeug-%{V_werkzeug}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd tornado-%{V_tornado}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd bottle-%{V_bottle}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
