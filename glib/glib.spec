@@ -94,7 +94,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
         --mandir=%{l_prefix}/man \
         --with-libiconv=gnu \
         --with-pcre=system \
-        --with-python=%{l_prefix}/bin/python3 \
+        --with-python=%{l_prefix}/bin/python \
 %if "%{with_threads}" == "yes"
         --with-threads=posix \
 %endif
