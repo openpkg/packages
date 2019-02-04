@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.7
-%define       V_pydns         2.3.6
+%define       V_py3dns        3.2.0
 %define       V_dnspython     1.15.0
 %define       V_twisted_major 18.4
 %define       V_twisted_minor 0
@@ -58,10 +58,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190123
+Release:      20190204
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/p/pydns/pydns-%{V_pydns}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
 Source1:      http://www.dnspython.org/kits/%{V_dnspython}/dnspython-%{V_dnspython}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/T/Twisted/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
 Source3:      https://files.pythonhosted.org/packages/source/c/celery/celery-%{V_celery}.tar.gz
@@ -94,10 +94,10 @@ PreReq:       python-setup, python-util
     This is a set of Python extension modules for networking.
 
 %track
-    prog python-net:pydns = {
-        version   = %{V_pydns}
-        url       = https://pypi.python.org/pypi/pydns/
-        regex     = pydns-(__VER__)\.tar\.gz
+    prog python-net:py3dns = {
+        version   = %{V_py3dns}
+        url       = https://pypi.python.org/pypi/py3dns/
+        regex     = py3dns-(__VER__)\.tar\.gz
     }
     prog python-net:dnspython = {
         version   = %{V_dnspython}
@@ -227,7 +227,7 @@ PreReq:       python-setup, python-util
 %build
 
 %install
-    ( cd pydns-%{V_pydns}
+    ( cd py3dns-%{V_py3dns}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
@@ -303,7 +303,7 @@ PreReq:       python-setup, python-util
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
-      chmod a+r $RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages/idna*/*
+      chmod a+r $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/idna*/*
     ) || exit $?
     ( cd wsaccel-%{V_wsaccel}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
