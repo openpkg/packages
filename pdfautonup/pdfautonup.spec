@@ -22,6 +22,7 @@
 ##
 
 #   package versions
+%define       V_python        3.7
 %define       V_pdfautonup    1.0.0
 %define       V_pypdf2        1.26.0
 %define       V_papersize     1.0.1
@@ -37,7 +38,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_pdfautonup}
-Release:      20181010
+Release:      20190204
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pdfautonup/pdfautonup-%{V_pdfautonup}.tar.gz
@@ -46,8 +47,8 @@ Source2:      https://files.pythonhosted.org/packages/source/p/papersize/papersi
 Patch0:       pdfautonup.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python3, python-setup
-PreReq:       OpenPKG, openpkg >= 20160101, python3
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python, python-setup
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     Fit as much pages as possible, from some PDF files to a "n-up"
@@ -79,15 +80,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, python3
 %build
 
 %install
+    export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     ( cd PyPDF2-%{V_pypdf2}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python3/site-packages \
       %{l_prefix}/bin/python3 \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd papersize-%{V_papersize}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python3/site-packages \
       %{l_prefix}/bin/python3 \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
