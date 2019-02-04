@@ -28,11 +28,11 @@ URL:          http://www.python.org/
 Vendor:       Guido van Rossum
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
-Class:        BASE
+Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      2.7.15
-Release:      20180501
+Version:      3.7.2
+Release:      20190204
 
 #   package options
 %option       with_readline      no
@@ -105,7 +105,7 @@ PreReq:       openssl
     prog python = {
         version   = %{version}
         url       = http://www.python.org/download/source/
-        regex     = Python-(2(\.\d+)+)\.tgz
+        regex     = Python-(\d+(\.\d+)+)\.tgz
     }
 
 %prep
@@ -113,25 +113,10 @@ PreReq:       openssl
     %patch -p0
 
 %build
-    %{l_shtool} subst %{l_value -s -a} \
-        setup.py
     %{l_shtool} subst \
         -e 's;altinstall bininstall maninstall;altinstall maninstall;' \
-        -e 's;python$(VERSION);python;g' \
         Makefile.pre.in
-    %{l_shtool} subst \
-        -e 's;\(lib/python"\) *VERSION;\1;g' \
-        Modules/getpath.c
-    find Lib -name "*.py" -print |\
-    xargs %{l_shtool} subst -q \
-        -e 's;\+ *sys\.version\[:3\];;g' \
-        -e 's;\+ *get_python_version();;g'
-    %{l_shtool} subst \
-        -e 's;python\$py_version_short;python;g' \
-        Lib/distutils/command/install.py
-    %{l_shtool} subst \
-        -e 's;python{py_version_short};python;g' \
-        Lib/sysconfig.py
+    echo "" >config.cache
 %if "%{with_readline}" == "yes"
     ( echo "readline readline.c %{l_cppflags} %{l_ldflags} -lreadline -ltermcap"
     ) >>Modules/Setup.local
@@ -141,8 +126,8 @@ PreReq:       openssl
     ) >>Modules/Setup.local
 %endif
 %if "%{with_dbm}" == "yes"
-    ( echo "dbm  dbmmodule.c  -DHAVE_NDBM_H %{l_cppflags} %{l_ldflags} -lndbm -lgdbm"
-      echo "gdbm gdbmmodule.c -DHAVE_GDBM_H %{l_cppflags} %{l_ldflags} -lgdbm"
+    ( echo "_dbm  _dbmmodule.c  -DHAVE_NDBM_H %{l_cppflags} %{l_ldflags} -lndbm -lgdbm"
+      echo "_gdbm _gdbmmodule.c -DHAVE_GDBM_H %{l_cppflags} %{l_ldflags} -lgdbm"
     ) >>Modules/Setup.local
 %endif
 %if "%{with_curses}" == "yes"
@@ -175,26 +160,31 @@ PreReq:       openssl
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    OPT="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
+        --with-gcc \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --with-dbmliborder=ndbm \
-        --with-gcc
-    touch Python/makeopcodetargets.py
-    touch Python/opcode_targets.h
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ln $RPM_BUILD_ROOT%{l_prefix}/lib/python/config/libpython*.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/python/config/libpython.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/smtpd.py
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/pyvenv
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/idle
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python/test
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python*/test
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/setuptools/script*dev*.tmpl
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/setuptools/command/launcher*manifest.xml
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/python3 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/python
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/python3-config \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/python-config
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/python3.*.* \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/python
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib && ln -s python3.* python ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
