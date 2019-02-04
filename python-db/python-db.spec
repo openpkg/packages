@@ -26,7 +26,6 @@
 #   package version
 %define       V_python         3.7
 %define       V_lmdb           0.94
-%define       V_pysqlite       2.8.3
 %define       V_psycopg2       2.7.7
 %define       V_mysql_python   1.2.5
 %define       V_cx_oracle      5.1.2
@@ -43,22 +42,20 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190123
+Release:      20190204
 
 #   package options
 %option       with_lmdb       yes
-%option       with_sqlite     yes
 %option       with_pgsql      no
 %option       with_mysql      no
 %option       with_oracle     no
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/l/lmdb/lmdb-%{V_lmdb}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/source/p/pysqlite/pysqlite-%{V_pysqlite}.tar.gz
-Source2:      https://files.pythonhosted.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
-Source3:      https://files.pythonhosted.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
-Source4:      http://download.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
-Source5:      https://files.pythonhosted.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
+Source3:      http://download.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
 Patch0:       python-db.patch
 
 #   build information
@@ -68,10 +65,6 @@ BuildPreReq:  python-setup
 %if "%{with_lmdb}" == "yes"
 BuildPreReq:  lmdb
 PreReq:       lmdb
-%endif
-%if "%{with_sqlite}" == "yes"
-BuildPreReq:  sqlite
-PreReq:       sqlite
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
@@ -96,11 +89,6 @@ PreReq:       oracle
         version   = %{V_lmdb}
         url       = https://pypi.python.org/pypi/lmdb
         regex     = lmdb-(\d+\.\d+)\.tar\.gz
-    }
-    prog python-db:pysqlite = {
-        version   = %{V_pysqlite}
-        url       = https://pypi.python.org/pypi/pysqlite
-        regex     = pysqlite-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog python-db:psycopg2 = {
         version   = %{V_psycopg2}
@@ -129,7 +117,6 @@ PreReq:       oracle
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
-    %setup -q -T -D -a 5
     %patch -p0
 
 %build
@@ -138,15 +125,6 @@ PreReq:       oracle
       LMDB_FORCE_SYSTEM=1 \
       LMDB_INCLUDEDIR="%{l_prefix}/include" \
       LMDB_LIBDIR="%{l_prefix}/lib" \
-      %{l_prefix}/bin/python setup.py build
-    ) || exit $?
-%endif
-%if "%{with_sqlite}" == "yes"
-    ( cd pysqlite-%{V_pysqlite}
-      %{l_shtool} subst \
-          -e 's;^\([ »··]*include_dirs = \[\)\([^\]]*\).*$;\1"%{l_prefix}/include"\2;' \
-          -e 's;^\([ »··]*library_dirs = \[\)\([^\]]*\).*$;\1"%{l_prefix}/lib"\2;' \
-          setup.py
       %{l_prefix}/bin/python setup.py build
     ) || exit $?
 %endif
@@ -186,15 +164,6 @@ PreReq:       oracle
           --skip-build \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
-    ) || exit $?
-%endif
-%if "%{with_sqlite}" == "yes"
-    ( cd pysqlite-%{V_pysqlite}
-      %{l_prefix}/bin/python setup.py install \
-          --skip-build \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-      rm -rf $RPM_BUILD_ROOT%{l_prefix}/pysqlite2-doc
     ) || exit $?
 %endif
 %if "%{with_pgsql}" == "yes"
