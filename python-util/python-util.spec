@@ -23,6 +23,7 @@
 
 #   package versions
 %define       V_python         3.7
+%define       V_utils          0.9.0
 %define       V_zope_component 4.5
 %define       V_zope_interface 4.6.0
 %define       V_zope_event     4.4
@@ -47,15 +48,16 @@ Version:      %{V_python}
 Release:      20190204
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
-Source2:      https://files.pythonhosted.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
-Source3:      https://files.pythonhosted.org/packages/source/f/futures/futures-%{V_futures}.tar.gz
-Source4:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
-Source5:      https://files.pythonhosted.org/packages/source/c/constantly/constantly-%{V_constantly}.tar.gz
-Source6:      https://files.pythonhosted.org/packages/source/A/Automat/Automat-%{V_automat}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/m/monk/monk-%{V_monk}.tar.gz
-Source8:      https://files.pythonhosted.org/packages/source/p/pluginbase/pluginbase-%{V_pluginbase}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/f/futures/futures-%{V_futures}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/c/constantly/constantly-%{V_constantly}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/A/Automat/Automat-%{V_automat}.tar.gz
+Source8:      https://files.pythonhosted.org/packages/source/m/monk/monk-%{V_monk}.tar.gz
+Source9:      https://files.pythonhosted.org/packages/source/p/pluginbase/pluginbase-%{V_pluginbase}.tar.gz
 Patch0:       python-util.patch
 
 #   build information
@@ -67,6 +69,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     functionalities.
 
 %track
+    prog python-util:utils = {
+        version   = %{V_utils}
+        url       = https://pypi.python.org/pypi/utils
+        regex     = utils-(__VER__)\.tar\.gz
+    }
     prog python-util:zope_component = {
         version   = %{V_zope_component}
         url       = https://pypi.python.org/pypi/zope.component
@@ -123,12 +130,19 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
     %patch -p0
 
 %build
 
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
+    ( cd utils-%{V_utils}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
     ( cd zope.component-%{V_zope_component}
       %{l_prefix}/bin/python \
           setup.py install \
