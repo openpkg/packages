@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_simplejson    3.16.1
 %define       V_ujson         1.35
 %define       V_cbor          1.0.0

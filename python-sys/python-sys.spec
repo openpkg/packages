@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python         2.7
+%define       V_python         3.7
 %define       V_psutil         5.5.0
 %define       V_setproctitle   1.1.10
 %define       V_cffi           1.11.5

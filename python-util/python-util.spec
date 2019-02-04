@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python         2.7
+%define       V_python         3.7
 %define       V_zope_component 4.5
 %define       V_zope_interface 4.6.0
 %define       V_zope_event     4.4

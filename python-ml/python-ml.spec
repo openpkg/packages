@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_keras         2.2.4
 %define       V_elektronn     1.0.14
 %define       V_blocks        0.2

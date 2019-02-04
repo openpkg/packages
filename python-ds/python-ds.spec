@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python           2.7
+%define       V_python           3.7
 %define       V_pytrie           0.3.1
 %define       V_enum34           1.1.6
 %define       V_bitstring        3.1.5

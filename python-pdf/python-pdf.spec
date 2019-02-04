@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_reportlab     3.5.13
 %define       V_pypdf         1.13
 %define       V_pypdf2        1.26.0

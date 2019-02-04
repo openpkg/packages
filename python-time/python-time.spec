@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_pytz          2018.9
 %define       V_pyRFC3339     1.1
 %define       V_parsedatetime 2.4

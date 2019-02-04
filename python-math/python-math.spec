@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_numpy         1.12.0b1
 %define       V_scipy         1.2.0
 %define       V_scikit        0.20.2

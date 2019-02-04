@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_lxml          2.3.2
 %define       V_elementtree   1.2.7-20070827
 %define       V_markupsafe    1.1.0

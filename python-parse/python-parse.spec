@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python         2.7
+%define       V_python         3.7
 %define       V_pycparser      2.19
 %define       V_configargparse 0.14.0
 %define       V_click          6.7

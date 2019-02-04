@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_python         2.7
+%define       V_python         3.7
 %define       V_setuptools     40.7.3
 %define       V_setuptools_git 1.2
 %define       V_setuptools_scm 3.2.0

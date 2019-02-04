@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_paste_core    3.0.6
 %define       V_paste_script  3.0.0
 %define       V_paste_deploy  2.0.1

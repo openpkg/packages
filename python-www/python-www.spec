@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_webpy         0.38
 %define       V_cheetah       2.2.1
 %define       V_genshi        0.7

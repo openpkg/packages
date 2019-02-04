@@ -24,7 +24,7 @@
 #   FIXME: rse: Oracle module was blindly packaged
 
 #   package version
-%define       V_python         2.7
+%define       V_python         3.7
 %define       V_lmdb           0.94
 %define       V_pysqlite       2.8.3
 %define       V_psycopg2       2.7.7

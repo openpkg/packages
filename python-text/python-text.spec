@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        2.7
+%define       V_python        3.7
 %define       V_pygments      2.3.1
 %define       V_configobj     5.0.6
 %define       V_python_gflags 2.0
