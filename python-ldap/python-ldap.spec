@@ -63,8 +63,8 @@ PreReq:       openldap, sasl
 %build
 
 %install
+    export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     ( cd ldap3-%{V_ldap3}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_shtool} subst \
           -e 's;^\(library_dirs =\).*;\1 %{l_prefix}/lib;' \
           -e 's;^\(include_dirs =\).*;\1 %{l_prefix}/include %{l_prefix}/include/sasl;' \
