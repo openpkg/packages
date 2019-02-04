@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.7
-%define       V_pil           1.1.7
+%define       V_pillow        5.4.1
 %define       V_pyqrcode      1.2.1
 
 #   package information
@@ -37,10 +37,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20170218
+Release:      20190204
 
 #   list of sources
-Source0:      http://effbot.org/media/downloads/Imaging-%{V_pil}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/P/Pillow/Pillow-%{V_pillow}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/P/PyQRCode/PyQRCode-%{V_pyqrcode}.tar.gz
 
 #   build information
@@ -53,10 +53,10 @@ PreReq:       zlib, jpeg, tiff, png
     This is a set of Python extension modules for graphics manipulation.
 
 %track
-    prog python-gfx:pil = {
-        version   = %{V_pil}
-        url       = http://www.pythonware.com/products/pil/
-        regex     = Imaging-(__VER__)\.tar\.gz
+    prog python-gfx:pillow = {
+        version   = %{V_pillow}
+        url       = https://pypi.python.org/pypi/Pillow
+        regex     = Pillow-(__VER__)\.tar\.gz
     }
     prog python-gfx:pyqrcode = {
         version   = %{V_pyqrcode}
@@ -71,17 +71,7 @@ PreReq:       zlib, jpeg, tiff, png
 %build
 
 %install
-    ( cd Imaging-%{V_pil}
-      %{l_shtool} subst \
-          -e 's;/usr/local/lib;%{l_prefix}/lib;' \
-          -e 's;/usr/local/include;%{l_prefix}/include;' \
-          -e 's;/usr/lib;%{l_prefix}/lib;' \
-          -e 's;/usr/include;%{l_prefix}/include;' \
-          -e 's;\(FREETYPE_ROOT *=\) *None;\1 "%{l_prefix}/lib", "%{l_prefix}/include";' \
-          -e 's;\(TIFF_ROOT *=\) *None;\1 "%{l_prefix}/lib", "%{l_prefix}/include/tiff";' \
-          -e 's;\(JPEG_ROOT *=\) *None;\1 "%{l_prefix}/lib", "%{l_prefix}/include";' \
-          -e 's;\(ZLIB_ROOT *=\) *None;\1 "%{l_prefix}/lib", "%{l_prefix}/include";' \
-          setup.py
+    ( cd Pillow-%{V_pillow}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
