@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      MIT
 Version:      %{V_python}
-Release:      20180908
+Release:      20190204
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
