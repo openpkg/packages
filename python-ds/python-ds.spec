@@ -24,7 +24,6 @@
 #   package versions
 %define       V_python           3.7
 %define       V_pytrie           0.3.1
-%define       V_enum34           1.1.6
 %define       V_bitstring        3.1.5
 %define       V_sortedcontainers 2.1.0
 
@@ -39,13 +38,12 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181123
+Release:      20190204
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/source/e/enum34/enum34-%{V_enum34}.tar.gz
-Source2:      https://files.pythonhosted.org/packages/source/b/bitstring/bitstring-%{V_bitstring}.zip
-Source3:      https://files.pythonhosted.org/packages/source/s/sortedcontainers/sortedcontainers-%{V_sortedcontainers}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/b/bitstring/bitstring-%{V_bitstring}.zip
+Source2:      https://files.pythonhosted.org/packages/source/s/sortedcontainers/sortedcontainers-%{V_sortedcontainers}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
@@ -59,11 +57,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         version   = %{V_pytrie}
         url       = https://pypi.python.org/pypi/PyTrie
         regex     = PyTrie-(__VER__)\.tar\.gz
-    }
-    prog python-ds:enum34 = {
-        version   = %{V_enum34}
-        url       = https://pypi.python.org/pypi/enum34
-        regex     = enum34-(__VER__)\.tar\.gz
     }
     prog python-ds:bitstring = {
         version   = %{V_bitstring}
@@ -80,19 +73,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %setup -q -T -D -a 3
 
 %build
 
 %install
     ( cd PyTrie-%{V_pytrie}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd enum34-%{V_enum34}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
