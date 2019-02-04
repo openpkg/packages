@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.7
-%define       V_lxml          2.3.2
+%define       V_lxml          4.3.0
 %define       V_elementtree   1.2.7-20070827
 %define       V_markupsafe    1.1.0
 
@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20181108
+Release:      20190204
 
 #   list of sources
-Source0:      http://lxml.de/files/lxml-%{V_lxml}.tgz
+Source0:      https://files.pythonhosted.org/packages/source/l/lxml/lxml-%{V_lxml}.tar.gz
 Source1:      http://effbot.org/media/downloads/elementtree-%{V_elementtree}-preview.zip
 Source2:      https://files.pythonhosted.org/packages/source/M/MarkupSafe/MarkupSafe-%{V_markupsafe}.tar.gz
 
@@ -57,8 +57,8 @@ PreReq:       libxml, libxslt
 %track
     prog python-xml:lxml = {
         version   = %{V_lxml}
-        url       = http://lxml.de/files/lxml-2.3.2.tgz
-        regex     = lxml-(__VER__)\.tgz
+        url       = https://pypi.org/project/lxml/
+        regex     = lxml-(__VER__)\.tar\.gz
     }
     prog python-xml:elementtree = {
         version   = %{V_elementtree}
@@ -79,22 +79,20 @@ PreReq:       libxml, libxslt
 %build
 
 %install
+    export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     ( cd lxml-%{V_lxml}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd elementtree-%{V_elementtree}-preview
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd MarkupSafe-%{V_markupsafe}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
