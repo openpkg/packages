@@ -36,10 +36,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20160507
+Release:      20190204
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/p/python2-pythondialog/python2-pythondialog-%{V_dialog}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/pythondialog/pythondialog-%{V_dialog}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -53,8 +53,8 @@ PreReq:       dialog
 %track
     prog python-dialog:dialog = {
         version   = %{V_dialog}
-        url       = https://pypi.python.org/pypi/python2-pythondialog
-        regex     = python2-pythondialog-(__VER__)\.tar\.gz
+        url       = https://pypi.python.org/pypi/pythondialog
+        regex     = pythondialog-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -63,7 +63,7 @@ PreReq:       dialog
 %build
 
 %install
-    ( cd python2-pythondialog-%{V_dialog}
+    ( cd pythondialog-%{V_dialog}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
