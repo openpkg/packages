@@ -28,7 +28,7 @@ URL:          http://www.python.org/
 Vendor:       Guido van Rossum
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
-Class:        BASE
+Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      2.7.15
