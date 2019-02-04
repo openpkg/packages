@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_python}
-Release:      20130925
+Release:      20190204
 
 #   list of sources
 Source0:      http://gdata-python-client.googlecode.com/files/gdata-%{V_gdata}.tar.gz
