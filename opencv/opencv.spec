@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20181229
+Release:      20190204
 
 #   package options
 %option       with_contrib  no
@@ -124,7 +124,7 @@ Provides:     OPENCV
         -DPNG_LIBRARY="%{l_prefix}/lib/libpng.a" \
         -DWEBP_INCLUDE_DIRS="%{l_prefix}/include" \
         -DWEBP_LIBRARY="%{l_prefix}/lib/libwebp.a" \
-        -DPYTHON2_EXECUTABLE="%{l_prefix}/bin/python" \
+        -DPYTHON3_EXECUTABLE="%{l_prefix}/bin/python" \
         -DWITH_LAPACK=OFF \
         -DWITH_JASPER=OFF \
         -DWITH_JPEG=ON \
