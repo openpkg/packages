@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.7
 %define       V_keras         2.2.4
-%define       V_elektronn     1.0.14
+%define       V_elektronn     0.6.0
 %define       V_blocks        0.2
 %define       V_lasagne       20190105
 %define       V_pytorch       20180221
@@ -41,11 +41,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190201
+Release:      20190205
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
-Source1:      https://github.com/ELEKTRONN/ELEKTRONN/archive/v%{V_elektronn}.tar.gz
+Source1:      https://github.com/ELEKTRONN/ELEKTRONN2/archive/v%{V_elektronn}.tar.gz
 Source2:      https://github.com/mila-udem/blocks/archive/%{V_blocks}.tar.gz
 Source3:      http://download.openpkg.org/components/versioned/lasagne/lasagne-%{V_lasagne}.tar.xz
 Source4:      http://download.openpkg.org/components/versioned/pytorch/pytorch-%{V_pytorch}.tar.xz
@@ -55,8 +55,8 @@ Patch0:       python-ml.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
-BuildPreReq:  python-math
-PreReq:       python-math
+BuildPreReq:  python-math, python-yaml
+PreReq:       python-math, python-yaml
 
 %description
     This is a set of Python extension modules for Machine Learning.
@@ -69,7 +69,7 @@ PreReq:       python-math
     }
     prog python-ml:elektronn = {
         version   = %{V_elektronn}
-        url       = https://github.com/ELEKTRONN/ELEKTRONN/releases
+        url       = https://github.com/ELEKTRONN/ELEKTRONN2/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog python-ml:blocks = {
@@ -105,13 +105,14 @@ PreReq:       python-math
 %build
 
 %install
+    export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     ( cd keras-%{V_keras}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd ELEKTRONN-%{V_elektronn}
+    ( cd ELEKTRONN2-%{V_elektronn}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
