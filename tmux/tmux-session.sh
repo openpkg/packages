@@ -1,19 +1,22 @@
 #!/bin/sh
 ##
 ##  tmux-session -- simple tmux(1) multi-user session establishment
-##  Copyright (c) 2015 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2015-2019 Ralf S. Engelschall <rse@engelschall.com>
 ##  Licensed under MIT License
 ##
 
-if [ $# -ne 1 ]; then
-    echo "tmux-session:ERROR: invalid arguments" 1>&2
-    echo "tmux-session:USAGE: tmux-session <name>" 1>&2
-    exit 1
+#   determine session name
+if [ $# -ge 1 ]; then
+    session="$1"
+    shift
+else
+    session=default
 fi
 
-session="$1"; shift
-
-exec @l_prefix@/bin/tmux new-session -A -s "$session"
+#   pass-through execution to tmux(1)
+exec @l_prefix@/bin/tmux \
+    new-session -A -s "$session" \
+    "$@"
 
 =pod
 
@@ -23,7 +26,7 @@ B<tmux-session> -- easy tmux(1) multi-user session establishment
 
 =head1 SYNOPSIS
 
-B<tmux-session> I<session-name>
+B<tmux-session> [I<session-name>]
 
 =head1 DESCRIPTION
 
