@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      2.8
-Release:      20190205
+Release:      20190206
 
 #   list of sources
 Source0:      https://github.com/tmux/tmux/releases/download/%{version}/tmux-%{version}.tar.gz
