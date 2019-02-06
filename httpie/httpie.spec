@@ -31,15 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      0.9.8
-Release:      20180127
+Version:      1.0.2
+Release:      20190206
 
 #   list of sources
 Source0:      https://github.com/jakubroztocil/httpie/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python
-PreReq:       OpenPKG, openpkg >= 20160101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  python, python-setup, python-text, python-www, python-crypto, python-net
+PreReq:       python, python-setup, python-text, python-www, python-crypto, python-net
 
 %description
     HTTPie is a command-line HTTP client with an intuitive UI, JSON
@@ -51,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
 %track
     prog httpie = {
         version   = %{version}
-        url       = https://github.com/jakubroztocil/httpie/release
+        url       = https://github.com/jakubroztocil/httpie/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
