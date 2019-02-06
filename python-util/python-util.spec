@@ -32,7 +32,7 @@
 %define       V_constantly     15.1.0
 %define       V_automat        0.7.0
 %define       V_monk           0.13.2
-%define       V_pluginbase     0.7
+%define       V_pluginbase     1.0.0
 
 #   package information
 Name:         python-util
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190204
+Release:      20190206
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
