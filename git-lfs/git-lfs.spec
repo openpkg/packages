@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg  20190104
-%define       V_dist  20190104
+%define       V_opkg  2.6.1
+%define       V_dist  20190206
 
 #   package information
 Name:         git-lfs
 Summary:      Git Large File System (LFS)
-URL:          https://github.com/github/git-lfs
+URL:          https://git-lfs.github.com/
 Vendor:       Github
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_opkg}
-Release:      20190104
+Release:      20190206
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-lfs/git-lfs-%{V_dist}.tar.xz
@@ -58,8 +58,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     configurable Git LFS server.
 
 %track
-    prog git-lfs = {
-        version   = %{version}
+    prog git-lfs:release = {
+        version   = %{V_opkg}
+        url       = https://git-lfs.github.com/
+        regex     = /v(__VER__)/
+    }
+    prog git-lfs:snapshot = {
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/git-lfs/
         regex     = git-lfs-(__VER__)\.tar\.xz
     }
