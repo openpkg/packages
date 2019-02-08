@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_nats_server_base  1.4.0
+%define       V_nats_server_base  1.4.1
 %define       V_nats_server_snap  20190208
 
 #   package information
