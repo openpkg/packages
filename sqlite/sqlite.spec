@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_sqlite   3.27.0
-%define       V_dist     3270000
+%define       V_sqlite   3.27.1
+%define       V_dist     3270100
 %define       V_year     2019
 %define       V_odbc     0.9996
 %define       V_jdbc     20150419
