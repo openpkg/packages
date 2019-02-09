@@ -72,6 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
 
     #   strip down regular distribution
     rm -f mattermost/client/*.js.map
+    rm -f mattermost/client/*.css.map
 
 %install
     #   create installation hierarchy
@@ -79,6 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mattermost/plugins \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/mattermost \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mattermost \
         $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/data-db \
         $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/data-fs \
@@ -89,7 +91,16 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
     #   install programs
     %{l_shtool} install -c -m 755 \
         mattermost-server-%{version}/mattermost \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/mattermost
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/mattermost/mattermost
+
+    #   install wrapper script
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/libexec/mattermost/mattermost \\%{_nil}"
+        echo "    -c %{l_prefix}/etc/mattermost/mattermost.json \\%{l_nil}"
+        echo "    \${1+\"\$@\"}"
+    ) >mattermost.sh
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        mattermost.sh $RPM_BUILD_ROOT%{l_prefix}/sbin/mattermost
 
     #   install configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
