@@ -127,12 +127,18 @@ PreReq:       gcc
         --disable-shared \
         --enable-static \
         --disable-cxx \
+        --enable-zlib \
         --with-zlib-include-dir=%{l_prefix}/include \
         --with-zlib-include-dir=%{l_prefix}/include \
         --with-zlib-lib-dir=%{l_prefix}/lib \
+        --enable-jpeg \
         --with-jpeg-include-dir=%{l_prefix}/include \
         --with-jpeg-lib-dir=%{l_prefix}/lib \
+        --disable-jbig \
         --disable-lzma \
+        --disable-lzw \
+        --disable-zstd \
+        --disable-webp \
         --without-x
     %{l_make} %{l_mflags -O}
 
