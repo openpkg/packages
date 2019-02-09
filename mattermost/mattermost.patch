@@ -1,0 +1,99 @@
+Index: mattermost-server-5.7.1/Makefile
+--- mattermost-server-5.7.1/Makefile.orig	2019-01-29 18:52:41.000000000 +0100
++++ mattermost-server-5.7.1/Makefile	2019-02-09 01:36:50.842252000 +0100
+@@ -4,14 +4,14 @@
+ 
+ # Build Flags
+ BUILD_NUMBER ?= $(BUILD_NUMBER:)
+-BUILD_DATE = $(shell date -u)
+-BUILD_HASH = $(shell git rev-parse HEAD)
++BUILD_DATE = 2019-02-07
++BUILD_HASH = 000000
+ # If we don't set the build number it defaults to dev
+ ifeq ($(BUILD_NUMBER),)
+ 	BUILD_NUMBER := dev
+ endif
+ BUILD_ENTERPRISE_DIR ?= ../enterprise
+-BUILD_ENTERPRISE ?= true
++BUILD_ENTERPRISE ?= false
+ BUILD_ENTERPRISE_READY = false
+ BUILD_TYPE_NAME = team
+ BUILD_HASH_ENTERPRISE = none
+Index: mattermost-server-5.7.1/build/release.mk
+--- mattermost-server-5.7.1/build/release.mk.orig	2019-01-29 18:52:41.000000000 +0100
++++ mattermost-server-5.7.1/build/release.mk	2019-02-09 01:36:50.842395000 +0100
+@@ -13,7 +13,9 @@
+ 	@echo Build Windows amd64
+ 	env GOOS=windows GOARCH=amd64 $(GO) install -i $(GOFLAGS) $(GO_LINKER_FLAGS) ./...
+ 
+-build: build-linux build-windows build-osx
++build:
++	$(GO) build -v $(GOFLAGS) $(GO_LINKER_FLAGS) -o mattermost cmd/mattermost/*.go
++	$(GO) build -v $(GOFLAGS) $(GO_LINKER_FLAGS) -o platform cmd/platform/*.go
+ 
+ build-client:
+ 	@echo Building mattermost web app
+Index: mattermost/config/config.json
+--- mattermost/config/config.json.orig	2019-02-01 09:44:06.000000000 +0100
++++ mattermost/config/config.json	2019-02-09 01:39:35.879212000 +0100
+@@ -3,7 +3,7 @@
+         "SiteURL": "",
+         "WebsocketURL": "",
+         "LicenseFileLocation": "",
+-        "ListenAddress": ":8065",
++        "ListenAddress": "127.0.0.1:8065",
+         "ConnectionSecurity": "",
+         "TLSCertFile": "",
+         "TLSKeyFile": "",
+@@ -124,8 +124,8 @@
+         "IosMinVersion": ""
+     },
+     "SqlSettings": {
+-        "DriverName": "mysql",
+-        "DataSource": "mmuser:mostest@tcp(dockerhost:3306)/mattermost_test?charset=utf8mb4,utf8&readTimeout=30s&writeTimeout=30s",
++        "DriverName": "postgres",
++        "DataSource": "postgresql://mattermost:mattermost@localhost:5432/mattermost?sslmode=disable&connect_timeout=10",
+         "DataSourceReplicas": [],
+         "DataSourceSearchReplicas": [],
+         "MaxIdleConns": 20,
+@@ -159,7 +159,7 @@
+         "EnableMobileDownload": true,
+         "MaxFileSize": 52428800,
+         "DriverName": "local",
+-        "Directory": "./data/",
++        "Directory": "@l_prefix@/var/mattermost/data/",
+         "EnablePublicLink": false,
+         "PublicLinkSalt": "",
+         "InitialFont": "nunito-bold.ttf",
+@@ -300,7 +300,7 @@
+     },
+     "ComplianceSettings": {
+         "Enable": false,
+-        "Directory": "./data/",
++        "Directory": "@_prefix@/var/mattermost/data/",
+         "EnableDaily": false
+     },
+     "LocalizationSettings": {
+@@ -367,9 +367,9 @@
+         "MaxUsersForStatistics": 2500
+     },
+     "ElasticsearchSettings": {
+-        "ConnectionUrl": "http://dockerhost:9200",
++        "ConnectionUrl": "http://127.0.0.1:9200",
+         "Username": "elastic",
+-        "Password": "changeme",
++        "Password": "elastic",
+         "EnableIndexing": false,
+         "EnableSearching": false,
+         "Sniff": true,
+@@ -409,8 +409,8 @@
+     "PluginSettings": {
+         "Enable": true,
+         "EnableUploads": false,
+-        "Directory": "./plugins",
+-        "ClientDirectory": "./client/plugins",
++        "Directory": "@l_prefix@/lib/mattermost/plugins",
++        "ClientDirectory": "@l_prefix@/etc/mattermost/plugins",
+         "Plugins": {},
+         "PluginStates": {}
+     }
