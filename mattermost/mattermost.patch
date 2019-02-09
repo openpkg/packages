@@ -1,6 +1,6 @@
 Index: mattermost-server-5.7.1/Makefile
 --- mattermost-server-5.7.1/Makefile.orig	2019-01-29 18:52:41.000000000 +0100
-+++ mattermost-server-5.7.1/Makefile	2019-02-09 10:11:25.662260000 +0100
++++ mattermost-server-5.7.1/Makefile	2019-02-09 10:19:15.214532000 +0100
 @@ -5,13 +5,13 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
@@ -19,7 +19,7 @@ Index: mattermost-server-5.7.1/Makefile
  BUILD_HASH_ENTERPRISE = none
 Index: mattermost-server-5.7.1/build/release.mk
 --- mattermost-server-5.7.1/build/release.mk.orig	2019-01-29 18:52:41.000000000 +0100
-+++ mattermost-server-5.7.1/build/release.mk	2019-02-09 10:11:25.662402000 +0100
++++ mattermost-server-5.7.1/build/release.mk	2019-02-09 10:19:15.214680000 +0100
 @@ -13,7 +13,8 @@
  	@echo Build Windows amd64
  	env GOOS=windows GOARCH=amd64 $(GO) install -i $(GOFLAGS) $(GO_LINKER_FLAGS) ./...
@@ -32,7 +32,7 @@ Index: mattermost-server-5.7.1/build/release.mk
  	@echo Building mattermost web app
 Index: mattermost/config/config.json
 --- mattermost/config/config.json.orig	2019-02-01 09:44:06.000000000 +0100
-+++ mattermost/config/config.json	2019-02-09 10:14:18.908230000 +0100
++++ mattermost/config/config.json	2019-02-09 10:27:24.948616000 +0100
 @@ -1,9 +1,9 @@
  {
      "ServiceSettings": {
@@ -65,6 +65,35 @@ Index: mattermost/config/config.json
          "EnablePublicLink": false,
          "PublicLinkSalt": "",
          "InitialFont": "nunito-bold.ttf",
+@@ -180,14 +180,14 @@
+         "SendEmailNotifications": false,
+         "UseChannelInEmailNotifications": false,
+         "RequireEmailVerification": false,
+-        "FeedbackName": "",
+-        "FeedbackEmail": "",
+-        "FeedbackOrganization": "",
++        "FeedbackName": "Mattermost",
++        "FeedbackEmail": "mattermost@example.com",
++        "FeedbackOrganization": "Example Corp.",
+         "EnableSMTPAuth": false,
+         "SMTPUsername": "",
+         "SMTPPassword": "",
+-        "SMTPServer": "",
+-        "SMTPPort": "",
++        "SMTPServer": "127.0.0.1",
++        "SMTPPort": "25",
+         "ConnectionSecurity": "",
+         "InviteSalt": "",
+         "SendPushNotifications": true,
+@@ -196,7 +196,7 @@
+         "EnableEmailBatching": false,
+         "EmailBatchingBufferSize": 256,
+         "EmailBatchingInterval": 30,
+-        "EnablePreviewModeBanner": true,
++        "EnablePreviewModeBanner": false,
+         "SkipServerCertificateVerification": false,
+         "EmailNotificationContentsType": "full",
+         "LoginButtonColor": "",
 @@ -300,7 +300,7 @@
      },
      "ComplianceSettings": {
