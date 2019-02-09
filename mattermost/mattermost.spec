@@ -78,10 +78,11 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/mattermost \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mattermost/plugins \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mattermost \
         $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/data-db \
         $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/data-fs \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/data-plugins \
         $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/log
 
@@ -103,10 +104,17 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
         mattermost/client \
         mattermost/fonts \
         mattermost/i18n \
-        mattermost/logs \
         mattermost/prepackaged_plugins \
         mattermost/templates \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mattermost/
+
+    #   provide directory symlinks
+    ln -s ../../etc/mattermost \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mattermost/config
+    ln -s ../../var/mattermost/log \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mattermost/logs
+    ln -s ../../var/mattermost/data-plugins \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mattermost/plugins
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -158,10 +166,11 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
         $RPM_INSTALL_PREFIX/sbin/mattermost-setup uninstall >/dev/null 2>&1 || true
 
         #   remove run-time files
-        rm -rf $RPM_INSTALL_PREFIX/var/mattermost/data-db/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/mattermost/data-fs/* >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/mattermost/log/*     >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/mattermost/run/*     >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/mattermost/data-db/*      >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/mattermost/data-fs/*      >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/mattermost/data-plugins/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/mattermost/log/*          >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/mattermost/run/*          >/dev/null 2>&1 || true
     fi
     exit 0
 
