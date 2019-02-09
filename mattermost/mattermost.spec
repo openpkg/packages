@@ -48,8 +48,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20140101, go
 PreReq:       OpenPKG, openpkg >= 20140101, postgresql
 
 %description
-    Mattermost is a flexible, open source messaging platform that meets
-    even the most demanding privacy and security standards.
+    Mattermost is a flexible instant messaging platform that meets even
+    the most demanding privacy and security standards.
 
 %track
     prog mattermost = {
