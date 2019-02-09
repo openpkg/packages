@@ -13,7 +13,7 @@ if [ $# -eq 0 ]; then
 fi
 
 #   database configuration
-db_dir="@l_prefix@/var/mattermost/db"
+db_dir="@l_prefix@/var/mattermost/data-db"
 db_name="mattermost"
 db_user="mattermost"
 db_pass="mattermost"

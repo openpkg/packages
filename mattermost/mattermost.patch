@@ -1,6 +1,6 @@
 Index: mattermost-server-5.7.1/Makefile
 --- mattermost-server-5.7.1/Makefile.orig	2019-01-29 18:52:41.000000000 +0100
-+++ mattermost-server-5.7.1/Makefile	2019-02-09 09:43:15.557047000 +0100
++++ mattermost-server-5.7.1/Makefile	2019-02-09 09:48:49.802588000 +0100
 @@ -5,13 +5,13 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
@@ -19,27 +19,26 @@ Index: mattermost-server-5.7.1/Makefile
  BUILD_HASH_ENTERPRISE = none
 Index: mattermost-server-5.7.1/build/release.mk
 --- mattermost-server-5.7.1/build/release.mk.orig	2019-01-29 18:52:41.000000000 +0100
-+++ mattermost-server-5.7.1/build/release.mk	2019-02-09 09:43:15.557192000 +0100
-@@ -13,7 +13,9 @@
++++ mattermost-server-5.7.1/build/release.mk	2019-02-09 09:52:38.668693000 +0100
+@@ -13,7 +13,8 @@
  	@echo Build Windows amd64
  	env GOOS=windows GOARCH=amd64 $(GO) install -i $(GOFLAGS) $(GO_LINKER_FLAGS) ./...
  
 -build: build-linux build-windows build-osx
 +build:
 +	$(GO) build -v $(GOFLAGS) $(GO_LINKER_FLAGS) -o mattermost cmd/mattermost/*.go
-+	$(GO) build -v $(GOFLAGS) $(GO_LINKER_FLAGS) -o platform cmd/platform/*.go
  
  build-client:
  	@echo Building mattermost web app
 Index: mattermost/config/config.json
 --- mattermost/config/config.json.orig	2019-02-01 09:44:06.000000000 +0100
-+++ mattermost/config/config.json	2019-02-09 09:43:15.557391000 +0100
++++ mattermost/config/config.json	2019-02-09 09:48:49.802925000 +0100
 @@ -3,7 +3,7 @@
          "SiteURL": "",
          "WebsocketURL": "",
          "LicenseFileLocation": "",
 -        "ListenAddress": ":8065",
-+        "ListenAddress": "127.0.0.1:8065",
++        "ListenAddress": "127.0.0.1:8080",
          "ConnectionSecurity": "",
          "TLSCertFile": "",
          "TLSKeyFile": "",
@@ -50,7 +49,7 @@ Index: mattermost/config/config.json
 -        "DriverName": "mysql",
 -        "DataSource": "mmuser:mostest@tcp(dockerhost:3306)/mattermost_test?charset=utf8mb4,utf8&readTimeout=30s&writeTimeout=30s",
 +        "DriverName": "postgres",
-+        "DataSource": "postgresql://mattermost:mattermost@localhost:5432/mattermost?sslmode=disable&connect_timeout=10",
++        "DataSource": "postgresql://mattermost:mattermost@127.0.0.1:5432/mattermost?sslmode=disable&connect_timeout=10",
          "DataSourceReplicas": [],
          "DataSourceSearchReplicas": [],
          "MaxIdleConns": 20,
@@ -59,7 +58,7 @@ Index: mattermost/config/config.json
          "MaxFileSize": 52428800,
          "DriverName": "local",
 -        "Directory": "./data/",
-+        "Directory": "@l_prefix@/var/mattermost/data/",
++        "Directory": "@l_prefix@/var/mattermost/data-fs/",
          "EnablePublicLink": false,
          "PublicLinkSalt": "",
          "InitialFont": "nunito-bold.ttf",
@@ -68,7 +67,7 @@ Index: mattermost/config/config.json
      "ComplianceSettings": {
          "Enable": false,
 -        "Directory": "./data/",
-+        "Directory": "@_prefix@/var/mattermost/data/",
++        "Directory": "@_prefix@/var/mattermost/data-fs/",
          "EnableDaily": false
      },
      "LocalizationSettings": {

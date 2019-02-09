@@ -70,6 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
         %{l_make} %{l_mflags} build BUILD_NUMBER=%{version}
     ) || exit $?
 
+    #   strip down regular distribution
+    rm -f mattermost/client/*.js.map
+
 %install
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -77,7 +80,8 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mattermost \
         $RPM_BUILD_ROOT%{l_prefix}/lib/mattermost \
-        $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/data-db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/data-fs \
         $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/mattermost/log
 
@@ -85,9 +89,6 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
     %{l_shtool} install -c -m 755 \
         mattermost-server-%{version}/mattermost \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/mattermost
-    %{l_shtool} install -c -m 755 \
-        mattermost-server-%{version}/platform \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/mattermost-platform
 
     #   install configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -118,7 +119,8 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/mattermost/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/mattermost' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/mattermost/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mattermost' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mattermost/*'
 
@@ -156,9 +158,10 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
         $RPM_INSTALL_PREFIX/sbin/mattermost-setup uninstall >/dev/null 2>&1 || true
 
         #   remove run-time files
-        rm -rf $RPM_INSTALL_PREFIX/var/mattermost/db/*  >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/mattermost/log/* >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/mattermost/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/mattermost/data-db/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/mattermost/data-fs/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/mattermost/log/*     >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/mattermost/run/*     >/dev/null 2>&1 || true
     fi
     exit 0
 

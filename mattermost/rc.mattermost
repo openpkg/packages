@@ -27,7 +27,7 @@
     echo "mattermost_usable=\"$mattermost_usable\""
     echo "mattermost_active=\"$mattermost_active\""
 
-%start -u @l_susr@
+%start -u @l_rusr@
     rcService mattermost enable yes || exit 0
     rcService mattermost active yes && exit 0
     (   cd @l_prefix@/lib/mattermost
@@ -37,14 +37,14 @@
         echo $! >$mattermost_pidfile
     ) >/dev/null 2>&1
 
-%stop -u @l_susr@
+%stop -u @l_rusr@
     rcService mattermost enable yes || exit 0
     rcService mattermost active no  && exit 0
     [ -f $mattermost_pidfile ] && \
         kill -TERM `cat $mattermost_pidfile`
     sleep 2
 
-%restart -u @l_susr@
+%restart -u @l_rusr@
     rcService mattermost enable yes || exit 0
     rcService mattermost active no  && exit 0
     rc mattermost stop start
@@ -53,7 +53,7 @@
     rcService mattermost enable yes || exit 0
     shtool rotate -f \
         -n $mattermost_log_rotsteps -s $mattermost_log_rotminsize -d \
-        -z $mattermost_log_rotcomplevel -o @l_susr@ -g @l_mgrp@ -m 644 \
+        -z $mattermost_log_rotcomplevel -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "$mattermost_log_rotprolog" \
         -E "$mattermost_log_rotepilog; rc mattermost restart" \
         $mattermost_logfile
