@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg 5.7.1
-%define       V_dist 20190208
-
 #   package information
 Name:         mattermost
 Summary:      Web Collaboration Platform
@@ -35,12 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      Apache
-Version:      %{V_opkg}.%{V_dist}
+Version:      5.7.1
 Release:      20190209
 
 #   list of sources
-Source0:      https://github.com/mattermost/mattermost-server/archive/v%{V_opkg}.tar.gz
-Source1:      https://releases.mattermost.com/%{V_opkg}/mattermost-%{V_opkg}-linux-amd64.tar.gz
+Source0:      https://github.com/mattermost/mattermost-server/archive/v%{version}.tar.gz
+Source1:      https://releases.mattermost.com/%{version}/mattermost-%{version}-linux-amd64.tar.gz
 Source2:      rc.mattermost
 Source3:      mattermost-setup.sh
 Patch0:       mattermost.patch
@@ -54,15 +50,10 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
     even the most demanding privacy and security standards.
 
 %track
-    prog mattermost:release = {
-        version   = %{V_opkg}
+    prog mattermost = {
+        version   = %{version}
         url       = https://mattermost.com/download/
         regex     = mattermost-(\d+\.\d+(\.\d+)?)
-    }
-    prog mattermost:snapshot = {
-        version   = %{V_dist}
-        url       = https://download.openpkg.org/components/versioned/mattermost/
-        regex     = mattermost-(\d+)\.tar\.xz
     }
 
 %prep
@@ -74,9 +65,9 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
     #   build server
     export GOPATH=`pwd`
     mkdir -p src/github.com/mattermost/
-    ln -s `pwd`/mattermost-server-%{V_opkg} src/github.com/mattermost/mattermost-server
+    ln -s `pwd`/mattermost-server-%{version} src/github.com/mattermost/mattermost-server
     (   cd src/github.com/mattermost/mattermost-server
-        %{l_make} %{l_mflags} build
+        %{l_make} %{l_mflags} build BUILD_NUMBER=%{version}
     ) || exit $?
 
 %install
@@ -92,10 +83,10 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql
 
     #   install programs
     %{l_shtool} install -c -m 755 \
-        mattermost-server-%{V_opkg}/mattermost \
+        mattermost-server-%{version}/mattermost \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/mattermost
     %{l_shtool} install -c -m 755 \
-        mattermost-server-%{V_opkg}/platform \
+        mattermost-server-%{version}/platform \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/mattermost-platform
 
     #   install configuration
