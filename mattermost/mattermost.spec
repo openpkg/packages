@@ -45,7 +45,7 @@ Patch0:       mattermost.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, go
-PreReq:       OpenPKG, openpkg >= 20140101, postgresql
+PreReq:       OpenPKG, openpkg >= 20140101, postgresql, curl
 
 %description
     Mattermost is a flexible instant messaging platform that meets even
