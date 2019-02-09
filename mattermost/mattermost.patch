@@ -1,13 +1,11 @@
 Index: mattermost-server-5.7.1/Makefile
 --- mattermost-server-5.7.1/Makefile.orig	2019-01-29 18:52:41.000000000 +0100
-+++ mattermost-server-5.7.1/Makefile	2019-02-09 01:36:50.842252000 +0100
-@@ -4,14 +4,14 @@
- 
++++ mattermost-server-5.7.1/Makefile	2019-02-09 09:43:15.557047000 +0100
+@@ -5,13 +5,13 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
--BUILD_DATE = $(shell date -u)
+ BUILD_DATE = $(shell date -u)
 -BUILD_HASH = $(shell git rev-parse HEAD)
-+BUILD_DATE = 2019-02-07
 +BUILD_HASH = 000000
  # If we don't set the build number it defaults to dev
  ifeq ($(BUILD_NUMBER),)
@@ -21,7 +19,7 @@ Index: mattermost-server-5.7.1/Makefile
  BUILD_HASH_ENTERPRISE = none
 Index: mattermost-server-5.7.1/build/release.mk
 --- mattermost-server-5.7.1/build/release.mk.orig	2019-01-29 18:52:41.000000000 +0100
-+++ mattermost-server-5.7.1/build/release.mk	2019-02-09 01:36:50.842395000 +0100
++++ mattermost-server-5.7.1/build/release.mk	2019-02-09 09:43:15.557192000 +0100
 @@ -13,7 +13,9 @@
  	@echo Build Windows amd64
  	env GOOS=windows GOARCH=amd64 $(GO) install -i $(GOFLAGS) $(GO_LINKER_FLAGS) ./...
@@ -35,7 +33,7 @@ Index: mattermost-server-5.7.1/build/release.mk
  	@echo Building mattermost web app
 Index: mattermost/config/config.json
 --- mattermost/config/config.json.orig	2019-02-01 09:44:06.000000000 +0100
-+++ mattermost/config/config.json	2019-02-09 01:39:35.879212000 +0100
++++ mattermost/config/config.json	2019-02-09 09:43:15.557391000 +0100
 @@ -3,7 +3,7 @@
          "SiteURL": "",
          "WebsocketURL": "",
