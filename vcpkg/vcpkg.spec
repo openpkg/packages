@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_vcpkg_base 2019.02.01
-%define       V_vcpkg_snap 20190201
+%define       V_vcpkg_base 2019.02.10
+%define       V_vcpkg_snap 20190210
 
 #   package information
 Name:         vcpkg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_vcpkg_base}
-Release:      20190201
+Release:      20190210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vcpkg/vcpkg-%{V_vcpkg_snap}.tar.xz
