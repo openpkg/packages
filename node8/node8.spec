@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20181226
+Release:      20190210
 
 #   package options
 %option       with_icu   yes
@@ -48,7 +48,7 @@ Source1:      node.c
 Patch0:       node8.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python2, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl >= 1.0.2, libexecinfo, zlib, ares, libuv, nghttp2
 PreReq:       openssl >= 1.0.2, libexecinfo, zlib, ares, libuv, nghttp2
@@ -104,7 +104,7 @@ Provides:     node = %{version}
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs" \
-    %{l_prefix}/bin/python ./configure \
+    %{l_prefix}/bin/python2 ./configure \
         --prefix=%{l_prefix} \
         --shared-openssl \
         --shared-openssl-includes=%{l_prefix}/include \
