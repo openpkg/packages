@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, gnupg, git
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/gopasspw/gopass
-    go build -x -o gopass
+    go build -v -o gopass
 
 %install
     #   create directory hierarchy
