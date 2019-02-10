@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.19.1
-Release:      20181123
+Version:      0.19.2
+Release:      20190210
 
 #   list of sources
 Source0:      http://www.libraw.org/data/LibRaw-%{version}.tar.gz
@@ -68,8 +68,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated-declarations" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-demosaic-pack-gpl2 \
-        --disable-demosaic-pack-gpl3 \
         --disable-shared
     %{l_make} %{l_mflags}
 
