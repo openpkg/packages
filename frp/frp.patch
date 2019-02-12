@@ -1,13 +1,12 @@
 Index: src/github.com/fatedier/frp/Makefile
---- src/github.com/fatedier/frp/Makefile.orig	2018-01-29 22:49:53.000000000 +0100
-+++ src/github.com/fatedier/frp/Makefile	2018-01-29 22:52:08.323570000 +0100
-@@ -23,11 +23,11 @@
- 	go fmt ./utils/...
+--- src/github.com/fatedier/frp/Makefile.orig	2019-02-12 20:47:40.093401000 +0100
++++ src/github.com/fatedier/frp/Makefile	2019-02-12 20:48:30.413116000 +0100
+@@ -18,10 +18,10 @@
+ 	go fmt ./...
  	
  frps:
 -	go build -o bin/frps ./cmd/frps
 +	go build -v -o bin/frps ./cmd/frps
- 	@cp -rf ./assets/static ./bin
  
  frpc:
 -	go build -o bin/frpc ./cmd/frpc
