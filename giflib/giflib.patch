@@ -1,12 +1,23 @@
-Index: Makefile.in
---- Makefile.in.orig	2014-03-22 11:34:31.643604000 +0100
-+++ Makefile.in	2014-03-22 11:34:54.813782597 +0100
-@@ -258,7 +258,7 @@
- top_build_prefix = @top_build_prefix@
- top_builddir = @top_builddir@
- top_srcdir = @top_srcdir@
--SUBDIRS = lib util pic $(am__append_1)
-+SUBDIRS = lib util
+Index: Makefile
+--- Makefile.orig	2019-02-12 15:26:13.000000000 +0100
++++ Makefile	2019-02-12 23:28:07.945155000 +0100
+@@ -60,8 +60,7 @@
  
- # Pacify autoreconf.  We don't actually use this.
- ACLOCAL_AMFLAGS = -I m4
+ LDLIBS=libgif.a -lm
+ 
+-all: libgif.so libgif.a $(UTILS)
+-	$(MAKE) -C doc
++all: libgif.a $(UTILS)
+ 
+ $(UTILS):: libgif.a
+ 
+@@ -92,9 +91,6 @@
+ install-lib:
+ 	$(INSTALL) -d "$(DESTDIR)$(LIBDIR)"
+ 	$(INSTALL) -m 644 libgif.a "$(DESTDIR)$(LIBDIR)/libgif.a"
+-	$(INSTALL) -m 755 libgif.so "$(DESTDIR)$(LIBDIR)/libgif.so.$(LIBVER)"
+-	ln -sf libgif.so.$(LIBVER) "$(DESTDIR)$(LIBDIR)/libgif.so.$(LIBMAJOR)"
+-	ln -sf libgif.so.$(LIBMAJOR) "$(DESTDIR)$(LIBDIR)/libgif.so"
+ install-man:
+ 	$(INSTALL) -d "$(DESTDIR)$(MANDIR)"
+ 	$(INSTALL) -m 644 doc/*.1 "$(DESTDIR)$(MANDIR)"

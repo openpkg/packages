@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      5.1.4
-Release:      20160402
+Version:      5.1.6
+Release:      20190212
 
 #   package options
 %option       with_tools  no
@@ -61,22 +61,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
-    echo "ac_cv_lib_X11_main=no" >config.cache
-    AUTOCONF="true" \
-    AUTOHEADER="true" \
-    AUTOMAKE="true" \
-    ACLOCAL="true" \
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    GREP="grep" \
-    ./configure \
-        --cache-file=./config.cache \
-        --prefix=%{l_prefix} \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        CPPFLAGS="%{l_cppflags}" \
+        LDFLAGS="%{l_ldflags}"
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
 %if "%{with_tools}" != "yes"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin
 %endif
