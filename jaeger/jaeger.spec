@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_jaeger_base 1.9.0
-%define       V_jaeger_snap 20190121
+%define       V_jaeger_snap 20190213
 
 #   package information
 Name:         jaeger
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_jaeger_base}.%{V_jaeger_snap}
-Release:      20190121
+Release:      20190213
 
 #   package options
 %option       with_agent     yes
@@ -92,13 +92,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, elasticsearch
         cd src/github.com/jaegertracing/jaeger
         mkdir bin
 %if "%{with_query}" == "yes"
-        go build -x -o bin/jaeger-query     ./cmd/query/main.go
+        go build -v -o bin/jaeger-query     ./cmd/query/main.go
 %endif
 %if "%{with_collector}" == "yes"
-        go build -x -o bin/jaeger-collector ./cmd/collector/main.go
+        go build -v -o bin/jaeger-collector ./cmd/collector/main.go
 %endif
 %if "%{with_agent}" == "yes"
-        go build -x -o bin/jaeger-agent     ./cmd/agent/main.go
+        go build -v -o bin/jaeger-agent     ./cmd/agent/main.go
 %endif
     ) || exit $?
 
