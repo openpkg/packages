@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20190214
+Release:      20190215
 
 #   list of sources
 Source0:      https://github.com/crossbario/crossbar/archive/v%{V_dist}.tar.gz
