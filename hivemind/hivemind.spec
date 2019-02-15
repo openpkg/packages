@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      1.0.5
-Release:      20190212
+Version:      1.0.6
+Release:      20190215
 
 #   list of sources
 Source0:      https://github.com/DarthSim/hivemind/archive/v%{version}.tar.gz
