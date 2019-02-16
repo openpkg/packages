@@ -87,6 +87,24 @@ PreReq:       postgresql, readline, ncurses
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
+    #   move binaries and provide wrapper
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/postgresql-repmgr
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/postgresql-repmgr/
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/libexec/postgresql-repmgr/repmgr \\%{l_nil}"
+        echo "    -f %{l_prefix}/etc/postgresql-repmgr/postgresql-repmgr.conf \\%{l_nil}"
+        echo "    \${1+\"\$@\"}"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/repmgr
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/repmgr
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/libexec/postgresql-repmgr/repmgrd \\%{l_nil}"
+        echo "    -f %{l_prefix}/etc/postgresql-repmgr/postgresql-repmgr.conf \\%{l_nil}"
+        echo "    \${1+\"\$@\"}"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/repmgrd
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/repmgrd
+
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/postgresql-repmgr
@@ -145,12 +163,24 @@ PreReq:       postgresql, readline, ncurses
         fi
 
         #   display final hints on initial installation
-        ( echo "1. To complete this installation of PostgreSQL RepMgr please start"
+        ( echo "1. To complete this installation ON THE MASTER please start"
           echo "   PostgreSQL and initialize the RepMgr database like this:"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/postgresql-repmgr-setup install"
+          echo "     \$ vi $RPM_INSTALL_PREFIX/etc/postgresql-repmgr/postgresql-repmgr.conf"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/repmgr primary register"
           echo ""
-          echo "2. FIXME"
+          echo "2. To complete this installation ON THE SLAVE(S) please stop"
+          echo "   PostgreSQL and initialize the RepMgr database like this:"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql stop"
+          echo "     \$ rm -rf $RPM_INSTALL_PREFIX/var/postgresql/db"
+          echo "     \$ vi $RPM_INSTALL_PREFIX/etc/postgresql-repmgr/postgresql-repmgr.conf"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/repmgr -h node1 -U repmgr -d repmgr standby clone"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/repmgr standby register"
+          echo ""
+          echo "3. Check the cluster status with:"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/repmgr cluster show"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service

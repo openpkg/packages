@@ -13,7 +13,6 @@
     postgresql_repmgr_log_complevel="9"
 
 %common
-    postgresql_repmgr_cfgfile="@l_prefix@/etc/postgresql-repmgr/postgresql-repmgr.conf"
     postgresql_repmgr_pidfile="@l_prefix@/var/postgresql-repmgr/run/postgresql-repmgr.pid"
     postgresql_repmgr_logfile="@l_prefix@/var/postgresql-repmgr/log/postgresql-repmgr.log"
     postgresql_repmgr_signal () {
@@ -32,11 +31,7 @@
 %start -p 410 -u @l_rusr@
     rcService postgresql-repmgr enable yes || exit 0
     rcService postgresql-repmgr active yes && exit 0
-    @l_prefix@/bin/repmgrd \
-        -d \
-        -c $postgresql_repmgr_cfgfile \
-        -p $postgresql_repmgr_pidfile \
-        $postgresql_repmgr_flags
+    @l_prefix@/bin/repmgrd -d -p $postgresql_repmgr_pidfile $postgresql_repmgr_flags
 
 %stop -p 590 -u @l_rusr@
     rcService postgresql-repmgr enable yes || exit 0
