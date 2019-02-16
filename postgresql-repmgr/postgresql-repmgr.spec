@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20181024
+Release:      20190216
 
 #   list of sources
 Source0:      http://repmgr.org/download/repmgr-%{V_opkg}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       postgresql-repmgr.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  postgresql
-PreReq:       postgresql
+BuildPreReq:  postgresql, readline, ncurses
+PreReq:       postgresql, readline, ncurses
 
 %description
     repmgr helps DBAs and System Administrators manage a cluster of
