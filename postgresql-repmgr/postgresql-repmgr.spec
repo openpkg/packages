@@ -40,6 +40,7 @@ Release:      20190216
 
 #   list of sources
 Source0:      http://repmgr.org/download/repmgr-%{V_opkg}.tar.gz
+Source1:      rc.postgresql-repmgr
 Patch0:       postgresql-repmgr.patch
 
 #   build information
@@ -67,20 +68,67 @@ PreReq:       postgresql, readline, ncurses
     %patch -p0
 
 %build
+    #   build program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}"
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} USE_PGXS=1
 
 %install
+    #   install program
     %{l_make} %{l_mflags} install USE_PGXS=1 DESTDIR=$RPM_BUILD_ROOT
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   install default configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/postgresql-repmgr
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        repmgr.conf.sample \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/postgresql-repmgr/postgresql-repmgr.conf
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.postgresql-repmgr} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install run-time directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgresql-repmgr/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgresql-repmgr/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/postgresql-repmgr/db
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/postgresql-repmgr/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/postgresql-repmgr/*'
 
 %files -f files
 
 %clean
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} postgresql-repmgr status 2>/dev/null`
+        [ ".$postgresql_repmgr_active" = .yes ] && %{l_rc} postgresql-repmgr restart
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} postgresql-repmgr stop 2>/dev/null
+        rm -f  $RPM_INSTALL_PREFIX/var/postgresql-repmgr/log/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/postgresql-repmgr/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/postgresql-repmgr/db/*  >/dev/null 2>&1 || true
+    fi
+    exit 0
 
