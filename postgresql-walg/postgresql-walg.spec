@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_postgresql_walg_base 0.2.4
-%define       V_postgresql_walg_snap 20190122
+%define       V_postgresql_walg_snap 20190217
 
 #   package information
 Name:         postgresql-walg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_postgresql_walg_base}.%{V_postgresql_walg_snap}
-Release:      20190122
+Release:      20190217
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql-walg/postgresql-walg-%{V_postgresql_walg_snap}.tar.xz
@@ -49,9 +49,9 @@ BuildPreReq:  postgresql
 PreReq:       postgresql
 
 %description
-    WAL-G is an archival restoration tool for PostgreSQL. WAL-G uses LZ4
-    compression, multiple processors and non-exclusive base backups for
-    PostgreSQL.
+    WAL-G is an archival restoration tool for PostgreSQL, providing
+    fast disaster recovery. WAL-G uses LZ4, LZMA or Brotli compression,
+    multiple processors and non-exclusive base backups for PostgreSQL.
 
 %track
     prog postgresql-walg = {
