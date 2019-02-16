@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      MPL
-Version:      3.7.11
-Release:      20190201
+Version:      3.7.12
+Release:      20190216
 
 #   list of sources
 Source0:      https://dl.bintray.com/rabbitmq/all/rabbitmq-server/%{version}/rabbitmq-server-generic-unix-%{version}.tar.xz
