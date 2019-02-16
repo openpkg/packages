@@ -41,6 +41,9 @@ Release:      20190216
 #   list of sources
 Source0:      http://repmgr.org/download/repmgr-%{V_opkg}.tar.gz
 Source1:      rc.postgresql-repmgr
+Source2:      postgresql-repmgr-setup.sh
+Source3:      postgresql-repmgr-pgsql.conf
+Source4:      postgresql-repmgr-pghba.conf
 Patch0:       postgresql-repmgr.patch
 
 #   build information
@@ -90,6 +93,17 @@ PreReq:       postgresql, readline, ncurses
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         repmgr.conf.sample \
         $RPM_BUILD_ROOT%{l_prefix}/etc/postgresql-repmgr/postgresql-repmgr.conf
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE postgresql-repmgr-pgsql.conf} \
+        %{SOURCE postgresql-repmgr-pghba.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/postgresql-repmgr/
+
+    #   install setup script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE postgresql-repmgr-setup.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/postgresql-repmgr-setup
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -115,7 +129,30 @@ PreReq:       postgresql, readline, ncurses
 %clean
 
 %post
-    if [ $1 -eq 2 ]; then
+    if [ $1 -eq 1 ]; then
+        #   add hook to PostgreSQL configuration
+        pgsql="$RPM_INSTALL_PREFIX/var/postgresql/db/postgresql.conf"
+        if [ -f $pgsql ]; then
+            ( echo "include = '$RPM_INSTALL_PREFIX/etc/postgresql-repmgr-pgsql.conf'" ) | \
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:postgresql-repmgr" -p "#" $pgsql
+        fi
+        pghba="$RPM_INSTALL_PREFIX/var/postgresql/db/pg_hba.conf"
+        if [ -f $pghba ]; then
+            cat $RPM_INSTALL_PREFIX/etc/postgresql-repmgr-pghba.conf | \
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:postgresql-repmgr" -p "#" $pghba
+        fi
+
+        #   display final hints on initial installation
+        ( echo "1. To complete this installation of PostgreSQL RepMgr please start"
+          echo "   PostgreSQL and initialize the RepMgr database like this:"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
+          echo "     \$ $RPM_INSTALL_PREFIX/sbin/postgresql-repmgr-setup install"
+          echo ""
+          echo "2. FIXME"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} postgresql-repmgr status 2>/dev/null`
         [ ".$postgresql_repmgr_active" = .yes ] && %{l_rc} postgresql-repmgr restart
@@ -126,6 +163,23 @@ PreReq:       postgresql, readline, ncurses
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} postgresql-repmgr stop 2>/dev/null
+
+        #   remove hook from PostgreSQL configuration
+        pgsql="$RPM_INSTALL_PREFIX/var/postgresql/db/postgresql.conf"
+        if [ -f $pgsql ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:postgresql-repmgr" -p "#" $pgsql
+        fi
+        pghba="$RPM_INSTALL_PREFIX/var/postgresql/db/pg_hba.conf"
+        if [ -f $pghba ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:postgresql-repmgr" -p "#" $pghba
+        fi
+
+        #   remove database
+        $RPM_INSTALL_PREFIX/sbin/postgresql-repmgr-setup uninstall >/dev/null 2>&1 || true
+
+        #   remove run-time files
         rm -f  $RPM_INSTALL_PREFIX/var/postgresql-repmgr/log/* >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/postgresql-repmgr/run/* >/dev/null 2>&1 || true
         rm -rf $RPM_INSTALL_PREFIX/var/postgresql-repmgr/db/*  >/dev/null 2>&1 || true
