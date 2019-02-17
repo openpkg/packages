@@ -43,7 +43,7 @@ Release:      20190217
 Source0:      https://github.com/zombodb/zombodb/archive/v%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake
+BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  postgresql = %{V_pgsql}
 PreReq:       postgresql = %{V_pgsql}
