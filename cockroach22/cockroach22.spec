@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.2.0a20181119
-%define       V_dist 2.2.0-alpha.20181119
+%define       V_opkg 2.2.0a20190211
+%define       V_dist 2.2.0-alpha.20190211
 
 #   package information
 Name:         cockroach22
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20181204
+Release:      20190217
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
@@ -76,7 +76,7 @@ Provides:     cockroachdb = %{version}
     prog cockroach22:snapshot = {
         version   = %{V_dist}
         url       = https://www.cockroachlabs.com/docs/releases/
-        regex     = cockroach-v(2\.2.0-(?:alpha|beta|rc).\d+)\.src\.tgz
+        regex     = cockroach-v(2\.2\.0-(?:alpha|beta|rc).\d+)\.src\.tgz
     }
 
 %prep
