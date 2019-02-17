@@ -1,3 +1,15 @@
+Index: src/github.com/fsouza/go-dockerclient/internal/archive/archive_unix.go
+--- src/github.com/fsouza/go-dockerclient/internal/archive/archive_unix.go.orig	2018-08-14 18:32:26.000000000 +0200
++++ src/github.com/fsouza/go-dockerclient/internal/archive/archive_unix.go	2018-08-14 18:35:57.109825000 +0200
+@@ -62,7 +62,7 @@
+ 	s, ok := stat.(*syscall.Stat_t)
+ 
+ 	if ok {
+-		inode = s.Ino
++		inode = uint64(s.Ino)
+ 	}
+ 
+ 	return
 Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
 --- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2018-08-14 18:32:26.000000000 +0200
 +++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2018-08-14 18:35:57.109825000 +0200
