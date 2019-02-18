@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      8.6.9
-Release:      20140803
+Release:      20190218
 
 #   list of sources
 Source0:      http://download.sourceforge.net/asciidoc/asciidoc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, bash, python, docbook, libxml, libxslt
+PreReq:       OpenPKG, openpkg >= 20160101, bash, python2, docbook, libxml, libxslt
 
 %description
     AsciiDoc is a text document format for writing short documents,
@@ -64,6 +64,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, python, docbook, libxml, libxs
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc \
         --mandir=%{l_prefix}/man
+    %{l_shtool} subst \
+        -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python2;' \
+        asciidoc.py a2x.py
     %{l_make} %{l_mflags -O}
 
 %install
