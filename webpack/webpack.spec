@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg         4.29.4
-%define       V_webpack      4.29.4
-%define       V_webpack_snap 20190215
+%define       V_opkg         4.29.5
+%define       V_webpack      4.29.5
+%define       V_webpack_snap 20190219
 
 #   package information
 Name:         webpack
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20190215
+Release:      20190219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webpack/webpack-%{V_webpack}-%{V_webpack_snap}.tar.gz
